@@ -1,0 +1,48 @@
+# A SIGTERM that reaches ncly just after the engine reported its completed step and exited 0 comes
+# once the work is finished. The result folder holds the three files, so Cancellation in Programs
+# that ncly runs keeps that finished work: the call records the completion, answers TERMINATED
+# with the completed item, and a repeated call replays it and starts no engine. The real uv and
+# Python run the engine with the test launcher. Under NCLY_TEST_TERM_AFTER_EXIT, the launcher
+# starts a process once the engine answered. That process waits until uv exits, then sends
+# SIGTERM to the ncly that exitcode started. exitcode writes the exit code of ncly.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+env DEEPGRAM_API_KEY=
+mkdir bin
+symlink bin/uv -> $UV
+symlink bin/python3 -> $PYTHON3
+onlyncly transcript-external exitcode
+env URL=https://www.youtube.com/watch?v=EIEc43CxIvY
+env OUT=$WORK/out
+mkdir $OUT
+env DIR=$OUT/Test_video
+env STATE=$WORK/.local/state/nicely
+mkdir $STATE
+cp seed.jsonl test-keychain.jsonl
+exec /bin/sh -c 'printf "{\"format_version\":1,\"grants\":[{\"service\":\"deepgram\",\"domain\":\"transcript\",\"path\":\"%s\",\"granted_at\":\"2026-10-18T04:00:00Z\"}]}\n" "$DATA/ncly-transcript" > "$STATE/grants.json"'
+
+# SIGTERM just after the engine exited 0: TERMINATED with exit 143, and the completed item, its
+# transcript and its folder, in the answer
+env NCLY_TEST_TERM_AFTER_EXIT=1
+exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id e1 --json
+env NCLY_TEST_TERM_AFTER_EXIT=
+grep '^143$' exit.txt
+! stdout .
+answer stderr TERMINATED
+stderr '"run_id":"e1","results":\[\{"ok":true,"output_dir":"'${DIR@R}'","transcript":"'${DIR@R}'/raw_transcript\.txt","url":"[^"]+"\}\],"errors":\[\{"code":"TERMINATED","message":"Stopped by SIGTERM\. Finished work is kept\."'
+
+# The record keeps the finished work: the step and the run are completed, with the three files
+exec ncly run view e1 --json
+stdout '"active":false,'
+stdout '"id":"transcribe","started_at":"[0-9TZ:-]+","status":"completed"\}'
+stdout '"status":"completed","tools"'
+exists $DIR/raw_transcript.txt
+
+# The same call replays the saved result, with no engine and no second upload
+exec ncly transcript run youtube --url $URL --output $OUT --run-id e1 --json
+stdout '"ok":true,'
+stdout '"transcript":"'${DIR@R}'/raw_transcript\.txt"'
+grep -count=1 '(?m)^start' starts.log
+grep -count=1 '(?m)^upload ' uploads.log
+
+-- seed.jsonl --
+{"call":"set","account":"deepgram","key":"dg-test-key"}

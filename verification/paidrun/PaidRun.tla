@@ -6,7 +6,7 @@ EXTENDS Naturals, FiniteSets
 
 \* Calls are processes that make the same call with the same --run-id.
 \* WriteFaults lets a durable write fail before or after its rename.
-\* Fix FALSE is the code at a11788bc. Fix TRUE is the proposed fix.
+\* Fix FALSE is the code at a11788bc. Fix TRUE is the current code.
 CONSTANTS Calls, WriteFaults, Fix
 
 Nobody == "nobody"
@@ -122,7 +122,7 @@ CodexExits(c) == /\ pc[c] = "running"
 
 \* runner.Run sets Result.Signal for a signal before the exit, or within the
 \* 25 ms of signalSettle after it. A Signal step in "exited" is that window.
-\* launch tests result.Signal before result.Exit and the answer file.
+\* Without Fix, launch tests result.Signal before result.Exit and the answer file.
 Verdict(c) ==
     /\ pc[c] = "exited"
     /\ IF codex[c] = "answered" /\ (Fix \/ ~sig[c])

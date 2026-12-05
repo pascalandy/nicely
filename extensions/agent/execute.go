@@ -302,6 +302,7 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 	start := time.Now()
 	result, err := runner.Run(ctx, runner.Program{Path: t.codex, Args: t.args(file), Env: t.env, Stdin: bytes.NewReader(t.text), Stderr: stderr})
 	duration := time.Since(start)
+	text, _ := os.ReadFile(file)
 	switch {
 	case err != nil:
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.start_failed", data), false
@@ -310,6 +311,8 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out_early", data), false
 	case result.Exit == -1:
 		return nil, duration, inspect(p, stopCode(ctx), id, "agent.run.stopped_early", data), false
+	case result.Exit == 0 && len(bytes.TrimSpace(text)) > 0:
+		return text, duration, nil, true
 	case result.Signal != nil && timedOut(ctx):
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out", data), true
 	case result.Signal != nil:
@@ -317,11 +320,7 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 	case result.Exit != 0:
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.codex_failed", data), true
 	}
-	text, err := os.ReadFile(file)
-	if err != nil || strings.TrimSpace(string(text)) == "" {
-		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.answer_missing", data), true
-	}
-	return text, duration, nil, true
+	return nil, duration, inspect(p, contract.Runtime, id, "agent.run.answer_missing", data), true
 }
 
 // stopped answers a call that a signal or the timeout stopped before its

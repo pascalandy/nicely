@@ -64,10 +64,11 @@ Each folder holds a `README.md` that maps the model to the code:
 | Folder | Machine | Checks |
 |---|---|---|
 | `verification/runlock/` | The run lock, its probes, and an unreadable lock file | `RunLockCurrent` and `RunLockUnreadable` must violate, `RunLockFixed` must pass |
-| `verification/paidrun/` | The paid step of `ncly agent run` under one run ID | `PaidRunCurrent` must violate, `PaidRunSafety` and `PaidRunFixed` must pass |
+| `verification/paidrun/` | The paid step of `ncly agent run` under one run ID | `PaidRunPreFix` must violate, `PaidRunSafety` and `PaidRunCurrent` must pass |
 | `verification/install/` | `just install` of an extension, with a failed rename | `InstallCurrent` must violate, `InstallFixed` must pass |
 | `verification/reserve/` | The result folder of transcript | `ReserveCurrent` must pass |
 | `verification/cancel/` | The force-stops of the host after a signal | `CancelCurrent` must violate, `CancelFixed` must pass |
 
 A configuration named `Current` that must violate is the code at a11788bc, as `PreFix` is for the finish gate.
 The fix of that code turns it into a configuration that must pass.
+After its fix, the paid run names that code `PreFix`, and its fixed configuration `Current`.

@@ -8,16 +8,16 @@ Can a signal throw away an answer that Codex finished?
 
 `just verify-models` checks three configurations, as [verification/tlc.json](../tlc.json) lists them:
 
-- `Current` is the code at a11788bc, and it must violate `FinishedWorkKept`
-- `Safety` is the code at a11788bc with failed writes, and it must explore every state with no violation of the paid rules
-- `Fixed` is the proposed fix with failed writes, and it must explore every state with no violation
+- `Current` is the current code with failed writes, and it must explore every state with no violation
+- `PreFix` is the code at a11788bc, before the fix of `launch`, and it must violate `FinishedWorkKept`
+- `Safety` is the code before the fix with failed writes, and it must explore every state with no violation of the paid rules
 
 ## The trace
 
-`Current` fails in eight states.
+`PreFix` fails in eight states.
 The call writes the record, persists the intent, and starts Codex.
 A signal reaches `ncly` while Codex runs, and Codex still exits 0 with its answer.
-`launch` tests `result.Signal` before the exit code and the answer file.
+At a11788bc, `launch` tests `result.Signal` before the exit code and the answer file.
 So the step and the run end `unknown`, and the temporary folder with the answer goes.
 The same holds for a signal within the 25 ms of `signalSettle` after the exit.
 
@@ -33,7 +33,7 @@ The same holds for a signal within the 25 ms of `signalSettle` after the exit.
 | `Verdict` | The order of the cases of `launch`, after `runner.Run` returns |
 | `Publish` | `run.Publish` of `answer.txt`, then `run.Complete`, else `run.End` |
 | `Signal`, `Crash` | Ctrl-C or SIGTERM ends the context. SIGKILL ends the process |
-| `Fix` | `launch` accepts an exit 0 with a non-blank answer before it tests `result.Signal` |
+| `Fix` | FALSE is `launch` at a11788bc. TRUE is the current `launch`, which accepts an exit 0 with a non-blank answer before it tests `result.Signal` |
 
 ## Bounds and limits
 

@@ -141,7 +141,8 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 // model is the finish gate. At the parent of 59d33f38, a finding of this
 // round with no state passed, and that gate violates NoOpenPass. Each other
 // check named Current violates on the code at a11788bc, as formal-models.md
-// lists them, and its Fixed check models the proposed fix.
+// lists them, and its Fixed check models the proposed fix. PaidRun is fixed:
+// PaidRunPreFix is the code before its fix, and PaidRunCurrent passes.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -157,9 +158,9 @@ func TestCoreModels(t *testing.T) {
 		"RunLockCurrent":    {Name: "RunLockCurrent", Exit: 12, Violation: "BusyMeansExecution"},
 		"RunLockUnreadable": {Name: "RunLockUnreadable", Exit: 12, Violation: "SameRefusal"},
 		"RunLockFixed":      {Name: "RunLockFixed"},
-		"PaidRunCurrent":    {Name: "PaidRunCurrent", Exit: 12, Violation: "FinishedWorkKept"},
+		"PaidRunPreFix":     {Name: "PaidRunPreFix", Exit: 12, Violation: "FinishedWorkKept"},
 		"PaidRunSafety":     {Name: "PaidRunSafety"},
-		"PaidRunFixed":      {Name: "PaidRunFixed"},
+		"PaidRunCurrent":    {Name: "PaidRunCurrent"},
 		"InstallCurrent":    {Name: "InstallCurrent", Exit: 12, Violation: "KeepsUsable"},
 		"InstallFixed":      {Name: "InstallFixed"},
 		"ReserveCurrent":    {Name: "ReserveCurrent"},

@@ -12,9 +12,9 @@
     "verification/install/Current.cfg": "5854e596cf100a7568e44524ce7d4621e768d5a95a49532ee1cf7cde520b2251",
     "verification/install/Fixed.cfg": "8205ed50a7f7cbdf84d8febbffa6525bd674bf9392c4514d3a1ce84663a0c426",
     "verification/install/Install.tla": "ffbf513d775b17602bbbd72bf9c89baa66e6efee934032e868ed527f5a7a2e0e",
-    "verification/paidrun/Current.cfg": "bdab1d86495abff10ac360d55ef90232070167667904d27bc9937ab73abe8dd6",
-    "verification/paidrun/Fixed.cfg": "627cb6899dca2be69eff01db072f47b52d3965c83bedbf4a198eab2f11eb3705",
-    "verification/paidrun/PaidRun.tla": "74ee51a47d7521b24673dede8a49ead1a2ea4ded9173bacb7c8fb7bf206d638d",
+    "verification/paidrun/Current.cfg": "627cb6899dca2be69eff01db072f47b52d3965c83bedbf4a198eab2f11eb3705",
+    "verification/paidrun/PaidRun.tla": "90afe10af37b547a58d7682b3d7449fdfe59c817a7d8ef15e580595b8131c46f",
+    "verification/paidrun/PreFix.cfg": "bdab1d86495abff10ac360d55ef90232070167667904d27bc9937ab73abe8dd6",
     "verification/paidrun/Safety.cfg": "5b5187eda8c8f9ef1b1e263d29e73ebcdf7b0ab6d67c2f18d117605ba9aca4dd",
     "verification/reserve/Current.cfg": "d253ce49fc92c76c3bc66b1dac61ad3d6bf898d4abb39a69b56320db1f9dade4",
     "verification/reserve/Reserve.tla": "3c0849176969d007573e6affcda94f7bf25ebd382e575295691fb741134f59b7",
@@ -22,7 +22,7 @@
     "verification/runlock/Fixed.cfg": "a3038e50db861236294964833f1947873514e3271faab436f8655e9222b4922e",
     "verification/runlock/RunLock.tla": "b0837ea25da93a871a08de8e60b779e3e2e46358c5a57740377cb0e4eba32ac5",
     "verification/runlock/Unreadable.cfg": "ece5b790abd9d339dbe5dab493d5ccfaac335be67f2e2bf1c73c6c91cbc4057d",
-    "verification/tlc.json": "96c4a2e062dc404f6eb84cd00089e8382374ac30650bbd89c18f385da41cabc9"
+    "verification/tlc.json": "51f3b3230497b409ecf772c348e27bf38d1408323f1fa7736a21daf93d9b51d3"
   },
   "results": [
     {
@@ -53,7 +53,7 @@
       "depth": 13
     },
     {
-      "name": "PaidRunCurrent",
+      "name": "PaidRunPreFix",
       "exit": 12,
       "violation": "FinishedWorkKept"
     },
@@ -64,7 +64,7 @@
       "depth": 13
     },
     {
-      "name": "PaidRunFixed",
+      "name": "PaidRunCurrent",
       "exit": 0,
       "distinct": 964,
       "depth": 13

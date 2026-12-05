@@ -20,6 +20,9 @@ counts as unset:
   upload. It writes the process IDs of Python and of uv, its parent, to
   $WORK/engine.pid and $WORK/uv.pid, then waits until $WORK/release exists,
   for at most 60 seconds
+- NCLY_TEST_TERM_AFTER_EXIT=1 makes the launcher start a process once the
+  engine answered. That process waits until uv exits, then sends SIGTERM to
+  the ncly above uv
 
 It appends one line per start to $WORK/starts.log, one per download to
 $WORK/downloads.log, and one per upload to $WORK/uploads.log, without the
@@ -30,6 +33,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -53,6 +57,35 @@ def pause() -> None:
         if (work / "release").exists():
             return
         time.sleep(0.05)
+
+
+def ps(field: str, pid: int) -> str:
+    return subprocess.run(
+        ["/bin/ps", "-o", f"{field}=", "-p", str(pid)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def term_after_exit() -> None:
+    uv = os.getppid()
+    host = uv
+    while os.path.basename(ps("comm", host)) != "ncly":
+        host = int(ps("ppid", host))
+    subprocess.Popen(
+        [
+            "/bin/sh",
+            "-c",
+            'while kill -0 "$1" 2>/dev/null; do sleep 0.001; done; kill -TERM "$2"',
+            "sh",
+            str(uv),
+            str(host),
+        ],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 def answer(request: httpx.Request) -> httpx.Response:
@@ -102,7 +135,10 @@ def main() -> int:
     transcript.download_audio = download_audio
     httpx.post = post
     transcript.configure_logging()
-    return transcript.main()
+    code = transcript.main()
+    if os.environ.get("NCLY_TEST_TERM_AFTER_EXIT"):
+        term_after_exit()
+    return code
 
 
 if __name__ == "__main__":
