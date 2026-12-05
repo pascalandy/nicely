@@ -58,7 +58,7 @@ fct_agent() {
 }
 
 fct_main() {
-	local extensions name main leftover
+	local extensions name main leftover stage
 	local -a agent=(data data/nicely data/nicely/extensions data/nicely/extensions/ncly-agent
 		data/nicely/extensions/ncly-agent.locales data/nicely/extensions/ncly-agent.skill data/nicely/extensions/ncly-agent.toml)
 	repo_root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
@@ -93,6 +93,20 @@ fct_main() {
 	[[ -f "${extensions}/ncly-agent.skill/previous" ]] || fct_fail "the failed install removed the previous skill"
 	fct_files "${agent[@]}"
 	fct_agent
+
+	# A failed restore keeps the stage with each previous file that could not go back, and the
+	# error names the stage. This mv also fails the return of the previous catalogs.
+	mkdir "${root}/stub-restore"
+	# shellcheck disable=SC2016 # The stub expands its own arguments.
+	printf '#!/usr/bin/env bash\n[[ "${2:-}" != */.install.*/ncly-agent.skill && "${2:-}" != */.install.*/previous-ncly-agent.locales ]] || exit 1\nexec %q "$@"\n' "$(command -v mv)" >"${root}/stub-restore/mv"
+	chmod +x "${root}/stub-restore/mv"
+	fct_install 0 "failed restore" agent
+	extensions="${case_dir}/data/nicely/extensions"
+	touch "${extensions}/ncly-agent.locales/previous"
+	PATH="${root}/stub-restore:${PATH}" fct_install 1 "failed restore" agent
+	stage="$(find "${extensions}" -mindepth 1 -maxdepth 1 -name '.install.*')"
+	[[ -f "${stage}/previous-ncly-agent.locales/previous" ]] || fct_fail "the failed restore lost the previous catalogs"
+	grep -qF "${stage} keeps the previous files" "${root}/output" || fct_fail "the error names no stage: $(cat "${root}/output")"
 
 	# An unknown name names the valid ones and writes nothing, not even a folder.
 	fct_install 1 "unknown name" ncly agent unknown

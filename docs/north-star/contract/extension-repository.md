@@ -67,7 +67,8 @@ After preparation succeeds, install copies the old manifest into the stage, and 
 It publishes the manifest, catalogs, and skill before the executable, with one rename per file or folder.
 A failed sidecar publication keeps the previous executable, or leaves no executable on a first install.
 A failed install restores the previous install: it puts each file that the stage kept back in its place, before the stage goes.
-The stage goes when the program returns.
+If a file cannot go back, the stage stays with that file, and the error gives both failures and the folder of the stage.
+Otherwise, the stage goes when the program returns.
 This order does not make replacement of all sidecars atomic.
 
 Uninstall moves the executable into a stage first, then the manifest, catalogs, and skill.

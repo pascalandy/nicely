@@ -12,6 +12,7 @@
     {"name": "PaidRunSafety", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Safety.cfg"},
     {"name": "PaidRunCurrent", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Current.cfg"},
     {"name": "InstallPreFix", "model": "verification/install/Install.tla", "config": "verification/install/PreFix.cfg", "violation": "KeepsUsable"},
+    {"name": "InstallRestorePreFix", "model": "verification/install/Install.tla", "config": "verification/install/RestorePreFix.cfg", "violation": "Recoverable"},
     {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg"},
     {"name": "ReserveCurrent", "model": "verification/reserve/Reserve.tla", "config": "verification/reserve/Current.cfg"},
     {"name": "CancelPreFix", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/PreFix.cfg", "violation": "ForceStopAt13"},

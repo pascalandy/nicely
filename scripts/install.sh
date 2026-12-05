@@ -66,13 +66,23 @@ if [[ -n "$stage_bin" ]]; then
 	echo "installed $bin/ncly"
 fi
 # put_back moves each sidecar of $1 that the stage kept back over what replaced it, then fails.
+# A sidecar that cannot go back keeps the stage, and the error names it.
 put_back() {
-	local file
+	local file kept="" lost=""
 	for file in "$1.toml" "$1.locales" "$1.skill"; do
 		[[ -e "$stage/previous-$file" || -L "$stage/previous-$file" ]] || continue
-		if [[ -e "$extensions/$file" ]]; then mv -f "$extensions/$file" "$stage/$file" || true; fi
-		mv -f "$stage/previous-$file" "$extensions/$file" || true
+		# mv would move the previous folder into a folder that stayed in its place.
+		if [[ -e "$extensions/$file" ]] && ! mv -f "$extensions/$file" "$stage/$file"; then
+			lost=1
+			continue
+		fi
+		mv -f "$stage/previous-$file" "$extensions/$file" || lost=1
 	done
+	if [[ -n "$lost" ]]; then
+		kept="$stage"
+		stage=""
+		die "$kept keeps the previous files that could not go back"
+	fi
 	exit 1
 }
 # bash 3.2, as macOS ships it, rejects an empty array under set -u without this form.

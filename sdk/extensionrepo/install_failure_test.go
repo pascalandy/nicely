@@ -3,6 +3,8 @@ package extensionrepo
 import (
 	"os"
 	"path/filepath"
+	"strings"
+	"syscall"
 	"testing"
 )
 
@@ -43,6 +45,65 @@ func TestFailedReinstallKeepsThePreviousInstall(t *testing.T) {
 			if readErr != nil || string(data) != text {
 				t.Errorf("%s after the failed publication of %s: %q, %v; want %q", path, blocked, data, readErr, text)
 			}
+		}
+		if stages, _ := filepath.Glob(filepath.Join(dir, ".install.*")); len(stages) != 0 {
+			t.Errorf("each kept file went back after the failed publication of %s, but the stages %v stay", blocked, stages)
+		}
+	}
+}
+
+// TestFailedRestoreKeepsTheStage fails the publication of the catalogs, as a
+// full disk can. The restore then puts the old catalogs back, and the stage
+// goes. When the old catalogs cannot go back either, Extension repository in
+// contract.md says that the stage stays with them. The error then gives both
+// failures and the folder of the stage. verification/install models this case.
+func TestFailedRestoreKeepsTheStage(t *testing.T) {
+	name := "ncly-sample"
+	t.Cleanup(func() { rename = os.Rename })
+	for _, restoreFails := range []bool{false, true} {
+		dir := t.TempDir()
+		files := []string{name, name + ".toml", name + ".locales/en.toml", name + ".skill/SKILL.md"}
+		for _, path := range files {
+			writeFile(t, filepath.Join(dir, path), "old")
+		}
+		rename = func(from, to string) error {
+			publish := filepath.Base(from) == name+".locales" && filepath.Dir(to) == dir
+			if publish || restoreFails && filepath.Base(from) == "previous-"+name+".locales" {
+				return &os.LinkError{Op: "rename", Old: from, New: to, Err: syscall.ENOSPC}
+			}
+			return os.Rename(from, to)
+		}
+		err := install(dir, name, func(stage string) error {
+			for _, path := range files {
+				writeFile(t, filepath.Join(stage, path), "new")
+			}
+			return nil
+		})
+		stages, globErr := filepath.Glob(filepath.Join(dir, ".install.*"))
+		if globErr != nil {
+			t.Fatal(globErr)
+		}
+		failures := 1
+		if restoreFails {
+			failures = 2
+		}
+		if err == nil || strings.Count(err.Error(), syscall.ENOSPC.Error()) != failures {
+			t.Errorf("restore fails %v: install gave %v, want %d failures", restoreFails, err, failures)
+		}
+		for _, path := range files {
+			data, readErr := os.ReadFile(filepath.Join(dir, path))
+			if restoreFails && path == name+".locales/en.toml" {
+				if len(stages) != 1 || !strings.Contains(err.Error(), stages[0]) {
+					t.Fatalf("the old catalogs could not go back, and the stages are %v, with the error %v", stages, err)
+				}
+				data, readErr = os.ReadFile(filepath.Join(stages[0], "previous-"+path))
+			}
+			if readErr != nil || string(data) != "old" {
+				t.Errorf("restore fails %v: %s holds %q, %v; want old", restoreFails, path, data, readErr)
+			}
+		}
+		if !restoreFails && len(stages) != 0 {
+			t.Errorf("each kept file went back, but the stages %v stay", stages)
 		}
 	}
 }

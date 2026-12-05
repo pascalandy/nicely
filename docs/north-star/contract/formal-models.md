@@ -65,7 +65,7 @@ Each folder holds a `README.md` that maps the model to the code:
 |---|---|---|
 | `verification/runlock/` | The run lock, its probes, and an unreadable lock file | `RunLockPreFix` and `RunLockUnreadablePreFix` must violate, `RunLockCurrent` must pass |
 | `verification/paidrun/` | The paid step of `ncly agent run` under one run ID | `PaidRunPreFix` must violate, `PaidRunSafety` and `PaidRunCurrent` must pass |
-| `verification/install/` | `just install` of an extension, with a failed rename | `InstallPreFix` must violate, `InstallCurrent` must pass |
+| `verification/install/` | `just install` of an extension, with a failed rename and a failed restore | `InstallPreFix` and `InstallRestorePreFix` must violate, `InstallCurrent` must pass |
 | `verification/reserve/` | The result folder of transcript | `ReserveCurrent` must pass |
 | `verification/cancel/` | The force-stops of the host after a signal | `CancelPreFix` must violate, `CancelCurrent` must pass |
 

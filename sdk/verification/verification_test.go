@@ -161,6 +161,7 @@ func TestCoreModels(t *testing.T) {
 		"PaidRunSafety":           {Name: "PaidRunSafety"},
 		"PaidRunCurrent":          {Name: "PaidRunCurrent"},
 		"InstallPreFix":           {Name: "InstallPreFix", Exit: 12, Violation: "KeepsUsable"},
+		"InstallRestorePreFix":    {Name: "InstallRestorePreFix", Exit: 12, Violation: "Recoverable"},
 		"InstallCurrent":          {Name: "InstallCurrent"},
 		"ReserveCurrent":          {Name: "ReserveCurrent"},
 		"CancelPreFix":            {Name: "CancelPreFix", Exit: 12, Violation: "ForceStopAt13"},

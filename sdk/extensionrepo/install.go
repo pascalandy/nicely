@@ -5,6 +5,7 @@ package extensionrepo
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -40,7 +41,12 @@ func install(dir, name string, prepare func(string) error) (err error) {
 	if err != nil {
 		return err
 	}
-	defer func() { _ = os.RemoveAll(stage) }()
+	keepStage := false
+	defer func() {
+		if !keepStage {
+			_ = os.RemoveAll(stage)
+		}
+	}()
 	if err := prepare(stage); err != nil {
 		return err
 	}
@@ -56,16 +62,28 @@ func install(dir, name string, prepare func(string) error) (err error) {
 		}
 	}
 	// A failure puts each sidecar that the stage kept back in its place, before the stage goes.
+	// A sidecar that cannot go back keeps the stage, and the error names it.
 	defer func() {
 		if err == nil {
 			return
 		}
+		var restoreErr error
 		for _, suffix := range []string{".toml", ".locales", ".skill"} {
 			previous, path := filepath.Join(stage, "previous-"+name+suffix), filepath.Join(dir, name+suffix)
-			if _, statErr := os.Lstat(previous); statErr == nil {
-				_ = moveIfPresent(path, filepath.Join(stage, name+suffix))
-				_ = os.Rename(previous, path)
+			if _, statErr := os.Lstat(previous); errors.Is(statErr, fs.ErrNotExist) {
+				continue
+			} else if statErr != nil {
+				restoreErr = errors.Join(restoreErr, statErr)
+				continue
 			}
+			moveErr := moveIfPresent(path, filepath.Join(stage, name+suffix))
+			if renameErr := rename(previous, path); renameErr != nil {
+				restoreErr = errors.Join(restoreErr, moveErr, renameErr)
+			}
+		}
+		if restoreErr != nil {
+			keepStage = true
+			err = errors.Join(err, fmt.Errorf("%s keeps the previous files that could not go back: %w", stage, restoreErr))
 		}
 	}()
 	for _, suffix := range []string{".locales", ".skill"} {
@@ -117,13 +135,16 @@ func Uninstall(e extension.Extension, dir string) ([]string, error) {
 	return removed, nil
 }
 
+// rename is os.Rename. A test replaces it to fail one rename, as a full disk can.
+var rename = os.Rename
+
 func moveIfPresent(from, to string) error {
 	if _, err := os.Lstat(from); errors.Is(err, fs.ErrNotExist) {
 		return nil
 	} else if err != nil {
 		return err
 	}
-	return os.Rename(from, to)
+	return rename(from, to)
 }
 
 func copyProgram(from, to string) error {
