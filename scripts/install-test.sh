@@ -94,6 +94,19 @@ fct_main() {
 	fct_files "${agent[@]}"
 	fct_agent
 
+	# A failed reinstall keeps a manifest that is a symlink, with its target.
+	fct_install 0 "manifest link" agent
+	extensions="${case_dir}/data/nicely/extensions"
+	{
+		cat "${extensions}/ncly-agent.toml"
+		printf '# previous\n'
+	} >"${case_dir}/manifest.toml"
+	ln -sf ../../../manifest.toml "${extensions}/ncly-agent.toml"
+	PATH="${root}/stub:${PATH}" fct_install 1 "manifest link" agent
+	[[ "$(readlink "${extensions}/ncly-agent.toml")" == ../../../manifest.toml ]] || fct_fail "the failed install replaced the manifest link"
+	grep -qx '# previous' "${extensions}/ncly-agent.toml" || fct_fail "the manifest link lost its target"
+	fct_files manifest.toml "${agent[@]}"
+
 	# A failed restore keeps the stage with each previous file that could not go back, and the
 	# error names the stage. This mv also fails the return of the previous catalogs.
 	mkdir "${root}/stub-restore"

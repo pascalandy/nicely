@@ -52,6 +52,36 @@ func TestFailedReinstallKeepsThePreviousInstall(t *testing.T) {
 	}
 }
 
+// TestFailedReinstallKeepsAManifestLink replaces an install whose manifest is
+// a symlink, and the publication of the executable fails. Extension
+// repository in contract.md says that a failed install restores the previous
+// install, so the link must come back, not the new manifest.
+func TestFailedReinstallKeepsAManifestLink(t *testing.T) {
+	name := "ncly-sample"
+	dir := t.TempDir()
+	writeFile(t, filepath.Join(dir, name), "old program")
+	writeFile(t, filepath.Join(dir, "manifest.toml"), "old manifest")
+	link := filepath.Join(dir, name+".toml")
+	if err := os.Symlink("manifest.toml", link); err != nil {
+		t.Fatal(err)
+	}
+	err := install(dir, name, func(stage string) error {
+		// A folder cannot replace the installed executable, so its rename fails.
+		for _, path := range []string{filepath.Join(name, "x"), name + ".toml"} {
+			writeFile(t, filepath.Join(stage, path), "new")
+		}
+		return nil
+	})
+	if err == nil {
+		t.Fatal("install passed, but the executable could not be published")
+	}
+	target, linkErr := os.Readlink(link)
+	data, readErr := os.ReadFile(link)
+	if linkErr != nil || target != "manifest.toml" || readErr != nil || string(data) != "old manifest" {
+		t.Errorf("after the failed publication, %s links to %q, %v, and holds %q, %v; want a link to manifest.toml", link, target, linkErr, data, readErr)
+	}
+}
+
 // TestFailedRestoreKeepsTheStage fails the publication of the catalogs, as a
 // full disk can. The restore then puts the old catalogs back, and the stage
 // goes. When the old catalogs cannot go back either, Extension repository in

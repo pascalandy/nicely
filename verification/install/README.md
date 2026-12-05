@@ -29,7 +29,7 @@ The deferred `RemoveAll` then deletes the stage, which held the only copy of the
 
 | Model | Code of `sdk/extensionrepo/install.go` |
 |---|---|
-| `Aside` | The copy of `.toml`, and the loop that moves `.locales` and `.skill`, to `previous-*` in the stage |
+| `Aside` | The copy of `.toml`, or of its symlink, and the loop that moves `.locales` and `.skill`, to `previous-*` in the stage |
 | `StartPublish`, `Publish` | The loop that renames `.toml`, `.locales`, `.skill`, then the executable |
 | `Fail` | A rename that returns an error, then the deferred return of each `previous-*`, then the deferred `os.RemoveAll(stage)` |
 | `lost` | Each `previous-*` whose return failed, such as on a full disk |

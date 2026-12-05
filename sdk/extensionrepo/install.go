@@ -50,14 +50,26 @@ func install(dir, name string, prepare func(string) error) (err error) {
 	if err := prepare(stage); err != nil {
 		return err
 	}
-	// The publication replaces the old manifest, so the stage keeps a copy of it.
-	manifest := filepath.Join(dir, name+".toml")
-	if info, statErr := os.Lstat(manifest); statErr == nil && info.Mode().IsRegular() {
+	// The publication replaces the old manifest, so the stage keeps a copy of it, or of its link.
+	manifest, kept := filepath.Join(dir, name+".toml"), filepath.Join(stage, "previous-"+name+".toml")
+	switch info, statErr := os.Lstat(manifest); {
+	case errors.Is(statErr, fs.ErrNotExist):
+	case statErr != nil:
+		return statErr
+	case info.Mode()&fs.ModeSymlink != 0:
+		target, err := os.Readlink(manifest)
+		if err != nil {
+			return err
+		}
+		if err := os.Symlink(target, kept); err != nil {
+			return err
+		}
+	case info.Mode().IsRegular():
 		data, err := os.ReadFile(manifest)
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(stage, "previous-"+name+".toml"), data, info.Mode().Perm()); err != nil {
+		if err := os.WriteFile(kept, data, info.Mode().Perm()); err != nil {
 			return err
 		}
 	}
