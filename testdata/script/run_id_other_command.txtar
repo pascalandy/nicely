@@ -1,0 +1,80 @@
+# A run ID that a record of another command holds names another call: USAGE_INVALID, exit 2,
+# before any effect, in the call and its dry run, and the record stays as it was. Run IDs in
+# docs/north-star/contract/run-ids.md decides it: case 1, RESUME_UNSAFE, covers only a record whose
+# format version is unsupported or whose file cannot be read or parsed, and case 2, USAGE_INVALID,
+# covers a record whose command path, inputs, or item keys differ from what the call states.
+# Each direction is checked: a record of ncly agent run met by ncly transcript run youtube, then a
+# record of transcript met by ncly agent run. That second record is the agent record, edited with
+# sed into the shape of a transcript record, as agent_run.txtar builds its records. bin/codex is
+# the stub codex of agent_run.txtar. bin/uv logs each call to $WORK/uv.log and fails, so no
+# transcript engine starts.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+env DEEPGRAM_API_KEY=
+env NCLY_TEST_UV_CACHE=$WORK/cache
+env NCLY_TEST_LAUNCHER=$WORK/unused.py
+chmod 755 bin/codex
+chmod 755 bin/uv
+install agent
+install transcript
+onlyncly agent-external transcript-external
+env CODEX_ANSWER='OK from Codex'
+env RUNS=$WORK/.local/state/nicely/runs
+env URL=https://www.youtube.com/watch?v=EIEc43CxIvY
+
+# ncly agent run records shared1, with one item task and one step codex
+exec ncly agent run 'Review this branch' --tools --model m1 --run-id shared1 --json
+stdout '"answer":"OK from Codex".*"run_id":"shared1"'
+grep '"path":"agent run"' $RUNS/shared1.json
+grep -count=2 '(?m)^(--version|exec )' $TMPDIR/calls.log
+cp $RUNS/shared1.json shared1-before.json
+cp $RUNS/shared1/answer.txt answer-before.txt
+
+# ncly transcript run youtube under shared1 names another call: USAGE_INVALID, in the call and
+# its dry run, with no uv, and the agent record and its answer stay as they were
+exits 2 ncly transcript run youtube --url $URL --run-id shared1 --json
+answer stderr USAGE_INVALID
+stderr '"run_id":"shared1"'
+exits 2 ncly transcript run youtube --url $URL --run-id shared1 --dry-run --json
+answer stderr USAGE_INVALID
+stderr '"run_id":"shared1"'
+cmp $RUNS/shared1.json shared1-before.json
+cmp $RUNS/shared1/answer.txt answer-before.txt
+! exists uv.log
+
+# A record of transcript under shared2: its path, inputs, resolved values, tools, item key, and
+# step are those of ncly transcript run youtube
+exec /bin/sh -c '/usr/bin/sed -e "s/\"run_id\":\"shared1\"/\"run_id\":\"shared2\"/" -e "s/\"path\":\"agent run\"/\"path\":\"transcript run youtube\"/" -e "s/\"inputs\":{[^}]*}/\"inputs\":{\"output\":null,\"source\":\"youtube\"}/" -e "s|\"resolved\":{[^}]*}|\"resolved\":{\"browser\":null,\"output\":\"$WORK/out\"}|" -e "s/\"tools\":{[^}]*}/\"tools\":{\"transcript\":\"1.0.0\"}/" -e "s|\"key\":\"task\"|\"key\":\"$URL\"|" -e "s/\"id\":\"codex\"/\"id\":\"transcribe\"/" "$RUNS/shared1.json" > "$RUNS/shared2.json"'
+grep '"path":"transcript run youtube",.*"inputs":\{"output":null,"source":"youtube"\},"resolved":\{"browser":null,"output":"'${WORK@R}'/out"\}' $RUNS/shared2.json
+grep '"key":"https://www\.youtube\.com/watch\?v=EIEc43CxIvY",.*"id":"transcribe"' $RUNS/shared2.json
+cp $RUNS/shared2.json shared2-before.json
+
+# ncly agent run under shared2 names another call: USAGE_INVALID, in the call and its dry run,
+# with no Codex call, and the transcript record stays as it was
+exits 2 ncly agent run 'Review this branch' --tools --model m1 --run-id shared2 --json
+answer stderr USAGE_INVALID
+stderr '"run_id":"shared2"'
+exits 2 ncly agent run 'Review this branch' --tools --model m1 --run-id shared2 --dry-run --json
+answer stderr USAGE_INVALID
+stderr '"run_id":"shared2"'
+cmp $RUNS/shared2.json shared2-before.json
+grep -count=2 '(?m)^(--version|exec )' $TMPDIR/calls.log
+
+-- bin/uv --
+#!/bin/sh
+echo "$*" >> "$WORK/uv.log"
+exit 1
+-- bin/codex --
+#!/bin/sh
+echo "$*" >> "$TMPDIR/calls.log"
+if [ "$1" = --version ]; then
+  echo "codex-cli 0.163.0"
+  exit 0
+fi
+/bin/cat > /dev/null
+out=
+while [ $# -gt 0 ]; do
+  if [ "$1" = --output-last-message ]; then out=$2; fi
+  shift
+done
+echo '{"type":"turn.completed"}'
+if [ -n "$CODEX_ANSWER" ]; then printf '%s' "$CODEX_ANSWER" > "$out"; fi
