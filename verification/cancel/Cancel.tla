@@ -4,7 +4,8 @@
 EXTENDS Naturals
 
 \* Fix FALSE is the code at a11788bc, before this fix. Fix TRUE is the current code.
-CONSTANTS Fix
+\* FinalPass FALSE leaves out the last pass at 15 s, so BoundAt15 must fail.
+CONSTANTS Fix, FinalPass
 
 \* t counts whole seconds since the first signal. ext is the extension that
 \* the host started. desc is a descendant in its own session that ignores
@@ -28,28 +29,32 @@ Pass13 == /\ Pass13Due
           /\ desc' = "killed" /\ pass13' = TRUE
           /\ UNCHANGED <<t, ext, host>>
 
-\* At 15 s, one last pass sends SIGKILL to every process that still runs.
-Pass15 == /\ host = "cleanup" /\ t = 15
-          /\ desc' = "killed"
-          /\ ext' = IF ext = "running" THEN "killed" ELSE ext
-          /\ host' = "done"
-          /\ UNCHANGED <<t, pass13>>
+\* At 15 s, one last pass sends SIGKILL to every process that still runs,
+\* unless the cleanup already ended.
+Pass15 == IF FinalPass /\ host = "cleanup"
+          THEN /\ desc' = "killed"
+               /\ ext' = IF ext = "running" THEN "killed" ELSE ext
+               /\ host' = "done"
+          ELSE UNCHANGED <<ext, desc, host>>
 
 \* stopDescendants returns once no descendant runs and the extension ended.
 HostEnds == /\ host = "cleanup" /\ ext # "running" /\ desc = "killed"
             /\ host' = "done"
             /\ UNCHANGED <<t, ext, desc, pass13>>
 
-\* A second passes. A pass that is due runs first, as its timer fires.
-Tick == /\ host = "cleanup" /\ t < 15 /\ ~Pass13Due
+\* A second passes, whether or not the cleanup ended, up to one second after
+\* the deadline. A pass that is due runs first, as its timer fires. So the
+\* second that leaves 15 s runs Pass15 first.
+Tick == /\ t < 16 /\ ~Pass13Due
         /\ t' = t + 1
-        /\ UNCHANGED <<ext, desc, pass13, host>>
+        /\ IF t = 15 THEN Pass15 ELSE UNCHANGED <<ext, desc, host>>
+        /\ UNCHANGED pass13
 
-Next == ExtExits \/ Pass13 \/ Pass15 \/ HostEnds \/ Tick
+Next == ExtExits \/ Pass13 \/ HostEnds \/ Tick
 
 Spec == Init /\ [][Next]_vars
 
-TypeOK == /\ t \in 0..15
+TypeOK == /\ t \in 0..16
           /\ ext \in {"running", "exited", "killed"}
           /\ desc \in {"running", "killed"}
           /\ pass13 \in BOOLEAN
@@ -60,5 +65,7 @@ TypeOK == /\ t \in 0..15
 ForceStopAt13 == t > 13 => desc # "running"
 
 \* "The host keeps a 15-second cleanup bound." (cancellation.md)
-BoundAt15 == t = 15 /\ host = "done" => ext # "running" /\ desc # "running"
+\* After the deadline, no process of the call runs, whether or not the
+\* cleanup ended.
+BoundAt15 == t > 15 => ext # "running" /\ desc # "running"
 =============================================================================

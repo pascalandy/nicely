@@ -165,6 +165,7 @@ func TestCoreModels(t *testing.T) {
 		"InstallCurrent":          {Name: "InstallCurrent"},
 		"ReserveCurrent":          {Name: "ReserveCurrent"},
 		"CancelPreFix":            {Name: "CancelPreFix", Exit: 12, Violation: "ForceStopAt13"},
+		"CancelNoFinalPass":       {Name: "CancelNoFinalPass", Exit: 12, Violation: "BoundAt15"},
 		"CancelCurrent":           {Name: "CancelCurrent"},
 	}
 	for _, r := range record.Results {

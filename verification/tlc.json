@@ -16,6 +16,7 @@
     {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg"},
     {"name": "ReserveCurrent", "model": "verification/reserve/Reserve.tla", "config": "verification/reserve/Current.cfg"},
     {"name": "CancelPreFix", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/PreFix.cfg", "violation": "ForceStopAt13"},
+    {"name": "CancelNoFinalPass", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/NoFinalPass.cfg", "violation": "BoundAt15"},
     {"name": "CancelCurrent", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Current.cfg"}
   ]
 }
