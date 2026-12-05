@@ -161,11 +161,11 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 // again.
 func decide(p *i18n.Printer, call extension.Call, t task, saved *record.Record, file, id string) (bool, *contract.Problem) {
 	data := map[string]any{"ID": id}
-	if !resolvable(saved.Resolved) {
-		return false, unreadable(p, file, id)
-	}
 	if saved.Path != call.Path || !sameValues(saved.Inputs, inputs(call, t)) || len(saved.Items) != 1 || saved.Items[0].Key != itemKey {
 		return false, inspect(p, contract.UsageInvalid, id, "agent.run.other_call", data)
+	}
+	if !resolvable(saved.Resolved) {
+		return false, unreadable(p, file, id)
 	}
 	steps := saved.Items[0].Steps
 	switch {
