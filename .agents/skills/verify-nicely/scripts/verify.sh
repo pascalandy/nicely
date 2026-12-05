@@ -54,13 +54,18 @@ check_feature() {
 }
 
 # clean_path prints PATH without the folders that hold an ncly-<domain> file, so
-# discovery finds only the extensions that the run installs.
+# discovery finds only the extensions that the run installs. It also leaves out the
+# real ~/.local/bin, so no call of the run reaches the installed ncly.
 clean_path() {
 	local kept="" dir file found
 	local IFS=:
 	for dir in $PATH; do
 		# The wrapper quotes PATH in single quotes, so a folder that holds one stays out.
 		[[ "$dir" == /* && "$dir" != *"'"* ]] || continue
+		if [[ "${dir%/}" == "$HOME/.local/bin" ]]; then
+			log "left $dir out of PATH, because just install puts ncly there"
+			continue
+		fi
 		found=""
 		for file in "$dir"/ncly-*; do
 			[[ -e "$file" ]] && found=1 && break
