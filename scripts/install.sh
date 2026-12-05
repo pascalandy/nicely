@@ -65,11 +65,25 @@ if [[ -n "$stage_bin" ]]; then
 	mv -f "$stage_bin/ncly" "$bin/ncly"
 	echo "installed $bin/ncly"
 fi
+# put_back moves each sidecar of $1 that the stage kept back over what replaced it, then fails.
+put_back() {
+	local file
+	for file in "$1.toml" "$1.locales" "$1.skill"; do
+		[[ -e "$stage/previous-$file" || -L "$stage/previous-$file" ]] || continue
+		if [[ -e "$extensions/$file" ]]; then mv -f "$extensions/$file" "$stage/$file" || true; fi
+		mv -f "$stage/previous-$file" "$extensions/$file" || true
+	done
+	exit 1
+}
 # bash 3.2, as macOS ships it, rejects an empty array under set -u without this form.
 for name in ${names[@]+"${names[@]}"}; do
-	rm -rf "${extensions:?}/$name.locales" "${extensions:?}/$name.skill"
+	for file in "$name.toml" "$name.locales" "$name.skill"; do
+		if [[ -e "$extensions/$file" || -L "$extensions/$file" ]]; then
+			mv -f "$extensions/$file" "$stage/previous-$file" || put_back "$name"
+		fi
+	done
 	for file in "$name.toml" "$name.locales" "$name.skill" "$name"; do
-		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$extensions/$file"; fi
+		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$extensions/$file" || put_back "$name"; fi
 	done
 	echo "installed $extensions/$name"
 done

@@ -63,9 +63,10 @@ Its `export <folder>` subcommand writes the embedded sidecars of the staged buil
 
 Install stages both builds beside the destination with one `go build`.
 The staged export program writes the sidecars from that build.
-After preparation succeeds, install moves the old catalog and skill folders aside.
+After preparation succeeds, install copies the old manifest into the stage, and moves the old catalog and skill folders there.
 It publishes the manifest, catalogs, and skill before the executable, with one rename per file or folder.
 A failed sidecar publication keeps the previous executable, or leaves no executable on a first install.
+A failed install restores the previous install: it puts each file that the stage kept back in its place, before the stage goes.
 The stage goes when the program returns.
 This order does not make replacement of all sidecars atomic.
 

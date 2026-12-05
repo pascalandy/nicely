@@ -32,7 +32,7 @@ func Install(e extension.Extension, executable, dir string) error {
 
 // install prepares all files beside dir before replacing any installed file.
 // Each publication is one rename on the destination's file system.
-func install(dir, name string, prepare func(string) error) error {
+func install(dir, name string, prepare func(string) error) (err error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -44,6 +44,30 @@ func install(dir, name string, prepare func(string) error) error {
 	if err := prepare(stage); err != nil {
 		return err
 	}
+	// The publication replaces the old manifest, so the stage keeps a copy of it.
+	manifest := filepath.Join(dir, name+".toml")
+	if info, statErr := os.Lstat(manifest); statErr == nil && info.Mode().IsRegular() {
+		data, err := os.ReadFile(manifest)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(stage, "previous-"+name+".toml"), data, info.Mode().Perm()); err != nil {
+			return err
+		}
+	}
+	// A failure puts each sidecar that the stage kept back in its place, before the stage goes.
+	defer func() {
+		if err == nil {
+			return
+		}
+		for _, suffix := range []string{".toml", ".locales", ".skill"} {
+			previous, path := filepath.Join(stage, "previous-"+name+suffix), filepath.Join(dir, name+suffix)
+			if _, statErr := os.Lstat(previous); statErr == nil {
+				_ = moveIfPresent(path, filepath.Join(stage, name+suffix))
+				_ = os.Rename(previous, path)
+			}
+		}
+	}()
 	for _, suffix := range []string{".locales", ".skill"} {
 		if err := moveIfPresent(filepath.Join(dir, name+suffix), filepath.Join(stage, "previous-"+name+suffix)); err != nil {
 			return err

@@ -3,11 +3,11 @@
 \* repository defines it. README.md maps each action to sdk/extensionrepo.
 EXTENDS Naturals, Sequences
 
-\* Fix FALSE is the code at a11788bc. Fix TRUE is the proposed fix.
+\* Fix FALSE is the code at a11788bc, before this fix. Fix TRUE is the current code.
 CONSTANTS Fix
 
 Files == {"toml", "locales", "skill", "exe"}
-\* install.go moves the old catalogs and skill aside, then publishes in this order.
+\* install.go moves the old sidecars aside, then publishes in this order.
 AsideOrder == IF Fix THEN <<"toml", "locales", "skill">> ELSE <<"locales", "skill">>
 PublishOrder == <<"toml", "locales", "skill", "exe">>
 
@@ -24,10 +24,11 @@ Init == /\ first \in BOOLEAN
         /\ pc = "aside" /\ k = 1
 
 \* moveIfPresent: one rename into the stage, or nothing when the file is absent.
+\* The fix copies the manifest instead, so it stays in place until its publication.
 Aside == /\ pc = "aside" /\ k <= Len(AsideOrder)
          /\ LET f == AsideOrder[k] IN
               /\ prev' = [prev EXCEPT ![f] = inst[f]]
-              /\ inst' = [inst EXCEPT ![f] = "none"]
+              /\ inst' = IF f = "toml" THEN inst ELSE [inst EXCEPT ![f] = "none"]
          /\ k' = k + 1
          /\ UNCHANGED <<first, pc>>
 

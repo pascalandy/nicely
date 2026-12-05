@@ -9,9 +9,9 @@
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "36bda6a2c1ee60a79ef0cde4d15dc449e21017c8d4ba05cec0e079229cbdcf71",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
-    "verification/install/Current.cfg": "5854e596cf100a7568e44524ce7d4621e768d5a95a49532ee1cf7cde520b2251",
-    "verification/install/Fixed.cfg": "8205ed50a7f7cbdf84d8febbffa6525bd674bf9392c4514d3a1ce84663a0c426",
-    "verification/install/Install.tla": "ffbf513d775b17602bbbd72bf9c89baa66e6efee934032e868ed527f5a7a2e0e",
+    "verification/install/Current.cfg": "8205ed50a7f7cbdf84d8febbffa6525bd674bf9392c4514d3a1ce84663a0c426",
+    "verification/install/Install.tla": "37552a4ec70008d406e10297416e2887f5d1248f41a3e942af790b64190c5333",
+    "verification/install/PreFix.cfg": "5854e596cf100a7568e44524ce7d4621e768d5a95a49532ee1cf7cde520b2251",
     "verification/paidrun/Current.cfg": "627cb6899dca2be69eff01db072f47b52d3965c83bedbf4a198eab2f11eb3705",
     "verification/paidrun/PaidRun.tla": "90afe10af37b547a58d7682b3d7449fdfe59c817a7d8ef15e580595b8131c46f",
     "verification/paidrun/PreFix.cfg": "bdab1d86495abff10ac360d55ef90232070167667904d27bc9937ab73abe8dd6",
@@ -22,7 +22,7 @@
     "verification/runlock/Fixed.cfg": "a3038e50db861236294964833f1947873514e3271faab436f8655e9222b4922e",
     "verification/runlock/RunLock.tla": "b0837ea25da93a871a08de8e60b779e3e2e46358c5a57740377cb0e4eba32ac5",
     "verification/runlock/Unreadable.cfg": "ece5b790abd9d339dbe5dab493d5ccfaac335be67f2e2bf1c73c6c91cbc4057d",
-    "verification/tlc.json": "51f3b3230497b409ecf772c348e27bf38d1408323f1fa7736a21daf93d9b51d3"
+    "verification/tlc.json": "1f0c4f940d240f63905a64d6d8c17d457e06611c6d623335e969f0c7c6ed7035"
   },
   "results": [
     {
@@ -70,12 +70,12 @@
       "depth": 13
     },
     {
-      "name": "InstallCurrent",
+      "name": "InstallPreFix",
       "exit": 12,
       "violation": "KeepsUsable"
     },
     {
-      "name": "InstallFixed",
+      "name": "InstallCurrent",
       "exit": 0,
       "distinct": 44,
       "depth": 9

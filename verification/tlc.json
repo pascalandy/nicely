@@ -11,8 +11,8 @@
     {"name": "PaidRunPreFix", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/PreFix.cfg", "violation": "FinishedWorkKept"},
     {"name": "PaidRunSafety", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Safety.cfg"},
     {"name": "PaidRunCurrent", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Current.cfg"},
-    {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg", "violation": "KeepsUsable"},
-    {"name": "InstallFixed", "model": "verification/install/Install.tla", "config": "verification/install/Fixed.cfg"},
+    {"name": "InstallPreFix", "model": "verification/install/Install.tla", "config": "verification/install/PreFix.cfg", "violation": "KeepsUsable"},
+    {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg"},
     {"name": "ReserveCurrent", "model": "verification/reserve/Reserve.tla", "config": "verification/reserve/Current.cfg"},
     {"name": "CancelCurrent", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Current.cfg", "violation": "ForceStopAt13"},
     {"name": "CancelFixed", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Fixed.cfg"}

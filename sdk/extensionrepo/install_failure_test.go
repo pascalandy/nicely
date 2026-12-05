@@ -7,12 +7,11 @@ import (
 )
 
 // TestFailedReinstallKeepsThePreviousInstall replaces a working install, and
-// the publication of its manifest fails. Extension repository in contract.md
-// says that a failed sidecar publication keeps the previous executable. Its
-// catalogs and skill must stay too, or discovery reports EXTENSION_INVALID.
+// one rename of the publication fails. Extension repository in contract.md
+// says that a failed install restores the previous install. Its catalogs and
+// skill must stay too, or discovery reports EXTENSION_INVALID.
 // verification/install models this case.
 func TestFailedReinstallKeepsThePreviousInstall(t *testing.T) {
-	dir := t.TempDir()
 	name := "ncly-sample"
 	previous := map[string]string{
 		name:                      "old program",
@@ -20,25 +19,30 @@ func TestFailedReinstallKeepsThePreviousInstall(t *testing.T) {
 		name + ".locales/en.toml": "old catalog",
 		name + ".skill/SKILL.md":  "old skill",
 	}
-	for path, text := range previous {
-		writeFile(t, filepath.Join(dir, path), text)
-	}
-	err := install(dir, name, func(stage string) error {
-		// A folder cannot replace the installed manifest file, so the first
-		// rename of the publication fails, after the move of the old sidecars.
-		writeFile(t, filepath.Join(stage, name+".toml", "x"), "new")
-		for _, path := range []string{name, name + ".locales/en.toml", name + ".skill/SKILL.md"} {
-			writeFile(t, filepath.Join(stage, path), "new")
+	// A folder cannot replace an installed file, so its rename fails. The
+	// manifest is the first rename of the publication, and the executable the last.
+	for _, blocked := range []string{name + ".toml", name} {
+		dir := t.TempDir()
+		for path, text := range previous {
+			writeFile(t, filepath.Join(dir, path), text)
 		}
-		return nil
-	})
-	if err == nil {
-		t.Fatal("install passed, but its manifest could not be published")
-	}
-	for path, text := range previous {
-		data, readErr := os.ReadFile(filepath.Join(dir, path))
-		if readErr != nil || string(data) != text {
-			t.Errorf("%s after the failed install: %q, %v; want %q", path, data, readErr, text)
+		err := install(dir, name, func(stage string) error {
+			for _, path := range []string{name, name + ".toml", name + ".locales/en.toml", name + ".skill/SKILL.md"} {
+				if path == blocked {
+					path = filepath.Join(path, "x")
+				}
+				writeFile(t, filepath.Join(stage, path), "new")
+			}
+			return nil
+		})
+		if err == nil {
+			t.Fatalf("install passed, but %s could not be published", blocked)
+		}
+		for path, text := range previous {
+			data, readErr := os.ReadFile(filepath.Join(dir, path))
+			if readErr != nil || string(data) != text {
+				t.Errorf("%s after the failed publication of %s: %q, %v; want %q", path, blocked, data, readErr, text)
+			}
 		}
 	}
 }
