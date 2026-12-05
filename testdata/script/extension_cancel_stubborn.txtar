@@ -46,9 +46,9 @@ answer stderr INTERRUPTED
 grep -count=1 '^INT$' signals.txt
 gone fixture.pid
 
-# An extension that answers at once keeps its key, although its child, which ignores the
-# signal, writes on its stdout 3 seconds later: the drain limit counts from the
-# extension's exit, so cleanup never lets a descendant write into the answer
+# An extension that answers at once keeps its key. Its child ignores the signal and would
+# write on its stdout 3 seconds later, but the force-stop at cleanup minus the reserve ends
+# it first. TestSignalDrainBoundsStreams proves the drain limit after a signal
 rm fixture.pid
 exec exitcode exit.txt ncly hello leaky --json &
 waitfile fixture.pid

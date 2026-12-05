@@ -3,9 +3,9 @@
   "java": "java@temurin-21.0.13+9.0.LTS",
   "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
   "inputs": {
-    "verification/cancel/Cancel.tla": "6826fa470631da38c1d2a13bed5843f554e3d056ebc2a1b1d4a4fdc2c5e836e1",
-    "verification/cancel/Current.cfg": "f420e4880bf281bb49d4fe36eb5cc779daa407fa61bd77f10285bc407e722f9a",
-    "verification/cancel/Fixed.cfg": "0bd50d941b324eab7a2664040650668881fb3cc23c13c871c1605ac0b9f3c93a",
+    "verification/cancel/Cancel.tla": "cb68907937e23edbe81873939a4d7e350232a654f1a39793789350ed49671298",
+    "verification/cancel/Current.cfg": "0bd50d941b324eab7a2664040650668881fb3cc23c13c871c1605ac0b9f3c93a",
+    "verification/cancel/PreFix.cfg": "f420e4880bf281bb49d4fe36eb5cc779daa407fa61bd77f10285bc407e722f9a",
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "36bda6a2c1ee60a79ef0cde4d15dc449e21017c8d4ba05cec0e079229cbdcf71",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
@@ -22,7 +22,7 @@
     "verification/runlock/PreFix.cfg": "962000356c15594c66ae5329544d51b67db1cf54d3ba1cdd660dcf521608304c",
     "verification/runlock/RunLock.tla": "8fbe63effdd6c9eed28ce57ce947227aa484c7779ddee5532c6bc630faa7e899",
     "verification/runlock/UnreadablePreFix.cfg": "c3ca18aff33833ccb5ecae6c978a54a902976e7a3797d48ee3797907f897cde9",
-    "verification/tlc.json": "491d6c8d8e9cfbfa68c946944434c3e2bef90abc788b5da9b5c095d9979577b5"
+    "verification/tlc.json": "fd00e131b4405b44f3c04781d6af9b80fb55e905c46da11d31c4b4dc4c7944ab"
   },
   "results": [
     {
@@ -87,12 +87,12 @@
       "depth": 22
     },
     {
-      "name": "CancelCurrent",
+      "name": "CancelPreFix",
       "exit": 12,
       "violation": "ForceStopAt13"
     },
     {
-      "name": "CancelFixed",
+      "name": "CancelCurrent",
       "exit": 0,
       "distinct": 38,
       "depth": 19

@@ -30,7 +30,7 @@ It also holds S68 of [Cancellation][programs].
 | S49 | The env action of the fake child prints names only, never values | [fake/main.go][fake] | [Fake test][fake-test] |
 | S50 | Discard a stream of a runner.Program with nil, never io.Discard, so no descendant holds its pipe | [runnerdiscard.go][runnerdiscard] | [runnerdiscard test][runnerdiscard-test], [template recipes test][template-recipes-test], partial: no variable flow |
 | S51 | Add an analyzer as a package listed in Analyzers, with cases that fail first on its past mistake | [analysis.go][analysis] | Prose only |
-| S68 | The host reserves the last 2 seconds of its 15-second cancellation budget for handler cleanup, after force-stopping descendants, including cleanup children. The final deadline still kills an unresponsive handler | [Cancellation][programs] | [runner cleanup][cleanup], [host dispatch][dispatch], [staged cleanup scenario][staged-test], [real-host stress driver][staged-stress], [stubborn handler control][cancel-stubborn] |
+| S68 | The host reserves the last 2 seconds of its 15-second cancellation budget for handler cleanup, after force-stopping descendants, including cleanup children. The final deadline still kills an unresponsive handler | [Cancellation][programs] | [runner cleanup][cleanup], [host dispatch][dispatch], [staged cleanup scenario][staged-test], [real-host stress driver][staged-stress], [stubborn handler control][cancel-stubborn], [exited handler control][cancel-exited] |
 
 [proctree]: ../../../sdk/platform/proctree.go
 [platform-file]: ../../../sdk/platform/file_test.go
@@ -45,6 +45,7 @@ It also holds S68 of [Cancellation][programs].
 [streams]: ../../../sdk/runner/streams.go
 [capture]: ../../../sdk/runner/capture.go
 [cancel-stubborn]: ../../../testdata/script/extension_cancel_stubborn.txtar
+[cancel-exited]: ../../../testdata/script/extension_cancel_exited.txtar
 [runner-signal]: ../../../sdk/runner/signal.go
 [script-test]: ../../../cmd/ncly/script_test.go
 [tui]: ../../../sdk/tui/tui.go

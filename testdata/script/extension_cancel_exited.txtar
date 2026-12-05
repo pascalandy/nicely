@@ -1,0 +1,60 @@
+[!linux] skip 'only Linux has a child subreaper'
+
+# The force-stop at Cleanup minus the reservation also reaches a descendant once the
+# extension has exited. The test binary shortens cleanup to 4 seconds, so the force-stop
+# comes at 2 seconds, and the last SIGKILL at 4. The extension answers Ctrl-C at once,
+# and leaves a child that ignores INT and TERM. As a child subreaper, ncly adopts that
+# child. The child writes survived.txt 3 seconds after the signal, if it still runs.
+chmod 755 bin/ncly-hello
+env PATH=$WORK/bin:$PATH
+exec exitcode exit.txt ncly hello leave --json &
+waitfile stubborn.pid
+kill -INT
+wait
+grep '^130$' exit.txt
+! stdout .
+answer stderr INTERRUPTED
+stderr '"output_dir":"/Users/me/out"'
+exists signaled.txt
+gone stubborn.pid
+! exists survived.txt
+
+-- stubborn.sh --
+# stubborn.sh ignores INT and TERM, then waits for the extension's signal. It writes
+# survived.txt when it still runs 3 seconds after that signal, and keeps running.
+trap '' INT TERM
+echo $$ > "$WORK/stubborn.tmp"
+mv "$WORK/stubborn.tmp" "$WORK/stubborn.pid"
+while [ ! -f "$WORK/signaled.txt" ]; do sleep 0.05; done
+sleep 3
+echo survived > "$WORK/survived.txt"
+exec sleep 60
+-- bin/ncly-hello --
+#!/bin/sh
+case "$1" in
+leave)
+  trap 'echo signaled > "$WORK/signaled.txt"; echo "{\"ok\":true,\"contract_version\":1,\"output_dir\":\"/Users/me/out\"}"; exit 0' INT TERM
+  sh "$WORK/stubborn.sh" >/dev/null 2>&1 &
+  while :; do sleep 0.1; done
+  ;;
+esac
+-- bin/ncly-hello.toml --
+format_version = 1
+contract_version = 1
+domain = "hello"
+
+[[commands]]
+path = "hello"
+summary = "hello.summary"
+
+[[commands]]
+path = "hello leave"
+summary = "hello.leave.summary"
+-- bin/ncly-hello.locales/en.toml --
+["hello.summary"]
+description = "Summary of the fixture."
+other = "Greet people"
+
+["hello.leave.summary"]
+description = "Summary of hello leave."
+other = "Answer a signal at once, and leave a stubborn child"

@@ -14,7 +14,7 @@
     {"name": "InstallPreFix", "model": "verification/install/Install.tla", "config": "verification/install/PreFix.cfg", "violation": "KeepsUsable"},
     {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg"},
     {"name": "ReserveCurrent", "model": "verification/reserve/Reserve.tla", "config": "verification/reserve/Current.cfg"},
-    {"name": "CancelCurrent", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Current.cfg", "violation": "ForceStopAt13"},
-    {"name": "CancelFixed", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Fixed.cfg"}
+    {"name": "CancelPreFix", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/PreFix.cfg", "violation": "ForceStopAt13"},
+    {"name": "CancelCurrent", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Current.cfg"}
   ]
 }

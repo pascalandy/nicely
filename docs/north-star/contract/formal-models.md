@@ -67,8 +67,7 @@ Each folder holds a `README.md` that maps the model to the code:
 | `verification/paidrun/` | The paid step of `ncly agent run` under one run ID | `PaidRunPreFix` must violate, `PaidRunSafety` and `PaidRunCurrent` must pass |
 | `verification/install/` | `just install` of an extension, with a failed rename | `InstallPreFix` must violate, `InstallCurrent` must pass |
 | `verification/reserve/` | The result folder of transcript | `ReserveCurrent` must pass |
-| `verification/cancel/` | The force-stops of the host after a signal | `CancelCurrent` must violate, `CancelFixed` must pass |
+| `verification/cancel/` | The force-stops of the host after a signal | `CancelPreFix` must violate, `CancelCurrent` must pass |
 
-A configuration named `Current` that must violate is the code at a11788bc, as `PreFix` is for the finish gate.
-The fix of that code turns it into a configuration that must pass.
-After its fix, a model names that code `PreFix`, and its fixed configuration `Current`.
+In every model, a configuration whose name ends in `PreFix` is the code before its fix, and it must violate.
+A configuration named `Current` is the current code, and it must pass.

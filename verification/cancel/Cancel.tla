@@ -3,7 +3,7 @@
 \* programs-that-ncly-runs defines it. README.md maps it to sdk/runner.
 EXTENDS Naturals
 
-\* Fix FALSE is the code at a11788bc. Fix TRUE is the proposed fix.
+\* Fix FALSE is the code at a11788bc, before this fix. Fix TRUE is the current code.
 CONSTANTS Fix
 
 \* t counts whole seconds since the first signal. ext is the extension that
@@ -21,7 +21,8 @@ ExtExits == /\ host = "cleanup" /\ ext = "running"
             /\ UNCHANGED <<t, desc, pass13, host>>
 
 \* waitCleanup sends SIGKILL to every descendant but the extension at
-\* Cleanup - CleanupReserve, 13 s, only while the extension still runs.
+\* Cleanup - CleanupReserve, 13 s, while the extension runs. stopDescendants
+\* sends it after the extension exited, which only the fix does.
 Pass13Due == host = "cleanup" /\ t >= 13 /\ ~pass13 /\ (Fix \/ ext = "running")
 Pass13 == /\ Pass13Due
           /\ desc' = "killed" /\ pass13' = TRUE

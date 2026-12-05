@@ -6,12 +6,12 @@ It asks one question: does the force-stop at 13 seconds reach every descendant?
 
 `just verify-models` checks two configurations, as [verification/tlc.json](../tlc.json) lists them:
 
-- `Current` is the code at a11788bc, and it must violate `ForceStopAt13`
-- `Fixed` is the proposed fix, and it must explore every state with no violation
+- `Current` must explore every state with no violation
+- `PreFix` is the code at a11788bc, before the fix, and it must violate `ForceStopAt13`
 
 ## The trace
 
-`Current` fails in sixteen states.
+`PreFix` fails in sixteen states.
 The extension exits before 13 seconds and leaves a descendant that ignores INT and TERM.
 `waitCleanup` runs its pass at 13 seconds only while the extension still runs.
 So the descendant keeps running until the last pass at 15 seconds.
@@ -26,7 +26,7 @@ So the descendant keeps running until the last pass at 15 seconds.
 | `Pass15` | The pass of `waitCleanup` or `stopDescendants` at `Cleanup` |
 | `HostEnds` | `stopDescendants` returns once no descendant runs |
 | `desc` | A descendant in its own session that ignores INT and TERM |
-| `Fix` | `stopDescendants` also runs the pass at 13 seconds after the extension exited |
+| `Fix` | FALSE is the code at a11788bc. TRUE is the current code. `stopDescendants` also runs the pass at 13 seconds after the extension exited |
 
 ## Bounds and limits
 
