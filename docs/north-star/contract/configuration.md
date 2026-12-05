@@ -17,7 +17,7 @@ A path in a config file is absolute or starts with `~/`, which stands for the ho
 | State: logs, locks, run history, and grants | `~/.local/state/nicely/` |
 | Cache: extracted programs, such as transcript's Python program | `~/.cache/nicely/` |
 
-Each path honors `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, or `XDG_CACHE_HOME` when it holds an absolute path, as the XDG specification asks, and ignores a relative one. macOS uses the same paths as Linux. `NCLY_CONFIG` names another shared config file, and the local config is then read from the same folder.
+Each path honors `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, or `XDG_CACHE_HOME` when it holds an absolute path, as the XDG specification asks, and ignores a relative one. A recorded command and `ncly run` answer `CONFIG_INVALID` before any effect when neither `HOME` nor `XDG_STATE_HOME` gives an absolute state folder. macOS uses the same paths as Linux. `NCLY_CONFIG` names another shared config file, and the local config is then read from the same folder.
 
 - A missing config file is not an error, and the defaults apply.
 - A syntax error, a value of the wrong type, including a number that JSON cannot hold, such as `nan` or `inf`, or a file that cannot be read exits 78 with `CONFIG_INVALID`, naming the file and, when the parser knows it, the line. `--help`, `--version`, `ncly completion`, and discovery still work with defaults. Discovery reports its fallback. Doctor reports this failure on stdout as a failed `core.config` check and uses defaults only for checks independent of the invalid configuration

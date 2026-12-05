@@ -126,7 +126,10 @@ func run(ctx context.Context, call extension.Call) contract.Outcome {
 // record of id without holding its lock, and writes nothing.
 func dryRunOf(ctx context.Context, call extension.Call, t task, id string) contract.Outcome {
 	p := call.Printer
-	runs := store()
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return failure(problem, nil)
+	}
 	var saved *record.Record
 	if id != "" {
 		keep := map[string]string{"run_id": id}
@@ -157,7 +160,7 @@ func dryRunOf(ctx context.Context, call extension.Call, t task, id string) contr
 	if saved != nil {
 		resolved = saved.Resolved
 	}
-	problem := pick(ctx, call, &t, resolved)
+	problem = pick(ctx, call, &t, resolved)
 	if ctx.Err() != nil {
 		return stopped(ctx, p, t, nil)
 	}

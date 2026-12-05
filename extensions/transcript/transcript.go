@@ -144,9 +144,12 @@ type check struct {
 // may write.
 func dryRun(ctx context.Context, call extension.Call, j job) contract.Outcome {
 	p := call.Printer
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return refused(problem)
+	}
 	held := ""
 	if id, given := call.Flags["run-id"]; given {
-		runs := store()
 		active, err := runs.Active(id)
 		if err == nil && active {
 			return refusal(inspect(p, contract.Temporary, id, "transcript.run.busy", map[string]any{"ID": id}), id)

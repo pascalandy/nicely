@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -46,12 +45,6 @@ const (
 	answerTo = "answer.txt"
 )
 
-// store is the runs folder of the state folder.
-func store() record.Store {
-	home, _ := os.UserHomeDir()
-	return record.Store{Dir: record.Folder(config.Locate(home, os.LookupEnv).State)}
-}
-
 // execute runs the prepared task under its run ID, the one that the call
 // checked or a new one when id is empty. It takes the run lock, decides on
 // a saved record, as Records and replay in spec.md defines, and for a new
@@ -61,7 +54,10 @@ func store() record.Store {
 // signal alone.
 func execute(ctx, signals context.Context, call extension.Call, t task, id string) contract.Outcome {
 	p := call.Printer
-	runs := store()
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return failure(problem, nil)
+	}
 	if id == "" {
 		id = record.NewID(time.Now())
 	}
@@ -95,7 +91,7 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 		}
 		resolved = run.Record.Resolved
 	}
-	problem := pick(ctx, call, &t, resolved)
+	problem = pick(ctx, call, &t, resolved)
 	if ctx.Err() != nil {
 		return stopped(ctx, p, t, keep)
 	}

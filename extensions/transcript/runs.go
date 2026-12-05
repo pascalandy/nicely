@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -35,12 +34,6 @@ type itemData struct {
 type evidence struct {
 	FormatVersion int      `json:"format_version"`
 	Warnings      []string `json:"warnings"`
-}
-
-// store is the runs folder of the state folder.
-func store() record.Store {
-	home, _ := os.UserHomeDir()
-	return record.Store{Dir: record.Folder(config.Locate(home, os.LookupEnv).State)}
 }
 
 // inputs are what the call states, as Records and replay in
