@@ -151,17 +151,14 @@ func dryRun(ctx context.Context, call extension.Call, j job) contract.Outcome {
 	held := ""
 	if id, given := call.Flags["run-id"]; given {
 		active, err := runs.Active(id)
-		if err == nil && active {
+		switch {
+		case err != nil:
+			return refusal(unsaved(p, runs.Dir), id)
+		case active:
 			return refusal(inspect(p, contract.Temporary, id, "transcript.run.busy", map[string]any{"ID": id}), id)
 		}
-		var saved *record.Record
-		if err == nil {
-			saved, err = runs.Read(id)
-		}
-		var bad *record.UnreadableError
+		saved, err := runs.Read(id)
 		switch {
-		case errors.As(err, &bad):
-			return refusal(unreadable(p, bad.File, id), id)
 		case err != nil:
 			return refusal(unreadable(p, runs.File(id), id), id)
 		case saved != nil:

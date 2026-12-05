@@ -63,10 +63,6 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 	}
 	keep := map[string]string{"run_id": id}
 	data := map[string]any{"ID": id}
-	unsaved := func() contract.Outcome {
-		dir := map[string]any{"Dir": runs.Dir}
-		return failure(&contract.Problem{Code: contract.Runtime, Message: p.T("agent.run.record_failed", dir), Hint: p.T("agent.run.record_failed_hint", dir)}, keep)
-	}
 	run, err := runs.Open(ctx, id)
 	var bad *record.UnreadableError
 	switch {
@@ -77,7 +73,7 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 	case ctx.Err() != nil:
 		return stopped(ctx, p, t, keep)
 	case err != nil:
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	defer run.Close()
 	var resolved map[string]any
@@ -113,10 +109,10 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 		})
 	}
 	if err != nil {
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	if err := run.Begin(0, 0); err != nil {
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	text, duration, problem, started := launch(ctx, call, t, id)
 	if problem == nil {

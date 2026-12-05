@@ -153,20 +153,19 @@ func TestCoreModels(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string]Result{
-		"Current":           {Name: "Current"},
-		"PreFix":            {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
-		"RunLockPreFix":     {Name: "RunLockPreFix", Exit: 12, Violation: "BusyMeansExecution"},
-		"RunLockUnreadable": {Name: "RunLockUnreadable", Exit: 12, Violation: "SameRefusal"},
-		"RunLockCurrent":    {Name: "RunLockCurrent"},
-		"RunLockFixed":      {Name: "RunLockFixed"},
-		"PaidRunPreFix":     {Name: "PaidRunPreFix", Exit: 12, Violation: "FinishedWorkKept"},
-		"PaidRunSafety":     {Name: "PaidRunSafety"},
-		"PaidRunCurrent":    {Name: "PaidRunCurrent"},
-		"InstallPreFix":     {Name: "InstallPreFix", Exit: 12, Violation: "KeepsUsable"},
-		"InstallCurrent":    {Name: "InstallCurrent"},
-		"ReserveCurrent":    {Name: "ReserveCurrent"},
-		"CancelCurrent":     {Name: "CancelCurrent", Exit: 12, Violation: "ForceStopAt13"},
-		"CancelFixed":       {Name: "CancelFixed"},
+		"Current":                 {Name: "Current"},
+		"PreFix":                  {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
+		"RunLockPreFix":           {Name: "RunLockPreFix", Exit: 12, Violation: "BusyMeansExecution"},
+		"RunLockUnreadablePreFix": {Name: "RunLockUnreadablePreFix", Exit: 12, Violation: "SameRefusal"},
+		"RunLockCurrent":          {Name: "RunLockCurrent"},
+		"PaidRunPreFix":           {Name: "PaidRunPreFix", Exit: 12, Violation: "FinishedWorkKept"},
+		"PaidRunSafety":           {Name: "PaidRunSafety"},
+		"PaidRunCurrent":          {Name: "PaidRunCurrent"},
+		"InstallPreFix":           {Name: "InstallPreFix", Exit: 12, Violation: "KeepsUsable"},
+		"InstallCurrent":          {Name: "InstallCurrent"},
+		"ReserveCurrent":          {Name: "ReserveCurrent"},
+		"CancelCurrent":           {Name: "CancelCurrent", Exit: 12, Violation: "ForceStopAt13"},
+		"CancelFixed":             {Name: "CancelFixed"},
 	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]

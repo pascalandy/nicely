@@ -5,12 +5,11 @@ It asks two questions.
 Can a probe make another caller see an execution that does not exist?
 Does a dry run refuse an unreadable lock with the code of execution?
 
-`just verify-models` checks four configurations, as [verification/tlc.json](../tlc.json) lists them:
+`just verify-models` checks three configurations, as [verification/tlc.json](../tlc.json) lists them:
 
 - `PreFix` is the code at a11788bc, before the fix of `platform.Held`, and it must violate `BusyMeansExecution`
-- `Unreadable` is the current code with a lock file of mode 000, and it must violate `SameRefusal`
-- `Current` is the current code, and it must explore every state with no violation of an invariant but `SameRefusal`
-- `Fixed` is the proposed fix of `Unreadable`, and it must explore every state with no violation
+- `UnreadablePreFix` is the code before the fix of the dry runs, with a lock file of mode 000, and it must violate `SameRefusal`
+- `Current` is the current code, and it must explore every state with no violation
 
 ## The traces
 
@@ -20,10 +19,10 @@ Then `ncly run view` probes the same lock, fails to take it, and reports `"activ
 No execution holds the run.
 A dry run that probes during another probe answers `TEMPORARY` the same way.
 
-`Unreadable` fails in three states.
+`UnreadablePreFix` fails in three states.
 The lock file exists with mode 000.
 Execution answers `RUNTIME`, because its open with `O_RDWR|O_CREATE` fails.
-The dry run answers `RESUME_UNSAFE`, because its read-only open fails.
+Before its fix, the dry run answers `RESUME_UNSAFE`, because its read-only open fails.
 
 ## Code mapping
 
@@ -36,12 +35,12 @@ The dry run answers `RESUME_UNSAFE`, because its read-only open fails.
 | `Views` | `ncly run view` and `ncly run list` in `internal/cli/run.go` |
 | `sawExec` | A ghost variable: an execution held the run when the probe failed |
 | `FixProbe` | FALSE is `platform.Held` at a11788bc, which tries an exclusive lock without waiting. TRUE is the current `Held`, which tries a shared lock without waiting |
-| `FixUnreadable` | FALSE is the current dry run. TRUE is the proposed fix: a dry run refuses an unreadable lock as execution does |
+| `FixUnreadable` | FALSE is the dry run before its fix. TRUE is the current dry run, which refuses an unreadable lock with the `RUNTIME` of execution |
 
 ## Bounds and limits
 
-`PreFix` and `Unreadable` have one execution, one dry run, and one view.
-`Current` and `Fixed` have two executions, two dry runs, and one view.
+`PreFix` and `UnreadablePreFix` have one execution, one dry run, and one view.
+`Current` has two executions, two dry runs, and one view.
 
 - `ExecMutex`: one execution at a time
 - `BusyMeansExecution`: a busy answer means that an execution held the run

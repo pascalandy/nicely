@@ -1,0 +1,52 @@
+# A run lock file that this user cannot open makes an execution and its dry run fail alike.
+# docs/north-star/contract/dry-run-answer.md says "A repeated call that execution would refuse
+# fails its dry run with the same error". Execution opens runs/<id>.lock for writing to take the
+# run lock, and its dry run opens it for reading to try the lock, so a lock file of mode 000 fails
+# both opens. The scenario saves one completed run, k1, through the test launcher, sets its lock
+# file to mode 000, and checks that the dry run answers the code and the exit code of execution.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+env DEEPGRAM_API_KEY=
+mkdir bin
+symlink bin/uv -> $UV
+symlink bin/python3 -> $PYTHON3
+onlyncly transcript-external
+env URL=https://www.youtube.com/watch?v=EIEc43CxIvY
+env OUT=$WORK/out
+mkdir $OUT
+env STATE=$WORK/.local/state/nicely
+env RUNS=$STATE/runs
+mkdir $STATE
+cp seed.jsonl test-keychain.jsonl
+exec /bin/sh -c 'printf "{\"format_version\":1,\"grants\":[{\"service\":\"deepgram\",\"domain\":\"transcript\",\"path\":\"%s\",\"granted_at\":\"2026-10-18T04:00:00Z\"}]}\n" "$DATA/ncly-transcript" > "$STATE/grants.json"'
+
+# One completed run, k1, with its lock file. While the lock file can be opened, the dry run of the
+# same call plans reuse, as execution replays the record
+exec ncly transcript run youtube --url $URL --output $OUT --run-id k1 --json
+stdout '"ok":true,'
+exists $RUNS/k1.lock
+exec ncly transcript run youtube --url $URL --output $OUT --run-id k1 --dry-run --json
+stdout '"steps":\[\{"id":"transcribe","action":"reuse"\}\]'
+
+# A lock file of mode 000 fails every open by this user. Run as root, the open succeeds, so this
+# check fails before the scenario proves anything
+chmod 000 $RUNS/k1.lock
+! exec /bin/cat $RUNS/k1.lock
+
+# Execution cannot take the run lock: it answers RUNTIME with exit 1 and starts no engine
+exits 1 ncly transcript run youtube --url $URL --output $OUT --run-id k1 --json
+! stdout .
+answer stderr RUNTIME
+stderr '"run_id":"k1"'
+
+# Its dry run answers the same code with the same exit code, and starts no engine
+exits 1 ncly transcript run youtube --url $URL --output $OUT --run-id k1 --dry-run --json
+! stdout .
+answer stderr RUNTIME
+stderr '"run_id":"k1"'
+grep -count=1 '(?m)^start' starts.log
+grep -count=1 '(?m)^upload ' uploads.log
+
+chmod 600 $RUNS/k1.lock
+
+-- seed.jsonl --
+{"call":"set","account":"deepgram","key":"dg-test-key"}

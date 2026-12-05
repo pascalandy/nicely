@@ -6,7 +6,7 @@ EXTENDS Naturals, FiniteSets
 \* Execs run the call, such as ncly transcript run --run-id X.
 \* DryRuns run it with --dry-run. Views run ncly run view X or ncly run list.
 \* FixProbe FALSE is the code at a11788bc. FixProbe TRUE is the current code.
-\* FixUnreadable FALSE is the current code. FixUnreadable TRUE is the proposed fix.
+\* FixUnreadable FALSE is the code before its fix. FixUnreadable TRUE is the current code.
 CONSTANTS Execs, DryRuns, Views, FixProbe, FixUnreadable
 
 Probes == DryRuns \cup Views
