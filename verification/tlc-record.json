@@ -18,11 +18,12 @@
     "verification/paidrun/Safety.cfg": "5b5187eda8c8f9ef1b1e263d29e73ebcdf7b0ab6d67c2f18d117605ba9aca4dd",
     "verification/reserve/Current.cfg": "d253ce49fc92c76c3bc66b1dac61ad3d6bf898d4abb39a69b56320db1f9dade4",
     "verification/reserve/Reserve.tla": "3c0849176969d007573e6affcda94f7bf25ebd382e575295691fb741134f59b7",
-    "verification/runlock/Current.cfg": "69254667c06aa7c8c3f1575563265f26b9b1c7ac4275669f336c260a4e26aa3d",
-    "verification/runlock/Fixed.cfg": "a3038e50db861236294964833f1947873514e3271faab436f8655e9222b4922e",
-    "verification/runlock/RunLock.tla": "b0837ea25da93a871a08de8e60b779e3e2e46358c5a57740377cb0e4eba32ac5",
-    "verification/runlock/Unreadable.cfg": "ece5b790abd9d339dbe5dab493d5ccfaac335be67f2e2bf1c73c6c91cbc4057d",
-    "verification/tlc.json": "1f0c4f940d240f63905a64d6d8c17d457e06611c6d623335e969f0c7c6ed7035"
+    "verification/runlock/Current.cfg": "a6cd5513e1fd58465b6cfa96560dc6f0122eafa9d969be99808a345864fd8062",
+    "verification/runlock/Fixed.cfg": "ccd04ea00cf59aea71af11b2b45336302b65797bed7cceec283e44b42add669b",
+    "verification/runlock/PreFix.cfg": "962000356c15594c66ae5329544d51b67db1cf54d3ba1cdd660dcf521608304c",
+    "verification/runlock/RunLock.tla": "583b787e1f5282694e0eae0c0df86988469b7660c30533eecc686248507767ef",
+    "verification/runlock/Unreadable.cfg": "c3ca18aff33833ccb5ecae6c978a54a902976e7a3797d48ee3797907f897cde9",
+    "verification/tlc.json": "9f179c25ac75cf449cfd956f01fcc4438a023ee5bddfa7aec118eb8f88a29e38"
   },
   "results": [
     {
@@ -37,7 +38,7 @@
       "violation": "NoOpenPass"
     },
     {
-      "name": "RunLockCurrent",
+      "name": "RunLockPreFix",
       "exit": 12,
       "violation": "BusyMeansExecution"
     },
@@ -45,6 +46,12 @@
       "name": "RunLockUnreadable",
       "exit": 12,
       "violation": "SameRefusal"
+    },
+    {
+      "name": "RunLockCurrent",
+      "exit": 0,
+      "distinct": 1683,
+      "depth": 13
     },
     {
       "name": "RunLockFixed",

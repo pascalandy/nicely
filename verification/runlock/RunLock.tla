@@ -5,8 +5,9 @@ EXTENDS Naturals, FiniteSets
 
 \* Execs run the call, such as ncly transcript run --run-id X.
 \* DryRuns run it with --dry-run. Views run ncly run view X or ncly run list.
-\* Fix FALSE is the code at a11788bc. Fix TRUE is the proposed fix.
-CONSTANTS Execs, DryRuns, Views, Fix
+\* FixProbe FALSE is the code at a11788bc. FixProbe TRUE is the current code.
+\* FixUnreadable FALSE is the current code. FixUnreadable TRUE is the proposed fix.
+CONSTANTS Execs, DryRuns, Views, FixProbe, FixUnreadable
 
 Probes == DryRuns \cup Views
 Procs == Execs \cup Probes
@@ -68,18 +69,18 @@ ProbeOpen(p) ==
               /\ Finish(p, "free")
               /\ UNCHANGED <<exists, readable, ex, sh, sawExec>>
          [] ~readable ->
-              /\ Finish(p, IF Fix /\ p \in DryRuns THEN "RUNTIME" ELSE "RESUME_UNSAFE")
+              /\ Finish(p, IF FixUnreadable /\ p \in DryRuns THEN "RUNTIME" ELSE "RESUME_UNSAFE")
               /\ UNCHANGED <<exists, readable, ex, sh, sawExec>>
          [] OTHER ->
               /\ pc' = [pc EXCEPT ![p] = "wait"]
               /\ UNCHANGED <<exists, readable, ex, sh, answer, sawExec>>
 
-\* The code tries LOCK_EX|LOCK_NB. The fix tries LOCK_SH|LOCK_NB.
+\* Without FixProbe, a probe tries LOCK_EX|LOCK_NB. With it, LOCK_SH|LOCK_NB.
 \* sawExec records whether an execution held the run when the try failed.
 ProbeTry(p) ==
     /\ pc[p] = "wait"
-    /\ IF (IF Fix THEN FreeSh ELSE FreeEx)
-          THEN /\ IF Fix THEN sh' = sh \cup {p} /\ ex' = ex
+    /\ IF (IF FixProbe THEN FreeSh ELSE FreeEx)
+          THEN /\ IF FixProbe THEN sh' = sh \cup {p} /\ ex' = ex
                          ELSE ex' = ex \cup {p} /\ sh' = sh
                /\ pc' = [pc EXCEPT ![p] = "hold"]
                /\ UNCHANGED <<exists, readable, answer, sawExec>>

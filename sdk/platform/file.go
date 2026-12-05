@@ -133,11 +133,12 @@ func Lock(ctx context.Context, path string, wait time.Duration) (func(), error) 
 	}
 }
 
-// Held reports whether another process holds the lock file at path. It
-// tries the lock without waiting and without creating the file, and
-// releases it at once, as inspection and dry run in contract.md ask, so it
-// never makes an execution see the lock as held. A missing file is a free
-// lock, because nobody deletes a lock file that someone holds.
+// Held reports whether another process holds the lock file at path, as
+// Lock does. It tries a shared lock without waiting and without creating
+// the file, and releases it at once, as inspection and dry run in
+// contract.md ask. So it never counts another Held as a holder, and never
+// makes an execution see the lock as held. A missing file is a free lock,
+// because nobody deletes a lock file that someone holds.
 func Held(path string) (bool, error) {
 	f, err := os.Open(path)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -148,7 +149,7 @@ func Held(path string) (bool, error) {
 	}
 	defer func() { _ = f.Close() }()
 	for {
-		err := unix.Flock(int(f.Fd()), unix.LOCK_EX|unix.LOCK_NB)
+		err := unix.Flock(int(f.Fd()), unix.LOCK_SH|unix.LOCK_NB)
 		switch {
 		case err == nil:
 			return false, nil

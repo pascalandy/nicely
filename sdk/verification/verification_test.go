@@ -155,8 +155,9 @@ func TestCoreModels(t *testing.T) {
 	want := map[string]Result{
 		"Current":           {Name: "Current"},
 		"PreFix":            {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
-		"RunLockCurrent":    {Name: "RunLockCurrent", Exit: 12, Violation: "BusyMeansExecution"},
+		"RunLockPreFix":     {Name: "RunLockPreFix", Exit: 12, Violation: "BusyMeansExecution"},
 		"RunLockUnreadable": {Name: "RunLockUnreadable", Exit: 12, Violation: "SameRefusal"},
+		"RunLockCurrent":    {Name: "RunLockCurrent"},
 		"RunLockFixed":      {Name: "RunLockFixed"},
 		"PaidRunPreFix":     {Name: "PaidRunPreFix", Exit: 12, Violation: "FinishedWorkKept"},
 		"PaidRunSafety":     {Name: "PaidRunSafety"},

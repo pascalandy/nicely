@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"golang.org/x/sys/unix"
 )
 
 func TestWriteFileReplacesTheFileAndLeavesNoTemporaryFile(t *testing.T) {
@@ -121,4 +123,22 @@ func TestHeldNeverCreatesTheFileAndNeverKeepsTheLock(t *testing.T) {
 		t.Fatalf("Lock after Held returned %v", err)
 	}
 	again()
+}
+
+func TestLockWaitsForAProbe(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "r1.lock")
+	probe, err := os.Create(path)
+	if err == nil {
+		err = unix.Flock(int(probe.Fd()), unix.LOCK_SH)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Held holds a shared lock for microseconds. An execution waits it out.
+	time.AfterFunc(20*time.Millisecond, func() { _ = probe.Close() })
+	unlock, err := Lock(context.Background(), path, time.Second)
+	if err != nil {
+		t.Fatalf("Lock during a probe returned %v; want the lock once the probe ends", err)
+	}
+	unlock()
 }

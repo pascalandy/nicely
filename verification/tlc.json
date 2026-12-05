@@ -5,8 +5,9 @@
   "checks": [
     {"name": "Current", "model": "verification/finish/Finish.tla", "config": "verification/finish/Current.cfg"},
     {"name": "PreFix", "model": "verification/finish/Finish.tla", "config": "verification/finish/PreFix.cfg", "violation": "NoOpenPass"},
-    {"name": "RunLockCurrent", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/Current.cfg", "violation": "BusyMeansExecution"},
+    {"name": "RunLockPreFix", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/PreFix.cfg", "violation": "BusyMeansExecution"},
     {"name": "RunLockUnreadable", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/Unreadable.cfg", "violation": "SameRefusal"},
+    {"name": "RunLockCurrent", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/Current.cfg"},
     {"name": "RunLockFixed", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/Fixed.cfg"},
     {"name": "PaidRunPreFix", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/PreFix.cfg", "violation": "FinishedWorkKept"},
     {"name": "PaidRunSafety", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Safety.cfg"},
