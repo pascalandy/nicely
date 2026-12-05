@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -13,8 +14,9 @@ import (
 
 // TestVerifyKeepsTheRealBinFolder runs the agent fixture of verify-nicely for
 // a stand-in home whose XDG_BIN_HOME and ~/.local/bin each hold a sentinel
-// ncly. prepare installs only in the run's scratch home, and the wrapper's PATH
-// leaves out the real ~/.local/bin.
+// ncly and sit on PATH. prepare installs only in the run's scratch home. The
+// wrapper's PATH leaves out both folders, also when HOME ends with a slash,
+// and the wrapper points XDG_BIN_HOME at the scratch home.
 func TestVerifyKeepsTheRealBinFolder(t *testing.T) {
 	for _, name := range []string{"dbus-run-session", "gnome-keyring-daemon", "just"} {
 		if _, err := exec.LookPath(name); err != nil {
@@ -26,6 +28,14 @@ func TestVerifyKeepsTheRealBinFolder(t *testing.T) {
 		t.Fatal(err)
 	}
 	script := filepath.Join(repo, ".agents", "skills", "verify-nicely", "scripts", "verify.sh")
+	for _, tc := range []struct{ name, slash string }{{"plain-home", ""}, {"home-with-trailing-slash", "/"}} {
+		t.Run(tc.name, func(t *testing.T) { checkRealBinFolder(t, repo, script, tc.slash) })
+	}
+}
+
+// checkRealBinFolder runs one case of TestVerifyKeepsTheRealBinFolder, with
+// slash appended to HOME.
+func checkRealBinFolder(t *testing.T, repo, script, slash string) {
 	root := t.TempDir()
 	home := filepath.Join(root, "home")
 	xdgBin, localBin := filepath.Join(root, "bin"), filepath.Join(home, ".local", "bin")
@@ -45,8 +55,9 @@ func TestVerifyKeepsTheRealBinFolder(t *testing.T) {
 		}
 		t.Setenv(name, strings.TrimSpace(string(out)))
 	}
+	path := strings.Join([]string{xdgBin, localBin, os.Getenv("PATH")}, string(os.PathListSeparator))
 	for name, value := range map[string]string{
-		"HOME": home, "XDG_BIN_HOME": xdgBin, "PATH": localBin + string(os.PathListSeparator) + os.Getenv("PATH"),
+		"HOME": home + slash, "XDG_BIN_HOME": xdgBin, "PATH": path,
 		"XDG_CACHE_HOME": filepath.Join(home, ".cache"), "XDG_CONFIG_HOME": filepath.Join(home, ".config"),
 		"XDG_DATA_HOME": filepath.Join(home, ".local", "share"), "XDG_STATE_HOME": filepath.Join(home, ".local", "state"),
 		"XDG_RUNTIME_DIR": filepath.Join(root, "caller-runtime"), "DBUS_SESSION_BUS_ADDRESS": "unix:path=" + filepath.Join(root, "no-caller-bus"),
@@ -83,14 +94,24 @@ func TestVerifyKeepsTheRealBinFolder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for line := range strings.Lines(string(wrapper)) {
-		if path, found := strings.CutPrefix(strings.TrimSpace(line), "PATH="); found {
-			for _, dir := range filepath.SplitList(strings.Trim(path, "'")) {
-				if dir == localBin {
-					t.Errorf("the wrapper's PATH holds the real %s", localBin)
+	lines := strings.Split(string(wrapper), "\n")
+	scratchBin := "XDG_BIN_HOME='" + filepath.Join(run, "scratch", "home", ".local", "bin") + "'"
+	if !slices.Contains(lines, scratchBin) {
+		t.Errorf("the wrapper has no line %s", scratchBin)
+	}
+	paths := 0
+	for _, line := range lines {
+		if value, found := strings.CutPrefix(line, "PATH="); found {
+			paths++
+			for _, dir := range filepath.SplitList(strings.Trim(value, "'")) {
+				if dir := filepath.Clean(dir); dir == xdgBin || dir == localBin {
+					t.Errorf("the wrapper's PATH holds the real bin folder %s", dir)
 				}
 			}
 		}
+	}
+	if paths != 1 {
+		t.Errorf("the wrapper has %d PATH lines, want 1:\n%s", paths, wrapper)
 	}
 	call("cleanup", run)
 	cleaned = true
