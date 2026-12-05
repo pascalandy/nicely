@@ -1,0 +1,62 @@
+# A run lock file that this user cannot open makes an execution and its dry run fail alike.
+# docs/north-star/contract/dry-run-answer.md says "A repeated call that execution would refuse
+# fails its dry run with the same error", and Records and replay in spec.md says a dry run with
+# --run-id "answers what execution would answer". Execution opens runs/<id>.lock for writing to
+# take the run lock, and its dry run opens it for reading to try the lock, so a lock file of mode
+# 000 fails both opens. The scenario saves one completed run, k1, sets its lock file to mode 000,
+# and checks that the dry run answers the code and the exit code of execution. The stub codex is
+# the one of agent_dry_run.txtar, which here also writes its answer, so the run completes: it
+# appends each call to $TMPDIR/codex.log and each task to $TMPDIR/task.log.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+chmod 755 bin/codex
+onlyncly agent-external
+env CODEX_VERSION=0.163.0
+env RUNS=$WORK/.local/state/nicely/runs
+
+# One completed run, k1, with its lock file. While the lock file can be opened, the dry run of the
+# same call plans reuse, as execution answers from the record
+exits 0 ncly agent run 'Review this branch' --tools --model m1 --run-id k1 --json
+answer stdout ok
+stdout '"answer":"OK from the stub".*"run_id":"k1"'
+exists $RUNS/k1.lock
+exits 0 ncly agent run 'Review this branch' --tools --model m1 --run-id k1 --dry-run --json
+answer stdout ok
+stdout '"steps":\[\{"id":"codex","action":"reuse"\}\]'
+grep -count=1 '(?m)^exec ' $TMPDIR/task.log
+
+# A lock file of mode 000 fails every open by this user. Run as root, the open succeeds, so this
+# check fails before the scenario proves anything
+chmod 000 $RUNS/k1.lock
+! exec /bin/cat $RUNS/k1.lock
+
+# Execution cannot take the run lock: it answers RUNTIME with exit 1 and starts no task
+exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k1 --json
+! stdout .
+answer stderr RUNTIME
+stderr '"run_id":"k1"'
+
+# Its dry run answers the same code with the same exit code, and starts no task
+exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k1 --dry-run --json
+! stdout .
+answer stderr RUNTIME
+stderr '"run_id":"k1"'
+grep -count=1 '(?m)^exec ' $TMPDIR/task.log
+
+chmod 600 $RUNS/k1.lock
+
+-- bin/codex --
+#!/bin/sh
+echo "$*" >> "$TMPDIR/codex.log"
+if [ "$1" = --version ]; then
+  echo "codex-cli $CODEX_VERSION"
+  exit 0
+fi
+echo "$*" >> "$TMPDIR/task.log"
+/bin/cat > /dev/null
+out=
+while [ $# -gt 0 ]; do
+  if [ "$1" = --output-last-message ]; then out=$2; fi
+  shift
+done
+echo '{"type":"turn.completed"}'
+printf 'OK from the stub' > "$out"
