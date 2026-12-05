@@ -76,7 +76,7 @@ codex exec --model <model> -c model_reasoning_effort="<effort>" --sandbox worksp
 
 Each value is one word, so no shell reads it. The final `-` sends the task through stdin. Keep Codex's sandbox enabled. No Nicely flag promises that Codex cannot write.
 
-Stdout contains JSONL events. The answer comes from the output file and must contain text after a zero exit. A nonzero exit or missing answer after launch leaves the step unknown. Supported effort values are `low`, `medium`, `high`, `xhigh`, `max`, and `ultra`, subject to the model. Preparation checks the known effort values without a model-catalog API; unsupported model choices fail at execution.
+Stdout contains JSONL events. The answer is the whole output file and must contain text after a zero exit. A nonzero exit or missing answer after launch leaves the step unknown. Supported effort values are `low`, `medium`, `high`, `xhigh`, `max`, and `ultra`, subject to the model. Preparation checks the known effort values without a model-catalog API; unsupported model choices fail at execution.
 
 Codex has no verified switch that removes all tools, so this adapter supports only explicit `--tools`. The flags above retain the help check recorded on 2026-10-16 in [PR #156](https://github.com/pascalandy/nicely/pull/156). A real task passed the independent installed-harness check of M10, recorded on 2026-10-17 in [PR #191](https://github.com/pascalandy/nicely/pull/191), with Codex 0.163.0 and `ncly` at commit 66d5496. It covered the dry run, the execution, the saved answer, and a replay that started no Codex. The adapter uses `sdk/runner` for execution, cancellation, and environment filtering.
 
