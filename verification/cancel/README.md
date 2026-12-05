@@ -1,0 +1,40 @@
+# Cancellation model
+
+`Cancel.tla` models the cleanup of the host after Ctrl-C or SIGTERM.
+[Cancellation](../../docs/north-star/contract/programs-that-ncly-runs/cancellation.md) defines its two deadlines.
+It asks one question: does the force-stop at 13 seconds reach every descendant?
+
+`just verify-models` checks two configurations, as [verification/tlc.json](../tlc.json) lists them:
+
+- `Current` is the code at a11788bc, and it must violate `ForceStopAt13`
+- `Fixed` is the proposed fix, and it must explore every state with no violation
+
+## The trace
+
+`Current` fails in sixteen states.
+The extension exits before 13 seconds and leaves a descendant that ignores INT and TERM.
+`waitCleanup` runs its pass at 13 seconds only while the extension still runs.
+So the descendant keeps running until the last pass at 15 seconds.
+
+## Code mapping
+
+| Model | Code of `sdk/runner` |
+|---|---|
+| `t` | Seconds since `Run` saw the first signal, which sets `cleanupEnds` |
+| `ExtExits` | The extension exits before its deadline |
+| `Pass13` | `waitCleanup` in `cleanup.go`: SIGKILL to every descendant but the extension at `Cleanup - CleanupReserve` |
+| `Pass15` | The pass of `waitCleanup` or `stopDescendants` at `Cleanup` |
+| `HostEnds` | `stopDescendants` returns once no descendant runs |
+| `desc` | A descendant in its own session that ignores INT and TERM |
+| `Fix` | `stopDescendants` also runs the pass at 13 seconds after the extension exited |
+
+## Bounds and limits
+
+The model counts whole seconds, with one extension and one stubborn descendant.
+
+- `ForceStopAt13`: after 13 seconds, no descendant other than the extension runs
+- `BoundAt15`: once cleanup ends, no process of the call runs
+- `TypeOK`: the domains of the variables
+
+It leaves out the 25 ms settle after an exit, the drain of 2 seconds, descendants that fork during a pass, and macOS.
+The record binds the model, not the Go code, so a change of the cleanup needs a review of this mapping.

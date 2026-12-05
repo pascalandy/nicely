@@ -139,7 +139,9 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 
 // TestCoreModels reads the record of core, as just check does. Its first
 // model is the finish gate. At the parent of 59d33f38, a finding of this
-// round with no state passed, and that gate violates NoOpenPass.
+// round with no state passed, and that gate violates NoOpenPass. Each other
+// check named Current violates on the code at a11788bc, as formal-models.md
+// lists them, and its Fixed check models the proposed fix.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -149,7 +151,21 @@ func TestCoreModels(t *testing.T) {
 	if err := json.Unmarshal([]byte(readFile(t, filepath.Join(root, RecordFile))), &record); err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]Result{"Current": {Name: "Current"}, "PreFix": {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"}}
+	want := map[string]Result{
+		"Current":           {Name: "Current"},
+		"PreFix":            {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
+		"RunLockCurrent":    {Name: "RunLockCurrent", Exit: 12, Violation: "BusyMeansExecution"},
+		"RunLockUnreadable": {Name: "RunLockUnreadable", Exit: 12, Violation: "SameRefusal"},
+		"RunLockFixed":      {Name: "RunLockFixed"},
+		"PaidRunCurrent":    {Name: "PaidRunCurrent", Exit: 12, Violation: "FinishedWorkKept"},
+		"PaidRunSafety":     {Name: "PaidRunSafety"},
+		"PaidRunFixed":      {Name: "PaidRunFixed"},
+		"InstallCurrent":    {Name: "InstallCurrent", Exit: 12, Violation: "KeepsUsable"},
+		"InstallFixed":      {Name: "InstallFixed"},
+		"ReserveCurrent":    {Name: "ReserveCurrent"},
+		"CancelCurrent":     {Name: "CancelCurrent", Exit: 12, Violation: "ForceStopAt13"},
+		"CancelFixed":       {Name: "CancelFixed"},
+	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]
 		if !ok || r.Exit != w.Exit || r.Violation != w.Violation {

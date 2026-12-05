@@ -57,3 +57,17 @@ A change of that code needs a review of the mapping of the model.
 Core's first model is its [finish gate](finish-gate.md), in `verification/finish/`, whose `README.md` maps it to the code.
 Its configuration `PreFix` is the gate at the parent of 59d33f38, where a finding of this round with no state passed.
 TLC must find `NoOpenPass` violated there, and `Current` must explore every state with no error.
+
+Five more models cover the state machines of runs, installs, and cancellation.
+Each folder holds a `README.md` that maps the model to the code:
+
+| Folder | Machine | Checks |
+|---|---|---|
+| `verification/runlock/` | The run lock, its probes, and an unreadable lock file | `RunLockCurrent` and `RunLockUnreadable` must violate, `RunLockFixed` must pass |
+| `verification/paidrun/` | The paid step of `ncly agent run` under one run ID | `PaidRunCurrent` must violate, `PaidRunSafety` and `PaidRunFixed` must pass |
+| `verification/install/` | `just install` of an extension, with a failed rename | `InstallCurrent` must violate, `InstallFixed` must pass |
+| `verification/reserve/` | The result folder of transcript | `ReserveCurrent` must pass |
+| `verification/cancel/` | The force-stops of the host after a signal | `CancelCurrent` must violate, `CancelFixed` must pass |
+
+A configuration named `Current` that must violate is the code at a11788bc, as `PreFix` is for the finish gate.
+The fix of that code turns it into a configuration that must pass.
