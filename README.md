@@ -99,6 +99,7 @@ An external extension, such as `ncly-video-convert`, installs from its repositor
 
 ## Cancellation
 
+Closing the terminal stops `ncly` as SIGTERM does, with exit 143, unless `nohup` started it.
 The host force-stops resistant descendants after 13 seconds, with a nominal two-second reservation for handler cleanup.
 Force-stop and exit overhead use part of that reservation. Cleanup children can be force-stopped too.
 An unfinished handler stops at the 15-second deadline and can leave private staging behind.

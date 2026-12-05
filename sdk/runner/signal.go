@@ -31,8 +31,9 @@ func signalCause(ctx context.Context) (os.Signal, bool) {
 }
 
 // OnSignal returns a context that the first Ctrl-C or SIGTERM ends, with
-// that signal as its cause. The handler stays registered for the life of
-// the process, so a later signal never ends it.
+// that signal as its cause. SIGHUP counts as SIGTERM (D070). The handler
+// stays registered for the life of the process, so a later signal never
+// ends it.
 func OnSignal() context.Context {
 	ctx, _ := ListenForSignals()
 	return ctx
@@ -41,14 +42,21 @@ func OnSignal() context.Context {
 // ListenForSignals returns a context that the first Ctrl-C or SIGTERM ends,
 // with that signal as its cause, as OnSignal does, and a function that stops
 // listening, after which a signal reaches the process as before, such as
-// once a form has its answer.
+// once a form has its answer. A SIGHUP ends it with SIGTERM as its cause,
+// unless the process started with SIGHUP ignored, as under nohup.
 func ListenForSignals() (context.Context, func()) {
 	signals := make(chan os.Signal, 1)
 	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
+	if !signal.Ignored(syscall.SIGHUP) {
+		signal.Notify(signals, syscall.SIGHUP)
+	}
 	ctx, cancel := context.WithCancelCause(context.Background())
 	go func() {
 		select {
 		case s := <-signals:
+			if s == syscall.SIGHUP {
+				s = syscall.SIGTERM
+			}
 			cancel(SignalCause{s})
 		case <-ctx.Done():
 		}

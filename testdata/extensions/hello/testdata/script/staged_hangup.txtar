@@ -1,0 +1,94 @@
+# SIGHUP, which a closing terminal sends, stops a run as SIGTERM does (D070): exit 143
+# with TERMINATED, SIGTERM for the programs of the extension, and no private staging
+# left. hup.sh runs ncly, sends the signals, and writes the exit code of ncly.
+
+# SIGHUP to ncly alone
+exec sh hup.sh alone
+grep '^143$' exit.txt
+! stdout .
+answer stderr TERMINATED
+exists cleanup.done
+exec sh check.sh
+grep '^TERM$' worker.sig
+gone worker.pid
+gone grandchild.pid
+
+# SIGHUP to ncly and the extension together, as from a closing terminal
+rm worker.pid worker.sig grandchild.pid cleanup.done
+exec sh hup.sh group
+grep '^143$' exit.txt
+! stdout .
+answer stderr TERMINATED
+exists cleanup.done
+exec sh check.sh
+grep '^TERM$' worker.sig
+gone worker.pid
+gone grandchild.pid
+
+# A SIGHUP that ncly inherits as ignored, as under nohup, stays ignored, so the Ctrl-C
+# after it decides the verdict
+rm worker.pid worker.sig grandchild.pid cleanup.done
+exec sh hup.sh nohup
+grep '^130$' exit.txt
+! stdout .
+answer stderr INTERRUPTED
+exists cleanup.done
+exec sh check.sh
+grep '^INT$' worker.sig
+gone worker.pid
+gone grandchild.pid
+
+-- hup.sh --
+# hup.sh alone|group|nohup runs hello staged in the background. Once the worker is
+# ready, it sends SIGHUP to ncly alone, or to the process group of ncly and the
+# extension. With nohup, ncly starts under nohup, and a Ctrl-C follows the SIGHUP.
+case "$1" in
+group) pgroup ncly hello staged worker.sh --json & ;;
+nohup) nohup ncly hello staged worker.sh --json & ;;
+*) ncly hello staged worker.sh --json & ;;
+esac
+pid=$!
+tries=0
+while [ ! -f worker.pid ]; do
+  tries=$((tries + 1))
+  if [ $tries -gt 1000 ]; then
+    kill -KILL "$pid"
+    echo "hup.sh: the worker was not ready within 10 seconds" >&2
+    exit 1
+  fi
+  sleep 0.01
+done
+case "$1" in
+group) kill -HUP -"$pid" ;;
+nohup) kill -HUP "$pid" && kill -INT "$pid" ;;
+*) kill -HUP "$pid" ;;
+esac
+wait "$pid"
+echo $? > exit.txt
+-- check.sh --
+for stage in .ncly-stage-*; do
+  if [ -e "$stage" ]; then
+    echo "private staging remains: $stage" >&2
+    exit 91
+  fi
+done
+-- worker.sh --
+# worker.sh <stage> writes into the stage, starts a grandchild in its own session, and
+# writes the name of the signal that ends it once both are ready. It ends by itself
+# after about 30 seconds, as the grandchild does.
+printf 'partial output\n' > "$1/partial"
+python3 -c 'import os, signal; os.setsid(); signal.signal(signal.SIGINT, signal.SIG_DFL); os.execl("/bin/sh", "sh", "grandchild.sh")' >/dev/null 2>&1 &
+while [ ! -f grandchild.pid ]; do sleep 0.01; done
+trap 'echo INT > worker.sig; exit 130' INT
+trap 'echo TERM > worker.sig; exit 143' TERM
+echo $$ > worker.tmp
+mv worker.tmp worker.pid
+i=0
+while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+-- grandchild.sh --
+trap 'exit 130' INT
+trap 'exit 143' TERM
+echo $$ > grandchild.tmp
+mv grandchild.tmp grandchild.pid
+i=0
+while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
