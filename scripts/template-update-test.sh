@@ -2,17 +2,28 @@
 # Sourced by template-test.sh to exercise target-version updates. template-bootstrap-test.sh
 # uses its helpers for the old-recipe bootstrap.
 
+# fct_copy_source copies this checkout into the source $1. When $1 already
+# holds an old tag, its tracked files go first, so a file that this checkout
+# moved or removed leaves the next revision too.
 fct_copy_source() {
+	local file
+	if [[ -d "${1}/.git" ]]; then
+		while IFS= read -r -d '' file; do
+			rm -f -- "${1}/${file}"
+		done < <(git -C "${1}" ls-files -z)
+	fi
 	git -C "${root}" ls-files --cached --others --exclude-standard -z |
 		tar -C "${root}" -cf - --null -T - | tar -C "${1}" -xf -
 }
 
 # Publish a scratch tag to the file proxy, without touching the user's module cache.
+# An old tag keeps the fixture modules in another folder of testdata/, so they
+# are left out under any folder of testdata/.
 fct_proxy_revision() {
 	local src="${1}" version="${2}" proxy="${3}"
 	git -C "${src}" show "${version}:go.mod" >"${proxy}/${version}.mod"
 	printf '{"Version":"%s","Time":"2000-01-01T00:00:00Z"}\n' "${version}" >"${proxy}/${version}.info"
-	git -C "${src}" archive --format=zip --prefix="github.com/pascalandy/nicely@${version}/" "${version}" -- . ':!tools' ':!testdata/extensions/standalone' ':!testdata/extensions/standalone-named' >"${proxy}/${version}.zip"
+	git -C "${src}" archive --format=zip --prefix="github.com/pascalandy/nicely@${version}/" "${version}" -- . ':!tools' ':(exclude,glob)testdata/*/standalone/**' ':(exclude,glob)testdata/*/standalone-named/**' >"${proxy}/${version}.zip"
 	printf '%s\n' "${version}" >>"${proxy}/list"
 }
 
