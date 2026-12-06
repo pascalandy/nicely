@@ -18,7 +18,7 @@ import (
 // status gives it, as Required keys in core-spec.md defines. Doctor runs it
 // last, and each keychain call gets the smaller of the keychain's limit and
 // the time left of --timeout.
-func (pr *prober) auth(extensions []*extension, k *keychain.Keychain) []check {
+func (pr *prober) auth(providers []*provider, k *keychain.Keychain) []check {
 	if pr.signal != nil {
 		return nil
 	}
@@ -59,10 +59,10 @@ func (pr *prober) auth(extensions []*extension, k *keychain.Keychain) []check {
 		checks = append(checks, notStarted("auth.grants", "grants"))
 	} else {
 		var found []check
-		found, grants, readable = grantChecks(pr.p, extensions)
+		found, grants, readable = grantChecks(pr.p, providers)
 		checks = append(checks, found...)
 	}
-	for _, s := range declaredServices(extensions) {
+	for _, s := range declaredServices(providers) {
 		id := "auth." + s
 		if pr.spent || time.Until(pr.deadline) <= 0 {
 			checks = append(checks, notStarted(id, s))
@@ -70,7 +70,7 @@ func (pr *prober) auth(extensions []*extension, k *keychain.Keychain) []check {
 		}
 		// A grants file that core cannot read leaves the keys to be judged
 		// alone.
-		entry, err := serviceVerdict(ctx, pr.p, k, s, extensions, grants, readable)
+		entry, err := serviceVerdict(ctx, pr.p, k, s, providers, grants, readable)
 		switch {
 		case pr.ctx.Err() != nil:
 			return stop()
@@ -79,7 +79,7 @@ func (pr *prober) auth(extensions []*extension, k *keychain.Keychain) []check {
 		case entry.Code == "":
 			checks = append(checks, check{ID: id, Component: "auth", Status: statusPass, Message: entry.found})
 		case entry.Code == contract.KeyNotGranted:
-			// One entry for each extension that needs the key and lacks a
+			// One entry for each provider that needs the key and lacks a
 			// grant, each with the command that grants it.
 			for _, domain := range entry.ungranted {
 				problem := notGranted(pr.p, s, domain)
@@ -100,13 +100,13 @@ func (pr *prober) auth(extensions []*extension, k *keychain.Keychain) []check {
 	return checks
 }
 
-// grantChecks reports GRANT_UNUSED when an extension slug no longer declares the service or no longer exists at its source.
+// grantChecks reports GRANT_UNUSED when a provider slug no longer declares the service or no longer exists at its source.
 // It reports one pass when every grant is in use, as Required keys in core-spec.md defines.
-// A grant of an extension that cannot run counts as in use, because
+// A grant of a provider that cannot run counts as in use, because
 // doctor cannot read what it declares. A grants file that core cannot read
 // fails the check with CONFIG_INVALID, and readable is then false. It also
 // returns the grants, which the checks of the services read.
-func grantChecks(p *i18n.Printer, extensions []*extension) (checks []check, grants []grant, readable bool) {
+func grantChecks(p *i18n.Printer, providers []*provider) (checks []check, grants []grant, readable bool) {
 	grants, err := readGrants(grantsPath())
 	var invalid *grantsError
 	if errors.As(err, &invalid) {
@@ -118,14 +118,14 @@ func grantChecks(p *i18n.Printer, extensions []*extension) (checks []check, gran
 		if g.Path != nil {
 			data["Path"] = *g.Path
 		}
-		i := slices.IndexFunc(extensions, func(e *extension) bool { return e.slug == g.Domain })
+		i := slices.IndexFunc(providers, func(e *provider) bool { return e.slug == g.Domain })
 		var message string
 		switch {
-		case i >= 0 && extensions[i].broken != nil:
+		case i >= 0 && providers[i].broken != nil:
 			continue
-		case i < 0 || !sameSource(g.Path, sourceOf(extensions[i])):
+		case i < 0 || !sameSource(g.Path, sourceOf(providers[i])):
 			message = p.T("auth.grant_unused_source", data)
-		case !slices.Contains(declaredServices(extensions[i:i+1]), g.Service):
+		case !slices.Contains(declaredServices(providers[i:i+1]), g.Service):
 			message = p.T("auth.grant_unused_service", data)
 		default:
 			continue

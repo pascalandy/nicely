@@ -1,17 +1,17 @@
 # Completion values
 
-Completion reads every manifest, as [Discovery](discovery.md) says, so it offers an extension's commands and flags without starting it. A value that only an extension knows, such as a skill name, comes from the list command that the argument's or the flag's `values_from` names, as [D055](../decisions/D055-completion-values-from-a-list-command.md) decides: a list command of the same extension or of another installed one, such as `skill list` for `skill view`'s name argument.
+Completion reads every manifest, as [Discovery](discovery.md) says, so it offers a provider's commands and flags without starting it. A value that only a provider knows, such as a skill name, comes from a list command, as [D055](../decisions/D055-completion-values-from-a-list-command.md) decides. The argument's or the flag's `values_from` names that command. It is a list command of the same provider or of another installed one, such as `skill list` for `skill view`'s name argument.
 
 That command qualifies only when every condition below holds:
 
-- It belongs to an installed extension, never to core
+- It belongs to an installed provider, never to core
 - Its verb is `list`
 - It takes no argument
 - It is not a group
 - Its `result.kind` is `object`
 - It declares `effects`, as [ncly describe](../core-spec.md#ncly-describe) defines them, with `user_writes` and `paid` both false. A command that omits `effects` never qualifies
 
-Core selects the provider by its full command path, including a sibling extension in a shared domain.
+Core selects the provider by its full command path, including a sibling provider in a shared domain.
 Core checks these conditions on the command's own declaration each time it completes, and [Manifest](manifest.md) applies the same check to a command of the manifest that names it, so its author finds out before any Tab.
 
 Core calls that command as [Commands that core calls](commands-that-core-calls.md) defines, so the program that starts is the one whose declaration core checked. Core forwards none of its output. Core reads no key for it, as for a dry run, so a Tab never waits on the keychain: `NCLY_MISSING_KEYS` names only the services that no human granted, as [Grants](grants.md) defines.

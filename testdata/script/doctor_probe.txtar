@@ -1,4 +1,4 @@
-# Each installed extension is a component of doctor, which checks each program that its
+# Each installed provider is a component of doctor, which checks each program that its
 # manifest requires and does not mark conditional: it looks the program up in PATH, probes
 # the version that it declares, and names the install command of this machine's package
 # manager in a failed check. A conditional program, absent or too old, gets no check. Every

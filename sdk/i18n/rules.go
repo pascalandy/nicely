@@ -16,7 +16,7 @@ import (
 // CheckCatalogs applies the catalog rules of SDK in contract.md to the
 // catalogs at the top of fsys: every entry has a description, an entry
 // whose other form reads a number field has a one form, and every language
-// holds exactly the IDs of en. A non-empty domain, an extension's, also
+// holds exactly the IDs of en. A non-empty domain, a provider's, also
 // requires every ID to start with the domain and a dot.
 func CheckCatalogs(fsys fs.FS, domain string) error {
 	en, err := readCatalog(fsys, "en.toml")

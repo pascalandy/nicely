@@ -1,6 +1,6 @@
 # Dry-run answer
 
-A recorded operation answers `--dry-run --json` with `dry_run`, set to `true`, then `plan` and `pending_checks`. The recorded commands of extensions, such as [transcript](../../../extensions/transcript/spec.md#dry-run-examples), use this shape.
+A recorded operation answers `--dry-run --json` with `dry_run`, set to `true`, then `plan` and `pending_checks`. The recorded commands of providers, such as [transcript](../../../providers/transcript/spec.md#dry-run-examples), use this shape.
 
 | Key | Type | Meaning |
 |---|---|---|

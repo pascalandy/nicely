@@ -17,22 +17,22 @@ const indexAt7f3ae60e = `# Rule index
 | The ledger names the head, the reviewers, the commits that each review covered, and the result of ` + "`just finish`" + ` of each round | [Ledger][ledger] |
 | Each finding keeps its ID and its highest severity, and gets a state each round; a ` + "`warn` or `block` closes only as `fixed` or `limit`" + ` | [Ledger findings][ledger-findings] |
 
-[ledger]: https://github.com/pascalandy/nicely/blob/main/sdk/extensionrepo/ledger.go
-[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/extensionrepo/ledger_findings.go
+[ledger]: https://github.com/pascalandy/nicely/blob/main/sdk/providerrepo/ledger.go
+[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/providerrepo/ledger_findings.go
 `
 
 var indexAtb3dc8b48 = edit(edit(indexAt7f3ae60e,
 	"| [Ledger findings][ledger-findings] |\n",
 	"| [Ledger findings][ledger-findings], [ledger history][ledger-history] |\n| Each round keeps its row and has a committed review; a build ends only at a review that passes | [Ledger history][ledger-history] |\n"),
-	"[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/extensionrepo/ledger_findings.go\n",
-	"[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/extensionrepo/ledger_findings.go\n[ledger-history]: https://github.com/pascalandy/nicely/blob/main/sdk/extensionrepo/ledger_history.go\n")
+	"[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/providerrepo/ledger_findings.go\n",
+	"[ledger-findings]: https://github.com/pascalandy/nicely/blob/main/sdk/providerrepo/ledger_findings.go\n[ledger-history]: https://github.com/pascalandy/nicely/blob/main/sdk/providerrepo/ledger_history.go\n")
 
 // TestRuleIndexNamesEachGate reproduces 7f3ae60e: a gate file enforced rules
 // that no row of the template index named.
 func TestRuleIndexNamesEachGate(t *testing.T) {
 	root := t.TempDir()
 	for _, name := range []string{"ledger.go", "ledger_findings.go", "ledger_history.go", "ledger_test.go"} {
-		write(t, filepath.Join(root, "sdk", "extensionrepo", name), "package extensionrepo\n")
+		write(t, filepath.Join(root, "sdk", "providerrepo", name), "package providerrepo\n")
 	}
 	index := filepath.Join(root, filepath.FromSlash(templateIndex))
 	write(t, index, indexAt7f3ae60e)
@@ -40,7 +40,7 @@ func TestRuleIndexNamesEachGate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "sdk/extensionrepo/ledger_history.go: no row of a rule index links this file"
+	want := "sdk/providerrepo/ledger_history.go: no row of a rule index links this file"
 	if !slices.ContainsFunc(problems, func(p string) bool { return strings.HasPrefix(p, want) }) {
 		t.Fatalf("the index of 7f3ae60e passed, want %q, got %q", want, problems)
 	}
@@ -87,12 +87,12 @@ func TestRuleIndexRejects(t *testing.T) {
 	root := t.TempDir()
 	write(t, filepath.Join(root, "AGENTS.md"), "# Agents\n")
 	write(t, filepath.Join(root, "check.sh"), "exit 0\n")
-	write(t, filepath.Join(root, "sdk", "extensionrepo", "gate.go"), "package extensionrepo\n")
-	write(t, filepath.Join(root, "sdk", "extensionrepo", "help.go"), "package extensionrepo\n")
+	write(t, filepath.Join(root, "sdk", "providerrepo", "gate.go"), "package providerrepo\n")
+	write(t, filepath.Join(root, "sdk", "providerrepo", "help.go"), "package providerrepo\n")
 	file := filepath.Join(root, filepath.FromSlash(coreRules), "session.md")
 	readme := filepath.Join(root, filepath.FromSlash(coreRules), "README.md")
-	valid := edit(coreFixture, "[Check][check], partial", "[Check][check], [gate][gate], partial") + "[gate]: ../../../sdk/extensionrepo/gate.go\n"
-	write(t, readme, "# Core rule index\n\n## Support code\n\n| File | What it does |\n|---|---|\n| [help.go](../../../sdk/extensionrepo/help.go) | Helps |\n")
+	valid := edit(coreFixture, "[Check][check], partial", "[Check][check], [gate][gate], partial") + "[gate]: ../../../sdk/providerrepo/gate.go\n"
+	write(t, readme, "# Core rule index\n\n## Support code\n\n| File | What it does |\n|---|---|\n| [help.go](../../../sdk/providerrepo/help.go) | Helps |\n")
 	write(t, file, valid)
 	if problems, err := checkRuleIndexes(root); err != nil || len(problems) > 0 {
 		t.Fatalf("the valid index failed: %v %q", err, problems)
@@ -109,7 +109,7 @@ func TestRuleIndexRejects(t *testing.T) {
 		{"empty judgment", "Prose on purpose: only a reader judges it", "Prose on purpose: ", "session.md:7: write the judgment"},
 		{"duplicate", "| G03 |", "| G01 |", "session.md:7: docs/north-star/rules/session.md:5 also names the rule G01"},
 		{"cells", "| G03 | Judge the job |", "| G03 |", "session.md:7: the row has 3 cells, and its header 4"},
-		{"unnamed gate", "[Check][check], [gate][gate], partial", "[Check][check], partial", "sdk/extensionrepo/gate.go: no row of a rule index links this file"},
+		{"unnamed gate", "[Check][check], [gate][gate], partial", "[Check][check], partial", "sdk/providerrepo/gate.go: no row of a rule index links this file"},
 		{"no rules", "| Enforced by |", "| Checks |", "session.md: the core index holds no row under an Enforced by column"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -126,7 +126,7 @@ func TestRuleIndexRejects(t *testing.T) {
 	write(t, readme, "# Core rule index\n")
 	write(t, file, valid)
 	problems, _ := checkRuleIndexes(root)
-	if !slices.Equal(problems, []string{"sdk/extensionrepo/help.go: no row of a rule index links this file. Link it from the rules that it enforces, or list it under Support code in docs/north-star/rules/README.md"}) {
+	if !slices.Equal(problems, []string{"sdk/providerrepo/help.go: no row of a rule index links this file. Link it from the rules that it enforces, or list it under Support code in docs/north-star/rules/README.md"}) {
 		t.Fatalf("a gate file outside Support code gave %q", problems)
 	}
 }

@@ -9,25 +9,25 @@ import (
 func TestOwnedPathBoundaries(t *testing.T) {
 	const base = "github.com/pascalandy/nicely/sdk/"
 	dir, cleanup, err := analysistest.WriteFiles(map[string]string{
-		base + "extensionrepo/child/env.go": `package child
+		base + "providerrepo/child/env.go": `package child
 import "os"
 func NewOwnedRun() { _ = os.Environ() } // want "os.Environ"
 `,
-		base + "extensiontestx/env.go": `package extensiontestx
+		base + "providertestx/env.go": `package providertestx
 import "os"
 func other() { _ = os.Environ() }
 `,
-		base + "extensiontest/guard/env.go": `package guard
+		base + "providertest/guard/env.go": `package guard
 import "os"
 func stage() { _ = os.Environ() }
 func other() { _ = os.Environ() } // want "os.Environ"
 `,
-		base + "extensiontest/fake/env.go": `package fake
+		base + "providertest/fake/env.go": `package fake
 import "syscall"
 func run() { _ = syscall.Environ() }
 func other() { _ = syscall.Environ() } // want "syscall.Environ"
 `,
-		base + "extensiontest/guard/child/env.go": `package child
+		base + "providertest/guard/child/env.go": `package child
 import "os"
 func stage() { _ = os.Environ() } // want "os.Environ"
 `,
@@ -36,6 +36,6 @@ func stage() { _ = os.Environ() } // want "os.Environ"
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	analysistest.Run(t, dir, Analyzer, base+"extensionrepo/child", base+"extensiontestx",
-		base+"extensiontest/guard", base+"extensiontest/fake", base+"extensiontest/guard/child")
+	analysistest.Run(t, dir, Analyzer, base+"providerrepo/child", base+"providertestx",
+		base+"providertest/guard", base+"providertest/fake", base+"providertest/guard/child")
 }

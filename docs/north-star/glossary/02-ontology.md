@@ -72,11 +72,11 @@
 - Provider
   - Id: `core:Provider`
   - Kind: aggregate
-  - Note: [Extensions](../contract/extensions.md) holds its rules under the old word
+  - Note: [Providers](../contract/providers.md) holds its rules
 - Provider name
   - Id: `core:ProviderName`
   - Kind: value
-  - Note: [Extension identity](../contract/extension-identity.md) holds the current `domain` and `name` rules
+  - Note: [Provider identity](../contract/provider-identity.md) holds the current `domain` and `name` rules
 - Resource
   - Id: `core:Resource`
   - Kind: value

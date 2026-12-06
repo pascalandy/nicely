@@ -1,6 +1,6 @@
 # D004 Keep core minimal and make every domain an extension
 
-Decided 2026-10-05, revised 2026-10-19. Core hosts extensions. Only what agents need to operate Nicely is bundled. [Architecture](../architecture.md#core-and-extensions) assigns each part.
+Decided 2026-10-05, revised 2026-10-19. Core hosts extensions. Only what agents need to operate Nicely is bundled. [Architecture](../architecture.md#core-and-providers) assigns each part.
 
 Nicely may ship everyday domains by default as external extensions, as settled in [#273](https://github.com/pascalandy/nicely/issues/273).
 Each default extension is a separate executable, never compiled into core.

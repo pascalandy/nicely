@@ -35,7 +35,7 @@ The macOS keychain path is unchanged.
 run="$(just verify)"
 ```
 
-`just verify` runs `scripts/verify.sh start`. It builds `ncly` from the checkout as it is, uncommitted changes included, into `$run/build/`. It makes a scratch home in `$run/scratch/home/`, with its own XDG folders, and installs the Go fixture `hello` there as an external extension, in `.local/share/nicely/extensions/`, with its manifest, catalogs, and skill beside it. It writes the wrapper `$run/scratch/bin/ncly`, which sets `HOME`, the XDG folders, and a `PATH` without any folder that holds an `ncly-<domain>` file, and unsets `NCLY_CONFIG`, which would point the config elsewhere, so every later command reaches only the scratch folder. On Linux, the wrapper replaces the caller's bus address and runtime directory with the private session of this run.
+`just verify` runs `scripts/verify.sh start`. It builds `ncly` from the checkout as it is, uncommitted changes included, into `$run/build/`. It makes a scratch home in `$run/scratch/home/`, with its own XDG folders. It installs the Go fixture `hello` there as an external provider, in `.local/share/nicely/extensions/`, with its manifest, catalogs, and skill beside it. It writes the wrapper `$run/scratch/bin/ncly`, which sets `HOME`, the XDG folders, and a `PATH` without any folder that holds an `ncly-<domain>` file, and unsets `NCLY_CONFIG`, which would point the config elsewhere, so every later command reaches only the scratch folder. On Linux, the wrapper replaces the caller's bus address and runtime directory with the private session of this run.
 A missing or stopped private session fails the call, with no fallback.
 On macOS, the auth feature points `HOME` back at the real home, as [auth](features/auth.md) says. Its last line on stdout is the run folder, under `${XDG_CACHE_HOME:-$HOME/.cache}/nicely/verify/`. Done when that folder holds `scratch/bin/ncly`.
 
@@ -50,9 +50,9 @@ just verify step "$run" doctor doctor
 
 ## Drive
 
-Read [features/README.md](features/README.md), then the file of each feature that the card affects: [hello](features/hello.md), [auth](features/auth.md), [terminal](features/terminal.md), [agent](features/agent.md), [transcript](features/transcript.md), [transcript-run](features/transcript-run.md), [extensions-skill](features/extensions-skill.md), or [template](features/template.md). Each file names the commands that reach the feature and the end state that proves it. A feature that needs a fixture beside `hello`, such as `auth`, `agent`, `transcript`, or `template`, installs it with `just verify prepare "$run" <feature>`. Run each command through `just verify step "$run" <feature> ...`, or through `just verify tmux "$run" <feature> ...` for a step that needs a terminal inside tmux, such as those of `terminal` and the steps of `auth` in a terminal, never through another `ncly`, so the transcript holds every call. Done when every command of the feature ran and its end state holds, or the report names the command whose result differs, with the expected and the actual result.
+Read [features/README.md](features/README.md), then the file of each feature that the card affects: [hello](features/hello.md), [auth](features/auth.md), [terminal](features/terminal.md), [agent](features/agent.md), [transcript](features/transcript.md), [transcript-run](features/transcript-run.md), [providers-skill](features/providers-skill.md), or [template](features/template.md). Each file names the commands that reach the feature and the end state that proves it. A feature that needs a fixture beside `hello`, such as `auth`, `agent`, `transcript`, or `template`, installs it with `just verify prepare "$run" <feature>`. Run each command through `just verify step "$run" <feature> ...`, or through `just verify tmux "$run" <feature> ...` for a step that needs a terminal inside tmux, such as those of `terminal` and the steps of `auth` in a terminal, never through another `ncly`, so the transcript holds every call. Done when every command of the feature ran and its end state holds, or the report names the command whose result differs, with the expected and the actual result.
 
-Read [shared domains](features/shared-domains.md) when verifying named extensions in a shared domain.
+Read [shared domains](features/shared-domains.md) when verifying named providers in a shared domain.
 
 A card that changes the steps or the end state of a feature updates its file first, and a card that adds a feature adds its file and its line in the index.
 
@@ -91,7 +91,7 @@ just verify quote "$run" hello
 
 `quote <run> [<feature>]` prints the transcripts with `<run>` for the run folder and `/Users/me` for the home folder, ready to paste in a pull request. After auth, also run `just verify quote "$run" cleanup`, whose `cleanup.txt` proves that the fake key left the keychain. Proof standards:
 
-- Drive the path a user takes, through installed extensions and real commands, never a test hook
+- Drive the path a user takes, through installed providers and real commands, never a test hook
 - Capture the action and the resulting state, such as a second command that reads what the first one wrote
 - Check side effects, such as files or a keychain entry, beside the answer
 - Quote the lines that prove each end state, after the cleanup, from the quoted transcript

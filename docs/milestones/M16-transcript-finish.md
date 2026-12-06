@@ -11,7 +11,7 @@ A fresh agent session discovers, checks, and runs the one-video transcript comma
 
 Finish the YouTube path of [M13](M13-transcript.md) with doctor checks and fresh-session evidence.
 The transcript skill ships with M13, and this milestone adds the doctor step to it.
-[ncly transcript status](../../extensions/transcript/spec.md#ncly-transcript-status) and [Fresh session](../../extensions/transcript/spec/test-transport.md#fresh-session) own its behavior.
+[ncly transcript status](../../providers/transcript/spec.md#ncly-transcript-status) and [Fresh session](../../providers/transcript/spec/test-transport.md#fresh-session) own its behavior.
 Zoom, prompt discovery, `--open`, progress displays, additional browser support, and the `--live` Deepgram check remain in
 [Transcript extras](../backlog/XT-102-transcript.md#transcript-extras).
 
@@ -24,7 +24,7 @@ Zoom, prompt discovery, `--open`, progress displays, additional browser support,
 
 ### M16-T1 Doctor for YouTube
 
-- **Read:** [ncly transcript status](../../extensions/transcript/spec.md#ncly-transcript-status), [Output and cookies](../../extensions/transcript/spec/output-and-cookies.md), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Status command](../north-star/contract/status-command.md)
+- **Read:** [ncly transcript status](../../providers/transcript/spec.md#ncly-transcript-status), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Status command](../north-star/contract/status-command.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_doctor.txtar`, `extensions/transcript/testdata/script/transcript_cookies.txtar`
 
 Add `ncly transcript status`, following the status command of the skill extension.
@@ -36,11 +36,11 @@ The transcript skill tells an agent to run `ncly doctor transcript` first.
 
 ### M16-T2 Fresh-session check
 
-- **Read:** [Fresh session](../../extensions/transcript/spec/test-transport.md#fresh-session), [ncly skill](../../extensions/skill/spec.md#ncly-skill), [Records and replay](../../extensions/transcript/spec/records-and-replay.md)
+- **Read:** [Fresh session](../../providers/transcript/spec/test-transport.md#fresh-session), [ncly skill](../../providers/skill/spec.md#ncly-skill), [Records and replay](../../providers/transcript/spec/records-and-replay.md)
 - **Proves:** `scripts/transcript-session.sh`, with the session's transcript and its upload log, attached to the pull request
 
 Give a fresh agent only the line that points to `ncly skill view nicely`.
-Its `ncly` carries the test transport, in a folder outside any checkout, as [Fresh session](../../extensions/transcript/spec/test-transport.md#fresh-session) says.
+Its `ncly` carries the test transport, in a folder outside any checkout, as [Fresh session](../../providers/transcript/spec/test-transport.md#fresh-session) says.
 It discovers the transcript command, dry-runs one fixture URL, and runs it under a chosen run ID.
 It inspects a recorded failure without reading full transcripts or logs.
 It retrieves a verified result after lost stdout and refuses an unknown paid outcome.

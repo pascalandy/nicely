@@ -32,7 +32,7 @@ const (
 	UsageInvalid         Code = "USAGE_INVALID"
 	ConfirmationRequired Code = "CONFIRMATION_REQUIRED"
 	ConfigInvalid        Code = "CONFIG_INVALID"
-	ExtensionInvalid     Code = "EXTENSION_INVALID"
+	ProviderInvalid      Code = "EXTENSION_INVALID"
 	TerminalRequired     Code = "TERMINAL_REQUIRED"
 	Runtime              Code = "RUNTIME"
 	Temporary            Code = "TEMPORARY"
@@ -73,7 +73,7 @@ var errorCodes = []codeExit{
 	{ResumeUnsafe, ExitRuntime},
 	{Runtime, ExitRuntime},
 	{ConfigInvalid, ExitHuman},
-	{ExtensionInvalid, ExitHuman},
+	{ProviderInvalid, ExitHuman},
 	{TerminalRequired, ExitHuman},
 	{PrereqMissing, ExitHuman},
 	{CheckTimeout, ExitHuman},
@@ -103,20 +103,20 @@ func (c Code) Exit() (ExitCode, bool) { return Core.exit(c) }
 func (c Code) IsWarning() bool { return Core.isWarning(c) }
 
 // Registry holds the codes that an answer may use, as Error codes in
-// contract.md defines: core's, and those of the extension that answers.
+// contract.md defines: core's, and those of the provider that answers.
 // Its error codes compete to lead in its order.
 type Registry struct {
 	errors   []codeExit
 	warnings []Code
-	// prefix admits every warning of an extension, such as HELLO_.
+	// prefix admits every warning of a provider, such as HELLO_.
 	prefix string
 }
 
 // Core is the registry of core's own commands.
 var Core = Registry{errors: errorCodes, warnings: warningCodes}
 
-// Registry returns the registry of the extension that the manifest
-// declares, ordered as Output in contract.md defines: each own code comes
+// Registry returns the registry of the provider that the manifest
+// declares, ordered as Output in contract.md defines. Each own code comes
 // after core's codes of its exit, except for exit 1, where the own codes
 // come before RUNTIME. Own warnings use the slug's uppercase prefix with
 // hyphens replaced by underscores.

@@ -2,7 +2,7 @@
 
 This part says how `spec.md` declares each command that creates or replaces a user file, and what the test kit requires of it.
 It applies [Generic cases](generic-cases.md) to the publication of the output, as COR-104-T6 of [D068](../decisions/D068-verification-map.md) decides.
-The extension keeps its publication code. The kit checks the declaration and the runs.
+The provider keeps its publication code. The kit checks the declaration and the runs.
 
 ## The form
 

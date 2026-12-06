@@ -1,6 +1,6 @@
 # Backlog
 
-This folder holds one file per extension or core item and the ordered delivery queue.
+This folder holds one file per provider or core item and the ordered delivery queue.
 [D065](../north-star/decisions/D065-backlog-items.md) owns IDs, number bands, and release versions.
 [D042](../north-star/decisions/D042-milestones-and-cards.md) keeps each item to one capability and each card one pull request.
 
@@ -15,14 +15,14 @@ The queue lists exactly the Planned, Ready, and Active items.
 `just next` serves its first item.
 That item has a GitHub milestone named after its ID and title, such as `COR-101 release checks`, which holds its open issues.
 The pull request that changes the first item moves that milestone.
-`just status` reads the frontmatter and prints the extension and core tables.
+`just status` reads the frontmatter and prints the provider and core tables.
 Parked items and ideas wait outside this queue.
 Process work stays in issues and gets no item ID.
 
 ## Format
 
 Each file is named `<ID>-<1 to 3 lowercase keywords>.md`.
-Its frontmatter holds exactly three keys, in this order: `id`, `extension` or `core`, then `state`.
+Its frontmatter holds exactly three keys, in this order: `id`, `provider` or `core`, then `state`.
 The first word of `state` is its status.
 The rest carries versions, repositories, Epics, frozen history, Next, Later, or a revisit condition.
 Quote values that contain `#`, and keep frontmatter free of comments and backslashes.
@@ -30,7 +30,7 @@ Quote values that contain `#`, and keep frontmatter free of comments and backsla
 ```yaml
 ---
 id: XT-102
-extension: transcript
+provider: transcript
 state: "Ready. Next card is the dry-run lock fix. Shipped by M13 and M16"
 ---
 ```
@@ -58,9 +58,9 @@ Create no new M file.
 | Active | In the queue, with done and todo cards and no open questions |
 | Shipped | Has no todo card or open questions |
 
-An extension maintained in its own repository, such as XT-101, keeps its cards in that repository's Epic.
+A provider maintained in its own repository, such as XT-101, keeps its cards in that repository's Epic.
 The exceptions are COR-103 and COR-104, which hold the verification cards of video-convert.
-XT-107 is also an exception: its cards prove the template on a new extension, so they stay here.
+XT-107 is also an exception: its cards prove the template on a new provider, so they stay here.
 A pull request here sets each of them to done, as [Cards](#cards) says.
 
 ## Make an item ready

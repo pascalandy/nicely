@@ -3,12 +3,12 @@ package {{ domain }}
 import (
 	"testing"
 
-	"github.com/pascalandy/nicely/sdk/extensiontest"
+	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
-// TestExtension runs the test kit of Nicely. The kit checks the links between
+// TestProvider runs the test kit of Nicely. The kit checks the links between
 // the manifest, the skill, the scenarios, and the Nicely versions. Then it runs
 // the scenarios of testdata/script/ against the real ncly-{{ slug }}.
-func TestExtension(t *testing.T) {
-	extensiontest.Run(t, Extension)
+func TestProvider(t *testing.T) {
+	providertest.Run(t, Provider)
 }

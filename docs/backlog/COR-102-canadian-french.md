@@ -8,11 +8,11 @@ state: "Ready. Three agent cards from M25. Later: more languages, catalog folder
 
 ## Demo
 
-`ncly` and its shipped first-party extensions speak Canadian French, while the agent contract stays exactly the same.
+`ncly` and its shipped first-party providers speak Canadian French, while the agent contract stays exactly the same.
 
 ## Scope
 
-Translate core's catalog, the SDK's catalog, and the catalogs of first-party extensions that have actually shipped when this item starts.
+Translate core's catalog, the SDK's catalog, and the catalogs of first-party providers that have actually shipped when this item starts.
 Parked commands and specifications require no translation.
 Keep the existing catalog parity requirement unchanged.
 Later items add their own `fr-CA` entries as they go.
@@ -44,7 +44,7 @@ stderr '"code":"NOT_FOUND"'
 | Card | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | COR-102-T1 | Translate core | agent | — | todo |
-| COR-102-T2 | Translate shipped first-party extensions | agent | COR-102-T1 | todo |
+| COR-102-T2 | Translate shipped first-party providers | agent | COR-102-T1 | todo |
 | COR-102-T3 | Formats and README | agent | COR-102-T1 | todo |
 
 ### COR-102-T1 Translate core
@@ -58,9 +58,9 @@ Scope its package paths as `callerenv` does.
 Its fixtures reject the known cases and accept catalog lookups, protocol identifiers, and packages outside that scope.
 Its first known cases are:
 
-- `sdk/extensionrepo/update.go`: lines 47, 51, 79, and 80
-- `sdk/extensionrepo/signoff.go`: line 140
-- `sdk/extensionrepo/release_install.go`: lines 50, 87, and 94
+- `sdk/providerrepo/update.go`: lines 47, 51, 79, and 80
+- `sdk/providerrepo/signoff.go`: line 140
+- `sdk/providerrepo/release_install.go`: lines 50, 87, and 94
 - `internal/cli/values.go`: lines 98-152
 
 Move those strings into their owner's catalog before translating them.
@@ -69,14 +69,14 @@ A complete `fr-CA` catalog for core and for the SDK, which renders the help page
 A confirmation shows `[o/N]` and accepts `o` and `oui`.
 Each templated message keeps its fields, flags, paths, and placeholders.
 Assert a `fr-CA.toml` for each owner, since parity passes without one.
-`TestMatch` expects `fr-CA`, and `extension_help.txtar` changes where French help expects English completion text.
+`TestMatch` expects `fr-CA`, and `provider_help.txtar` changes where French help expects English completion text.
 
-### COR-102-T2 Translate shipped first-party extensions
+### COR-102-T2 Translate shipped first-party providers
 
-- **Read:** [Extensions](../north-star/contract/extensions.md)
-- **Proves:** `testdata/script/language_fr_extensions.txtar`
+- **Read:** [Providers](../north-star/contract/providers.md)
+- **Proves:** `testdata/script/language_fr_providers.txtar`
 
-A complete `fr-CA` catalog for each shipped first-party extension.
+A complete `fr-CA` catalog for each shipped first-party provider.
 Under `en`, `en-XA`, and `fr-CA`, one call gives the same exit, `ok`, codes, `next`, numbers, enums, and run IDs.
 
 ### COR-102-T3 Formats and README
@@ -100,6 +100,6 @@ Revisit condition: A user asks, or `fr-CA` proves the workflow.
 
 ### Catalog folders
 
-One folder per language, such as `locales/en/`, lets a catalog split under the size limit. [Text of an extension](../north-star/contract/text-of-an-extension.md) asks for one file per language, so `just limits` skips catalogs.
+One folder per language, such as `locales/en/`, lets a catalog split under the size limit. [Text of a provider](../north-star/contract/text-of-a-provider.md) asks for one file per language, so `just limits` skips catalogs.
 
 Revisit condition: A catalog grows too large to read whole. The change needs a contract decision.

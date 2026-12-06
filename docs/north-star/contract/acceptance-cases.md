@@ -1,7 +1,7 @@
 # Acceptance cases
 
 This part says how a scenario declares an acceptance case, and what the test kit checks, as COR-104-T5 of [D068](../decisions/D068-verification-map.md) decides.
-The extension keeps the facts of its domain: its made inputs, its reader, its references, and its bad variants.
+The provider keeps the facts of its domain: its made inputs, its reader, its references, and its bad variants.
 The kit runs the reader, compares, and searches.
 
 ## A case
@@ -25,7 +25,7 @@ The archive also holds `show.sh`, `reference.txt`, and `bad.txt`. The made input
 `reads [-case <case>] [-limit <id>] [-private <text>]... <output> <reference> <bad> <reader> [<arg>...]` takes these parts:
 
 - **Output**: the primary output that the command wrote. When the answer is the output, `cp stdout answer.json` keeps it in a file first
-- **Reference**: the file that holds what the reader must print, byte for byte. The author writes it from the made input, without the extension
+- **Reference**: the file that holds what the reader must print, byte for byte. The author writes it from the made input, without the provider
 - **Bad**: a bad variant of the output, which a handler with the bug writes. Without an accepted privacy limit, a block that a reader needs stays raw in the bad variant
 - **Reader**: the program that reads the output, and its arguments. The word `{}` stands for the path of the file that it reads. Without that word, the kit adds the path as the last argument
 - `-private`: a text of the made input that the output must not hold. Give it once for each text

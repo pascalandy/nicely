@@ -104,7 +104,7 @@ func TestDetectMode(t *testing.T) {
 	}
 }
 
-func TestAnExtensionsOwnCodesCompeteInTheOrderOfOutput(t *testing.T) {
+func TestAProvidersOwnCodesCompeteInTheOrderOfOutput(t *testing.T) {
 	m := Manifest{Domain: "hello", Errors: []OwnCode{{"HELLO_GRUMPY", ExitRuntime}, {"HELLO_LOCKED", ExitHuman}, {"HELLO_ODD", ExitUsage}}}
 	r := m.Registry()
 	cases := []struct {
@@ -128,7 +128,7 @@ func TestAnExtensionsOwnCodesCompeteInTheOrderOfOutput(t *testing.T) {
 	}
 	a := r.Finish(Outcome{Warnings: []Problem{fail("HELLO_UNNAMED")}}, summary)
 	if !a.OK() {
-		t.Errorf("a warning of the extension changed the verdict to %+v", a.Verdict)
+		t.Errorf("a warning of the provider changed the verdict to %+v", a.Verdict)
 	}
 }
 

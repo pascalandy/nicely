@@ -4,12 +4,12 @@ The kit runs every manifest example in its own scratch configuration, before the
 It adds `--dry-run` when the example's command supports that mode, including examples declared on a parent command.
 Without that mode, it runs only commands whose `effects` explicitly declare `paid = false`.
 A missing effects declaration permits no assumption.
-Each skipped example prints its reason, including commands outside the extension's manifest.
-The template's `just check` runs tests through `extensionrepo.Test`, which keeps package list output without `-v`.
+Each skipped example prints its reason, including commands outside the provider's manifest.
+The template's `just check` runs tests through `providerrepo.Test`, which keeps package list output without `-v`.
 The SDK wrapper prints collected notices to stderr after the tests, including when tests fail.
 It preserves their exit code and keeps stdout valid for `go test -json`.
 Core keeps Go's result cache and uses the rendered template sample to check notices.
-`extensionrepo.Notice(message)` collects one notice for that run and returns any write error.
+`providerrepo.Notice(message)` collects one notice for that run and returns any write error.
 Without the wrapper, it prints to test output, which Go can hide for passing packages.
 Other kit checks use this path for notices, including each declared code's `untested` reason after the scenarios.
 

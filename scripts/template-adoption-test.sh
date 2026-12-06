@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Sourced by template-test.sh to prove that an extension of a template before
+# Sourced by template-test.sh to prove that a provider of a template before
 # just finish adopts it after just update (#427). It uses the update helpers
 # of template-update-test.sh and the finish and signoff helpers.
 # shellcheck disable=SC2154 # fct_main sets root in template-test.sh.
 
-# fct_test_adoption carries an extension that works at v0.23.4, before just
-# finish, to this checkout, and runs its first build as the nicely-extension
+# fct_test_adoption carries a provider that works at v0.23.4, before just
+# finish, to this checkout, and runs its first build as the nicely-provider-template
 # skill says (#427). Its first build starts at the update commit, its intake
 # reads its current spec.md, and just signoff passes. In that build, a fix
 # that belongs to sdk/wrap waits under **Limits.** with its issue (#407).
@@ -26,19 +26,25 @@ fct_test_adoption() {
 		grep -v '^Fill:' "${repo}/${file}" >"${scratch}/form.md"
 		mv "${scratch}/form.md" "${repo}/${file}"
 	done
-	fct_commit 'a working extension at v0.23.4'
+	fct_commit 'a working provider at v0.23.4'
 
 	fct_copy_source "${src}"
 	fct_revision "${version}"
 	status=0
-	fct_update "${version}" || status=$?
+	# The update recipe of v0.23.4 names the old path of the updater, so the update starts with the bootstrap.
+	fct_bootstrap "${version}" || status=$?
 	# The template brings its new Fill: lines into the filled spec.md. The author keeps them, for the first build.
-	[[ "${status}" == 1 ]] || fct_fail "just update ${version} exits ${status}, want 1 on the conflict of the filled spec.md"
+	[[ "${status}" == 1 ]] || fct_fail "the bootstrap of ${version} exits ${status}, want 1 on the conflict of the filled spec.md"
 	fct_said '  spec.md'
 	recovery="$(sed -n '/^  go -C /s/^  //p' "${scratch}/update.out")"
 	awk '/^<<<<<<< /{ before = 1; next } /^=======$/{ before = 0; next } /^>>>>>>> /{ next } !before' "${repo}/spec.md" >"${scratch}/form.md"
 	mv "${scratch}/form.md" "${repo}/spec.md"
-	git -C "${repo}" add spec.md
+	# The rename to provider changes Fill: lines that the author deleted. The author keeps them deleted.
+	for file in vision.md qa.md; do
+		awk '/^<<<<<<< /{ next } /^=======$/{ after = 1; next } /^>>>>>>> /{ after = 0; next } !after' "${repo}/${file}" >"${scratch}/form.md"
+		mv "${scratch}/form.md" "${repo}/${file}"
+	done
+	git -C "${repo}" add spec.md vision.md qa.md
 	(cd "${repo}" && bash -c "${recovery}") >"${scratch}/update.out" 2>&1 || {
 		cat "${scratch}/update.out" >&2
 		fct_fail "the continuation of just update ${version} failed"
@@ -49,7 +55,7 @@ fct_test_adoption() {
 	# Step 1: the intake reads the current spec.md, at the update commit.
 	grep -v '^# Fill:' "${repo}/intake.toml" >"${scratch}/form.md"
 	mv "${scratch}/form.md" "${repo}/intake.toml"
-	printf '\n[[facts]]\nkind = "sourced"\nstatement = "Failures: a missing file is USAGE_INVALID, and a timeout is RUNTIME, whose answer sdk/wrap writes"\nsource = "spec.md of this extension"\nrevision = "%s"\nread = "Failures of ncly probe inspect"\n' "${update}" >>"${repo}/intake.toml"
+	printf '\n[[facts]]\nkind = "sourced"\nstatement = "Failures: a missing file is USAGE_INVALID, and a timeout is RUNTIME, whose answer sdk/wrap writes"\nsource = "spec.md of this provider"\nrevision = "%s"\nread = "Failures of ncly probe inspect"\n' "${update}" >>"${repo}/intake.toml"
 	(cd "${repo}" && just records) >"${scratch}/records.out" 2>&1 || {
 		cat "${scratch}/records.out" >&2
 		fct_fail 'just records failed after the update'
@@ -92,5 +98,5 @@ fct_test_adoption() {
 		fct_fail 'just signoff failed on the first build after the update'
 	fi
 	fct_has "${scratch}/signoff.out" "Signed off on $(git -C "${repo}" rev-parse HEAD)"
-	printf 'an extension of v0.23.4 adopts just finish through its first build after just update %s\n' "${version}"
+	printf 'a provider of v0.23.4 adopts just finish through its first build after just update %s\n' "${version}"
 }

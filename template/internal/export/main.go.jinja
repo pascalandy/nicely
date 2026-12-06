@@ -3,11 +3,11 @@
 package main
 
 import (
-	"github.com/pascalandy/nicely/sdk/extensionrepo"
+	"github.com/pascalandy/nicely/sdk/providerrepo"
 
 	ext "{{ module }}"
 )
 
 func main() {
-	extensionrepo.Main(ext.Extension)
+	providerrepo.Main(ext.Provider)
 }

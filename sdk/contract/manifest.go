@@ -14,7 +14,7 @@ import (
 // ManifestFormat is the only manifest format that this version reads.
 const ManifestFormat = 1
 
-// Manifest declares an extension's commands and its own codes, as the
+// Manifest declares a provider's commands and its own codes, as the
 // Manifest section of contract.md defines.
 type Manifest struct {
 	Domain   string
@@ -116,10 +116,10 @@ var (
 	configWord = regexp.MustCompile(`^[a-z][a-z0-9_-]*$`)
 )
 
-// ParseManifest reads an extension manifest and checks
+// ParseManifest reads a provider manifest and checks
 // every rule of the Manifest section of contract.md, except the catalog IDs,
 // which need the catalog. An empty slug takes the identity that the manifest
-// declares, as for an extension whose manifest is embedded. The versions
+// declares, as for a provider whose manifest is embedded. The versions
 // come first, so a manifest of another format is rejected before its other
 // keys are read.
 func ParseManifest(data []byte, slug string) (Manifest, error) {

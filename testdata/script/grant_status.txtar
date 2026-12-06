@@ -1,6 +1,6 @@
 # Each entry of ncly auth status lists the grants of its service: one object per domain whose
-# extension declares it, in name order. status and the auth.<service> check of doctor fail with
-# KEY_NOT_GRANTED when the key is there and an extension that needs it lacks a grant, and doctor
+# provider declares it, in name order. status and the auth.<service> check of doctor fail with
+# KEY_NOT_GRANTED when the key is there and a provider that needs it lacks a grant, and doctor
 # checks the grants in auth.grants, as Required keys defines. alpha declares deepgram and
 # openai, beta deepgram alone. The test keychain is the file $HOME/test-keychain.jsonl. The
 # fixtures append to $WORK/ran when they run, which they never may.
@@ -33,8 +33,8 @@ exec ncly describe doctor --json
 cp stdout describe-doctor.json
 schema doctor-every.json describe-doctor.json schema
 
-# Without the grant of one of the two extensions that declare it, the key fails both reports
-# with KEY_NOT_GRANTED, whose hint and next grant it to that extension
+# Without the grant of one of the two providers that declare it, the key fails both reports
+# with KEY_NOT_GRANTED, whose hint and next grant it to that provider
 exec ncly auth revoke deepgram beta --force --json
 exits 78 ncly auth status --json
 answer stdout report
@@ -48,7 +48,7 @@ exits 78 ncly doctor auth --json
 stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"KEY_NOT_GRANTED","message":"The key of deepgram is not granted to beta\.","hint":"ncly auth grant deepgram beta","next":\["ncly","auth","grant","deepgram","beta"\]\},\{"id":"auth\.openai","component":"auth","status":"pass",'
 
 # Without both grants, status names the first domain in name order, and doctor lists one entry
-# for each extension, in name order
+# for each provider, in name order
 exec ncly auth revoke deepgram alpha --force --json
 exits 78 ncly auth status --json
 stdout '\{"service":"deepgram","configured":true,"source":"env","code":"KEY_NOT_GRANTED","message":"The key of deepgram is not granted to alpha\.","hint":"ncly auth grant deepgram alpha","next":\["ncly","auth","grant","deepgram","alpha"\],"grants":\[\{"domain":"alpha","granted":false,"optional":false\},\{"domain":"beta","granted":false,"optional":false\}\]\}'
@@ -68,19 +68,19 @@ stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"AUTH_
 ! stdout KEY_NOT_GRANTED
 env DEEPGRAM_API_KEY=dg-env
 
-# A grant whose service the extension no longer declares, and one whose path no longer holds
-# the extension, are each a GRANT_UNUSED warning of auth.grants, whose hint and next revoke it.
+# A grant whose service the provider no longer declares, and one whose path no longer holds
+# the provider, are each a GRANT_UNUSED warning of auth.grants, whose hint and next revoke it.
 # A warning never fails the report, and status lists no unused grant
 exec /bin/sh -c '/usr/bin/sed "s|@WORK@|$WORK|g" unused.tmpl > "$STATE/grants.json"'
 exec ncly doctor auth --json
-stdout '\A\{"ok":true,"contract_version":1,"checks":\[\{"id":"auth\.keychain",[^}]*\},\{"id":"auth\.grants","component":"auth","status":"warn","code":"GRANT_UNUSED","message":"alpha no longer declares the key of mistral, which a grant gives it\.","hint":"ncly auth revoke mistral alpha","next":\["ncly","auth","revoke","mistral","alpha"\]\},\{"id":"auth\.grants","component":"auth","status":"warn","code":"GRANT_UNUSED","message":"The grant of the key of openai to gamma names '${WORK@R}'/bin/ncly-gamma, where no extension of gamma is now\.","hint":"ncly auth revoke openai gamma","next":\["ncly","auth","revoke","openai","gamma"\]\},\{"id":"auth\.deepgram","component":"auth","status":"pass",'
+stdout '\A\{"ok":true,"contract_version":1,"checks":\[\{"id":"auth\.keychain",[^}]*\},\{"id":"auth\.grants","component":"auth","status":"warn","code":"GRANT_UNUSED","message":"alpha no longer declares the key of mistral, which a grant gives it\.","hint":"ncly auth revoke mistral alpha","next":\["ncly","auth","revoke","mistral","alpha"\]\},\{"id":"auth\.grants","component":"auth","status":"warn","code":"GRANT_UNUSED","message":"The grant of the key of openai to gamma names '${WORK@R}'/bin/ncly-gamma, where no provider of gamma is now\.","hint":"ncly auth revoke openai gamma","next":\["ncly","auth","revoke","openai","gamma"\]\},\{"id":"auth\.deepgram","component":"auth","status":"pass",'
 cp stdout unused.json
 schema unused.json describe-doctor.json schema
 exec ncly auth status --json
 ! stdout 'mistral|gamma'
 exec ncly doctor auth
 stdout '^warn  auth\.grants    alpha no longer declares the key of mistral, which a grant gives it\.\n      GRANT_UNUSED   hint: ncly auth revoke mistral alpha\n'
-stdout '^warn  auth\.grants    The grant of the key of openai to gamma names '${WORK@R}'/bin/ncly-gamma, where no extension of gamma is now\.\n      GRANT_UNUSED   hint: ncly auth revoke openai gamma\n'
+stdout '^warn  auth\.grants    The grant of the key of openai to gamma names '${WORK@R}'/bin/ncly-gamma, where no provider of gamma is now\.\n      GRANT_UNUSED   hint: ncly auth revoke openai gamma\n'
 
 # A grants file that core cannot read fails status with CONFIG_INVALID, whose hint names the
 # file, and fails auth.grants with the same code, while the checks of the services judge their

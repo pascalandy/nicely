@@ -30,7 +30,7 @@ prepare() {
 	esac
 }
 
-# install_checkout installs ncly and the first-party extensions with just install, in the
+# install_checkout installs ncly and the first-party providers with just install, in the
 # scratch home, as a user installs them from a checkout.
 install_checkout() {
 	local run="$1" repo home gocache gomodcache gopath goenv
@@ -56,7 +56,7 @@ wrapper_path() {
 	sed -n "s/^PATH='\(.*\)'\$/\1/p" "$1/scratch/bin/ncly"
 }
 
-# prepare_agent installs ncly and the first-party extensions with install_checkout. It puts a
+# prepare_agent installs ncly and the first-party providers with install_checkout. It puts a
 # stub codex first in the wrapper's PATH, so no real Codex ever starts, and points the wrapper
 # at the installed ncly. The stub appends each call to evidence/codex-calls.txt, which outlives
 # the cleanup, and answers --version with codex-cli and $CODEX_STUB_VERSION, 0.163.0 by
@@ -96,7 +96,7 @@ STUB
 	log "the wrapper now runs $home/.local/bin/ncly, with the stub codex of $stub first in PATH"
 }
 
-# prepare_transcript installs ncly and the first-party extensions with install_checkout. It
+# prepare_transcript installs ncly and the first-party providers with install_checkout. It
 # links the real uv and Python 3.12 or later into scratch/tools, first in the wrapper's PATH, and
 # points the wrapper at the installed ncly. The engine then runs through them, with the empty uv
 # cache of the scratch home, which it fills from the network. The wrapper also sets the fake key

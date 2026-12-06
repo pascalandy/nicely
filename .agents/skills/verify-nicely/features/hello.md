@@ -1,18 +1,18 @@
 # hello
 
-`hello` is the Go fixture extension, installed by `just verify` as an external extension in the scratch data folder. A user finds it in `ncly --help`, runs its commands through `ncly hello`, reads its declarations in `ncly describe`, its skill in `ncly skill view hello`, and its source in `ncly doctor`. Other features, such as `auth`, build on this run.
+`hello` is the Go fixture provider, installed by `just verify` as an external provider in the scratch data folder. A user finds it in `ncly --help`, runs its commands through `ncly hello`, reads its declarations in `ncly describe`, its skill in `ncly skill view hello`, and its source in `ncly doctor`. Other features, such as `auth`, build on this run.
 
 ## Sub-features
 
-- `hello-discovery` lists `hello` under the extensions of `ncly --help`, from the scratch data folder
+- `hello-discovery` lists `hello` under the providers of `ncly --help`, from the scratch data folder
 - `hello-run` greets a name, as text and as JSON
 - `hello-warning` greets the world with the warning `HELLO_UNNAMED` and exit 0
-- `hello-error` refuses with the extension's own code `HELLO_GRUMPY` and exit 1
+- `hello-error` refuses with the provider's own code `HELLO_GRUMPY` and exit 1
 - `hello-report` answers a failed report on stdout with exit 78
 - `hello-count` counts the lines of a file with its embedded worker, which `bash` runs without the terminal through `sdk/wrap`
 - `hello-scan` scans a file with its embedded worker, whose progress on stdout `sdk/wrap` discards
 - `hello-describe` describes `hello run` with the source `extension`
-- `hello-skill` serves the skill installed beside the extension
+- `hello-skill` serves the skill installed beside the provider
 - `hello-form` asks for a missing skill name in the form for missing values on a real terminal, then prints `Next time:` and the full command, and fails with that command as its hint outside a terminal
 - `hello-doctor` reports where `hello` runs from, and the `bash` that `hello count` needs
 
@@ -34,7 +34,7 @@ Preconditions:
 
 - A new run from `just verify`, whose Doctor step passed
 
-- **Discovery.** Run `just verify step "$run" hello --help`. Exit 0, and the `EXTENSIONS` section lists `hello:  Greet people` beside `skill`.
+- **Discovery.** Run `just verify step "$run" hello --help`. Exit 0, and the `PROVIDERS` section lists `hello:  Greet people` beside `skill`.
 - **Help.** Run `just verify step "$run" hello hello --help`. Exit 0, and `COMMANDS` lists `check`, `count`, `pick`, `run`, `say`, `scan`, `staged`, and `wait`.
 - **Greet as text.** Run `just verify step "$run" hello hello run Ada`. Exit 0, stdout is `Hello, Ada!`, and stderr is empty.
 - **Greet as JSON.** Run `just verify step "$run" hello hello run Ada --json`. Exit 0, and stdout is `{"ok":true,"contract_version":1,"greeting":"Hello, Ada!"}`.

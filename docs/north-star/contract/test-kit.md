@@ -1,13 +1,13 @@
 # Test kit
 
-[Extension identity](extension-identity.md) defines the slug and root used below.
+[Provider identity](provider-identity.md) defines the slug and root used below.
 `<root>` stands for one or two command words, not a slug word.
 The kit matches the complete root when it checks scenario coverage and skill commands.
 
-This part says what the SDK's test kit runs and checks in an extension repository, as [D063](../decisions/D063-sdk-test-kit.md) decides. The kit is the package `sdk/extensiontest`. `go test ./...` runs it with no Nicely checkout and no import of core's `internal/`. One test of the repository calls it:
+This part says what the SDK's test kit runs and checks in a provider repository, as [D063](../decisions/D063-sdk-test-kit.md) decides. The kit is the package `sdk/providertest`. `go test ./...` runs it with no Nicely checkout and no import of core's `internal/`. One test of the repository calls it:
 
 ```go
-func TestExtension(t *testing.T) { extensiontest.Run(t, Extension) }
+func TestProvider(t *testing.T) { providertest.Run(t, Provider) }
 ```
 
 ## What it runs
@@ -15,7 +15,7 @@ func TestExtension(t *testing.T) { extensiontest.Run(t, Extension) }
 - The real `ncly-<slug>`, built from `cmd/ncly-<slug>/`, with the sidecars that `Export` writes, installed in scratch folders
 - The `ncly` that `go tool ncly` builds from the Nicely version of `go.mod`, whose `tool` line names `github.com/pascalandy/nicely/cmd/ncly`
 - The scenarios of `testdata/script/`, in an [owned](owned-runs.md) scratch run with a scratch `HOME` and scratch XDG folders. They call no paid service and read no real keychain
-- A `PATH` without any folder of the caller that holds an `ncly-*` file, so discovery finds only the extension under test
+- A `PATH` without any folder of the caller that holds an `ncly-*` file, so discovery finds only the provider under test
 - A fake child program, which the kit builds from Go source, because a Go module zip keeps no executable bit
 - On Linux, the guard, which the kit builds from Go source too. It supervises the calls of [Publication helpers](publication-helpers.md)
 
@@ -27,7 +27,7 @@ A scratch `HOME` does not hide the OS keychain. `ncly` reads it only when the va
 
 ## What it checks
 
-- `extension.Check`, and a skill named after the slug, which every external extension ships, as [Extensions](extensions.md) defines
+- `provider.Check`, and a skill named after the slug, which every external provider ships, as [Providers](providers.md) defines
 - Each answer of a call through `ncly` or `ncly-<slug>`, for a success and for a failure. Its schema is the one that `contract.AnswerSchema` builds from the command's declaration
 - No scenario runs `ncly` or `ncly-<slug>` through `exec` in the foreground, by name or by path, which would skip the answer check. The kit splits each line into words as testscript does, so quotes and comments hide no call. A background call, which ends with `&`, keeps `exec`, and the kit does not check its answer
 - Each runnable command has a recorded call through `ncly`, `ncly-<slug>`, `exits`, `signal`, `appears`, `refuses`, `predicts`, `keeps`, or `holds` after its answer passes validation
@@ -40,13 +40,13 @@ A scratch `HOME` does not hide the OS keychain. `ncly` reads it only when the va
 - Each `reads` case reads the output with its reader, compares the reference, searches each private text, and requires its bad variant to fail. After all scenarios, each Output case of `## Case matrix` needs a case, as [Acceptance cases](acceptance-cases.md) says
 - `## Publication` of `spec.md` declares each mode of each command that may write a user file, and the manifest agrees, as [Publication declaration](publication.md) says. After all scenarios, a check proves each obligation, or a reason covers it
 - Each line of Failures and of Acceptance in `spec.md` starts with its own spec ID, and a test claims each ID, as [Spec IDs](#spec-ids) says. Each claim names an ID of `spec.md`
-- The skill names no `ncly <root>` command that the manifest lacks. Core's commands and commands outside that root stay free to mention, including sibling extensions
+- The skill names no `ncly <root>` command that the manifest lacks. Core's commands and commands outside that root stay free to mention, including sibling providers
 - When the repository holds `.copier-answers.yml`, its `_commit`, the Nicely version of the template, equals the one in `go.mod`. For a development build, both name one commit. The failure says to run `just update <version>`
 
 The skill check matches literal `ncly <root> ...` text and parses no shell or Markdown.
 Each failure names the file, the missing link, and its fix.
-The fixture extension repository in `testdata/extensions/standalone/` proves each check.
-`testdata/extensions/standalone-named/` proves the named-extension checks, and Nicely's `just test`, `just lint`, `just fmt-check`, and `just tidy-check` cover both modules.
+The fixture provider repository in `testdata/providers/standalone/` proves each check.
+`testdata/providers/standalone-named/` proves the named-provider checks, and Nicely's `just test`, `just lint`, `just fmt-check`, and `just tidy-check` cover both modules.
 
 The kit proves the declared cases. Whether a claimed test proves its line, and whether a command has a hidden effect, stay judgments for the author and the reviewer.
 
@@ -58,7 +58,7 @@ An acceptance case makes the same check on a made input, and the kit runs it, as
 ### Acceptance test files
 
 Each case of the Output group of [Generic cases](generic-cases.md) that applies to the command needs a test file (#420).
-A scenario makes that file in the extension's own domain.
+A scenario makes that file in the provider's own domain.
 `reads` proves its safe outcome, or the declared outcome of an accepted privacy limit, with an independent reader.
 [Acceptance cases](acceptance-cases.md) defines this check. Two cases need more:
 
@@ -96,7 +96,7 @@ The check leaves runtime prefix admission unchanged.
 
 An `untested` declaration defers its code coverage and gives a reason with an issue URL.
 The reviewer approves each deferral.
-After all scenarios finish, the kit prints each deferral through `extensionrepo.Notice`, including its declaration position and reason.
+After all scenarios finish, the kit prints each deferral through `providerrepo.Notice`, including its declaration position and reason.
 The template's plain `just check` prints these reservations for the [UAT report](../../qa/protocol.md#report).
 Other runners use `Coverage.Reservations` after their scenarios.
 Each missing observation names its declaration position, kind, code, command, mode, and fix.

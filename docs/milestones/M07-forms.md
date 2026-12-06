@@ -43,7 +43,7 @@ In interactive mode, `ncly auth login` asks for the key in a masked field, and a
 
 ### M07-T4 Styled reports and skill view
 
-- **Read:** [ncly skill](../../extensions/skill/spec.md#ncly-skill), [ncly auth](../north-star/core-spec.md#ncly-auth), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Output](../north-star/contract/output.md)
+- **Read:** [ncly skill](../../providers/skill/spec.md#ncly-skill), [ncly auth](../north-star/core-spec.md#ncly-auth), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Output](../north-star/contract/output.md)
 - **Proves:** `testdata/script/styles.txtar`
 
 `skill list`, `auth status`, and the doctor report use the picked styles on a terminal, and plain text elsewhere. `skill view` renders its Markdown through Glamour in interactive mode.

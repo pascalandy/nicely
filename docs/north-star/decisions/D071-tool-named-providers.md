@@ -7,7 +7,7 @@ Alchemy names its core `Command` and `ai` providers by their job in the same way
 
 The manifest keys `domain` and `name` collapse into this one name.
 The contract change that removes the split comes after the first pilot of [D073](D073-providers-in-the-repository.md).
-Until then, [Extension identity](../contract/extension-identity.md) keeps the split, and its rule that neither part names the wrapped tool.
+Until then, [Extension identity](../contract/provider-identity.md) keeps the split, and its rule that neither part names the wrapped tool.
 
 **Why.** An agent that knows a tool finds its provider under the same word.
 A family word such as `media` hides which tool answers a command.

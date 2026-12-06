@@ -12,15 +12,15 @@ This part of the [core rule index](README.md) holds S60 to S64, the rules of the
 | S64 | While the worker waits after a partial staged write, the public path keeps its state before the call | [Publication helpers][helpers] | [holds.go][holds], [holds test][holds-test] |
 
 [helpers]: ../contract/publication-helpers.md
-[guard]: ../../../sdk/extensiontest/guard/main.go
-[guard-linux]: ../../../sdk/extensiontest/guard/guard_linux.go
-[guard-watch]: ../../../sdk/extensiontest/guard/watch_linux.go
-[guarded]: ../../../sdk/extensiontest/guarded.go
-[keeps]: ../../../sdk/extensiontest/keeps.go
-[holds]: ../../../sdk/extensiontest/holds.go
-[predicts]: ../../../sdk/extensiontest/predicts.go
-[publication-report]: ../../../sdk/extensiontest/publication_report.go
-[guarded-test]: ../../../sdk/extensiontest/guarded_test.go
-[keeps-test]: ../../../sdk/extensiontest/keeps_test.go
-[holds-test]: ../../../sdk/extensiontest/holds_test.go
-[paired-test]: ../../../sdk/extensiontest/paired_test.go
+[guard]: ../../../sdk/providertest/guard/main.go
+[guard-linux]: ../../../sdk/providertest/guard/guard_linux.go
+[guard-watch]: ../../../sdk/providertest/guard/watch_linux.go
+[guarded]: ../../../sdk/providertest/guarded.go
+[keeps]: ../../../sdk/providertest/keeps.go
+[holds]: ../../../sdk/providertest/holds.go
+[predicts]: ../../../sdk/providertest/predicts.go
+[publication-report]: ../../../sdk/providertest/publication_report.go
+[guarded-test]: ../../../sdk/providertest/guarded_test.go
+[keeps-test]: ../../../sdk/providertest/keeps_test.go
+[holds-test]: ../../../sdk/providertest/holds_test.go
+[paired-test]: ../../../sdk/providertest/paired_test.go

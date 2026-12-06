@@ -30,7 +30,7 @@ Fix documentation errors in the commit that introduces them. `just test` checks 
 
 Use ASD-STE100 Issue 9 writing practices for English prose. Procedures use imperative sentences, one instruction each, at most 20 words. Descriptive sentences have one topic and at most 25 words. Preserve exact command syntax and identifiers.
 
-`just limits` refuses a new or changed sentence over 25 words in Markdown or in a full-line Go comment. It reads the `.jinja` sources of the extension template the same way.
+`just limits` refuses a new or changed sentence over 25 words in Markdown or in a full-line Go comment. It reads the `.jinja` sources of the provider template the same way.
 
 ## Follow serious CLIs where the specs are silent
 
@@ -40,7 +40,7 @@ Where the specs are silent on CLI design, follow what serious CLIs agree on, suc
 
 Always use `uv` for Python execution, environments, and dependencies.
 Keep the tool and package pins in `just python` and the script's dependency metadata.
-Select the Python version from `extensions/transcript/python/transcript.py`.
+Select the Python version from `providers/transcript/python/transcript.py`.
 Run checks that spawn Python inside that uv-selected environment.
 For the current minimum, run `uv run --no-project --python 3.12 just check`.
 Use the same prefix for `just test`, `just scenario`, and `just signoff`.
@@ -60,7 +60,7 @@ Fix review findings on their pull request's branch. A finding about behavior get
 
 For one branch, rebase onto `origin/main`, push with `--no-verify --force-with-lease`, and run `just signoff`. Then push the SHA of its `Signed off on <sha>` line with `git push --no-verify origin <sha>:main`.
 
-`just merge` does these steps for one rebased and pushed branch. It runs `just signoff` when the head has no green `signoff` status. Then it pushes the signed SHA to `main`. Then it updates the nicely clone on om1, mbp, and the Mini. On each machine, `just fleet-apply` then installs `ncly` and the first-party extensions of that commit. A machine whose `ncly` comes from Homebrew alone keeps it, like a user's machine.
+`just merge` does these steps for one rebased and pushed branch. It runs `just signoff` when the head has no green `signoff` status. Then it pushes the signed SHA to `main`. Then it updates the nicely clone on om1, mbp, and the Mini. On each machine, `just fleet-apply` then installs `ncly` and the first-party providers of that commit. A machine whose `ncly` comes from Homebrew alone keeps it, like a user's machine.
 
 These pushes skip the pre-push `just test`, because `just signoff` checks that commit. `main` receives only that signed SHA, even when the branch moves later. An admin push bypasses the `signoff` ruleset, so never push the branch name to `main`. Every other push keeps the hook.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sourced by template-test.sh to prove the files and the recipes that a
-# rendered repository adds to the extension.
+# rendered repository adds to the provider.
 
 # shellcheck source=scripts/template-install-test.sh
 source "${BASH_SOURCE[0]%/*}/template-install-test.sh"
@@ -28,7 +28,7 @@ fct_test_files() {
 
 # fct_test_analyzers proves that just check runs the analyzers of the pinned
 # SDK on the code of the author. Its probe repeats the line that 3e6a4eff
-# removed from extensions/agent/execute.go.
+# removed from providers/agent/execute.go.
 fct_test_analyzers() {
 	local repo="${1}" scratch="${2}" domain="${3}" probe="${1}/analyzer_probe.go"
 	printf 'package %s\n\nimport (\n\t"context"\n\t"io"\n\n\t"github.com/pascalandy/nicely/sdk/runner"\n)\n\nfunc probe(ctx context.Context, path string) error {\n\t_, err := runner.Run(ctx, runner.Program{Path: path, Stdout: io.Discard})\n\treturn err\n}\n' "${domain}" >"${probe}"

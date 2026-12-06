@@ -10,8 +10,8 @@ import (
 	"strings"
 )
 
-// Reply is what an extension wrote under --json, as core holds it once the
-// extension has exited.
+// Reply is what a provider wrote under --json, as core holds it once the
+// provider has exited.
 type Reply struct {
 	Exit   int
 	Stdout []byte
@@ -25,9 +25,9 @@ func (r Reply) OnStdout(kind ResultKind) bool {
 	return r.Exit == int(ExitOK) || (kind == ResultReport && r.Exit == int(ExitHuman) && len(r.Stdout) > 0)
 }
 
-// ExtensionAnswer is an answer that passed the answer check.
-type ExtensionAnswer struct {
-	// Line is the answer as the extension wrote it, on the stream that
+// ProviderAnswer is an answer that passed the answer check.
+type ProviderAnswer struct {
+	// Line is the answer as the provider wrote it, on the stream that
 	// OnStdout names.
 	Line []byte
 	keys map[string]json.RawMessage
@@ -37,7 +37,7 @@ type ExtensionAnswer struct {
 // error with lead's code first, and every other key kept, so the caller
 // keeps the data of the work that happened, as Output in contract.md asks.
 // lead goes first when the answer holds no error with its code.
-func (a ExtensionAnswer) Failed(lead Problem) ([]byte, error) {
+func (a ProviderAnswer) Failed(lead Problem) ([]byte, error) {
 	var errs []json.RawMessage
 	if raw, present := a.keys["errors"]; present {
 		if err := json.Unmarshal(raw, &errs); err != nil {
@@ -77,16 +77,16 @@ func (a ExtensionAnswer) Failed(lead Problem) ([]byte, error) {
 }
 
 // CheckAnswer applies the rules of Answer check in contract.md to the reply
-// of a command of the extension that the manifest declares. A broken rule
+// of a command of the provider that the manifest declares. A broken rule
 // returns a *RuleError.
-func CheckAnswer(m Manifest, kind ResultKind, r Reply) (ExtensionAnswer, error) {
+func CheckAnswer(m Manifest, kind ResultKind, r Reply) (ProviderAnswer, error) {
 	exit := ExitCode(r.Exit)
-	fail := func(rule string, data ...map[string]any) (ExtensionAnswer, error) {
+	fail := func(rule string, data ...map[string]any) (ProviderAnswer, error) {
 		all := map[string]any{"Domain": m.Slug(), "Exit": r.Exit}
 		for _, more := range data {
 			maps.Copy(all, more)
 		}
-		return ExtensionAnswer{}, broken(rule, all)
+		return ProviderAnswer{}, broken(rule, all)
 	}
 	if !exit.Known() {
 		return fail("extension.answer_exit")
@@ -165,7 +165,7 @@ func CheckAnswer(m Manifest, kind ResultKind, r Reply) (ExtensionAnswer, error) 
 			}
 		}
 	}
-	return ExtensionAnswer{Line: line, keys: keys}, nil
+	return ProviderAnswer{Line: line, keys: keys}, nil
 }
 
 // cautious ranks an exit code by caution, as Output in contract.md orders

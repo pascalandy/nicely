@@ -10,7 +10,7 @@ An agent wraps a script from a fresh template repository, runs its tests there, 
 ## Scope
 
 Pascal settled the requirements in [#273](https://github.com/pascalandy/nicely/issues/273) on 2026-10-20.
-[Extensions](../north-star/contract/extensions.md) holds the rules of an extension repository and the bar, "What a great extension does".
+[Extensions](../north-star/contract/providers.md) holds the rules of an extension repository and the bar, "What a great extension does".
 Core gains no command: an extension installs from its own repository, and its repository tests itself.
 Taps, other languages for an extension, and a cache for workers stay in [backlog](../backlog/README.md).
 A small personal script becomes the first extension built from the released template, before the author guide.
@@ -38,7 +38,7 @@ Write the specs that the cards below read, and move the milestone and contributo
 
 ### M18-T3 Publish the SDK test kit
 
-- **Read:** [Test kit](../north-star/contract/test-kit.md), [Extension repository](../north-star/contract/extensions.md#extension-repository), [SDK](../north-star/contract/sdk.md), [Compatibility](../north-star/contract/compatibility.md), [D063](../north-star/decisions/D063-sdk-test-kit.md)
+- **Read:** [Test kit](../north-star/contract/test-kit.md), [Extension repository](../north-star/contract/providers.md#provider-repository), [SDK](../north-star/contract/sdk.md), [Compatibility](../north-star/contract/compatibility.md), [D063](../north-star/decisions/D063-sdk-test-kit.md)
 - **Proves:** `sdk/extensiontest/`, through `testdata/extensions/standalone/`, a fixture module with its own go.mod whose go test runs the kit against go tool ncly. It covers the link checks, the version check, and key cases that never read the keychain, and it settles Lip Gloss
 
 Add `sdk/extensiontest`, and `Export` in `sdk/extension`, which writes the sidecars of an `extension.Extension` value. The scratch install of the kit uses `Export`, so the sidecars come from the build under test.
@@ -67,18 +67,18 @@ Once this card ships, remove from the docs each marker that names M18-T4, such a
 
 ### M18-T5 Release the Copier template and the skill entry
 
-- **Read:** [Extension repository](../north-star/contract/extensions.md#extension-repository), [What a great extension does](../north-star/contract/extensions.md#what-a-great-extension-does), [Test kit](../north-star/contract/test-kit.md), [Wrapped programs](../north-star/contract/wrap.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../extensions/skill/spec.md#ncly-skill)
+- **Read:** [Extension repository](../north-star/contract/providers.md#provider-repository), [What a great extension does](../north-star/contract/providers.md#what-a-great-provider-does), [Test kit](../north-star/contract/test-kit.md), [Wrapped programs](../north-star/contract/wrap.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
 - **Proves:** `copier.yml`, `template/`, and `scripts/template-test.sh`. Nicely's just check renders the template, and the rendered repository passes go mod tidy, just check, and just install into scratch folders. just update carries a customized repository to the next template revision, and keeps the author's edits. On a conflict, it stops before go get
 
 Add `copier.yml` at the root, whose `_subdirectory` points at `template/`. The template has no tasks and no migrations, so Copier needs no `--trust`. Give each Go file of the template the `.jinja` suffix, so the `./...` of Nicely's module never builds it. An agent creates a repository without prompts, with a pinned Copier: `copier copy --vcs-ref v<nicely-version> --defaults`, and `--data` for the domain and the module.
 
-The template renders the layout of [Extension repository](../north-star/contract/extensions.md#extension-repository), with `vision.md` and `spec.md` written as forms to fill. It adds `extension_test.go`, which calls the test kit, `lefthook.yml`, which runs just check before each push, and `.copier-answers.yml`. Its `go.mod` holds `tool github.com/pascalandy/nicely/cmd/ncly`, and it ships no GitHub workflow. Its example command, `inspect`, wraps a short standard-library Python worker that returns the size and the line count of a file. Seed its scenarios with the cases of [Wrapped programs](../north-star/contract/wrap.md).
+The template renders the layout of [Extension repository](../north-star/contract/providers.md#provider-repository), with `vision.md` and `spec.md` written as forms to fill. It adds `extension_test.go`, which calls the test kit, `lefthook.yml`, which runs just check before each push, and `.copier-answers.yml`. Its `go.mod` holds `tool github.com/pascalandy/nicely/cmd/ncly`, and it ships no GitHub workflow. Its example command, `inspect`, wraps a short standard-library Python worker that returns the size and the line count of a file. Seed its scenarios with the cases of [Wrapped programs](../north-star/contract/wrap.md).
 
 just check of the rendered repository adds go mod tidy -diff, formatting, and lint to go test. just update needs a clean Git tree. It runs copier update, then go get of that Nicely version and go mod tidy, then just check. Copier writes a conflict as markers and can still exit 0. The recipe therefore looks for markers, `.rej` files, and unmerged index entries before it touches `go.mod`. On a conflict, it stops and prints the three commands that finish the update. When Copier fails or stops, the files can be incomplete without a marker. The recipe then tells the author to return to the commit before the update, remove the files that it added, and run it again. It never resets, stashes, or commits.
 
 The template's authoring skill, in `.agents/skills/nicely-extension/`, covers the intake, the choice of operations, the readiness review, the error mapping, and the verification. The readiness review runs only when the user asks for it. Each finding names its evidence, the command that it affects, its consequence, its severity, who can fix it, and the smallest fix. The review ends with one verdict: ready, ready with stated limits, or needs work. Accepted limits go into `spec.md`. Declining the review never waives a check of the contract. The review never rejects a script for being small, young, or private.
 
-The bundled `nicely` skill gains an entry that gives the template command and links [Extensions](../north-star/contract/extensions.md). Carry the Lip Gloss choice of M18-T3 into the template. Once this card ships, remove from the docs each marker that names M18-T5, such as "from M18-T5".
+The bundled `nicely` skill gains an entry that gives the template command and links [Extensions](../north-star/contract/providers.md). Carry the Lip Gloss choice of M18-T3 into the template. Once this card ships, remove from the docs each marker that names M18-T5, such as "from M18-T5".
 
 ## After this milestone
 

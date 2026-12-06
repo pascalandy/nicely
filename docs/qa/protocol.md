@@ -1,13 +1,13 @@
 # UAT protocol
 
-This file answers one question: how is a UAT of any extension run so that it can be repeated? The `qa.md` of each extension adds only its deltas. [north-star.md](north-star.md) says what every UAT aims for.
+This file answers one question: how is a UAT of any provider run so that it can be repeated? The `qa.md` of each provider adds only its deltas. [north-star.md](north-star.md) says what every UAT aims for.
 
 ## Fixed rules
 
 - **Hosts.** Run on the macOS test host and on the Linux test host, never on the author's workstation. Name the host in the issue body, never in its title.
 - **Paid calls.** A demo call to Codex uses `gpt-6-luna` at effort `low`. It was the cheapest model that Codex listed on 2026-10-29.
 - **Runner.** An agent runs each UAT by default, on macOS too, with screen control such as `cua`. It calls a human only for a case of [Human escalation](#human-escalation).
-- **Install.** Install the extension from its release tag, with the commands of its `README.md`. Record the versions of `ncly`, the tag, its commit, and the wrapped program. To keep the host's own install, or to test `ncly` from `main`, install as [Isolated install](#isolated-install) says.
+- **Install.** Install the provider from its release tag, with the commands of its `README.md`. Record the versions of `ncly`, the tag, its commit, and the wrapped program. To keep the host's own install, or to test `ncly` from `main`, install as [Isolated install](#isolated-install) says.
 - **Fixtures.** Real data is a prerequisite that the issue names. Originals stay read-only and locked, as [fixtures.md](fixtures.md) says.
 - **Deletion.** Move work folders to the trash. Never modify or unlock an original.
 
@@ -18,8 +18,8 @@ This file answers one question: how is a UAT of any extension run so that it can
 3. **Discovery.** Give a fresh agent one sentence, without hints or `NCLY_*` variables. Its instructions hold only the agent line of the [README](../../README.md). It must reach the command through `ncly skill view nicely` and `ncly describe`.
 4. **Dry run.** When the command has a dry run, it comes before the run and passes on valid input.
 5. **Run.** Keep the `--json` answer, the exit code, stdout, and stderr.
-6. **Independent check.** Check the output with a third-party tool, never with the extension.
-7. **Error cases.** Run each invalid input of the extension's `qa.md`, as a run, and as a dry run when the command has one.
+6. **Independent check.** Check the output with a third-party tool, never with the provider.
+7. **Error cases.** Run each invalid input of the provider's `qa.md`, as a run, and as a dry run when the command has one.
 8. **Original.** Check that its checksum and its lock are unchanged.
 9. **Evidence.** Keep it in `~/.cache/ncly-uat-<issue>-runs/<run>/`. Then move the work folder to the trash.
 
@@ -27,12 +27,12 @@ Make at least 3 runs, to measure discovery and determinism.
 
 ## Isolated install
 
-An isolated install leaves the host's `ncly`, extensions, config, and keys unchanged. `just acceptance` in an extension repository does these steps itself.
+An isolated install leaves the host's `ncly`, providers, config, and keys unchanged. `just acceptance` in a provider repository does these steps itself.
 
 1. **Tools first.** Before you change a variable, find the path of `just` and `go`: `mise which just` for a tool that mise installed, else `command -v just`. Call those paths. Once `XDG_CONFIG_HOME` moves, a shim of mise outside a folder that pins the tool fails with `No version is set for shim`.
 2. **Scratch folders.** Create one folder with `mktemp -d`. Point `XDG_BIN_HOME`, `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME`, and `XDG_CACHE_HOME` to subfolders of it.
-3. **`ncly` from `main`.** In a Nicely checkout of `origin/main`, run `just install ncly`, and put the folder of `XDG_BIN_HOME` first in `PATH`. Add the first-party extensions that the UAT needs, such as `just install ncly agent`. Record `ncly --version`.
-4. **The extension.** Run `just install` in its clone, under the same variables. It installs into the scratch data folder.
+3. **`ncly` from `main`.** In a Nicely checkout of `origin/main`, run `just install ncly`, and put the folder of `XDG_BIN_HOME` first in `PATH`. Add the first-party providers that the UAT needs, such as `just install ncly agent`. Record `ncly --version`.
+4. **The provider.** Run `just install` in its clone, under the same variables. It installs into the scratch data folder.
 5. **End.** Move the scratch folder to the trash.
 
 ## Human escalation
@@ -72,7 +72,7 @@ This probe proves that a replay starts no harness, such as Codex.
 | Discovery | A fresh agent finds the command without hints |
 | Preview | When the command has a dry run, it refuses each error of the shared preparation with the code of the run |
 | Result | A third-party tool accepts the output |
-| Fidelity | The output keeps the input properties that the `spec.md` of the extension names in `## Acceptance` |
+| Fidelity | The output keeps the input properties that the `spec.md` of the provider names in `## Acceptance` |
 | Errors | Invalid input gets its own code, the right exit code, and a message that names the file |
 | Integrity | The input and the original are unchanged, and no partial file remains |
 | Contract | With `--json`, a failure leaves stdout empty and the error object ends stderr, as [Output](../north-star/contract/output.md) says |
@@ -105,7 +105,7 @@ Post the report as a comment of the issue, in this order:
 
 Only Pascal closes the issue.
 
-Collect declared-code reservations from plain `just check` in the extension repository at the tested commit.
+Collect declared-code reservations from plain `just check` in the provider repository at the tested commit.
 Keep the kit's `untested` lines with the UAT evidence.
 Copy every line into Reservations, even when all scenarios pass.
 Write `No declared-code reservations` when the kit lists none.

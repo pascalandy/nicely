@@ -36,9 +36,9 @@ var describeCommand = contract.Command{
 
 // Sources of an entry, as ncly describe in core-spec.md defines them.
 const (
-	sourceCore      = "core"
-	sourceBundled   = "bundled"
-	sourceExtension = "extension"
+	sourceCore     = "core"
+	sourceBundled  = "bundled"
+	sourceProvider = "extension"
 )
 
 // entry is the concise description of one command, with its declaration.
@@ -46,8 +46,8 @@ type entry struct {
 	Path    string `json:"path"`
 	Summary string `json:"summary"`
 	Source  string `json:"source"`
-	// Skill is present on the entry of an extension root, where it
-	// holds the folder of the extension's skill, or null as a nil *string.
+	// Skill is present on the entry of a provider root, where it
+	// holds the folder of the provider's skill, or null as a nil *string.
 	Skill any `json:"skill,omitempty"`
 	// declaration is the command's declaration, whose catalog IDs text
 	// renders. A group only groups the commands under it, so describe lists
@@ -83,8 +83,8 @@ func mustSchema(data []byte) map[string]any {
 }
 
 // addDescribe adds ncly describe, which reads the declarations of core and
-// the manifests of extensions, and never starts an extension.
-func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, extensions []*extension) {
+// the manifests of providers, and never starts a provider.
+func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, providers []*provider) {
 	root.AddCommand(command.Build(p, p, describeCommand, func(c *cobra.Command, args []string) error {
 		// Discovery works with the defaults when a config file cannot be
 		// read, and says so in every answer, a failure's included.
@@ -101,12 +101,12 @@ func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, extensions [
 			return fail(notFound(p, ""))
 		}
 		if len(words) > 0 {
-			if e := brokenPath(extensions, words); e != nil {
+			if e := brokenPath(providers, words); e != nil {
 				return fail(e.invalid(p))
 			}
 		}
 		var found []entry
-		for _, e := range entries(p, lang, extensions) {
+		for _, e := range entries(p, lang, providers) {
 			if within(strings.Fields(e.Path), words) {
 				found = append(found, e)
 			}
@@ -130,9 +130,9 @@ func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, extensions [
 }
 
 // entries returns the concise entry of every command that runs here, in
-// the order of their paths: core's, then each valid extension's.
-func entries(p *i18n.Printer, lang string, extensions []*extension) []entry {
-	all := extensionEntries(p, lang, extensions)
+// the order of their paths: core's, then each valid provider's.
+func entries(p *i18n.Printer, lang string, providers []*provider) []entry {
+	all := providerEntries(p, lang, providers)
 	core := coreCommands()
 	for _, d := range core {
 		// As in a manifest, a command with children and no arguments groups them.

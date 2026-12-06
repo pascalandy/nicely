@@ -2,11 +2,11 @@
 
 This part says what the scenario commands `keeps`, `holds`, and `without` check, and how the guard of the kit runs their calls.
 They prove the publication that [Publication declaration](publication.md) declares, as COR-104-T7 of [D068](../decisions/D068-verification-map.md) decides.
-The extension keeps its publication code. These commands only observe it.
+The provider keeps its publication code. These commands only observe it.
 
 ## The guard
 
-On Linux, the kit builds the guard from `sdk/extensiontest/guard`, as it builds the fake child.
+On Linux, the kit builds the guard from `sdk/providertest/guard`, as it builds the fake child.
 It runs each call of `keeps` and `holds`, and each call of a check after `without`, under the guard:
 
 - The guard adopts each orphan of the call. After the call exits, each descendant gets two seconds to exit. Then the check fails, and names each descendant that still runs. The guard kills them after that check

@@ -27,7 +27,7 @@ The scenarios reach a bundled extension through `ncly-bundled`, the test build o
 
 ### M03-T1 Concise listing
 
-- **Read:** [ncly describe](../north-star/core-spec.md#ncly-describe), [Extensions](../north-star/contract/extensions.md), [Output](../north-star/contract/output.md), [Compatibility](../north-star/contract/compatibility.md)
+- **Read:** [ncly describe](../north-star/core-spec.md#ncly-describe), [Extensions](../north-star/contract/providers.md), [Output](../north-star/contract/output.md), [Compatibility](../north-star/contract/compatibility.md)
 - **Proves:** `testdata/script/describe_list.txtar`, `sdk/contract/compat_test.go`
 
 `ncly describe` without a path, and with a group path, returns concise entries with `path`, `summary`, and `source`, in the order of their paths. An external extension's entries come from its manifest, and the scenario proves that it never starts. The entry of an extension's domain adds `skill`, the folder `ncly-<domain>.skill/` beside the manifest when it exists, and `null` otherwise or for a bundled extension. A broken extension's commands are absent, as from `ncly --help`, and a path inside its domain answers `EXTENSION_INVALID`, as `ncly <domain>` does.

@@ -1,6 +1,6 @@
 # Rule index of the build loop
 
-This part of the [rule index](../rule-index.md) holds the rules of the rounds of the `nicely-extension` skill.
+This part of the [rule index](../rule-index.md) holds the rules of the rounds of the `nicely-provider-template` skill.
 
 | Rule | Enforced by |
 |---|---|
@@ -18,14 +18,14 @@ This part of the [rule index](../rule-index.md) holds the rules of the rounds of
 | The first reviewer checks that the matrix is complete and runs it, before any repair | Prose on purpose: a receipt cannot show that the matrix is complete, or that the reviewer judged it |
 | A repair adds a pair of tests for its whole family, and only then is its finding `fixed` | [Ledger findings][ledger-findings] need a passing and a refused line in its family; partial: the reviewer judges that the family is whole |
 | A root cause is fixed before the next review, and the last rounds verify | Prose on purpose: history orders the repairs, but cannot show that a cause is complete |
-| Build each command with the `nicely-extension` skill, in rounds from its first pull request | Prose on purpose: a loaded skill does not show that the agent followed it, and the ledger checks the recorded parts |
+| Build each command with the `nicely-provider-template` skill, in rounds from its first pull request | Prose on purpose: a loaded skill does not show that the agent followed it, and the ledger checks the recorded parts |
 | The first round writes every line of `spec.md`; a line without a test stays `open` | Prose on purpose: no machine finds a promise that every version of `spec.md` leaves out |
 | Each round ends with an independent review and the readiness review | [Signoff][signoff] runs the [finish gate][finish], which needs a readiness review of the signed commit by a named reviewer |
 | Finish reads the intake and the reviews only in `intake.toml` and `review.toml`; a key that a record does not define fails | [Build records][records] |
 | `just records` writes `## Intake` of `vision.md` and `readiness.md`; a view that differs from its record fails | [Build records][records], [views][records-view] |
 | A Markdown `readiness.md` of an older template is history, and the records start a new build after it | [Ledger][ledger], [ledger history][ledger-history] |
 | After `just update` from a template before `just finish`, the first build starts after the update commit, and its intake reads the current `spec.md` | The [ledger][ledger] needs an Intake after the commit that added `intake.toml`; partial: the reviewer judges that the intake read the current `spec.md` |
-| A failure that only Nicely can fix gets an issue in pascalandy/nicely and an accepted limit that links it, until `just update` brings the fix | Prose on purpose: only the agent can judge that the fix belongs to the SDK or the template, not to the extension |
+| A failure that only Nicely can fix gets an issue in pascalandy/nicely and an accepted limit that links it, until `just update` brings the fix | Prose on purpose: only the agent can judge that the fix belongs to the SDK or the template, not to the provider |
 | At the exit, filled forms, no open line, accepted limits, and a passing readiness verdict for this commit, by a named reviewer, from its findings | [Finish gate][finish] |
 | A build has at most 5 rounds | The [ledger][ledger] counts them, and the [finish gate][finish] fails after 5 |
 | At the limit, stop and report; an answer that lets the agent choose starts no round | Prose on purpose: the ledger refuses a sixth round, but only the agent stops, reports, and reads what the user allows |
@@ -41,18 +41,18 @@ This part of the [rule index](../rule-index.md) holds the rules of the rounds of
 | Accepting a limit starts no round; after a review, only **Limits.** of `spec.md` changes | [Finish gate][finish-verdict] |
 | A change of `spec.md` that narrows a promise to close a `warn` or `block` is a limit that only the user accepts | Prose on purpose: a diff cannot decide that new words narrow a promise, or that the user agreed |
 
-[finish]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/finish.go
-[ledger]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/ledger.go
-[ledger-run]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/ledger_run.go
-[ledger-findings]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/ledger_findings.go
-[ledger-history]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/ledger_history.go
-[finish-matrix]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/spec_matrix.go
-[finish-verdict]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/readiness_verdict.go
-[readiness]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/readiness.go
-[intake]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/intake.go
-[records]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/records.go
-[records-view]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/records_view.go
-[signoff]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/signoff.go
-[signoff-replay]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/signoff_replay.go
-[release]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/release.go
-[release-receipt]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/release_receipt.go
+[finish]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/finish.go
+[ledger]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/ledger.go
+[ledger-run]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/ledger_run.go
+[ledger-findings]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/ledger_findings.go
+[ledger-history]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/ledger_history.go
+[finish-matrix]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/spec_matrix.go
+[finish-verdict]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/readiness_verdict.go
+[readiness]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/readiness.go
+[intake]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/intake.go
+[records]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/records.go
+[records-view]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/records_view.go
+[signoff]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/signoff.go
+[signoff-replay]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/signoff_replay.go
+[release]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/release.go
+[release-receipt]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/release_receipt.go

@@ -1,5 +1,5 @@
 # ncly auth status lists, once each and in name order, the services that the commands of
-# installed extensions declare, and where each key comes from: its variable first, then the
+# installed providers declare, and where each key comes from: its variable first, then the
 # keychain. It asks the keychain once whether it answers, then reads only the entry of a
 # service whose variable is empty. The test keychain is the file $HOME/test-keychain.jsonl,
 # which logs each call on its own line. Two commands of the shell fixture declare deepgram,

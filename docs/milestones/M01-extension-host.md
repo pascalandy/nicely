@@ -9,7 +9,7 @@ Version: v0.1.0
 
 ## Scope
 
-Core finds executables named `ncly-<domain>`, reads their manifests and catalogs without running them, starts them with a validated call, and checks what they answer, as [Extensions](../north-star/contract/extensions.md) defines. This milestone uses fixture extensions only. The first bundled extension, `skill`, arrives in [M04](M04-skill.md), and the first real external one, `agent`, in [M09](M09-agent-profiles.md).
+Core finds executables named `ncly-<domain>`, reads their manifests and catalogs without running them, starts them with a validated call, and checks what they answer, as [Extensions](../north-star/contract/providers.md) defines. This milestone uses fixture extensions only. The first bundled extension, `skill`, arrives in [M04](M04-skill.md), and the first real external one, `agent`, in [M09](M09-agent-profiles.md).
 
 - The fixtures are shell scripts that live in the scenario archives, beside their manifests and their `en` catalogs. A fixture that writes a file when it runs proves that core did not start it
 - Core validates an extension's call from its manifest, as it does for its own commands, then passes the canonical arguments of [Dispatch](../north-star/contract/dispatch.md)
@@ -31,7 +31,7 @@ Core finds executables named `ncly-<domain>`, reads their manifests and catalogs
 
 ### M01-T1 Manifest, help, and completion
 
-- **Read:** [Discovery](../north-star/contract/discovery.md), [Manifest](../north-star/contract/manifest.md), [Text of an extension](../north-star/contract/text-of-an-extension.md), [Command descriptions](../north-star/contract/command-descriptions.md), [Usage](../north-star/contract/usage.md), [ncly completion](../north-star/core-spec.md#ncly-completion)
+- **Read:** [Discovery](../north-star/contract/discovery.md), [Manifest](../north-star/contract/manifest.md), [Text of an extension](../north-star/contract/text-of-a-provider.md), [Command descriptions](../north-star/contract/command-descriptions.md), [Usage](../north-star/contract/usage.md), [ncly completion](../north-star/core-spec.md#ncly-completion)
 - **Proves:** `testdata/script/extension_manifest.txtar`, `testdata/script/extension_help.txtar`
 
 Everything core does with an extension without starting it. Core finds the fixture `ncly-hello` in the data folder and in `PATH`, reads `ncly-hello.toml` and `ncly-hello.locales/en.toml`, and builds its commands with the same code as its own. The manifest's types and its validation live in `internal/contract`, because [M02](M02-sdk.md) shares them with every Go extension.

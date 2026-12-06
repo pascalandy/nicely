@@ -8,7 +8,7 @@ state: "Shipped. T1 added the free checks of #375. The live Codex test waits und
 
 ## Demo
 
-The selected release checks prove an installed extension and the release paths that the reality check found untested.
+The selected release checks prove an installed provider and the release paths that the reality check found untested.
 
 ## Cards
 
@@ -18,15 +18,15 @@ The selected release checks prove an installed extension and the release paths t
 
 ### COR-101-T1 Free release checks
 
-- **Read:** [release-nicely](../../.agents/skills/release-nicely/SKILL.md), [Records and replay](../../extensions/agent/spec.md#records-and-replay), [Extension repository](../north-star/contract/extension-repository.md)
-- **Proves:** `extensions/agent/testdata/script/agent_run_busy.txtar`, `.agents/skills/release-nicely/scripts/extension-qa.sh`, `.agents/skills/release-nicely/SKILL.md`, `scripts/template-update-test.sh`
+- **Read:** [release-nicely](../../.agents/skills/release-nicely/SKILL.md), [Records and replay](../../providers/agent/spec.md#records-and-replay), [Provider repository](../north-star/contract/provider-repository.md)
+- **Proves:** `providers/agent/testdata/script/agent_run_busy.txtar`, `.agents/skills/release-nicely/scripts/provider-qa.sh`, `.agents/skills/release-nicely/SKILL.md`, `scripts/template-update-test.sh`
 
 The reality check of 2026-10-24 found four release paths that no check covered:
 
 - A release tests ncly alone. It now installs video-convert from its latest tag on macOS, then runs describe, doctor, a dry run, and one conversion
 - No release step required `just check` on macOS. The release now runs `just check --keep-going` on macOS before its tag
 - No test ran a dry run while a run held the lock. Both the dry run and the real call now answer `TEMPORARY` with `ncly run view <id>` as `next`
-- A dependency that an extension added to `go.mod` conflicted at each template update, as U1 of [#347](https://github.com/pascalandy/nicely/issues/347) found. `just update` now keeps it
+- A dependency that a provider added to `go.mod` conflicted at each template update, as U1 of [#347](https://github.com/pascalandy/nicely/issues/347) found. `just update` now keeps it
 
 ## After
 

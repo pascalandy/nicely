@@ -24,7 +24,7 @@ var (
 type Confirmation struct {
 	Question string
 	// Facts are what the answer rests on, each on a labeled line under the
-	// question, such as the path of an extension that a grant names.
+	// question. An example is the path of a provider that a grant names.
 	Facts []Fact
 	// Choices shows the answers and the default, such as [y/N].
 	Choices string

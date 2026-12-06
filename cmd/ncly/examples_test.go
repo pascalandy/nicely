@@ -4,22 +4,22 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/pascalandy/nicely/sdk/extensiontest"
+	"github.com/pascalandy/nicely/sdk/providertest"
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
-// TestManifestExamples applies the kit's example checks to first-party extensions and hello.
+// TestManifestExamples applies the kit's example checks to first-party providers and hello.
 func TestManifestExamples(t *testing.T) {
 	for _, slug := range []string{"agent", "transcript", "hello"} {
 		t.Run(slug, func(t *testing.T) {
 			e := fixtures[slug]
-			checks, err := extensiontest.NewCoverage(e)
+			checks, err := providertest.NewCoverage(e)
 			if err != nil {
 				t.Fatal(err)
 			}
-			folder := filepath.Join("..", "..", "extensions", slug)
+			folder := filepath.Join("..", "..", "providers", slug)
 			if slug == "hello" {
-				folder = filepath.Join("..", "..", "testdata", "extensions", slug)
+				folder = filepath.Join("..", "..", "testdata", "providers", slug)
 			}
 			checks.RunExamples(t, filepath.Join(folder, "testdata", "examples.txtar"), testscript.Params{
 				RequireUniqueNames: true,

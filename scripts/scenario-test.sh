@@ -36,7 +36,7 @@ SCRIPT
 	fct_refuses 'name at least one scenario'
 	fct_refuses 'no scenario named "no_such_scenario"' no_such_scenario
 	fct_refuses 'no scenario named "core/no_such_scenario"' core/no_such_scenario
-	fct_refuses '--count takes a whole number above 0, not "0"' extension_cancel --count 0
+	fct_refuses '--count takes a whole number above 0, not "0"' provider_cancel --count 0
 	printf 'just scenario refuses each selection that would run no scenario or a wrong count\n'
 }
 

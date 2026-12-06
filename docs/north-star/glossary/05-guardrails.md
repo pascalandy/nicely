@@ -29,7 +29,7 @@
   - Type: invariant
   - Scope: `core:Provider`
   - On violation: block
-  - Enforced by: `testdata/script/extension_discovery.txtar`, `testdata/script/extension_shared_conflicts.txtar`
+  - Enforced by: `testdata/script/provider_discovery.txtar`, `testdata/script/provider_shared_conflicts.txtar`
   - Why: principle 13 and D044. Two owners of one command would make dispatch ambiguous
 - G-provider-named-after-tool: a provider takes its tool's name in one word. A first-party provider that spans several tools takes a job name
   - Type: policy
@@ -78,7 +78,7 @@
 - G-dry-run-changes-nothing: a dry run shares preparation with execution and writes nothing outside Nicely's cache
   - Type: policy
   - On violation: block
-  - Enforced by: `sdk/extensiontest/paired.go`, `sdk/extensiontest/predicts.go`
+  - Enforced by: `sdk/providertest/paired.go`, `sdk/providertest/predicts.go`
   - Why: principle 4 and D034. An agent dry-runs a command to learn what it would do
   - Note: partial, because each scenario chooses its cases
 - G-no-unsafe-repeat: a repeated call with the same run ID never repeats an effect that is not safe to repeat

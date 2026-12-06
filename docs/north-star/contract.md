@@ -1,10 +1,10 @@
 # Contract
 
-This file and its parts are the contract that every command follows, core's and each extension's. The contract covers what humans and agents type, what core and an extension exchange, and what scripts parse. Core's commands live in [core-spec.md](core-spec.md), and each extension's in its own spec, such as [transcript's](../../extensions/transcript/spec.md). The code tables retain frozen history and name backlog items for future entries.
+This file and its parts are the contract that every command follows, core's and each provider's. The contract covers what humans and agents type, what core and a provider exchange, and what scripts parse. Core's commands live in [core-spec.md](core-spec.md), and each provider's in its own spec, such as [transcript's](../../providers/transcript/spec.md). The code tables retain frozen history and name backlog items for future entries.
 
 ## Primitives
 
-Every command and every extension composes these primitives. Each belongs to one or both scopes of the contract: the agent contract, what a caller of the CLI types and parses, and the wire contract, what core and an extension exchange, as [D040](decisions/D040-wire-contract.md) decides. Each primitive is defined once, in the section that the table links.
+Every command and every provider composes these primitives. Each belongs to one or both scopes of the contract, as [D040](decisions/D040-wire-contract.md) decides. The agent contract is what a caller of the CLI types and parses. The wire contract is what core and a provider exchange. Each primitive is defined once, in the section that the table links.
 
 | Primitive | Scope | Defined in |
 |---|---|---|
@@ -30,12 +30,12 @@ Each part is one file, in reading order.
 - [Error codes](contract/error-codes.md)
 - [Configuration](contract/configuration.md)
 - [Command descriptions](contract/command-descriptions.md)
-- [Extensions](contract/extensions.md)
-  - [Extension identity](contract/extension-identity.md)
+- [Providers](contract/providers.md)
+  - [Provider identity](contract/provider-identity.md)
   - [Discovery](contract/discovery.md)
   - [Manifest](contract/manifest.md)
   - [Valid manifest](contract/valid-manifest.md)
-  - [Text of an extension](contract/text-of-an-extension.md)
+  - [Text of a provider](contract/text-of-a-provider.md)
   - [Dispatch](contract/dispatch.md)
   - [Commands that core calls](contract/commands-that-core-calls.md)
   - [Completion values](contract/completion-values.md)
@@ -51,10 +51,10 @@ Each part is one file, in reading order.
       - [Publication declaration](contract/publication.md)
       - [Acceptance cases](contract/acceptance-cases.md)
       - [Publication helpers](contract/publication-helpers.md)
-  - [Extension repository](contract/extension-repository.md)
+  - [Provider repository](contract/provider-repository.md)
     - [Finish gate](contract/finish-gate.md)
     - [Build records](contract/build-records.md)
-    - [Update an extension](contract/update-an-extension.md)
+    - [Update a provider](contract/update-a-provider.md)
     - [Analyzers](contract/analyzers.md)
     - [Owned runs](contract/owned-runs.md)
     - [Formal models](contract/formal-models.md)

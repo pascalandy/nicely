@@ -129,7 +129,7 @@ stdout '^:4\n\z'
 [bash-completion] stdout '^completion$'
 [bash-completion] ! stdout 'USAGE'
 
-# A value that only an extension knows completes from the list command that values_from
+# A value that only a provider knows completes from the list command that values_from
 # names, which core dispatches itself. The fixtures append each call to $WORK/ran
 chmod 755 bin/ncly-shop
 chmod 755 bin/ncly-bonus
@@ -222,7 +222,7 @@ grep '^apple$' holder.out
 gone holder.pid
 
 # The service of auth login and auth logout completes from the services that the manifests
-# declare, as auth status lists them, without asking the keychain or starting an extension.
+# declare, as auth status lists them, without asking the keychain or starting a provider.
 # The services of an invalid manifest never appear
 chmod 755 bin/ncly-keys
 chmod 755 bin/ncly-broken
@@ -237,9 +237,9 @@ stdout '\A:4\n\z'
 ! stdout zoom
 
 # After grant and revoke, the service completes the same way. After grant, the domain completes
-# from the extensions that declare that service, and after revoke, from the grants that the
-# grants file holds for it, even for a domain that no installed extension has anymore. A typed
-# prefix narrows both, and no extension starts
+# from the providers that declare that service, and after revoke, from the grants that the
+# grants file holds for it, even for a domain that no installed provider has anymore. A typed
+# prefix narrows both, and no provider starts
 chmod 755 bin/ncly-kiosk
 exec ncly __complete auth grant ''
 stdout '\Adeepgram\ndropbox\nopenai\n:4\n\z'

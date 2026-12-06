@@ -1,9 +1,9 @@
 ---
 id: COR-615
 core: "Hooks"
-state: "Idea. Revisit when a need appears that neither core, the SDK, nor the extension that owns the step can meet"
+state: "Idea. Revisit when a need appears that neither core, the SDK, nor the provider that owns the step can meet"
 ---
 
 # COR-615 Hooks
 
-Lets an extension change how core or another extension behaves, which [D044](../north-star/decisions/D044-additive-extensions.md) excludes.
+Lets a provider change how core or another provider behaves, which [D044](../north-star/decisions/D044-additive-extensions.md) excludes.

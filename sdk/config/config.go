@@ -342,7 +342,7 @@ func invalid(file string, err error) *InvalidError {
 
 // finite reports the first number that JSON cannot hold, nan or inf, at
 // or beneath key. A config value reaches JSON in the answers of describe and
-// of extensions, so such a number is a value of the wrong type.
+// of providers, so such a number is a value of the wrong type.
 func finite(key string, value any) error {
 	var items []any
 	switch v := value.(type) {

@@ -112,7 +112,7 @@ exec ncly auth grant openai hello --dry-run
 stdout '\AWould change nothing: hello already receives the key of openai\.\n\z'
 
 # The dry run fails where execution fails before asking: a service that the domain does not
-# declare, a domain that no extension has, and a grants file that core cannot read
+# declare, a domain that no provider has, and a grants file that core cannot read
 exits 2 ncly auth grant mistral hello --dry-run --json
 answer stderr NOT_FOUND
 exits 2 ncly auth grant deepgram nowhere --dry-run --json

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # transcript-session.sh prepares the folder of a fresh agent session for transcript, as Fresh
-# session in extensions/transcript/spec/test-transport.md says. It runs on macOS and Linux, from
+# session in providers/transcript/spec/test-transport.md says. It runs on macOS and Linux, from
 # a checkout of nicely.
 #
 #   bash scripts/transcript-session.sh <folder>
@@ -66,8 +66,8 @@ log "warming the uv cache of the test binary in $cache, once, with the network"
 	die "the scenario transcript_dry_run failed, so the uv cache may be cold"
 
 # The launcher finds its fixtures beside it, in ../tests/fixtures, so the session needs no checkout.
-cp "$repo/extensions/transcript/python/testing/launcher.py" "$dir/engine/testing/"
-cp -R "$repo/extensions/transcript/python/tests/fixtures" "$dir/engine/tests/fixtures"
+cp "$repo/providers/transcript/python/testing/launcher.py" "$dir/engine/testing/"
+cp -R "$repo/providers/transcript/python/tests/fixtures" "$dir/engine/tests/fixtures"
 
 # link_host_program links into tools the first program of PATH named $1 that answers the rest
 # of the arguments under the scratch home. A shim that needs the real home never counts.
@@ -90,7 +90,7 @@ link_host_program python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'
 
 # The wrapper keeps only tools and the system folders in PATH, so no other ncly-<domain> counts.
 for folder in /usr/bin /bin; do
-	! compgen -G "$folder/ncly-*" >/dev/null || die "$folder holds an ncly extension"
+	! compgen -G "$folder/ncly-*" >/dev/null || die "$folder holds an ncly provider"
 done
 cat >"$dir/bin/ncly" <<EOF
 #!/bin/sh
@@ -111,9 +111,9 @@ EOF
 chmod +x "$dir/bin/ncly"
 
 # transcript installs as just install puts it, with the test transport in its executable.
-cp "$repo/extensions/transcript/manifest.toml" "$data/ncly-transcript.toml"
-cp -R "$repo/extensions/transcript/locales" "$data/ncly-transcript.locales"
-cp -R "$repo/extensions/transcript/skill" "$data/ncly-transcript.skill"
+cp "$repo/providers/transcript/manifest.toml" "$data/ncly-transcript.toml"
+cp -R "$repo/providers/transcript/locales" "$data/ncly-transcript.locales"
+cp -R "$repo/providers/transcript/skill" "$data/ncly-transcript.skill"
 cat >"$data/ncly-transcript" <<EOF
 #!/bin/sh
 # transcript of this session: transcript-external of the test binary, with the test transport.

@@ -1,12 +1,12 @@
-// Command ncly-{{ slug }} runs the {{ slug }} extension of Nicely. Its main
-// starts nothing before extension.Main, so --help and --version stay safe.
+// Command ncly-{{ slug }} runs the {{ slug }} provider of Nicely. Its main
+// starts nothing before provider.Main, so --help and --version stay safe.
 // The import name ext never collides with the domain, such as fmt.
 package main
 
 import (
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/sdk/provider"
 
 	ext "{{ module }}"
 )
 
-func main() { extension.Main(ext.Extension) }
+func main() { provider.Main(ext.Provider) }

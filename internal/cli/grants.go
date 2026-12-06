@@ -26,12 +26,12 @@ const grantsFormat = 1
 // in Record format of contract.md.
 const grantsLockWait = 250 * time.Millisecond
 
-// grant binds a service's key to an extension slug and source.
+// grant binds a service's key to a provider slug and source.
 type grant struct {
 	Service string `json:"service"`
 	Domain  string `json:"domain"`
-	// Path is where discovery found the extension, links unresolved, or nil
-	// for a bundled extension.
+	// Path is where discovery found the provider, links unresolved, or nil
+	// for a bundled provider.
 	Path      *string `json:"path"`
 	GrantedAt string  `json:"granted_at"`
 }
@@ -153,9 +153,9 @@ func strict(raw json.RawMessage, v any) error {
 	return json.Unmarshal(raw, v)
 }
 
-// sameSource reports whether a grant's source, path, is the source of an
-// extension: the same path where discovery found it, or nil for both when
-// the extension is bundled.
+// sameSource reports whether a grant's source, path, is the source of a
+// provider. Both hold the same path where discovery found it, or both are
+// nil when the provider is bundled.
 func sameSource(path, source *string) bool {
 	if path == nil || source == nil {
 		return path == nil && source == nil
@@ -233,9 +233,9 @@ func changeGrants(ctx context.Context, file string, change func([]grant) ([]gran
 	return nil
 }
 
-// sourceOf returns the source of an extension that a grant holds: the path
-// where discovery found it, or nil for a bundled extension.
-func sourceOf(e *extension) *string {
+// sourceOf returns the source of a provider that a grant holds: the path
+// where discovery found it, or nil for a bundled provider.
+func sourceOf(e *provider) *string {
 	if e.bundled {
 		return nil
 	}

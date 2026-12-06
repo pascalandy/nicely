@@ -13,7 +13,7 @@
 //   - CheckRecord reads only the suite, the inputs, and the record. So just
 //     check needs no Java and no network
 //   - The caller gives the whole environment of Java, which
-//     extensionrepo.NewOwnedRun builds. The analyzer callerenv refuses
+//     providerrepo.NewOwnedRun builds. The analyzer callerenv refuses
 //     os.Environ in this package
 package verification
 
@@ -93,7 +93,7 @@ func Run(o Options) ([]Result, error) {
 		return nil, errors.New("the root and the folder of a model run must be absolute paths")
 	}
 	if o.Env == nil {
-		return nil, errors.New("a model run needs the environment of its programs. Build it with extensionrepo.NewOwnedRun")
+		return nil, errors.New("a model run needs the environment of its programs. Build it with providerrepo.NewOwnedRun")
 	}
 	suite, err := readSuite(o.Root)
 	if err != nil {

@@ -1,6 +1,6 @@
 ---
 id: XT-601
-extension: "ignite"
+provider: "ignite"
 state: "Idea. Revisit when Pascal starts his next new project"
 ---
 

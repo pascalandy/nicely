@@ -1,15 +1,15 @@
-# Commands and extensions
+# Commands and providers
 
-Nicely is a small core that extensions add commands to, in the spirit of Pi.
+Nicely is a small core that providers add commands to, in the spirit of Pi.
 Core brings `describe`, `doctor`, `auth`, and `run`. It bundles `skill`, which agents use to learn Nicely.
-External extensions supply other commands under the [extension contract](../docs/north-star/contract/extensions.md).
+External providers supply other commands under the [provider contract](../docs/north-star/contract/providers.md).
 
-The first `agent` command runs one trusted task through Codex. The first `transcript` command transcribes one explicitly selected YouTube video. A checkout installs the extensions with `just install`. Each capability starts with its smallest useful path; additional harnesses, transcript summaries, and taps remain in the [backlog](../docs/backlog/README.md).
+The first `agent` command runs one trusted task through Codex. The first `transcript` command transcribes one explicitly selected YouTube video. A checkout installs the providers with `just install`. Each capability starts with its smallest useful path; additional harnesses, transcript summaries, and taps remain in the [backlog](../docs/backlog/README.md).
 
-Named extensions share domain help, completion, and describe, such as `video convert` and `video subtitle`.
+Named providers share domain help, completion, and describe, such as `video convert` and `video subtitle`.
 Read their skills by slug, such as `ncly skill view video-convert`.
-Configuration, doctor components, and key grants use each extension's slug independently.
-For example, `ncly doctor video-subtitle` checks that extension, and `ncly auth grant deepgram video-subtitle` grants only its key access.
+Configuration, doctor components, and key grants use each provider's slug independently.
+For example, `ncly doctor video-subtitle` checks that provider, and `ncly auth grant deepgram video-subtitle` grants only its key access.
 Existing whole-domain grants keep working without migration.
 The template creates named repositories with `--data domain=video --data name=convert`, such as `ncly-video-convert`.
 Omit `name` for a whole-domain repository.
@@ -21,7 +21,7 @@ The kit, `just signoff`, `just release`, and `just acceptance` run in [owned run
 `just verify-models` checks the TLA+ models of `verification/tlc.json` with a pinned TLC, whose SHA-256 it checks before Java starts. `just check` reads only their [record](../docs/north-star/contract/formal-models.md), with no Java and no network.
 `just update VERSION` runs the target version's updater.
 It removes the caller's `GIT_*` settings from update programs, including Copier's Git calls, so a hook cannot redirect the update to another repository.
-Older repositories use the bootstrap in [Update an extension](../docs/north-star/contract/extension-repository.md#update-an-extension).
+Older repositories use the bootstrap in [Update a provider](../docs/north-star/contract/provider-repository.md#update-a-provider).
 Further work lives in [docs hub](../docs/backlog/XT-104-docs-hub.md), [Canadian French](../docs/backlog/COR-102-canadian-french.md),
 [Markdown view](../docs/backlog/XT-103-markdown-view.md), and [video and image jobs](../docs/backlog/XT-602-video-image-jobs.md).
 

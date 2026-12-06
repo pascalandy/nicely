@@ -8,9 +8,9 @@ import (
 	"testing"
 )
 
-// Source links cannot silently opt a pinned extension into main's contract.
+// Source links cannot silently opt a pinned provider into main's contract.
 func TestPinnedDocumentationSources(t *testing.T) {
-	for _, rel := range []string{"template", "extensions/skill/nicely-extensions"} {
+	for _, rel := range []string{"template", "providers/skill/nicely-providers"} {
 		err := filepath.WalkDir(filepath.Join("../../..", rel), func(file string, entry fs.DirEntry, err error) error {
 			if err != nil || entry.IsDir() {
 				return err

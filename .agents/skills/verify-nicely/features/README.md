@@ -35,12 +35,12 @@ Each feature file starts with an H1 title and one paragraph about what the user 
 ## Features
 
 - `shared-domains.md` covers named roots, shared discovery, help, describe, completion, skills, config ownership, doctor, and grants
-- `hello.md` covers the installed external Go fixture extension: discovery, help, answers, errors, reports, describe, its skill, doctor, and bounded handler cleanup of private staging
+- `hello.md` covers the installed external Go fixture provider: discovery, help, answers, errors, reports, describe, its skill, doctor, and bounded handler cleanup of private staging
 - `auth.md` covers `ncly auth` against the real keychain, with a test service and a fake key: status and its grants, login, logout, grant, revoke, the masked field and the confirmations in a terminal, doctor, and the cleanup of the fake key
 - `terminal.md` covers `ncly` on a real terminal inside tmux, whose server does not answer: the version and the root help answer at once
-- `agent.md` covers `just install` in the scratch home and the installed `agent` extension, with a counted stub Codex: discovery, help, its skill, the Codex check of doctor, the dry run of `ncly agent run`, its depth limit, and one recorded run with its saved answer
-- `transcript.md` covers the installed `transcript` extension, with the real `uv` and Python. It drives discovery, help, doctor, its skill, the refusals, and the dry run
+- `agent.md` covers `just install` in the scratch home and the installed `agent` provider, with a counted stub Codex. It covers discovery, help, the skill, the Codex check of doctor, and the dry run of `ncly agent run`. It also covers the depth limit and one recorded run with its saved answer
+- `transcript.md` covers the installed `transcript` provider, with the real `uv` and Python. It drives discovery, help, doctor, its skill, the refusals, and the dry run
 - `transcript-run.md` goes on in the run of `transcript.md`. It drives a grant in a terminal, a run with a fake key, its record, the calls after it, and a Ctrl-C
-- `extensions-skill.md` covers the `nicely-extensions` skill: the commands that create an extension repository, install an extension at a release tag, and remove one
-- `template.md` covers the extension template, rendered as the extension `probe` and installed in the scratch home. It drives discovery, help, `probe inspect` and its usage error, describe, the skill, and doctor
+- `providers-skill.md` covers the `nicely-providers` skill: the commands that create a provider repository, install a provider at a release tag, and remove one
+- `template.md` covers the provider template, rendered as the provider `probe` and installed in the scratch home. It drives discovery, help, `probe inspect` and its usage error, describe, the skill, and doctor
 - `publication-helpers.md` goes on in the run of `template.md`. It drives `keeps` and `without` of the test kit in a scenario of the rendered repository, on Linux

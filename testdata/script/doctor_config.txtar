@@ -1,7 +1,7 @@
 # Each unknown key of a config file is a warn entry of core.config with CONFIG_UNKNOWN_KEY,
 # whose hint names the key and its file, in the shared and in the local config. A key that
-# the manifest of an installed extension declares gets none, and neither does a table named
-# after a domain that no installed extension has. A key beneath an unknown one adds no entry,
+# the manifest of an installed provider declares gets none, and neither does a table named
+# after a domain that no installed provider has. A key beneath an unknown one adds no entry,
 # and a warning never fails the report. The shell fixture appends its call to $WORK/ran.
 chmod 755 bin/ncly-hello
 onlyncly
@@ -22,7 +22,7 @@ stdout '\Awarn  core\.config         '${CFG@R}'/config\.toml holds the unknown k
 exec ncly --lang en-XA doctor core
 pseudo stdout core.config colour hello.volume describe future hello.extra
 
-# A known key alone, or an empty table named after a domain that no extension has, passes
+# A known key alone, or an empty table named after a domain that no provider has, passes
 cp known.toml $CFG/config.toml
 rm $CFG/config.local.toml
 exec ncly doctor core --json

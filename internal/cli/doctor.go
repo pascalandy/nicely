@@ -58,23 +58,23 @@ type check struct {
 	Message   string        `json:"message"`
 	Hint      string        `json:"hint,omitempty"`
 	Next      []string      `json:"next,omitempty"`
-	// extensionKeys is set in an entry of the extensions component alone.
-	*extensionKeys
+	// providerKeys is set in an entry of the extensions component alone.
+	*providerKeys
 }
 
-// extensionKeys tell which extension an entry of the extensions component
+// providerKeys tell which provider an entry of the extensions component
 // describes, and what hides it.
-type extensionKeys struct {
+type providerKeys struct {
 	Domain string `json:"domain"`
 	Source string `json:"source"`
 	// Path is the executable as discovery found it, or nil for a bundled
-	// extension.
+	// provider.
 	Path     *string   `json:"path"`
 	HiddenBy *hiddenBy `json:"hidden_by,omitempty"`
 }
 
-// hiddenBy is what wins over a hidden extension: a core command, a bundled
-// extension, or an earlier extension, with its path.
+// hiddenBy is what wins over a hidden provider: a core command, a bundled
+// provider, or an earlier provider, with its path.
 type hiddenBy struct {
 	Source string  `json:"source"`
 	Path   *string `json:"path"`
@@ -86,16 +86,16 @@ type report struct {
 }
 
 // component is a part of the machine that doctor checks, under the name
-// that the component argument gives it. extension is set for the
-// component of an installed extension. last marks the component that runs
+// that the component argument gives it. provider is set for the
+// component of an installed provider. last marks the component that runs
 // after every other, auth, whose questions to the keychain never cost a
 // check that already finished. It changes when the component runs, not
 // where the report lists it.
 type component struct {
-	name      string
-	checks    func() []check
-	extension *extension
-	last      bool
+	name     string
+	checks   func() []check
+	provider *provider
+	last     bool
 }
 
 // addDoctor adds ncly doctor, which reports its checks on stdout even when
@@ -103,7 +103,7 @@ type component struct {
 // each status command, one at a time, because the cleanup of the runner
 // reaches every descendant of ncly, and starts no other program. Its auth
 // component asks the keychain through b last.
-func addDoctor(p *i18n.Printer, g command.Globals, root *cobra.Command, extensions []*extension, b keychain.Backend) {
+func addDoctor(p *i18n.Printer, g command.Globals, root *cobra.Command, providers []*provider, b keychain.Backend) {
 	c := command.Build(p, p, doctorCommand, func(c *cobra.Command, args []string) error {
 		timeout, problem := parseTimeout(p, c.Flag("timeout"))
 		if problem != nil {
@@ -115,22 +115,22 @@ func addDoctor(p *i18n.Printer, g command.Globals, root *cobra.Command, extensio
 		k := keychain.New(b, interactive(g, c.OutOrStdout()))
 		probes := &prober{p: p, g: g, live: live, ctx: runner.OnSignal(), deadline: time.Now().Add(timeout), keys: k}
 		components := []component{
-			{name: "core", checks: func() []check { return coreChecks(p, extensions) }},
-			{name: "auth", checks: func() []check { return probes.auth(extensions, k) }, last: true},
-			{name: "extensions", checks: func() []check { return extensionChecks(p, extensions) }},
+			{name: "core", checks: func() []check { return coreChecks(p, providers) }},
+			{name: "auth", checks: func() []check { return probes.auth(providers, k) }, last: true},
+			{name: "extensions", checks: func() []check { return providerChecks(p, providers) }},
 		}
-		for _, e := range extensions {
+		for _, e := range providers {
 			components = append(components, component{name: e.slug, checks: func() []check {
 				return append(probes.programs(e), probes.status(e)...)
-			}, extension: e})
+			}, provider: e})
 		}
 		if len(args) > 0 {
 			i := slices.IndexFunc(components, func(c component) bool { return c.name == args[0] })
 			switch {
 			case i < 0:
 				return command.Fail(noComponent(p, args[0], components))
-			case components[i].extension != nil && components[i].extension.broken != nil:
-				return command.Fail(components[i].extension.invalid(p))
+			case components[i].provider != nil && components[i].provider.broken != nil:
+				return command.Fail(components[i].provider.invalid(p))
 			}
 			components = components[i : i+1]
 		}
@@ -138,7 +138,7 @@ func addDoctor(p *i18n.Printer, g command.Globals, root *cobra.Command, extensio
 		// Invalid config fails the report even for another component, whose
 		// independent checks still run.
 		if components[0].name != "core" {
-			if config := coreChecks(p, extensions); config[0].Status == statusFail {
+			if config := coreChecks(p, providers); config[0].Status == statusFail {
 				r.Checks = append(r.Checks, config[0])
 			}
 		}
@@ -174,7 +174,7 @@ func addDoctor(p *i18n.Printer, g command.Globals, root *cobra.Command, extensio
 		var names []cobra.Completion
 		if len(args) == 0 {
 			components := []string{"core", "auth", "extensions"}
-			for _, e := range extensions {
+			for _, e := range providers {
 				components = append(components, e.slug)
 			}
 			for _, name := range components {

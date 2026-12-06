@@ -15,9 +15,9 @@ import (
 )
 
 // TestEveryCatalogFollowsTheRules walks every catalog folder of the
-// repository, core's, the SDK's, and each extension's, as SDK in
-// contract.md asks, and checks that core and the SDK share no ID. It skips
-// template/, whose catalog is a Copier source: extension.Check checks the
+// repository, core's, the SDK's, and each provider's, as SDK in
+// contract.md asks. It checks that core and the SDK share no ID. It skips
+// template/, whose catalog is a Copier source: provider.Check checks the
 // catalog that it renders, in scripts/template-test.sh.
 func TestEveryCatalogFollowsTheRules(t *testing.T) {
 	root := filepath.Join("..", "..")
@@ -33,7 +33,7 @@ func TestEveryCatalogFollowsTheRules(t *testing.T) {
 		}
 		rel, _ := filepath.Rel(root, path)
 		domain := ""
-		if parent := filepath.Dir(filepath.Dir(rel)); filepath.Base(parent) == "extensions" {
+		if parent := filepath.Dir(filepath.Dir(rel)); filepath.Base(parent) == "providers" {
 			data, err := os.ReadFile(filepath.Join(filepath.Dir(path), "manifest.toml"))
 			if err != nil {
 				return err

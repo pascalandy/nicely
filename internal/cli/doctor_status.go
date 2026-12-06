@@ -20,9 +20,9 @@ import (
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
-// status runs an extension's declared status command after its program probes.
+// status runs a provider's declared status command after its program probes.
 // A rejected answer becomes one failed <slug>.status check, as Status command in contract.md defines.
-func (pr *prober) status(e *extension) []check {
+func (pr *prober) status(e *provider) []check {
 	i := slices.IndexFunc(e.manifest.Commands, func(d contract.Command) bool { return d.Doctor })
 	if e.broken != nil || i < 0 || pr.signal != nil {
 		return nil
@@ -38,7 +38,7 @@ func (pr *prober) status(e *extension) []check {
 	}
 	invalid := func(reason string) []check {
 		data["Reason"] = reason
-		return failed(contract.ExtensionInvalid, pr.p.T("doctor.status_invalid", data), pr.p.T("extension.invalid_hint", data), nil)
+		return failed(contract.ProviderInvalid, pr.p.T("doctor.status_invalid", data), pr.p.T("extension.invalid_hint", data), nil)
 	}
 	if pr.spent || time.Until(pr.deadline) <= 0 {
 		return timedOut(pr.p.T("doctor.not_started", data))
@@ -75,7 +75,7 @@ func (pr *prober) status(e *extension) []check {
 	}
 	var stdout bytes.Buffer
 	stderr := &heldLines{dest: io.Discard}
-	vars := extensionVars(withJSON(pr.g))
+	vars := providerVars(withJSON(pr.g))
 	maps.Copy(vars, keys)
 	program := runner.Program{
 		Path:   e.path,
@@ -107,7 +107,7 @@ func (pr *prober) status(e *extension) []check {
 	case err != nil:
 		return invalid(pr.p.T("extension.answer_json", data))
 	case result.Exit != int(contract.ExitOK) && result.Exit != int(contract.ExitHuman):
-		return failed(contract.ExtensionInvalid, pr.p.T("doctor.status_failed", data), pr.p.T("extension.invalid_hint", data), nil)
+		return failed(contract.ProviderInvalid, pr.p.T("doctor.status_failed", data), pr.p.T("extension.invalid_hint", data), nil)
 	}
 	var reply struct {
 		Checks json.RawMessage    `json:"checks"`
@@ -140,14 +140,14 @@ var codeForm = regexp.MustCompile(`^[A-Z0-9_]+$`)
 
 // statusChecks validates a complete status report before doctor accepts any check.
 // Check ownership, codes, hints, and the exit verdict follow Status command in contract.md.
-func statusChecks(p *i18n.Printer, e *extension, raw []json.RawMessage, exit int) ([]check, string) {
+func statusChecks(p *i18n.Printer, e *provider, raw []json.RawMessage, exit int) ([]check, string) {
 	registry := e.manifest.Registry()
 	checks := []check{}
 	failed := false
 	for i, r := range raw {
 		var c check
 		data := map[string]any{"Index": i + 1, "Domain": e.slug}
-		if err := json.Unmarshal(r, &c); err != nil || c.extensionKeys != nil {
+		if err := json.Unmarshal(r, &c); err != nil || c.providerKeys != nil {
 			return nil, p.T("doctor.rule_shape", data)
 		}
 		data["ID"], data["Component"], data["Code"], data["Status"] = c.ID, c.Component, c.Code, c.Status

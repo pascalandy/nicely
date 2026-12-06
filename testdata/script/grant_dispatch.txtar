@@ -1,5 +1,5 @@
-# When core starts a command of an extension, it passes the key of each service that the
-# command declares and that a human granted to the extension, from the service's variable or,
+# When core starts a command of a provider, it passes the key of each service that the
+# command declares and that a human granted to the provider, from the service's variable or,
 # when that variable is empty, from the keychain. NCLY_MISSING_KEYS names each declared service
 # whose key it does not pass, with its code, as Grants defines. The shell fixtures spy and
 # inner write the names of the key variables that they receive to $WORK/<domain>.log, each with
@@ -94,7 +94,7 @@ env NCLY_TEST_KEYCHAIN=
 exec ncly spy status --live --json
 cmp spy.log want-run.log
 
-# In a nested call, the inner ncly gives the inner extension its own granted key, deepgram,
+# In a nested call, the inner ncly gives the inner provider its own granted key, deepgram,
 # from the keychain, and never openai, which a human granted only to the outer one
 exec sh -c 'echo dg-stored | ncly auth login deepgram --stdin --json'
 env DEEPGRAM_API_KEY=

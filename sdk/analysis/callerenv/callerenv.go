@@ -31,13 +31,13 @@ var Analyzer = &analysis.Analyzer{
 // Each key owns its package and descendants. Its allowed function names apply
 // only to that exact package, never to descendants.
 var owners = map[string][]string{
-	"github.com/pascalandy/nicely/sdk/extensionrepo": {"NewOwnedRun", "updateEnviron"},
-	"github.com/pascalandy/nicely/sdk/extensiontest": nil,
-	"github.com/pascalandy/nicely/sdk/verification":  nil,
+	"github.com/pascalandy/nicely/sdk/providerrepo": {"NewOwnedRun", "updateEnviron"},
+	"github.com/pascalandy/nicely/sdk/providertest": nil,
+	"github.com/pascalandy/nicely/sdk/verification": nil,
 	// stage preserves the isolated scenario environment across syscall.Exec.
-	"github.com/pascalandy/nicely/sdk/extensiontest/guard": {"stage"},
+	"github.com/pascalandy/nicely/sdk/providertest/guard": {"stage"},
 	// run implements the fixture's env action, which prints names, never values.
-	"github.com/pascalandy/nicely/sdk/extensiontest/fake": {"run"},
+	"github.com/pascalandy/nicely/sdk/providertest/fake": {"run"},
 }
 
 func run(pass *analysis.Pass) (any, error) {
@@ -78,6 +78,6 @@ func check(pass *analysis.Pass, ident *ast.Ident) {
 		return
 	}
 	if path := fn.Pkg().Path(); path == "os" || path == "syscall" {
-		pass.Reportf(ident.Pos(), "%s.Environ: build the environment with extensionrepo.NewOwnedRun, which drops the caller state; a run that only replaces HOME keeps it, as at the parent of 09809608", fn.Pkg().Name())
+		pass.Reportf(ident.Pos(), "%s.Environ: build the environment with providerrepo.NewOwnedRun, which drops the caller state; a run that only replaces HOME keeps it, as at the parent of 09809608", fn.Pkg().Name())
 	}
 }

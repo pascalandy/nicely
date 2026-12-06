@@ -66,17 +66,17 @@ type grantDryRun struct {
 	PendingChecks []pendingItem  `json:"pending_checks"`
 }
 
-// addAuthGrant adds ncly auth grant for an installed extension's slug.
+// addAuthGrant adds ncly auth grant for an installed provider's slug.
 // Grants in contract.md requires human confirmation in a terminal.
 // It reads no key.
-func addAuthGrant(p *i18n.Printer, g command.Globals, group *cobra.Command, extensions []*extension) {
+func addAuthGrant(p *i18n.Printer, g command.Globals, group *cobra.Command, providers []*provider) {
 	c := command.Build(p, p, authGrantCommand, func(c *cobra.Command, args []string) error {
 		service, domain := args[0], args[1]
 		data := map[string]any{"Service": i18n.Clip(service), "Domain": i18n.Clip(domain)}
 		if problem := badService(p, service); problem != nil {
 			return command.Fail(*problem)
 		}
-		e, problem := grantTarget(p, extensions, service, domain)
+		e, problem := grantTarget(p, providers, service, domain)
 		if problem != nil {
 			return command.Fail(*problem)
 		}
@@ -141,10 +141,10 @@ func addAuthGrant(p *i18n.Printer, g command.Globals, group *cobra.Command, exte
 		}
 		return grantAnswer(p, answer, message)
 	})
-	c.ValidArgsFunction = grantCompletion(extensions, func(service string) []string {
+	c.ValidArgsFunction = grantCompletion(providers, func(service string) []string {
 		var domains []string
-		for _, e := range extensions {
-			if e.broken == nil && slices.Contains(declaredServices([]*extension{e}), service) {
+		for _, e := range providers {
+			if e.broken == nil && slices.Contains(declaredServices([]*provider{e}), service) {
 				domains = append(domains, e.slug)
 			}
 		}
@@ -155,21 +155,21 @@ func addAuthGrant(p *i18n.Printer, g command.Globals, group *cobra.Command, exte
 
 // grantTarget selects an installed slug that declares the service.
 // An unknown slug or undeclared service gets NOT_FOUND.
-// An extension that cannot run gets EXTENSION_INVALID.
-func grantTarget(p *i18n.Printer, extensions []*extension, service, domain string) (*extension, *contract.Problem) {
+// A provider that cannot run gets EXTENSION_INVALID.
+func grantTarget(p *i18n.Printer, providers []*provider, service, domain string) (*provider, *contract.Problem) {
 	data := map[string]any{"Service": i18n.Clip(service), "Domain": i18n.Clip(domain)}
 	status := []string{"ncly", "auth", "status"}
-	i := slices.IndexFunc(extensions, func(e *extension) bool { return e.slug == domain })
+	i := slices.IndexFunc(providers, func(e *provider) bool { return e.slug == domain })
 	switch {
 	case i < 0:
 		return nil, &contract.Problem{Code: contract.NotFound, Message: p.T("auth.no_domain", data), Hint: strings.Join(status, " "), Next: status}
-	case extensions[i].broken != nil:
-		problem := extensions[i].invalid(p)
+	case providers[i].broken != nil:
+		problem := providers[i].invalid(p)
 		return nil, &problem
-	case !slices.Contains(declaredServices(extensions[i:i+1]), service):
+	case !slices.Contains(declaredServices(providers[i:i+1]), service):
 		return nil, &contract.Problem{Code: contract.NotFound, Message: p.T("auth.not_declared", data), Hint: strings.Join(status, " "), Next: status}
 	}
-	return extensions[i], nil
+	return providers[i], nil
 }
 
 // noGrant is the NOT_FOUND of a grant that does not exist.
@@ -240,9 +240,9 @@ func plannedGrantChange(p *i18n.Printer, plan []plannedGrant, pending []pendingI
 }
 
 // grantCompletion suggests declared services, then the slugs that domains gives for each service.
-// It never asks the keychain or starts an extension.
-func grantCompletion(extensions []*extension, domains func(service string) []string) cobra.CompletionFunc {
-	services := serviceCompletion(extensions)
+// It never asks the keychain or starts a provider.
+func grantCompletion(providers []*provider, domains func(service string) []string) cobra.CompletionFunc {
+	services := serviceCompletion(providers)
 	return func(c *cobra.Command, args []string, toComplete string) ([]cobra.Completion, cobra.ShellCompDirective) {
 		switch len(args) {
 		case 0:

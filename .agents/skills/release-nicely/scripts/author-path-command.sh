@@ -36,14 +36,14 @@ import (
 	"context"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-func greet(context.Context, extension.Call) contract.Outcome {
+func greet(context.Context, provider.Call) contract.Outcome {
 	return contract.Outcome{Data: map[string]any{"message": "pending"}}
 }
 EOF
-	awk '{ print; if ($0 ~ /Handlers: map\[string\]extension.Handler\{/) print "\t\t\"probe greet\": greet," }' \
+	awk '{ print; if ($0 ~ /Handlers: map\[string\]provider.Handler\{/) print "\t\t\"probe greet\": greet," }' \
 		"${repo}/extension.go" >"${repo}/extension.go.new"
 	mv "${repo}/extension.go.new" "${repo}/extension.go"
 }
@@ -80,10 +80,10 @@ Success means that the answer gives the greeting ready.
 EOF
 			saw_spec=1
 			;;
-		*'`manifest.toml`'* | '2. Prepare the manifest, catalog, and placeholder handler until `extension.Check` passes.')
+		*'`manifest.toml`'* | '2. Prepare the manifest, catalog, and placeholder handler until `provider.Check` passes.')
 			fct_manifest
 			saw_manifest=1
-			if [[ "${step}" == '2. Prepare the manifest, catalog, and placeholder handler until `extension.Check` passes.' ]]; then
+			if [[ "${step}" == '2. Prepare the manifest, catalog, and placeholder handler until `provider.Check` passes.' ]]; then
 				fct_catalog
 				saw_catalog=1
 				fct_handler
@@ -101,7 +101,7 @@ EOF
 		'3. Write the first scenario at the public command boundary'*)
 			# A handler that does no work lets the scenario reach its assertion,
 			# and Change a command declares it in the manifest and the catalog.
-			if ! grep -qF 'Declare the command in the manifest and the catalog, so `extension.Check` passes.' "${scratch}/author-AGENTS.md"; then
+			if ! grep -qF 'Declare the command in the manifest and the catalog, so `provider.Check` passes.' "${scratch}/author-AGENTS.md"; then
 				fct_fail '#324: Change a command no longer declares the command before the scenario'
 				return
 			fi
@@ -137,11 +137,11 @@ package probe
 import (
 	"testing"
 
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
 func TestAuthorPathCheck(t *testing.T) {
-	if err := extension.Check(Extension); err != nil {
+	if err := provider.Check(Provider); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -149,7 +149,7 @@ EOF
 	gofmt -w "${repo}/author_path_test.go"
 	if ! fct_run placeholder-check "${repo}" go test -run '^TestAuthorPathCheck$' .; then
 		cat "${scratch}/placeholder-check.log" >&2
-		fct_fail '#323 #324: documented test order stops at extension.Check before the scenario'
+		fct_fail '#323 #324: documented test order stops at provider.Check before the scenario'
 		return
 	fi
 	if [[ "${saw_catalog}${saw_handler}" != 11 ]]; then
@@ -160,7 +160,7 @@ EOF
 		fct_fail '#324: the scenario accepts the placeholder without its required behavior'
 		return
 	fi
-	if ! grep -q 'FAIL: TestExtension/author_path' "${scratch}/scenario-red.log" ||
+	if ! grep -q 'FAIL: TestProvider/author_path' "${scratch}/scenario-red.log" ||
 		! grep -q 'no match for.*message.*ready' "${scratch}/scenario-red.log"; then
 		cat "${scratch}/scenario-red.log" >&2
 		fct_fail '#324: the scenario fails for a reason other than the missing greeting'

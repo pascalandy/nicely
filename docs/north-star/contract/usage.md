@@ -5,8 +5,8 @@ ncly [global flags] <domain> [<resource>] <verb> [arguments] [flags]
 ncly [global flags] <command> [arguments] [flags]
 ```
 
-A domain is a noun, such as `skill`. A resource is an optional second noun inside a domain; each extension declares whether its commands need one. Nouns are singular. A standalone command, such as `doctor`, has no domain.
-Named extensions add jobs through [Extension identity](extension-identity.md), such as `ncly video convert <file>`.
+A domain is a noun, such as `skill`. A resource is an optional second noun inside a domain; each provider declares whether its commands need one. Nouns are singular. A standalone command, such as `doctor`, has no domain.
+Named providers add jobs through [Provider identity](provider-identity.md), such as `ncly video convert <file>`.
 A job name can be the action itself or group further commands beneath its root.
 
 Each action has one verb in every domain. Reuse a verb from this table when it fits.
@@ -20,12 +20,12 @@ Each action has one verb in every domain. Reuse a verb from this table when it f
 | `run` | Runs a task |
 | `sync` | Brings local copies up to date with their source |
 | `login`, `logout` | Stores or removes a key |
-| `grant`, `revoke` | Lets an extension receive a key, or stops it |
+| `grant`, `revoke` | Lets a provider receive a key, or stops it |
 | `status` | Reports the current state |
 | `resume` | Continues a recorded run after checking which steps are safe |
 
 `ncly --help` lists domains and commands with one line each.
-Its extensions section lists whole-domain extensions and shared domain groups, including groups whose describe source is core.
+Its providers section lists whole-domain providers and shared domain groups, including groups whose describe source is core.
 `ncly <domain> --help` lists the actions of that domain, and `ncly help <domain>` prints the same text. Every help page ends with two to five examples. The first example of `ncly --help` is `ncly skill view nicely`, so an agent that starts with the help finds the skill that teaches it the rest. `ncly` and `ncly <domain>` without a verb print their help on stdout and exit 0.
 
 A word that names no command under its parent fails with `USAGE_INVALID`. When a command of that parent is close to the word, the message suggests it, such as `Did you mean "describe"?`. The hint and `next` then open its help, such as `ncly describe --help`. Cobra's suggestions find the close commands: a name that starts with the word, or that two edits or fewer turn into the word, ignoring case. Then:

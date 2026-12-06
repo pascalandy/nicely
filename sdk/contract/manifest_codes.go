@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// OwnCode is an error code that an extension declares.
+// OwnCode is an error code that a provider declares.
 type OwnCode struct {
 	Code Code
 	Exit ExitCode

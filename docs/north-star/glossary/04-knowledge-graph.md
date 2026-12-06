@@ -9,7 +9,7 @@
 
 ### Facts
 
-- Source: `extensions/` and `cmd/ncly/` of this repository
+- Source: `providers/` and `cmd/ncly/` of this repository
 
 ```turtle
 core:ncly a core:Core .

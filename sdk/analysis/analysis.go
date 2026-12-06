@@ -1,6 +1,6 @@
 // Package analysis holds the Go analyzers of the SDK and runs them through
 // go vet -vettool, as Analyzers in contract.md defines. Core's just lint and
-// the check of extensionrepo run the same rules, at the Nicely version that
+// the check of providerrepo run the same rules, at the Nicely version that
 // the module selects.
 //
 // Add a rule as a package of its own beside runnerdiscard, then list it in
@@ -36,7 +36,7 @@ func Main() {
 
 // Check builds nicelyvet from the Nicely module that the current module
 // selects, then runs it on patterns through go vet -vettool. It builds into
-// a scratch folder, which it removes. The extensionrepo package imports this
+// a scratch folder, which it removes. The providerrepo package imports this
 // package, so go mod tidy keeps the dependencies of the build.
 func Check(patterns ...string) error {
 	dir, err := os.MkdirTemp("", "ncly-nicelyvet-")

@@ -22,6 +22,6 @@ These issues remain separate work:
 - [ncly-video-convert#18](https://github.com/pascalandy/ncly-video-convert/issues/18): opt-in metadata removal
 - [nicely#484](https://github.com/pascalandy/nicely/issues/484): manifest minimum ncly core
 - [nicely#485](https://github.com/pascalandy/nicely/issues/485): template Release step 5 fast-forward merge
-- [nicely#486](https://github.com/pascalandy/nicely/issues/486): extensiontest records the installed core separately
+- [nicely#486](https://github.com/pascalandy/nicely/issues/486): providertest records the installed core separately
 
 [p1]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/proto/P1/REPORT.md

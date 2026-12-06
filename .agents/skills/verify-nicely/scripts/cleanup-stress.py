@@ -165,7 +165,7 @@ def main() -> None:
         "stress requires a clean committed build at the current head",
     )
     archive = (
-        repo / "testdata/extensions/hello/testdata/script/staged_cleanup.txtar"
+        repo / "testdata/providers/hello/testdata/script/staged_cleanup.txtar"
     ).read_text()
     parts = re.split(r"^-- (.+) --\n", archive, flags=re.MULTILINE)
     fixtures = dict(zip(parts[1::2], parts[2::2], strict=True))

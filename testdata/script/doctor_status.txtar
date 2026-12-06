@@ -1,5 +1,5 @@
-# Doctor runs the status command that an extension's manifest marks with doctor, after its
-# probes, checks the whole answer, and lists its checks under the extension's component. The
+# Doctor runs the status command that a provider's manifest marks with doctor, after its
+# probes, checks the whole answer, and lists its checks under the provider's component. The
 # shell fixture's hello status records its arguments in args.txt, and STATUS steers its
 # answer. Doctor lists a valid answer as it is, and in place of any other, one hello.status
 # check.
@@ -34,7 +34,7 @@ stdout '\{"id":"hello\.mood","component":"hello","status":"fail","code":"PREREQ_
 # A valid pass beside an entry of another component rejects the whole answer
 env STATUS=mixed
 exits 78 ncly doctor hello --json
-stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"EXTENSION_INVALID","message":"The status command of hello gave an answer that doctor rejects: its check 2, other\.mood of the component other, must belong to hello, with an id that starts with hello and a dot\.","hint":"Fix or reinstall the extension at '${WORK@R}'/bin/ncly-hello\."\}\]\}$'
+stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"EXTENSION_INVALID","message":"The status command of hello gave an answer that doctor rejects: its check 2, other\.mood of the component other, must belong to hello, with an id that starts with hello and a dot\.","hint":"Fix or reinstall the provider at '${WORK@R}'/bin/ncly-hello\."\}\]\}$'
 ! stdout 'All good'
 
 # A failure whose code maps to 78 becomes its own check, and a failure with exit 1 is
@@ -108,7 +108,7 @@ exits 78 ncly --lang en-XA doctor hello --timeout 1s
 pseudo stdout hello.plain hello.status
 env STATUS=
 
-# With a broken manifest, doctor starts nothing for the extension and answers EXTENSION_INVALID
+# With a broken manifest, doctor starts nothing for the provider and answers EXTENSION_INVALID
 rm args.txt
 cp broken.toml bin/ncly-hello.toml
 exits 78 ncly doctor hello --json

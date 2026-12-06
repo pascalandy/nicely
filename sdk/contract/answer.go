@@ -171,9 +171,9 @@ func (r Registry) Finish(o Outcome, summarize func(Code) Problem) Answer {
 	return Answer{Verdict: v, data: o.Data, results: o.Results, errors: errs, warnings: o.Warnings}
 }
 
-// mustRegister panics on a code missing from the registry, because core uses
-// only the codes that contract.md lists, and an extension adds only those
-// that its manifest declares.
+// mustRegister panics on a code missing from the registry. Core uses only
+// the codes that contract.md lists, and a provider adds only those that its
+// manifest declares.
 func (r Registry) mustRegister(o Outcome) {
 	check := func(p Problem, warning bool) {
 		_, isError := r.exit(p.Code)

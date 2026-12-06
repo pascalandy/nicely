@@ -46,7 +46,7 @@ func nextItem(out *strings.Builder, b *backlog) {
 }
 
 func itemStatus(out *strings.Builder, items []*item) {
-	for _, kind := range []struct{ prefix, column string }{{"XT-", "Extension"}, {"COR-", "Core"}} {
+	for _, kind := range []struct{ prefix, column string }{{"XT-", "Provider"}, {"COR-", "Core"}} {
 		fmt.Fprintln(out, strings.TrimSuffix(kind.prefix, "-"))
 		rows := [][]string{{"ID", kind.column, "State"}}
 		for _, m := range items {

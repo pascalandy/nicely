@@ -1,6 +1,6 @@
 ------------------------------- MODULE Finish -------------------------------
-\* The finish gate of an extension repository, as finish-gate.md defines it.
-\* README.md maps each action to the code of sdk/extensionrepo that it models.
+\* The finish gate of a provider repository, as finish-gate.md defines it.
+\* README.md maps each action to the code of sdk/providerrepo that it models.
 EXTENDS Naturals
 
 CONSTANTS Findings, MaxRounds, PreFix

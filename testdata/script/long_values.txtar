@@ -47,7 +47,7 @@ stderr '"message":"x{80}… is no run ID'
 exits 2 ncly auth login $LONG- --json
 stderr '"message":"x{80}… is no service name'
 exits 2 ncly auth grant deepgram $LONG --json
-stderr '"message":"No installed extension has the slug x{80}…\."'
+stderr '"message":"No installed provider has the slug x{80}…\."'
 exits 2 ncly auth logout $LONG --json
 stderr '"message":"The keychain holds no key for x{80}…\.'
 exits 2 ncly auth revoke deepgram $LONG --json

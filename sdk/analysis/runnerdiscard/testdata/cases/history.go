@@ -9,7 +9,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
-// launch repeats the call of extensions/agent/execute.go at b695c8ba, the
+// launch repeats the call of providers/agent/execute.go at b695c8ba, the
 // parent of 3e6a4eff. A descendant of Codex kept the discarded stdout open,
 // so the call waited for the drain limit after Codex ended. The rule does not
 // follow variables, so the stderr variable passes.

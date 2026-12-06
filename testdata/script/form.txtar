@@ -137,7 +137,7 @@ grep -count=1 '"call":"set","account":"openai","key":"sk-typed"\}' test-keychain
 exits 2 ncly auth login
 stderr 'hint: ncly auth login <service>'
 
-# The bundled extension and a Go extension started directly share the form: skill view asks
+# The bundled provider and a Go provider started directly share the form: skill view asks
 # for the skill that completion suggests, and ncly-hello pick asks for its argument, its
 # required flag, and its group
 exec pty skill.txt ncly --no-color skill view

@@ -1,6 +1,6 @@
 # Build records
 
-This part says how an extension repository records its intake and its readiness reviews, which [Finish gate](finish-gate.md) reads.
+This part says how a provider repository records its intake and its readiness reviews, which [Finish gate](finish-gate.md) reads.
 Two typed records hold this state, as COR-104-T4 of [D068](../decisions/D068-verification-map.md) asks:
 
 - `intake.toml` holds the facts of the intake and the experiments
@@ -106,7 +106,7 @@ assertion = "stdout '\"lines\":3'"
 ## Markdown records
 
 A template before COR-104-T4 wrote `readiness.md` by hand, and finish parsed its prose.
-An extension with such a `readiness.md` starts a new build of records when it updates.
+A provider with such a `readiness.md` starts a new build of records when it updates.
 The Intake commit of that build comes after the last commit of a Markdown `readiness.md`.
 Its Git history keeps the Markdown reviews, and finish reads none of them.
-An extension rendered before `just finish` adopts it as [Update an extension](update-an-extension.md#adopt-just-finish) says.
+A provider rendered before `just finish` adopts it as [Update a provider](update-a-provider.md#adopt-just-finish) says.

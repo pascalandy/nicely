@@ -7,7 +7,7 @@ This file answers one question: which UATs ran, with which verdict and measureme
 | [#346](https://github.com/pascalandy/nicely/issues/346) | video-convert v0.1.2 on a real video, from a fresh agent | v0.23.1 | accepted with reservations | 2026-10-28 | [#350](https://github.com/pascalandy/nicely/issues/350) closed, [#351](https://github.com/pascalandy/nicely/issues/351), [#352](https://github.com/pascalandy/nicely/issues/352) |
 | [#195](https://github.com/pascalandy/nicely/issues/195) | Forms and grants of M07 and M08 | n/a | pending | | |
 
-The Template column gives `_commit` from the `.copier-answers.yml` of the extension.
+The Template column gives `_commit` from the `.copier-answers.yml` of the provider.
 
 ## Lessons for the template
 
@@ -22,7 +22,7 @@ The Template column gives `_commit` from the `.copier-answers.yml` of the extens
 
 Add one row per UAT that measured the common commands of the [budgets](north-star.md#budgets), newest first. Each cell gives the larger size in bytes, with `--json` or without it. The error cell gives stderr; the others give stdout.
 
-| UAT | Extension | `skill view nicely` | `skill view <slug>` | `describe` | `describe <cmd>` | `doctor <slug>` | Dry run | Run | Error |
+| UAT | Provider | `skill view nicely` | `skill view <slug>` | `describe` | `describe <cmd>` | `doctor <slug>` | Dry run | Run | Error |
 |---|---|---|---|---|---|---|---|---|---|
 | Reference, `052b3184` | video-convert v0.1.2 | 2,071 | 1,278 | 2,036 | 3,743 | 181 | 241 | 169 | 200 |
 
@@ -37,14 +37,14 @@ A correction that lands below the highest level that can prevent its failure say
 
 | Correction | Failure | Level | Owner |
 |---|---|---|---|
-| [#468](https://github.com/pascalandy/nicely/issues/468) | In #427, equal host and worker cancellation budgets killed the extension handler before it removed private conversion staging | 2 | A |
+| [#468](https://github.com/pascalandy/nicely/issues/468) | In #427, equal host and worker cancellation budgets killed the provider handler before it removed private conversion staging | 2 | A |
 | [#462](https://github.com/pascalandy/nicely/issues/462) | In #427, user-accepted metadata retention could not pass either privacy Output case. Omitting `-private` failed, and the retained author failed its scan. Review exposed accepted rows with no retained-data description, or with a placeholder beside that description | 2 | A |
 | COR-104-T7 | In the builds of 2026-10-30, a failed hard link of a create fell back to a check and a rename over the output. N3 of COR-104 found it. A host with hard links never ran that fallback, and no check could remove an ability | 2 | A |
 | COR-104-T5 | At the parent of 86d24e83, a prefix match of `acceptance.sh` accepted 30 lines for 3. In #425, no test file held private text in a block that a reader needs, and two builds kept it. The reviewer still judges that a reader and a reference are independent | 2 | A |
 | COR-104-T8 | On 2026-11-02, the pinned URL of TLC v1.8.0 served other bytes, and only the digest check of video-convert stopped them. At the parent of 59d33f38, a finding of this round with no state passed finish, which the finish model now shows | 2 | A |
 | COR-104-T6 | In #425, a dry run passed, and the run failed on a destination with no hard link. No form named the abilities of the destination. Level 2 waits for the check of COR-104-T7 that removes an ability, so a reason covers each operation | 2 | A |
-| COR-104-T9 | #427: no rule said where the first build of an extension of v0.23.4 starts after `just update`. Finish accepted the update commit as its Intake, with the example facts of the template | 2 | B |
+| COR-104-T9 | #427: no rule said where the first build of a provider of v0.23.4 starts after `just update`. Finish accepted the update commit as its Intake, with the example facts of the template | 2 | B |
 | COR-104-T4 | Finish parsed review prose: a finding with no state passed it at the parent of 59d33f38, and free-form grades of #422 hid from the parser | 1 | A |
 | COR-104-T3 | At the parent of 09809608, the lifecycle check of the kit passed `os.Environ()`, so an invalid `NCLY_CONFIG` reached `ncly`. At the parent of e35bd0bb, check ran `go test` outside the notice file, and a passing package hid its notices | 1 | A |
-| COR-104-T2 | At b695c8ba, `extensions/agent` gave a `runner.Program` `Stdout: io.Discard`, and only a review found the held pipe of 3e6a4eff. Level 1, an explicit output choice in `sdk/runner`, waits under Later of COR-104 | 2 | A |
+| COR-104-T2 | At b695c8ba, `providers/agent` gave a `runner.Program` `Stdout: io.Discard`, and only a review found the held pipe of 3e6a4eff. Level 1, an explicit output choice in `sdk/runner`, waits under Later of COR-104 | 2 | A |
 | COR-104-T1 | At 7f3ae60e, `ledger_history.go` enforced rules that no row of the template rule index named until b3dc8b48 | 2 | A |

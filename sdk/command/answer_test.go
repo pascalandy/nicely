@@ -6,9 +6,9 @@ import (
 	"testing"
 )
 
-// Err reads the first write error while a failed write records it, as
-// when a handler that outlives its time writes while the extension answers
-// (#47). just race runs this test under the race detector, which fails it
+// Err reads the first write error while a failed write records it. This
+// happens when a handler that outlives its time writes while the provider
+// answers (#47). just race runs this test under the race detector, which fails it
 // when the mutex of Output is gone (#52). Each round uses a new Output, so
 // the detector sees each write beside the read that races with it.
 func TestOutputErrDuringFailedWrites(t *testing.T) {

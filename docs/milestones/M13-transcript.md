@@ -11,7 +11,7 @@ One explicit YouTube URL produces verified transcript files and an inspectable r
 
 `transcript` is a first-party external extension in `extensions/transcript/`, built as `ncly-transcript`.
 It installs with the `just install` of [M09](M09-agent-profiles.md).
-The [transcript spec](../../extensions/transcript/spec.md) defines one YouTube video and one `transcribe` step.
+The [transcript spec](../../providers/transcript/spec.md) defines one YouTube video and one `transcribe` step.
 A human grants its required Deepgram key.
 
 Copy only the YouTube engine of `authoring/andy/transcript/` in `pascalandy/skills` at `0c9c4a2`, with the tests of the code it keeps.
@@ -42,7 +42,7 @@ Each card grows the transcript skill with what it ships.
 
 ### M13-T1 Python engine
 
-- **Read:** [Output and cookies](../../extensions/transcript/spec/output-and-cookies.md), [Protocol with the Python program](../../extensions/transcript/spec/protocol.md)
+- **Read:** [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md)
 - **Proves:** `extensions/transcript/python/`, whose checks run in just check
 
 Copy the engine and the tests of the code it keeps.
@@ -53,7 +53,7 @@ Goldens made by the source program at `0c9c4a2` prove the three files for one re
 
 ### M13-T2 Protocol and dry run
 
-- **Read:** [Protocol with the Python program](../../extensions/transcript/spec/protocol.md), [Output and cookies](../../extensions/transcript/spec/output-and-cookies.md), [Dry-run answer](../north-star/contract/dry-run-answer.md)
+- **Read:** [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [Dry-run answer](../north-star/contract/dry-run-answer.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_protocol.txtar`, `extensions/transcript/testdata/script/transcript_dry_run.txtar`, `extensions/transcript/python/`
 
 Add the JSON Lines protocol to the engine, then embed, extract, and run it from Go.
@@ -67,7 +67,7 @@ Add the transcript feature to verify-nicely, and create the transcript skill.
 
 ### M13-T3 Transcription with a record
 
-- **Read:** [Records and replay](../../extensions/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../extensions/transcript/spec/protocol.md), [Record format](../north-star/contract/record-format.md), [Run IDs](../north-star/contract/run-ids.md), [ncly run](../north-star/core-spec.md#ncly-run)
+- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Record format](../north-star/contract/record-format.md), [Run IDs](../north-star/contract/run-ids.md), [ncly run](../north-star/core-spec.md#ncly-run)
 - **Proves:** `extensions/transcript/testdata/script/transcript_run.txtar`, `extensions/transcript/testdata/script/transcript_barrier.txtar`, `extensions/transcript/testdata/script/transcript_boundaries.txtar`
 
 Record the plan, record each candidate folder, then create it with an exclusive `mkdir`.
@@ -80,7 +80,7 @@ Register `AUTH_REJECTED`; a 401 gives that item code under an overall `RUNTIME`.
 
 ### M13-T4 Failures and replay
 
-- **Read:** [Records and replay](../../extensions/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../extensions/transcript/spec/protocol.md), [Retry safety](../north-star/contract/retry-safety.md), [Keys](../north-star/contract/keys.md)
+- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Retry safety](../north-star/contract/retry-safety.md), [Keys](../north-star/contract/keys.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_failures.txtar`, `extensions/transcript/testdata/script/transcript_protocol_errors.txtar`, `extensions/transcript/testdata/script/transcript_replay.txtar`, `extensions/transcript/testdata/script/transcript_keys.txtar`
 
 A 504 after the upload counts one upload and leaves the step unknown; a repeat refuses with `RESUME_UNSAFE`.
@@ -91,7 +91,7 @@ Prove missing keys, missing grants, an unavailable keychain, and a granted envir
 
 ### M13-T5 Interruption and contenders
 
-- **Read:** [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Records and evidence](../north-star/contract/records-and-evidence.md), [Records and replay](../../extensions/transcript/spec/records-and-replay.md)
+- **Read:** [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Records and evidence](../north-star/contract/records-and-evidence.md), [Records and replay](../../providers/transcript/spec/records-and-replay.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_cancel.txtar`, `extensions/transcript/testdata/script/transcript_contenders.txtar`
 
 Ctrl-C after `ack` exits 130, keeps `output_dir` in the answer, and leaves no child process.

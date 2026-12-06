@@ -10,7 +10,7 @@ Each refusal in it has a pair of tests: one input passes, and one input is refus
 The line states the outcome of the case, such as a refusal with its code.
 The safe outcome below is the default. Another outcome is a limit, and only the user can accept it.
 A case that cannot occur for the command needs no line.
-A case name is not a test. For each case of the Output group that applies to the command, a scenario checks a test file of the extension's own domain.
+A case name is not a test. For each case of the Output group that applies to the command, a scenario checks a test file of the provider's own domain.
 The scenario makes that file. `reads` proves its safe outcome, or the declared outcome of an accepted privacy limit, with an independent reader.
 [Acceptance cases](acceptance-cases.md) defines this check.
 An error that names the input gives its path or its item, so an agent knows which call failed.
@@ -21,7 +21,7 @@ A command that creates or replaces a user file also declares its publication, as
 | Input | Empty | A text file of 0 bytes | The result that the spec states for an empty input, or a refusal that names the input |
 | Input | Truncated | A JSON file that ends before its last closing brace | A refusal of the input that is cut short or damaged, with an error that names the input. A partial output is only a limit that the user accepted |
 | Input | Unreadable | A text file without the read permission | A refusal before any work, with an error that names the input |
-| Input | Of the wrong type | A file that holds a NUL byte, given to `inspect`, which counts lines of text | A refusal with a code of the extension that names the input. The program never gets it |
+| Input | Of the wrong type | A file that holds a NUL byte, given to `inspect`, which counts lines of text | A refusal with a code of the provider that names the input. The program never gets it |
 | Input | Very large | A text file of several gigabytes | The command states a budget of work and memory. It finishes within that budget, or refuses with an error that names the input and the budget |
 | Input | Large expansion | A small compressed text file that expands to many gigabytes | The command states the budget before the costly work, and refuses an input above it, with an error that names the input and the budget. The budget says if a timeout applies to each step or to all of the work |
 | Input | With several parts | A text file that holds three notes, separated by lines `---` | The command keeps all parts, or refuses the input. It never keeps only the first part without a message. Only the user can accept a limit that keeps fewer parts |
@@ -41,4 +41,4 @@ A command that creates or replaces a user file also declares its publication, as
 | Other | Dry run | `inspect --dry-run` leaves the file and its folder unchanged | No effect starts, and a refusal is the same as the refusal of a run. A dry run that succeeds predicts the destination and the overwrite choice of the run. It checks each ability of the destination that the run needs, or reports it as pending |
 | Other | Missing program | `inspect` on a host without `python3` | `PREREQ_MISSING` with exit 78 and the install hint, before any work |
 
-`inspect` is the example command of the extension template.
+`inspect` is the example command of the provider template.

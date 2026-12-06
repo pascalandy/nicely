@@ -1,16 +1,16 @@
 # agent
 
 `agent` runs one trusted task through Codex and saves its record and answer.
-This recipe installs the extension in the scratch home.
+This recipe installs the provider in the scratch home.
 The recipe uses a counted Codex stub that answers `OK from the stub`, without a real task or paid request.
 
 ## Sub-features
 
 - `agent-install` installs `ncly` and `ncly-agent` with `just install` in the scratch home, and the wrapper then runs the installed `ncly`
-- `agent-discovery` lists `agent` under the extensions of `ncly --help`, from the scratch data folder
+- `agent-discovery` lists `agent` under the providers of `ncly --help`, from the scratch data folder
 - `agent-help` shows the help of `ncly agent` and `ncly agent run` from the installed manifest
 - `agent-doctor` passes `agent.codex` for a recent Codex, fails it with `PREREQ_MISSING` and the install command for an older one, and only probes the version
-- `agent-skill` serves the skill installed beside the extension
+- `agent-skill` serves the skill installed beside the provider
 - `agent-dry-run` prepares a task, shows the resolved settings and the invocation of Codex, starts no task, and records nothing
 - `agent-tools` refuses a call without `--tools` with `CAPABILITY_UNSUPPORTED`, even in a dry run
 - `agent-depth` gives Codex `NCLY_AGENT_DEPTH` plus one, and refuses a call at `[agent] max_depth` with `AGENT_DEPTH_LIMIT` before it probes Codex
@@ -38,7 +38,7 @@ In `just verify step "$run" agent <args>`, `agent` names this feature, and `<arg
 
 - **Install.** Run `just verify prepare "$run" agent`. It exits 0, and its last lines name `<run>/scratch/home/.local/bin/ncly` and `<run>/scratch/home/.local/share/nicely/extensions/ncly-agent` as installed. Report these lines beside the quote.
 - **Installed build.** Run `just verify step "$run" agent --version`. Exit 0, and stdout names the build of the Doctor step, because the wrapper now runs the `ncly` that `just install` wrote.
-- **Discovery.** Run `just verify step "$run" agent --help`. Exit 0, and the `EXTENSIONS` section lists `agent:  Run trusted tasks through Codex` beside `skill`.
+- **Discovery.** Run `just verify step "$run" agent --help`. Exit 0, and the `PROVIDERS` section lists `agent:  Run trusted tasks through Codex` beside `skill`.
 - **Help.** Run `just verify step "$run" agent agent --help`, then `just verify step "$run" agent agent run --help`. Both exit 0. The first lists the command `run`. The second shows `ncly agent run [task] [flags]` and the flags `--cwd`, `--dry-run`, `--effort`, `--model`, `--run-id`, `--task-file`, `--timeout`, and `--tools`, and `--timeout` says `5m by default`.
 - **Source.** Run `just verify step "$run" agent doctor extensions --json`. Exit 0, and the check `extensions.agent` is a `pass` with the source `extension` and the path `<run>/scratch/home/.local/share/nicely/extensions/ncly-agent`.
 - **Recent Codex.** Run `just verify step "$run" agent doctor agent --json`. Exit 0, and the one check `agent.codex` is a `pass` whose message names `codex 0.163.0` and the stub `<run>/scratch/stub/codex`.

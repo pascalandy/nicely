@@ -113,7 +113,7 @@ func parseItem(file, text string) *item {
 	}
 	kind := "core"
 	if strings.HasPrefix(m.id, "XT-") {
-		kind = "extension"
+		kind = "provider"
 	}
 	want := []string{"id", kind, "state"}
 	if len(doc.Content) != 1 || doc.Content[0].Kind != yaml.MappingNode || len(doc.Content[0].Content) != 6 {

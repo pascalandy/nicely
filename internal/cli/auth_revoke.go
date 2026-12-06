@@ -32,8 +32,8 @@ var authRevokeCommand = contract.Command{
 }
 
 // addAuthRevoke adds ncly auth revoke, which removes the grant of a
-// service to a slug, whatever its source, even after the extension is uninstalled.
-func addAuthRevoke(p *i18n.Printer, g command.Globals, group *cobra.Command, extensions []*extension) {
+// service to a slug, whatever its source, even after the provider is uninstalled.
+func addAuthRevoke(p *i18n.Printer, g command.Globals, group *cobra.Command, providers []*provider) {
 	c := command.Build(p, p, authRevokeCommand, func(c *cobra.Command, args []string) error {
 		service, domain := args[0], args[1]
 		data := map[string]any{"Service": i18n.Clip(service), "Domain": i18n.Clip(domain)}
@@ -87,7 +87,7 @@ func addAuthRevoke(p *i18n.Printer, g command.Globals, group *cobra.Command, ext
 		}
 		return grantAnswer(p, answer, "auth.revoked")
 	})
-	c.ValidArgsFunction = grantCompletion(extensions, func(service string) []string {
+	c.ValidArgsFunction = grantCompletion(providers, func(service string) []string {
 		grants, _ := readGrants(grantsPath())
 		var domains []string
 		for _, g := range grants {

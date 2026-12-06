@@ -45,7 +45,7 @@ func TestBacklogRejects(t *testing.T) {
 		{"missing key", "core: release checks\n", "", "frontmatter needs exactly three keys"},
 		{"extra key", "state: Ready. Next comes the check", "state: Ready\nextra: value", "frontmatter needs exactly three keys"},
 		{"misordered keys", "id: COR-101\ncore: release checks", "core: release checks\nid: COR-101", "frontmatter keys must be id, core, state, in that order"},
-		{"wrong ownership key", "core: release checks", "extension: release checks", "frontmatter keys must be id, core, state"},
+		{"wrong ownership key", "core: release checks", "provider: release checks", "frontmatter keys must be id, core, state"},
 		{"duplicate key", "core: release checks", "id: COR-101", "frontmatter keys must be id, core, state"},
 		{"empty value", "core: release checks", "core: ''", "nonempty strings on one line"},
 		{"collection value", "core: release checks", "core: [release, checks]", "nonempty strings on one line"},
@@ -86,7 +86,7 @@ func TestBacklogRejectsFilesAndQueue(t *testing.T) {
 		{"uppercase keyword", "docs/backlog/XT-601-Other.md", ideaItem, "1. COR-101\n", "1 to 3 lowercase keywords"},
 		{"invalid band", "docs/backlog/XT-201-idea.md", strings.ReplaceAll(ideaItem, "XT-601", "XT-201"), "1. COR-101\n", "the ID must be in the 1xx or 6xx band"},
 		{"idea band not Idea", "docs/backlog/XT-601-idea.md", edit(ideaItem, "Idea.", "Parked."), "1. COR-101\n", "a 6xx item must have status Idea"},
-		{"idea cards", "docs/backlog/XT-601-idea.md", strings.NewReplacer("COR-101", "XT-601", "core:", "extension:", "Ready.", "Idea.").Replace(readyItem), "1. COR-101\n", "an Idea item has no cards"},
+		{"idea cards", "docs/backlog/XT-601-idea.md", strings.NewReplacer("COR-101", "XT-601", "core:", "provider:", "Ready.", "Idea.").Replace(readyItem), "1. COR-101\n", "an Idea item has no cards"},
 		{"missing queue item", "", "", "1. COR-199\n", "queue names no item COR-199"},
 		{"ineligible queue item", "docs/backlog/XT-601-idea.md", ideaItem, "1. COR-101\n2. XT-601\n", "queue item XT-601 must be Planned, Ready, or Active"},
 		{"omitted queue item", "", "", "", "a Planned, Ready, or Active item must be in the queue"},
@@ -106,7 +106,7 @@ func TestBacklogRejectsFilesAndQueue(t *testing.T) {
 
 const ideaItem = `---
 id: XT-601
-extension: ignite
+provider: ignite
 state: Idea. Revisit when a project needs it
 ---
 

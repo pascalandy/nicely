@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# template-test.sh renders the extension template of this checkout with Copier,
+# template-test.sh renders the provider template of this checkout with Copier,
 # as D062 decides, and proves the rendered repository. It passes go mod tidy,
 # just check, just install, just uninstall, and just acceptance into scratch
 # folders. A clone at a release tag installs with the commands of its
 # README.md. just update then carries a customized repository to the next
 # template revision, and keeps the edits and the dependencies of its author. On
-# a conflict, it stops before dependency changes. An extension of v0.23.4, before
+# a conflict, it stops before dependency changes. A provider of v0.23.4, before
 # just finish, updates and passes just signoff after its first build. The test runs on macOS and Linux,
 # with the bash 3.2 of macOS, and uses no network once uv holds the pinned
 # Copier.
@@ -66,7 +66,7 @@ fct_main() {
 	# just update runs the Copier that the template pins, and so does this test.
 	pin="$(sed -n 's/^copier := "\(.*\)"$/\1/p' "${root}/template/justfile")"
 	[[ "${pin}" == "uv tool run copier@"* ]] || fct_fail "template/justfile pins no Copier"
-	grep -qF -- "${pin}" "${root}/extensions/skill/nicely-extensions/SKILL.md" || fct_fail "the nicely-extensions skill does not give ${pin}, which template/justfile pins"
+	grep -qF -- "${pin}" "${root}/providers/skill/nicely-providers/SKILL.md" || fct_fail "the nicely-providers skill does not give ${pin}, which template/justfile pins"
 	# The recipes print clean paths. On macOS, TMPDIR ends in a slash and sits under the /var link, so resolve the scratch root.
 	scratch="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/ncly-template-test.XXXXXXXX")" && pwd -P)"
 	readonly NCLY_TEMPLATE_TEST_ROOT="${scratch}"

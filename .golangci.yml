@@ -11,17 +11,17 @@ linters:
   settings:
     depguard:
       rules:
-        # A bundled extension must be able to leave the binary without a
-        # rewrite, so the SDK and every extension stay away from core. Tests
+        # A bundled provider must be able to leave the binary without a
+        # rewrite, so the SDK and every provider stay away from core. Tests
         # may read the docs through internal/specdoc.
         public:
           files:
             - "**/sdk/**/*.go"
-            - "**/extensions/**/*.go"
+            - "**/providers/**/*.go"
             - "!$test"
           deny:
             - pkg: github.com/pascalandy/nicely/internal
-              desc: the SDK and the extensions reach core only through the CLI and the environment, as architecture.md says
+              desc: the SDK and the providers reach core only through the CLI and the environment, as architecture.md says
 
 formatters:
   enable:

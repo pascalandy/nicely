@@ -35,7 +35,7 @@ schema optional.json describe-status.json schema
 exec ncly auth status
 cmp stdout optional.txt
 exec ncly doctor auth --json
-stdout '\A\{"ok":true,"contract_version":1,"checks":\[\{"id":"auth\.keychain","component":"auth","status":"pass",[^}]*\},\{"id":"auth\.grants","component":"auth","status":"pass",[^}]*\},\{"id":"auth\.anthropic","component":"auth","status":"pass","message":"No key for anthropic, and each extension that declares it runs without it\."\}\]\}\n\z'
+stdout '\A\{"ok":true,"contract_version":1,"checks":\[\{"id":"auth\.keychain","component":"auth","status":"pass",[^}]*\},\{"id":"auth\.grants","component":"auth","status":"pass",[^}]*\},\{"id":"auth\.anthropic","component":"auth","status":"pass","message":"No key for anthropic, and each provider that declares it runs without it\."\}\]\}\n\z'
 
 # The command runs, and NCLY_MISSING_KEYS names the service. A key in the shell without the
 # grant changes no verdict, and never reaches the command
@@ -70,7 +70,7 @@ stdout '\A\{"ok":true,"contract_version":1,"keychain":"unavailable","services":\
 exec ncly doctor auth --json
 stdout '\A\{"ok":true,'
 stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRING_ENV_ONLY",'
-stdout '\{"id":"auth\.anthropic","component":"auth","status":"pass","message":"No key for anthropic, and each extension that declares it runs without it\."\}'
+stdout '\{"id":"auth\.anthropic","component":"auth","status":"pass","message":"No key for anthropic, and each provider that declares it runs without it\."\}'
 
 # Under the pseudo-locale, every word of both reports comes from the catalog
 exec ncly --lang en-XA auth status
@@ -79,7 +79,7 @@ exec ncly --lang en-XA doctor auth
 pseudo stdout auth.keychain auth.grants auth.anthropic KEYRING_ENV_ONLY ANTHROPIC_API_KEY anthropic
 env NCLY_TEST_KEYCHAIN=
 
-# A second extension that declares the same service without marking it optional needs the key:
+# A second provider that declares the same service without marking it optional needs the key:
 # without its grant, status and doctor fail with KEY_NOT_GRANTED for it alone, and without the
 # key, with AUTH_MISSING
 env PATH=$WORK/more:$PATH

@@ -1,6 +1,6 @@
-# A grant binds the key of a service to the domain of an extension and to its source: the path
+# A grant binds the key of a service to the domain of a provider and to its source: the path
 # where discovery found it, links unresolved, as Grants defines. Core passes the key only to the
-# extension at that path. The shell fixture spy, in bin and as a copy in early, and brew, a link
+# provider at that path. The shell fixture spy, in bin and as a copy in early, and brew, a link
 # into a Cellar, write the names of the key variables that they receive, each with the SHA-256 of
 # its value, never the key, then NCLY_MISSING_KEYS, to $WORK/<folder>-<domain>.log. pty runs a
 # command on a pseudo-terminal and types each answer of its script once the prompt shows.

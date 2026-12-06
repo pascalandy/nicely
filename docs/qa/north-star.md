@@ -1,6 +1,6 @@
 # QA north star
 
-This file answers one question: what does every UAT of Nicely and its extensions aim for? Only Pascal changes it.
+This file answers one question: what does every UAT of Nicely and its providers aim for? Only Pascal changes it.
 
 Each UAT judges two axes, in addition to the other [criteria families](protocol.md#criteria-families). Each axis is a family of that table and a section of the [report](protocol.md#report).
 
@@ -25,13 +25,13 @@ The tester uses the CLI as a human and as an agent, and looks for edge cases. Th
 - The `--json` answer is short, and gives an agent what it needs without a second call
 - An error is short, names its fix, and has the correct exit code
 - The default value of each flag suits the common case
-- The [nicely skill](../../extensions/skill/nicely/SKILL.md) and the skill of the extension are short, agree with the current CLI, and have current examples
+- The [nicely skill](../../providers/skill/nicely/SKILL.md) and the skill of the provider are short, agree with the current CLI, and have current examples
 
 When possible, the report gives the time and the bytes of output of each common command. Measure stdout and stderr apart, with `--json` and without it. The unit is the byte. A report can add tokens, counted with tiktoken and its `o200k_base` encoding.
 
 ### Budgets
 
-Each common command has a budget: a size that its output must not exceed, with `--json` and without it. The budgets hold for core and the extension under test. The [ledger](ledger.md#economy-measurements) keeps the measurements, with the reference row that set these budgets.
+Each common command has a budget: a size that its output must not exceed, with `--json` and without it. The budgets hold for core and the provider under test. The [ledger](ledger.md#economy-measurements) keeps the measurements, with the reference row that set these budgets.
 
 | Common command | Stream | Budget in bytes |
 |---|---|---|
@@ -40,6 +40,6 @@ Each common command has a budget: a size that its output must not exceed, with `
 | `ncly describe` | stdout | 2,500 |
 | `ncly describe <cmd>` | stdout | 4,500 |
 | `ncly doctor <slug>` | stdout | 500 |
-| The dry run of the extension | stdout | 1,000 |
-| The run of the extension | stdout | 1,000 |
+| The dry run of the provider | stdout | 1,000 |
+| The run of the provider | stdout | 1,000 |
 | An error of one of these commands | stderr | 500 |

@@ -1,6 +1,6 @@
 # Scenario commands
 
-This part says which commands a scenario of an extension repository uses, and what each command of the kit checks.
+This part says which commands a scenario of a provider repository uses, and what each command of the kit checks.
 [Test kit](test-kit.md) says how the kit runs the scenarios.
 
 A scenario uses the commands of [testscript](https://pkg.go.dev/github.com/rogpeppe/go-internal/testscript), and these ones of the kit:
@@ -8,7 +8,7 @@ A scenario uses the commands of [testscript](https://pkg.go.dev/github.com/rogpe
 | Command | What it does |
 |---|---|
 | `ncly <arg>...` | Runs `ncly`, which exits 0, or another code after `!`, and checks the answer |
-| `ncly-<slug> <arg>...` | Runs the extension directly, the same way |
+| `ncly-<slug> <arg>...` | Runs the provider directly, the same way |
 | `exits <code> <command> <arg>...` | Runs a command, these two included, and checks its exact exit code |
 | `signal INT\|TERM <marker> <command> <arg>...` | Waits for a new marker, signals the host, and checks its exit and answer |
 | `survives <file>...` | Requires these finished files at the next signal's marker and unchanged after its exit |
@@ -20,10 +20,10 @@ A scenario uses the commands of [testscript](https://pkg.go.dev/github.com/rogpe
 | `keeps <exit> <command> <arg>...` | Runs any call, and checks its exact exit, the protected paths, and its children |
 | `holds <marker> <path> <command> <arg>...` | Checks the public path while the worker waits at the marker, then the commit |
 | `without <operation> <check> <arg>...` | Runs `refuses`, `predicts`, `appears`, or `keeps` on Linux, where the guard refuses that operation |
-| `grant <service>` | Grants the key of a declared service to the extension at its scratch path |
+| `grant <service>` | Grants the key of a declared service to the provider at its scratch path |
 | `fake <name>` | Puts the fake child in `$WORK/bin`, first in `PATH`, under the name `name` |
 
-The fake child runs the actions of `$WORK/bin/<name>.fake`, one per line: `stdout <text>`, `stderr <text>`, `stdin`, `env`, `sleep <duration>`, and `exit <code>`. `env` writes the names of its variables, never a value. The package comment of `sdk/extensiontest/fake` defines each action.
+The fake child runs the actions of `$WORK/bin/<name>.fake`, one per line: `stdout <text>`, `stderr <text>`, `stdin`, `env`, `sleep <duration>`, and `exit <code>`. `env` writes the names of its variables, never a value. The package comment of `sdk/providertest/fake` defines each action.
 
 `signal`, `appears`, `refuses`, `predicts`, `keeps`, and `holds` accept only registered `ncly` and `ncly-<slug>` calls of runnable commands.
 They enable JSON and non-interactive mode, and validate each answer through `Coverage.Observe`.

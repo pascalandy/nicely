@@ -16,7 +16,7 @@ import (
 // reports success. Beyond Write, it keeps Fd, for terminal detection, and
 // File, for a program that writes to the file itself. Write and Err are safe
 // for concurrent use, because a handler that outlives its time may still
-// write while the extension answers.
+// write while the provider answers.
 type Output struct {
 	file *os.File
 	// mu guards err alone, so a write that blocks never delays Err.

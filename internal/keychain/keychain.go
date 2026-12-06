@@ -1,7 +1,7 @@
 // Package keychain keeps keys in the OS keychain, as Keys in contract.md
 // defines. Each entry uses the service nicely and the account named after
 // the key's service, and each call has a time limit. Only internal/cli
-// reaches it: a key reaches an extension only through grants.
+// reaches it: a key reaches a provider only through grants.
 package keychain
 
 import (

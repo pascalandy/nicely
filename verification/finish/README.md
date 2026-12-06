@@ -1,6 +1,6 @@
 # Finish gate model
 
-`Finish.tla` models the finish gate of an extension repository, as [Finish gate](../../docs/north-star/contract/finish-gate.md) defines it.
+`Finish.tla` models the finish gate of a provider repository, as [Finish gate](../../docs/north-star/contract/finish-gate.md) defines it.
 It is the first model of core, as COR-104-T8 asks.
 It asks one question: can `just finish` pass while a finding stays open?
 
@@ -15,7 +15,7 @@ TLC finds that trace in four states: the initial state, the report of an `advise
 
 ## Code mapping
 
-| Model | Code of `sdk/extensionrepo` |
+| Model | Code of `sdk/providerrepo` |
 |---|---|
 | `Report`, `Present`, `born` | `findingProblems` of `readiness.go`, and the round of a finding ID in `stateProblems` of `ledger_findings.go` |
 | `Restate`, `Closed`, `StateOK` | `findingProblems` refuses a finding with no state. `stateProblems` checks the evidence of each state |

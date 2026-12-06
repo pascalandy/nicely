@@ -30,7 +30,7 @@ fct_proxy_revision() {
 # Run the bootstrap exactly as the bundled skill documents it.
 fct_bootstrap() {
 	local version="${1}" mode="${2:-}" command status=0
-	command="$(sed -n '/^go -C .* update VERSION /p' "${root}/extensions/skill/nicely-extensions/SKILL.md")"
+	command="$(sed -n '/^go -C .* update VERSION /p' "${root}/providers/skill/nicely-providers/SKILL.md")"
 	[[ -n "${command}" && "${command}" != *$'\n'* ]] || fct_fail 'the skill must document one bootstrap command'
 	command="${command//VERSION/${version}}"
 	(cd "${repo}" && bash -c "${command}${mode:+ --continue}") >"${scratch}/update.out" 2>&1 || status=$?
@@ -109,5 +109,5 @@ fct_test_update() {
 	fct_update v0.0.3 || status=$?
 	[[ "${status}" == 1 ]] || fct_fail 'update accepted a missing Copier tag'
 	fct_said "  git restore --source=$(git -C "${repo}" rev-parse HEAD) --staged --worktree -- ."
-	grep -q 'run ./sdk/extensionrepo/cmd/extensionrepo update v0.0.3 ' "${scratch}/update.out" || fct_fail 'Copier failure printed no bootstrap retry'
+	grep -q 'run ./sdk/providerrepo/cmd/providerrepo update v0.0.3 ' "${scratch}/update.out" || fct_fail 'Copier failure printed no bootstrap retry'
 }

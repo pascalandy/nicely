@@ -5,20 +5,20 @@
 #   verify.sh prepare <run> auth [--mac-keychain]
 #                                       install the fixture that declares the test service
 
-# prepare_auth installs the extension verifykeys, whose one command declares the test service,
+# prepare_auth installs the provider verifykeys, whose one command declares the test service,
 # so that ncly auth reads that service's entry in the real keychain. Run through ncly, it
 # answers the SHA-256 of the key that it receives, never the key, or the problem that
 # NCLY_MISSING_KEYS names for the service, such as KEY_NOT_GRANTED before a human grants the
 # key to it.
 prepare_auth() {
-	local run="$1" extensions
+	local run="$1" providers
 	if [[ "$(uname -s)" == Darwin && "${2:-}" != --mac-keychain ]]; then
 		die "on macOS, pass --mac-keychain: the auth feature then uses the login keychain, which may ask for a password"
 	fi
 	[[ -d "$run/scratch" ]] || die "$run was cleaned up: start a new run"
 	[[ "$(uname -s)" != Darwin ]] || keep_home "$run"
-	extensions="$run/scratch/home/.local/share/nicely/extensions"
-	cat >"$extensions/ncly-verifykeys" <<'FIXTURE'
+	providers="$run/scratch/home/.local/share/nicely/extensions"
+	cat >"$providers/ncly-verifykeys" <<'FIXTURE'
 #!/bin/sh
 # verifykeys answers the SHA-256 of the key of verifynicely that ncly passes it, never the key,
 # or the problem that NCLY_MISSING_KEYS names for verifynicely.
@@ -45,19 +45,19 @@ else
 fi
 printf '{"ok":true,"contract_version":1,"sha256":"%s"}\n' "$digest"
 FIXTURE
-	chmod +x "$extensions/ncly-verifykeys"
+	chmod +x "$providers/ncly-verifykeys"
 	printf '%s\n' 'format_version = 1' 'contract_version = 1' 'domain = "verifykeys"' '' \
 		'[[commands]]' 'path = "verifykeys"' 'summary = "verifykeys.summary"' '' \
 		'[[commands]]' 'path = "verifykeys digest"' 'summary = "verifykeys.digest.summary"' \
 		'examples = ["ncly verifykeys digest --json", "ncly auth grant verifynicely verifykeys"]' \
-		"requires = { keys = [\"$test_service\"] }" >"$extensions/ncly-verifykeys.toml"
-	mkdir -p "$extensions/ncly-verifykeys.locales"
+		"requires = { keys = [\"$test_service\"] }" >"$providers/ncly-verifykeys.toml"
+	mkdir -p "$providers/ncly-verifykeys.locales"
 	printf '%s\n' '["verifykeys.summary"]' \
 		'description = "Help page: summary of the verify-nicely fixture, which declares a test service."' \
 		'other = "Declare the test service of verify-nicely"' '' \
 		'["verifykeys.digest.summary"]' \
 		'description = "Help page: summary of the command of the verify-nicely fixture that answers the SHA-256 of the key of the test service, never the key."' \
-		'other = "Answer the SHA-256 of the key of the test service"' >"$extensions/ncly-verifykeys.locales/en.toml"
+		'other = "Answer the SHA-256 of the key of the test service"' >"$providers/ncly-verifykeys.locales/en.toml"
 	: >"$run/auth-prepared"
 	log "verifykeys declares the service $test_service, whose variable is VERIFYNICELY_API_KEY, and answers the SHA-256 of its key"
 }

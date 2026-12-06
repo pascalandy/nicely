@@ -11,7 +11,7 @@ import (
 )
 
 // knownCodes returns the codes that a doc may name. They come from the tables
-// under codeSections in the parts of contract.md and in each extension's spec,
+// under codeSections in the parts of contract.md and in each provider's spec,
 // whole or split into spec/.
 // They also come from the errors that the fixture manifests declare, and from
 // exampleCode.
@@ -21,11 +21,11 @@ func knownCodes(root string) (map[string]bool, error) {
 	if err != nil {
 		return nil, err
 	}
-	specs, err := filepath.Glob(filepath.Join(root, "extensions", "*", "spec.md"))
+	specs, err := filepath.Glob(filepath.Join(root, "providers", "*", "spec.md"))
 	if err != nil {
 		return nil, err
 	}
-	specParts, err := filepath.Glob(filepath.Join(root, "extensions", "*", "spec", "*.md"))
+	specParts, err := filepath.Glob(filepath.Join(root, "providers", "*", "spec", "*.md"))
 	if err != nil {
 		return nil, err
 	}
@@ -59,7 +59,7 @@ func knownCodes(root string) (map[string]bool, error) {
 			}
 		}
 	}
-	manifests, err := filepath.Glob(filepath.Join(root, "testdata", "extensions", "*", "manifest.toml"))
+	manifests, err := filepath.Glob(filepath.Join(root, "testdata", "providers", "*", "manifest.toml"))
 	if err != nil {
 		return nil, err
 	}

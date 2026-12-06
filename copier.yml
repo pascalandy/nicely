@@ -1,8 +1,8 @@
-# The extension template, as D062 in docs/north-star/decisions/ decides. Each
+# The provider template, as D062 in docs/north-star/decisions/ decides. Each
 # Nicely tag is a template version, and
-# docs/north-star/contract/extension-repository.md holds the layout that it renders.
+# docs/north-star/contract/provider-repository.md holds the layout that it renders.
 # An agent creates a repository without prompts, with the Copier that the
-# line copier := of template/justfile pins, as the nicely-extensions skill shows:
+# line copier := of template/justfile pins, as the nicely-providers skill shows:
 #
 #   uv tool run copier@<pinned version> copy --vcs-ref VERSION --defaults \
 #     --data domain=notes --data module=github.com/me/ncly-notes \
@@ -23,22 +23,22 @@ _skip_if_exists:
 
 domain:
   type: str
-  help: The domain of the extension, lowercase letters and digits that start with a letter, such as notes
+  help: The domain of the provider, lowercase letters and digits that start with a letter, such as notes
   validator: >-
     {% if not (domain or "") | regex_search("^[a-z][a-z0-9]*\\Z") %}
     Give a domain of lowercase letters and digits that starts with a letter: --data domain=notes
     {% elif domain in ["auth", "completion", "config", "core", "describe", "doctor", "extensions", "help", "run", "skill", "tap", "version"] %}
     ncly reserves the name {{ domain }}: choose another domain
     {% elif domain == "nicely" %}
-    ncly bundles the skill nicely and skills named nicely-<topic>, which would hide the skill of the extension: choose another domain
+    ncly bundles the skill nicely and skills named nicely-<topic>, which would hide the skill of the provider: choose another domain
     {% elif domain in ["main", "break", "case", "chan", "const", "continue", "default", "defer", "else", "fallthrough", "for", "func", "go", "goto", "if", "import", "interface", "map", "package", "range", "return", "select", "struct", "switch", "type", "var"] %}
-    {{ domain }} cannot name the Go package of the extension, which other packages import: choose another domain
+    {{ domain }} cannot name the Go package of the provider, which other packages import: choose another domain
     {% endif %}
 
 name:
   type: str
   default: ""
-  help: One job in the domain, such as convert; leave empty for a whole-domain extension
+  help: One job in the domain, such as convert; leave empty for a whole-domain provider
   validator: >-
     {% if name and not name | regex_search("^[a-z][a-z0-9]*\\Z") %}
     Give one name of lowercase letters and digits that starts with a letter: choose another name

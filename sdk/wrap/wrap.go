@@ -26,8 +26,8 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
@@ -106,7 +106,7 @@ func (e Ended) Malformed() contract.Outcome {
 // RUNTIME for a timeout, also one during the probe, or a start that fails.
 // Without DiscardStdout, stdout over the limit gives RUNTIME too. A signal
 // gives the outcome of that signal.
-func Run(ctx context.Context, call extension.Call, p Program, decode func(Ended) contract.Outcome) contract.Outcome {
+func Run(ctx context.Context, call provider.Call, p Program, decode func(Ended) contract.Outcome) contract.Outcome {
 	printer := call.Printer
 	data := map[string]any{"Name": p.Name, "Path": call.Path, "Input": p.Input}
 	fail := func(id string) contract.Outcome { return runtime(printer.T(named(id, p.Input), data), printer) }

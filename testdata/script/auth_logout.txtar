@@ -67,7 +67,7 @@ env NCLY_TEST_KEYCHAIN=
 exits 78 ncly auth status --json
 stdout '\{"service":"deepgram","configured":false,"source":"none","code":"AUTH_MISSING",'
 
-# For a service that no installed extension declares, the hint names Nicely's entry instead
+# For a service that no installed provider declares, the hint names Nicely's entry instead
 env NCLY_TEST_KEYCHAIN=write-hang
 exits 1 ncly auth logout mistral --force --json
 answer stderr RUNTIME

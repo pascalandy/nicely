@@ -6,8 +6,8 @@
 #
 # A name is a .txtar file without its suffix. A name alone must match one
 # scenario; <group>/<name> picks it when several groups hold one of that name.
-# The groups are those of TestScripts in cmd/ncly: core, then each extension
-# and each fixture extension. Each scenario must pass exactly N times, 1 by
+# The groups are those of TestScripts in cmd/ncly: core, then each provider
+# and each fixture provider. Each scenario must pass exactly N times, 1 by
 # default, in the events of go test -json, or the run fails. See #95.
 set -Eeuo pipefail
 
@@ -54,7 +54,7 @@ done
 # The groups and their folders, in the order of TestScripts.
 groups=(core)
 dirs=(testdata/script)
-for dir in extensions/*/testdata/script testdata/extensions/*/testdata/script; do
+for dir in providers/*/testdata/script testdata/providers/*/testdata/script; do
 	[[ -d "$dir" ]] || continue
 	group="${dir%/testdata/script}"
 	groups+=("${group##*/}")

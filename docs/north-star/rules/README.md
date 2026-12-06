@@ -20,7 +20,7 @@ A card that adds a check moves its rule up, as D068 says.
 | [preferences.md](preferences.md) | D01 to D26 of `dev-preferences.md`: mockups, docs, and Python |
 | [landing.md](landing.md) | D27 to D46 of `dev-preferences.md`: reviews, merges, stacks, UATs, and releases |
 | [principles.md](principles.md) | P01 to P31 of `principles.md` |
-| [sdk.md](sdk.md) | S01 to S26: contract, extension, repository, kit, and i18n. S52 to S53: owned runs and results. S54 to S55: publication. S66: update environments |
+| [sdk.md](sdk.md) | S01 to S26: contract, provider, repository, kit, and i18n. S52 to S53: owned runs and results. S54 to S55: publication. S66: update environments |
 | [documentation.md](documentation.md) | S65: pinned documentation |
 | [models.md](models.md) | S56 to S58: the TLC runner |
 | [acceptance.md](acceptance.md) | S59: acceptance cases of the kit |
@@ -36,16 +36,16 @@ At 7f3ae60e, `ledger_history.go` enforced rules that no row named until b3dc8b48
 
 | File | What it does |
 |---|---|
-| [extensionrepo/install.go](../../../sdk/extensionrepo/install.go) | Stages and publishes an install, and removes it |
-| [extensionrepo/recipes.go](../../../sdk/extensionrepo/recipes.go) | Runs `just check` and `just contract` of an extension |
-| [extensionrepo/rule_index.go](../../../sdk/extensionrepo/rule_index.go) | Counts the rules of the index of an extension for `just check` |
-| [extensionrepo/release_command.go](../../../sdk/extensionrepo/release_command.go) | Runs the programs of a release with the environment of the child |
-| [extensionrepo/release_economy.go](../../../sdk/extensionrepo/release_economy.go) | Measures the declared examples for the release receipt |
-| [extensionrepo/release_example.go](../../../sdk/extensionrepo/release_example.go) | Reads the words of an example without a shell |
-| [extensionrepo/release_install.go](../../../sdk/extensionrepo/release_install.go) | Runs the install block of `README.md` in scratch folders |
-| [extensionrepo/scenario.go](../../../sdk/extensionrepo/scenario.go) | Runs one scenario for `just scenario` |
-| [extensionrepo/spec.go](../../../sdk/extensionrepo/spec.go) | Reads spec lines and accepted limits for the kit and finish |
-| [extensionrepo/update.go](../../../sdk/extensionrepo/update.go) | Runs `just update` |
-| [extensiontest/install.go](../../../sdk/extensiontest/install.go) | Installs the built extension into the scratch folders of the kit |
+| [providerrepo/install.go](../../../sdk/providerrepo/install.go) | Stages and publishes an install, and removes it |
+| [providerrepo/recipes.go](../../../sdk/providerrepo/recipes.go) | Runs `just check` and `just contract` of a provider |
+| [providerrepo/rule_index.go](../../../sdk/providerrepo/rule_index.go) | Counts the rules of the index of a provider for `just check` |
+| [providerrepo/release_command.go](../../../sdk/providerrepo/release_command.go) | Runs the programs of a release with the environment of the child |
+| [providerrepo/release_economy.go](../../../sdk/providerrepo/release_economy.go) | Measures the declared examples for the release receipt |
+| [providerrepo/release_example.go](../../../sdk/providerrepo/release_example.go) | Reads the words of an example without a shell |
+| [providerrepo/release_install.go](../../../sdk/providerrepo/release_install.go) | Runs the install block of `README.md` in scratch folders |
+| [providerrepo/scenario.go](../../../sdk/providerrepo/scenario.go) | Runs one scenario for `just scenario` |
+| [providerrepo/spec.go](../../../sdk/providerrepo/spec.go) | Reads spec lines and accepted limits for the kit and finish |
+| [providerrepo/update.go](../../../sdk/providerrepo/update.go) | Runs `just update` |
+| [providertest/install.go](../../../sdk/providertest/install.go) | Installs the built provider into the scratch folders of the kit |
 
 [n2]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/analysis/N2-prose-triage.md

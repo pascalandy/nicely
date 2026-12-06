@@ -23,5 +23,5 @@ func TestCallerEnvironment(t *testing.T) {
 // TestOwnedPackages requires that the kit, the repository gates, and the TLC
 // runner and their descendants use only their exact allowed readers.
 func TestOwnedPackages(t *testing.T) {
-	analysistest.Run(t, root, Analyzer, "./sdk/extensionrepo/...", "./sdk/extensiontest/...", "./sdk/verification/...")
+	analysistest.Run(t, root, Analyzer, "./sdk/providerrepo/...", "./sdk/providertest/...", "./sdk/verification/...")
 }

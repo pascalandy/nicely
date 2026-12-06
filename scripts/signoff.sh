@@ -3,4 +3,4 @@
 set -Eeuo pipefail
 root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 cd "$root"
-exec go run ./sdk/extensionrepo/cmd/extensionrepo signoff
+exec go run ./sdk/providerrepo/cmd/providerrepo signoff

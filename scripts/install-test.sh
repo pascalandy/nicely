@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # install-test.sh proves just install for just test: with names, it builds only
-# ncly and the named first-party extensions, and without a name, all of them,
+# ncly and the named first-party providers, and without a name, all of them,
 # into an absolute XDG_BIN_HOME and XDG_DATA_HOME. An unknown name fails with
 # exit 1 before any file is written. It runs on macOS and Linux, with bash 3.2.
 # See #375.
@@ -49,16 +49,16 @@ fct_files() {
 	fi
 }
 
-# fct_agent requires the install of the agent extension in the extensions folder of the case.
+# fct_agent requires the install of the agent provider in the extensions folder of the case.
 fct_agent() {
-	local extensions="${case_dir}/data/nicely/extensions"
-	[[ -x "${extensions}/ncly-agent" ]] || fct_fail "ncly-agent is no executable"
-	[[ -f "${extensions}/ncly-agent.locales/en.toml" ]] || fct_fail "ncly-agent.locales holds no en.toml"
-	[[ -f "${extensions}/ncly-agent.skill/SKILL.md" ]] || fct_fail "ncly-agent.skill holds no SKILL.md"
+	local providers="${case_dir}/data/nicely/extensions"
+	[[ -x "${providers}/ncly-agent" ]] || fct_fail "ncly-agent is no executable"
+	[[ -f "${providers}/ncly-agent.locales/en.toml" ]] || fct_fail "ncly-agent.locales holds no en.toml"
+	[[ -f "${providers}/ncly-agent.skill/SKILL.md" ]] || fct_fail "ncly-agent.skill holds no SKILL.md"
 }
 
 fct_main() {
-	local extensions name main leftover
+	local providers name main leftover
 	local -a agent=(data data/nicely data/nicely/extensions data/nicely/extensions/ncly-agent
 		data/nicely/extensions/ncly-agent.locales data/nicely/extensions/ncly-agent.skill data/nicely/extensions/ncly-agent.toml)
 	repo_root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
@@ -72,7 +72,7 @@ fct_main() {
 	fct_agent
 	"${case_dir}/bin/ncly" --version >/dev/null || fct_fail "the installed ncly does not run"
 
-	# An extension alone creates no bin folder.
+	# A provider alone creates no bin folder.
 	fct_install 0 "agent alone" agent
 	fct_files "${agent[@]}"
 	fct_agent
@@ -83,14 +83,14 @@ fct_main() {
 	grep -qE 'ncly .*agent' "${root}/output" || fct_fail "the error lists no valid name: $(cat "${root}/output")"
 	fct_files
 
-	# Without a name, ncly and every first-party extension.
+	# Without a name, ncly and every first-party provider.
 	fct_install 0 "every name"
 	[[ -x "${case_dir}/bin/ncly" ]] || fct_fail "the install wrote no bin/ncly"
-	extensions="${case_dir}/data/nicely/extensions"
-	for main in "${repo_root}"/extensions/*/cmd/ncly-*/; do
+	providers="${case_dir}/data/nicely/extensions"
+	for main in "${repo_root}"/providers/*/cmd/ncly-*/; do
 		main="${main%/}"
 		name="${main##*/}"
-		[[ -x "${extensions}/${name}" && -f "${extensions}/${name}.toml" ]] || fct_fail "the install wrote no ${name}"
+		[[ -x "${providers}/${name}" && -f "${providers}/${name}.toml" ]] || fct_fail "the install wrote no ${name}"
 	done
 	fct_agent
 	leftover="$(find "${case_dir}" -name '.*install.*')"

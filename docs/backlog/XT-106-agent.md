@@ -1,6 +1,6 @@
 ---
 id: XT-106
-extension: "agent"
+provider: "agent"
 state: "Shipped by M09 and M10. Later: the agent extras, such as other harnesses and profiles"
 ---
 

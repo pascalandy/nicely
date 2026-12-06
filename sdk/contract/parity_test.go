@@ -10,9 +10,9 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
-// expect is what the two validators of an answer say of a case of the
-// corpus: CheckAnswer, which core runs on the reply of an extension, and
-// the schema that AnswerSchema gives ncly describe.
+// expect is what the two validators of an answer say of a corpus case.
+// They are CheckAnswer, which core runs on a provider's reply, and the
+// schema that AnswerSchema gives ncly describe.
 type expect int
 
 const (

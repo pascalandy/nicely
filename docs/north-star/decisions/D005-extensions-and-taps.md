@@ -1,6 +1,6 @@
 # D005 Add extensions the Git way and carry them in taps
 
-Decided 2026-10-05, revised 2026-10-09. Discover executables by slug through a static manifest, under [Extension identity](../contract/extension-identity.md). Bundled Go extensions share their contract, as [Extensions](../contract/extensions.md) defines.
+Decided 2026-10-05, revised 2026-10-09. Discover executables by slug through a static manifest, under [Extension identity](../contract/provider-identity.md). Bundled Go extensions share their contract, as [Extensions](../contract/providers.md) defines.
 
 **Scope update, 2026-10-17.** [COR-622](../../backlog/COR-622-taps-offer.md#later) defers tap distribution. `just install` installs first-party extensions from a checkout, with their existing skill folders.
 

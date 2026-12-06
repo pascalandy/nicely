@@ -29,9 +29,9 @@ var codeSections = []string{"Error codes", "Warning codes", "Codes"}
 
 var sectionTitle = regexp.MustCompile(`^##? (.+)$`)
 
-// exampleCode is the one code that a doc may name without a source: the Error
-// codes section of contract.md gives it as an extension's own code, and no
-// extension declares it.
+// exampleCode is the one code that a doc may name without a source. The
+// Error codes section of contract.md gives it as a provider's own code, and
+// no provider declares it.
 const exampleCode = "FLEET_HOST_DOWN"
 
 // plainForms maps each character that prose avoids to what to write instead.

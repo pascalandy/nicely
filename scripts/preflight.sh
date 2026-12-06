@@ -58,7 +58,7 @@ check_tmux() {
 # says.
 check_python() {
 	local version minimum hint
-	minimum="$(sed -n 's/^# requires-python = ">=\([0-9.]*\)"$/\1/p' "$root/extensions/transcript/python/transcript.py")"
+	minimum="$(sed -n 's/^# requires-python = ">=\([0-9.]*\)"$/\1/p' "$root/providers/transcript/python/transcript.py")"
 	hint="run under uv: uv run --no-project --python $minimum just preflight"
 	if ! command -v python3 >/dev/null; then
 		fail "python3 is missing: the transcript scenarios need Python $minimum or later" "$hint"
@@ -80,9 +80,9 @@ check_modules() {
 		fail "go is missing" "install Go from https://go.dev/dl/"
 		return
 	fi
-	for dir in . tools testdata/extensions/standalone testdata/extensions/standalone-named; do
+	for dir in . tools testdata/providers/standalone testdata/providers/standalone-named; do
 		case "$dir" in
-		.) patterns=(./... ./testdata/extensions/...) ;;
+		.) patterns=(./... ./testdata/providers/...) ;;
 		tools) patterns=(tool ./cmd/...) ;;
 		*) patterns=(./...) ;;
 		esac
@@ -99,7 +99,7 @@ check_codex() {
 	if command -v codex >/dev/null && version="$(codex --version 2>/dev/null)"; then
 		pass "${version%%$'\n'*} at $(command -v codex)"
 	else
-		fail "codex is missing or its version probe failed: the agent extension and its demos need it" "$(install_hint codex openai-codex)"
+		fail "codex is missing or its version probe failed: the agent provider and its demos need it" "$(install_hint codex openai-codex)"
 	fi
 }
 

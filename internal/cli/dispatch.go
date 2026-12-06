@@ -19,23 +19,23 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// call is a call to an extension that the parser accepted. The command
-// returns it as its error, so that Main starts the extension with what it
+// call is a call to a provider that the parser accepted. The command
+// returns it as its error, so that Main starts the provider with what it
 // resolved.
 type call struct {
-	extension *extension
-	kind      contract.ResultKind
-	args      []string
+	provider *provider
+	kind     contract.ResultKind
+	args     []string
 	// services are the services that the command declares in
 	// requires.keys, and readKeys reports whether core reads their keys.
 	services []string
 	readKeys bool
 }
 
-func (c *call) Error() string { return "call to " + c.extension.slug }
+func (c *call) Error() string { return "call to " + c.provider.slug }
 
 // canonicalArgs passes a validated call as Dispatch in contract.md defines.
-// It removes the extension root, then adds caller-set flags in manifest order.
+// It removes the provider root, then adds caller-set flags in manifest order.
 // A variadic flag passes one word per value.
 // Caller-set --dry-run and --run-id follow, then -- and the positional arguments.
 func canonicalArgs(m contract.Manifest, d contract.Command, c *cobra.Command, args []string) []string {
@@ -50,19 +50,19 @@ func canonicalArgs(m contract.Manifest, d contract.Command, c *cobra.Command, ar
 	return append(append(canonical, "--"), args...)
 }
 
-// run starts the extension with the environment of Programs that ncly runs
-// in contract.md, with the keys that a human granted to it, which it reads
+// run starts the provider with the environment of Programs that ncly runs
+// in contract.md, with the keys that a human granted to it. It reads them
 // through b, and returns the exit code of ncly. Without --json, and for a
-// text result, the extension writes to the streams of ncly, and core
+// text result, the provider writes to the streams of ncly, and core
 // checks only its exit code. Otherwise core checks its answer first. When
-// Ctrl-C or SIGTERM arrives before the extension exits, the first signal
+// Ctrl-C or SIGTERM arrives before the provider exits, the first signal
 // decides the verdict.
 func (c *call) run(p *i18n.Printer, g command.Globals, b keychain.Backend, stdout, stderr *os.File) int {
 	ctx := runner.OnSignal()
-	vars := extensionVars(g)
-	keys, err := keyVars(ctx, keychain.New(b, interactive(g, stdout)), c.extension, c.services, c.readKeys)
+	vars := providerVars(g)
+	keys, err := keyVars(ctx, keychain.New(b, interactive(g, stdout)), c.provider, c.services, c.readKeys)
 	if err != nil {
-		// A signal ended a keychain read before the extension started, which
+		// A signal ended a keychain read before the provider started, which
 		// a read leaves running.
 		signal := runner.SignalOf(ctx)
 		runner.Stop(signal)
@@ -70,7 +70,7 @@ func (c *call) run(p *i18n.Printer, g command.Globals, b keychain.Backend, stdou
 	}
 	maps.Copy(vars, keys)
 	program := runner.Program{
-		Path:           c.extension.path,
+		Path:           c.provider.path,
 		Args:           c.args,
 		Env:            runner.Environ(os.Environ(), vars),
 		Stdin:          os.Stdin,
@@ -79,21 +79,21 @@ func (c *call) run(p *i18n.Printer, g command.Globals, b keychain.Backend, stdou
 		Terminal:       true,
 		CleanupReserve: 2 * time.Second,
 	}
-	if c.extension.bundled {
-		// Started under the extension's name, the binary of ncly runs the
-		// extension instead of core.
-		program.Name = executablePrefix + c.extension.slug
+	if c.provider.bundled {
+		// Started under the provider's name, the binary of ncly runs the
+		// provider instead of core.
+		program.Name = executablePrefix + c.provider.slug
 	}
 	if g.JSON && c.kind != contract.ResultText {
 		return c.runChecked(ctx, p, g, program, stdout, stderr)
 	}
 	result, err := runner.Run(ctx, program)
-	data := map[string]any{"Domain": c.extension.slug, "Exit": result.Exit}
+	data := map[string]any{"Domain": c.provider.slug, "Exit": result.Exit}
 	switch {
 	case err != nil:
 		return command.Report(p, g, contract.Core, protocolFailure(p, "extension.start_failed", data), stdout, stderr)
 	case result.Signal != nil:
-		// The extension's own text already told the human, unless its exit
+		// The provider's own text already told the human, unless its exit
 		// code says otherwise.
 		stopped := contract.Outcome{Signal: contract.StopSignal(result.Signal)}
 		if verdict := contract.Core.Decide(stopped); result.Exit == int(verdict.Exit) {
@@ -106,21 +106,21 @@ func (c *call) run(p *i18n.Printer, g command.Globals, b keychain.Backend, stdou
 	return result.Exit
 }
 
-// runChecked holds the extension's stdout and the last line of its stderr
-// until it exits, then passes its answer on only when Answer check in
+// runChecked holds the provider's stdout and the last line of its stderr
+// until it exits. Then it passes the answer on only when Answer check in
 // contract.md accepts it. Otherwise it drops what it holds and answers
-// RUNTIME, or the signal's code when a signal stopped the extension.
+// RUNTIME, or the signal's code when a signal stopped the provider.
 func (c *call) runChecked(ctx context.Context, p *i18n.Printer, g command.Globals, program runner.Program, stdout, stderr *os.File) int {
 	var held bytes.Buffer
 	lines := &heldLines{dest: stderr}
 	program.Stdout, program.Stderr = &held, lines
 	result, err := runner.Run(ctx, program)
 	if err != nil {
-		data := map[string]any{"Domain": c.extension.slug}
+		data := map[string]any{"Domain": c.provider.slug}
 		return command.Report(p, g, contract.Core, protocolFailure(p, "extension.start_failed", data), stdout, stderr)
 	}
 	reply := contract.Reply{Exit: result.Exit, Stdout: held.Bytes(), Last: lines.finish()}
-	answer, err := contract.CheckAnswer(c.extension.manifest, c.kind, reply)
+	answer, err := contract.CheckAnswer(c.provider.manifest, c.kind, reply)
 	answerOut := io.Writer(stderr)
 	if reply.OnStdout(c.kind) {
 		// The answer belongs on stdout, so the last line of stderr is a
@@ -157,7 +157,7 @@ func (c *call) runChecked(ctx context.Context, p *i18n.Printer, g command.Global
 // accepted answer, because the work that the answer describes happened, as
 // Output in contract.md asks. It returns the exit code of o, or 1 when
 // stderr refuses the answer too.
-func reportKept(p *i18n.Printer, g command.Globals, o contract.Outcome, answer contract.ExtensionAnswer, stdout, stderr io.Writer) int {
+func reportKept(p *i18n.Printer, g command.Globals, o contract.Outcome, answer contract.ProviderAnswer, stdout, stderr io.Writer) int {
 	a := contract.Core.Finish(o, command.Summarizer(p))
 	line, err := answer.Failed(a.Errors()[0])
 	if err != nil {
@@ -202,7 +202,7 @@ func (h *heldLines) hold(line []byte) {
 	h.held = slices.Clone(line)
 }
 
-// finish returns the held line once the extension has exited. A last line
+// finish returns the held line once the provider has exited. A last line
 // without a newline counts as a line.
 func (h *heldLines) finish() []byte {
 	if len(h.partial) > 0 {
@@ -212,9 +212,9 @@ func (h *heldLines) finish() []byte {
 	return h.held
 }
 
-// extensionVars carries the resolved global flags and the identity of ncly
-// to an extension. An empty value removes the variable.
-func extensionVars(g command.Globals) map[string]string {
+// providerVars carries the resolved global flags and the identity of ncly
+// to a provider. An empty value removes the variable.
+func providerVars(g command.Globals) map[string]string {
 	self, _ := os.Executable()
 	vars := g.Vars()
 	vars["NCLY_VERSION"] = releaseVersion()

@@ -43,7 +43,7 @@ In [Work on a card](../../AGENTS.md#work-on-a-card), add step 6, Verify, between
 
 ### M06-T2 Keychain and status
 
-- **Read:** [Keys](../north-star/contract/keys.md), [ncly auth](../north-star/core-spec.md#ncly-auth), [Output](../north-star/contract/output.md), [Discovery](../north-star/contract/discovery.md), [The nicely skill](../../extensions/skill/spec.md#the-nicely-skill)
+- **Read:** [Keys](../north-star/contract/keys.md), [ncly auth](../north-star/core-spec.md#ncly-auth), [Output](../north-star/contract/output.md), [Discovery](../north-star/contract/discovery.md), [The nicely skill](../../providers/skill/spec.md#the-nicely-skill)
 - **Proves:** `testdata/script/auth_status.txtar`, `extensions/skill/testdata/script/skill_nicely.txtar`
 
 Add `internal/keychain`, with the time limits of Keys, 60 seconds in interactive mode and 10 seconds otherwise, the rule that a command asks an unavailable keychain nothing more, and the test keychain of the Scope. Add `auth status` to core in `internal/cli`, as a report command whose findings are `services`, through the report outcome of the SDK. It lists the services that the `requires.keys` of the manifests that discovery finds declare, reads each key from its variable first, and asks the keychain once whether it answers, then only for a service whose variable is empty. Keep the verdict of each service in one function, which doctor reuses in M06-T5. Register `AUTH_MISSING` and `KEYRING_UNAVAILABLE` in the registry of `sdk/contract`. Add `auth status` to the `nicely` skill in `extensions/skill`, within its 60 lines: it lists the keys that installed extensions need and where each one comes from.
@@ -61,7 +61,7 @@ No key appears on stdout or stderr. The scenario runs once under the pseudo-loca
 
 ### M06-T3 Login
 
-- **Read:** [ncly auth](../north-star/core-spec.md#ncly-auth), [Modes](../north-star/contract/modes.md), [Global flags](../north-star/contract/global-flags.md), [Keys](../north-star/contract/keys.md), [D057](../north-star/decisions/D057-auth-edge-cases.md), [The nicely skill](../../extensions/skill/spec.md#the-nicely-skill)
+- **Read:** [ncly auth](../north-star/core-spec.md#ncly-auth), [Modes](../north-star/contract/modes.md), [Global flags](../north-star/contract/global-flags.md), [Keys](../north-star/contract/keys.md), [D057](../north-star/decisions/D057-auth-edge-cases.md), [The nicely skill](../../providers/skill/spec.md#the-nicely-skill)
 - **Proves:** `testdata/script/auth_login.txtar`, `testdata/script/auth_dry_run.txtar`, `extensions/skill/testdata/script/skill_nicely.txtar`
 
 Add `auth login` to core in `internal/cli`, with `--stdin` and `--force`. It rejects an invalid service name, `keychain` included, with `USAGE_INVALID` before any other step, and asks the keychain before it reads a key or asks for a confirmation. Its key prompt follows the echo rule of [ncly auth](../north-star/core-spec.md#ncly-auth), and its `y/N` confirmation takes its words from core's catalog. Its declaration sets `dry_run` in `modes`, so help and `ncly describe` show `--dry-run` from this card on, as [Global flags](../north-star/contract/global-flags.md) requires of every command that writes. The dry run shares the preparation of execution, the name check included, as [ncly auth](../north-star/core-spec.md#ncly-auth) defines. Add the rule to the `nicely` skill: on `AUTH_MISSING`, `KEYRING_UNAVAILABLE`, or `TERMINAL_REQUIRED`, the agent relays the hint and `next` to the human, and never types or pipes a key itself.

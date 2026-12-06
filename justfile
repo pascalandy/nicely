@@ -7,8 +7,8 @@ set tempdir := "/tmp"
 go-tools := 'GOTOOLCHAIN="$(go -C "' + justfile_directory() + '/tools" env GOVERSION)" go tool -modfile="' + justfile_directory() + '/tools/go.mod"'
 golangci := go-tools + " golangci-lint"
 
-# Each fixture extension repository of the test kit is a Go module of its own, which ./... skips.
-standalone := "testdata/extensions/standalone testdata/extensions/standalone-named"
+# Each fixture provider repository of the test kit is a Go module of its own, which ./... skips.
+standalone := "testdata/providers/standalone testdata/providers/standalone-named"
 
 # List the recipes
 default:
@@ -24,7 +24,7 @@ next:
 status:
     @go -C tools run ./cmd/plan status "{{ justfile_directory() }}"
 
-# Build ncly into $XDG_BIN_HOME or ~/.local/bin and the first-party extensions into Nicely's data folder, or only the given names, such as ncly agent
+# Build ncly into $XDG_BIN_HOME or ~/.local/bin and the first-party providers into Nicely's data folder, or only the given names, such as ncly agent
 [positional-arguments]
 install *names:
     @exec bash scripts/install.sh "$@"
@@ -67,8 +67,8 @@ test *args:
     set -Eeuo pipefail
     # A hook or a caller can export GIT_DIR. Fixture commits must see a normal repository.
     while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
-    # ./... skips testdata/, so the Go fixture extensions are named.
-    go test ./... ./testdata/extensions/... {{ args }}
+    # ./... skips testdata/, so the Go fixture providers are named.
+    go test ./... ./testdata/providers/... {{ args }}
     # Its test kit builds ncly, whose source the test cache of the fixture never rechecks.
     for dir in {{ standalone }}; do go -C "$dir" test -count=1 ./... {{ args }}; done
     # Go's test cache never rechecks a file outside the tools module, such as the docs or the release workflow, so these tests run uncached.
@@ -87,9 +87,9 @@ test *args:
 # Check the TLA+ models of verification/tlc.json with the pinned TLC, then write their record. A local jar needs the pinned SHA-256 too
 [group('checks')]
 verify-models jar="":
-    go run ./sdk/extensionrepo/cmd/extensionrepo verify-models {{ if jar == "" { "" } else { quote(join(invocation_directory(), jar)) } }}
+    go run ./sdk/providerrepo/cmd/providerrepo verify-models {{ if jar == "" { "" } else { quote(join(invocation_directory(), jar)) } }}
 
-# Render the extension template and check the rendered repository
+# Render the provider template and check the rendered repository
 [group('checks')]
 template:
     bash scripts/template-test.sh
@@ -107,7 +107,7 @@ python:
     # pyright resolves a sibling module only from the engine folder. Its pyrightconfig.json makes
     # that folder the root of pyright, which otherwise takes the first parent with a pyproject.toml,
     # such as a home folder, and checks all of it.
-    cd extensions/transcript/python
+    cd providers/transcript/python
     uv tool run ruff@0.16.9 check --isolated . ../../../template/worker ../../../.agents/skills/verify-nicely/scripts/cleanup-stress.py
     uv tool run ruff@0.16.9 format --isolated --check . ../../../template/worker ../../../.agents/skills/verify-nicely/scripts/cleanup-stress.py
     requirements="$(mktemp)"
@@ -121,16 +121,16 @@ python:
 # Lint the Go code, and run the analyzers of sdk/analysis
 [group('checks')]
 lint:
-    {{ golangci }} run ./... ./testdata/extensions/...
+    {{ golangci }} run ./... ./testdata/providers/...
     for dir in {{ standalone }}; do (cd "$dir" && {{ golangci }} run ./...); done
     cd tools && go tool golangci-lint run ./cmd/...
-    go vet -vettool="$(go tool -n nicelyvet)" ./... ./testdata/extensions/...
+    go vet -vettool="$(go tool -n nicelyvet)" ./... ./testdata/providers/...
     vettool="$(go tool -n nicelyvet)"; for dir in {{ standalone }}; do (cd "$dir" && go vet -vettool="$vettool" ./...); done
 
 # Fail when a Go file needs formatting
 [group('checks')]
 fmt-check:
-    {{ golangci }} fmt --diff ./... ./testdata/extensions/...
+    {{ golangci }} fmt --diff ./... ./testdata/providers/...
     for dir in {{ standalone }}; do (cd "$dir" && {{ golangci }} fmt --diff); done
     cd tools && go tool golangci-lint fmt --diff
 

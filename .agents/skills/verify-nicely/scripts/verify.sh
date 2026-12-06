@@ -54,7 +54,7 @@ check_feature() {
 }
 
 # clean_path prints PATH without the folders that hold an ncly-<domain> file, so
-# discovery finds only the extensions that the run installs.
+# discovery finds only the providers that the run installs.
 clean_path() {
 	local kept="" dir file found
 	local IFS=:
@@ -66,7 +66,7 @@ clean_path() {
 			[[ -e "$file" ]] && found=1 && break
 		done
 		if [[ -n "$found" ]]; then
-			log "left $dir out of PATH, because it holds an ncly extension"
+			log "left $dir out of PATH, because it holds an ncly provider"
 			continue
 		fi
 		kept="${kept:+$kept:}$dir"
@@ -77,12 +77,12 @@ clean_path() {
 # install_hello builds the Go fixture hello and installs it in the data folder,
 # with its manifest, catalogs, and skill beside it, as Discovery in contract.md lays out.
 install_hello() {
-	local repo="$1" extensions="$2" fixture="$1/testdata/extensions/hello"
-	mkdir -p "$extensions"
-	(cd "$repo" && go build -o "$extensions/ncly-hello" ./testdata/extensions/hello/cmd/ncly-hello)
-	cp "$fixture/manifest.toml" "$extensions/ncly-hello.toml"
-	cp -R "$fixture/locales" "$extensions/ncly-hello.locales"
-	cp -R "$fixture/skill" "$extensions/ncly-hello.skill"
+	local repo="$1" providers="$2" fixture="$1/testdata/providers/hello"
+	mkdir -p "$providers"
+	(cd "$repo" && go build -o "$providers/ncly-hello" ./testdata/providers/hello/cmd/ncly-hello)
+	cp "$fixture/manifest.toml" "$providers/ncly-hello.toml"
+	cp -R "$fixture/locales" "$providers/ncly-hello.locales"
+	cp -R "$fixture/skill" "$providers/ncly-hello.skill"
 }
 
 # write_wrapper writes the scratch folder's ncly, which sets HOME, the XDG

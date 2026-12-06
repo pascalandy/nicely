@@ -11,7 +11,7 @@ import (
 )
 
 // missingKeysVariable names each declared service whose key core does not
-// pass to an extension, with its code, as Grants in contract.md defines.
+// pass to a provider, with its code, as Grants in contract.md defines.
 const missingKeysVariable = "NCLY_MISSING_KEYS"
 
 // lookupKey reads the key of a service as Keys in contract.md reads it: from
@@ -36,18 +36,18 @@ func lookupKey(ctx context.Context, k *keychain.Keychain, service string) (key, 
 	return key, sourceKeychain, "", nil
 }
 
-// keyVars returns the variables that carry the keys of one command of an
-// extension, as Grants in contract.md defines: the variable of each service
-// that the command declares and that a human granted to the extension at
-// its source, and NCLY_MISSING_KEYS, which names each declared service
-// whose key it does not pass, in the order of the declaration, or is empty
-// when it passes every one, which removes a value that ncly inherited. With
+// keyVars returns the variables that carry the keys of one command of a
+// provider, as Grants in contract.md defines. Each service that the command
+// declares and that a human granted to the provider at its source gets its
+// variable. NCLY_MISSING_KEYS names each declared service whose key it does
+// not pass, in the order of the declaration. It is empty when it passes
+// every one, which removes a value that ncly inherited. With
 // read false, as for a dry run, a status command without --live=true, and a
 // list command that completion runs, it reads no key, and names only the
 // services that no human granted. A grants file that core cannot read
 // grants nothing. It returns the error of ctx when ctx ends during a
 // keychain read.
-func keyVars(ctx context.Context, k *keychain.Keychain, e *extension, services []string, read bool) (map[string]string, error) {
+func keyVars(ctx context.Context, k *keychain.Keychain, e *provider, services []string, read bool) (map[string]string, error) {
 	vars := map[string]string{missingKeysVariable: ""}
 	if len(services) == 0 {
 		return vars, nil

@@ -10,14 +10,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pascalandy/nicely/extensions/transcript"
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/providers/transcript"
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/record"
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
-// transcriptExternal runs the transcript extension with the test transport
-// of extensions/transcript/spec/test-transport.md. It runs uv offline from the
+// transcriptExternal runs the transcript provider with the test transport
+// of providers/transcript/spec/test-transport.md. It runs uv offline from the
 // uv cache of the test binary, which NCLY_TEST_UV_CACHE names, with the test
 // launcher, which NCLY_TEST_LAUNCHER names. Without both, it refuses to run, so a
 // scenario never reaches YouTube or Deepgram. It installs the boundary hook
@@ -32,7 +32,7 @@ func transcriptExternal() {
 		os.Exit(1)
 	}
 	transcript.Test.Offline = true
-	extension.Main(transcript.Extension)
+	provider.Main(transcript.Provider)
 }
 
 // setupTranscript gives the scenarios of transcript the real uv and Python
@@ -110,7 +110,7 @@ func hostProgram(name, home string, args ...string) (path, found string, err err
 }
 
 // engineDir is the engine's folder, from the folder of this package.
-var engineDir = filepath.Join("..", "..", "extensions", "transcript", "python")
+var engineDir = filepath.Join("..", "..", "providers", "transcript", "python")
 
 // warm runs the engine's dry run through the line of uv that the scenarios
 // run, with the test launcher. It runs offline first, then with the network

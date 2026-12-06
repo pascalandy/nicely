@@ -10,16 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pascalandy/nicely/extensions/agent"
-	"github.com/pascalandy/nicely/extensions/transcript"
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/providers/agent"
+	"github.com/pascalandy/nicely/providers/transcript"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/record"
 	"github.com/pascalandy/nicely/sdk/runner"
-	hello "github.com/pascalandy/nicely/testdata/extensions/hello"
-	"github.com/pascalandy/nicely/testdata/extensions/keyed"
-	convert "github.com/pascalandy/nicely/testdata/extensions/video-convert"
-	subtitle "github.com/pascalandy/nicely/testdata/extensions/video-subtitle"
+	hello "github.com/pascalandy/nicely/testdata/providers/hello"
+	"github.com/pascalandy/nicely/testdata/providers/keyed"
+	convert "github.com/pascalandy/nicely/testdata/providers/video-convert"
+	subtitle "github.com/pascalandy/nicely/testdata/providers/video-subtitle"
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
@@ -38,14 +38,14 @@ func TestMain(m *testing.M) {
 		// because no command of ncly lists its codes.
 		"codes":                   printCodes,
 		"holdlock":                holdLock,
-		"hello-external":          func() { shortCleanup(); extension.Main(hello.Extension) },
-		"keyed-external":          func() { shortCleanup(); extension.Main(keyed.Extension) },
-		"video-convert-external":  func() { extension.Main(convert.Extension) },
-		"video-subtitle-external": func() { extension.Main(subtitle.Extension) },
+		"hello-external":          func() { shortCleanup(); provider.Main(hello.Provider) },
+		"keyed-external":          func() { shortCleanup(); provider.Main(keyed.Provider) },
+		"video-convert-external":  func() { provider.Main(convert.Provider) },
+		"video-subtitle-external": func() { provider.Main(subtitle.Provider) },
 		"agent-external": func() {
 			shortCleanup()
 			record.Boundary = boundaryHook(os.Getenv("NCLY_TEST_BOUNDARY"))
-			extension.Main(agent.Extension)
+			provider.Main(agent.Provider)
 		},
 		"transcript-external": transcriptExternal,
 		// ncly-bundled is ncly with the hello fixture bundled. It starts the
@@ -54,7 +54,7 @@ func TestMain(m *testing.M) {
 		"ncly-bundled": testBundled,
 		"ncly-hello":   testBundled,
 		// ncly-skill is ncly started under the name of its bundled skill
-		// extension, as core starts it.
+		// provider, as core starts it.
 		"ncly-skill": testNcly,
 	})
 }
@@ -62,16 +62,16 @@ func TestMain(m *testing.M) {
 func testBundled() {
 	shortCleanup()
 	useTestKeychain()
-	os.Exit(run([]extension.Extension{hello.Extension}))
+	os.Exit(run([]provider.Provider{hello.Provider}))
 }
 
-// fixtures holds the Go extensions that scenarios install as external ones,
-// by domain. They are the fixtures of testdata/extensions/, and agent and
-// transcript of extensions/, which just install installs the same way. The
+// fixtures holds the Go providers that scenarios install as external ones,
+// by domain. They are the fixtures of testdata/providers/, and agent and
+// transcript of providers/, which just install installs the same way. The
 // setup of their own scenarios installs each one in the data folder.
-var fixtures = map[string]extension.Extension{
-	"hello": hello.Extension, "keyed": keyed.Extension, "agent": agent.Extension, "transcript": transcript.Extension,
-	"video-convert": convert.Extension, "video-subtitle": subtitle.Extension,
+var fixtures = map[string]provider.Provider{
+	"hello": hello.Provider, "keyed": keyed.Provider, "agent": agent.Provider, "transcript": transcript.Provider,
+	"video-convert": convert.Provider, "video-subtitle": subtitle.Provider,
 }
 
 // boundaryHook returns the boundary hook of record support that
@@ -120,8 +120,8 @@ func shortCleanup() {
 	runner.Cleanup = 4 * time.Second
 }
 
-// TestScripts runs core's scenarios, then those of each extension and of
-// each fixture extension, which keep theirs in their own folder.
+// TestScripts runs core's scenarios, then those of each provider and of
+// each fixture provider, which keep theirs in their own folder.
 func TestScripts(t *testing.T) {
 	core, others := scriptDirs(filepath.Join("..", ".."))
 	t.Run("core", func(t *testing.T) { runScripts(t, core, setupHome) })
@@ -191,9 +191,9 @@ func cmdInstall(ts *testscript.TestScript, neg bool, args []string) {
 }
 
 // cmdOnlyncly keeps in PATH only ncly, the listed commands of the test
-// binary, and the fixtures of $WORK/bin when the scenario has that folder, so
-// the other commands of the test binary, such as ncly-hello, are no
-// extensions: onlyncly [command...], such as onlyncly exitcode. It links each
+// binary, and the fixtures of $WORK/bin when the scenario has that folder.
+// So the other commands of the test binary, such as ncly-hello, are no
+// providers: onlyncly [command...], such as onlyncly exitcode. It links each
 // command into $WORK/nbin, which a scenario may name in a PATH of its own,
 // after $WORK/bin. A program of the system is then reachable only by its
 // absolute path, such as /usr/bin/sed, as the fixtures name it.
@@ -228,17 +228,17 @@ func cmdOnlyncly(ts *testscript.TestScript, neg bool, args []string) {
 	ts.Setenv("PATH", path)
 }
 
-// install puts a Go extension in the data folder as an external one:
-// the script ncly-<domain> that runs it, with its manifest, catalogs, and
-// skill beside it. The script appends its domain to $WORK/external.log, then runs
+// install puts a Go provider in the data folder as an external one. It
+// writes the script ncly-<domain> that runs it, with its manifest, catalogs,
+// and skill beside it. The script appends its domain to $WORK/external.log, then runs
 // the test binary under the name <domain>-external, so the fixture runs as
-// an external extension. DATA names the folder.
-func install(work string, setenv func(name, value string), domain string, e extension.Extension) error {
+// an external provider. DATA names the folder.
+func install(work string, setenv func(name, value string), domain string, e provider.Provider) error {
 	dir := filepath.Join(work, ".local", "share", "nicely", "extensions")
 	executable := filepath.Join(dir, "ncly-"+domain)
 	err := os.MkdirAll(dir, 0o755)
 	if err == nil {
-		err = extension.Export(e, dir)
+		err = provider.Export(e, dir)
 	}
 	if err == nil {
 		script := "#!/bin/sh\necho " + domain + " >> \"$WORK/external.log\"\nexec " + domain + "-external \"$@\"\n"

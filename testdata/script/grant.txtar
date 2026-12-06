@@ -1,9 +1,9 @@
-# ncly auth grant lets the extension of a domain receive the key of a service, once a human
+# ncly auth grant lets the provider of a domain receive the key of a service, once a human
 # confirms it in a terminal, and ncly auth revoke takes the grant back. Both keep the grants in
 # grants.json in the state folder. pty runs a command on a pseudo-terminal, types each answer of
 # its script once the prompt shows, prints what the terminal showed, then says whether the
 # command left the terminal as it found it. Neither command reads a key, so the test keychain
-# gets no call, and neither starts an extension, which would append its name to $WORK/ran.
+# gets no call, and neither starts a provider, which would append its name to $WORK/ran.
 env DATA=$WORK/.local/share/nicely/extensions
 env STATE=$WORK/.local/state/nicely
 chmod 755 $DATA/ncly-hello
@@ -13,7 +13,7 @@ env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
 env TERM=xterm-256color
 
 # In a terminal, grant asks for a confirmation on stderr, in the look that Modes describes: ? in
-# cyan, the question in bold, the path of the extension as a fact under it, with its label in
+# cyan, the question in bold, the path of the provider as a fact under it, with its label in
 # bright black, then [y/N] in bright black on a line of its own. A confirmed grant creates the
 # grants file, which holds the grant with the path where discovery found the fixture
 ! exists $STATE/grants.json
@@ -78,7 +78,7 @@ answer stderr USAGE_INVALID
 
 # An unknown slug or undeclared service exits 2 with NOT_FOUND before requiring a terminal.
 # Its next command is ncly auth status.
-# An extension whose manifest is invalid exits 78 with EXTENSION_INVALID.
+# A provider whose manifest is invalid exits 78 with EXTENSION_INVALID.
 exits 2 ncly auth grant deepgram nowhere --json
 answer stderr NOT_FOUND
 stderr '"hint":"ncly auth status","next":\["ncly","auth","status"\]'
@@ -140,7 +140,7 @@ stdout '\nRevoked the key of deepgram from hello\.\n\z'
 stderr '\Aecho on\nterminal as found\n\z'
 grep '\A\{"format_version":1,"grants":\[\]\}\n\z' $STATE/grants.json
 
-# revoke removes a grant whose domain no extension has anymore
+# revoke removes a grant whose domain no provider has anymore
 exec pty yes.txt ncly auth grant deepgram other
 exec pty yes.txt ncly auth grant deepgram hello
 rm $DATA/ncly-other

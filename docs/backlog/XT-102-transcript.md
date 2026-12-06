@@ -1,6 +1,6 @@
 ---
 id: XT-102
-extension: "transcript"
+provider: "transcript"
 state: "Shipped by M13, M16, and XT-102-T1. Later: summary, Go port, Omarchy, other inputs, live Deepgram check, recovery of a lost final message"
 ---
 
@@ -18,8 +18,8 @@ A transcript dry run under a busy run ID answers like execution and starts no wo
 
 ### XT-102-T1 Probe the run lock during dry run
 
-- **Read:** [Record format](../north-star/contract/record-format.md), [Records and replay](../../extensions/transcript/spec/records-and-replay.md)
-- **Proves:** `extensions/transcript/testdata/script/transcript_contenders.txtar`
+- **Read:** [Record format](../north-star/contract/record-format.md), [Records and replay](../../providers/transcript/spec/records-and-replay.md)
+- **Proves:** `providers/transcript/testdata/script/transcript_contenders.txtar`
 
 Use the SDK's nonblocking lock probe before the transcript dry run reads its run record.
 A held lock answers exit 75 with `TEMPORARY`, as execution does, and starts no program or paid request.
@@ -34,7 +34,7 @@ Update the transcript spec's dry-run lock sentence with the fix.
 
 ### Transcript in Go
 
-Ports the Python program of the transcript extension to Go.
+Ports the Python program of the transcript provider to Go.
 
 Revisit condition: Python blocks a release or a translation.
 
@@ -74,7 +74,7 @@ teaches the command, and proves that an independent fresh session can use it.
 Revisit another input source for a real transcript need. Add browser support only when the
 selected machine needs it. Retire the old CLI only after Pascal's required uses have parity;
 a partial replacement does not justify deleting a working workflow. Pascal picked the spinner's
-look in M07-T1; [the transcript spec at 29b311f](https://github.com/pascalandy/nicely/blob/29b311fed17791eb8d91d043a70751c3c2ce3d3e/extensions/transcript/spec.md)
+look in M07-T1; [the transcript spec at 29b311f](https://github.com/pascalandy/nicely/blob/29b311fed17791eb8d91d043a70751c3c2ce3d3e/providers/transcript/spec.md)
 records it, so a spinner needs no new mockup.
 
 #### Live Deepgram check

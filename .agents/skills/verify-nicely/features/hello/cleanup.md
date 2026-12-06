@@ -1,7 +1,7 @@
 # Handler cleanup after a resistant worker
 
 The fixture command `hello staged <worker.sh>` runs a worker with private staging, then removes staging when the worker returns.
-The scenario [staged_cleanup.txtar](../../../../../testdata/extensions/hello/testdata/script/staged_cleanup.txtar) supplies the worker and an independent stage check.
+The scenario [staged_cleanup.txtar](../../../../../testdata/providers/hello/testdata/script/staged_cleanup.txtar) supplies the worker and an independent stage check.
 Copy its `worker.sh`, `grandchild.sh`, `check.sh`, input and previous output into the run's scratch folder.
 From the checkout root, set `repo="$PWD"` before entering that folder.
 In that folder, drive the calls below that name `hello staged`.
@@ -17,8 +17,8 @@ The transcript must show exit 130 with `INTERRUPTED`, or 143 with `TERMINATED`, 
 Both calls must finish within the 15-second cleanup budget plus the 2-second stream drain and scheduling tolerance.
 Check that `cleanup.done` exists, no `.ncly-stage-*` remains, both worker PIDs are gone, and input and previous output match their copies.
 Also drive the cooperative worker with `CLEANUP_WORKER=cooperative`.
-The scenario covers the direct-extension control with the same SDK and no host.
-The [stubborn control](../../../../../testdata/script/extension_cancel_stubborn.txtar) proves the final handler deadline and the force-stop of a cleanup child.
+The scenario covers the direct-provider control with the same SDK and no host.
+The [stubborn control](../../../../../testdata/script/provider_cancel_stubborn.txtar) proves the final handler deadline and the force-stop of a cleanup child.
 Only the direct handler receives the reservation; see [Cancellation](../../../../../docs/north-star/contract/programs-that-ncly-runs/cancellation.md).
 
 From `$repo`, run `just verify stress-cleanup "$run" 10 20000` on the same clean committed checkout that built the run.

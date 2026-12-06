@@ -286,12 +286,12 @@ func cmdPlain(ts *testscript.TestScript, neg bool, args []string) {
 	ts.Check(os.WriteFile(ts.MkAbs(args[1]), []byte(ansi.Strip(ts.ReadFile(args[0]))), 0o644))
 }
 
-// codeForm is the form of an extension's code, such as HELLO_GRUMPY.
+// codeForm is the form of a provider's code, such as HELLO_GRUMPY.
 var codeForm = regexp.MustCompile(`^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$`)
 
-// isCode reports whether a word is a code, the only uppercase words that
-// stay untranslated: one of core's, or one of the form of an extension's,
-// whose set is open.
+// isCode reports whether a word is a code: one of core's, or one of the
+// form of a provider's, whose set is open. No other uppercase word stays
+// untranslated.
 func isCode(word string) bool {
 	_, isError := contract.Code(word).Exit()
 	return isError || contract.Code(word).IsWarning() || codeForm.MatchString(word)

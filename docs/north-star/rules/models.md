@@ -8,7 +8,7 @@ This part of the [core rule index](README.md) holds S56 to S58, the TLC runner r
 | S57 | A model run writes its record only when each check gives its expected outcome, and no input changed | [verification.go][verification] | [verification.go][verification], [tlc.go][tlc], [verification test][verification-test] |
 | S58 | `just check` reads only the record of the models, with their pins, inputs, and outcomes | [verification.go][verification] | [record.go][verification-record], [models.go][models], [verification test][verification-test], [template models test][models-test], partial: the record binds the model, not the code that it models |
 
-[models]: ../../../sdk/extensionrepo/models.go
+[models]: ../../../sdk/providerrepo/models.go
 [models-test]: ../../../scripts/template-models-test.sh
 [tlc]: ../../../sdk/verification/tlc.go
 [verification]: ../../../sdk/verification/verification.go

@@ -4,8 +4,8 @@ This folder answers one question: how does a human accept a delivery of Nicely o
 
 ## What a UAT tests
 
-- **An extension**: does it do its job on real input?
-- **The extension template and its workflow**: each tested extension is evidence about the template. Each UAT records what the template should have prevented.
+- **A provider**: does it do its job on real input?
+- **The provider template and its workflow**: each tested provider is evidence about the template. Each UAT records what the template should have prevented.
 - **Discovery by a fresh agent**: does an agent without hints find the command?
 
 Every UAT also judges the two axes of the [QA north star](north-star.md): tests as code, and a light CLI.
@@ -15,7 +15,7 @@ A UAT is acceptance by the user. [verify-nicely](../../.agents/skills/verify-nic
 ## Start a UAT
 
 1. Read the assigned issue with the label `2-type:uat`.
-2. Read [north-star.md](north-star.md) and [protocol.md](protocol.md), then the `qa.md` file of the extension repository.
+2. Read [north-star.md](north-star.md) and [protocol.md](protocol.md), then the `qa.md` file of the provider repository.
 3. Check the fixtures in [fixtures.md](fixtures.md) before any run.
 4. Post the report in the issue, then update this folder.
 
@@ -32,8 +32,8 @@ Human escalation names each case where the agent calls Pascal, as [protocol.md](
 A finished UAT changes at most three files:
 
 - [ledger.md](ledger.md): one row, always
-- The `qa.md` of the extension: only a new criterion, limit, or gotcha
-- [protocol.md](protocol.md): only a lesson for every extension
+- The `qa.md` of the provider: only a new criterion, limit, or gotcha
+- [protocol.md](protocol.md): only a lesson for every provider
 
 A lesson about the template goes in the ledger and in an issue about the template.
 Each correction that a UAT starts gets a row in the Corrections table of the ledger, with its level and owner.

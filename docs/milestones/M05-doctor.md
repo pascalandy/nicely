@@ -46,14 +46,14 @@ Add `conditional`, `version`, `probe`, and `install` to the entries of `programs
 
 ### M05-T3 Extensions component
 
-- **Read:** [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Extensions](../north-star/contract/extensions.md), [Discovery](../north-star/contract/discovery.md), [Compatibility](../north-star/contract/compatibility.md)
+- **Read:** [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Extensions](../north-star/contract/providers.md), [Discovery](../north-star/contract/discovery.md), [Compatibility](../north-star/contract/compatibility.md)
 - **Proves:** `testdata/script/doctor_extensions.txtar`, `sdk/contract/compat_test.go`
 
 The `extensions` component in `internal/cli` holds one `extensions.<domain>` entry for each extension that core finds, with `domain`, `source`, and `path`: a `pass` for the one that runs, a `pass` with `hidden_by` for each one that a core command, a bundled extension, or an earlier extension hides, and a `fail` with `EXTENSION_INVALID` for an incompatible manifest. It starts no extension, as an execution marker that never appears proves. `doctor_extensions.txtar` asserts the keys of each entry, including the `null` path of the bundled `skill`, and a consumer case in `compat_test.go` reads a check with and without the keys of an extension.
 
 ### M05-T4 Status commands and skill status
 
-- **Read:** [Status command](../north-star/contract/status-command.md), [ncly skill status](../../extensions/skill/spec.md#ncly-skill-status), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Manifest](../north-star/contract/manifest.md), [Dispatch](../north-star/contract/dispatch.md), [Answer check](../north-star/contract/answer-check.md), [The nicely skill](../../extensions/skill/spec.md#the-nicely-skill)
+- **Read:** [Status command](../north-star/contract/status-command.md), [ncly skill status](../../providers/skill/spec.md#ncly-skill-status), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Manifest](../north-star/contract/manifest.md), [Dispatch](../north-star/contract/dispatch.md), [Answer check](../north-star/contract/answer-check.md), [The nicely skill](../../providers/skill/spec.md#the-nicely-skill)
 - **Proves:** `extensions/skill/testdata/script/skill_status.txtar`, `testdata/script/doctor_status.txtar`, `testdata/script/extension_manifest.txtar`
 
 Add `doctor` to the manifest of `sdk/contract`, with the conditions of a status command, which `Check` reports for a Go extension too. Doctor in `internal/cli` dispatches each status command through the extension that discovery found, one at a time after the probes, checks the whole answer, and lists its checks under the extension's component.

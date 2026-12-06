@@ -1,5 +1,5 @@
 # The SDK's English catalog: the text that the SDK renders for core and every
-# Go extension. Each entry needs a description of where the text appears.
+# Go provider. Each entry needs a description of where the text appears.
 
 ["extension.file_syntax"]
 description = "Reason inside extension.invalid. {{.File}} is the name of the file, such as ncly-hello.toml, and {{.Line}} a line number. TOML is the name of a file format and stays as is."
@@ -22,8 +22,8 @@ description = "Reason inside extension.invalid for an invalid domain or mismatch
 other = "{{.File}} declares the domain \"{{.Value}}\" instead of {{.Want}}."
 
 ["extension.domain_command"]
-description = "Reason inside extension.invalid. File is the manifest, and Path is the complete extension root."
-other = "{{.File}} declares no command for the extension root {{.Path}}."
+description = "Reason inside extension.invalid. File is the manifest, and Path is the complete provider root."
+other = "{{.File}} declares no command for the provider root {{.Path}}."
 
 ["extension.identity_name"]
 description = "Invalid optional manifest name. File is the manifest, and Value is its name."
@@ -42,7 +42,7 @@ description = "Reason inside extension.invalid. {{.File}} is the manifest's name
 other = "{{.File}} declares the command \"{{.Path}}\", whose words must be lowercase letters, digits, and hyphens."
 
 ["extension.path_domain"]
-description = "Reason inside extension.invalid. {{.File}} is the manifest, {{.Path}} a command path, and {{.Domain}} the complete extension root, which must start that path."
+description = "Reason inside extension.invalid. {{.File}} is the manifest, {{.Path}} a command path, and {{.Domain}} the complete provider root, which must start that path."
 other = "{{.File}} declares the command \"{{.Path}}\", which does not start with {{.Domain}}."
 
 ["extension.path_twice"]
@@ -130,7 +130,7 @@ description = "Reason inside extension.invalid. {{.File}} is the manifest's name
 other = "{{.File}} lists \"{{.Name}}\" in requires.keys of the command \"{{.Path}}\", which must name a service once, in lowercase letters and digits that start with a letter, other than keychain and grants."
 
 ["extension.config_key"]
-description = "Reason inside extension.invalid. {{.File}} is the manifest, {{.Path}} a command path, and {{.Name}} a declared config key, such as video-convert.preset. {{.Domain}} is the extension slug, which starts each key. config is a key and stays as is."
+description = "Reason inside extension.invalid. {{.File}} is the manifest, {{.Path}} a command path, and {{.Name}} a declared config key, such as video-convert.preset. {{.Domain}} is the provider slug, which starts each key. config is a key and stays as is."
 other = "{{.File}} lists \"{{.Name}}\" in config of the command \"{{.Path}}\", which must name a key under {{.Domain}} once, as words of lowercase letters, digits, hyphens, and underscores joined by dots."
 
 ["extension.schema"]
@@ -150,7 +150,7 @@ description = "Reason inside extension.invalid. {{.File}} is the manifest's name
 other = "{{.File}} gives the service \"{{.Name}}\" an optional that is neither true nor false."
 
 ["extension.code_prefix"]
-description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Code}} an error code, and {{.Prefix}} the start that the extension's codes need, such as HELLO_."
+description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Code}} an error code, and {{.Prefix}} the start that the provider's codes need, such as HELLO_."
 other = "{{.File}} declares the error code {{.Code}}, which does not start with {{.Prefix}}."
 
 ["extension.code_core"]
@@ -163,7 +163,7 @@ other = "{{.File}} declares the error code {{.Code}} twice."
 
 ["extension.code_exit"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Code}} an error code, and {{.Value}} the exit code it maps to. 1, 2, and 78 are exit codes and stay as is."
-other = "{{.File}} maps the error code {{.Code}} to exit {{.Value}}, and an extension's code maps to 1, 2, or 78."
+other = "{{.File}} maps the error code {{.Code}} to exit {{.Value}}, and a provider's code maps to 1, 2, or 78."
 
 ["extension.declared_code_twice"]
 description = "Manifest rejection at {{.File}}:{{.Line}}:{{.Column}}. {{.Code}} names a repeated declaration across errors and warnings."
@@ -214,7 +214,7 @@ description = "Manifest rejection at {{.File}}:{{.Line}}:{{.Column}}. {{.Code}} 
 other = "{{.File}}:{{.Line}}:{{.Column}}: code {{.Code}}: untested must give a reason and an issue URL."
 
 ["extension.catalog_id"]
-description = "Reason inside extension.invalid. {{.File}} is the name of the extension's English catalog, such as ncly-hello.locales/en.toml, and {{.Value}} a catalog ID that the manifest names."
+description = "Reason inside extension.invalid. {{.File}} is the name of the provider's English catalog, such as ncly-hello.locales/en.toml, and {{.Value}} a catalog ID that the manifest names."
 other = "{{.File}} lacks the ID \"{{.Value}}\" that the manifest names."
 
 ["flag.help"]
@@ -462,12 +462,12 @@ description = "Error block: label before the command or action that fixes an err
 other = "hint:"
 
 ["outcome.extension_broken"]
-description = "Error when a Go extension does not match its own manifest, such as a command without a handler. Only its developer can fix it."
-other = "This extension does not match its own manifest."
+description = "Error when a Go provider does not match its own manifest, such as a command without a handler. Only its developer can fix it."
+other = "This provider does not match its own manifest."
 
 ["outcome.extension_broken_hint"]
 description = "Hint under outcome.extension_broken: what the user does next. --verbose is a flag and stays as is."
-other = "Report it to the extension's author, with the details that --verbose shows."
+other = "Report it to the provider's author, with the details that --verbose shows."
 
 ["form.key_enter"]
 description = "Key help under a form, such as the masked field of a key: the name of the Enter key, which form.submit follows."
@@ -527,27 +527,27 @@ description = "The answers that confirm a confirmation, separated by commas, in 
 other = "y, yes"
 
 ["key.not_granted"]
-description = "Message of KEY_NOT_GRANTED that an extension answers: the command needs the key of a service, and no human granted that key to the extension. {{.Service}} is the service, such as deepgram, and {{.Domain}} the extension's domain, such as transcript."
+description = "Message of KEY_NOT_GRANTED that a provider answers: the command needs the key of a service, and no human granted that key to the provider. {{.Service}} is the service, such as deepgram, and {{.Domain}} the provider's domain, such as transcript."
 other = "The key of {{.Service}} is not granted to {{.Domain}}."
 
 ["key.missing"]
-description = "Message of AUTH_MISSING that an extension answers: neither the environment variable nor the OS keychain holds the key of a service that the command needs. {{.Service}} is the service, such as deepgram, and {{.Variable}} its variable, such as DEEPGRAM_API_KEY."
+description = "Message of AUTH_MISSING that a provider answers: neither the environment variable nor the OS keychain holds the key of a service that the command needs. {{.Service}} is the service, such as deepgram, and {{.Variable}} its variable, such as DEEPGRAM_API_KEY."
 other = "No key for {{.Service}} in {{.Variable}} or the keychain."
 
 ["key.unavailable"]
-description = "Message of KEYRING_UNAVAILABLE that an extension answers: the OS keychain does not answer, and the environment variable of a key that the command needs is empty. {{.Variable}} is the variable, such as DEEPGRAM_API_KEY."
+description = "Message of KEYRING_UNAVAILABLE that a provider answers: the OS keychain does not answer, and the environment variable of a key that the command needs is empty. {{.Variable}} is the variable, such as DEEPGRAM_API_KEY."
 other = "The keychain does not answer, and {{.Variable}} is empty."
 
 ["key.unavailable_hint"]
-description = "Hint of KEYRING_UNAVAILABLE that an extension answers: the human exports the key's environment variable, such as DEEPGRAM_API_KEY, or unlocks the OS keychain. {{.Variable}} is the variable."
+description = "Hint of KEYRING_UNAVAILABLE that a provider answers: the human exports the key's environment variable, such as DEEPGRAM_API_KEY, or unlocks the OS keychain. {{.Variable}} is the variable."
 other = "Export {{.Variable}}, or unlock the keychain."
 
 ["key.undeclared"]
-description = "Message of RUNTIME when an extension's code asks for the key of a service that its command does not declare in its manifest, so ncly never passes that key. {{.Path}} is the command path, such as transcript run youtube, and {{.Service}} the service. requires.keys stays as is."
+description = "Message of RUNTIME when a provider's code asks for the key of a service that its command does not declare in its manifest, so ncly never passes that key. {{.Path}} is the command path, such as transcript run youtube, and {{.Service}} the service. requires.keys stays as is."
 other = "The command {{.Path}} asks for the key of {{.Service}}, which its requires.keys does not declare."
 
 ["wrap.undeclared"]
-description = "Message of RUNTIME when an extension's code runs a program through sdk/wrap that its command does not declare in its manifest. {{.Path}} is the command path, such as hello count, and {{.Name}} the program, such as bash. requires.bins stays as is."
+description = "Message of RUNTIME when a provider's code runs a program through sdk/wrap that its command does not declare in its manifest. {{.Path}} is the command path, such as hello count, and {{.Name}} the program, such as bash. requires.bins stays as is."
 other = "The command {{.Path}} runs {{.Name}}, which its requires.bins does not declare."
 
 ["wrap.missing"]
@@ -627,8 +627,8 @@ description = "Error when the SIGTERM signal stopped a command while it ran a pr
 other = "Stopped by SIGTERM during the work on {{.Input}}. Finished work is kept."
 
 ["worker.missing"]
-description = "Message of RUNTIME when an extension's code asks for a worker, an embedded script, that the extension does not embed. Only its developer can fix it. {{.Name}} is the worker, such as count.sh."
-other = "This extension embeds no worker named {{.Name}}."
+description = "Message of RUNTIME when a provider's code asks for a worker, an embedded script, that the provider does not embed. Only its developer can fix it. {{.Name}} is the worker, such as count.sh."
+other = "This provider embeds no worker named {{.Name}}."
 
 ["worker.extract_failed"]
 description = "Message of RUNTIME when the SDK cannot write a worker, an embedded script, into a temporary folder before it runs. {{.Name}} is the worker, such as count.sh."

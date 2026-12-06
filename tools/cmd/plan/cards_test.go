@@ -17,7 +17,7 @@ func TestCheckAcceptsManyCards(t *testing.T) {
 }
 
 func manyCards(n int) string {
-	text := "---\nid: XT-101\nextension: Host\nstate: Ready\n---\n\n# XT-101 Host\n\n## Demo\n\nIt grows.\n\n## Cards\n\n| Card | Title | Owner | Depends on | Status |\n|---|---|---|---|---|\n"
+	text := "---\nid: XT-101\nprovider: Host\nstate: Ready\n---\n\n# XT-101 Host\n\n## Demo\n\nIt grows.\n\n## Cards\n\n| Card | Title | Owner | Depends on | Status |\n|---|---|---|---|---|\n"
 	var sections string
 	for i := 1; i <= n; i++ {
 		id := "XT-101-T" + strconv.Itoa(i)

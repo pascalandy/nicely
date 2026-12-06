@@ -7,10 +7,10 @@ source "${BASH_SOURCE[0]%/*}/template-release-helpers.sh"
 source "${BASH_SOURCE[0]%/*}/template-release-url-test.sh"
 
 fct_test_release() {
-	local repo="${1}" scratch="${2}" slug="${3}" extension_root="${4}" sha previous receipt dir status out_file out_bytes err_file err_bytes i examples command ledger_earlier=""
+	local repo="${1}" scratch="${2}" slug="${3}" provider_root="${4}" sha previous receipt dir status out_file out_bytes err_file err_bytes i examples command ledger_earlier=""
 	local remote="${2}/release-origin.git" fixture="${2}/release-fixture/input.md"
 	fct_has "${repo}/AGENTS.md" '## Release'
-	fct_has "${repo}/README.md" "ncly describe ${extension_root} --json"
+	fct_has "${repo}/README.md" "ncly describe ${provider_root} --json"
 	fct_has "${repo}/README.md" "git clone --branch TAG https://example.com/ncly-${slug} ncly-${slug}"
 	[[ "$(just --justfile "${repo}/justfile" --show release | grep -c '^    ')" == 1 ]] || fct_fail 'just release must have one command'
 	just --justfile "${repo}/justfile" --show release | grep -q '^    go run ./internal/export release ' || fct_fail 'just release must call the SDK program'
@@ -95,7 +95,7 @@ SCRIPT
 	fct_release_attempt "${repo}" "${scratch}" v0.1.0 || fct_fail 'first local release failed'
 	receipt="$(sed -n 's/^release: receipt in //p' "${scratch}/release.out")"
 	PATH="/usr/bin:${PATH}" jq -r '.economy[] | select(.command[1:3] != ["skill", "view"] and .command[1] != "describe" and .command[1] != "doctor") | "default Economy: \(.command | join(" ")), exit \(.exit)"' "${receipt}"
-	PATH="/usr/bin:${PATH}" jq -e '[.economy[] | select(.command | index("notes.md"))] | length == 4 and all(.[]; .exit == 0)' "${receipt}" >/dev/null || fct_fail 'default release Economy did not run all four extension samples successfully'
+	PATH="/usr/bin:${PATH}" jq -e '[.economy[] | select(.command | index("notes.md"))] | length == 4 and all(.[]; .exit == 0)' "${receipt}" >/dev/null || fct_fail 'default release Economy did not run all four provider samples successfully'
 	previous="$(git -C "${repo}" rev-parse HEAD)"
 
 	# D095: a new tag in prose cannot repair an install block pinned to the previous tag.

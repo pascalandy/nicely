@@ -1,6 +1,6 @@
 ---
 id: XT-602
-extension: "video and image jobs"
+provider: "video and image jobs"
 state: "Idea. XT-107 image shrink delivers the first slice. Revisit another operation after XT-107 ships"
 ---
 

@@ -41,7 +41,7 @@ A, level 2, measures 1 and 2.
 Core's index in `docs/north-star/rules/` starts with N2's 154 rules.
 On 2026-11-03, `just status` counted 169 core rules and 13 template rules `Prose on purpose`.
 `just test` checks both indexes: each enforcer links a file, or says `Prose only` or `Prose on purpose`.
-`just status` prints the `Prose only` count of each index, and `extensionrepo check` that of an extension.
+`just status` prints the `Prose only` count of each index, and `providerrepo check` that of a provider.
 T1 marked 11 judgment rules `Prose on purpose` and deleted one rule that signoff replay enforces.
 The QA ledger gets a Corrections table, with Level and Owner columns for each correction.
 It fails first at 7f3ae60e, where `ledger_history.go` enforced rules that no row named until b3dc8b48.
@@ -53,14 +53,14 @@ It fails first at 7f3ae60e, where `ledger_history.go` enforced rules that no row
 
 A, level 2, measure 2.
 `sdk/analysis` holds Go analyzers, and `go vet -vettool` runs them.
-Core's `just lint` and `extensionrepo check` run them, at the Nicely version that the extension pins.
+Core's `just lint` and `providerrepo check` run them, at the Nicely version that the provider pins.
 The first rule refuses `io.Discard` in `Stdout` or `Stderr` of a `runner.Program`.
-It fails first on the parent of 3e6a4eff, and on a rendered extension with that line.
+It fails first on the parent of 3e6a4eff, and on a rendered provider with that line.
 
 ### COR-104-T3 Owned verification runs
 
 - **Read:** [D068](../north-star/decisions/D068-verification-map.md), [N1][n1]
-- **Proves:** `sdk/extensiontest/isolation_test.go`, `scripts/template-recipes-test.sh`
+- **Proves:** `sdk/providertest/isolation_test.go`, `scripts/template-recipes-test.sh`
 
 A, level 1, measure 2, for 26 corrections of caller state and lost notices.
 One SDK constructor builds the environment and scratch folder of the kit, signoff, release, and acceptance.
@@ -78,16 +78,16 @@ Intake facts and review findings become typed records that the SDK reads.
 A fact is sourced, an inference, or unknown, and an unknown fact opens a line.
 A finding has one ID, severity, state, spec ID, and family. `fixed` needs a passing and a refused test of its family.
 The SDK writes `## Intake` and `readiness.md` from them, and finish reads only the records.
-An extension with Markdown records starts a new build when it updates, and keeps them as history.
+A provider with Markdown records starts a new build when it updates, and keeps them as history.
 It fails first on the parent of 59d33f38, where a finding with no state passed finish, and on the free-form grades of #422.
 
 ### COR-104-T5 Acceptance evaluator in the kit
 
 - **Read:** [D068][d068], [Test kit](../north-star/contract/test-kit.md), [N2][n2]
-- **Proves:** `sdk/extensiontest/acceptance_test.go`, `scripts/template-test.sh`
+- **Proves:** `sdk/providertest/acceptance_test.go`, `scripts/template-test.sh`
 
 A, level 2, measures 1 and 2, for five template rules.
-The extension declares each acceptance case: a made input, a reader other than the wrapped program, a reference, and any private marker.
+The provider declares each acceptance case: a made input, a reader other than the wrapped program, a reference, and any private marker.
 The kit reads the output with that reader, compares it with the reference, and searches the marker.
 It requires the declared bad variant to fail, and a case for each Output case that applies by the first review.
 It fails first on the parent of 86d24e83, where a prefix match accepted a larger number, and on the private text of #425.
@@ -95,7 +95,7 @@ It fails first on the parent of 86d24e83, where a prefix match accepted a larger
 ### COR-104-T6 Publication declaration
 
 - **Read:** [D068][d068], [Generic cases](../north-star/contract/generic-cases.md), [N3][n3]
-- **Proves:** `sdk/extensiontest/publication_test.go`, `scripts/template-test.sh`
+- **Proves:** `sdk/providertest/publication_test.go`, `scripts/template-test.sh`
 
 A, level 2, measure 2.
 The `spec.md` form declares each command that creates or replaces a user file.
@@ -107,7 +107,7 @@ It fails first on #425: a dry run passed, and the run failed on a destination wi
 ### COR-104-T7 Publication helpers
 
 - **Read:** [D068][d068], [Scenario commands](../north-star/contract/scenario-commands.md), [N3][n3]
-- **Proves:** `sdk/extensiontest/paired_test.go`
+- **Proves:** `sdk/providertest/paired_test.go`
 
 A, level 2, measure 2.
 A helper protects the declared paths around any call, and checks children before its own cleanup.
@@ -129,15 +129,15 @@ Core's first model, its finish gate, fails first on the behavior before 59d33f38
 
 ### COR-104-T9 Adoption and shared corrections
 
-- **Read:** [D068][d068], [Update an extension](../north-star/contract/update-an-extension.md)
+- **Read:** [D068][d068], [Update a provider](../north-star/contract/update-a-provider.md)
 - **Proves:** `scripts/template-adoption-test.sh`
 
 B, level 2, measure 3.
-As #427 asks, the contract and the template skill say how an existing extension adopts `just finish`.
+As #427 asks, the contract and the template skill say how an existing provider adopts `just finish`.
 Its first build starts after the update commit, and its intake reads its current `spec.md`.
-The update test renders an extension at v0.23.4, updates it, runs that first build, and requires `just signoff` to pass.
+The update test renders a provider at v0.23.4, updates it, runs that first build, and requires `just signoff` to pass.
 The skill also teaches the step of D068 for a correction of A or B, as prose on purpose.
-It fails first on #427, and the step on #407, where an extension could not fix answers of `sdk/wrap`.
+It fails first on #427, and the step on #407, where a provider could not fix answers of `sdk/wrap`.
 
 ### COR-104-T10 Video-convert adopts the loop
 

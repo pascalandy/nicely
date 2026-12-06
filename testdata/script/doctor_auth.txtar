@@ -77,7 +77,7 @@ stdout '\{"id":"auth\.keychain","component":"auth","status":"fail","code":"CHECK
 stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
 stdout '\{"id":"auth\.openai","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
 stdout '\{"id":"hello\.plain","component":"hello","status":"pass",'
-! stdout '"component":"(core|extensions|hello)","status":"fail"'
+! stdout '"component":"(core|providers|hello)","status":"fail"'
 grep -count=1 '"call":"get"' test-keychain.jsonl
 env NCLY_TEST_KEYCHAIN=
 
@@ -123,7 +123,7 @@ stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRI
 stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
 env NCLY_TEST_KEYCHAIN=
 
-# Without a component, doctor lists the auth checks after core and before the extensions
+# Without a component, doctor lists the auth checks after core and before the providers
 exec ncly doctor --json
 stdout '"checks":\[\{"id":"core\.config",[^}]*\},\{"id":"auth\.keychain",[^}]*\},\{"id":"auth\.grants",[^}]*\},\{"id":"auth\.deepgram",[^}]*\},\{"id":"auth\.openai",[^}]*\},\{"id":"extensions\.hello",'
 

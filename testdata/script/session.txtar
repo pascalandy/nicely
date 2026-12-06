@@ -5,8 +5,8 @@
 # stderr. try-tty.sh writes to $WORK/tty.log what one program found: a line from /dev/tty,
 # its stdin, and whether its stdout or stderr is a terminal. The programs are doctor's version
 # probe, the status command that doctor calls, and the worker that sdk/wrap runs for the Go
-# fixture hello, whose stub bash runs the real bash afterward. The extension that core
-# dispatches keeps the process group of ncly and reads the terminal, as extension_dispatch shows.
+# fixture hello, whose stub bash runs the real bash afterward. The provider that core
+# dispatches keeps the process group of ncly and reads the terminal, as provider_dispatch shows.
 install hello
 chmod 755 bin/ncly-term
 chmod 755 bin/termtool

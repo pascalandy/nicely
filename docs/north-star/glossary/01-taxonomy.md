@@ -140,7 +140,7 @@
 - Handler
   - Def: the Go function that runs one command
 - Owned run
-  - Def: a run whose folder `extensionrepo.NewOwnedRun` builds
+  - Def: a run whose folder `providerrepo.NewOwnedRun` builds
 - Platform
   - Def: layer 0, which hides the operating system
 - Program runner
@@ -155,7 +155,7 @@
 - Spec ID
   - Def: the name that starts a line of Failures or Acceptance in a `spec.md`
 - Test kit
-  - Def: `sdk/extensiontest`, which tests a provider repository
+  - Def: `sdk/providertest`, which tests a provider repository
 - Worker
   - Def: a user's program that a provider embeds, such as a Bash script
   - Is not: a tool

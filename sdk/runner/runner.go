@@ -1,4 +1,4 @@
-// Package runner runs the programs that ncly and its extensions start, as
+// Package runner runs the programs that ncly and its providers start, as
 // the Programs that ncly runs section of contract.md defines. It owns their
 // environment, their session or process group, their cancellation, their
 // captured output, and their exit code.
@@ -35,7 +35,7 @@ import (
 type Program struct {
 	Path string
 	// Name, when set, is the program's argv[0] instead of Path, as ncly
-	// starts itself under the name of a bundled extension.
+	// starts itself under the name of a bundled provider.
 	Name string
 	Args []string
 	Env  []string
@@ -45,7 +45,7 @@ type Program struct {
 	Stdout io.Writer
 	Stderr io.Writer
 	// Terminal keeps the program in the process group of ncly, because it
-	// may read the terminal, as an extension does. Any other program starts
+	// may read the terminal, as a provider does. Any other program starts
 	// in a new session, with no controlling terminal, so an open of /dev/tty
 	// fails at once. Such a program also gets no descriptor of the terminal.
 	// A terminal on its stdin fails Run. A terminal on its stdout or stderr

@@ -1,6 +1,6 @@
 # publication-helpers
 
-`publication-helpers` are the scenario commands `keeps` and `without` of the test kit, which a rendered extension runs in `just check`. On Linux, the kit runs their calls under its guard. [template.md](template.md) renders and installs the extension `probe` that this feature uses.
+`publication-helpers` are the scenario commands `keeps` and `without` of the test kit, which a rendered provider runs in `just check`. On Linux, the kit runs their calls under its guard. [template.md](template.md) renders and installs the provider `probe` that this feature uses.
 
 ## Sub-features
 
@@ -9,7 +9,7 @@
 
 ## How to get to it (user POV)
 
-- A scenario in `testdata/script/` of an extension repository, with the lines `keeps <exit> ncly <root> <command> <arg>...` and `[linux] without link keeps <exit> ...`
+- A scenario in `testdata/script/` of a provider repository, with the lines `keeps <exit> ncly <root> <command> <arg>...` and `[linux] without link keeps <exit> ...`
 - `just check` in that repository
 
 ## Driving it with verify.sh

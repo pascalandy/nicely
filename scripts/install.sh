@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# install.sh builds ncly and the first-party extensions for just install, or only the names that
-# it gets: ncly, or the folder of a first-party extension, such as agent. ncly goes into
-# $XDG_BIN_HOME or ~/.local/bin, and each extension into Nicely's data folder. It runs on macOS and
+# install.sh builds ncly and the first-party providers for just install, or only the names that
+# it gets: ncly, or the folder of a first-party provider, such as agent. ncly goes into
+# $XDG_BIN_HOME or ~/.local/bin, and each provider into Nicely's data folder. It runs on macOS and
 # Linux, with bash 3.2. scripts/install-test.sh proves it. See #375.
 set -Eeuo pipefail
 cd "${BASH_SOURCE[0]%/*}/.."
@@ -10,9 +10,9 @@ die() {
 	exit 1
 }
 [[ "${HOME:-}" == /* ]] || die "HOME must be an absolute path"
-# A name is ncly, or the folder of a first-party extension that has a main in cmd/ncly-<slug>/.
+# A name is ncly, or the folder of a first-party provider that has a main in cmd/ncly-<slug>/.
 valid="ncly"
-for main in extensions/*/cmd/ncly-*/; do
+for main in providers/*/cmd/ncly-*/; do
 	source="${main%/cmd/*}"
 	valid="$valid ${source##*/}"
 done
@@ -34,7 +34,7 @@ bin="${XDG_BIN_HOME:-}"
 [[ "$bin" == /* ]] || bin="$HOME/.local/bin"
 data="${XDG_DATA_HOME:-}"
 [[ "$data" == /* ]] || data="$HOME/.local/share"
-extensions="$data/nicely/extensions"
+providers="$data/nicely/extensions"
 # Every file is built in a staging folder beside its destination first, so a failed build
 # keeps the previous install, and each move is a rename on the same file system.
 stage_bin=""
@@ -46,14 +46,14 @@ if chosen ncly; then
 	go build -o "$stage_bin/ncly" ./cmd/ncly
 fi
 names=()
-for main in extensions/*/cmd/ncly-*/; do
+for main in providers/*/cmd/ncly-*/; do
 	main="${main%/}"
 	name="${main##*/}"
 	source="${main%/cmd/*}"
 	chosen "${source##*/}" || continue
 	if [[ -z "$stage" ]]; then
-		mkdir -p "$extensions"
-		stage="$(mktemp -d "$extensions/.install.XXXXXX")"
+		mkdir -p "$providers"
+		stage="$(mktemp -d "$providers/.install.XXXXXX")"
 	fi
 	go build -o "$stage/$name" "./$main"
 	cp "$source/manifest.toml" "$stage/$name.toml"
@@ -67,11 +67,11 @@ if [[ -n "$stage_bin" ]]; then
 fi
 # bash 3.2, as macOS ships it, rejects an empty array under set -u without this form.
 for name in ${names[@]+"${names[@]}"}; do
-	rm -rf "${extensions:?}/$name.locales" "${extensions:?}/$name.skill"
+	rm -rf "${providers:?}/$name.locales" "${providers:?}/$name.skill"
 	for file in "$name.toml" "$name.locales" "$name.skill" "$name"; do
-		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$extensions/$file"; fi
+		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$providers/$file"; fi
 	done
-	echo "installed $extensions/$name"
+	echo "installed $providers/$name"
 done
 if [[ -n "$stage_bin" ]]; then
 	case ":$PATH:" in

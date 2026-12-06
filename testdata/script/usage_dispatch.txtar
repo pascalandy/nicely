@@ -1,4 +1,4 @@
-# A validated call reaches the extension as canonical arguments: each value of a variadic
+# A validated call reaches the provider as canonical arguments: each value of a variadic
 # flag as its own word, in the caller's order, commas kept, then --dry-run and --run-id
 # after the own flags when the caller set them. The shell fixture appends its arguments
 # to $WORK/ran. The Go fixture's hello pick answers with the call that its handler read.

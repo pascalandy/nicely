@@ -9,7 +9,7 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -21,7 +21,7 @@ import (
 // never maps an exit other than 0, or output that it cannot read, to a
 // success. It also refuses a file that the worker accepts but whose lines
 // mean nothing, as testdata/script/refusal.txtar shows.
-func inspect(ctx context.Context, call extension.Call) contract.Outcome {
+func inspect(ctx context.Context, call provider.Call) contract.Outcome {
 	p := call.Printer
 	file := call.Args[0]
 	data := map[string]any{"File": file}

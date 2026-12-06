@@ -3,14 +3,14 @@ package main
 import (
 	"testing"
 
-	"github.com/pascalandy/nicely/sdk/extension"
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// TestEveryBundledExtensionMatchesItsManifest catches a broken bundled
-// extension before a release ships it.
-func TestEveryBundledExtensionMatchesItsManifest(t *testing.T) {
+// TestEveryBundledProviderMatchesItsManifest catches a broken bundled
+// provider before a release ships it.
+func TestEveryBundledProviderMatchesItsManifest(t *testing.T) {
 	for _, e := range bundled {
-		if err := extension.Check(e); err != nil {
+		if err := provider.Check(e); err != nil {
 			t.Error(err)
 		}
 	}

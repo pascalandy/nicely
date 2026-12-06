@@ -15,7 +15,7 @@ Fill: for each command, what proves its success, why each declared effect exists
 
 Fill: start each line of Failures and of Acceptance with its own spec ID, such as `bad-input`. Then claim each ID with a line `# spec: <id>` in the test that proves it. `test-kit.md` in the folder that `just contract` prints defines both.
 
-Fill: write every line of a command in its first pull request, from the generic cases of the contract and the cases of the program. The skill in `.agents/skills/nicely-extension/` says how.
+Fill: write every line of a command in its first pull request, from the generic cases of the contract and the cases of the program. The skill in `.agents/skills/nicely-provider-template/` says how.
 
 Fill: the failure of an input that exists but that the wrapped program cannot read, with a `{{ slug | upper | replace("-", "_") }}_` code and exit 2. A dry run, when the command has one, gives the same failure.
 
@@ -93,7 +93,7 @@ Fill: a second table with the columns Command, Mode, Obligation, and Reason, for
 
 ## Open lines
 
-A round of the skill in `.agents/skills/nicely-extension/` moves an open line into Failures or Acceptance, with the scenario that claims it.
+A round of the skill in `.agents/skills/nicely-provider-template/` moves an open line into Failures or Acceptance, with the scenario that claims it.
 
 None.
 

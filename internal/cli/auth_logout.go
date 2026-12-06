@@ -35,7 +35,7 @@ var authLogoutCommand = contract.Command{
 
 // addAuthLogout adds ncly auth logout, which removes the key of a service
 // from the keychain. It never changes the environment.
-func addAuthLogout(p *i18n.Printer, g command.Globals, group *cobra.Command, extensions []*extension, b keychain.Backend) {
+func addAuthLogout(p *i18n.Printer, g command.Globals, group *cobra.Command, providers []*provider, b keychain.Backend) {
 	c := command.Build(p, p, authLogoutCommand, func(c *cobra.Command, args []string) error {
 		service := args[0]
 		if problem := badService(p, service); problem != nil {
@@ -76,7 +76,7 @@ func addAuthLogout(p *i18n.Printer, g command.Globals, group *cobra.Command, ext
 			}
 		}
 		if err := k.Remove(ctx, service); err != nil {
-			return failedWrite(ctx, err, writeUnknown(p, service, declaredServices(extensions), "auth.remove_unknown"))
+			return failedWrite(ctx, err, writeUnknown(p, service, declaredServices(providers), "auth.remove_unknown"))
 		}
 		return &answered{
 			outcome: contract.Outcome{Data: changed{Service: service, Action: "logout"}},
@@ -86,6 +86,6 @@ func addAuthLogout(p *i18n.Printer, g command.Globals, group *cobra.Command, ext
 			},
 		}
 	})
-	c.ValidArgsFunction = serviceCompletion(extensions)
+	c.ValidArgsFunction = serviceCompletion(providers)
 	group.AddCommand(c)
 }

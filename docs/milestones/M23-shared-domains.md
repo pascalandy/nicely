@@ -11,7 +11,7 @@ Retired: 2026-12-05 by [D071](../north-star/decisions/D071-tool-named-providers.
 ## Scope
 
 [D064](../north-star/decisions/D064-shared-domains.md) records Pascal's decision of 2026-10-24.
-[Extension identity](../north-star/contract/extension-identity.md) owns identity and command ownership.
+[Extension identity](../north-star/contract/provider-identity.md) owns identity and command ownership.
 Whole-domain extensions retain their behavior.
 This milestone adds no video implementation and no install-time extension offer.
 
@@ -33,7 +33,7 @@ Neither milestone has a done card.
 
 ### M23-T1 Run a named extension
 
-- **Read:** [Extension identity](../north-star/contract/extension-identity.md), [Discovery](../north-star/contract/discovery.md), [Manifest](../north-star/contract/manifest.md), [Valid manifest](../north-star/contract/valid-manifest.md), [Dispatch](../north-star/contract/dispatch.md), [Answer check](../north-star/contract/answer-check.md), [Usage](../north-star/contract/usage.md), [SDK](../north-star/contract/sdk.md), [Completion values](../north-star/contract/completion-values.md), [Error codes](../north-star/contract/error-codes.md), [ncly describe](../north-star/core-spec.md#ncly-describe), [ncly skill](../../extensions/skill/spec.md#ncly-skill)
+- **Read:** [Extension identity](../north-star/contract/provider-identity.md), [Discovery](../north-star/contract/discovery.md), [Manifest](../north-star/contract/manifest.md), [Valid manifest](../north-star/contract/valid-manifest.md), [Dispatch](../north-star/contract/dispatch.md), [Answer check](../north-star/contract/answer-check.md), [Usage](../north-star/contract/usage.md), [SDK](../north-star/contract/sdk.md), [Completion values](../north-star/contract/completion-values.md), [Error codes](../north-star/contract/error-codes.md), [ncly describe](../north-star/core-spec.md#ncly-describe), [ncly skill](../../providers/skill/spec.md#ncly-skill)
 - **Proves:** `testdata/script/extension_shared_domains.txtar`, `testdata/script/extension_shared_conflicts.txtar`, `extensions/skill/testdata/script/skill_shared_domains.txtar`, `extensions/skill/testdata/script/skill_nicely.txtar`. Fixtures prove root dispatch, direct execution, discovery conflicts, shared help, full-path completion, describe, slug-named sidecars, prefixes, and skill lookup
 
 Implement manifest name, slug derivation, and validation in `sdk/contract`.
@@ -56,7 +56,7 @@ Keep oversized files within the growth rules of just limits through focused extr
 
 ### M23-T2 Keep sibling extensions apart
 
-- **Read:** [Extension identity](../north-star/contract/extension-identity.md), [Discovery](../north-star/contract/discovery.md), [Configuration](../north-star/contract/configuration.md), [Status command](../north-star/contract/status-command.md), [Grants](../north-star/contract/grants.md), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [ncly auth](../north-star/core-spec.md#ncly-auth)
+- **Read:** [Extension identity](../north-star/contract/provider-identity.md), [Discovery](../north-star/contract/discovery.md), [Configuration](../north-star/contract/configuration.md), [Status command](../north-star/contract/status-command.md), [Grants](../north-star/contract/grants.md), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [ncly auth](../north-star/core-spec.md#ncly-auth)
 - **Proves:** `testdata/script/extension_shared_ownership.txtar`, `testdata/script/extension_shared_grants.txtar`. Doctor reports config ownership, components, and status paths by slug. Auth and grants keep sibling extensions separate
 
 Update config ownership checks, doctor components, status dispatch, grants, and auth selectors in `internal/cli` to use the slug.
@@ -68,7 +68,7 @@ Keep existing whole-domain doctor and auth scenarios green.
 
 ### M23-T3 Test a named extension repository
 
-- **Read:** [Test kit](../north-star/contract/test-kit.md), [Extension identity](../north-star/contract/extension-identity.md), [SDK](../north-star/contract/sdk.md), [Extension repository](../north-star/contract/extensions.md#extension-repository), [justfile](../../justfile)
+- **Read:** [Test kit](../north-star/contract/test-kit.md), [Extension identity](../north-star/contract/provider-identity.md), [SDK](../north-star/contract/sdk.md), [Extension repository](../north-star/contract/providers.md#provider-repository), [justfile](../../justfile)
 - **Proves:** `sdk/extensiontest/`, `testdata/extensions/standalone/`, `testdata/extensions/standalone-named/`, `justfile`. A named fixture passes go test through the kit's real host and executable, in scratch folders. Every justfile check of the existing standalone module also covers the named module
 
 Update `sdk/extensiontest` to build, install, run, and grant to a slug-named executable.
@@ -82,7 +82,7 @@ The kit imports only public SDK packages and reaches the host through go tool nc
 
 ### M23-T4 Create named extensions from the template
 
-- **Read:** [Extension repository](../north-star/contract/extensions.md#extension-repository), [Extension identity](../north-star/contract/extension-identity.md), [Test kit](../north-star/contract/test-kit.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../extensions/skill/spec.md#ncly-skill)
+- **Read:** [Extension repository](../north-star/contract/providers.md#provider-repository), [Extension identity](../north-star/contract/provider-identity.md), [Test kit](../north-star/contract/test-kit.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
 - **Proves:** `copier.yml`, `template/`, `scripts/template-test.sh`, `extensions/skill/testdata/script/skill_nicely.txtar`. A named render and a whole-domain render pass their checks and scratch install
 
 Add the optional name input to Copier and carry the slug through the generated repository.

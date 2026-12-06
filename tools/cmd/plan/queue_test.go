@@ -9,7 +9,7 @@ import (
 
 func TestNextUsesQueueOrder(t *testing.T) {
 	root := backlogRepository(t, readyItem, "1. XT-102\n2. COR-101\n")
-	transcript := strings.NewReplacer("COR-101", "XT-102", "core:", "extension:", "release checks", "transcript").Replace(readyItem)
+	transcript := strings.NewReplacer("COR-101", "XT-102", "core:", "provider:", "release checks", "transcript").Replace(readyItem)
 	write(t, filepath.Join(root, backlogDir, "XT-102-transcript.md"), transcript)
 	var out strings.Builder
 	if err := run([]string{"next", root}, &out); err != nil {
@@ -28,7 +28,7 @@ func TestStatusFromFrontmatter(t *testing.T) {
 	if err := run([]string{"status", root}, &out); err != nil {
 		t.Fatalf("%v\n%s", err, out.String())
 	}
-	want := "XT\nID      Extension  State\nXT-601  ignite     Idea. Revisit when a project needs it\n\nCOR\nID       Core            State\nCOR-101  release checks  Ready. Next comes the check\n"
+	want := "XT\nID      Provider  State\nXT-601  ignite    Idea. Revisit when a project needs it\n\nCOR\nID       Core            State\nCOR-101  release checks  Ready. Next comes the check\n"
 	if out.String() != want {
 		t.Fatalf("status =\n%s\nwant =\n%s", out.String(), want)
 	}

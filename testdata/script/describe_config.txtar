@@ -1,5 +1,5 @@
 # A command's detail lists each config key that it reads, with its value and its source:
-# lang, which core resolves for every command, then the keys that an extension's manifest
+# lang, which core resolves for every command, then the keys that a provider's manifest
 # declares under its domain. The shell fixture appends its call to $WORK/ran, and never may.
 chmod 755 bin/ncly-shop
 env PATH=$WORK/bin:$PATH

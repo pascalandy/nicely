@@ -41,7 +41,7 @@ type Command struct {
 	Config []string
 	Result Result
 	// Doctor marks the status command of a domain, which doctor runs to
-	// collect the extension's own checks, from M05.
+	// collect the provider's own checks, from M05.
 	Doctor bool
 }
 
@@ -57,7 +57,7 @@ type Result struct {
 }
 
 // ResultKind tells how a command answers, and so how core checks the answer
-// of an extension's command. A manifest that names no kind gets ResultObject.
+// of a provider's command. A manifest that names no kind gets ResultObject.
 type ResultKind string
 
 const (
@@ -116,10 +116,10 @@ type Arg struct {
 	ValuesFrom *ValuesFrom
 }
 
-// ValuesFrom names where completion finds the values that only an extension
-// knows, as Completion values in contract.md defines: the path of a list
-// command, the key of its answer that holds an array of objects, and the
-// string key of each object to suggest. It only suggests: the command still
+// ValuesFrom names where completion finds the values that only a provider
+// knows, as Completion values in contract.md defines. It holds the path of a
+// list command, and the key of its answer that holds an array of objects.
+// It also holds the string key of each object to suggest. It only suggests: the command still
 // accepts any value.
 type ValuesFrom struct {
 	Command []string

@@ -67,9 +67,9 @@ fct_execute_this() {
 	jq -e --arg tag "${tag}" '.Version == $tag and .Replace == null' "${scratch}/resolved-module.log" >/dev/null
 	fct_run published-skill "${repo}" go tool ncly skill view nicely
 	skill_log="${scratch}/published-skill.log"
-	if grep -qF 'ncly skill view nicely-extensions' "${skill_log}"; then
-		fct_run extension-skill "${repo}" go tool ncly skill view nicely-extensions
-		skill_log="${scratch}/extension-skill.log"
+	if grep -qF 'ncly skill view nicely-providers' "${skill_log}"; then
+		fct_run provider-skill "${repo}" go tool ncly skill view nicely-providers
+		skill_log="${scratch}/provider-skill.log"
 	fi
 	if grep -qE -- '--vcs-ref v[0-9]' "${skill_log}" "${source}/copier.yml"; then
 		fct_fail '#323 #324: stale version in the published nicely skill or Copier command'
@@ -90,7 +90,7 @@ fct_execute_this() {
 		"${scratch}/author-AGENTS.md" >"${scratch}/change-steps.txt"
 	if [[ ! -s "${scratch}/change-steps.txt" ]]; then
 		awk '/^### Round 1$/ { active=1; next } active && /^#/ { exit } active && /^[0-9]+\. / { print }' \
-			"${scratch}/rendered/.agents/skills/nicely-extension/SKILL.md" >"${scratch}/change-steps.txt"
+			"${scratch}/rendered/.agents/skills/nicely-provider-template/SKILL.md" >"${scratch}/change-steps.txt"
 	fi
 	cp -R "${scratch}/rendered" "${scratch}/command"
 	repo="${scratch}/command"
@@ -118,7 +118,7 @@ fct_main() {
 	export GOWORK=off GOFLAGS='' GOENV=off GOPROXY=https://proxy.golang.org GONOPROXY=none NCLY_NO_INPUT=1
 	scratch="$(mktemp -d "${TMPDIR:-/tmp}/ncly-author-path.XXXXXXXX")"
 	printf 'author-path: evidence %s\n' "${scratch}"
-	# Go's build cache stays shared; config, installed extensions, and state are isolated.
+	# Go's build cache stays shared; config, installed providers, and state are isolated.
 	export XDG_CONFIG_HOME="${scratch}/config" XDG_DATA_HOME="${scratch}/data" XDG_STATE_HOME="${scratch}/state"
 	fct_execute_this
 	if [[ "${failures}" != 0 ]]; then

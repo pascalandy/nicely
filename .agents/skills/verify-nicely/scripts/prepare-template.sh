@@ -2,11 +2,11 @@
 # shellcheck disable=SC2154 # verify.sh sets script_dir before prepare.sh sources this file
 # prepare-template.sh holds the fixture of the template feature, which prepare.sh sources:
 #
-#   verify.sh prepare <run> template    render the extension template as probe, install it in the
+#   verify.sh prepare <run> template    render the provider template as probe, install it in the
 #                                       scratch home, with the real python3 first in PATH
 
-# prepare_template renders the extension template of the checkout as the extension probe, with
-# the Copier that the template pins, as an agent does with the command of the nicely-extensions
+# prepare_template renders the provider template of the checkout as the provider probe, with
+# the Copier that the template pins, as an agent does with the command of the nicely-providers
 # skill. The template of a change has no release tag, so the source is a scratch Git repository of
 # copier.yml and template/, as the checkout holds them, tagged v0.0.0. The go.mod of probe then
 # builds against the checkout, and just install puts probe in the scratch data folder. The real

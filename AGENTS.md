@@ -21,7 +21,7 @@ Run `lefthook install` once per clone.
 | What does a word mean? | [glossary/](docs/north-star/glossary/README.md) | A word is unclear | Before the first use of a new term |
 | Which rules does every command follow? | [contract.md](docs/north-star/contract.md) | Your card links a section | A card adds a primitive, a verb, a flag, a code, or a format |
 | What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Your card links a section | A card adds or changes a command of core |
-| What do an extension's commands do? | `extensions/<name>/spec.md` | Your card links a section | A card adds or changes a command of that extension |
+| What do a provider's commands do? | `providers/<name>/spec.md` | Your card links a section | A card adds or changes a command of that provider |
 | Why does a rule exist? | [decisions/](docs/north-star/decisions/README.md) | A rule blocks your card | A rule is chosen, changed, or replaced |
 | How is the plan made? | [docs/backlog/](docs/backlog/README.md) | `just next` names an item | Planning work. Any other idea becomes a 6xx item |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
@@ -45,7 +45,7 @@ Copy this checklist into the pull request. Tick each step when its condition hol
 - [ ] 4. Text: each new user-facing string is a catalog entry with a description
 - [ ] 5. Checks: `just check` passes
 - [ ] 6. Verify: an agent that did not write the change runs verify-nicely on each feature that the card affects, and the pull request quotes its evidence
-- [ ] 7. Docs: the card is done in its backlog item, README.md shows any change a user sees, and a skill teaches any command you add: the extension's, or `nicely` for core
+- [ ] 7. Docs: the card is done in its backlog item, README.md shows any change a user sees, and a skill teaches any command you add: the provider's, or `nicely` for core
 - [ ] 8. Sign off: `just signoff` passes, or `just signoff-layers` for a stack
 ```
 

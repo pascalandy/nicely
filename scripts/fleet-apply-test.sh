@@ -46,7 +46,7 @@ fct_main() {
 	printf '#!/usr/bin/env bash\necho "%s"\n' "${root}/brew" >"${root}/stub/brew"
 	chmod 755 "${root}/stub/brew"
 
-	# A machine with no install gets ncly, its extensions, and the record of the commit.
+	# A machine with no install gets ncly, its providers, and the record of the commit.
 	fct_apply "first install" "installed ${head:0:8}"
 	"${root}/bin/ncly" --version >/dev/null || fct_fail "the installed ncly does not run"
 	[[ -x "${root}/data/nicely/extensions/ncly-agent" ]] || fct_fail "the install wrote no ncly-agent"

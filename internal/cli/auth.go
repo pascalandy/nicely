@@ -59,9 +59,9 @@ type statusReport struct {
 	Services []serviceEntry `json:"services"`
 }
 
-// serviceEntry is the verdict of one service: where its key comes from, the
-// grants of the extensions that declare it, and the keys of a problem when
-// an extension that needs the key lacks it or its grant.
+// serviceEntry is the verdict of one service: where its key comes from, and
+// the grants of the providers that declare it. It adds the keys of a problem
+// when a provider that needs the key lacks it or its grant.
 type serviceEntry struct {
 	Service    string        `json:"service"`
 	Configured bool          `json:"configured"`
@@ -74,12 +74,12 @@ type serviceEntry struct {
 	// found is the message of an entry whose key was found, for the check of
 	// its service in ncly doctor.
 	found string
-	// ungranted lists, in name order, the slugs whose extension needs the
+	// ungranted lists, in name order, the slugs whose provider needs the
 	// key and lacks a grant, for the checks of ncly doctor.
 	ungranted []string
 }
 
-// grantEntry says whether the extension of a slug that declares a
+// grantEntry says whether the provider of a slug that declares a
 // service holds a grant of its key, as ncly auth in core-spec.md defines.
 type grantEntry struct {
 	Domain   string `json:"domain"`
@@ -88,9 +88,9 @@ type grantEntry struct {
 }
 
 // addAuth adds ncly auth: status, which reports the keys that the installed
-// extensions declare, login, logout, grant, and revoke. b is the keychain's
+// providers declare, login, logout, grant, and revoke. b is the keychain's
 // backend.
-func addAuth(p *i18n.Printer, g command.Globals, root *cobra.Command, extensions []*extension, b keychain.Backend) {
+func addAuth(p *i18n.Printer, g command.Globals, root *cobra.Command, providers []*provider, b keychain.Backend) {
 	group := command.Build(p, p, authCommand, nil)
 	group.AddCommand(command.Build(p, p, authStatusCommand, func(c *cobra.Command, _ []string) error {
 		ctx := runner.OnSignal()
@@ -99,7 +99,7 @@ func addAuth(p *i18n.Printer, g command.Globals, root *cobra.Command, extensions
 			return grantsFailure(ctx, p, err)
 		}
 		k := keychain.New(b, interactive(g, c.OutOrStdout()))
-		r, err := authStatus(ctx, p, k, extensions, grants)
+		r, err := authStatus(ctx, p, k, providers, grants)
 		if err != nil {
 			return stopped(ctx)
 		}
@@ -109,10 +109,10 @@ func addAuth(p *i18n.Printer, g command.Globals, root *cobra.Command, extensions
 			text:    func(w io.Writer) error { return writeServices(w, p, r) },
 		}
 	}))
-	addAuthLogin(p, g, group, extensions, b)
-	addAuthLogout(p, g, group, extensions, b)
-	addAuthGrant(p, g, group, extensions)
-	addAuthRevoke(p, g, group, extensions)
+	addAuthLogin(p, g, group, providers, b)
+	addAuthLogout(p, g, group, providers, b)
+	addAuthGrant(p, g, group, providers)
+	addAuthRevoke(p, g, group, providers)
 	root.AddCommand(group)
 }
 
@@ -124,10 +124,10 @@ func interactive(g command.Globals, stdout io.Writer) bool {
 }
 
 // declaredServices lists, once each and in name order, the services that
-// the commands of the valid extensions declare in requires.keys.
-func declaredServices(extensions []*extension) []string {
+// the commands of the valid providers declare in requires.keys.
+func declaredServices(providers []*provider) []string {
 	var services []string
-	for _, e := range extensions {
+	for _, e := range providers {
 		if e.broken != nil {
 			continue
 		}
@@ -143,16 +143,16 @@ func declaredServices(extensions []*extension) []string {
 	return services
 }
 
-// authStatus asks the keychain once whether it answers, then gives each
-// service that the extensions declare its verdict, with the grants that the
+// authStatus asks the keychain once whether it answers. Then it gives each
+// service that the providers declare its verdict, with the grants that the
 // grants file holds. It returns the error of ctx when a signal ends it.
-func authStatus(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, extensions []*extension, grants []grant) (statusReport, error) {
+func authStatus(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, providers []*provider, grants []grant) (statusReport, error) {
 	r := statusReport{Keychain: "available", Services: []serviceEntry{}}
 	if _, err := k.Available(ctx); err != nil {
 		return r, err
 	}
-	for _, s := range declaredServices(extensions) {
-		entry, err := serviceVerdict(ctx, p, k, s, extensions, grants, true)
+	for _, s := range declaredServices(providers) {
+		entry, err := serviceVerdict(ctx, p, k, s, providers, grants, true)
 		if err != nil {
 			return r, err
 		}
@@ -167,16 +167,16 @@ func authStatus(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, exte
 }
 
 // serviceVerdict gives one service its verdict, which ncly auth status and
-// the auth component of doctor share: the key from its variable first, then
-// from the keychain, which it reads only when the variable is empty, then,
-// with judgeGrants, the grant of each extension that needs the key. A
-// missing key reports its own code alone, because the key comes before its
-// grants, and no code when each extension that declares the service marks
-// its key optional. It returns the error of ctx when ctx ends before the
-// keychain answers.
-func serviceVerdict(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, service string, extensions []*extension, grants []grant, judgeGrants bool) (serviceEntry, error) {
+// the auth component of doctor share. It reads the key from its variable,
+// or from the keychain when the variable is empty. With judgeGrants, it
+// then judges the grant of each provider that needs the key. A missing key
+// reports its own code alone, because the key comes before its grants. No
+// code comes when each provider that declares the service marks its key
+// optional. It returns the error of ctx when ctx ends before the keychain
+// answers.
+func serviceVerdict(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, service string, providers []*provider, grants []grant, judgeGrants bool) (serviceEntry, error) {
 	data := map[string]any{"Service": service, "Variable": keyVariable(service)}
-	entry := serviceEntry{Service: service, Source: sourceNone, Grants: serviceGrants(service, extensions, grants)}
+	entry := serviceEntry{Service: service, Source: sourceNone, Grants: serviceGrants(service, providers, grants)}
 	_, source, code, err := lookupKey(ctx, k, service)
 	if err != nil {
 		return entry, err
@@ -210,7 +210,7 @@ func serviceVerdict(ctx context.Context, p *i18n.Printer, k *keychain.Keychain, 
 	return entry, nil
 }
 
-// notGranted reports KEY_NOT_GRANTED for an extension slug.
+// notGranted reports KEY_NOT_GRANTED for a provider slug.
 // Its hint and next name the grant command.
 func notGranted(p *i18n.Printer, service, domain string) contract.Problem {
 	grant := []string{"ncly", "auth", "grant", service, domain}
@@ -218,13 +218,13 @@ func notGranted(p *i18n.Printer, service, domain string) contract.Problem {
 	return contract.Problem{Code: contract.KeyNotGranted, Message: p.T("auth.not_granted", data), Hint: strings.Join(grant, " "), Next: grant}
 }
 
-// serviceGrants lists, in name order, the grant of each valid extension
-// that declares a service: whether a human granted the key to that
-// extension at its source, and whether its manifest marks the key optional.
-func serviceGrants(service string, extensions []*extension, grants []grant) []grantEntry {
+// serviceGrants lists, in name order, the grant of each valid provider
+// that declares a service. It says whether a human granted the key to that
+// provider at its source, and whether its manifest marks the key optional.
+func serviceGrants(service string, providers []*provider, grants []grant) []grantEntry {
 	entries := []grantEntry{}
-	for _, e := range extensions {
-		if e.broken != nil || !slices.Contains(declaredServices([]*extension{e}), service) {
+	for _, e := range providers {
+		if e.broken != nil || !slices.Contains(declaredServices([]*provider{e}), service) {
 			continue
 		}
 		g := findGrant(grants, service, e.slug)
@@ -302,14 +302,14 @@ func grantsText(p *i18n.Printer, grants []grantEntry) string {
 
 // serviceCompletion completes the service argument of login and logout with
 // the services that the manifests that discovery finds declare, as status
-// lists them, without asking the keychain or starting an extension.
-func serviceCompletion(extensions []*extension) cobra.CompletionFunc {
+// lists them. It never asks the keychain or starts a provider.
+func serviceCompletion(providers []*provider) cobra.CompletionFunc {
 	return func(_ *cobra.Command, args []string, toComplete string) ([]cobra.Completion, cobra.ShellCompDirective) {
 		if len(args) > 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
 		var services []cobra.Completion
-		for _, s := range declaredServices(extensions) {
+		for _, s := range declaredServices(providers) {
 			if strings.HasPrefix(s, toComplete) {
 				services = append(services, s)
 			}

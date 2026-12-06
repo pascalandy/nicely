@@ -113,7 +113,7 @@ fct_test_ledger_builds() {
 		git -C "${finish}" reset -q --hard "${passed}"
 	done
 
-	# An extension with a Markdown readiness.md starts a new build of records
+	# A provider with a Markdown readiness.md starts a new build of records
 	# when it updates, and keeps the Markdown reviews as history.
 	printf 'Commit: %s\nReviewer: agent B\nVerdict: Ready\n\n## Findings\n\n### Grade: block\n' "${head2}" >"${finish}/readiness.md"
 	git -C "${finish}" rm -q review.toml

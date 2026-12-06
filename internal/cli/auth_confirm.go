@@ -44,7 +44,7 @@ func (c confirmation) ask(ctx context.Context, p *i18n.Printer, g command.Global
 }
 
 // pathFacts shows the source of a grant as a fact of its confirmation. A
-// bundled extension has no path to show.
+// bundled provider has no path to show.
 func pathFacts(p *i18n.Printer, path *string) []tui.Fact {
 	if path == nil {
 		return nil
@@ -53,7 +53,7 @@ func pathFacts(p *i18n.Printer, path *string) []tui.Fact {
 }
 
 // replacedFacts shows the new and the old source of a grant that moves to
-// another source. A bundled extension's source has no path, so it shows
+// another source. A bundled provider's source has no path, so it shows
 // as bundled.
 func replacedFacts(p *i18n.Printer, path, old *string) []tui.Fact {
 	shown := func(path *string) string {

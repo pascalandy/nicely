@@ -31,4 +31,4 @@ A command that declares more keeps the rules of each declaration:
 - A command that needs a key fails before work when its grant is missing or denied, as [Grants](grants.md) defines
 - A command with paid or reusable partial work writes a record before its first effect, as [Operations](operations.md) defines
 
-`runner.Environ` removes only the variables named `*_API_KEY`. Another secret in the caller's environment, such as a token, still reaches the program. The extension's spec states this limit when its program could read such a secret.
+`runner.Environ` removes only the variables named `*_API_KEY`. Another secret in the caller's environment, such as a token, still reaches the program. The provider's spec states this limit when its program could read such a secret.

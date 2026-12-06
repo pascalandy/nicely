@@ -13,18 +13,18 @@ import (
 )
 
 // scriptDirs returns the folders of the scenarios under root: core's, then
-// those of each extension and of each fixture extension without a go.mod.
+// those of each provider and of each fixture provider without a go.mod.
 // TestScripts runs them, and TestFailedReportsUseAnswer reads them. A
-// fixture with a go.mod, such as standalone, is an extension repository.
+// fixture with a go.mod, such as standalone, is a provider repository.
 // Its own go test runs its scenarios through the test kit.
 func scriptDirs(root string) (core string, others []string) {
-	extensions, _ := filepath.Glob(filepath.Join(root, "extensions", "*", "testdata", "script"))
-	fixtureDirs, _ := filepath.Glob(filepath.Join(root, "testdata", "extensions", "*", "testdata", "script"))
+	providers, _ := filepath.Glob(filepath.Join(root, "providers", "*", "testdata", "script"))
+	fixtureDirs, _ := filepath.Glob(filepath.Join(root, "testdata", "providers", "*", "testdata", "script"))
 	fixtureDirs = slices.DeleteFunc(fixtureDirs, func(dir string) bool {
 		_, err := os.Stat(filepath.Join(dir, "..", "..", "go.mod"))
 		return err == nil
 	})
-	return filepath.Join(root, "testdata", "script"), append(extensions, fixtureDirs...)
+	return filepath.Join(root, "testdata", "script"), append(providers, fixtureDirs...)
 }
 
 // failedReport starts the envelope of a failed report, as a scenario's regex
@@ -45,7 +45,7 @@ func TestFailedReportsUseAnswer(t *testing.T) {
 	root := filepath.Join("..", "..")
 	core, others := scriptDirs(root)
 	if len(others) == 0 {
-		t.Fatalf("no scenario folder of an extension under %s", root)
+		t.Fatalf("no scenario folder of a provider under %s", root)
 	}
 	for _, dir := range append([]string{core}, others...) {
 		entries, err := os.ReadDir(dir)

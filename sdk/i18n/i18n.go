@@ -1,5 +1,5 @@
-// Package i18n looks up the text that ncly and its extensions show a human
-// in their message catalogs, and formats numbers, sizes, and dates for the
+// Package i18n looks up the text that ncly and its providers show a human
+// in their message catalogs. It formats numbers, sizes, and dates for the
 // active language. Every catalog entry carries a description that tells a
 // translator where the text appears.
 //
@@ -49,7 +49,7 @@ func Locales() fs.FS {
 var PluralGuard bool
 
 // Catalogs holds the catalogs of one or more owners, such as the SDK and
-// core, or the SDK and an extension: for each owner, one file per language,
+// core, or the SDK and a provider. Each owner has one file per language,
 // named after its tag, such as en.toml or fr-CA.toml. Each owner's en
 // catalog is required, and the pseudo-locale marks it.
 type Catalogs struct {

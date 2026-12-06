@@ -12,7 +12,7 @@ import (
 )
 
 // HelpFunc prints the help page of a command from its declaration, in the
-// active language. The commands of a group, such as the extensions under
+// active language. The commands of a group, such as the providers under
 // core's root, get a section of their own, titled by the group.
 func HelpFunc(p *i18n.Printer, noColor bool) func(*cobra.Command, []string) {
 	return func(c *cobra.Command, _ []string) {

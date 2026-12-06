@@ -332,10 +332,10 @@ effects = {}
 	}
 }
 
-func TestAConsumerReadsACheckWithAndWithoutTheKeysOfAnExtension(t *testing.T) {
-	// Checks as ncly doctor gives them, written out: domain, source, and
-	// path appear in an entry of the extensions component alone, path is
-	// null for a bundled extension, and hidden_by only when another one wins.
+func TestAConsumerReadsACheckWithAndWithoutTheKeysOfAProvider(t *testing.T) {
+	// Checks as ncly doctor gives them, written out. domain, source, and
+	// path appear in an entry of the extensions component alone. path is
+	// null for a bundled provider, and hidden_by only when another one wins.
 	type hiddenBy struct {
 		Source string  `json:"source"`
 		Path   *string `json:"path"`
@@ -431,10 +431,9 @@ func TestAConsumerReadsAProgramWithAndWithoutItsEntry(t *testing.T) {
 }
 
 func TestAConsumerReadsAServiceWithAndWithoutGrants(t *testing.T) {
-	// Entries of services as ncly auth status gives them, written out: an
-	// entry of M06 holds no grants, and from M08 grants lists one object per
-	// domain whose extension declares the service, with granted and
-	// optional.
+	// Entries of services as ncly auth status gives them, written out. An
+	// entry of M06 holds no grants. From M08, grants lists one object per
+	// domain whose provider declares the service, with granted and optional.
 	type grant struct {
 		Domain   string `json:"domain"`
 		Granted  bool   `json:"granted"`

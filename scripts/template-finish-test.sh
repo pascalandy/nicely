@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sourced by template-test.sh to prove just finish, the exit of the loop of
-# the nicely-extension skill (#405). It works on a copy of the rendered
+# the nicely-provider-template skill (#405). It works on a copy of the rendered
 # repository, so the other tests keep their state. Finish reads the intake
 # and the reviews only in their typed records (COR-104-T4).
 # Markdown backticks in the fixture text are literal.
@@ -23,7 +23,7 @@ fct_test_finish() {
 	cp -R "${1}" "${finish}"
 	fct_steps "${finish}"
 	for file in finish records; do
-		[[ "$(just --justfile "${finish}/justfile" --show "${file}" | sed '/^#/d')" == "${file}:"$'\n'"    go run github.com/pascalandy/nicely/sdk/extensionrepo/cmd/extensionrepo ${file}" ]] ||
+		[[ "$(just --justfile "${finish}/justfile" --show "${file}" | sed '/^#/d')" == "${file}:"$'\n'"    go run github.com/pascalandy/nicely/sdk/providerrepo/cmd/providerrepo ${file}" ]] ||
 			fct_fail "just ${file} must call the SDK program in one line"
 	done
 

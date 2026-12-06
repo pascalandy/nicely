@@ -45,7 +45,7 @@ The inputs are the suite, and each `.tla` and `.cfg` file of the folder of each 
 So a module that a model extends is an input too.
 A complete exploration records its distinct states and its depth. A violation records only its invariant, because TLC can stop at another state.
 
-`just check` of core and `extensionrepo check` read only the suite, its inputs, and the record, so they need no Java and no network.
+`just check` of core and `providerrepo check` read only the suite, its inputs, and the record, so they need no Java and no network.
 A repository without `verification/tlc.json` has no record to check.
 They fail when the record is missing, holds another pin, is of other inputs, or holds an outcome that the suite does not expect.
 

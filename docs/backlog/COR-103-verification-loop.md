@@ -14,7 +14,7 @@ The kit checks executed calls and declared codes, and video-convert proves its e
 
 Share the rule, keep the facts, copy only the wiring.
 A check's evaluator lives in the SDK or the kit.
-The extension supplies its facts: inputs, fixtures, expected values, and independent oracles.
+The provider supplies its facts: inputs, fixtures, expected values, and independent oracles.
 The template copies only the lines that run them, and the forms an author fills.
 Each check fails first on one named past mistake.
 [The plan](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md) holds the details, the backtest of 164 defects, and the prototypes.
@@ -51,7 +51,7 @@ Acceptance fully decodes the H.265 output.
 ### COR-103-T2 Declared codes with scopes
 
 - **Read:** [Manifest](../north-star/contract/manifest.md), [Valid manifest](../north-star/contract/valid-manifest.md), [plan step 2](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extension/extension_test.go`
+- **Proves:** `sdk/provider/provider_test.go`
 
 The manifest declares warnings, and each code takes optional commands, modes, and an `untested` reason with an issue.
 Migrate transcript, agent, and the fixtures first.
@@ -60,7 +60,7 @@ Migrate transcript, agent, and the fixtures first.
 ### COR-103-T3 Count executed calls
 
 - **Read:** [Test kit](../north-star/contract/test-kit.md), [plan step 3](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extensiontest/extensiontest_test.go`
+- **Proves:** `sdk/providertest/providertest_test.go`
 
 Coverage counts recorded calls after their answer check, never a text mention.
 A path-qualified call is checked or refused, and a failed report is checked whole.
@@ -68,8 +68,8 @@ Both cases of #335 fail first.
 
 ### COR-103-T4 Run manifest examples
 
-- **Read:** [Test kit](../north-star/contract/test-kit.md), [agent manifest](../../extensions/agent/manifest.toml), [plan step 4](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extensiontest/extensiontest_test.go`
+- **Read:** [Test kit](../north-star/contract/test-kit.md), [agent manifest](../../providers/agent/manifest.toml), [plan step 4](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
+- **Proves:** `sdk/providertest/providertest_test.go`
 
 The kit runs each example with fake programs, as a dry run when the command offers one.
 Otherwise it runs an example only when the command declares no paid effect.
@@ -78,7 +78,7 @@ The agent example without its model fails first.
 ### COR-103-T5 Observe declared codes
 
 - **Read:** [declared-codes](https://github.com/pascalandy/nicely-research/tree/main/synthesis/verification-loop/prototypes/declared-codes), [plan step 5](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extensiontest/extensiontest_test.go`
+- **Proves:** `sdk/providertest/providertest_test.go`
 
 Each declared code is observed in each command and mode of its scope, or carries `untested`.
 The kit lists each exemption, and the UAT report shows them.
@@ -87,7 +87,7 @@ A mention in a comment never counts.
 ### COR-103-T6 Signal and refuses commands
 
 - **Read:** [Test kit](../north-star/contract/test-kit.md), [Global flags](../north-star/contract/global-flags.md), [plan step 6](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extensiontest/extensiontest_test.go`
+- **Proves:** `sdk/providertest/providertest_test.go`
 
 `signal` requires 130 and `INTERRUPTED` for INT, or 143 and `TERMINATED` for TERM, and checks what survives.
 `refuses` runs one input as a dry run and a run, requires the same code, and keeps the protected files.
@@ -95,8 +95,8 @@ A fake file that passes the dry run fails first, as in v0.1.1.
 
 ### COR-103-T7 One install and uninstall path
 
-- **Read:** [Extension repository](../north-star/contract/extension-repository.md), [template justfile](../../template/justfile), [plan step 7](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
-- **Proves:** `sdk/extensiontest/extensiontest_test.go`, `scripts/template-recipes-test.sh`
+- **Read:** [Provider repository](../north-star/contract/provider-repository.md), [template justfile](../../template/justfile), [plan step 7](https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-loop/plan.md)
+- **Proves:** `sdk/providertest/providertest_test.go`, `scripts/template-recipes-test.sh`
 
 An SDK program installs with the executable last and uninstalls it first.
 The kit's scratch install uses it, and each suite ends with `NOT_FOUND`.

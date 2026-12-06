@@ -1,6 +1,6 @@
 # Scenarios
 
-This folder holds core's testscript scenarios, as `.txtar` files. An extension keeps its own in `extensions/<name>/testdata/script/`, and the test binary of `cmd/ncly` runs both. Prefer a scenario, as D017 decides, and write a unit test only for logic that a scenario cannot reach.
+This folder holds core's testscript scenarios, as `.txtar` files. A provider keeps its own in `providers/<name>/testdata/script/`, and the test binary of `cmd/ncly` runs both. Prefer a scenario, as D017 decides, and write a unit test only for logic that a scenario cannot reach.
 
 ## Write a scenario
 

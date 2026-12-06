@@ -9,20 +9,20 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/extensiontest"
+	"github.com/pascalandy/nicely/sdk/providertest"
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
 type coverageKey struct{}
 
 type scenarioCoverage struct {
-	checks   *extensiontest.Coverage
+	checks   *providertest.Coverage
 	slug     string
 	root     []string
 	commands map[string]func(*testscript.TestScript, bool, []string)
 }
 
-// setupCoverage registers the kit for first-party extension scenarios.
+// setupCoverage registers the kit for first-party provider scenarios.
 // Partial scenario selections check answers but do not require every command.
 func setupCoverage(t *testing.T, dir string, setup func(*testscript.Env) error) func(*testscript.Env) error {
 	t.Helper()
@@ -31,7 +31,7 @@ func setupCoverage(t *testing.T, dir string, setup func(*testscript.Env) error) 
 		return setup
 	}
 	e := fixtures[slug]
-	checks, err := extensiontest.NewCoverage(e)
+	checks, err := providertest.NewCoverage(e)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,12 +81,12 @@ func setupCoverage(t *testing.T, dir string, setup func(*testscript.Env) error) 
 	}
 }
 
-// kitCommand shares the kit's paired commands and file helpers with first-party extension scenarios.
+// kitCommand shares the kit's paired commands and file helpers with first-party provider scenarios.
 func kitCommand(name string) func(*testscript.TestScript, bool, []string) {
 	return func(ts *testscript.TestScript, neg bool, args []string) {
 		c, ok := ts.Value(coverageKey{}).(scenarioCoverage)
 		if !ok {
-			ts.Fatalf("%s: this scenario has no extension coverage adapter", name)
+			ts.Fatalf("%s: this scenario has no provider coverage adapter", name)
 		}
 		c.commands[name](ts, neg, args)
 	}

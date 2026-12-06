@@ -7,7 +7,7 @@ The wire contract already permits any language, as [D040](D040-wire-contract.md)
 The first TypeScript provider brings the TypeScript SDK and test kit that it needs.
 That provider is the `media-library-cleaner` pilot of [D073](D073-providers-in-the-repository.md).
 
-This settles [COR-617](../../backlog/COR-617-extension-languages.md) and replaces the Go-only rule of [principle 8](../principles.md).
+This settles [COR-617](../../backlog/COR-617-provider-languages.md) and replaces the Go-only rule of [principle 8](../principles.md).
 
 **Why.** `media-library-cleaner` is already a TypeScript CLI on Effect 4.2.0.
 A rewrite in Go adds risk and no value, the reason that D013 gives for keeping a worker in its language.

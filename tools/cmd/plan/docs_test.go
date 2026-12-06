@@ -15,14 +15,14 @@ func TestCheckDocs(t *testing.T) {
 		{"missing file", "docs/north-star/vision.md", "See [the spec](spec.md).\n", "docs/north-star/vision.md:1: the link spec.md points to a missing file"},
 		{"missing file in the plan's readme", "docs/backlog/README.md", "See [the spec](spec.md).\n", "docs/backlog/README.md:1: the link spec.md points to a missing file"},
 		{"missing heading", "AGENTS.md", "# AGENTS.md\n\n## Code\n\nSee [Rules](#rules).\n", "AGENTS.md:5: the link #rules points to a missing heading"},
-		{"missing heading in another file", "extensions/skill/spec.md", "[Code](../../AGENTS.md#rules)\n", "extensions/skill/spec.md:1: the link ../../AGENTS.md#rules points to a missing heading"},
+		{"missing heading in another file", "providers/skill/spec.md", "[Code](../../AGENTS.md#rules)\n", "providers/skill/spec.md:1: the link ../../AGENTS.md#rules points to a missing heading"},
 		{"link text in a code span", "README.md", "See [`ncly`](gone.md).\n", "README.md:1: the link gone.md points to a missing file"},
 		{"unknown card", "docs/north-star/vision.md", "COR-100-T1 is done.\nCOR-100-T2 is not.\n", "docs/north-star/vision.md:2: no item defines the card COR-100-T2"},
-		{"unknown card in a code span", "extensions/skill/spec.md", "Run `XT-107-T2`.\n", "extensions/skill/spec.md:1: no item defines the card XT-107-T2"},
+		{"unknown card in a code span", "providers/skill/spec.md", "Run `XT-107-T2`.\n", "providers/skill/spec.md:1: no item defines the card XT-107-T2"},
 		{"unknown card in a code block", "README.md", "# Title\n\n```\nXT-101-T1\n```\n", "README.md:4: no item defines the card XT-101-T1"},
 		{"missing file in a skill of the agents", ".agents/skills/release-nicely/SKILL.md", "See [D043](gone.md).\n", ".agents/skills/release-nicely/SKILL.md:1: the link gone.md points to a missing file"},
 		{"missing file in the rules of the scenarios", "testdata/script/README.md", "See [the spec](spec.md).\n", "testdata/script/README.md:1: the link spec.md points to a missing file"},
-		{"missing file in the rules of an extension's scenarios", "extensions/agent/testdata/script/README.md", "See [the spec](spec.md).\n", "extensions/agent/testdata/script/README.md:1: the link spec.md points to a missing file"},
+		{"missing file in the rules of a provider's scenarios", "providers/agent/testdata/script/README.md", "See [the spec](spec.md).\n", "providers/agent/testdata/script/README.md:1: the link spec.md points to a missing file"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -61,7 +61,7 @@ func TestCheckDocsPasses(t *testing.T) {
 	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n\n## Code\n")
 	write(t, filepath.Join(root, "docs", "north-star", "vision.md"), "[Code](../../AGENTS.md#code), [site](https://example.com), [folder](../backlog/)\n\nCOR-100-T1 and `XT-101-T3` hold, as do XT-101-T2/XT-101-T1 and XT-101-T10x.\n\n```\n[example](gone.md)\n```\n")
 	write(t, filepath.Join(root, "docs", "archived", "chat.md"), "[old](gone.md), from XT-104-T9 before the split\n")
-	write(t, filepath.Join(root, "extensions", "markdown", "testdata", "broken.md"), "[old](gone.md)\n")
+	write(t, filepath.Join(root, "providers", "markdown", "testdata", "broken.md"), "[old](gone.md)\n")
 	write(t, filepath.Join(root, "docs", "north-star", "code.md"), "Write `[a](gone.md)` for a link.\n\n- A list\n\n  ~~~\n  [example](gone.md)\n  ~~~\n")
 	write(t, filepath.Join(root, ".github", "notes.md"), "[old](gone.md)\n")
 	// A fixture beside the rules of the scenarios keeps its broken link too.

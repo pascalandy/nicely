@@ -82,7 +82,7 @@ type pendingItem struct {
 // addAuthLogin adds ncly auth login, which stores the key of a service. It
 // asks the keychain before it reads a key or asks for a confirmation, so a
 // human never types a key that cannot be stored.
-func addAuthLogin(p *i18n.Printer, g command.Globals, group *cobra.Command, extensions []*extension, b keychain.Backend) {
+func addAuthLogin(p *i18n.Printer, g command.Globals, group *cobra.Command, providers []*provider, b keychain.Backend) {
 	c := command.Build(p, p, authLoginCommand, func(c *cobra.Command, args []string) error {
 		service := args[0]
 		if problem := badService(p, service); problem != nil {
@@ -148,7 +148,7 @@ func addAuthLogin(p *i18n.Printer, g command.Globals, group *cobra.Command, exte
 			return command.Fail(contract.Problem{Code: contract.UsageInvalid, Message: p.T("auth.empty_key", data), Hint: hint})
 		}
 		if err := k.Store(ctx, service, key); err != nil {
-			return failedWrite(ctx, err, writeUnknown(p, service, declaredServices(extensions), "auth.store_unknown"))
+			return failedWrite(ctx, err, writeUnknown(p, service, declaredServices(providers), "auth.store_unknown"))
 		}
 		return &answered{
 			outcome: contract.Outcome{Data: changed{Service: service, Action: "login"}},
@@ -158,7 +158,7 @@ func addAuthLogin(p *i18n.Printer, g command.Globals, group *cobra.Command, exte
 			},
 		}
 	})
-	c.ValidArgsFunction = serviceCompletion(extensions)
+	c.ValidArgsFunction = serviceCompletion(providers)
 	group.AddCommand(c)
 }
 
@@ -209,7 +209,7 @@ func failedWrite(ctx context.Context, err error, unknown contract.Problem) error
 }
 
 // writeUnknown is the RUNTIME of a write whose effect is unknown. For a
-// service that an installed extension declares, ncly auth status shows the
+// service that an installed provider declares, ncly auth status shows the
 // key's state. For any other, status lists nothing, so the hint sends the
 // human to Nicely's entry in the OS keychain.
 func writeUnknown(p *i18n.Printer, service string, declared []string, message string) contract.Problem {

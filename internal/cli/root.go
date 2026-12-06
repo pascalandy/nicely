@@ -15,8 +15,8 @@ import (
 	"github.com/pascalandy/nicely/internal/keychain"
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
-	sdkextension "github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	sdkprovider "github.com/pascalandy/nicely/sdk/provider"
 	"github.com/spf13/cobra"
 )
 
@@ -35,17 +35,17 @@ var rootCommand = contract.Command{
 }
 
 // reservedNames are the names of core's commands and of the bundled
-// extensions, so an external extension never runs under them, even before
-// core ships their command.
+// providers. An external provider never runs under them, even before core
+// ships their command.
 var reservedNames = []string{
 	"completion", "describe", "doctor", "auth", "run", "tap", "skill",
 	"help", "version", "config", "core", "extensions",
 }
 
 // Main runs ncly with args, without the program name, and returns its exit
-// code. bundled lists the extensions compiled into ncly, and keys is the
+// code. bundled lists the providers compiled into ncly, and keys is the
 // keychain's backend.
-func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend, stdout, stderr *os.File) int {
+func Main(args []string, bundled []sdkprovider.Provider, keys keychain.Backend, stdout, stderr *os.File) int {
 	// Go ends the process with SIGPIPE when the reader of stdout is gone,
 	// before ncly can report the lost output. Asking for the signal turns
 	// that write into an EPIPE error instead. signal.Ignore would do the
@@ -53,19 +53,19 @@ func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend
 	signal.Notify(make(chan os.Signal, 1), syscall.SIGPIPE)
 	// The parser stops at its first error, so read the command line first:
 	// the language, help, and machine mode must hold even when parsing fails.
-	// The first reading, with core's commands only, finds the extensions that
+	// The first reading, with core's commands only, finds the providers that
 	// the line needs, whose flags the second reading knows. The help text
 	// comes from the catalogs, so the tree is built again once the language
 	// is known.
 	en := catalogs.Printer("en")
 	core := newRoot(en, command.Globals{}, nil, keys)
 	cmd, _, _ := core.Find(args)
-	extensions := neededExtensions(newHost(bundled), core, command.Scan(cmd, args).Words)
-	cmd, _, _ = newRoot(en, command.Globals{}, extensions, keys).Find(args)
+	providers := neededProviders(newHost(bundled), core, command.Scan(cmd, args).Words)
+	cmd, _, _ = newRoot(en, command.Globals{}, providers, keys).Find(args)
 	line := command.Scan(cmd, args)
 	g := command.Resolve(line)
 	p := catalogs.Printer(g.Lang)
-	root := newRoot(p, g, extensions, keys)
+	root := newRoot(p, g, providers, keys)
 	out := command.NewOutput(stdout)
 	root.SetArgs(args)
 	root.SetOut(out)
@@ -76,7 +76,7 @@ func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend
 	// Global flags may come first, as an alias such as ncly='ncly --no-input'
 	// puts them there, so the request is the first word after the flags.
 	completing := len(line.Words) > 0 && isCompletionRequest(line.Words[0])
-	broken := brokenTarget(extensions, line.Words)
+	broken := brokenTarget(providers, line.Words)
 	refused := command.Refused(p, line)
 	form := command.NewForm(p, g, os.Stdin, stdout, stderr)
 	var err error
@@ -86,7 +86,7 @@ func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend
 	case line.Version() && !line.Help():
 		_, err = fmt.Fprintf(out, "ncly %s\n", releaseVersion())
 	case broken != nil:
-		// An extension that cannot run has no help either.
+		// A provider that cannot run has no help either.
 		err = command.Fail(broken.invalid(p))
 	case line.Help():
 		target, _, _ := root.Find(args)
@@ -103,13 +103,13 @@ func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend
 		err = root.ExecuteContext(command.WithForm(context.Background(), form))
 	}
 	var (
-		extensionCall *call
-		done          *answered
-		code          int
+		providerCall *call
+		done         *answered
+		code         int
 	)
 	switch {
-	case errors.As(err, &extensionCall):
-		code = extensionCall.run(p, g, keys, stdout, stderr)
+	case errors.As(err, &providerCall):
+		code = providerCall.run(p, g, keys, stdout, stderr)
 	case errors.As(err, &done) && out.Err() == nil:
 		code = done.print(p, g, out, stderr)
 	default:
@@ -122,9 +122,9 @@ func Main(args []string, bundled []sdkextension.Extension, keys keychain.Backend
 }
 
 // newRoot builds the command tree, with the commands of each valid
-// extension in the language that g requests. Completion passes g on to the
+// provider in the language that g requests. Completion passes g on to the
 // list commands that it runs. keys is the keychain's backend.
-func newRoot(p *i18n.Printer, g command.Globals, extensions []*extension, keys keychain.Backend) *cobra.Command {
+func newRoot(p *i18n.Printer, g command.Globals, providers []*provider, keys keychain.Backend) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "ncly",
 		Short:         p.T(rootCommand.Summary),
@@ -138,16 +138,16 @@ func newRoot(p *i18n.Printer, g command.Globals, extensions []*extension, keys k
 	root.SetHelpCommand(help)
 	root.AddCommand(help)
 	addCompletion(p, root)
-	addDescribe(p, g.Lang, root, extensions)
-	addDoctor(p, g, root, extensions, keys)
-	addAuth(p, g, root, extensions, keys)
+	addDescribe(p, g.Lang, root, providers)
+	addDoctor(p, g, root, providers, keys)
+	addAuth(p, g, root, providers, keys)
 	addRun(p, root)
-	addExtensions(root, p, g, extensions)
+	addProviders(root, p, g, providers)
 	return root
 }
 
 // isCommand reports whether the root has a command of that name: one of
-// core's, or the domain of a valid extension.
+// core's, or the domain of a valid provider.
 func isCommand(root *cobra.Command, name string) bool {
 	return slices.ContainsFunc(root.Commands(), func(c *cobra.Command) bool { return c.Name() == name })
 }
@@ -168,11 +168,11 @@ func target(words []string) string {
 	return words[0]
 }
 
-// neededExtensions loads declarations for the command line.
-// Direct extension calls need only their selected root; a domain group's help needs its siblings.
+// neededProviders loads declarations for the command line.
+// Direct provider calls need only their selected root; a domain group's help needs its siblings.
 // Describe, doctor, auth, root help, completion, and unknown commands need the installed inventory.
-// Other core commands need no extension declarations.
-func neededExtensions(h host, core *cobra.Command, words []string) []*extension {
+// Other core commands need no provider declarations.
+func neededProviders(h host, core *cobra.Command, words []string) []*provider {
 	name := target(words)
 	if name != "" && name != describeCommand.Path[0] && name != doctorCommand.Path[0] && name != authCommand.Path[0] && !isCompletionRequest(name) {
 		if isCommand(core, name) {
@@ -183,10 +183,10 @@ func neededExtensions(h host, core *cobra.Command, words []string) []*extension 
 	return h.all()
 }
 
-// brokenTarget returns the extension that cannot run whose root the
+// brokenTarget returns the provider that cannot run whose root the
 // command line targets.
-func brokenTarget(extensions []*extension, words []string) *extension {
-	return brokenPath(extensions, targetPath(words))
+func brokenTarget(providers []*provider, words []string) *provider {
+	return brokenPath(providers, targetPath(words))
 }
 
 // releaseVersion prefers the linked version, then the version that Go stamps

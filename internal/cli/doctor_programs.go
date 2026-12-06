@@ -9,10 +9,10 @@ import (
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
-// programs checks each program that the manifest of an extension requires
+// programs checks each program that the manifest of a provider requires
 // and does not mark conditional, in the order of their names. A broken
 // manifest declares nothing that doctor can read.
-func (pr *prober) programs(e *extension) []check {
+func (pr *prober) programs(e *provider) []check {
 	if e.broken != nil {
 		return nil
 	}

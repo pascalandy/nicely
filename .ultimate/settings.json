@@ -4,7 +4,7 @@
       "setup": [
         "go mod download",
         "go -C tools mod download",
-        "go -C testdata/extensions/standalone mod download"
+        "go -C testdata/providers/standalone mod download"
       ]
     }
   }

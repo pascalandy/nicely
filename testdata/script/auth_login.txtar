@@ -92,7 +92,7 @@ exits 78 ncly auth status --json
 stdout '\{"service":"deepgram","configured":true,"source":"keychain",'
 grep '"call":"set","account":"deepgram","key":"dg-late"\}' test-keychain.jsonl
 
-# For a service that no installed extension declares, the hint names Nicely's entry in the
+# For a service that no installed provider declares, the hint names Nicely's entry in the
 # keychain instead, because status does not list the service
 env NCLY_TEST_KEYCHAIN=write-hang
 stdin late.txt

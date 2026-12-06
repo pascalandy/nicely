@@ -31,7 +31,7 @@ const (
 // COR-104-T8. Each Go file of them, outside its tests, is the enforcer of a
 // rule in an index, or support code. See COR-104-T1, which fails first at
 // 7f3ae60e.
-var gateDirs = []string{"sdk/extensionrepo", "sdk/extensiontest", "sdk/verification"}
+var gateDirs = []string{"sdk/providerrepo", "sdk/providertest", "sdk/verification"}
 
 var (
 	refDefinition = regexp.MustCompile(`^\[([^\]]+)\]:\s+(\S+)`)

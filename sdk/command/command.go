@@ -1,6 +1,6 @@
 // Package command turns command declarations into a command line: the
 // commands and their flags, the global flags, help pages, and printed
-// answers. Core and every Go extension build their command line with it, so
+// answers. Core and every Go provider build their command line with it, so
 // every command parses, helps, and fails alike.
 package command
 
@@ -165,7 +165,7 @@ func effectAnnotations(d contract.Command) map[string]string {
 }
 
 // AddManifest adds the commands that a manifest declares under root, each
-// parent before its children, and returns the extension root. text
+// parent before its children, and returns the provider root. text
 // renders the manifest's catalog IDs. run returns what each command that
 // runs does with its call, and a command for which it returns nil prints
 // its help.

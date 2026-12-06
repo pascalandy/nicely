@@ -22,7 +22,7 @@ import (
 // Form is the form for missing values of Modes in contract.md: in
 // interactive mode, it asks for the values that a call lacks before the
 // command runs, then keeps the command that the call became, which
-// PrintNext shows once the command has run. Core and every Go extension
+// PrintNext shows once the command has run. Core and every Go provider
 // share it through Build.
 type Form struct {
 	p       *i18n.Printer

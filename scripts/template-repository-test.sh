@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sourced by template-test.sh to render and check one extension repository.
+# Sourced by template-test.sh to render and check one provider repository.
 # shellcheck disable=SC2154 # root and copier come from fct_main in template-test.sh.
 
 # Every Nicely documentation link in a render uses its selected template tag.
@@ -12,10 +12,10 @@ fct_revision_links() {
 }
 
 fct_repository() {
-	local scratch="${1}" domain="${2}" name="${3}" slug="${4}" command="${5}" src repo data extensions lipgloss file
+	local scratch="${1}" domain="${2}" name="${3}" slug="${4}" command="${5}" src repo data providers lipgloss file
 	shift 5
 	src="${scratch}/source" repo="${scratch}/ncly-${slug}" data="${scratch}/data"
-	extensions="${data}/nicely/extensions"
+	providers="${data}/nicely/extensions"
 	mkdir -p "${scratch}"
 	# The module proxy and Copier source both hold this checkout, with its changes.
 	mkdir "${src}"
@@ -60,11 +60,11 @@ fct_repository() {
 	export XDG_CONFIG_HOME="${scratch}/config" XDG_STATE_HOME="${scratch}/state" XDG_DATA_HOME="${data}" NCLY_NO_INPUT=1
 	(cd "${repo}" && just install)
 	for file in "ncly-${slug}" "ncly-${slug}.toml" "ncly-${slug}.locales/en.toml" "ncly-${slug}.skill/SKILL.md"; do
-		[[ -f "${extensions}/${file}" ]] || fct_fail "just install wrote no ${extensions}/${file}"
+		[[ -f "${providers}/${file}" ]] || fct_fail "just install wrote no ${providers}/${file}"
 	done
 	local command_words
 	read -r -a command_words <<<"${command}"
-	# The installed extension runs under ncly. /usr/bin comes first, so the shim of a version manager never answers for python3.
+	# The installed provider runs under ncly. /usr/bin comes first, so the shim of a version manager never answers for python3.
 	# go stays the caller's: the /usr/bin/go of the release runner is older than go.mod allows.
 	PATH="/usr/bin:${PATH}" "$(command -v go)" -C "${repo}" tool ncly "${command_words[@]}" "${repo}/go.mod" --json >"${scratch}/inspect.out"
 	grep -qF '"ok":true' "${scratch}/inspect.out" || fct_fail "the installed command failed: $(cat "${scratch}/inspect.out")"
@@ -72,12 +72,12 @@ fct_repository() {
 	fct_has "${scratch}/skill.out" "name: ${slug}"
 	grep -qF "ncly ${command}" "${scratch}/skill.out" || fct_fail 'the installed skill teaches the wrong command'
 	[[ "$(cd "${repo}" && just contract)" == "${root}/docs/north-star/contract" ]] || fct_fail "just contract does not print ${root}/docs/north-star/contract"
-	printf 'stale\n' >"${extensions}/ncly-${slug}.locales/stale.toml"
-	printf 'stale\n' >"${extensions}/ncly-${slug}.skill/stale.md"
-	printf 'stale\n' >"${extensions}/ncly-${slug}.toml"
-	printf 'stale\n' >"${extensions}/ncly-${slug}"
+	printf 'stale\n' >"${providers}/ncly-${slug}.locales/stale.toml"
+	printf 'stale\n' >"${providers}/ncly-${slug}.skill/stale.md"
+	printf 'stale\n' >"${providers}/ncly-${slug}.toml"
+	printf 'stale\n' >"${providers}/ncly-${slug}"
 	(cd "${repo}" && just install)
-	[[ ! -e "${extensions}/ncly-${slug}.locales/stale.toml" && ! -e "${extensions}/ncly-${slug}.skill/stale.md" ]] || fct_fail 'install keeps stale sidecars'
+	[[ ! -e "${providers}/ncly-${slug}.locales/stale.toml" && ! -e "${providers}/ncly-${slug}.skill/stale.md" ]] || fct_fail 'install keeps stale sidecars'
 	PATH="/usr/bin:${PATH}" "$(command -v go)" -C "${repo}" tool ncly "${command_words[@]}" "${repo}/go.mod" --json >"${scratch}/reinstalled.out"
 	grep -qF '"ok":true' "${scratch}/reinstalled.out" || fct_fail 'the replacement install does not run'
 	fct_test_uninstall "${repo}" "${slug}" "${data}" "${domain}${name:+ ${name}}" "${scratch}"

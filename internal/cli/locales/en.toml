@@ -1,4 +1,4 @@
-# Core's English catalog: the text of core's commands and of the extension
+# Core's English catalog: the text of core's commands and of the provider
 # host. Each entry needs a description of where the text appears.
 
 ["root.summary"]
@@ -42,19 +42,19 @@ description = "Error of `ncly describe` when no installed command has the path t
 other = "No command \"{{.Path}}\" is installed."
 
 ["help.extensions"]
-description = "Help page: heading above the list of installed extensions, each a domain such as transcript."
-other = "Extensions"
+description = "Help page: heading above the list of installed providers, each a domain such as transcript."
+other = "Providers"
 
 ["extension.invalid"]
-description = "Error when an installed extension cannot run. {{.Domain}} is its domain, such as hello, and stays as is. {{.Reason}} is one of the extension.* sentences, already translated."
-other = "The extension {{.Domain}} cannot run: {{.Reason}}"
+description = "Error when an installed provider cannot run. {{.Domain}} is its domain, such as hello, and stays as is. {{.Reason}} is one of the extension.* sentences, already translated."
+other = "The provider {{.Domain}} cannot run: {{.Reason}}"
 
 ["extension.invalid_hint"]
-description = "Hint under extension.invalid: what the user does next. {{.Path}} is the path of the extension's executable."
-other = "Fix or reinstall the extension at {{.Path}}."
+description = "Hint under extension.invalid: what the user does next. {{.Path}} is the path of the provider's executable."
+other = "Fix or reinstall the provider at {{.Path}}."
 
 ["extension.file_missing"]
-description = "Reason inside extension.invalid. {{.File}} is the name of a file of the extension, such as ncly-hello.toml."
+description = "Reason inside extension.invalid. {{.File}} is the name of a file of the provider, such as ncly-hello.toml."
 other = "{{.File}} is missing."
 
 ["extension.file_unreadable"]
@@ -62,11 +62,11 @@ description = "Reason inside extension.invalid, when ncly lacks the permission t
 other = "{{.File}} cannot be read."
 
 ["doctor.summary"]
-description = "Help page and ncly describe: summary of `ncly doctor`, which checks the config, the programs, and the extensions of this machine, and never installs anything."
-other = "Check this machine's config, tools, and extensions"
+description = "Help page and ncly describe: summary of `ncly doctor`, which checks the config, the programs, and the providers of this machine, and never installs anything."
+other = "Check this machine's config, tools, and providers"
 
 ["doctor.component"]
-description = "Help page: summary of the component argument of `ncly doctor`, a part that doctor checks, such as core or the domain of an extension."
+description = "Help page: summary of the component argument of `ncly doctor`, a part that doctor checks, such as core or the domain of a provider."
 other = "The part to check, such as core; all of them when omitted"
 
 ["doctor.live"]
@@ -74,15 +74,15 @@ description = "Help page: summary of the --live switch of `ncly doctor`, which a
 other = "Add network checks against free endpoints, which never bill"
 
 ["doctor.status_invalid"]
-description = "Report of `ncly doctor`: message of the failed <domain>.status check when doctor rejects the answer of an extension's status command. {{.Domain}} is the extension's domain, and {{.Reason}} the rule that the answer breaks, a sentence that ends with a period."
+description = "Report of `ncly doctor`: message of the failed <domain>.status check when doctor rejects the answer of a provider's status command. {{.Domain}} is the provider's domain, and {{.Reason}} the rule that the answer breaks, a sentence that ends with a period."
 other = "The status command of {{.Domain}} gave an answer that doctor rejects: {{.Reason}}"
 
 ["doctor.status_failed"]
-description = "Report of `ncly doctor`: message of the failed <domain>.status check when an extension's status command failed with an exit code that is neither 0 nor 78. {{.Domain}} is the domain, and {{.Exit}} the exit code."
+description = "Report of `ncly doctor`: message of the failed <domain>.status check when a provider's status command failed with an exit code that is neither 0 nor 78. {{.Domain}} is the domain, and {{.Exit}} the exit code."
 other = "The status command of {{.Domain}} failed with exit {{.Exit}}."
 
 ["doctor.status_timeout"]
-description = "Report of `ncly doctor`: message of the failed <domain>.status check when an extension's status command had not answered when the time of --timeout ended. {{.Domain}} is the domain, and --timeout a flag that stays as is."
+description = "Report of `ncly doctor`: message of the failed <domain>.status check when a provider's status command had not answered when the time of --timeout ended. {{.Domain}} is the domain, and --timeout a flag that stays as is."
 other = "The status command of {{.Domain}} did not answer within --timeout."
 
 ["doctor.rule_shape"]
@@ -90,7 +90,7 @@ description = "Reason inside doctor.status_invalid: a check of a status command'
 other = "its check {{.Index}} is no check of a status command, with a status of pass, warn, or fail, a message, and no key of the extensions component."
 
 ["doctor.rule_component"]
-description = "Reason inside doctor.status_invalid: a check of a status command belongs to another component. {{.Index}} counts the checks from 1, {{.ID}} and {{.Component}} are the check's id and component, and {{.Domain}} the extension's domain."
+description = "Reason inside doctor.status_invalid: a check of a status command belongs to another component. {{.Index}} counts the checks from 1, {{.ID}} and {{.Component}} are the check's id and component, and {{.Domain}} the provider's domain."
 other = "its check {{.Index}}, {{.ID}} of the component {{.Component}}, must belong to {{.Domain}}, with an id that starts with {{.Domain}} and a dot."
 
 ["doctor.rule_code"]
@@ -122,7 +122,7 @@ description = "Usage error of `ncly doctor` when the value of --timeout is no du
 other = "\"{{.Value}}\" is no duration for --timeout: use 30s, 5m, 2h, or a number of seconds above 0."
 
 ["doctor.program_found"]
-description = "Report of `ncly doctor`: message of the check of a program that an extension requires, found in PATH. {{.Name}} is the program, such as ffmpeg, and {{.Path}} where it was found."
+description = "Report of `ncly doctor`: message of the check of a program that a provider requires, found in PATH. {{.Name}} is the program, such as ffmpeg, and {{.Path}} where it was found."
 other = "{{.Name}} found at {{.Path}}."
 
 ["doctor.program_version"]
@@ -130,11 +130,11 @@ description = "Report of `ncly doctor`: message of the check of a program found 
 other = "{{.Name}} {{.Found}} found at {{.Path}}."
 
 ["doctor.program_missing"]
-description = "Report of `ncly doctor`: message of the failed check of a program that an extension requires and that no folder of PATH holds. {{.Name}} is the program, such as ffmpeg."
+description = "Report of `ncly doctor`: message of the failed check of a program that a provider requires and that no folder of PATH holds. {{.Name}} is the program, such as ffmpeg."
 other = "{{.Name}} is not installed."
 
 ["doctor.program_old"]
-description = "Report of `ncly doctor`: message of the failed check of a program older than the version that an extension needs. {{.Name}} is the program, {{.Found}} the version that it printed, and {{.Version}} the oldest version that works."
+description = "Report of `ncly doctor`: message of the failed check of a program older than the version that a provider needs. {{.Name}} is the program, {{.Found}} the version that it printed, and {{.Version}} the oldest version that works."
 other = "{{.Name}} {{.Found}} is older than {{.Version}}."
 
 ["doctor.program_probe_failed"]
@@ -194,7 +194,7 @@ description = "Report of `ncly doctor`: hint of the failed core.config check, wh
 other = "Fix {{.File}}."
 
 ["doctor.unknown_key"]
-description = "Report of `ncly doctor`: message of a core.config warning about a config key that neither ncly nor an installed extension knows. {{.File}} is the path of the file, and {{.Key}} the key, such as hello.volume, which stays as is."
+description = "Report of `ncly doctor`: message of a core.config warning about a config key that neither ncly nor an installed provider knows. {{.File}} is the path of the file, and {{.Key}} the key, such as hello.volume, which stays as is."
 other = "{{.File}} holds the unknown key {{.Key}}."
 
 ["doctor.unknown_key_hint"]
@@ -202,15 +202,15 @@ description = "Report of `ncly doctor`: hint under doctor.unknown_key, what the 
 other = "Remove or rename {{.Key}} in {{.File}}."
 
 ["doctor.extension_runs"]
-description = "Report of `ncly doctor`: message of the extensions.<domain> check of an extension that runs. {{.Domain}} is its domain, such as transcript, and {{.Path}} the path of its executable."
+description = "Report of `ncly doctor`: message of the extensions.<domain> check of a provider that runs. {{.Domain}} is its domain, such as transcript, and {{.Path}} the path of its executable."
 other = "{{.Domain}} runs from {{.Path}}."
 
 ["doctor.extension_bundled"]
-description = "Report of `ncly doctor`: message of the extensions.<domain> check of an extension compiled into ncly, which runs. {{.Domain}} is its domain, such as skill."
+description = "Report of `ncly doctor`: message of the extensions.<domain> check of a provider compiled into ncly, which runs. {{.Domain}} is its domain, such as skill."
 other = "{{.Domain}} is bundled with ncly."
 
 ["doctor.extension_hidden"]
-description = "Report of `ncly doctor`: message of an extensions.<slug> check for a hidden extension. {{.Path}} is the hidden executable's path. {{.Winner}} is the path of the executable that takes precedence through discovery order or whole-domain ownership."
+description = "Report of `ncly doctor`: message of an extensions.<slug> check for a hidden provider. {{.Path}} is the hidden executable's path. {{.Winner}} is the path of the executable that takes precedence through discovery order or whole-domain ownership."
 other = "{{.Path}} never runs, because {{.Winner}} takes precedence."
 
 ["doctor.extension_hidden_by_core"]
@@ -218,8 +218,8 @@ description = "Report of `ncly doctor`: message of the extensions.<domain> check
 other = "{{.Path}} never runs, because ncly reserves the name {{.Domain}}."
 
 ["doctor.extension_hidden_by_bundled"]
-description = "Report of `ncly doctor`: message of the extensions.<domain> check of an executable that never runs, because ncly bundles an extension of the same domain. {{.Path}} is the path of the executable, and {{.Domain}} the domain, such as skill, which stays as is."
-other = "{{.Path}} never runs, because ncly bundles the extension {{.Domain}}."
+description = "Report of `ncly doctor`: message of the extensions.<domain> check of an executable that never runs, because ncly bundles a provider of the same domain. {{.Path}} is the path of the executable, and {{.Domain}} the domain, such as skill, which stays as is."
+other = "{{.Path}} never runs, because ncly bundles the provider {{.Domain}}."
 
 ["describe.defaults_used"]
 description = "Warning of `ncly describe` when a config file cannot be read, so the configuration that it reports is the default one. {{.File}} is the path of the file."
@@ -234,92 +234,92 @@ description = "Hint under describe.defaults_used: what the user does next. {{.Fi
 other = "Fix {{.File}}."
 
 ["extension.start_failed"]
-description = "Error when ncly could not start an extension that it found. {{.Domain}} is its domain, such as hello, and stays as is."
-other = "The extension {{.Domain}} could not start."
+description = "Error when ncly could not start a provider that it found. {{.Domain}} is its domain, such as hello, and stays as is."
+other = "The provider {{.Domain}} could not start."
 
 ["extension.answer_exit"]
-description = "Error when an extension exited with a code that the contract does not allow. {{.Domain}} is its domain, and {{.Exit}} the exit code, a number."
-other = "The extension {{.Domain}} exited with {{.Exit}}, which is not an exit code of the contract."
+description = "Error when a provider exited with a code that the contract does not allow. {{.Domain}} is its domain, and {{.Exit}} the exit code, a number."
+other = "The provider {{.Domain}} exited with {{.Exit}}, which is not an exit code of the contract."
 
 ["extension.answer_two_places"]
-description = "Error when an extension failed but also wrote on stdout, which stays empty on failure. {{.Domain}} is its domain, and {{.Exit}} its exit code. stdout is the name of a stream and stays as is."
-other = "The extension {{.Domain}} failed with exit {{.Exit}} but wrote on stdout."
+description = "Error when a provider failed but also wrote on stdout, which stays empty on failure. {{.Domain}} is its domain, and {{.Exit}} its exit code. stdout is the name of a stream and stays as is."
+other = "The provider {{.Domain}} failed with exit {{.Exit}} but wrote on stdout."
 
 ["extension.answer_missing"]
-description = "Error when an extension exited without its JSON answer. {{.Domain}} is its domain, {{.Exit}} its exit code, and {{.Stream}} the stream that should hold the answer, stdout or stderr, which stays as is."
-other = "The extension {{.Domain}} exited with {{.Exit}} without an answer on {{.Stream}}."
+description = "Error when a provider exited without its JSON answer. {{.Domain}} is its domain, {{.Exit}} its exit code, and {{.Stream}} the stream that should hold the answer, stdout or stderr, which stays as is."
+other = "The provider {{.Domain}} exited with {{.Exit}} without an answer on {{.Stream}}."
 
 ["extension.answer_lines"]
-description = "Error when an extension's answer spans several lines. {{.Domain}} is its domain, and {{.Stream}} the stream, stdout or stderr, which stays as is."
-other = "The answer of the extension {{.Domain}} on {{.Stream}} is not one line."
+description = "Error when a provider's answer spans several lines. {{.Domain}} is its domain, and {{.Stream}} the stream, stdout or stderr, which stays as is."
+other = "The answer of the provider {{.Domain}} on {{.Stream}} is not one line."
 
 ["extension.answer_json"]
-description = "Error when an extension's answer is not one JSON object. {{.Domain}} is its domain. JSON is the name of a format and stays as is."
-other = "The answer of the extension {{.Domain}} is not one JSON object."
+description = "Error when a provider's answer is not one JSON object. {{.Domain}} is its domain. JSON is the name of a format and stays as is."
+other = "The answer of the provider {{.Domain}} is not one JSON object."
 
 ["extension.answer_ok"]
-description = "Error when the ok key of an extension's answer is not a boolean that agrees with its exit code, true exactly for exit 0. {{.Domain}} is its domain, and {{.Exit}} its exit code. ok is a key and stays as is."
-other = "The answer of the extension {{.Domain}} has no ok that agrees with exit {{.Exit}}."
+description = "Error when the ok key of a provider's answer is not a boolean that agrees with its exit code, true exactly for exit 0. {{.Domain}} is its domain, and {{.Exit}} its exit code. ok is a key and stays as is."
+other = "The answer of the provider {{.Domain}} has no ok that agrees with exit {{.Exit}}."
 
 ["extension.answer_version"]
-description = "Error when an extension's answer lacks contract_version 1. {{.Domain}} is its domain. contract_version is a key and stays as is."
-other = "The answer of the extension {{.Domain}} does not have contract_version 1."
+description = "Error when a provider's answer lacks contract_version 1. {{.Domain}} is its domain. contract_version is a key and stays as is."
+other = "The answer of the provider {{.Domain}} does not have contract_version 1."
 
 ["extension.answer_errors_stdout"]
-description = "Error when an extension's answer on stdout holds errors, which belong to a failure on stderr. {{.Domain}} is its domain. errors and stdout stay as is."
-other = "The answer of the extension {{.Domain}} on stdout holds errors."
+description = "Error when a provider's answer on stdout holds errors, which belong to a failure on stderr. {{.Domain}} is its domain. errors and stdout stay as is."
+other = "The answer of the provider {{.Domain}} on stdout holds errors."
 
 ["extension.answer_errors_missing"]
-description = "Error when an extension failed with an answer that holds no errors. {{.Domain}} is its domain, and {{.Exit}} its exit code. errors stays as is."
-other = "The extension {{.Domain}} failed with exit {{.Exit}}, and its answer holds no errors."
+description = "Error when a provider failed with an answer that holds no errors. {{.Domain}} is its domain, and {{.Exit}} its exit code. errors stays as is."
+other = "The provider {{.Domain}} failed with exit {{.Exit}}, and its answer holds no errors."
 
 ["extension.answer_problem"]
-description = "Error when an entry of errors or warnings in an extension's answer lacks the strings code, message, and hint. {{.Domain}} is its domain. errors, warnings, code, message, and hint are keys and stay as is."
-other = "The answer of the extension {{.Domain}} has an error or a warning without the strings code, message, and hint."
+description = "Error when an entry of errors or warnings in a provider's answer lacks the strings code, message, and hint. {{.Domain}} is its domain. errors, warnings, code, message, and hint are keys and stay as is."
+other = "The answer of the provider {{.Domain}} has an error or a warning without the strings code, message, and hint."
 
 ["extension.answer_next"]
-description = "Error when an entry of errors or warnings in an extension's answer holds a next that is not a non-empty array of strings. {{.Domain}} is its domain. errors, warnings, and next are keys and stay as is."
-other = "The answer of the extension {{.Domain}} has an error or a warning whose next is not a non-empty array of strings."
+description = "Error when an entry of errors or warnings in a provider's answer holds a next that is not a non-empty array of strings. {{.Domain}} is its domain. errors, warnings, and next are keys and stay as is."
+other = "The answer of the provider {{.Domain}} has an error or a warning whose next is not a non-empty array of strings."
 
 ["extension.answer_code"]
-description = "Error when a code in an extension's answer is not uppercase letters, digits, and underscores. {{.Domain}} is its domain, and {{.Code}} the code."
-other = "The answer of the extension {{.Domain}} has the code {{.Code}}, which is not uppercase letters, digits, and underscores."
+description = "Error when a code in a provider's answer is not uppercase letters, digits, and underscores. {{.Domain}} is its domain, and {{.Code}} the code."
+other = "The answer of the provider {{.Domain}} has the code {{.Code}}, which is not uppercase letters, digits, and underscores."
 
 ["extension.answer_results"]
-description = "Error when results in an extension's answer is not a list of objects that each have a boolean ok. {{.Domain}} is its domain. results and ok are keys and stay as is."
-other = "The answer of the extension {{.Domain}} has results that are not objects with a boolean ok."
+description = "Error when results in a provider's answer is not a list of objects that each have a boolean ok. {{.Domain}} is its domain. results and ok are keys and stay as is."
+other = "The answer of the provider {{.Domain}} has results that are not objects with a boolean ok."
 
 ["extension.answer_item_ok"]
-description = "Error when an item of results has ok true with errors, or ok false without errors. {{.Domain}} is the extension's domain."
-other = "The answer of the extension {{.Domain}} has an item whose ok disagrees with its errors."
+description = "Error when an item of results has ok true with errors, or ok false without errors. {{.Domain}} is the provider's domain."
+other = "The answer of the provider {{.Domain}} has an item whose ok disagrees with its errors."
 
 ["extension.answer_item_failed"]
-description = "Error when an extension succeeded, with exit 0, while an item of its batch failed. {{.Domain}} is its domain."
-other = "The extension {{.Domain}} succeeded although one of its items failed."
+description = "Error when a provider succeeded, with exit 0, while an item of its batch failed. {{.Domain}} is its domain."
+other = "The provider {{.Domain}} succeeded although one of its items failed."
 
 ["extension.answer_undeclared"]
-description = "Error when an extension answered a code that starts with its domain but that its manifest does not declare. {{.Domain}} is its domain, and {{.Code}} the code."
-other = "The extension {{.Domain}} answered the code {{.Code}}, which its manifest does not declare."
+description = "Error when a provider answered a code that starts with its domain but that its manifest does not declare. {{.Domain}} is its domain, and {{.Code}} the code."
+other = "The provider {{.Domain}} answered the code {{.Code}}, which its manifest does not declare."
 
 ["extension.answer_code_exit"]
-description = "Error when an extension's exit code disagrees with a code of its answer. {{.Domain}} is its domain, {{.Exit}} its exit code, {{.Code}} the code, and {{.Want}} the exit code that this code maps to."
-other = "The extension {{.Domain}} exited with {{.Exit}}, but its answer holds {{.Code}}, which maps to exit {{.Want}}."
+description = "Error when a provider's exit code disagrees with a code of its answer. {{.Domain}} is its domain, {{.Exit}} its exit code, {{.Code}} the code, and {{.Want}} the exit code that this code maps to."
+other = "The provider {{.Domain}} exited with {{.Exit}}, but its answer holds {{.Code}}, which maps to exit {{.Want}}."
 
 ["extension.answer_batch"]
-description = "Error when an item of a batch failed and the exit code or the leading code is not one that a batch allows. {{.Domain}} is the extension's domain, {{.Exit}} its exit code, and {{.Code}} the leading code. RUNTIME, TEMPORARY, INTERRUPTED, and TERMINATED are codes and stay as is."
-other = "The extension {{.Domain}} exited with {{.Exit}} led by {{.Code}} after an item failed, and a batch exits 1 led by RUNTIME, 75 led by TEMPORARY, 130 led by INTERRUPTED, or 143 led by TERMINATED."
+description = "Error when an item of a batch failed and the exit code or the leading code is not one that a batch allows. {{.Domain}} is the provider's domain, {{.Exit}} its exit code, and {{.Code}} the leading code. RUNTIME, TEMPORARY, INTERRUPTED, and TERMINATED are codes and stay as is."
+other = "The provider {{.Domain}} exited with {{.Exit}} led by {{.Code}} after an item failed, and a batch exits 1 led by RUNTIME, 75 led by TEMPORARY, 130 led by INTERRUPTED, or 143 led by TERMINATED."
 
 ["extension.answer_temporary"]
-description = "Error when an extension exited with 75 while an error of its answer is not TEMPORARY. {{.Domain}} is its domain, and {{.Code}} the other code. TEMPORARY is a code and stays as is."
-other = "The extension {{.Domain}} exited with 75, but its answer holds {{.Code}}, and exit 75 needs every error to be TEMPORARY."
+description = "Error when a provider exited with 75 while an error of its answer is not TEMPORARY. {{.Domain}} is its domain, and {{.Code}} the other code. TEMPORARY is a code and stays as is."
+other = "The provider {{.Domain}} exited with 75, but its answer holds {{.Code}}, and exit 75 needs every error to be TEMPORARY."
 
 ["auth.summary"]
-description = "Help page and ncly describe: summary of `ncly auth`, the group of commands that store the keys of extensions in the OS keychain and report where each key comes from."
-other = "Manage the keys that extensions need"
+description = "Help page and ncly describe: summary of `ncly auth`, the group of commands that store the keys of providers in the OS keychain and report where each key comes from."
+other = "Manage the keys that providers need"
 
 ["auth.status.summary"]
-description = "Help page and ncly describe: summary of `ncly auth status`, which lists the services that installed extensions declare and where the key of each one comes from, without printing any key."
-other = "List the keys that extensions need, and where each one comes from"
+description = "Help page and ncly describe: summary of `ncly auth status`, which lists the services that installed providers declare and where the key of each one comes from, without printing any key."
+other = "List the keys that providers need, and where each one comes from"
 
 ["auth.keychain_available"]
 description = "ncly doctor: the message of the auth.keychain check, when the OS keychain answered every call of the command."
@@ -454,7 +454,7 @@ description = "Hint of RUNTIME in ncly auth login or logout when the effect of t
 other = "Check the key of {{.Service}} with ncly auth status."
 
 ["auth.write_unknown_entry_hint"]
-description = "Hint of RUNTIME in ncly auth login or logout for a service that no installed extension declares, which ncly auth status does not list: the human looks at Nicely's entry in the OS keychain. {{.Service}} is the account, and {{.Keychain}} the keychain service, nicely."
+description = "Hint of RUNTIME in ncly auth login or logout for a service that no installed provider declares, which ncly auth status does not list: the human looks at Nicely's entry in the OS keychain. {{.Service}} is the account, and {{.Keychain}} the keychain service, nicely."
 other = "Look for the account {{.Service}} of the service {{.Keychain}} in the OS keychain."
 
 ["auth.planned_login"]
@@ -522,27 +522,27 @@ description = "ncly auth logout --dry-run: the message of the pending check auth
 other = "Whether the keychain answers, and whether it holds a key for {{.Service}} to remove."
 
 ["auth.grant.summary"]
-description = "Help page and ncly describe: summary of `ncly auth grant`, which lets the installed extension of a domain receive the key of a service, once a human confirms it in a terminal."
-other = "Let an extension receive the key of a service"
+description = "Help page and ncly describe: summary of `ncly auth grant`, which lets the installed provider of a domain receive the key of a service, once a human confirms it in a terminal."
+other = "Let a provider receive the key of a service"
 
 ["auth.revoke.summary"]
-description = "Help page and ncly describe: summary of `ncly auth revoke`, which takes back the grant of a service's key to the extension of a domain."
-other = "Stop giving the key of a service to an extension"
+description = "Help page and ncly describe: summary of `ncly auth revoke`, which takes back the grant of a service's key to the provider of a domain."
+other = "Stop giving the key of a service to a provider"
 
 ["auth.slug"]
-description = "Help for the extension slug argument of auth grant and revoke, such as transcript or video-convert."
-other = "Extension slug, such as transcript or video-convert"
+description = "Help for the provider slug argument of auth grant and revoke, such as transcript or video-convert."
+other = "Provider slug, such as transcript or video-convert"
 
 ["auth.revoke.force"]
 description = "Help page: the --force flag of `ncly auth revoke`, which removes the grant without asking for a confirmation."
 other = "Revoke the grant without asking"
 
 ["auth.no_domain"]
-description = "Message of NOT_FOUND in ncly auth grant: no installed extension has the slug that the human named. {{.Domain}} is that slug."
-other = "No installed extension has the slug {{.Domain}}."
+description = "Message of NOT_FOUND in ncly auth grant: no installed provider has the slug that the human named. {{.Domain}} is that slug."
+other = "No installed provider has the slug {{.Domain}}."
 
 ["auth.not_declared"]
-description = "Message of NOT_FOUND in ncly auth grant: no command of the extension of the domain declares the service, so it never needs that key. {{.Domain}} is the domain, and {{.Service}} the service."
+description = "Message of NOT_FOUND in ncly auth grant: no command of the provider of the domain declares the service, so it never needs that key. {{.Domain}} is the domain, and {{.Service}} the service."
 other = "The commands of {{.Domain}} declare no key for {{.Service}}."
 
 ["auth.grant_terminal_required"]
@@ -550,15 +550,15 @@ description = "Message of TERMINAL_REQUIRED in ncly auth grant: only a human at 
 other = "Only a human at a terminal can grant a key, by confirming it there."
 
 ["auth.grant_question"]
-description = "Question of the confirmation of `ncly auth grant` in a terminal. The path of the extension follows it as a fact, then [y/N], and only an answer among the words of confirm.yes grants the key. {{.Service}} is the service, and {{.Domain}} the domain of the extension."
+description = "Question of the confirmation of `ncly auth grant` in a terminal. The path of the provider follows it as a fact, then [y/N], and only an answer among the words of confirm.yes grants the key. {{.Service}} is the service, and {{.Domain}} the domain of the provider."
 other = "Grant the key of {{.Service}} to {{.Domain}}?"
 
 ["auth.fact_path"]
-description = "Label of a fact of the confirmation of `ncly auth grant` or `ncly auth revoke`, in a terminal: the path of the extension's executable that the grant names, which follows the label."
+description = "Label of a fact of the confirmation of `ncly auth grant` or `ncly auth revoke`, in a terminal: the path of the provider's executable that the grant names, which follows the label."
 other = "Path"
 
 ["auth.fact_new_path"]
-description = "Label of a fact of the confirmation of `ncly auth grant` in a terminal, when the grant moves from another source: the path of the extension's executable that the grant will name, which follows the label."
+description = "Label of a fact of the confirmation of `ncly auth grant` in a terminal, when the grant moves from another source: the path of the provider's executable that the grant will name, which follows the label."
 other = "New path"
 
 ["auth.fact_old_path"]
@@ -566,7 +566,7 @@ description = "Label of a fact of the confirmation of `ncly auth grant` in a ter
 other = "Old path"
 
 ["auth.fact_bundled"]
-description = "Value of a fact of the confirmation of `ncly auth grant`, in place of a path, for an extension that ncly bundles, which has no path of its own."
+description = "Value of a fact of the confirmation of `ncly auth grant`, in place of a path, for a provider that ncly bundles, which has no path of its own."
 other = "bundled with ncly"
 
 ["auth.grant_declined"]
@@ -578,7 +578,7 @@ description = "Hint of CONFIRMATION_REQUIRED in ncly auth grant, after the human
 other = "Run `{{.Command}}` again to grant the key."
 
 ["auth.granted"]
-description = "ncly auth grant, human text: the extension of the domain now receives the key of the service. {{.Domain}} is the domain, and {{.Service}} the service; the key itself never appears."
+description = "ncly auth grant, human text: the provider of the domain now receives the key of the service. {{.Domain}} is the domain, and {{.Service}} the service; the key itself never appears."
 other = "Granted the key of {{.Service}} to {{.Domain}}."
 
 ["auth.grant_unchanged"]
@@ -614,7 +614,7 @@ description = "Message of NOT_FOUND in ncly auth revoke: the grants file holds n
 other = "No grant gives the key of {{.Service}} to {{.Domain}}."
 
 ["auth.revoked"]
-description = "ncly auth revoke, human text: the extension of the domain no longer receives the key of the service. {{.Service}} is the service, and {{.Domain}} the domain."
+description = "ncly auth revoke, human text: the provider of the domain no longer receives the key of the service. {{.Service}} is the service, and {{.Domain}} the domain."
 other = "Revoked the key of {{.Service}} from {{.Domain}}."
 
 ["auth.planned_revoke"]
@@ -666,40 +666,40 @@ description = "Hint of RUNTIME in ncly auth grant or revoke after a failed write
 other = "Read {{.File}} before you run the command again."
 
 ["auth.not_granted"]
-description = "Message of KEY_NOT_GRANTED in ncly auth status and in the check of a service in ncly doctor: the key exists, and the extension of a domain needs it, but no human granted it to that extension. {{.Service}} is the service, such as deepgram, and {{.Domain}} the domain, such as transcript."
+description = "Message of KEY_NOT_GRANTED in ncly auth status and in the check of a service in ncly doctor: the key exists, and the provider of a domain needs it, but no human granted it to that provider. {{.Service}} is the service, such as deepgram, and {{.Domain}} the domain, such as transcript."
 other = "The key of {{.Service}} is not granted to {{.Domain}}."
 
 ["auth.optional_missing"]
-description = "Report of `ncly doctor`: message of the check of a service that passes although neither its variable nor the keychain gives its key, because each extension that declares the service marks its key optional and runs without it. {{.Service}} is the service, such as anthropic."
-other = "No key for {{.Service}}, and each extension that declares it runs without it."
+description = "Report of `ncly doctor`: message of the check of a service that passes although neither its variable nor the keychain gives its key, because each provider that declares the service marks its key optional and runs without it. {{.Service}} is the service, such as anthropic."
+other = "No key for {{.Service}}, and each provider that declares it runs without it."
 
 ["auth.grant_granted"]
-description = "ncly auth status, human text: one grant of a service, after its source, when a human granted the key to the extension of the domain. {{.Domain}} is the domain, such as transcript."
+description = "ncly auth status, human text: one grant of a service, after its source, when a human granted the key to the provider of the domain. {{.Domain}} is the domain, such as transcript."
 other = "{{.Domain}}: granted"
 
 ["auth.grant_not_granted"]
-description = "ncly auth status, human text: one grant of a service, after its source, when no human granted the key to the extension of the domain. {{.Domain}} is the domain."
+description = "ncly auth status, human text: one grant of a service, after its source, when no human granted the key to the provider of the domain. {{.Domain}} is the domain."
 other = "{{.Domain}}: not granted"
 
 ["auth.grant_granted_optional"]
-description = "ncly auth status, human text: one grant of a service whose key the extension of the domain marks optional, when a human granted the key to it. {{.Domain}} is the domain."
+description = "ncly auth status, human text: one grant of a service whose key the provider of the domain marks optional, when a human granted the key to it. {{.Domain}} is the domain."
 other = "{{.Domain}}: granted, optional"
 
 ["auth.grant_not_granted_optional"]
-description = "ncly auth status, human text: one grant of a service whose key the extension of the domain marks optional, when no human granted the key to it. {{.Domain}} is the domain."
+description = "ncly auth status, human text: one grant of a service whose key the provider of the domain marks optional, when no human granted the key to it. {{.Domain}} is the domain."
 other = "{{.Domain}}: not granted, optional"
 
 ["auth.grants_in_use"]
-description = "Report of `ncly doctor`: message of the auth.grants check when every grant names a service that the extension of its domain declares, at the path where that extension is."
+description = "Report of `ncly doctor`: message of the auth.grants check when every grant names a service that the provider of its domain declares, at the path where that provider is."
 other = "Every grant is in use."
 
 ["auth.grant_unused_service"]
-description = "Report of `ncly doctor`: message of the warning GRANT_UNUSED of auth.grants, when the extension of the domain no longer declares the service of a grant. {{.Domain}} is the domain, and {{.Service}} the service."
+description = "Report of `ncly doctor`: message of the warning GRANT_UNUSED of auth.grants, when the provider of the domain no longer declares the service of a grant. {{.Domain}} is the domain, and {{.Service}} the service."
 other = "{{.Domain}} no longer declares the key of {{.Service}}, which a grant gives it."
 
 ["auth.grant_unused_source"]
-description = "Report of `ncly doctor`: message of the warning GRANT_UNUSED of auth.grants, when no installed extension of the domain is at the path that a grant names anymore. {{.Service}} is the service, {{.Domain}} the domain, and {{.Path}} the path of the grant, or the words of auth.fact_bundled."
-other = "The grant of the key of {{.Service}} to {{.Domain}} names {{.Path}}, where no extension of {{.Domain}} is now."
+description = "Report of `ncly doctor`: message of the warning GRANT_UNUSED of auth.grants, when no installed provider of the domain is at the path that a grant names anymore. {{.Service}} is the service, {{.Domain}} the domain, and {{.Path}} the path of the grant, or the words of auth.fact_bundled."
+other = "The grant of the key of {{.Service}} to {{.Domain}} names {{.Path}}, where no provider of {{.Domain}} is now."
 
 ["doctor.status_key_timeout"]
 description = "Report of `ncly doctor --live`: message of the check <domain>.status, which failed because the OS keychain did not answer the read of a key that the status command needs before the time of --timeout ended, so doctor never started the command. {{.Name}} is the command, such as transcript status. --timeout stays as is."

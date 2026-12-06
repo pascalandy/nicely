@@ -1,15 +1,15 @@
 # transcript
 
-`transcript` is the first-party extension that transcribes one YouTube video with Deepgram. A user installs it from a checkout with `just install`. It puts `ncly-transcript` with its manifest, catalogs, and skill in the `extensions` folder of Nicely's data folder. The user then finds `transcript` in `ncly --help`, reads its skill, checks `uv` and Python with `ncly doctor transcript`, and previews a call with `--dry-run`. The dry run extracts the embedded Python engine into Nicely's cache and runs it through the real `uv`. It sends nothing to YouTube or Deepgram. `just verify prepare "$run" transcript` puts the real `uv` and Python first in the wrapper's `PATH`, and a fake key in its `DEEPGRAM_API_KEY`. [transcript-run](transcript-run.md) goes on in the same run with a run that reaches Deepgram.
+`transcript` is the first-party provider that transcribes one YouTube video with Deepgram. A user installs it from a checkout with `just install`. It puts `ncly-transcript` with its manifest, catalogs, and skill in the `extensions` folder of Nicely's data folder. The user then finds `transcript` in `ncly --help`, reads its skill, checks `uv` and Python with `ncly doctor transcript`, and previews a call with `--dry-run`. The dry run extracts the embedded Python engine into Nicely's cache and runs it through the real `uv`. It sends nothing to YouTube or Deepgram. `just verify prepare "$run" transcript` puts the real `uv` and Python first in the wrapper's `PATH`, and a fake key in its `DEEPGRAM_API_KEY`. [transcript-run](transcript-run.md) goes on in the same run with a run that reaches Deepgram.
 
 ## Sub-features
 
 - `transcript-install` installs `ncly` and `ncly-transcript` with `just install` in the scratch home, and the wrapper then runs the installed `ncly`
-- `transcript-discovery` lists `transcript` under the extensions of `ncly --help`, from the scratch data folder
+- `transcript-discovery` lists `transcript` under the providers of `ncly --help`, from the scratch data folder
 - `transcript-help` shows the help of `ncly transcript run youtube` from the installed manifest
 - `transcript-doctor` passes `transcript.uv` and `transcript.python3`, the programs that the manifest requires, then `transcript.cookies`
 - `transcript-cookies` warns when the config sets `browser = "arc"` and no cookie file of Arc's default profile opens, and passes once one does
-- `transcript-skill` serves the skill installed beside the extension
+- `transcript-skill` serves the skill installed beside the provider
 - `transcript-lock-refusals` creates no run lock when an unnamed execution fails its output or key check
 - `transcript-refusals` refuses a URL that names no single video and a missing output folder with `USAGE_INVALID`, before the engine is extracted
 - `transcript-dry-run` runs the engine through `uv` from an empty uv cache and answers the plan as JSON and as text. It creates no record and no result folder
@@ -34,7 +34,7 @@ Preconditions:
 In `just verify step "$run" transcript <args>`, `transcript` names this feature, and `<args>` are the arguments of `ncly`. Quote each URL, since `?` is a pattern of the shell.
 
 - **Install.** Run `just verify prepare "$run" transcript`. It exits 0. Its lines name `<run>/scratch/home/.local/bin/ncly` and `<run>/scratch/home/.local/share/nicely/extensions/ncly-transcript` as installed, then the `uv` and `python3` that it linked into `<run>/scratch/tools`, and the fake key. Report these lines beside the quote.
-- **Discovery.** Run `just verify step "$run" transcript --help`. Exit 0, and the `EXTENSIONS` section lists `transcript:  Transcribe videos with Deepgram`.
+- **Discovery.** Run `just verify step "$run" transcript --help`. Exit 0, and the `PROVIDERS` section lists `transcript:  Transcribe videos with Deepgram`.
 - **Help.** Run `just verify step "$run" transcript transcript run youtube --help`. Exit 0. It shows `ncly transcript run youtube --url <url> [flags]` and the flags `--dry-run`, `--output`, `--run-id`, `--timeout`, and `--url`, and `--timeout` says `570s by default`. Its effects line reads `changes your files, uses the network, may bill`.
 - **Programs.** Run `just verify step "$run" transcript doctor transcript --json`. Exit 0, and the checks `transcript.python3` and `transcript.uv` both `pass`, with messages that name the links of `<run>/scratch/tools`. Last comes `transcript.cookies`, a `pass` with the message `No browser is set, so downloads use anonymous access.`
 - **Cookies.** Run `mkdir -p "$run/scratch/home/.config/nicely"`, then `printf '[transcript]\nbrowser = "arc"\n' > "$run/scratch/home/.config/nicely/config.toml"`. Then run `just verify step "$run" transcript transcript status --json`. Exit 0, and `transcript.cookies` is a `warn` with `TRANSCRIPT_BROWSER_COOKIES_SKIPPED`. Its message names `<run>/scratch/home/Library/Application Support/Arc/User Data/Default`.
@@ -49,7 +49,7 @@ In `just verify step "$run" transcript <args>`, `transcript` names this feature,
 - **No record.** Run `ls "$run/scratch/home/.local/state/nicely/runs"`, then `ls -A "$run/scratch/home/videos"`. The first fails and the second prints nothing, because a dry run records nothing and creates no result folder. Report both outputs beside the quote.
 - **Dry run as text.** Run the call of Dry run without `--json`. Exit 0, and stdout holds two lines: `Would transcribe https://www.youtube.com/watch?v=EIEc43CxIvY into a new folder in <run>/scratch/home/videos.`, then `pending  auth.deepgram  Authentication is checked only during execution.`
 
-- **Unnamed key refusal.** Before the grant of transcript-run, create `$run/scratch/home/.local/state/nicely/runs` and record its empty `ls -A` output. Run `just verify step "$run" transcript transcript run youtube --url 'https://www.youtube.com/watch?v=EIEc43CxIvY' --output "$run/scratch/home/videos" --json`. Exit 78, with `KEY_NOT_GRANTED` and no `run_id`. The wrapper supplies only a fake key, and no grant lets it reach the extension. A second `ls -A` of the runs folder is empty.
+- **Unnamed key refusal.** Before the grant of transcript-run, create `$run/scratch/home/.local/state/nicely/runs` and record its empty `ls -A` output. Run `just verify step "$run" transcript transcript run youtube --url 'https://www.youtube.com/watch?v=EIEc43CxIvY' --output "$run/scratch/home/videos" --json`. Exit 78, with `KEY_NOT_GRANTED` and no `run_id`. The wrapper supplies only a fake key, and no grant lets it reach the provider. A second `ls -A` of the runs folder is empty.
 - **Unnamed output refusal.** Run the same call with `--output "$run/scratch/home/missing"`. Exit 2, with `USAGE_INVALID` and no `run_id`. The runs folder is still empty. Quote both CLI calls and report all three directory observations; neither call reaches YouTube or Deepgram.
 
 ## Gotchas

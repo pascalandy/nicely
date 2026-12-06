@@ -80,7 +80,7 @@ var (
 // TestCommandsAgreeWithTheSpec compares the declared commands with the
 // entries of the command tree that shipped, such as
 // "completion zsh|bash|fish". A word in brackets, such as [command...], is
-// an argument, not a command. A bundled extension, the bundled rows of the
+// an argument, not a command. A bundled provider, the bundled rows of the
 // domain table in architecture.md, declares its own commands. A command of
 // the queued item may still be missing, and is compared once its
 // item ships.

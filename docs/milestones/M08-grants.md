@@ -42,7 +42,7 @@ Under `pty`, `grant.txtar` covers a confirmed grant, which the grants file then 
 
 ### M08-T2 Keys reach granted extensions
 
-- **Read:** [Grants](../north-star/contract/grants.md), [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Keys](../north-star/contract/keys.md), [Dispatch](../north-star/contract/dispatch.md), [SDK](../north-star/contract/sdk.md), [The nicely skill](../../extensions/skill/spec.md#the-nicely-skill)
+- **Read:** [Grants](../north-star/contract/grants.md), [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Keys](../north-star/contract/keys.md), [Dispatch](../north-star/contract/dispatch.md), [SDK](../north-star/contract/sdk.md), [The nicely skill](../../providers/skill/spec.md#the-nicely-skill)
 - **Proves:** `testdata/script/grant_dispatch.txtar`, `extensions/skill/testdata/script/skill_nicely.txtar`
 
 When core in `internal/cli` starts an extension's command, it passes each declared key that a human granted to the extension's domain, and sets `NCLY_MISSING_KEYS`, as [Grants](../north-star/contract/grants.md) defines, with the verdict of each service of M06-T2. M08-T3 adds the comparison of sources. Register `KEY_NOT_GRANTED` in the registry of `sdk/contract`, and add `Call.Key` to `sdk/extension`. Add `KEY_NOT_GRANTED` to the `nicely` skill's rule for a missing key, within its 60 lines.

@@ -43,6 +43,6 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 [ci]: ../../../.github/workflows/check.yml
 [plan-test]: ../../../tools/cmd/plan/main_test.go
 [signoff-test]: ../../../scripts/signoff-test.sh
-[signoff]: ../../../sdk/extensionrepo/signoff.go
+[signoff]: ../../../sdk/providerrepo/signoff.go
 [gitleaks]: ../../../.gitleaks.toml
 [auth-login]: ../../../testdata/script/auth_login.txtar

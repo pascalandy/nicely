@@ -8,9 +8,9 @@ import (
 
 func TestRuleIndexResolvesSelectedTemplateRevision(t *testing.T) {
 	root := t.TempDir()
-	write(t, filepath.Join(root, "sdk/extensionrepo/gate.go"), "package extensionrepo\n")
+	write(t, filepath.Join(root, "sdk/providerrepo/gate.go"), "package providerrepo\n")
 	file := filepath.Join(root, filepath.FromSlash(templateIndex))
-	text := "# Rules\n\n| Rule | Enforced by |\n|---|---|\n| Check the gate | [Gate][gate] |\n\n[gate]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/extensionrepo/gate.go\n"
+	text := "# Rules\n\n| Rule | Enforced by |\n|---|---|\n| Check the gate | [Gate][gate] |\n\n[gate]: https://github.com/pascalandy/nicely/blob/{{ _commit }}/sdk/providerrepo/gate.go\n"
 	write(t, file, text)
 	if problems, err := checkRuleIndexes(root); err != nil || len(problems) != 0 {
 		t.Fatalf("selected revision link failed: %v %q", err, problems)

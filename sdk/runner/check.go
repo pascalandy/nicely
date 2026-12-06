@@ -65,7 +65,7 @@ const probeOutput = 64 << 10
 // up in the PATH of env. When r declares a version, it runs the probe for at
 // most limit, with stdin closed, in a new session. It then compares the
 // version that the probe prints with r's. A failed check names the install
-// command of this system. Doctor, sdk/wrap, and a Go extension's status
+// command of this system. Doctor, sdk/wrap, and a Go provider's status
 // command share it, so none copies the rule.
 func CheckProgram(ctx context.Context, name string, r contract.Requirement, env []string, limit time.Duration) (ProgramCheck, error) {
 	path := pathOf(env)

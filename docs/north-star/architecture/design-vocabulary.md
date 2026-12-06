@@ -2,12 +2,12 @@
 
 ## Relations
 
-- Primitives compose into commands and extensions
+- Primitives compose into commands and providers
 - Layers build abstractions from the bottom up: foundation → runtime layer → application layer
 - An interface hides its implementation
 - A contract describes what crosses a boundary. An API is what one side offers to call, and an SPI is what the other side provides to be called
-- In a plugin architecture, an extension registers with its host, and the host calls the extension
-- An additive extension adds to its host; a behavioral extension changes it
+- In a plugin architecture, a plugin registers with its host, and the host calls the plugin
+- An additive plugin adds to its host; a behavioral plugin changes it
 
 ## Definitions
 
@@ -16,7 +16,7 @@
   - Project note: each layer is an abstraction over the layers below it
 - Layer
   - Def.: a level of abstraction that depends only on the levels below it
-  - Project note: platform, contract, services, core, and extensions, drawn in [architecture.md](../architecture.md#layers)
+  - Project note: platform, contract, services, core, and providers, drawn in [architecture.md](../architecture.md#layers)
   - Distinct from: a layer of a [stack](../glossary/01-taxonomy.md#planning-plan), which `just check-layers` checks
 - Foundation
   - Def.: the lowest layer, which hides the outside world behind one interface
@@ -30,23 +30,23 @@
   - Def.: the layer that users and agents talk to
   - Project note: core
 - Host
-  - Def.: a program that finds, loads, and runs extensions
+  - Def.: a program that finds, loads, and runs plugins
   - Project note: core
 - Plugin architecture
-  - Def.: a small, stable core that extensions plug into. Mark Richards calls it the microkernel architecture
-  - Project note: core and its extensions, as [D004](../decisions/D004-minimal-core.md) decides. Nicely's runs out of process: an extension registers through its manifest, and only the wire contract crosses the boundary
+  - Def.: a small, stable core that plugins plug into. Mark Richards calls it the microkernel architecture
+  - Project note: core and its providers, as [D004](../decisions/D004-minimal-core.md) decides. Nicely's runs out of process: a provider registers through its manifest, and only the wire contract crosses the boundary
   - Distinct from: a plugin, which Nicely calls a provider, as [D070](../decisions/D070-provider.md) decides
 - Boundary
   - Def.: where one part stops and another starts. Only what an interface allows crosses it. An in-process boundary separates code in one process, as in Pi. A process boundary separates programs
-  - Project note: core and an extension meet at a process boundary. Core starts every extension as a child process, a bundled one included, as [D051](../decisions/D051-bundled-child-process.md) decides. A program that an extension runs sits behind another process boundary
+  - Project note: core and a provider meet at a process boundary. Core starts every provider as a child process, a bundled one included, as [D051](../decisions/D051-bundled-child-process.md) decides. A program that a provider runs sits behind another process boundary
   - Distinct from: a [step boundary](../glossary/01-taxonomy.md#runs-run), a moment of record support
 - Registration
-  - Def.: how an extension tells its host what it adds. The host keeps it in a registry, and each place where an extension can add something is an extension point
-  - Project note: an extension registers through its manifest, which core reads without starting it, as [Discovery](../contract/discovery.md) defines. Its extension points are its commands, its status command for doctor, its list commands for completion, its catalogs, and its skill
-  - Distinct from: Pi's registration, which runs extension code such as `pi.registerTool()`, and a package registry, which Nicely does not have
+  - Def.: how a plugin tells its host what it adds. The host keeps it in a registry, with each place where a plugin can add something
+  - Project note: a provider registers through its manifest, which core reads without starting it, as [Discovery](../contract/discovery.md) defines. It can add its commands, its status command for doctor, its list commands for completion, its catalogs, and its skill
+  - Distinct from: Pi's registration, which runs Pi extension code such as `pi.registerTool()`, and a package registry, which Nicely does not have
 - Hook
-  - Def.: a call from a host that lets an extension observe or change the host's own work. An event only notifies, as in the observer pattern. An interceptor, also called a filter, changes or blocks what the host does
-  - Project note: Nicely has none. A [command that core calls](../contract/commands-that-core-calls.md), such as a status command for doctor, is an extension point: it reports, and changes nothing in core. Extensions share no event bus and compose through the CLI
+  - Def.: a call from a host that lets a plugin observe or change the host's own work. An event only notifies, as in the observer pattern. An interceptor, also called a filter, changes or blocks what the host does
+  - Project note: Nicely has none. A [command that core calls](../contract/commands-that-core-calls.md), such as a status command for doctor, is a place where a provider adds something. It reports, and changes nothing in core. Providers share no event bus and compose through the CLI
   - Distinct from: a Git hook, which Lefthook runs
 - Primitive
   - Def.: a piece that a layer exposes as fundamental, which nobody decomposes at that level
@@ -54,29 +54,29 @@
   - Distinct from: a construct, a piece of syntax such as `if`, and a built-in, which ships with a system whether or not it is primitive
 - Interface
   - Def.: what a part promises, apart from how it works
-  - Project note: the wire contract, for extensions, and the agent contract, for every caller of the CLI
+  - Project note: the wire contract, for providers, and the agent contract, for every caller of the CLI
 - API
   - Def.: the functions and types that a part offers to the code that calls it
-  - Project note: the SDK's public packages are the Go API of a Go extension. Between core and an extension, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../decisions/D040-wire-contract.md) decides
-  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go extension's [handlers](../glossary/01-taxonomy.md#architecture)
+  - Project note: the SDK's public packages are the Go API of a Go provider. Between core and a provider, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../decisions/D040-wire-contract.md) decides
+  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go provider's [handlers](../glossary/01-taxonomy.md#architecture)
 - Implementation
   - Def.: how a part keeps the promise of its interface
   - Project note: the SDK implements the contract in Go
 - Composition
   - Def.: combining small pieces into a bigger one. A piece is composable when it combines without special cases
-  - Project note: extensions compose through the CLI, as transcript calls `ncly agent run --json`
+  - Project note: providers compose through the CLI, as transcript calls `ncly agent run --json`
 - Modular
   - Def.: split into parts with clear boundaries, so each part changes alone
   - Project note: each part has one owner, one package, and one spec section, in the [code map](../architecture.md#code-map)
 - Distribution unit
   - Def.: what people install and share
   - Project note: a tap
-- Additive extension
-  - Def.: an extension that adds capabilities without changing how its host behaves
-  - Project note: every Nicely extension, as principle 13 says
-- Behavioral extension
-  - Def.: an extension that changes how its host behaves through hooks, such as blocking a call
+- Additive plugin
+  - Def.: a plugin that adds capabilities without changing how its host behaves
+  - Project note: every Nicely provider, as principle 13 says
+- Behavioral plugin
+  - Def.: a plugin that changes how its host behaves through hooks, such as blocking a call
   - Project note: Pi's extensions. Nicely has none
 - Dogfooding
   - Def.: building your own features with the public interface that outsiders get
-  - Project note: first-party domains are extensions, and core uses the SDK
+  - Project note: first-party domains are providers, and core uses the SDK

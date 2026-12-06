@@ -106,7 +106,7 @@ func checkNames(path string, c Command) error {
 }
 
 // checkValuesFrom checks each argument or value-taking flag's provider command, key, and field.
-// A provider beneath this extension root must name a qualifying command of this manifest.
+// A provider beneath this provider root must name a qualifying command of this manifest.
 func (m Manifest) checkValuesFrom(path string, c Command) error {
 	type named struct {
 		name string
@@ -148,7 +148,7 @@ func (m Manifest) Qualifies(c Command) bool {
 		c.Result.Kind == ResultObject && c.Effects != nil && !c.Effects.UserWrites && !c.Effects.Paid
 }
 
-// IsStatus checks the status command under the extension root, as Status command in contract.md defines it.
+// IsStatus checks the status command under the provider root, as Status command in contract.md defines it.
 // It runs, answers a report, and takes no argument or flag group.
 // Its only own flags are live and timeout, neither required nor limited to values.
 // Live is a switch that defaults to false, and timeout is a string, so each doctor call passes validation.

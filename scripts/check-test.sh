@@ -33,11 +33,11 @@ fct_setup() {
 	repo_root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 	root="$(mktemp -d "${TMPDIR:-/tmp}/ncly-check-test.XXXXXXXX")"
 	CHECK_TEST_ROOT="${root}"
-	mkdir -p "${root}/caller/scripts" "${root}/caller/extensions/transcript/python" "${root}/bin"
+	mkdir -p "${root}/caller/scripts" "${root}/caller/providers/transcript/python" "${root}/bin"
 	export NCLY_CHECK_TEST="${root}"
 	cp "${repo_root}/justfile" "${root}/caller/justfile"
 	cp "${repo_root}/scripts/check.sh" "${root}/caller/scripts/check.sh"
-	cp "${repo_root}/extensions/transcript/python/transcript.py" "${root}/caller/extensions/transcript/python/transcript.py"
+	cp "${repo_root}/providers/transcript/python/transcript.py" "${root}/caller/providers/transcript/python/transcript.py"
 	fct_python 'echo 3.12.7'
 	export PATH="${root}/bin:${PATH}"
 	# The list of checks comes from check.sh itself, so a new check needs no change here.
