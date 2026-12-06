@@ -5,7 +5,7 @@ Nicely distills a tool into `ncly` commands.
 Once distilled, the tool is a provider to Nicely.
 Provider replaces extension as the name of these commands, and the word extension is retired.
 A tool is only the external thing that a provider distills, such as a CLI or an HTTP API, and never the provider.
-The [glossary](../glossary.md) defines provider, tool, and distillation.
+The [glossary](../glossary/01-taxonomy.md) defines provider, tool, and distillation.
 
 The code, the contract, and the manifest keep the word extension until a later pull request renames them.
 That pull request comes after the first pilot of [D073](D073-providers-in-the-repository.md).

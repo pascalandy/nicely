@@ -17,7 +17,7 @@
 - Layer
   - Def.: a level of abstraction that depends only on the levels below it
   - Project note: platform, contract, services, core, and extensions, drawn in [architecture.md](../architecture.md#layers)
-  - Distinct from: a layer of a [stack](../glossary.md#planning), which `just check-layers` checks
+  - Distinct from: a layer of a [stack](../glossary/01-taxonomy.md#planning-plan), which `just check-layers` checks
 - Foundation
   - Def.: the lowest layer, which hides the outside world behind one interface
   - Project note: the platform
@@ -35,11 +35,11 @@
 - Plugin architecture
   - Def.: a small, stable core that extensions plug into. Mark Richards calls it the microkernel architecture
   - Project note: core and its extensions, as [D004](../decisions/D004-minimal-core.md) decides. Nicely's runs out of process: an extension registers through its manifest, and only the wire contract crosses the boundary
-  - Distinct from: a plugin, which Nicely calls an extension
+  - Distinct from: a plugin, which Nicely calls a provider, as [D070](../decisions/D070-provider.md) decides
 - Boundary
   - Def.: where one part stops and another starts. Only what an interface allows crosses it. An in-process boundary separates code in one process, as in Pi. A process boundary separates programs
   - Project note: core and an extension meet at a process boundary. Core starts every extension as a child process, a bundled one included, as [D051](../decisions/D051-bundled-child-process.md) decides. A program that an extension runs sits behind another process boundary
-  - Distinct from: a [step boundary](../glossary.md#operations), a moment of record support
+  - Distinct from: a [step boundary](../glossary/01-taxonomy.md#runs-run), a moment of record support
 - Registration
   - Def.: how an extension tells its host what it adds. The host keeps it in a registry, and each place where an extension can add something is an extension point
   - Project note: an extension registers through its manifest, which core reads without starting it, as [Discovery](../contract/discovery.md) defines. Its extension points are its commands, its status command for doctor, its list commands for completion, its catalogs, and its skill
@@ -58,7 +58,7 @@
 - API
   - Def.: the functions and types that a part offers to the code that calls it
   - Project note: the SDK's public packages are the Go API of a Go extension. Between core and an extension, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../decisions/D040-wire-contract.md) decides
-  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go extension's [handlers](../glossary/architecture.md#definitions)
+  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go extension's [handlers](../glossary/01-taxonomy.md#architecture)
 - Implementation
   - Def.: how a part keeps the promise of its interface
   - Project note: the SDK implements the contract in Go

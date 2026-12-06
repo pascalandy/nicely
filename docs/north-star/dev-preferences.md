@@ -20,7 +20,7 @@ Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [
 - State each file's one question in its opening
 - Keep each meaning in one place and link from elsewhere
 - Keep each file within 2,500 tokens, its bytes divided by 4, and AGENTS.md within 1,250. `just limits` checks each commit and names skipped files in its [rules](../../tools/cmd/plan/limits.go)
-- Use one term per concept across code, docs, help, and commits. Add new terms, relations, and replaced words to glossary.md before use
+- Use one term per concept across code, docs, help, and commits. Add new terms, relations, and replaced words to the [glossary](glossary/README.md) before use
 - Link principles to decisions, with one file and index row per decision
 - Keep diagrams as Mermaid source in the doc they explain
 

@@ -1,0 +1,112 @@
+# Guardrails
+
+## Core (core:)
+
+- G-answer-agrees-with-exit: an answer is `ok` only with exit code 0, and only exit 75 permits an automatic retry
+  - Type: invariant
+  - Scope: `core:Answer`
+  - Formal: answer.ok == (answer.exit == 0)
+  - On violation: block
+  - Enforced by: `contract.CheckAnswer`, `TestTheAnswerCheckAndAnswerSchemaAgree`
+  - Why: an agent acts on the exit code, so a wrong one repeats a paid call or stops a good one
+- G-doctor-installs-nothing: doctor checks the machine and installs nothing. A failed check names its fix in its hint
+  - Type: policy
+  - On violation: block
+  - Enforced by: documented only
+  - Why: principle 6. The human applies each fix
+- G-grant-per-provider: a provider receives a key only after a human grants that key to that provider at its path
+  - Type: policy
+  - On violation: block
+  - Enforced by: `keyVars`, `testdata/script/grant_dispatch.txtar`
+  - Why: principle 5 and D030. A provider is trusted code, but each key reaches it one grant at a time
+- G-keys-out-of-logs: no key appears in a log, a run record, or a commit
+  - Type: policy
+  - On violation: block
+  - Enforced by: `scripts/gitleaks-rules.sh`, `lefthook.yml`
+  - Why: RULES.md asks it, and a key in a log leaves the keychain for good
+- G-provider-adds-only: a provider declares commands only under its own root, and never replaces or changes another command
+  - Type: invariant
+  - Scope: `core:Provider`
+  - On violation: block
+  - Enforced by: `testdata/script/extension_discovery.txtar`, `testdata/script/extension_shared_conflicts.txtar`
+  - Why: principle 13 and D044. Two owners of one command would make dispatch ambiguous
+- G-provider-named-after-tool: a provider takes its tool's name in one word. A first-party provider that spans several tools takes a job name
+  - Type: policy
+  - On violation: human review
+  - Enforced by: documented only
+  - Why: D071. An agent that knows the tool finds the provider under the same word
+  - Note: the contract keeps `domain` and `name`, and forbids tool names, until the contract change
+
+## Distillation (distill:)
+
+- G-fact-fields-by-kind: a sourced fact names its source, its revision, and the part read. An unknown fact names the spec ID of an open line
+  - Type: shape
+  - On violation: block
+  - Enforced by: `intakeProblems`
+  - Why: a link alone is no evidence of a read
+- G-index-lists-own-operations: the operation index of a tool lists each tool operation of that tool once, and nothing else
+  - Type: invariant
+  - Scope: `distill:OperationIndex`
+  - On violation: block
+  - Enforced by: documented only
+  - Why: one row per tool operation shows what the provider still lacks, as in Alchemy's method
+- G-index-row-evidence: a blocked row quotes the exact error. An out-of-scope row gives a reason from the closed list
+  - Type: shape
+  - On violation: block
+  - Enforced by: documented only
+  - Why: a row without its evidence hides work that remains
+- G-reviewer-other-session: a readiness review runs in a recorded session that differs from each author's session
+  - Type: policy
+  - On violation: block
+  - Enforced by: documented only
+  - Why: D069. An author does not review its own work
+  - Note: D069 specifies the recording, and #451 adds its enforcement
+- G-tested-needs-live-test: a row is `tested` only after a live test against the real tool passes
+  - Type: provenance
+  - On violation: block
+  - Enforced by: documented only
+  - Why: the live tool is the authority on what it does, before its documentation
+- G-verdict-agrees-with-findings: Ready leaves no unfixed block or warn finding and no stated limit. Ready with stated limits leaves no unfixed block finding
+  - Type: shape
+  - On violation: block
+  - Enforced by: `verdictProblems`
+  - Why: issues #409 and #417 found verdicts that their findings did not support
+
+## Runs (run:)
+
+- G-dry-run-changes-nothing: a dry run shares preparation with execution and writes nothing outside Nicely's cache
+  - Type: policy
+  - On violation: block
+  - Enforced by: `testdata/script/dry_run_conformance.txtar`
+  - Why: principle 4 and D034. An agent dry-runs a command to learn what it would do
+- G-no-unsafe-repeat: a repeated call with the same run ID never repeats an effect that is not safe to repeat
+  - Type: policy
+  - On violation: block
+  - Enforced by: `safeToRepeat`
+  - Why: an uncertain paid result never permits a second charge
+
+## Agents (agent:)
+
+- G-agent-acts-on-code: an agent acts on `code`, `next`, and the exit code, and never on `message` or `hint`
+  - Type: policy
+  - On violation: warn
+  - Enforced by: documented only
+  - Why: principle 3. Translation changes the text, and never the code
+- G-human-logs-in-keys: an agent never logs in or grants a key. It relays the hint, and the human runs the command in a terminal
+  - Type: policy
+  - On violation: block
+  - Enforced by: `TERMINAL_REQUIRED`
+  - Why: principle 5. Keys stay with the human
+
+## Planning (plan:)
+
+- G-card-table-agrees: a done card depends only on done cards, and an agent card links what to read and what proves it
+  - Type: shape
+  - On violation: block
+  - Enforced by: `checkCard`
+  - Why: `just next` serves the cards in order, so a broken table serves the wrong card
+- G-decision-has-index-row: a decision file is `D0NN-<slug>.md`, starts with `# D0NN <title>`, and has a row in the index
+  - Type: shape
+  - On violation: block
+  - Enforced by: `checkDecisions`
+  - Why: agents find a decision through the index of decisions/README.md
