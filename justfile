@@ -82,6 +82,7 @@ test *args:
     bash scripts/preflight-test.sh
     bash scripts/scenario-test.sh
     bash scripts/install-test.sh
+    bash scripts/fleet-apply-test.sh
 
 # Check the TLA+ models of verification/tlc.json with the pinned TLC, then write their record. A local jar needs the pinned SHA-256 too
 [group('checks')]
@@ -203,3 +204,7 @@ signoff-layers *branches:
 [positional-arguments]
 merge *args:
     @exec uv run ~/.claude/skills/fleet/scripts/fleet_merge.py --method fast-forward "$@"
+
+# Install this checkout when its commit moved since the last install here; fleet-pull runs it after each pull of the clone
+fleet-apply:
+    @exec bash scripts/fleet-apply.sh
