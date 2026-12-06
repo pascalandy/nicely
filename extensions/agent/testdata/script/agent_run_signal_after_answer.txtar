@@ -1,22 +1,22 @@
-# A SIGTERM that reaches ncly a few milliseconds after Codex exited 0 with its answer comes once
-# the work is finished. sdk/runner/runner.go still counts it as the stop of Codex, because it
-# lands within signalSettle after the exit. Stops and failures in spec.md keeps that finished
-# work: the call saves the verified answer and the completion, answers TERMINATED with the keys
-# of that answer, and a repeated call answers the saved answer and starts nothing. The stub codex
-# appends each call to $WORK/calls.log. As a task, it writes OK from the stub as its last message
-# and copies that file to $WORK/answered.txt. Under CODEX_TERM_AFTER_ANSWER, it first writes the
-# process ID and name of its parent, agent-external, and of the parent of that, the ncly that
-# exitcode started, to $WORK/chain.txt. Once the answer is written, it starts a background
-# process that sleeps 5 milliseconds and sends SIGTERM to that ncly, then exits 0 at once, so
-# the signal lands inside the 25 milliseconds of signalSettle. exitcode writes the exit code of
-# ncly.
+# A SIGTERM that stops Codex after it wrote its answer comes once the work is finished, even when
+# Codex then exits 0. Stops and failures in spec.md keeps that finished work: the call saves the
+# verified answer and the completion, answers TERMINATED with the keys of that answer, and a
+# repeated call answers the saved answer and starts nothing. The stub codex appends each call to
+# $WORK/calls.log. As a task, it writes OK from the stub as its last message and copies that file
+# to $WORK/answered.txt. Under CODEX_TERM_AFTER_ANSWER, it first writes the process ID and name of
+# its parent, agent-external, and of the parent of that, the ncly that exitcode started, to
+# $WORK/chain.txt. Once the answer is written, it sends SIGTERM to agent-external and waits. Only
+# agent-external then sends SIGTERM to the stub: sdk/runner/runner.go does so once the signal ends
+# its context while Codex runs. On that SIGTERM, the stub sends SIGTERM to the ncly that exitcode
+# started and exits 0. So the stop always comes before the exit of Codex, whatever the load of
+# the machine. exitcode writes the exit code of ncly.
 env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
 chmod 755 bin/codex
 onlyncly agent-external exitcode
 env RUNS=$WORK/.local/state/nicely/runs
 
-# SIGTERM just after Codex exited 0 with its answer: TERMINATED with exit 143 and the run_id. The
-# signal went to the ncly that exitcode started, and Codex wrote its answer before it exited
+# SIGTERM once Codex wrote its answer: TERMINATED with exit 143 and the run_id. The signal went to
+# agent-external and to the ncly that exitcode started, and Codex wrote its answer before it exited
 env CODEX_TERM_AFTER_ANSWER=1
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id s1 --json
 env CODEX_TERM_AFTER_ANSWER=
@@ -70,6 +70,14 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ -n "$CODEX_TERM_AFTER_ANSWER" ]; then
-  (/bin/sleep 0.005; kill -TERM "$host") < /dev/null > /dev/null 2>&1 &
+  # The SIGTERM that comes back is from agent-external, because the host has none yet. Short
+  # sleeps run the trap soon even when that SIGTERM comes just before a sleep starts.
+  trap 'kill -TERM "$host"; exit 0' TERM
+  kill -TERM "$PPID"
+  i=0
+  while [ "$i" -lt 300 ]; do
+    /bin/sleep 0.1
+    i=$((i + 1))
+  done
 fi
 exit 0

@@ -1,10 +1,13 @@
-# A SIGTERM that reaches ncly just after the engine reported its completed step and exited 0 comes
-# once the work is finished. The result folder holds the three files, so Cancellation in Programs
-# that ncly runs keeps that finished work: the call records the completion, answers TERMINATED
-# with the completed item, and a repeated call replays it and starts no engine. The real uv and
-# Python run the engine with the test launcher. Under NCLY_TEST_TERM_AFTER_EXIT, the launcher
-# starts a process once the engine answered. That process waits until uv exits, then sends
-# SIGTERM to the ncly that exitcode started. exitcode writes the exit code of ncly.
+# A SIGTERM that stops the engine after it reported its completed step comes once the work is
+# finished, even when the engine then exits 0. The result folder holds the three files, so
+# Cancellation in Programs that ncly runs keeps that finished work: the call records the
+# completion, answers TERMINATED with the completed item, and a repeated call replays it and
+# starts no engine. The real uv and Python run the engine with the test launcher. Under
+# NCLY_TEST_TERM_AFTER_ANSWER, the launcher waits until Go closes its stdin after that step. It
+# sends SIGTERM to transcript-external and waits until that signal comes back to Python. Then it
+# sends SIGTERM to the ncly that exitcode started and exits 0 at once. So the stop always comes
+# before the exit of the engine, whatever the load of the machine. exitcode writes the exit code
+# of ncly.
 env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
 env DEEPGRAM_API_KEY=
 mkdir bin
@@ -20,11 +23,11 @@ mkdir $STATE
 cp seed.jsonl test-keychain.jsonl
 exec /bin/sh -c 'printf "{\"format_version\":1,\"grants\":[{\"service\":\"deepgram\",\"domain\":\"transcript\",\"path\":\"%s\",\"granted_at\":\"2026-10-18T04:00:00Z\"}]}\n" "$DATA/ncly-transcript" > "$STATE/grants.json"'
 
-# SIGTERM just after the engine exited 0: TERMINATED with exit 143, and the completed item, its
-# transcript and its folder, in the answer
-env NCLY_TEST_TERM_AFTER_EXIT=1
+# SIGTERM once the engine reported its completed step: TERMINATED with exit 143, and the completed
+# item, its transcript and its folder, in the answer
+env NCLY_TEST_TERM_AFTER_ANSWER=1
 exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id e1 --json
-env NCLY_TEST_TERM_AFTER_EXIT=
+env NCLY_TEST_TERM_AFTER_ANSWER=
 grep '^143$' exit.txt
 ! stdout .
 answer stderr TERMINATED
