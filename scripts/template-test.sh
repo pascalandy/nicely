@@ -40,6 +40,8 @@ fct_main() {
 	source "${root}/scripts/template-repository-test.sh"
 	# shellcheck source=scripts/template-update-test.sh
 	source "${root}/scripts/template-update-test.sh"
+	# shellcheck source=scripts/template-bootstrap-test.sh
+	source "${root}/scripts/template-bootstrap-test.sh"
 	# shellcheck source=scripts/template-adoption-test.sh
 	source "${root}/scripts/template-adoption-test.sh"
 	# shellcheck source=scripts/template-input-test.sh
