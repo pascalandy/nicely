@@ -24,7 +24,7 @@ cd REPO && just install
 
 ## Build an extension
 
-Create the repository of a new extension from the extension template at VERSION. Replace VERSION with the release tag that `ncly --version` prints, such as `v0.24.0`. A development build prints a pseudo-version instead, such as `v0.24.1-0.20261030091907-8355631969d4`. For a pseudo-version, use its commit as VERSION: the 12 characters after its last hyphen, such as `8355631969d4`.
+To distill a tool into a provider, read `ncly skill view nicely-provider`; the template stays for existing extension repositories. Create the repository of a new extension from the extension template at VERSION. Replace VERSION with the release tag that `ncly --version` prints, such as `v0.24.0`. A development build prints a pseudo-version instead, such as `v0.24.1-0.20261030091907-8355631969d4`. For a pseudo-version, use its commit as VERSION: the 12 characters after its last hyphen, such as `8355631969d4`.
 
 ```sh
 uv tool run copier@9.19.1 copy --vcs-ref VERSION --defaults --data domain=DOMAIN --data name=NAME --data module=github.com/me/ncly-DOMAIN-NAME gh:pascalandy/nicely ncly-DOMAIN-NAME

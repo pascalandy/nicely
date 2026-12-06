@@ -16,15 +16,15 @@ Give the file and the line of each hit. "Looks fine" is not an answer. The verdi
 
 Run this section first. The other sections judge only the code that exists.
 
-- **Each tool operation has a row.** Count the operations of the source that `$P/intake.toml` names. For an OpenAPI document, run `jq '[.paths[] | keys[] | select(test("^(get|put|post|delete|options|head|patch|trace)$"))] | length' <openapi.json>`. For a CLI, walk each subcommand of its `--help` tree. Expect the count of rows of `$P/INDEX.md`
+- **Each tool operation has one row.** List the unique operations of the source that `$P/intake.toml` names, sorted, in `source.txt`. For an OpenAPI document, run `jq -r '.paths | to_entries[] | .key as $p | .value | keys[] | select(test("^(get|put|post|delete|options|head|patch|trace)$")) | "\(ascii_upcase) \($p)"' <openapi.json> | sort -u > source.txt`. For a CLI, walk its `--help` tree and write each command path, such as `remote add`, one per line. Then run `rg '^\|' $P/INDEX.md | tail -n +3 | cut -d '|' -f 2 | sed 's/^ *//; s/ *$//' | sort > index.txt`. Report each omission that `comm -23 source.txt index.txt` lists, and each duplicate that `uniq -d index.txt` lists. Expect neither. An `out-of-scope` operation keeps its row, with its reason
 - **No row is left to build.** Run `rg -c '\| (missing|implemented) \|' $P/INDEX.md`. Expect no output
 - **Each closed row has its evidence.** Run `rg -n '\| (blocked|out-of-scope) \|' $P/INDEX.md`. Expect the exact error on each `blocked` row. Expect a reason of step 3 of the skill on each `out-of-scope` row
-- **The index matches the commands.** Run `ncly describe <tool> --json`. Expect each `command` row to name a path of the answer, and each path to be in a row
+- **The index matches the commands.** Run `ncly describe <tool> --json`. Expect each `command` row to name a path of the answer. Expect each executable command path that exposes a tool operation to be in a row. List the other paths apart, each with its reason, such as the provider root, a group, or a support command of the provider alone
 - **The index follows the current skill.** Compare the `Skill:` line of `$P/INDEX.md` with `git log -1 --format=%H -- extensions/skill/nicely-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
 
 ## 1. Identity and home
 
-- **The name is the tool.** Run `rg -n '^(domain|name)\s*=' $P/manifest.toml`. Expect `domain = "<tool>"` and no `name`
+- **The name is the tool.** Run `awk '/^\[/{exit} /^(domain|name)[ \t]*=/' $P/manifest.toml`, which reads only the keys before the first table. Expect `domain = "<tool>"` and no `name`
 - **Own codes carry the prefix.** Run `rg -n '^code\s*=' $P/manifest.toml`. Expect each code to start with the uppercase name of the tool and `_`
 - **The provider stays in its folder.** Run `git diff --stat origin/main...HEAD -- . ":!$P"`. Expect only registration files, such as `scripts/install.sh`, each with a reason
 
@@ -46,8 +46,8 @@ Run this section first. The other sections judge only the code that exists.
 ## 4. Manifest and commands
 
 - **Describe answers.** Run `ncly describe <tool> --json`. Expect exit 0
-- **Each command declares itself.** Read each `[[commands]]` of `$P/manifest.toml`. Expect its `effects`, its result schema, and `requires.keys` for each key that the client reads
-- **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program
+- **Each command declares itself.** Read each `[[commands]]` of `$P/manifest.toml`. Expect its `effects`, its result schema unless the result is `text`, and `requires.keys` for each key that the client reads
+- **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
 - **A dry run changes nothing.** For each command that writes or bills, run it with `--dry-run --json` on the test target. Expect `pending_checks` in the answer, and the same test target before and after
 - **Each command is a bounded operation.** Read each handler. Expect no relay of arbitrary arguments to the tool
 - **Text lives in the catalog.** Run `rg -n 'fmt\.Errorf\("[A-Z]|[Mm]essage:\s*"|[Hh]int:\s*"' $P`. Expect each message and hint in `$P/locales/en.toml`
@@ -60,7 +60,7 @@ Run this section first. The other sections judge only the code that exists.
 
 ## 6. Live tests
 
-- **Each tested row has a test.** For each `tested` row, find the test that runs its command against the test target. Expect one for each row
+- **Each tested row has its own evidence.** For each `tested` row, cite the file and line of a passing assertion that exercised that tool operation on the test target. A test of a shared command proves only the operation that it exercised, so paging needs a result from the second page. A skipped test is no evidence. Expect a citation for each row
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
 - **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of the rules of the skill
