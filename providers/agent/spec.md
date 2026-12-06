@@ -2,7 +2,7 @@
 
 `agent` is an external provider, built as `ncly-agent` from this folder. It runs one trusted task through Codex. [M09](../../docs/milestones/M09-agent-profiles.md) added preparation and [M10](../../docs/milestones/M10-agent-run.md) added execution and inspection. It follows the [contract](../../docs/north-star/contract.md).
 
-[Deferred agent features](../../docs/backlog/XT-106-agent.md#later) include other harnesses, named profiles, providers, model discovery, a Codex API key, and post-run file comparison. They are not prerequisites of this provider.
+[Deferred agent features](../../docs/backlog/XT-106-agent.md#later) include other harnesses, named profiles, vendors, model discovery, a Codex API key, and post-run file comparison. They are not prerequisites of this provider.
 
 ## Install
 
@@ -64,7 +64,7 @@ effort = "medium"
 max_depth = 2
 ```
 
-The manifest declares `agent.model`, `agent.effort`, and `agent.max_depth`. `max_depth` is a positive integer. There is no profile registry, harness selector, or provider selector. Future settings require their own demonstrated use.
+The manifest declares `agent.model`, `agent.effort`, and `agent.max_depth`. `max_depth` is a positive integer. There is no profile registry, harness selector, or vendor selector. Future settings require their own demonstrated use.
 
 ## Codex invocation
 

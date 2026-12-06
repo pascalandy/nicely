@@ -105,8 +105,8 @@ func checkNames(path string, c Command) error {
 	return nil
 }
 
-// checkValuesFrom checks each argument or value-taking flag's provider command, key, and field.
-// A provider beneath this provider root must name a qualifying command of this manifest.
+// checkValuesFrom checks each argument or value-taking flag's list command, key, and field.
+// A list command beneath this provider root must name a qualifying command of this manifest.
 func (m Manifest) checkValuesFrom(path string, c Command) error {
 	type named struct {
 		name string

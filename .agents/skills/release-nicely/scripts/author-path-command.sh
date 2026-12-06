@@ -160,7 +160,7 @@ EOF
 		fct_fail '#324: the scenario accepts the placeholder without its required behavior'
 		return
 	fi
-	if ! grep -q 'FAIL: TestProvider/author_path' "${scratch}/scenario-red.log" ||
+	if ! grep -q 'FAIL: TestExtension/author_path' "${scratch}/scenario-red.log" ||
 		! grep -q 'no match for.*message.*ready' "${scratch}/scenario-red.log"; then
 		cat "${scratch}/scenario-red.log" >&2
 		fct_fail '#324: the scenario fails for a reason other than the missing greeting'

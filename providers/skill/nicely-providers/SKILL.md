@@ -37,7 +37,7 @@ Then build each command with the `nicely-provider-template` skill of the new rep
 ## Update a provider repository
 
 Run `just update VERSION` on a clean, committed Git tree.
-Replace VERSION with the target Nicely tag, such as `v0.24.0`.
+Replace VERSION with a target Nicely tag released after `v0.27.0`.
 
 For an older repository, bootstrap from its root when its update recipe holds a script or cannot find the updater:
 

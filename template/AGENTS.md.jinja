@@ -73,7 +73,7 @@ After Copier creates the repository, run `go mod tidy` once, which writes `go.su
 ### Update an older repository
 
 For a repository whose update recipe holds a script, run the target updater directly.
-Replace VERSION with the target Nicely tag, such as `v0.24.0`:
+Replace VERSION with a target Nicely tag released after `v0.27.0`:
 
 ```sh
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"

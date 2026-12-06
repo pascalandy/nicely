@@ -11,7 +11,7 @@ This uses the target's updater and dependency replacements, even when the reposi
 An older recipe cannot change during its own run.
 For a repository rendered before this recipe, the bootstrap runs the target program directly.
 A recipe rendered before the updater moved to `sdk/providerrepo` names its old path, so its repository uses the bootstrap too.
-Replace VERSION with the target tag, such as `v0.24.0`, from the provider repository:
+Replace VERSION with a target tag released after `v0.27.0`, from the provider repository:
 
 ```sh
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"

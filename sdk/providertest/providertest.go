@@ -65,7 +65,7 @@ import (
 // provider is e. It reports each broken link, then runs each scenario as a
 // subtest of t.
 //
-//	func TestProvider(t *testing.T) { providertest.Run(t, Provider) }
+//	func TestExtension(t *testing.T) { providertest.Run(t, Provider) }
 func Run(t *testing.T, e provider.Provider) {
 	t.Helper()
 	if err := provider.Check(e); err != nil {

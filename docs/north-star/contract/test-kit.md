@@ -7,7 +7,7 @@ The kit matches the complete root when it checks scenario coverage and skill com
 This part says what the SDK's test kit runs and checks in a provider repository, as [D063](../decisions/D063-sdk-test-kit.md) decides. The kit is the package `sdk/providertest`. `go test ./...` runs it with no Nicely checkout and no import of core's `internal/`. One test of the repository calls it:
 
 ```go
-func TestProvider(t *testing.T) { providertest.Run(t, Provider) }
+func TestExtension(t *testing.T) { providertest.Run(t, Provider) }
 ```
 
 ## What it runs

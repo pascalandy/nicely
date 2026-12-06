@@ -6,7 +6,8 @@ The rename of [D070](D070-provider.md) lands now, before the first pilot of [D07
 1. The first pull request renames paths, packages, identifiers, skills, and docs. It changes no wire name.
 2. Contract version 2 renames the wire names, such as `EXTENSION_INVALID`, and merges the manifest keys `domain` and `name`.
 
-Until contract version 2, the wire names keep the word extension.
+Until contract version 2, the wire names keep the word extension, and so does `TestExtension`, the test that `just signoff` replays at recorded commits.
+The design vocabulary also trades the generic term extension for plugin, so the word leaves the docs.
 
 **Why.** Two words for one thing confuse the owner while he reads the code and the docs.
 A pilot written under the old names would need the same rename later.

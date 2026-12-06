@@ -15,7 +15,7 @@ const ScenarioEnv = "NCLY_TEST_SCENARIO"
 // ScenarioRun is the -run pattern of go test that selects only the scenario
 // testdata/script/<name>.txtar.
 func ScenarioRun(name string) string {
-	return "^TestProvider$/^" + name + "$"
+	return "^TestExtension$/^" + name + "$"
 }
 
 // scenarioName is the form of the name of a scenario, which [first_run] of
@@ -25,7 +25,7 @@ var scenarioName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]*$`)
 
 // scenarioArgs gives the go test arguments that run the scenario
 // testdata/script/<name>.txtar. The test kit runs each scenario as a subtest
-// of TestProvider, as test-kit.md in the contract says.
+// of TestExtension, as test-kit.md in the contract says.
 func scenarioArgs(name string) []string {
 	return []string{"-run", ScenarioRun(name), "./..."}
 }
