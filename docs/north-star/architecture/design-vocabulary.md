@@ -58,7 +58,7 @@
 - API
   - Def.: the functions and types that a part offers to the code that calls it
   - Project note: the SDK's public packages are the Go API of a Go extension. Between core and an extension, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../decisions/D040-wire-contract.md) decides
-  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go extension's [handlers](architecture.md#definitions)
+  - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go extension's [handlers](../glossary/architecture.md#definitions)
 - Implementation
   - Def.: how a part keeps the promise of its interface
   - Project note: the SDK implements the contract in Go

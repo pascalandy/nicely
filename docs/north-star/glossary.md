@@ -171,7 +171,7 @@ See [Acceptance](glossary/acceptance.md).
 
 ## Design vocabulary
 
-See [Design vocabulary](glossary/design-vocabulary.md).
+See [Design vocabulary](architecture/design-vocabulary.md).
 
 ## Terms to avoid as canonical forms
 

@@ -13,7 +13,7 @@ Nicely is a small core, and everything it does for a user is an extension, in th
 
 ## Layers
 
-The parts form layers. Each box names its layer, what it holds, and, in italics, the design word for its role, as the [glossary](glossary/design-vocabulary.md) defines it.
+The parts form layers. Each box names its layer, what it holds, and, in italics, the design word for its role, as [Design vocabulary](architecture/design-vocabulary.md) defines it.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "wrappingWidth": 600, "subGraphTitleMargin": {"top": 8, "bottom": 12}}}}%%
