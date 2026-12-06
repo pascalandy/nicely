@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # fleet-apply-test.sh proves just fleet-apply for just test: a new commit installs ncly and records
-# that commit, the same commit installs nothing, and another recorded commit installs again. It runs
-# on macOS and Linux, with bash 3.2.
+# that commit, the same commit installs nothing, and another recorded commit installs again. A ncly
+# from Homebrew alone stays, and a build beside it is kept current. A stub brew stands for Homebrew.
+# It runs on macOS and Linux, with bash 3.2.
 set -Eeuo pipefail
 trap 'printf "%s: line %s failed: %s\n" "${BASH_SOURCE[0]##*/}" "${LINENO}" "${BASH_COMMAND}" >&2' ERR
 
@@ -25,7 +26,7 @@ fct_apply() {
 	local status=0 last
 	test_case="${1}"
 	XDG_BIN_HOME="${root}/bin" XDG_DATA_HOME="${root}/data" XDG_STATE_HOME="${root}/state" \
-		just --justfile "${repo_root}/justfile" --working-directory "${repo_root}" fleet-apply >"${root}/output" 2>&1 </dev/null || status=$?
+		PATH="${root}/stub:${PATH}" just --justfile "${repo_root}/justfile" --working-directory "${repo_root}" fleet-apply >"${root}/output" 2>&1 </dev/null || status=$?
 	if [[ "${status}" != 0 ]]; then
 		cat "${root}/output" >&2
 		fct_fail "just fleet-apply exited ${status}"
@@ -41,6 +42,9 @@ fct_main() {
 	root="$(mktemp -d "${TMPDIR:-/tmp}/ncly-fleet-apply-test.XXXXXXXX")"
 	trap fct_cleanup EXIT
 	marker="${root}/state/nicely/installed-commit"
+	mkdir -p "${root}/stub" "${root}/brew/bin"
+	printf '#!/usr/bin/env bash\necho "%s"\n' "${root}/brew" >"${root}/stub/brew"
+	chmod 755 "${root}/stub/brew"
 
 	# A machine with no install gets ncly, its extensions, and the record of the commit.
 	fct_apply "first install" "installed ${head:0:8}"
@@ -58,6 +62,17 @@ fct_main() {
 	fct_apply "new commit" "installed ${head:0:8}"
 	[[ -x "${root}/bin/ncly" ]] || fct_fail "the new commit installed no ncly"
 	[[ "$(<"${marker}")" == "${head}" ]] || fct_fail "the record holds $(<"${marker}"), not ${head}"
+
+	# A build beside a ncly from Homebrew is kept current.
+	touch "${root}/brew/bin/ncly"
+	printf '%s\n' 0000000000000000000000000000000000000000 >"${marker}"
+	fct_apply "build beside Homebrew" "installed ${head:0:8}"
+
+	# A ncly from Homebrew alone stays alone, and no commit is recorded.
+	rm -r "${root:?}/bin" "${root:?}/state"
+	fct_apply "Homebrew alone" "skipped: Homebrew installs ncly here"
+	[[ ! -e "${root}/bin/ncly" ]] || fct_fail "a build shadows the ncly from Homebrew"
+	[[ ! -e "${marker}" ]] || fct_fail "a skipped install recorded a commit"
 }
 
 fct_main "$@"
