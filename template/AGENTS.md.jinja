@@ -79,6 +79,8 @@ Replace VERSION with a target Nicely tag released after `v0.27.0`:
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"
 ```
 
+A repository rendered at `v0.27.0` or earlier stops at `go mod tidy` while its own Go files import `sdk/extension`, `sdk/extensiontest`, or `sdk/extensionrepo`.
+Rename them to `sdk/provider`, `sdk/providertest`, and `sdk/providerrepo`, rename `Extension` to `Provider`, then rerun the bootstrap command with `--continue`.
 The updater keeps your dependencies and reconciles Nicely's replacements in `go.mod`.
 On a Copier conflict, resolve each file and mark it with `git add`.
 Remove each `.rej` file, then run the printed bootstrap command with `--continue`.

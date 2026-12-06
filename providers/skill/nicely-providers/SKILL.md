@@ -36,8 +36,7 @@ Then build each command with the `nicely-provider-template` skill of the new rep
 
 ## Update a provider repository
 
-Run `just update VERSION` on a clean, committed Git tree.
-Replace VERSION with a target Nicely tag released after `v0.27.0`.
+Run `just update VERSION` on a clean, committed Git tree, with a target Nicely tag released after `v0.27.0` as VERSION.
 
 For an older repository, bootstrap from its root when its update recipe holds a script or cannot find the updater:
 
@@ -45,6 +44,7 @@ For an older repository, bootstrap from its root when its update recipe holds a 
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"
 ```
 
+A repository rendered at `v0.27.0` or earlier stops at `go mod tidy` while its own Go files import `sdk/extension`, `sdk/extensiontest`, or `sdk/extensionrepo`. Rename them to `sdk/provider`, `sdk/providertest`, and `sdk/providerrepo`, rename `Extension` to `Provider`, then rerun the bootstrap command with `--continue`.
 On a conflict, resolve each file and mark it with `git add`.
 Remove each `.rej` file, then run the printed bootstrap command with `--continue`.
 Success ends with `just check`.

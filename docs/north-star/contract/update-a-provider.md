@@ -17,6 +17,9 @@ Replace VERSION with a target tag released after `v0.27.0`, from the provider re
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"
 ```
 
+A repository rendered at `v0.27.0` or earlier stops at `go mod tidy` while its own Go files import `sdk/extension`, `sdk/extensiontest`, or `sdk/extensionrepo`.
+Rename them to `sdk/provider`, `sdk/providertest`, and `sdk/providerrepo`, rename `Extension` to `Provider`, then rerun the bootstrap command with `--continue`.
+
 The updater accepts only `vX.Y.Z` tags and an absolute repository path.
 Every program it starts gets an explicit environment, with every `GIT_*` variable of the caller removed.
 The same helpers serve repository checks, `just contract`, and readiness Git probes.
