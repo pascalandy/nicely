@@ -12,7 +12,7 @@ Until then, [Extension identity](../contract/extension-identity.md) keeps the sp
 **Why.** An agent that knows a tool finds its provider under the same word.
 A family word such as `video` hides which tool answers a command.
 
-**Revises.** [D003](D003-domain-first.md) keeps `ncly <name> [<resource>] <verb>`, and its first word becomes the provider's name.
+**Revises.** [D003](D003-domain-first.md) keeps `ncly <name> [<resource>] <verb>`, where `<name>` is the provider's name.
 [D064](D064-shared-domains.md) and its milestone [M23](../../milestones/M23-shared-domains.md) retire, because each provider owns its whole root.
 
 **Rejected.** A family and a job name for every provider, as D064 chose.

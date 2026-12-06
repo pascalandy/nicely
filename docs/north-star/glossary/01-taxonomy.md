@@ -115,7 +115,7 @@
 ### Publication
 
 - Acceptance case
-  - Def: a scenario whose independent reader compares a command's output with a reference and rejects a bad variant
+  - Def: a scenario that compares an independent reader's output with a reference and checks that a bad variant fails
 - Commit
   - Def: the link or rename that makes a destination hold the new file
   - Is not: a Git commit
