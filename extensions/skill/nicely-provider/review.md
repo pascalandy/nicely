@@ -2,7 +2,7 @@
 
 A new agent that wrote none of the provider runs this review, at step 7 of the `nicely-provider` skill. `ncly skill view nicely-provider` prints that skill. `ncly` serves no copy of this file, so read it in the Nicely checkout that holds the provider.
 
-The checks need `rg` and `jq`: `rg --version` and `jq --version` confirm them. Run every check from the root of the checkout, after `P=providers/<tool>`. A search finds candidates, so read each hit. `<client>` is the glob of the client's files, such as `client/**`.
+The checks need `rg` and `jq`: `rg --version` and `jq --version` confirm them. A package manager installs both, such as `brew install ripgrep jq`. Run every check from the root of the checkout, after `P=providers/<tool>`. A search finds candidates, so read each hit. `<client>` is the glob of the client's files, such as `client/**`.
 
 Report one row per check, in this form:
 
