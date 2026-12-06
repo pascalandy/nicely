@@ -35,7 +35,7 @@ ex:jellyfinName a core:ProviderName .
 ex:jellyfin core:distills ex:jellyfinApi .
 ex:jellyfin core:manifest ex:jellyfinManifest .
 ex:jellyfinManifest core:declares ex:itemList .
-ex:itemList core:actsOn ex:item .
+ex:itemList core:actsOn ex:jellyfinItem .
 ex:itemList core:verb ex:list .
 ex:itemList core:needs ex:jellyfinService .
 ex:itemList core:offers core:DryRunMode .

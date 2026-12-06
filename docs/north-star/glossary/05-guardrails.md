@@ -78,7 +78,7 @@
 - G-dry-run-changes-nothing: a dry run shares preparation with execution and writes nothing outside Nicely's cache
   - Type: policy
   - On violation: block
-  - Enforced by: `sdk/extensiontest/paired.go`
+  - Enforced by: `sdk/extensiontest/paired.go`, `sdk/extensiontest/predicts.go`
   - Why: principle 4 and D034. An agent dry-runs a command to learn what it would do
   - Note: partial, because each scenario chooses its cases
 - G-no-unsafe-repeat: a repeated call with the same run ID never repeats an effect that is not safe to repeat
