@@ -1,0 +1,55 @@
+# Two probes of one run lock never see each other as an execution. Record format in
+# docs/north-star/contract/record-format.md says that inspection and dry run try the run lock,
+# and Records and replay in the agent spec says that a dry run answers TEMPORARY "while another
+# process holds the run". holdlock with shared holds the lock as another probe does, and holdlock
+# alone holds it as an execution does. bin/codex is the stub codex of run_id_other_command.txtar.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+chmod 755 bin/codex
+install agent
+onlyncly agent-external holdlock
+env CODEX_ANSWER='OK from Codex'
+env RUNS=$WORK/.local/state/nicely/runs
+
+# One completed run, r1
+exec ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+stdout '"answer":"OK from Codex".*"run_id":"r1"'
+
+# While another probe holds the lock, the view answers active false, and the dry run plans reuse
+! exec holdlock $RUNS/r1.lock probe shared &
+waitfile probe
+exec ncly run view r1 --json
+stdout '"active":false'
+exec ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --dry-run --json
+stdout '"steps":\[\{"id":"codex","action":"reuse"\}\]'
+kill
+wait
+
+# While an execution holds the lock, the view answers active true, and the call and its dry run
+# exit 75 with TEMPORARY and start no Codex
+! exec holdlock $RUNS/r1.lock held &
+waitfile held
+exec ncly run view r1 --json
+stdout '"active":true'
+exits 75 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --dry-run --json
+answer stderr TEMPORARY
+exits 75 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+answer stderr TEMPORARY
+kill
+wait
+grep -count=2 '(?m)^(--version|exec )' $TMPDIR/calls.log
+
+-- bin/codex --
+#!/bin/sh
+echo "$*" >> "$TMPDIR/calls.log"
+if [ "$1" = --version ]; then
+  echo "codex-cli 0.163.0"
+  exit 0
+fi
+/bin/cat > /dev/null
+out=
+while [ $# -gt 0 ]; do
+  if [ "$1" = --output-last-message ]; then out=$2; fi
+  shift
+done
+echo '{"type":"turn.completed"}'
+printf '%s' "$CODEX_ANSWER" > "$out"

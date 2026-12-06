@@ -1,0 +1,92 @@
+# Without an absolute state folder, a recorded command and ncly run answer CONFIG_INVALID before
+# any effect. A runs folder in the current folder would let the same --run-id start a second paid
+# task from another folder. HOME is relative or empty, and XDG_STATE_HOME is empty or relative.
+# The stub codex appends each task to $TMPDIR/task.log.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+env DEEPGRAM_API_KEY=
+env NCLY_TEST_UV_CACHE=$WORK/cache
+env NCLY_TEST_LAUNCHER=$WORK/unused.py
+chmod 755 bin/codex
+onlyncly agent-external transcript-external
+install agent
+install transcript
+mkdir a b out
+env HOME=home
+env XDG_STATE_HOME=
+env MESSAGE='"code":"CONFIG_INVALID","message":"No state folder holds the records of runs, because neither HOME nor XDG_STATE_HOME is an absolute path\.","hint":"Set HOME or XDG_STATE_HOME to an absolute path\."'
+
+# The same call with the same --run-id, from two folders, starts no Codex task and names no run
+cd a
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+answer stderr CONFIG_INVALID
+stderr $MESSAGE
+! stderr run_id
+cd $WORK/b
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+answer stderr CONFIG_INVALID
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --json
+answer stderr CONFIG_INVALID
+! stderr run_id
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --dry-run --json
+answer stderr CONFIG_INVALID
+stderr $MESSAGE
+
+# So does an empty HOME, and a relative XDG_STATE_HOME, which counts as unset
+env HOME=
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+answer stderr CONFIG_INVALID
+env HOME=home
+env XDG_STATE_HOME=state
+exits 78 ncly agent run 'Review this branch' --tools --model m1 --run-id r1 --json
+answer stderr CONFIG_INVALID
+env XDG_STATE_HOME=
+
+# A transcription refuses before its lock, with or without --run-id, and so does its dry run
+exits 78 ncly transcript run youtube --url https://youtu.be/abc --output $WORK/out --run-id t1 --json
+answer stderr CONFIG_INVALID
+stderr $MESSAGE
+! stderr run_id
+exits 78 ncly transcript run youtube --url https://youtu.be/abc --output $WORK/out --json
+answer stderr CONFIG_INVALID
+exits 78 ncly transcript run youtube --url https://youtu.be/abc --output $WORK/out --run-id t1 --dry-run --json
+answer stderr CONFIG_INVALID
+exits 78 ncly transcript run youtube --url https://youtu.be/abc --output $WORK/out --dry-run --json
+answer stderr CONFIG_INVALID
+
+# ncly run reads no runs folder of the current folder
+exits 78 ncly run list --json
+answer stderr CONFIG_INVALID
+stderr $MESSAGE
+exits 78 ncly run view r1 --json
+answer stderr CONFIG_INVALID
+
+# No call created a runs folder, a state folder, or a result
+! exists $WORK/a/runs
+! exists $WORK/b/runs
+! exists $WORK/b/home
+! exists $WORK/b/state
+! exists $WORK/.local/state
+! exists $TMPDIR/task.log
+exec /bin/sh -c '[ -z "$(/usr/bin/find "$WORK/out" -mindepth 1)" ]'
+
+# The text of this error comes from the catalogs
+exits 78 ncly --lang en-XA agent run 'Review this branch' --tools --model m1 --run-id r1
+pseudo stderr
+exits 78 ncly --lang en-XA run list
+pseudo stderr
+
+-- bin/codex --
+#!/bin/sh
+if [ "$1" = --version ]; then
+  echo "codex-cli 0.163.0"
+  exit 0
+fi
+echo "$*" >> "$TMPDIR/task.log"
+/bin/cat > /dev/null
+out=
+while [ $# -gt 0 ]; do
+  if [ "$1" = --output-last-message ]; then out=$2; fi
+  shift
+done
+echo '{"type":"turn.completed"}'
+printf 'OK from Codex' > "$out"

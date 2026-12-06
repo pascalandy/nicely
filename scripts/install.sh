@@ -65,11 +65,35 @@ if [[ -n "$stage_bin" ]]; then
 	mv -f "$stage_bin/ncly" "$bin/ncly"
 	echo "installed $bin/ncly"
 fi
+# put_back moves each sidecar of $1 that the stage kept back over what replaced it, then fails.
+# A sidecar that cannot go back keeps the stage, and the error names it.
+put_back() {
+	local file kept="" lost=""
+	for file in "$1.toml" "$1.locales" "$1.skill"; do
+		[[ -e "$stage/previous-$file" || -L "$stage/previous-$file" ]] || continue
+		# mv would move the previous folder into a folder that stayed in its place.
+		if [[ -e "$extensions/$file" ]] && ! mv -f "$extensions/$file" "$stage/$file"; then
+			lost=1
+			continue
+		fi
+		mv -f "$stage/previous-$file" "$extensions/$file" || lost=1
+	done
+	if [[ -n "$lost" ]]; then
+		kept="$stage"
+		stage=""
+		die "$kept keeps the previous files that could not go back"
+	fi
+	exit 1
+}
 # bash 3.2, as macOS ships it, rejects an empty array under set -u without this form.
 for name in ${names[@]+"${names[@]}"}; do
-	rm -rf "${extensions:?}/$name.locales" "${extensions:?}/$name.skill"
+	for file in "$name.toml" "$name.locales" "$name.skill"; do
+		if [[ -e "$extensions/$file" || -L "$extensions/$file" ]]; then
+			mv -f "$extensions/$file" "$stage/previous-$file" || put_back "$name"
+		fi
+	done
 	for file in "$name.toml" "$name.locales" "$name.skill" "$name"; do
-		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$extensions/$file"; fi
+		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$extensions/$file" || put_back "$name"; fi
 	done
 	echo "installed $extensions/$name"
 done

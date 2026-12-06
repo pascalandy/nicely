@@ -75,3 +75,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D067](D067-share-verification-rules.md) | Share verification rules and keep extension facts |
 | [D068](D068-verification-map.md) | Map each check to an owner and a level |
 | [D069](D069-recorded-sessions.md) | Record the sessions of authors and reviewers |
+| [D070](D070-sighup-as-sigterm.md) | Handle SIGHUP as SIGTERM |

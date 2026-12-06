@@ -20,6 +20,11 @@ counts as unset:
   upload. It writes the process IDs of Python and of uv, its parent, to
   $WORK/engine.pid and $WORK/uv.pid, then waits until $WORK/release exists,
   for at most 60 seconds
+- NCLY_TEST_TERM_AFTER_ANSWER=1 makes the launcher wait, once the engine
+  answered, until Go closes stdin. It sends SIGTERM to the extension above
+  uv and waits until that SIGTERM comes back to Python. Then it sends
+  SIGTERM to the ncly above the extension, ignores later ones, and exits at
+  once
 
 It appends one line per start to $WORK/starts.log, one per download to
 $WORK/downloads.log, and one per upload to $WORK/uploads.log, without the
@@ -30,8 +35,12 @@ from __future__ import annotations
 
 import os
 import shutil
+import signal
+import subprocess
 import sys
+import threading
 import time
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +62,47 @@ def pause() -> None:
         if (work / "release").exists():
             return
         time.sleep(0.05)
+
+
+def ps(field: str, pid: int) -> str:
+    return subprocess.run(
+        ["/bin/ps", "-o", f"{field}=", "-p", str(pid)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def lines(stream: Iterable[str], closed: threading.Event) -> Iterator[str]:
+    yield from stream
+    closed.set()
+
+
+def term_after_answer(closed: threading.Event) -> None:
+    uv = os.getppid()
+    extension = int(ps("ppid", uv))
+    host = extension
+    while os.path.basename(ps("comm", host)) != "ncly":
+        host = int(ps("ppid", host))
+    # Go closes stdin once it took the terminal step, and then waits for
+    # the exit.
+    closed.wait(30)
+    back: list[int] = []
+
+    def on_term(signum: int, _frame: object) -> None:
+        back.append(signum)
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+
+    signal.signal(signal.SIGTERM, on_term)
+    os.kill(extension, signal.SIGTERM)
+    # Until ncly gets a signal, only the runner of the extension sends
+    # SIGTERM here, directly and through uv, once the signal ends its
+    # context.
+    for _ in range(3000):
+        if back:
+            break
+        time.sleep(0.01)
+    os.kill(host, signal.SIGTERM)
 
 
 def answer(request: httpx.Request) -> httpx.Response:
@@ -102,7 +152,17 @@ def main() -> int:
     transcript.download_audio = download_audio
     httpx.post = post
     transcript.configure_logging()
-    return transcript.main()
+    term = bool(os.environ.get("NCLY_TEST_TERM_AFTER_ANSWER"))
+    closed = threading.Event()
+    stdin: Iterable[str] = lines(sys.stdin, closed) if term else sys.stdin
+    code = transcript.main(stdin)
+    if term:
+        term_after_answer(closed)
+        # In the test binary, ncly force-stops what still runs 2 seconds after
+        # its signal, so Python skips its shutdown.
+        sys.stdout.flush()
+        os._exit(code)
+    return code
 
 
 if __name__ == "__main__":

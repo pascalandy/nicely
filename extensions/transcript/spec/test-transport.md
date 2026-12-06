@@ -16,6 +16,9 @@ It appends to `$WORK/starts.log`, `downloads.log`, and `uploads.log`, and never 
 `NCLY_TEST_DOWNLOAD=temporary` or `failed` fails the download, and `NCLY_TEST_COOKIES=skipped` adds the cookie warning.
 `NCLY_TEST_DEEPGRAM_BODY=garbage` answers 200 with no JSON. An empty variable counts as unset.
 `NCLY_TEST_PAUSE=upload` writes the process IDs of Python and uv, then answers the upload once `$WORK/release` exists.
+`NCLY_TEST_TERM_AFTER_ANSWER=1` waits, once the engine answered, until Go closes stdin.
+The launcher then sends SIGTERM to the extension above uv and waits until that signal comes back.
+Then it sends SIGTERM to `ncly` and exits at once.
 `NCLY_TEST_BOUNDARY` takes `<boundary>@<n>` to kill at the n-th time of a boundary, such as the intent of a second candidate.
 
 The real-uv scenarios use a test-owned uv cache outside `$WORK`, which only the test binary sets.

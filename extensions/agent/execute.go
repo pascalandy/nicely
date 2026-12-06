@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -46,12 +45,6 @@ const (
 	answerTo = "answer.txt"
 )
 
-// store is the runs folder of the state folder.
-func store() record.Store {
-	home, _ := os.UserHomeDir()
-	return record.Store{Dir: record.Folder(config.Locate(home, os.LookupEnv).State)}
-}
-
 // execute runs the prepared task under its run ID, the one that the call
 // checked or a new one when id is empty. It takes the run lock, decides on
 // a saved record, as Records and replay in spec.md defines, and for a new
@@ -61,16 +54,15 @@ func store() record.Store {
 // signal alone.
 func execute(ctx, signals context.Context, call extension.Call, t task, id string) contract.Outcome {
 	p := call.Printer
-	runs := store()
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return failure(problem, nil)
+	}
 	if id == "" {
 		id = record.NewID(time.Now())
 	}
 	keep := map[string]string{"run_id": id}
 	data := map[string]any{"ID": id}
-	unsaved := func() contract.Outcome {
-		dir := map[string]any{"Dir": runs.Dir}
-		return failure(&contract.Problem{Code: contract.Runtime, Message: p.T("agent.run.record_failed", dir), Hint: p.T("agent.run.record_failed_hint", dir)}, keep)
-	}
 	run, err := runs.Open(ctx, id)
 	var bad *record.UnreadableError
 	switch {
@@ -81,7 +73,7 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 	case ctx.Err() != nil:
 		return stopped(ctx, p, t, keep)
 	case err != nil:
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	defer run.Close()
 	var resolved map[string]any
@@ -95,7 +87,7 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 		}
 		resolved = run.Record.Resolved
 	}
-	problem := pick(ctx, call, &t, resolved)
+	problem = pick(ctx, call, &t, resolved)
 	if ctx.Err() != nil {
 		return stopped(ctx, p, t, keep)
 	}
@@ -117,10 +109,10 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 		})
 	}
 	if err != nil {
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	if err := run.Begin(0, 0); err != nil {
-		return unsaved()
+		return failure(unsaved(p, runs.Dir), keep)
 	}
 	text, duration, problem, started := launch(ctx, call, t, id)
 	if problem == nil {
@@ -165,11 +157,11 @@ func execute(ctx, signals context.Context, call extension.Call, t task, id strin
 // again.
 func decide(p *i18n.Printer, call extension.Call, t task, saved *record.Record, file, id string) (bool, *contract.Problem) {
 	data := map[string]any{"ID": id}
-	if !resolvable(saved.Resolved) {
-		return false, unreadable(p, file, id)
-	}
 	if saved.Path != call.Path || !sameValues(saved.Inputs, inputs(call, t)) || len(saved.Items) != 1 || saved.Items[0].Key != itemKey {
 		return false, inspect(p, contract.UsageInvalid, id, "agent.run.other_call", data)
+	}
+	if !resolvable(saved.Resolved) {
+		return false, unreadable(p, file, id)
 	}
 	steps := saved.Items[0].Steps
 	switch {
@@ -302,6 +294,7 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 	start := time.Now()
 	result, err := runner.Run(ctx, runner.Program{Path: t.codex, Args: t.args(file), Env: t.env, Stdin: bytes.NewReader(t.text), Stderr: stderr})
 	duration := time.Since(start)
+	text, missing := readAnswer(file)
 	switch {
 	case err != nil:
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.start_failed", data), false
@@ -310,6 +303,8 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out_early", data), false
 	case result.Exit == -1:
 		return nil, duration, inspect(p, stopCode(ctx), id, "agent.run.stopped_early", data), false
+	case result.Exit == 0 && missing == "":
+		return text, duration, nil, true
 	case result.Signal != nil && timedOut(ctx):
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out", data), true
 	case result.Signal != nil:
@@ -317,11 +312,7 @@ func launch(ctx context.Context, call extension.Call, t task, id string) ([]byte
 	case result.Exit != 0:
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.codex_failed", data), true
 	}
-	text, err := os.ReadFile(file)
-	if err != nil || strings.TrimSpace(string(text)) == "" {
-		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.answer_missing", data), true
-	}
-	return text, duration, nil, true
+	return nil, duration, inspect(p, contract.Runtime, id, missing, data), true
 }
 
 // stopped answers a call that a signal or the timeout stopped before its

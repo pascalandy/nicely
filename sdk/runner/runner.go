@@ -187,7 +187,7 @@ func Run(ctx context.Context, p Program) (Result, error) {
 	}
 	var stopping sync.WaitGroup
 	if result.Signal != nil {
-		stopping.Go(func() { stopDescendants(cleanupEnds) })
+		stopping.Go(func() { stopDescendants(cleanupEnds, p.CleanupReserve) })
 	}
 	// The drain limit counts from the exit, never from the end of cleanup,
 	// so a descendant that outlives the program cannot write into its
@@ -209,11 +209,13 @@ func Run(ctx context.Context, p Program) (Result, error) {
 // within a millisecond. A signal that arrives later changes nothing.
 const signalSettle = 25 * time.Millisecond
 
-// stopDescendants waits until no descendant of ncly runs, and sends SIGKILL
-// to those that still run once cleanup ends.
-func stopDescendants(cleanupEnds time.Time) {
+// stopDescendants waits until no descendant of ncly runs. It sends SIGKILL
+// to those that still run at reserve before cleanup ends, when waitCleanup
+// force-stops descendants of a program that still runs.
+func stopDescendants(cleanupEnds time.Time, reserve time.Duration) {
+	forceStop := cleanupEnds.Add(-min(max(reserve, 0), Cleanup))
 	for len(platform.Descendants(os.Getpid())) > 0 {
-		if time.Now().After(cleanupEnds) {
+		if time.Now().After(forceStop) {
 			signalTree(syscall.SIGKILL, 0)
 			return
 		}
@@ -229,7 +231,7 @@ func stopDescendants(cleanupEnds time.Time) {
 func Stop(sig os.Signal) {
 	cleanupEnds := time.Now().Add(Cleanup)
 	signalTree(sig, 0)
-	stopDescendants(cleanupEnds)
+	stopDescendants(cleanupEnds, 0)
 }
 
 // signalTree sends sig to every descendant of ncly except keep, when nonzero.

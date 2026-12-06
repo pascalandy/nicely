@@ -76,7 +76,7 @@ codex exec --model <model> -c model_reasoning_effort="<effort>" --sandbox worksp
 
 Each value is one word, so no shell reads it. The final `-` sends the task through stdin. Keep Codex's sandbox enabled. No Nicely flag promises that Codex cannot write.
 
-Stdout contains JSONL events. The answer comes from the output file and must contain text after a zero exit. A nonzero exit or missing answer after launch leaves the step unknown. Supported effort values are `low`, `medium`, `high`, `xhigh`, `max`, and `ultra`, subject to the model. Preparation checks the known effort values without a model-catalog API; unsupported model choices fail at execution.
+Stdout contains JSONL events. The answer is the whole output file and must contain text after a zero exit. A nonzero exit or missing answer after launch leaves the step unknown. Supported effort values are `low`, `medium`, `high`, `xhigh`, `max`, and `ultra`, subject to the model. Preparation checks the known effort values without a model-catalog API; unsupported model choices fail at execution.
 
 Codex has no verified switch that removes all tools, so this adapter supports only explicit `--tools`. The flags above retain the help check recorded on 2026-10-16 in [PR #156](https://github.com/pascalandy/nicely/pull/156). A real task passed the independent installed-harness check of M10, recorded on 2026-10-17 in [PR #191](https://github.com/pascalandy/nicely/pull/191), with Codex 0.163.0 and `ncly` at commit 66d5496. It covered the dry run, the execution, the saved answer, and a replay that started no Codex. The adapter uses `sdk/runner` for execution, cancellation, and environment filtering.
 
@@ -98,8 +98,8 @@ Save `answer.txt` under `runs/<run-id>/` in the state directory. Record its path
 
 [Run IDs](../../docs/north-star/contract/run-ids.md) governs locking and replay. A call whose ID a record holds takes the first case that applies, before the model and the Codex check:
 
-1. A record that cannot be read, that holds another `format_version`, or whose `resolved` lacks the `harness` `codex`, a model, or a known effort: `RESUME_UNSAFE`
-2. A record of another command path, other `inputs`, or other item keys: `USAGE_INVALID`, because the ID names another call
+1. A record that is unreadable or holds another `format_version`, or of this call whose `resolved` lacks `harness: "codex"`, a model, or a known effort: `RESUME_UNSAFE`
+2. A record whose command path, `inputs`, or item keys differ: `USAGE_INVALID`, because the ID names another call
 3. A completed run: its verified saved answer, with the `model` of its `resolved` and the `duration_ms` of its evidence, without any call to Codex, even if the configuration or the installed Codex changed since. An `answer.txt` whose size or SHA-256 differs from its artifact answers `RESUME_UNSAFE`, and so does evidence without `format_version` 1 and a `duration_ms` of 0 or more
 4. A run whose step `codex` is still `pending`, because its intent was never saved: the call runs the task again under the same ID, with the `model` and the `effort` of the record's `resolved`, after a new Codex check. It writes `attempts` plus one, `running`, and the version of Codex in `tools` before the intent
 5. Any other run, such as one whose step is `unknown` or `failed`: `RESUME_UNSAFE`, because Codex may have done paid work

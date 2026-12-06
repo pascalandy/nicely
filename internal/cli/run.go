@@ -4,14 +4,12 @@ import (
 	"cmp"
 	_ "embed"
 	"io"
-	"os"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/record"
@@ -110,11 +108,6 @@ func (f runFilter) keep(rec *record.Record, started time.Time) bool {
 	return f.since == nil || !started.Before(*f.since)
 }
 
-// runs returns the runs folder of the state folder.
-func runs() record.Store {
-	return record.Store{Dir: record.Folder(config.Locate(home(), os.LookupEnv).State)}
-}
-
 // addRun adds ncly run, whose commands read the records of the state folder
 // directly, with no index, and start no work.
 func addRun(p *i18n.Printer, root *cobra.Command) {
@@ -138,7 +131,10 @@ func addRun(p *i18n.Printer, root *cobra.Command) {
 			}
 			limit = n
 		}
-		store := runs()
+		store, problem := record.Runs(p)
+		if problem != nil {
+			return command.Fail(*problem)
+		}
 		list, err := listRuns(store, f, limit)
 		if err != nil {
 			return command.Fail(contract.Problem{Code: contract.Runtime, Message: p.T("run.list.folder_unreadable", map[string]any{"Dir": store.Dir}), Hint: p.T("run.list.folder_unreadable_hint", map[string]any{"Dir": store.Dir})})
@@ -153,7 +149,10 @@ func addRun(p *i18n.Printer, root *cobra.Command) {
 		if !record.ValidID(id) {
 			return command.Fail(command.HelpUsage(c, p.T("run.view.id_invalid", map[string]any{"ID": i18n.Clip(id)})))
 		}
-		store := runs()
+		store, problem := record.Runs(p)
+		if problem != nil {
+			return command.Fail(*problem)
+		}
 		rec, keys, err := store.View(id)
 		if err != nil {
 			return command.Fail(contract.Problem{Code: contract.ResumeUnsafe, Message: p.T("run.view.unreadable", map[string]any{"File": store.File(id)}), Hint: p.T("run.view.unreadable_hint")})

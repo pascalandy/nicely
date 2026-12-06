@@ -139,7 +139,9 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 
 // TestCoreModels reads the record of core, as just check does. Its first
 // model is the finish gate. At the parent of 59d33f38, a finding of this
-// round with no state passed, and that gate violates NoOpenPass.
+// round with no state passed, and that gate violates NoOpenPass. In each
+// model, a PreFix check is the code before its fix and violates, and a
+// Current check passes, as formal-models.md lists them.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -149,7 +151,23 @@ func TestCoreModels(t *testing.T) {
 	if err := json.Unmarshal([]byte(readFile(t, filepath.Join(root, RecordFile))), &record); err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]Result{"Current": {Name: "Current"}, "PreFix": {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"}}
+	want := map[string]Result{
+		"Current":                 {Name: "Current"},
+		"PreFix":                  {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
+		"RunLockPreFix":           {Name: "RunLockPreFix", Exit: 12, Violation: "BusyMeansExecution"},
+		"RunLockUnreadablePreFix": {Name: "RunLockUnreadablePreFix", Exit: 12, Violation: "SameRefusal"},
+		"RunLockCurrent":          {Name: "RunLockCurrent"},
+		"PaidRunPreFix":           {Name: "PaidRunPreFix", Exit: 12, Violation: "FinishedWorkKept"},
+		"PaidRunSafety":           {Name: "PaidRunSafety"},
+		"PaidRunCurrent":          {Name: "PaidRunCurrent"},
+		"InstallPreFix":           {Name: "InstallPreFix", Exit: 12, Violation: "KeepsUsable"},
+		"InstallRestorePreFix":    {Name: "InstallRestorePreFix", Exit: 12, Violation: "Recoverable"},
+		"InstallCurrent":          {Name: "InstallCurrent"},
+		"ReserveCurrent":          {Name: "ReserveCurrent"},
+		"CancelPreFix":            {Name: "CancelPreFix", Exit: 12, Violation: "ForceStopAt13"},
+		"CancelNoFinalPass":       {Name: "CancelNoFinalPass", Exit: 12, Violation: "BoundAt15"},
+		"CancelCurrent":           {Name: "CancelCurrent"},
+	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]
 		if !ok || r.Exit != w.Exit || r.Violation != w.Violation {

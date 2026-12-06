@@ -44,8 +44,8 @@ install_checkout() {
 	gopath="$(go env GOPATH)"
 	goenv="$(go env GOENV)"
 	log "running just install with HOME=$home"
-	(cd "$repo" && env HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_DATA_HOME="$home/.local/share" \
-		XDG_STATE_HOME="$home/.local/state" XDG_CACHE_HOME="$home/.cache" \
+	(cd "$repo" && env HOME="$home" XDG_BIN_HOME="$home/.local/bin" XDG_CONFIG_HOME="$home/.config" \
+		XDG_DATA_HOME="$home/.local/share" XDG_STATE_HOME="$home/.local/state" XDG_CACHE_HOME="$home/.cache" \
 		GOCACHE="$gocache" GOMODCACHE="$gomodcache" GOPATH="$gopath" GOENV="$goenv" just install) ||
 		die "just install failed"
 	[[ -x "$home/.local/bin/ncly" ]] || die "just install wrote no $home/.local/bin/ncly"

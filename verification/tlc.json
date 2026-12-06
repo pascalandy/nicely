@@ -4,6 +4,19 @@
   "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
   "checks": [
     {"name": "Current", "model": "verification/finish/Finish.tla", "config": "verification/finish/Current.cfg"},
-    {"name": "PreFix", "model": "verification/finish/Finish.tla", "config": "verification/finish/PreFix.cfg", "violation": "NoOpenPass"}
+    {"name": "PreFix", "model": "verification/finish/Finish.tla", "config": "verification/finish/PreFix.cfg", "violation": "NoOpenPass"},
+    {"name": "RunLockPreFix", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/PreFix.cfg", "violation": "BusyMeansExecution"},
+    {"name": "RunLockUnreadablePreFix", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/UnreadablePreFix.cfg", "violation": "SameRefusal"},
+    {"name": "RunLockCurrent", "model": "verification/runlock/RunLock.tla", "config": "verification/runlock/Current.cfg"},
+    {"name": "PaidRunPreFix", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/PreFix.cfg", "violation": "FinishedWorkKept"},
+    {"name": "PaidRunSafety", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Safety.cfg"},
+    {"name": "PaidRunCurrent", "model": "verification/paidrun/PaidRun.tla", "config": "verification/paidrun/Current.cfg"},
+    {"name": "InstallPreFix", "model": "verification/install/Install.tla", "config": "verification/install/PreFix.cfg", "violation": "KeepsUsable"},
+    {"name": "InstallRestorePreFix", "model": "verification/install/Install.tla", "config": "verification/install/RestorePreFix.cfg", "violation": "Recoverable"},
+    {"name": "InstallCurrent", "model": "verification/install/Install.tla", "config": "verification/install/Current.cfg"},
+    {"name": "ReserveCurrent", "model": "verification/reserve/Reserve.tla", "config": "verification/reserve/Current.cfg"},
+    {"name": "CancelPreFix", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/PreFix.cfg", "violation": "ForceStopAt13"},
+    {"name": "CancelNoFinalPass", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/NoFinalPass.cfg", "violation": "BoundAt15"},
+    {"name": "CancelCurrent", "model": "verification/cancel/Cancel.tla", "config": "verification/cancel/Current.cfg"}
   ]
 }

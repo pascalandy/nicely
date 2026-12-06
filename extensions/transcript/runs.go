@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/extension"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -35,12 +34,6 @@ type itemData struct {
 type evidence struct {
 	FormatVersion int      `json:"format_version"`
 	Warnings      []string `json:"warnings"`
-}
-
-// store is the runs folder of the state folder.
-func store() record.Store {
-	home, _ := os.UserHomeDir()
-	return record.Store{Dir: record.Folder(config.Locate(home, os.LookupEnv).State)}
 }
 
 // inputs are what the call states, as Records and replay in
@@ -88,7 +81,7 @@ func restore(p *i18n.Printer, saved *record.Record, file, id string, j *job) *co
 // false for a run whose step is still pending, which runs again.
 func decide(p *i18n.Printer, call extension.Call, j job, saved *record.Record, file, id string) (bool, *contract.Problem) {
 	data := map[string]any{"ID": id}
-	if len(saved.Items) != 1 || len(saved.Items[0].Steps) != 1 || saved.Items[0].Steps[0].ID != stepID {
+	if saved.Path == call.Path && (len(saved.Items) != 1 || len(saved.Items[0].Steps) != 1 || saved.Items[0].Steps[0].ID != stepID) {
 		return false, unreadable(p, file, id)
 	}
 	if saved.Path != call.Path || saved.Items[0].Key != j.url || !sameValues(saved.Inputs, inputs(j)) {

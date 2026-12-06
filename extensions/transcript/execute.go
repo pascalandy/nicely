@@ -29,10 +29,12 @@ var newRunID = record.NewID
 // A new attempt starts with the resolved job and granted key.
 func execute(ctx context.Context, call extension.Call, j job, id string) contract.Outcome {
 	p := call.Printer
-	runs := store()
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return refused(problem)
+	}
 	generated := id == ""
 	var key string
-	var problem *contract.Problem
 	if generated {
 		key, problem = prepareAttempt(ctx, call, &j)
 		if problem != nil {

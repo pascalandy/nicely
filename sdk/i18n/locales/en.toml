@@ -638,6 +638,14 @@ other = "The worker {{.Name}} could not be written to a temporary folder."
 description = "Hint under worker.extract_failed: what the user does next. TMPDIR is a variable and stays as is."
 other = "Free some space, or set TMPDIR to a folder that you can write."
 
+["record.no_state"]
+description = "Message of CONFIG_INVALID that ncly run and every recorded command, such as ncly agent run, answer before any effect: ncly finds no state folder for the records of runs, because neither HOME nor XDG_STATE_HOME holds an absolute path. HOME and XDG_STATE_HOME stay as is."
+other = "No state folder holds the records of runs, because neither HOME nor XDG_STATE_HOME is an absolute path."
+
+["record.no_state_hint"]
+description = "Hint under record.no_state: the human sets HOME or XDG_STATE_HOME to an absolute path. HOME and XDG_STATE_HOME stay as is."
+other = "Set HOME or XDG_STATE_HOME to an absolute path."
+
 ["extensiontest.code_missing"]
 description = "The kit found no validated answer with a declared code. Position is its manifest line and column. Kind is error or warning. Code, Path, and Mode are machine identifiers. The fix names the scenario or manifest change."
 other = 'manifest.toml:{{.Position}}: {{.Kind}} {{.Code}} never observed for `ncly {{.Path}}` in {{.Mode}}. Fix: add a JSON scenario that observes {{.Code}} in {{.Mode}}. Otherwise, correct commands or modes, or give untested a reason with an issue URL.'

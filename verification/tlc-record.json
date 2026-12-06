@@ -3,10 +3,28 @@
   "java": "java@temurin-21.0.13+9.0.LTS",
   "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
   "inputs": {
+    "verification/cancel/Cancel.tla": "fd3425baec43e9e9a91b469304acc5a3d50b5bdd913d58a5455ef15035c7b75b",
+    "verification/cancel/Current.cfg": "27321f54f56e2fcf114b041015849bbb2b45e7879b66ac1429ed65a05bc81f32",
+    "verification/cancel/NoFinalPass.cfg": "6681f67ac94f9a2e9b13357b850e3b99f61670252e6d58b7bf7951d01d7ab768",
+    "verification/cancel/PreFix.cfg": "fe662ebebc5649a22c1b5c8dbbc9de5ad4f09578a6b2b7d3cbad07e80a1f6811",
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "36bda6a2c1ee60a79ef0cde4d15dc449e21017c8d4ba05cec0e079229cbdcf71",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
-    "verification/tlc.json": "80a4411487bca9cba34b6b775f06e8d79ba8c43de4c1ad038a9c3eef3e8c0f3d"
+    "verification/install/Current.cfg": "a304859a78545ac1d15a821d6d3a0c69b00f17013a28c8216b1fec8632cc27d8",
+    "verification/install/Install.tla": "03ff195a2bfdaa19cc8b3c54df2410c448bef817e37f9ffe44e1f4dd894a7769",
+    "verification/install/PreFix.cfg": "4ba8cbd84abeedc676e6f8f441fe4fe43b7a2d9a8e309a11adf78afe5e5fdca5",
+    "verification/install/RestorePreFix.cfg": "ae74867653316d77da37334f7dd1fc1cc3505e9fe817785ce4eff26e3e0c8c1a",
+    "verification/paidrun/Current.cfg": "627cb6899dca2be69eff01db072f47b52d3965c83bedbf4a198eab2f11eb3705",
+    "verification/paidrun/PaidRun.tla": "90afe10af37b547a58d7682b3d7449fdfe59c817a7d8ef15e580595b8131c46f",
+    "verification/paidrun/PreFix.cfg": "bdab1d86495abff10ac360d55ef90232070167667904d27bc9937ab73abe8dd6",
+    "verification/paidrun/Safety.cfg": "5b5187eda8c8f9ef1b1e263d29e73ebcdf7b0ab6d67c2f18d117605ba9aca4dd",
+    "verification/reserve/Current.cfg": "d253ce49fc92c76c3bc66b1dac61ad3d6bf898d4abb39a69b56320db1f9dade4",
+    "verification/reserve/Reserve.tla": "3c0849176969d007573e6affcda94f7bf25ebd382e575295691fb741134f59b7",
+    "verification/runlock/Current.cfg": "ccd04ea00cf59aea71af11b2b45336302b65797bed7cceec283e44b42add669b",
+    "verification/runlock/PreFix.cfg": "962000356c15594c66ae5329544d51b67db1cf54d3ba1cdd660dcf521608304c",
+    "verification/runlock/RunLock.tla": "8fbe63effdd6c9eed28ce57ce947227aa484c7779ddee5532c6bc630faa7e899",
+    "verification/runlock/UnreadablePreFix.cfg": "c3ca18aff33833ccb5ecae6c978a54a902976e7a3797d48ee3797907f897cde9",
+    "verification/tlc.json": "11702869a55d92dbb8b91e6f2142dc747a62dedc3a4bf8df1067262b6e2f2a11"
   },
   "results": [
     {
@@ -19,6 +37,77 @@
       "name": "PreFix",
       "exit": 12,
       "violation": "NoOpenPass"
+    },
+    {
+      "name": "RunLockPreFix",
+      "exit": 12,
+      "violation": "BusyMeansExecution"
+    },
+    {
+      "name": "RunLockUnreadablePreFix",
+      "exit": 12,
+      "violation": "SameRefusal"
+    },
+    {
+      "name": "RunLockCurrent",
+      "exit": 0,
+      "distinct": 1683,
+      "depth": 13
+    },
+    {
+      "name": "PaidRunPreFix",
+      "exit": 12,
+      "violation": "FinishedWorkKept"
+    },
+    {
+      "name": "PaidRunSafety",
+      "exit": 0,
+      "distinct": 1024,
+      "depth": 13
+    },
+    {
+      "name": "PaidRunCurrent",
+      "exit": 0,
+      "distinct": 964,
+      "depth": 13
+    },
+    {
+      "name": "InstallPreFix",
+      "exit": 12,
+      "violation": "KeepsUsable"
+    },
+    {
+      "name": "InstallRestorePreFix",
+      "exit": 12,
+      "violation": "Recoverable"
+    },
+    {
+      "name": "InstallCurrent",
+      "exit": 0,
+      "distinct": 83,
+      "depth": 9
+    },
+    {
+      "name": "ReserveCurrent",
+      "exit": 0,
+      "distinct": 2834,
+      "depth": 22
+    },
+    {
+      "name": "CancelPreFix",
+      "exit": 12,
+      "violation": "ForceStopAt13"
+    },
+    {
+      "name": "CancelNoFinalPass",
+      "exit": 12,
+      "violation": "BoundAt15"
+    },
+    {
+      "name": "CancelCurrent",
+      "exit": 0,
+      "distinct": 39,
+      "depth": 19
     }
   ]
 }

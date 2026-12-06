@@ -126,18 +126,21 @@ func run(ctx context.Context, call extension.Call) contract.Outcome {
 // record of id without holding its lock, and writes nothing.
 func dryRunOf(ctx context.Context, call extension.Call, t task, id string) contract.Outcome {
 	p := call.Printer
-	runs := store()
+	runs, problem := record.Runs(p)
+	if problem != nil {
+		return failure(problem, nil)
+	}
 	var saved *record.Record
 	if id != "" {
 		keep := map[string]string{"run_id": id}
 		active, err := runs.Active(id)
-		if err == nil && active {
+		switch {
+		case err != nil:
+			return failure(unsaved(p, runs.Dir), keep)
+		case active:
 			return failure(inspect(p, contract.Temporary, id, "agent.run.busy", map[string]any{"ID": id}), keep)
 		}
-		if err == nil {
-			saved, err = runs.Read(id)
-		}
-		if err != nil {
+		if saved, err = runs.Read(id); err != nil {
 			return failure(unreadable(p, runs.File(id), id), keep)
 		}
 		if saved != nil {
@@ -157,7 +160,7 @@ func dryRunOf(ctx context.Context, call extension.Call, t task, id string) contr
 	if saved != nil {
 		resolved = saved.Resolved
 	}
-	problem := pick(ctx, call, &t, resolved)
+	problem = pick(ctx, call, &t, resolved)
 	if ctx.Err() != nil {
 		return stopped(ctx, p, t, nil)
 	}
@@ -186,6 +189,13 @@ func dryRunOf(ctx context.Context, call extension.Call, t task, id string) contr
 		writeDryRun(call.Stdout, p, d)
 	}
 	return contract.Outcome{Data: d}
+}
+
+// unsaved is the RUNTIME problem of a run whose lock or record the call
+// cannot write, in execution and in its dry run alike.
+func unsaved(p *i18n.Printer, dir string) *contract.Problem {
+	data := map[string]any{"Dir": dir}
+	return &contract.Problem{Code: contract.Runtime, Message: p.T("agent.run.record_failed", data), Hint: p.T("agent.run.record_failed_hint", data)}
 }
 
 // reused is the dry run of a completed run, which execution answers from

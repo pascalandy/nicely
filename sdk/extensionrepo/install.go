@@ -5,6 +5,7 @@ package extensionrepo
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -32,7 +33,7 @@ func Install(e extension.Extension, executable, dir string) error {
 
 // install prepares all files beside dir before replacing any installed file.
 // Each publication is one rename on the destination's file system.
-func install(dir, name string, prepare func(string) error) error {
+func install(dir, name string, prepare func(string) error) (err error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -40,10 +41,63 @@ func install(dir, name string, prepare func(string) error) error {
 	if err != nil {
 		return err
 	}
-	defer func() { _ = os.RemoveAll(stage) }()
+	keepStage := false
+	defer func() {
+		if !keepStage {
+			_ = os.RemoveAll(stage)
+		}
+	}()
 	if err := prepare(stage); err != nil {
 		return err
 	}
+	// The publication replaces the old manifest, so the stage keeps a copy of it, or of its link.
+	manifest, kept := filepath.Join(dir, name+".toml"), filepath.Join(stage, "previous-"+name+".toml")
+	switch info, statErr := os.Lstat(manifest); {
+	case errors.Is(statErr, fs.ErrNotExist):
+	case statErr != nil:
+		return statErr
+	case info.Mode()&fs.ModeSymlink != 0:
+		target, err := os.Readlink(manifest)
+		if err != nil {
+			return err
+		}
+		if err := os.Symlink(target, kept); err != nil {
+			return err
+		}
+	case info.Mode().IsRegular():
+		data, err := os.ReadFile(manifest)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(kept, data, info.Mode().Perm()); err != nil {
+			return err
+		}
+	}
+	// A failure puts each sidecar that the stage kept back in its place, before the stage goes.
+	// A sidecar that cannot go back keeps the stage, and the error names it.
+	defer func() {
+		if err == nil {
+			return
+		}
+		var restoreErr error
+		for _, suffix := range []string{".toml", ".locales", ".skill"} {
+			previous, path := filepath.Join(stage, "previous-"+name+suffix), filepath.Join(dir, name+suffix)
+			if _, statErr := os.Lstat(previous); errors.Is(statErr, fs.ErrNotExist) {
+				continue
+			} else if statErr != nil {
+				restoreErr = errors.Join(restoreErr, statErr)
+				continue
+			}
+			moveErr := moveIfPresent(path, filepath.Join(stage, name+suffix))
+			if renameErr := rename(previous, path); renameErr != nil {
+				restoreErr = errors.Join(restoreErr, moveErr, renameErr)
+			}
+		}
+		if restoreErr != nil {
+			keepStage = true
+			err = errors.Join(err, fmt.Errorf("%s keeps the previous files that could not go back: %w", stage, restoreErr))
+		}
+	}()
 	for _, suffix := range []string{".locales", ".skill"} {
 		if err := moveIfPresent(filepath.Join(dir, name+suffix), filepath.Join(stage, "previous-"+name+suffix)); err != nil {
 			return err
@@ -93,13 +147,16 @@ func Uninstall(e extension.Extension, dir string) ([]string, error) {
 	return removed, nil
 }
 
+// rename is os.Rename. A test replaces it to fail one rename, as a full disk can.
+var rename = os.Rename
+
 func moveIfPresent(from, to string) error {
 	if _, err := os.Lstat(from); errors.Is(err, fs.ErrNotExist) {
 		return nil
 	} else if err != nil {
 		return err
 	}
-	return os.Rename(from, to)
+	return rename(from, to)
 }
 
 func copyProgram(from, to string) error {
