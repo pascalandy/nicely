@@ -1,6 +1,7 @@
 # D064 Let several extensions share a domain
 
 Decided 2026-10-24 by Pascal.
+Revised 2026-12-05 by [D071](D071-tool-named-providers.md), which names each provider after its tool and retires shared domains.
 Several authors can add independent jobs to one domain, such as video conversion and subtitles.
 [Extension identity](../contract/extension-identity.md) defines the optional manifest name, the slug, the command root, and each identity use.
 Whole-domain extensions keep their existing identity and behavior.

@@ -2,6 +2,7 @@
 
 Status: done
 Version: v0.23.0
+Retired: 2026-12-05 by [D071](../north-star/decisions/D071-tool-named-providers.md), which names each provider after its tool. The code keeps shared domains until the contract change.
 
 ## Demo
 

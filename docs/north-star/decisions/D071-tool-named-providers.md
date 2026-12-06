@@ -1,0 +1,18 @@
+# D071 Name a provider after its tool
+
+Decided 2026-12-05 by Pascal.
+A provider takes the name of its tool, in one word, such as `ncly jellyfin` or `ncly mlc`.
+A first-party provider that spans several tools keeps a job name: `agent`, `transcript`, `skill`, and `video convert`.
+Alchemy names its core `Command` and `ai` providers by their job in the same way.
+
+The manifest keys `domain` and `name` collapse into this one name.
+The contract change that removes the split comes after the first pilot of [D073](D073-providers-in-the-repository.md).
+Until then, [Extension identity](../contract/extension-identity.md) keeps the split, and its rule that neither part names the wrapped tool.
+
+**Why.** An agent that knows a tool finds its provider under the same word.
+A family word such as `video` hides which tool answers a command.
+
+**Revises.** [D003](D003-domain-first.md) keeps `ncly <name> [<resource>] <verb>`, and its first word becomes the provider's name.
+[D064](D064-shared-domains.md) and its milestone [M23](../../milestones/M23-shared-domains.md) retire, because each provider owns its whole root.
+
+**Rejected.** A family and a job name for every provider, as D064 chose.
