@@ -5,7 +5,7 @@
 - Core
   - Role: finds the providers, checks each call and answer, and starts the provider that owns a command
   - Class: `core:Core`
-  - Limit: knows no tool, and never changes what a provider answers
+  - Limit: knows no tool, never changes a valid answer, and replaces a protocol failure with `RUNTIME`
 - Human
   - Role: logs in each key, grants it to a provider, and answers prompts in a terminal
   - Class: `foaf:Person`
@@ -23,7 +23,7 @@
   - Responsibilities:
     - record the intake
     - keep the operation index and the error map
-    - prove each tool operation with a live test
+    - mark each in-scope row `tested`, with a passing live test, or `blocked`, with its exact error
 - Reviewer
   - Role: runs the readiness review and records its verdict
   - Class: `agent:Agent`

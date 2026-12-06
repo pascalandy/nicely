@@ -10,7 +10,7 @@ Nicely hosts tools that run on demand: batch jobs, reports, file operations, age
 Its `propose()` skips each folder whose name is already correct, at `src/rules.ts:575` of revision `37391a6`.
 As Alchemy resources, the renamed films would leave the declared set, so the next run would plan their deletion.
 The comparison of 2026-12-05 also found no Alchemy command that runs a task on demand.
-Its CLI has `deploy`, `plan`, `destroy`, `drift`, `dev`, `logs`, `state`, `profile`, and `provider`.
+Its CLI has `deploy`, `plan`, `destroy`, `drift`, `dev`, `logs`, `state`, `profile`, `provider`, and `unsafe nuke`.
 Its `Command.Exec` resource declares `delete: () => Effect.void`, so even a command is a resource with a delete step.
 
 **Rejected.** Nicely's tools as Alchemy resources, for the reasons above.

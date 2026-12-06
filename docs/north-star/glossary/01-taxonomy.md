@@ -16,11 +16,11 @@
   - Def: commands that a manifest adds to core, to teach agents and humans one tool or job
   - Avoid: extension and its bundled, default, external, or first-party forms; plugin; add-on; module
   - Is not: an Alchemy Provider, which reconciles declared state; a Pi extension
-  - Why: D070 retires extension. Code and contract keep it until their rename
+  - Why: D070. Code and contract keep extension until their rename
 - Provider name
-  - Def: the word that starts a provider's commands: its tool in one word, such as `jellyfin`, or a job
+  - Def: a provider's tool in one word, such as `jellyfin`, or a multi-tool first-party provider's job, such as `video convert`
   - Avoid: domain; extension name, slug, or root; named or whole-domain extension
-  - Why: D071 merges the manifest's `domain` and `name`, kept until the contract change
+  - Why: D071 merges the manifest's `domain` and `name` at the contract change
 - Provider repository
   - Def: the Git repository of one external provider
   - Avoid: extension repository
@@ -48,7 +48,7 @@
     - resume: continues a recorded run
   - Is not: interactive mode
 - Interactive mode
-  - Def: the mode in which `ncly` may ask questions
+  - Def: the mode where `ncly` may ask questions
 - List command
   - Def: a command whose verb is `list`
 - Manifest
@@ -62,7 +62,7 @@
 - Report command
   - Def: a command whose result is a report, such as `ncly doctor`
 - Resource
-  - Def: a kind of entity of the tool, such as `items` in `ncly jellyfin items list`
+  - Def: a kind of tool entity, such as `item` in `ncly jellyfin item list`
   - Is not: an Alchemy Resource, which Nicely does not reconcile
 - Status command
   - Def: a provider's report command that doctor runs
@@ -88,7 +88,7 @@
 - Problem
   - Def: one entry of `errors` or `warnings`, with its `code`
 - Protocol failure
-  - Def: an answer or exit code of a provider that breaks the contract
+  - Def: an answer or exit code of a provider or an embedded program that breaks the contract
 - Wire contract
   - Def: the part of the contract between core and a provider, from manifest to run records
   - Is not: an RPC protocol
@@ -115,7 +115,7 @@
 ### Publication
 
 - Acceptance case
-  - Def: a scenario that reads a command's output with an independent reader
+  - Def: a scenario whose independent reader compares a command's output with a reference and rejects a bad variant
 - Commit
   - Def: the link or rename that makes a destination hold the new file
   - Is not: a Git commit
@@ -179,7 +179,7 @@
 ## Distillation (distill:)
 
 - Distillation
-  - Def: what the `nicely-provider` skill does: turn a tool into a provider
+  - Def: turning a tool into a provider with the `nicely-provider` skill
 - Error map
   - Def: the table that maps each tool error to one code
 - Fact
@@ -199,13 +199,12 @@
     - implemented: a command exists
     - tested: a live test passes
     - blocked: with the exact error
-    - out-of-scope: with a reason from a closed list
-  - tk Which reasons? I recommend: fix the list in `nicely-provider` with the first pilot
+    - out-of-scope: deprecated, duplicate, interactive, tool-upkeep, or excluded-by-human
 - Readiness review
   - Def: a review by another session that ends with a verdict
 - Tool
-  - Def: the external thing that a provider distills: a CLI or an HTTP API, later an MCP server
-  - Avoid: wrapped program; worker or service, for a tool
+  - Def: the external CLI or HTTP API that a provider distills, later an MCP server
+  - Avoid: wrapped program, worker, or service
   - Is not: an MCP tool; an AI tool
 - Tool operation
   - Def: one action of a tool, such as one route or subcommand
@@ -222,7 +221,7 @@
 - Artifact
   - Def: a result of an operation, with its path and evidence
 - Dry run
-  - Def: a simulation that shares preparation with execution and changes nothing
+  - Def: a simulation that shares preparation with execution and changes nothing outside Nicely's cache
 - Effect
   - Def: what an operation does outside Nicely, such as a paid request
 - Operation

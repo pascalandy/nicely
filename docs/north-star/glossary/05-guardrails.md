@@ -22,8 +22,9 @@
 - G-keys-out-of-logs: no key appears in a log, a run record, or a commit
   - Type: policy
   - On violation: block
-  - Enforced by: `scripts/gitleaks-rules.sh`, `lefthook.yml`
+  - Enforced by: `scripts/gitleaks-rules.sh`, `lefthook.yml`, on staged commits only
   - Why: RULES.md asks it, and a key in a log leaves the keychain for good
+  - Note: for logs and run records, documented only
 - G-provider-adds-only: a provider declares commands only under its own root, and never replaces or changes another command
   - Type: invariant
   - Scope: `core:Provider`

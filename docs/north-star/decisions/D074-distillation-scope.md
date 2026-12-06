@@ -4,8 +4,9 @@ Decided 2026-12-05 by Pascal.
 Version 1 of the `nicely-provider` skill distills two kinds of tool:
 
 - A CLI
-- An HTTP API that an OpenAPI document describes
+- An HTTP API
 
+An HTTP API without an OpenAPI document gets one, written from its docs for every documented operation.
 Version 2 adds MCP servers.
 Computer use comes later, with no version chosen.
 
