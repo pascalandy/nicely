@@ -18,7 +18,7 @@
   - Is not: an Alchemy Provider, which reconciles declared state; a Pi extension
   - Why: D070. Code and contract keep extension until their rename
 - Provider name
-  - Def: a provider's tool in one word, such as `jellyfin`, or a multi-tool first-party provider's job, such as `video convert`
+  - Def: a provider's tool in one word, such as `jellyfin`, or a multi-tool first-party provider's job, such as `video`
   - Avoid: domain; extension name, slug, or root; named or whole-domain extension
   - Why: D071 merges the manifest's `domain` and `name` at the contract change
 - Provider repository
