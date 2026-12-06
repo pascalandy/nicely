@@ -3,6 +3,8 @@ package skill
 import (
 	"io/fs"
 	"os"
+	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -26,9 +28,28 @@ func TestTheBundledSkillsAreNamedAfterTheirFolders(t *testing.T) {
 			t.Errorf("the bundled skill %s is not in the folder %s", k.Name, k.Name)
 		}
 	}
-	want := []string{"nicely", "nicely-auth", "nicely-extensions", "nicely-runs"}
+	want := []string{"nicely", "nicely-auth", "nicely-extensions", "nicely-provider", "nicely-runs"}
 	if !slices.Equal(names, want) {
 		t.Errorf("the bundled skills are %v, want %v", names, want)
+	}
+}
+
+// The agent of nicely-provider works in a Nicely checkout. So the skill names
+// files of the checkout, such as review.md beside it, which ncly does not
+// embed. A move of one of them fails this test until the skill follows it.
+func TestTheNicelyProviderSkillNamesFilesOfTheCheckout(t *testing.T) {
+	skill, err := fs.ReadFile(bundled, "nicely-provider/SKILL.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := regexp.MustCompile("`((?:docs|extensions|scripts)/[^`<>]+\\.(?:md|sh))`").FindAllStringSubmatch(string(skill), -1)
+	if !slices.ContainsFunc(files, func(file []string) bool { return file[1] == "extensions/skill/nicely-provider/review.md" }) {
+		t.Error("the nicely-provider skill does not name extensions/skill/nicely-provider/review.md")
+	}
+	for _, file := range files {
+		if _, err := os.Stat(filepath.Join("..", "..", file[1])); err != nil {
+			t.Errorf("the nicely-provider skill names %s, which the checkout lacks", file[1])
+		}
 	}
 }
 

@@ -17,6 +17,7 @@ $ ncly skill list
 nicely:             Use before running any ncly command.
 nicely-auth:        Use when an ncly command needs a key, or answers AUTH_MISSING, KEYRING_UNAVAILABLE, KEY_NOT_GRANTED, or TERMINAL_REQUIRED.
 nicely-extensions:  Use to install, build, or remove an ncly extension.
+nicely-provider:    Use to distill a CLI or an HTTP API into an ncly provider, to extend a provider, or to review one.
 nicely-runs:        Use before a recorded ncly command, or after the answer of one is lost.
 ```
 
@@ -69,7 +70,7 @@ Add one line to your agent instructions, such as `AGENTS.md` or `CLAUDE.md`, to 
 When asked to use nicely, run ncly skill view nicely
 ```
 
-The bundled `nicely` skill teaches only what this release can do: find a command with `ncly describe`, dry-run it when it writes or bills, check the machine with `ncly doctor` when a problem has no explanation, and act on the stable `code` of each error and on the exit code, which says who acts. When the hint names a command that runs as is, `next` holds that command as words. An agent reads it before every call, so it stays short and names three bundled skills to read when needed. `nicely-auth` covers keys and grants, which stay with the human. `nicely-runs` teaches [run IDs](docs/north-star/contract/run-ids.md) that the caller chooses, the inspection of a run with `ncly run list` and `ncly run view`, and the verified replay of a completed call. An uncertain paid result never permits an automatic second charge. [Explicit resume](docs/backlog/COR-621-resume-sdk.md#later) waits for a workflow that needs it. `nicely-extensions` teaches how to install, build, and remove an extension. Each extension ships a skill for its own commands, which `ncly skill list` lists. The [agent contract](docs/north-star/contract.md) defines the fields and recovery rules.
+The bundled `nicely` skill teaches only what this release can do: find a command with `ncly describe`, dry-run it when it writes or bills, check the machine with `ncly doctor` when a problem has no explanation, and act on the stable `code` of each error and on the exit code, which says who acts. When the hint names a command that runs as is, `next` holds that command as words. An agent reads it before every call, so it stays short and names three bundled skills to read when needed. `nicely-auth` covers keys and grants, which stay with the human. `nicely-runs` teaches [run IDs](docs/north-star/contract/run-ids.md) that the caller chooses, the inspection of a run with `ncly run list` and `ncly run view`, and the verified replay of a completed call. An uncertain paid result never permits an automatic second charge. [Explicit resume](docs/backlog/COR-621-resume-sdk.md#later) waits for a workflow that needs it. `nicely-extensions` teaches how to install, build, and remove an extension. `nicely-provider` teaches an agent in this repository to distill a CLI or an HTTP API into a provider. Each extension ships a skill for its own commands, which `ncly skill list` lists. The [agent contract](docs/north-star/contract.md) defines the fields and recovery rules.
 
 ## Install
 

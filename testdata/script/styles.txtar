@@ -143,6 +143,7 @@ beta:               Use when the user asks for beta, which has a long descriptio
 nicely:             Use before running any ncly command.
 nicely-auth:        Use when an ncly command needs a key, or answers AUTH_MISSING, KEYRING_UNAVAILABLE, KEY_NOT_GRANTED, or TERMINAL_REQUIRED.
 nicely-extensions:  Use to install, build, or remove an ncly extension.
+nicely-provider:    Use to distill a CLI or an HTTP API into an ncly provider, to extend a provider, or to review one.
 nicely-runs:        Use before a recorded ncly command, or after the answer of one is lost.
 -- status.txt --
 keychain  available

@@ -9,7 +9,7 @@ mkdir $CFG
 # ncly skill status reports SKILL_NO_SOURCE instead
 exec ncly skill list --json
 answer stdout ok
-stdout '^\{"ok":true,"contract_version":1,"skills":\[\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
+stdout '^\{"ok":true,"contract_version":1,"skills":\[\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-provider",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
 ! stderr .
 exec ncly skill list
 stdout '^nicely:  +Use before running any ncly command\.$'
@@ -24,7 +24,7 @@ cmp stdout list.txt
 ! stderr .
 exec ncly skill list --json
 answer stdout ok
-stdout '^\{"ok":true,"contract_version":1,"skills":\[\{"name":"Zulu","description":"Use for upper case\.","path":"'${WORK@R}'/more/zulu","source":"config"\},\{"name":"alpha","description":"Use for alpha\.","path":"'${WORK@R}'/skills/first","source":"config"\},\{"name":"beta","description":"Use for beta: with a colon\.","path":"'${WORK@R}'/more/beta","source":"config"\},\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
+stdout '^\{"ok":true,"contract_version":1,"skills":\[\{"name":"Zulu","description":"Use for upper case\.","path":"'${WORK@R}'/more/zulu","source":"config"\},\{"name":"alpha","description":"Use for alpha\.","path":"'${WORK@R}'/skills/first","source":"config"\},\{"name":"beta","description":"Use for beta: with a colon\.","path":"'${WORK@R}'/more/beta","source":"config"\},\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-provider",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
 ! stderr .
 unchanged before
 cp stdout list.json
@@ -59,7 +59,7 @@ pseudo stderr
 cp nopaths.toml $CFG/config.toml
 exec ncly skill list --json
 answer stdout ok
-stdout '"skills":\[\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
+stdout '"skills":\[\{"name":"nicely","description":"Use before running any ncly command\.","path":null,"source":"bundled"\},\{"name":"nicely-auth",[^}]*"source":"bundled"\},\{"name":"nicely-extensions",[^}]*"source":"bundled"\},\{"name":"nicely-provider",[^}]*"source":"bundled"\},\{"name":"nicely-runs",[^}]*"source":"bundled"\}\]\}$'
 ! stdout '"warnings"'
 cp emptyskill.toml $CFG/config.toml
 exec ncly skill list --json
@@ -173,6 +173,7 @@ beta:               Use for beta: with a colon.
 nicely:             Use before running any ncly command.
 nicely-auth:        Use when an ncly command needs a key, or answers AUTH_MISSING, KEYRING_UNAVAILABLE, KEY_NOT_GRANTED, or TERMINAL_REQUIRED.
 nicely-extensions:  Use to install, build, or remove an ncly extension.
+nicely-provider:    Use to distill a CLI or an HTTP API into an ncly provider, to extend a provider, or to review one.
 nicely-runs:        Use before a recorded ncly command, or after the answer of one is lost.
 -- skills/first/SKILL.md --
 ---

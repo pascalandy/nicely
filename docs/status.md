@@ -8,7 +8,7 @@ The current build implements help, the version, shell completion, and `ncly desc
 
 `ncly` finds the extensions named `ncly-<domain>` in `~/.local/share/nicely/extensions/` and in `PATH`. It shows their help and completion from their manifests. It starts them with a call that it has checked against their declared arguments, flags, and flag groups. It checks their JSON answer before passing it on, and stops them and their child processes on Ctrl-C.
 
-It bundles the `skill` extension. `ncly skill list` lists the skills in the folders that `[skill] paths` names in the config, and the skill of each installed extension. It also lists the bundled `nicely` skill and its topic skills. `ncly skill view <name>` prints one of them without its frontmatter, and a terminal shows it as styled Markdown. Shell completion suggests the names of the skills after `ncly skill view`. An extension's argument or flag can complete from one of its list commands.
+It bundles the `skill` extension. `ncly skill list` lists the skills in the folders that `[skill] paths` names in the config, and the skill of each installed extension. It also lists the bundled `nicely` skill, its topic skills, and `nicely-provider`, which teaches the distillation of a tool into a provider. `ncly skill view <name>` prints one of them without its frontmatter, and a terminal shows it as styled Markdown. Shell completion suggests the names of the skills after `ncly skill view`. An extension's argument or flag can complete from one of its list commands.
 
 ## Doctor
 
