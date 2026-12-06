@@ -1,4 +1,4 @@
-# The skill of an installed provider appears in list with the source provider, and view
+# The skill of an installed provider appears in list with the source extension, and view
 # reads it. skill finds it through the skill key of ncly describe --json, never by searching
 # for providers itself, so the skill of a provider that core hides never appears. No
 # provider starts: each shell fixture appends its domain to $WORK/ran when it runs.

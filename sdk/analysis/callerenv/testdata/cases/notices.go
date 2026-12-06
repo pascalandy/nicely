@@ -7,7 +7,7 @@ import (
 	"syscall"
 )
 
-// test repeats the go test of sdk/providerrepo/test.go, which kept the
+// test repeats the go test of sdk/extensionrepo/test.go, which kept the
 // environment of the caller beside its notice file. At the parent of
 // e35bd0bb, check ran go test with no notice file at all, so a passing
 // package hid its notices.
@@ -17,7 +17,7 @@ func test(notices string) *exec.Cmd {
 	return cmd
 }
 
-// signoffEnv repeats the filter of sdk/providerrepo/signoff.go, which each
+// signoffEnv repeats the filter of sdk/extensionrepo/signoff.go, which each
 // new caller setting could pass.
 func signoffEnv() []string {
 	var env []string

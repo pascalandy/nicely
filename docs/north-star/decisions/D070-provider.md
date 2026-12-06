@@ -1,6 +1,7 @@
 # D070 Call each tool that Nicely distills a provider
 
 Decided 2026-12-05 by Pascal, after a comparison of Nicely with [Alchemy](https://alchemy.run).
+Revised 2026-12-06 by [D076](D076-rename-before-pilot.md), which brings the rename before the first pilot.
 Nicely distills a tool into `ncly` commands.
 Once distilled, the tool is a provider to Nicely.
 Provider replaces extension as the name of these commands, and the word extension is retired.

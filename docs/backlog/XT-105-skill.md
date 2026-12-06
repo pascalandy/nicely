@@ -32,7 +32,7 @@ Revisit condition: Agents struggle to run skill scripts by path.
 
 ### MCP skills server
 
-Serves skills over the MCP Skills provider, SEP-2640, from the `skill` domain package rather than from CLI output. Per-file manifests join `view --json` as optional fields, never `list`, which agents read whole. Research in [#10](https://github.com/pascalandy/nicely/issues/10).
+Serves skills over the MCP Skills extension, SEP-2640, from the `skill` domain package rather than from CLI output. Per-file manifests join `view --json` as optional fields, never `list`, which agents read whole. Research in [#10](https://github.com/pascalandy/nicely/issues/10).
 
 Revisit condition: A host Pascal uses supports SEP-2640 and cannot read skills from disk. `ncly skill pack` answers the same need.
 

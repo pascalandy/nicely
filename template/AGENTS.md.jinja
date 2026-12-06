@@ -54,7 +54,7 @@ A wrapped script goes in `worker/`.
 ## Recipes
 
 The recipes need Go, `just`, and `uv`, which runs the pinned Copier of `just update`. The scenarios of `inspect` run `/usr/bin/python3`, 3.9 or later.
-Signoff also needs Git and `gh` with the `gh-signoff` provider.
+Signoff also needs Git and `gh` with the `gh-signoff` extension.
 
 After Copier creates the repository, run `go mod tidy` once, which writes `go.sum` for the recipes. Then commit the repository with Git, since `just update` needs a clean Git tree. Run `lefthook install` once per clone, so `just check` runs before each push. GitHub runs it again for each push to `main` and each pull request.
 

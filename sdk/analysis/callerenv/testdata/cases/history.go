@@ -6,7 +6,7 @@ import (
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
-// lifecycle repeats checkInstallLifecycle of sdk/providertest/install.go at
+// lifecycle repeats checkInstallLifecycle of sdk/extensiontest/install.go at
 // the parent of 09809608. Its scratch install replaced HOME and the XDG
 // folders. It kept each other setting of the caller, such as an invalid
 // NCLY_CONFIG, which failed ncly describe.

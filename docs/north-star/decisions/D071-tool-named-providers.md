@@ -1,6 +1,7 @@
 # D071 Name a provider after its tool
 
 Decided 2026-12-05 by Pascal.
+Revised 2026-12-06 by [D076](D076-rename-before-pilot.md), which brings the rename before the first pilot.
 A provider takes the name of its tool, in one word, such as `ncly jellyfin` or `ncly mlc`.
 A first-party provider that spans several tools keeps a one-word job name: `agent`, `transcript`, `skill`, and `video`, whose verb keeps `ncly video convert`.
 Alchemy names its core `Command` and `ai` providers by their job in the same way.
