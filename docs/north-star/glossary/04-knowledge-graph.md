@@ -34,11 +34,11 @@ ex:jellyfin core:name ex:jellyfinName .
 ex:jellyfinName a core:ProviderName .
 ex:jellyfin core:distills ex:jellyfinApi .
 ex:jellyfin core:manifest ex:jellyfinManifest .
-ex:jellyfinManifest core:declares ex:itemsList .
-ex:itemsList core:actsOn ex:items .
-ex:itemsList core:verb ex:list .
-ex:itemsList core:needs ex:jellyfinService .
-ex:itemsList core:offers core:DryRunMode .
+ex:jellyfinManifest core:declares ex:itemList .
+ex:itemList core:actsOn ex:item .
+ex:itemList core:verb ex:list .
+ex:itemList core:needs ex:jellyfinService .
+ex:itemList core:offers core:DryRunMode .
 ex:grant a core:Grant .
 ex:grant core:gives ex:jellyfinKey .
 ex:grant core:grantee ex:jellyfin .
@@ -65,9 +65,9 @@ ex:badAnswer core:exitsWith core:exitTemporary .
 
 ```turtle
 ex:mlc core:manifest ex:mlcManifest .
-ex:mlcManifest core:declares ex:itemsList .
+ex:mlcManifest core:declares ex:itemList .
 ex:jellyfin core:manifest ex:jellyfinManifest .
-ex:jellyfinManifest core:declares ex:itemsList .
+ex:jellyfinManifest core:declares ex:itemList .
 ```
 
 ## Distillation (distill:)
@@ -113,9 +113,9 @@ ex:propose distill:becomes ex:planCommand .
 - Violates: G-index-lists-own-operations
 
 ```turtle
-distill:jellyfinApi distill:operation ex:itemsGet .
+distill:jellyfinApi distill:operation ex:itemGet .
 ex:index distill:indexes distill:mediaLibraryCleaner .
-ex:index distill:lists ex:itemsGet .
+ex:index distill:lists ex:itemGet .
 ```
 
 ## Runs (run:)

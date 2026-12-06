@@ -22,7 +22,7 @@
 - G-keys-out-of-logs: no key appears in a log, a run record, or a commit
   - Type: policy
   - On violation: block
-  - Enforced by: `scripts/gitleaks-rules.sh`, `lefthook.yml`, on staged commits only
+  - Enforced by: `.gitleaks.toml`, through `lefthook.yml` on staged commits and `just gitleaks` on the history in `just check`
   - Why: RULES.md asks it, and a key in a log leaves the keychain for good
   - Note: for logs and run records, documented only
 - G-provider-adds-only: a provider declares commands only under its own root, and never replaces or changes another command
@@ -67,7 +67,7 @@
   - On violation: block
   - Enforced by: documented only
   - Why: the live tool is the authority on what it does, before its documentation
-- G-verdict-agrees-with-findings: Ready leaves no unfixed block or warn finding and no stated limit. Ready with stated limits leaves no unfixed block finding
+- G-verdict-agrees-with-findings: Ready leaves no unfixed block or warn finding and no stated limit. Ready with stated limits leaves no unfixed block finding, and each unfixed warn is an accepted limit
   - Type: shape
   - On violation: block
   - Enforced by: `verdictProblems`
@@ -78,13 +78,15 @@
 - G-dry-run-changes-nothing: a dry run shares preparation with execution and writes nothing outside Nicely's cache
   - Type: policy
   - On violation: block
-  - Enforced by: `testdata/script/dry_run_conformance.txtar`
+  - Enforced by: `sdk/extensiontest/paired.go`
   - Why: principle 4 and D034. An agent dry-runs a command to learn what it would do
+  - Note: partial, because each scenario chooses its cases
 - G-no-unsafe-repeat: a repeated call with the same run ID never repeats an effect that is not safe to repeat
   - Type: policy
   - On violation: block
-  - Enforced by: `safeToRepeat`
+  - Enforced by: `RESUME_UNSAFE`, `agent_run_boundaries.txtar`, `transcript_replay.txtar`
   - Why: an uncertain paid result never permits a second charge
+  - Note: partial, because each recorded provider checks its own replay. `safeToRepeat` only gates exit 75
 
 ## Agents (agent:)
 
@@ -98,6 +100,7 @@
   - On violation: block
   - Enforced by: `TERMINAL_REQUIRED`
   - Why: principle 5. Keys stay with the human
+  - Note: `TERMINAL_REQUIRED` guards `grant` and an interactive `login`. A key piped to `login --stdin` is documented only
 
 ## Planning (plan:)
 

@@ -321,7 +321,7 @@
 
 - `core:Provider` ships Skill
   - Id: `agent:ships`
-  - Cardinality: 1
+  - Cardinality: 0..1
 - Agent runs in Harness
   - Id: `agent:runsIn`
   - Cardinality: 1
@@ -368,7 +368,7 @@
   - Cardinality: 0..*
 - Item holds Card
   - Id: `plan:holds`
-  - Cardinality: 1..*
+  - Cardinality: 0..*
 - Principle cites Decision
   - Id: `plan:cites`
   - Cardinality: 0..*

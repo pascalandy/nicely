@@ -22,7 +22,7 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 | P16 | Doctor checks tools and keys, installs nothing, and gives a fix for each failed check | [principles.md][principles] | [Doctor core][doctor-core], [doctor probe][doctor-probe], [doctor auth][doctor-auth] |
 | P17 | Each human string comes from a catalog, English first, and an extension owns its translations | [principles.md][principles], [i18n.go][i18n] | [Catalog rules test][i18n-rules], [declarations test][extension-test], partial: no scan of literals |
 | P18 | Ship the pseudo-locale, and pass `NCLY_LANG` to extensions | [principles.md][principles] | [Pseudo test][pseudo], [language scenario][language], [dispatch scenario][dispatch] |
-| P19 | Core and extensions are Go, and extensions use the SDK | [principles.md][principles] | [Template test][template-test], partial: fixtures can be shell |
+| P19 | Core is Go, and a provider is Go with the SDK or TypeScript with Effect v4 | [principles.md][principles] | [Template test][template-test], partial: fixtures can be shell |
 | P20 | Embedded Python speaks only JSON to Go, and Go renders and translates human output | [principles.md][principles] | [Protocol scenario][protocol], [protocol errors][protocol-errors], partial: the existing worker |
 | P21 | A wrapped user worker can keep its own language | [principles.md][principles] | [Template test][template-test], [wrap scenario][wrap] |
 | P22 | Use XDG paths under `nicely` on macOS and Linux | [principles.md][principles], [config.go][config] | [Config test][config-test] |

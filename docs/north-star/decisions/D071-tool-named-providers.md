@@ -10,7 +10,7 @@ The contract change that removes the split comes after the first pilot of [D073]
 Until then, [Extension identity](../contract/extension-identity.md) keeps the split, and its rule that neither part names the wrapped tool.
 
 **Why.** An agent that knows a tool finds its provider under the same word.
-A family word such as `video` hides which tool answers a command.
+A family word such as `media` hides which tool answers a command.
 
 **Revises.** [D003](D003-domain-first.md) keeps `ncly <name> [<resource>] <verb>`, where `<name>` is the provider's name.
 [D064](D064-shared-domains.md) and its milestone [M23](../../milestones/M23-shared-domains.md) retire, because each provider owns its whole root.

@@ -22,7 +22,7 @@
   - Avoid: domain; extension name, slug, or root; named or whole-domain extension
   - Why: D071 merges the manifest's `domain` and `name` at the contract change
 - Provider repository
-  - Def: the Git repository of one external provider
+  - Def: the Git repository of one external provider outside Nicely
   - Avoid: extension repository
 - Provider template
   - Def: the Copier template of a provider repository
@@ -204,8 +204,8 @@
   - Def: a review by another session that ends with a verdict
 - Tool
   - Def: the external CLI or HTTP API that a provider distills, later an MCP server
-  - Avoid: wrapped program, worker, or service
-  - Is not: an MCP tool; an AI tool
+  - Avoid: wrapped program
+  - Is not: an MCP tool; an AI tool; a worker; a service
 - Tool operation
   - Def: one action of a tool, such as one route or subcommand
   - Is not: an operation
