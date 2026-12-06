@@ -81,3 +81,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D073](D073-providers-in-the-repository.md) | Keep each provider in the Nicely repository |
 | [D074](D074-distillation-scope.md) | Distill CLIs and HTTP APIs first |
 | [D075](D075-on-demand-tools.md) | Keep Nicely for tools that run on demand |
+| [D076](D076-rename-before-pilot.md) | Rename extension to provider before the first pilot |

@@ -16,7 +16,7 @@
   - Def: commands that a manifest adds to core, to teach agents and humans one tool or job
   - Avoid: extension and its bundled, default, external, or first-party forms; plugin; add-on; module
   - Is not: an Alchemy Provider, which reconciles declared state; a Pi extension
-  - Why: D070. Code and contract keep extension until their rename
+  - Why: D070 and D076. Wire names keep extension until contract version 2
 - Provider name
   - Def: a provider's tool in one word, such as `jellyfin`, or a multi-tool first-party provider's job, such as `video`
   - Avoid: domain; extension name, slug, or root; named or whole-domain extension

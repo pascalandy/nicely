@@ -46,7 +46,7 @@ This glossary does not redefine them.
 - `tk`: an ambiguity that an agent left. `0o0o`: a flag that a human left
 - In each section, terms follow alphabetical order
 - A decision ID, such as D070, names a file of [decisions/](../decisions/README.md)
-- Code and contract say extension where this glossary says provider, until the contract change of D070
+- Wire names, such as `EXTENSION_INVALID`, say extension where this glossary says provider, until contract version 2 of D076
 - Name a doc by its file, such as `contract.md`, `core-spec.md`, or a provider's `spec.md`, never the guide, cli-spec, or the spec alone
 
 ## Find
