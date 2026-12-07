@@ -210,7 +210,7 @@
 - Tool graph
   - Id: `distill:ToolGraph`
   - Kind: aggregate
-  - Note: [D077](../decisions/D077-tool-graph.md) sets its format
+  - Note: [D079](../decisions/D079-tool-graph.md) sets its format
 - Verdict
   - Id: `distill:Verdict`
   - Kind: enum

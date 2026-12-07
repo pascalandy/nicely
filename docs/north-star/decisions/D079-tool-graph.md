@@ -1,4 +1,4 @@
-# D077 Keep the tool graph in one TOML file
+# D079 Keep the tool graph in one TOML file
 
 Decided 2026-12-06 by Pascal, for [Epic #520](https://github.com/pascalandy/nicely/issues/520).
 Nicely keeps one official record of each tool that it could distill, and of each tool that a provider distills.

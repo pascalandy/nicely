@@ -1,21 +1,21 @@
 # Tool graph
 
-This part of the [core rule index](README.md) holds the rules of the [tool graph][readme], which [D077][d077] decides.
+This part of the [core rule index](README.md) holds the rules of the [tool graph][readme], which [D079][d079] decides.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
 | T01 | The graph file parses, and holds no unknown key and no collection or tool twice | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
 | T02 | A collection holds its required keys, and no two collections name one issue | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
 | T03 | A tool has a kind of `cli`, `api`, or `os`, its evidence, and a status of `candidate` or `distilled` | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
-| T04 | A tool names at least one collection, and each entry of `collections` names a collection of the graph | [D077][d077] | [Graph check][graph], [graph test][graph-test] |
-| T05 | A distilled tool names its provider, and a candidate names none | [D077][d077] | [Graph check][graph], [graph test][graph-test] |
-| T06 | An install is for `macos` or `linux` and holds a command. Its `with` names a tool, and no chain of `with` loops | [D077][d077] | [Graph check][graph], [graph test][graph-test] |
-| T07 | A `provider` value is the name of a provider that exists | [D077][d077] | Prose only |
+| T04 | A tool names at least one collection, and each entry of `collections` names a collection of the graph | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
+| T05 | A distilled tool names its provider, and a candidate names none | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
+| T06 | An install is for `macos` or `linux` and holds a command. Its `with` names a tool, and no chain of `with` loops | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
+| T07 | A `provider` value is the name of a provider that exists | [D079][d079] | Prose only |
 | T08 | An install enters the graph only after a check, never from memory | [Tool graph][readme] | Prose on purpose: only the author knows where a command comes from |
-| T09 | The graph file is exempt from the size limit, and no other file of its folder is | [D077][d077] | [Limits][limits], [limits test][limits-test] |
+| T09 | The graph file is exempt from the size limit, and no other file of its folder is | [D079][d079] | [Limits][limits], [limits test][limits-test] |
 
 [readme]: ../../tool-graph/README.md
-[d077]: ../decisions/D077-tool-graph.md
+[d079]: ../decisions/D079-tool-graph.md
 [graph]: ../../../tools/cmd/toolgraph/graph.go
 [graph-test]: ../../../tools/cmd/toolgraph/graph_test.go
 [limits]: ../../../tools/cmd/plan/limits.go

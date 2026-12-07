@@ -204,7 +204,7 @@
   - Def: the record of each tool that Nicely could distill, with its collections, status, and install, in `docs/tool-graph/`
   - Avoid: tool catalog
   - Is not: a catalog, which holds translated text; a plan or a ranking
-  - Why: D077
+  - Why: D079
 - Verdict
   - Def: the result of a readiness review
   - Values:

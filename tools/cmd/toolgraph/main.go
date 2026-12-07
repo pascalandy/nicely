@@ -1,4 +1,4 @@
-// Command toolgraph checks and shows the tool graph of D077, docs/tool-graph/graph.toml.
+// Command toolgraph checks and shows the tool graph of D079, docs/tool-graph/graph.toml.
 // It names each broken key, or counts the tools by status, by kind, and by install chain.
 // With a tool name, it prints the install chain of that tool on each platform, one tool per line.
 // It reads the one file and writes nothing.

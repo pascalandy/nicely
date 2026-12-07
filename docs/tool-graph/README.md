@@ -2,7 +2,7 @@
 
 This folder answers one question: which tools could Nicely distill, which are distilled, and how does each one install?
 [graph.toml](graph.toml) is the whole answer, in one file.
-[D077](../north-star/decisions/D077-tool-graph.md) records why.
+[D079](../north-star/decisions/D079-tool-graph.md) records why.
 The [glossary](../north-star/glossary/01-taxonomy.md#distillation-distill) defines tool graph, collection, and candidate.
 
 The graph records scope and state only.

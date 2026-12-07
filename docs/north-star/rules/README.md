@@ -27,7 +27,7 @@ A card that adds a check moves its rule up, as D068 says.
 | [runtime.md](runtime.md) | S27 to S51: platform, record, runner, tui, wrap, the fake child, and analysis. S68: handler cleanup reservation |
 | [verification.md](verification.md) | V01: private Linux keyring runs. V02: the recorded-session design |
 | [publication.md](publication.md) | S60 to S64: the guard, `without`, `keeps`, and `holds` |
-| [tool-graph.md](tool-graph.md) | T01 to T09: the tool graph of D077 |
+| [tool-graph.md](tool-graph.md) | T01 to T09: the tool graph of D079 |
 
 ## Support code
 

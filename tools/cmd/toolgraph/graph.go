@@ -9,7 +9,7 @@ import (
 	"github.com/BurntSushi/toml"
 )
 
-// graphFile is the tool graph of D077. The README.md beside it describes its keys.
+// graphFile is the tool graph of D079. The README.md beside it describes its keys.
 const graphFile = "docs/tool-graph/graph.toml"
 
 // The values of a tool's kind and status, and the platforms of an install, each in the order of a count.

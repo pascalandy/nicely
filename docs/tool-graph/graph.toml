@@ -1,5 +1,5 @@
 # The tool graph of Nicely: each tool that Nicely could distill, its collections, its status, and how it installs.
-# README.md beside this file gives the format, and D077 the reasons. `just tool-graph` checks it and shows it.
+# README.md beside this file gives the format, and D079 the reasons. `just tool-graph` checks it and shows it.
 # The order of the tools is not a ranking.
 
 [collection.video]
