@@ -17,11 +17,11 @@ For each program that a command runs:
 1. Name it in `requires.bins`, and give it a `[programs.<name>]` table, as [Manifest](../../../docs/north-star/contract/manifest.md) defines. Use only the fields that the manifest has today
 2. Set `version` to the oldest version that passes the live tests of the wave
 3. In `install`, give one command per package manager that doctor knows. Start each command that needs it with the word `sudo`
-4. Mark the program `conditional` when only some configs or calls need it. The status command then checks it
+4. Mark the program `conditional` when only some configs or calls need it. Preparation then checks it when a call selects it, and the status command when the config selects it
 
 [Required programs](../../../docs/north-star/core-spec.md#required-programs) says how doctor checks a program, and what its failed check holds.
 
 - **Current.** The tool is current when its version is between the `version` of the manifest and the `tool_version` of the row of the job. Doctor checks `version` on the machine. A check against the latest release runs only under `--live`
 - **Python.** Run Python only through `uv`. Declare `uv`, and never `python3`
-- **Ephemeral runners.** Run a package through `uvx`, `npx`, or `pnpm dlx` only at an exact version, such as `uvx ruff@0.14.6`. The status command probes that package without the network, such as `uvx --offline ruff@0.14.6 --version`
+- **Ephemeral runners.** Run a package through `uvx`, `npx`, or `pnpm dlx` only at an exact version, such as `uvx ruff@0.14.6`. Preparation probes that package without the network, such as `uvx --offline ruff@0.14.6 --version`, and answers `PREREQ_MISSING` before any download. The status command probes it too
 - **Foundational tools.** A tool that other providers need, such as `uv`, `pnpm`, `go`, or `bun`, becomes a provider of its own. Until then, a provider that needs one keeps its table to `version`, `probe`, and `install`, and holds no code that installs it. [COR-632](../../../docs/backlog/COR-632-provider-graph.md) would replace the table with a dependency on that provider

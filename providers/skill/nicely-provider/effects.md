@@ -4,7 +4,7 @@ This file holds rules of step 5 of the `nicely-provider` skill. They apply to a 
 
 ## A create
 
-A lost answer must never create an entity twice.
+A lost answer must never create an entity twice. Follow these steps for a tool with the `create-repeats` gap of [Gaps](gaps.md). A file that a command writes needs no record, as [Operations](../../../docs/north-star/contract/operations.md) says.
 
 1. Give the command `modes.recorded`, so it takes `--run-id`
 2. When the tool accepts an idempotency key, or a name that the caller chooses, derive it from the run ID. Declare the step `repeatable`
@@ -14,6 +14,10 @@ A lost answer must never create an entity twice.
 ## A delete or an overwrite
 
 A command that deletes or overwrites needs `--force` or a typed yes in a terminal, as principle 4 says. This holds on the machine and in the tool.
+
+## A bill or partial work
+
+A command that bills or can leave reusable partial work sets `modes.recorded`, and records a run before its first such effect, as [Operations](../../../docs/north-star/contract/operations.md) says. Declare a step `paid` whenever its request may bill.
 
 ## A recorded command
 

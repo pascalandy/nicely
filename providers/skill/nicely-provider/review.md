@@ -53,15 +53,16 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
 - **A clean PATH fails with a fix.** For a provider that declares a program that is not `conditional`, run `env -i HOME="$HOME" PATH="$(mktemp -d)" "$(command -v ncly)" doctor <tool> --json`. Expect exit 78. Expect a failed check with `PREREQ_MISSING` and a hint for each program that is not `conditional`. Then run, with the same prefix, one call of the wave that runs such a program. Expect `PREREQ_MISSING` with exit 78, never exit 1. Skip this part when no call of the wave runs one
 - **Each install command shows who runs it.** Read each command of `install`. Expect `sudo` as the first word of each command that needs it, and a `brew` command for macOS
-- **Python runs through uv.** Run `rg -n '^\[programs\.(python|pip)' $P/manifest.toml`, then `rg -n '\b(python3?|pip3?) ' $P --glob '!*.md'`. Expect no hit outside a `uv` call
-- **Each ephemeral runner is pinned.** Run `rg -n '\b(uvx|npx|bunx|pnpm dlx|uv tool run)\b' $P`. Expect an exact version in each hit, such as `ruff@0.14.6`. Expect an offline probe of that package in the status command
+- **Python runs through uv.** Run `rg -n '^\[programs\.(python|pip)' $P/manifest.toml`, then `rg -n '\b(python3?|pip3?)\b' $P --glob '!*.md'`. Expect no hit outside a `uv` call
+- **Each ephemeral runner is pinned.** Run `rg -n '\b(uvx|npx|bunx|pnpm dlx|uv tool run)\b' $P`. Expect an exact version in each hit, such as `ruff@0.14.6`. Expect an offline probe of that package in preparation and in the status command
 - **A login has a probe.** For a tool that keeps its own login, read the status command. Expect a probe that only reads, the network only under `--live`, and no interactive login
 
 ## 6. Effects and gaps
 
 `providers/skill/nicely-provider/effects.md` and `providers/skill/nicely-provider/gaps.md` hold the rules of this section.
 
-- **A create never runs twice.** Read each command that creates an entity in the tool. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`. Expect `paid` whenever the request may bill
+- **A create never runs twice.** Read each command that creates an entity in a tool with the `create-repeats` gap. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`
+- **A bill or partial work is recorded.** Read each command that bills or can leave reusable partial work. Expect `modes.recorded`, and a `paid` step for each request that may bill
 - **A delete or an overwrite needs a confirmation.** Run `rg -n -i 'delete|remove|overwrite|replace|purge' $P/manifest.toml`. Expect a `force` flag on each such command. Expect a test in non-interactive mode without it that asserts `CONFIRMATION_REQUIRED` and exit 2
 - **Each recorded command survives a kill.** Run `rg -n 'recorded *= *true' $P/manifest.toml`, then `rg -l -i 'boundary' $P/testdata`. Expect a boundary scenario for each recorded command
 - **A later job is two commands.** For a job that the tool finishes later, expect a recorded `submit` whose record keeps the job ID. Expect a `status` that only reads

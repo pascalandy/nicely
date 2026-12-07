@@ -21,7 +21,7 @@ A command that prints a line found a hit. A `jq` or `yq` command that fails is a
   jq -r '.jobs[] | "\(.id)", "\(.source) \(.flags | tojson)"' $T/progress.json | sort | uniq -d
   ```
 
-- **Each row holds what its status asks.** Run `jq -r '.jobs[] | select((.status == "tested" and ((.evidence // "") == "" or (.tool_version // "") == "" or has("last_failure"))) or (.status == "blocked" and (.last_failure // "") == "") or ((.status | IN("implemented","tested","blocked")) and ((.owner // "") == "" or (has("wave") | not))) or (.status == "out-of-scope" and (.reason | IN("deprecated","duplicate","interactive","tool-upkeep","excluded-by-human") | not)) or (.reason == "excluded-by-human" and (.quote // "") == "") or (.class == "command" and (.status | IN("implemented","tested")) and (.command // "") == "") or (.class == "internal" and (.use // "") == "") or (has("gap") and (.status != "blocked" or (.gap | IN("no-machine-output","exit-lies","create-repeats","no-finish-check","late-job","prompt","self-update","rate-limit","partial-batch") | not)))) | .id' $T/progress.json`. Expect no output. Then read each `blocked` row. Expect the exact error, or the missing access, in `last_failure`
+- **Each row holds what its status asks.** Run `jq -r '.jobs[] | select((.status == "tested" and ((.evidence // "") == "" or (.tool_version // "") == "" or has("last_failure"))) or (.status == "blocked" and (.last_failure // "") == "") or ((.status | IN("implemented","tested","blocked")) and ((.owner // "") == "" or (has("wave") | not))) or (.status == "out-of-scope" and (.reason | IN("deprecated","duplicate","interactive","tool-upkeep","excluded-by-human") | not)) or (.reason == "excluded-by-human" and (.quote // "") == "") or (.class == "command" and (.status | IN("implemented","tested")) and (.command // "") == "") or (.class == "internal" and (.use // "") == "") or (has("gap") and (.status != "blocked" or (.gap | IN("no-machine-output","exit-lies","create-repeats","no-finish-check","late-job","self-update","rate-limit","partial-batch") | not)))) | .id' $T/progress.json`. Expect no output. Then read each `blocked` row. Expect the exact error, or the missing access, in `last_failure`
 - **The record follows the current skill.** Compare `jq -r .skill $T/progress.json` with `git log -1 --format=%H -- providers/skill/nicely-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
 
 ## Each job has one row
@@ -47,7 +47,7 @@ comm -13 $T/source.txt $T/rows.txt
 
 ## No executable stands for its jobs
 
-For each flag-driven path, write each flag that its help lists in `$T/flags.txt`, as `<path> <flag>`. Then run these commands, with each executable without a subcommand as `<path>`:
+For each flag-driven path, write each flag that its help lists in `$T/flags.txt`, as `<path> <flag>`. Then run these commands, with each flag-driven path as `<path>`:
 
 ```sh
 jq -r --arg p '<path>' '.jobs[] | select(.source == $p and (has("flags") | not)) | .id' $T/progress.json

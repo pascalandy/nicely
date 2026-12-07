@@ -61,6 +61,8 @@ grep 'Keep the `PREREQ_MISSING` error of the call, or the failed check, with its
 grep 'for a program that `ncly describe PATH --json` lists under `requires.bins`' providers.md
 grep 'run each `next` that needs no rights of the system, as its words and without a shell' providers.md
 grep 'each `next` that holds `sudo`, `doas`, `pkexec`, or `su`, each one that you cannot judge' providers.md
+# A no, or a check that still fails, stops before any repeat
+grep 'After a no, stop and say what stays missing\. Otherwise, run `ncly doctor SLUG --json` again\. While a check of step 1 still fails, say which and stop\.' providers.md
 # A recorded call that failed is inspected before its repeat
 grep 'For an answer that held a `run_id`, follow `ncly skill view nicely-runs` before any repeat\. Otherwise, repeat the call that failed' providers.md
 grep 'Say "prerequisite 2 of 3" before each one' providers.md

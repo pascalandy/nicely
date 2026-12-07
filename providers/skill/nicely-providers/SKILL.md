@@ -28,7 +28,7 @@ cd REPO && just install
 2. Tell the user in plain words what is missing and what you will install. Name no `ncly` command, then ask once for all of it
 3. After a yes, run each `next` that needs no rights of the system, as its words and without a shell. Say "prerequisite 2 of 3" before each one
 4. Relay to the human each `next` that holds `sudo`, `doas`, `pkexec`, or `su`, each one that you cannot judge, and each `hint` without `next`. A key, a grant, and a login stay with the human too
-5. Run `ncly doctor SLUG --json` again. For an answer that held a `run_id`, follow `ncly skill view nicely-runs` before any repeat. Otherwise, repeat the call that failed
+5. After a no, stop and say what stays missing. Otherwise, run `ncly doctor SLUG --json` again. While a check of step 1 still fails, say which and stop. For an answer that held a `run_id`, follow `ncly skill view nicely-runs` before any repeat. Otherwise, repeat the call that failed
 
 ## Build a provider
 
