@@ -23,7 +23,7 @@ Forms and prompts keep the structure that [Modes](../north-star/contract/modes.m
 A provider gets a look on the screens that it renders through an SDK that has it.
 A stream that gets no style today gets the same bytes in every look and theme.
 That covers a pipe without `CLICOLOR_FORCE`, `--no-color`, and each JSON answer.
-An answer that reports the two keys, such as `ncly describe`, differs only in their values.
+An answer that reports the two keys, such as `ncly describe`, differs only in their values and their sources.
 
 [Help by intent](COR-604-help-intent.md), the [launcher](COR-603-launcher.md), and [ncly config](COR-610-config-command.md) stay ideas.
 
