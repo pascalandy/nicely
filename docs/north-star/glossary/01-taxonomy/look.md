@@ -6,7 +6,7 @@ This part of the [taxonomy](../01-taxonomy.md#core-core) holds the Look family o
   - Def: the key `appearance`, `dark` or `light`, which tells a theme with fixed colors the background of the terminal
   - Avoid: dark mode; color mode
   - Is not: interactive mode; the theme of the terminal
-  - Why: D080. `ncly` never queries the terminal
+  - Why: D080. `ncly` never queries the terminal for its background
 - Look
   - Def: how much structure and decoration a screen of `ncly` has, under a name such as `quiet`, `rich`, or `fancy`, which the key `look` selects
   - Avoid: skin; display mode

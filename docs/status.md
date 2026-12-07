@@ -69,6 +69,6 @@ Video-convert adopted the loop through [COR-104-T10](backlog/COR-104-verificatio
 Its signoff and release passed on 2026-11-04. Pascal's UAT and the gate review remain pending under COR-104's After.
 
 The queue is COR-106 looks and themes, then COR-102 Canadian French, then COR-105 AUR package.
-`just next` asks to make COR-106 ready, and COR-106-T1 waits on Pascal's pick from the mockup `nicely-look-themes`.
+COR-106-T1 waits on Pascal's pick from the mockup `nicely-look-themes`, and `just next` serves COR-106-T2.
 COR-105-T1 waits on Pascal's AUR account and release key.
 After COR-102 ships, XT-602 returns for one small useful slice through the loop.
