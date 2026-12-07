@@ -1,7 +1,7 @@
 # D077 Grade a provider on the wave that the human chose
 
 Decided 2026-12-06 by Pascal.
-Revised 2026-12-07 by [D081](D081-distillation-first-runs.md), which adds the host to a job of an HTTP API when two hosts differ.
+Revised 2026-12-07 by [D081](D081-distillation-first-runs.md), which adds the host to each job of an HTTP API that several hosts serve with different results.
 A provider is done when each job of the wave that the human chose passes its live test.
 The progress record still lists every job of the tool:
 
