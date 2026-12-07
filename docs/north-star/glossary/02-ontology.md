@@ -164,6 +164,14 @@
 
 ### Classes
 
+- Candidate
+  - Id: `distill:Candidate`
+  - Kind: entity
+  - Sub of: `distill:Tool`
+  - Derived: its status in the tool graph is `candidate`
+- Collection
+  - Id: `distill:Collection`
+  - Kind: entity
 - Distillation
   - Id: `distill:Distillation`
   - Kind: aggregate
@@ -199,6 +207,10 @@
   - Id: `distill:Tool`
   - Kind: entity
   - Note: [D074](../decisions/D074-distillation-scope.md) sets the kinds of tool
+- Tool graph
+  - Id: `distill:ToolGraph`
+  - Kind: aggregate
+  - Note: [D077](../decisions/D077-tool-graph.md) sets its format
 - Verdict
   - Id: `distill:Verdict`
   - Kind: enum
@@ -239,9 +251,20 @@
 - Readiness review reviews Distillation
   - Id: `distill:reviews`
   - Cardinality: 1
+- Tool graph holds Collection
+  - Id: `distill:holds`
+  - Cardinality: 1..*
 - Tool has Job
   - Id: `distill:operation`
   - Cardinality: 1..*
+- Tool installs with Tool
+  - Id: `distill:with`
+  - Cardinality: 0..*
+  - Note: one per platform at most
+- Tool serves Collection
+  - Id: `distill:collections`
+  - Cardinality: 0..*
+  - Note: the first is its main collection
 
 ## Runs (run:)
 

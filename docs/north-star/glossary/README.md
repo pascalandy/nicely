@@ -18,7 +18,7 @@ This glossary does not redefine them.
 ## Contexts
 
 - Core `core:`, core: providers, commands, the contract, keys, and the host
-- Distillation `distill:`, core: tools, and how the `nicely-provider` skill turns a tool into a provider
+- Distillation `distill:`, core: tools, the tool graph, and how the `nicely-provider` skill turns a tool into a provider
 - Runs `run:`, supporting: operations, run records, and resume
 - Agents `agent:`, supporting: agents, harnesses, profiles, and skills
 - Planning `plan:`, generic: items, cards, decisions, and acceptance

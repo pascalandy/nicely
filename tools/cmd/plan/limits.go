@@ -28,6 +28,8 @@ var skipped = []limitRule{
 	func(c change) bool {
 		return path.Base(path.Dir(c.path)) == "locales" && path.Ext(c.path) == ".toml"
 	},
+	// The tool graph is one file, so that the whole graph reads in one place. See D077.
+	func(c change) bool { return c.path == "docs/tool-graph/graph.toml" },
 	// Generators own generated Go files.
 	func(c change) bool {
 		if path.Ext(c.path) != ".go" {

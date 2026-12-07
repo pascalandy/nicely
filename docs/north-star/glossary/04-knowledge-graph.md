@@ -76,6 +76,7 @@ ex:jellyfinManifest core:declares ex:itemList .
 
 - The progress record, the error map, and the live tests of a provider: its folder under `providers/`, once [D073](../decisions/D073-providers-in-the-repository.md) has its first pilot
 - The facts of an intake: `intake.toml` of a provider repository, as [Build records](../contract/build-records.md) defines
+- The collections, the tools, their status, and their installs: the [tool graph](../../tool-graph/README.md), never copied here
 
 ### Facts
 
@@ -106,6 +107,21 @@ ex:review distill:reviews ex:pilot .
 ex:review distill:verdict distill:Ready .
 ex:pilot distill:yields ex:mlc .
 ex:propose distill:becomes ex:planCommand .
+```
+
+### Example: a tool that serves two collections
+
+```turtle
+ex:graph a distill:ToolGraph .
+ex:graph distill:holds ex:video .
+ex:graph distill:holds ex:audio .
+ex:ffmpeg a distill:Candidate .
+ex:ffmpeg distill:collections ex:video .
+ex:ffmpeg distill:collections ex:audio .
+ex:ffmpeg distill:with ex:brew .
+ex:handbrake a distill:Tool .
+ex:handbrake distill:collections ex:video .
+ex:videoProvider core:distills ex:handbrake .
 ```
 
 ### Counterexample: an index row of another tool

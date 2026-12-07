@@ -169,6 +169,10 @@
 
 ## Distillation (distill:)
 
+- Candidate
+  - Def: a tool of the tool graph that no provider distills yet
+- Collection
+  - Def: the tools that serve one thing a person holds, such as a video, under a one-word ID
 - Distillation
   - Def: turning a tool into a provider with the `nicely-provider` skill
 - Error map
@@ -196,6 +200,11 @@
   - Def: the external CLI or HTTP API that a provider distills, later an MCP server
   - Avoid: wrapped program
   - Is not: an MCP tool; an AI tool; a worker; a service
+- Tool graph
+  - Def: the record of each tool that Nicely could distill, with its collections, status, and install, in `docs/tool-graph/`
+  - Avoid: tool catalog
+  - Is not: a catalog, which holds translated text; a plan or a ranking
+  - Why: D077
 - Verdict
   - Def: the result of a readiness review
   - Values:

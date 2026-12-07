@@ -1,0 +1,3656 @@
+# The tool graph of Nicely: each tool that Nicely could distill, its collections, its status, and how it installs.
+# README.md beside this file gives the format, and D077 the reasons. `just tool-graph` checks it and shows it.
+# The order of the tools is not a ranking.
+
+[collection.video]
+label = "Video"
+have = "a video"
+asks = "convert, compress, trim, extract the audio, download, make a GIF, add subtitles, play"
+issue = 521
+notes = [
+  "ffmpeg also serves `audio` and the video-to-GIF task of `image`",
+  "yt-dlp also serves `audio`, `music` and `web`",
+]
+
+[tool.ffmpeg]
+kind = "cli"
+collections = ["video", "audio", "image"]
+evidence = "brew 1,788,526 (#5)"
+status = "candidate"
+
+[tool.ffmpeg.install.macos]
+with = "brew"
+command = "brew install ffmpeg"
+
+[tool.ffmpeg.install.linux]
+with = "pacman"
+command = "sudo pacman -S ffmpeg"
+
+[tool.yt-dlp]
+kind = "cli"
+collections = ["video", "audio", "music", "web"]
+evidence = "brew 647,277 (#24); raycast 146,228 (Video Downloader)"
+status = "distilled"
+provider = "transcript"
+
+[tool.yt-dlp.install.macos]
+with = "brew"
+command = "brew install yt-dlp"
+
+[tool.yt-dlp.install.linux]
+with = "pacman"
+command = "sudo pacman -S yt-dlp"
+
+[tool.HandBrakeCLI]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 21,912 (#619); provider: `ncly video convert`"
+status = "distilled"
+provider = "video"
+
+[tool.HandBrakeCLI.install.macos]
+with = "brew"
+command = "brew install handbrake"
+
+[tool.HandBrakeCLI.install.linux]
+with = "pacman"
+command = "sudo pacman -S handbrake-cli"
+
+[tool.mkvtoolnix]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 22,617"
+status = "candidate"
+
+[tool.mkvtoolnix.install.macos]
+with = "brew"
+command = "brew install mkvtoolnix"
+
+[tool.mediainfo]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 18,018 (formula `media-info`)"
+status = "candidate"
+
+[tool.mediainfo.install.macos]
+with = "brew"
+command = "brew install media-info"
+
+[tool.mediainfo.install.linux]
+with = "pacman"
+command = "sudo pacman -S mediainfo"
+
+[tool.auto-editor]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 3,051"
+status = "candidate"
+
+[tool.auto-editor.install.macos]
+with = "brew"
+command = "brew install auto-editor"
+
+[tool.gpac]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 7,195"
+status = "candidate"
+
+[tool.gpac.install.macos]
+with = "brew"
+command = "brew install gpac"
+
+[tool.gpac.install.linux]
+with = "pacman"
+command = "sudo pacman -S gpac"
+
+[tool.streamlink]
+kind = "cli"
+collections = ["video"]
+evidence = "list"
+status = "candidate"
+
+[tool.streamlink.install.linux]
+with = "pacman"
+command = "sudo pacman -S streamlink"
+
+[tool.editly]
+kind = "cli"
+collections = ["video"]
+evidence = "list"
+status = "candidate"
+
+[tool.ffsubsync]
+kind = "cli"
+collections = ["video"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.subliminal]
+kind = "cli"
+collections = ["video"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.mpv]
+kind = "cli"
+collections = ["video"]
+evidence = "brew 93,187 (#204)"
+status = "candidate"
+
+[tool.mpv.install.macos]
+with = "brew"
+command = "brew install mpv"
+
+[tool.mpv.install.linux]
+with = "pacman"
+command = "sudo pacman -S mpv"
+
+[tool.vlc]
+kind = "cli"
+collections = ["video"]
+evidence = "list"
+status = "candidate"
+
+[tool.vlc.install.linux]
+with = "pacman"
+command = "sudo pacman -S vlc"
+
+[collection.image]
+label = "Image"
+have = "an image"
+asks = "convert (HEIC, WebP, AVIF), resize, compress, crop, rotate, remove a background, upscale, blur a face, read its text, make or read a QR code, generate one"
+issue = 522
+notes = [
+  "exiftool also serves `photo`, `video` and `pdf`",
+  "imagemagick already converts WebP, AVIF, HEIC and JPEG XL through its delegates, so cwebp, avifenc, cjxl and libheif may be dependencies and not providers",
+]
+
+[tool.imagemagick]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 770,557 (#15)"
+status = "candidate"
+
+[tool.imagemagick.install.macos]
+with = "brew"
+command = "brew install imagemagick"
+
+[tool.imagemagick.install.linux]
+with = "pacman"
+command = "sudo pacman -S imagemagick"
+
+[tool.graphicsmagick]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 38,119 (#424)"
+status = "candidate"
+
+[tool.graphicsmagick.install.macos]
+with = "brew"
+command = "brew install graphicsmagick"
+
+[tool.graphicsmagick.install.linux]
+with = "pacman"
+command = "sudo pacman -S graphicsmagick"
+
+[tool.libvips]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 65,837 (#285); provider: `ncly image shrink`"
+status = "distilled"
+provider = "image"
+
+[tool.libvips.install.macos]
+with = "brew"
+command = "brew install vips"
+
+[tool.libvips.install.linux]
+with = "pacman"
+command = "sudo pacman -S libvips"
+
+[tool.exiftool]
+kind = "cli"
+collections = ["image", "photo", "video", "pdf"]
+evidence = "brew 144,844 (#139)"
+status = "candidate"
+
+[tool.exiftool.install.macos]
+with = "brew"
+command = "brew install exiftool"
+
+[tool.libheif]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 91,491 (#212); HEIC is 17.3% of sources in one 320,000-request report"
+status = "candidate"
+
+[tool.libheif.install.macos]
+with = "brew"
+command = "brew install libheif"
+
+[tool.libheif.install.linux]
+with = "pacman"
+command = "sudo pacman -S libheif"
+
+[tool.darktable-cli]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.gifsicle]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 12,207"
+status = "candidate"
+
+[tool.gifsicle.install.macos]
+with = "brew"
+command = "brew install gifsicle"
+
+[tool.gifsicle.install.linux]
+with = "pacman"
+command = "sudo pacman -S gifsicle"
+
+[tool.gifski]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 3,080"
+status = "candidate"
+
+[tool.gifski.install.macos]
+with = "brew"
+command = "brew install gifski"
+
+[tool.gifski.install.linux]
+with = "pacman"
+command = "sudo pacman -S gifski"
+
+[tool.pngquant]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 18,734"
+status = "candidate"
+
+[tool.pngquant.install.macos]
+with = "brew"
+command = "brew install pngquant"
+
+[tool.pngquant.install.linux]
+with = "pacman"
+command = "sudo pacman -S pngquant"
+
+[tool.oxipng]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 9,021"
+status = "candidate"
+
+[tool.oxipng.install.macos]
+with = "brew"
+command = "brew install oxipng"
+
+[tool.oxipng.install.linux]
+with = "pacman"
+command = "sudo pacman -S oxipng"
+
+[tool.jpegoptim]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 4,748"
+status = "candidate"
+
+[tool.jpegoptim.install.macos]
+with = "brew"
+command = "brew install jpegoptim"
+
+[tool.jpegoptim.install.linux]
+with = "pacman"
+command = "sudo pacman -S jpegoptim"
+
+[tool.mozjpeg]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 1,674"
+status = "candidate"
+
+[tool.mozjpeg.install.macos]
+with = "brew"
+command = "brew install mozjpeg"
+
+[tool.cwebp]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 74,872 (#249, formula `webp`)"
+status = "candidate"
+
+[tool.cwebp.install.macos]
+with = "brew"
+command = "brew install webp"
+
+[tool.avifenc]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 45,253 (#377, formula `libavif`)"
+status = "candidate"
+
+[tool.avifenc.install.macos]
+with = "brew"
+command = "brew install libavif"
+
+[tool.avifenc.install.linux]
+with = "pacman"
+command = "sudo pacman -S libavif"
+
+[tool.cjxl]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 88,844 (#215, formula `jpeg-xl`)"
+status = "candidate"
+
+[tool.cjxl.install.macos]
+with = "brew"
+command = "brew install jpeg-xl"
+
+[tool.svgo]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 2,653"
+status = "candidate"
+
+[tool.svgo.install.macos]
+with = "brew"
+command = "brew install svgo"
+
+[tool.svgo.install.linux]
+with = "pacman"
+command = "sudo pacman -S svgo"
+
+[tool.resvg]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 22,525 (#612)"
+status = "candidate"
+
+[tool.resvg.install.macos]
+with = "brew"
+command = "brew install resvg"
+
+[tool.resvg.install.linux]
+with = "pacman"
+command = "sudo pacman -S resvg"
+
+[tool.librsvg]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 204,167 (#99)"
+status = "candidate"
+
+[tool.librsvg.install.macos]
+with = "brew"
+command = "brew install librsvg"
+
+[tool.librsvg.install.linux]
+with = "pacman"
+command = "sudo pacman -S librsvg"
+
+[tool.potrace]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 28,329 (#518)"
+status = "candidate"
+
+[tool.potrace.install.macos]
+with = "brew"
+command = "brew install potrace"
+
+[tool.potrace.install.linux]
+with = "pacman"
+command = "sudo pacman -S potrace"
+
+[tool.inkscape]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.inkscape.install.linux]
+with = "pacman"
+command = "sudo pacman -S inkscape"
+
+[tool.rembg]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified; menu: remove background (iLoveIMG, TinyPNG); raycast 17,873 (Remove Background)"
+status = "candidate"
+
+[tool.realesrgan]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified; menu: upscale (iLoveIMG)"
+status = "candidate"
+
+[tool.deface]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified; menu: blur face (iLoveIMG)"
+status = "candidate"
+
+[tool.qrencode]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 41,521 (#403); raycast 41,248 (QR Code Generator)"
+status = "candidate"
+
+[tool.qrencode.install.macos]
+with = "brew"
+command = "brew install qrencode"
+
+[tool.qrencode.install.linux]
+with = "pacman"
+command = "sudo pacman -S qrencode"
+
+[tool.zbar]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 24,934 (#568); raycast 20,070 (QR Code Scanner)"
+status = "candidate"
+
+[tool.zbar.install.macos]
+with = "brew"
+command = "brew install zbar"
+
+[tool.zbar.install.linux]
+with = "pacman"
+command = "sudo pacman -S zbar"
+
+[tool.tesseract]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 271,474 (#78); raycast 68,098 (ScreenOCR)"
+status = "candidate"
+
+[tool.tesseract.install.macos]
+with = "brew"
+command = "brew install tesseract"
+
+[tool.tesseract.install.linux]
+with = "pacman"
+command = "sudo pacman -S tesseract"
+
+[tool.pastel]
+kind = "cli"
+collections = ["image"]
+evidence = "unverified; raycast 691,565 (Color Picker)"
+status = "candidate"
+
+[tool.pastel.install.linux]
+with = "pacman"
+command = "sudo pacman -S pastel"
+
+[tool.gifgrep]
+kind = "cli"
+collections = ["image"]
+evidence = "brew 80,608 (#231); raycast 117,704 (GIF Search)"
+status = "candidate"
+
+[tool."GPT Image"]
+kind = "api"
+collections = ["image"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Unsplash]
+kind = "api"
+collections = ["image"]
+evidence = "raycast 39,887 (Unsplash Search)"
+status = "candidate"
+
+[collection.photo]
+label = "Photo library"
+have = "a photo library"
+asks = "download my photos from the cloud, import from a camera, sort by date, export an album"
+issue = 523
+notes = [
+  "Split from `image` because people say \"my photos\" for the library and \"an image\" for one file. Merge candidate",
+]
+
+[tool.icloudpd]
+kind = "cli"
+collections = ["photo"]
+evidence = "brew 1,331"
+status = "candidate"
+
+[tool.icloudpd.install.macos]
+with = "brew"
+command = "brew install icloudpd"
+
+[tool.osxphotos]
+kind = "cli"
+collections = ["photo"]
+evidence = "unverified (not a Homebrew formula)"
+status = "candidate"
+
+[tool.immich-cli]
+kind = "cli"
+collections = ["photo"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.gphoto2]
+kind = "cli"
+collections = ["photo"]
+evidence = "brew 4,397"
+status = "candidate"
+
+[tool.gphoto2.install.macos]
+with = "brew"
+command = "brew install gphoto2"
+
+[tool.gphoto2.install.linux]
+with = "pacman"
+command = "sudo pacman -S gphoto2"
+
+[tool.phockup]
+kind = "cli"
+collections = ["photo"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.pdf]
+label = "PDF"
+have = "a PDF"
+asks = "merge, split, compress, convert to and from Office and images, make searchable, rotate, protect, unlock, watermark, sign, compare"
+issue = 524
+notes = [
+  "About 20 of the 33 iLovePDF tools have a good local equivalent (a count made by the agent). Edit, fill a form and redact are interface gestures that D074 leaves to computer use",
+  "No local CLI is known to convert PDF to Word well. Test pdf2docx before promising the task",
+]
+
+[tool.qpdf]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 69,406 (#272); menu: merge and split open the iLovePDF menu"
+status = "candidate"
+
+[tool.qpdf.install.macos]
+with = "brew"
+command = "brew install qpdf"
+
+[tool.qpdf.install.linux]
+with = "pacman"
+command = "sudo pacman -S qpdf"
+
+[tool.ghostscript]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 180,708 (#111); menu: compress is the third iLovePDF tool"
+status = "candidate"
+
+[tool.ghostscript.install.macos]
+with = "brew"
+command = "brew install ghostscript"
+
+[tool.ghostscript.install.linux]
+with = "pacman"
+command = "sudo pacman -S ghostscript"
+
+[tool.poppler]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 712,140 (#18)"
+status = "candidate"
+
+[tool.poppler.install.macos]
+with = "brew"
+command = "brew install poppler"
+
+[tool.poppler.install.linux]
+with = "pacman"
+command = "sudo pacman -S poppler"
+
+[tool.mupdf-tools]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 11,268"
+status = "candidate"
+
+[tool.mupdf-tools.install.macos]
+with = "brew"
+command = "brew install mupdf-tools"
+
+[tool.mupdf-tools.install.linux]
+with = "pacman"
+command = "sudo pacman -S mupdf-tools"
+
+[tool.pdfcpu]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 4,848"
+status = "candidate"
+
+[tool.pdfcpu.install.macos]
+with = "brew"
+command = "brew install pdfcpu"
+
+[tool.pdftk]
+kind = "cli"
+collections = ["pdf"]
+evidence = "list"
+status = "candidate"
+
+[tool.pdftk.install.linux]
+with = "pacman"
+command = "sudo pacman -S pdftk"
+
+[tool.ocrmypdf]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 65,678 (#286)"
+status = "candidate"
+
+[tool.ocrmypdf.install.macos]
+with = "brew"
+command = "brew install ocrmypdf"
+
+[tool.img2pdf]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 4,171"
+status = "candidate"
+
+[tool.img2pdf.install.macos]
+with = "brew"
+command = "brew install img2pdf"
+
+[tool.img2pdf.install.linux]
+with = "pacman"
+command = "sudo pacman -S img2pdf"
+
+[tool.weasyprint]
+kind = "cli"
+collections = ["pdf"]
+evidence = "brew 21,875 (#620)"
+status = "candidate"
+
+[tool.weasyprint.install.macos]
+with = "brew"
+command = "brew install weasyprint"
+
+[tool.pdf2docx]
+kind = "cli"
+collections = ["pdf"]
+evidence = "unverified; menu: PDF to Word (iLovePDF, Smallpdf, FreeConvert)"
+status = "candidate"
+
+[tool.pyhanko]
+kind = "cli"
+collections = ["pdf"]
+evidence = "unverified; menu: sign PDF (iLovePDF)"
+status = "candidate"
+
+[tool.pdfgrep]
+kind = "cli"
+collections = ["pdf"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.pdfgrep.install.linux]
+with = "pacman"
+command = "sudo pacman -S pdfgrep"
+
+[tool.diff-pdf]
+kind = "cli"
+collections = ["pdf"]
+evidence = "unverified; menu: compare PDF (iLovePDF)"
+status = "candidate"
+
+[tool.diff-pdf.install.linux]
+with = "pacman"
+command = "sudo pacman -S diff-pdf"
+
+[tool."Mistral OCR"]
+kind = "api"
+collections = ["pdf"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.audio]
+label = "Audio"
+have = "an audio file"
+asks = "convert, trim, join, normalize the volume, transcribe, tag, separate the voice from the music"
+issue = 525
+notes = [
+  "ffmpeg, listed under `video`, does most conversions here",
+]
+
+[tool.sox]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 28,381 (#517)"
+status = "candidate"
+
+[tool.sox.install.macos]
+with = "brew"
+command = "brew install sox"
+
+[tool.sox.install.linux]
+with = "pacman"
+command = "sudo pacman -S sox"
+
+[tool.flac]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 5,460"
+status = "candidate"
+
+[tool.flac.install.macos]
+with = "brew"
+command = "brew install flac"
+
+[tool.flac.install.linux]
+with = "pacman"
+command = "sudo pacman -S flac"
+
+[tool.lame]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 7,681"
+status = "candidate"
+
+[tool.lame.install.macos]
+with = "brew"
+command = "brew install lame"
+
+[tool.lame.install.linux]
+with = "pacman"
+command = "sudo pacman -S lame"
+
+[tool.opus-tools]
+kind = "cli"
+collections = ["audio"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.opus-tools.install.linux]
+with = "pacman"
+command = "sudo pacman -S opus-tools"
+
+[tool.ffmpeg-normalize]
+kind = "cli"
+collections = ["audio"]
+evidence = "unverified (not a Homebrew formula)"
+status = "candidate"
+
+[tool.rsgain]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 775"
+status = "candidate"
+
+[tool.rsgain.install.macos]
+with = "brew"
+command = "brew install rsgain"
+
+[tool."whisper.cpp"]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 144,922 (#138)"
+status = "candidate"
+
+[tool."whisper.cpp".install.macos]
+with = "brew"
+command = "brew install whisper.cpp"
+
+[tool.openai-whisper]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 117,030 (#161)"
+status = "candidate"
+
+[tool.openai-whisper.install.macos]
+with = "brew"
+command = "brew install openai-whisper"
+
+[tool.Deepgram]
+kind = "api"
+collections = ["audio"]
+evidence = "provider: `ncly transcript`"
+status = "distilled"
+provider = "transcript"
+
+[tool.kid3-cli]
+kind = "cli"
+collections = ["audio"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.atomicparsley]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 1,778"
+status = "candidate"
+
+[tool.atomicparsley.install.macos]
+with = "brew"
+command = "brew install atomicparsley"
+
+[tool.atomicparsley.install.linux]
+with = "pacman"
+command = "sudo pacman -S atomicparsley"
+
+[tool.demucs]
+kind = "cli"
+collections = ["audio"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.songsee]
+kind = "cli"
+collections = ["audio"]
+evidence = "brew 57,083 (#324)"
+status = "candidate"
+
+[collection.music]
+label = "Music"
+have = "a music library"
+asks = "tag and sort my library, find an album, download a track, control what plays, name a song"
+issue = 526
+notes = [
+  "Split from `audio` because people say \"my music\" for the library and the streaming service. Merge candidate",
+]
+
+[tool.beets]
+kind = "cli"
+collections = ["music"]
+evidence = "brew 886; list"
+status = "candidate"
+
+[tool.beets.install.macos]
+with = "brew"
+command = "brew install beets"
+
+[tool.beets.install.linux]
+with = "pacman"
+command = "sudo pacman -S beets"
+
+[tool.chromaprint]
+kind = "cli"
+collections = ["music"]
+evidence = "brew 6,745"
+status = "candidate"
+
+[tool.chromaprint.install.macos]
+with = "brew"
+command = "brew install chromaprint"
+
+[tool.chromaprint.install.linux]
+with = "pacman"
+command = "sudo pacman -S chromaprint"
+
+[tool.spotdl]
+kind = "cli"
+collections = ["music"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.qobuz-dl]
+kind = "cli"
+collections = ["music"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ytmdl]
+kind = "cli"
+collections = ["music"]
+evidence = "list"
+status = "candidate"
+
+[tool.mpc]
+kind = "cli"
+collections = ["music"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.mpc.install.linux]
+with = "pacman"
+command = "sudo pacman -S mpc"
+
+[tool.songrec]
+kind = "cli"
+collections = ["music"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.songrec.install.linux]
+with = "pacman"
+command = "sudo pacman -S songrec"
+
+[tool.MusicBrainz]
+kind = "api"
+collections = ["music"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Spotify]
+kind = "api"
+collections = ["music"]
+evidence = "raycast 537,691 (Spotify Player)"
+status = "candidate"
+
+[tool."Apple Music"]
+kind = "os"
+collections = ["music"]
+evidence = "raycast 106,787 (Music Control)"
+status = "candidate"
+
+[collection.movie]
+label = "Movies and series"
+have = "a movie or a series"
+asks = "rename and sort my films, find a title, see what to watch, manage my media server"
+issue = 527
+notes = []
+
+[tool.filebot]
+kind = "cli"
+collections = ["movie"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.media-library-cleaner]
+kind = "cli"
+collections = ["movie"]
+evidence = "pilot 1 of D073"
+status = "candidate"
+
+[tool.Jellyfin]
+kind = "api"
+collections = ["movie"]
+evidence = "pilot 2 of D073"
+status = "candidate"
+
+[tool.Plex]
+kind = "api"
+collections = ["movie"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."Radarr and Sonarr"]
+kind = "api"
+collections = ["movie"]
+evidence = "list (Managarr)"
+status = "candidate"
+
+[tool.TMDB]
+kind = "api"
+collections = ["movie"]
+evidence = "unverified; raycast 15,854 (IMDb Search)"
+status = "candidate"
+
+[tool.Trakt]
+kind = "api"
+collections = ["movie"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.document]
+label = "Document"
+have = "a document"
+asks = "convert Word, Excel and PowerPoint to PDF and back, turn a document into Markdown, make slides, check spelling and grammar"
+issue = 528
+notes = [
+  "LibreOffice also serves `pdf` and `spreadsheet`",
+  "markitdown and docling do the same task",
+]
+
+[tool.LibreOffice]
+kind = "cli"
+collections = ["document", "pdf", "spreadsheet"]
+evidence = "menu: Office to PDF leads the conversions of iLovePDF and Smallpdf; no Homebrew count (cask)"
+status = "candidate"
+
+[tool.pandoc]
+kind = "cli"
+collections = ["document"]
+evidence = "brew 413,017 (#45)"
+status = "candidate"
+
+[tool.pandoc.install.macos]
+with = "brew"
+command = "brew install pandoc"
+
+[tool.markitdown]
+kind = "cli"
+collections = ["document"]
+evidence = "list"
+status = "candidate"
+
+[tool.docling]
+kind = "cli"
+collections = ["document"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.marp-cli]
+kind = "cli"
+collections = ["document"]
+evidence = "brew 9,000"
+status = "candidate"
+
+[tool.marp-cli.install.macos]
+with = "brew"
+command = "brew install marp-cli"
+
+[tool.hunspell]
+kind = "cli"
+collections = ["document"]
+evidence = "brew 7,769"
+status = "candidate"
+
+[tool.hunspell.install.macos]
+with = "brew"
+command = "brew install hunspell"
+
+[tool.hunspell.install.linux]
+with = "pacman"
+command = "sudo pacman -S hunspell"
+
+[tool.languagetool]
+kind = "cli"
+collections = ["document"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.languagetool.install.linux]
+with = "pacman"
+command = "sudo pacman -S languagetool"
+
+[tool.textutil]
+kind = "os"
+collections = ["document"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.ebook]
+label = "E-book"
+have = "an e-book"
+asks = "convert EPUB, MOBI and PDF, send to my e-reader, merge an audiobook"
+issue = 529
+notes = []
+
+[tool.calibre]
+kind = "cli"
+collections = ["ebook"]
+evidence = "menu: EPUB to PDF and PDF to EPUB (Convertio, FreeConvert); CLI use unverified"
+status = "candidate"
+
+[tool.calibre.install.linux]
+with = "pacman"
+command = "sudo pacman -S calibre"
+
+[tool.kepubify]
+kind = "cli"
+collections = ["ebook"]
+evidence = "brew 492"
+status = "candidate"
+
+[tool.kepubify.install.macos]
+with = "brew"
+command = "brew install kepubify"
+
+[tool.kcc]
+kind = "cli"
+collections = ["ebook"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.m4b-tool]
+kind = "cli"
+collections = ["ebook"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.audible-cli]
+kind = "cli"
+collections = ["ebook"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.spreadsheet]
+label = "Spreadsheet"
+have = "a spreadsheet or a CSV"
+asks = "convert CSV and Excel, filter, sort, join two tables, compare, chart"
+issue = 530
+notes = [
+  "jq and yq fail the naming test: nobody says \"I have a JSON\". Their public is technical. Kept here until the scope is prioritized",
+]
+
+[tool.duckdb]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 63,874 (#292)"
+status = "candidate"
+
+[tool.duckdb.install.macos]
+with = "brew"
+command = "brew install duckdb"
+
+[tool.duckdb.install.linux]
+with = "pacman"
+command = "sudo pacman -S duckdb"
+
+[tool.sqlite]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 126,214 (#152)"
+status = "candidate"
+
+[tool.sqlite.install.macos]
+with = "brew"
+command = "brew install sqlite"
+
+[tool.sqlite.install.linux]
+with = "pacman"
+command = "sudo pacman -S sqlite"
+
+[tool.sqlite-utils]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "list"
+status = "candidate"
+
+[tool.miller]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 9,493"
+status = "candidate"
+
+[tool.miller.install.macos]
+with = "brew"
+command = "brew install miller"
+
+[tool.miller.install.linux]
+with = "pacman"
+command = "sudo pacman -S miller"
+
+[tool.qsv]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 9,341"
+status = "candidate"
+
+[tool.qsv.install.macos]
+with = "brew"
+command = "brew install qsv"
+
+[tool.qsv.install.linux]
+with = "pacman"
+command = "sudo pacman -S qsv"
+
+[tool.csvkit]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 5,874"
+status = "candidate"
+
+[tool.csvkit.install.macos]
+with = "brew"
+command = "brew install csvkit"
+
+[tool.csvkit.install.linux]
+with = "pacman"
+command = "sudo pacman -S csvkit"
+
+[tool.xlsx2csv]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.visidata]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 4,154"
+status = "candidate"
+
+[tool.visidata.install.macos]
+with = "brew"
+command = "brew install visidata"
+
+[tool.visidata.install.linux]
+with = "pacman"
+command = "sudo pacman -S visidata"
+
+[tool.daff]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "list"
+status = "candidate"
+
+[tool.gnuplot]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 23,734 (#583)"
+status = "candidate"
+
+[tool.gnuplot.install.macos]
+with = "brew"
+command = "brew install gnuplot"
+
+[tool.gnuplot.install.linux]
+with = "pacman"
+command = "sudo pacman -S gnuplot"
+
+[tool.jq]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 803,760 (#14)"
+status = "candidate"
+
+[tool.jq.install.macos]
+with = "brew"
+command = "brew install jq"
+
+[tool.jq.install.linux]
+with = "pacman"
+command = "sudo pacman -S jq"
+
+[tool.yq]
+kind = "cli"
+collections = ["spreadsheet"]
+evidence = "brew 622,630 (#25)"
+status = "candidate"
+
+[tool.yq.install.macos]
+with = "brew"
+command = "brew install yq"
+
+[tool."Google Sheets"]
+kind = "api"
+collections = ["spreadsheet"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.text]
+label = "Text"
+have = "a text"
+asks = "translate, read aloud, summarize, look up a word"
+issue = 531
+notes = [
+  "Transcription sits in `audio` and text recognition in `image` and `pdf`, because the person holds the audio or the image, not the text",
+]
+
+[tool.translate-shell]
+kind = "cli"
+collections = ["text"]
+evidence = "brew 1,472"
+status = "candidate"
+
+[tool.translate-shell.install.macos]
+with = "brew"
+command = "brew install translate-shell"
+
+[tool.translate-shell.install.linux]
+with = "pacman"
+command = "sudo pacman -S translate-shell"
+
+[tool.argos-translate]
+kind = "cli"
+collections = ["text"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.piper]
+kind = "cli"
+collections = ["text"]
+evidence = "unverified (not a Homebrew formula)"
+status = "candidate"
+
+[tool.espeak-ng]
+kind = "cli"
+collections = ["text"]
+evidence = "brew 32,770 (#477)"
+status = "candidate"
+
+[tool.espeak-ng.install.macos]
+with = "brew"
+command = "brew install espeak-ng"
+
+[tool.espeak-ng.install.linux]
+with = "pacman"
+command = "sudo pacman -S espeak-ng"
+
+[tool.summarize]
+kind = "cli"
+collections = ["text"]
+evidence = "brew 61,052 (#305)"
+status = "candidate"
+
+[tool.summarize.install.macos]
+with = "brew"
+command = "brew install summarize"
+
+[tool.sdcv]
+kind = "cli"
+collections = ["text"]
+evidence = "list"
+status = "candidate"
+
+[tool.sdcv.install.linux]
+with = "pacman"
+command = "sudo pacman -S sdcv"
+
+[tool.DeepL]
+kind = "api"
+collections = ["text"]
+evidence = "raycast 66,104 (Deepcast)"
+status = "candidate"
+
+[tool."Google Translate"]
+kind = "api"
+collections = ["text"]
+evidence = "raycast 543,154 (Google Translate)"
+status = "candidate"
+
+[tool.ElevenLabs]
+kind = "api"
+collections = ["text"]
+evidence = "brew 78,789 (#236, `sag`)"
+status = "candidate"
+
+[tool.say]
+kind = "os"
+collections = ["text"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.calc]
+label = "Calculation"
+have = "a calculation"
+asks = "convert units, currencies and time zones, compute a date difference"
+issue = 532
+notes = [
+  "Demand evidence: raycast 23,788 (Timezone Converter); unit and time converters on FreeConvert",
+]
+
+[tool.qalculate]
+kind = "cli"
+collections = ["calc"]
+evidence = "brew 1,763 (formula `libqalculate`); list"
+status = "candidate"
+
+[tool.qalculate.install.macos]
+with = "brew"
+command = "brew install libqalculate"
+
+[tool.qalculate.install.linux]
+with = "pacman"
+command = "sudo pacman -S libqalculate"
+
+[tool.numbat]
+kind = "cli"
+collections = ["calc"]
+evidence = "list"
+status = "candidate"
+
+[tool.numbat.install.linux]
+with = "pacman"
+command = "sudo pacman -S numbat"
+
+[tool.dateutils]
+kind = "cli"
+collections = ["calc"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.dateutils.install.linux]
+with = "pacman"
+command = "sudo pacman -S dateutils"
+
+[tool.Frankfurter]
+kind = "api"
+collections = ["calc"]
+evidence = "unverified; raycast 21,559 (Currency Exchange)"
+status = "candidate"
+
+[tool.units]
+kind = "os"
+collections = ["calc"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.file]
+label = "File"
+have = "a file or a folder"
+asks = "rename in bulk, find a file, find duplicates, tidy a folder, send to the trash, strip metadata, send to someone"
+issue = 533
+notes = [
+  "czkawka, fclones, jdupes and rmlint all find duplicates",
+]
+
+[tool.trash-cli]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 23,237 (#594)"
+status = "candidate"
+
+[tool.trash-cli.install.macos]
+with = "brew"
+command = "brew install trash-cli"
+
+[tool.trash-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S trash-cli"
+
+[tool.fd]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 276,581 (#76)"
+status = "candidate"
+
+[tool.fd.install.macos]
+with = "brew"
+command = "brew install fd"
+
+[tool.fd.install.linux]
+with = "pacman"
+command = "sudo pacman -S fd"
+
+[tool.ripgrep-all]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 3,786"
+status = "candidate"
+
+[tool.ripgrep-all.install.macos]
+with = "brew"
+command = "brew install ripgrep-all"
+
+[tool.ripgrep-all.install.linux]
+with = "pacman"
+command = "sudo pacman -S ripgrep-all"
+
+[tool.f2]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 261; list"
+status = "candidate"
+
+[tool.f2.install.macos]
+with = "brew"
+command = "brew install f2"
+
+[tool.rename]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 7,649"
+status = "candidate"
+
+[tool.rename.install.macos]
+with = "brew"
+command = "brew install rename"
+
+[tool.detox]
+kind = "cli"
+collections = ["file"]
+evidence = "list"
+status = "candidate"
+
+[tool.detox.install.linux]
+with = "pacman"
+command = "sudo pacman -S detox"
+
+[tool.organize-tool]
+kind = "cli"
+collections = ["file"]
+evidence = "list"
+status = "candidate"
+
+[tool.czkawka]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 6,146"
+status = "candidate"
+
+[tool.czkawka.install.macos]
+with = "brew"
+command = "brew install czkawka"
+
+[tool.fclones]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 1,206"
+status = "candidate"
+
+[tool.fclones.install.macos]
+with = "brew"
+command = "brew install fclones"
+
+[tool.fclones.install.linux]
+with = "pacman"
+command = "sudo pacman -S fclones"
+
+[tool.jdupes]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 3,593"
+status = "candidate"
+
+[tool.jdupes.install.macos]
+with = "brew"
+command = "brew install jdupes"
+
+[tool.jdupes.install.linux]
+with = "pacman"
+command = "sudo pacman -S jdupes"
+
+[tool.rmlint]
+kind = "cli"
+collections = ["file"]
+evidence = "list"
+status = "candidate"
+
+[tool.mat2]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 1,370"
+status = "candidate"
+
+[tool.mat2.install.macos]
+with = "brew"
+command = "brew install mat2"
+
+[tool.mat2.install.linux]
+with = "pacman"
+command = "sudo pacman -S mat2"
+
+[tool.tmsu]
+kind = "cli"
+collections = ["file"]
+evidence = "list"
+status = "candidate"
+
+[tool.croc]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 23,097 (#597)"
+status = "candidate"
+
+[tool.croc.install.macos]
+with = "brew"
+command = "brew install croc"
+
+[tool.croc.install.linux]
+with = "pacman"
+command = "sudo pacman -S croc"
+
+[tool.magic-wormhole]
+kind = "cli"
+collections = ["file"]
+evidence = "brew 15,002"
+status = "candidate"
+
+[tool.magic-wormhole.install.macos]
+with = "brew"
+command = "brew install magic-wormhole"
+
+[tool.magic-wormhole.install.linux]
+with = "pacman"
+command = "sudo pacman -S magic-wormhole"
+
+[tool.qrcp]
+kind = "cli"
+collections = ["file"]
+evidence = "list"
+status = "candidate"
+
+[tool."mdfind and plocate"]
+kind = "os"
+collections = ["file"]
+evidence = "raycast 52,147 (Folder Search)"
+status = "candidate"
+
+[tool."file and sha256sum"]
+kind = "os"
+collections = ["file"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."open and xdg-open"]
+kind = "os"
+collections = ["file"]
+evidence = "raycast 16,833 (Open With App)"
+status = "candidate"
+
+[collection.archive]
+label = "Archive"
+have = "an archive"
+asks = "extract a zip, a rar or a 7z, make an archive, read a disc image"
+issue = 534
+notes = [
+  "Split from `file` because people say \"a zip\". Merge candidate",
+]
+
+[tool.7zip]
+kind = "cli"
+collections = ["archive"]
+evidence = "brew 131,505 (#148, `sevenzip`) and 110,499 (#172, `p7zip`); menu: archive converter (Convertio, FreeConvert, 123apps)"
+status = "candidate"
+
+[tool.7zip.install.macos]
+with = "brew"
+command = "brew install sevenzip"
+
+[tool.7zip.install.linux]
+with = "pacman"
+command = "sudo pacman -S 7zip"
+
+[tool.unar]
+kind = "cli"
+collections = ["archive"]
+evidence = "brew 56,332 (#328)"
+status = "candidate"
+
+[tool.unar.install.macos]
+with = "brew"
+command = "brew install unar"
+
+[tool."zip and unzip"]
+kind = "cli"
+collections = ["archive"]
+evidence = "brew 41,642 (#399, `unzip`)"
+status = "candidate"
+
+[tool.unrar]
+kind = "cli"
+collections = ["archive"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.unrar.install.linux]
+with = "pacman"
+command = "sudo pacman -S unrar"
+
+[tool.zstd]
+kind = "cli"
+collections = ["archive"]
+evidence = "brew 130,734 (#150)"
+status = "candidate"
+
+[tool.zstd.install.macos]
+with = "brew"
+command = "brew install zstd"
+
+[tool.zstd.install.linux]
+with = "pacman"
+command = "sudo pacman -S zstd"
+
+[tool.xz]
+kind = "cli"
+collections = ["archive"]
+evidence = "brew 606,332 (#28)"
+status = "candidate"
+
+[tool.xz.install.macos]
+with = "brew"
+command = "brew install xz"
+
+[tool.xz.install.linux]
+with = "pacman"
+command = "sudo pacman -S xz"
+
+[tool.ouch]
+kind = "cli"
+collections = ["archive"]
+evidence = "list"
+status = "candidate"
+
+[tool.ouch.install.linux]
+with = "pacman"
+command = "sudo pacman -S ouch"
+
+[tool.atool]
+kind = "cli"
+collections = ["archive"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.atool.install.linux]
+with = "pacman"
+command = "sudo pacman -S atool"
+
+[tool.xorriso]
+kind = "cli"
+collections = ["archive"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.tar]
+kind = "os"
+collections = ["archive"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.disk]
+label = "Disk"
+have = "a disk or a USB key"
+asks = "see what takes the space, check the health of a disk, recover deleted files, format, mount"
+issue = 535
+notes = []
+
+[tool.dust]
+kind = "cli"
+collections = ["disk"]
+evidence = "brew 40,049 (#414)"
+status = "candidate"
+
+[tool.dust.install.macos]
+with = "brew"
+command = "brew install dust"
+
+[tool.dust.install.linux]
+with = "pacman"
+command = "sudo pacman -S dust"
+
+[tool.duf]
+kind = "cli"
+collections = ["disk"]
+evidence = "brew 13,272"
+status = "candidate"
+
+[tool.duf.install.macos]
+with = "brew"
+command = "brew install duf"
+
+[tool.duf.install.linux]
+with = "pacman"
+command = "sudo pacman -S duf"
+
+[tool.ncdu]
+kind = "cli"
+collections = ["disk"]
+evidence = "brew 35,734 (#443)"
+status = "candidate"
+
+[tool.ncdu.install.macos]
+with = "brew"
+command = "brew install ncdu"
+
+[tool.ncdu.install.linux]
+with = "pacman"
+command = "sudo pacman -S ncdu"
+
+[tool.smartmontools]
+kind = "cli"
+collections = ["disk"]
+evidence = "brew 45,460 (#374)"
+status = "candidate"
+
+[tool.smartmontools.install.macos]
+with = "brew"
+command = "brew install smartmontools"
+
+[tool.smartmontools.install.linux]
+with = "pacman"
+command = "sudo pacman -S smartmontools"
+
+[tool.testdisk]
+kind = "cli"
+collections = ["disk"]
+evidence = "brew 25,045 (#566)"
+status = "candidate"
+
+[tool.testdisk.install.macos]
+with = "brew"
+command = "brew install testdisk"
+
+[tool.testdisk.install.linux]
+with = "pacman"
+command = "sudo pacman -S testdisk"
+
+[tool.ddrescue]
+kind = "cli"
+collections = ["disk"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ddrescue.install.linux]
+with = "pacman"
+command = "sudo pacman -S ddrescue"
+
+[tool."diskutil and udisksctl"]
+kind = "os"
+collections = ["disk"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.hdiutil]
+kind = "os"
+collections = ["disk"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.backup]
+label = "Backup"
+have = "a backup"
+asks = "back up a folder, restore a file, sync with a cloud drive, mirror two folders"
+issue = 536
+notes = [
+  "syncthing runs as a daemon, and D075 keeps Nicely for tools that run on demand",
+  "restic, borgbackup, kopia and duplicity all do encrypted backups",
+]
+
+[tool.rclone]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 230,620 (#89)"
+status = "candidate"
+
+[tool.rclone.install.macos]
+with = "brew"
+command = "brew install rclone"
+
+[tool.rclone.install.linux]
+with = "pacman"
+command = "sudo pacman -S rclone"
+
+[tool.rsync]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 143,070 (#143)"
+status = "candidate"
+
+[tool.rsync.install.macos]
+with = "brew"
+command = "brew install rsync"
+
+[tool.rsync.install.linux]
+with = "pacman"
+command = "sudo pacman -S rsync"
+
+[tool.restic]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 25,435 (#559)"
+status = "candidate"
+
+[tool.restic.install.macos]
+with = "brew"
+command = "brew install restic"
+
+[tool.restic.install.linux]
+with = "pacman"
+command = "sudo pacman -S restic"
+
+[tool.borgbackup]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 5,046"
+status = "candidate"
+
+[tool.borgbackup.install.macos]
+with = "brew"
+command = "brew install borgbackup"
+
+[tool.kopia]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 2,397"
+status = "candidate"
+
+[tool.kopia.install.macos]
+with = "brew"
+command = "brew install kopia"
+
+[tool.duplicity]
+kind = "cli"
+collections = ["backup"]
+evidence = "list"
+status = "candidate"
+
+[tool.duplicity.install.linux]
+with = "pacman"
+command = "sudo pacman -S duplicity"
+
+[tool.unison]
+kind = "cli"
+collections = ["backup"]
+evidence = "list"
+status = "candidate"
+
+[tool.unison.install.linux]
+with = "pacman"
+command = "sudo pacman -S unison"
+
+[tool.syncthing]
+kind = "cli"
+collections = ["backup"]
+evidence = "brew 49,848 (#354)"
+status = "candidate"
+
+[tool.syncthing.install.macos]
+with = "brew"
+command = "brew install syncthing"
+
+[tool.syncthing.install.linux]
+with = "pacman"
+command = "sudo pacman -S syncthing"
+
+[tool.snapper]
+kind = "cli"
+collections = ["backup"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.snapper.install.linux]
+with = "pacman"
+command = "sudo pacman -S snapper"
+
+[tool.maestral]
+kind = "cli"
+collections = ["backup"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.nextcloudcmd]
+kind = "cli"
+collections = ["backup"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.b2]
+kind = "cli"
+collections = ["backup"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.tmutil]
+kind = "os"
+collections = ["backup"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.web]
+label = "Web"
+have = "a web page or a link"
+asks = "download a file, save a page, copy a site, capture a page as an image or a PDF, read an article as text, search"
+issue = 537
+notes = []
+
+[tool.wget]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 314,899 (#64)"
+status = "candidate"
+
+[tool.wget.install.macos]
+with = "brew"
+command = "brew install wget"
+
+[tool.wget.install.linux]
+with = "pacman"
+command = "sudo pacman -S wget"
+
+[tool.curl]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 298,496 (#70)"
+status = "candidate"
+
+[tool.curl.install.macos]
+with = "brew"
+command = "brew install curl"
+
+[tool.curl.install.linux]
+with = "pacman"
+command = "sudo pacman -S curl"
+
+[tool.aria2]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 137,786 (#145)"
+status = "candidate"
+
+[tool.aria2.install.macos]
+with = "brew"
+command = "brew install aria2"
+
+[tool.aria2.install.linux]
+with = "pacman"
+command = "sudo pacman -S aria2"
+
+[tool.httrack]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 23,882 (#581)"
+status = "candidate"
+
+[tool.httrack.install.macos]
+with = "brew"
+command = "brew install httrack"
+
+[tool.httrack.install.linux]
+with = "pacman"
+command = "sudo pacman -S httrack"
+
+[tool.monolith]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 2,622"
+status = "candidate"
+
+[tool.monolith.install.macos]
+with = "brew"
+command = "brew install monolith"
+
+[tool.monolith.install.linux]
+with = "pacman"
+command = "sudo pacman -S monolith"
+
+[tool.single-file-cli]
+kind = "cli"
+collections = ["web"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.gallery-dl]
+kind = "cli"
+collections = ["web"]
+evidence = "brew 35,936 (#441)"
+status = "candidate"
+
+[tool.gallery-dl.install.macos]
+with = "brew"
+command = "brew install gallery-dl"
+
+[tool.gallery-dl.install.linux]
+with = "pacman"
+command = "sudo pacman -S gallery-dl"
+
+[tool.shot-scraper]
+kind = "cli"
+collections = ["web"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."chromium headless"]
+kind = "cli"
+collections = ["web"]
+evidence = "unverified; menu: HTML to PDF (iLovePDF, Smallpdf)"
+status = "candidate"
+
+[tool.trafilatura]
+kind = "cli"
+collections = ["web"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.sfeed]
+kind = "cli"
+collections = ["web"]
+evidence = "list"
+status = "candidate"
+
+[tool.ddgr]
+kind = "cli"
+collections = ["web"]
+evidence = "list"
+status = "candidate"
+
+[tool.ddgr.install.linux]
+with = "pacman"
+command = "sudo pacman -S ddgr"
+
+[tool.waybackpy]
+kind = "cli"
+collections = ["web"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.transmission-cli]
+kind = "cli"
+collections = ["web"]
+evidence = "list"
+status = "candidate"
+
+[tool.transmission-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S transmission-cli"
+
+[tool."Brave Search"]
+kind = "api"
+collections = ["web"]
+evidence = "unverified; raycast 162,093 (Google Search)"
+status = "candidate"
+
+[tool.Wikipedia]
+kind = "api"
+collections = ["web"]
+evidence = "raycast 47,795 (Wikipedia)"
+status = "candidate"
+
+[tool."YouTube Data"]
+kind = "api"
+collections = ["web"]
+evidence = "raycast 118,423 (YouTube Search)"
+status = "candidate"
+
+[collection.browser]
+label = "Browser"
+have = "my browser"
+asks = "find a tab, a bookmark or a page from my history, save a bookmark, drive a page"
+issue = 538
+notes = [
+  "More demand evidence: raycast 268,469 (Arc Search), 73,473 (Browser Bookmarks)",
+]
+
+[tool.chrome-cli]
+kind = "cli"
+collections = ["browser"]
+evidence = "unverified; raycast 631,945 (Google Chrome)"
+status = "candidate"
+
+[tool.agent-browser]
+kind = "cli"
+collections = ["browser"]
+evidence = "brew 52,583 (#342)"
+status = "candidate"
+
+[tool.agent-browser.install.macos]
+with = "brew"
+command = "brew install agent-browser"
+
+[tool.buku]
+kind = "cli"
+collections = ["browser"]
+evidence = "list"
+status = "candidate"
+
+[tool.Raindrop]
+kind = "api"
+collections = ["browser"]
+evidence = "raycast 44,441 (Raindrop.io)"
+status = "candidate"
+
+[tool.Safari]
+kind = "os"
+collections = ["browser"]
+evidence = "raycast 64,675 (Safari Search)"
+status = "candidate"
+
+[collection.weather]
+label = "Weather"
+have = "the weather"
+asks = "today's forecast, the week ahead, somewhere else"
+issue = 539
+notes = [
+  "Three candidates only. Merge candidate",
+]
+
+[tool.wego]
+kind = "cli"
+collections = ["weather"]
+evidence = "list"
+status = "candidate"
+
+[tool."wttr.in"]
+kind = "api"
+collections = ["weather"]
+evidence = "raycast 45,225 (Weather)"
+status = "candidate"
+
+[tool.Open-Meteo]
+kind = "api"
+collections = ["weather"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.map]
+label = "Map"
+have = "a place or a route"
+asks = "find a place, get directions, find the address of a point, convert a GPS track"
+issue = 540
+notes = []
+
+[tool.goplaces]
+kind = "cli"
+collections = ["map"]
+evidence = "brew 82,394 (#227)"
+status = "candidate"
+
+[tool.gpsbabel]
+kind = "cli"
+collections = ["map"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.gpsbabel.install.linux]
+with = "pacman"
+command = "sudo pacman -S gpsbabel"
+
+[tool.gdal]
+kind = "cli"
+collections = ["map"]
+evidence = "brew 56,173 (#329)"
+status = "candidate"
+
+[tool.gdal.install.macos]
+with = "brew"
+command = "brew install gdal"
+
+[tool.gdal.install.linux]
+with = "pacman"
+command = "sudo pacman -S gdal"
+
+[tool."Google Maps"]
+kind = "api"
+collections = ["map"]
+evidence = "raycast 56,357 (Google Maps Search)"
+status = "candidate"
+
+[tool.Nominatim]
+kind = "api"
+collections = ["map"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.OSRM]
+kind = "api"
+collections = ["map"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."Apple Maps"]
+kind = "os"
+collections = ["map"]
+evidence = "raycast 19,979 (Apple Maps Search)"
+status = "candidate"
+
+[collection.security]
+label = "Security"
+have = "a password or a secret"
+asks = "encrypt a file, find a password, make a password, get a two-factor code, scan for a virus, check a leak"
+issue = 541
+notes = [
+  "Principle 5 keeps keys with the human. A provider that reads a password vault needs that rule read again first",
+  "bitwarden-cli, 1Password CLI, pass, gopass and keepassxc-cli all manage passwords",
+]
+
+[tool.age]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 74,197 (#252)"
+status = "candidate"
+
+[tool.age.install.macos]
+with = "brew"
+command = "brew install age"
+
+[tool.age.install.linux]
+with = "pacman"
+command = "sudo pacman -S age"
+
+[tool.gnupg]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 529,465 (#32)"
+status = "candidate"
+
+[tool.gnupg.install.macos]
+with = "brew"
+command = "brew install gnupg"
+
+[tool.gnupg.install.linux]
+with = "pacman"
+command = "sudo pacman -S gnupg"
+
+[tool.veracrypt]
+kind = "cli"
+collections = ["security"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.veracrypt.install.linux]
+with = "pacman"
+command = "sudo pacman -S veracrypt"
+
+[tool.cryptomator-cli]
+kind = "cli"
+collections = ["security"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.clamav]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 23,181 (#596)"
+status = "candidate"
+
+[tool.clamav.install.macos]
+with = "brew"
+command = "brew install clamav"
+
+[tool.clamav.install.linux]
+with = "pacman"
+command = "sudo pacman -S clamav"
+
+[tool.bitwarden-cli]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 50,608 (#349); raycast 72,279 (Bitwarden Vault)"
+status = "candidate"
+
+[tool.bitwarden-cli.install.macos]
+with = "brew"
+command = "brew install bitwarden-cli"
+
+[tool.bitwarden-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S bitwarden-cli"
+
+[tool."1Password CLI"]
+kind = "cli"
+collections = ["security"]
+evidence = "raycast 276,392 (1Password)"
+status = "candidate"
+
+[tool.pass]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 6,007"
+status = "candidate"
+
+[tool.pass.install.macos]
+with = "brew"
+command = "brew install pass"
+
+[tool.pass.install.linux]
+with = "pacman"
+command = "sudo pacman -S pass"
+
+[tool.gopass]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 3,515"
+status = "candidate"
+
+[tool.gopass.install.macos]
+with = "brew"
+command = "brew install gopass"
+
+[tool.gopass.install.linux]
+with = "pacman"
+command = "sudo pacman -S gopass"
+
+[tool.keepassxc-cli]
+kind = "cli"
+collections = ["security"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.oathtool]
+kind = "cli"
+collections = ["security"]
+evidence = "unverified; raycast 42,602 (2FA Code Finder)"
+status = "candidate"
+
+[tool.pwgen]
+kind = "cli"
+collections = ["security"]
+evidence = "unverified; raycast 43,584 (Password Generator)"
+status = "candidate"
+
+[tool.pwgen.install.linux]
+with = "pacman"
+command = "sudo pacman -S pwgen"
+
+[tool."Have I Been Pwned"]
+kind = "api"
+collections = ["security"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Keychain]
+kind = "os"
+collections = ["security"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.network]
+label = "Network"
+have = "my network or my connection"
+asks = "test my speed, see who is on my network, connect my VPN, block ads, manage my router and Wi-Fi, wake a machine"
+issue = 542
+notes = [
+  "Network equipment is where a person's tool is most likely missing from this list: each brand of router has its own API",
+]
+
+[tool.speedtest-cli]
+kind = "cli"
+collections = ["network"]
+evidence = "brew 15,287; raycast 199,802 (Speedtest)"
+status = "candidate"
+
+[tool.speedtest-cli.install.macos]
+with = "brew"
+command = "brew install speedtest-cli"
+
+[tool.speedtest-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S speedtest-cli"
+
+[tool.tailscale]
+kind = "cli"
+collections = ["network"]
+evidence = "brew 156,411 (#126)"
+status = "candidate"
+
+[tool.tailscale.install.macos]
+with = "brew"
+command = "brew install tailscale"
+
+[tool.tailscale.install.linux]
+with = "pacman"
+command = "sudo pacman -S tailscale"
+
+[tool.wireguard-tools]
+kind = "cli"
+collections = ["network"]
+evidence = "brew 35,110 (#448)"
+status = "candidate"
+
+[tool.wireguard-tools.install.macos]
+with = "brew"
+command = "brew install wireguard-tools"
+
+[tool.wireguard-tools.install.linux]
+with = "pacman"
+command = "sudo pacman -S wireguard-tools"
+
+[tool.openvpn]
+kind = "cli"
+collections = ["network"]
+evidence = "brew 47,359 (#367)"
+status = "candidate"
+
+[tool.openvpn.install.macos]
+with = "brew"
+command = "brew install openvpn"
+
+[tool.openvpn.install.linux]
+with = "pacman"
+command = "sudo pacman -S openvpn"
+
+[tool.wakeonlan]
+kind = "cli"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.wakeonlan.install.linux]
+with = "pacman"
+command = "sudo pacman -S wakeonlan"
+
+[tool.nmap]
+kind = "cli"
+collections = ["network"]
+evidence = "brew 267,648 (#80)"
+status = "candidate"
+
+[tool.nmap.install.macos]
+with = "brew"
+command = "brew install nmap"
+
+[tool.nmap.install.linux]
+with = "pacman"
+command = "sudo pacman -S nmap"
+
+[tool.arp-scan]
+kind = "cli"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.arp-scan.install.linux]
+with = "pacman"
+command = "sudo pacman -S arp-scan"
+
+[tool.UniFi]
+kind = "api"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Pi-hole]
+kind = "api"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."AdGuard Home"]
+kind = "api"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.OpenWrt]
+kind = "api"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ipinfo]
+kind = "api"
+collections = ["network"]
+evidence = "unverified; raycast 51,387 (MyIP) and 29,440 (IP Geolocation)"
+status = "candidate"
+
+[tool."networksetup and nmcli"]
+kind = "os"
+collections = ["network"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."dig and whois"]
+kind = "os"
+collections = ["network"]
+evidence = "raycast 16,275 (Flush DNS)"
+status = "candidate"
+
+[collection.install]
+label = "Install"
+have = "an application to install"
+asks = "install an application, update everything, install the tool that another provider needs"
+issue = 543
+notes = [
+  "The foundation collection: many candidates of the other collections install through these tools",
+  "The one collection named for a function. Nobody says \"I have a uv\". Its public is the agent and Nicely itself. `app` is the other candidate name",
+  "Principle 6 says \"Check everything, install nothing\": `ncly doctor` names the install command and the human runs it. This collection touches that rule",
+]
+
+[tool.brew]
+kind = "cli"
+collections = ["install"]
+evidence = "raycast 321,525 (Brew)"
+status = "candidate"
+
+[tool.mas]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 119,830 (#157)"
+status = "candidate"
+
+[tool.mas.install.macos]
+with = "brew"
+command = "brew install mas"
+
+[tool.flatpak]
+kind = "cli"
+collections = ["install"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.flatpak.install.linux]
+with = "pacman"
+command = "sudo pacman -S flatpak"
+
+[tool.mise]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 874,899 (#11)"
+status = "candidate"
+
+[tool.mise.install.macos]
+with = "brew"
+command = "brew install mise"
+
+[tool.mise.install.linux]
+with = "pacman"
+command = "sudo pacman -S mise"
+
+[tool.uv]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 2,124,039 (#4)"
+status = "candidate"
+
+[tool.uv.install.macos]
+with = "brew"
+command = "brew install uv"
+
+[tool.uv.install.linux]
+with = "pacman"
+command = "sudo pacman -S uv"
+
+[tool.pipx]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 762,416 (#16)"
+status = "candidate"
+
+[tool.pipx.install.macos]
+with = "brew"
+command = "brew install pipx"
+
+[tool.pnpm]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 622,473 (#26)"
+status = "candidate"
+
+[tool.pnpm.install.macos]
+with = "brew"
+command = "brew install pnpm"
+
+[tool.pnpm.install.linux]
+with = "pacman"
+command = "sudo pacman -S pnpm"
+
+[tool.npm]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 2,620,556 (#2, formula `node`)"
+status = "candidate"
+
+[tool.npm.install.macos]
+with = "brew"
+command = "brew install node"
+
+[tool.npm.install.linux]
+with = "pacman"
+command = "sudo pacman -S npm"
+
+[tool.bun]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 134,904 (#146)"
+status = "candidate"
+
+[tool.bun.install.macos]
+with = "brew"
+command = "brew install bun"
+
+[tool.bun.install.linux]
+with = "pacman"
+command = "sudo pacman -S bun"
+
+[tool.go]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 1,222,089 (#8)"
+status = "candidate"
+
+[tool.go.install.macos]
+with = "brew"
+command = "brew install go"
+
+[tool.go.install.linux]
+with = "pacman"
+command = "sudo pacman -S go"
+
+[tool.cargo]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 332,698 (#56, formula `rust`)"
+status = "candidate"
+
+[tool.cargo.install.macos]
+with = "brew"
+command = "brew install rust"
+
+[tool.cargo.install.linux]
+with = "pacman"
+command = "sudo pacman -S rust"
+
+[tool.topgrade]
+kind = "cli"
+collections = ["install"]
+evidence = "brew 50,992 (#346)"
+status = "candidate"
+
+[tool.topgrade.install.macos]
+with = "brew"
+command = "brew install topgrade"
+
+[tool.pacman]
+kind = "os"
+collections = ["install"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.apt]
+kind = "os"
+collections = ["install"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.computer]
+label = "Computer"
+have = "my computer"
+asks = "quit a frozen application, free a port, clean up, see what the machine is, keep it awake, switch the sound output, connect a Bluetooth device, set a timer, get a notification, automate a click"
+issue = 544
+notes = [
+  "mole, mackup, terminal-notifier, cliclick, switchaudio-osx and blueutil run on macOS only, and Nicely targets macOS and Linux. Whether a provider may serve one system only is undecided",
+]
+
+[tool.killport]
+kind = "cli"
+collections = ["computer"]
+evidence = "list; raycast 68,567 (Port Manager)"
+status = "candidate"
+
+[tool.fastfetch]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 217,195 (#96)"
+status = "candidate"
+
+[tool.fastfetch.install.macos]
+with = "brew"
+command = "brew install fastfetch"
+
+[tool.fastfetch.install.linux]
+with = "pacman"
+command = "sudo pacman -S fastfetch"
+
+[tool.inxi]
+kind = "cli"
+collections = ["computer"]
+evidence = "list"
+status = "candidate"
+
+[tool.inxi.install.linux]
+with = "pacman"
+command = "sudo pacman -S inxi"
+
+[tool.glances]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 47,496 (#366); raycast 131,217 (System Monitor)"
+status = "candidate"
+
+[tool.glances.install.macos]
+with = "brew"
+command = "brew install glances"
+
+[tool.glances.install.linux]
+with = "pacman"
+command = "sudo pacman -S glances"
+
+[tool.mole]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 425,769 (#42); raycast 26,442 (Mole) and 39,921 (App Cleaner)"
+status = "candidate"
+
+[tool.mole.install.macos]
+with = "brew"
+command = "brew install mole"
+
+[tool.bleachbit]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.bleachbit.install.linux]
+with = "pacman"
+command = "sudo pacman -S bleachbit"
+
+[tool.mackup]
+kind = "cli"
+collections = ["computer"]
+evidence = "list"
+status = "candidate"
+
+[tool.terminal-notifier]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 33,461 (#468)"
+status = "candidate"
+
+[tool.terminal-notifier.install.macos]
+with = "brew"
+command = "brew install terminal-notifier"
+
+[tool.notify-send]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ntfy]
+kind = "cli"
+collections = ["computer"]
+evidence = "list"
+status = "candidate"
+
+[tool.cliclick]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 86,055 (#219)"
+status = "candidate"
+
+[tool.cliclick.install.macos]
+with = "brew"
+command = "brew install cliclick"
+
+[tool.xdotool]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.xdotool.install.linux]
+with = "pacman"
+command = "sudo pacman -S xdotool"
+
+[tool.ydotool]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ydotool.install.linux]
+with = "pacman"
+command = "sudo pacman -S ydotool"
+
+[tool."pbcopy and wl-clipboard"]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified; raycast 29,074 (Paste as Plain Text)"
+status = "candidate"
+
+[tool.fnt]
+kind = "cli"
+collections = ["computer"]
+evidence = "list"
+status = "candidate"
+
+[tool.timer]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified; raycast 133,823 (Timers) and 121,400 (Pomodoro)"
+status = "candidate"
+
+[tool.switchaudio-osx]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 14,839 (#779); raycast 81,864 (Set Audio Device)"
+status = "candidate"
+
+[tool.switchaudio-osx.install.macos]
+with = "brew"
+command = "brew install switchaudio-osx"
+
+[tool.wpctl]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.blueutil]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 20,232; raycast 63,866 (Toothpick)"
+status = "candidate"
+
+[tool.blueutil.install.macos]
+with = "brew"
+command = "brew install blueutil"
+
+[tool.bluetoothctl]
+kind = "cli"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.freerdp]
+kind = "cli"
+collections = ["computer"]
+evidence = "brew 38,609 (#422)"
+status = "candidate"
+
+[tool.freerdp.install.macos]
+with = "brew"
+command = "brew install freerdp"
+
+[tool.freerdp.install.linux]
+with = "pacman"
+command = "sudo pacman -S freerdp"
+
+[tool."ps, kill and lsof"]
+kind = "os"
+collections = ["computer"]
+evidence = "raycast 859,000 (Kill Process, the most downloaded extension)"
+status = "candidate"
+
+[tool."pmset and upower"]
+kind = "os"
+collections = ["computer"]
+evidence = "raycast 24,028 (Battery Health)"
+status = "candidate"
+
+[tool."caffeinate and systemd-inhibit"]
+kind = "os"
+collections = ["computer"]
+evidence = "raycast 168,508 (Coffee) and 36,122 (Amphetamine)"
+status = "candidate"
+
+[tool."shortcuts and osascript"]
+kind = "os"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."at and cron"]
+kind = "os"
+collections = ["computer"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.screen]
+label = "Screen"
+have = "my screen"
+asks = "take a screenshot, record the screen, change the brightness, switch to dark mode, change the wallpaper"
+issue = 545
+notes = [
+  "Split from `computer` because people say \"my screen\". Merge candidate",
+]
+
+[tool.grim]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.grim.install.linux]
+with = "pacman"
+command = "sudo pacman -S grim"
+
+[tool.slurp]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.slurp.install.linux]
+with = "pacman"
+command = "sudo pacman -S slurp"
+
+[tool.peekaboo]
+kind = "cli"
+collections = ["screen"]
+evidence = "brew 63,336 (#297)"
+status = "candidate"
+
+[tool.peekaboo.install.macos]
+with = "brew"
+command = "brew install peekaboo"
+
+[tool.wf-recorder]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.wf-recorder.install.linux]
+with = "pacman"
+command = "sudo pacman -S wf-recorder"
+
+[tool.gpu-screen-recorder]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.gpu-screen-recorder.install.linux]
+with = "pacman"
+command = "sudo pacman -S gpu-screen-recorder"
+
+[tool.brightnessctl]
+kind = "cli"
+collections = ["screen"]
+evidence = "list"
+status = "candidate"
+
+[tool.brightnessctl.install.linux]
+with = "pacman"
+command = "sudo pacman -S brightnessctl"
+
+[tool.ddcutil]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.ddcutil.install.linux]
+with = "pacman"
+command = "sudo pacman -S ddcutil"
+
+[tool.dark-mode]
+kind = "cli"
+collections = ["screen"]
+evidence = "list"
+status = "candidate"
+
+[tool.wallpaper]
+kind = "cli"
+collections = ["screen"]
+evidence = "unverified; raycast 25,078 (Raycast Wallpaper)"
+status = "candidate"
+
+[tool.screencapture]
+kind = "os"
+collections = ["screen"]
+evidence = "raycast 129,694 (CleanShot X), 34,422 (Screenshot) and 17,704 (QuickTime Recording)"
+status = "candidate"
+
+[collection.printer]
+label = "Printer"
+have = "a printer or a scanner"
+asks = "print a document, scan a page"
+issue = 546
+notes = [
+  "Two candidates only. Merge candidate",
+]
+
+[tool.scanimage]
+kind = "cli"
+collections = ["printer"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.lp]
+kind = "os"
+collections = ["printer"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.phone]
+label = "Phone"
+have = "my phone"
+asks = "mirror the screen, copy files and photos, back up, send a text"
+issue = 547
+notes = []
+
+[tool.scrcpy]
+kind = "cli"
+collections = ["phone"]
+evidence = "brew 100,144 (#189)"
+status = "candidate"
+
+[tool.scrcpy.install.macos]
+with = "brew"
+command = "brew install scrcpy"
+
+[tool.scrcpy.install.linux]
+with = "pacman"
+command = "sudo pacman -S scrcpy"
+
+[tool.adb]
+kind = "cli"
+collections = ["phone"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.libimobiledevice]
+kind = "cli"
+collections = ["phone"]
+evidence = "brew 79,530 (#233)"
+status = "candidate"
+
+[tool.libimobiledevice.install.macos]
+with = "brew"
+command = "brew install libimobiledevice"
+
+[tool.libimobiledevice.install.linux]
+with = "pacman"
+command = "sudo pacman -S libimobiledevice"
+
+[tool.pymobiledevice3]
+kind = "cli"
+collections = ["phone"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.kdeconnect-cli]
+kind = "cli"
+collections = ["phone"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.home]
+label = "Home"
+have = "my home"
+asks = "switch the lights, check a camera, play music in a room, cast to the TV, switch a plug"
+issue = 548
+notes = [
+  "Home Assistant is a hub: its API reaches the lights, plugs, cameras and TVs that the six other candidates drive one by one",
+]
+
+[tool.hass-cli]
+kind = "cli"
+collections = ["home"]
+evidence = "unverified; raycast 32,736 (Home Assistant)"
+status = "candidate"
+
+[tool.openhue-cli]
+kind = "cli"
+collections = ["home"]
+evidence = "brew 50,752 (#347)"
+status = "candidate"
+
+[tool.camsnap]
+kind = "cli"
+collections = ["home"]
+evidence = "brew 26,811 (#539)"
+status = "candidate"
+
+[tool.soco-cli]
+kind = "cli"
+collections = ["home"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.catt]
+kind = "cli"
+collections = ["home"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.pyatv]
+kind = "cli"
+collections = ["home"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.python-kasa]
+kind = "cli"
+collections = ["home"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.mail]
+label = "Mail"
+have = "my mail"
+asks = "find a message, read the unread ones, send, sort, archive"
+issue = 549
+notes = [
+  "gogcli also covers Google Calendar, Drive, Contacts, Sheets and Tasks, so it serves `calendar`, `contact`, `spreadsheet` and `tasks`",
+]
+
+[tool.gogcli]
+kind = "cli"
+collections = ["mail", "calendar", "contact", "spreadsheet", "tasks"]
+evidence = "brew 170,109 (#116), plus 45,584 and 23,853 from two other taps; raycast 44,266 (Gmail) and 66,175 (Google Workspace)"
+status = "candidate"
+
+[tool.gogcli.install.macos]
+with = "brew"
+command = "brew install gogcli"
+
+[tool.himalaya]
+kind = "cli"
+collections = ["mail"]
+evidence = "brew 117,298 (#160)"
+status = "candidate"
+
+[tool.himalaya.install.macos]
+with = "brew"
+command = "brew install himalaya"
+
+[tool.himalaya.install.linux]
+with = "pacman"
+command = "sudo pacman -S himalaya"
+
+[tool.msmtp]
+kind = "cli"
+collections = ["mail"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.msmtp.install.linux]
+with = "pacman"
+command = "sudo pacman -S msmtp"
+
+[tool.isync]
+kind = "cli"
+collections = ["mail"]
+evidence = "list"
+status = "candidate"
+
+[tool.isync.install.linux]
+with = "pacman"
+command = "sudo pacman -S isync"
+
+[tool.notmuch]
+kind = "cli"
+collections = ["mail"]
+evidence = "list"
+status = "candidate"
+
+[tool.notmuch.install.linux]
+with = "pacman"
+command = "sudo pacman -S notmuch"
+
+[tool.Outlook]
+kind = "api"
+collections = ["mail"]
+evidence = "unverified"
+status = "candidate"
+
+[tool."Apple Mail"]
+kind = "os"
+collections = ["mail"]
+evidence = "raycast 47,053 (Apple Mail)"
+status = "candidate"
+
+[collection.calendar]
+label = "Calendar"
+have = "my calendar"
+asks = "see my day, add an event, find a free slot"
+issue = 550
+notes = [
+  "Demand evidence: raycast 79,205 (Google Calendar), 44,712 (Quick Event), 27,184 (Quick Calendar), 23,514 (Fantastical)",
+]
+
+[tool.gcalcli]
+kind = "cli"
+collections = ["calendar"]
+evidence = "brew 5,069"
+status = "candidate"
+
+[tool.gcalcli.install.macos]
+with = "brew"
+command = "brew install gcalcli"
+
+[tool.khal]
+kind = "cli"
+collections = ["calendar"]
+evidence = "brew 1,832"
+status = "candidate"
+
+[tool.khal.install.macos]
+with = "brew"
+command = "brew install khal"
+
+[tool.khal.install.linux]
+with = "pacman"
+command = "sudo pacman -S khal"
+
+[tool.vdirsyncer]
+kind = "cli"
+collections = ["calendar"]
+evidence = "list"
+status = "candidate"
+
+[tool.vdirsyncer.install.linux]
+with = "pacman"
+command = "sudo pacman -S vdirsyncer"
+
+[tool.icalBuddy]
+kind = "cli"
+collections = ["calendar"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.contact]
+label = "Contact"
+have = "a contact"
+asks = "find a phone number or an address, add a contact"
+issue = 551
+notes = [
+  "Three candidates only. Merge candidate",
+]
+
+[tool.khard]
+kind = "cli"
+collections = ["contact"]
+evidence = "list"
+status = "candidate"
+
+[tool.khard.install.linux]
+with = "pacman"
+command = "sudo pacman -S khard"
+
+[tool.goobook]
+kind = "cli"
+collections = ["contact"]
+evidence = "list"
+status = "candidate"
+
+[tool.contacts-cli]
+kind = "cli"
+collections = ["contact"]
+evidence = "unverified"
+status = "candidate"
+
+[collection.notes]
+label = "Notes"
+have = "my notes"
+asks = "find a note, write one, add to today's note"
+issue = 552
+notes = []
+
+[tool.obsidian-cli]
+kind = "cli"
+collections = ["notes"]
+evidence = "brew 103,982 (#180); raycast 190,868 (Obsidian)"
+status = "candidate"
+
+[tool.memo]
+kind = "cli"
+collections = ["notes"]
+evidence = "brew 100,306 (#186); raycast 166,146 (Apple Notes)"
+status = "candidate"
+
+[tool."Joplin CLI"]
+kind = "cli"
+collections = ["notes"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.nb]
+kind = "cli"
+collections = ["notes"]
+evidence = "list"
+status = "candidate"
+
+[tool.jrnl]
+kind = "cli"
+collections = ["notes"]
+evidence = "list"
+status = "candidate"
+
+[tool.jrnl.install.linux]
+with = "pacman"
+command = "sudo pacman -S jrnl"
+
+[tool.zk]
+kind = "cli"
+collections = ["notes"]
+evidence = "list"
+status = "candidate"
+
+[tool.zk.install.linux]
+with = "pacman"
+command = "sudo pacman -S zk"
+
+[tool.Notion]
+kind = "api"
+collections = ["notes"]
+evidence = "raycast 306,528 (Notion)"
+status = "candidate"
+
+[tool.Craft]
+kind = "api"
+collections = ["notes"]
+evidence = "raycast 15,715 (Craft)"
+status = "candidate"
+
+[collection.tasks]
+label = "Tasks"
+have = "my tasks"
+asks = "add a task, see what is due, mark one done, set a reminder, track my time"
+issue = 553
+notes = []
+
+[tool.remindctl]
+kind = "cli"
+collections = ["tasks"]
+evidence = "brew 86,583 (#218); raycast 132,007 (Apple Reminders)"
+status = "candidate"
+
+[tool.things-cli]
+kind = "cli"
+collections = ["tasks"]
+evidence = "unverified; raycast 43,955 (Things)"
+status = "candidate"
+
+[tool.taskwarrior]
+kind = "cli"
+collections = ["tasks"]
+evidence = "brew 6,727 (formula `task`)"
+status = "candidate"
+
+[tool.taskwarrior.install.macos]
+with = "brew"
+command = "brew install task"
+
+[tool.taskwarrior.install.linux]
+with = "pacman"
+command = "sudo pacman -S task"
+
+[tool."todo.txt-cli"]
+kind = "cli"
+collections = ["tasks"]
+evidence = "list"
+status = "candidate"
+
+[tool.todoman]
+kind = "cli"
+collections = ["tasks"]
+evidence = "list"
+status = "candidate"
+
+[tool.todoman.install.linux]
+with = "pacman"
+command = "sudo pacman -S todoman"
+
+[tool.timewarrior]
+kind = "cli"
+collections = ["tasks"]
+evidence = "list"
+status = "candidate"
+
+[tool.watson]
+kind = "cli"
+collections = ["tasks"]
+evidence = "list"
+status = "candidate"
+
+[tool.Todoist]
+kind = "api"
+collections = ["tasks"]
+evidence = "raycast 103,108 (Todoist)"
+status = "candidate"
+
+[tool.TickTick]
+kind = "api"
+collections = ["tasks"]
+evidence = "raycast 26,851 (TickTick)"
+status = "candidate"
+
+[tool."Google Tasks"]
+kind = "api"
+collections = ["tasks"]
+evidence = "raycast 12,378 (Google Tasks)"
+status = "candidate"
+
+[tool.Trello]
+kind = "api"
+collections = ["tasks"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Asana]
+kind = "api"
+collections = ["tasks"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Toggl]
+kind = "api"
+collections = ["tasks"]
+evidence = "raycast 15,220 (Toggl Track)"
+status = "candidate"
+
+[collection.chat]
+label = "Chat"
+have = "my messages"
+asks = "read my unread messages, send a message, find a conversation"
+issue = 554
+notes = []
+
+[tool.imsg]
+kind = "cli"
+collections = ["chat"]
+evidence = "brew 82,210 (#228); raycast 56,478 (Messages)"
+status = "candidate"
+
+[tool.wacli]
+kind = "cli"
+collections = ["chat"]
+evidence = "brew 73,211 (#255); raycast 57,166 (WhatsApp)"
+status = "candidate"
+
+[tool.signal-cli]
+kind = "cli"
+collections = ["chat"]
+evidence = "list"
+status = "candidate"
+
+[tool.matrix-commander]
+kind = "cli"
+collections = ["chat"]
+evidence = "list"
+status = "candidate"
+
+[tool.Slack]
+kind = "api"
+collections = ["chat"]
+evidence = "raycast 371,584 (Slack)"
+status = "candidate"
+
+[tool.Discord]
+kind = "api"
+collections = ["chat"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Telegram]
+kind = "api"
+collections = ["chat"]
+evidence = "list"
+status = "candidate"
+
+[tool."Microsoft Teams"]
+kind = "api"
+collections = ["chat"]
+evidence = "raycast 22,214 (Microsoft Teams)"
+status = "candidate"
+
+[collection.social]
+label = "Social"
+have = "my social accounts"
+asks = "publish a post, read my feed, search"
+issue = 555
+notes = []
+
+[tool.toot]
+kind = "cli"
+collections = ["social"]
+evidence = "list"
+status = "candidate"
+
+[tool.toot.install.linux]
+with = "pacman"
+command = "sudo pacman -S toot"
+
+[tool.Bluesky]
+kind = "api"
+collections = ["social"]
+evidence = "list"
+status = "candidate"
+
+[tool.X]
+kind = "api"
+collections = ["social"]
+evidence = "unverified"
+status = "candidate"
+
+[tool.Reddit]
+kind = "api"
+collections = ["social"]
+evidence = "raycast 25,993 (Reddit Search)"
+status = "candidate"
+
+[collection.meeting]
+label = "Meeting"
+have = "a meeting"
+asks = "start a call, create a meeting link, join the next one"
+issue = 556
+notes = [
+  "Three candidates only. Merge candidate with `calendar`",
+]
+
+[tool.Zoom]
+kind = "api"
+collections = ["meeting"]
+evidence = "raycast 127,032 (Zoom)"
+status = "candidate"
+
+[tool."Google Meet"]
+kind = "api"
+collections = ["meeting"]
+evidence = "raycast 40,565 (Google Meet)"
+status = "candidate"
+
+[tool.FaceTime]
+kind = "os"
+collections = ["meeting"]
+evidence = "raycast 16,742 (FaceTime)"
+status = "candidate"
+
+[collection.money]
+label = "Money"
+have = "my money"
+asks = "track my spending, make an invoice, check a stock price"
+issue = 557
+notes = [
+  "Plain-text accounting has a technical public. Kept here until the scope is prioritized",
+]
+
+[tool.hledger]
+kind = "cli"
+collections = ["money"]
+evidence = "brew 4,725"
+status = "candidate"
+
+[tool.hledger.install.macos]
+with = "brew"
+command = "brew install hledger"
+
+[tool.hledger.install.linux]
+with = "pacman"
+command = "sudo pacman -S hledger"
+
+[tool.ledger]
+kind = "cli"
+collections = ["money"]
+evidence = "list"
+status = "candidate"
+
+[tool.ledger.install.linux]
+with = "pacman"
+command = "sudo pacman -S ledger"
+
+[tool.beancount]
+kind = "cli"
+collections = ["money"]
+evidence = "list"
+status = "candidate"
+
+[tool.invoice]
+kind = "cli"
+collections = ["money"]
+evidence = "list"
+status = "candidate"
+
+[tool."Alpha Vantage"]
+kind = "api"
+collections = ["money"]
+evidence = "unverified"
+status = "candidate"

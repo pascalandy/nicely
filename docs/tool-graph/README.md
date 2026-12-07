@@ -1,0 +1,79 @@
+# Tool graph
+
+This folder answers one question: which tools could Nicely distill, which are distilled, and how does each one install?
+[graph.toml](graph.toml) is the whole answer, in one file.
+[D077](../north-star/decisions/D077-tool-graph.md) records why.
+The [glossary](../north-star/glossary/01-taxonomy.md#distillation-distill) defines tool graph, collection, and candidate.
+
+The graph records scope and state only.
+It holds no plan, no rank, and no priority.
+The order of the tools in the file is not a ranking.
+
+## Nodes and edges
+
+| Node | Table |
+|---|---|
+| Collection | `[collection.<id>]` |
+| Tool | `[tool.<name>]`, with quotes around a name that holds a dot or a space |
+| Provider | A name under `provider` |
+
+| Edge | Key of the tool |
+|---|---|
+| A tool serves collections | `collections`, whose first entry is its main collection |
+| A provider distills a tool | `provider`, with `status = "distilled"` |
+| A tool installs with another tool | `with`, under `install.macos` or `install.linux` |
+
+TOML refuses a table that appears twice, so each ID and each name is unique.
+
+## Format
+
+A collection ID is one everyday word for the thing that a person holds.
+It passes the test "I have a ___ and I want to ...".
+
+| Key of a collection | Value |
+|---|---|
+| `label` | The name that a person reads |
+| `have` | The end of the sentence "I have ..." |
+| `asks` | What a person asks for |
+| `issue` | The number of the collection's GitHub issue. Leave it out until the issue exists |
+| `notes` | What a reader must know about the collection, or `[]` |
+
+| Key of a tool | Value |
+|---|---|
+| `kind` | `cli`, `api`, or `os` |
+| `collections` | The IDs of the collections that the tool serves, the main one first |
+| `evidence` | Why the tool is here, in the marks below |
+| `status` | `candidate` while no provider distills the tool, then `distilled` |
+| `provider` | The name of the provider. Required for a distilled tool, and refused for a candidate |
+| `install` | Optional. How the tool gets onto a machine, in one table per platform |
+
+A table `[tool.<name>.install.macos]` or `[tool.<name>.install.linux]` holds two keys:
+
+| Key of an install | Value |
+|---|---|
+| `command` | The command that installs the tool |
+| `with` | The tool that runs the command, such as `brew`. A root has none |
+
+Follow `with` from a tool to walk its install chain.
+The chain ends at a root: a tool of kind `os`, or an install without `with`.
+Omarchy, which is based on Arch, is the reference Linux.
+
+Write an install only after you verify it, never from memory.
+A tool without an install is unknown, not wrong.
+The first installs come from two checks of 2026-12-06:
+
+- `macos`: the evidence gives a Homebrew count, and the formula is in Homebrew core
+- `linux`: `pacman -Si <package>` finds the package on Omarchy
+
+## How to read the evidence
+
+| Mark | Meaning |
+|---|---|
+| `brew N (#rank)` | Homebrew install-on-request events over 365 days, ending 2026-12-06, with the rank when it is in the top 800 |
+| `raycast N (name)` | Downloads of that Raycast Store extension. It measures demand for the task, not use of this tool |
+| `menu` | A converter site offers the task on its menu |
+| `list` | Named in `agarrharr/awesome-cli-apps` or `toolleeo/awesome-cli-apps-in-a-csv` |
+| `provider` | A Nicely provider already wraps it |
+| `unverified` | Named from the agent's memory. Confirm that it exists and is maintained before it is prioritized |
+
+Kinds: `cli` is a command-line program, `api` is a web service, and `os` is a command that ships with macOS or Linux.
