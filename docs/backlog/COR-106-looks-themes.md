@@ -1,7 +1,7 @@
 ---
 id: COR-106
 core: "looks and themes"
-state: "Planned. COR-106-T1 waits on Pascal's pick from the published mockup nicely-look-themes"
+state: "Ready. COR-106-T1 waits on Pascal's pick from the published mockup nicely-look-themes"
 ---
 
 # COR-106 looks and themes
@@ -23,15 +23,6 @@ A pipe and `--json` get the plain text of `quiet` in every look and theme.
 
 [Help by intent](COR-604-help-intent.md), the [launcher](COR-603-launcher.md), and [ncly config](COR-610-config-command.md) stay ideas.
 
-## Open questions
-
-Pascal settles each question from the published mockup `nicely-look-themes`, in COR-106-T1.
-
-- Which look is the default, `quiet` or `rich`?
-- Which theme is the default? The starting design proposes `terminal`.
-- Does `fancy` ship? If not, COR-106-T5 moves to Later.
-- Which themes ship first, and which themes of T3 Code give color values that Nicely can reuse?
-
 ## Cards
 
 | Card | Title | Owner | Depends on | Status |
@@ -44,8 +35,14 @@ Pascal settles each question from the published mockup `nicely-look-themes`, in 
 
 ### COR-106-T1 Pick the looks and themes
 
-Pascal picks from the published mockup `nicely-look-themes`: the default look, the default theme, whether `fancy` ships, and the first themes.
-An agent then records the pick in D080 and in this item, deletes Open questions, and sets this card to done.
+Pascal settles four questions from the published mockup `nicely-look-themes`:
+
+- Which look is the default: `quiet`, `rich`, or `fancy`?
+- Which theme is the default? The starting design proposes `terminal`.
+- Does `fancy` ship? If not, COR-106-T5 moves to Later.
+- Which themes ship first?
+
+An agent then records the pick in D080 and in this item, and sets this card to done.
 
 ### COR-106-T2 Config keys and their reference
 
