@@ -12,15 +12,20 @@ That record is the [tool graph](../../tool-graph/README.md), the one file `docs/
 The graph records scope and state only: it holds no plan, no rank, and no priority.
 Epic #520 and its 37 collection issues held this record first, and each collection names its issue.
 
+`just tool-graph` checks the file and shows it, and `just check` runs the same check through `just test`.
 The file is exempt from the size limit of `just limits`, whose rules name it.
 An install enters the graph only after its author verifies it, never from memory.
 `brew` has no install yet, so no install chain of macOS reaches a root.
+
+The check looks for no folder under `providers/` for a `provider` name.
+The providers `video` and `image` still live in their own repositories.
+A later step adds that check, once [D073](D073-providers-in-the-repository.md) has moved them here.
 
 **Why.** Pascal wants the whole graph readable in one place.
 An agent reads a file of the repository without a network call, and a pull request reviews each change of scope.
 TOML is the data language of the repository, and it allows comments.
 A table keyed by name makes TOML itself refuse a collection or a tool that appears twice.
-A name is enough for an edge, because each collection ID and each tool name is unique.
+A name is enough for an edge, and the check proves that each edge reaches a node and that no install chain loops.
 
 **Rejected.** One file per collection, which spreads the graph over 37 files.
 JSON, which allows no comment and is not the data language of the repository.

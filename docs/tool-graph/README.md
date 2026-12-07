@@ -9,6 +9,12 @@ The graph records scope and state only.
 It holds no plan, no rank, and no priority.
 The order of the tools in the file is not a ranking.
 
+## See the graph
+
+`just tool-graph` checks the file, then counts the tools by status, by kind, and by install chain.
+`just tool-graph <tool>` prints the install chain of one tool on each platform, one tool per line.
+Both read the file and write nothing. `just check` runs the same check through `just test`.
+
 ## Nodes and edges
 
 | Node | Table |

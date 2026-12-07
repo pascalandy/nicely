@@ -67,6 +67,17 @@
   - On violation: block
   - Enforced by: documented only
   - Why: the live tool is the authority on what it does, before its documentation
+- G-tool-graph-edges: in the tool graph, each `collections` entry names a collection, each `with` names a tool, and no install chain loops
+  - Type: invariant
+  - Scope: `distill:ToolGraph`
+  - On violation: block
+  - Enforced by: `toolProblems`, `TestCheckRefusesEachBrokenGraph`
+  - Why: D077. An edge that reaches no node hides a tool from its collection or from its install chain
+- G-tool-status-names-provider: a tool is `distilled` only with the name of its provider, and a candidate names none
+  - Type: shape
+  - On violation: block
+  - Enforced by: `toolProblems`, `TestCheckRefusesEachBrokenGraph`
+  - Why: D077. The status says what remains to do, so it must agree with the provider
 - G-verdict-agrees-with-findings: Ready leaves no unfixed block or warn finding and no stated limit. Ready with stated limits leaves no unfixed block finding, and each unfixed warn is an accepted limit
   - Type: shape
   - On violation: block

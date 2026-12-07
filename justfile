@@ -175,6 +175,12 @@ gitleaks:
 limits *args:
     @go -C tools run ./cmd/plan limits "{{ justfile_directory() }}" {{ args }}
 
+# Check the tool graph, then count its tools by status, kind, and install chain, or print the install chain of one tool
+[group('checks')]
+[positional-arguments]
+tool-graph *tool:
+    @go -C tools run ./cmd/toolgraph show "{{ justfile_directory() }}" "$@"
+
 # Scan the staged changes, as the pre-commit hook does
 [group('checks')]
 gitleaks-staged:

@@ -134,6 +134,15 @@ ex:index distill:indexes distill:mediaLibraryCleaner .
 ex:index distill:lists ex:itemGet .
 ```
 
+### Counterexample: an install chain that loops
+
+- Violates: G-tool-graph-edges
+
+```turtle
+ex:rembg distill:with ex:uv .
+ex:uv distill:with ex:rembg .
+```
+
 ## Runs (run:)
 
 ### Sources
