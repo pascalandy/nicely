@@ -15,6 +15,6 @@ A check in Go would run on each commit, with no reader of TOML to install.
 
 It would check the form of each `id` too, which progress.md sets to lowercase words joined by `-`.
 On `dca6b5c2`, the three record checks of jobs.md print nothing for a row whose `id` is `Audio Extract`.
-They check only that an `id` is a string.
+They check only that each `id` is a unique string.
 
 [D077](../north-star/decisions/D077-grade-the-chosen-wave.md) defers this validator, because it needs Go code.
