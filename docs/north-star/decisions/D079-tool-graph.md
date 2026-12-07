@@ -10,6 +10,9 @@ That record is the [tool graph](../../tool-graph/README.md), the one file `docs/
 - The `install` tables of a tool say how it gets onto macOS and Linux, and `with` names the tool that installs it
 
 The graph records scope and state only: it holds no plan, no rank, and no priority.
+The tool graph is not the dependency graph of providers that [D078](D078-install-with-consent.md) names.
+[COR-632](../../backlog/COR-632-provider-graph.md) holds the design of that graph.
+An install says how a tool gets onto a system, and D078 decides who runs its command.
 Epic #520 and its 37 collection issues held this record first, and each collection names its issue.
 
 `just tool-graph` checks the file and shows it, and `just check` runs the same check through `just test`.

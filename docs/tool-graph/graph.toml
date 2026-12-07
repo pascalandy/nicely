@@ -2565,7 +2565,7 @@ issue = 543
 notes = [
   "The foundation collection: many candidates of the other collections install through these tools",
   "The one collection named for a function. Nobody says \"I have a uv\". Its public is the agent and Nicely itself. `app` is the other candidate name",
-  "Principle 6 says \"Check everything, install nothing\": `ncly doctor` names the install command and the human runs it. This collection touches that rule",
+  "Principle 6 says \"Check everything, and install only with consent\". With that consent, an agent runs an install command that needs no sudo, as D078 decides. This collection touches that rule",
 ]
 
 [tool.brew]
