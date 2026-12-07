@@ -1,0 +1,9 @@
+# Coverage
+
+This file holds section 0 of the [provider review](../review.md). Run each check from the root of the checkout, as that file says.
+
+- **Each tool operation has one row.** List the unique operations of the source that `$P/intake.toml` names, sorted, in `source.txt`. For an OpenAPI document, run `jq -r '.paths | to_entries[] | .key as $p | .value | keys[] | select(test("^(get|put|post|delete|options|head|patch|trace)$")) | "\(ascii_upcase) \($p)"' <openapi.json> | sort -u > source.txt`. For a CLI, walk its `--help` tree and write each command path, such as `remote add`, one per line. Then run `rg '^\|' $P/INDEX.md | tail -n +3 | cut -d '|' -f 2 | sed 's/^ *//; s/ *$//' | sort > index.txt`. Report each omission that `comm -23 source.txt index.txt` lists, each duplicate that `uniq -d index.txt` lists, and each stale row that `comm -13 source.txt index.txt` lists. Expect none. An `out-of-scope` operation keeps its row, with its reason
+- **No row is left to build.** Run `rg -c '\| *(missing|implemented) *\|' $P/INDEX.md`. Expect no output
+- **Each closed row has its evidence.** Run `rg -n '\| *(blocked|out-of-scope) *\|' $P/INDEX.md`. Expect the exact error on each `blocked` row. Expect a reason of step 3 of the skill on each `out-of-scope` row
+- **The index matches the commands.** Run `ncly describe <tool> --json`. Expect each `command` row to name a path of the answer. Expect each executable command path that exposes a tool operation to be in a row. List the other paths apart, each with its reason, such as the provider root, a group, or a support command of the provider alone
+- **The index follows the current skill.** Compare the `Skill:` line of `$P/INDEX.md` with `git log -1 --format=%H -- providers/skill/nicely-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
