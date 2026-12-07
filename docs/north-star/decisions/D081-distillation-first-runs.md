@@ -1,6 +1,6 @@
 # D081 Fix three rules of the distillation skill after its first runs
 
-Proposed 2026-12-07 by a council of three agents, for Pascal to decide.
+Decided 2026-12-07. A council of three agents proposed it, and Pascal kept it.
 The `nicely-provider` skill ran four times on 2026-12-07, twice on qpdf and twice on Open-Meteo.
 Each run stopped before the first wave.
 Three rules gave no answer, or two answers, and this decision fixes them.
