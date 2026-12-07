@@ -86,3 +86,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D078](D078-install-with-consent.md) | Install prerequisites with the end user's consent |
 | [D079](D079-tool-graph.md) | Keep the tool graph in one TOML file |
 | [D080](D080-looks-and-themes.md) | Let the config select a look and a theme for humans |
+| [D081](D081-distillation-first-runs.md) | Fix three rules of the distillation skill after its first runs |

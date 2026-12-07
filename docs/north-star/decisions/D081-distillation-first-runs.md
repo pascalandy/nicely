@@ -1,0 +1,26 @@
+# D081 Fix three rules of the distillation skill after its first runs
+
+Proposed 2026-12-07 by a council of three agents, for Pascal to decide.
+The `nicely-provider` skill ran four times on 2026-12-07, twice on qpdf and twice on Open-Meteo.
+Each run stopped before the first wave, at the end of step 3.
+Three rules gave no answer, or two answers, and this decision fixes them.
+
+1. A job of an HTTP API is one method and path. When two hosts give different results for one method and path, its host comes before the path, as in `GET https://b.example.com/items`
+2. The intake record and the progress record of a provider are exempt from the size cap of `just limits`
+3. A service without a sandbox is the test target of its jobs that neither write nor bill, once the human agrees. Each job of the wave that writes or bills is `blocked`
+
+**Why.** Open-Meteo serves four forecasts on `GET /v1/forecast`, each on its own host.
+The uniqueness check of the review printed `GET /v1/forecast null` for two of them.
+A row with the host passed that check, but the coverage check called it stale.
+
+The qpdf records held 11,708 and 17,340 bytes, and the cap is 10,000.
+The review reads each record whole, the reason that [D079](D079-tool-graph.md) gives for the tool graph.
+One run cut the wording of its intake to fit, which the size fix of `just limits` forbids.
+
+Open-Meteo has no sandbox, and step 1 said that a test target is never production.
+One run called the public API, and the other refused every call.
+
+**Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
+
+**Rejected.** Several files for one record, which breaks each check that reads the record whole.
+A record trimmed to fit the cap, which loses facts.

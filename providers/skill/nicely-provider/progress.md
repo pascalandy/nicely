@@ -36,7 +36,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | Key | Meaning | Required for |
 |---|---|---|
 | `skill` | The SHA that `git log -1 --format=%H -- providers/skill/nicely-provider` prints when you write the record | The record |
-| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs | The record |
+| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs. It is `waves = []` until the human chooses the first wave | The record |
 | `id` | The name of the job, unique, in lowercase words joined by `-` | Each row |
 | `source` | The job as [its source](#the-source-of-a-job) names it | Each row |
 | `flags` | The flags of a flag-selected job, in the order of the call | A flag-selected job |
@@ -62,7 +62,7 @@ A wave is verified when each of its jobs is `tested`. The provider is done for a
 | Source | A job is | `source` reads as |
 |---|---|---|
 | The `--help` tree of a CLI | One command path | `remote add`, or the name of an executable without a subcommand |
-| An OpenAPI document | One method and path | `GET /items` |
+| An OpenAPI document | One method and path. When two hosts give different results for one method and path, its host comes before the path | `GET /items`, or `GET https://b.example.com/items` for such a host |
 | A GraphQL schema | One field of the query type or of the mutation type | `Query.viewer`, or `Mutation.createIssue` |
 | A flag-driven command path | One flag-selected job | The command path, with `flags` |
 

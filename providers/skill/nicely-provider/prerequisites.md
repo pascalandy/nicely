@@ -6,6 +6,8 @@ This file holds the access branches of step 1 of the `nicely-provider` skill, an
 
 Find how the tool lets a caller in, then follow one branch:
 
+- **No access.** The service lets any caller in. Declare no key
+- **No sandbox.** Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`
 - **One API key.** Ask the human to store the key with its smallest scope, as `ncly skill view nicely-auth` says. Declare its service in `requires.keys`. A grant binds to the path of the installed executable. So the human grants the key at the end of step 5
 - **The login of the tool itself.** Declare no key. The human logs in outside `ncly`, and the provider never starts an interactive login. Its status command probes the login with a call that only reads, as [Status command](../../../docs/north-star/contract/status-command.md) defines. A failed probe is a failed check with an own code of exit 78, whose hint names the login command
 - **OAuth with a refresh token that rotates.** Stop and tell the human. Version 1 has no place to write the new token back
