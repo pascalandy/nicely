@@ -48,7 +48,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `tool_version` | The newest version of the tool that the live test of the row passed against | `tested` |
 | `owner` | The session or the person that acts next on the row | `implemented`, `tested`, and `blocked` |
 | `evidence` | The file and the line of the passing assertion | `tested` |
-| `last_failure` | The exact error of the last live test that failed. A `tested` row has none | `blocked` |
+| `last_failure` | The exact error of the last live test that failed, or the missing access or sandbox. A `tested` row has none | `blocked` |
 | `gap` | The name of the gap of `providers/skill/nicely-provider/gaps.md` that blocks the row | A row that a gap blocks |
 | `reason` | `deprecated`, `duplicate`, `interactive`, `tool-upkeep`, or `excluded-by-human` | `out-of-scope` |
 | `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
@@ -78,5 +78,5 @@ The route that carries GraphQL, such as `POST /graphql`, is no job. A command pa
 - `missing`: no command exposes the job yet
 - `implemented`: a command exposes the job, and no live test passed yet
 - `tested`: a live test of the job passes against the real tool
-- `blocked`: the tool or a missing access stops the job, and `last_failure` holds the exact error
+- `blocked`: the tool, a missing access, or a missing sandbox stops the job, and `last_failure` holds the exact error or what is missing
 - `out-of-scope`: the job gets no command, for the `reason` of the row

@@ -13,7 +13,7 @@ Find how the tool lets a caller in, then follow one branch:
 
 ## A service without a sandbox
 
-This rule applies with each access branch. Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`.
+This rule applies with each access branch. Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`. No live test runs it, and its `last_failure` names the missing sandbox. Step 6 deletes no entity on such a service.
 
 ## Programs
 

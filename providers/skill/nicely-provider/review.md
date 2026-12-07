@@ -82,4 +82,4 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **The checks stay offline.** Run `just check` with no test target in the environment. Expect it to pass without a live test
 - **The live tests pass.** Run the live tests yourself, under `fnox exec` when the keys live in fnox. Report the counts of passed, failed, and skipped tests
 - **The test target is clean.** After the run, list the test target. Expect no entity with the test prefix
-- **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access, or the exact error after the fix rounds of step 6
+- **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access or sandbox, or the exact error after the fix rounds of step 6
