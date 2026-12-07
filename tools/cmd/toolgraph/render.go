@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	// signature ends each issue body, as the first bodies of Epic #520 did.
-	signature = "by Fable-5.2 via Claude Code"
+	// footer ends each issue body. It names the source, since any person or agent can run the command.
+	footer = "Rendered from `docs/tool-graph/graph.toml` by `just tool-issues`. Change the graph, not this issue."
 	// legendTitle is the README section that ends each issue body, so the evidence marks have one source.
 	legendTitle = "## How to read the evidence"
 )
@@ -47,9 +47,9 @@ func (g graph) collectionBody(c collection, legend string) (string, error) {
 	}
 	return render("collection", struct {
 		collection
-		ID, Kinds, Legend, Signature string
-		Tools                        []row
-	}{c, c.id, tally(tools, kinds, func(t tool) string { return t.Kind }), legend, signature, rows})
+		ID, Kinds, Legend, Footer string
+		Tools                     []row
+	}{c, c.id, tally(tools, kinds, func(t tool) string { return t.Kind }), legend, footer, rows})
 }
 
 // epicBody renders the Epic: one row per collection, with its issue once the graph names it.
@@ -64,10 +64,10 @@ func (g graph) epicBody(legend string) (string, error) {
 		rows = append(rows, row{c, c.id, len(g.mainTools(c.id))})
 	}
 	return render("epic", struct {
-		Collections       []row
-		Tools             int
-		Legend, Signature string
-	}{rows, len(g.tools), legend, signature})
+		Collections    []row
+		Tools          int
+		Legend, Footer string
+	}{rows, len(g.tools), legend, footer})
 }
 
 func render(name string, data any) (string, error) {

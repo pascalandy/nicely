@@ -39,9 +39,9 @@ const videoBody = "## Collection\n\n" +
 	"| HandBrakeCLI | cli | list | distilled |\n" +
 	"| rembg | cli | unverified | candidate |\n\n" +
 	"## Notes\n\n- ffmpeg also serves audio\n\n" +
-	legend + "\n\nby Fable-5.2 via Claude Code\n"
+	legend + "\n\nRendered from `docs/tool-graph/graph.toml` by `just tool-issues`. Change the graph, not this issue.\n"
 
-// TestCollectionBody proves the structure of a collection issue: sentence, table, notes, legend, then the signature line.
+// TestCollectionBody proves the structure of a collection issue: sentence, table, notes, legend, then the footer line.
 // A tool appears in the issue of its main collection only: ffmpeg also serves audio, and the body of audio leaves it out.
 func TestCollectionBody(t *testing.T) {
 	g, _, err := loadGraph(repository(valid))
@@ -76,14 +76,14 @@ func TestEpicBody(t *testing.T) {
 	for _, want := range []string{
 		"The tool graph holds 7 tools in 2 collections.",
 		"| `video` | Video | a video | 3 | #1 |\n| `audio` | Audio | an audio file | 4 | pending |\n\nOne candidate",
-		"\n\n" + legend + "\n\nby Fable-5.2 via Claude Code\n",
+		"\n\n" + legend + "\n\nRendered from `docs/tool-graph/graph.toml` by `just tool-issues`. Change the graph, not this issue.\n",
 	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("the Epic lacks %q:\n%s", want, got)
 		}
 	}
-	if !strings.HasSuffix(got, "\n"+signature+"\n") {
-		t.Error("the signature is not the last line of the Epic")
+	if !strings.HasSuffix(got, "\n"+footer+"\n") {
+		t.Error("the footer is not the last line of the Epic")
 	}
 	if _, err := readLegend(fstest.MapFS{"docs/tool-graph/README.md": {Data: []byte("# Tool graph\n")}}); err == nil {
 		t.Error("a README without the legend passed")
@@ -108,7 +108,7 @@ func TestRepositoryIssueBodies(t *testing.T) {
 	for _, c := range g.collections {
 		body, err := g.collectionBody(c, legend)
 		rows := strings.Count(body, "\n| ") - strings.Count(legend, "\n| ") - 1
-		if err != nil || rows != len(g.mainTools(c.id)) || rows == 0 || !strings.HasSuffix(body, "\n"+signature+"\n") {
+		if err != nil || rows != len(g.mainTools(c.id)) || rows == 0 || !strings.HasSuffix(body, "\n"+footer+"\n") {
 			t.Errorf("the body of %s has %d rows for %d tools: %v", c.id, rows, len(g.mainTools(c.id)), err)
 		}
 		listed += rows
