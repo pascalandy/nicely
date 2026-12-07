@@ -62,7 +62,7 @@ A wave is verified when each of its jobs is `tested`. The provider is done for a
 | Source | A job is | `source` reads as |
 |---|---|---|
 | The `--help` tree of a CLI | One command path | `remote add`, or the name of an executable without a subcommand |
-| An OpenAPI document | One method and path. When two hosts give different results for one method and path, its host comes before the path | `GET /items`, or `GET https://b.example.com/items` for such a host |
+| An OpenAPI document | One method and path. When several hosts give different results for one method and path, each of those jobs holds its host before the path. The host is the first URL of its `servers` | `GET /items`, or `GET https://a.example.com/items` and `GET https://b.example.com/items` for such hosts |
 | A GraphQL schema | One field of the query type or of the mutation type | `Query.viewer`, or `Mutation.createIssue` |
 | A flag-driven command path | One flag-selected job | The command path, with `flags` |
 

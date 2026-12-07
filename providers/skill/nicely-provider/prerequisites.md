@@ -1,16 +1,19 @@
 # Access and prerequisites
 
-This file holds the access branches of step 1 of the `nicely-provider` skill, and the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
+This file holds the access branches and the test target of step 1 of the `nicely-provider` skill, and the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
 
 ## Access
 
 Find how the tool lets a caller in, then follow one branch:
 
-- **No access.** The service lets any caller in. Declare no key
-- **No sandbox.** Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`
+- **No access.** The tool lets any caller in. Declare no key
 - **One API key.** Ask the human to store the key with its smallest scope, as `ncly skill view nicely-auth` says. Declare its service in `requires.keys`. A grant binds to the path of the installed executable. So the human grants the key at the end of step 5
 - **The login of the tool itself.** Declare no key. The human logs in outside `ncly`, and the provider never starts an interactive login. Its status command probes the login with a call that only reads, as [Status command](../../../docs/north-star/contract/status-command.md) defines. A failed probe is a failed check with an own code of exit 78, whose hint names the login command
 - **OAuth with a refresh token that rotates.** Stop and tell the human. Version 1 has no place to write the new token back
+
+## A service without a sandbox
+
+This rule applies with each access branch. Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`.
 
 ## Programs
 
