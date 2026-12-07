@@ -35,7 +35,7 @@ The card that builds each point confirms it or changes it.
 - A theme changes four colors only: accent, heading, name, and muted
 - The status colors of pass, warn, fail, and hint stay the ANSI colors of the terminal in every theme. A word or a mark always carries the meaning
 - A theme with fixed colors needs the key `appearance`, `dark` or `light`, because `ncly` never queries the terminal for its background
-- A stream that gets no style today gets the same bytes in every look and theme: a pipe without `CLICOLOR_FORCE`, `--no-color`, and `--json`
+- A stream that gets no style today gets the same bytes in every look and theme: a pipe without `CLICOLOR_FORCE`, `--no-color`, and each JSON answer
 - `fancy` costs the most. Its frames must reflow at each width and in each language, and they contradict D060. Nicely builds it last, if at all
 - A generator writes the reference of the keys from their declaration, so the two cannot differ
 - A contrast check runs for every theme with fixed colors, so a new theme costs one table
@@ -47,7 +47,7 @@ The card that builds each point confirms it or changes it.
 The mockup also gives `rich` a label and marks, which change the text.
 If Pascal keeps them, COR-106-T3 revises D060 and Output first.
 This decision revises D060 for a theme with fixed colors. D060 rejected fixed palettes, because they can fail on a light theme.
-Only a user who picks such a theme gets fixed colors. The key `appearance` tells that theme whether the background is dark or light.
+Fixed colors apply only when the resolved `theme` is such a theme, from the config or from the default that Pascal picks. The key `appearance` tells that theme whether the background is dark or light.
 [Output](../contract/output.md) keeps the 16 ANSI colors until COR-106-T4 changes it.
 `fancy` contradicts D060, because its frames change the text.
 If Pascal picks `fancy`, its card revises D060 and Output first.
@@ -61,7 +61,7 @@ The pick of 2026-10-06 was never a numbered decision, and no document asked for 
 So each later choice of look followed `quiet`, the only reference.
 A config lets each human pick a look, and agents keep the same text and JSON.
 
-**Revises.** D060, for a theme with fixed colors that a user picks.
+**Revises.** D060, for a theme with fixed colors.
 
 **Rejected.** A query of the terminal for its background, which Output forbids when `ncly` decides how to style.
 JSON by default, which makes each human add a flag.

@@ -20,9 +20,10 @@ The card that builds the default that Pascal picked, a look or a theme, makes it
 
 A look styles the help page, the error block, and the reports, such as `ncly doctor` and `ncly run list`.
 Forms and prompts keep the structure that [Modes](../north-star/contract/modes.md) gives them.
-A provider gets a look when it builds with an SDK that has it.
+A provider gets a look on the screens that it renders through an SDK that has it.
 A stream that gets no style today gets the same bytes in every look and theme.
-That covers a pipe without `CLICOLOR_FORCE`, `--no-color`, and `--json`.
+That covers a pipe without `CLICOLOR_FORCE`, `--no-color`, and each JSON answer.
+An answer that reports the two keys, such as `ncly describe`, differs only in their values.
 
 [Help by intent](COR-604-help-intent.md), the [launcher](COR-603-launcher.md), and [ncly config](COR-610-config-command.md) stay ideas.
 
@@ -60,7 +61,7 @@ The spec answers three questions first:
 
 - What does an unknown value do, so that an older `ncly` still reads a config for a newer one?
 - Which variable sets each key, and how does a provider get its value, as `NCLY_LANG` carries the language?
-- Does `ncly describe` report the two keys, as it reports `lang`? That adds two entries to its `config` array.
+- Does `ncly describe` report the two keys, as it reports `lang`? That adds two entries to its `config` array, with their resolved values.
 
 ### COR-106-T3 The rich look
 
@@ -71,13 +72,14 @@ The spec answers three questions first:
 The theme gives the four colors of D080: accent, heading, name, and muted.
 `terminal` maps them to ANSI colors, and the status colors do not change.
 Under `CLICOLOR_FORCE=1`, the scenario shows the styles of `rich`.
-It also shows that a pipe and `--json` give the same bytes under `rich` as under `quiet`.
+Without `CLICOLOR_FORCE`, it shows that a pipe and a JSON answer give the same bytes under `rich` as under `quiet`.
+If `rich` changes only color and weight, its text without the styles equals the text of `quiet`, as D060 asks.
 If `rich` keeps a label or a mark from the mockup, revise D060 and Output first, as D080 says.
 Point the comment of the styles in `sdk/tui/tui.go` to D080.
 
 ### COR-106-T4 Themes with fixed colors
 
-- **Read:** [D080](../north-star/decisions/D080-looks-and-themes.md), [D060](../north-star/decisions/D060-style-the-plain-text.md), [Output](../north-star/contract/output.md), [Configuration](../north-star/contract/configuration.md)
+- **Read:** [D080](../north-star/decisions/D080-looks-and-themes.md), [D060](../north-star/decisions/D060-style-the-plain-text.md), [Output](../north-star/contract/output.md), [Configuration](../north-star/contract/configuration.md), [Modes](../north-star/contract/modes.md)
 - **Proves:** `testdata/script/look_themes.txtar`, and a contrast test that covers every theme with fixed colors
 
 Change Output first, because it allows only the 16 ANSI colors today.
@@ -86,7 +88,8 @@ Each theme is one table of the four colors for each appearance.
 Huh v2.0.3, which `sdk/tui` uses for forms, ships Charm, Dracula, and Catppuccin themes.
 They are a source of colors, and its Dracula theme has the same colors for both appearances.
 The spec says what a theme with fixed colors does without `appearance`, and on a terminal with fewer colors.
-It also says whether a theme recolors the forms.
+Forms keep the colors that Modes gives them.
+A theme recolors them only after Pascal picks that from a mockup, and this card then revises Modes first.
 `ncly` never queries the terminal for its colors or its background.
 A test checks the contrast of each fixed color against a reference background for each appearance.
 So a new theme adds one table.
@@ -115,7 +118,7 @@ Revisit condition: Pascal asks for one.
 
 ### Reference of provider keys
 
-A manifest declares the type, default, and description of each config key, so the generator documents the table of a provider too.
-Today the spec of each provider documents its table, as Configuration says.
+The generated reference covers the keys of core.
+The spec of each provider documents its table, as Configuration says.
 
-Revisit condition: A provider adds a config key that its spec does not document.
+Revisit condition: Pascal asks for one reference of every key.
