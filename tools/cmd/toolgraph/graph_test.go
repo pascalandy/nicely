@@ -132,6 +132,7 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 		{"an install without command", edit("with = \"uv\"\ncommand = \"uv tool install rembg\"", `with = "uv"`), file + `the tool "rembg" lacks the required key "command" in its install for macos`},
 		{"a with that names no tool", edit(`with = "uv"`, `with = "pipx"`), file + `the tool "rembg" installs with "pipx" on macos, and no table [tool.pipx] exists`},
 		{"a with that loops", edit("[tool.brew.install.macos]\n", "[tool.brew.install.macos]\nwith = \"rembg\"\n"), file + `the tool "brew" starts an install chain on macos that loops: brew, rembg, uv, then brew again`},
+		{"a with that loops through a tool of kind os", edit("status = \"candidate\"\n\n[tool.Deepgram]", "status = \"candidate\"\n\n[tool.pacman.install.linux]\nwith = \"ffmpeg\"\ncommand = \"x\"\n\n[tool.Deepgram]"), file + `the tool "ffmpeg" starts an install chain on linux that loops: ffmpeg, pacman, then ffmpeg again`},
 		{"a with that names its own tool", edit("with = \"brew\"\ncommand = \"brew install uv\"", "with = \"uv\"\ncommand = \"brew install uv\""), file + `the tool "uv" starts an install chain on macos that loops: uv, then uv again`},
 	}
 	for _, tc := range cases {

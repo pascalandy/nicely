@@ -49,6 +49,11 @@ func (g graph) describe(t tool) string {
 		fmt.Fprintf(&b, " by the provider %s", t.Provider)
 	}
 	fmt.Fprintf(&b, ", in %s\n", strings.Join(t.Collections, ", "))
+	if t.Kind == "os" && len(t.Install) == 0 {
+		// Only a with edge says on which platform a tool of kind os ships.
+		b.WriteString("  ships with a system, so it has no install. The graph does not say which system\n")
+		return b.String()
+	}
 	for _, platform := range platforms {
 		fmt.Fprintln(&b, platform)
 		nodes, _ := g.chain(t.name, platform)
@@ -56,7 +61,7 @@ func (g graph) describe(t tool) string {
 			node := g.tool(name)
 			entry, found := node.Install[platform]
 			switch {
-			case node.Kind == "os":
+			case !found && node.Kind == "os":
 				fmt.Fprintf(&b, "  %s: ships with the system, the root\n", name)
 			case !found:
 				fmt.Fprintf(&b, "  %s: no install in the graph yet, so the chain has no root\n", name)

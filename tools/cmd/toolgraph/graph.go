@@ -187,7 +187,7 @@ func (g graph) toolProblems(t tool) []string {
 
 // The ways an install chain ends.
 const (
-	endsAtRoot  = "root"    // a tool of kind os, or a command without with
+	endsAtRoot  = "root"    // a tool of kind os without an install, or a command without with
 	endsUnknown = "unknown" // a tool without an install on the platform
 	endsInLoop  = "loop"    // the chain returns to its first tool
 )
@@ -209,7 +209,7 @@ func (g graph) chain(start, platform string) (nodes []string, end string) {
 		nodes = append(nodes, name)
 		entry, found := t.Install[platform]
 		switch {
-		case t.Kind == "os":
+		case !found && t.Kind == "os":
 			return nodes, endsAtRoot
 		case !found:
 			return nodes, endsUnknown

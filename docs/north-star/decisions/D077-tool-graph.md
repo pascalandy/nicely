@@ -19,7 +19,6 @@ The install of `brew` is the command that brew.sh shows, and it is the root of e
 
 The check looks for no folder under `providers/` for a `provider` name.
 The providers `video` and `image` still live in their own repositories.
-A later step adds that check, once [D073](D073-providers-in-the-repository.md) has moved them here.
 
 **Why.** Pascal wants the whole graph readable in one place.
 An agent reads a file of the repository without a network call, and a pull request reviews each change of scope.

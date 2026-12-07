@@ -51,6 +51,10 @@ linux
   ffmpeg: sudo pacman -S ffmpeg
   pacman: ships with the system, the root
 `,
+		// The graph does not say on which system a tool of kind os ships, so it prints no platform.
+		"pacman": `pacman: os, candidate, in audio
+  ships with a system, so it has no install. The graph does not say which system
+`,
 		"HandBrakeCLI": `HandBrakeCLI: cli, distilled by the provider video, in video
 macos
   HandBrakeCLI: no install in the graph yet, so the chain has no root

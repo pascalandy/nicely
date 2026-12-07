@@ -263,7 +263,7 @@
   - Note: one per platform at most
 - Tool serves Collection
   - Id: `distill:collections`
-  - Cardinality: 0..*
+  - Cardinality: 1..*
   - Note: the first is its main collection
 
 ## Runs (run:)
