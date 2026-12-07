@@ -25,7 +25,7 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 ## 2. One client
 
 - **No call outside the client.** Run `rg -n 'net/http|exec\.Command|sdk/(wrap|runner)|fetch\(|HttpClient|ChildProcess|child_process|Command\.make' $P --glob '!<client>'`. Expect no hit
-- **The client is complete.** Read the client. Expect a client generated from the OpenAPI document of `$P/intake.toml`, or one function per `command` and `internal` row
+- **The client is complete.** Read the client. Expect a client generated from the OpenAPI document of `$P/intake.toml`, or one function per `command` and `internal` row that is `implemented` or `tested`
 - **Answers are typed.** Read the decoding of each answer. Expect a typed value, and `RUNTIME` for a missing or malformed field. Run `rg -n 'as unknown as|as any|: any\b' $P`. Expect no hit
 
 ## 3. Errors
@@ -41,24 +41,44 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 
 - **Describe answers.** Run `ncly describe <tool> --json`. Expect exit 0
 - **Each command declares itself.** Read each executable `[[commands]]` of `$P/manifest.toml`. Expect its `effects`, its result schema unless the result is `text`, and `requires.keys` for each key that the client reads
-- **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
 - **A dry run changes nothing.** For each command that writes or bills, run it with `--dry-run --json` on the test target. Expect `pending_checks` in the answer, and the same test target before and after
 - **Each command is a bounded operation.** Read each handler. Expect no relay of arbitrary arguments to the tool
 - **Text lives in the catalog.** Run `rg -n 'fmt\.Errorf\("[A-Z]|errors\.New\("[A-Z]|[Mm]essage:|[Hh]int:' $P`. Expect each message and hint in `$P/locales/en.toml`
 - **The skill teaches when.** Run `ncly skill view <tool>`. Expect exit 0, only the commands of the manifest, and no list of the flags that describe gives
 
-## 5. Keys
+## 5. Prerequisites
+
+`providers/skill/nicely-provider/prerequisites.md` holds the rules of this section.
+
+- **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
+- **A clean PATH fails with a fix.** For a provider that declares a program that is not `conditional`, run `env -i HOME="$HOME" PATH="$(mktemp -d)" "$(command -v ncly)" doctor <tool> --json`. Expect exit 78. Expect a failed check with `PREREQ_MISSING` and a hint for each program that is not `conditional`. Then run, with the same prefix, one call of the wave that runs such a program. Expect `PREREQ_MISSING` with exit 78, never exit 1. Skip this part when no call of the wave runs one
+- **Each install command shows who runs it.** Read each command of `install`. Expect `sudo` as the first word of each command that needs it, and a `brew` command for macOS
+- **Python runs through uv.** Run `rg -n '^\[programs\.(python|pip)' $P/manifest.toml`, then `rg -n '\b(python3?|pip3?) ' $P --glob '!*.md'`. Expect no hit outside a `uv` call
+- **Each ephemeral runner is pinned.** Run `rg -n '\b(uvx|npx|bunx|pnpm dlx|uv tool run)\b' $P`. Expect an exact version in each hit, such as `ruff@0.14.6`. Expect an offline probe of that package in the status command
+- **A login has a probe.** For a tool that keeps its own login, read the status command. Expect a probe that only reads, the network only under `--live`, and no interactive login
+
+## 6. Effects and gaps
+
+`providers/skill/nicely-provider/effects.md` and `providers/skill/nicely-provider/gaps.md` hold the rules of this section.
+
+- **A create never runs twice.** Read each command that creates an entity in the tool. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`. Expect `paid` whenever the request may bill
+- **A delete or an overwrite needs a confirmation.** Run `rg -n -i 'delete|remove|overwrite|replace|purge' $P/manifest.toml`. Expect a `force` flag on each such command. Expect a test in non-interactive mode without it that asserts `CONFIRMATION_REQUIRED` and exit 2
+- **Each recorded command survives a kill.** Run `rg -n 'recorded *= *true' $P/manifest.toml`, then `rg -l -i 'boundary' $P/testdata`. Expect a boundary scenario for each recorded command
+- **A later job is two commands.** For a job that the tool finishes later, expect a recorded `submit` whose record keeps the job ID. Expect a `status` that only reads
+- **Each gap is absorbed, never hidden.** For each gap of the tool that `$P/intake.toml` names, read the client and the tests. Expect its compensation and its test, or a `blocked` row with that `gap`. A prompt that no flag turns off gives an `out-of-scope` row with `interactive` instead. Expect a backlog item, and no workaround, for a gap that needs a capability that Nicely lacks
+
+## 7. Keys
 
 - **No key in the repository.** Run `just gitleaks`, then `rg -n -i "(api[_-]?key|token|password|secret)\s*[:=]\s*[\"']\w" $P`. Expect both clean
 - **No key in a flag.** Run `rg -n -i 'name\s*=\s*"[a-z-]*(key|token|password|secret)"' $P/manifest.toml`. Expect no hit
 
-## 6. Live tests
+## 8. Live tests
 
-- **Each tested row has its own evidence.** For each `tested` row, cite the file and line of a passing assertion that exercised that tool operation on the test target. A test of a shared command proves only the operation that it exercised, so paging needs a result from the second page. A skipped test is no evidence. Expect a citation for each row
+- **Each tested row has its own evidence.** For each `tested` row, open its `evidence`. Expect a passing assertion there that exercised that job on the test target. A test of a shared command proves only the job that it exercised, so paging needs a result from the second page. A skipped test is no evidence
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
 - **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of the rules of the skill
 - **The checks stay offline.** Run `just check` with no test target in the environment. Expect it to pass without a live test
 - **The live tests pass.** Run the live tests yourself, under `fnox exec` when the keys live in fnox. Report the counts of passed, failed, and skipped tests
 - **The test target is clean.** After the run, list the test target. Expect no entity with the test prefix
-- **Each blocked row is real.** Expect each `blocked` row to name the missing access, or the exact error after the fix rounds of step 6
+- **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access, or the exact error after the fix rounds of step 6

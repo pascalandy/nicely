@@ -36,6 +36,10 @@ grep '^uv tool run copier@[0-9.]+ copy --vcs-ref VERSION --defaults --data domai
 grep '\[Providers\]\(https://github\.com/pascalandy/nicely/blob/main/docs/north-star/contract/providers\.md\)' providers.md
 # A development build gives the commit of its pseudo-version as VERSION, and the
 # nicely-provider-template skill of the new repository builds each command (#405)
+# Build a provider points first to the nicely-provider skill, in a checkout of the Nicely
+# repository. The template stays for a provider repository outside Nicely
+grep '^To distill a tool into a provider of the Nicely repository, read `ncly skill view nicely-provider`' providers.md
+grep 'A provider repository outside Nicely still starts from the provider template at VERSION' providers.md
 grep 'For a pseudo-version, use its commit as VERSION: the 12 characters after its last hyphen' providers.md
 grep '^Then build each command with the `nicely-provider-template` skill of the new repository, from the first command\.' providers.md
 # It tells how to install a provider at a release tag. It quotes the install rule of
@@ -46,6 +50,21 @@ grep '^> A user installs a fixed version with `git clone --branch <tag> <reposit
 grep '^git clone --branch TAG https://github\.com/OWNER/REPO$' providers.md
 grep '^cd REPO && just install$' providers.md
 grep 'Then run `ncly describe ROOT --json`' providers.md
+# It tells how to install a missing prerequisite. The agent keeps the error of the call, adds
+# the checks of doctor for the programs of that command, asks the user once, and runs each
+# command that needs no rights of the system. Sudo, a command that it cannot judge, a key, a
+# grant, and a login stay with the human
+grep '^## Install a missing prerequisite$' providers.md
+grep 'run `ncly doctor SLUG --json`' providers.md
+grep 'then ask once for all of it' providers.md
+grep 'Keep the `PREREQ_MISSING` error of the call, or the failed check, with its `hint` and `next`' providers.md
+grep 'for a program that `ncly describe PATH --json` lists under `requires.bins`' providers.md
+grep 'run each `next` that needs no rights of the system, as its words and without a shell' providers.md
+grep 'each `next` that holds `sudo`, `doas`, `pkexec`, or `su`, each one that you cannot judge' providers.md
+# A recorded call that failed is inspected before its repeat
+grep 'For an answer that held a `run_id`, follow `ncly skill view nicely-runs` before any repeat\. Otherwise, repeat the call that failed' providers.md
+grep 'Say "prerequisite 2 of 3" before each one' providers.md
+grep 'A key, a grant, and a login stay with the human too' providers.md
 # It tells how to remove a provider: its four files leave the extensions folder, describe
 # then answers NOT_FOUND, and the keys and grants stay until the human revokes a grant
 grep '^## Remove a provider$' providers.md

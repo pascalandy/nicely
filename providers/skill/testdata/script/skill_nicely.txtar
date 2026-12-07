@@ -22,6 +22,9 @@ grep 'such as `ncly doctor video-convert --json`' nicely.md
 grep 'or on `AUTH_MISSING`, `KEY_NOT_GRANTED`, or `TERMINAL_REQUIRED`, read `ncly skill view nicely-auth`' nicely.md
 grep 'or after a lost answer, read `ncly skill view nicely-runs`' nicely.md
 grep 'remove a provider, read `ncly skill view nicely-providers`' nicely.md
+# On PREREQ_MISSING, the agent no longer relays: it reads nicely-providers, which says what it
+# installs after one yes of the user
+grep 'Exit 78: for `PREREQ_MISSING`, read `ncly skill view nicely-providers`' nicely.md
 grep 'Never type, pipe, or grant a key' nicely.md
 # The skill teaches doctor, and that a report of doctor or of a status command lists its
 # findings under checks, while errors stays the path for a failure of the command itself

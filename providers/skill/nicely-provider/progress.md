@@ -1,0 +1,82 @@
+# The progress record
+
+`providers/<tool>/progress.toml` holds the state of a distillation, in TOML like `manifest.toml`. Prose never holds a state. A key that this file does not define is an error.
+
+```toml
+skill = "<full SHA>"
+
+[[waves]]
+id = 1
+chosen = "Start with the audio of a video."
+
+[[jobs]]
+id = "audio-extract"
+source = "ffmpeg"
+flags = ["-vn"]
+class = "command"
+command = "ffmpeg audio extract"
+wave = 1
+status = "tested"
+tool_version = "7.1.1"
+owner = "agent B"
+evidence = "providers/ffmpeg/live_test.go:88"
+
+[[jobs]]
+id = "issue-create"
+source = "Mutation.createIssue"
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the human"
+last_failure = "403 Forbidden: the key lacks the scope write"
+```
+
+## Keys
+
+| Key | Meaning | Required for |
+|---|---|---|
+| `skill` | The SHA that `git log -1 --format=%H -- providers/skill/nicely-provider` prints when you write the record | The record |
+| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs | The record |
+| `id` | The name of the job, unique, in lowercase words joined by `-` | Each row |
+| `source` | The job as [its source](#the-source-of-a-job) names it | Each row |
+| `flags` | The flags of a flag-selected job, in the order of the call | A flag-selected job |
+| `class` | `command`, or `internal` for a job that only other jobs use | Each row but an `out-of-scope` one |
+| `command` | The command path that exposes the job, alone or composed with other rows | The class `command`, once `implemented` or `tested` |
+| `use` | The use of the job, such as paging | The class `internal` |
+| `wave` | The `id` of the wave that holds the job | Each row but a `missing` or `out-of-scope` one |
+| `status` | One of [the statuses](#statuses) | Each row |
+| `tool_version` | The newest version of the tool that the live test of the row passed against | `tested` |
+| `owner` | The session or the person that acts next on the row | `implemented`, `tested`, and `blocked` |
+| `evidence` | The file and the line of the passing assertion | `tested` |
+| `last_failure` | The exact error of the last live test that failed. A `tested` row has none | `blocked` |
+| `gap` | The name of the gap of `providers/skill/nicely-provider/gaps.md` that blocks the row | A row that a gap blocks |
+| `reason` | `deprecated`, `duplicate`, `interactive`, `tool-upkeep`, or `excluded-by-human` | `out-of-scope` |
+| `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
+
+A wave is verified when each of its jobs is `tested`. The provider is done for a wave when that wave and each earlier one are verified. Only the human moves a job to another wave.
+
+`tool-upkeep` is the upkeep of the installation of the tool itself, such as its own update. It never fits a foundational tool, which other providers need, such as `uv`, `pnpm`, `go`, or `bun`. Its install, its update, and its status are jobs in scope.
+
+## The source of a job
+
+| Source | A job is | `source` reads as |
+|---|---|---|
+| The `--help` tree of a CLI | One command path | `remote add`, or the name of an executable without a subcommand |
+| An OpenAPI document | One method and path | `GET /items` |
+| A GraphQL schema | One field of the query type or of the mutation type | `Query.viewer`, or `Mutation.createIssue` |
+| A flag-driven command path | One flag-selected job | The command path, with `flags` |
+
+The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand. For such a path:
+
+- Each call that the manual or the help shows has a row. So the path has two rows or more, and none without `flags`
+- The call without a flag has a row with `flags = []`, when it gives a result
+- Each flag of the help is in the `flags` of at least one row. A flag that tunes each job gets an `internal` row
+- The pair of `source` and `flags` is unique
+
+## Statuses
+
+- `missing`: no command exposes the job yet
+- `implemented`: a command exposes the job, and no live test passed yet
+- `tested`: a live test of the job passes against the real tool
+- `blocked`: the tool or a missing access stops the job, and `last_failure` holds the exact error
+- `out-of-scope`: the job gets no command, for the `reason` of the row

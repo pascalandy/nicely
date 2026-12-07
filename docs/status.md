@@ -12,7 +12,7 @@ It bundles the `skill` provider. `ncly skill list` lists the skills in the folde
 
 ## Doctor
 
-`ncly doctor` checks the machine and reports on stdout. It says whether the config files parse and warns about [unknown config keys](north-star/contract/configuration.md). It lists each provider that it finds, and the one that hides another. It checks the programs that each provider requires, and names the install command of a missing or too old one. Then it runs each provider's status command, such as `ncly skill status`, which checks the skill folders, names, and files.
+`ncly doctor` checks the machine and reports on stdout. It says whether the config files parse and warns about [unknown config keys](north-star/contract/configuration.md). It lists each provider that it finds, and the one that hides another. It checks the programs that each provider requires, and names the install command of a missing or too old one. Doctor installs nothing. An agent that follows the `nicely-providers` skill runs an install command that needs no sudo, once the user agrees. Then it runs each provider's status command, such as `ncly skill status`, which checks the skill folders, names, and files.
 
 Last, its `auth` component gives the verdict of `ncly auth status`. It checks that the keychain answers, and that each grant still names a provider that declares its key. It also checks that each declared key is in its variable or the keychain, and granted to each provider that needs it.
 

@@ -23,6 +23,23 @@ grep -count=7 '^   Done when ' provider.md
 grep 'Its manifest sets `domain = "<tool>"` and no `name`' provider.md
 # A new agent reviews with the checklist beside the skill in the checkout
 grep '`providers/skill/nicely-provider/review\.md`' provider.md
+# The progress record is typed TOML, with one row per job. A job is finer than a subcommand
+# or a route, and a provider is done when the wave that the human chose is verified
+grep '`providers/<tool>/progress\.toml`, has one row per job' provider.md
+grep '`providers/skill/nicely-provider/progress\.md` defines its keys' provider.md
+grep 'a flag-selected job, or a GraphQL field' provider.md
+grep 'A provider is done when the wave that the human chose is verified' provider.md
+grep 'One row for `POST /graphql`, or for an executable that its flags drive, is never enough' provider.md
+# Step 8 reports the count of verified jobs, also when it is zero
+grep 'Report the count of verified jobs, and say "0 verified jobs" when none is `tested`' provider.md
+# The skill stops for OAuth with a refresh token that rotates, and the first TypeScript
+# provider brings its SDK and its install path
+grep 'for OAuth with a refresh token that rotates, stop and tell the human' provider.md
+grep 'brings its SDK and its install path, because `scripts/install\.sh` builds only Go' provider.md
+# Access, programs, effects, and the refresh for a new version of the tool have their files
+grep '`providers/skill/nicely-provider/prerequisites\.md`' provider.md
+grep '`providers/skill/nicely-provider/effects\.md`' provider.md
+grep 'To refresh a provider for a new version of its tool, follow `providers/skill/nicely-provider/refresh\.md`' provider.md
 
 exec ncly describe --json
 cp stdout describe.json
