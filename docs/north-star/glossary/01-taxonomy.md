@@ -116,7 +116,7 @@
   - Def: the name under which `ncly auth` keeps one key, such as `deepgram`
   - Is not: a tool
 
-<!-- The Publication family lives in 01-taxonomy/publication.md -->
+<!-- The Publication and Look families live in 01-taxonomy/ -->
 
 ### Architecture
 

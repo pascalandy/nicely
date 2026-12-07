@@ -85,3 +85,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D077](D077-grade-the-chosen-wave.md) | Grade a provider on the wave that the human chose |
 | [D078](D078-install-with-consent.md) | Install prerequisites with the end user's consent |
 | [D079](D079-tool-graph.md) | Keep the tool graph in one TOML file |
+| [D080](D080-looks-and-themes.md) | Let the config select a look and a theme for humans |

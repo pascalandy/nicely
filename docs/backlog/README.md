@@ -6,8 +6,9 @@ This folder holds one file per provider or core item and the ordered delivery qu
 
 ## Queue
 
-1. COR-102
-2. COR-105
+1. COR-106
+2. COR-102
+3. COR-105
 
 ## Plan rules
 
