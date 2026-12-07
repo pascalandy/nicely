@@ -30,8 +30,7 @@ command = "sudo pacman -S ffmpeg"
 kind = "cli"
 collections = ["video", "audio", "music", "web"]
 evidence = "brew 647,277 (#24); raycast 146,228 (Video Downloader)"
-status = "distilled"
-provider = "transcript"
+status = "candidate"
 
 [tool.yt-dlp.install.macos]
 with = "brew"

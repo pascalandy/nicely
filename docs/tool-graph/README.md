@@ -14,6 +14,7 @@ The order of the tools in the file is not a ranking.
 `just tool-graph` checks the file, then counts the tools by status, by kind, and by install chain.
 `just tool-graph <tool>` prints the install chain of one tool on each platform, one tool per line.
 A tool of kind `os` without an install prints no platform, because the graph does not say on which system it ships.
+A tool of kind `api` without an install prints that it is a web service.
 Both read the file and write nothing. `just check` runs the same check through `just test`.
 
 ## Nodes and edges
@@ -77,11 +78,11 @@ The first installs come from three checks of 2026-12-06:
 
 | Mark | Meaning |
 |---|---|
-| `brew N (#rank)` | Homebrew install-on-request events over 365 days, ending 2026-12-06, with the rank when it is in the top 800 |
+| `brew N (#rank)` | Homebrew install-on-request events over 365 days, ending 2026-12-06, with the rank when the source gave it |
 | `raycast N (name)` | Downloads of that Raycast Store extension. It measures demand for the task, not use of this tool |
 | `menu` | A converter site offers the task on its menu |
 | `list` | Named in `agarrharr/awesome-cli-apps` or `toolleeo/awesome-cli-apps-in-a-csv` |
 | `provider` | A Nicely provider already wraps it |
 | `unverified` | Named from the agent's memory. Confirm that it exists and is maintained before it is prioritized |
 
-Kinds: `cli` is a command-line program, `api` is a web service, and `os` is a command that ships with macOS or Linux.
+Kinds: `cli` is a command-line program, `api` is a web service, and `os` is a command or an application that ships with macOS or Linux.

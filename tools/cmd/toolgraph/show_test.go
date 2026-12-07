@@ -55,6 +55,9 @@ linux
 		"pacman": `pacman: os, candidate, in audio
   ships with a system, so it has no install. The graph does not say which system
 `,
+		"Deepgram": `Deepgram: api, candidate, in audio
+  a web service, so it has no install
+`,
 		"HandBrakeCLI": `HandBrakeCLI: cli, distilled by the provider video, in video
 macos
   HandBrakeCLI: no install in the graph yet, so the chain has no root

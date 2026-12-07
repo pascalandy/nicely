@@ -129,6 +129,7 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 		{"a distilled tool without provider", edit("provider = \"video\"\n", ""), file + `the tool "HandBrakeCLI" is distilled and names no provider`},
 		{"a candidate with a provider", edit("status = \"distilled\"\nprovider", "status = \"candidate\"\nprovider"), file + `the tool "HandBrakeCLI" names the provider "video", and its status is not distilled`},
 		{"an install platform outside the two values", edit("[tool.ffmpeg.install.linux]", "[tool.ffmpeg.install.windows]"), file + `the tool "ffmpeg" has an install for "windows", which must be one of macos, linux`},
+		{"an install that is no table", edit("evidence = \"unverified\"\nstatus = \"candidate\"\n\n[tool.Deepgram]", "evidence = \"unverified\"\nstatus = \"candidate\"\ninstall = \"pacman\"\n\n[tool.Deepgram]"), file + `the tool "pacman" has an install that holds no platform. Write [tool.pacman.install.macos] or [tool.pacman.install.linux]`},
 		{"an install without command", edit("with = \"uv\"\ncommand = \"uv tool install rembg\"", `with = "uv"`), file + `the tool "rembg" lacks the required key "command" in its install for macos`},
 		{"a with that names no tool", edit(`with = "uv"`, `with = "pipx"`), file + `the tool "rembg" installs with "pipx" on macos, and no table [tool.pipx] exists`},
 		{"a with that loops", edit("[tool.brew.install.macos]\n", "[tool.brew.install.macos]\nwith = \"rembg\"\n"), file + `the tool "brew" starts an install chain on macos that loops: brew, rembg, uv, then brew again`},

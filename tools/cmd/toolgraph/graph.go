@@ -124,6 +124,10 @@ func loadGraph(fsys fs.FS) (graph, []string, error) {
 		}
 	}
 	for _, t := range g.tools {
+		// The decoder drops an install that is no table, so the check names an install that holds no platform.
+		if meta.IsDefined("tool", t.name, "install") && len(t.Install) == 0 {
+			problem("the tool %q has an install that holds no platform. Write [tool.%s.install.macos] or [tool.%s.install.linux]", t.name, t.name, t.name)
+		}
 		problems = append(problems, g.toolProblems(t)...)
 	}
 	return g, problems, nil

@@ -54,6 +54,10 @@ func (g graph) describe(t tool) string {
 		b.WriteString("  ships with a system, so it has no install. The graph does not say which system\n")
 		return b.String()
 	}
+	if t.Kind == "api" && len(t.Install) == 0 {
+		b.WriteString("  a web service, so it has no install\n")
+		return b.String()
+	}
 	for _, platform := range platforms {
 		fmt.Fprintln(&b, platform)
 		nodes, _ := g.chain(t.name, platform)
