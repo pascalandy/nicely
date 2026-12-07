@@ -6,6 +6,7 @@ Each rung uses only the rungs below it.
 ## Rungs
 
 - [01-taxonomy.md](01-taxonomy.md): what does this word mean here?
+  - [publication.md](01-taxonomy/publication.md) holds the Publication family of core, to keep the rung within its size limit
 - [02-ontology.md](02-ontology.md): how do these terms relate?
 - [03-actors.md](03-actors.md): who acts in the domain?
 - [04-knowledge-graph.md](04-knowledge-graph.md): what is true?
