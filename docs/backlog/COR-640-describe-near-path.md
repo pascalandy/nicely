@@ -1,0 +1,20 @@
+---
+id: COR-640
+core: "describe near path"
+state: "Idea from an audit on dca6b5c2. Revisit when COR-639 is planned"
+---
+
+# COR-640 describe near path
+
+`ncly describe` with an unknown path under a known group would send the caller to that group.
+For `ncly describe transcript run youtub`, `next` would be `["ncly","describe","transcript","run"]`.
+The group is the longest start of the path that names one.
+
+Today, [ncly describe](../north-star/core-spec.md#ncly-describe) answers `NOT_FOUND`, and its `next` is `["ncly","describe"]`.
+On `dca6b5c2`, that `next` lists 29 commands.
+`ncly describe transcript run --json` lists two entries, and one is `transcript run youtube`.
+`notFound` in `internal/cli/describe.go` builds the answer.
+
+The spec sets that `next`, so the change starts there.
+A decision must say whether a new value of `next` is compatible under [Compatibility](../north-star/contract/compatibility.md).
+The gain for an agent is not measured.
