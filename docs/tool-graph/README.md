@@ -13,6 +13,7 @@ The order of the tools in the file is not a ranking.
 
 `just tool-graph` checks the file, then counts the tools by status, by kind, and by install chain.
 `just tool-graph <tool>` prints the install chain of one tool on each platform, one tool per line.
+A tool of kind `os` without an install prints no platform, because the graph does not say on which system it ships.
 Both read the file and write nothing. `just check` runs the same check through `just test`.
 
 ## Nodes and edges
@@ -61,7 +62,7 @@ A table `[tool.<name>.install.macos]` or `[tool.<name>.install.linux]` holds two
 | `with` | The tool that runs the command, such as `brew`. A root has none |
 
 Follow `with` from a tool to walk its install chain.
-The chain ends at a root: a tool of kind `os`, or an install without `with`.
+The chain ends at a root: a tool of kind `os` that has no install on the platform, or an install without `with`.
 Omarchy, which is based on Arch, is the reference Linux.
 
 Write an install only after you verify it, never from memory.
