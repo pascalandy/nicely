@@ -1,7 +1,7 @@
 ---
 id: COR-638
 core: "one dry-run answer shape"
-state: "Idea from an audit on dca6b5c2. Revisit when a new contract version is planned"
+state: "Idea from an audit on dca6b5c2. Revisit when the pull request of D076 for contract version 2 is prepared"
 ---
 
 # COR-638 one dry-run answer shape
@@ -18,10 +18,11 @@ Its `pending_checks` is `["output.smaller","publication.link"]`.
 On `dca6b5c2`, `ncly transcript run youtube --url <url> --dry-run --json` answers `"dry_run":true`, and each of its items has `id` and `message`.
 
 `ncly describe` reports the same `pending_checks` split in the declared schemas.
-`image shrink` and `video convert`, from `ncly-video-convert v0.2.0`, declare strings.
+`ncly-image-shrink v0.1.0` and `ncly-video-convert v0.2.0` both declare strings.
 Only `image shrink` omits `dry_run` there.
 `transcript run youtube`, `agent run`, and `auth grant` declare objects.
 
 A string that becomes an object changes a type.
 That is a breaking change under [Compatibility](../north-star/contract/compatibility.md), so it needs a new contract version and a decision.
+[D076](../north-star/decisions/D076-rename-before-pilot.md) plans contract version 2 for the wire names, which could carry this change.
 `image shrink` and `video convert` live in their own repositories, so each one needs its own change.
