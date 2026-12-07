@@ -12,6 +12,8 @@
   - Def: an executable `ncly-<slug>` beside its manifest
 - First-party provider
   - Def: a provider of this repository, such as `agent`
+- Foundational provider
+  - Def: a provider that other providers need
 - Provider
   - Def: commands that a manifest adds to core, to teach agents and humans one tool or job
   - Avoid: extension and its bundled, default, external, or first-party forms; plugin; add-on; module
@@ -40,6 +42,8 @@
   - Def: a list or status command that core starts for completion or doctor
 - Conditional program
   - Def: a program that only some calls need
+- Ephemeral runner
+  - Def: a program that fetches and runs a package, such as `uvx`
 - Execution mode
   - Def: a way to run a command, offered under `modes`
   - Values:
@@ -190,31 +194,29 @@
     - unknown: nobody can give it yet
 - Intake
   - Def: the step that records facts and experiments in `intake.toml`
+- Job
+  - Def: one result that a caller asks of a tool
+  - Avoid: tool operation
+  - Is not: an operation
 - Live test
-  - Def: a call to the real tool that proves one tool operation
-- Operation index
-  - Def: one row per tool operation, with a status
-  - Values:
-    - missing: no command yet
-    - implemented: a command exists
-    - tested: a live test passes
-    - blocked: with the exact error
-    - out-of-scope: deprecated, duplicate, interactive, tool-upkeep, or excluded-by-human
+  - Def: a call to the real tool that proves one job
+- Progress record
+  - Def: `progress.toml`, one row per job, with its status
+  - Avoid: operation index
 - Readiness review
   - Def: a review by another session that ends with a verdict
 - Tool
   - Def: the external CLI or HTTP API that a provider distills, later an MCP server
   - Avoid: wrapped program
   - Is not: an MCP tool; an AI tool; a worker; a service
-- Tool operation
-  - Def: one action of a tool, such as one route or subcommand
-  - Is not: an operation
 - Verdict
   - Def: the result of a readiness review
   - Values:
     - Ready
     - Ready with stated limits
     - Needs work
+- Wave
+  - Def: the jobs that the human chose to verify together
 
 ## Runs (run:)
 

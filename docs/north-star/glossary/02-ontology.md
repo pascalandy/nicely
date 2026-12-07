@@ -180,11 +180,16 @@
 - Intake
   - Id: `distill:Intake`
   - Kind: entity
+- Job
+  - Id: `distill:Job`
+  - Kind: entity
+  - Part of: `distill:Tool`
+  - Attributes: status `distill:status`, reason `distill:reason` (text)
 - Live test
   - Id: `distill:LiveTest`
   - Kind: event
-- Operation index
-  - Id: `distill:OperationIndex`
+- Progress record
+  - Id: `distill:ProgressRecord`
   - Kind: aggregate
   - Values: missing `distill:Missing`, implemented `distill:Implemented`, tested `distill:Tested`, blocked `distill:Blocked`, out-of-scope `distill:OutOfScope`
 - Readiness review
@@ -194,11 +199,6 @@
   - Id: `distill:Tool`
   - Kind: entity
   - Note: [D074](../decisions/D074-distillation-scope.md) sets the kinds of tool
-- Tool operation
-  - Id: `distill:ToolOperation`
-  - Kind: entity
-  - Part of: `distill:Tool`
-  - Attributes: status `distill:status`, reason `distill:reason` (text)
 - Verdict
   - Id: `distill:Verdict`
   - Kind: enum
@@ -221,13 +221,16 @@
 - Intake records Fact
   - Id: `distill:records`
   - Cardinality: 0..*
-- Live test proves Tool operation
+- Job becomes `core:Command`
+  - Id: `distill:becomes`
+  - Cardinality: 0..*
+- Live test proves Job
   - Id: `distill:proves`
   - Cardinality: 1
-- Operation index indexes Tool
+- Progress record indexes Tool
   - Id: `distill:indexes`
   - Cardinality: 1
-- Operation index lists Tool operation
+- Progress record lists Job
   - Id: `distill:lists`
   - Cardinality: 1..*
 - Readiness review gives Verdict
@@ -236,12 +239,9 @@
 - Readiness review reviews Distillation
   - Id: `distill:reviews`
   - Cardinality: 1
-- Tool has Tool operation
+- Tool has Job
   - Id: `distill:operation`
   - Cardinality: 1..*
-- Tool operation becomes `core:Command`
-  - Id: `distill:becomes`
-  - Cardinality: 0..*
 
 ## Runs (run:)
 

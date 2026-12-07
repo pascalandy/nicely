@@ -19,7 +19,7 @@ A card that adds a check moves its rule up, as D068 says.
 | [session.md](session.md) | G01 to G23 of `AGENTS.md`, and W01 to W05 of `RULES.md` |
 | [preferences.md](preferences.md) | D01 to D26 of `dev-preferences.md`: mockups, docs, and Python |
 | [landing.md](landing.md) | D27 to D46 of `dev-preferences.md`: reviews, merges, stacks, UATs, and releases |
-| [principles.md](principles.md) | P01 to P31 of `principles.md` |
+| [principles.md](principles.md) | P01 to P32 of `principles.md` |
 | [sdk.md](sdk.md) | S01 to S26: contract, provider, repository, kit, and i18n. S52 to S53: owned runs and results. S54 to S55: publication. S66: update environments |
 | [documentation.md](documentation.md) | S65: pinned documentation |
 | [models.md](models.md) | S56 to S58: the TLC runner |

@@ -82,3 +82,5 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D074](D074-distillation-scope.md) | Distill CLIs and HTTP APIs first |
 | [D075](D075-on-demand-tools.md) | Keep Nicely for tools that run on demand |
 | [D076](D076-rename-before-pilot.md) | Rename extension to provider before the first pilot |
+| [D077](D077-grade-the-chosen-wave.md) | Grade a provider on the wave that the human chose |
+| [D078](D078-install-with-consent.md) | Install prerequisites with the end user's consent |

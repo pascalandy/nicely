@@ -35,6 +35,7 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 | P29 | Shared behavior goes to its owner in the code map, and domain steps under their provider root | [principles.md][principles] | [Lint config][golangci], partial: semantic ownership |
 | P30 | Add no provider hooks | [principles.md][principles] | Prose only |
 | P31 | Use the keyboard, and typed y/N confirmations that keep the question and the answer visible | [principles.md][principles] | [Auth form][auth-form], [form scenario][form] |
+| P32 | An agent installs a prerequisite only after the end user agrees, and leaves sudo, a grant, and a login to the human | [principles.md][principles] | [Skill topics scenario][skill-topics], partial: the choice of an agent |
 
 [principles]: ../principles.md
 [trash]: ../../backlog/COR-629-os-trash.md
@@ -74,3 +75,4 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 [conflicts]: ../../../testdata/script/provider_shared_conflicts.txtar
 [manifest-commands]: ../../../sdk/contract/manifest_commands.go
 [golangci]: ../../../.golangci.yml
+[skill-topics]: ../../../providers/skill/testdata/script/skill_topics.txtar

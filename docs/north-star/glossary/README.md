@@ -21,7 +21,7 @@ This glossary does not redefine them.
 - Runs `run:`, supporting: operations, run records, and resume
 - Agents `agent:`, supporting: agents, harnesses, profiles, and skills
 - Planning `plan:`, generic: items, cards, decisions, and acceptance
-- Distillation → Core, customer-supplier: a `distill:Tool` becomes a `core:Provider`, and each `distill:ToolOperation` in scope becomes a `core:Command`
+- Distillation → Core, customer-supplier: a `distill:Tool` becomes a `core:Provider`, and each `distill:Job` in scope becomes a `core:Command`
 - Core → Runs, customer-supplier: a `core:Command` performs a `run:Operation` through `sdk/record`
 - Agents → Core, conformist: an `agent:Agent` calls each `core:Command` through the agent contract
 - Planning → Core, separate-ways: a `plan:Decision` explains a rule of the contract through a link
@@ -52,7 +52,7 @@ This glossary does not redefine them.
 ## Find
 
 - Everything about a term: `rg -ni "provider" docs/north-star/glossary`
-- An Id, in the glossary and the rest of the project: `rg -nw "ToolOperation"`
+- An Id, in the glossary and the rest of the project: `rg -nw "ProgressRecord"`
 - An actor: `rg -n "^- Reviewer" docs/north-star/glossary/03-actors.md`
 - Open ambiguities: `rg -n "^\s+- tk " docs/north-star/glossary`
 

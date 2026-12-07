@@ -13,7 +13,7 @@
   - Type: policy
   - On violation: block
   - Enforced by: documented only
-  - Why: principle 6. The human applies each fix
+  - Why: principle 6. A human applies each fix, or an agent with the end user's consent
 - G-grant-per-provider: a provider receives a key only after a human grants that key to that provider at its path
   - Type: policy
   - On violation: block
@@ -45,12 +45,12 @@
   - On violation: block
   - Enforced by: `intakeProblems`
   - Why: a link alone is no evidence of a read
-- G-index-lists-own-operations: the operation index of a tool lists each tool operation of that tool once, and nothing else
+- G-index-lists-own-operations: the progress record of a tool lists each job of that tool once, and nothing else
   - Type: invariant
-  - Scope: `distill:OperationIndex`
+  - Scope: `distill:ProgressRecord`
   - On violation: block
   - Enforced by: documented only
-  - Why: one row per tool operation shows what the provider still lacks, as in Alchemy's method
+  - Why: one row per job shows what the provider still lacks, as in Alchemy's method
 - G-index-row-evidence: a blocked row quotes the exact error. An out-of-scope row gives a reason from the closed list
   - Type: shape
   - On violation: block

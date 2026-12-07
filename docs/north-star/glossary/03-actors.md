@@ -6,6 +6,10 @@
   - Role: finds the providers, checks each call and answer, and starts the provider that owns a command
   - Class: `core:Core`
   - Limit: knows no tool, never changes a valid answer, and replaces a protocol failure with `RUNTIME`
+- End user
+  - Role: asks an agent for a result in plain words, and says yes or no once before an install
+  - Class: `foaf:Person`
+  - Limit: never runs `ncly` or a setup step, as D078 decides
 - Human
   - Role: logs in each key, grants it to a provider, and answers prompts in a terminal
   - Class: `foaf:Person`
@@ -22,8 +26,8 @@
   - Class: `agent:Agent`
   - Responsibilities:
     - record the intake
-    - keep the operation index and the error map
-    - mark each in-scope row `tested`, with a passing live test, or `blocked`, with its exact error
+    - keep the progress record and the error map
+    - mark each row of the chosen wave `tested`, with a passing live test, or `blocked`, with its exact error
 - Reviewer
   - Role: runs the readiness review and records its verdict
   - Class: `agent:Agent`

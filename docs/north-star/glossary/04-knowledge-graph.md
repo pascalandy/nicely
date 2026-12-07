@@ -74,7 +74,7 @@ ex:jellyfinManifest core:declares ex:itemList .
 
 ### Sources
 
-- The operation index, the error map, and the live tests of a provider: its folder under `providers/`, once [D073](../decisions/D073-providers-in-the-repository.md) has its first pilot
+- The progress record, the error map, and the live tests of a provider: its folder under `providers/`, once [D073](../decisions/D073-providers-in-the-repository.md) has its first pilot
 - The facts of an intake: `intake.toml` of a provider repository, as [Build records](../contract/build-records.md) defines
 
 ### Facts
