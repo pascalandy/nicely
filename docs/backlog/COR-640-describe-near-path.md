@@ -16,6 +16,6 @@ On `dca6b5c2` with four installed providers, that `next` lists 29 commands.
 `notFound` in `internal/cli/describe.go` builds the answer.
 
 `core-spec.md` sets that `next`, and `testdata/script/describe_list.txtar` asserts it, so the change starts there.
-A caller that follows `next` today gets every command.
+A caller that follows `next` today gets the whole list that `ncly describe` prints.
 A narrower `next` changes that documented answer, so a decision must rule on it under [Compatibility](../north-star/contract/compatibility.md).
 The gain for an agent is not measured.
