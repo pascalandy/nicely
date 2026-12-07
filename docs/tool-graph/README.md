@@ -24,8 +24,9 @@ Epic #520 and one issue per collection show the graph on GitHub.
 It changes nothing on GitHub, and `--diff` prints the lines that differ.
 
 `just tool-issues --write` updates each issue that differs.
-It creates the issue of a collection without an `issue` key, then writes that key to the file.
-Commit the file after such a run. A second run changes nothing.
+A second run changes nothing.
+It creates no issue and never writes the file.
+For a new collection, create the issue under Epic #520, then add its number as the key `issue`.
 
 A tool appears in the issue of its main collection only.
 Each issue ends with the section [How to read the evidence](#how-to-read-the-evidence) of this file.

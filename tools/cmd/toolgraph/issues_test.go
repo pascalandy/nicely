@@ -13,8 +13,8 @@ import (
 
 // fakeGitHub holds the issues of a repository, and records each gh call that would change it.
 type fakeGitHub struct {
-	bodies, titles map[int]string
-	changes        []string
+	bodies  map[int]string
+	changes []string
 }
 
 func (f *fakeGitHub) run(stdin string, args ...string) (string, error) {
@@ -30,23 +30,11 @@ func (f *fakeGitHub) run(stdin string, args ...string) (string, error) {
 			return "", fmt.Errorf("no issue %d", number)
 		}
 		return body + "\n", nil
-	case "list":
-		for number, title := range f.titles {
-			if flag("--search") == `in:title "`+title+`"` {
-				return fmt.Sprintf(`[{"number":%d,"title":%q},{"number":99,"title":%q}]`, number, title, title+" again"), nil
-			}
-		}
-		return "[]", nil
 	case "edit":
 		number, _ := strconv.Atoi(args[2])
 		f.bodies[number] = stdin
 		f.changes = append(f.changes, "edit "+args[2])
 		return "", nil
-	case "create":
-		number := 600 + len(f.bodies)
-		f.bodies[number], f.titles[number] = stdin, flag("--title")
-		f.changes = append(f.changes, "create "+strings.Join(args[2:], " "))
-		return fmt.Sprintf("https://github.com/%s/issues/%d\n", githubRepo, number), nil
 	}
 	return "", errors.New("unexpected gh call: " + args[1])
 }
@@ -79,10 +67,10 @@ func sync(t *testing.T, root string, gh *fakeGitHub, write bool) string {
 // TestIssuesReportsAndChangesNothing proves the default mode: it names what differs, and makes no call that writes.
 func TestIssuesReportsAndChangesNothing(t *testing.T) {
 	root := repositoryRoot(t)
-	gh := &fakeGitHub{bodies: map[int]string{1: videoBody, epicIssue: "## Outcome\n\nAn old Epic\n"}, titles: map[int]string{}}
+	gh := &fakeGitHub{bodies: map[int]string{1: videoBody, epicIssue: "## Outcome\n\nAn old Epic\n"}}
 	out := sync(t, root, gh, false)
 	for _, want := range []string{
-		"missing  audio: no issue yet\n",
+		"missing  audio: no issue yet. Create it under Epic #520, then add its number as the key issue\n",
 		"same     #1 video\n",
 		"differs  #520 the Epic: 1 lines removed, 54 added\n",
 		"  - An old Epic\n",
@@ -101,50 +89,29 @@ func TestIssuesReportsAndChangesNothing(t *testing.T) {
 	}
 }
 
-// TestIssuesWriteIsSafeTwice proves --write: one issue created with its labels and parent, one updated, and nothing on a second run.
+// TestIssuesWriteIsSafeTwice proves --write: it updates the issue that differs, creates none, and changes nothing on a second run.
 func TestIssuesWriteIsSafeTwice(t *testing.T) {
 	root := repositoryRoot(t)
-	gh := &fakeGitHub{bodies: map[int]string{1: videoBody, epicIssue: "An old Epic"}, titles: map[int]string{}}
+	gh := &fakeGitHub{bodies: map[int]string{1: videoBody, epicIssue: "An old Epic"}}
 	out := sync(t, root, gh, true)
-	want := []string{
-		"create --repo pascalandy/nicely --title Collection `audio`: candidate tools to distill --body-file - --parent 520 --label 2-type:task --label 1-needs-triage --label 3-pty:p2",
-		"edit 520",
+	if !slices.Equal(gh.changes, []string{"edit 520"}) {
+		t.Errorf("the first run made these changes: %v\n%s", gh.changes, out)
 	}
-	if !slices.Equal(gh.changes, want) {
-		t.Errorf("the first run made these changes:\n%s\n%s", strings.Join(gh.changes, "\n"), out)
-	}
-	for _, line := range []string{"created  #602 audio: commit docs/tool-graph/graph.toml, which now names the issue\n", "same     #602 audio\n", "updated  #520 the Epic", "1 of 3 issues updated from the tool graph\n"} {
+	for _, line := range []string{"missing  audio: no issue yet", "same     #1 video\n", "updated  #520 the Epic", "1 of 2 issues updated from the tool graph, and 1 collections have no issue\n"} {
 		if !strings.Contains(out, line) {
 			t.Errorf("the first run lacks %q:\n%s", line, out)
 		}
 	}
-	data, _ := os.ReadFile(filepath.Join(root, graphFile))
-	if string(data) != strings.Replace(valid, "asks = \"convert, join\"\nnotes = []\n", "asks = \"convert, join\"\nissue = 602\nnotes = []\n", 1) {
-		t.Errorf("the graph does not name the issue of audio, or changed elsewhere:\n%s", data)
-	}
-	if !strings.Contains(gh.bodies[epicIssue], "| `audio` | Audio | an audio file | 4 | #602 |") {
-		t.Errorf("the Epic does not link the new issue:\n%s", gh.bodies[epicIssue])
+	if !strings.Contains(gh.bodies[epicIssue], "| `audio` | Audio | an audio file | 4 | pending |") {
+		t.Errorf("the Epic does not show the collection without an issue:\n%s", gh.bodies[epicIssue])
 	}
 	gh.changes = nil
 	out = sync(t, root, gh, true)
-	if len(gh.changes) > 0 || !strings.Contains(out, "0 of 3 issues updated from the tool graph\n") {
+	if len(gh.changes) > 0 || !strings.Contains(out, "0 of 2 issues updated from the tool graph, and 1 collections have no issue\n") {
 		t.Errorf("the second run changed GitHub: %v\n%s", gh.changes, out)
 	}
-	if out = sync(t, root, gh, false); !strings.Contains(out, "3 issues match the tool graph\n") {
-		t.Errorf("the default mode after --write:\n%s", out)
-	}
-}
-
-// TestIssuesReusesAnIssueByItsTitle proves the recovery of a run that created an issue and stopped before it recorded the number.
-func TestIssuesReusesAnIssueByItsTitle(t *testing.T) {
-	root := repositoryRoot(t)
-	gh := &fakeGitHub{
-		bodies: map[int]string{1: videoBody, 7: "a body from the stopped run", epicIssue: "An old Epic"},
-		titles: map[int]string{7: "Collection `audio`: candidate tools to distill"},
-	}
-	out := sync(t, root, gh, true)
-	if !slices.Equal(gh.changes, []string{"edit 7", "edit 520"}) || !strings.Contains(out, "reused   #7 audio") {
-		t.Errorf("the run did not reuse the issue 7: %v\n%s", gh.changes, out)
+	if data, _ := os.ReadFile(filepath.Join(root, graphFile)); string(data) != valid {
+		t.Errorf("--write changed the graph:\n%s", data)
 	}
 }
 
@@ -154,7 +121,7 @@ func TestIssuesRefusesABrokenGraph(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, graphFile), []byte(strings.ReplaceAll(valid, `"api"`, `"web"`)), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	gh := &fakeGitHub{bodies: map[int]string{}, titles: map[int]string{}}
+	gh := &fakeGitHub{bodies: map[int]string{}}
 	err := issueSync{root: root, write: true, gh: gh.run, out: &strings.Builder{}}.run()
 	if err == nil || !strings.Contains(err.Error(), "the tool graph has 1 problems, so no issue is compared") || len(gh.changes) > 0 {
 		t.Errorf("a broken graph reached GitHub: %v %v", err, gh.changes)

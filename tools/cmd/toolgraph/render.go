@@ -25,11 +25,6 @@ var epicText string
 var bodies = template.Must(template.New("bodies").Funcs(template.FuncMap{"cell": cell, "issue": issueCell}).
 	Parse(`{{define "collection"}}` + collectionText + `{{end}}{{define "epic"}}` + epicText + `{{end}}`))
 
-// collectionTitle is the title of a collection's issue. It finds an issue whose number the graph does not hold yet.
-func collectionTitle(c collection) string {
-	return fmt.Sprintf("Collection `%s`: candidate tools to distill", c.id)
-}
-
 // mainTools returns the tools whose main collection is id, the first entry of their collections.
 // A tool appears in the issue of that collection only.
 func (g graph) mainTools(id string) []tool {

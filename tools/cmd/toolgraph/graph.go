@@ -68,20 +68,14 @@ func loadGraph(fsys fs.FS) (graph, []string, error) {
 	if err != nil {
 		return graph{}, nil, err
 	}
-	g, problems := parseGraph(string(data))
-	return g, problems, nil
-}
-
-// parseGraph reads the text of graphFile, as loadGraph does.
-func parseGraph(data string) (graph, []string) {
 	var file struct {
 		Collection map[string]collection `toml:"collection"`
 		Tool       map[string]tool       `toml:"tool"`
 	}
-	meta, err := toml.Decode(data, &file)
+	meta, err := toml.Decode(string(data), &file)
 	if err != nil {
 		// TOML refuses a table that the file defines twice, so a collection ID or a tool name appears once.
-		return graph{}, []string{fmt.Sprintf("%s: the file does not parse: %v", graphFile, err)}
+		return graph{}, []string{fmt.Sprintf("%s: the file does not parse: %v", graphFile, err)}, nil
 	}
 	var g graph
 	var problems []string
@@ -136,7 +130,7 @@ func parseGraph(data string) (graph, []string) {
 		}
 		problems = append(problems, g.toolProblems(t)...)
 	}
-	return g, problems
+	return g, problems, nil
 }
 
 // toolProblems returns what one tool breaks: a missing key, a value outside its set, or an edge that reaches no node.
