@@ -1,0 +1,49 @@
+## Outcome
+
+Every tool that Nicely could distill for a person who is not a developer sits in one collection, with the evidence found for it. The tool graph holds {{.Tools}} tools in {{len .Collections}} collections. It sets the scope. It ranks nothing and plans no work: priorities come later, from these issues.
+
+The mission test of [D073](https://github.com/pascalandy/nicely/blob/main/docs/north-star/decisions/D073-providers-in-the-repository.md) is the reason: a user who knows no tool says "use Nicely to convert my video", and it works.
+
+## The collections
+
+| Collection | Label | "I have…" | Tools | Issue |
+|---|---|---|---|---|
+{{range .Collections}}| `{{.ID}}` | {{cell .Label}} | {{cell .Have}} | {{.Tools}} | {{issue .Issue}} |
+{{end}}
+One candidate has no collection yet: `ordercli`, which orders meals (brew 43,312, #390).
+
+## Rules of the tool graph
+
+- A collection takes the name of the thing that the person holds, in one everyday word. The test is the sentence "I have a ___ and I want to…". A technical trait, such as "needs a key" or "runs on macOS", never names a collection
+- The identifier is English and the label is translated, as principles 3 and 7 ask
+- A collection is a tag, not a folder: one tool can serve several collections. Each tool is listed once, in its main collection, and the notes of that issue name the others
+- A provider is one complete tool, as the `nicely-provider` skill says. Pascal confirmed it on 2026-12-06
+- The audience is the person who is not a developer. Pascal chose it on 2026-12-06
+
+## Boundaries
+
+- In scope: command-line programs, web services with an API, and commands that ship with macOS or Linux
+- Out of scope: developer tools, such as gh, git, docker and awscli. The `install` collection is the exception, because the other collections install through it
+- Out of scope: programs that only run interactively, such as terminal music players, full-screen chat clients and file managers
+- Out of scope: games, screen savers and joke tools
+- Out of scope: applications without a command line, which [D074](https://github.com/pascalandy/nicely/blob/main/docs/north-star/decisions/D074-distillation-scope.md) leaves to computer use
+
+## Open questions
+
+- Several tasks have three to six competing candidates, such as four duplicate finders, four encrypted backup tools and five password managers. With one tool per task, the tool graph falls to about 150. That figure is an estimate: nobody did the sort
+- Seven collections hold five candidates or fewer and may merge: `printer`, `weather`, `contact`, `meeting`, `calendar`, `social` and `photo`
+- `install` is named for a function. `app` is the other candidate name
+- D071 names a provider after its tool because "an agent that knows a tool finds its provider under the same word". The audience of the tool graph knows no tool. Whether a collection is only an index for discovery or also a command root is undecided
+- `ordercli` needs a collection
+
+## Sources and their limits
+
+- Homebrew install-on-request, 365 days ending 2026-12-06, ranks 1 to 600 read in full: https://formulae.brew.sh/analytics/install-on-request/365d/ . It measures the Macs of developers. Counts outside the top 600 came through a model that summarizes each page
+- Raycast Store, most downloaded, ranks 1 to 200: https://www.raycast.com/store/popular . Downloads are cumulative and macOS only. Pages 15, 18 and 19 returned two rows each
+- `agarrharr/awesome-cli-apps` and `toolleeo/awesome-cli-apps-in-a-csv`, which lists 2,226 tools in 87 categories. Neither has a section for PDF, OCR, archives, metadata or e-books. Their lists came through a model that summarizes each page
+- The menus of iLovePDF, Smallpdf, iLoveIMG, CloudConvert, Convertio, FreeConvert, TinyPNG and 123apps, read on 2026-12-06
+- No source measures how often people do each task. Every rank and every coverage figure built on the tool graph is a deduction
+
+{{.Legend}}
+
+{{.Signature}}

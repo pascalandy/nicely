@@ -4,7 +4,11 @@
 // It reads the one file and writes nothing.
 // TestRepositoryToolGraph runs the same check on this repository for `just test`.
 //
+// It also compares the GitHub issues of the graph with the bodies that the graph renders.
+// It changes an issue only with --write, and --diff prints the lines that differ.
+//
 // toolgraph show <repository root> [<tool>]
+// toolgraph issues <repository root> [--write] [--diff]
 package main
 
 import (
@@ -15,7 +19,7 @@ import (
 	"strings"
 )
 
-const usage = "usage: toolgraph show <repository root> [<tool>]"
+const usage = "usage: toolgraph show <repository root> [<tool>]\n       toolgraph issues <repository root> [--write] [--diff]"
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
@@ -25,6 +29,20 @@ func main() {
 }
 
 func run(args []string, out io.Writer) error {
+	if len(args) >= 2 && args[0] == "issues" {
+		sync := issueSync{root: args[1], gh: runGH, out: out}
+		for _, flag := range args[2:] {
+			switch flag {
+			case "--write":
+				sync.write = true
+			case "--diff":
+				sync.diff = true
+			default:
+				return errors.New(usage)
+			}
+		}
+		return sync.run()
+	}
 	if len(args) < 2 || len(args) > 3 || args[0] != "show" {
 		return errors.New(usage)
 	}

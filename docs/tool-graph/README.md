@@ -17,6 +17,19 @@ A tool of kind `os` without an install prints no platform, because the graph doe
 A tool of kind `api` without an install prints that it is a web service.
 Both read the file and write nothing. `just check` runs the same check through `just test`.
 
+## Issues follow the graph
+
+Epic #520 and one issue per collection show the graph on GitHub.
+`just tool-issues` renders each body from the graph and names each issue that differs.
+It changes nothing on GitHub, and `--diff` prints the lines that differ.
+
+`just tool-issues --write` updates each issue that differs.
+It creates the issue of a collection without an `issue` key, then writes that key to the file.
+Commit the file after such a run. A second run changes nothing.
+
+A tool appears in the issue of its main collection only.
+Each issue ends with the section [How to read the evidence](#how-to-read-the-evidence) of this file.
+
 ## Nodes and edges
 
 | Node | Table |

@@ -14,6 +14,7 @@ The tool graph is not the dependency graph of providers that [D078](D078-install
 [COR-632](../../backlog/COR-632-provider-graph.md) holds the design of that graph.
 An install says how a tool gets onto a system, and D078 decides who runs its command.
 Epic #520 and its 37 collection issues held this record first, and each collection names its issue.
+The issues now follow the graph: `just tool-issues` renders each body from it, and changes GitHub only with `--write`.
 
 `just tool-graph` checks the file and shows it, and `just check` runs the same check through `just test`.
 The file is exempt from the size limit of `just limits`, whose rules name it.

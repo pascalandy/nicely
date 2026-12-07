@@ -1,0 +1,24 @@
+## Collection
+
+`{{.ID}}` ({{.Label}}) holds {{len .Tools}} tools: {{.Kinds}}.
+
+The name passes the test of the tool graph: a person says "I have {{.Have}} and I want to…".
+
+A person asks to: {{.Asks}}.
+
+## Tools
+
+The order is not a ranking. Nothing here is prioritized, and no candidate is promised.
+
+| Tool | Kind | Evidence | Status |
+|---|---|---|---|
+{{range .Tools}}| {{cell .Name}} | {{.Kind}} | {{cell .Evidence}} | {{.Status}} |
+{{end}}
+## Notes
+
+{{range .Notes}}- {{.}}
+{{else}}- None yet
+{{end}}
+{{.Legend}}
+
+{{.Signature}}

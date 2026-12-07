@@ -13,6 +13,7 @@ This part of the [core rule index](README.md) holds the rules of the [tool graph
 | T07 | A `provider` value is the name of a provider that exists | [D079][d079] | Prose only |
 | T08 | An install enters the graph only after a check, never from memory | [Tool graph][readme] | Prose on purpose: only the author knows where a command comes from |
 | T09 | The graph file is exempt from the size limit, and no other file of its folder is | [D079][d079] | [Limits][limits], [limits test][limits-test] |
+| T10 | Epic #520 and each collection issue show what the graph holds | [Tool graph][readme] | Prose on purpose: Pascal decides when the issues change, and `just tool-issues` names each issue that differs |
 
 [readme]: ../../tool-graph/README.md
 [d079]: ../decisions/D079-tool-graph.md

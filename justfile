@@ -181,6 +181,11 @@ limits *args:
 tool-graph *tool:
     @go -C tools run ./cmd/toolgraph show "{{ justfile_directory() }}" "$@"
 
+# Compare the GitHub issues of the tool graph with the graph and change nothing, or update them with --write. --diff prints the lines
+[positional-arguments]
+tool-issues *flags:
+    @go -C tools run ./cmd/toolgraph issues "{{ justfile_directory() }}" "$@"
+
 # Scan the staged changes, as the pre-commit hook does
 [group('checks')]
 gitleaks-staged:
