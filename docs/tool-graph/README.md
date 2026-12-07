@@ -66,9 +66,10 @@ Omarchy, which is based on Arch, is the reference Linux.
 
 Write an install only after you verify it, never from memory.
 A tool without an install is unknown, not wrong.
-The first installs come from two checks of 2026-12-06:
+The first installs come from three checks of 2026-12-06:
 
 - `macos`: the evidence gives a Homebrew count, and the formula is in Homebrew core
+- `brew` on `macos`: the command that brew.sh shows
 - `linux`: `pacman -Si <package>` finds the package on Omarchy
 
 ## How to read the evidence

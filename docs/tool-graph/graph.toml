@@ -2575,6 +2575,9 @@ collections = ["install"]
 evidence = "raycast 321,525 (Brew)"
 status = "candidate"
 
+[tool.brew.install.macos]
+command = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+
 [tool.mas]
 kind = "cli"
 collections = ["install"]

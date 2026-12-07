@@ -15,7 +15,7 @@ Epic #520 and its 37 collection issues held this record first, and each collecti
 `just tool-graph` checks the file and shows it, and `just check` runs the same check through `just test`.
 The file is exempt from the size limit of `just limits`, whose rules name it.
 An install enters the graph only after its author verifies it, never from memory.
-`brew` has no install yet, so no install chain of macOS reaches a root.
+The install of `brew` is the command that brew.sh shows, and it is the root of each install chain of macOS.
 
 The check looks for no folder under `providers/` for a `provider` name.
 The providers `video` and `image` still live in their own repositories.
