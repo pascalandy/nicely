@@ -216,6 +216,6 @@ signoff-layers *branches:
 merge *args:
     @exec uv run ~/.claude/skills/fleet/scripts/fleet_merge.py --method fast-forward "$@"
 
-# Install this checkout when its commit moved since the last install here, or upgrade a ncly that comes from Homebrew alone to a higher release; fleet-pull runs it after each pull of the clone, and each hour
+# Install this checkout when its commit moved, or upgrade a ncly that comes from Homebrew alone; fleet-pull runs it
 fleet-apply:
     @exec bash scripts/fleet-apply.sh

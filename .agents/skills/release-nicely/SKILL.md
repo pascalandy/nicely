@@ -23,7 +23,7 @@ Copy this checklist and tick each step:
 - [ ] 9. Mac: `brew-qa.sh vX.Y.Z` passes on the mini, or on Pascal's Mac when the mini is offline
 - [ ] 10. Provider: `provider-qa.sh vX.Y.Z` passes on the Mac of step 9, after `brew-qa.sh`
 - [ ] 11. Author: `author-path.sh vX.Y.Z` passes against the published tag
-- [ ] 12. Fleet: `fleet-pull --repo pascalandy/nicely` on om1 reports each machine whose `ncly` comes from Homebrew alone
+- [ ] 12. Fleet: `fleet-pull --repo pascalandy/nicely` on om1 gives the result of each machine
 ```
 
 ## Generate the changelog and check
@@ -100,8 +100,9 @@ The release workflow runs only for this manual publication.
    If it fails, report its findings and stop.
 6. On om1, run `fleet-pull --repo pascalandy/nicely`.
    On each machine, it fetches the tag and runs `just fleet-apply` in the nicely clone.
-   A machine whose `ncly` comes from Homebrew alone, such as Pascal's Mac, then upgrades it with `brew upgrade`.
-   Its line ends with `upgraded: Homebrew installs ncly vX.Y.Z here`.
-   A machine that does not answer gets the release within the hour after it wakes, because `fleet-pull` runs each hour.
+   A machine whose `ncly` comes from Homebrew alone, such as Pascal's Mac, then runs `brew upgrade` when the tap offers a higher release.
+   Its line starts with `upgraded`, with `skipped` when it has the release already, or with `waiting` when the tap or Homebrew lags.
+   A machine with a build keeps that build, so its line says nothing about Homebrew.
+   `fleet-pull` runs each hour, so a later run upgrades a machine that waits or that did not answer.
    Report the line of each machine, and each machine that did not answer.
 7. Report these results with the others.
