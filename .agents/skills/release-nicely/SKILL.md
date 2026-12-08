@@ -23,6 +23,7 @@ Copy this checklist and tick each step:
 - [ ] 9. Mac: `brew-qa.sh vX.Y.Z` passes on the mini, or on Pascal's Mac when the mini is offline
 - [ ] 10. Provider: `provider-qa.sh vX.Y.Z` passes on the Mac of step 9, after `brew-qa.sh`
 - [ ] 11. Author: `author-path.sh vX.Y.Z` passes against the published tag
+- [ ] 12. Fleet: `fleet-pull --repo pascalandy/nicely` on om1 reports each machine whose `ncly` comes from Homebrew alone
 ```
 
 ## Generate the changelog and check
@@ -97,4 +98,10 @@ The release workflow runs only for this manual publication.
    It checks the documented author steps, example removal, scenario order, and short module refusal.
    It keeps its rendered repositories, source documentation, commands, and exit codes in the reported scratch folder.
    If it fails, report its findings and stop.
-6. Report these results with the others.
+6. On om1, run `fleet-pull --repo pascalandy/nicely`.
+   On each machine, it fetches the tag and runs `just fleet-apply` in the nicely clone.
+   A machine whose `ncly` comes from Homebrew alone, such as Pascal's Mac, then upgrades it with `brew upgrade`.
+   Its line ends with `upgraded: Homebrew installs ncly vX.Y.Z here`.
+   A machine that does not answer gets the release within the hour after it wakes, because `fleet-pull` runs each hour.
+   Report the line of each machine, and each machine that did not answer.
+7. Report these results with the others.
