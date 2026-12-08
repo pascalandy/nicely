@@ -63,6 +63,8 @@ echo "probe" >>"${root}/ncly-probes"
 echo "ncly \$(<"${root}/brew-release")"
 EOF
 	chmod 755 "${root}/brew/bin/ncly"
+	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
+	touch "${root}/brew/Cellar/ncly/9.9.0/bin/ncly"
 	printf '%s\n' v9.8.0 v9.10.0 v9.9.0 wip-1-before-rebase v9.11.0-rc1 v09.12.0 >"${root}/tags"
 	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/ncly-probes" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/tap-cut" "${root}/ncly-fails" "${root}/ncly-fails-later"
 }
@@ -191,16 +193,23 @@ fct_brew_cases() {
 
 	# A ncly that Homebrew holds without its link fails the recipe, and no build takes its place.
 	fct_brewed v9.9.0 v9.10.0
-	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
-	mv "${root}/brew/bin/ncly" "${root}/brew/Cellar/ncly/9.9.0/bin/ncly"
+	mv "${root}/brew/bin/ncly" "${root}/ncly-kept"
 	fct_run "Homebrew without its link"
 	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with no link to the ncly of Homebrew"
 	grep -q "run brew link ncly" "${root}/output" || fct_fail "the output does not say to run brew link ncly"
 	fct_upgrades 0
 	fct_no_build
 
-	# A Cellar folder that holds no ncly is no install, so the build runs.
+	# A ncly in the prefix with no keg is not from Homebrew: it stays, and no upgrade and no build run.
 	rm -r "${root:?}/brew/Cellar/ncly/9.9.0"
+	mv "${root}/ncly-kept" "${root}/brew/bin/ncly"
+	fct_apply "ncly that Homebrew did not install" "skipped: ${root}/brew/bin holds a ncly that Homebrew did not install"
+	fct_reads 0
+	fct_upgrades 0
+	fct_no_build
+
+	# A Cellar folder that holds no ncly is no install, so the build runs.
+	rm "${root}/brew/bin/ncly"
 	fct_apply "empty Cellar folder" "installed ${head:0:8}"
 
 	# A brew that gives no prefix fails the recipe, because a build could shadow a ncly of Homebrew.
