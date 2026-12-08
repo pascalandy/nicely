@@ -91,25 +91,27 @@ asked() {
 if [[ ! -e "$bin/ncly" ]] && command -v brew >/dev/null; then
 	prefix="$(asked --prefix)" || exit 1
 	cellar="$(asked --cellar)" || exit 1
-	# Homebrew holds ncly when its Cellar holds a keg of it. The link in the prefix says nothing
-	# alone, because a human can put another ncly there.
+	# The ncly of the prefix is the one of Homebrew when it is the same file as the ncly of a keg
+	# in the Cellar, which the link of Homebrew makes it. A human can put another ncly there.
 	kegs=""
+	linked=""
 	for keg in "$cellar"/ncly/*/bin/ncly; do
 		if [[ -e "$keg" ]]; then kegs=1; fi
+		if [[ "$prefix/bin/ncly" -ef "$keg" ]]; then linked=1; fi
 	done
-	if [[ -n "$kegs" && -e "$prefix/bin/ncly" ]]; then
+	if [[ -n "$linked" ]]; then
 		follow "$prefix/bin/ncly"
+		exit 0
+	fi
+	# A build would shadow another ncly in the prefix, and brew upgrade would not change it.
+	if [[ -e "$prefix/bin/ncly" ]]; then
+		echo "skipped: $prefix/bin holds a ncly that Homebrew did not install"
 		exit 0
 	fi
 	# A failed upgrade can leave a keg of ncly without its link. A build would then shadow it.
 	if [[ -n "$kegs" ]]; then
 		echo "fleet-apply: Homebrew holds ncly without its link in $prefix/bin: run brew link ncly" >&2
 		exit 1
-	fi
-	# A build would shadow this ncly too, and brew upgrade knows nothing of it.
-	if [[ -e "$prefix/bin/ncly" ]]; then
-		echo "skipped: $prefix/bin holds a ncly that Homebrew did not install"
-		exit 0
 	fi
 fi
 state="${XDG_STATE_HOME:-}"

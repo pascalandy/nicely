@@ -103,16 +103,23 @@ fct_brew_cases() {
 
 	# A ncly that Homebrew holds without its link fails the recipe, and no build takes its place.
 	fct_brewed v9.9.0 v9.10.0
-	mv "${root}/brew/bin/ncly" "${root}/ncly-kept"
+	rm "${root}/brew/bin/ncly"
 	fct_run "Homebrew without its link"
 	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with no link to the ncly of Homebrew"
 	grep -q "run brew link ncly" "${root}/output" || fct_fail "the output does not say to run brew link ncly"
 	fct_upgrades 0
 	fct_no_build
 
-	# A ncly in the prefix with no keg is not from Homebrew: it stays, and no upgrade and no build run.
+	# A ncly that a human put in the prefix is not the link of Homebrew, even beside a keg: it stays,
+	# and no upgrade and no build run.
+	cp "${root}/brew/Cellar/ncly/9.9.0/bin/ncly" "${root}/brew/bin/ncly"
+	fct_apply "ncly of a human beside a keg" "skipped: ${root}/brew/bin holds a ncly that Homebrew did not install"
+	fct_reads 0
+	fct_upgrades 0
+	fct_no_build
+
+	# The same ncly stays when the Cellar holds no keg.
 	rm -r "${root:?}/brew/Cellar/ncly/9.9.0"
-	mv "${root}/ncly-kept" "${root}/brew/bin/ncly"
 	fct_apply "ncly that Homebrew did not install" "skipped: ${root}/brew/bin holds a ncly that Homebrew did not install"
 	fct_reads 0
 	fct_upgrades 0

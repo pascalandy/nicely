@@ -49,22 +49,23 @@ EOF
 	: >"${root}/tags"
 }
 
-# fct_brewed <installed> <tap> puts a ncly of that version in Homebrew, and that release in its tap.
-# The checkout gets releases up to v9.10.0 and three tags that are no release, and each record of
-# a call starts empty.
+# fct_brewed <installed> <tap> puts a ncly of that version in Homebrew, as a keg in the Cellar and
+# its link in the prefix, and that release in its tap. The checkout gets releases up to v9.10.0
+# and three tags that are no release, and each record of a call starts empty.
 fct_brewed() {
 	printf '%s\n' "${1}" >"${root}/brew-release"
 	printf '%s\n' "${2}" >"${root}/tap-release"
-	cat >"${root}/brew/bin/ncly" <<EOF
+	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
+	cat >"${root}/brew/Cellar/ncly/9.9.0/bin/ncly" <<EOF
 #!/usr/bin/env bash
 echo "probe" >>"${root}/ncly-probes"
 [[ ! -e "${root}/ncly-fails" ]] || exit 65
 [[ ! -e "${root}/ncly-fails-later" || "\$(grep -c probe "${root}/ncly-probes")" == 1 ]] || exit 65
 echo "ncly \$(<"${root}/brew-release")"
 EOF
-	chmod 755 "${root}/brew/bin/ncly"
-	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
-	touch "${root}/brew/Cellar/ncly/9.9.0/bin/ncly"
+	chmod 755 "${root}/brew/Cellar/ncly/9.9.0/bin/ncly"
+	rm -f "${root}/brew/bin/ncly"
+	ln -s ../Cellar/ncly/9.9.0/bin/ncly "${root}/brew/bin/ncly"
 	printf '%s\n' v9.8.0 v9.10.0 v9.9.0 wip-1-before-rebase v9.11.0-rc1 v09.12.0 >"${root}/tags"
 	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/ncly-probes" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/tap-cut" "${root}/ncly-fails" "${root}/ncly-fails-later"
 }
