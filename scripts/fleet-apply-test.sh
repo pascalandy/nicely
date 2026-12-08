@@ -82,7 +82,7 @@ fct_main() {
 	fct_reads 0
 	fct_upgrades 0
 
-	fct_brew_cases
+	fct_brew_cases "${head}"
 }
 
 fct_main "$@"

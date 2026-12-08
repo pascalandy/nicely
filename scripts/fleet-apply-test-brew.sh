@@ -3,14 +3,18 @@
 # this file. fct_main of the test sets root, and its helpers run just fleet-apply.
 
 # fct_stubs writes a brew whose upgrade installs the release of the tap, a curl that gives the
-# formula of the tap, and a git that gives the tags of the test.
+# formula of the tap for its real address only, and a git that gives the tags of the test. The
+# formula holds a second url of another project, which names a higher release.
 fct_stubs() {
 	local real_git
 	real_git="$(command -v git)"
 	cat >"${root}/stub/brew" <<EOF
 #!/usr/bin/env bash
 case "\${1:-}" in
---prefix) echo "${root}/brew" ;;
+--prefix)
+	[[ ! -e "${root}/prefix-fails" ]] || exit 2
+	echo "${root}/brew"
+	;;
 --cellar) echo "${root}/brew/Cellar" ;;
 *)
 	echo "\$*" >>"${root}/brew-calls"
@@ -21,10 +25,14 @@ esac
 EOF
 	cat >"${root}/stub/curl" <<EOF
 #!/usr/bin/env bash
+for address in "\$@"; do :; done
+[[ "\${address}" == "https://raw.githubusercontent.com/pascalandy/homebrew-tap/main/Formula/ncly.rb" ]] || exit 22
 echo "read" >>"${root}/tap-reads"
 [[ ! -e "${root}/tap-down" ]] || exit 6
 release="\$(<"${root}/tap-release")"
-printf 'class Ncly < Formula\n  url "https://example.com/owner/nicely/releases/download/%s/ncly_%s_source.tar.gz"\nend\n' "\${release}" "\${release#v}"
+printf 'class Ncly < Formula\n  url "https://github.com/pascalandy/nicely/releases/download/%s/ncly_%s_source.tar.gz"\n' "\${release}" "\${release#v}"
+printf '  resource "other" do\n    url "https://example.com/owner/other/releases/download/v99.0.0/other.tar.gz"\n  end\nend\n'
+[[ ! -e "${root}/tap-cut" ]] || exit 18
 EOF
 	cat >"${root}/stub/git" <<EOF
 #!/usr/bin/env bash
@@ -39,18 +47,20 @@ EOF
 }
 
 # fct_brewed <installed> <tap> puts a ncly of that version in Homebrew, and that release in its tap.
-# The checkout gets tags up to v9.10.0, and each record of a call starts empty.
+# The checkout gets releases up to v9.10.0 and three tags that are no release, and each record of
+# a call starts empty.
 fct_brewed() {
 	printf '%s\n' "${1}" >"${root}/brew-release"
 	printf '%s\n' "${2}" >"${root}/tap-release"
 	cat >"${root}/brew/bin/ncly" <<EOF
 #!/usr/bin/env bash
+echo "probe" >>"${root}/ncly-probes"
 [[ ! -e "${root}/ncly-fails" ]] || exit 65
 echo "ncly \$(<"${root}/brew-release")"
 EOF
 	chmod 755 "${root}/brew/bin/ncly"
-	printf '%s\n' v9.8.0 v9.10.0 v9.9.0 wip-1-before-rebase v9.11.0-rc1 >"${root}/tags"
-	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/ncly-fails"
+	printf '%s\n' v9.8.0 v9.10.0 v9.9.0 wip-1-before-rebase v9.11.0-rc1 v09.12.0 >"${root}/tags"
+	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/ncly-probes" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/tap-cut" "${root}/ncly-fails"
 }
 
 # fct_reads <count> requires that many reads of the formula of the tap.
@@ -76,8 +86,10 @@ fct_no_build() {
 	[[ ! -e "${root}/state/nicely/installed-commit" ]] || fct_fail "a run without an install recorded a commit"
 }
 
-# fct_brew_cases runs the cases of a machine whose ncly comes from Homebrew alone.
+# fct_brew_cases <head> runs the cases of a machine whose ncly comes from Homebrew alone.
 fct_brew_cases() {
+	local head="${1}"
+
 	# A ncly from Homebrew alone stays alone at the highest release, and no commit is recorded.
 	rm -r "${root:?}/bin" "${root:?}/state"
 	fct_brewed v9.10.0 v9.10.0
@@ -86,7 +98,8 @@ fct_brew_cases() {
 	fct_upgrades 0
 	fct_no_build
 
-	# A higher release in the tap upgrades it. Release 9.10 is higher than 9.9, and a tag that is no release counts for nothing.
+	# A higher release in the tap upgrades it. Release 9.10 is higher than 9.9, and a tag that is no
+	# release counts for nothing, and neither does the url of another project in the formula.
 	fct_brewed v9.9.0 v9.10.0
 	fct_apply "higher release" "upgraded: Homebrew installs ncly v9.10.0 here"
 	fct_reads 1
@@ -113,6 +126,13 @@ fct_brew_cases() {
 	fct_reads 1
 	fct_upgrades 0
 
+	# A download that stops before its end gives no release, even when it holds the url line.
+	fct_brewed v9.9.0 v9.10.0
+	touch "${root}/tap-cut"
+	fct_apply "download that stops" "waiting: the Homebrew tap gives no release of ncly, such as without a network"
+	fct_reads 1
+	fct_upgrades 0
+
 	# A brew upgrade that succeeds and installs nothing, such as on an old copy of the tap, waits.
 	fct_brewed v9.9.0 v9.10.0
 	touch "${root}/brew-keeps"
@@ -136,6 +156,16 @@ fct_brew_cases() {
 	: >"${root}/tags"
 	touch "${root}/ncly-fails"
 	fct_apply "no release tag" "skipped: Homebrew installs ncly here"
+	[[ ! -e "${root}/ncly-probes" ]] || fct_fail "the run asked ncly for its version"
+	fct_reads 0
+	fct_upgrades 0
+
+	# A ncly that does not run fails the recipe when a release tag asks for its version.
+	fct_brewed v9.9.0 v9.10.0
+	touch "${root}/ncly-fails"
+	fct_run "ncly that does not run"
+	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a ncly that does not run"
+	grep -q -- "--version failed" "${root}/output" || fct_fail "the output does not name the failed command"
 	fct_reads 0
 	fct_upgrades 0
 
@@ -149,11 +179,21 @@ fct_brew_cases() {
 
 	# A ncly that Homebrew holds without its link fails the recipe, and no build takes its place.
 	fct_brewed v9.9.0 v9.10.0
-	mkdir -p "${root}/brew/Cellar/ncly"
-	rm "${root}/brew/bin/ncly"
+	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
+	mv "${root}/brew/bin/ncly" "${root}/brew/Cellar/ncly/9.9.0/bin/ncly"
 	fct_run "Homebrew without its link"
 	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with no link to the ncly of Homebrew"
 	grep -q "run brew link ncly" "${root}/output" || fct_fail "the output does not say to run brew link ncly"
 	fct_upgrades 0
 	fct_no_build
+
+	# A Cellar folder that holds no ncly is no install, so the build runs.
+	rm -r "${root:?}/brew/Cellar/ncly/9.9.0"
+	fct_apply "empty Cellar folder" "installed ${head:0:8}"
+
+	# A brew that gives no prefix holds no ncly, so the build runs.
+	rm -r "${root:?}/bin" "${root:?}/state"
+	touch "${root}/prefix-fails"
+	fct_apply "brew without a prefix" "installed ${head:0:8}"
+	[[ -x "${root}/bin/ncly" ]] || fct_fail "the run installed no ncly"
 }

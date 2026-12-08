@@ -100,9 +100,10 @@ The release workflow runs only for this manual publication.
    If it fails, report its findings and stop.
 6. On om1, run `fleet-pull --repo pascalandy/nicely`.
    On each machine, it fetches the tag and runs `just fleet-apply` in the nicely clone.
-   A machine whose `ncly` comes from Homebrew alone, such as Pascal's Mac, then runs `brew upgrade` when the tap offers a higher release.
-   Its line starts with `upgraded`, with `skipped` when it has the release already, or with `waiting` when the tap or Homebrew lags.
+   A machine whose `ncly` comes from Homebrew alone, such as Pascal's Mac, compares it with the highest release tag of its clone.
+   With a higher tag, it runs `brew upgrade` when the tap offers a higher release.
+   Its line starts with `upgraded`, with `skipped` when no tag is higher than its `ncly`, or with `waiting` when the tap or Homebrew lags.
    A machine with a build keeps that build, so its line says nothing about Homebrew.
-   `fleet-pull` runs each hour, so a later run upgrades a machine that waits or that did not answer.
+   `fleet-pull` runs each hour, so a machine that waits or did not answer tries again then.
    Report the line of each machine, and each machine that did not answer.
 7. Report these results with the others.
