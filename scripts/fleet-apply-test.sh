@@ -3,9 +3,9 @@
 # that commit, the same commit installs nothing, and another recorded commit installs again. A ncly
 # from Homebrew alone stays, and a build beside it is kept current. A higher release in the tap
 # upgrades that ncly, and no other case runs brew upgrade. Stubs stand for brew, for the curl that
-# reads the formula of the tap, and for the release tags of git. fleet-apply-test-brew.sh
-# holds those stubs and the cases of a ncly from Homebrew alone. It runs on macOS and Linux, with
-# bash 3.2.
+# reads the formula of the tap, and for the release tags of git. fleet-apply-test-stubs.sh holds
+# those stubs, and fleet-apply-test-brew.sh holds the cases of a ncly from Homebrew alone. It runs
+# on macOS and Linux, with bash 3.2.
 set -Eeuo pipefail
 trap 'printf "%s: line %s failed: %s\n" "${BASH_SOURCE[0]##*/}" "${LINENO}" "${BASH_COMMAND}" >&2' ERR
 
@@ -13,6 +13,8 @@ root=""
 status=0
 test_case="setup"
 
+# shellcheck source=scripts/fleet-apply-test-stubs.sh
+source "${BASH_SOURCE[0]%/*}/fleet-apply-test-stubs.sh"
 # shellcheck source=scripts/fleet-apply-test-brew.sh
 source "${BASH_SOURCE[0]%/*}/fleet-apply-test-brew.sh"
 
