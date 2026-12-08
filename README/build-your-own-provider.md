@@ -7,7 +7,7 @@ Use Nicely to build my own ncly provider for a tool.
 
 Tool: <a CLI or an HTTP API, such as qpdf or the Open-Meteo API>
 
-- If the Tool line still holds angle brackets, ask me which tool, then wait
+- If the Tool line is empty or still holds angle brackets, ask me which tool, then wait
 - Work in my checkout of https://github.com/pascalandy/nicely. If I have none, ask me where to clone it. Read its AGENTS.md first
 - If the latest origin/main already holds `providers/<tool>/`, stop and tell me: that provider exists
 - Make a new worktree and branch from the latest origin/main, named after the tool. If that folder or that branch exists, stop and tell me. Change the repository only in that worktree
