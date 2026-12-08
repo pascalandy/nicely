@@ -76,27 +76,28 @@ follow() {
 
 bin="${XDG_BIN_HOME:-}"
 [[ "$bin" == /* ]] || bin="$HOME/.local/bin"
-# A brew that gives no prefix and has no ncly beside it holds no ncly, so the build runs. With a
-# ncly beside it, a build would shadow that ncly for good after one failure of brew.
-prefix=""
-if [[ ! -e "$bin/ncly" ]] && command -v brew >/dev/null; then
-	prefix="$(brew --prefix 2>/dev/null)" || prefix=""
-	beside="$(command -v brew)"
-	beside="${beside%/*}/ncly"
-	if [[ -z "$prefix" && -e "$beside" ]]; then
-		echo "fleet-apply: brew --prefix failed, and Homebrew holds $beside" >&2
-		exit 1
+# asked prints the folder that brew gives for $1, --prefix or --cellar. Without that folder,
+# nothing says whether Homebrew holds ncly, and a build could shadow that ncly for good. So a brew
+# that gives none fails the recipe, and the next run asks again.
+asked() {
+	local folder
+	folder="$(brew "$1" 2>/dev/null)" || folder=""
+	if [[ "$folder" != /* ]]; then
+		echo "fleet-apply: brew $1 gave no folder, so nothing says whether Homebrew holds ncly" >&2
+		return 1
 	fi
-fi
-if [[ -n "$prefix" && -e "$prefix/bin/ncly" ]]; then
-	follow "$prefix/bin/ncly"
-	exit 0
-fi
-# A failed upgrade can leave a keg of ncly in the Cellar without its link. A build would then shadow it.
-if [[ -n "$prefix" ]]; then
-	cellar="$(brew --cellar 2>/dev/null)" || cellar=""
+	printf '%s\n' "$folder"
+}
+if [[ ! -e "$bin/ncly" ]] && command -v brew >/dev/null; then
+	prefix="$(asked --prefix)" || exit 1
+	if [[ -e "$prefix/bin/ncly" ]]; then
+		follow "$prefix/bin/ncly"
+		exit 0
+	fi
+	# A failed upgrade can leave a keg of ncly in the Cellar without its link. A build would then shadow it.
+	cellar="$(asked --cellar)" || exit 1
 	for keg in "$cellar"/ncly/*/bin/ncly; do
-		if [[ -n "$cellar" && -e "$keg" ]]; then
+		if [[ -e "$keg" ]]; then
 			echo "fleet-apply: Homebrew holds ncly without its link in $prefix/bin: run brew link ncly" >&2
 			exit 1
 		fi

@@ -15,7 +15,10 @@ case "\${1:-}" in
 	[[ ! -e "${root}/prefix-fails" ]] || exit 2
 	echo "${root}/brew"
 	;;
---cellar) echo "${root}/brew/Cellar" ;;
+--cellar)
+	[[ ! -e "${root}/cellar-fails" ]] || exit 2
+	echo "${root}/brew/Cellar"
+	;;
 *)
 	echo "\$*" >>"${root}/brew-calls"
 	[[ ! -e "${root}/brew-fails" ]] || exit 1
@@ -200,18 +203,19 @@ fct_brew_cases() {
 	rm -r "${root:?}/brew/Cellar/ncly/9.9.0"
 	fct_apply "empty Cellar folder" "installed ${head:0:8}"
 
-	# A brew that gives no prefix holds no ncly, so the build runs.
+	# A brew that gives no prefix fails the recipe, because a build could shadow a ncly of Homebrew.
 	rm -r "${root:?}/bin" "${root:?}/state"
 	touch "${root}/prefix-fails"
-	fct_apply "brew without a prefix" "installed ${head:0:8}"
-	[[ -x "${root}/bin/ncly" ]] || fct_fail "the run installed no ncly"
+	fct_run "brew without a prefix"
+	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a brew that gives no prefix"
+	grep -q "brew --prefix gave no folder" "${root}/output" || fct_fail "the output does not name the failed command"
+	fct_no_build
 
-	# With a ncly beside it, a brew that gives no prefix fails the recipe, and no build shadows that ncly.
-	rm -r "${root:?}/bin" "${root:?}/state"
-	touch "${root}/stub/ncly"
-	fct_run "brew without a prefix beside a ncly"
-	rm "${root}/stub/ncly"
-	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a brew that gives no prefix beside a ncly"
-	grep -q "brew --prefix failed" "${root}/output" || fct_fail "the output does not name the failed command"
+	# A brew that gives no Cellar fails the recipe too, because the Cellar can hold a ncly without its link.
+	rm "${root}/prefix-fails"
+	touch "${root}/cellar-fails"
+	fct_run "brew without a Cellar"
+	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a brew that gives no Cellar"
+	grep -q "brew --cellar gave no folder" "${root}/output" || fct_fail "the output does not name the failed command"
 	fct_no_build
 }
