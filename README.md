@@ -98,6 +98,10 @@ From a checkout, with Go and `just`, run `just install`. It builds `ncly` into `
 
 An external provider, such as `ncly-video-convert`, installs from its repository at a release tag, with Go and `just`. [Release and install](docs/north-star/contract/providers.md#release-and-install) gives the commands, and `ncly skill view nicely-providers` gives them to an agent, with the steps that remove a provider.
 
+## Build your own provider
+
+An agent can build a provider for a tool of your choice, a CLI or an HTTP API, in a checkout of this repository. [Build your own provider](README/build-your-own-provider.md) gives the prompt to paste.
+
 ## Cancellation
 
 The host force-stops resistant descendants after 13 seconds, with a nominal two-second reservation for handler cleanup.
