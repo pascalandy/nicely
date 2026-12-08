@@ -76,10 +76,17 @@ follow() {
 
 bin="${XDG_BIN_HOME:-}"
 [[ "$bin" == /* ]] || bin="$HOME/.local/bin"
-# A brew that gives no prefix has no ncly, so the build runs.
+# A brew that gives no prefix and has no ncly beside it holds no ncly, so the build runs. With a
+# ncly beside it, a build would shadow that ncly for good after one failure of brew.
 prefix=""
 if [[ ! -e "$bin/ncly" ]] && command -v brew >/dev/null; then
 	prefix="$(brew --prefix 2>/dev/null)" || prefix=""
+	beside="$(command -v brew)"
+	beside="${beside%/*}/ncly"
+	if [[ -z "$prefix" && -e "$beside" ]]; then
+		echo "fleet-apply: brew --prefix failed, and Homebrew holds $beside" >&2
+		exit 1
+	fi
 fi
 if [[ -n "$prefix" && -e "$prefix/bin/ncly" ]]; then
 	follow "$prefix/bin/ncly"

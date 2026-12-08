@@ -4,7 +4,7 @@
 
 # fct_stubs writes a brew whose upgrade installs the release of the tap, a curl that gives the
 # formula of the tap for its real address only, and a git that gives the tags of the test. The
-# formula holds a second url of another project, which names a higher release.
+# formula holds a second url line of another project, which names a higher release.
 fct_stubs() {
 	local real_git
 	real_git="$(command -v git)"
@@ -31,7 +31,7 @@ echo "read" >>"${root}/tap-reads"
 [[ ! -e "${root}/tap-down" ]] || exit 6
 release="\$(<"${root}/tap-release")"
 printf 'class Ncly < Formula\n  url "https://github.com/pascalandy/nicely/releases/download/%s/ncly_%s_source.tar.gz"\n' "\${release}" "\${release#v}"
-printf '  resource "other" do\n    url "https://example.com/owner/other/releases/download/v99.0.0/other.tar.gz"\n  end\nend\n'
+printf '  url "https://example.com/owner/other/releases/download/v99.0.0/other.tar.gz"\nend\n'
 [[ ! -e "${root}/tap-cut" ]] || exit 18
 EOF
 	cat >"${root}/stub/git" <<EOF
@@ -56,11 +56,12 @@ fct_brewed() {
 #!/usr/bin/env bash
 echo "probe" >>"${root}/ncly-probes"
 [[ ! -e "${root}/ncly-fails" ]] || exit 65
+[[ ! -e "${root}/ncly-fails-later" || "\$(grep -c probe "${root}/ncly-probes")" == 1 ]] || exit 65
 echo "ncly \$(<"${root}/brew-release")"
 EOF
 	chmod 755 "${root}/brew/bin/ncly"
 	printf '%s\n' v9.8.0 v9.10.0 v9.9.0 wip-1-before-rebase v9.11.0-rc1 v09.12.0 >"${root}/tags"
-	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/ncly-probes" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/tap-cut" "${root}/ncly-fails"
+	rm -f "${root}/brew-calls" "${root}/tap-reads" "${root}/ncly-probes" "${root}/brew-fails" "${root}/brew-keeps" "${root}/tap-down" "${root}/tap-cut" "${root}/ncly-fails" "${root}/ncly-fails-later"
 }
 
 # fct_reads <count> requires that many reads of the formula of the tap.
@@ -177,6 +178,14 @@ fct_brew_cases() {
 	fct_upgrades 1
 	fct_no_build
 
+	# A ncly that does not run after its upgrade fails the recipe, and no line says that it waits.
+	fct_brewed v9.9.0 v9.10.0
+	touch "${root}/ncly-fails-later"
+	fct_run "ncly that does not run after its upgrade"
+	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a ncly that does not run after its upgrade"
+	! grep -q -E "^(upgraded|waiting|skipped)" "${root}/output" || fct_fail "the output gives a result line: $(<"${root}/output")"
+	fct_upgrades 1
+
 	# A ncly that Homebrew holds without its link fails the recipe, and no build takes its place.
 	fct_brewed v9.9.0 v9.10.0
 	mkdir -p "${root}/brew/Cellar/ncly/9.9.0/bin"
@@ -196,4 +205,13 @@ fct_brew_cases() {
 	touch "${root}/prefix-fails"
 	fct_apply "brew without a prefix" "installed ${head:0:8}"
 	[[ -x "${root}/bin/ncly" ]] || fct_fail "the run installed no ncly"
+
+	# With a ncly beside it, a brew that gives no prefix fails the recipe, and no build shadows that ncly.
+	rm -r "${root:?}/bin" "${root:?}/state"
+	touch "${root}/stub/ncly"
+	fct_run "brew without a prefix beside a ncly"
+	rm "${root}/stub/ncly"
+	[[ "${status}" != 0 ]] || fct_fail "just fleet-apply exited 0 with a brew that gives no prefix beside a ncly"
+	grep -q "brew --prefix failed" "${root}/output" || fct_fail "the output does not name the failed command"
+	fct_no_build
 }
