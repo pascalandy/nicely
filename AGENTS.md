@@ -4,11 +4,9 @@ This file routes an agent to the rules for changing Nicely.
 
 ## Start a session
 
-1. Read each file whose row in [Find what you need](#find-what-you-need) says Every session.
-2. Run `just next` on a checkout of the latest `origin/main`, or of the top of the stack you extend. It prints the one card to do, or the step that unblocks it.
-3. Read what the card links under **Read**. Take rules only from the files that this one names and those that your card links, never from `docs/archived/`.
-
-Run `lefthook install` once per clone.
+1. Read [RULES.md](RULES.md) and each file whose row in [Find what you need](#find-what-you-need) says Every session.
+2. Run `just next` on a checkout of the latest `origin/main`, or of the top of your stack. It prints the card to do, or what unblocks it.
+3. Read what the card links under **Read**. Take rules only from files that this one or your card links, never from `docs/archived/`.
 
 ## Find what you need
 
@@ -26,7 +24,7 @@ Run `lefthook install` once per clone.
 | How is the plan made? | [docs/backlog/](docs/backlog/README.md) | `just next` names an item | Planning work. Any other idea becomes a 6xx item |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
 | How is a card proven on the real `ncly`? | [verify-nicely](.agents/skills/verify-nicely/SKILL.md) | Step 6 of a card | A card changes or adds a feature |
-| How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a released behavior | The release steps change |
+| How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a release | The release steps change |
 | Accept a UAT? | [docs/qa/](docs/qa/README.md) | A UAT is assigned | A UAT ends |
 | Where does a new rule go? | The file whose question it answers | Before you write a rule | Never in this file |
 | Where does a new check go? | [D067](docs/north-star/decisions/D067-share-verification-rules.md) | Before you add a check | The placement rule changes |
@@ -34,9 +32,9 @@ Run `lefthook install` once per clone.
 
 ## Work on a card
 
-A card is one pull request. Do the card that `just next` prints, and only that card. When Pascal assigns you an issue outside the plan, that issue is your card, and its pull request says it is outside the plan. When `just next` lists a card waiting on Pascal, prepare what it asks if nobody has yet, such as a mockup, tell Pascal, and stop once no agent card can start.
+Do the card that `just next` prints, and only that card. An issue that Pascal assigns outside the plan is your card, and its pull request says so. For a card that waits on Pascal, prepare what it asks if nobody has, tell Pascal, and stop once no agent card can start.
 
-Copy this checklist into the pull request. Tick each step when its condition holds, or mark it `n/a` with its reason.
+Copy this checklist into the pull request, and tick each step or mark it `n/a` with a reason.
 
 ```
 - [ ] 1. Spec: the sections that the card reads cover every command, flag, JSON key, and error code you add or change
@@ -49,12 +47,14 @@ Copy this checklist into the pull request. Tick each step when its condition hol
 - [ ] 8. Sign off: `just signoff` passes, or `just signoff-layers` for a stack
 ```
 
-Write the spec first, and fix it first when a source it cites changes, such as a harness version. When `just check` fails three times on one check, stop and report what you tried. Sign off only through a recipe, because a bare `gh signoff` runs nothing.
+| [Enforcer](docs/north-star/rules/session.md) | Rules |
+|---|---|
+| `just check` in CI, `just signoff` | Steps 3, 5, and 8, this file's size |
+| `just test` | Commands and flags of step 1, format of step 7, counts above lists, waits for done work |
+| `sdk/runner`, `sharedstream`, review test | How a child ends, who reads its streams, review searches |
+| An independent reviewer | Other rules, such as steps 2, 4, 6, 7. A card is one pull request. Write the spec first. When its source changes, fix the spec first. [Code](#code) |
+| Nobody | Step 1. Run `lefthook install` per clone. Sign off only through a recipe, not `gh signoff`. After three failures of a check, stop and report |
 
 ## Code
 
-The [code map](docs/north-star/architecture.md#code-map) names the package and the spec section of each part. Each package comment in `sdk/` holds the rules of its code, such as cleanup in `sdk/runner` and the look in `sdk/tui`.
-
-## Rules
-
-Read [RULES.md](RULES.md) every session for writing, commits, and external pull request reviews.
+Follow the [code map](docs/north-star/architecture.md#code-map) and each package comment of `sdk/`.

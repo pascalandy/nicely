@@ -24,7 +24,7 @@ Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [
 - Link principles to decisions, with one file and index row per decision
 - Keep diagrams as Mermaid source in the doc they explain
 
-Fix documentation errors in the commit that introduces them. `just test` checks links, headings, decision indexes, card references, and explicit code roles. It rejects em dashes and curly quotes in prose. It also compares two claims with their source: a count above a list, and a wait for done work.
+Fix documentation errors in the commit that introduces them. `just test` checks links, headings, decision indexes, card references, and explicit code roles. It rejects em dashes and curly quotes in prose. It also compares two claims with their source: a count above a list, and a sentence that waits for done work.
 
 ## Write clear technical English
 
