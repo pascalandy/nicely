@@ -10,7 +10,8 @@ This file holds the rules of the code, the records, the error map, the tests, an
 - Core gives each granted key as `<SERVICE>_API_KEY`. When keys live in a fnox store, run live tests under `fnox exec --only <NAMES> --if-missing error -- <command>`
 - A password of a file of the user, such as a PDF, is no key of a service. It passes through a flag that names a file, such as `--password-file`
 - Each retry or poll stops after at most 10 attempts and 60 seconds of backoff. Each test stops after at most 120 seconds
-- When `just limits` or another hook refuses a sentence that you wrote, rewrite the sentence. Keep each hook active
+- When `just limits` or another hook refuses what you wrote, change what you wrote. Never change a check, its limits, or a decision record
+- The manifest of a provider stays one file, because the host reads it whole. `just limits` skips it, as it skips the intake and the progress record
 - These steps replace the Copier template and its `nicely-provider-template` skill for a tool
 - `just install` builds each folder of `providers/` that has a main in `cmd/ncly-<slug>/`
 
@@ -23,6 +24,7 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 - Each code has one exit, as `docs/north-star/contract/error-codes.md` defines
 - Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. Declare each own code in `[[errors]]`
 - Keep the stderr patterns in one table. Every other exit becomes `RUNTIME` with exit 1
+- A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint
 - A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/north-star/contract/retry-safety.md` holds
 - Return a typed error for each code: a Go error type, or an Effect tagged error
 

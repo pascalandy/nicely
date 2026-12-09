@@ -30,11 +30,12 @@ var skipped = []limitRule{
 	},
 	// The tool graph is one file, so that the whole graph reads in one place. See D079.
 	func(c change) bool { return c.path == "docs/tool-graph/graph.toml" },
-	// The intake record and the progress record of a provider grow with its tool.
-	// Each stays one file, because the provider review reads it whole. See D081.
+	// The intake record, the progress record, and the manifest of a provider grow with its tool.
+	// Each stays one file: the provider review reads each record whole (D081), and the host reads the manifest whole (D082).
 	func(c change) bool {
 		parts := strings.Split(c.path, "/")
-		return len(parts) == 3 && parts[0] == "providers" && (parts[2] == "intake.toml" || parts[2] == "progress.toml")
+		return len(parts) == 3 && parts[0] == "providers" &&
+			(parts[2] == "intake.toml" || parts[2] == "progress.toml" || parts[2] == "manifest.toml")
 	},
 	// Generators own generated Go files.
 	func(c change) bool {
