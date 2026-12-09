@@ -32,7 +32,7 @@ Version 1 distills CLIs and HTTP APIs, GraphQL included. The source of an HTTP A
 
 ## Steps
 
-Do the steps in order, and copy their titles as a checklist. Before you tick a step, run the check of its "Done when". Write the command and its result beside the title, such as `- [x] 5. The manifest and the commands: ncly describe jq --json, exit 0, 12 commands`. Give the counts of the progress record per status in each report.
+Do the steps in order, and copy their titles as a checklist. Before you tick a step, run each check of its "Done when". Under its title, write each command that you ran and its result, such as `ncly describe jq --json: exit 0, 12 commands`. A name such as "the version checks" is no command. Give the counts of the progress record per status in each report.
 
 1. **Access, a test target, and the tools.** `providers/skill/nicely-provider/prerequisites.md` gives the tools of the steps, the branch of each kind of access, and the test target. A test target is a sandbox server, a test library, or a scratch folder that live tests may change. For a tool that works on local files, create the scratch folder yourself. The test target is never production, except for a service without a sandbox, under `Consent`. Until access comes, do steps 2 to 5, then mark each row of the wave `blocked` with what is missing.
    Done when each tool of the steps answers its version check. The test target and access work, or the final message names what is missing.
