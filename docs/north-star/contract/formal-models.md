@@ -65,3 +65,7 @@ Their table is the table of `sdk/runner/phases.go`, and a test of that package f
 The [count claims](../../../verification/claims/README.md), in `verification/claims/`, model how the docs check reads a count above its list.
 Their table is the table of `tools/cmd/plan/counts.go`, and a test of that package fails when the two differ.
 `ClaimsPreFix` is the docs check at the parent of 0cbe36f8, which read no count, and it must violate `NoMissedCount`.
+
+The [review verdicts](../../../verification/review/README.md), in `verification/review/`, model how the review test of `providers/skill` decides each check of the provider review.
+Their table is the table of `providers/skill/review_verdict_test.go`, and a test of that package fails when the two differ.
+`ReviewPreFix` is the test of 220d9be9, which ran each command through `bash -c`, and it must violate `NoUnvettedRun`.
