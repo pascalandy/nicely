@@ -46,10 +46,11 @@ type Job struct {
 
 // Reply is how a job ended, once Exec mapped its failures.
 type Reply struct {
-	Exit     int
-	Stdout   []byte
-	Stderr   []byte
-	Warnings []contract.Problem
+	Exit   int
+	Stdout []byte
+	// MemoryBytes holds the line qpdf-max-memory-usage of stderr, or -1.
+	MemoryBytes int64
+	Warnings    []contract.Problem
 	// WarningLines holds each WARNING: line of qpdf, without its prefix.
 	WarningLines []string
 	// Errors holds each error line of qpdf, without its qpdf: prefix.

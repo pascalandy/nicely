@@ -1,6 +1,7 @@
 package client
 
 import (
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -33,7 +34,7 @@ const (
 // exit-lies. A check job keeps an exit 2 that only reports its findings.
 // Every other exit gives RUNTIME.
 func decode(call provider.Call, job Job, e wrap.Ended) (Reply, *contract.Outcome) {
-	reply := Reply{Exit: e.Exit, Stdout: e.Stdout, Stderr: e.Stderr}
+	reply := Reply{Exit: e.Exit, Stdout: e.Stdout, MemoryBytes: -1}
 	var first *stderrLine
 	var detail string
 	detected, usageError := false, false
@@ -49,6 +50,8 @@ func decode(call provider.Call, job Job, e wrap.Ended) (Reply, *contract.Outcome
 			detected = true
 		case lineUsage:
 			usageError = true
+		case lineMemory:
+			reply.MemoryBytes, _ = strconv.ParseInt(text, 10, 64)
 		case lineError:
 			if first == nil {
 				first, detail = &row, text

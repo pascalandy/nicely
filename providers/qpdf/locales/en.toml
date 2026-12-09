@@ -1009,3 +1009,27 @@ other = "{{.Count}} attachments"
 ["qpdf.human.attachment"]
 description = "Human text of `ncly qpdf attachment list`: one attachment. {{.Key}} is its key and {{.Object}} its object, such as 11,0."
 other = "{{.Key}} -> {{.Object}}"
+
+["qpdf.error.attachment_conflict"]
+description = "Error of `ncly qpdf attachment copy`: an attachment of the other PDF has the key of an attachment of the input. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "An attachment to copy has the key of an attachment of the input: {{.Detail}}"
+
+["qpdf.error.attachment_conflict_hint"]
+description = "Hint of the error qpdf.error.attachment_conflict. --prefix is a flag and stays as is."
+other = "Add --prefix to put a text before each copied key"
+
+["qpdf.labels.spec_invalid"]
+description = "Error of `ncly qpdf labels set`: a spec is not first-page:[type][/start[/prefix]]. {{.Spec}} is the spec."
+other = "{{.Spec}} is not a page label spec"
+
+["qpdf.labels.spec_invalid_hint"]
+description = "Hint of the error qpdf.labels.spec_invalid. The format and the examples stay as is."
+other = "Give each spec as first-page:[type][/start[/prefix]], with first-page a number, rN, or z, such as 1:r 5:D/1/A-"
+
+["qpdf.integer.invalid"]
+description = "Error of a qpdf command: an integer flag is out of its range. {{.Flag}} is the flag, {{.Value}} its value, and {{.Min}} and {{.Max}} the range."
+other = "{{.Flag}} {{.Value}} is not a whole number from {{.Min}} to {{.Max}}"
+
+["qpdf.integer.invalid_hint"]
+description = "Hint of the error qpdf.integer.invalid. {{.Flag}} is the flag."
+other = "Give {{.Flag}} a whole number from {{.Min}} to {{.Max}}"

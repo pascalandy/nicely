@@ -23,8 +23,9 @@ type target struct {
 	// extra holds other paths that the job writes beside the output, each
 	// a glob, which need the same consent to be replaced.
 	extra []string
-	// done adds keys of a rewrite to the answer, from the reply.
-	done func(r client.Reply, a *written)
+	// done adds keys of a rewrite to the answer, from the reply, or returns
+	// the failure of a reply that lacks them.
+	done func(r client.Reply, a *written) *contract.Outcome
 }
 
 // written is the answer of a command that writes one file.
@@ -98,13 +99,16 @@ func write(ctx context.Context, call provider.Call, output string, t target) con
 			return *local(call, err)
 		}
 	}
+	a := written{Output: output, Overwrote: exists}
+	if t.done != nil {
+		if failure := t.done(reply, &a); failure != nil {
+			return *failure
+		}
+	}
 	if failure := publish(call, stage.Name(), output, replace); failure != nil {
 		return *failure
 	}
-	a := written{Output: output, Overwrote: exists, Bytes: size(output)}
-	if t.done != nil {
-		t.done(reply, &a)
-	}
+	a.Bytes = size(output)
 	if !call.JSON {
 		_, _ = fmt.Fprintln(call.Stdout, call.Printer.T("qpdf.human.wrote", map[string]any{"Path": output}))
 	}

@@ -1976,7 +1976,7 @@ commands = ["qpdf attachment extract", "qpdf attachment remove"]
 [[errors]]
 code = "QPDF_ATTACHMENT_EXISTS"
 exit = 2
-commands = ["qpdf attachment add"]
+commands = ["qpdf attachment add", "qpdf attachment copy"]
 
 [[errors]]
 code = "QPDF_WEAK_CRYPTO"

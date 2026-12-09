@@ -20,9 +20,15 @@ func read[T any](ctx context.Context, call provider.Call, j Job, parse func(Repl
 	}
 	v, ok := parse(reply)
 	if !ok {
-		return zero, nil, &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.error.drift", map[string]any{"Input": j.Input}), Hint: call.Printer.T("qpdf.error.drift_hint")}}}
+		return zero, nil, Drift(call, j.Input)
 	}
 	return v, reply.Warnings, nil
+}
+
+// Drift returns the RUNTIME outcome of an answer of qpdf whose shape
+// drifted from the intake, the compensation of the gap no-machine-output.
+func Drift(call provider.Call, input string) *contract.Outcome {
+	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.error.drift", map[string]any{"Input": input}), Hint: call.Printer.T("qpdf.error.drift_hint")}}}
 }
 
 // Check runs --check with the limits.

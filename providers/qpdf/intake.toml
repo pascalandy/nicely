@@ -260,7 +260,7 @@ result = "exit 3, WARNING: deep.pdf (object 10 0, offset 398): limits error(pars
 
 [[experiments]]
 command = "qpdf --progress image.pdf prog.pdf, and qpdf --report-memory-usage plain.pdf mem.pdf"
-result = "qpdf: prog.pdf: write progress: 0% up to 100% on stdout; qpdf-max-memory-usage 1028123 on stdout"
+result = "qpdf: prog.pdf: write progress: 0% up to 100% on stdout; qpdf-max-memory-usage 1028123 on stderr, with an empty stdout"
 
 [[experiments]]
 command = "qpdf --split-pages --remove-unreferenced-resources=yes ur.pdf sp2/y.pdf, and the same with no"
@@ -287,9 +287,21 @@ command = "qpdf --suppress-recovery damaged.pdf sr.pdf"
 result = "exit 2, WARNING: damaged.pdf (object 1 0, offset 22): expected n n obj, then qpdf: damaged.pdf: unable to find /Root dictionary"
 
 [[experiments]]
-command = "qpdf --check badflate.pdf, whose content stream claims /FlateDecode for data that is not flate"
+command = "qpdf --check badflate.pdf, a scratch file whose content stream, object 4, claims /FlateDecode for data that is not flate"
 result = "exit 2. stdout holds the PDF version, encryption, and linearization lines. stderr holds WARNING: lines, then ERROR: page 1: content stream (content stream object 4 0): errors while decoding content stream, then qpdf: errors detected"
 
 [[experiments]]
 command = "qpdf --check-linearization and --show-linearization on a linearized file whose hint offset was changed"
 result = "--check-linearization exits 3 with WARNING: lbad.pdf: error encountered while checking linearization data. --show-linearization prints the tables, then exits 2 with qpdf: vector::_M_range_check"
+
+[[experiments]]
+command = "qpdf att.pdf --copy-attachments-from att.pdf -- cc.pdf"
+result = "exit 2, qpdf: att.pdf already has attachments with keys that conflict with attachments from other files: file: att.pdf, key: note. Use --prefix with --copy-attachments-from or manually copy individual attachments."
+
+[[experiments]]
+command = "qpdf --split-pages=-1 plain.pdf s/x-%d.pdf, and qpdf --optimize-images --oi-min-width=-1 plain.pdf o.pdf"
+result = "exit 2, qpdf: integer out of range converting -1 from a 4-byte signed type to a 8-byte unsigned type; exit 2, qpdf: underflow converting -1 to 64-bit unsigned integer"
+
+[[experiments]]
+command = "qpdf plain.pdf --set-page-labels 1:r -- --qdf out.pdf"
+result = "exit 0: a -- ends the specs, so each word after it is an option of qpdf. The provider checks each spec before the call"

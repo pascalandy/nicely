@@ -97,6 +97,9 @@ type Attachment struct {
 var (
 	attachmentLine = regexp.MustCompile(`^(\S.*) -> (\d+,\d+)$`)
 	detailLine     = regexp.MustCompile(`^ {2,6}(description|preferred name|creation date|modification date|mime type|checksum): (.*)$`)
+	// listLine is a line of all names or all data streams, which list each
+	// name and stream that the first data stream already gives.
+	listLine = regexp.MustCompile(`^(  all (names|data streams):|    /\S+ -> .*)$`)
 )
 
 func parseAttachments(stdout []byte) ([]Attachment, bool) {
@@ -113,12 +116,12 @@ func parseAttachments(stdout []byte) ([]Attachment, bool) {
 			return nil, false
 		}
 		m := detailLine.FindStringSubmatch(line)
-		if m == nil {
-			// The lines of all names and all data streams list each name
-			// and stream, which the first data stream already gives.
-			continue
+		switch {
+		case m != nil:
+			list[len(list)-1].detail(m[1], m[2])
+		case !listLine.MatchString(line):
+			return nil, false
 		}
-		list[len(list)-1].detail(m[1], m[2])
 	}
 	return list, true
 }

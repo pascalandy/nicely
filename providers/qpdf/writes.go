@@ -2,6 +2,7 @@ package qpdf
 
 import (
 	"context"
+	"regexp"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -139,7 +140,17 @@ func metadataRemove(ctx context.Context, call provider.Call) contract.Outcome {
 	return simple(switchJob(options...))(ctx, call)
 }
 
+// labelSpec is the format first-page:[type][/start[/prefix]] of the option
+// --set-page-labels of qpdf. A spec that starts so stays one spec, never an
+// option or an argument file of qpdf.
+var labelSpec = regexp.MustCompile(`^([1-9][0-9]*|r[1-9][0-9]*|z):[DARar]?(/[1-9][0-9]*(/.*)?)?$`)
+
 func labelsSet(ctx context.Context, call provider.Call) contract.Outcome {
+	for _, spec := range call.Args[1:] {
+		if !labelSpec.MatchString(spec) {
+			return *usage(call, "qpdf.labels.spec_invalid", map[string]any{"Spec": spec})
+		}
+	}
 	return simple(func(call provider.Call, in client.Input, out string) client.Job {
 		return client.LabelsSet(in, out, call.Args[1:])
 	})(ctx, call)

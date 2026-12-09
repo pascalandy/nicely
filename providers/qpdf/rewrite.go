@@ -39,12 +39,16 @@ func rewrite(ctx context.Context, call provider.Call) contract.Outcome {
 		o.LinearizePass1 = absolute(o.LinearizePass1)
 		extra = append(extra, o.LinearizePass1)
 	}
-	done := func(r client.Reply, a *written) {
-		w := client.ParseWritten(r)
+	done := func(r client.Reply, a *written) *contract.Outcome {
+		w, complete := client.ParseWritten(r, o)
+		if !complete {
+			return client.Drift(call, in.Path)
+		}
 		a.Progress = w.Progress
-		if w.MemoryBytes >= 0 && o.ReportMemory {
+		if o.ReportMemory {
 			a.MemoryBytes = &w.MemoryBytes
 		}
+		return nil
 	}
 	if !on(call, "in-place") {
 		return writeTo(ctx, call, target{
@@ -59,7 +63,7 @@ func rewrite(ctx context.Context, call provider.Call) contract.Outcome {
 
 // inPlace rewrites the input over itself. qpdf writes a new file and then
 // replaces the input, so a failure leaves the input as it was.
-func inPlace(ctx context.Context, call provider.Call, in client.Input, o client.Rewrite, done func(client.Reply, *written)) contract.Outcome {
+func inPlace(ctx context.Context, call provider.Call, in client.Input, o client.Rewrite, done func(client.Reply, *written) *contract.Outcome) contract.Outcome {
 	if failure := existing(call, in.Path, in.PasswordFile); failure != nil {
 		return *failure
 	}
@@ -76,7 +80,9 @@ func inPlace(ctx context.Context, call provider.Call, in client.Input, o client.
 		return *failure
 	}
 	a := written{Output: path, Overwrote: true, Bytes: size(path)}
-	done(reply, &a)
+	if failure := done(reply, &a); failure != nil {
+		return *failure
+	}
 	if !call.JSON {
 		_, _ = fmt.Fprintln(call.Stdout, call.Printer.T("qpdf.human.wrote", map[string]any{"Path": path}))
 	}

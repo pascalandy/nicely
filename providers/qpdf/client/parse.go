@@ -167,16 +167,3 @@ func parseProgress(stdout []byte) []int {
 	}
 	return steps
 }
-
-// parseMemory returns the bytes of the line qpdf-max-memory-usage N, or -1.
-func parseMemory(stdout []byte) int64 {
-	for _, line := range lines(stdout) {
-		if number, found := strings.CutPrefix(line, "qpdf-max-memory-usage "); found {
-			n, err := strconv.ParseInt(number, 10, 64)
-			if err == nil {
-				return n
-			}
-		}
-	}
-	return -1
-}

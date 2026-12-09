@@ -25,7 +25,7 @@ var Provider = provider.Provider{
 	Manifest: manifest,
 	Locales:  locales,
 	Skill:    skill,
-	Handlers: map[string]provider.Handler{
+	Handlers: guarded(map[string]provider.Handler{
 		"qpdf check":                check,
 		"qpdf linearization check":  linearizationCheck,
 		"qpdf linearization show":   linearizationShow,
@@ -63,5 +63,5 @@ var Provider = provider.Provider{
 		"qpdf form remove":          simple(switchJob("--remove-acroform")),
 		"qpdf metadata remove":      metadataRemove,
 		"qpdf structure remove":     simple(switchJob("--remove-structure")),
-	},
+	}),
 }

@@ -26,6 +26,12 @@ func TestLiveFailures(t *testing.T) {
 	}
 	pw, opw := passwordFiles(t, dir)
 	bad := write("bad.json", "nope", 0o600)
+	write("data-11", "kept", 0o600)
+	full := out("full")
+	if err := os.Mkdir(full, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write("full/kept.pdf", "kept", 0o600)
 	locked := write("locked.pdf", read(t, f["plain.pdf"]), 0o000)
 	ok(t, dir, "attachment", "add", f["plain.pdf"], f["note.txt"], "--id", "note", "-o", out("att.pdf"))
 	ok(t, dir, "encryption", "add", out("att.pdf"), "-o", out("enc.pdf"), "--bits", "256", "--user-password-file", pw, "--owner-password-file", opw)
@@ -60,6 +66,14 @@ func TestLiveFailures(t *testing.T) {
 		{"an output whose folder does not exist", []string{"rewrite", f["plain.pdf"], "-o", out("nowhere/out.pdf")}, 2, "USAGE_INVALID"},
 		{"an output that is the input", []string{"rewrite", f["plain.pdf"], "-o", f["plain.pdf"]}, 2, "USAGE_INVALID"},
 		{"an output that exists, without --force", []string{"rewrite", f["plain.pdf"], "-o", f["other.pdf"]}, 2, "CONFIRMATION_REQUIRED"},
+		{"a split into a folder that holds files, without --force", []string{"pages", "split", f["plain.pdf"], "-o", full}, 2, "CONFIRMATION_REQUIRED"},
+		{"stream files that exist, without --force", []string{"json", "export", f["plain.pdf"], "--streams", "file", "--stream-prefix", out("data"), "-o", out("streams.json")}, 2, "CONFIRMATION_REQUIRED"},
+		{"a first pass file that exists, without --force", []string{"rewrite", f["plain.pdf"], "--linearize", "--linearize-pass1", f["note.txt"], "-o", out("lin.pdf")}, 2, "CONFIRMATION_REQUIRED"},
+		{"a label spec that is an argument file", []string{"labels", "set", f["plain.pdf"], "@spec", "-o", out("at.pdf")}, 2, "USAGE_INVALID"},
+		{"a label spec that ends the specs", []string{"labels", "set", f["plain.pdf"], "-o", out("dash.pdf"), "--", "1:r", "--", "--qdf"}, 2, "USAGE_INVALID"},
+		{"a split of 0 pages per file", []string{"pages", "split", f["plain.pdf"], "--size", "0", "-o", out("zero")}, 2, "USAGE_INVALID"},
+		{"a negative bound", []string{"images", "optimize", f["image.pdf"], "--min-width=-1", "-o", out("negative.pdf")}, 2, "USAGE_INVALID"},
+		{"attachments to copy whose key exists", []string{"attachment", "copy", out("att.pdf"), "--from", out("att.pdf"), "-o", out("conflict.pdf")}, 2, "QPDF_ATTACHMENT_EXISTS"},
 		{"the dry run of an output that exists, without --force", []string{"rewrite", f["plain.pdf"], "-o", f["other.pdf"], "--dry-run"}, 2, "CONFIRMATION_REQUIRED"},
 	}
 	for _, c := range cases {
@@ -108,17 +122,40 @@ func TestLivePrereq(t *testing.T) {
 
 // TestLiveDrift proves the compensation of the gap no-machine-output. A
 // qpdf whose text drifts from the shape of the intake gives RUNTIME with
-// exit 1, never a success. A fake qpdf first in PATH prints that text.
+// exit 1, never a success, and a split publishes no file. A fake qpdf first
+// in PATH prints that text.
 func TestLiveDrift(t *testing.T) {
 	dir, f := liveDir(t)
 	bin := filepath.Join(dir, "bin")
 	if err := os.Mkdir(bin, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	fake := "#!/bin/sh\ncase \"$1\" in --version) echo 'qpdf version 12.4.2' ;; *) echo 'three pages' ;; esac\n"
+	fake := `#!/bin/sh
+for a; do last=$a; done
+case " $* " in
+*" --version "*) echo 'qpdf version 12.4.2' ;;
+*" --split-pages "*) page=$(echo "$last" | sed 's/%d/1/'); : > "$page"; echo "qpdf: created $page" ;;
+*" --progress "*) : > "$last" ;;
+*" --report-memory-usage "*) : > "$last" ;;
+*" --list-attachments "*) echo 'note -> 11,0'; echo '  strange: line' ;;
+*) echo 'three pages' ;;
+esac
+`
 	if err := os.WriteFile(filepath.Join(bin, "qpdf"), []byte(fake), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
-	fails(t, ncly(t, dir, "pages", "count", f["plain.pdf"]), 1, "RUNTIME")
+	parts := filepath.Join(dir, "parts")
+	for _, args := range [][]string{
+		{"pages", "count", f["plain.pdf"]},
+		{"pages", "split", f["plain.pdf"], "-o", parts},
+		{"rewrite", f["plain.pdf"], "--progress", "-o", filepath.Join(dir, "progress.pdf")},
+		{"rewrite", f["plain.pdf"], "--report-memory", "-o", filepath.Join(dir, "memory.pdf")},
+		{"attachment", "list", f["plain.pdf"], "--details"},
+	} {
+		fails(t, ncly(t, dir, args...), 1, "RUNTIME")
+	}
+	if entries, _ := os.ReadDir(parts); len(entries) != 0 {
+		t.Fatalf("a drifted split published %d files", len(entries))
+	}
 }

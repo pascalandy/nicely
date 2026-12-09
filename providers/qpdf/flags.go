@@ -1,11 +1,14 @@
 package qpdf
 
 import (
+	"context"
 	"errors"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -80,4 +83,37 @@ func absolute(path string) string {
 		return path
 	}
 	return abs
+}
+
+// integerBounds holds the smallest and the largest value of each integer
+// flag that is not a limit of 0 or more. qpdf reads a negative count as a
+// huge unsigned one, as the experiment of --split-pages=-1 shows.
+var integerBounds = map[string][2]int{"size": {1, math.MaxInt32}, "jpeg-quality": {0, 100}}
+
+// integerFlags holds the integer flags of the manifest. Each takes 0 or
+// more, unless integerBounds gives its range.
+var integerFlags = []string{"max-nesting", "max-container", "max-container-damaged", "max-errors", "max-filters", "keep-files-open-threshold", "size", "min-width", "min-height", "min-area", "jpeg-quality", "min-bytes"}
+
+// guarded returns each handler behind a check of its integer flags, so a
+// value out of range fails as a usage error before qpdf runs.
+func guarded(handlers map[string]provider.Handler) map[string]provider.Handler {
+	for path, h := range handlers {
+		handlers[path] = func(ctx context.Context, call provider.Call) contract.Outcome {
+			for _, name := range integerFlags {
+				v, given := call.Flags[name]
+				if !given {
+					continue
+				}
+				bounds, known := integerBounds[name]
+				if !known {
+					bounds = [2]int{0, math.MaxInt32}
+				}
+				if n, err := strconv.Atoi(v); err != nil || n < bounds[0] || n > bounds[1] {
+					return *usage(call, "qpdf.integer.invalid", map[string]any{"Flag": "--" + name, "Value": v, "Min": bounds[0], "Max": bounds[1]})
+				}
+			}
+			return h(ctx, call)
+		}
+	}
+	return handlers
 }

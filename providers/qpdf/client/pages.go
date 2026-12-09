@@ -1,5 +1,10 @@
 package client
 
+import (
+	"os"
+	"path/filepath"
+)
+
 // Selection holds the sources of --pages. The first source is the primary
 // input, as . in the topic page-selection of qpdf, unless Empty is set.
 // Ranges is empty, or holds one range per source.
@@ -59,8 +64,22 @@ func SplitJob(in Input, pattern, size, unreferenced string) Job {
 	return job(in, append(a, pattern)...)
 }
 
-// SplitFiles returns each file that a split wrote, from its stdout.
-func SplitFiles(r Reply) []string { return parseWrote(r.Stdout) }
+// SplitFiles returns each file that a split wrote into folder, from the
+// lines of --verbose. It reports false when those lines and the files of
+// folder differ, so a drifted line never loses a page.
+func SplitFiles(r Reply, folder string) ([]string, bool) {
+	files := parseWrote(r.Stdout)
+	entries, err := os.ReadDir(folder)
+	if err != nil || len(entries) != len(files) {
+		return nil, false
+	}
+	for _, file := range files {
+		if _, err := os.Stat(file); err != nil || filepath.Dir(file) != folder {
+			return nil, false
+		}
+	}
+	return files, true
+}
 
 // RotateJob writes in to out with --rotate=angle[:range], and with
 // --flatten-rotation when flatten is set. An empty angle rotates nothing.

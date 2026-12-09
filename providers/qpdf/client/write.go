@@ -72,7 +72,7 @@ func RewriteJob(in Input, out string, o Rewrite) Job {
 	return job(in, append(a, out)...)
 }
 
-// Written is what a rewrite reports on stdout besides its file.
+// Written is what a rewrite reports besides its file.
 type Written struct {
 	Progress    []int
 	MemoryBytes int64
@@ -80,8 +80,10 @@ type Written struct {
 
 // ParseWritten reads the progress lines of a rewrite on stdout, and its
 // memory line on stderr, as the experiment of --report-memory-usage shows.
-func ParseWritten(r Reply) Written {
-	return Written{Progress: parseProgress(r.Stdout), MemoryBytes: parseMemory(r.Stderr)}
+// It reports false when an option asked for a line that is missing.
+func ParseWritten(r Reply, o Rewrite) (Written, bool) {
+	w := Written{Progress: parseProgress(r.Stdout), MemoryBytes: r.MemoryBytes}
+	return w, (!o.Progress || len(w.Progress) > 0) && (!o.ReportMemory || w.MemoryBytes >= 0)
 }
 
 // Images holds the options of --optimize-images. A bound is a number as

@@ -93,7 +93,11 @@ func pagesSplit(ctx context.Context, call provider.Call) contract.Outcome {
 	if failed != nil {
 		return *failed
 	}
-	answer, failure := publishAll(call, client.SplitFiles(reply), dir, replace)
+	staged, complete := client.SplitFiles(reply, stage)
+	if !complete {
+		return *client.Drift(call, in.Path)
+	}
+	answer, failure := publishAll(call, staged, dir, replace)
 	if failure != nil {
 		return *failure
 	}
