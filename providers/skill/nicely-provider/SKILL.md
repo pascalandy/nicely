@@ -24,7 +24,7 @@ Version 1 distills CLIs and HTTP APIs, GraphQL included. The source of an HTTP A
 
 - Work in a worktree of the Nicely repository. Each path below starts at its root. The provider lives in `providers/<tool>/`, one folder per tool
 - Name the provider after its tool, in one lowercase word, such as `jellyfin` or `mlc`. Its manifest sets `domain = "<tool>"` and no `name`, and its own codes start with `<TOOL>_`. This name wins over "Neither part names the wrapped tool" in `docs/north-star/contract/provider-identity.md` until the contract follows it
-- `providers/skill/nicely-provider/rules.md` holds the rules of the code, the records, the errors, the tests, and the skill. Read it before step 2
+- `providers/skill/nicely-provider/rules.md` holds the rules of the code, the records, the errors, the tests, the checklist, and the skill. Read it before step 1
 - A key never enters the repository, a flag, or a log. Declare it in `requires.keys`. The human stores and grants it, as `ncly skill view nicely-auth` says
 - The live tool and its docs are the only sources. A former run of the same provider, on any branch, is no source
 - The prompt of "Distill a tool into a provider" in `README.md` holds the answers of the human. `Jobs` names the first wave in their words, and `all`, or no `Jobs` line, means each row in scope. `Consent` lets you install a missing program without sudo. It also lets you test the read-only jobs of a service without a sandbox, within its published limits
@@ -32,7 +32,7 @@ Version 1 distills CLIs and HTTP APIs, GraphQL included. The source of an HTTP A
 
 ## Steps
 
-Do the steps in order, and copy their titles as a checklist. Before you tick a step, run each check of its "Done when". Under its title, write each command that you ran and its result, one line each, such as `ncly describe jq --json: exit 0, 12 commands`. A name of checks, such as "sections 2 and 3 of review.md", is no command. Give the counts of the progress record per status in each report.
+Do the steps in order, and copy their titles as a checklist. Before you tick a step, run each check of its "Done when". Under its title, write each command that you ran and its result, one line each, as `rules.md` shows. A name of checks, such as "sections 2 and 3 of review.md", is no command. Give the counts of the progress record per status in each report.
 
 1. **Access, a test target, and the tools.** `providers/skill/nicely-provider/prerequisites.md` gives the tools of the steps, the branch of each kind of access, and the test target. A test target is a sandbox server, a test library, or a scratch folder that live tests may change. For a tool that works on local files, create the scratch folder yourself. The test target is never production, except for a service without a sandbox, under `Consent`. Until access comes, do steps 2 to 5, then mark each row of the wave `blocked` with what is missing.
    Done when each tool of the steps answers its version check. The test target and access work, or the final message names what is missing.
