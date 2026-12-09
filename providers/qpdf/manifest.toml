@@ -1,0 +1,2011 @@
+format_version = 1
+contract_version = 1
+domain = "qpdf"
+
+[[commands]]
+path = "qpdf"
+summary = "qpdf.summary"
+
+[[commands]]
+path = "qpdf check"
+summary = "qpdf.check.summary"
+examples = ["ncly qpdf check report.pdf --json", "ncly qpdf check damaged.pdf --no-recovery --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "no-recovery"
+summary = "qpdf.limits.no_recovery"
+
+[[commands.flags]]
+name = "ignore-xref-streams"
+summary = "qpdf.limits.ignore_xref_streams"
+
+[[commands.flags]]
+name = "max-nesting"
+summary = "qpdf.limits.max_nesting"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-container"
+summary = "qpdf.limits.max_container"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-container-damaged"
+summary = "qpdf.limits.max_container_damaged"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-errors"
+summary = "qpdf.limits.max_errors"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-filters"
+summary = "qpdf.limits.max_filters"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "no-default-limits"
+summary = "qpdf.limits.no_default_limits"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["file", "pdf_version", "encrypted", "linearized", "valid", "problems"]
+properties = { file = { type = "string" }, pdf_version = { type = "string" }, encrypted = { type = "boolean" }, linearized = { type = "boolean" }, valid = { type = "boolean" }, problems = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "qpdf linearization"
+summary = "qpdf.linearization.summary"
+
+[[commands]]
+path = "qpdf linearization check"
+summary = "qpdf.linearization.check.summary"
+examples = ["ncly qpdf linearization check web.pdf --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["file", "linearized", "valid", "problems"]
+properties = { file = { type = "string" }, linearized = { type = "boolean" }, valid = { type = "boolean" }, problems = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "qpdf linearization show"
+summary = "qpdf.linearization.show.summary"
+examples = ["ncly qpdf linearization show web.pdf"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands]]
+path = "qpdf encryption"
+summary = "qpdf.encryption.summary"
+
+[[commands]]
+path = "qpdf encryption show"
+summary = "qpdf.encryption.show.summary"
+examples = ["ncly qpdf encryption show locked.pdf --password-file pw.txt --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "reveal"
+summary = "qpdf.encryption.show.reveal"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted", "supplied_password"]
+properties = { encrypted = { type = "boolean" }, r = { type = "integer" }, p = { type = "integer" }, user_password = { type = "string" }, encryption_key = { type = "string" }, supplied_password = { enum = ["none", "user", "owner", "incorrect"] }, permissions = { type = "object", additionalProperties = { type = "boolean" } }, methods = { type = "object", additionalProperties = { type = "string" } } }
+
+[[commands]]
+path = "qpdf encryption status"
+summary = "qpdf.encryption.status.summary"
+examples = ["ncly qpdf encryption status locked.pdf --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted"]
+properties = { encrypted = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf encryption add"
+summary = "qpdf.encryption.add.summary"
+examples = ["ncly qpdf encryption add report.pdf -o locked.pdf --bits 256 --user-password-file user.txt --owner-password-file owner.txt --print low --dry-run"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "bits"
+summary = "qpdf.encryption.add.bits"
+value = "length"
+values = ["40", "128", "256"]
+required = true
+
+[[commands.flags]]
+name = "user-password-file"
+summary = "qpdf.encryption.add.user_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "owner-password-file"
+summary = "qpdf.encryption.add.owner_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "print"
+summary = "qpdf.encryption.add.print"
+value = "level"
+values = ["none", "low", "full", "y", "n"]
+
+[[commands.flags]]
+name = "modify"
+summary = "qpdf.encryption.add.modify"
+value = "level"
+values = ["none", "assembly", "form", "annotate", "all", "y", "n"]
+
+[[commands.flags]]
+name = "extract"
+summary = "qpdf.encryption.add.extract"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "annotate"
+summary = "qpdf.encryption.add.annotate"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "assemble"
+summary = "qpdf.encryption.add.assemble"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "form"
+summary = "qpdf.encryption.add.form"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "modify-other"
+summary = "qpdf.encryption.add.modify_other"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "accessibility"
+summary = "qpdf.encryption.add.accessibility"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "use-aes"
+summary = "qpdf.encryption.add.use_aes"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "cleartext-metadata"
+summary = "qpdf.encryption.add.cleartext_metadata"
+
+[[commands.flags]]
+name = "force-v4"
+summary = "qpdf.encryption.add.force_v4"
+
+[[commands.flags]]
+name = "force-r5"
+summary = "qpdf.encryption.add.force_r5"
+
+[[commands.flags]]
+name = "allow-insecure"
+summary = "qpdf.encryption.add.allow_insecure"
+
+[[commands.flags]]
+name = "allow-weak-crypto"
+summary = "qpdf.encryption.add.allow_weak_crypto"
+
+[[commands.flags]]
+name = "static-id"
+summary = "qpdf.encryption.add.static_id"
+
+[[commands.flags]]
+name = "static-aes-iv"
+summary = "qpdf.encryption.add.static_aes_iv"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf encryption remove"
+summary = "qpdf.encryption.remove.summary"
+examples = ["ncly qpdf encryption remove locked.pdf -o open.pdf --password-file pw.txt"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "hex"
+summary = "qpdf.encryption.remove.hex"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf encryption copy"
+summary = "qpdf.encryption.copy.summary"
+examples = ["ncly qpdf encryption copy report.pdf --from locked.pdf --from-password-file pw.txt -o report-locked.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "from"
+summary = "qpdf.encryption.copy.from"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "from-password-file"
+summary = "qpdf.encryption.copy.from_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf password"
+summary = "qpdf.password.summary"
+
+[[commands]]
+path = "qpdf password check"
+summary = "qpdf.password.check.summary"
+examples = ["ncly qpdf password check locked.pdf --password-file pw.txt --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-mode"
+summary = "qpdf.password.check.password_mode"
+value = "mode"
+values = ["auto", "bytes", "hex-bytes", "unicode"]
+
+[[commands.flags]]
+name = "hex"
+summary = "qpdf.password.check.hex"
+
+[[commands.flags]]
+name = "no-password-recovery"
+summary = "qpdf.password.check.no_password_recovery"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted", "password_correct"]
+properties = { encrypted = { type = "boolean" }, password_correct = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf pages"
+summary = "qpdf.pages.summary"
+
+[[commands]]
+path = "qpdf pages count"
+summary = "qpdf.pages.count.summary"
+examples = ["ncly qpdf pages count report.pdf --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["pages"]
+properties = { pages = { type = "integer", minimum = 0 } }
+
+[[commands]]
+path = "qpdf pages list"
+summary = "qpdf.pages.list.summary"
+examples = ["ncly qpdf pages list report.pdf --images --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "images"
+summary = "qpdf.pages.list.images"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["pages"]
+properties = { pages = { type = "array", items = { type = "object", required = ["number", "object", "contents"], properties = { number = { type = "integer", minimum = 0 }, object = { type = "string" }, contents = { type = "array", items = { type = "string" } }, images = { type = "array" } } } } }
+
+[[commands]]
+path = "qpdf pages select"
+summary = "qpdf.pages.select.summary"
+examples = ["ncly qpdf pages select a.pdf b.pdf -o merged.pdf --dry-run", "ncly qpdf pages select report.pdf --range 1-3,z -o extract.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "files"
+summary = "qpdf.pages.select.files"
+variadic = true
+
+[[commands.flags]]
+name = "range"
+summary = "qpdf.pages.select.range"
+value = "pages"
+variadic = true
+
+[[commands.flags]]
+name = "empty"
+summary = "qpdf.pages.select.empty"
+
+[[commands.flags]]
+name = "collate"
+summary = "qpdf.pages.select.collate"
+value = "counts"
+
+[[commands.flags]]
+name = "keep-files-open"
+summary = "qpdf.pages.select.keep_files_open"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "keep-files-open-threshold"
+summary = "qpdf.pages.select.keep_files_open_threshold"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf pages split"
+summary = "qpdf.pages.split.summary"
+examples = ["ncly qpdf pages split report.pdf -o pages --size 2 --dry-run"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.pages.split.output"
+value = "dir"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "size"
+summary = "qpdf.pages.split.size"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "unreferenced"
+summary = "qpdf.pages.split.unreferenced"
+value = "mode"
+values = ["auto", "yes", "no"]
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output_dir", "files", "overwrote"]
+properties = { output_dir = { type = "string" }, files = { type = "array", items = { type = "string" } }, overwrote = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output_dir", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output_dir = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf pages rotate"
+summary = "qpdf.pages.rotate.summary"
+examples = ["ncly qpdf pages rotate scan.pdf --angle +90 --range 1-2 -o rotated.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+flag_groups = [{ flags = ["angle", "flatten"], min = 1 }]
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "angle"
+summary = "qpdf.pages.rotate.angle"
+value = "angle"
+
+[[commands.flags]]
+name = "range"
+summary = "qpdf.pages.rotate.range"
+value = "pages"
+
+[[commands.flags]]
+name = "flatten"
+summary = "qpdf.pages.rotate.flatten"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf pages overlay"
+summary = "qpdf.pages.overlay.summary"
+examples = ["ncly qpdf pages overlay report.pdf --with stamp.pdf --repeat 1 -o stamped.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "with"
+summary = "qpdf.pages.overlay.with"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "with-password-file"
+summary = "qpdf.pages.overlay.with_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "to"
+summary = "qpdf.pages.overlay.to"
+value = "pages"
+
+[[commands.flags]]
+name = "from"
+summary = "qpdf.pages.overlay.from"
+value = "pages"
+
+[[commands.flags]]
+name = "repeat"
+summary = "qpdf.pages.overlay.repeat"
+value = "pages"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf pages underlay"
+summary = "qpdf.pages.underlay.summary"
+examples = ["ncly qpdf pages underlay report.pdf --with letterhead.pdf --repeat 1 -o letter.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "with"
+summary = "qpdf.pages.underlay.with"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "with-password-file"
+summary = "qpdf.pages.underlay.with_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "to"
+summary = "qpdf.pages.underlay.to"
+value = "pages"
+
+[[commands.flags]]
+name = "from"
+summary = "qpdf.pages.underlay.from"
+value = "pages"
+
+[[commands.flags]]
+name = "repeat"
+summary = "qpdf.pages.underlay.repeat"
+value = "pages"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf xref"
+summary = "qpdf.xref.summary"
+
+[[commands]]
+path = "qpdf xref list"
+summary = "qpdf.xref.list.summary"
+examples = ["ncly qpdf xref list report.pdf --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["entries"]
+properties = { entries = { type = "array", items = { type = "object", required = ["object", "generation", "type", "fields"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 }, type = { type = "string" }, fields = { type = "object", additionalProperties = { type = "integer" } } } } } }
+
+[[commands]]
+path = "qpdf object"
+summary = "qpdf.object.summary"
+
+[[commands]]
+path = "qpdf object show"
+summary = "qpdf.object.show.summary"
+examples = ["ncly qpdf object show report.pdf trailer --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "object"
+summary = "qpdf.object.object"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["object", "value"]
+properties = { object = { type = "string" }, value = { type = "string" } }
+
+[[commands]]
+path = "qpdf object stream"
+summary = "qpdf.object.stream.summary"
+examples = ["ncly qpdf object stream report.pdf 11 -o content.txt"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "object"
+summary = "qpdf.object.object"
+required = true
+
+[[commands.flags]]
+name = "raw"
+summary = "qpdf.object.stream.raw"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf attachment"
+summary = "qpdf.attachment.summary"
+
+[[commands]]
+path = "qpdf attachment list"
+summary = "qpdf.attachment.list.summary"
+examples = ["ncly qpdf attachment list report.pdf --details --json"]
+effects = {  }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "details"
+summary = "qpdf.attachment.list.details"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[commands.result.schema]
+type = "object"
+required = ["attachments"]
+properties = { attachments = { type = "array", items = { type = "object", required = ["key", "object"], properties = { key = { type = "string" }, object = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf attachment extract"
+summary = "qpdf.attachment.extract.summary"
+examples = ["ncly qpdf attachment extract report.pdf data.csv -o data.csv"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "attachment"
+summary = "qpdf.attachment.key"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf attachment add"
+summary = "qpdf.attachment.add.summary"
+examples = ["ncly qpdf attachment add report.pdf data.csv --mimetype text/csv -o report-data.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "attachment"
+summary = "qpdf.attachment.add.attachment"
+required = true
+
+[[commands.flags]]
+name = "id"
+summary = "qpdf.attachment.add.id"
+value = "key"
+
+[[commands.flags]]
+name = "filename"
+summary = "qpdf.attachment.add.filename"
+value = "name"
+
+[[commands.flags]]
+name = "description"
+summary = "qpdf.attachment.add.description"
+value = "text"
+
+[[commands.flags]]
+name = "mimetype"
+summary = "qpdf.attachment.add.mimetype"
+value = "type"
+
+[[commands.flags]]
+name = "created"
+summary = "qpdf.attachment.add.created"
+value = "date"
+
+[[commands.flags]]
+name = "modified"
+summary = "qpdf.attachment.add.modified"
+value = "date"
+
+[[commands.flags]]
+name = "replace"
+summary = "qpdf.attachment.add.replace"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf attachment remove"
+summary = "qpdf.attachment.remove.summary"
+examples = ["ncly qpdf attachment remove report.pdf data.csv -o clean.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "attachment"
+summary = "qpdf.attachment.key"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf attachment copy"
+summary = "qpdf.attachment.copy.summary"
+examples = ["ncly qpdf attachment copy report.pdf --from source.pdf --prefix src- -o merged.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "from"
+summary = "qpdf.attachment.copy.from"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "prefix"
+summary = "qpdf.attachment.copy.prefix"
+value = "text"
+
+[[commands.flags]]
+name = "from-password-file"
+summary = "qpdf.attachment.copy.from_password_file"
+value = "file"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf json"
+summary = "qpdf.json.summary"
+
+[[commands]]
+path = "qpdf json export"
+summary = "qpdf.json.export.summary"
+examples = ["ncly qpdf json export report.pdf -o report.json --key pages --json"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "json-version"
+summary = "qpdf.json.export.json_version"
+value = "version"
+values = ["1", "2", "latest"]
+
+[[commands.flags]]
+name = "only"
+summary = "qpdf.json.export.only"
+value = "key"
+variadic = true
+
+[[commands.flags]]
+name = "object"
+summary = "qpdf.json.export.object"
+value = "object"
+variadic = true
+
+[[commands.flags]]
+name = "streams"
+summary = "qpdf.json.export.streams"
+value = "mode"
+values = ["none", "inline", "file"]
+
+[[commands.flags]]
+name = "stream-prefix"
+summary = "qpdf.json.export.stream_prefix"
+value = "path"
+
+[[commands.flags]]
+name = "faithful"
+summary = "qpdf.json.export.faithful"
+
+[[commands.flags]]
+name = "check-schema"
+summary = "qpdf.json.export.check_schema"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf json import"
+summary = "qpdf.json.import.summary"
+examples = ["ncly qpdf json import report.json -o report.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.json.import.file"
+required = true
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf json update"
+summary = "qpdf.json.update.summary"
+examples = ["ncly qpdf json update report.pdf --from patch.json -o patched.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "from"
+summary = "qpdf.json.update.from"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf labels"
+summary = "qpdf.labels.summary"
+
+[[commands]]
+path = "qpdf labels set"
+summary = "qpdf.labels.set.summary"
+examples = ["ncly qpdf labels set book.pdf 1:r 5:D -o labeled.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.args]]
+name = "spec"
+summary = "qpdf.labels.set.spec"
+variadic = true
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf labels remove"
+summary = "qpdf.labels.remove.summary"
+examples = ["ncly qpdf labels remove book.pdf -o plain.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf rewrite"
+summary = "qpdf.rewrite.summary"
+examples = ["ncly qpdf rewrite report.pdf --linearize -o web.pdf --dry-run", "ncly qpdf rewrite report.pdf --object-streams generate --recompress-flate --compression-level 9 -o small.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+flag_groups = [{ flags = ["output", "in-place"], min = 1, max = 1 }]
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.rewrite.output"
+value = "path"
+shorthand = "o"
+
+[[commands.flags]]
+name = "in-place"
+summary = "qpdf.rewrite.in_place"
+
+[[commands.flags]]
+name = "linearize"
+summary = "qpdf.rewrite.linearize"
+
+[[commands.flags]]
+name = "object-streams"
+summary = "qpdf.rewrite.object_streams"
+value = "mode"
+values = ["preserve", "disable", "generate"]
+
+[[commands.flags]]
+name = "compress-streams"
+summary = "qpdf.rewrite.compress_streams"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "decode-level"
+summary = "qpdf.rewrite.decode_level"
+value = "level"
+values = ["none", "generalized", "specialized", "all"]
+
+[[commands.flags]]
+name = "recompress-flate"
+summary = "qpdf.rewrite.recompress_flate"
+
+[[commands.flags]]
+name = "compression-level"
+summary = "qpdf.rewrite.compression_level"
+value = "level"
+type = "integer"
+values = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[commands.flags]]
+name = "normalize-content"
+summary = "qpdf.rewrite.normalize_content"
+value = "y-or-n"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "coalesce-contents"
+summary = "qpdf.rewrite.coalesce_contents"
+
+[[commands.flags]]
+name = "newline-before-endstream"
+summary = "qpdf.rewrite.newline_before_endstream"
+
+[[commands.flags]]
+name = "preserve-unreferenced"
+summary = "qpdf.rewrite.preserve_unreferenced"
+
+[[commands.flags]]
+name = "min-version"
+summary = "qpdf.rewrite.min_version"
+value = "version"
+
+[[commands.flags]]
+name = "force-version"
+summary = "qpdf.rewrite.force_version"
+value = "version"
+
+[[commands.flags]]
+name = "qdf"
+summary = "qpdf.rewrite.qdf"
+
+[[commands.flags]]
+name = "no-original-object-ids"
+summary = "qpdf.rewrite.no_original_object_ids"
+
+[[commands.flags]]
+name = "remove-restrictions"
+summary = "qpdf.rewrite.remove_restrictions"
+
+[[commands.flags]]
+name = "deterministic-id"
+summary = "qpdf.rewrite.deterministic_id"
+
+[[commands.flags]]
+name = "static-id"
+summary = "qpdf.rewrite.static_id"
+
+[[commands.flags]]
+name = "linearize-pass1"
+summary = "qpdf.rewrite.linearize_pass1"
+value = "file"
+
+[[commands.flags]]
+name = "progress"
+summary = "qpdf.rewrite.progress"
+
+[[commands.flags]]
+name = "no-warn"
+summary = "qpdf.rewrite.no_warn"
+
+[[commands.flags]]
+name = "ignore-warnings"
+summary = "qpdf.rewrite.ignore_warnings"
+
+[[commands.flags]]
+name = "report-memory"
+summary = "qpdf.rewrite.report_memory"
+
+[[commands.flags]]
+name = "no-recovery"
+summary = "qpdf.limits.no_recovery"
+
+[[commands.flags]]
+name = "ignore-xref-streams"
+summary = "qpdf.limits.ignore_xref_streams"
+
+[[commands.flags]]
+name = "max-nesting"
+summary = "qpdf.limits.max_nesting"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-container"
+summary = "qpdf.limits.max_container"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-container-damaged"
+summary = "qpdf.limits.max_container_damaged"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-errors"
+summary = "qpdf.limits.max_errors"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-filters"
+summary = "qpdf.limits.max_filters"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "no-default-limits"
+summary = "qpdf.limits.no_default_limits"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 }, progress = { type = "array", items = { type = "integer", minimum = 0 } }, memory_bytes = { type = "integer" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf images"
+summary = "qpdf.images.summary"
+
+[[commands]]
+path = "qpdf images optimize"
+summary = "qpdf.images.optimize.summary"
+examples = ["ncly qpdf images optimize scan.pdf --jpeg-quality 80 -o smaller.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "min-width"
+summary = "qpdf.images.optimize.min_width"
+value = "pixels"
+type = "integer"
+
+[[commands.flags]]
+name = "min-height"
+summary = "qpdf.images.optimize.min_height"
+value = "pixels"
+type = "integer"
+
+[[commands.flags]]
+name = "min-area"
+summary = "qpdf.images.optimize.min_area"
+value = "pixels"
+type = "integer"
+
+[[commands.flags]]
+name = "jpeg-quality"
+summary = "qpdf.images.optimize.jpeg_quality"
+value = "level"
+type = "integer"
+
+[[commands.flags]]
+name = "keep-inline"
+summary = "qpdf.images.optimize.keep_inline"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf images externalize"
+summary = "qpdf.images.externalize.summary"
+examples = ["ncly qpdf images externalize report.pdf -o images.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "min-bytes"
+summary = "qpdf.images.externalize.min_bytes"
+value = "bytes"
+type = "integer"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf annotations"
+summary = "qpdf.annotations.summary"
+
+[[commands]]
+path = "qpdf annotations flatten"
+summary = "qpdf.annotations.flatten.summary"
+examples = ["ncly qpdf annotations flatten form.pdf -o flat.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "scope"
+summary = "qpdf.annotations.flatten.scope"
+value = "scope"
+values = ["all", "print", "screen"]
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf appearances"
+summary = "qpdf.appearances.summary"
+
+[[commands]]
+path = "qpdf appearances generate"
+summary = "qpdf.appearances.generate.summary"
+examples = ["ncly qpdf appearances generate form.pdf -o filled.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf form"
+summary = "qpdf.form.summary"
+
+[[commands]]
+path = "qpdf form remove"
+summary = "qpdf.form.remove.summary"
+examples = ["ncly qpdf form remove form.pdf -o noform.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf metadata"
+summary = "qpdf.metadata.summary"
+
+[[commands]]
+path = "qpdf metadata remove"
+summary = "qpdf.metadata.remove.summary"
+examples = ["ncly qpdf metadata remove report.pdf --info --xmp -o anonymous.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+flag_groups = [{ flags = ["info", "xmp"], min = 1 }]
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "info"
+summary = "qpdf.metadata.remove.info"
+
+[[commands.flags]]
+name = "xmp"
+summary = "qpdf.metadata.remove.xmp"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[[commands]]
+path = "qpdf structure"
+summary = "qpdf.structure.summary"
+
+[[commands]]
+path = "qpdf structure remove"
+summary = "qpdf.structure.remove.summary"
+examples = ["ncly qpdf structure remove report.pdf -o untagged.pdf"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qpdf"] }
+
+[[commands.args]]
+name = "file"
+summary = "qpdf.file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.password_file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.output"
+value = "path"
+shorthand = "o"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.force"
+shorthand = "f"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "overwrote", "bytes"]
+properties = { output = { type = "string" }, overwrote = { type = "boolean" }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "qpdf_version", "invocation", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, overwrite = { type = "boolean" }, qpdf_version = { type = "string" }, invocation = { type = "array", items = { type = "string" } }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } }
+
+[programs.qpdf]
+version = "12.4.2"
+install = { brew = ["brew", "install", "qpdf"], pacman = ["sudo", "pacman", "-S", "qpdf"] }
+
+[[errors]]
+code = "QPDF_PDF_UNREADABLE"
+exit = 1
+
+[[errors]]
+code = "QPDF_PASSWORD_INVALID"
+exit = 2
+
+[[errors]]
+code = "QPDF_OPEN_FAILED"
+exit = 2
+
+[[errors]]
+code = "QPDF_RANGE_INVALID"
+exit = 2
+commands = ["qpdf pages select", "qpdf pages rotate", "qpdf pages overlay", "qpdf pages underlay"]
+
+[[errors]]
+code = "QPDF_ATTACHMENT_NOT_FOUND"
+exit = 2
+commands = ["qpdf attachment extract", "qpdf attachment remove"]
+
+[[errors]]
+code = "QPDF_ATTACHMENT_EXISTS"
+exit = 2
+commands = ["qpdf attachment add"]
+
+[[errors]]
+code = "QPDF_WEAK_CRYPTO"
+exit = 2
+commands = ["qpdf encryption add"]
+
+[[errors]]
+code = "QPDF_INSECURE_PASSWORDS"
+exit = 2
+commands = ["qpdf encryption add"]
+
+[[errors]]
+code = "QPDF_LABELS_INVALID"
+exit = 2
+commands = ["qpdf labels set"]
+
+[[errors]]
+code = "QPDF_DATE_INVALID"
+exit = 2
+commands = ["qpdf attachment add"]
+
+[[errors]]
+code = "QPDF_JSON_INVALID"
+exit = 2
+commands = ["qpdf json import", "qpdf json update"]
+
+[[warnings]]
+code = "QPDF_WARNING"
+
+[[warnings]]
+code = "QPDF_WARNINGS_HIDDEN"
+commands = ["qpdf rewrite"]
