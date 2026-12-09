@@ -58,7 +58,7 @@ A failed check makes the report exit 78, as for any status command:
 ```
 
 The dry run lists each level that the call may reach, and the levels that it skips.
-It reads no key, so it skips a level only for a missing grant or a missing provider:
+It reads no key, so it skips a level only for a missing grant, a missing provider, or an access above `--max-access`:
 
 ```json
 {"ok":true,"contract_version":1,"dry_run":true,"plan":[{"key":"Mistral OCR pricing","steps":[{"id":"level-1","tool":"ddgr","action":"run"},{"id":"level-2","tool":"Tavily","action":"run"},{"id":"level-3","tool":"Brave Search","action":"skip","code":"KEY_NOT_GRANTED"},{"id":"level-4","tool":"Exa","action":"run"}],"effects":{"user_writes":false,"network":true,"paid":true}}],"pending_checks":[{"id":"auth.tavily","message":"Authentication is checked only during execution."},{"id":"auth.exa","message":"Authentication is checked only during execution."}]}
