@@ -1,0 +1,95 @@
+[[facts]]
+kind = "sourced"
+statement = "qpdf is a local Apache-2.0 CLI. It requires no account or API key."
+source = "qpdf --copyright"
+revision = "qpdf 12.4.2"
+read = "complete output"
+
+[[facts]]
+kind = "sourced"
+statement = "The executable has no subcommands. Flags select inspection, modification, transformation, encryption, attachment, and JSON jobs."
+source = "qpdf --help=all"
+revision = "qpdf 12.4.2"
+read = "all topics and every leaf option"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 0 means success, 2 errors, and 3 warnings. Unknown exits are runtime failures."
+source = "qpdf --help=exit-status"
+revision = "qpdf 12.4.2"
+read = "complete topic"
+
+[[facts]]
+kind = "sourced"
+statement = "is-encrypted returns 0 for encrypted and 2 for unencrypted files."
+source = "qpdf --help=--is-encrypted"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "requires-password returns 0 when another password is needed, 2 for unencrypted, and 3 for an accepted password."
+source = "qpdf --help=--requires-password"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON version 2 describes pages, attachments, encryption, and PDF objects. Streams can be inline, omitted, or separate files."
+source = "qpdf --json-help"
+revision = "qpdf 12.4.2"
+read = "all keys, version 2"
+
+[[facts]]
+kind = "sourced"
+statement = "Argument files contain one argument per line. @- reads these arguments from stdin."
+source = "qpdf --help=usage"
+revision = "qpdf 12.4.2"
+read = "complete topic"
+
+[[facts]]
+kind = "sourced"
+statement = "job-json-file reads a QPDFJob JSON file. Its inputFile and outputFile set the input and destination."
+source = "qpdf --job-json-help"
+revision = "qpdf 12.4.2"
+read = "all fields"
+
+[[facts]]
+kind = "sourced"
+statement = "qpdf reads and writes local files. Output - means stdout. split-pages can create several files."
+source = "man qpdf"
+revision = "qpdf 12.4.2"
+read = "complete manual, including usage and split-pages"
+
+[[facts]]
+kind = "sourced"
+statement = "password-file uses the first line of the named file. File passwords are distinct from service API keys."
+source = "qpdf --help=--password-file"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "40-bit and RC4 encryption require allow-weak-crypto. Encryption bits are 40, 128, or 256."
+source = "qpdf --help=encryption"
+revision = "qpdf 12.4.2"
+read = "complete topic, including supported lengths"
+
+[[experiments]]
+command = "qpdf --version"
+result = "12.4.2, exit 0"
+
+[[experiments]]
+command = "qpdf --job-json-file=-"
+result = "Exit 2: open -: No such file or directory. Use a private job file, not stdin, for this transport."
+
+[[experiments]]
+command = "qpdf input.pdf --add-attachment payload.txt --creationdate=D:20260101000000Z --moddate=D:20260102000000Z -- output.pdf; qpdf output.pdf --json=2"
+result = "attachment-dates: /Params /ModDate is u:D:20260102000000Z, but attachments.streams.modificationdate is 2026-01-01T00:00:00Z. The client reads /ModDate from the object table."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: qpdf JSON reports the creation date as modificationdate with exit 0. The embedded stream /ModDate remains correct."
+source = "qpdf output.pdf --json=2, with the attachment-dates experiment"
+revision = "qpdf 12.4.2"
+read = "attachments.streams.modificationdate and qpdf object stream dictionaries"

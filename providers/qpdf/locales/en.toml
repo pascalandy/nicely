@@ -1,0 +1,539 @@
+["qpdf.qpdf.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.summary"
+other = "Inspect and transform PDF files with qpdf"
+
+["qpdf.qpdf.pdf.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.summary"
+other = "Inspect, combine, split, and transform PDF files"
+
+["qpdf.qpdf.attachment.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.attachment.summary"
+other = "List and export embedded files"
+
+["qpdf.qpdf.pdf.check.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.check.summary"
+other = "Partially check whether pdf is valid"
+
+["qpdf.flag.input"]
+description = "Text of the qpdf provider: qpdf.flag.input"
+other = "Read this PDF file"
+
+["qpdf.flag.password-file"]
+description = "Text of the qpdf provider: qpdf.flag.password-file"
+other = "Read the document password from the first line of this regular file"
+
+["qpdf.qpdf.pdf.linearization.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.linearization.summary"
+other = "Check linearization tables"
+
+["qpdf.qpdf.pdf.hints.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.hints.summary"
+other = "Show linearization hint tables"
+
+["qpdf.qpdf.pdf.count.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.count.summary"
+other = "Show number of pages"
+
+["qpdf.qpdf.pdf.encryption.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.encryption.summary"
+other = "Information about encrypted files"
+
+["qpdf.flag.show-key"]
+description = "Text of the qpdf provider: qpdf.flag.show-key"
+other = "Include the document encryption key"
+
+["qpdf.qpdf.pdf.encrypted.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.encrypted.summary"
+other = "Silently test whether a file is encrypted"
+
+["qpdf.qpdf.pdf.password.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.password.summary"
+other = "Silently test a file's password"
+
+["qpdf.qpdf.pdf.pages.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.pages.summary"
+other = "Display page dictionary information"
+
+["qpdf.flag.with-images"]
+description = "Text of the qpdf provider: qpdf.flag.with-images"
+other = "Include image objects"
+
+["qpdf.qpdf.pdf.xref.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.xref.summary"
+other = "Show cross reference data"
+
+["qpdf.qpdf.pdf.object.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.object.summary"
+other = "Show contents of an object"
+
+["qpdf.flag.object"]
+description = "Text of the qpdf provider: qpdf.flag.object"
+other = "Include this object or trailer"
+
+["qpdf.flag.stream"]
+description = "Text of the qpdf provider: qpdf.flag.stream"
+other = "Return binary stream content instead of the object dictionary"
+
+["qpdf.qpdf.attachment.list.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.attachment.list.summary"
+other = "List embedded files"
+
+["qpdf.qpdf.pdf.inspect.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.inspect.summary"
+other = "Show file in json format"
+
+["qpdf.flag.key"]
+description = "Text of the qpdf provider: qpdf.flag.key"
+other = "Select the embedded file by its attachment key"
+
+["qpdf.flag.validate-schema"]
+description = "Text of the qpdf provider: qpdf.flag.validate-schema"
+other = "Check qpdf JSON against its schema"
+
+["qpdf.qpdf.attachment.extract.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.attachment.extract.summary"
+other = "Export one embedded file"
+
+["qpdf.flag.output"]
+description = "Text of the qpdf provider: qpdf.flag.output"
+other = "Write one result file. Its parent directory must exist"
+
+["qpdf.flag.force"]
+description = "Text of the qpdf provider: qpdf.flag.force"
+other = "Confirm replacement or removal"
+
+["qpdf.qpdf.pdf.write.summary"]
+description = "Text of the qpdf provider: qpdf.qpdf.pdf.write.summary"
+other = "Write a PDF with selected transformations, pages, encryption, or attachments"
+
+["qpdf.flag.output-dir"]
+description = "Text of the qpdf provider: qpdf.flag.output-dir"
+other = "Publish a new directory containing a complete output set"
+
+["qpdf.flag.empty"]
+description = "Text of the qpdf provider: qpdf.flag.empty"
+other = "Start with an empty PDF"
+
+["qpdf.flag.replace-input"]
+description = "Text of the qpdf provider: qpdf.flag.replace-input"
+other = "Replace the input through a verified temporary copy. Requires force"
+
+["qpdf.flag.coalesce-contents"]
+description = "Text of the qpdf provider: qpdf.flag.coalesce-contents"
+other = "Combine content streams"
+
+["qpdf.flag.decrypt"]
+description = "Text of the qpdf provider: qpdf.flag.decrypt"
+other = "Remove encryption from input file"
+
+["qpdf.flag.deterministic-id"]
+description = "Text of the qpdf provider: qpdf.flag.deterministic-id"
+other = "Generate id deterministically"
+
+["qpdf.flag.externalize-inline-images"]
+description = "Text of the qpdf provider: qpdf.flag.externalize-inline-images"
+other = "Convert inline to regular images"
+
+["qpdf.flag.flatten-rotation"]
+description = "Text of the qpdf provider: qpdf.flag.flatten-rotation"
+other = "Remove rotation from page dictionary"
+
+["qpdf.flag.generate-appearances"]
+description = "Text of the qpdf provider: qpdf.flag.generate-appearances"
+other = "Generate appearances for form fields"
+
+["qpdf.flag.ignore-xref-streams"]
+description = "Text of the qpdf provider: qpdf.flag.ignore-xref-streams"
+other = "Use xref tables rather than streams"
+
+["qpdf.flag.keep-inline-images"]
+description = "Text of the qpdf provider: qpdf.flag.keep-inline-images"
+other = "Exclude inline images from optimization"
+
+["qpdf.flag.linearize"]
+description = "Text of the qpdf provider: qpdf.flag.linearize"
+other = "Linearize (web-optimize) output"
+
+["qpdf.flag.newline-before-endstream"]
+description = "Text of the qpdf provider: qpdf.flag.newline-before-endstream"
+other = "Force a newline before endstream"
+
+["qpdf.flag.no-original-object-ids"]
+description = "Text of the qpdf provider: qpdf.flag.no-original-object-ids"
+other = "Omit original object ids in qdf"
+
+["qpdf.flag.no-warn"]
+description = "Text of the qpdf provider: qpdf.flag.no-warn"
+other = "Suppress printing of warning messages"
+
+["qpdf.flag.optimize-images"]
+description = "Text of the qpdf provider: qpdf.flag.optimize-images"
+other = "Use efficient compression for images"
+
+["qpdf.flag.password-is-hex-key"]
+description = "Text of the qpdf provider: qpdf.flag.password-is-hex-key"
+other = "Provide hex-encoded encryption key"
+
+["qpdf.flag.preserve-unreferenced"]
+description = "Text of the qpdf provider: qpdf.flag.preserve-unreferenced"
+other = "Preserve unreferenced objects"
+
+["qpdf.flag.qdf"]
+description = "Text of the qpdf provider: qpdf.flag.qdf"
+other = "Enable viewing pdf code in a text editor"
+
+["qpdf.flag.recompress-flate"]
+description = "Text of the qpdf provider: qpdf.flag.recompress-flate"
+other = "Uncompress and recompress flate"
+
+["qpdf.flag.remove-acroform"]
+description = "Text of the qpdf provider: qpdf.flag.remove-acroform"
+other = "Remove the interactive form dictionary"
+
+["qpdf.flag.remove-info"]
+description = "Text of the qpdf provider: qpdf.flag.remove-info"
+other = "Remove file information"
+
+["qpdf.flag.remove-metadata"]
+description = "Text of the qpdf provider: qpdf.flag.remove-metadata"
+other = "Remove metadata"
+
+["qpdf.flag.remove-page-labels"]
+description = "Text of the qpdf provider: qpdf.flag.remove-page-labels"
+other = "Remove explicit page numbers"
+
+["qpdf.flag.remove-restrictions"]
+description = "Text of the qpdf provider: qpdf.flag.remove-restrictions"
+other = "Remove security restrictions from input file"
+
+["qpdf.flag.remove-structure"]
+description = "Text of the qpdf provider: qpdf.flag.remove-structure"
+other = "Remove metadata"
+
+["qpdf.flag.report-memory-usage"]
+description = "Text of the qpdf provider: qpdf.flag.report-memory-usage"
+other = "Best effort report of memory usage"
+
+["qpdf.flag.static-aes-iv"]
+description = "Text of the qpdf provider: qpdf.flag.static-aes-iv"
+other = "Use a fixed aes vector"
+
+["qpdf.flag.static-id"]
+description = "Text of the qpdf provider: qpdf.flag.static-id"
+other = "Use a fixed document id"
+
+["qpdf.flag.suppress-password-recovery"]
+description = "Text of the qpdf provider: qpdf.flag.suppress-password-recovery"
+other = "Don't try different password encodings"
+
+["qpdf.flag.suppress-recovery"]
+description = "Text of the qpdf provider: qpdf.flag.suppress-recovery"
+other = "Suppress error recovery"
+
+["qpdf.flag.test-json-schema"]
+description = "Text of the qpdf provider: qpdf.flag.test-json-schema"
+other = "Test generated json against schema"
+
+["qpdf.flag.warning-exit-0"]
+description = "Text of the qpdf provider: qpdf.flag.warning-exit-0"
+other = "Exit 0 even with warnings"
+
+["qpdf.flag.normalize-content"]
+description = "Text of the qpdf provider: qpdf.flag.normalize-content"
+other = "Fix newlines in content streams"
+
+["qpdf.flag.compress-streams"]
+description = "Text of the qpdf provider: qpdf.flag.compress-streams"
+other = "Compress uncompressed streams"
+
+["qpdf.flag.stream-data"]
+description = "Text of the qpdf provider: qpdf.flag.stream-data"
+other = "Control stream compression"
+
+["qpdf.flag.decode-level"]
+description = "Text of the qpdf provider: qpdf.flag.decode-level"
+other = "Control which streams to uncompress"
+
+["qpdf.flag.object-streams"]
+description = "Text of the qpdf provider: qpdf.flag.object-streams"
+other = "Control use of object streams"
+
+["qpdf.flag.keep-files-open"]
+description = "Text of the qpdf provider: qpdf.flag.keep-files-open"
+other = "Manage keeping multiple files open"
+
+["qpdf.flag.password-mode"]
+description = "Text of the qpdf provider: qpdf.flag.password-mode"
+other = "Tweak how qpdf encodes passwords"
+
+["qpdf.flag.remove-unreferenced-resources"]
+description = "Text of the qpdf provider: qpdf.flag.remove-unreferenced-resources"
+other = "Remove unreferenced page resources"
+
+["qpdf.flag.flatten-annotations"]
+description = "Text of the qpdf provider: qpdf.flag.flatten-annotations"
+other = "Push annotations into content"
+
+["qpdf.flag.compression-level"]
+description = "Text of the qpdf provider: qpdf.flag.compression-level"
+other = "Set compression level for flate"
+
+["qpdf.flag.jpeg-quality"]
+description = "Text of the qpdf provider: qpdf.flag.jpeg-quality"
+other = "Set jpeg quality level for jpeg"
+
+["qpdf.flag.ii-min-bytes"]
+description = "Text of the qpdf provider: qpdf.flag.ii-min-bytes"
+other = "Set minimum size for --externalize-inline-images"
+
+["qpdf.flag.oi-min-area"]
+description = "Text of the qpdf provider: qpdf.flag.oi-min-area"
+other = "Minimum area for --optimize-images"
+
+["qpdf.flag.oi-min-height"]
+description = "Text of the qpdf provider: qpdf.flag.oi-min-height"
+other = "Minimum height for --optimize-images"
+
+["qpdf.flag.oi-min-width"]
+description = "Text of the qpdf provider: qpdf.flag.oi-min-width"
+other = "Minimum width for --optimize-images"
+
+["qpdf.flag.keep-files-open-threshold"]
+description = "Text of the qpdf provider: qpdf.flag.keep-files-open-threshold"
+other = "Set threshold for --keep-files-open"
+
+["qpdf.flag.min-version"]
+description = "Text of the qpdf provider: qpdf.flag.min-version"
+other = "Set minimum pdf version"
+
+["qpdf.flag.force-version"]
+description = "Text of the qpdf provider: qpdf.flag.force-version"
+other = "Set output pdf version"
+
+["qpdf.flag.tool-verbose"]
+description = "Text of the qpdf provider: qpdf.flag.tool-verbose"
+other = "Request qpdf diagnostic details"
+
+["qpdf.flag.progress"]
+description = "Text of the qpdf provider: qpdf.flag.progress"
+other = "Request qpdf progress output"
+
+["qpdf.flag.no-default-limits"]
+description = "Text of the qpdf provider: qpdf.flag.no-default-limits"
+other = "Disable optional default limits"
+
+["qpdf.flag.parser-max-container-size"]
+description = "Text of the qpdf provider: qpdf.flag.parser-max-container-size"
+other = "Set the maximum container size while parsing"
+
+["qpdf.flag.parser-max-container-size-damaged"]
+description = "Text of the qpdf provider: qpdf.flag.parser-max-container-size-damaged"
+other = "Set the maximum container size while parsing damaged files"
+
+["qpdf.flag.parser-max-errors"]
+description = "Text of the qpdf provider: qpdf.flag.parser-max-errors"
+other = "Set the maximum number of errors while parsing"
+
+["qpdf.flag.parser-max-nesting"]
+description = "Text of the qpdf provider: qpdf.flag.parser-max-nesting"
+other = "Set the maximum nesting level while parsing objects"
+
+["qpdf.flag.max-stream-filters"]
+description = "Text of the qpdf provider: qpdf.flag.max-stream-filters"
+other = "Set the maximum number of filters allowed when filtering streams"
+
+["qpdf.flag.pages-file"]
+description = "Text of the qpdf provider: qpdf.flag.pages-file"
+other = "Read a JSON array of page sources with file, range, and password_file"
+
+["qpdf.flag.collate"]
+description = "Text of the qpdf provider: qpdf.flag.collate"
+other = "Collate selected files in positive groups separated by commas"
+
+["qpdf.flag.overlay-file"]
+description = "Text of the qpdf provider: qpdf.flag.overlay-file"
+other = "Read a JSON array of layers with file, from, to, repeat, and password_file"
+
+["qpdf.flag.underlay-file"]
+description = "Text of the qpdf provider: qpdf.flag.underlay-file"
+other = "Read a JSON array of layers with file, from, to, repeat, and password_file"
+
+["qpdf.flag.attachments-file"]
+description = "Text of the qpdf provider: qpdf.flag.attachments-file"
+other = "Read a JSON array of attachments with file, key, filename, description, mimetype, creationdate, and moddate"
+
+["qpdf.flag.replace"]
+description = "Text of the qpdf provider: qpdf.flag.replace"
+other = "Replace attachments with matching keys. Requires force"
+
+["qpdf.flag.copy-attachments-from"]
+description = "Text of the qpdf provider: qpdf.flag.copy-attachments-from"
+other = "Copy embedded files from this PDF"
+
+["qpdf.flag.prefix"]
+description = "Text of the qpdf provider: qpdf.flag.prefix"
+other = "Prefix the keys of copied attachments"
+
+["qpdf.flag.copy-encryption"]
+description = "Text of the qpdf provider: qpdf.flag.copy-encryption"
+other = "Copy encryption settings from this PDF"
+
+["qpdf.flag.encryption-password-file"]
+description = "Text of the qpdf provider: qpdf.flag.encryption-password-file"
+other = "Read the password of the encryption source"
+
+["qpdf.flag.encrypt"]
+description = "Text of the qpdf provider: qpdf.flag.encrypt"
+other = "Encrypt the output with the two password files"
+
+["qpdf.flag.user-password-file"]
+description = "Text of the qpdf provider: qpdf.flag.user-password-file"
+other = "Read the user password from a regular file"
+
+["qpdf.flag.owner-password-file"]
+description = "Text of the qpdf provider: qpdf.flag.owner-password-file"
+other = "Read the owner password from a regular file"
+
+["qpdf.flag.bits"]
+description = "Text of the qpdf provider: qpdf.flag.bits"
+other = "Select the encryption key length"
+
+["qpdf.flag.accessibility"]
+description = "Text of the qpdf provider: qpdf.flag.accessibility"
+other = "Restrict document accessibility"
+
+["qpdf.flag.annotate"]
+description = "Text of the qpdf provider: qpdf.flag.annotate"
+other = "Restrict document annotation"
+
+["qpdf.flag.assemble"]
+description = "Text of the qpdf provider: qpdf.flag.assemble"
+other = "Restrict document assembly"
+
+["qpdf.flag.extract"]
+description = "Text of the qpdf provider: qpdf.flag.extract"
+other = "Restrict text/graphic extraction"
+
+["qpdf.flag.form"]
+description = "Text of the qpdf provider: qpdf.flag.form"
+other = "Restrict form filling"
+
+["qpdf.flag.modify-other"]
+description = "Text of the qpdf provider: qpdf.flag.modify-other"
+other = "Restrict other modifications"
+
+["qpdf.flag.modify"]
+description = "Text of the qpdf provider: qpdf.flag.modify"
+other = "Restrict document modification"
+
+["qpdf.flag.print"]
+description = "Text of the qpdf provider: qpdf.flag.print"
+other = "Restrict printing"
+
+["qpdf.flag.use-aes"]
+description = "Text of the qpdf provider: qpdf.flag.use-aes"
+other = "Use aes with 128-bit encryption"
+
+["qpdf.flag.cleartext-metadata"]
+description = "Text of the qpdf provider: qpdf.flag.cleartext-metadata"
+other = "Don't encrypt metadata"
+
+["qpdf.flag.allow-insecure"]
+description = "Text of the qpdf provider: qpdf.flag.allow-insecure"
+other = "Allow empty owner passwords"
+
+["qpdf.flag.allow-weak-crypto"]
+description = "Text of the qpdf provider: qpdf.flag.allow-weak-crypto"
+other = "Allow insecure cryptographic algorithms"
+
+["qpdf.flag.force-r5"]
+description = "Text of the qpdf provider: qpdf.flag.force-r5"
+other = "Use unsupported r=5 encryption"
+
+["qpdf.flag.force-v4"]
+description = "Text of the qpdf provider: qpdf.flag.force-v4"
+other = "Force v=4 in encryption dictionary"
+
+["qpdf.flag.rotate"]
+description = "Text of the qpdf provider: qpdf.flag.rotate"
+other = "Rotate by a multiple of 90 degrees with an optional page range"
+
+["qpdf.flag.remove-attachment"]
+description = "Text of the qpdf provider: qpdf.flag.remove-attachment"
+other = "Remove this attachment key from the output. Requires force"
+
+["qpdf.flag.label"]
+description = "Text of the qpdf provider: qpdf.flag.label"
+other = "Set a page label specification"
+
+["qpdf.flag.split-pages"]
+description = "Text of the qpdf provider: qpdf.flag.split-pages"
+other = "Split into groups of this many pages. Requires output-dir"
+
+["qpdf.flag.json-input"]
+description = "Text of the qpdf provider: qpdf.flag.json-input"
+other = "Read qpdf JSON instead of a PDF"
+
+["qpdf.flag.update-from-json"]
+description = "Text of the qpdf provider: qpdf.flag.update-from-json"
+other = "Apply a qpdf JSON update from this file"
+
+["qpdf.flag.export-json"]
+description = "Text of the qpdf provider: qpdf.flag.export-json"
+other = "Write qpdf JSON version 2 instead of a PDF"
+
+["qpdf.flag.json-stream-data"]
+description = "Text of the qpdf provider: qpdf.flag.json-stream-data"
+other = "Store stream data in this form"
+
+["qpdf.flag.json-key"]
+description = "Text of the qpdf provider: qpdf.flag.json-key"
+other = "Include this JSON key in an export"
+
+["qpdf.flag.json-object"]
+description = "Text of the qpdf provider: qpdf.flag.json-object"
+other = "Include this object in an export"
+
+["qpdf.flag.linearize-pass1"]
+description = "Text of the qpdf provider: qpdf.flag.linearize-pass1"
+other = "Also export the debugging pass in output-dir"
+
+["qpdf.failure"]
+description = "Text of the qpdf provider: qpdf.failure"
+other = "qpdf could not complete this operation: {{.Detail}}"
+
+["qpdf.failure_hint"]
+description = "Text of the qpdf provider: qpdf.failure_hint"
+other = "Check the input, selected options, passwords, and destination before another call."
+
+["qpdf.tool_failed"]
+description = "Text of the qpdf provider: qpdf.tool_failed"
+other = "The qpdf operation failed. No staged output was published."
+
+["qpdf.argument"]
+description = "Text of the qpdf provider: qpdf.argument"
+other = "An argument contains a line break, NUL, or argument-file prefix."
+
+["qpdf.output"]
+description = "Text of the qpdf provider: qpdf.output"
+other = "Give one output file or one new output directory with an existing parent."
+
+["qpdf.confirm"]
+description = "Text of the qpdf provider: qpdf.confirm"
+other = "Give --force to confirm replacement or removal. A directory output must be new."
+
+["qpdf.folder"]
+description = "Text of the qpdf provider: qpdf.folder"
+other = "This operation creates multiple files. Give --output-dir a new directory."
+
+["qpdf.in_place"]
+description = "Text of the qpdf provider: qpdf.in_place"
+other = "Give --output the same path as --input with --replace-input --force."
+
+["qpdf.pending"]
+description = "Text of the qpdf provider: qpdf.pending"
+other = "Execution checks the PDF structure, selected options, and final destination."
+
+["qpdf.verify"]
+description = "Text of the qpdf provider: qpdf.verify"
+other = "qpdf did not produce a complete, valid result."
