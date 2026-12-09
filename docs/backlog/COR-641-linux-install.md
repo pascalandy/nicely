@@ -8,7 +8,7 @@ state: "Idea from the README rework of 2026-12-08. Revisit when a Linux user ask
 
 A Linux user would install `ncly` with one command, as `brew install pascalandy/tap/ncly` does on macOS.
 
-Today, [Install](../../README.md#install) asks a Linux user to download the archive `ncly_<version>_linux_<arch>` from the releases page.
+Today, [Install](../installation.md#install) asks a Linux user to download the archive `ncly_<version>_linux_<arch>` from the releases page.
 The user extracts it, then runs four `install` commands for the binary and its completions.
 `.goreleaser.yaml` builds these archives.
 
