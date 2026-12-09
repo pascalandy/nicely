@@ -9,7 +9,8 @@ state: "Idea from D082. Revisit when two distilled tools serve one task"
 [D082](../north-star/decisions/D082-task-ladders.md) gives each task that several tools serve one command and a ladder.
 This item holds the design of that ladder in the contract, so the first ladder starts from a reviewed shape.
 Searching the web is the example, and its likely first pilot, because it has the most tools.
-The tools below are candidates of the [tool graph](../tool-graph/graph.toml), and their access comes from the graph.
+The tools below are candidates of the [tool graph](../tool-graph/graph.toml), under their names in the graph, and each level takes its access from the graph.
+`ddgr` has no access in the graph yet, so the examples assume `open`, which its author must verify before the ladder ships.
 
 ## Shape
 
@@ -19,11 +20,16 @@ A provider named after a job, here `web`, has one command per task:
 |---|---|---|
 | `ncly web search` | Find a fact or a page | 1 `ddgr`, 2 Tavily, 3 Brave Search, 4 Exa |
 | `ncly web read` | Read one page as text | 1 `trafilatura`, 2 Firecrawl |
-| `ncly web crawl` | Walk a site | 1 Firecrawl |
-| `ncly web discover` | Find things like an example | 1 Exa |
 
-A command with one level still declares its ladder, so a second tool joins it without a new command.
-Each level calls the provider of its tool, such as `ncly tavily search`, as a nested call that [Grants](../north-star/contract/grants.md) already covers.
+Walking a site and finding pages like an example have one tool each today, Firecrawl and Exa.
+So they stay commands of the providers of those tools, as D082 decides, until a second tool serves them.
+
+Each level calls the provider of its tool, such as `ncly tavily search`, as a nested call that [Grants](../north-star/contract/grants.md) covers.
+That rule limits where a key may come from.
+The inner call reads its key from the keychain, or from a variable that reached it.
+A key that only the outer shell holds does not cross `web` unless a human also grants it to `web`.
+A key that `fnox exec` exports is such a key.
+So a ladder works with keys in the keychain, and the item must settle how a key from a secret store reaches a level.
 
 ## Flags
 
@@ -40,31 +46,34 @@ Each level calls the provider of its tool, such as `ncly tavily search`, as a ne
 `ncly describe "web search" --json` adds `ladder` to the command:
 
 ```json
-{"path":"web search","effects":{"user_writes":false,"network":true,"paid":true},"ladder":[{"level":1,"tool":"ddgr","access":"open"},{"level":2,"tool":"tavily","access":"account","key":"tavily"},{"level":3,"tool":"brave","access":"paid","key":"brave"},{"level":4,"tool":"exa","access":"account","key":"exa"}]}
+{"path":"web search","effects":{"user_writes":false,"network":true,"paid":true},"ladder":[{"level":1,"tool":"ddgr","access":"open"},{"level":2,"tool":"Tavily","access":"account","key":"tavily"},{"level":3,"tool":"Brave Search","access":"paid","key":"brave"},{"level":4,"tool":"Exa","access":"account","key":"exa"}]}
 ```
 
-`ncly web status --json`, a [status command](../north-star/contract/status-command.md), says which level can run on this machine:
+`ncly web status --json`, a [status command](../north-star/contract/status-command.md), says which level can run on this machine.
+Without `--live`, it receives no key, so it sees a missing grant but not a missing key.
+A failed check makes the report exit 78, as for any status command:
 
 ```json
-{"ok":true,"contract_version":1,"checks":[{"id":"level.1","tool":"ddgr","status":"ok"},{"id":"level.2","tool":"tavily","status":"ok"},{"id":"level.3","tool":"brave","status":"fail","code":"AUTH_MISSING","next":["ncly","auth","login","brave"]},{"id":"level.4","tool":"exa","status":"fail","code":"KEY_NOT_GRANTED","next":["ncly","auth","grant","exa","exa"]}]}
+{"ok":false,"contract_version":1,"checks":[{"id":"web.level-1","component":"web","status":"pass","message":"Level 1, ddgr, can run."},{"id":"web.level-2","component":"web","status":"pass","message":"Level 2, Tavily, can run."},{"id":"web.level-3","component":"web","status":"fail","code":"KEY_NOT_GRANTED","message":"Level 3, Brave Search, has no grant of the key brave.","hint":"ncly auth grant brave brave","next":["ncly","auth","grant","brave","brave"]},{"id":"web.level-4","component":"web","status":"pass","message":"Level 4, Exa, can run."}]}
 ```
 
-The dry run lists each level that the call may reach, with its effects, and the levels that it skips:
+The dry run lists each level that the call may reach, and the levels that it skips.
+It reads no key, so it skips a level only for a missing grant or a missing provider:
 
 ```json
-{"ok":true,"contract_version":1,"dry_run":true,"plan":[{"key":"Mistral OCR pricing","steps":[{"id":"level.1","tool":"ddgr","action":"run","effects":{"paid":false}},{"id":"level.2","tool":"tavily","action":"run","effects":{"paid":false}},{"id":"level.3","tool":"brave","action":"skip","code":"AUTH_MISSING"}]}],"pending_checks":[{"id":"auth.tavily","message":"Authentication is checked only during execution."}]}
+{"ok":true,"contract_version":1,"dry_run":true,"plan":[{"key":"Mistral OCR pricing","steps":[{"id":"level-1","tool":"ddgr","action":"run"},{"id":"level-2","tool":"Tavily","action":"run"},{"id":"level-3","tool":"Brave Search","action":"skip","code":"KEY_NOT_GRANTED"},{"id":"level-4","tool":"Exa","action":"run"}],"effects":{"user_writes":false,"network":true,"paid":true}}],"pending_checks":[{"id":"auth.tavily","message":"Authentication is checked only during execution."},{"id":"auth.exa","message":"Authentication is checked only during execution."}]}
 ```
 
 The answer names the level that answered, and each attempt before it:
 
 ```json
-{"ok":true,"contract_version":1,"run_id":"q-42","level":4,"tool":"exa","attempts":[{"level":1,"tool":"ddgr","outcome":"empty"},{"level":2,"tool":"tavily","outcome":"failed","code":"CREDIT_EXHAUSTED"},{"level":3,"tool":"brave","outcome":"skipped","code":"AUTH_MISSING"},{"level":4,"tool":"exa","outcome":"ok"}],"results":[{"title":"…","url":"https://example.com/…","snippet":"…"}],"warnings":[{"code":"CREDIT_EXHAUSTED","message":"Tavily has no credit left.","hint":"Add credit to the Tavily account, or rerun with --max-access open"}],"higher":null}
+{"ok":true,"contract_version":1,"run_id":"q-42","level":4,"tool":"Exa","attempts":[{"level":1,"tool":"ddgr","outcome":"empty"},{"level":2,"tool":"Tavily","outcome":"failed","code":"CREDIT_EXHAUSTED"},{"level":3,"tool":"Brave Search","outcome":"skipped","code":"KEY_NOT_GRANTED"},{"level":4,"tool":"Exa","outcome":"ok"}],"hits":[{"title":"…","url":"https://example.com/…","snippet":"…"}],"warnings":[{"code":"CREDIT_EXHAUSTED","message":"Tavily has not enough credit for this request.","hint":"Add credit to the Tavily account, or rerun with --max-access open"}],"higher":null}
 ```
 
 When a level answers and a higher one exists, `higher` names it with the command that climbs:
 
 ```json
-"higher":{"level":3,"tool":"brave","access":"paid","next":["ncly","web","search","--query","Mistral OCR pricing","--level","3"]}
+"higher":{"level":3,"tool":"Brave Search","access":"paid","next":["ncly","web","search","--query","Mistral OCR pricing","--level","3"]}
 ```
 
 When no level that the call may use finds a result, the command exits 78 with a new code, proposed as `LADDER_EXHAUSTED`:
@@ -86,6 +95,8 @@ When no level that the call may use finds a result, the command exits 78 with a 
 
 - The manifest key `ladder` of a command, and its check against the tool graph, so each level names a tool of the graph
 - The flags `--level`, `--max-access`, and `--tool`
-- The answer keys `level`, `tool`, `attempts`, and `higher`
+- The answer keys `level`, `tool`, `attempts`, `hits`, and `higher`. The hits are not `results`, which the contract keeps for the items of a batch
 - The dry-run action `skip`, and the key `tool` of a step
+- A plan item without `output` or `output_dir`, for a command that writes no file
+- How a key from a secret store reaches a level, through the nested call
 - A new error of exit 78 for a ladder that finds no result, proposed as `LADDER_EXHAUSTED`
