@@ -34,6 +34,7 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **No match on free text at a call site.** Run `rg -n 'strings\.(Contains|HasPrefix|HasSuffix|EqualFold)\(|regexp\.|\.includes\(|\.match\(|RegExp|startsWith\(' $P`. Expect error matches only in the one table of stderr patterns in the client
 - **No exit passes through.** Read the exit mapping of the client. Expect a last branch that answers `RUNTIME` with exit 1
 - **Each map row has evidence.** Read the error map. Expect each row to cite an intake fact or a live test
+- **Each cited fact holds.** For each intake fact that the client or the error map uses, open its source at its revision. Expect the statement there. An `inference` on the shape of an answer needs a live test first
 - **Each own code is declared and tested.** Run `rg -o '<TOOL>_[A-Z0-9_]+' $P | sort -u`, with the uppercase name of the tool. Expect the same set in the code, in `[[errors]]` or `[[warnings]]` of the manifest, and in the tests
 - **Exit 75 keeps retry safety.** Run `rg -n -i '\b75\b|temporary' $P`. Expect each hit to prove that no paid request started, and that each effect is safe to repeat
 
@@ -45,6 +46,7 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **Each command is a bounded operation.** Read each handler. Expect no relay of arbitrary arguments to the tool
 - **Text lives in the catalog.** Run `rg -n 'fmt\.Errorf\("[A-Z]|errors\.New\("[A-Z]|[Mm]essage:|[Hh]int:' $P`. Expect each message and hint in `$P/locales/en.toml`
 - **The skill teaches when.** Run `ncly skill view <tool>`. Expect exit 0, only the commands of the manifest, and no list of the flags that describe gives
+- **The jobs reach the use-nicely skill.** Read the description of `skills/use-nicely/SKILL.md`. Expect the jobs of the provider, in plain words
 
 ## 5. Prerequisites
 
@@ -52,6 +54,7 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 
 - **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
 - **A clean PATH fails with a fix.** For a provider that declares a program that is not `conditional`, run `env -i HOME="$HOME" PATH="$(mktemp -d)" "$(command -v ncly)" doctor <tool> --json`. Expect exit 78. Expect a failed check with `PREREQ_MISSING` and a hint for each program that is not `conditional`. Then run, with the same prefix, one call of the wave that runs such a program. Expect `PREREQ_MISSING` with exit 78, never exit 1. Skip this part when no call of the wave runs one
+- **The install matches the tool graph.** For a tool that `docs/tool-graph/graph.toml` lists, expect each install command of the graph in `[programs.<name>].install`, and the tool `distilled` with the name of the provider
 - **Each install command shows who runs it.** Read each command of `install`. Expect `sudo` as the first word of each command that needs it, and a `brew` command for macOS
 - **Python runs through uv.** Run `rg -n '^\[programs\.(python|pip)' $P/manifest.toml`, then `rg -n '\b(python3?|pip3?)\b' $P --glob '!*.md'`. Expect no hit outside a `uv` call
 - **Each ephemeral runner is pinned.** Run `rg -n '\b(uvx|npx|bunx|pnpm dlx|uv tool run)\b' $P`. Expect an exact version in each hit, such as `ruff@0.14.6`. Expect an offline probe of that package in preparation and in the status command
@@ -78,8 +81,8 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **Each tested row has its own evidence.** For each `tested` row, open its `evidence`. Expect a passing assertion there that exercised that job on the test target. A test of a shared command proves only the job that it exercised, so paging needs a result from the second page. A skipped test is no evidence
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
-- **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of the rules of the skill
+- **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of `providers/skill/nicely-provider/rules.md`
 - **The checks stay offline.** Run `just check` with no test target in the environment. Expect it to pass without a live test
-- **The live tests pass.** Run the live tests yourself, under `fnox exec` when the keys live in fnox. Report the counts of passed, failed, and skipped tests
+- **The live tests pass.** Run `NCLY_TEST_TARGET=<target> go test ./providers/<tool>/... -run '^TestLive' -count=1`, under `fnox exec` when the keys live in fnox. Report the counts of passed, failed, and skipped tests
 - **The test target is clean.** After the run, list the test target. Expect no entity with the test prefix
 - **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access or sandbox, or the exact error after the fix rounds of step 6

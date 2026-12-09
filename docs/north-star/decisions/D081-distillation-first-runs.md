@@ -22,5 +22,7 @@ One run called the public API, and the other refused every call.
 
 **Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
 
+**Revised by.** [D082](D082-distill-without-questions.md), whose `Consent` line gives the agreement of the third rule in the prompt.
+
 **Rejected.** Several files for one record, which breaks each check that reads the record whole.
 A record trimmed to fit the cap, which loses facts.

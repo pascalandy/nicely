@@ -36,7 +36,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | Key | Meaning | Required for |
 |---|---|---|
 | `skill` | The SHA that `git log -1 --format=%H -- providers/skill/nicely-provider` prints when you write the record | The record |
-| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs. It is `waves = []` until the human chooses the first wave | The record |
+| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs. The first wave quotes the `Jobs` line of the prompt | The record |
 | `id` | The name of the job, unique, in lowercase words joined by `-` | Each row |
 | `source` | The job as [its source](#the-source-of-a-job) names it | Each row |
 | `flags` | The flags of a flag-selected job, in the order of the call | A flag-selected job |
@@ -45,7 +45,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `use` | The use of the job, such as paging | The class `internal` |
 | `wave` | The `id` of the wave that holds the job | Each row but a `missing` or `out-of-scope` one |
 | `status` | One of [the statuses](#statuses) | Each row |
-| `tool_version` | The newest version of the tool that the live test of the row passed against | `tested` |
+| `tool_version` | The newest version of the tool that the live test of the row passed against. For an HTTP API without a version, the revision of its source document | `tested` |
 | `owner` | The session or the person that acts next on the row | `implemented`, `tested`, and `blocked` |
 | `evidence` | The file and the line of the passing assertion | `tested` |
 | `last_failure` | The exact error of the last live test that failed, or the missing access or sandbox. A `tested` row has none | `blocked` |
@@ -55,7 +55,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 
 A wave is verified when each of its jobs is `tested`. The provider is done for a wave when that wave and each earlier one are verified. Only the human moves a job to another wave.
 
-`tool-upkeep` is the upkeep of the installation of the tool itself, such as its own update. It never fits a foundational tool, which other providers need, such as `uv`, `pnpm`, `go`, or `bun`. Its install, its update, and its status are jobs in scope.
+`tool-upkeep` is the upkeep of the installation of the tool itself, such as its own update. The help, the licence notice, and the shell completion of the tool are `tool-upkeep` too. It never fits a foundational tool, which other providers need, such as `uv`, `pnpm`, `go`, or `bun`. Its install, its update, and its status are jobs in scope.
 
 ## The source of a job
 
@@ -64,9 +64,10 @@ A wave is verified when each of its jobs is `tested`. The provider is done for a
 | The `--help` tree of a CLI | One command path | `remote add`, or the name of an executable without a subcommand |
 | An OpenAPI document | One method and path. When several hosts give different results for one method and path, each of those jobs holds its host before the path. The host is the first URL of its `servers` | `GET /items`, or `GET https://a.example.com/items` and `GET https://b.example.com/items` for such hosts |
 | A GraphQL schema | One field of the query type or of the mutation type | `Query.viewer`, or `Mutation.createIssue` |
+| A page of the docs | One operation that no document holds | `GET https://a.example.com/items`, with the host when several hosts share the path |
 | A flag-driven command path | One flag-selected job | The command path, with `flags` |
 
-The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand. For such a path:
+The tool is the executable that the human names, and each other executable of its package is another tool. An operation that answers but that the current docs no longer show is `out-of-scope` with `deprecated`. The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand. For such a path:
 
 - Each call that the manual or the help shows has a row. So the path has two rows or more, and none without `flags`
 - The call without a flag has a row with `flags = []`, when it gives a result

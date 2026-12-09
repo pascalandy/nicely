@@ -31,6 +31,7 @@ Write the jobs of the source that `$P/intake.toml` names in `$T/source.txt`, one
 - For OpenAPI documents, in JSON or in YAML, run `yq -o json <document> > $T/doc.json && jq -r '.paths | to_entries[] | .key as $p | .value | keys[] | select(test("^(get|put|post|delete|options|head|patch|trace)$")) | "\(ascii_upcase) \($p)"' $T/doc.json` on each document. Several hosts can give different results for one method and path. Then write the host of each such line, such as `GET https://b.example.com/items`. The host is the first URL of the `servers` of its operation, of its path, or of its document
 - For a GraphQL schema, run `jq -r '.data.__schema as $s | ("Query","Mutation") as $k | ($s[($k | ascii_downcase) + "Type"] // empty).name as $n | $s.types[] | select(.name == $n) | .fields[] | "\($k).\(.name)"' <schema.json>` on the answer of its introspection query. Then remove the route that carries GraphQL, such as `POST /graphql`
 - For a CLI, walk its `--help` tree and write each command path, such as `remote add`. Write the name of an executable without a subcommand, such as `ffmpeg`
+- For an operation that only a page of the docs shows, write its method and its path from that page. Add its host when several hosts share the path
 
 Then run:
 

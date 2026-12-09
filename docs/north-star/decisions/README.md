@@ -87,3 +87,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D079](D079-tool-graph.md) | Keep the tool graph in one TOML file |
 | [D080](D080-looks-and-themes.md) | Let the config select a look and a theme for humans |
 | [D081](D081-distillation-first-runs.md) | Fix three rules of the distillation skill after its first runs |
+| [D082](D082-distill-without-questions.md) | Distill a tool without questions to the human |

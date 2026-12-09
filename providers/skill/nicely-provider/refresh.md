@@ -5,7 +5,7 @@ This file holds the refresh path of the `nicely-provider` skill. The input is on
 After `P=providers/<tool>` and `T=$(mktemp -d)`, from the root of the checkout:
 
 1. **Tested version.** Run `yq -p toml -o json $P/progress.toml | jq -r '[.jobs[] | select(.status == "tested") | .tool_version] | unique[]'`. The `tool_version` of each `tested` row is what the refresh compares against.
-   Done when you know the tested version of each verified job.
+   Done when your report lists the tested version of each verified job.
 2. **Source diff.** Build `source.txt` from the source of the tested version, then from the source of the new one, with the commands of `providers/skill/nicely-provider/review/jobs.md`. `comm` then lists each new job and each removed one. For a flag-driven path, compare the flags and the example calls the same way. Then compare what each verified job uses: the help of its path, or the object of its operation or field.
    Done when you hold the new jobs, the removed jobs, and each change under a verified job.
 3. **New rows.** Give each new job a row with the status `missing` and no `wave`. Never add one to a wave: the human chooses each wave.
