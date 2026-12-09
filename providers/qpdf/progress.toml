@@ -38,7 +38,7 @@ command = "qpdf linearization check"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:70"
+evidence = "providers/qpdf/live_read_test.go:66"
 
 [[jobs]]
 id = "show-linearization"
@@ -50,7 +50,7 @@ command = "qpdf linearization show"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:102"
+evidence = "providers/qpdf/live_read_test.go:111"
 
 [[jobs]]
 id = "show-encryption"
@@ -62,7 +62,7 @@ command = "qpdf encryption show"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:134"
+evidence = "providers/qpdf/live_read_test.go:143"
 
 [[jobs]]
 id = "show-encryption-key"
@@ -74,7 +74,7 @@ command = "qpdf encryption show"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:139"
+evidence = "providers/qpdf/live_read_test.go:148"
 
 [[jobs]]
 id = "is-encrypted"
@@ -86,7 +86,7 @@ command = "qpdf encryption status"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:144"
+evidence = "providers/qpdf/live_read_test.go:153"
 
 [[jobs]]
 id = "requires-password"
@@ -98,7 +98,7 @@ command = "qpdf password check"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:148"
+evidence = "providers/qpdf/live_read_test.go:157"
 
 [[jobs]]
 id = "show-npages"
@@ -110,7 +110,7 @@ command = "qpdf pages count"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:75"
+evidence = "providers/qpdf/live_read_test.go:71"
 
 [[jobs]]
 id = "show-pages"
@@ -122,7 +122,7 @@ command = "qpdf pages list"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:78"
+evidence = "providers/qpdf/live_read_test.go:74"
 
 [[jobs]]
 id = "show-pages-images"
@@ -134,7 +134,7 @@ command = "qpdf pages list"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:82"
+evidence = "providers/qpdf/live_read_test.go:78"
 
 [[jobs]]
 id = "show-xref"
@@ -146,7 +146,7 @@ command = "qpdf xref list"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:86"
+evidence = "providers/qpdf/live_read_test.go:82"
 
 [[jobs]]
 id = "show-object"
@@ -158,7 +158,7 @@ command = "qpdf object show"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:90"
+evidence = "providers/qpdf/live_read_test.go:86"
 
 [[jobs]]
 id = "stream-filtered"
@@ -170,7 +170,7 @@ command = "qpdf object stream"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:106"
+evidence = "providers/qpdf/live_read_test.go:115"
 
 [[jobs]]
 id = "stream-raw"
@@ -182,7 +182,7 @@ command = "qpdf object stream"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:109"
+evidence = "providers/qpdf/live_read_test.go:118"
 
 [[jobs]]
 id = "list-attachments"
@@ -978,7 +978,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:153"
+evidence = "providers/qpdf/live_read_test.go:162"
 
 [[jobs]]
 id = "copy-encryption"
@@ -1014,7 +1014,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:157"
+evidence = "providers/qpdf/live_read_test.go:166"
 
 [[jobs]]
 id = "password-is-hex-key"
@@ -1026,7 +1026,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:161"
+evidence = "providers/qpdf/live_read_test.go:170"
 
 [[jobs]]
 id = "suppress-password-recovery"
@@ -1038,7 +1038,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:164"
+evidence = "providers/qpdf/live_read_test.go:173"
 
 [[jobs]]
 id = "object-streams"
@@ -1333,7 +1333,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:47"
+evidence = "providers/qpdf/live_read_test.go:94"
 
 [[jobs]]
 id = "ignore-xref-streams"
@@ -1345,7 +1345,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:98"
+evidence = "providers/qpdf/live_read_test.go:107"
 
 [[jobs]]
 id = "parser-max-nesting"
@@ -1357,7 +1357,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:51"
+evidence = "providers/qpdf/live_read_test.go:47"
 
 [[jobs]]
 id = "parser-max-container-size"
@@ -1369,7 +1369,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:54"
+evidence = "providers/qpdf/live_read_test.go:50"
 
 [[jobs]]
 id = "parser-max-container-size-damaged"
@@ -1381,7 +1381,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:57"
+evidence = "providers/qpdf/live_read_test.go:53"
 
 [[jobs]]
 id = "parser-max-errors"
@@ -1393,7 +1393,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:60"
+evidence = "providers/qpdf/live_read_test.go:56"
 
 [[jobs]]
 id = "max-stream-filters"
@@ -1405,7 +1405,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:63"
+evidence = "providers/qpdf/live_read_test.go:59"
 
 [[jobs]]
 id = "no-default-limits"
@@ -1417,7 +1417,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_read_test.go:66"
+evidence = "providers/qpdf/live_read_test.go:62"
 
 [[jobs]]
 id = "externalize-inline-images"

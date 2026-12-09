@@ -80,21 +80,22 @@ func fixtures(t *testing.T, dir string) map[string]string {
 	meta := pdfObject{91, stream("/Type /Metadata /Subtype /XML", `<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"></x:xmpmeta><?xpacket end="w"?>`)}
 	tree := pdfObject{92, "<< /Type /StructTreeRoot /K [] >>"}
 	all := map[string][]byte{
-		"plain.pdf":   buildPDF(append(textPages(3, "/Metadata 91 0 R /StructTreeRoot 92 0 R /MarkInfo << /Marked true >>", ""), infoObj, meta, tree), 1, info, false),
-		"other.pdf":   buildPDF(textPages(2, "", ""), 1, "", false),
-		"damaged.pdf": buildPDF(textPages(2, "", ""), 1, "", true),
-		"rotated.pdf": buildPDF(textPages(1, "", "/Rotate 90"), 1, "", false),
-		"image.pdf":   buildPDF(imageObjects(), 1, "", false),
-		"form.pdf":    buildPDF(formObjects(), 1, "", false),
-		"deep.pdf":    buildPDF(deepObjects(), 1, "", false),
-		"junk.pdf":    junkPDF(),
-		"filters.pdf": buildPDF(filterObjects(), 1, "", false),
-		"unused.pdf":  buildPDF(unusedObjects(), 1, "", false),
-		"cr.pdf":      buildPDF(crObjects(), 1, "", false),
-		"signed.pdf":  buildPDF(signedObjects(), 1, "", false),
-		"words.pdf":   buildPDF(wordsObjects(), 1, "", false),
-		"notpdf.pdf":  []byte("This is not a PDF file.\n"),
-		"note.txt":    []byte("An attached note.\n"),
+		"plain.pdf":    buildPDF(append(textPages(3, "/Metadata 91 0 R /StructTreeRoot 92 0 R /MarkInfo << /Marked true >>", ""), infoObj, meta, tree), 1, info, false),
+		"other.pdf":    buildPDF(textPages(2, "", ""), 1, "", false),
+		"damaged.pdf":  buildPDF(textPages(2, "", ""), 1, "", true),
+		"rotated.pdf":  buildPDF(textPages(1, "", "/Rotate 90"), 1, "", false),
+		"image.pdf":    buildPDF(imageObjects(), 1, "", false),
+		"form.pdf":     buildPDF(formObjects(), 1, "", false),
+		"deep.pdf":     buildPDF(deepObjects(), 1, "", false),
+		"junk.pdf":     junkPDF(),
+		"filters.pdf":  buildPDF(filterObjects(), 1, "", false),
+		"unused.pdf":   buildPDF(unusedObjects(), 1, "", false),
+		"cr.pdf":       buildPDF(crObjects(), 1, "", false),
+		"signed.pdf":   buildPDF(signedObjects(), 1, "", false),
+		"words.pdf":    buildPDF(wordsObjects(), 1, "", false),
+		"badflate.pdf": buildPDF(badflateObjects(), 1, "", false),
+		"notpdf.pdf":   []byte("This is not a PDF file.\n"),
+		"note.txt":     []byte("An attached note.\n"),
 	}
 	paths := map[string]string{}
 	for name, data := range all {

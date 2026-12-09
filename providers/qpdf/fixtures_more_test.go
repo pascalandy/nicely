@@ -93,3 +93,12 @@ func wordsObjects() []pdfObject {
 	objects[3] = pdfObject{11, stream("", "BT /F1 8 Tf 72 720 Td\n"+b.String()+"ET")}
 	return objects
 }
+
+// badflateObjects returns a one-page document whose content stream claims
+// flate compression for data that is not flate, so qpdf check finds an
+// error in it.
+func badflateObjects() []pdfObject {
+	objects := textPages(1, "", "")
+	objects[3] = pdfObject{11, stream("/Filter /FlateDecode", "not really flate data at all")}
+	return objects
+}

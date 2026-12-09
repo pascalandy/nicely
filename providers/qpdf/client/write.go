@@ -151,7 +151,7 @@ func JSONExport(in Input, out string, o JSON) Job {
 
 // JSONImport writes the PDF of the qpdf JSON file in to out.
 func JSONImport(in, out string) Job {
-	return Job{Args: []string{"--json-input", in, out}, Input: in}
+	return Job{Args: []string{"--json-input", operand(in), out}, Input: in}
 }
 
 // JSONUpdate writes in to out, updated from the qpdf JSON file from.

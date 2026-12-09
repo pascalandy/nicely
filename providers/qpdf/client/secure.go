@@ -71,7 +71,7 @@ type Attach struct {
 
 // AttachJob writes in to out with the file attached.
 func AttachJob(in Input, out string, o Attach) Job {
-	a := []string{"--add-attachment", o.File}
+	a := []string{"--add-attachment", operand(o.File)}
 	a = value(a, "--key", o.Key)
 	a = value(a, "--filename", o.Filename)
 	a = value(a, "--description", o.Description)
@@ -91,7 +91,7 @@ func DetachJob(in Input, out, key string) Job {
 // with prefix. The password of fromPasswordFile follows the file, as the
 // topic copy-attachments of qpdf says.
 func CopyAttachmentsJob(in Input, out, from, prefix, fromPasswordFile string) Job {
-	a := []string{"--copy-attachments-from", from}
+	a := []string{"--copy-attachments-from", operand(from)}
 	if fromPasswordFile != "" {
 		a = append(a, secret("--password=", fromPasswordFile))
 	}

@@ -65,6 +65,12 @@ func TestLiveFailures(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) { fails(t, ncly(t, dir, c.args...), c.exit, c.code) })
 	}
+	t.Run("a file whose name starts with @", func(t *testing.T) {
+		// qpdf reads a word that starts with @ as an argument file, so the
+		// client must keep such a name a path.
+		write("@plain.pdf", read(t, f["plain.pdf"]), 0o600)
+		equal(t, ok(t, dir, "pages", "count", "@plain.pdf"), 3, "pages")
+	})
 	t.Run("a damaged file warns", func(t *testing.T) {
 		r := ok(t, dir, "rewrite", f["damaged.pdf"], "-o", out("repaired.pdf"))
 		equal(t, r, "QPDF_WARNING", "warnings", 0, "code")
@@ -98,4 +104,21 @@ func TestLivePrereq(t *testing.T) {
 		}
 		fails(t, r, 78, "PREREQ_MISSING")
 	}
+}
+
+// TestLiveDrift proves the compensation of the gap no-machine-output. A
+// qpdf whose text drifts from the shape of the intake gives RUNTIME with
+// exit 1, never a success. A fake qpdf first in PATH prints that text.
+func TestLiveDrift(t *testing.T) {
+	dir, f := liveDir(t)
+	bin := filepath.Join(dir, "bin")
+	if err := os.Mkdir(bin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	fake := "#!/bin/sh\ncase \"$1\" in --version) echo 'qpdf version 12.4.2' ;; *) echo 'three pages' ;; esac\n"
+	if err := os.WriteFile(filepath.Join(bin, "qpdf"), []byte(fake), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	fails(t, ncly(t, dir, "pages", "count", f["plain.pdf"]), 1, "RUNTIME")
 }

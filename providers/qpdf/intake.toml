@@ -11,7 +11,7 @@ read = "the topic usage"
 
 [[facts]]
 kind = "sourced"
-statement = "The help has 22 topics and 140 options. Each option belongs to the Related options of one topic, and --help=--option gives its text"
+statement = "The help has 20 topics and 140 options. Each option belongs to the Related options of one topic, and --help=--option gives its text"
 source = "qpdf --help=all"
 revision = "qpdf 12.4.2"
 read = "the whole output, 1572 lines: each topic and each option"
@@ -256,7 +256,7 @@ result = "exit 3 and an empty stderr; exit 0 with the WARNING: lines"
 
 [[experiments]]
 command = "qpdf --global --parser-max-nesting=5 -- deep.pdf gn.pdf, and --max-stream-filters=2"
-result = "exit 3, WARNING: deep.pdf (object 10 0, offset 398): limits error(parser-max-nesting): ignoring excessively deeply nested data structure, and limits error(max-stream-filters)"
+result = "exit 3, WARNING: deep.pdf (object 10 0, offset 398): limits error(parser-max-nesting): ignoring excessively deeply nested data structure, and limits error(max-stream-filters). Each ends with qpdf: operation succeeded with warnings; resulting file may have some problems, then qpdf: some configurable limits were exceeded; for more details see https://qpdf.readthedocs.io/en/stable/cli.html#global-limits"
 
 [[experiments]]
 command = "qpdf --progress image.pdf prog.pdf, and qpdf --report-memory-usage plain.pdf mem.pdf"
@@ -281,3 +281,15 @@ result = "exit 3, WARNING: form.pdf, object 1 0 at offset 66: document does not 
 [[experiments]]
 command = "qpdf --remove-info plain.pdf ri.pdf, then --show-object=1 and --show-object=trailer"
 result = "The trailer has no /Info, and the catalog has no /Metadata either, though the help and manual/cli.rst name only /Info"
+
+[[experiments]]
+command = "qpdf --suppress-recovery damaged.pdf sr.pdf"
+result = "exit 2, WARNING: damaged.pdf (object 1 0, offset 22): expected n n obj, then qpdf: damaged.pdf: unable to find /Root dictionary"
+
+[[experiments]]
+command = "qpdf --check badflate.pdf, whose content stream claims /FlateDecode for data that is not flate"
+result = "exit 2. stdout holds the PDF version, encryption, and linearization lines. stderr holds WARNING: lines, then ERROR: page 1: content stream (content stream object 4 0): errors while decoding content stream, then qpdf: errors detected"
+
+[[experiments]]
+command = "qpdf --check-linearization and --show-linearization on a linearized file whose hint offset was changed"
+result = "--check-linearization exits 3 with WARNING: lbad.pdf: error encountered while checking linearization data. --show-linearization prints the tables, then exits 2 with qpdf: vector::_M_range_check"

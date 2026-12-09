@@ -1,14 +1,27 @@
 package client
 
+import "strings"
+
 // Input is a PDF that a job reads, with the file of its password, if any.
 type Input struct {
 	Path         string
 	PasswordFile string
 }
 
+// operand returns a path that qpdf takes as a whole argument. qpdf reads a
+// word that starts with @ as an argument file, as the topic usage says, and
+// a word that starts with - as an option. A ./ before such a path keeps it
+// a path.
+func operand(path string) string {
+	if strings.HasPrefix(path, "@") || strings.HasPrefix(path, "-") {
+		return "./" + path
+	}
+	return path
+}
+
 // args returns the input and its --password-file, which qpdf reads itself.
 func (in Input) args() []string {
-	words := []string{in.Path}
+	words := []string{operand(in.Path)}
 	if in.PasswordFile != "" {
 		words = append(words, "--password-file="+in.PasswordFile)
 	}

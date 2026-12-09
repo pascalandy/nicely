@@ -44,10 +44,6 @@ func TestLiveInspect(t *testing.T) {
 			equal(t, r, true, "valid")
 			equal(t, r, "1.7", "pdf_version")
 		}},
-		{id: "suppress-recovery", args: []string{"check", f["damaged.pdf"]}, check: func(t *testing.T, r result) {
-			has(t, problems(r), "Attempting to reconstruct cross-reference table", true)
-			fails(t, ncly(t, dir, "check", f["damaged.pdf"], "--no-recovery"), 1, "QPDF_PDF_UNREADABLE")
-		}},
 		{id: "parser-max-nesting", args: []string{"check", f["deep.pdf"], "--max-nesting", "5"}, check: func(t *testing.T, r result) {
 			has(t, problems(r), "limits error(parser-max-nesting)", true)
 		}},
@@ -90,6 +86,19 @@ func TestLiveInspect(t *testing.T) {
 		{id: "show-object", args: []string{"object", "show", f["plain.pdf"], "1"}, check: func(t *testing.T, r result) {
 			has(t, r.data["value"].(string), "/Type /Catalog", true)
 		}},
+	})
+	t.Run("suppress-recovery", func(t *testing.T) {
+		// qpdf repairs the cross-reference table of damaged.pdf, unless
+		// --no-recovery stops it.
+		has(t, problems(ok(t, dir, "check", f["damaged.pdf"])), "Attempting to reconstruct cross-reference table", true)
+		fails(t, ncly(t, dir, "check", f["damaged.pdf"], "--no-recovery"), 1, "QPDF_PDF_UNREADABLE") // id: "suppress-recovery"
+	})
+	t.Run("check-findings", func(t *testing.T) {
+		// qpdf check exits 2 after the ERROR: lines of its findings, which
+		// the answer keeps as problems of a file that is not valid.
+		r := ok(t, dir, "check", f["badflate.pdf"])
+		equal(t, r, false, "valid")
+		has(t, problems(r), "errors while decoding content stream", true)
 	})
 	t.Run("ignore-xref-streams", func(t *testing.T) {
 		// Each object of xs.pdf is in an object stream, which only its
