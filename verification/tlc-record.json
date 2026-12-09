@@ -3,13 +3,16 @@
   "java": "java@temurin-21.0.13+9.0.LTS",
   "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
   "inputs": {
+    "verification/claims/Claims.tla": "fdbef3da22cf124965ed1a8b964411886738157666d327d6186ef2223fb856fb",
+    "verification/claims/Current.cfg": "49c81a24521e0d4a2a5cd64cddf214bb2d7a46a9926d6cfaba59bc3562630640",
+    "verification/claims/PreFix.cfg": "82704f1ce816608c4ec30a91a12af49c2611bcddea7071d289b00da30af379fb",
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "5cb16ec508abb3f62c75a4145505679e00839034bce55b12d2d3f886a71cda0f",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
     "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
     "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
     "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
-    "verification/tlc.json": "518542f9a910a235a748770147d2006c20261ede363e77a9b62544f75efb1c6e"
+    "verification/tlc.json": "4ce9cd7aa10101602e6caf72964111f9f09abf649ae220a8895f0c94e99d9b5f"
   },
   "results": [
     {
@@ -33,6 +36,17 @@
       "name": "RunnerPreFix",
       "exit": 12,
       "violation": "LateEndKeepsResult"
+    },
+    {
+      "name": "ClaimsCurrent",
+      "exit": 0,
+      "distinct": 111974,
+      "depth": 8
+    },
+    {
+      "name": "ClaimsPreFix",
+      "exit": 12,
+      "violation": "NoMissedCount"
     }
   ]
 }

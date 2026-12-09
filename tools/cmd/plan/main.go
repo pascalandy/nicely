@@ -1,5 +1,5 @@
 // Command plan validates the backlog, prints the next queued card, and shows item states.
-// It also checks documentation links, card references, codes, typography, and the rule indexes.
+// It also checks documentation links, card references, codes, typography, claims, and the rule indexes.
 // status also counts the rules of each index by enforcer.
 // next and status validate the plan before pointing an agent to work.
 //
@@ -124,10 +124,12 @@ func run(args []string, out io.Writer) error {
 		if err != nil {
 			return err
 		}
+		c := newClaims(root, items)
 		for _, m := range items {
 			problems = append(problems, checkProse(m.path, m.text, codes)...)
+			problems = append(problems, c.check(m.path, m.text)...)
 		}
-		broken, err := checkDocs(root, cardIDs(items), codes)
+		broken, err := checkDocs(root, cardIDs(items), codes, c)
 		if err != nil {
 			return err
 		}
