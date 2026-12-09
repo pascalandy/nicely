@@ -1,0 +1,48 @@
+# Distillation terms
+
+This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the terms of the Distillation context.
+
+- Candidate
+  - Def: a tool of the tool graph that no provider distills yet
+- Collection
+  - Def: the tools that serve one thing a person holds, such as a video, under a one-word ID
+- Distillation
+  - Def: turning a tool into a provider with the `nicely-provider` skill
+- Error map
+  - Def: the table that maps each tool error to one code
+- Fact
+  - Def: one statement of the intake
+  - Values:
+    - sourced: a source gives it
+    - inference: the author infers it
+    - unknown: nobody can give it yet
+- Intake
+  - Def: the step that records facts and experiments in `intake.toml`
+- Job
+  - Def: one result that a caller asks of a tool
+  - Avoid: tool operation
+  - Is not: an operation
+- Live test
+  - Def: a call to the real tool that proves one job
+- Progress record
+  - Def: `progress.toml`, one row per job, with its status
+  - Avoid: operation index
+- Readiness review
+  - Def: a review by another session that ends with a verdict
+- Tool
+  - Def: the external CLI or HTTP API that a provider distills, later an MCP server
+  - Avoid: wrapped program
+  - Is not: an MCP tool; an AI tool; a worker; a service
+- Tool graph
+  - Def: the record of each tool that Nicely could distill, with its collections, status, and install, in `docs/tool-graph/`
+  - Avoid: tool catalog
+  - Is not: a catalog, which holds translated text; a plan or a ranking
+  - Why: D079
+- Verdict
+  - Def: the result of a readiness review
+  - Values:
+    - Ready
+    - Ready with stated limits
+    - Needs work
+- Wave
+  - Def: the jobs that the human chose to verify together
