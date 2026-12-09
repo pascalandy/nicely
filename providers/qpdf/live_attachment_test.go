@@ -11,12 +11,7 @@ import (
 func TestLiveAttachments(t *testing.T) {
 	dir, f := liveDir(t)
 	out := func(name string) string { return filepath.Join(dir, name) }
-	pw, opw := out("pw.txt"), out("opw.txt")
-	for path, text := range map[string]string{pw: "secret\n", opw: "owner\n"} {
-		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
+	pw, opw := passwordFiles(t, dir)
 	note := f["note.txt"]
 	ok(t, dir, "attachment", "add", f["plain.pdf"], note, "--id", "note", "--description", "A note", "--mimetype", "text/plain", "-o", out("att.pdf"))
 	ok(t, dir, "encryption", "add", out("att.pdf"), "-o", out("att-locked.pdf"), "--bits", "256", "--user-password-file", pw, "--owner-password-file", opw)

@@ -77,6 +77,8 @@ func TestLiveModify(t *testing.T) {
 		{id: "remove-info", args: []string{"metadata", "remove", f["plain.pdf"], "--info", "-o", out("noinfo.pdf")}, flags: []string{"--remove-info"}, check: func(t *testing.T, r result) {
 			has(t, object(t, dir, f["plain.pdf"], "trailer"), "/Info", true)
 			has(t, object(t, dir, out("noinfo.pdf"), "trailer"), "/Info", false)
+			// qpdf 12.4.2 drops the XMP metadata too, as the intake records.
+			has(t, object(t, dir, out("noinfo.pdf"), "1"), "/Metadata", false)
 		}},
 		{id: "remove-metadata", args: []string{"metadata", "remove", f["plain.pdf"], "--xmp", "-o", out("noxmp.pdf")}, flags: []string{"--remove-metadata"}, check: func(t *testing.T, r result) {
 			has(t, object(t, dir, out("noxmp.pdf"), "1"), "/Metadata", false)

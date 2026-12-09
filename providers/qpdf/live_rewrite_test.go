@@ -44,7 +44,7 @@ func TestLiveRewrite(t *testing.T) {
 			}
 		}},
 		{id: "normalize-content", args: []string{"rewrite", f["cr.pdf"], "--normalize-content", "y", "-o", out("lf.pdf")}, flags: []string{"--normalize-content"}, check: func(t *testing.T, r result) {
-			ok(t, dir, "object", "stream", out("lf.pdf"), contentOf(t, dir, out("lf.pdf")), "-o", out("lf.txt"))
+			ok(t, dir, "object", "stream", out("lf.pdf"), contentOfPage(t, dir, out("lf.pdf"), 1), "-o", out("lf.txt"))
 			has(t, read(t, out("lf.txt")), "\r", false)
 		}},
 		{id: "coalesce-contents", args: []string{"rewrite", f["deep.pdf"], "--coalesce-contents", "-o", out("one.pdf")}, flags: []string{"--coalesce-contents"}, check: func(t *testing.T, r result) {
@@ -126,12 +126,4 @@ func TestLiveRewriteInPlace(t *testing.T) {
 			equal(t, ok(t, dir, "linearization", "check", path), true, "linearized")
 		}},
 	})
-}
-
-// contentOf returns the object number of the first content stream of the
-// first page of pdf.
-func contentOf(t *testing.T, dir, pdf string) string {
-	t.Helper()
-	ref, _ := at(ok(t, dir, "pages", "list", pdf).data, "pages", 0, "contents", 0).(string)
-	return ref[:len(ref)-4]
 }

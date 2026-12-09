@@ -1,7 +1,6 @@
 package qpdf
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -12,12 +11,7 @@ import (
 func TestLiveEncryption(t *testing.T) {
 	dir, f := liveDir(t)
 	out := func(name string) string { return filepath.Join(dir, name) }
-	pw, opw := out("pw.txt"), out("opw.txt")
-	for path, text := range map[string]string{pw: "secret\n", opw: "owner\n"} {
-		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
+	pw, opw := passwordFiles(t, dir)
 	add := func(name string, args ...string) []string {
 		return append([]string{"encryption", "add", f["plain.pdf"], "-o", out(name)}, args...)
 	}

@@ -35,9 +35,7 @@ func limits(call provider.Call) client.Limits {
 }
 
 // usage returns a USAGE_INVALID outcome with the message and hint of id.
-func usage(call provider.Call, id string, data map[string]any) *contract.Outcome {
-	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.UsageInvalid, Message: call.Printer.T(id, data), Hint: call.Printer.T(id+"_hint", data)}}}
-}
+var usage = client.Usage
 
 // existing checks that each path names a file that exists, before qpdf
 // runs, so a missing file fails as a usage error with its path.

@@ -1,7 +1,6 @@
 package qpdf
 
 import (
-	"os"
 	"path/filepath"
 	"testing"
 )
@@ -11,12 +10,7 @@ import (
 func TestLivePages(t *testing.T) {
 	dir, f := liveDir(t)
 	out := func(name string) string { return filepath.Join(dir, name) }
-	pw, opw := out("pw.txt"), out("opw.txt")
-	for path, text := range map[string]string{pw: "secret\n", opw: "owner\n"} {
-		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
+	pw, opw := passwordFiles(t, dir)
 	ok(t, dir, "encryption", "add", f["plain.pdf"], "-o", out("enc.pdf"), "--bits", "256", "--user-password-file", pw, "--owner-password-file", opw)
 	count := func(t *testing.T, name string, want int) {
 		t.Helper()
@@ -107,12 +101,4 @@ func TestLivePages(t *testing.T) {
 			}
 		}},
 	})
-}
-
-// contentOfPage returns the object number of the first content stream of
-// page n of pdf.
-func contentOfPage(t *testing.T, dir, pdf string, n int) string {
-	t.Helper()
-	ref, _ := at(ok(t, dir, "pages", "list", pdf).data, "pages", n-1, "contents", 0).(string)
-	return ref[:len(ref)-4]
 }

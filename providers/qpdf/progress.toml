@@ -194,7 +194,7 @@ command = "qpdf attachment list"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:30"
+evidence = "providers/qpdf/live_attachment_test.go:25"
 
 [[jobs]]
 id = "list-attachments-details"
@@ -206,7 +206,7 @@ command = "qpdf attachment list"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:34"
+evidence = "providers/qpdf/live_attachment_test.go:29"
 
 [[jobs]]
 id = "show-attachment"
@@ -218,7 +218,7 @@ command = "qpdf attachment extract"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:40"
+evidence = "providers/qpdf/live_attachment_test.go:35"
 
 [[jobs]]
 id = "add-attachment"
@@ -230,7 +230,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:45"
+evidence = "providers/qpdf/live_attachment_test.go:40"
 
 [[jobs]]
 id = "add-attachment-key"
@@ -242,7 +242,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:48"
+evidence = "providers/qpdf/live_attachment_test.go:43"
 
 [[jobs]]
 id = "add-attachment-filename"
@@ -254,7 +254,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:51"
+evidence = "providers/qpdf/live_attachment_test.go:46"
 
 [[jobs]]
 id = "add-attachment-description"
@@ -266,7 +266,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:54"
+evidence = "providers/qpdf/live_attachment_test.go:49"
 
 [[jobs]]
 id = "add-attachment-mimetype"
@@ -278,7 +278,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:57"
+evidence = "providers/qpdf/live_attachment_test.go:52"
 
 [[jobs]]
 id = "add-attachment-creationdate"
@@ -290,7 +290,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:60"
+evidence = "providers/qpdf/live_attachment_test.go:55"
 
 [[jobs]]
 id = "add-attachment-moddate"
@@ -302,7 +302,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:63"
+evidence = "providers/qpdf/live_attachment_test.go:58"
 
 [[jobs]]
 id = "add-attachment-replace"
@@ -314,7 +314,7 @@ command = "qpdf attachment add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:66"
+evidence = "providers/qpdf/live_attachment_test.go:61"
 
 [[jobs]]
 id = "remove-attachment"
@@ -326,7 +326,7 @@ command = "qpdf attachment remove"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:69"
+evidence = "providers/qpdf/live_attachment_test.go:64"
 
 [[jobs]]
 id = "copy-attachments"
@@ -338,7 +338,7 @@ command = "qpdf attachment copy"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:72"
+evidence = "providers/qpdf/live_attachment_test.go:67"
 
 [[jobs]]
 id = "copy-attachments-prefix"
@@ -350,7 +350,7 @@ command = "qpdf attachment copy"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:75"
+evidence = "providers/qpdf/live_attachment_test.go:70"
 
 [[jobs]]
 id = "copy-attachments-password"
@@ -362,7 +362,7 @@ command = "qpdf attachment copy"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:78"
+evidence = "providers/qpdf/live_attachment_test.go:73"
 
 [[jobs]]
 id = "json"
@@ -374,7 +374,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:99"
+evidence = "providers/qpdf/live_attachment_test.go:94"
 
 [[jobs]]
 id = "json-key"
@@ -386,7 +386,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:105"
+evidence = "providers/qpdf/live_attachment_test.go:100"
 
 [[jobs]]
 id = "json-object"
@@ -398,7 +398,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:110"
+evidence = "providers/qpdf/live_attachment_test.go:105"
 
 [[jobs]]
 id = "json-stream-data"
@@ -410,7 +410,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:115"
+evidence = "providers/qpdf/live_attachment_test.go:110"
 
 [[jobs]]
 id = "json-stream-prefix"
@@ -422,7 +422,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:120"
+evidence = "providers/qpdf/live_attachment_test.go:115"
 
 [[jobs]]
 id = "json-output"
@@ -434,7 +434,7 @@ command = "qpdf json export"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:123"
+evidence = "providers/qpdf/live_attachment_test.go:118"
 
 [[jobs]]
 id = "test-json-schema"
@@ -446,7 +446,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:128"
+evidence = "providers/qpdf/live_attachment_test.go:123"
 
 [[jobs]]
 id = "json-input"
@@ -458,7 +458,7 @@ command = "qpdf json import"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:131"
+evidence = "providers/qpdf/live_attachment_test.go:126"
 
 [[jobs]]
 id = "update-from-json"
@@ -470,7 +470,7 @@ command = "qpdf json update"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_attachment_test.go:136"
+evidence = "providers/qpdf/live_attachment_test.go:131"
 
 [[jobs]]
 id = "pages-select"
@@ -482,7 +482,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:36"
+evidence = "providers/qpdf/live_pages_test.go:30"
 
 [[jobs]]
 id = "pages-select-range"
@@ -494,7 +494,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:40"
+evidence = "providers/qpdf/live_pages_test.go:34"
 
 [[jobs]]
 id = "pages-select-empty"
@@ -506,7 +506,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:43"
+evidence = "providers/qpdf/live_pages_test.go:37"
 
 [[jobs]]
 id = "pages-select-password"
@@ -518,7 +518,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:47"
+evidence = "providers/qpdf/live_pages_test.go:41"
 
 [[jobs]]
 id = "pages-collate"
@@ -530,7 +530,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:50"
+evidence = "providers/qpdf/live_pages_test.go:44"
 
 [[jobs]]
 id = "keep-files-open"
@@ -542,7 +542,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:54"
+evidence = "providers/qpdf/live_pages_test.go:48"
 
 [[jobs]]
 id = "keep-files-open-threshold"
@@ -554,7 +554,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:57"
+evidence = "providers/qpdf/live_pages_test.go:51"
 
 [[jobs]]
 id = "empty"
@@ -566,7 +566,7 @@ command = "qpdf pages select"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:60"
+evidence = "providers/qpdf/live_pages_test.go:54"
 
 [[jobs]]
 id = "manual-pages-positional"
@@ -592,7 +592,7 @@ command = "qpdf pages split"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:63"
+evidence = "providers/qpdf/live_pages_test.go:57"
 
 [[jobs]]
 id = "split-unreferenced"
@@ -604,7 +604,7 @@ command = "qpdf pages split"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:69"
+evidence = "providers/qpdf/live_pages_test.go:63"
 
 [[jobs]]
 id = "split-preserve-unreferenced"
@@ -623,7 +623,7 @@ command = "qpdf pages rotate"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:73"
+evidence = "providers/qpdf/live_pages_test.go:67"
 
 [[jobs]]
 id = "flatten-rotation"
@@ -635,7 +635,7 @@ command = "qpdf pages rotate"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:77"
+evidence = "providers/qpdf/live_pages_test.go:71"
 
 [[jobs]]
 id = "overlay"
@@ -647,7 +647,7 @@ command = "qpdf pages overlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:80"
+evidence = "providers/qpdf/live_pages_test.go:74"
 
 [[jobs]]
 id = "overlay-to"
@@ -659,7 +659,7 @@ command = "qpdf pages overlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:83"
+evidence = "providers/qpdf/live_pages_test.go:77"
 
 [[jobs]]
 id = "overlay-from"
@@ -671,7 +671,7 @@ command = "qpdf pages overlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:86"
+evidence = "providers/qpdf/live_pages_test.go:80"
 
 [[jobs]]
 id = "overlay-repeat"
@@ -683,7 +683,7 @@ command = "qpdf pages overlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:89"
+evidence = "providers/qpdf/live_pages_test.go:83"
 
 [[jobs]]
 id = "overlay-password"
@@ -695,7 +695,7 @@ command = "qpdf pages overlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:92"
+evidence = "providers/qpdf/live_pages_test.go:86"
 
 [[jobs]]
 id = "underlay"
@@ -707,7 +707,7 @@ command = "qpdf pages underlay"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:95"
+evidence = "providers/qpdf/live_pages_test.go:89"
 
 [[jobs]]
 id = "set-page-labels"
@@ -719,7 +719,7 @@ command = "qpdf labels set"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:98"
+evidence = "providers/qpdf/live_pages_test.go:92"
 
 [[jobs]]
 id = "remove-page-labels"
@@ -731,7 +731,7 @@ command = "qpdf labels remove"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_pages_test.go:104"
+evidence = "providers/qpdf/live_pages_test.go:98"
 
 [[jobs]]
 id = "encrypt"
@@ -743,7 +743,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:38"
+evidence = "providers/qpdf/live_encryption_test.go:32"
 
 [[jobs]]
 id = "encrypt-user-password"
@@ -755,7 +755,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:42"
+evidence = "providers/qpdf/live_encryption_test.go:36"
 
 [[jobs]]
 id = "encrypt-owner-password"
@@ -767,7 +767,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:46"
+evidence = "providers/qpdf/live_encryption_test.go:40"
 
 [[jobs]]
 id = "encrypt-accessibility"
@@ -779,7 +779,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:49"
+evidence = "providers/qpdf/live_encryption_test.go:43"
 
 [[jobs]]
 id = "encrypt-annotate"
@@ -791,7 +791,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:52"
+evidence = "providers/qpdf/live_encryption_test.go:46"
 
 [[jobs]]
 id = "encrypt-assemble"
@@ -803,7 +803,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:55"
+evidence = "providers/qpdf/live_encryption_test.go:49"
 
 [[jobs]]
 id = "encrypt-extract"
@@ -815,7 +815,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:58"
+evidence = "providers/qpdf/live_encryption_test.go:52"
 
 [[jobs]]
 id = "encrypt-form"
@@ -827,7 +827,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:61"
+evidence = "providers/qpdf/live_encryption_test.go:55"
 
 [[jobs]]
 id = "encrypt-modify"
@@ -839,7 +839,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:64"
+evidence = "providers/qpdf/live_encryption_test.go:58"
 
 [[jobs]]
 id = "encrypt-modify-other"
@@ -851,7 +851,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:68"
+evidence = "providers/qpdf/live_encryption_test.go:62"
 
 [[jobs]]
 id = "encrypt-print"
@@ -863,7 +863,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:72"
+evidence = "providers/qpdf/live_encryption_test.go:66"
 
 [[jobs]]
 id = "encrypt-cleartext-metadata"
@@ -875,7 +875,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:75"
+evidence = "providers/qpdf/live_encryption_test.go:69"
 
 [[jobs]]
 id = "encrypt-use-aes"
@@ -887,7 +887,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:78"
+evidence = "providers/qpdf/live_encryption_test.go:72"
 
 [[jobs]]
 id = "encrypt-force-v4"
@@ -899,7 +899,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:81"
+evidence = "providers/qpdf/live_encryption_test.go:75"
 
 [[jobs]]
 id = "encrypt-force-r5"
@@ -911,7 +911,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:84"
+evidence = "providers/qpdf/live_encryption_test.go:78"
 
 [[jobs]]
 id = "encrypt-allow-insecure"
@@ -923,7 +923,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:87"
+evidence = "providers/qpdf/live_encryption_test.go:81"
 
 [[jobs]]
 id = "encrypt-weak"
@@ -935,7 +935,7 @@ command = "qpdf encryption add"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:90"
+evidence = "providers/qpdf/live_encryption_test.go:84"
 
 [[jobs]]
 id = "encrypt-positional"
@@ -954,7 +954,7 @@ wave = 1
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:93"
+evidence = "providers/qpdf/live_encryption_test.go:87"
 
 [[jobs]]
 id = "decrypt"
@@ -966,7 +966,7 @@ command = "qpdf encryption remove"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:99"
+evidence = "providers/qpdf/live_encryption_test.go:93"
 
 [[jobs]]
 id = "password-file"
@@ -990,7 +990,7 @@ command = "qpdf encryption copy"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:102"
+evidence = "providers/qpdf/live_encryption_test.go:96"
 
 [[jobs]]
 id = "copy-encryption-password"
@@ -1002,7 +1002,7 @@ command = "qpdf encryption copy"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_encryption_test.go:105"
+evidence = "providers/qpdf/live_encryption_test.go:99"
 
 [[jobs]]
 id = "password-mode"
@@ -1573,7 +1573,7 @@ command = "qpdf metadata remove"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_modify_test.go:81"
+evidence = "providers/qpdf/live_modify_test.go:83"
 
 [[jobs]]
 id = "remove-structure"
@@ -1585,7 +1585,7 @@ command = "qpdf structure remove"
 status = "tested"
 tool_version = "12.4.2"
 owner = "Opus-5.5 via Claude Code, the qpdf distillation"
-evidence = "providers/qpdf/live_modify_test.go:85"
+evidence = "providers/qpdf/live_modify_test.go:87"
 
 [[jobs]]
 id = "job-json-file"

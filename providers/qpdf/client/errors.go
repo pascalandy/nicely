@@ -119,7 +119,7 @@ func mapError(call provider.Call, job Job, line string, usageError bool) *contra
 		}
 	}
 	if usageError {
-		return usage(call, "qpdf.error.usage", data)
+		return Usage(call, "qpdf.error.usage", data)
 	}
 	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.error.runtime", data), Hint: call.Printer.T("qpdf.error.runtime_hint", data)}}}
 }
@@ -129,14 +129,15 @@ func warning(p *i18n.Printer, text string) contract.Problem {
 	return contract.Problem{Code: Warning, Message: p.T("qpdf.warning.line", map[string]any{"Detail": text}), Hint: p.T("qpdf.warning.hint")}
 }
 
-// usage returns a USAGE_INVALID outcome with the message and hint of id.
-func usage(call provider.Call, id string, data map[string]any) *contract.Outcome {
+// Usage returns a USAGE_INVALID outcome with the message and hint of id,
+// which the handlers answer too.
+func Usage(call provider.Call, id string, data map[string]any) *contract.Outcome {
 	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.UsageInvalid, Message: call.Printer.T(id, data), Hint: call.Printer.T(id+"_hint", data)}}}
 }
 
-// runtimeFailure returns the RUNTIME outcome of a local failure of the
-// client, such as a temporary file that it cannot write.
-func runtimeFailure(call provider.Call, err error) *contract.Outcome {
+// Local returns the RUNTIME outcome of a local file operation that failed.
+// Examples are a temporary file of the client and the publication of an output.
+func Local(call provider.Call, err error) *contract.Outcome {
 	data := map[string]any{"Detail": err.Error()}
-	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.error.local", data), Hint: call.Printer.T("qpdf.error.runtime_hint", data)}}}
+	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.error.local", data), Hint: call.Printer.T("qpdf.error.local_hint", data)}}}
 }

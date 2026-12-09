@@ -24,7 +24,7 @@ func TestLiveFailures(t *testing.T) {
 		}
 		return out(name)
 	}
-	pw, opw := write("pw.txt", "secret\n", 0o600), write("opw.txt", "owner\n", 0o600)
+	pw, opw := passwordFiles(t, dir)
 	bad := write("bad.json", "nope", 0o600)
 	locked := write("locked.pdf", read(t, f["plain.pdf"]), 0o000)
 	ok(t, dir, "attachment", "add", f["plain.pdf"], f["note.txt"], "--id", "note", "-o", out("att.pdf"))

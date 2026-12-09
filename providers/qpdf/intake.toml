@@ -200,7 +200,7 @@ result = "exit 2, qpdf: enc.pdf: invalid password"
 
 [[experiments]]
 command = "qpdf plain.pdf --encrypt --bits=128 -- weak.pdf"
-result = "exit 2, qpdf: refusing to write a file with weak crypto"
+result = "exit 2, qpdf: refusing to write a file with RC4, a weak cryptographic algorithm, then qpdf: refusing to write a file with weak crypto"
 
 [[experiments]]
 command = "qpdf plain.pdf --encrypt --user-password=a --bits=256 -- insecure.pdf"
@@ -277,3 +277,7 @@ result = "exit 3 without it, and exit 0 with it"
 [[experiments]]
 command = "qpdf --flatten-annotations=all form.pdf fa.pdf"
 result = "exit 3, WARNING: form.pdf, object 1 0 at offset 66: document does not have updated appearance streams, so form fields will not be flattened"
+
+[[experiments]]
+command = "qpdf --remove-info plain.pdf ri.pdf, then --show-object=1 and --show-object=trailer"
+result = "The trailer has no /Info, and the catalog has no /Metadata either, though the help and manual/cli.rst name only /Info"

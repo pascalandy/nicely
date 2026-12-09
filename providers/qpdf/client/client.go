@@ -139,18 +139,18 @@ func resolve(call provider.Call, job Job) ([]string, func(), *contract.Outcome) 
 	}
 	for _, word := range words {
 		if strings.ContainsAny(word, "\n\r") {
-			return nil, func() {}, usage(call, "qpdf.error.newline", map[string]any{"Value": word})
+			return nil, func() {}, Usage(call, "qpdf.error.newline", map[string]any{"Value": word})
 		}
 	}
 	dir, err := os.MkdirTemp("", "ncly-qpdf-")
 	if err != nil {
-		return nil, func() {}, runtimeFailure(call, err)
+		return nil, func() {}, Local(call, err)
 	}
 	cleanup := func() { _ = os.RemoveAll(dir) }
 	file := filepath.Join(dir, "args")
 	if err := os.WriteFile(file, []byte(strings.Join(words, "\n")+"\n"), 0o600); err != nil {
 		cleanup()
-		return nil, func() {}, runtimeFailure(call, err)
+		return nil, func() {}, Local(call, err)
 	}
 	return []string{"@" + file}, cleanup, nil
 }
@@ -160,7 +160,7 @@ func resolve(call provider.Call, job Job) ([]string, func(), *contract.Outcome) 
 func readPassword(call provider.Call, file string) (string, *contract.Outcome) {
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return "", usage(call, "qpdf.error.password_file", map[string]any{"Path": file})
+		return "", Usage(call, "qpdf.error.password_file", map[string]any{"Path": file})
 	}
 	line, _, _ := strings.Cut(string(data), "\n")
 	return strings.TrimSuffix(line, "\r"), nil

@@ -233,3 +233,24 @@ func runWrites(t *testing.T, dir string, cases []writeCase) {
 		})
 	}
 }
+
+// contentOfPage returns the object number of the first content stream of
+// page n of pdf.
+func contentOfPage(t *testing.T, dir, pdf string, n int) string {
+	t.Helper()
+	ref, _ := at(ok(t, dir, "pages", "list", pdf).data, "pages", n-1, "contents", 0).(string)
+	return ref[:len(ref)-4]
+}
+
+// passwordFiles writes the user password secret and the owner password
+// owner in two files of dir, and returns their paths.
+func passwordFiles(t *testing.T, dir string) (string, string) {
+	t.Helper()
+	pw, opw := filepath.Join(dir, "pw.txt"), filepath.Join(dir, "opw.txt")
+	for path, text := range map[string]string{pw: "secret\n", opw: "owner\n"} {
+		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return pw, opw
+}

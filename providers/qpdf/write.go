@@ -174,10 +174,7 @@ func size(path string) int64 {
 }
 
 // local returns the RUNTIME outcome of a local file operation that failed.
-func local(call provider.Call, err error) *contract.Outcome {
-	data := map[string]any{"Detail": err.Error()}
-	return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.output.local", data), Hint: call.Printer.T("qpdf.output.local_hint", data)}}}
-}
+var local = client.Local
 
 // dryRun answers a dry run: the version of qpdf, which Ready checks as
 // execution does, the invocation, and what only execution checks.

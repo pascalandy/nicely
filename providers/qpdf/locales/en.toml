@@ -674,7 +674,7 @@ other = "Write a copy of a PDF without its document information, its XMP metadat
 
 ["qpdf.metadata.remove.info"]
 description = "Help of `ncly qpdf metadata remove`: the --info flag."
-other = "Remove the document information, except the modification date"
+other = "Remove the document information and, as qpdf 12.4.2 does, the XMP metadata too"
 
 ["qpdf.metadata.remove.xmp"]
 description = "Help of `ncly qpdf metadata remove`: the --xmp flag."
@@ -793,8 +793,12 @@ description = "Hint of a RUNTIME error of a qpdf command."
 other = "Check the input and the output before you try again"
 
 ["qpdf.error.local"]
-description = "Error of a qpdf command: a local file operation of the client failed, such as a temporary file. {{.Detail}} is the error of the system, which stays as is."
-other = "The qpdf provider could not prepare the run: {{.Detail}}"
+description = "Error of a qpdf command: a local file operation failed, such as a temporary file or the publication of the output. {{.Detail}} is the error of the system, which stays as is."
+other = "A file operation failed: {{.Detail}}"
+
+["qpdf.error.local_hint"]
+description = "Hint of the error qpdf.error.local."
+other = "Check the free space and the permissions of the folder"
 
 ["qpdf.error.drift"]
 description = "Error of a qpdf command: the text that qpdf printed has a shape that the provider does not know. {{.Input}} is the path of the input."
@@ -907,14 +911,6 @@ other = "Cannot publish {{.Path}} without replacing a file: {{.Detail}}"
 ["qpdf.output.link_failed_hint"]
 description = "Hint of the error qpdf.output.link_failed. --force is a flag and stays as is."
 other = "Write to a folder on a file system with hard links, or add --force to publish with a rename"
-
-["qpdf.output.local"]
-description = "Error of a qpdf command that writes: a local file operation failed. {{.Detail}} is the error of the system."
-other = "A file operation failed: {{.Detail}}"
-
-["qpdf.output.local_hint"]
-description = "Hint of the error qpdf.output.local."
-other = "Check the free space and the permissions of the output folder"
 
 ["qpdf.pending.run"]
 description = "Pending check of the dry run of a qpdf command that writes: only execution shows whether qpdf reads the input and writes the output."
