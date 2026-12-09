@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"io"
 	"os"
+	"path/filepath"
 )
 
 func copyPDF(from, to string) error {
@@ -59,4 +60,18 @@ func publishFile(from, to string, force bool) (bool, error) {
 		return false, err
 	}
 	return true, nil
+}
+
+// privateFiles preserves private permissions when publishing a grouped result.
+func privateFiles(root string) error {
+	return filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		mode := os.FileMode(0o600)
+		if entry.IsDir() {
+			mode = 0o700
+		}
+		return os.Chmod(path, mode)
+	})
 }

@@ -93,3 +93,14 @@ statement = "Gap exit-lies: qpdf JSON reports the creation date as modificationd
 source = "qpdf output.pdf --json=2, with the attachment-dates experiment"
 revision = "qpdf 12.4.2"
 read = "attachments.streams.modificationdate and qpdf object stream dictionaries"
+
+[[facts]]
+kind = "sourced"
+statement = "The file lifetime controls keep-files-open and keep-files-open-threshold select descriptor management when composing multiple source files; they preserve document contents."
+source = "qpdf --help=--keep-files-open and qpdf --help=--keep-files-open-threshold"
+revision = "qpdf 12.4.2"
+read = "complete options"
+
+[[experiments]]
+command = "NCLY_TEST_TARGET=<scratch> go test ./providers/qpdf/... -run '^TestLive(ParserLimits|FilterLimits|RecoveryControls)$' -count=1"
+result = "String arrays reach container limits; numeric arrays use a different parsing path. Damaged-container diagnostics name parser-max-container-size. A 26-filter ASCII85 stream reaches the default filter limit and decodes with no-default-limits."

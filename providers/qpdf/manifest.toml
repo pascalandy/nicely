@@ -119,8 +119,8 @@ effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qpdf"] }
 [commands.result.schema]
 type = "object"
-required = ["encrypted", "requires_password"]
-properties = { encrypted = { type = "boolean" }, requires_password = { type = "boolean" } }
+required = ["encrypted"]
+properties = { encrypted = { type = "boolean" } }
 
 [[commands.flags]]
 name = "input"
@@ -250,7 +250,7 @@ requires = { bins = ["qpdf"] }
 [commands.result.schema]
 type = "object"
 required = ["document"]
-properties = { document = { type = "object" } }
+properties = { document = { type = "object" }, schema_validated = { type = "boolean" } }
 
 [[commands.flags]]
 name = "input"
@@ -269,7 +269,7 @@ summary = "qpdf.flag.show-key"
 
 [[commands.flags]]
 name = "key"
-summary = "qpdf.flag.key"
+summary = "qpdf.flag.json-key"
 value = "key"
 values = ["version", "parameters", "pages", "pagelabels", "outlines", "acroform", "encrypt", "attachments", "qpdf"]
 variadic = true
@@ -293,7 +293,7 @@ modes = { dry_run = true }
 [commands.result.schema]
 type = "object"
 required = ["output", "changed"]
-properties = { output = { type = "string" }, changed = { type = "boolean" } }
+properties = { output = { type = "string" }, changed = { type = "boolean" }, diagnostics = { type = "string" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "output", "pending_checks"]
@@ -336,7 +336,7 @@ modes = { dry_run = true }
 [commands.result.schema]
 type = "object"
 required = ["output", "changed"]
-properties = { output = { type = "string" }, changed = { type = "boolean" } }
+properties = { output = { type = "string" }, changed = { type = "boolean" }, diagnostics = { type = "string" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "output", "pending_checks"]
@@ -868,4 +868,8 @@ exit = 1
 
 [[errors]]
 code = "QPDF_ATTACHMENT_MISSING"
+exit = 1
+
+[[errors]]
+code = "QPDF_INVALID_OUTPUT"
 exit = 1

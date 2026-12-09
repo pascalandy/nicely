@@ -14,7 +14,7 @@ import (
 func Extract(ctx context.Context, call provider.Call) contract.Outcome {
 	args, err := input(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	output, failure := prepareOutput(call, call.Flags["output"], false)
 	if failure != nil {
@@ -49,8 +49,8 @@ func Extract(ctx context.Context, call provider.Call) contract.Outcome {
 			return problem(call, contract.Runtime, e.Error())
 		}
 		if !changed {
-			return contract.Outcome{Data: publication{output, false}}
+			return contract.Outcome{Data: publication{Output: output}}
 		}
-		return contract.Outcome{Data: publication{output, true}, Effect: contract.NonRepeatableEffect}
+		return contract.Outcome{Data: publication{Output: output, Changed: true}, Effect: contract.NonRepeatableEffect}
 	})
 }

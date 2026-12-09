@@ -2,6 +2,7 @@ package qpdf
 
 import (
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"slices"
 	"testing"
@@ -57,6 +58,10 @@ func TestLivePagesAndLayers(t *testing.T) {
 		t.Fatalf("split result %v %v", files, err)
 	}
 	for _, file := range files {
+		info, err := os.Stat(file)
+		if err != nil || info.Mode().Perm() != 0o600 {
+			t.Fatal("grouped PDF permissions are not private")
+		}
 		l.count(file, 1)
 	}
 }
@@ -76,7 +81,7 @@ func pdfStructure(l live, file string) ([]int, int) {
 		l.t.Fatal("invalid qpdf object table")
 	}
 	var objects map[string]struct {
-		Value  map[string]json.RawMessage `json:"value"`
+		Value  json.RawMessage `json:"value"`
 		Stream *struct {
 			Dict map[string]json.RawMessage `json:"dict"`
 		} `json:"stream"`
@@ -88,7 +93,11 @@ func pdfStructure(l live, file string) ([]int, int) {
 	forms := 0
 	for _, page := range doc.Document.Pages {
 		angle := 0
-		if raw, ok := objects["obj:"+page.Object].Value["/Rotate"]; ok {
+		var dictionary map[string]json.RawMessage
+		if json.Unmarshal(objects["obj:"+page.Object].Value, &dictionary) != nil {
+			l.t.Fatal("invalid page dictionary")
+		}
+		if raw, ok := dictionary["/Rotate"]; ok {
 			if json.Unmarshal(raw, &angle) != nil {
 				l.t.Fatal("invalid rotation")
 			}

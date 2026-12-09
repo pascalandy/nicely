@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -17,22 +16,6 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
-
-// Failure is a typed qpdf or preparation failure with one stable code.
-type Failure struct {
-	Code   contract.Code
-	Detail string
-}
-
-func (f *Failure) Error() string { return f.Detail }
-
-func problem(call provider.Call, code contract.Code, detail string) contract.Outcome {
-	data := map[string]any{"Detail": detail}
-	return contract.Outcome{Errors: []contract.Problem{{
-		Code:    code,
-		Message: call.Printer.T("qpdf.failure", data), Hint: call.Printer.T("qpdf.failure_hint"),
-	}}}
-}
 
 // Run invokes one bounded operation. Arguments come only from typed declarations.
 // Argument files keep document passwords out of the process argument list.
@@ -60,43 +43,21 @@ func invoke(ctx context.Context, call provider.Call, args []string, decode func(
 	return wrap.Run(ctx, call, wrap.Program{
 		Name: "qpdf", Args: []string{"@" + file.Name()},
 		Env: map[string]string{"LC_ALL": "C", "QPDF_ZOPFLI": ""}, Timeout: 60 * time.Second,
-		OutputLimit: 16_000_000, Input: call.Flags["input"],
-	}, decode)
-}
-
-// Error patterns are confined to this table. Evidence: TestLiveFailures.
-var errorPatterns = []struct {
-	pattern *regexp.Regexp
-	code    contract.Code
-}{
-	{regexp.MustCompile(`invalid password`), "QPDF_PASSWORD_REJECTED"},
-	{regexp.MustCompile(`attachment .* not found`), "QPDF_ATTACHMENT_MISSING"},
-}
-
-// mapped follows intake exits. Every unmapped exit becomes RUNTIME, never a pass-through.
-func mapped(call provider.Call, end wrap.Ended) *contract.Outcome {
-	if end.Exit == 0 {
-		return nil
-	}
-	code := contract.Runtime
-	detail := call.Printer.T("qpdf.tool_failed")
-	if end.Exit == 2 {
-		code = "QPDF_FAILED"
-		for _, row := range errorPatterns {
-			if row.pattern.Match(end.Stderr) {
-				code = row.code
-				break
-			}
+		OutputLimit: 128_000_000, Input: call.Flags["input"],
+	}, func(end wrap.Ended) contract.Outcome {
+		outcome := decode(end)
+		for i, issue := range outcome.Errors {
+			outcome.Errors[i].Message = string(redact([]byte(issue.Message), args))
+			outcome.Errors[i].Hint = string(redact([]byte(issue.Hint), args))
 		}
-	}
-	if end.Exit == 3 {
-		code = "QPDF_WARNINGS"
-	}
-	o := problem(call, code, detail)
-	return &o
+		return outcome
+	})
 }
 
 func regular(name string) (string, error) {
+	if name == "" {
+		return "", inputError("qpdf.regular")
+	}
 	path, err := filepath.Abs(name)
 	if err != nil {
 		return "", err
@@ -106,7 +67,7 @@ func regular(name string) (string, error) {
 		return "", err
 	}
 	if !info.Mode().IsRegular() {
-		return "", &Failure{contract.UsageInvalid, path}
+		return "", inputError("qpdf.regular")
 	}
 	return path, nil
 }
@@ -131,7 +92,7 @@ func input(call provider.Call) ([]string, error) {
 func Pages(ctx context.Context, call provider.Call) contract.Outcome {
 	args, err := input(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	return invoke(ctx, call, append(args, "--show-npages"), func(end wrap.Ended) contract.Outcome {
 		if o := mapped(call, end); o != nil {
@@ -151,7 +112,7 @@ func Pages(ctx context.Context, call provider.Call) contract.Outcome {
 func Password(ctx context.Context, call provider.Call, encryptedOnly bool) contract.Outcome {
 	args, err := input(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	flag := "--requires-password"
 	if encryptedOnly {
@@ -166,6 +127,11 @@ func Password(ctx context.Context, call provider.Call, encryptedOnly bool) contr
 		if end.Exit != 0 && end.Exit != 2 && (encryptedOnly || end.Exit != 3) {
 			return end.Failed()
 		}
+		if encryptedOnly {
+			return contract.Outcome{Data: struct {
+				Encrypted bool `json:"encrypted"`
+			}{end.Exit != 2}}
+		}
 		return contract.Outcome{Data: struct {
 			Encrypted bool `json:"encrypted"`
 			Required  bool `json:"requires_password"`
@@ -178,11 +144,11 @@ func Password(ctx context.Context, call provider.Call, encryptedOnly bool) contr
 // Inspect returns the documented JSON object. PDF objects remain JSON values.
 func Inspect(ctx context.Context, call provider.Call) contract.Outcome {
 	if _, err := selectedObjects(call.Lists["object"]); err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	args, err := input(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	args = append(args, "--json=2")
 	needsDates := len(call.Lists["key"]) == 0 || slices.Contains(call.Lists["key"], "attachments")
@@ -256,8 +222,9 @@ func Inspect(ctx context.Context, call provider.Call) contract.Outcome {
 			}
 		}
 		return contract.Outcome{Data: struct {
-			Document map[string]json.RawMessage `json:"document"`
-		}{data}}
+			Document        map[string]json.RawMessage `json:"document"`
+			SchemaValidated bool                       `json:"schema_validated,omitempty"`
+		}{data, call.Flags["validate-schema"] == "true"}}
 	})
 }
 
@@ -265,11 +232,11 @@ func Inspect(ctx context.Context, call provider.Call) contract.Outcome {
 func Report(ctx context.Context, call provider.Call, flag string) contract.Outcome {
 	args, err := input(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	if flag == "show-object" {
 		if _, err := selectedObjects([]string{call.Flags["object"]}); err != nil {
-			return problem(call, contract.UsageInvalid, err.Error())
+			return invalid(call, err)
 		}
 		flag += "=" + call.Flags["object"]
 	}

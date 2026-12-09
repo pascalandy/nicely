@@ -31,7 +31,10 @@ func prepareOutput(call provider.Call, raw string, directory bool) (string, *Fai
 		if !directory && !info.Mode().IsRegular() {
 			return invalid()
 		}
-		if directory || call.Flags["force"] != "true" {
+		if directory {
+			return "", &Failure{contract.UsageInvalid, call.Printer.T("qpdf.new_directory")}
+		}
+		if call.Flags["force"] != "true" {
 			return "", &Failure{contract.ConfirmationRequired, call.Printer.T("qpdf.confirm")}
 		}
 	}

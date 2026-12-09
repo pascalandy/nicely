@@ -60,7 +60,10 @@ func TestLiveJSON(t *testing.T) {
 	l.call(0, append(args, "--dry-run")...)
 	l.call(0, args...)
 	l.count(l.path("streams-imported.pdf"), 3)
-	l.call(0, "qpdf", "pdf", "inspect", "--input", l.path("source.pdf"), "--key", "qpdf", "--object", "trailer")
+	inspection := l.call(0, "qpdf", "pdf", "inspect", "--input", l.path("source.pdf"), "--key", "qpdf", "--object", "trailer")
+	if !bytes.Contains(inspection, []byte(`"trailer"`)) || bytes.Contains(inspection, []byte(`"obj:3 0 R"`)) {
+		t.Fatal("inspection object filter returned the wrong objects")
+	}
 	filtered := l.write("filtered.json", "--export-json", "--json-key", "qpdf", "--json-object", "trailer", "--json-stream-data", "none")
 	filteredData, err := os.ReadFile(filtered)
 	if err != nil {
@@ -106,7 +109,7 @@ func TestLiveFailures(t *testing.T) {
 	assert("USAGE_INVALID", 2, "qpdf", "pdf", "write", "--input", l.path("source.pdf"), "--output", l.path("bad-range.pdf"), "--compression-level", "10")
 	assert("QPDF_ATTACHMENT_MISSING", 1, "qpdf", "attachment", "extract", "--input", l.path("source.pdf"), "--key", "absent", "--output", l.path("absent.txt"))
 	file := l.write("locked.pdf", "--encrypt", "--user-password-file", l.path("user.txt"), "--owner-password-file", l.path("owner.txt"))
-	wrong := l.file("wrong.txt", []byte("ncly-test-wrong\n"))
+	wrong := l.file("wrong.txt", []byte("invalid\n"))
 	assert("QPDF_PASSWORD_REJECTED", 1, "qpdf", "pdf", "count", "--input", file, "--password-file", wrong)
 	damaged, err := os.ReadFile(l.path("source.pdf"))
 	if err != nil {

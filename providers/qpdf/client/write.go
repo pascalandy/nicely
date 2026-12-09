@@ -14,8 +14,9 @@ import (
 )
 
 type publication struct {
-	Output  string `json:"output"`
-	Changed bool   `json:"changed"`
+	Output      string `json:"output"`
+	Changed     bool   `json:"changed"`
+	Diagnostics string `json:"diagnostics,omitempty"`
 }
 type pending struct {
 	ID      string `json:"id"`
@@ -32,7 +33,7 @@ type plan struct {
 func Write(ctx context.Context, call provider.Call) contract.Outcome {
 	args, err := writeOptions(call)
 	if err != nil {
-		return problem(call, contract.UsageInvalid, err.Error())
+		return invalid(call, err)
 	}
 	output := call.Flags["output"]
 	folder := call.Flags["output-dir"] != ""
@@ -61,7 +62,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 		var readErr error
 		source, readErr = regular(call.Flags["input"])
 		if readErr != nil {
-			return problem(call, contract.UsageInvalid, readErr.Error())
+			return invalid(call, readErr)
 		}
 	}
 	if call.Flags["replace-input"] == "true" && source != output {
@@ -122,10 +123,12 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 		args = append(args, "--json-stream-prefix="+filepath.Join(filepath.Dir(result), "stream"))
 	}
 	args = append([]string{"--job-json-file=" + filepath.Join(stage, "job.json")}, args...)
+	diagnostics := ""
 	o := invoke(ctx, call, args, func(end wrap.Ended) contract.Outcome {
 		if o := mapped(call, end); o != nil {
 			return *o
 		}
+		diagnostics = string(end.Stdout) + string(end.Stderr)
 		return contract.Outcome{}
 	})
 	if len(o.Errors) > 0 || o.Signal != contract.NoSignal {
@@ -133,26 +136,21 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	if jsonOutput {
 		if finishJSONExport(call, result, output) != nil {
-			return problem(call, contract.Runtime, call.Printer.T("qpdf.verify"))
+			return problem(call, "QPDF_INVALID_OUTPUT", call.Printer.T("qpdf.verify"))
 		}
 	} else {
 		files := []string{result}
 		if folder && call.Flags["split-pages"] != "" {
 			files, err = filepath.Glob(filepath.Join(filepath.Dir(result), "*.pdf"))
 			if err != nil || len(files) == 0 {
-				return problem(call, contract.Runtime, call.Printer.T("qpdf.verify"))
+				return problem(call, "QPDF_INVALID_OUTPUT", call.Printer.T("qpdf.verify"))
 			}
 		}
 		for _, file := range files {
-			check := []string{file, "--check"}
-			if call.Flags["encrypt"] == "true" {
-				check = append(check, "--password-file="+call.Flags["owner-password-file"])
-			} else if call.Flags["password-file"] != "" {
-				check = append(check, "--password-file="+call.Flags["password-file"])
+			if filepath.Base(file) == "pass1.pdf" {
+				continue
 			}
-			if call.Flags["copy-encryption"] != "" && call.Flags["encryption-password-file"] != "" {
-				check = append(check, "--password-file="+call.Flags["encryption-password-file"])
-			}
+			check := outputCheck(call, file)
 			// qpdf creates zero-page PDFs but --check rejects them. Count first.
 			count := append([]string{}, check...)
 			count[1] = "--show-npages"
@@ -169,7 +167,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 				return contract.Outcome{}
 			})
 			if len(counted.Errors) > 0 || counted.Signal != contract.NoSignal {
-				return counted
+				return invalidOutput(call, counted)
 			}
 			if pageCount == 0 {
 				continue
@@ -181,7 +179,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 				return contract.Outcome{}
 			})
 			if len(verified.Errors) > 0 || verified.Signal != contract.NoSignal {
-				return verified
+				return invalidOutput(call, verified)
 			}
 		}
 	}
@@ -191,7 +189,10 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	changed := true
 	if folder {
-		err = publishDirectory(from, output)
+		err = privateFiles(from)
+		if err == nil {
+			err = publishDirectory(from, output)
+		}
 	} else {
 		changed, err = publishFile(from, output, force)
 	}
@@ -199,7 +200,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 		return problem(call, contract.Runtime, err.Error())
 	}
 	if !changed {
-		return contract.Outcome{Data: publication{output, false}}
+		return contract.Outcome{Data: publication{output, false, diagnostics}}
 	}
-	return contract.Outcome{Data: publication{output, true}, Effect: contract.NonRepeatableEffect}
+	return contract.Outcome{Data: publication{output, true, diagnostics}, Effect: contract.NonRepeatableEffect}
 }

@@ -194,20 +194,7 @@ func fixturePDF() []byte {
 		"<< /FT /Sig /T (signature) /V 19 0 R /Type /Annot /Subtype /Widget /Rect [0 0 0 0] /P 3 0 R >>",
 		"<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /ByteRange [0 0 0 0] /Contents <> >>",
 	}
-	var out bytes.Buffer
-	out.WriteString("%PDF-1.7\n")
-	offsets := []int{0}
-	for i, object := range objects {
-		offsets = append(offsets, out.Len())
-		fmt.Fprintf(&out, "%d 0 obj\n%s\nendobj\n", i+1, object)
-	}
-	xref := out.Len()
-	fmt.Fprintf(&out, "xref\n0 %d\n0000000000 65535 f \n", len(offsets))
-	for _, offset := range offsets[1:] {
-		fmt.Fprintf(&out, "%010d 00000 n \n", offset)
-	}
-	fmt.Fprintf(&out, "trailer\n<< /Size %d /Root 1 0 R /Info 11 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(offsets), xref)
-	return out.Bytes()
+	return buildPDF(objects)
 }
 
 func pdfStream(data, dictionary string) string {

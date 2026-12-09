@@ -1,7 +1,6 @@
 package client
 
 import (
-	"fmt"
 	"regexp"
 	"slices"
 
@@ -20,6 +19,9 @@ func needsConfirmation(call provider.Call) bool {
 }
 
 func writeOptions(call provider.Call) ([]string, error) {
+	if err := dependencies(call); err != nil {
+		return nil, err
+	}
 	args, err := scalarOptions(call)
 	if err != nil {
 		return nil, err
@@ -82,7 +84,7 @@ func writeOptions(call provider.Call) ([]string, error) {
 	if len(call.Lists["label"]) > 0 {
 		for _, label := range call.Lists["label"] {
 			if !labelSyntax.MatchString(label) {
-				return nil, fmt.Errorf("label: first-page:[type][/start[/prefix]]")
+				return nil, inputError("qpdf.label_format")
 			}
 		}
 		args = append(args, "--set-page-labels")

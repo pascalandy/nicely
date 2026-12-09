@@ -10,11 +10,14 @@ func TestLiveReadJobs(t *testing.T) {
 	l := newLive(t)
 	source := l.path("source.pdf")
 	l.count(source, 3)
-	for _, verb := range []string{"check", "linearization", "pages", "xref", "encryption"} {
+	for _, row := range []struct{ verb, expected string }{{"check", "No syntax or stream encoding errors found"}, {"linearization", "not linearized"}, {"pages", "page 3:"}, {"xref", "1/0: uncompressed; offset ="}, {"encryption", "File is not encrypted"}} {
+		verb := row.verb
 		t.Run(verb, func(t *testing.T) {
+			l := l
+			l.t = t
 			data := l.call(0, "qpdf", "pdf", verb, "--input", source)
-			if len(bytes.TrimSpace(data)) == 0 {
-				t.Fatal("empty diagnostic")
+			if !bytes.Contains(data, []byte(row.expected)) {
+				t.Fatalf("unexpected %s diagnostic: %s", verb, data)
 			}
 		})
 	}
@@ -30,12 +33,13 @@ func TestLiveReadJobs(t *testing.T) {
 	}
 	data := l.call(0, "qpdf", "pdf", "inspect", "--input", source, "--validate-schema")
 	var result struct {
-		Document struct {
+		SchemaValidated bool `json:"schema_validated"`
+		Document        struct {
 			Version int               `json:"version"`
 			Pages   []json.RawMessage `json:"pages"`
 		} `json:"document"`
 	}
-	if json.Unmarshal(data, &result) != nil || result.Document.Version != 2 || len(result.Document.Pages) != 3 {
+	if json.Unmarshal(data, &result) != nil || !result.SchemaValidated || result.Document.Version != 2 || len(result.Document.Pages) != 3 {
 		t.Fatalf("wrong JSON %s", data)
 	}
 	object := l.call(0, "qpdf", "pdf", "object", "--input", source, "--object", "trailer")
@@ -49,7 +53,7 @@ func TestLiveReadJobs(t *testing.T) {
 		}
 	}
 	images := l.call(0, "qpdf", "pdf", "pages", "--input", source, "--with-images")
-	if !bytes.Contains(images, []byte("page 1:")) {
+	if !bytes.Contains(images, []byte("/Im1:")) {
 		t.Fatalf("wrong pages %s", images)
 	}
 	linear := l.write("linear.pdf", "--linearize")

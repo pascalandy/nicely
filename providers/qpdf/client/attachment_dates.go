@@ -27,7 +27,7 @@ func attachmentDates(document map[string]json.RawMessage) error {
 		return errors.New("qpdf object table")
 	}
 	var objects map[string]struct {
-		Value  map[string]json.RawMessage `json:"value"`
+		Value  json.RawMessage `json:"value"`
 		Stream *struct {
 			Dict map[string]json.RawMessage `json:"dict"`
 		} `json:"stream"`
@@ -41,8 +41,12 @@ func attachmentDates(document map[string]json.RawMessage) error {
 		if json.Unmarshal(attachment["filespec"], &fileSpec) != nil || fileSpec == "" || json.Unmarshal(attachment["streams"], &streams) != nil || streams == nil {
 			return errors.New("qpdf attachment fields")
 		}
+		var spec map[string]json.RawMessage
+		if json.Unmarshal(objects["obj:"+fileSpec].Value, &spec) != nil || spec == nil {
+			return errors.New("qpdf filespec dictionary")
+		}
 		var refs map[string]string
-		if json.Unmarshal(objects["obj:"+fileSpec].Value["/EF"], &refs) != nil {
+		if json.Unmarshal(spec["/EF"], &refs) != nil {
 			return errors.New("qpdf embedded file references")
 		}
 		for key, stream := range streams {

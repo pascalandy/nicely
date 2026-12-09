@@ -1,7 +1,6 @@
 package client
 
 import (
-	"fmt"
 	"regexp"
 	"strconv"
 
@@ -132,61 +131,61 @@ func scalarOptions(call provider.Call) ([]string, error) {
 	if value := call.Flags["compression-level"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 1 || n > 9 {
-			return nil, fmt.Errorf("compression-level: %d..%d", 1, 9)
+			return nil, inputError("qpdf.range.compression-level")
 		}
 		args = append(args, "--compression-level="+value)
 	}
 	if value := call.Flags["jpeg-quality"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 0 || n > 100 {
-			return nil, fmt.Errorf("jpeg-quality: %d..%d", 0, 100)
+			return nil, inputError("qpdf.range.jpeg-quality")
 		}
 		args = append(args, "--jpeg-quality="+value)
 	}
 	if value := call.Flags["ii-min-bytes"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 0 || n > 2147483647 {
-			return nil, fmt.Errorf("ii-min-bytes: %d..%d", 0, 2147483647)
+			return nil, inputError("qpdf.range.ii-min-bytes")
 		}
 		args = append(args, "--ii-min-bytes="+value)
 	}
 	if value := call.Flags["oi-min-area"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 0 || n > 2147483647 {
-			return nil, fmt.Errorf("oi-min-area: %d..%d", 0, 2147483647)
+			return nil, inputError("qpdf.range.oi-min-area")
 		}
 		args = append(args, "--oi-min-area="+value)
 	}
 	if value := call.Flags["oi-min-height"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 0 || n > 2147483647 {
-			return nil, fmt.Errorf("oi-min-height: %d..%d", 0, 2147483647)
+			return nil, inputError("qpdf.range.oi-min-height")
 		}
 		args = append(args, "--oi-min-height="+value)
 	}
 	if value := call.Flags["oi-min-width"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 0 || n > 2147483647 {
-			return nil, fmt.Errorf("oi-min-width: %d..%d", 0, 2147483647)
+			return nil, inputError("qpdf.range.oi-min-width")
 		}
 		args = append(args, "--oi-min-width="+value)
 	}
 	if value := call.Flags["keep-files-open-threshold"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 1 || n > 2147483647 {
-			return nil, fmt.Errorf("keep-files-open-threshold: %d..%d", 1, 2147483647)
+			return nil, inputError("qpdf.range.keep-files-open-threshold")
 		}
 		args = append(args, "--keep-files-open-threshold="+value)
 	}
 	if value := call.Flags["min-version"]; value != "" {
 		if !versionSyntax.MatchString(value) {
-			return nil, fmt.Errorf("min-version: major.minor[.extension]")
+			return nil, inputError("qpdf.version_format")
 		}
 		args = append(args, "--min-version="+value)
 	}
 	if value := call.Flags["force-version"]; value != "" {
 		if !versionSyntax.MatchString(value) {
-			return nil, fmt.Errorf("force-version: major.minor[.extension]")
+			return nil, inputError("qpdf.version_format")
 		}
 		args = append(args, "--force-version="+value)
 	}
@@ -199,7 +198,7 @@ func scalarOptions(call provider.Call) ([]string, error) {
 	if value := call.Flags["split-pages"]; value != "" {
 		n, e := strconv.Atoi(value)
 		if e != nil || n < 1 {
-			return nil, fmt.Errorf("split-pages: positive integer")
+			return nil, inputError("qpdf.split_format")
 		}
 	}
 	return args, nil

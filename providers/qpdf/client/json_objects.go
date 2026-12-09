@@ -15,18 +15,18 @@ func selectedObjects(filters []string) (map[string]bool, error) {
 		}
 		parts := strings.Split(value, ",")
 		if len(parts) > 2 {
-			return nil, errors.New("json-object: trailer|object[,generation]")
+			return nil, inputError("qpdf.object_format")
 		}
 		if len(parts) == 1 {
 			parts = append(parts, "0")
 		}
 		for i, part := range parts {
 			if part == "" {
-				return nil, errors.New("json-object: trailer|object[,generation]")
+				return nil, inputError("qpdf.object_format")
 			}
 			for _, digit := range part {
 				if digit < '0' || digit > '9' {
-					return nil, errors.New("json-object: trailer|object[,generation]")
+					return nil, inputError("qpdf.object_format")
 				}
 			}
 			parts[i] = strings.TrimLeft(part, "0")

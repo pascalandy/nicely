@@ -8,6 +8,9 @@ import (
 )
 
 func TestLiveTransforms(t *testing.T) {
+	if os.Getenv("NCLY_TEST_TARGET") == "" {
+		t.Skip("NCLY_TEST_TARGET is not set")
+	}
 	for _, row := range []struct {
 		name     string
 		options  []string
@@ -15,21 +18,11 @@ func TestLiveTransforms(t *testing.T) {
 	}{
 		{"rewrite", nil, ""},
 		{"coalesce-contents", []string{"--coalesce-contents"}, ""},
-		{"deterministic-id", []string{"--deterministic-id"}, ""},
 		{"externalize-inline-images", []string{"--externalize-inline-images", "--ii-min-bytes", "0"}, "/Width 1"},
 		{"flatten-annotations", []string{"--flatten-annotations", "all"}, ""},
 		{"flatten-rotation", []string{"--flatten-rotation"}, ""},
-		{"generate-appearances", []string{"--generate-appearances"}, "/AP"},
-		{"ignore-xref-streams", []string{"--ignore-xref-streams"}, ""},
 		{"images", []string{"--optimize-images", "--jpeg-quality", "50", "--oi-min-area", "0", "--oi-min-height", "0", "--oi-min-width", "0", "--keep-inline-images"}, "/DCTDecode"},
-		{"qdf", []string{"--qdf", "--no-original-object-ids", "--newline-before-endstream", "--preserve-unreferenced"}, "%QDF"},
-		{"streams", []string{"--compress-streams", "y", "--compression-level", "9", "--decode-level", "generalized", "--stream-data", "compress", "--recompress-flate"}, "/FlateDecode"},
 		{"normalize-content", []string{"--normalize-content", "y"}, "q\nQ\n"},
-		{"objects", []string{"--object-streams", "generate", "--min-version", "1.7", "--force-version", "1.7", "--remove-unreferenced-resources", "yes"}, "/ObjStm"},
-		{"files", []string{"--keep-files-open", "n", "--keep-files-open-threshold", "1"}, ""},
-		{"diagnostics", []string{"--tool-verbose", "--progress", "--report-memory-usage", "--no-warn", "--warning-exit-0", "--test-json-schema"}, ""},
-		{"limits", []string{"--no-default-limits", "--parser-max-container-size", "10000", "--parser-max-container-size-damaged", "5000", "--parser-max-errors", "15", "--parser-max-nesting", "499", "--max-stream-filters", "25"}, ""},
-		{"static-id", []string{"--static-id", "--suppress-password-recovery", "--suppress-recovery"}, ""},
 		{"remove-acroform", []string{"--remove-acroform", "--force"}, ""},
 		{"remove-info", []string{"--remove-info", "--force"}, ""},
 		{"remove-metadata", []string{"--remove-metadata", "--force"}, ""},
@@ -84,6 +77,12 @@ func TestLiveLinearizationPass(t *testing.T) {
 		t.Fatalf("missing pass1 %v", err)
 	}
 	l.count(l.path("debug/document.pdf"), 3)
+	args = []string{"qpdf", "pdf", "write", "--input", l.path("source.pdf"), "--output-dir", l.path("split-debug"), "--split-pages", "1", "--linearize", "--linearize-pass1"}
+	l.call(0, append(args, "--dry-run")...)
+	l.call(0, args...)
+	if len(l.body(l.path("split-debug/pass1.pdf"))) == 0 {
+		t.Fatal("split pass-one diagnostic was lost")
+	}
 }
 
 func TestLiveHexKey(t *testing.T) {

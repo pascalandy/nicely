@@ -35,4 +35,9 @@ Unknown fields are rejected.
 File passwords enter through regular files. They are never command-line password values.
 Diagnostic encryption output can contain document passwords or encryption keys.
 Treat that output as private. qpdf warnings fail unless the caller explicitly suppresses their exit.
+Output validation errors always prevent publication and return QPDF_INVALID_OUTPUT.
+Failed diagnostic commands include the tool report in the error message.
+Write results include tool diagnostics when qpdf emits them.
+Each qpdf invocation has a 60-second limit and a 128 MB captured-output limit.
+This bounds inspection, diagnostic streams, and attachment extraction.
 Static encryption vectors and weak cryptography are for compatibility tests only.

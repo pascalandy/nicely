@@ -5,9 +5,9 @@ import (
 	"errors"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 
-	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -97,14 +97,14 @@ func readList[T any](file string) ([]T, error) {
 	d.DisallowUnknownFields()
 	var rows []T
 	if err = d.Decode(&rows); err != nil {
-		return nil, err
+		return nil, inputError("qpdf.array")
 	}
 	var extra json.RawMessage
 	if err = d.Decode(&extra); !errors.Is(err, io.EOF) {
-		return nil, &Failure{contract.UsageInvalid, path}
+		return nil, inputError("qpdf.array")
 	}
 	if len(rows) == 0 || len(rows) > 1000 {
-		return nil, &Failure{contract.UsageInvalid, path}
+		return nil, inputError("qpdf.array")
 	}
 	return rows, nil
 }
@@ -238,6 +238,9 @@ func globalLimits(call provider.Call) ([]string, error) {
 	}
 	for _, flag := range []string{"parser-max-container-size", "parser-max-container-size-damaged", "parser-max-errors", "parser-max-nesting", "max-stream-filters"} {
 		if value := call.Flags[flag]; value != "" {
+			if _, err := strconv.ParseUint(value, 10, 64); err != nil {
+				return nil, inputError("qpdf.limit_format")
+			}
 			args = append(args, "--"+flag+"="+value)
 		}
 	}
