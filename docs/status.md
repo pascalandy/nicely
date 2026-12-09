@@ -47,6 +47,14 @@ Without `--dry-run`, it runs the task under the ID of `--run-id`, or one that it
 
 [Transcript](status/transcript.md) describes its checks, transcription, replay, and cancellation.
 
+## qpdf
+
+`just install qpdf` installs the provider. `ncly doctor qpdf` checks that qpdf 12.4.2 or later is installed.
+Its commands read a PDF, or write a new PDF with `-o`, and keep the input.
+Each command that writes has a dry run, and replaces a file only with `--force` or a yes in a terminal.
+A password comes from the first line of a file, never from a flag.
+`ncly skill view qpdf` says when to use each command.
+
 ## Runs
 
 `ncly run list` lists the saved runs, newest first, by command path, item key, or start time, without an index. It marks the ones that a process holds now. `ncly run view <run-id>` shows one record, its steps, artifacts, and errors, and whether a process holds it, without starting any work.
