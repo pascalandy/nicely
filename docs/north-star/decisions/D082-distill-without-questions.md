@@ -8,6 +8,7 @@ Decided 2026-12-08. Pascal chose it after six runs of the `nicely-provider` skil
 4. The client moves from step 2 to step 4, with the error map, and covers the jobs of the wave
 5. Before the agent ticks a step, it runs the check of its "Done when" and quotes the result
 6. The tool graph and the `use-nicely` skill name each distilled tool
+7. `just limits` skips the manifest of a provider, because the host reads it whole. The agent never changes a check, its limits, or a decision record
 
 **Why.** A provider serves every end user, so its first wave is each job in scope, unless the human names fewer.
 Each run stopped at another place.
@@ -15,6 +16,8 @@ One run of Codex stopped at step 1 to ask for the test target, and one of Opus w
 Two runs of DeepSeek wrote no client, then reported steps 1 to 3 as done.
 Step 2 ended on "no handler sends a request", which holds while no handler exists.
 On a Mac without `qpdf` or `yq`, each install was one more question.
+In the QA of this change, two runs met the cap of 10,000 bytes on a manifest.
+One exempted the manifest in `tools/`, and the other changed `scripts/install.sh`.
 
 **Revises.** [D081](D081-distillation-first-runs.md), whose third rule asked for the agreement of the human during the run.
 

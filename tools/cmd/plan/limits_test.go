@@ -38,6 +38,8 @@ func TestLimits(t *testing.T) {
 		{"beside the tool graph", "docs/tool-graph/other.toml", "", large, []string{"docs/tool-graph/other.toml holds 2501"}},
 		{"progress record", "providers/qpdf/progress.toml", "", large, nil},
 		{"intake record", "providers/qpdf/intake.toml", "", large, nil},
+		{"provider manifest", "providers/qpdf/manifest.toml", "", large, nil},
+		{"manifest of a nested folder", "providers/qpdf/client/manifest.toml", "", large, []string{"providers/qpdf/client/manifest.toml holds 2501"}},
 		{"beside the records", "providers/qpdf/notes.toml", "", large, []string{"providers/qpdf/notes.toml holds 2501"}},
 		{"record of a nested folder", "providers/qpdf/client/progress.toml", "", large, []string{"providers/qpdf/client/progress.toml holds 2501"}},
 		{"binary", "binary.md", "", "\x00" + long + large, nil},
