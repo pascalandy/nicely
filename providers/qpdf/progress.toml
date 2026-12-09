@@ -137,6 +137,18 @@ tool_version = "12.4.2"
 evidence = "providers/qpdf/transforms_live_test.go:43"
 
 [[jobs]]
+id = "pages-reverse-password"
+source = "qpdf"
+flags = ["--empty", "--pages", "--password"]
+class = "command"
+command = "qpdf pdf write"
+wave = 1
+status = "tested"
+owner = "qpdf-c521"
+tool_version = "12.4.2"
+evidence = "providers/qpdf/pages_live_test.go:21"
+
+[[jobs]]
 id = "collate"
 source = "qpdf"
 flags = ["--collate"]
@@ -146,7 +158,7 @@ status = "tested"
 use = "collate with --pages"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:20"
+evidence = "providers/qpdf/pages_live_test.go:21"
 
 [[jobs]]
 id = "completion-bash"
@@ -347,7 +359,7 @@ status = "tested"
 use = "source for pages"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:20"
+evidence = "providers/qpdf/pages_live_test.go:21"
 
 [[jobs]]
 id = "filename"
@@ -455,7 +467,7 @@ status = "tested"
 use = "source pages for underlay/overlay"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:28"
+evidence = "providers/qpdf/pages_live_test.go:29"
 
 [[jobs]]
 id = "generate-appearances"
@@ -932,7 +944,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:28"
+evidence = "providers/qpdf/pages_live_test.go:29"
 
 [[jobs]]
 id = "owner-password"
@@ -956,7 +968,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:20"
+evidence = "providers/qpdf/pages_live_test.go:21"
 
 [[jobs]]
 id = "parser-max-container-size"
@@ -1016,7 +1028,7 @@ status = "tested"
 use = "password for encrypted file"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:20"
+evidence = "providers/qpdf/pages_live_test.go:21"
 
 [[jobs]]
 id = "password-file"
@@ -1131,7 +1143,7 @@ status = "tested"
 use = "page range"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:20"
+evidence = "providers/qpdf/pages_live_test.go:21"
 
 [[jobs]]
 id = "raw-stream-data"
@@ -1263,7 +1275,7 @@ status = "tested"
 use = "overlay/underlay pages to repeat"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:28"
+evidence = "providers/qpdf/pages_live_test.go:29"
 
 [[jobs]]
 id = "replace"
@@ -1323,7 +1335,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:35"
+evidence = "providers/qpdf/pages_live_test.go:36"
 
 [[jobs]]
 id = "set-page-labels"
@@ -1335,7 +1347,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:49"
+evidence = "providers/qpdf/pages_live_test.go:50"
 
 [[jobs]]
 id = "show-attachment"
@@ -1450,7 +1462,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:59"
+evidence = "providers/qpdf/pages_live_test.go:60"
 
 [[jobs]]
 id = "static-aes-iv"
@@ -1534,7 +1546,7 @@ status = "tested"
 use = "destination pages for underlay/overlay"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:28"
+evidence = "providers/qpdf/pages_live_test.go:29"
 
 [[jobs]]
 id = "underlay"
@@ -1546,7 +1558,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/pages_live_test.go:28"
+evidence = "providers/qpdf/pages_live_test.go:29"
 
 [[jobs]]
 id = "update-from-json"

@@ -10,7 +10,8 @@ import (
 func TestLivePagesAndLayers(t *testing.T) {
 	l := newLive(t)
 	source := l.path("source.pdf")
-	pages := l.jsonFile("pages.json", []map[string]string{{"file": source, "range": "z-1"}, {"file": source, "range": "1,3", "password_file": l.path("user.txt")}})
+	protected := l.write("protected-pages.pdf", "--encrypt", "--user-password-file", l.path("user.txt"), "--owner-password-file", l.path("owner.txt"))
+	pages := l.jsonFile("pages.json", []map[string]string{{"file": source, "range": "z-1"}, {"file": protected, "range": "1,3", "password_file": l.path("user.txt")}})
 	args := []string{"qpdf", "pdf", "write", "--empty", "--pages-file", pages, "--collate", "1", "--output", l.path("merged.pdf")}
 	l.call(0, append(args, "--dry-run")...)
 	l.call(0, args...)
@@ -20,7 +21,7 @@ func TestLivePagesAndLayers(t *testing.T) {
 		t.Fatalf("wrong page selection or collate order %v", rotations)
 	}
 	for _, kind := range []string{"overlay", "underlay"} {
-		layers := l.jsonFile(kind+".json", []map[string]string{{"file": source, "from": "1", "to": "1-z", "repeat": "1", "password_file": l.path("user.txt")}})
+		layers := l.jsonFile(kind+".json", []map[string]string{{"file": protected, "from": "1", "to": "1-z", "repeat": "1", "password_file": l.path("user.txt")}})
 		file := l.write(kind+".pdf", "--"+kind+"-file", layers)
 		l.count(file, 3)
 		_, forms := pdfStructure(l, file)
