@@ -499,12 +499,14 @@ kind = "api"
 collections = ["image"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
 
 [tool.Unsplash]
 kind = "api"
 collections = ["image"]
 evidence = "raycast 39,887 (Unsplash Search)"
 status = "candidate"
+access = "account"
 
 [collection.photo]
 label = "Photo library"
@@ -714,6 +716,7 @@ kind = "api"
 collections = ["pdf"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
 
 [collection.audio]
 label = "Audio"
@@ -818,6 +821,7 @@ collections = ["audio"]
 evidence = "provider: `ncly transcript`"
 status = "distilled"
 provider = "transcript"
+access = "paid"
 
 [tool.kid3-cli]
 kind = "cli"
@@ -931,12 +935,14 @@ kind = "api"
 collections = ["music"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.Spotify]
 kind = "api"
 collections = ["music"]
 evidence = "raycast 537,691 (Spotify Player)"
 status = "candidate"
+access = "paid"
 
 [tool."Apple Music"]
 kind = "os"
@@ -968,30 +974,35 @@ kind = "api"
 collections = ["movie"]
 evidence = "pilot 2 of D073"
 status = "candidate"
+access = "account"
 
 [tool.Plex]
 kind = "api"
 collections = ["movie"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool."Radarr and Sonarr"]
 kind = "api"
 collections = ["movie"]
 evidence = "list (Managarr)"
 status = "candidate"
+access = "account"
 
 [tool.TMDB]
 kind = "api"
 collections = ["movie"]
 evidence = "unverified; raycast 15,854 (IMDb Search)"
 status = "candidate"
+access = "account"
 
 [tool.Trakt]
 kind = "api"
 collections = ["movie"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [collection.document]
 label = "Document"
@@ -1270,6 +1281,7 @@ kind = "api"
 collections = ["spreadsheet"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [collection.text]
 label = "Text"
@@ -1345,18 +1357,21 @@ kind = "api"
 collections = ["text"]
 evidence = "raycast 66,104 (Deepcast)"
 status = "candidate"
+access = "paid"
 
 [tool."Google Translate"]
 kind = "api"
 collections = ["text"]
 evidence = "raycast 543,154 (Google Translate)"
 status = "candidate"
+access = "paid"
 
 [tool.ElevenLabs]
 kind = "api"
 collections = ["text"]
 evidence = "brew 78,789 (#236, `sag`)"
 status = "candidate"
+access = "account"
 
 [tool.say]
 kind = "os"
@@ -1412,6 +1427,7 @@ kind = "api"
 collections = ["calc"]
 evidence = "unverified; raycast 21,559 (Currency Exchange)"
 status = "candidate"
+access = "open"
 
 [tool.units]
 kind = "os"
@@ -2122,18 +2138,42 @@ kind = "api"
 collections = ["web"]
 evidence = "unverified; raycast 162,093 (Google Search)"
 status = "candidate"
+access = "paid"
 
 [tool.Wikipedia]
 kind = "api"
 collections = ["web"]
 evidence = "raycast 47,795 (Wikipedia)"
 status = "candidate"
+access = "open"
 
 [tool."YouTube Data"]
 kind = "api"
 collections = ["web"]
 evidence = "raycast 118,423 (YouTube Search)"
 status = "candidate"
+access = "account"
+
+[tool.Tavily]
+kind = "api"
+collections = ["web"]
+evidence = "used"
+status = "candidate"
+access = "account"
+
+[tool.Firecrawl]
+kind = "api"
+collections = ["web"]
+evidence = "used"
+status = "candidate"
+access = "account"
+
+[tool.Exa]
+kind = "api"
+collections = ["web"]
+evidence = "used"
+status = "candidate"
+access = "account"
 
 [collection.browser]
 label = "Browser"
@@ -2171,6 +2211,7 @@ kind = "api"
 collections = ["browser"]
 evidence = "raycast 44,441 (Raindrop.io)"
 status = "candidate"
+access = "account"
 
 [tool.Safari]
 kind = "os"
@@ -2198,12 +2239,14 @@ kind = "api"
 collections = ["weather"]
 evidence = "raycast 45,225 (Weather)"
 status = "candidate"
+access = "open"
 
 [tool.Open-Meteo]
 kind = "api"
 collections = ["weather"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.map]
 label = "Map"
@@ -2247,18 +2290,21 @@ kind = "api"
 collections = ["map"]
 evidence = "raycast 56,357 (Google Maps Search)"
 status = "candidate"
+access = "paid"
 
 [tool.Nominatim]
 kind = "api"
 collections = ["map"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.OSRM]
 kind = "api"
 collections = ["map"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool."Apple Maps"]
 kind = "os"
@@ -2409,6 +2455,7 @@ kind = "api"
 collections = ["security"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.Keychain]
 kind = "os"
@@ -2526,24 +2573,28 @@ kind = "api"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool."AdGuard Home"]
 kind = "api"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.OpenWrt]
 kind = "api"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.ipinfo]
 kind = "api"
 collections = ["network"]
 evidence = "unverified; raycast 51,387 (MyIP) and 29,440 (IP Geolocation)"
 status = "candidate"
+access = "open"
 
 [tool."networksetup and nmcli"]
 kind = "os"
@@ -3242,6 +3293,7 @@ kind = "api"
 collections = ["mail"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool."Apple Mail"]
 kind = "os"
@@ -3385,12 +3437,14 @@ kind = "api"
 collections = ["notes"]
 evidence = "raycast 306,528 (Notion)"
 status = "candidate"
+access = "account"
 
 [tool.Craft]
 kind = "api"
 collections = ["notes"]
 evidence = "raycast 15,715 (Craft)"
 status = "candidate"
+access = "account"
 
 [collection.tasks]
 label = "Tasks"
@@ -3458,6 +3512,7 @@ kind = "api"
 collections = ["tasks"]
 evidence = "raycast 103,108 (Todoist)"
 status = "candidate"
+access = "account"
 
 [tool.TickTick]
 kind = "api"
@@ -3470,24 +3525,28 @@ kind = "api"
 collections = ["tasks"]
 evidence = "raycast 12,378 (Google Tasks)"
 status = "candidate"
+access = "account"
 
 [tool.Trello]
 kind = "api"
 collections = ["tasks"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.Asana]
 kind = "api"
 collections = ["tasks"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.Toggl]
 kind = "api"
 collections = ["tasks"]
 evidence = "raycast 15,220 (Toggl Track)"
 status = "candidate"
+access = "account"
 
 [collection.chat]
 label = "Chat"
@@ -3525,6 +3584,7 @@ kind = "api"
 collections = ["chat"]
 evidence = "raycast 371,584 (Slack)"
 status = "candidate"
+access = "account"
 
 [tool.Discord]
 kind = "api"
@@ -3537,6 +3597,7 @@ kind = "api"
 collections = ["chat"]
 evidence = "list"
 status = "candidate"
+access = "account"
 
 [tool."Microsoft Teams"]
 kind = "api"
@@ -3566,18 +3627,21 @@ kind = "api"
 collections = ["social"]
 evidence = "list"
 status = "candidate"
+access = "account"
 
 [tool.X]
 kind = "api"
 collections = ["social"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
 
 [tool.Reddit]
 kind = "api"
 collections = ["social"]
 evidence = "raycast 25,993 (Reddit Search)"
 status = "candidate"
+access = "account"
 
 [collection.meeting]
 label = "Meeting"
@@ -3593,12 +3657,14 @@ kind = "api"
 collections = ["meeting"]
 evidence = "raycast 127,032 (Zoom)"
 status = "candidate"
+access = "account"
 
 [tool."Google Meet"]
 kind = "api"
 collections = ["meeting"]
 evidence = "raycast 40,565 (Google Meet)"
 status = "candidate"
+access = "account"
 
 [tool.FaceTime]
 kind = "os"
@@ -3656,3 +3722,4 @@ kind = "api"
 collections = ["money"]
 evidence = "unverified"
 status = "candidate"
+access = "account"

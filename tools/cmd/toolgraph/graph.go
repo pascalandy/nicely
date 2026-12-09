@@ -12,10 +12,11 @@ import (
 // graphFile is the tool graph of D079. The README.md beside it describes its keys.
 const graphFile = "docs/tool-graph/graph.toml"
 
-// The values of a tool's kind and status, and the platforms of an install, each in the order of a count.
+// The values of a tool's kind, status, and access, and the platforms of an install, each in the order of a count.
 var (
 	kinds     = []string{"cli", "api", "os"}
 	statuses  = []string{"distilled", "candidate"}
+	accesses  = []string{"open", "account", "paid"} // a tool may leave its access out, and a count names it unknown
 	platforms = []string{"macos", "linux"}
 )
 
@@ -43,6 +44,7 @@ type tool struct {
 	Evidence    string             `toml:"evidence"`
 	Status      string             `toml:"status"`
 	Provider    string             `toml:"provider"` // the provider of a distilled tool
+	Access      string             `toml:"access"`   // empty while nobody verified what the tool asks of its user
 	Install     map[string]install `toml:"install"`  // by platform
 }
 
@@ -149,6 +151,9 @@ func (g graph) toolProblems(t tool) []string {
 	}
 	oneOf("kind", t.Kind, kinds)
 	oneOf("status", t.Status, statuses)
+	if t.Access != "" {
+		oneOf("access", t.Access, accesses)
+	}
 	if t.Evidence == "" {
 		problem("lacks the required key %q", "evidence")
 	}

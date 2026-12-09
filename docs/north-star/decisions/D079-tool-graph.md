@@ -8,6 +8,7 @@ That record is the [tool graph](../../tool-graph/README.md), the one file `docs/
 - The `collections` key of a tool names the collections that it serves, its main collection first
 - The `status` key of a tool is `candidate` or `distilled`, and a distilled tool names its `provider`
 - The `install` tables of a tool say how it gets onto macOS and Linux, and `with` names the tool that installs it
+- The `access` key of a tool says whether it answers anyone, needs a free account, or needs a payment method
 
 The graph records scope and state only: it holds no plan, no rank, and no priority.
 The tool graph is not the dependency graph of providers that [D078](D078-install-with-consent.md) names.
@@ -18,7 +19,7 @@ The issues now follow the graph: `just tool-issues` renders each body from it, a
 
 `just tool-graph` checks the file and shows it, and `just check` runs the same check through `just test`.
 The file is exempt from the size limit of `just limits`, whose rules name it.
-An install enters the graph only after its author verifies it, never from memory.
+An install or an access enters the graph only after its author verifies it, never from memory.
 The install of `brew` is the command that brew.sh shows, and it is the root of each install chain of macOS.
 
 The check looks for no folder under `providers/` for a `provider` name.
@@ -29,6 +30,8 @@ An agent reads a file of the repository without a network call, and a pull reque
 TOML is the data language of the repository, and it allows comments.
 A table keyed by name makes TOML itself refuse a collection or a tool that appears twice.
 A name is enough for an edge, and the check proves that each edge reaches a node and that no install chain loops.
+Pascal added `access` on 2026-12-08: a person who will not pay must find the free tool before the paid one.
+A kind does not say it, because a web service can be open, such as Open-Meteo, and a paid one needs a key.
 
 **Rejected.** One file per collection, which spreads the graph over 37 files.
 JSON, which allows no comment and is not the data language of the repository.

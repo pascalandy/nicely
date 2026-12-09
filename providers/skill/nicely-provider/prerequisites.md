@@ -15,6 +15,10 @@ Find how the tool lets a caller in, then follow one branch:
 - **The login of the tool itself.** Declare no key. The human logs in outside `ncly`, and the provider never starts an interactive login. Its status command probes the login with a call that only reads, as [Status command](../../../docs/north-star/contract/status-command.md) defines. A failed probe is a failed check with an own code of exit 78, whose hint names the login command
 - **OAuth with a refresh token that rotates.** Stop and tell the human. Version 1 has no place to write the new token back
 
+Read the `access` of the tool in `docs/tool-graph/graph.toml`, as its README defines it.
+When the graph has no access for the tool, verify it on the pricing page of the tool, and write it in the graph.
+When the access is `paid`, say in the message of step 1 that live tests may bill.
+
 ## A service without a sandbox
 
 This rule applies with each access branch. Under `Consent`, or once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`. No live test runs it, and its `last_failure` names the missing sandbox. Step 6 deletes no entity on such a service.

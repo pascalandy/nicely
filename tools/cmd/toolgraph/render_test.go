@@ -34,10 +34,10 @@ const videoBody = "## Collection\n\n" +
 	"A person asks to: convert, trim.\n\n" +
 	"## Tools\n\n" +
 	"The order is not a ranking. Nothing here is prioritized, and no candidate is promised.\n\n" +
-	"| Tool | Kind | Evidence | Status |\n|---|---|---|---|\n" +
-	"| ffmpeg | cli | list | candidate |\n" +
-	"| HandBrakeCLI | cli | list | distilled |\n" +
-	"| rembg | cli | unverified | candidate |\n\n" +
+	"| Tool | Kind | Access | Evidence | Status |\n|---|---|---|---|---|\n" +
+	"| ffmpeg | cli | unknown | list | candidate |\n" +
+	"| HandBrakeCLI | cli | unknown | list | distilled |\n" +
+	"| rembg | cli | unknown | unverified | candidate |\n\n" +
 	"## Notes\n\n- ffmpeg also serves audio\n\n" +
 	legend + "\n\nRendered from `docs/tool-graph/graph.toml` by `just tool-issues`. Change the graph, not this issue.\n"
 
@@ -53,7 +53,7 @@ func TestCollectionBody(t *testing.T) {
 		t.Errorf("the body of video: %v\n%s", err, got)
 	}
 	got, err = g.collectionBody(g.collections[1], legend)
-	for _, want := range []string{"`audio` (Audio) holds 4 tools: 2 cli, 1 api, 1 os.", "|---|---|---|---|\n| uv | cli | list | candidate |\n", "\n## Notes\n\n- None yet\n\n## How to read"} {
+	for _, want := range []string{"`audio` (Audio) holds 4 tools: 2 cli, 1 api, 1 os.", "|---|---|---|---|---|\n| uv | cli | unknown | list | candidate |\n", "| Deepgram | api | paid | unverified | candidate |\n", "\n## Notes\n\n- None yet\n\n## How to read"} {
 		if err != nil || !strings.Contains(got, want) {
 			t.Errorf("the body of audio lacks %q: %v\n%s", want, err, got)
 		}

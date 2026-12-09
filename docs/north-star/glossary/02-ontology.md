@@ -206,6 +206,8 @@
 - Tool
   - Id: `distill:Tool`
   - Kind: entity
+  - Attributes: access `distill:access`
+  - Values: open `distill:Open`, account `distill:Account`, paid `distill:Paid`
   - Note: [D074](../decisions/D074-distillation-scope.md) sets the kinds of tool
 - Tool graph
   - Id: `distill:ToolGraph`

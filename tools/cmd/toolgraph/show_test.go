@@ -15,6 +15,7 @@ func TestSummaryCountsStatusKindAndChains(t *testing.T) {
 	want := `docs/tool-graph/graph.toml holds 2 collections and 7 tools
 status  1 distilled, 6 candidate, still to do
 kind    5 cli, 1 api, 1 os
+access  0 open, 0 account, 1 paid, 6 unknown
 macos   4 tools have an install: 4 chains reach a root, and 0 reach none. 3 tools have no install
 linux   1 tools have an install: 1 chains reach a root, and 0 reach none. 6 tools have no install
 `
@@ -55,7 +56,7 @@ linux
 		"pacman": `pacman: os, candidate, in audio
   ships with a system, so it has no install. The graph does not say which system
 `,
-		"Deepgram": `Deepgram: api, candidate, in audio
+		"Deepgram": `Deepgram: api, candidate, access paid, in audio
   a web service, so it has no install
 `,
 		"HandBrakeCLI": `HandBrakeCLI: cli, distilled by the provider video, in video

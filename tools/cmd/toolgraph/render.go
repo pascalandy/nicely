@@ -39,11 +39,11 @@ func (g graph) mainTools(id string) []tool {
 
 // collectionBody renders the issue of one collection: its sentence, its tools, its notes, and the legend.
 func (g graph) collectionBody(c collection, legend string) (string, error) {
-	type row struct{ Name, Kind, Evidence, Status string }
+	type row struct{ Name, Kind, Access, Evidence, Status string }
 	tools := g.mainTools(c.id)
 	var rows []row
 	for _, t := range tools {
-		rows = append(rows, row{t.name, t.Kind, t.Evidence, t.Status})
+		rows = append(rows, row{t.name, t.Kind, t.Access, t.Evidence, t.Status})
 	}
 	return render("collection", struct {
 		collection

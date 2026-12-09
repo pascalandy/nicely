@@ -3,7 +3,7 @@
 This folder answers one question: which tools could Nicely distill, which are distilled, and how does each one install?
 [graph.toml](graph.toml) is the whole answer, in one file.
 [D079](../north-star/decisions/D079-tool-graph.md) records why.
-The [glossary](../north-star/glossary/01-taxonomy.md#distillation-distill) defines tool graph, collection, and candidate.
+The [glossary](../north-star/glossary/01-taxonomy/distillation.md) defines tool graph, collection, candidate, and access.
 
 The graph records scope and state only.
 It holds no plan, no rank, and no priority.
@@ -11,7 +11,7 @@ The order of the tools in the file is not a ranking.
 
 ## See the graph
 
-`just tool-graph` checks the file, then counts the tools by status, by kind, and by install chain.
+`just tool-graph` checks the file, then counts the tools by status, by kind, by access, and by install chain.
 `just tool-graph <tool>` prints the install chain of one tool on each platform, one tool per line.
 A tool of kind `os` without an install prints no platform, because the graph does not say on which system it ships.
 A tool of kind `api` without an install prints that it is a web service.
@@ -67,7 +67,22 @@ It passes the test "I have a ___ and I want to ...".
 | `evidence` | Why the tool is here, in the marks below |
 | `status` | `candidate` while no provider distills the tool, then `distilled` |
 | `provider` | The name of the provider. Required for a distilled tool, and refused for a candidate |
+| `access` | Optional. What the tool asks of the person who uses it, in the values below |
 | `install` | Optional. How the tool gets onto a machine, in one table per platform |
+
+An access says what a person needs before the tool answers.
+With it, an agent offers a free tool first and never surprises a person with a bill:
+
+| Value of `access` | Meaning |
+|---|---|
+| `open` | The tool answers without an account and without a key |
+| `account` | The tool needs an account, a key, or the login of a server of the person. A free plan with no end date and no payment method serves its main collection |
+| `paid` | The tool needs a payment method or a paid plan before it serves its main collection. A trial or a monthly credit may come first |
+
+Write an access only after you verify it on the pricing page or in the documentation of the tool, never from memory.
+A tool without an access is unknown, not free, and `just tool-graph` counts it as unknown.
+When the tool offers several plans, its access is the cheapest plan that serves its main collection.
+The first accesses come from the pricing pages and documentation read on 2026-12-08.
 
 A table `[tool.<name>.install.macos]` or `[tool.<name>.install.linux]` holds two keys:
 
@@ -97,6 +112,7 @@ The first installs come from three checks of 2026-12-06:
 | `menu` | A converter site offers the task on its menu |
 | `list` | Named in `agarrharr/awesome-cli-apps` or `toolleeo/awesome-cli-apps-in-a-csv` |
 | `provider` | A Nicely provider already wraps it |
+| `used` | The maintainer uses it today through an agent skill, outside Nicely |
 | `unverified` | Named from the agent's memory. Confirm that it exists and is maintained before it is prioritized |
 
 Kinds: `cli` is a command-line program, `api` is a web service, and `os` is a command or an application that ships with macOS or Linux.

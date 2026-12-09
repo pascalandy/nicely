@@ -14,7 +14,8 @@ func TestRepositoryToolGraph(t *testing.T) {
 	}
 }
 
-// valid is a graph that breaks no rule. HandBrakeCLI and Deepgram have no install, which is unknown and not wrong.
+// valid is a graph that breaks no rule. HandBrakeCLI and Deepgram have no install, and every tool but Deepgram has no access,
+// which is unknown and not wrong.
 const valid = `# A comment.
 [collection.video]
 label = "Video"
@@ -90,6 +91,7 @@ kind = "api"
 collections = ["audio"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
 `
 
 func repository(text string) fstest.MapFS {
@@ -108,8 +110,8 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 	cases := []struct{ name, text, want string }{
 		{"a file that does not parse", edit(`label = "Video"`, `label = "Video`), file + "the file does not parse: toml: line 3"},
 		{"a value of the wrong type", edit("issue = 1", `issue = "1"`), file + "the file does not parse: toml: line 6"},
-		{"a tool name twice", valid + "\n[tool.ffmpeg]\nkind = \"cli\"\n", file + "the file does not parse: toml: line 77 (last key \"tool\"): Key 'tool.ffmpeg' has already been defined"},
-		{"a collection ID twice", valid + "\n[collection.audio]\nlabel = \"Sound\"\n", file + "the file does not parse: toml: line 77 (last key \"collection\"): Key 'collection.audio' has already been defined"},
+		{"a tool name twice", valid + "\n[tool.ffmpeg]\nkind = \"cli\"\n", file + "the file does not parse: toml: line 78 (last key \"tool\"): Key 'tool.ffmpeg' has already been defined"},
+		{"a collection ID twice", valid + "\n[collection.audio]\nlabel = \"Sound\"\n", file + "the file does not parse: toml: line 78 (last key \"collection\"): Key 'collection.audio' has already been defined"},
 		{"an unknown key", edit(`provider = "video"`, "provider = \"video\"\nprovder = \"video\""), file + `the key "tool.HandBrakeCLI.provder" is unknown`},
 		{"a collection without label", edit("label = \"Video\"\n", ""), file + `the collection "video" lacks the required key "label"`},
 		{"a collection without have", edit("have = \"a video\"\n", ""), file + `the collection "video" lacks the required key "have"`},
@@ -119,6 +121,7 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 		{"an issue twice", edit("notes = []", "notes = []\nissue = 1"), file + `the collections "video" and "audio" have the same issue 1`},
 		{"a tool without kind", edit("kind = \"api\"\n", ""), file + `the tool "Deepgram" lacks the required key "kind"`},
 		{"a kind outside the three values", edit(`kind = "api"`, `kind = "API"`), file + `the tool "Deepgram" has the kind "API", which must be one of cli, api, os`},
+		{"an access outside the three values", edit(`access = "paid"`, `access = "free"`), file + `the tool "Deepgram" has the access "free", which must be one of open, account, paid`},
 		{"a tool without evidence", edit("evidence = \"unverified\"\nstatus = \"candidate\"\n\n[tool.rembg.install", "status = \"candidate\"\n\n[tool.rembg.install"), file + `the tool "rembg" lacks the required key "evidence"`},
 		{"a tool without status", edit("evidence = \"unverified\"\nstatus = \"candidate\"\n\n[tool.rembg.install", "evidence = \"unverified\"\n\n[tool.rembg.install"), file + `the tool "rembg" lacks the required key "status"`},
 		{"a status outside the two values", edit("evidence = \"unverified\"\nstatus = \"candidate\"\n\n[tool.rembg.install", "evidence = \"unverified\"\nstatus = \"planned\"\n\n[tool.rembg.install"), file + `the tool "rembg" has the status "planned", which must be one of distilled, candidate`},

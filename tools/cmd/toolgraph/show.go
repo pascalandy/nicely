@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -26,6 +27,12 @@ func (g graph) summary() string {
 	fmt.Fprintf(&b, "%s holds %d collections and %d tools\n", graphFile, len(g.collections), len(g.tools))
 	fmt.Fprintf(&b, "status  %s, still to do\n", tally(g.tools, statuses, func(t tool) string { return t.Status }))
 	fmt.Fprintf(&b, "kind    %s\n", tally(g.tools, kinds, func(t tool) string { return t.Kind }))
+	fmt.Fprintf(&b, "access  %s\n", tally(g.tools, append(slices.Clone(accesses), "unknown"), func(t tool) string {
+		if t.Access == "" {
+			return "unknown" // nobody verified it yet
+		}
+		return t.Access
+	}))
 	for _, platform := range platforms {
 		ends := map[string]int{}
 		for _, t := range g.tools {
@@ -47,6 +54,9 @@ func (g graph) describe(t tool) string {
 	fmt.Fprintf(&b, "%s: %s, %s", t.name, t.Kind, t.Status)
 	if t.Provider != "" {
 		fmt.Fprintf(&b, " by the provider %s", t.Provider)
+	}
+	if t.Access != "" {
+		fmt.Fprintf(&b, ", access %s", t.Access)
 	}
 	fmt.Fprintf(&b, ", in %s\n", strings.Join(t.Collections, ", "))
 	if t.Kind == "os" && len(t.Install) == 0 {

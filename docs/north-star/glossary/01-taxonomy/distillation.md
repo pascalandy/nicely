@@ -2,6 +2,14 @@
 
 This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the terms of the Distillation context.
 
+- Access
+  - Def: what a tool asks of the person who uses it, in the tool graph
+  - Values:
+    - open: no account and no key
+    - account: a free account or key, with no payment method
+    - paid: a payment method or a paid plan
+  - Is not: the credentials that a provider receives, which [Keys](../../contract/keys.md) defines
+  - Why: D079
 - Candidate
   - Def: a tool of the tool graph that no provider distills yet
 - Collection
@@ -34,7 +42,7 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
   - Avoid: wrapped program
   - Is not: an MCP tool; an AI tool; a worker; a service
 - Tool graph
-  - Def: the record of each tool that Nicely could distill, with its collections, status, and install, in `docs/tool-graph/`
+  - Def: the record of each tool that Nicely could distill, with its collections, status, access, and install, in `docs/tool-graph/`
   - Avoid: tool catalog
   - Is not: a catalog, which holds translated text; a plan or a ranking
   - Why: D079

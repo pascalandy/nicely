@@ -10,9 +10,9 @@ A person asks to: {{.Asks}}.
 
 The order is not a ranking. Nothing here is prioritized, and no candidate is promised.
 
-| Tool | Kind | Evidence | Status |
-|---|---|---|---|
-{{range .Tools}}| {{cell .Name}} | {{.Kind}} | {{cell .Evidence}} | {{.Status}} |
+| Tool | Kind | Access | Evidence | Status |
+|---|---|---|---|---|
+{{range .Tools}}| {{cell .Name}} | {{.Kind}} | {{or .Access "unknown"}} | {{cell .Evidence}} | {{.Status}} |
 {{end}}
 ## Notes
 
