@@ -15,8 +15,8 @@ A ranking is a recommendation, so it never enters the graph.
 
 Use each level as follows:
 
-- A task that one tool serves gets a provider named after that tool, as [D071](D071-tool-named-providers.md) decides. It has no ladder
-- A task that two or more distilled tools serve gets one command, such as `ncly web search`. Its provider takes the name of its job, as D071 allows for `transcript`. That command declares a ladder
+- A task that one tool serves stays a command of the provider named after that tool, as [D071](D071-tool-named-providers.md) decides. It has no ladder
+- A task that two or more distilled tools serve gets one command, such as `ncly web search`. Its provider takes a one-word job name, as D071 allows for a first-party provider that spans several tools, such as `transcript`. That command declares a ladder
 - A ladder lists its levels in order. Each level names one tool and calls the provider of that tool, so each key reaches only the provider that a human granted it to
 - The command starts at the level that its task needs. Nicely climbs one level when a level is unavailable or fails mechanically: a missing provider, a missing grant, a refusal, or an empty result
 - Nicely never judges whether a result is good enough. The answer names the next level and its command, and the agent decides whether to climb

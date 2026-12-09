@@ -103,7 +103,7 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
   - Cardinality: 1
 - Ladder lists Tool
   - Id: `distill:levels`
-  - Cardinality: 1..*
+  - Cardinality: 2..*
   - Note: in order, the first is level 1
 - Task becomes `core:Command`
   - Id: `distill:serves`
