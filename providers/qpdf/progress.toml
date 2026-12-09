@@ -1,0 +1,1658 @@
+skill = "fd0fea99ad1a77ab35d85a58947c299bb55459f7"
+
+[[waves]]
+id = 1
+chosen = "Jobs: all"
+
+[[jobs]]
+id = "rewrite"
+source = "qpdf"
+flags = []
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:20"
+
+[[jobs]]
+id = "check"
+source = "qpdf"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "qpdf check"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:43"
+
+[[jobs]]
+id = "check-linearization"
+source = "qpdf"
+flags = ["--check-linearization"]
+class = "command"
+wave = 1
+command = "qpdf linearization check"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:70"
+
+[[jobs]]
+id = "show-linearization"
+source = "qpdf"
+flags = ["--show-linearization"]
+class = "command"
+wave = 1
+command = "qpdf linearization show"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:102"
+
+[[jobs]]
+id = "show-encryption"
+source = "qpdf"
+flags = ["--show-encryption"]
+class = "command"
+wave = 1
+command = "qpdf encryption show"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:134"
+
+[[jobs]]
+id = "show-encryption-key"
+source = "qpdf"
+flags = ["--show-encryption", "--show-encryption-key"]
+class = "command"
+wave = 1
+command = "qpdf encryption show"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:139"
+
+[[jobs]]
+id = "is-encrypted"
+source = "qpdf"
+flags = ["--is-encrypted"]
+class = "command"
+wave = 1
+command = "qpdf encryption status"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:144"
+
+[[jobs]]
+id = "requires-password"
+source = "qpdf"
+flags = ["--requires-password"]
+class = "command"
+wave = 1
+command = "qpdf password check"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:148"
+
+[[jobs]]
+id = "show-npages"
+source = "qpdf"
+flags = ["--show-npages"]
+class = "command"
+wave = 1
+command = "qpdf pages count"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:75"
+
+[[jobs]]
+id = "show-pages"
+source = "qpdf"
+flags = ["--show-pages"]
+class = "command"
+wave = 1
+command = "qpdf pages list"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:78"
+
+[[jobs]]
+id = "show-pages-images"
+source = "qpdf"
+flags = ["--show-pages", "--with-images"]
+class = "command"
+wave = 1
+command = "qpdf pages list"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:82"
+
+[[jobs]]
+id = "show-xref"
+source = "qpdf"
+flags = ["--show-xref"]
+class = "command"
+wave = 1
+command = "qpdf xref list"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:86"
+
+[[jobs]]
+id = "show-object"
+source = "qpdf"
+flags = ["--show-object"]
+class = "command"
+wave = 1
+command = "qpdf object show"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:90"
+
+[[jobs]]
+id = "stream-filtered"
+source = "qpdf"
+flags = ["--show-object", "--filtered-stream-data"]
+class = "command"
+wave = 1
+command = "qpdf object stream"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:106"
+
+[[jobs]]
+id = "stream-raw"
+source = "qpdf"
+flags = ["--show-object", "--raw-stream-data"]
+class = "command"
+wave = 1
+command = "qpdf object stream"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:109"
+
+[[jobs]]
+id = "list-attachments"
+source = "qpdf"
+flags = ["--list-attachments"]
+class = "command"
+wave = 1
+command = "qpdf attachment list"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:30"
+
+[[jobs]]
+id = "list-attachments-details"
+source = "qpdf"
+flags = ["--list-attachments", "--verbose"]
+class = "command"
+wave = 1
+command = "qpdf attachment list"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:34"
+
+[[jobs]]
+id = "show-attachment"
+source = "qpdf"
+flags = ["--show-attachment"]
+class = "command"
+wave = 1
+command = "qpdf attachment extract"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:40"
+
+[[jobs]]
+id = "add-attachment"
+source = "qpdf"
+flags = ["--add-attachment"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:45"
+
+[[jobs]]
+id = "add-attachment-key"
+source = "qpdf"
+flags = ["--add-attachment", "--key"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:48"
+
+[[jobs]]
+id = "add-attachment-filename"
+source = "qpdf"
+flags = ["--add-attachment", "--filename"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:51"
+
+[[jobs]]
+id = "add-attachment-description"
+source = "qpdf"
+flags = ["--add-attachment", "--description"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:54"
+
+[[jobs]]
+id = "add-attachment-mimetype"
+source = "qpdf"
+flags = ["--add-attachment", "--mimetype"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:57"
+
+[[jobs]]
+id = "add-attachment-creationdate"
+source = "qpdf"
+flags = ["--add-attachment", "--creationdate"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:60"
+
+[[jobs]]
+id = "add-attachment-moddate"
+source = "qpdf"
+flags = ["--add-attachment", "--moddate"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:63"
+
+[[jobs]]
+id = "add-attachment-replace"
+source = "qpdf"
+flags = ["--add-attachment", "--key", "--replace"]
+class = "command"
+wave = 1
+command = "qpdf attachment add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:66"
+
+[[jobs]]
+id = "remove-attachment"
+source = "qpdf"
+flags = ["--remove-attachment"]
+class = "command"
+wave = 1
+command = "qpdf attachment remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:69"
+
+[[jobs]]
+id = "copy-attachments"
+source = "qpdf"
+flags = ["--copy-attachments-from"]
+class = "command"
+wave = 1
+command = "qpdf attachment copy"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:72"
+
+[[jobs]]
+id = "copy-attachments-prefix"
+source = "qpdf"
+flags = ["--copy-attachments-from", "--prefix"]
+class = "command"
+wave = 1
+command = "qpdf attachment copy"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:75"
+
+[[jobs]]
+id = "copy-attachments-password"
+source = "qpdf"
+flags = ["--copy-attachments-from", "--password"]
+class = "command"
+wave = 1
+command = "qpdf attachment copy"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:78"
+
+[[jobs]]
+id = "json"
+source = "qpdf"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:99"
+
+[[jobs]]
+id = "json-key"
+source = "qpdf"
+flags = ["--json", "--json-key"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:105"
+
+[[jobs]]
+id = "json-object"
+source = "qpdf"
+flags = ["--json", "--json-object"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:110"
+
+[[jobs]]
+id = "json-stream-data"
+source = "qpdf"
+flags = ["--json", "--json-stream-data"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:115"
+
+[[jobs]]
+id = "json-stream-prefix"
+source = "qpdf"
+flags = ["--json", "--json-stream-data", "--json-stream-prefix"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:120"
+
+[[jobs]]
+id = "json-output"
+source = "qpdf"
+flags = ["--json-output"]
+class = "command"
+wave = 1
+command = "qpdf json export"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:123"
+
+[[jobs]]
+id = "test-json-schema"
+source = "qpdf"
+flags = ["--json", "--test-json-schema"]
+class = "internal"
+use = "checks the JSON that qpdf json export writes against the schema of qpdf"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:128"
+
+[[jobs]]
+id = "json-input"
+source = "qpdf"
+flags = ["--json-input"]
+class = "command"
+wave = 1
+command = "qpdf json import"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:131"
+
+[[jobs]]
+id = "update-from-json"
+source = "qpdf"
+flags = ["--update-from-json"]
+class = "command"
+wave = 1
+command = "qpdf json update"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_attachment_test.go:136"
+
+[[jobs]]
+id = "pages-select"
+source = "qpdf"
+flags = ["--pages", "--file"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:36"
+
+[[jobs]]
+id = "pages-select-range"
+source = "qpdf"
+flags = ["--pages", "--file", "--range"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:40"
+
+[[jobs]]
+id = "pages-select-empty"
+source = "qpdf"
+flags = ["--empty", "--pages", "--file"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:43"
+
+[[jobs]]
+id = "pages-select-password"
+source = "qpdf"
+flags = ["--pages", "--file", "--password"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:47"
+
+[[jobs]]
+id = "pages-collate"
+source = "qpdf"
+flags = ["--collate", "--pages", "--file"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:50"
+
+[[jobs]]
+id = "keep-files-open"
+source = "qpdf"
+flags = ["--keep-files-open", "--pages", "--file"]
+class = "internal"
+use = "tells qpdf pages select whether to keep each source open"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:54"
+
+[[jobs]]
+id = "keep-files-open-threshold"
+source = "qpdf"
+flags = ["--keep-files-open-threshold", "--pages", "--file"]
+class = "internal"
+use = "sets the count of sources above which qpdf pages select closes them"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:57"
+
+[[jobs]]
+id = "empty"
+source = "qpdf"
+flags = ["--empty"]
+class = "command"
+wave = 1
+command = "qpdf pages select"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:60"
+
+[[jobs]]
+id = "manual-pages-positional"
+source = "qpdf"
+flags = ["--pages"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "manual-pages-empty-password"
+source = "qpdf"
+flags = ["--empty", "--pages", "--password"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "split-pages"
+source = "qpdf"
+flags = ["--split-pages"]
+class = "command"
+wave = 1
+command = "qpdf pages split"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:63"
+
+[[jobs]]
+id = "split-unreferenced"
+source = "qpdf"
+flags = ["--split-pages", "--remove-unreferenced-resources"]
+class = "command"
+wave = 1
+command = "qpdf pages split"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:69"
+
+[[jobs]]
+id = "split-preserve-unreferenced"
+source = "qpdf"
+flags = ["--split-pages", "--preserve-unreferenced-resources"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "rotate"
+source = "qpdf"
+flags = ["--rotate"]
+class = "command"
+wave = 1
+command = "qpdf pages rotate"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:73"
+
+[[jobs]]
+id = "flatten-rotation"
+source = "qpdf"
+flags = ["--flatten-rotation"]
+class = "command"
+wave = 1
+command = "qpdf pages rotate"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:77"
+
+[[jobs]]
+id = "overlay"
+source = "qpdf"
+flags = ["--overlay", "--file"]
+class = "command"
+wave = 1
+command = "qpdf pages overlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:80"
+
+[[jobs]]
+id = "overlay-to"
+source = "qpdf"
+flags = ["--overlay", "--file", "--to"]
+class = "command"
+wave = 1
+command = "qpdf pages overlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:83"
+
+[[jobs]]
+id = "overlay-from"
+source = "qpdf"
+flags = ["--overlay", "--file", "--from"]
+class = "command"
+wave = 1
+command = "qpdf pages overlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:86"
+
+[[jobs]]
+id = "overlay-repeat"
+source = "qpdf"
+flags = ["--overlay", "--file", "--from", "--repeat"]
+class = "command"
+wave = 1
+command = "qpdf pages overlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:89"
+
+[[jobs]]
+id = "overlay-password"
+source = "qpdf"
+flags = ["--overlay", "--file", "--password"]
+class = "command"
+wave = 1
+command = "qpdf pages overlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:92"
+
+[[jobs]]
+id = "underlay"
+source = "qpdf"
+flags = ["--underlay", "--file"]
+class = "command"
+wave = 1
+command = "qpdf pages underlay"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:95"
+
+[[jobs]]
+id = "set-page-labels"
+source = "qpdf"
+flags = ["--set-page-labels"]
+class = "command"
+wave = 1
+command = "qpdf labels set"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:98"
+
+[[jobs]]
+id = "remove-page-labels"
+source = "qpdf"
+flags = ["--remove-page-labels"]
+class = "command"
+wave = 1
+command = "qpdf labels remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_pages_test.go:104"
+
+[[jobs]]
+id = "encrypt"
+source = "qpdf"
+flags = ["--encrypt", "--bits"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:38"
+
+[[jobs]]
+id = "encrypt-user-password"
+source = "qpdf"
+flags = ["--encrypt", "--user-password", "--bits"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:42"
+
+[[jobs]]
+id = "encrypt-owner-password"
+source = "qpdf"
+flags = ["--encrypt", "--owner-password", "--bits"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:46"
+
+[[jobs]]
+id = "encrypt-accessibility"
+source = "qpdf"
+flags = ["--allow-weak-crypto", "--encrypt", "--bits", "--accessibility"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:49"
+
+[[jobs]]
+id = "encrypt-annotate"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--annotate"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:52"
+
+[[jobs]]
+id = "encrypt-assemble"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--assemble"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:55"
+
+[[jobs]]
+id = "encrypt-extract"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--extract"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:58"
+
+[[jobs]]
+id = "encrypt-form"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--form"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:61"
+
+[[jobs]]
+id = "encrypt-modify"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--modify"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:64"
+
+[[jobs]]
+id = "encrypt-modify-other"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--modify-other"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:68"
+
+[[jobs]]
+id = "encrypt-print"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--print"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:72"
+
+[[jobs]]
+id = "encrypt-cleartext-metadata"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--cleartext-metadata"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:75"
+
+[[jobs]]
+id = "encrypt-use-aes"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--use-aes"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:78"
+
+[[jobs]]
+id = "encrypt-force-v4"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--force-V4"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:81"
+
+[[jobs]]
+id = "encrypt-force-r5"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--force-R5"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:84"
+
+[[jobs]]
+id = "encrypt-allow-insecure"
+source = "qpdf"
+flags = ["--encrypt", "--user-password", "--bits", "--allow-insecure"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:87"
+
+[[jobs]]
+id = "encrypt-weak"
+source = "qpdf"
+flags = ["--allow-weak-crypto", "--encrypt", "--bits"]
+class = "command"
+wave = 1
+command = "qpdf encryption add"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:90"
+
+[[jobs]]
+id = "encrypt-positional"
+source = "qpdf"
+flags = ["--encrypt"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "static-aes-iv"
+source = "qpdf"
+flags = ["--static-id", "--static-aes-iv", "--encrypt", "--bits", "--use-aes"]
+class = "internal"
+use = "makes the bytes of qpdf encryption add the same on each run, for tests"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:93"
+
+[[jobs]]
+id = "decrypt"
+source = "qpdf"
+flags = ["--decrypt"]
+class = "command"
+wave = 1
+command = "qpdf encryption remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:99"
+
+[[jobs]]
+id = "password-file"
+source = "qpdf"
+flags = ["--show-npages", "--password-file"]
+class = "internal"
+use = "opens an encrypted input with the password of a file, for each command that reads a PDF"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:153"
+
+[[jobs]]
+id = "copy-encryption"
+source = "qpdf"
+flags = ["--copy-encryption"]
+class = "command"
+wave = 1
+command = "qpdf encryption copy"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:102"
+
+[[jobs]]
+id = "copy-encryption-password"
+source = "qpdf"
+flags = ["--copy-encryption", "--encryption-file-password"]
+class = "command"
+wave = 1
+command = "qpdf encryption copy"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_encryption_test.go:105"
+
+[[jobs]]
+id = "password-mode"
+source = "qpdf"
+flags = ["--requires-password", "--password-mode"]
+class = "internal"
+use = "sets how qpdf password check encodes the password"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:157"
+
+[[jobs]]
+id = "password-is-hex-key"
+source = "qpdf"
+flags = ["--requires-password", "--password-is-hex-key"]
+class = "internal"
+use = "reads the password of qpdf password check as the hex encryption key"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:161"
+
+[[jobs]]
+id = "suppress-password-recovery"
+source = "qpdf"
+flags = ["--requires-password", "--suppress-password-recovery"]
+class = "internal"
+use = "stops qpdf password check from trying other encodings of the password"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:164"
+
+[[jobs]]
+id = "object-streams"
+source = "qpdf"
+flags = ["--object-streams"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:23"
+
+[[jobs]]
+id = "compress-streams"
+source = "qpdf"
+flags = ["--compress-streams"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:26"
+
+[[jobs]]
+id = "decode-level"
+source = "qpdf"
+flags = ["--decode-level"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:31"
+
+[[jobs]]
+id = "stream-data"
+source = "qpdf"
+flags = ["--stream-data"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "recompress-flate"
+source = "qpdf"
+flags = ["--recompress-flate"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:36"
+
+[[jobs]]
+id = "compression-level"
+source = "qpdf"
+flags = ["--recompress-flate", "--compression-level"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:41"
+
+[[jobs]]
+id = "normalize-content"
+source = "qpdf"
+flags = ["--normalize-content"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:46"
+
+[[jobs]]
+id = "coalesce-contents"
+source = "qpdf"
+flags = ["--coalesce-contents"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:50"
+
+[[jobs]]
+id = "newline-before-endstream"
+source = "qpdf"
+flags = ["--newline-before-endstream"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:55"
+
+[[jobs]]
+id = "preserve-unreferenced"
+source = "qpdf"
+flags = ["--preserve-unreferenced"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:59"
+
+[[jobs]]
+id = "min-version"
+source = "qpdf"
+flags = ["--min-version"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:62"
+
+[[jobs]]
+id = "force-version"
+source = "qpdf"
+flags = ["--force-version"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:65"
+
+[[jobs]]
+id = "qdf"
+source = "qpdf"
+flags = ["--qdf"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:68"
+
+[[jobs]]
+id = "no-original-object-ids"
+source = "qpdf"
+flags = ["--qdf", "--no-original-object-ids"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:72"
+
+[[jobs]]
+id = "linearize"
+source = "qpdf"
+flags = ["--linearize"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:75"
+
+[[jobs]]
+id = "linearize-pass1"
+source = "qpdf"
+flags = ["--linearize", "--linearize-pass1"]
+class = "internal"
+use = "writes the first pass of qpdf rewrite --linearize to a file, to debug qpdf"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:78"
+
+[[jobs]]
+id = "remove-restrictions"
+source = "qpdf"
+flags = ["--remove-restrictions"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:83"
+
+[[jobs]]
+id = "replace-input"
+source = "qpdf"
+flags = ["--replace-input"]
+class = "command"
+wave = 1
+command = "qpdf rewrite"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:125"
+
+[[jobs]]
+id = "deterministic-id"
+source = "qpdf"
+flags = ["--deterministic-id"]
+class = "internal"
+use = "makes the ID of the file of qpdf rewrite depend only on its content"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:86"
+
+[[jobs]]
+id = "static-id"
+source = "qpdf"
+flags = ["--static-id"]
+class = "internal"
+use = "gives the file of qpdf rewrite a fixed ID, for tests"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:92"
+
+[[jobs]]
+id = "progress"
+source = "qpdf"
+flags = ["--progress"]
+class = "internal"
+use = "reports the progress of the write of qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:95"
+
+[[jobs]]
+id = "no-warn"
+source = "qpdf"
+flags = ["--no-warn"]
+class = "internal"
+use = "keeps the warning lines of qpdf out of the answer of qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:101"
+
+[[jobs]]
+id = "warning-exit-0"
+source = "qpdf"
+flags = ["--no-warn", "--warning-exit-0"]
+class = "internal"
+use = "drops the warnings of qpdf from the answer of qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:105"
+
+[[jobs]]
+id = "report-memory-usage"
+source = "qpdf"
+flags = ["--report-memory-usage"]
+class = "internal"
+use = "reports the most memory that qpdf rewrite used"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_rewrite_test.go:108"
+
+[[jobs]]
+id = "suppress-recovery"
+source = "qpdf"
+flags = ["--check", "--suppress-recovery"]
+class = "internal"
+use = "stops qpdf check and qpdf rewrite from repairing a damaged file"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:47"
+
+[[jobs]]
+id = "ignore-xref-streams"
+source = "qpdf"
+flags = ["--check", "--ignore-xref-streams"]
+class = "internal"
+use = "makes qpdf check and qpdf rewrite ignore cross-reference streams"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:98"
+
+[[jobs]]
+id = "parser-max-nesting"
+source = "qpdf"
+flags = ["--global", "--parser-max-nesting"]
+class = "internal"
+use = "limits the nesting of objects for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:51"
+
+[[jobs]]
+id = "parser-max-container-size"
+source = "qpdf"
+flags = ["--global", "--parser-max-container-size"]
+class = "internal"
+use = "limits the size of a container for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:54"
+
+[[jobs]]
+id = "parser-max-container-size-damaged"
+source = "qpdf"
+flags = ["--global", "--parser-max-container-size-damaged"]
+class = "internal"
+use = "limits the size of a damaged container for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:57"
+
+[[jobs]]
+id = "parser-max-errors"
+source = "qpdf"
+flags = ["--global", "--parser-max-errors"]
+class = "internal"
+use = "limits the errors of one object for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:60"
+
+[[jobs]]
+id = "max-stream-filters"
+source = "qpdf"
+flags = ["--global", "--max-stream-filters"]
+class = "internal"
+use = "limits the filters of one stream for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:63"
+
+[[jobs]]
+id = "no-default-limits"
+source = "qpdf"
+flags = ["--global", "--no-default-limits"]
+class = "internal"
+use = "turns off the optional default limits for qpdf check and qpdf rewrite"
+wave = 1
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_read_test.go:66"
+
+[[jobs]]
+id = "externalize-inline-images"
+source = "qpdf"
+flags = ["--externalize-inline-images"]
+class = "command"
+wave = 1
+command = "qpdf images externalize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:60"
+
+[[jobs]]
+id = "ii-min-bytes"
+source = "qpdf"
+flags = ["--externalize-inline-images", "--ii-min-bytes"]
+class = "command"
+wave = 1
+command = "qpdf images externalize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:63"
+
+[[jobs]]
+id = "optimize-images"
+source = "qpdf"
+flags = ["--optimize-images"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:38"
+
+[[jobs]]
+id = "oi-min-width"
+source = "qpdf"
+flags = ["--optimize-images", "--oi-min-width"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:41"
+
+[[jobs]]
+id = "oi-min-height"
+source = "qpdf"
+flags = ["--optimize-images", "--oi-min-height"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:44"
+
+[[jobs]]
+id = "oi-min-area"
+source = "qpdf"
+flags = ["--optimize-images", "--oi-min-area"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:47"
+
+[[jobs]]
+id = "jpeg-quality"
+source = "qpdf"
+flags = ["--optimize-images", "--jpeg-quality"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:50"
+
+[[jobs]]
+id = "keep-inline-images"
+source = "qpdf"
+flags = ["--optimize-images", "--keep-inline-images"]
+class = "command"
+wave = 1
+command = "qpdf images optimize"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:56"
+
+[[jobs]]
+id = "flatten-annotations"
+source = "qpdf"
+flags = ["--flatten-annotations"]
+class = "command"
+wave = 1
+command = "qpdf annotations flatten"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:70"
+
+[[jobs]]
+id = "generate-appearances"
+source = "qpdf"
+flags = ["--generate-appearances"]
+class = "command"
+wave = 1
+command = "qpdf appearances generate"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:66"
+
+[[jobs]]
+id = "remove-acroform"
+source = "qpdf"
+flags = ["--remove-acroform"]
+class = "command"
+wave = 1
+command = "qpdf form remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:74"
+
+[[jobs]]
+id = "remove-info"
+source = "qpdf"
+flags = ["--remove-info"]
+class = "command"
+wave = 1
+command = "qpdf metadata remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:77"
+
+[[jobs]]
+id = "remove-metadata"
+source = "qpdf"
+flags = ["--remove-metadata"]
+class = "command"
+wave = 1
+command = "qpdf metadata remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:81"
+
+[[jobs]]
+id = "remove-structure"
+source = "qpdf"
+flags = ["--remove-structure"]
+class = "command"
+wave = 1
+command = "qpdf structure remove"
+status = "tested"
+tool_version = "12.4.2"
+owner = "Opus-5.5 via Claude Code, the qpdf distillation"
+evidence = "providers/qpdf/live_modify_test.go:85"
+
+[[jobs]]
+id = "job-json-file"
+source = "qpdf"
+flags = ["--job-json-file"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+source = "qpdf"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "qpdf"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "copyright"
+source = "qpdf"
+flags = ["--copyright"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-crypto"
+source = "qpdf"
+flags = ["--show-crypto"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "zopfli"
+source = "qpdf"
+flags = ["--zopfli"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion-bash"
+source = "qpdf"
+flags = ["--completion-bash"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion-zsh"
+source = "qpdf"
+flags = ["--completion-zsh"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "json-help"
+source = "qpdf"
+flags = ["--json-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "job-json-help"
+source = "qpdf"
+flags = ["--job-json-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
