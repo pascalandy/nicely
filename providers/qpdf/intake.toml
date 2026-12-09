@@ -115,3 +115,10 @@ statement = "Gap exit-lies: an empty show-attachment selector exits 0 with empty
 source = "qpdf stream.pdf --show-attachment=; TestLiveEmptyAttachmentKey"
 revision = "qpdf 12.4.2"
 read = "exit 0, zero stdout and stderr bytes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: test-json-schema writes a failure diagnostic to stderr while retaining exit 0. Diagnostic JSON and exported JSON use different shapes; exports fail the diagnostic schema test. The client maps this diagnostic to QPDF_FAILED before accepting or publishing any result."
+source = "qpdf input.pdf --json-output=2 --test-json-schema output.json; TestLiveJSONSchemaFailure; TestProtocol/schema-failed-zero-exit"
+revision = "qpdf 12.4.2"
+read = "exit 0 and stderr QPDFJob didn't create JSON that complies with its own rules."

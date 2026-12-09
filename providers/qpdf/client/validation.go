@@ -80,7 +80,7 @@ func invalidOutput(call provider.Call, outcome contract.Outcome) contract.Outcom
 		return outcome
 	}
 	for i, issue := range outcome.Errors {
-		if issue.Code == "QPDF_FAILED" || issue.Code == "QPDF_WARNINGS" {
+		if issue.Code == "QPDF_FAILED" {
 			outcome.Errors[i] = contract.Problem{Code: "QPDF_INVALID_OUTPUT", Message: call.Printer.T("qpdf.invalid_output", map[string]any{"Detail": issue.Message}), Hint: call.Printer.T("qpdf.invalid_output_hint")}
 		}
 	}

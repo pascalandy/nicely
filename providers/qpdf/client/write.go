@@ -162,6 +162,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 				if o := mapped(call, end); o != nil {
 					return *o
 				}
+				diagnostics += string(end.Stderr)
 				n, parseErr := strconv.Atoi(strings.TrimSpace(string(end.Stdout)))
 				if parseErr != nil || n < 0 {
 					return end.Malformed()
@@ -179,6 +180,7 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 				if o := mapped(call, end); o != nil {
 					return *o
 				}
+				diagnostics += string(end.Stderr)
 				return contract.Outcome{}
 			})
 			if len(verified.Errors) > 0 || verified.Signal != contract.NoSignal {

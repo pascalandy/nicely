@@ -221,6 +221,8 @@ func Inspect(ctx context.Context, call provider.Call) contract.Outcome {
 				data["qpdf"] = original
 			}
 		}
+		// mapped rejects qpdf's schema-failure diagnostic even with exit zero;
+		// an otherwise successful requested check confirms schema validity.
 		return contract.Outcome{Data: struct {
 			Document        map[string]json.RawMessage `json:"document"`
 			SchemaValidated bool                       `json:"schema_validated,omitempty"`

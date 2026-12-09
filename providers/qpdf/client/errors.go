@@ -36,36 +36,39 @@ func problem(call provider.Call, code contract.Code, detail string) contract.Out
 	}}}
 }
 
-// Error patterns are confined to this table. Evidence: TestLiveFailures.
+// Error patterns are confined to this table. Evidence: TestLiveFailures,
+// TestLiveJSONSchemaFailure, and TestProtocol/schema-failed-zero-exit.
 var errorPatterns = []struct {
-	pattern *regexp.Regexp
-	code    contract.Code
+	pattern  *regexp.Regexp
+	code     contract.Code
+	exitZero bool
 }{
-	{regexp.MustCompile(`invalid password`), "QPDF_PASSWORD_REJECTED"},
-	{regexp.MustCompile(`attachment .* not found`), "QPDF_ATTACHMENT_MISSING"},
+	{regexp.MustCompile(`invalid password`), "QPDF_PASSWORD_REJECTED", false},
+	{regexp.MustCompile(`attachment .* not found`), "QPDF_ATTACHMENT_MISSING", false},
+	{regexp.MustCompile(`(?m)^QPDFJob didn't create JSON that complies with its own rules\.$`), "QPDF_FAILED", true},
 }
 
 // mapped follows intake exits. Every unmapped exit becomes RUNTIME, never a pass-through.
 func mapped(call provider.Call, end wrap.Ended) *contract.Outcome {
-	if end.Exit == 0 {
-		return nil
-	}
 	code := contract.Runtime
-	detail := strings.TrimSpace(string(end.Stdout) + "\n" + string(end.Stderr))
-	if detail == "" {
-		detail = call.Printer.T("qpdf.tool_failed")
-	}
 	if end.Exit == 2 {
 		code = "QPDF_FAILED"
-		for _, row := range errorPatterns {
-			if row.pattern.Match(end.Stderr) {
-				code = row.code
-				break
-			}
-		}
 	}
 	if end.Exit == 3 {
 		code = "QPDF_WARNINGS"
+	}
+	for _, row := range errorPatterns {
+		if (end.Exit == 2 || (end.Exit == 0 && row.exitZero)) && row.pattern.Match(end.Stderr) {
+			code = row.code
+			break
+		}
+	}
+	if end.Exit == 0 && code == contract.Runtime {
+		return nil
+	}
+	detail := strings.TrimSpace(string(end.Stdout) + "\n" + string(end.Stderr))
+	if detail == "" {
+		detail = call.Printer.T("qpdf.tool_failed")
 	}
 	o := problem(call, code, detail)
 	return &o

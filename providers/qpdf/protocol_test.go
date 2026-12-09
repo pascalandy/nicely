@@ -26,6 +26,13 @@ func TestProtocol(t *testing.T) {
 	fake := `#!/bin/sh
 if [ "$1" = "--version" ]; then printf 'qpdf version 12.4.2\n'; exit 0; fi
 printf '%s' "$QPDF_TEST_OUTPUT"
+if [ "$QPDF_TEST_SCHEMA" = true ]; then
+    present=false
+    while IFS= read -r arg; do
+        if [ "$arg" = --test-json-schema ]; then present=true; fi
+    done < "${1#@}"
+    if [ "$present" = false ]; then exit 0; fi
+fi
 printf '%s' "$QPDF_TEST_ERROR" >&2
 exit "$QPDF_TEST_EXIT"
 `
@@ -39,16 +46,22 @@ exit "$QPDF_TEST_EXIT"
 	for _, row := range []struct {
 		name, verb, output, stderr, code string
 		exit, want                       int
+		schema                           bool
 	}{
-		{"count-drift", "count", "not a count\n", "", "RUNTIME", 0, 1},
-		{"json-drift", "inspect", "{}", "", "RUNTIME", 0, 1},
-		{"null-attachment-stream", "inspect", `{"version":2,"parameters":{"decodelevel":"generalized"},"attachments":{"fixture":{"filespec":"1 0 R","streams":{"/F":null}}},"qpdf":[{}, {"obj:1 0 R":{"value":{"/EF":{"/F":"2 0 R"}}},"obj:2 0 R":{"stream":{"dict":{}}}}]}`, "", "RUNTIME", 0, 1},
-		{"unknown-exit", "count", "", "", "RUNTIME", 79, 1},
-		{"status-error", "encrypted", "", "qpdf: damaged input", "QPDF_FAILED", 2, 1},
+		{"count-drift", "count", "not a count\n", "", "RUNTIME", 0, 1, false},
+		{"json-drift", "inspect", "{}", "", "RUNTIME", 0, 1, false},
+		{"null-attachment-stream", "inspect", `{"version":2,"parameters":{"decodelevel":"generalized"},"attachments":{"fixture":{"filespec":"1 0 R","streams":{"/F":null}}},"qpdf":[{}, {"obj:1 0 R":{"value":{"/EF":{"/F":"2 0 R"}}},"obj:2 0 R":{"stream":{"dict":{}}}}]}`, "", "RUNTIME", 0, 1, false},
+		{"schema-failed-zero-exit", "inspect", `{"version":2,"parameters":{"decodelevel":"generalized"}}`, "QPDFJob didn't create JSON that complies with its own rules.\n", "QPDF_FAILED", 0, 1, true},
+		{"unknown-exit", "count", "", "", "RUNTIME", 79, 1, false},
+		{"status-error", "encrypted", "", "qpdf: damaged input", "QPDF_FAILED", 2, 1, false},
 	} {
 		t.Run(row.name, func(t *testing.T) {
-			cmd := exec.CommandContext(ctx, binary, "pdf", row.verb, "--input", input, "--json")
-			cmd.Env = append(os.Environ(), "HOME="+dir, "XDG_CONFIG_HOME="+dir, "XDG_DATA_HOME="+dir, "XDG_STATE_HOME="+dir, "NCLY_CONFIG=", "PATH="+dir, "NCLY_NO_INPUT=1", "NCLY_JSON=1", "QPDF_TEST_OUTPUT="+row.output, "QPDF_TEST_ERROR="+row.stderr, "QPDF_TEST_EXIT="+strconv.Itoa(row.exit))
+			args := []string{"pdf", row.verb, "--input", input, "--json"}
+			if row.schema {
+				args = append(args, "--validate-schema")
+			}
+			cmd := exec.CommandContext(ctx, binary, args...)
+			cmd.Env = append(os.Environ(), "HOME="+dir, "XDG_CONFIG_HOME="+dir, "XDG_DATA_HOME="+dir, "XDG_STATE_HOME="+dir, "NCLY_CONFIG=", "PATH="+dir, "NCLY_NO_INPUT=1", "NCLY_JSON=1", "QPDF_TEST_OUTPUT="+row.output, "QPDF_TEST_ERROR="+row.stderr, "QPDF_TEST_EXIT="+strconv.Itoa(row.exit), "QPDF_TEST_SCHEMA="+strconv.FormatBool(row.schema))
 			var stdout, stderr bytes.Buffer
 			cmd.Stdout = &stdout
 			cmd.Stderr = &stderr

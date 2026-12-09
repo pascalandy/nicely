@@ -41,3 +41,7 @@ Write results include tool diagnostics when qpdf emits them.
 Each qpdf invocation has a 60-second limit and a 128 MB captured-output limit.
 This bounds inspection, diagnostic streams, and attachment extraction.
 Static encryption vectors and weak cryptography are for compatibility tests only.
+
+Inspection can check qpdf's diagnostic JSON schema. That schema does not cover
+exported JSON. Asking for the diagnostic schema test on an export fails
+without publishing the file, even when the tool reports exit zero.
