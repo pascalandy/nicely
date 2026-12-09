@@ -8,6 +8,8 @@
     {"name": "RunnerCurrent", "model": "verification/runner/Runner.tla", "config": "verification/runner/Current.cfg"},
     {"name": "RunnerPreFix", "model": "verification/runner/Runner.tla", "config": "verification/runner/PreFix.cfg", "violation": "LateEndKeepsResult"},
     {"name": "ClaimsCurrent", "model": "verification/claims/Claims.tla", "config": "verification/claims/Current.cfg"},
-    {"name": "ClaimsPreFix", "model": "verification/claims/Claims.tla", "config": "verification/claims/PreFix.cfg", "violation": "NoMissedCount"}
+    {"name": "ClaimsPreFix", "model": "verification/claims/Claims.tla", "config": "verification/claims/PreFix.cfg", "violation": "NoMissedCount"},
+    {"name": "ReviewCurrent", "model": "verification/review/Review.tla", "config": "verification/review/Current.cfg"},
+    {"name": "ReviewPreFix", "model": "verification/review/Review.tla", "config": "verification/review/PreFix.cfg", "violation": "NoUnvettedRun"}
   ]
 }

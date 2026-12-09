@@ -144,7 +144,9 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 // after the exit stopped the program, and that table violates
 // LateEndKeepsResult. Its third model is the count claims of the docs check.
 // At the parent of 0cbe36f8, the check read no count, and it violates
-// NoMissedCount.
+// NoMissedCount. Its fourth model is the verdicts of the review test of
+// providers/skill. At 220d9be9, the test ran each command through bash -c,
+// and it violates NoUnvettedRun.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -161,6 +163,8 @@ func TestCoreModels(t *testing.T) {
 		"RunnerPreFix":  {Name: "RunnerPreFix", Exit: 12, Violation: "LateEndKeepsResult"},
 		"ClaimsCurrent": {Name: "ClaimsCurrent"},
 		"ClaimsPreFix":  {Name: "ClaimsPreFix", Exit: 12, Violation: "NoMissedCount"},
+		"ReviewCurrent": {Name: "ReviewCurrent"},
+		"ReviewPreFix":  {Name: "ReviewPreFix", Exit: 12, Violation: "NoUnvettedRun"},
 	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]

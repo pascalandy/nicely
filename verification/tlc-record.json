@@ -9,10 +9,13 @@
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "5cb16ec508abb3f62c75a4145505679e00839034bce55b12d2d3f886a71cda0f",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
+    "verification/review/Current.cfg": "76670bd83ddd43b8085221eb0ad3dd611b17f2888fce7d2b9cba3cdbef8f3b17",
+    "verification/review/PreFix.cfg": "e0b57918570083c315b1d9835af667137c5477c1a7740f8a6a7a5d00dedbfdcd",
+    "verification/review/Review.tla": "12de757aac8262ee94854a21464c9a827772edd7113f50b70a33d951d97b6594",
     "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
     "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
     "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
-    "verification/tlc.json": "4ce9cd7aa10101602e6caf72964111f9f09abf649ae220a8895f0c94e99d9b5f"
+    "verification/tlc.json": "bab3c531a0cc217c9613d28d6c5af3a10bb00ccd2c30ced1480f489417d1c697"
   },
   "results": [
     {
@@ -47,6 +50,17 @@
       "name": "ClaimsPreFix",
       "exit": 12,
       "violation": "NoMissedCount"
+    },
+    {
+      "name": "ReviewCurrent",
+      "exit": 0,
+      "distinct": 147,
+      "depth": 5
+    },
+    {
+      "name": "ReviewPreFix",
+      "exit": 12,
+      "violation": "NoUnvettedRun"
     }
   ]
 }

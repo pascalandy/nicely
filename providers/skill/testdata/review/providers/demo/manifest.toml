@@ -1,0 +1,32 @@
+domain = "demo"
+name = "demo"
+
+[programs.python3]
+version = "3.12"
+install = "uv python install 3.12"
+
+[[errors]]
+code = "DEMO_QUOTA"
+
+[[errors]]
+code = "QUOTA_LOW"
+
+[[commands]]
+name = "run"
+recorded = true
+
+[[commands]]
+name = "delete"
+
+[[commands.flags]]
+name = "api-Key"
+
+[[commands]]
+name = "remove"
+
+[[commands]]
+name = "overwrite"
+
+[[commands]]
+name = "purge"
+summary = "Replace the file"
