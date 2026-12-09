@@ -4,7 +4,7 @@ This file holds the tools of the steps, the access branches, and the test target
 
 ## The tools of the steps
 
-The steps run `git`, `go`, `just`, `jq`, `rg`, and `yq` of `mikefarah/yq`. For a CLI, they also run the tool. Check each one with `<name> --version`. Under `Consent`, install each missing one with a command that needs no sudo, such as `brew install yq`. Otherwise, the final message gives its install command.
+The steps run `git`, `go`, `just`, `jq`, `rg`, and `yq` of `mikefarah/yq`. For a CLI, they also run the tool. Check each one with `<name> --version`, or `go version` for Go. Under `Consent`, install each missing one with a command that needs no sudo, such as `brew install yq`. Otherwise, the final message gives its install command.
 
 ## Access
 
