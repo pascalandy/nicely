@@ -135,7 +135,8 @@ for a; do last=$a; done
 case " $* " in
 *" --version "*) echo 'qpdf version 12.4.2' ;;
 *" --split-pages "*) page=$(echo "$last" | sed 's/%d/1/'); : > "$page"; echo "qpdf: created $page" ;;
-*" --progress "*) : > "$last" ;;
+*" --progress "*) : > "$last"; echo "qpdf: $last: write progress: 100%"; echo 'strange line' ;;
+*" --check "*) printf 'PDF Version: 1.7\nFile is not encrypted\nFile is not linearized\nstrange line\n' ;;
 *" --report-memory-usage "*) : > "$last" ;;
 *" --list-attachments "*) echo 'note -> 11,0'; echo '  strange: line' ;;
 *) echo 'three pages' ;;
@@ -148,6 +149,7 @@ esac
 	parts := filepath.Join(dir, "parts")
 	for _, args := range [][]string{
 		{"pages", "count", f["plain.pdf"]},
+		{"check", f["plain.pdf"]},
 		{"pages", "split", f["plain.pdf"], "-o", parts},
 		{"rewrite", f["plain.pdf"], "--progress", "-o", filepath.Join(dir, "progress.pdf")},
 		{"rewrite", f["plain.pdf"], "--report-memory", "-o", filepath.Join(dir, "memory.pdf")},

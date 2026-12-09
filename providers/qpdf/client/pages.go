@@ -39,7 +39,7 @@ func PagesSelect(s Selection, out string) Job {
 		if i == 0 && !s.Empty {
 			file = "."
 		}
-		a = append(a, "--file="+file)
+		a = append(a, "--file="+operand(file))
 		if len(s.Ranges) > 0 {
 			a = append(a, "--range="+s.Ranges[i])
 		}
@@ -110,7 +110,7 @@ func LayerJob(in Input, out string, l Layer) Job {
 	if l.Under {
 		mode = "--underlay"
 	}
-	a := []string{mode, "--file=" + l.File}
+	a := []string{mode, "--file=" + operand(l.File)}
 	if l.PasswordFile != "" {
 		a = append(a, secret("--password=", l.PasswordFile))
 	}

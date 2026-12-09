@@ -885,15 +885,15 @@ description = "Hint of the error qpdf.output.is_folder."
 other = "Give the path of a file in that folder"
 
 ["qpdf.output.exists"]
-description = "Error of a qpdf command that writes, without --force in non-interactive mode, or after a no: the output exists. {{.Path}} is its path."
-other = "{{.Path}} exists, and the command would replace it"
+description = "Error of a qpdf command that writes, without --force in non-interactive mode, or after a no: a file that the command writes exists. {{.Path}} is its path, or the paths separated by commas."
+other = "The command would replace what exists at {{.Path}}"
 
 ["qpdf.output.exists_hint"]
 description = "Hint of the error qpdf.output.exists. --force is a flag and stays as is."
 other = "Add --force to replace {{.Path}}, or write elsewhere"
 
 ["qpdf.output.question"]
-description = "Question in a terminal before a qpdf command replaces a file or the files of a folder. {{.Path}} is its path."
+description = "Question in a terminal before a qpdf command replaces a file or the files of a folder. {{.Path}} is its path, or the paths separated by commas."
 other = "Replace {{.Path}}?"
 
 ["qpdf.output.choices"]

@@ -37,7 +37,7 @@ func rewrite(ctx context.Context, call provider.Call) contract.Outcome {
 	var extra []string
 	if o.LinearizePass1 != "" {
 		o.LinearizePass1 = absolute(o.LinearizePass1)
-		extra = append(extra, o.LinearizePass1)
+		extra = append(extra, globQuote(o.LinearizePass1))
 	}
 	done := func(r client.Reply, a *written) *contract.Outcome {
 		w, complete := client.ParseWritten(r, o)
@@ -58,17 +58,18 @@ func rewrite(ctx context.Context, call provider.Call) contract.Outcome {
 			done:   done,
 		})
 	}
-	return inPlace(ctx, call, in, o, done)
+	return inPlace(ctx, call, in, o, extra, done)
 }
 
 // inPlace rewrites the input over itself. qpdf writes a new file and then
-// replaces the input, so a failure leaves the input as it was.
-func inPlace(ctx context.Context, call provider.Call, in client.Input, o client.Rewrite, done func(client.Reply, *written) *contract.Outcome) contract.Outcome {
+// replaces the input, so a failure leaves the input as it was. extra holds
+// the globs of the other files that the rewrite may replace.
+func inPlace(ctx context.Context, call provider.Call, in client.Input, o client.Rewrite, extra []string, done func(client.Reply, *written) *contract.Outcome) contract.Outcome {
 	if failure := existing(call, in.Path, in.PasswordFile); failure != nil {
 		return *failure
 	}
 	path := absolute(in.Path)
-	if _, failure := consent(ctx, call, path, true); failure != nil {
+	if _, failure := consent(ctx, call, append([]string{path}, existingExtra(extra)...)); failure != nil {
 		return *failure
 	}
 	j := client.RewriteJob(in, "", o)
@@ -103,7 +104,7 @@ func jsonExport(ctx context.Context, call provider.Call) contract.Outcome {
 			o.StreamPrefix = output
 		}
 		o.StreamPrefix = absolute(o.StreamPrefix)
-		extra = append(extra, o.StreamPrefix+"-*")
+		extra = append(extra, globQuote(o.StreamPrefix)+"-*")
 	}
 	return write(ctx, call, output, target{
 		inputs: []string{in.Path, in.PasswordFile},

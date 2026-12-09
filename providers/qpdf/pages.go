@@ -73,7 +73,11 @@ func pagesSplit(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil && !os.IsNotExist(err) {
 		return *usage(call, "qpdf.split.not_folder", map[string]any{"Path": dir})
 	}
-	replace, failure := consent(ctx, call, dir, len(entries) > 0)
+	var replaced []string
+	if len(entries) > 0 {
+		replaced = []string{dir}
+	}
+	replace, failure := consent(ctx, call, replaced)
 	if failure != nil {
 		return *failure
 	}

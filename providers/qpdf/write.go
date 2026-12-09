@@ -21,7 +21,8 @@ type target struct {
 	// binary marks a job whose stdout holds the bytes of the output.
 	binary bool
 	// extra holds other paths that the job writes beside the output, each
-	// a glob, which need the same consent to be replaced.
+	// a glob, which need the same consent to be replaced. globQuote makes
+	// a literal path a glob.
 	extra []string
 	// done adds keys of a rewrite to the answer, from the reply, or returns
 	// the failure of a reply that lacks them.
@@ -76,13 +77,17 @@ func write(ctx context.Context, call provider.Call, output string, t target) con
 	if failure != nil {
 		return *failure
 	}
-	extra := existingExtra(t.extra)
-	replace, failure := consent(ctx, call, output, exists || len(extra) > 0)
+	var replaced []string
+	if exists {
+		replaced = append(replaced, output)
+	}
+	replaced = append(replaced, existingExtra(t.extra)...)
+	replace, failure := consent(ctx, call, replaced)
 	if failure != nil {
 		return *failure
 	}
 	if on(call, "dry-run") {
-		return dryRun(ctx, call, planned{Output: output, Overwrite: exists, Invocation: client.Plan(t.build(output))})
+		return dryRun(ctx, call, planned{Output: output, Overwrite: len(replaced) > 0, Invocation: client.Plan(t.build(output))})
 	}
 	stage, err := os.CreateTemp(filepath.Dir(output), ".ncly-qpdf-*"+filepath.Ext(output))
 	if err != nil {
@@ -104,6 +109,11 @@ func write(ctx context.Context, call provider.Call, output string, t target) con
 		if failure := t.done(reply, &a); failure != nil {
 			return *failure
 		}
+	}
+	// CreateTemp makes a file of mode 0600. An output gets the mode of a
+	// file that qpdf writes itself.
+	if err := os.Chmod(stage.Name(), 0o644); err != nil {
+		return *local(call, err)
 	}
 	if failure := publish(call, stage.Name(), output, replace); failure != nil {
 		return *failure
@@ -131,6 +141,19 @@ func destination(call provider.Call, output string) (bool, *contract.Outcome) {
 	return true, nil
 }
 
+// globQuote returns a glob that matches path alone, so a [, a * or a ? in
+// a file name is no pattern.
+func globQuote(path string) string {
+	var b strings.Builder
+	for _, r := range path {
+		if strings.ContainsRune(`*?[\`, r) {
+			b.WriteRune('\\')
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
+}
+
 // existingExtra returns each file that a glob of extra names.
 func existingExtra(globs []string) []string {
 	var found []string
@@ -152,7 +175,7 @@ func publish(call provider.Call, stage, output string, replace bool) *contract.O
 	}
 	if err := os.Link(stage, output); err != nil {
 		if os.IsExist(err) {
-			return confirmation(call, output)
+			return confirmation(call, []string{output})
 		}
 		return &contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: call.Printer.T("qpdf.output.link_failed", map[string]any{"Path": output, "Detail": err.Error()}), Hint: call.Printer.T("qpdf.output.link_failed_hint", map[string]any{"Path": output})}}}
 	}

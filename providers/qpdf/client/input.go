@@ -10,8 +10,9 @@ type Input struct {
 
 // operand returns a path that qpdf takes as a whole argument. qpdf reads a
 // word that starts with @ as an argument file, as the topic usage says, and
-// a word that starts with - as an option. A ./ before such a path keeps it
-// a path.
+// a word that starts with - as an option. It reads a password file named -
+// from stdin. A ./ before such a path keeps it a path, as a whole word or as
+// the value of an option.
 func operand(path string) string {
 	if strings.HasPrefix(path, "@") || strings.HasPrefix(path, "-") {
 		return "./" + path
@@ -23,7 +24,7 @@ func operand(path string) string {
 func (in Input) args() []string {
 	words := []string{operand(in.Path)}
 	if in.PasswordFile != "" {
-		words = append(words, "--password-file="+in.PasswordFile)
+		words = append(words, "--password-file="+operand(in.PasswordFile))
 	}
 	return words
 }

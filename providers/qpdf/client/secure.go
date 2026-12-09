@@ -55,7 +55,7 @@ func DecryptJob(in Input, out string, hexKey bool) Job {
 // CopyEncryptionJob writes in to out with the encryption of from, as
 // --copy-encryption does, with the password of fromPasswordFile.
 func CopyEncryptionJob(in Input, out, from, fromPasswordFile string) Job {
-	a := []string{"--copy-encryption=" + from}
+	a := []string{"--copy-encryption=" + operand(from)}
 	if fromPasswordFile != "" {
 		a = append(a, secret("--encryption-file-password=", fromPasswordFile))
 	}

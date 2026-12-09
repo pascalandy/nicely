@@ -80,10 +80,12 @@ type Written struct {
 
 // ParseWritten reads the progress lines of a rewrite on stdout, and its
 // memory line on stderr, as the experiment of --report-memory-usage shows.
-// It reports false when an option asked for a line that is missing.
+// It reports false when a line drifts, or when an option asked for a line
+// that is missing.
 func ParseWritten(r Reply, o Rewrite) (Written, bool) {
-	w := Written{Progress: parseProgress(r.Stdout), MemoryBytes: r.MemoryBytes}
-	return w, (!o.Progress || len(w.Progress) > 0) && (!o.ReportMemory || w.MemoryBytes >= 0)
+	steps, ok := parseProgress(r.Stdout)
+	w := Written{Progress: steps, MemoryBytes: r.MemoryBytes}
+	return w, ok && (!o.Progress || len(steps) > 0) && (!o.ReportMemory || w.MemoryBytes >= 0)
 }
 
 // Images holds the options of --optimize-images. A bound is a number as
@@ -158,5 +160,5 @@ func JSONImport(in, out string) Job {
 
 // JSONUpdate writes in to out, updated from the qpdf JSON file from.
 func JSONUpdate(in Input, out, from string) Job {
-	return job(in, "--update-from-json="+from, out)
+	return job(in, "--update-from-json="+operand(from), out)
 }

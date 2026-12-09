@@ -29,21 +29,42 @@ type CheckReport struct {
 	Problems   []string `json:"problems"`
 }
 
+// encryptedLine starts the encryption details of an encrypted file.
+// checkLines are the other lines that --check prints: the path, and the
+// rest of those details, as the experiment on enc.pdf shows.
+var (
+	encryptedLine = regexp.MustCompile(`^R = \d+$`)
+	checkLines    = regexp.MustCompile(`^(checking .+|P = -?\d+|User password = .*|Supplied password is (user|owner) password|[a-z ]+: (allowed|not allowed)|(stream|string|file) encryption method: \S+)$`)
+)
+
 func parseCheck(stdout []byte, findings []string) (CheckReport, bool) {
-	r := CheckReport{Encrypted: true, Problems: append([]string{}, findings...)}
-	for _, line := range lines(stdout) {
+	r := CheckReport{Problems: append([]string{}, findings...)}
+	encryption, linearization := 0, 0
+	text := lines(stdout)
+	for i := 0; i < len(text); i++ {
+		line := text[i]
 		switch {
 		case strings.HasPrefix(line, "PDF Version: "):
 			r.PDFVersion = strings.TrimPrefix(line, "PDF Version: ")
 		case line == "File is not encrypted":
-			r.Encrypted = false
-		case line == "File is linearized":
-			r.Linearized = true
-		case strings.HasPrefix(line, "No syntax or stream encoding errors found"):
+			encryption++
+		case encryptedLine.MatchString(line):
+			r.Encrypted = true
+			encryption++
+		case line == "File is linearized" || line == "File is not linearized":
+			r.Linearized = line == "File is linearized"
+			linearization++
+		case line == "No syntax or stream encoding errors found; the file may still contain":
+			if i+1 == len(text) || text[i+1] != "errors that qpdf cannot detect" {
+				return r, false
+			}
+			i++
 			r.Valid = len(findings) == 0
+		case !checkLines.MatchString(line):
+			return r, false
 		}
 	}
-	return r, r.PDFVersion != ""
+	return r, r.PDFVersion != "" && encryption == 1 && linearization == 1
 }
 
 // Page is one page that --show-pages prints.
@@ -154,16 +175,23 @@ func parseWrote(stdout []byte) []string {
 	return files
 }
 
-var progressLine = regexp.MustCompile(`: write progress: (\d+)%$`)
+var progressLine = regexp.MustCompile(`^qpdf: .+: write progress: (\d+)%$`)
 
-// parseProgress returns each percentage that --progress prints.
-func parseProgress(stdout []byte) []int {
+// parseProgress returns each percentage that --progress prints. It reports
+// false when stdout holds another line, or when the percentages do not rise
+// to 100.
+func parseProgress(stdout []byte) ([]int, bool) {
 	var steps []int
 	for _, line := range lines(stdout) {
-		if m := progressLine.FindStringSubmatch(line); m != nil {
-			n, _ := strconv.Atoi(m[1])
-			steps = append(steps, n)
+		m := progressLine.FindStringSubmatch(line)
+		if m == nil {
+			return nil, false
 		}
+		n, _ := strconv.Atoi(m[1])
+		if n > 100 || (len(steps) > 0 && n < steps[len(steps)-1]) {
+			return nil, false
+		}
+		steps = append(steps, n)
 	}
-	return steps
+	return steps, len(steps) == 0 || steps[len(steps)-1] == 100
 }
