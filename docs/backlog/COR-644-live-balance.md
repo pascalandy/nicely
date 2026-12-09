@@ -1,10 +1,10 @@
 ---
-id: COR-642
+id: COR-644
 core: "live balance"
 state: "Idea from the CREDIT_EXHAUSTED card. Revisit when a second paid service exposes a free balance endpoint"
 ---
 
-# COR-642 live balance
+# COR-644 live balance
 
 `ncly doctor --live` would warn before a paid call fails, when the account of a granted service has little or no credit left.
 Today a person learns it from `CREDIT_EXHAUSTED`, after a call is refused.
