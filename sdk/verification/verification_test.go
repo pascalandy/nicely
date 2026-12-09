@@ -142,7 +142,9 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 // round with no state passed, and that gate violates NoOpenPass. Its second
 // model is the phases of sdk/runner. At the parent of e08b3e98, a deadline
 // after the exit stopped the program, and that table violates
-// LateEndKeepsResult.
+// LateEndKeepsResult. Its third model is the count claims of the docs check.
+// At the parent of 0cbe36f8, the check read no count, and it violates
+// NoMissedCount.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -157,6 +159,8 @@ func TestCoreModels(t *testing.T) {
 		"PreFix":        {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
 		"RunnerCurrent": {Name: "RunnerCurrent"},
 		"RunnerPreFix":  {Name: "RunnerPreFix", Exit: 12, Violation: "LateEndKeepsResult"},
+		"ClaimsCurrent": {Name: "ClaimsCurrent"},
+		"ClaimsPreFix":  {Name: "ClaimsPreFix", Exit: 12, Violation: "NoMissedCount"},
 	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]

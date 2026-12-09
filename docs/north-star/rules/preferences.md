@@ -11,7 +11,7 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 | D05 | Keep mockups and private hosting receipts outside the repository | [dev-preferences.md][dev] | Prose only |
 | D06 | Publish the same mockup file again to keep its URL | [dev-preferences.md][dev] | Prose only |
 | D07 | The opening of each document states its one question | [dev-preferences.md][dev] | Prose only |
-| D08 | Keep each meaning in one place, and link to it elsewhere | [dev-preferences.md][dev] | Prose only |
+| D08 | Keep each meaning in one place, and link to it elsewhere | [dev-preferences.md][dev] | [Claims check][claims], [claims test][claims-test], [count claims model][claims-model], partial: a count above a list, and a wait for done work. A reviewer judges each other sentence |
 | D09 | A file holds at most 2,500 tokens, and `AGENTS.md` at most 1,250 | [dev-preferences.md][dev] | [Limits][limits], partial: a file that grows |
 | D10 | Use one term for each concept, and update the glossary before a new or replaced term | [dev-preferences.md][dev], [AGENTS.md][agents] | Prose only |
 | D11 | A principle links the decisions behind it | [dev-preferences.md][dev] | Prose only; the [docs check][docs] reads only the links that exist |
@@ -38,6 +38,9 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 [limits-prose]: ../../../tools/cmd/plan/limits_prose.go
 [limits-prose-test]: ../../../tools/cmd/plan/limits_prose_test.go
 [docs]: ../../../tools/cmd/plan/docs.go
+[claims]: ../../../tools/cmd/plan/claims.go
+[claims-test]: ../../../tools/cmd/plan/claims_test.go
+[claims-model]: ../../../verification/claims/README.md
 [decisions]: ../../../tools/cmd/plan/decisions.go
 [plan]: ../../../tools/cmd/plan/main.go
 [plan-test]: ../../../tools/cmd/plan/main_test.go

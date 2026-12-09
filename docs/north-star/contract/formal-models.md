@@ -61,3 +61,7 @@ TLC must find `NoOpenPass` violated there, and `Current` must explore every stat
 The [runner phases](../../../verification/runner/README.md), in `verification/runner/`, model how `sdk/runner` ends a program.
 Their table is the table of `sdk/runner/phases.go`, and a test of that package fails when the two differ, so this model binds the code too.
 `RunnerPreFix` is the settle wait at the parent of e08b3e98, where a deadline after the exit stopped the program, and it must violate `LateEndKeepsResult`.
+
+The [count claims](../../../verification/claims/README.md), in `verification/claims/`, model how the docs check reads a count above its list.
+Their table is the table of `tools/cmd/plan/counts.go`, and a test of that package fails when the two differ.
+`ClaimsPreFix` is the docs check at the parent of 0cbe36f8, which read no count, and it must violate `NoMissedCount`.
