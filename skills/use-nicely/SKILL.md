@@ -7,4 +7,4 @@ description: Use when asked to use nicely or ncly, or for a job of a Nicely prov
 
 Run `ncly skill view nicely`, then follow it. It teaches the commands of the `ncly` that is installed.
 
-When `ncly` is missing, give the human the install command of https://github.com/pascalandy/nicely#install.
+When `ncly` is missing, give the human the install command of https://github.com/pascalandy/nicely/blob/main/docs/installation.md#install.

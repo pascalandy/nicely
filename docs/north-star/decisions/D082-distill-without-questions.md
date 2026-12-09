@@ -1,7 +1,7 @@
 # D082 Distill a tool without questions to the human
 
 Decided 2026-12-08. Pascal chose it after six runs of the `nicely-provider` skill by three model families.
-Revised 2026-12-09 by [D083](D083-official-and-custom-providers.md), which moves the prompt to `docs/official-provider.md`.
+Revised 2026-12-09 by [D083](D083-official-and-custom-providers.md), which moves the prompt to `docs/official-provider.md` and limits rule 6 to official providers.
 
 1. The prompt of "Distill a tool into a provider" in `README.md` holds the answers of the human. Its `Jobs` line names the first wave, and `all` is its default
 2. Its `Consent` line lets the agent install a missing program without sudo. It also lets the agent test the read-only jobs of a service without a sandbox, within its published limits

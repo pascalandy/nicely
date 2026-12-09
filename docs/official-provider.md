@@ -2,7 +2,7 @@
 
 How do you propose a tool that should ship with Nicely, as an official provider?
 
-An official provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. It lives in `providers/<name>/` of this repository, ships with each release, and serves every user. [D083](north-star/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
+An official provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. It lives in `providers/<name>/` of this repository, ships with Nicely, and serves every user. [D083](north-star/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
 
 ## The prompt
 
@@ -17,16 +17,17 @@ Consent: install what the tool needs without sudo, and test its read-only jobs o
 
 - If the Tool line is empty or still holds angle brackets, ask me which tool, then wait
 - Work in my checkout of https://github.com/pascalandy/nicely. If I have none, ask me where to clone it. Read its AGENTS.md first
-- Stop and tell me if the latest origin/main holds `providers/<name>/`, with the name that the skill gives the provider
-- Stop and tell me if an open pull request of Nicely already builds that provider
+- If the latest origin/main holds `providers/<name>/`, with the name that the skill gives the provider, stop and tell me
+- If an open pull request of Nicely already builds that provider, stop and tell me
 - Make a new worktree and branch from the latest origin/main, named after the tool. If that folder or that branch exists, stop and tell me. Change the repository only in that worktree
 - Read `ncly skill view nicely`. Then follow `providers/skill/nicely-provider/SKILL.md` of the worktree: its eight steps, in order, with my Jobs and Consent lines
 - After step 8, run `just install <tool>` in the worktree, then show me `ncly describe <tool> --json`
-- Then push the branch, to my fork if I cannot push to Nicely, and open a pull request to Nicely. Its description quotes the final message of step 8
+- If a row of the wave is not `tested`, stop there and show me the final message of step 8
+- Otherwise, push the branch, to my fork if I cannot push to Nicely, and open a pull request to Nicely. Its description quotes the final message of step 8
 ```
 
 ## What happens
 
 The agent follows the `nicely-provider` skill of your checkout, and asks no question during the run. `Jobs: all` builds each job of the tool. To build fewer, replace `all` with what you want, in your words. The `Consent` line lets the agent install what the tool needs, and test a service that has no sandbox. Delete it to keep both decisions for yourself.
 
-Step 8 adds the tool to the tool graph and to the `use-nicely` skill, so agents of every user find it. The agent ends with what only you can do, such as storing a key with `ncly auth login` and granting it with `ncly auth grant`. A maintainer then reviews the pull request, as [AGENTS.md](../AGENTS.md) says.
+Step 8 marks the tool `distilled` in the tool graph when the graph lists it, and adds its jobs to the `use-nicely` skill. Then agents of every user find it. The agent ends with what only you can do, such as storing a key with `ncly auth login` and granting it with `ncly auth grant`. When a key or a login blocks a row, the agent opens no pull request. Do that action, then ask your agent to continue. A maintainer reviews the pull request, as [RULES.md](../RULES.md) says.

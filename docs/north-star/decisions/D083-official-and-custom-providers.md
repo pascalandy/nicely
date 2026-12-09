@@ -16,7 +16,7 @@ It also made a user keep a branch of Nicely for their own provider, and rebase i
 The decision lived only in the notes of an agent, so the docs still said that each provider lives in this repository.
 
 **Revises.** [D073](D073-providers-in-the-repository.md), which keeps each provider in this repository: that rule now holds for official providers only.
-[D082](D082-distill-without-questions.md), whose prompt moves from `README.md` to `docs/official-provider.md`.
+[D082](D082-distill-without-questions.md), whose prompt moves from `README.md` to `docs/official-provider.md`, and whose rule 6 now holds for official providers only.
 
 **Rejected.** One prompt with a line that selects the kind, because a wrong value publishes a private tool.
 A branch of the user's checkout for a custom provider, which conflicts at each rebase.

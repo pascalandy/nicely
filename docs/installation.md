@@ -31,4 +31,4 @@ From a checkout, with Go and `just`, run `just install`. It builds `ncly` into `
 
 ## Providers outside Nicely
 
-A provider repository outside Nicely, such as `ncly-video-convert`, installs from its repository at a release tag, with Go and `just`. [Release and install](north-star/contract/providers.md#release-and-install) gives the commands, and `ncly skill view nicely-providers` gives them to an agent, with the steps that remove a provider.
+A provider outside Nicely, such as `ncly-video-convert`, installs from its provider repository at a release tag, with Go and `just`. [Release and install](north-star/contract/providers.md#release-and-install) gives the commands, and `ncly skill view nicely-providers` gives them to an agent, with the steps that remove a provider.
