@@ -1,6 +1,6 @@
 # Rules of the code
 
-This file holds the rules of the code, the records, the error map, the tests, and the skill of a provider, for the `nicely-provider` skill. Read it before step 2.
+This file holds rules of the `nicely-provider` skill. They cover the code, the records, the error map, the tests, the checklist, and the skill of a provider. Read it before step 1.
 
 ## Code
 
@@ -32,6 +32,19 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 
 - Each assertion can fail: no list of accepted codes, no check that is always true, no early return
 - Before a fix, find where the failure comes from: the client first, then the command, then the test
+
+## The checklist
+
+Under the title of a step, give each check of its "Done when" its own line. Write the command and its result, or the file that you read and what it shows. Then tick the step:
+
+```markdown
+- [x] 4. The client and the error map
+  - `go test ./providers/jq/client -run TestRead -count=1`: exit 0, 2 names
+  - `rg -n 'StatusCode|[Ee]xit[Cc]ode|[Ss]tderr' providers/jq --glob '!**/client/**'`: exit 1, no hit
+  - Read `providers/jq/client/errors.go`: each row cites an intake fact, and the last branch gives `RUNTIME`
+```
+
+A name of checks, such as "the `rg` checks of review.md" or "the wave query", is no command. A script that runs several checks counts as one command, when it stays in the scratch folder.
 
 ## The skill of the provider
 
