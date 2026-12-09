@@ -79,7 +79,7 @@ Go maps it to `TRANSCRIPT_BROWSER_COOKIES_SKIPPED` with catalog ID `transcript.b
 A received HTTP 408 differs from a transport timeout without a response.
 `deepgram_key_rejected` means 401 or 403, and `deepgram_credit_exhausted` means 402; other 4xx refusals use `deepgram_failed`.
 A fake key gets that 401 after the whole upload, as [Cold download](output-and-cookies.md#cold-download) records.
-Deepgram answers 402 with `err_code` `ASR_PAYMENT_REQUIRED` when the project has no credit left, as its [errors page](https://developers.deepgram.com/docs/errors) said on 2026-12-08.
+Deepgram answers 402 with `err_code` `ASR_PAYMENT_REQUIRED` when the project has not enough credit for the request, as its [errors page](https://developers.deepgram.com/docs/errors) said on 2026-12-08.
 The hint of `deepgram_credit_exhausted` names the [Deepgram console](https://console.deepgram.com), where a human adds credit, and the item has no `next`.
 Any 5xx status, timeout, or lost connection after sending audio uses `deepgram_unknown`.
 

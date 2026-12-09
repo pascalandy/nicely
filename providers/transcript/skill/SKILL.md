@@ -15,7 +15,7 @@ description: Use when transcribing one YouTube video with Deepgram through ncly 
 - Run it with a run ID that you choose, and keep the whole answer: `ncly transcript run youtube --url "<url>" --run-id <id> --json`. A human must grant the key of `deepgram` to transcript first. On `KEY_NOT_GRANTED`, `AUTH_MISSING`, or `KEYRING_UNAVAILABLE`, relay `hint` and `next` to the human
 - On success, `results[0].output_dir` is the new result folder, and `results[0].transcript` is its `raw_transcript.txt`, beside `raw_sentences.txt` and `raw_transcript.json`. Each new run gets its own folder, such as `<title>-2` beside `<title>`
 - A failed item keeps its cause in `results[0].errors`, and the answer's own code is the verdict of the call. `AUTH_REJECTED` means that Deepgram refused the key, or that the key holds a character that no request can carry. Relay its hint to the human, who replaces the key
-- `CREDIT_EXHAUSTED` in the item means that the Deepgram project has no credit left. Relay its hint to the human, who adds credit
+- `CREDIT_EXHAUSTED` in the item means that the Deepgram project has not enough credit for the request. Relay its hint to the human, who adds credit
 - Exit 1 never permits a repeat: read the run with `ncly run view <id> --json` first. The same call with the same `--run-id` returns a completed run again without a charge, and answers `RESUME_UNSAFE` once the audio may have reached Deepgram. Only a human chooses a new run ID, which may bill again
 - Exit 75 with `TEMPORARY` permits the same call again, such as after another call held the same run ID
 - On `TRANSCRIPT_DOWNLOAD_FAILED`, inspect the download refusal. If YouTube asks you to sign in, relay the hint about the `browser` setting to the human

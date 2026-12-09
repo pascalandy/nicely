@@ -273,8 +273,8 @@ description = "Item error of `ncly transcript run youtube`: Deepgram refused the
 other = "Deepgram refused the key."
 
 ["transcript.deepgram_credit_exhausted"]
-description = "Item error of `ncly transcript run youtube`: Deepgram accepted the key, but refused the call with HTTP 402, because the Deepgram project has no credit left. Deepgram is the name of a service."
-other = "The Deepgram project has no credit left."
+description = "Item error of `ncly transcript run youtube`: Deepgram accepted the key, but refused the call with HTTP 402, because the Deepgram project has not enough credit for the request. Deepgram is the name of a service."
+other = "The Deepgram project has not enough credit for this request."
 
 ["transcript.deepgram_credit_exhausted_hint"]
 description = "Hint of the item error transcript.deepgram_credit_exhausted: a human adds credit in the console of Deepgram. Deepgram is the name of a service, and https://console.deepgram.com stays as is."
