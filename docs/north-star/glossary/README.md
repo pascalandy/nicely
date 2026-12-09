@@ -11,6 +11,7 @@ Each rung uses only the rungs below it.
   - [providers.md](01-taxonomy/providers.md) holds the official and custom kinds of provider, for the same reason
   - [distillation.md](01-taxonomy/distillation.md) holds the terms of the Distillation context, for the same reason
 - [02-ontology.md](02-ontology.md): how do these terms relate?
+  - [distillation.md](02-ontology/distillation.md) holds the Distillation context, to keep the rung within its size limit
 - [03-actors.md](03-actors.md): who acts in the domain?
 - [04-knowledge-graph.md](04-knowledge-graph.md): what is true?
 - [05-guardrails.md](05-guardrails.md): what is refused or required, and what checks it?
