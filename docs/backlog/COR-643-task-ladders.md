@@ -1,12 +1,12 @@
 ---
 id: COR-643
 core: "task ladders"
-state: "Idea from D082. Revisit when two distilled tools serve one task"
+state: "Idea from D084. Revisit when two distilled tools serve one task"
 ---
 
 # COR-643 task ladders
 
-[D082](../north-star/decisions/D082-task-ladders.md) gives each task that several tools serve one command and a ladder.
+[D084](../north-star/decisions/D084-task-ladders.md) gives each task that several tools serve one command and a ladder.
 This item holds the design of that ladder in the contract, so the first ladder starts from a reviewed shape.
 Searching the web is the example, and its likely first pilot, because it has the most tools.
 The tools below are candidates of the [tool graph](../tool-graph/graph.toml), under their names in the graph, and each level takes its access from the graph.
@@ -22,7 +22,7 @@ A provider named after a job, here `web`, has one command per task:
 | `ncly web read` | Read one page as text | 1 `trafilatura`, 2 Firecrawl |
 
 Walking a site and finding pages like an example have one tool each today, Firecrawl and Exa.
-So they stay commands of the providers of those tools, as D082 decides, until a second tool serves them.
+So they stay commands of the providers of those tools, as D084 decides, until a second tool serves them.
 
 Each level calls the provider of its tool, such as `ncly tavily search`, as a nested call that [Grants](../north-star/contract/grants.md) covers.
 That rule limits where a key may come from.

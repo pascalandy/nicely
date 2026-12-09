@@ -31,7 +31,7 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Ladder
   - Id: `distill:Ladder`
   - Kind: value
-  - Note: [D082](../../decisions/D082-task-ladders.md) sets its levels and how a command climbs them
+  - Note: [D084](../../decisions/D084-task-ladders.md) sets its levels and how a command climbs them
 - Job
   - Id: `distill:Job`
   - Kind: entity

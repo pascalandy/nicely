@@ -89,4 +89,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D081](D081-distillation-first-runs.md) | Fix three rules of the distillation skill after its first runs |
 | [D082](D082-distill-without-questions.md) | Distill a tool without questions to the human |
 | [D083](D083-official-and-custom-providers.md) | Separate official providers from custom providers |
-| [D082](D082-task-ladders.md) | Give a task that several tools serve one command and a ladder |
+| [D084](D084-task-ladders.md) | Give a task that several tools serve one command and a ladder |

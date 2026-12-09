@@ -35,7 +35,7 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
   - Is not: an operation
 - Ladder
   - Def: the ordered levels of one task, which its command declares
-  - Why: D082
+  - Why: D084
 - Level
   - Def: one tool of a ladder, with its place in the order
 - Live test
@@ -48,7 +48,7 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
 - Task
   - Def: one thing that a person asks of a collection, such as searching the web, whatever tool serves it
   - Is not: a job, which one tool answers; a card
-  - Why: D082
+  - Why: D084
 - Tool
   - Def: the external CLI or HTTP API that a provider distills, later an MCP server
   - Avoid: wrapped program

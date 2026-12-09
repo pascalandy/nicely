@@ -11,7 +11,7 @@ The order of the tools in the file is not a ranking.
 
 ## From the graph to a command
 
-The graph holds collections and tools. A task and its ladder live in a provider, as [D082](../north-star/decisions/D082-task-ladders.md) decides:
+The graph holds collections and tools. A task and its ladder live in a provider, as [D084](../north-star/decisions/D084-task-ladders.md) decides:
 
 - A task that one tool serves stays a command of the provider named after that tool
 - A task that two or more distilled tools serve gets one command and a ladder, which orders those tools
