@@ -36,10 +36,11 @@ def redact(text: str, key: str) -> str:
 class DeepgramError(RuntimeError):
     """A failed Deepgram request, with its program code.
 
-    `deepgram_unreachable`, `deepgram_key_rejected`, and `deepgram_failed`
-    mean that Deepgram took no audio or refused it. `deepgram_unknown` means
-    that Deepgram may have received the audio, and `transcript_unusable` that
-    its success answer holds no usable transcript.
+    `deepgram_unreachable`, `deepgram_key_rejected`,
+    `deepgram_credit_exhausted`, and `deepgram_failed` mean that Deepgram
+    took no audio or refused it. `deepgram_unknown` means that Deepgram may
+    have received the audio, and `transcript_unusable` that its success
+    answer holds no usable transcript.
     """
 
     def __init__(self, code: str, message: str) -> None:
@@ -64,6 +65,8 @@ def status_code(status: int) -> str:
         return "deepgram_unreachable"
     if status in {401, 403}:
         return "deepgram_key_rejected"
+    if status == 402:
+        return "deepgram_credit_exhausted"
     if 400 <= status < 500:
         return "deepgram_failed"
     return "deepgram_unknown"

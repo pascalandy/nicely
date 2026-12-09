@@ -26,6 +26,7 @@ The set of codes is open: a later release adds core codes, and every provider ad
 | `CAPABILITY_UNSUPPORTED` | 78 | The selected program cannot enforce a required mode or protocol | M09 |
 | `RESUME_UNSAFE` | 1 | A run cannot safely continue because evidence is missing, changed, uncertain, or unsupported | M10 |
 | `AUTH_REJECTED` | 78 | A service refused a key, such as Deepgram answering 401, or the key holds a character that no request can carry. A human replaces the key | M13 |
+| `CREDIT_EXHAUSTED` | 78 | A service accepted the key but refused the call, because the account or project has no credit left, such as Deepgram answering 402. A human adds credit | v0.28.1 |
 
 Warnings use codes from this table, and a provider's own warnings use the same prefix rule, such as `SKILL_SHADOWED`.
 

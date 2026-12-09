@@ -43,6 +43,7 @@ STATUS = {
     "download_failed": "pending",
     "deepgram_unreachable": "failed",
     "deepgram_key_rejected": "failed",
+    "deepgram_credit_exhausted": "failed",
     "deepgram_failed": "failed",
     "deepgram_unknown": "unknown",
     "transcript_unusable": "unknown",

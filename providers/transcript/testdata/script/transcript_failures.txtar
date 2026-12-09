@@ -96,5 +96,19 @@ exec ncly transcript run youtube --url $URL --output $OUT --run-id f7 --json
 cmp stdout cookies.json
 grep -count=6 '(?m)^upload ' uploads.log
 
+# Deepgram answers 402 after the whole upload, because the project has no credit left: the item
+# holds CREDIT_EXHAUSTED, whose hint names the console of Deepgram, with no next. The answer stays
+# RUNTIME, because the run reserved its folder and sent its audio. The step fails
+env NCLY_TEST_TITLE=credit
+env NCLY_TEST_DEEPGRAM_STATUS=402
+exits 1 ncly transcript run youtube --url $URL --output $OUT --run-id f8 --json
+! stdout .
+answer stderr RUNTIME
+stderr '"run_id":"f8","results":\[\{"ok":false,"output_dir":"'${OUT@R}'/credit","transcript":null,"url":"[^"]+","errors":\[\{"code":"CREDIT_EXHAUSTED","message":"The Deepgram project has no credit left\.","hint":"Add credit to your Deepgram project at https://console\.deepgram\.com\."\}\]\}\]'
+grep -count=7 '(?m)^upload ' uploads.log
+exec ncly run view f8 --json
+stdout '"error":\{"code":"CREDIT_EXHAUSTED","hint":"Add credit to your Deepgram project at https://console\.deepgram\.com\.","message":"The Deepgram project has no credit left\."\}.*"status":"failed"\}'
+env NCLY_TEST_DEEPGRAM_STATUS=
+
 -- seed.jsonl --
 {"call":"set","account":"deepgram","key":"dg-test-key"}

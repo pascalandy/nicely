@@ -60,6 +60,7 @@ def test_a_download_that_cannot_write_is_write_failed_and_pending(
         (429, "deepgram_unreachable", "failed"),
         (408, "deepgram_unreachable", "failed"),
         (401, "deepgram_key_rejected", "failed"),
+        (402, "deepgram_credit_exhausted", "failed"),
         (400, "deepgram_failed", "failed"),
         (500, "deepgram_unknown", "unknown"),
         (504, "deepgram_unknown", "unknown"),

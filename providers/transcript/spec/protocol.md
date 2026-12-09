@@ -59,6 +59,7 @@ A dry-run plan or zero exit alone never proves execution succeeded.
 | `download_failed` | `pending` | `TRANSCRIPT_DOWNLOAD_FAILED` | `transcript.download_failed` |
 | `deepgram_unreachable` | `failed` | `TEMPORARY` | `transcript.deepgram_unreachable` |
 | `deepgram_key_rejected` | `failed` | `AUTH_REJECTED` | `transcript.deepgram_key_rejected` |
+| `deepgram_credit_exhausted` | `failed` | `CREDIT_EXHAUSTED` | `transcript.deepgram_credit_exhausted` |
 | `deepgram_failed` | `failed` | `RUNTIME` | `transcript.deepgram_failed` |
 | `deepgram_unknown` | `unknown` | `RUNTIME` | `transcript.deepgram_unknown` |
 | `transcript_unusable` | `unknown` | `RUNTIME` | `transcript.transcript_unusable` |
@@ -76,8 +77,10 @@ Go maps it to `TRANSCRIPT_BROWSER_COOKIES_SKIPPED` with catalog ID `transcript.b
 
 `deepgram_unreachable` covers transport failure before audio was sent, such as refused connections, DNS or TLS failures, and received HTTP 408 or 429 refusals.
 A received HTTP 408 differs from a transport timeout without a response.
-`deepgram_key_rejected` means 401 or 403; other 4xx refusals use `deepgram_failed`.
+`deepgram_key_rejected` means 401 or 403, and `deepgram_credit_exhausted` means 402; other 4xx refusals use `deepgram_failed`.
 A fake key gets that 401 after the whole upload, as [Cold download](output-and-cookies.md#cold-download) records.
+Deepgram answers 402 with `err_code` `ASR_PAYMENT_REQUIRED` when the project has no credit left, as its [errors page](https://developers.deepgram.com/docs/errors) said on 2026-12-08.
+The hint of `deepgram_credit_exhausted` names the [Deepgram console](https://console.deepgram.com), where a human adds credit, and the item has no `next`.
 Any 5xx status, timeout, or lost connection after sending audio uses `deepgram_unknown`.
 
 The item's `TEMPORARY` describes its cause.

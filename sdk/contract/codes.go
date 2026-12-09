@@ -47,6 +47,10 @@ const (
 	// AuthRejected is a key that a service refused, such as Deepgram
 	// answering 401.
 	AuthRejected Code = "AUTH_REJECTED"
+	// CreditExhausted is a call that a service refused after it accepted
+	// the key, such as Deepgram answering 402. The account or project has
+	// no credit left, and a human adds credit.
+	CreditExhausted Code = "CREDIT_EXHAUSTED"
 	// CapabilityUnsupported is a mode or a protocol that the selected
 	// program cannot enforce, such as a harness that cannot turn tools off.
 	CapabilityUnsupported Code = "CAPABILITY_UNSUPPORTED"
@@ -82,6 +86,7 @@ var errorCodes = []codeExit{
 	{AuthMissing, ExitHuman},
 	{KeyNotGranted, ExitHuman},
 	{AuthRejected, ExitHuman},
+	{CreditExhausted, ExitHuman},
 	{UsageInvalid, ExitUsage},
 	{ConfirmationRequired, ExitUsage},
 	{NotFound, ExitUsage},

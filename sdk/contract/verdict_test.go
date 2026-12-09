@@ -26,6 +26,7 @@ func TestDecide(t *testing.T) {
 		{"success", Outcome{}, Verdict{0, ""}},
 		{"usage error", Outcome{Errors: []Problem{fail(UsageInvalid)}}, Verdict{2, UsageInvalid}},
 		{"a human must act before the call is fixed", Outcome{Errors: []Problem{fail(UsageInvalid), fail(ConfigInvalid)}}, Verdict{78, ConfigInvalid}},
+		{"a refused key leads a balance with no credit", Outcome{Errors: []Problem{fail(CreditExhausted), fail(AuthRejected)}}, Verdict{78, AuthRejected}},
 		{"runtime leads a temporary failure", Outcome{Errors: []Problem{fail(Temporary), fail(Runtime)}}, Verdict{1, Runtime}},
 		{"temporary before any effect", Outcome{Errors: []Problem{fail(Temporary)}}, Verdict{75, Temporary}},
 		{"temporary after a proven idempotent write", Outcome{Errors: []Problem{fail(Temporary)}, Effect: RepeatableEffect}, Verdict{75, Temporary}},
@@ -114,6 +115,7 @@ func TestAProvidersOwnCodesCompeteInTheOrderOfOutput(t *testing.T) {
 	}{
 		{"an own code of exit 1 leads RUNTIME", []Code{Runtime, "HELLO_GRUMPY"}, Verdict{1, "HELLO_GRUMPY"}},
 		{"core's codes of exit 78 lead an own one", []Code{"HELLO_LOCKED", TerminalRequired}, Verdict{78, TerminalRequired}},
+		{"a balance with no credit leads an own code of exit 78", []Code{"HELLO_LOCKED", CreditExhausted}, Verdict{78, CreditExhausted}},
 		{"core's codes of exit 2 lead an own one", []Code{"HELLO_ODD", UsageInvalid}, Verdict{2, UsageInvalid}},
 		{"exit 1 leads exit 78", []Code{"HELLO_LOCKED", "HELLO_GRUMPY"}, Verdict{1, "HELLO_GRUMPY"}},
 	}

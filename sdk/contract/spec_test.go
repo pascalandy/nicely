@@ -11,10 +11,10 @@ import (
 
 const contractDir = "../../docs/north-star/contract/"
 
-// shipped lists the milestones whose error codes the registry holds, and
-// shippedWarnings those whose warning codes it holds.
+// shipped lists the milestones and releases whose error codes the registry
+// holds, and shippedWarnings those whose warning codes it holds.
 var (
-	shipped         = []string{"M00", "M01", "M03", "M05", "M06", "M08", "M09", "M10", "M13"}
+	shipped         = []string{"M00", "M01", "M03", "M05", "M06", "M08", "M09", "M10", "M13", "v0.28.1"}
 	shippedWarnings = []string{"M00", "M01", "M03", "M05", "M06", "M08"}
 )
 

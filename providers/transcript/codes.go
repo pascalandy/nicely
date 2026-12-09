@@ -26,14 +26,15 @@ type programCode struct {
 }
 
 var programCodes = map[string]programCode{
-	"download_temporary":    {contract.Temporary, true, ""},
-	"download_failed":       {downloadFailed, true, ""},
-	"deepgram_unreachable":  {contract.Temporary, false, record.StepFailed},
-	"deepgram_key_rejected": {contract.AuthRejected, false, record.StepFailed},
-	"deepgram_failed":       {contract.Runtime, false, record.StepFailed},
-	"deepgram_unknown":      {contract.Runtime, false, record.StepUnknown},
-	"transcript_unusable":   {contract.Runtime, false, record.StepUnknown},
-	"write_failed":          {contract.Runtime, true, record.StepUnknown},
+	"download_temporary":        {contract.Temporary, true, ""},
+	"download_failed":           {downloadFailed, true, ""},
+	"deepgram_unreachable":      {contract.Temporary, false, record.StepFailed},
+	"deepgram_key_rejected":     {contract.AuthRejected, false, record.StepFailed},
+	"deepgram_credit_exhausted": {contract.CreditExhausted, false, record.StepFailed},
+	"deepgram_failed":           {contract.Runtime, false, record.StepFailed},
+	"deepgram_unknown":          {contract.Runtime, false, record.StepUnknown},
+	"transcript_unusable":       {contract.Runtime, false, record.StepUnknown},
+	"write_failed":              {contract.Runtime, true, record.StepUnknown},
 }
 
 // programWarnings maps the one program warning to its public code.
@@ -67,7 +68,8 @@ func stepStatus(m message, acked bool) (record.StepStatus, bool) {
 
 // itemProblem is the problem of the item for a program code. Before the
 // ack, its hint repeats or checks the call. After it, the hint inspects the
-// run first, except for a refused key, which a human replaces.
+// run first, with two exceptions. A human replaces a refused key, and adds
+// credit to a project that has none left.
 func itemProblem(p *i18n.Printer, code, url, id string, acked bool) *contract.Problem {
 	c := programCodes[code]
 	data := map[string]any{"URL": url, "ID": id}
@@ -76,6 +78,8 @@ func itemProblem(p *i18n.Printer, code, url, id string, acked bool) *contract.Pr
 	case c.code == contract.AuthRejected:
 		login := []string{"ncly", "auth", "login", "deepgram"}
 		problem.Hint, problem.Next = strings.Join(login, " "), login
+	case c.code == contract.CreditExhausted:
+		problem.Hint = p.T("transcript."+code+"_hint", data)
 	case acked:
 		view := []string{"ncly", "run", "view", id}
 		problem.Hint, problem.Next = strings.Join(view, " "), view

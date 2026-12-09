@@ -33,6 +33,7 @@ def answering(monkeypatch, response: httpx.Response | Exception) -> list:
         (429, "deepgram_unreachable"),
         (401, "deepgram_key_rejected"),
         (403, "deepgram_key_rejected"),
+        (402, "deepgram_credit_exhausted"),
         (400, "deepgram_failed"),
         (404, "deepgram_failed"),
         (500, "deepgram_unknown"),

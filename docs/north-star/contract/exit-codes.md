@@ -6,7 +6,7 @@
 | `1` | Runtime failure. Work may be partial or already billed. | No. Never rerun automatically. |
 | `2` | Invalid invocation: unknown command, bad flag, missing value, or missing confirmation | Fix the call. Inspect any returned `run_id` before continuing recorded work |
 | `75` | Temporary failure that meets every condition in Retry safety | Yes, with the same command |
-| `78` | A human must act or agree: a key, a prerequisite, a config fix, or a step at a terminal | Relay the hint. For a missing prerequisite, an agent may install it once the end user agrees, as [D078](../decisions/D078-install-with-consent.md) decides. Inspect any returned `run_id` before continuing recorded work |
+| `78` | A human must act or agree: a key, credit on an account, a prerequisite, a config fix, or a step at a terminal | Relay the hint. For a missing prerequisite, an agent may install it once the end user agrees, as [D078](../decisions/D078-install-with-consent.md) decides. Inspect any returned `run_id` before continuing recorded work |
 | `130` | Interrupted by Ctrl-C | |
 | `143` | Terminated by SIGTERM | |
 
