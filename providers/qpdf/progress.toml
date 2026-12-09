@@ -1191,7 +1191,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/attachments_live_test.go:137"
+evidence = "providers/qpdf/attachments_live_test.go:153"
 
 [[jobs]]
 id = "remove-info"
@@ -1287,7 +1287,7 @@ status = "tested"
 use = "replace attachment with same key"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/attachments_live_test.go:147"
+evidence = "providers/qpdf/attachments_live_test.go:163"
 
 [[jobs]]
 id = "replace-input"
@@ -1657,3 +1657,15 @@ owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
 evidence = "providers/qpdf/transforms_live_test.go:43"
+
+[[jobs]]
+id = "copy-attachments-password"
+source = "qpdf"
+flags = ["--copy-attachments-from", "--password", "--prefix"]
+class = "command"
+wave = 1
+status = "tested"
+owner = "qpdf-c521"
+command = "qpdf pdf write"
+tool_version = "12.4.2"
+evidence = "providers/qpdf/attachments_live_test.go:146"

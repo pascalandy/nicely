@@ -92,7 +92,7 @@ func writeOptions(call provider.Call) ([]string, error) {
 	if value := call.Flags["split-pages"]; value != "" {
 		args = append(args, "--split-pages="+value)
 	}
-	for _, fn := range []func(provider.Call) ([]string, error){encryption, pages, layers, attachments, globalLimits} {
+	for _, fn := range []func(provider.Call) ([]string, error){encryption, pages, layers, attachments, copyAttachments, globalLimits} {
 		more, e := fn(call)
 		if e != nil {
 			return nil, e

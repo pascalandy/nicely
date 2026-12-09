@@ -537,3 +537,7 @@ other = "Execution checks the PDF structure, selected options, and final destina
 ["qpdf.verify"]
 description = "Text of the qpdf provider: qpdf.verify"
 other = "qpdf did not produce a complete, valid result."
+
+["qpdf.flag.attachment-sources-file"]
+description = "Summary of the protected attachment source array input"
+other = "Read a JSON array of attachment sources with file, password_file, and prefix"

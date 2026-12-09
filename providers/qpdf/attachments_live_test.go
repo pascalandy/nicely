@@ -129,6 +129,22 @@ func TestLiveAttachments(t *testing.T) {
 	if !bytes.Contains(l.call(0, "qpdf", "attachment", "list", "--input", copied), []byte("copy-fixture")) {
 		t.Fatal("attachment copy or prefix was lost")
 	}
+	protected := l.path("protected-attachments.pdf")
+	crypt := []string{"qpdf", "pdf", "write", "--input", file, "--output", protected, "--encrypt", "--user-password-file", l.path("user.txt"), "--owner-password-file", l.path("owner.txt")}
+	l.call(0, append(crypt, "--dry-run")...)
+	l.call(0, crypt...)
+	status := l.call(0, "qpdf", "pdf", "password", "--input", protected)
+	var protectedStatus struct {
+		Required bool `json:"requires_password"`
+	}
+	if json.Unmarshal(status, &protectedStatus) != nil || !protectedStatus.Required {
+		t.Fatal("attachment source is not password protected")
+	}
+	sources := l.jsonFile("attachment-sources.json", []map[string]string{{"file": protected, "password_file": l.path("user.txt"), "prefix": "protected-"}})
+	securedCopy := l.write("secured-copy.pdf", "--attachment-sources-file", sources)
+	if !bytes.Contains(l.call(0, "qpdf", "attachment", "list", "--input", securedCopy), []byte("protected-fixture")) {
+		t.Fatal("protected attachment copy was lost")
+	}
 	args = []string{"qpdf", "pdf", "write", "--input", file, "--output", l.path("removed.pdf"), "--remove-attachment", "fixture", "--force"}
 	l.call(0, append(args, "--dry-run")...)
 	l.call(0, args...)

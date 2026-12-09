@@ -192,14 +192,39 @@ func attachments(call provider.Call) ([]string, error) {
 		}
 		args = append(args, "--")
 	}
-	for _, source := range call.Lists["copy-attachments-from"] {
-		file, e := regular(source)
-		if e != nil {
-			return nil, e
+	return args, nil
+}
+
+type attachmentSource struct {
+	File         string `json:"file"`
+	PasswordFile string `json:"password_file"`
+	Prefix       string `json:"prefix"`
+}
+
+func copyAttachments(call provider.Call) ([]string, error) {
+	rows, err := readList[attachmentSource](call.Flags["attachment-sources-file"])
+	if err != nil {
+		return nil, err
+	}
+	for _, file := range call.Lists["copy-attachments-from"] {
+		rows = append(rows, attachmentSource{File: file, Prefix: call.Flags["prefix"]})
+	}
+	var args []string
+	for _, row := range rows {
+		file, err := regular(row.File)
+		if err != nil {
+			return nil, err
 		}
 		args = append(args, "--copy-attachments-from", file)
-		if prefix := call.Flags["prefix"]; prefix != "" {
-			args = append(args, "--prefix="+prefix)
+		if row.PasswordFile != "" {
+			value, err := passwordFile(row.PasswordFile)
+			if err != nil {
+				return nil, err
+			}
+			args = append(args, "--password="+value)
+		}
+		if row.Prefix != "" {
+			args = append(args, "--prefix="+row.Prefix)
 		}
 		args = append(args, "--")
 	}

@@ -845,6 +845,11 @@ variadic = true
 name = "linearize-pass1"
 summary = "qpdf.flag.linearize-pass1"
 
+[[commands.flags]]
+name = "attachment-sources-file"
+summary = "qpdf.flag.attachment-sources-file"
+value = "file"
+
 [programs.qpdf]
 version = "12.4.2"
 install = { brew = ["brew", "install", "qpdf"], pacman = ["sudo", "pacman", "-S", "qpdf"] }

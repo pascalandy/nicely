@@ -28,6 +28,7 @@ Page sources, layers, and attachments use JSON arrays in regular files.
 Page sources have `file`, `range`, and `password_file` fields.
 Layers have `file`, `from`, `to`, `repeat`, and `password_file` fields.
 Attachments have `file`, `key`, `filename`, `description`, `mimetype`, `creationdate`, and `moddate` fields.
+Attachment copy sources have `file`, `password_file`, and `prefix` fields.
 Dates use the PDF date format. Each array holds at most 1,000 entries.
 Unknown fields are rejected.
 
