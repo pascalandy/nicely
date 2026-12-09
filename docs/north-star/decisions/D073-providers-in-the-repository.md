@@ -2,6 +2,7 @@
 
 Decided 2026-12-05.
 Revised 2026-12-06 by [D076](D076-rename-before-pilot.md), which brings the rename before the first pilot.
+Revised 2026-12-09 by [D083](D083-official-and-custom-providers.md): the rule holds for official providers, and a custom provider lives in the config folder.
 An agent proposed it with the other decisions of that day, and Pascal kept it.
 Each provider lives in the Nicely repository under `providers/<name>/`, as Alchemy keeps each package under `packages/<p>` of one repository.
 A new `nicely-provider` skill distills each one.

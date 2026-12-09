@@ -43,26 +43,11 @@ nicely-runs:       Use before a recorded ncly command, or after the answer of on
 
 An agent reads `nicely` before every call, and each provider ships a skill for its own commands. [Bundled skills](docs/commands.md#bundled-skills) says what each one teaches.
 
-### Distill a tool into a provider
+### Add a tool to Nicely
 
-A provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. You can build one for any tool, in a checkout of this repository, with Go, `just`, and an agent that has a shell. Paste this prompt into your agent, then fill in its Tool line:
+If you think that a tool should ship with Nicely, use [the prompt of an official provider](docs/official-provider.md). Your agent builds the provider, then proposes it in a pull request.
 
-```text
-Use Nicely to build my own ncly provider for a tool.
-
-Tool: <a CLI or an HTTP API, such as qpdf or the Open-Meteo API>
-Jobs: all
-Consent: install what the tool needs without sudo, and test its read-only jobs on production when it has no sandbox, within its published limits
-
-- If the Tool line is empty or still holds angle brackets, ask me which tool, then wait
-- Work in my checkout of https://github.com/pascalandy/nicely. If I have none, ask me where to clone it. Read its AGENTS.md first
-- If the latest origin/main already holds `providers/<name>/`, with the name that the skill gives the provider, stop and tell me: that provider exists
-- Make a new worktree and branch from the latest origin/main, named after the tool. If that folder or that branch exists, stop and tell me. Change the repository only in that worktree
-- Read `ncly skill view nicely`. Then follow `providers/skill/nicely-provider/SKILL.md` of the worktree: its eight steps, in order, with my Jobs and Consent lines
-- After step 8, run `just install <tool>` in the worktree, then show me `ncly describe <tool> --json`. Open a pull request to Nicely only if I ask
-```
-
-The agent follows the `nicely-provider` skill of your checkout, and asks no question during the run. `Jobs: all` builds each job of the tool. To build fewer, replace `all` with what you want, in your words. The `Consent` line lets the agent install what the tool needs, and test a service that has no sandbox. Delete it to keep both decisions for yourself. The agent ends with what only you can do, such as storing a key with `ncly auth login` and granting it with `ncly auth grant`. The provider stays on your branch. To get a newer Nicely, rebase that branch, then run `just install <tool>` again.
+A custom provider is one that you keep for yourself, in `~/.config/nicely/providers/<name>/` beside your config. [COR-642](docs/backlog/COR-642-custom-providers.md) brings it, with its own prompt.
 
 ## Status
 

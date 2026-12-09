@@ -27,7 +27,7 @@ Version 1 distills CLIs and HTTP APIs, GraphQL included. The source of an HTTP A
 - `providers/skill/nicely-provider/rules.md` holds the rules of the code, the records, the errors, the tests, the checklist, and the skill. Read it before step 1
 - A key never enters the repository, a flag, or a log. Declare it in `requires.keys`. The human stores and grants it, as `ncly skill view nicely-auth` says
 - The live tool and its docs are the only sources. A former run of the same provider, on any branch, is no source
-- The prompt of "Distill a tool into a provider" in `README.md` holds the answers of the human. `Jobs` names the first wave in their words, and `all`, or no `Jobs` line, means each row in scope. `Consent` lets you install a missing program without sudo. It also lets you test the read-only jobs of a service without a sandbox, within its published limits
+- The prompt of `docs/official-provider.md` holds the answers of the human. `Jobs` names the first wave in their words, and `all`, or no `Jobs` line, means each row in scope. `Consent` lets you install a missing program without sudo. It also lets you test the read-only jobs of a service without a sandbox, within its published limits
 - Ask no question while a step can continue. A step may need what only the human can give, such as a key grant, a sandbox, or a login. Then do each step that does not need it. Then end the run with the final message of step 8
 
 ## Steps
