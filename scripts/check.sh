@@ -3,11 +3,17 @@
 # just check. It stops at the first check that fails, with its exit code. With
 # --keep-going, it runs every check, then prints each one with its exit code,
 # and exits 1 when one failed. It first exits 1 when python3 is older than
-# the transcript scenarios need. It runs on macOS and Linux, with bash 3.2.
+# the transcript scenarios need. A clean commit that changes only docs runs
+# docs_checks instead. It runs on macOS and Linux, with bash 3.2.
 # scripts/check-test.sh proves it. See #357 and #380.
 set -Eeuo pipefail
 
 checks=(fmt-check lint tidy-check test race template python release-lint gitleaks-rules gitleaks "limits --base origin/main")
+# A clean commit that changes only Markdown under docs/ runs only the checks that read it.
+# Go code outside tools/ reads the docs of code_docs, so a change to one runs every check.
+# Name a new such doc there. See #578.
+docs_checks=(test-docs gitleaks "limits --base origin/main")
+code_docs='^docs/north-star/(contract/|architecture\.md$|core-spec\.md$)'
 
 keep_going=""
 case "$*" in
@@ -29,6 +35,13 @@ if ! version="$(python3 -c 'import sys; print("%d.%d.%d" % sys.version_info[:3])
 	if command -v python3 >/dev/null; then found="$version at $(command -v python3)"; fi
 	printf 'just check: python3 %s: Python %s or later required\nhint: run under uv: uv run --no-project --python %s just check%s\n' "$found" "$minimum" "$minimum" "${*:+ $*}" >&2
 	exit 1
+fi
+
+if [[ -z "$(git -C "$root" status --porcelain 2>/dev/null || echo dirty)" ]] &&
+	changed="$(git -C "$root" diff --name-only origin/main...HEAD 2>/dev/null)" && [[ -n "$changed" ]] &&
+	! grep -q -v -E '^docs/.*\.md$' <<<"$changed" && ! grep -q -E "$code_docs" <<<"$changed"; then
+	checks=("${docs_checks[@]}")
+	printf 'just check: only docs changed since origin/main, so it runs: %s\n' "${checks[*]}"
 fi
 
 # A Ctrl-C stops every check, not only the one that runs.

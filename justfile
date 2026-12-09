@@ -84,6 +84,15 @@ test *args:
     bash scripts/install-test.sh
     bash scripts/fleet-apply-test.sh
 
+# Run only the uncached Go tests of tools/ that test runs, which check the docs, for just check on a commit of docs alone
+[group('checks')]
+test-docs:
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
+    # Go's test cache never rechecks a file outside the tools module, such as the docs or the release workflow, so these tests run uncached.
+    cd tools && go test -count=1 ./cmd/...
+
 # Check the TLA+ models of verification/tlc.json with the pinned TLC, then write their record. A local jar needs the pinned SHA-256 too
 [group('checks')]
 verify-models jar="":
