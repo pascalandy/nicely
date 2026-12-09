@@ -27,16 +27,16 @@ fct_test_files() {
 }
 
 # fct_test_analyzers proves that just check runs the analyzers of the pinned
-# SDK on the code of the author. Its probe repeats the line that 3e6a4eff
-# removed from providers/agent/execute.go.
+# SDK on the code of the author. Its probe repeats the wiring that #564
+# found in sdk/providerrepo/signoff_replay.go: two writers over one buffer.
 fct_test_analyzers() {
 	local repo="${1}" scratch="${2}" domain="${3}" probe="${1}/analyzer_probe.go"
-	printf 'package %s\n\nimport (\n\t"context"\n\t"io"\n\n\t"github.com/pascalandy/nicely/sdk/runner"\n)\n\nfunc probe(ctx context.Context, path string) error {\n\t_, err := runner.Run(ctx, runner.Program{Path: path, Stdout: io.Discard})\n\treturn err\n}\n' "${domain}" >"${probe}"
+	printf 'package %s\n\nimport (\n\t"bytes"\n\t"context"\n\t"io"\n\t"os"\n\n\t"github.com/pascalandy/nicely/sdk/runner"\n)\n\nfunc probe(ctx context.Context, path string) error {\n\tvar all bytes.Buffer\n\t_, err := runner.Run(ctx, runner.Program{Path: path, Stdout: &all, Stderr: io.MultiWriter(os.Stderr, &all)})\n\treturn err\n}\n' "${domain}" >"${probe}"
 	if (cd "${repo}" && just check) >"${scratch}/analyzers.out" 2>&1; then
-		fct_fail 'just check accepts io.Discard as the Stdout of a runner.Program'
+		fct_fail 'just check accepts two writers that share the output of one child'
 	fi
-	grep -qF 'analyzer_probe.go:11:63: runner.Program.Stdout: use nil or omit the field instead of io.Discard' "${scratch}/analyzers.out" ||
-		fct_fail "just check fails without the diagnostic of runnerdiscard: $(cat "${scratch}/analyzers.out")"
+	grep -qE 'analyzer_probe.go:14:[0-9]+: Stdout and Stderr reach all through two writers' "${scratch}/analyzers.out" ||
+		fct_fail "just check fails without the diagnostic of sharedstream: $(cat "${scratch}/analyzers.out")"
 	rm "${probe}"
 }
 

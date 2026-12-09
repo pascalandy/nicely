@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -123,5 +124,27 @@ func TestAProgramWritesToTheFileThatAnOutputWraps(t *testing.T) {
 	})
 	if err != nil || result.Exit != 0 {
 		t.Errorf("the program wrote to a pipe: exit %d, error %v", result.Exit, err)
+	}
+}
+
+// TestRunGivesDiscardTheNullDevice proves that a stream sent to io.Discard
+// reaches the program as the null device, never as a pipe. At b695c8ba,
+// providers/agent gave Codex Stdout: io.Discard. A descendant held that pipe,
+// so the call waited for the 2-second drain limit (3e6a4eff). The writer
+// reaches the program through a variable, which no analyzer follows.
+func TestRunGivesDiscardTheNullDevice(t *testing.T) {
+	out := io.Discard
+	report := filepath.Join(t.TempDir(), "stdout")
+	script := `if [ /dev/fd/1 -ef /dev/null ]; then r=null; elif [ -p /dev/fd/1 ]; then r=pipe; else r=other; fi; echo "$r" >"$1"`
+	result, err := runner.Run(context.Background(), runner.Program{Path: "/bin/bash", Args: []string{"-c", script, "bash", report}, Stdout: out})
+	if err != nil || result.Exit != 0 {
+		t.Fatalf("Run returned %+v and %v", result, err)
+	}
+	got, err := os.ReadFile(report)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "null\n" {
+		t.Fatalf("the stdout of the program is %q, not the null device: a descendant can hold it open", strings.TrimSpace(string(got)))
 	}
 }

@@ -60,7 +60,12 @@ type stream struct {
 // as the stdout of an SDK handler, passes its file. A terminal reaches a
 // program without the terminal through a pipe too. Two streams to the same
 // writer share one pipe, as exec.Cmd does, so their writes never overlap.
+// io.Discard gets the null device, as nil does, so no descendant can hold a
+// pipe that nobody reads (3e6a4eff).
 func attach(w io.Writer, terminal bool, streams *[]*stream) (io.Writer, error) {
+	if w == io.Discard {
+		return nil, nil
+	}
 	if wrapper, wraps := w.(interface{ File() *os.File }); wraps {
 		w = wrapper.File()
 	}

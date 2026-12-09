@@ -6,7 +6,10 @@
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "5cb16ec508abb3f62c75a4145505679e00839034bce55b12d2d3f886a71cda0f",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
-    "verification/tlc.json": "80a4411487bca9cba34b6b775f06e8d79ba8c43de4c1ad038a9c3eef3e8c0f3d"
+    "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
+    "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
+    "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
+    "verification/tlc.json": "518542f9a910a235a748770147d2006c20261ede363e77a9b62544f75efb1c6e"
   },
   "results": [
     {
@@ -19,6 +22,17 @@
       "name": "PreFix",
       "exit": 12,
       "violation": "NoOpenPass"
+    },
+    {
+      "name": "RunnerCurrent",
+      "exit": 0,
+      "distinct": 58,
+      "depth": 5
+    },
+    {
+      "name": "RunnerPreFix",
+      "exit": 12,
+      "violation": "LateEndKeepsResult"
     }
   ]
 }

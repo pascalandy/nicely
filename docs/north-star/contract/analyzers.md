@@ -23,7 +23,7 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 | Rule | Refuses | Use instead | Past mistake |
 |---|---|---|---|
 | `callerenv` | `os.Environ` or `syscall.Environ` in `sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, and their child packages, outside the exact allowed readers below | An [owned run](owned-runs.md) | The parent of 09809608 |
-| `runnerdiscard` | `io.Discard` as the `Stdout` or `Stderr` of a `runner.Program`, in a struct literal or a field assignment | `nil`, or no field | 3e6a4eff |
+| `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` | One writer value for both streams | #564, at b01764a0 |
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
 Each new caller setting then needs a fix in each copy, as 17 past corrections did.
@@ -38,15 +38,20 @@ The allowed readers match the exact package and function; a child package never 
 A provider package is outside these SDK paths.
 A program that starts with no `Env` inherits the environment of the caller too, and the rule cannot see that.
 
-**runnerdiscard.** The runner reads a writer that is not a file through a pipe.
-A descendant that keeps that pipe open holds the call until the drain limit of [Programs that ncly runs](programs-that-ncly-runs.md).
-A `nil` writer gives the program the null device, with no pipe.
-The rule follows no variable, so `w := io.Discard` then `Stdout: w` passes.
-It reads keyed fields only, because `go vet` already refuses unkeyed fields of an imported struct.
+**sharedstream.** `os/exec` copies each stream of a child in its own goroutine, unless both fields hold one writer value.
+`sdk/runner` does the same.
+Two writers that share a `bytes.Buffer` then write it at once, and the buffer can panic, as `just check` did at random in #564.
+The rule reads struct literals, and assignments of both fields within one function.
+A destination is a variable, a field, or the operand of `&`, given directly or through `io.MultiWriter`.
+An `*os.File` is safe for concurrent use, so a log file may receive both streams.
+The rule follows no variable, so `w := io.MultiWriter(&b, log)` then `Stdout: w, Stderr: &b` passes.
+
+`sdk/runner` gives `io.Discard` the null device, as it gives `nil`, so no descendant holds a pipe that nobody reads.
+The rule `runnerdiscard` of COR-104-T2 refused `io.Discard` until then, and a provider at an older pin still runs it.
 
 ## Add a rule
 
 1. Write cases that repeat the past mistake, and see them fail.
-2. Add the rule as a package beside `runnerdiscard`.
+2. Add the rule as a package beside `sharedstream`.
 3. List the rule in `Analyzers` of `sdk/analysis`.
 4. Add a row to the table of [Rules](#rules).
