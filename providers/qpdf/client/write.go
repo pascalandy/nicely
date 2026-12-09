@@ -150,7 +150,10 @@ func Write(ctx context.Context, call provider.Call) contract.Outcome {
 			if filepath.Base(file) == "pass1.pdf" {
 				continue
 			}
-			check := outputCheck(call, file)
+			check, credentialErr := outputCheck(call, file)
+			if credentialErr != nil {
+				return invalid(call, credentialErr)
+			}
 			// qpdf creates zero-page PDFs but --check rejects them. Count first.
 			count := append([]string{}, check...)
 			count[1] = "--show-npages"

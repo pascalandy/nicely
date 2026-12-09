@@ -9,7 +9,7 @@ func TestLiveInputFailures(t *testing.T) {
 	l := newLive(t)
 	args := []string{"qpdf", "pdf", "write", "--input", l.path("source.pdf"), "--output", l.path("invalid-call.pdf")}
 	for _, options := range [][]string{
-		{"--split-pages", "1"}, {"--split-pages", "0"}, {"--jpeg-quality", "101"}, {"--ii-min-bytes", "-1"}, {"--oi-min-area", "-1"}, {"--oi-min-width", "-1"}, {"--oi-min-height", "-1"}, {"--keep-files-open-threshold", "0"}, {"--min-version", "x"}, {"--force-version", "x"}, {"--label", "x"}, {"--export-json", "--json-object", "x"}, {"--parser-max-nesting", "-1"}, {"--encrypt"}, {"--replace-input", "--force"},
+		{"--split-pages", "1"}, {"--split-pages", "0"}, {"--jpeg-quality", "101"}, {"--ii-min-bytes", "-1"}, {"--oi-min-area", "-1"}, {"--oi-min-width", "-1"}, {"--oi-min-height", "-1"}, {"--keep-files-open-threshold", "-1"}, {"--min-version", "x"}, {"--force-version", "x"}, {"--label", "x"}, {"--export-json", "--json-object", "x"}, {"--parser-max-nesting", "-1"}, {"--encrypt"}, {"--replace-input", "--force"},
 	} {
 		l.failure("USAGE_INVALID", 2, append(args[:len(args):len(args)], options...)...)
 	}

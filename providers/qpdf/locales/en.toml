@@ -47,8 +47,8 @@ description = "Command summary: Report whether a PDF is encrypted"
 other = "Report whether a PDF is encrypted"
 
 ["qpdf.qpdf.pdf.password.summary"]
-description = "Command summary: Silently test a file's password"
-other = "Silently test a file's password"
+description = "Command summary: Report whether a PDF requires another password"
+other = "Report whether a PDF requires another password"
 
 ["qpdf.qpdf.pdf.pages.summary"]
 description = "Command summary: Display page dictionary information"
@@ -127,8 +127,8 @@ description = "Flag summary: Remove encryption from input file"
 other = "Remove encryption from input file"
 
 ["qpdf.flag.deterministic-id"]
-description = "Flag summary: Generate id deterministically"
-other = "Generate id deterministically"
+description = "Flag summary: Generate the document ID deterministically"
+other = "Generate the document ID deterministically"
 
 ["qpdf.flag.externalize-inline-images"]
 description = "Flag summary: Convert inline to regular images"
@@ -159,8 +159,8 @@ description = "Flag summary: Force a newline before endstream"
 other = "Force a newline before endstream"
 
 ["qpdf.flag.no-original-object-ids"]
-description = "Flag summary: Omit original object ids in qdf"
-other = "Omit original object ids in qdf"
+description = "Flag summary: Omit original object IDs in QDF output"
+other = "Omit original object IDs in QDF output"
 
 ["qpdf.flag.no-warn"]
 description = "Flag summary: Suppress printing of warning messages"
@@ -179,8 +179,8 @@ description = "Flag summary: Preserve unreferenced objects"
 other = "Preserve unreferenced objects"
 
 ["qpdf.flag.qdf"]
-description = "Flag summary: Enable viewing pdf code in a text editor"
-other = "Enable viewing pdf code in a text editor"
+description = "Flag summary: Write PDF code in QDF format for text editing"
+other = "Write PDF code in QDF format for text editing"
 
 ["qpdf.flag.recompress-flate"]
 description = "Flag summary: Uncompress and recompress flate"
@@ -219,8 +219,8 @@ description = "Flag summary: Use a fixed AES initialization vector for compatibi
 other = "Use a fixed AES initialization vector for compatibility tests"
 
 ["qpdf.flag.static-id"]
-description = "Flag summary: Use a fixed document id"
-other = "Use a fixed document id"
+description = "Flag summary: Use a fixed document ID"
+other = "Use a fixed document ID"
 
 ["qpdf.flag.suppress-password-recovery"]
 description = "Flag summary: Don't try different password encodings"
@@ -231,8 +231,8 @@ description = "Flag summary: Suppress error recovery"
 other = "Suppress error recovery"
 
 ["qpdf.flag.test-json-schema"]
-description = "Flag summary: Test generated json against schema"
-other = "Test generated json against schema"
+description = "Flag summary: Validate generated JSON against its schema"
+other = "Validate generated JSON against its schema"
 
 ["qpdf.flag.warning-exit-0"]
 description = "Flag summary: Exit 0 even with warnings"
@@ -303,12 +303,12 @@ description = "Flag summary: Set threshold for --keep-files-open"
 other = "Set threshold for --keep-files-open"
 
 ["qpdf.flag.min-version"]
-description = "Flag summary: Set minimum pdf version"
-other = "Set minimum pdf version"
+description = "Flag summary: Set the minimum PDF version"
+other = "Set the minimum PDF version"
 
 ["qpdf.flag.force-version"]
-description = "Flag summary: Set output pdf version"
-other = "Set output pdf version"
+description = "Flag summary: Set the output PDF version"
+other = "Set the output PDF version"
 
 ["qpdf.flag.tool-verbose"]
 description = "Flag summary: Request qpdf diagnostic details"
@@ -431,8 +431,8 @@ description = "Flag summary: Restrict printing"
 other = "Restrict printing"
 
 ["qpdf.flag.use-aes"]
-description = "Flag summary: Use aes with 128-bit encryption"
-other = "Use aes with 128-bit encryption"
+description = "Flag summary: Use AES with 128-bit encryption"
+other = "Use AES with 128-bit encryption"
 
 ["qpdf.flag.cleartext-metadata"]
 description = "Flag summary: Don't encrypt metadata"
@@ -487,8 +487,8 @@ description = "Flag summary: Store stream data in this form"
 other = "Store stream data in this form"
 
 ["qpdf.flag.json-key"]
-description = "Flag summary: Include this JSON key in an export"
-other = "Include this JSON key in an export"
+description = "Flag summary: Select this top-level JSON section"
+other = "Select this top-level JSON section"
 
 ["qpdf.flag.json-object"]
 description = "Flag summary: Include this object in an export"
@@ -612,24 +612,28 @@ other = "Use an integer from 0 to 100 for --jpeg-quality."
 
 ["qpdf.range.ii-min-bytes"]
 description = "Valid integer range for ii-min-bytes"
-other = "Use an integer from 0 to 2147483647 for --ii-min-bytes."
+other = "Use an integer from 0 to 4294967295 for --ii-min-bytes."
 
 ["qpdf.range.oi-min-area"]
 description = "Valid integer range for oi-min-area"
-other = "Use an integer from 0 to 2147483647 for --oi-min-area."
+other = "Use an integer from 0 to 4294967295 for --oi-min-area."
 
 ["qpdf.range.oi-min-height"]
 description = "Valid integer range for oi-min-height"
-other = "Use an integer from 0 to 2147483647 for --oi-min-height."
+other = "Use an integer from 0 to 4294967295 for --oi-min-height."
 
 ["qpdf.range.oi-min-width"]
 description = "Valid integer range for oi-min-width"
-other = "Use an integer from 0 to 2147483647 for --oi-min-width."
+other = "Use an integer from 0 to 4294967295 for --oi-min-width."
 
 ["qpdf.range.keep-files-open-threshold"]
 description = "Valid integer range for keep-files-open-threshold"
-other = "Use an integer from 1 to 2147483647 for --keep-files-open-threshold."
+other = "Use an integer from 0 to 4294967295 for --keep-files-open-threshold."
 
 ["qpdf.limit_format"]
 description = "Format of optional qpdf parser and stream-filter limits"
 other = "Use a nonnegative integer for each parser or stream-filter limit."
+
+["qpdf.attachment_key"]
+description = "Rejects an empty embedded-file key before invoking qpdf"
+other = "Choose a non-empty attachment key."

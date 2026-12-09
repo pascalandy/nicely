@@ -12,6 +12,10 @@ import (
 
 // Extract exports one attachment to a named file using the same publication rules.
 func Extract(ctx context.Context, call provider.Call) contract.Outcome {
+	// Compensate qpdf's empty-selector success; TestLiveEmptyAttachmentKey.
+	if call.Flags["key"] == "" {
+		return problem(call, contract.UsageInvalid, call.Printer.T("qpdf.attachment_key"))
+	}
 	args, err := input(call)
 	if err != nil {
 		return invalid(call, err)

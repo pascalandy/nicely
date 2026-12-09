@@ -16,7 +16,7 @@ func TestLiveReadJobs(t *testing.T) {
 			l := l
 			l.t = t
 			data := l.call(0, "qpdf", "pdf", verb, "--input", source)
-			if !bytes.Contains(data, []byte(row.expected)) {
+			if !bytes.Contains(data, []byte(row.expected)) || (verb == "encryption" && !bytes.Equal(bytes.TrimSpace(data), []byte(row.expected))) {
 				t.Fatalf("unexpected %s diagnostic: %s", verb, data)
 			}
 		})
@@ -58,7 +58,7 @@ func TestLiveReadJobs(t *testing.T) {
 	}
 	linear := l.write("linear.pdf", "--linearize")
 	hints := l.call(0, "qpdf", "pdf", "hints", "--input", linear)
-	if !bytes.Contains(hints, []byte("linearization")) {
+	if !bytes.Contains(hints, []byte("linearization data:")) {
 		t.Fatalf("wrong hints %s", hints)
 	}
 }

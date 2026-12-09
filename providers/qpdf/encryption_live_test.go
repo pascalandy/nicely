@@ -38,15 +38,26 @@ func TestLiveEncryption(t *testing.T) {
 			t.Fatalf("wrong password status %s", data)
 		}
 	}
-	data := l.call(0, "qpdf", "pdf", "encrypted", "--input", file)
+	data := l.call(0, "qpdf", "pdf", "encrypted", "--input", file, "--password-file", l.path("owner.txt"))
 	if !bytes.Contains(data, []byte(`"encrypted":true`)) {
 		t.Fatalf("not encrypted %s", data)
 	}
-	for _, path := range [][]string{{"qpdf", "pdf", "inspect"}, {"qpdf", "pdf", "encryption"}} {
-		args := append(path, "--input", file, "--password-file", l.path("owner.txt"), "--show-key")
-		if len(l.call(0, args...)) == 0 {
-			t.Fatal("missing encryption details")
-		}
+	keyData := l.call(0, "qpdf", "pdf", "inspect", "--input", file, "--password-file", l.path("owner.txt"), "--show-key")
+	var keyAnswer struct {
+		Document struct {
+			Encrypt struct {
+				Parameters struct {
+					Key string `json:"key"`
+				} `json:"parameters"`
+			} `json:"encrypt"`
+		} `json:"document"`
+	}
+	if json.Unmarshal(keyData, &keyAnswer) != nil || len(keyAnswer.Document.Encrypt.Parameters.Key) != 64 {
+		t.Fatal("missing inspected encryption key")
+	}
+	report := l.call(0, "qpdf", "pdf", "encryption", "--input", file, "--password-file", l.path("owner.txt"), "--show-key")
+	if !bytes.HasPrefix(report, []byte("R = 6\n")) || !bytes.Contains(report, []byte("Encryption key = "+keyAnswer.Document.Encrypt.Parameters.Key)) {
+		t.Fatal("missing encryption-only report or encryption key")
 	}
 	for _, bits := range []string{"40", "128", "256"} {
 		options := []string{"--encrypt", "--user-password-file", l.path("user.txt"), "--owner-password-file", l.path("owner.txt"), "--bits", bits, "--allow-weak-crypto"}

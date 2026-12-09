@@ -11,6 +11,9 @@ var versionSyntax = regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`)
 
 func scalarOptions(call provider.Call) ([]string, error) {
 	var args []string
+	if call.Flags["allow-weak-crypto"] == "true" {
+		args = append(args, "--allow-weak-crypto")
+	}
 	if call.Flags["coalesce-contents"] == "true" {
 		args = append(args, "--coalesce-contents")
 	}
@@ -143,36 +146,36 @@ func scalarOptions(call provider.Call) ([]string, error) {
 		args = append(args, "--jpeg-quality="+value)
 	}
 	if value := call.Flags["ii-min-bytes"]; value != "" {
-		n, e := strconv.Atoi(value)
-		if e != nil || n < 0 || n > 2147483647 {
+		_, e := strconv.ParseUint(value, 10, 32)
+		if e != nil {
 			return nil, inputError("qpdf.range.ii-min-bytes")
 		}
 		args = append(args, "--ii-min-bytes="+value)
 	}
 	if value := call.Flags["oi-min-area"]; value != "" {
-		n, e := strconv.Atoi(value)
-		if e != nil || n < 0 || n > 2147483647 {
+		_, e := strconv.ParseUint(value, 10, 32)
+		if e != nil {
 			return nil, inputError("qpdf.range.oi-min-area")
 		}
 		args = append(args, "--oi-min-area="+value)
 	}
 	if value := call.Flags["oi-min-height"]; value != "" {
-		n, e := strconv.Atoi(value)
-		if e != nil || n < 0 || n > 2147483647 {
+		_, e := strconv.ParseUint(value, 10, 32)
+		if e != nil {
 			return nil, inputError("qpdf.range.oi-min-height")
 		}
 		args = append(args, "--oi-min-height="+value)
 	}
 	if value := call.Flags["oi-min-width"]; value != "" {
-		n, e := strconv.Atoi(value)
-		if e != nil || n < 0 || n > 2147483647 {
+		_, e := strconv.ParseUint(value, 10, 32)
+		if e != nil {
 			return nil, inputError("qpdf.range.oi-min-width")
 		}
 		args = append(args, "--oi-min-width="+value)
 	}
 	if value := call.Flags["keep-files-open-threshold"]; value != "" {
-		n, e := strconv.Atoi(value)
-		if e != nil || n < 1 || n > 2147483647 {
+		_, e := strconv.ParseUint(value, 10, 32)
+		if e != nil {
 			return nil, inputError("qpdf.range.keep-files-open-threshold")
 		}
 		args = append(args, "--keep-files-open-threshold="+value)

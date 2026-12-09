@@ -52,9 +52,6 @@ func encryption(call provider.Call) ([]string, error) {
 		}
 	}
 	args = append(args, "--")
-	if call.Flags["allow-weak-crypto"] == "true" {
-		args = append(args, "--allow-weak-crypto")
-	}
 	return args, nil
 }
 

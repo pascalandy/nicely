@@ -104,3 +104,14 @@ read = "complete options"
 [[experiments]]
 command = "NCLY_TEST_TARGET=<scratch> go test ./providers/qpdf/... -run '^TestLive(ParserLimits|FilterLimits|RecoveryControls)$' -count=1"
 result = "String arrays reach container limits; numeric arrays use a different parsing path. Damaged-container diagnostics name parser-max-container-size. A 26-filter ASCII85 stream reaches the default filter limit and decodes with no-default-limits."
+
+[[experiments]]
+command = "qpdf input.pdf --<flag>=<value> output.pdf for ii-min-bytes, oi-min-area, oi-min-height, oi-min-width, keep-files-open-threshold"
+result = "On 12.4.2 each accepts 0 and 2147483648. Conversion rejects values beyond a four-byte unsigned type (4294967295); the provider validates that unsigned 32-bit range."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an empty show-attachment selector exits 0 with empty stdout even when no embedded file matches. The client rejects the empty key before a dry run or extraction."
+source = "qpdf stream.pdf --show-attachment=; TestLiveEmptyAttachmentKey"
+revision = "qpdf 12.4.2"
+read = "exit 0, zero stdout and stderr bytes"

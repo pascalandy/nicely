@@ -50,7 +50,7 @@ status = "tested"
 use = "allow insecure cryptographic algorithms"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:78"
+evidence = "providers/qpdf/encryption_live_test.go:89"
 
 [[jobs]]
 id = "annotate"
@@ -86,7 +86,7 @@ status = "tested"
 use = "specify encryption key length"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:78"
+evidence = "providers/qpdf/encryption_live_test.go:89"
 
 [[jobs]]
 id = "check"
@@ -110,7 +110,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf linearization"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/read_live_test.go:20"
+evidence = "providers/qpdf/transforms_live_test.go:66"
 
 [[jobs]]
 id = "cleartext-metadata"
@@ -184,7 +184,7 @@ status = "tested"
 use = "compress uncompressed streams"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/streams_live_test.go:14"
+evidence = "providers/qpdf/streams_live_test.go:31"
 
 [[jobs]]
 id = "compression-level"
@@ -220,7 +220,7 @@ status = "tested"
 use = "copy another file's encryption details"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:87"
+evidence = "providers/qpdf/encryption_live_test.go:98"
 
 [[jobs]]
 id = "copyright"
@@ -263,7 +263,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:84"
+evidence = "providers/qpdf/encryption_live_test.go:95"
 
 [[jobs]]
 id = "description"
@@ -323,7 +323,7 @@ status = "tested"
 use = "supply password for --copy-encryption"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:87"
+evidence = "providers/qpdf/encryption_live_test.go:98"
 
 [[jobs]]
 id = "externalize-inline-images"
@@ -419,7 +419,7 @@ status = "tested"
 use = "use unsupported R=5 encryption"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:78"
+evidence = "providers/qpdf/encryption_live_test.go:89"
 
 [[jobs]]
 id = "force-v4"
@@ -534,7 +534,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf encrypted"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/read_live_test.go:31"
+evidence = "providers/qpdf/access_edges_live_test.go:26"
 
 [[jobs]]
 id = "job-json-file"
@@ -1131,7 +1131,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf write"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/structure_live_test.go:15"
+evidence = "providers/qpdf/structure_live_test.go:19"
 
 [[jobs]]
 id = "range"
@@ -1323,7 +1323,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf password"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/read_live_test.go:31"
+evidence = "providers/qpdf/encryption_live_test.go:38"
 
 [[jobs]]
 id = "rotate"
@@ -1378,7 +1378,7 @@ status = "tested"
 owner = "qpdf-c521"
 command = "qpdf pdf encryption"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/read_live_test.go:20"
+evidence = "providers/qpdf/encryption_live_test.go:60"
 
 [[jobs]]
 id = "show-encryption-key"
@@ -1582,7 +1582,7 @@ status = "tested"
 use = "use AES with 128-bit encryption"
 owner = "qpdf-c521"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/encryption_live_test.go:78"
+evidence = "providers/qpdf/encryption_live_test.go:89"
 
 [[jobs]]
 id = "user-password"

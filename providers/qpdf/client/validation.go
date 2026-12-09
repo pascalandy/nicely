@@ -42,11 +42,18 @@ func dependencies(call provider.Call) error {
 	return nil
 }
 
-func outputCheck(call provider.Call, file string) []string {
+func outputCheck(call provider.Call, file string) ([]string, error) {
 	args := []string{file, "--check"}
 	password := call.Flags["password-file"]
 	if call.Flags["encrypt"] == "true" {
 		password = call.Flags["owner-password-file"]
+		owner, err := passwordFile(password)
+		if err != nil {
+			return nil, err
+		}
+		if owner == "" {
+			password = call.Flags["user-password-file"]
+		}
 	}
 	if call.Flags["copy-encryption"] != "" {
 		password = call.Flags["encryption-password-file"]
@@ -65,7 +72,7 @@ func outputCheck(call provider.Call, file string) []string {
 			args = append(args, "--"+flag)
 		}
 	}
-	return args
+	return args, nil
 }
 
 func invalidOutput(call provider.Call, outcome contract.Outcome) contract.Outcome {

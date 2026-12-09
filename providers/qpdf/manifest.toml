@@ -271,7 +271,7 @@ summary = "qpdf.flag.show-key"
 name = "key"
 summary = "qpdf.flag.json-key"
 value = "key"
-values = ["version", "parameters", "pages", "pagelabels", "outlines", "acroform", "encrypt", "attachments", "qpdf"]
+values = ["pages", "pagelabels", "outlines", "acroform", "encrypt", "attachments", "qpdf"]
 variadic = true
 
 [[commands.flags]]
