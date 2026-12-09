@@ -1,6 +1,7 @@
 # Session and card rules
 
 This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and `RULES.md`.
+`AGENTS.md` groups its rules by enforcer. An independent reviewer judges each `Prose only` rule of a card. G01, G04, G19, and G22 have no enforcer yet.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -26,7 +27,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G20 | The signoff recipe checks and signs the same committed SHA | [AGENTS.md][agents], [dev-preferences.md][dev] | [Signoff test][signoff-test], [signoff][signoff] |
 | G21 | Write the spec first, and fix it first when a source that it cites changes | [AGENTS.md][agents] | Prose only |
 | G22 | Stop and report when one check fails three times | [AGENTS.md][agents] | Prose only |
-| G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | Prose only |
+| G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | [Runtime rules][runtime] S50, S69, and S70, partial: how a child ends, a discarded stream, and two writers on one child |
 | W01 | Write code, comments, docs, and commit messages in English | [RULES.md][rules] | Prose only |
 | W02 | Use placeholders for personal paths and private addresses | [RULES.md][rules] | [Gitleaks rules][gitleaks], partial: known patterns |
 | W03 | Keep keys out of every log | [RULES.md][rules] | [Auth login scenario][auth-login], partial: tested outputs |
@@ -34,6 +35,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | W05 | Review an external pull request: check it out, compare it with its card and specs, then sign off | [RULES.md][rules] | Prose only |
 
 [agents]: ../../../AGENTS.md
+[runtime]: runtime.md
 [rules]: ../../../RULES.md
 [dev]: ../dev-preferences.md
 [limits]: ../../../tools/cmd/plan/limits.go
