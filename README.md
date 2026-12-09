@@ -60,7 +60,7 @@ An agent reads `nicely` before every call, and each provider ships a skill for i
 
 ### Distill a tool into a provider
 
-A provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. An agent can build one for a tool of your choice in a checkout of this repository, with Go and `just`. Paste this prompt into your agent, then fill in its Tool line:
+A provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. You can build one for any tool, in a checkout of this repository, with Go, `just`, and an agent that has a shell. Paste this prompt into your agent, then fill in its Tool line:
 
 ```text
 Use Nicely to build my own ncly provider for a tool.
