@@ -70,6 +70,23 @@ The current build brings:
 
 Start with `ncly --help`. Read the [commands and provider workflow](docs/commands.md), with the provider checks and the cancellation rules.
 
+## Keys
+
+A provider that calls a private or paid service, such as Deepgram for `ncly transcript`, needs a key.
+Store it once in the keychain of your system, then let the provider receive it:
+
+```sh
+ncly auth login deepgram
+ncly auth grant deepgram transcript
+```
+
+The keychain keeps the key encrypted, and `ncly auth status` says where each key comes from without printing it.
+Nicely never writes a key into its config files.
+A key in the variable `<SERVICE>_API_KEY`, such as `DEEPGRAM_API_KEY`, wins over the keychain.
+So a secret store that passes its secrets to a command, such as `fnox exec`, needs no keychain.
+It works over SSH, or on a machine without a desktop session.
+The grant applies to that key too.
+
 ## Privacy
 
 Nicely sends no telemetry. It contacts a service only when a command you run needs it, such as Deepgram for `ncly transcript`.
