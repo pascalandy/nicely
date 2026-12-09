@@ -18,7 +18,8 @@ A command that deletes or overwrites needs `--force` or a typed yes in a termina
 ## A bill or partial work
 
 A command that bills or can leave reusable partial work sets `modes.recorded`, and records a run before its first such effect, as [Operations](../../../docs/north-star/contract/operations.md) says. Declare a step `paid` whenever its request may bill.
-When a distilled tool whose access is `open` or `account` serves the same job as a command that may bill, the skill of the provider names that tool.
+When a command may bill, the skill of its provider names a free alternative for the same job.
+A free alternative is a distilled tool whose access is `open` or `account`.
 Then an agent can offer it after `CREDIT_EXHAUSTED`.
 
 ## A recorded command
