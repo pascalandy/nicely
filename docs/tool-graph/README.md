@@ -71,7 +71,7 @@ It passes the test "I have a ___ and I want to ...".
 | `install` | Optional. How the tool gets onto a machine, in one table per platform |
 
 An access says what a person needs before the tool answers.
-With it, an agent offers a free tool first and never surprises a person with a bill:
+The skill of a provider carries it to an agent, which reads no graph, so the agent can offer a free tool first:
 
 | Value of `access` | Meaning |
 |---|---|
@@ -114,5 +114,7 @@ The first installs come from three checks of 2026-12-06:
 | `provider` | A Nicely provider already wraps it |
 | `used` | The maintainer uses it today through an agent skill, outside Nicely |
 | `unverified` | Named from the agent's memory. Confirm that it exists and is maintained before it is prioritized |
+
+Access: `open` needs no account, `account` needs a free account or key, `paid` needs a payment method, and `unknown` is not verified yet.
 
 Kinds: `cli` is a command-line program, `api` is a web service, and `os` is a command or an application that ships with macOS or Linux.

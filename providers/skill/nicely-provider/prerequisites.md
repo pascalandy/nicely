@@ -18,6 +18,7 @@ Find how the tool lets a caller in, then follow one branch:
 Read the `access` of the tool in `docs/tool-graph/graph.toml`, as its README defines it.
 When the graph has no access for the tool, verify it on the pricing page of the tool, and write it in the graph.
 When the access is `paid`, say in the message of step 1 that live tests may bill.
+State the access in the skill of the provider, so an agent knows before a call whether it needs an account or a payment.
 
 ## A service without a sandbox
 
