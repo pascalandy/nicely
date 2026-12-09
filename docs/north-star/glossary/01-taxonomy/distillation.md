@@ -10,6 +10,9 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
     - paid: a payment method or a paid plan
   - Is not: the credentials that a provider receives, which [Keys](../../contract/keys.md) defines
   - Why: D079
+- Alternative
+  - Def: a tool that serves the same task as another tool
+  - Is not: a dependency, which `with` and COR-632 name
 - Candidate
   - Def: a tool of the tool graph that no provider distills yet
 - Collection
@@ -30,6 +33,11 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
   - Def: one result that a caller asks of a tool
   - Avoid: tool operation
   - Is not: an operation
+- Ladder
+  - Def: the ordered levels of one task, which its command declares
+  - Why: D082
+- Level
+  - Def: one tool of a ladder, with its place in the order
 - Live test
   - Def: a call to the real tool that proves one job
 - Progress record
@@ -37,6 +45,10 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
   - Avoid: operation index
 - Readiness review
   - Def: a review by another session that ends with a verdict
+- Task
+  - Def: one thing that a person asks of a collection, such as searching the web, whatever tool serves it
+  - Is not: a job, which one tool answers; a card
+  - Why: D082
 - Tool
   - Def: the external CLI or HTTP API that a provider distills, later an MCP server
   - Avoid: wrapped program

@@ -74,6 +74,12 @@ The tool is the executable that the human names, and each other executable of it
 - Each flag of the help is in the `flags` of at least one row. A flag that tunes each job gets an `internal` row
 - The pair of `source` and `flags` is unique
 
+## A task that another tool serves
+
+A job may serve a task that another distilled tool already serves, such as searching the web.
+Tell the human in step 3, and name that task.
+The task then needs one command and a ladder, as [D082](../../../docs/north-star/decisions/D082-task-ladders.md) decides.
+
 ## Statuses
 
 - `missing`: no command exposes the job yet

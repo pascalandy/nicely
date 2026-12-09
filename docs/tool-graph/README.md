@@ -9,6 +9,14 @@ The graph records scope and state only.
 It holds no plan, no rank, and no priority.
 The order of the tools in the file is not a ranking.
 
+## From the graph to a command
+
+The graph holds collections and tools. A task and its ladder live in a provider, as [D082](../north-star/decisions/D082-task-ladders.md) decides:
+
+- A task that one tool serves gets a provider named after that tool
+- A task that two or more distilled tools serve gets one command and a ladder, which orders those tools
+- The graph never ranks a tool, so a ladder is the only place where an order appears
+
 ## See the graph
 
 `just tool-graph` checks the file, then counts the tools by status, by kind, by access, and by install chain.

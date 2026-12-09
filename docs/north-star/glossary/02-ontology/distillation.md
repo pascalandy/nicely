@@ -28,6 +28,10 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Intake
   - Id: `distill:Intake`
   - Kind: entity
+- Ladder
+  - Id: `distill:Ladder`
+  - Kind: value
+  - Note: [D082](../../decisions/D082-task-ladders.md) sets its levels and how a command climbs them
 - Job
   - Id: `distill:Job`
   - Kind: entity
@@ -43,6 +47,10 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Readiness review
   - Id: `distill:ReadinessReview`
   - Kind: event
+- Task
+  - Id: `distill:Task`
+  - Kind: entity
+  - Part of: `distill:Collection`
 - Tool
   - Id: `distill:Tool`
   - Kind: entity
@@ -93,6 +101,17 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Readiness review reviews Distillation
   - Id: `distill:reviews`
   - Cardinality: 1
+- Ladder lists Tool
+  - Id: `distill:levels`
+  - Cardinality: 1..*
+  - Note: in order, the first is level 1
+- Task becomes `core:Command`
+  - Id: `distill:serves`
+  - Cardinality: 0..1
+  - Note: once two distilled tools serve the task
+- Task has Ladder
+  - Id: `distill:ladder`
+  - Cardinality: 0..1
 - Tool graph holds Collection
   - Id: `distill:holds`
   - Cardinality: 1..*
