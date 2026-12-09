@@ -1,27 +1,31 @@
 # Access and prerequisites
 
-This file holds the access branches and the test target of step 1 of the `nicely-provider` skill, and the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
+This file holds the tools of the steps, the access branches, and the test target of step 1 of the `nicely-provider` skill. It also holds the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
+
+## The tools of the steps
+
+The steps run `git`, `go`, `just`, `jq`, `rg`, and `yq` of `mikefarah/yq`. For a CLI, they also run the tool. Check each one with `<name> --version`. Under `Consent`, install each missing one with a command that needs no sudo, such as `brew install yq`. Otherwise, the final message gives its install command.
 
 ## Access
 
 Find how the tool lets a caller in, then follow one branch:
 
 - **No access.** The tool lets any caller in. Declare no key
-- **One API key.** Ask the human to store the key with its smallest scope, as `ncly skill view nicely-auth` says. Declare its service in `requires.keys`. A grant binds to the path of the installed executable. So the human grants the key at the end of step 5
+- **One API key.** The final message asks the human to store the key with its smallest scope, as `ncly skill view nicely-auth` says. Declare its service in `requires.keys`. A grant binds to the path of the installed executable. So the human grants the key at the end of step 5
 - **The login of the tool itself.** Declare no key. The human logs in outside `ncly`, and the provider never starts an interactive login. Its status command probes the login with a call that only reads, as [Status command](../../../docs/north-star/contract/status-command.md) defines. A failed probe is a failed check with an own code of exit 78, whose hint names the login command
 - **OAuth with a refresh token that rotates.** Stop and tell the human. Version 1 has no place to write the new token back
 
 ## A service without a sandbox
 
-This rule applies with each access branch. Once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`. No live test runs it, and its `last_failure` names the missing sandbox. Step 6 deletes no entity on such a service.
+This rule applies with each access branch. Under `Consent`, or once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`. No live test runs it, and its `last_failure` names the missing sandbox. Step 6 deletes no entity on such a service.
 
 ## Programs
 
 For each program that a command runs:
 
 1. Name it in `requires.bins`, and give it a `[programs.<name>]` table, as [Manifest](../../../docs/north-star/contract/manifest.md) defines. Use only the fields that the manifest has today
-2. Set `version` to the oldest version that passes the live tests of the wave
-3. In `install`, give one command per package manager that doctor knows. Start each command that needs it with the word `sudo`
+2. Set `version` to the version that the live tests of the wave passed against, unless the tool documents an older minimum
+3. In `install`, give one command per package manager that doctor knows. Take each command from the install of the tool in `docs/tool-graph/graph.toml`. When the graph lacks it, add it there. Start each command that needs it with the word `sudo`
 4. Mark the program `conditional` when only some configs or calls need it. Preparation then checks it when a call selects it, and the status command when the config selects it
 
 [Required programs](../../../docs/north-star/core-spec.md#required-programs) says how doctor checks a program, and what its failed check holds.

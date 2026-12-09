@@ -66,16 +66,18 @@ A provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. 
 Use Nicely to build my own ncly provider for a tool.
 
 Tool: <a CLI or an HTTP API, such as qpdf or the Open-Meteo API>
+Jobs: all
+Consent: install what the tool needs without sudo, and test its read-only jobs on production when it has no sandbox, within its published limits
 
 - If the Tool line is empty or still holds angle brackets, ask me which tool, then wait
 - Work in my checkout of https://github.com/pascalandy/nicely. If I have none, ask me where to clone it. Read its AGENTS.md first
-- If the latest origin/main already holds `providers/<tool>/`, stop and tell me: that provider exists
+- If the latest origin/main already holds `providers/<name>/`, with the name that the skill gives the provider, stop and tell me: that provider exists
 - Make a new worktree and branch from the latest origin/main, named after the tool. If that folder or that branch exists, stop and tell me. Change the repository only in that worktree
-- Read `ncly skill view nicely`. Then follow `providers/skill/nicely-provider/SKILL.md` of the worktree: its eight steps, in order
+- Read `ncly skill view nicely`. Then follow `providers/skill/nicely-provider/SKILL.md` of the worktree: its eight steps, in order, with my Jobs and Consent lines
 - After step 8, run `just install <tool>` in the worktree, then show me `ncly describe <tool> --json`. Open a pull request to Nicely only if I ask
 ```
 
-The agent follows the `nicely-provider` skill of your checkout. It asks you for access to the tool, and for the jobs to build first. You store each key with `ncly auth`, never in the chat. Its tests never use production, unless the tool has no sandbox and you agree. The provider stays on your branch. To get a newer Nicely, rebase that branch, then run `just install <tool>` again.
+The agent follows the `nicely-provider` skill of your checkout, and asks no question during the run. `Jobs: all` builds each job of the tool. To build fewer, replace `all` with what you want, in your words. The `Consent` line lets the agent install what the tool needs, and test a service that has no sandbox. Delete it to keep both decisions for yourself. The agent ends with what only you can do, such as storing a key with `ncly auth login` and granting it with `ncly auth grant`. The provider stays on your branch. To get a newer Nicely, rebase that branch, then run `just install <tool>` again.
 
 ## Status
 

@@ -11,7 +11,7 @@ This file lists the gaps that a tool can have in the handling of its own state, 
 | `late-job` | Answers at once, and finishes the work later | Follows [A job that the tool finishes later](effects.md#a-job-that-the-tool-finishes-later) | A lost answer of `submit`, then `status` | [Record format](../../../docs/north-star/contract/record-format.md) |
 | `prompt` | Opens a prompt | Passes the flag that turns the prompt off. Without such a flag, the row is `out-of-scope` with `interactive` | A live test with an empty stdin ends within its bound | [Wrapped programs](../../../docs/north-star/contract/wrap.md) |
 | `self-update` | Updates itself during a run | Turns the update off for the call, when the tool allows it | The version of the tool is the same before and after a run | [Record format](../../../docs/north-star/contract/record-format.md) |
-| `rate-limit` | Refuses calls for a while | Answers `TEMPORARY` with exit 75 only when Retry safety holds, and `RUNTIME` otherwise | A refused call asserts its code and its exit | [Retry safety](../../../docs/north-star/contract/retry-safety.md) |
+| `rate-limit` | Refuses calls for a while | Answers `TEMPORARY` with exit 75 only when Retry safety holds, and `RUNTIME` otherwise | A refused call asserts its code and its exit. On a service without a sandbox, a fake server gives the refusal that the intake cites | [Retry safety](../../../docs/north-star/contract/retry-safety.md) |
 | `partial-batch` | Applies part of a batch, then fails | Gives one entry of `results` per item, each with its own `ok`, from a read after the batch | A batch with one bad item asserts each `ok` and exit 1 | [Output](../../../docs/north-star/contract/output.md) |
 
 ## Two rules
