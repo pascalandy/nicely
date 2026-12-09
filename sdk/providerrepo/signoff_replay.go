@@ -64,7 +64,9 @@ func replayFirstRun(ctx context.Context, env []string, root, worktree, run strin
 	}
 	var output bytes.Buffer
 	cmd := signoffCommand(ctx, append(env, ScenarioEnv+"="+first.Scenario), dir, args[0], args[1:]...)
-	cmd.Stdout, cmd.Stderr = io.MultiWriter(&output, log), io.MultiWriter(&output, log)
+	// One writer for both streams, so os/exec copies them in one goroutine (#564).
+	both := io.MultiWriter(&output, log)
+	cmd.Stdout, cmd.Stderr = both, both
 	replay := &signoffReplay{Commit: commit, Command: args, Exit: signoffExit(cmd.Run())}
 	if err := ctx.Err(); err != nil {
 		return replay, err

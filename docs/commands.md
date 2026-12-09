@@ -16,7 +16,7 @@ Omit `name` for a whole-domain repository.
 Both use the SDK test kit and the same update recipe.
 The kit runs manifest examples with scratch fixtures and checks each answer.
 It uses dry runs where available and prints skip reasons in plain `just check` output.
-`just check` also runs the [analyzers](north-star/contract/analyzers.md) of the pinned SDK, such as the refusal of `io.Discard` in a `runner.Program`.
+`just check` also runs the [analyzers](north-star/contract/analyzers.md) of the pinned SDK, such as the refusal of two writers that share the output of one child.
 The kit, `just signoff`, `just release`, and `just acceptance` run in [owned runs](north-star/contract/owned-runs.md), without settings of the caller such as `NCLY_CONFIG`.
 `just verify-models` checks the TLA+ models of `verification/tlc.json` with a pinned TLC, whose SHA-256 it checks before Java starts. `just check` reads only their [record](north-star/contract/formal-models.md), with no Java and no network.
 `just update VERSION` runs the target version's updater.

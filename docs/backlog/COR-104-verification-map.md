@@ -49,13 +49,14 @@ It fails first at 7f3ae60e, where `ledger_history.go` enforced rules that no row
 ### COR-104-T2 SDK analyzers in every check
 
 - **Read:** [D068](../north-star/decisions/D068-verification-map.md), [P1][p1]
-- **Proves:** `sdk/analysis/runnerdiscard/runnerdiscard_test.go`, `scripts/template-test.sh`
+- **Proves:** `sdk/analysis/sharedstream/sharedstream_test.go`, `scripts/template-test.sh`
 
 A, level 2, measure 2.
 `sdk/analysis` holds Go analyzers, and `go vet -vettool` runs them.
 Core's `just lint` and `providerrepo check` run them, at the Nicely version that the provider pins.
-The first rule refuses `io.Discard` in `Stdout` or `Stderr` of a `runner.Program`.
-It fails first on the parent of 3e6a4eff, and on a rendered provider with that line.
+The first rule refused `io.Discard` in `Stdout` or `Stderr` of a `runner.Program`.
+It failed first on the parent of 3e6a4eff, and on a rendered provider with that line.
+`sdk/runner` now gives `io.Discard` the null device.
 
 ### COR-104-T3 Owned verification runs
 

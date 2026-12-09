@@ -1,7 +1,7 @@
 # Platform, record, runner, tui, wrap, and analysis
 
 This part of the [core rule index](README.md) holds S27 to S51, the rules of SDK package comments.
-It also holds S68 of [Cancellation][programs].
+It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], and S70 of the [runner phases][runner-model].
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -28,9 +28,11 @@ It also holds S68 of [Cancellation][programs].
 | S47 | Set Program.Input, so runtime and signal messages name the item | [wrap.go][wrap-go] | Prose only |
 | S48 | The fake child runs its action file in order, with defined output, input, sleep, exit, and missing actions | [fake/main.go][fake] | [Fake test][fake-test] |
 | S49 | The env action of the fake child prints names only, never values | [fake/main.go][fake] | [Fake test][fake-test] |
-| S50 | Discard a stream of a runner.Program with nil, never io.Discard, so no descendant holds its pipe | [runnerdiscard.go][runnerdiscard] | [runnerdiscard test][runnerdiscard-test], [template recipes test][template-recipes-test], partial: no variable flow |
+| S50 | The runner gives io.Discard the null device, as nil, so no descendant holds a pipe that nobody reads | [streams.go][streams] | [streams test][streams-test] |
 | S51 | Add an analyzer as a package listed in Analyzers, with cases that fail first on its past mistake | [analysis.go][analysis] | Prose only |
 | S68 | The host reserves the last 2 seconds of its 15-second cancellation budget for handler cleanup, after force-stopping descendants, including cleanup children. The final deadline still kills an unresponsive handler | [Cancellation][programs] | [runner cleanup][cleanup], [host dispatch][dispatch], [staged cleanup scenario][staged-test], [real-host stress driver][staged-stress], [stubborn handler control][cancel-stubborn] |
+| S69 | Give the Stdout and Stderr of one child one writer value, or writers that share only an *os.File, so no two goroutines write one buffer | [Analyzers][analyzers] | [sharedstream test][sharedstream-test], [template recipes test][template-recipes-test], partial: no variable flow |
+| S70 | Run ends a program only through the moves of `next` in phases.go. That table alone decides how an end of ctx, the limit, or the exit ends the program | [phases.go][phases] | [phases test][phases-test], [runner phases model][runner-model] |
 
 [proctree]: ../../../sdk/platform/proctree.go
 [platform-file]: ../../../sdk/platform/file_test.go
@@ -42,6 +44,9 @@ It also holds S68 of [Cancellation][programs].
 [runner]: ../../../sdk/runner/runner.go
 [session-test]: ../../../sdk/runner/session_test.go
 [streams-test]: ../../../sdk/runner/streams_test.go
+[phases]: ../../../sdk/runner/phases.go
+[phases-test]: ../../../sdk/runner/phases_test.go
+[runner-model]: ../../../verification/runner/README.md
 [streams]: ../../../sdk/runner/streams.go
 [capture]: ../../../sdk/runner/capture.go
 [cancel-stubborn]: ../../../testdata/script/provider_cancel_stubborn.txtar
@@ -54,10 +59,10 @@ It also holds S68 of [Cancellation][programs].
 [wrap-stop]: ../../../testdata/providers/hello/testdata/script/wrap_stop.txtar
 [fake]: ../../../sdk/providertest/fake/main.go
 [fake-test]: ../../../sdk/providertest/fake/main_test.go
-[runnerdiscard]: ../../../sdk/analysis/runnerdiscard/runnerdiscard.go
-[runnerdiscard-test]: ../../../sdk/analysis/runnerdiscard/runnerdiscard_test.go
 [template-recipes-test]: ../../../scripts/template-recipes-test.sh
 [analysis]: ../../../sdk/analysis/analysis.go
+[analyzers]: ../contract/analyzers.md
+[sharedstream-test]: ../../../sdk/analysis/sharedstream/sharedstream_test.go
 
 [programs]: ../contract/programs-that-ncly-runs/cancellation.md
 [cleanup]: ../../../sdk/runner/cleanup.go

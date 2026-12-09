@@ -16,7 +16,8 @@
 // signal handler registered until cleanup ends, because stopping
 // signal.NotifyContext first lets a second Ctrl-C end ncly at once. The test
 // binary shortens the 15 seconds of cleanup, so a scenario proves the
-// SIGKILL path without waiting.
+// SIGKILL path without waiting. Decide how a program ends only in the table
+// of phases.go, which verification/runner/Runner.tla checks.
 package runner
 
 import (
@@ -140,68 +141,88 @@ func Run(ctx context.Context, p Program) (Result, error) {
 		defer timer.Stop()
 		limit = timer.C
 	}
-	exited := make(chan struct{})
+	// waited closes once the program has exited.
+	waited := make(chan struct{})
 	var exitedAt time.Time
 	go func() {
 		_ = cmd.Wait()
 		exitedAt = time.Now()
-		close(exited)
+		close(waited)
 	}()
 	var result Result
-	// stopped reports that an end of ctx stops the program.
-	var stopped bool
-	select {
-	case <-exited:
-		// A Ctrl-C at the terminal reaches the program and ncly together, so
-		// the program may exit, whatever its code, before ncly sees its own
-		// copy. Any other end of ctx, such as a deadline, came after the
-		// exit, and changes nothing (#188).
-		select {
-		case <-ctx.Done():
-			_, stopped = signalCause(ctx)
-		case <-time.After(signalSettle):
+	var descendants sync.WaitGroup
+	o := policyOf(p)
+	for at := running; at != done; {
+		var e event
+		switch at {
+		case running:
+			select {
+			case <-waited:
+				e = exited
+			case <-ctx.Done():
+				e = endOf(ctx)
+			case <-limit:
+				// An end of ctx that came at the same time stops the program,
+				// as it would have one instant earlier.
+				e = expired
+				if ctx.Err() != nil {
+					e = endOf(ctx)
+				}
+			}
+		case settling:
+			// A Ctrl-C at the terminal reaches the program and ncly together,
+			// so the program may exit, whatever its code, before ncly sees its
+			// own copy. Any other end of ctx, such as a deadline, came after
+			// the exit, and changes nothing (#188).
+			select {
+			case <-ctx.Done():
+				e = endOf(ctx)
+			case <-time.After(signalSettle):
+				e = settled
+			}
+		case stopping:
+			cleanupEnds := time.Now().Add(Cleanup)
+			signalTree(result.Signal, 0)
+			waitCleanup(waited, cmd.Process.Pid, cleanupEnds, p.CleanupReserve)
+			descendants.Go(func() { stopDescendants(cleanupEnds) })
+			e = cleaned
+		case killing:
+			signalTree(syscall.SIGKILL, 0)
+			<-waited
+			drain(streams, time.Now())
+			e = killed
+		case draining:
+			// The drain limit counts from the exit, never from the end of
+			// cleanup, so a descendant that outlives the program cannot write
+			// into its answer once the limit has passed.
+			drain(streams, exitedAt.Add(DrainLimit))
+			e = drained
+		case reading:
+			drain(streams, limitEnds)
+			signalTree(syscall.SIGKILL, 0)
+			e = drained
 		}
-	case <-ctx.Done():
-		stopped = true
-	case <-limit:
-		stopped = ctx.Err() != nil
-		result.TimedOut = !stopped
-	}
-	if result.TimedOut || p.Completion && stopped {
-		// Expiry kills at once. Only completion does the same on a signal.
-		if stopped {
+		m := next(at, e, o)
+		switch m.mark {
+		case stops:
 			result.Signal = SignalOf(ctx)
+		case timesOut:
+			result.TimedOut = true
 		}
-		signalTree(syscall.SIGKILL, 0)
-		<-exited
-		drain(streams, time.Now())
-		result.Exit = exitCode(cmd.ProcessState)
-		return result, nil
+		at = m.to
 	}
-	var cleanupEnds time.Time
-	if stopped {
-		result.Signal = SignalOf(ctx)
-		cleanupEnds = time.Now().Add(Cleanup)
-		signalTree(result.Signal, 0)
-		waitCleanup(exited, cmd.Process.Pid, cleanupEnds, p.CleanupReserve)
-	}
-	var stopping sync.WaitGroup
-	if result.Signal != nil {
-		stopping.Go(func() { stopDescendants(cleanupEnds) })
-	}
-	// The drain limit counts from the exit, never from the end of cleanup,
-	// so a descendant that outlives the program cannot write into its
-	// answer once the limit has passed. Only completion bounds the reading
-	// by its execution limit and then ends what still runs.
-	if p.Completion && p.Limit > 0 && result.Signal == nil {
-		drain(streams, limitEnds)
-		signalTree(syscall.SIGKILL, 0)
-	} else {
-		drain(streams, exitedAt.Add(DrainLimit))
-	}
-	stopping.Wait()
+	descendants.Wait()
 	result.Exit = exitCode(cmd.ProcessState)
 	return result, nil
+}
+
+// endOf returns the event of an end of ctx: signalled when a signal ended
+// it, and cancelled otherwise.
+func endOf(ctx context.Context) event {
+	if _, ok := signalCause(ctx); ok {
+		return signalled
+	}
+	return cancelled
 }
 
 // signalSettle is how long Run waits, once the program has exited, for a

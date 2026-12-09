@@ -3,7 +3,7 @@
 // the check of providerrepo run the same rules, at the Nicely version that
 // the module selects.
 //
-// Add a rule as a package of its own beside runnerdiscard, then list it in
+// Add a rule as a package of its own beside sharedstream, then list it in
 // Analyzers. Its cases repeat the past mistake that the rule prevents, and
 // fail first without the rule.
 package analysis
@@ -16,7 +16,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/analysis/callerenv"
-	"github.com/pascalandy/nicely/sdk/analysis/runnerdiscard"
+	"github.com/pascalandy/nicely/sdk/analysis/sharedstream"
 	goanalysis "golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/unitchecker"
 )
@@ -24,7 +24,7 @@ import (
 // Analyzers are the rules that nicelyvet runs.
 var Analyzers = []*goanalysis.Analyzer{
 	callerenv.Analyzer,
-	runnerdiscard.Analyzer,
+	sharedstream.Analyzer,
 }
 
 // Main serves go vet -vettool, which gives one package to each call. It

@@ -57,3 +57,7 @@ A change of that code needs a review of the mapping of the model.
 Core's first model is its [finish gate](finish-gate.md), in `verification/finish/`, whose `README.md` maps it to the code.
 Its configuration `PreFix` is the gate at the parent of 59d33f38, where a finding of this round with no state passed.
 TLC must find `NoOpenPass` violated there, and `Current` must explore every state with no error.
+
+The [runner phases](../../../verification/runner/README.md), in `verification/runner/`, model how `sdk/runner` ends a program.
+Their table is the table of `sdk/runner/phases.go`, and a test of that package fails when the two differ, so this model binds the code too.
+`RunnerPreFix` is the settle wait at the parent of e08b3e98, where a deadline after the exit stopped the program, and it must violate `LateEndKeepsResult`.
