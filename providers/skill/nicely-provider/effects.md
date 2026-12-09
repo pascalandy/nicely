@@ -18,7 +18,6 @@ A command that deletes or overwrites needs `--force` or a typed yes in a termina
 ## A bill or partial work
 
 A command that bills or can leave reusable partial work sets `modes.recorded`, and records a run before its first such effect, as [Operations](../../../docs/north-star/contract/operations.md) says. Declare a step `paid` whenever its request may bill.
-A command that calls a tool whose access is `paid` in the tool graph may bill, so it declares `effects.paid = true`.
 
 ## A recorded command
 
