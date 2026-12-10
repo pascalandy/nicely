@@ -11,7 +11,7 @@ notes = [
   "ffmpeg includes ffprobe and also serves `audio`, `movie`, and the video-to-GIF task of `image`",
   "yt-dlp also serves `audio`, `music` and `web`",
   "HandBrakeCLI, mkvtoolnix, and mediainfo also serve `movie` for codec inspection, MKV remuxing, and playback re-encoding with custom presets and audio passthru",
-  "Legacy extension `ncly video convert` covers only one Fast 1080p30 MP4 preset, so HandBrakeCLI stays a candidate for an official provider",
+  "External provider `ncly video convert` covers only Fast 1080p30 MP4; custom presets, MKV, scan, and TrueHD Atmos passthru remain open",
 ]
 
 [tool.ffmpeg]
@@ -46,8 +46,9 @@ command = "sudo pacman -S yt-dlp"
 [tool.HandBrakeCLI]
 kind = "cli"
 collections = ["video", "movie"]
-evidence = "brew 21,912 (#619); legacy extension `ncly video convert`"
-status = "candidate"
+evidence = "brew 21,912 (#619); provider: `ncly video convert`"
+status = "distilled"
+provider = "video-convert"
 access = "open"
 
 [tool.HandBrakeCLI.install.macos]
@@ -968,7 +969,6 @@ asks = "rename and sort my films, audit playback codecs, find a title, see what 
 issue = 527
 notes = [
   "ffmpeg with ffprobe, HandBrakeCLI, mkvtoolnix, and mediainfo, listed under `video`, handle stream inspection, MKV remuxing, and playback re-encoding for movie libraries",
-  "subliminal and ffsubsync, listed under `video`, cover subtitle lookup and timing sync for movies",
   "media-library-cleaner sorts and verifies a movie folder locally without credentials, and uses Jellyfin for full clean cycles, folder renames, and NVIDIA SHIELD codec audits",
 ]
 
