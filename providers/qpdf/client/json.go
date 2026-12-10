@@ -57,7 +57,7 @@ func (c *Client) JSONExport(ctx context.Context, req JSONExportReq) (JSONExportR
 		return JSONExportResult{}, err
 	}
 	args = flag(args, "test-json-schema", req.TestJSONSchema)
-	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, largeOutput, append([]string{fileArg(req.Input)}, args...)...)
+	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeJSON, largeOutput, append([]string{fileArg(req.Input)}, args...)...)
 	if err != nil {
 		return JSONExportResult{}, err
 	}
@@ -96,20 +96,24 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 	args = valueArg(args, "json-stream-prefix", fileArg(req.StreamPrefix))
 	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
 	if req.StreamData == "file" {
-		return c.writeWithSidecars(ctx, write, args)
+		return c.writeWithSidecars(ctx, write, modeJSON, args)
 	}
-	return c.write(ctx, write, args...)
+	return c.writeJSON(ctx, write, args...)
 }
 
 func (c *Client) JSONCreate(ctx context.Context, req JSONCreateReq) (WriteResult, error) {
-	return c.write(ctx, SimpleWriteReq(req), "--json-input")
+	return c.writeJSON(ctx, SimpleWriteReq(req), "--json-input")
 }
 
 func (c *Client) JSONUpdate(ctx context.Context, req JSONUpdateReq) (WriteResult, error) {
 	if req.JSON == "" {
 		return WriteResult{}, missing("json")
 	}
-	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+fileArg(req.JSON))
+	return c.writeJSON(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+fileArg(req.JSON))
+}
+
+func (c *Client) writeJSON(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
+	return c.writePDF(ctx, req, modeJSON, false, false, flags)
 }
 
 func jsonArgs(name string, version int, keys, objects []string, streamData, decodeLevel string, allowFile bool) ([]string, error) {

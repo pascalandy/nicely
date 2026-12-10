@@ -720,7 +720,7 @@ other = "Give {{.Field}} a value of {{.Min}} or greater."
 
 ["qpdf.hint.choices"]
 description = "Fix for an invalid enumerated option. Field names it and Choices lists allowed values."
-other = "Choose one of these values for {{.Field}}: {{range .Choices}}{{.}} {{end}}"
+other = "Choose one of these values for {{.Field}}: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
 
 ["qpdf.hint.nul"]
 description = "Fix for a value with a NUL byte."
@@ -757,6 +757,18 @@ other = "Omit --deterministic-id when writing an encrypted PDF."
 ["qpdf.hint.attachment_exists"]
 description = "Fix for adding an attachment with a key the PDF already uses."
 other = "Pass --replace-existing with --force to replace the attachment, or choose another --attachment-id."
+
+["qpdf.hint.attachment_copy_conflict"]
+description = "Fix for copying an attachment whose key already exists."
+other = "Pass --prefix to avoid colliding attachment identifiers."
+
+["qpdf.hint.mimetype"]
+description = "Fix for an attachment MIME type without a valid type and subtype."
+other = "Pass --mimetype as type/subtype, such as text/plain."
+
+["qpdf.hint.page_label_order"]
+description = "Fix for repeated or out-of-order page label starts."
+other = "Order --spec values by strictly increasing starting page numbers."
 
 ["qpdf.hint.page_label_range"]
 description = "Fix for a page label specification outside the document."

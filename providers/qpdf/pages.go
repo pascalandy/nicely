@@ -143,6 +143,7 @@ func setLabels(r *request) execution {
 			r.invalid("spec", "labels")
 		}
 	}
+	r.reject(client.ValidatePageLabelOrder(specs))
 	return writing(r, (*client.Client).SetPageLabels, client.SetLabelsReq{
 		Input: r.input, Output: r.output, Specs: specs, Common: r.common,
 	})

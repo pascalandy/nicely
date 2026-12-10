@@ -144,10 +144,10 @@ type WriteResult struct {
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
-	return c.writePDF(ctx, req, false, false, flags)
+	return c.writePDF(ctx, req, modeNormal, false, false, flags)
 }
 
-func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replace bool, flags []string) (WriteResult, error) {
+func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, mode exitMode, empty, replace bool, flags []string) (WriteResult, error) {
 	if empty && (req.Input != "" || replace) {
 		return WriteResult{}, &UsageError{Name: "empty", Reason: "empty input cannot be combined with an input file or replace-input"}
 	}
@@ -171,7 +171,7 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replac
 		input = "--empty"
 	}
 	args := append([]string{input}, flags...)
-	return c.atomicWrite(ctx, req, args)
+	return c.atomicWrite(ctx, req, mode, args)
 }
 
 func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
@@ -185,9 +185,14 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 	}
 	backup := path + ".~qpdf-orig"
 	beforeInfo, beforeErr := os.Lstat(backup)
+	temp := path + ".~qpdf-temp#"
+	if _, err := os.Lstat(temp); !os.IsNotExist(err) {
+		return WriteResult{}, &RuntimeError{Reason: "qpdf replacement temp path is unavailable"}
+	}
 	args := append([]string{fileArg(path)}, flags...)
-	result, err := c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
+	result, err := c.runWrite(ctx, req, modeNormal, req.Input, append(args, "--replace-input"))
 	if err != nil {
+		_ = os.Remove(temp)
 		return WriteResult{}, err
 	}
 	afterInfo, afterErr := os.Lstat(backup)
@@ -201,7 +206,7 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 	return result, nil
 }
 
-func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
+func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, mode exitMode, flags []string) (WriteResult, error) {
 	if req.Input == "" {
 		return WriteResult{}, missing("input")
 	}
@@ -212,10 +217,10 @@ func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, flag
 		return WriteResult{}, err
 	}
 	args := append([]string{fileArg(req.Input)}, flags...)
-	return c.runWrite(ctx, req, req.Output, append(args, fileArg(req.Output)))
+	return c.runWrite(ctx, req, mode, req.Output, append(args, fileArg(req.Output)))
 }
 
-func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, args []string) (WriteResult, error) {
+func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, mode exitMode, args []string) (WriteResult, error) {
 	staged, err := stageOutput(req.Output)
 	if err != nil {
 		return WriteResult{}, err
@@ -224,7 +229,7 @@ func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, args []str
 	if err := staged.closeForQPDF(); err != nil {
 		return WriteResult{}, err
 	}
-	result, err := c.runWrite(ctx, req, req.Output, append(args, fileArg(staged.file.Name())))
+	result, err := c.runWrite(ctx, req, mode, req.Output, append(args, fileArg(staged.file.Name())))
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -234,12 +239,12 @@ func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, args []str
 	return result, nil
 }
 
-func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, output string, args []string) (WriteResult, error) {
+func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, mode exitMode, output string, args []string) (WriteResult, error) {
 	capture := discardOutput
 	if req.Common.Progress {
 		capture = smallOutput
 	}
-	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, capture, args...)
+	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, mode, capture, args...)
 	if err != nil {
 		return WriteResult{}, err
 	}

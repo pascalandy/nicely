@@ -211,3 +211,12 @@ func (r liveRun) inspectObject(t *testing.T, pdf string, flags ...string) []byte
 	}
 	return data
 }
+
+func TestLiveInspectEncryptionRejectsInvalidPassword(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, _ := r.lockedPDF(t, r.pdf(t))
+	wrong := liveWriteFile(t, r.path("wrong-password"), []byte("incorrect\n"))
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "inspect", "encryption", pdf)
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "inspect", "encryption", pdf, liveFlag("password-file", wrong))
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "inspect", "encryption", pdf, "--include-encryption-hex")
+}

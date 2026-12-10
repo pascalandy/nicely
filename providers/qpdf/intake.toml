@@ -21,11 +21,13 @@ statement = """qpdf reads a local PDF or accepts --empty or --json-input.
 It writes a file or stdout (-) and requires a file for PDF input.
 --replace-input overwrites the resolved input in place.
 On warnings, qpdf keeps the original at <input>.~qpdf-orig and replaces any backup there.
+A failed replacement can leave <input>.~qpdf-temp# beside the input.
+The client removes that temporary file on failure and refuses to start if the path already exists.
 --show-attachment writes binary bytes to stdout.
 --json-stream-data=file writes one sidecar per stream."""
-source = "qpdf --help=usage, --help=inspection, --help=json, qpdf(1), and the replace-input experiment"
+source = "qpdf --help=usage, --help=inspection, --help=json, qpdf(1), and the replace-input experiments"
 revision = "qpdf 12.4.2"
-read = "USAGE, INSPECTION, JSON, and the observed backup path"
+read = "USAGE, INSPECTION, JSON, and the observed backup and temporary paths"
 
 [[facts]]
 kind = "sourced"
@@ -101,15 +103,19 @@ read = "page-selection topic and PAGE-SELECTION section"
 kind = "sourced"
 statement = """Typed parsers handle human text from --check, --list-attachments, and --show-* and return RUNTIME when formats drift.
 The exit mapper handles --is-encrypted, --requires-password, and exit 3 warnings.
+The --show-encryption exit-lies gap occurs when the password is missing or invalid.
+qpdf exits zero and prints "Incorrect password supplied" first on stdout.
+The client reports QPDF_INVALID_PASSWORD.
+The client clears a temporary file left by failed --replace-input after checking that the path was absent before calling qpdf.
 Ordinary single-output writes stage files beside their destinations and rename them after success.
 Dry runs and overwrite confirmation guard --replace-input, --split-pages, and JSON writes with stream sidecars.
 --force approves overwrites.
 When --replace-input keeps the original after warnings, the provider returns its <input>.~qpdf-orig path as backup_output.
 The dry run announces this possible effect.
 No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."""
-source = "qpdf --help=all, qpdf(1), and the replace-input experiment"
+source = "qpdf --help=all, qpdf(1), and the show-encryption and replace-input experiments"
 revision = "qpdf 12.4.2"
-read = "All 20 help topics, EXIT-STATUS, and the observed backup path"
+read = "All 20 help topics, EXIT-STATUS, and the observed stdout and replacement paths"
 
 [[facts]]
 kind = "sourced"
@@ -277,3 +283,34 @@ It ends with 'use --replace to replace or --key to specify a different key'."""
 [[experiments]]
 command = "qpdf blank.pdf --set-page-labels 1:D 5:D -- out.pdf"
 result = "Exit 2 on a one-page PDF. Stderr says 'qpdf: page label spec: page 5 is more than the total number of pages (1)'."
+
+[[experiments]]
+command = "qpdf --show-encryption enc.pdf"
+result = """Exit 0 without a password, with a wrong --password-file, or with --show-encryption-key and no password.
+Stdout begins with 'Incorrect password supplied' and then 'R = 6'.
+With a valid password, stdout begins with 'R = 6'."""
+
+[[experiments]]
+command = "qpdf enc.pdf --password-file=pw --deterministic-id --replace-input; qpdf w.pdf --replace-input"
+result = """The encrypted rewrite exits 2 and leaves enc.pdf.~qpdf-temp# empty.
+With startxref removed from w.pdf and a directory at w.pdf.~qpdf-orig, the second rewrite also exits 2.
+It reports a rename error, leaves w.pdf.~qpdf-temp#, and preserves the original input bytes.
+An existing enc.pdf.~qpdf-temp# loses its contents during the encrypted rewrite."""
+
+[[experiments]]
+command = "qpdf attached.pdf --copy-attachments-from other.pdf -- out.pdf"
+result = """Exit 2 when both PDFs have key sample.
+Stderr includes 'already has attachments with keys that conflict with attachments from other files:'.
+It ends with 'Use --prefix with --copy-attachments-from or manually copy individual attachments.'"""
+
+[[experiments]]
+command = "qpdf good.pdf --set-page-labels 1:D 3:D 2:D -- out.pdf; qpdf good.pdf --set-page-labels 1:D 1:r -- out.pdf"
+result = "Both calls exit 2. Stderr says 'qpdf: page label specifications must be in order by first page'."
+
+[[experiments]]
+command = "qpdf good.pdf --add-attachment payload --mimetype=foo -- out.pdf"
+result = "Exit 2. Stderr says 'qpdf: mime type should be specified as type/subtype'."
+
+[[experiments]]
+command = "qpdf good.pdf --rotate=+90:7 out.pdf"
+result = "Exit 2 on a three-page PDF. Stderr says 'qpdf: error at * in numeric range *7: number 7 out of range'."

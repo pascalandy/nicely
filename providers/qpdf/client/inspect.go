@@ -173,6 +173,9 @@ func (c *Client) ShowEncryption(ctx context.Context, req ShowEncryptionReq) (Enc
 		return EncryptionResult{}, err
 	}
 	lines := textLines(string(raw.stdout))
+	if len(lines) > 0 && lines[0] == "Incorrect password supplied" {
+		return EncryptionResult{}, &InvalidPasswordError{Reason: lines[0]}
+	}
 	result := EncryptionResult{Warnings: warnings}
 	if len(lines) == 1 && lines[0] == "File is not encrypted" {
 		return result, nil
