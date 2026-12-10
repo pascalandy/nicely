@@ -1,0 +1,387 @@
+format_version = 1
+contract_version = 1
+domain = "mpv"
+
+[programs.mpv]
+version = "0.42.0"
+install = { brew = ["brew", "install", "mpv"], pacman = ["sudo", "pacman", "-S", "mpv"] }
+
+[[errors]]
+code = "MPV_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MPV_INVALID_MEDIA"
+exit = 2
+
+[[errors]]
+code = "MPV_CODEC_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MPV_FORMAT_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MPV_NO_VIDEO"
+exit = 2
+
+[[errors]]
+code = "MPV_NO_AUDIO"
+exit = 2
+
+[[errors]]
+code = "MPV_OUTPUT_FAILED"
+exit = 1
+
+[[errors]]
+code = "MPV_PARTIAL_PLAYBACK"
+exit = 1
+
+[[errors]]
+code = "MPV_IPC_FAILED"
+exit = 1
+
+[[commands]]
+path = "mpv"
+summary = "mpv.summary"
+examples = ["ncly mpv inspect clip.mp4 --json", "ncly mpv encode clip.mp4 out.mkv --dry-run"]
+
+[[commands]]
+path = "mpv frame"
+summary = "mpv.command.frame"
+
+[[commands]]
+path = "mpv audio"
+summary = "mpv.command.audio"
+
+[[commands]]
+path = "mpv stream"
+summary = "mpv.command.stream"
+
+[[commands]]
+path = "mpv inspect"
+summary = "mpv.command.inspect"
+examples = ["ncly mpv inspect clip.mp4 --json", "ncly mpv inspect --socket /tmp/mpv.sock --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", summary = "mpv.arg.inspect_input" },
+]
+flags = [
+  { name = "socket", summary = "mpv.flag.socket", value = "path" },
+  { name = "property", summary = "mpv.flag.property", value = "name", variadic = true },
+  { name = "sub-file", summary = "mpv.flag.sub_file", value = "file", variadic = true },
+  { name = "vid", summary = "mpv.flag.vid", value = "track" },
+  { name = "aid", summary = "mpv.flag.aid", value = "track" },
+  { name = "sid", summary = "mpv.flag.sid", value = "track" },
+  { name = "alang", summary = "mpv.flag.alang", value = "langs" },
+  { name = "slang", summary = "mpv.flag.slang", value = "langs" },
+  { name = "demuxer", summary = "mpv.flag.demuxer", value = "name" },
+  { name = "rawvideo-width", summary = "mpv.flag.rawvideo_width", value = "pixels", type = "integer" },
+  { name = "rawvideo-height", summary = "mpv.flag.rawvideo_height", value = "pixels", type = "integer" },
+  { name = "rawvideo-format", summary = "mpv.flag.rawvideo_format", value = "format" },
+  { name = "rawvideo-fps", summary = "mpv.flag.rawvideo_fps", value = "rate", type = "number" },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["filename", "tracks", "chapters", "metadata"]
+properties = { filename = { type = "string" }, media_title = { type = "string" }, file_format = { type = "string" }, file_size = { type = "integer" }, duration = { type = "number" }, seekable = { type = "boolean" }, width = { type = "integer" }, height = { type = "integer" }, display_width = { type = "integer" }, display_height = { type = "integer" }, fps = { type = "number" }, video_codec = { type = "string" }, audio_codec = { type = "string" }, audio_codec_name = { type = "string" }, playback_time = { type = "number" }, pause = { type = "boolean" }, volume = { type = "number" }, fullscreen = { type = "boolean" }, tracks = { type = "array", items = { type = "object" } }, chapters = { type = "array", items = { type = "object" } }, metadata = { type = "object", additionalProperties = { type = "string" } }, properties = { type = "object" } }
+
+[[commands]]
+path = "mpv play"
+summary = "mpv.command.play"
+examples = ["ncly mpv play clip.mp4 --headless", "ncly mpv play --playlist list.m3u --headless"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", variadic = true, summary = "mpv.arg.play_input" },
+]
+flags = [
+  { name = "headless", summary = "mpv.flag.headless" },
+  { name = "video-output", summary = "mpv.flag.video_output", value = "driver", values = ["auto", "null", "gpu", "gpu-next", "x11", "wlshm", "dmabuf-wayland", "vaapi", "vdpau", "xv", "sdl", "drm", "tct", "sixel", "kitty"] },
+  { name = "audio-output", summary = "mpv.flag.audio_output", value = "driver", values = ["auto", "null", "pipewire", "pulse", "alsa", "jack", "openal", "sdl", "sndio"] },
+  { name = "fullscreen", summary = "mpv.flag.fullscreen" },
+  { name = "no-audio", summary = "mpv.flag.no_audio" },
+  { name = "no-video", summary = "mpv.flag.no_video" },
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "frames", summary = "mpv.flag.frames", value = "count", type = "integer" },
+  { name = "speed", summary = "mpv.flag.speed", value = "factor", type = "number" },
+  { name = "vid", summary = "mpv.flag.vid", value = "track" },
+  { name = "aid", summary = "mpv.flag.aid", value = "track" },
+  { name = "sid", summary = "mpv.flag.sid", value = "track" },
+  { name = "alang", summary = "mpv.flag.alang", value = "langs" },
+  { name = "slang", summary = "mpv.flag.slang", value = "langs" },
+  { name = "sub-file", summary = "mpv.flag.sub_file", value = "file", variadic = true },
+  { name = "playlist", summary = "mpv.flag.playlist", value = "file" },
+  { name = "playlist-start", summary = "mpv.flag.playlist_start", value = "index", type = "integer" },
+  { name = "load-unsafe-playlists", summary = "mpv.flag.load_unsafe_playlists" },
+  { name = "vf", summary = "mpv.flag.vf", value = "filter", variadic = true },
+  { name = "af", summary = "mpv.flag.af", value = "filter", variadic = true },
+  { name = "profile", summary = "mpv.flag.profile", value = "name", values = ["fast", "high-quality", "gpu-hq", "low-latency", "sw-fast", "default"] },
+  { name = "untimed", summary = "mpv.flag.untimed" },
+  { name = "hwdec", summary = "mpv.flag.hwdec", value = "mode", values = ["no", "auto", "auto-safe", "auto-copy", "vaapi", "vaapi-copy", "vdpau", "vdpau-copy", "nvdec", "nvdec-copy", "vulkan", "vulkan-copy", "videotoolbox", "videotoolbox-copy"] },
+  { name = "hwdec-codecs", summary = "mpv.flag.hwdec_codecs", value = "codecs" },
+  { name = "title", summary = "mpv.flag.title", value = "text" },
+  { name = "ipc-server", summary = "mpv.flag.ipc_server", value = "path" },
+  { name = "demuxer", summary = "mpv.flag.demuxer", value = "name" },
+  { name = "rawvideo-width", summary = "mpv.flag.rawvideo_width", value = "pixels", type = "integer" },
+  { name = "rawvideo-height", summary = "mpv.flag.rawvideo_height", value = "pixels", type = "integer" },
+  { name = "rawvideo-format", summary = "mpv.flag.rawvideo_format", value = "format" },
+  { name = "rawvideo-fps", summary = "mpv.flag.rawvideo_fps", value = "rate", type = "number" },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["played", "inputs", "fullscreen"]
+properties = { played = { type = "boolean" }, inputs = { type = "array", items = { type = "string" } }, playlist = { type = "string" }, video_output = { type = "string" }, audio_output = { type = "string" }, fullscreen = { type = "boolean" } }
+
+[[commands]]
+path = "mpv encode"
+summary = "mpv.command.encode"
+examples = ["ncly mpv encode clip.mp4 out.mkv --video-codec libx264 --audio-codec aac --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "output", required = true, summary = "mpv.arg.output" },
+]
+flags = [
+  { name = "format", summary = "mpv.flag.encode_format", value = "format" },
+  { name = "format-opt", summary = "mpv.flag.format_opt", value = "pair", variadic = true },
+  { name = "video-codec", summary = "mpv.flag.video_codec", value = "codec" },
+  { name = "video-opt", summary = "mpv.flag.video_opt", value = "pair", variadic = true },
+  { name = "audio-codec", summary = "mpv.flag.audio_codec", value = "codec" },
+  { name = "audio-opt", summary = "mpv.flag.audio_opt", value = "pair", variadic = true },
+  { name = "raw-timestamps", summary = "mpv.flag.raw_timestamps" },
+  { name = "copy-metadata", summary = "mpv.flag.copy_metadata", value = "choice", values = ["yes", "no"] },
+  { name = "set-metadata", summary = "mpv.flag.set_metadata", value = "pair", variadic = true },
+  { name = "remove-metadata", summary = "mpv.flag.remove_metadata", value = "tag", variadic = true },
+  { name = "no-audio", summary = "mpv.flag.no_audio" },
+  { name = "no-video", summary = "mpv.flag.no_video" },
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "frames", summary = "mpv.flag.frames", value = "count", type = "integer" },
+  { name = "speed", summary = "mpv.flag.speed", value = "factor", type = "number" },
+  { name = "vf", summary = "mpv.flag.vf", value = "filter", variadic = true },
+  { name = "af", summary = "mpv.flag.af", value = "filter", variadic = true },
+  { name = "vid", summary = "mpv.flag.vid", value = "track" },
+  { name = "aid", summary = "mpv.flag.aid", value = "track" },
+  { name = "sid", summary = "mpv.flag.sid", value = "track" },
+  { name = "alang", summary = "mpv.flag.alang", value = "langs" },
+  { name = "slang", summary = "mpv.flag.slang", value = "langs" },
+  { name = "sub-file", summary = "mpv.flag.sub_file", value = "file", variadic = true },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "video_bytes", "audio_bytes", "muxing_overhead_bytes"]
+properties = { output = { type = "string" }, bytes = { type = "integer", minimum = 1 }, video_bytes = { type = "integer", minimum = 0 }, audio_bytes = { type = "integer", minimum = 0 }, muxing_overhead_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv frame extract"
+summary = "mpv.command.frame.extract"
+examples = ["ncly mpv frame extract clip.mp4 ./frames --format png --frames 2 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "outdir", required = true, summary = "mpv.arg.outdir" },
+]
+flags = [
+  { name = "format", summary = "mpv.flag.image_format", value = "format", values = ["jpg", "jpeg", "png", "webp", "jxl", "avif"], default = "png" },
+  { name = "jpeg-quality", summary = "mpv.flag.jpeg_quality", value = "number", type = "integer" },
+  { name = "jpeg-source-chroma", summary = "mpv.flag.jpeg_source_chroma", value = "choice", values = ["yes", "no"] },
+  { name = "png-compression", summary = "mpv.flag.png_compression", value = "number", type = "integer" },
+  { name = "png-filter", summary = "mpv.flag.png_filter", value = "number", type = "integer" },
+  { name = "webp-lossless", summary = "mpv.flag.webp_lossless" },
+  { name = "webp-quality", summary = "mpv.flag.webp_quality", value = "number", type = "integer" },
+  { name = "webp-compression", summary = "mpv.flag.webp_compression", value = "number", type = "integer" },
+  { name = "jxl-distance", summary = "mpv.flag.jxl_distance", value = "number", type = "number" },
+  { name = "jxl-effort", summary = "mpv.flag.jxl_effort", value = "number", type = "integer" },
+  { name = "avif-encoder", summary = "mpv.flag.avif_encoder", value = "encoder" },
+  { name = "avif-pixfmt", summary = "mpv.flag.avif_pixfmt", value = "format" },
+  { name = "high-bit-depth", summary = "mpv.flag.high_bit_depth", value = "choice", values = ["yes", "no"] },
+  { name = "tag-colorspace", summary = "mpv.flag.tag_colorspace", value = "choice", values = ["yes", "no"] },
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "frames", summary = "mpv.flag.frames", value = "count", type = "integer" },
+  { name = "vid", summary = "mpv.flag.vid", value = "track" },
+  { name = "sid", summary = "mpv.flag.sid", value = "track" },
+  { name = "slang", summary = "mpv.flag.slang", value = "langs" },
+  { name = "sub-file", summary = "mpv.flag.sub_file", value = "file", variadic = true },
+  { name = "vf", summary = "mpv.flag.vf", value = "filter", variadic = true },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output_dir", "format", "frame_count", "files"]
+properties = { output_dir = { type = "string" }, format = { type = "string" }, frame_count = { type = "integer", minimum = 1 }, files = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv audio extract"
+summary = "mpv.command.audio.extract"
+examples = ["ncly mpv audio extract clip.mp4 out.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "output", required = true, summary = "mpv.arg.output" },
+]
+flags = [
+  { name = "raw", summary = "mpv.flag.raw" },
+  { name = "append", summary = "mpv.flag.append" },
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "speed", summary = "mpv.flag.speed", value = "factor", type = "number" },
+  { name = "af", summary = "mpv.flag.af", value = "filter", variadic = true },
+  { name = "aid", summary = "mpv.flag.aid", value = "track" },
+  { name = "alang", summary = "mpv.flag.alang", value = "langs" },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "format", "sample_rate", "channels", "sample_format"]
+properties = { output = { type = "string" }, bytes = { type = "integer", minimum = 1 }, format = { type = "string" }, sample_rate = { type = "integer", minimum = 1 }, channels = { type = "integer", minimum = 1 }, sample_format = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv stream dump"
+summary = "mpv.command.stream.dump"
+examples = ["ncly mpv stream dump clip.mp4 copy.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "output", required = true, summary = "mpv.arg.output" },
+]
+flags = [
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv stream record"
+summary = "mpv.command.stream.record"
+examples = ["ncly mpv stream record clip.mkv recorded.mkv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "output", required = true, summary = "mpv.arg.output" },
+]
+flags = [
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv stats"
+summary = "mpv.command.stats"
+examples = ["ncly mpv stats clip.mp4 stats.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "input", required = true, summary = "mpv.arg.input" },
+  { name = "output", required = true, summary = "mpv.arg.output" },
+]
+flags = [
+  { name = "no-audio", summary = "mpv.flag.no_audio" },
+  { name = "no-video", summary = "mpv.flag.no_video" },
+  { name = "start", summary = "mpv.flag.start", value = "time" },
+  { name = "end", summary = "mpv.flag.end", value = "time" },
+  { name = "length", summary = "mpv.flag.length", value = "time" },
+  { name = "frames", summary = "mpv.flag.frames", value = "count", type = "integer" },
+  { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
+  { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes", "events"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes = { type = "integer", minimum = 1 }, events = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "mpv list"
+summary = "mpv.command.list"
+examples = ["ncly mpv list video-codecs --json", "ncly mpv list protocols --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mpv"] }
+args = [
+  { name = "kind", required = true, summary = "mpv.arg.list_kind", values = ["video-outputs", "audio-outputs", "video-codecs", "audio-codecs", "formats", "video-filters", "audio-filters", "profiles", "protocols", "properties", "scalers", "commands", "keys"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "count", "items"]
+properties = { kind = { type = "string" }, count = { type = "integer", minimum = 1 }, items = { type = "array", items = { type = "object", required = ["name"], properties = { name = { type = "string" }, description = { type = "string" }, category = { type = "string" } } } } }

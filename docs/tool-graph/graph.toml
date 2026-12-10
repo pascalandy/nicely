@@ -144,8 +144,10 @@ status = "candidate"
 [tool.mpv]
 kind = "cli"
 collections = ["video"]
-evidence = "brew 93,187 (#204)"
-status = "candidate"
+evidence = "brew 93,187 (#204); provider: `ncly mpv`"
+status = "distilled"
+provider = "mpv"
+access = "open"
 
 [tool.mpv.install.macos]
 with = "brew"

@@ -1,0 +1,265 @@
+package client
+
+import (
+	"crypto/rand"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+// IsURL reports whether input begins with a protocol scheme handled by mpv.
+func IsURL(input string) bool {
+	scheme, rest, found := strings.Cut(input, "://")
+	if !found || scheme == "" || rest == "" {
+		return false
+	}
+	for i := range len(scheme) {
+		ch := scheme[i]
+		letter := (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
+		digit := ch >= '0' && ch <= '9'
+		punct := ch == '+' || ch == '-' || ch == '.'
+		if i == 0 && !letter {
+			return false
+		}
+		if !letter && !digit && !punct {
+			return false
+		}
+	}
+	return true
+}
+
+// ValidateInputPath checks a local media file or skips filesystem checks for protocol URLs.
+func ValidateInputPath(input, field string) error {
+	if input == "" {
+		return missing(field)
+	}
+	if IsURL(input) {
+		return nil
+	}
+	return ValidateInputFile(input, field)
+}
+
+// ValidateInputFile verifies that path names an existing, readable regular file.
+func ValidateInputFile(path, field string) error {
+	if path == "" {
+		return missing(field)
+	}
+	if path == "-" {
+		return &UsageError{Name: field, HintKey: "regular", Reason: "standard input is not accepted as a file path"}
+	}
+	info, err := os.Stat(path)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return &FileNotFoundError{Path: path, Reason: "input file does not exist"}
+		}
+		return &UsageError{Name: field, HintKey: "regular", Reason: "input file is not readable"}
+	}
+	if !info.Mode().IsRegular() {
+		return &UsageError{Name: field, HintKey: "regular", Reason: "input path must be a regular file"}
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return &UsageError{Name: field, HintKey: "regular", Reason: "input file could not be opened"}
+	}
+	_ = f.Close()
+	return nil
+}
+
+// ValidateOutputFile checks that an output path has a usable parent directory and is not a directory.
+func ValidateOutputFile(path, field string) error {
+	_, _, err := resolveOutputTarget(path, field)
+	return err
+}
+
+// ValidateOutputDir checks that a frame output directory is either absent under an existing parent or an existing directory.
+func ValidateOutputDir(path, field string) error {
+	if path == "" {
+		return missing(field)
+	}
+	info, err := os.Stat(path)
+	if err == nil {
+		if !info.IsDir() {
+			return &UsageError{Name: field, HintKey: "output_dir", Reason: "output directory path is not a directory"}
+		}
+		return nil
+	}
+	if !errors.Is(err, os.ErrNotExist) {
+		return &UsageError{Name: field, HintKey: "output_dir", Reason: "output directory could not be inspected"}
+	}
+	parent := filepath.Dir(filepath.Clean(path))
+	pinfo, perr := os.Stat(parent)
+	if perr != nil || !pinfo.IsDir() {
+		return &UsageError{Name: field, HintKey: "output_dir", Reason: "parent of output directory must exist"}
+	}
+	return nil
+}
+
+// ValidateDistinctPaths refuses writing directly over an input file.
+func ValidateDistinctPaths(input, output, field string) error {
+	if input == "" || output == "" || IsURL(input) {
+		return nil
+	}
+	inInfo, err := os.Stat(input)
+	if err != nil {
+		return nil
+	}
+	outInfo, err := os.Stat(output)
+	if err != nil {
+		return nil
+	}
+	if os.SameFile(inInfo, outInfo) {
+		return &UsageError{Name: field, HintKey: "distinct_output", Reason: "output path must differ from input file"}
+	}
+	return nil
+}
+
+// FileArg protects relative paths beginning with a dash from option parsing.
+func FileArg(path string) string {
+	if path == "" || path == "." || filepath.IsAbs(path) || IsURL(path) {
+		return path
+	}
+	if _, ok := strings.CutPrefix(path, "./"); ok {
+		return path
+	}
+	if _, ok := strings.CutPrefix(path, "../"); ok {
+		return path
+	}
+	if path == "-" || path[0] == '-' {
+		return "./" + path
+	}
+	return path
+}
+
+type stagedOutput struct {
+	path  string
+	dest  string
+	mode  os.FileMode
+	moved bool
+}
+
+// stageOutput creates a unique temp file beside dest while preserving dest's extension.
+func stageOutput(dest string) (*stagedOutput, error) {
+	resolved, info, err := resolveOutputTarget(dest, "output")
+	if err != nil {
+		return nil, err
+	}
+	dir, base := filepath.Split(resolved)
+	if dir == "" {
+		dir = "." + string(filepath.Separator)
+	}
+	ext := filepath.Ext(base)
+	file, err := openStagedFile(dir, ext)
+	if err != nil {
+		return nil, &OutputFailedError{Reason: "could not create staged output file"}
+	}
+	path := file.Name()
+	mode := os.FileMode(0o644)
+	if info != nil {
+		mode = info.Mode().Perm()
+	} else if st, stErr := file.Stat(); stErr == nil {
+		mode = st.Mode().Perm()
+	}
+	if err := file.Close(); err != nil {
+		_ = os.Remove(path)
+		return nil, &OutputFailedError{Reason: "could not prepare staged output file"}
+	}
+	return &stagedOutput{path: path, dest: resolved, mode: mode}, nil
+}
+
+func openStagedFile(dir, ext string) (*os.File, error) {
+	for range 10 {
+		candidate := filepath.Join(dir, ".ncly-mpv-"+rand.Text()+ext)
+		file, err := os.OpenFile(candidate, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		if !errors.Is(err, os.ErrExist) {
+			return file, err
+		}
+	}
+	return nil, errors.New("could not allocate unique staged output path")
+}
+
+func (s *stagedOutput) cleanup() {
+	if !s.moved {
+		_ = os.Remove(s.path)
+	}
+}
+
+func (s *stagedOutput) publish() (int64, error) {
+	info, err := os.Stat(s.path)
+	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+		return 0, &OutputFailedError{Reason: "mpv produced no output bytes"}
+	}
+	if err := os.Chmod(s.path, s.mode); err != nil {
+		return 0, &OutputFailedError{Reason: "could not set output file permissions"}
+	}
+	if err := os.Rename(s.path, s.dest); err != nil {
+		return 0, &OutputFailedError{Reason: "could not move staged output to destination"}
+	}
+	s.moved = true
+	return info.Size(), nil
+}
+
+func resolveOutputTarget(path, field string) (string, os.FileInfo, error) {
+	invalidFile := &UsageError{Name: field, HintKey: "output_file", Reason: "output must be a regular local file"}
+	if path == "" {
+		return "", nil, missing(field)
+	}
+	if path == "-" {
+		return "", nil, invalidFile
+	}
+	invalidDir := &UsageError{Name: field, HintKey: "output_directory", Reason: "output needs an existing parent directory"}
+	resolved, err := resolveDestination(path)
+	if err != nil {
+		return "", nil, invalidDir
+	}
+	dir, base := filepath.Split(resolved)
+	if base == "" {
+		return "", nil, invalidFile
+	}
+	if dir == "" {
+		dir = "."
+	}
+	if parent, err := os.Stat(dir); err != nil || !parent.IsDir() {
+		return "", nil, invalidDir
+	}
+	info, err := os.Stat(resolved)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return "", nil, invalidDir
+	}
+	if info != nil && !info.Mode().IsRegular() {
+		return "", nil, invalidFile
+	}
+	return resolved, info, nil
+}
+
+func resolveDestination(path string) (string, error) {
+	for range 40 {
+		info, err := os.Lstat(path)
+		if errors.Is(err, os.ErrNotExist) {
+			return path, nil
+		}
+		if err != nil {
+			return "", err
+		}
+		if info.Mode()&os.ModeSymlink == 0 {
+			return path, nil
+		}
+		resolved, err := filepath.EvalSymlinks(path)
+		if !errors.Is(err, os.ErrNotExist) {
+			return resolved, err
+		}
+		target, err := os.Readlink(path)
+		if err != nil {
+			return "", err
+		}
+		if !filepath.IsAbs(target) {
+			target = filepath.Join(filepath.Dir(path), target)
+		}
+		path = target
+	}
+	return "", errors.New("too many output symlinks")
+}
+
+func missing(name string) *UsageError {
+	return &UsageError{Name: name, HintKey: "required", Reason: name + " is required"}
+}

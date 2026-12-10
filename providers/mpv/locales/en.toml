@@ -1,0 +1,621 @@
+# English catalog for ncly mpv.
+
+["mpv.summary"]
+description = "Help summary for ncly mpv."
+other = "Inspect, play, encode, and extract media with mpv"
+
+["mpv.command.frame"]
+description = "Help summary for ncly mpv frame."
+other = "Extract image frames from video"
+
+["mpv.command.audio"]
+description = "Help summary for ncly mpv audio."
+other = "Extract decoded audio tracks"
+
+["mpv.command.stream"]
+description = "Help summary for ncly mpv stream."
+other = "Dump or record media streams"
+
+["mpv.command.inspect"]
+description = "Help summary for ncly mpv inspect."
+other = "Inspect media metadata, tracks, and live IPC properties"
+
+["mpv.command.play"]
+description = "Help summary for ncly mpv play."
+other = "Play media files, stream URLs, or playlists"
+
+["mpv.command.encode"]
+description = "Help summary for ncly mpv encode."
+other = "Transcode, trim, filter, or retag a media file"
+
+["mpv.command.frame.extract"]
+description = "Help summary for ncly mpv frame extract."
+other = "Write video frames to image files"
+
+["mpv.command.audio.extract"]
+description = "Help summary for ncly mpv audio extract."
+other = "Extract decoded audio as WAV or raw PCM"
+
+["mpv.command.stream.dump"]
+description = "Help summary for ncly mpv stream dump."
+other = "Copy a raw byte stream from a file or URL"
+
+["mpv.command.stream.record"]
+description = "Help summary for ncly mpv stream record."
+other = "Record demuxed stream packets to a media file"
+
+["mpv.command.stats"]
+description = "Help summary for ncly mpv stats."
+other = "Write playback timing statistics to a file"
+
+["mpv.command.list"]
+description = "Help summary for ncly mpv list."
+other = "List compiled mpv codecs, formats, filters, outputs, profiles, protocols, or properties"
+
+["mpv.arg.input"]
+description = "Help for the input argument."
+other = "Input media file or URL"
+
+["mpv.arg.inspect_input"]
+description = "Help for the optional input argument of inspect."
+other = "Input media file or URL when --socket is not set"
+
+["mpv.arg.play_input"]
+description = "Help for the variadic input argument of play."
+other = "Input media files or URLs to play"
+
+["mpv.arg.output"]
+description = "Help for the output argument."
+other = "Path for the resulting file"
+
+["mpv.arg.outdir"]
+description = "Help for the outdir argument."
+other = "Directory where extracted frame images are written"
+
+["mpv.arg.list_kind"]
+description = "Help for the kind argument of list."
+other = "Capability list to query from mpv"
+
+["mpv.flag.socket"]
+description = "Help for --socket."
+other = "Connect to an existing mpv JSON IPC Unix socket instead of opening an input file"
+
+["mpv.flag.property"]
+description = "Help for --property."
+other = "Additional mpv property name to query. Repeat for multiple properties"
+
+["mpv.flag.headless"]
+description = "Help for --headless."
+other = "Run without opening a video window or audio device"
+
+["mpv.flag.video_output"]
+description = "Help for --video-output."
+other = "Video output driver"
+
+["mpv.flag.audio_output"]
+description = "Help for --audio-output."
+other = "Audio output driver"
+
+["mpv.flag.fullscreen"]
+description = "Help for --fullscreen."
+other = "Start playback in fullscreen mode"
+
+["mpv.flag.no_audio"]
+description = "Help for --no-audio."
+other = "Disable audio playback or encoding"
+
+["mpv.flag.no_video"]
+description = "Help for --no-video."
+other = "Disable video playback or encoding"
+
+["mpv.flag.start"]
+description = "Help for --start."
+other = "Start position in seconds, HH:MM:SS, percent, or #chapter"
+
+["mpv.flag.end"]
+description = "Help for --end."
+other = "Stop position in seconds, HH:MM:SS, percent, or #chapter"
+
+["mpv.flag.length"]
+description = "Help for --length."
+other = "Duration to play or encode after the start position"
+
+["mpv.flag.frames"]
+description = "Help for --frames."
+other = "Maximum number of video frames to decode"
+
+["mpv.flag.speed"]
+description = "Help for --speed."
+other = "Playback or encoding speed multiplier from 0.01 to 100"
+
+["mpv.flag.vid"]
+description = "Help for --vid."
+other = "Video track selector: auto, no, or track number 0..8190"
+
+["mpv.flag.aid"]
+description = "Help for --aid."
+other = "Audio track selector: auto, no, or track number 0..8190"
+
+["mpv.flag.sid"]
+description = "Help for --sid."
+other = "Subtitle track selector: auto, no, or track number 0..8190"
+
+["mpv.flag.alang"]
+description = "Help for --alang."
+other = "Comma-separated preferred audio language codes"
+
+["mpv.flag.slang"]
+description = "Help for --slang."
+other = "Comma-separated preferred subtitle language codes"
+
+["mpv.flag.sub_file"]
+description = "Help for --sub-file."
+other = "External subtitle file to load. Repeat to attach multiple files"
+
+["mpv.flag.playlist"]
+description = "Help for --playlist."
+other = "Playlist file to load"
+
+["mpv.flag.playlist_start"]
+description = "Help for --playlist-start."
+other = "Zero-based playlist entry index to start from"
+
+["mpv.flag.load_unsafe_playlists"]
+description = "Help for --load-unsafe-playlists."
+other = "Allow non-standard or unsafe URLs inside a trusted playlist"
+
+["mpv.flag.vf"]
+description = "Help for --vf."
+other = "Video filter expression. Repeat to chain filters"
+
+["mpv.flag.af"]
+description = "Help for --af."
+other = "Audio filter expression. Repeat to chain filters"
+
+["mpv.flag.profile"]
+description = "Help for --profile."
+other = "Built-in mpv quality or latency profile"
+
+["mpv.flag.untimed"]
+description = "Help for --untimed."
+other = "Decode frames without sleeping between frames"
+
+["mpv.flag.hwdec"]
+description = "Help for --hwdec."
+other = "Hardware video decoding mode"
+
+["mpv.flag.hwdec_codecs"]
+description = "Help for --hwdec-codecs."
+other = "Comma-separated codec names allowed for hardware decoding"
+
+["mpv.flag.title"]
+description = "Help for --title."
+other = "Window title for playback"
+
+["mpv.flag.ipc_server"]
+description = "Help for --ipc-server."
+other = "Unix socket path to expose mpv JSON IPC during playback"
+
+["mpv.flag.demuxer"]
+description = "Help for --demuxer."
+other = "Force a specific demuxer such as rawvideo"
+
+["mpv.flag.rawvideo_width"]
+description = "Help for --rawvideo-width."
+other = "Frame width in pixels for rawvideo input (1 to 8192)"
+
+["mpv.flag.rawvideo_height"]
+description = "Help for --rawvideo-height."
+other = "Frame height in pixels for rawvideo input (1 to 8192)"
+
+["mpv.flag.rawvideo_format"]
+description = "Help for --rawvideo-format."
+other = "Pixel format name for rawvideo input, such as yuv420p"
+
+["mpv.flag.rawvideo_fps"]
+description = "Help for --rawvideo-fps."
+other = "Frame rate for rawvideo input (0.001 to 1000)"
+
+["mpv.flag.http_header"]
+description = "Help for --http-header."
+other = "Custom HTTP header in Name: value format. Repeat for multiple headers"
+
+["mpv.flag.msg_level"]
+description = "Help for --msg-level."
+other = "Per-module mpv diagnostic verbosity specification"
+
+["mpv.flag.encode_format"]
+description = "Help for --format on encode."
+other = "Output container format overriding filename autodetection"
+
+["mpv.flag.format_opt"]
+description = "Help for --format-opt."
+other = "Muxer option as key=value. Repeat for multiple options"
+
+["mpv.flag.video_codec"]
+description = "Help for --video-codec."
+other = "Output video encoder name, such as libx264"
+
+["mpv.flag.video_opt"]
+description = "Help for --video-opt."
+other = "Video encoder option as key=value. Repeat for multiple options"
+
+["mpv.flag.audio_codec"]
+description = "Help for --audio-codec."
+other = "Output audio encoder name, such as aac"
+
+["mpv.flag.audio_opt"]
+description = "Help for --audio-opt."
+other = "Audio encoder option as key=value. Repeat for multiple options"
+
+["mpv.flag.raw_timestamps"]
+description = "Help for --raw-timestamps."
+other = "Copy input timestamps directly without discontinuity correction"
+
+["mpv.flag.copy_metadata"]
+description = "Help for --copy-metadata."
+other = "Copy metadata tags from the input file to the output"
+
+["mpv.flag.set_metadata"]
+description = "Help for --set-metadata."
+other = "Metadata tag as key=value. Repeat to set multiple tags"
+
+["mpv.flag.remove_metadata"]
+description = "Help for --remove-metadata."
+other = "Metadata tag name to strip from the output. Repeat for multiple tags"
+
+["mpv.flag.image_format"]
+description = "Help for --format on frame extract."
+other = "Output image file format"
+
+["mpv.flag.jpeg_quality"]
+description = "Help for --jpeg-quality."
+other = "JPEG quality from 0 to 100"
+
+["mpv.flag.jpeg_source_chroma"]
+description = "Help for --jpeg-source-chroma."
+other = "Preserve source chroma subsampling in JPEG output"
+
+["mpv.flag.png_compression"]
+description = "Help for --png-compression."
+other = "PNG compression level from 0 to 9"
+
+["mpv.flag.png_filter"]
+description = "Help for --png-filter."
+other = "PNG pre-compression filter from 0 to 5"
+
+["mpv.flag.webp_lossless"]
+description = "Help for --webp-lossless."
+other = "Write lossless WebP images"
+
+["mpv.flag.webp_quality"]
+description = "Help for --webp-quality."
+other = "WebP quality from 0 to 100"
+
+["mpv.flag.webp_compression"]
+description = "Help for --webp-compression."
+other = "WebP compression effort from 0 to 6"
+
+["mpv.flag.jxl_distance"]
+description = "Help for --jxl-distance."
+other = "JPEG XL visual distance from 0 to 15"
+
+["mpv.flag.jxl_effort"]
+description = "Help for --jxl-effort."
+other = "JPEG XL encoding effort from 1 to 9"
+
+["mpv.flag.avif_encoder"]
+description = "Help for --avif-encoder."
+other = "AVIF encoder name, such as libaom-av1"
+
+["mpv.flag.avif_pixfmt"]
+description = "Help for --avif-pixfmt."
+other = "AVIF pixel format name"
+
+["mpv.flag.high_bit_depth"]
+description = "Help for --high-bit-depth."
+other = "Allow high bit depth output when supported by the image format"
+
+["mpv.flag.tag_colorspace"]
+description = "Help for --tag-colorspace."
+other = "Tag output images with colorspace metadata"
+
+["mpv.flag.raw"]
+description = "Help for --raw."
+other = "Write headerless raw PCM instead of a WAVE container"
+
+["mpv.flag.append"]
+description = "Help for --append."
+other = "Append raw PCM samples to an existing output file (requires --raw)"
+
+["mpv.flag.force"]
+description = "Help for --force."
+other = "Confirm overwriting existing files or removing metadata without prompting"
+
+# Messages, confirmations, pending checks, and errors.
+
+["mpv.confirm.overwrite"]
+description = "Interactive confirmation question before overwriting an existing file."
+other = "Overwrite the existing output file?"
+
+["mpv.confirm.frames"]
+description = "Interactive confirmation question before overwriting existing frame images."
+other = "Overwrite existing frame images in the output directory?"
+
+["mpv.confirm.metadata"]
+description = "Interactive confirmation question before stripping metadata tags."
+other = "Write the output with the selected metadata removed?"
+
+["mpv.confirm.output"]
+description = "Fact label for the output path in a confirmation prompt."
+other = "Output"
+
+["mpv.confirm.existing"]
+description = "Fact label when an existing file will be overwritten."
+other = "Existing"
+
+["mpv.confirm.replace_outputs"]
+description = "Fact value indicating existing output files will be replaced."
+other = "Existing output files will be replaced"
+
+["mpv.confirm.choices"]
+description = "Keyboard choice legend for a confirmation prompt."
+other = "[y/N]"
+
+["mpv.confirm.yes"]
+description = "Accepted affirmative reply for a confirmation prompt."
+other = "y"
+
+["mpv.confirm.required"]
+description = "Error when confirmation is required in non-interactive mode."
+other = "Confirmation is required before modifying or overwriting output."
+
+["mpv.confirm.declined"]
+description = "Error when the user declines a confirmation prompt."
+other = "Operation cancelled because confirmation was declined."
+
+["mpv.confirm.hint"]
+description = "Hint for a confirmation error."
+other = "Pass --force to confirm overwriting files or removing metadata."
+
+["mpv.pending.execute"]
+description = "Dry-run pending check indicating mpv will run on execution."
+other = "mpv will decode and write the requested media output."
+
+["mpv.pending.confirm"]
+description = "Dry-run pending check when confirmation is required."
+other = "Confirmation or --force is required before writing."
+
+["mpv.text.planned"]
+description = "Human summary line for a dry run. Path is the quoted output path."
+other = "Planned output: {{.Path}}"
+
+["mpv.text.inspect"]
+description = "Human summary for inspect."
+other = "{{.Filename}} ({{.Format}}, {{.Tracks}} tracks)"
+
+["mpv.text.played"]
+description = "Human summary for play."
+other = "Playback finished."
+
+["mpv.text.encoded"]
+description = "Human summary for encode."
+other = "Wrote {{.Output}} ({{.Bytes}} bytes)."
+
+["mpv.text.frames"]
+description = "Human summary for frame extract."
+one = "Wrote {{.Count}} {{.Format}} frame to {{.Dir}}."
+other = "Wrote {{.Count}} {{.Format}} frames to {{.Dir}}."
+
+["mpv.text.audio"]
+description = "Human summary for audio extract."
+other = "Wrote {{.Output}} ({{.Format}}, {{.Rate}} Hz, {{.Channels}} ch, {{.Bytes}} bytes)."
+
+["mpv.text.dumped"]
+description = "Human summary for stream dump and stream record."
+other = "Wrote {{.Output}} ({{.Bytes}} bytes)."
+
+["mpv.text.stats"]
+description = "Human summary for stats."
+other = "Wrote {{.Events}} timing events to {{.Output}}."
+
+["mpv.text.list"]
+description = "Human summary for list."
+one = "Listed {{.Count}} {{.Kind}} entry."
+other = "Listed {{.Count}} {{.Kind}} entries."
+
+["mpv.error.prerequisite"]
+description = "Error when mpv is missing or too old."
+other = "mpv is missing or older than the supported version."
+
+["mpv.hint.prerequisite"]
+description = "Hint when mpv is missing. Version is the minimum supported version."
+other = "Install mpv {{.Version}} or newer and ensure it is on PATH."
+
+["mpv.error.file"]
+description = "Missing input file error. Path is a quoted local path."
+other = "Cannot find {{.Path}}."
+
+["mpv.hint.file"]
+description = "Fix for a missing input file."
+other = "Check that the input file exists and pass its correct path."
+
+["mpv.error.media"]
+description = "Error when mpv cannot open or decode a media file."
+other = "mpv could not open or recognize the media input."
+
+["mpv.hint.media"]
+description = "Fix for an invalid or unreadable media input."
+other = "Check that the file is a valid media container or specify --demuxer."
+
+["mpv.error.codec"]
+description = "Error when an encoder codec is not found."
+other = "mpv could not find the requested encoder codec."
+
+["mpv.hint.codec"]
+description = "Fix for an unknown encoder codec."
+other = "Run ncly mpv list video-codecs or ncly mpv list audio-codecs to see supported codecs."
+
+["mpv.error.format"]
+description = "Error when an output container format is not found."
+other = "mpv could not find the requested output container format."
+
+["mpv.hint.format"]
+description = "Fix for an unknown output container format."
+other = "Run ncly mpv list formats to see supported container formats."
+
+["mpv.error.no_video"]
+description = "Error when video frame extraction gets an input without video."
+other = "The input media produced no video frames."
+
+["mpv.hint.no_video"]
+description = "Fix when an input has no video track."
+other = "Run ncly mpv inspect on the input to confirm it contains a video stream."
+
+["mpv.error.no_audio"]
+description = "Error when audio extraction gets an input without audio."
+other = "The input media has no playable audio track."
+
+["mpv.hint.no_audio"]
+description = "Fix when an input has no audio track."
+other = "Run ncly mpv inspect on the input to confirm it contains an audio stream."
+
+["mpv.error.output"]
+description = "Error when mpv fails to open or write an output file or directory."
+other = "mpv could not write the requested output."
+
+["mpv.hint.output"]
+description = "Fix for an output write failure."
+other = "Verify that the destination directory exists and is writable."
+
+["mpv.error.partial"]
+description = "Error when some playback inputs succeeded and others failed."
+other = "Some media inputs failed to play."
+
+["mpv.hint.partial"]
+description = "Fix for partial playback failure."
+other = "Inspect each file or playlist entry to locate the failing input."
+
+["mpv.error.ipc"]
+description = "Error when mpv JSON IPC communication fails."
+other = "Could not query mpv over its JSON IPC socket."
+
+["mpv.hint.ipc"]
+description = "Fix for an mpv JSON IPC failure."
+other = "Check that the socket path is active and each requested property exists in ncly mpv list properties."
+
+["mpv.error.usage"]
+description = "Generic usage error."
+other = "The mpv command has invalid arguments or options."
+
+["mpv.error.usage_detail"]
+description = "Usage error carrying a short diagnostic detail."
+other = "Invalid mpv arguments: {{.Detail}}"
+
+["mpv.error.field"]
+description = "Invalid value for a named field."
+other = "Invalid value for {{.Field}}."
+
+["mpv.hint.usage"]
+description = "Generic fix for usage errors. Command names the command."
+other = "Run ncly describe {{.Command}} to see its arguments and options."
+
+["mpv.error.runtime"]
+description = "Fallback runtime error."
+other = "The mpv operation could not finish."
+
+["mpv.hint.runtime"]
+description = "Fallback hint for runtime errors."
+other = "Check the input media and destination paths before trying again."
+
+["mpv.hint.required"]
+description = "Fix for a missing required field."
+other = "Provide a value for {{.Field}}."
+
+["mpv.hint.integer"]
+description = "Fix for a non-integer flag value."
+other = "Give {{.Field}} a whole number."
+
+["mpv.hint.number"]
+description = "Fix for a non-numeric flag value."
+other = "Give {{.Field}} a valid decimal number."
+
+["mpv.hint.range"]
+description = "Fix for an out-of-range numeric value."
+other = "Give {{.Field}} a value from {{.Min}} to {{.Max}}."
+
+["mpv.hint.choices"]
+description = "Fix for an invalid enumerated option."
+other = "Choose one of these values for {{.Field}}: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["mpv.hint.nul"]
+description = "Fix for an argument containing a NUL byte."
+other = "Use arguments and options without NUL bytes."
+
+["mpv.hint.regular"]
+description = "Fix for an unreadable or non-regular input file."
+other = "Give {{.Field}} the path to a readable regular file."
+
+["mpv.hint.output_file"]
+description = "Fix for an invalid output file path."
+other = "Give {{.Field}} a regular local file path."
+
+["mpv.hint.output_directory"]
+description = "Fix for an output path whose parent directory is missing."
+other = "Choose an output path inside an existing, accessible directory."
+
+["mpv.hint.output_dir"]
+description = "Fix for an invalid output directory path."
+other = "Choose a directory path that is not a regular file and has an existing parent."
+
+["mpv.hint.distinct_output"]
+description = "Fix when output points to the same file as input."
+other = "Choose an output path different from the input file."
+
+["mpv.hint.time_spec"]
+description = "Fix for an invalid time position."
+other = "Use seconds, HH:MM:SS, N%, or #chapter for {{.Field}}."
+
+["mpv.hint.track_id"]
+description = "Fix for an invalid track selector."
+other = "Give {{.Field}} auto, no, or an integer from 0 to 8190."
+
+["mpv.hint.speed"]
+description = "Fix for an out-of-range speed multiplier."
+other = "Give --speed a number from 0.01 to 100."
+
+["mpv.hint.rawvideo_fps"]
+description = "Fix for an out-of-range rawvideo frame rate."
+other = "Give --rawvideo-fps a number from 0.001 to 1000."
+
+["mpv.hint.http_header"]
+description = "Fix for a malformed HTTP header."
+other = "Pass --http-header as Name: value."
+
+["mpv.hint.key_value"]
+description = "Fix for a malformed key=value pair."
+other = "Pass {{.Field}} as key=value."
+
+["mpv.hint.no_streams"]
+description = "Fix when both audio and video are disabled."
+other = "Keep at least one of audio or video enabled."
+
+["mpv.hint.pcm_append"]
+description = "Fix when --append is set without --raw."
+other = "Pass --raw with --append because WAVE headers cannot be appended."
+
+["mpv.hint.inspect_target"]
+description = "Fix when neither input nor --socket, or both, are given to inspect."
+other = "Pass either an input media path or --socket, not both."
+
+["mpv.hint.avoption"]
+description = "Fix for an unrecognized encoder or muxer AVOption."
+other = "Check supported codec and muxer options before repeating the encode."
+
+["mpv.hint.hwdec"]
+description = "Fix for an unsupported hardware decoder."
+other = "Choose a supported --hwdec mode listed by ncly describe mpv play."
+
+["mpv.hint.profile"]
+description = "Fix for an unknown profile name."
+other = "Run ncly mpv list profiles to see available built-in profiles."
