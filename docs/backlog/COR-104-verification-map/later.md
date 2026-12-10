@@ -12,7 +12,7 @@ Revisit condition: a review stalls on a recursive delete or mounts a file system
 ## Process lifetime in the runner
 
 Every child starts through `sdk/runner`, the one owner of its streams, signals, and cleanup.
-Today 27 production files start children with `os/exec`, so the `sharedstream` rule guards only their streams.
+Today, production files outside `sdk/runner` still start children with `os/exec`, so the `sharedstream` rule guards only their streams.
 `sdk/runner` already gives `io.Discard` the null device, and the COR-104-T2 rule on `io.Discard` went.
 
 Revisit condition: a new correction of exit, signal, drain, or cleanup, class K04 of [N1][n1].
