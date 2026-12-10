@@ -8,23 +8,16 @@ import (
 	"github.com/pascalandy/nicely/providers/qpdf/client"
 )
 
-type attachment struct {
-	ID  string `json:"attachment_id"`
-	Ref pdfRef `json:"ref"`
-}
-
 func listAttachments(r *request) execution {
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		result, err := c.ListAttachments(ctx, r.probe())
-		items := make([]attachment, 0, len(result.Attachments))
 		lines := r.count("qpdf.text.attachments", len(result.Attachments))
 		for _, item := range result.Attachments {
-			items = append(items, attachment{item.Key, pdfRef(item.Ref)})
 			lines = append(lines, r.text("qpdf.text.attachment", fields{
 				"ID": display(item.Key), "Object": item.Ref.Object, "Generation": item.Ref.Generation,
 			})...)
 		}
-		return report{fields{"attachments": items}, lines, result.Warnings}, err
+		return report{fields{"attachments": result.Attachments}, lines, result.Warnings}, err
 	}
 }
 
@@ -67,8 +60,11 @@ func addAttachment(r *request) execution {
 func copyAttachments(r *request) execution {
 	source := r.flag("source")
 	r.needFile(source, "source")
+	password := r.flag("source-password-file")
+	r.passwordFile(password, "source-password-file")
 	return writing(r, (*client.Client).CopyAttachments, client.CopyAttachmentsReq{
-		Input: r.input, Output: r.output, Source: source, Prefix: r.flag("prefix"), Common: r.common,
+		Input: r.input, Output: r.output, Source: source, SourcePasswordFile: password,
+		Prefix: r.flag("prefix"), Common: r.common,
 	})
 }
 

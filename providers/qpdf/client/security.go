@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"os"
 	"strconv"
 )
 
@@ -23,6 +24,7 @@ type EncryptReq struct {
 	ForceV4           bool
 	CleartextMetadata bool
 	AllowInsecure     bool
+	StaticAESIV       bool
 	Common            CommonOpts
 }
 
@@ -36,6 +38,9 @@ type CopyEncryptionReq struct {
 
 // ValidateEncryptionOptions checks the key length and its supported options without reading passwords.
 func ValidateEncryptionOptions(req EncryptReq) error {
+	if req.Bits == 0 {
+		req.Bits = 256
+	}
 	if err := ValidateBits(req.Bits); err != nil {
 		return err
 	}
@@ -44,6 +49,9 @@ func ValidateEncryptionOptions(req EncryptReq) error {
 }
 
 func (c *Client) Encrypt(ctx context.Context, req EncryptReq) (WriteResult, error) {
+	if req.Bits == 0 {
+		req.Bits = 256
+	}
 	if err := ValidateBits(req.Bits); err != nil {
 		return WriteResult{}, err
 	}
@@ -51,17 +59,32 @@ func (c *Client) Encrypt(ctx context.Context, req EncryptReq) (WriteResult, erro
 	if err != nil {
 		return WriteResult{}, err
 	}
-	args, err := passwordArg([]string{"--encrypt"}, "user-password", req.UserPasswordFile)
+	userPassword, err := encryptionPassword(req.UserPasswordFile)
 	if err != nil {
 		return WriteResult{}, err
 	}
-	args, err = passwordArg(args, "owner-password", req.OwnerPasswordFile)
+	ownerPassword, err := encryptionPassword(req.OwnerPasswordFile)
 	if err != nil {
 		return WriteResult{}, err
 	}
+	if req.Bits == 256 && userPassword != "" && ownerPassword == "" && !req.AllowInsecure {
+		return WriteResult{}, insecureOwnerPassword("qpdf requires a nonempty owner password for 256-bit encryption")
+	}
+	args := flag(nil, "static-aes-iv", req.StaticAESIV)
+	args = append(args, "--encrypt")
+	// qpdf expects password options before the key length.
+	args = valueArg(args, "user-password", userPassword)
+	args = valueArg(args, "owner-password", ownerPassword)
 	args = append(args, "--bits="+strconv.Itoa(req.Bits))
 	args = append(args, options...)
 	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, append(args, "--")...)
+}
+
+func encryptionPassword(path string) (string, error) {
+	if path == "" {
+		return "", nil
+	}
+	return ReadPasswordFile(path)
 }
 
 func encryptOptions(req EncryptReq) ([]string, error) {
@@ -154,4 +177,30 @@ func (c *Client) CopyEncryption(ctx context.Context, req CopyEncryptionReq) (Wri
 
 func (c *Client) Linearize(ctx context.Context, req SimpleWriteReq) (WriteResult, error) {
 	return c.write(ctx, req, "--linearize")
+}
+
+// LinearizeWithPass1 stages both outputs until qpdf finishes successfully.
+func (c *Client) LinearizeWithPass1(ctx context.Context, req SimpleWriteReq, pass1 string) (WriteResult, error) {
+	if pass1 == "" {
+		return WriteResult{}, missing("pass1-output")
+	}
+	for _, path := range []string{req.Input, req.Output} {
+		if err := ValidateDistinctPaths(path, pass1, "pass1-output"); err != nil {
+			return WriteResult{}, err
+		}
+	}
+	temp, err := stageOutput(pass1)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	defer func() { _ = os.Remove(temp) }()
+	result, err := c.write(ctx, req, "--linearize", "--linearize-pass1="+temp)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	if err := publishOutput(temp, pass1); err != nil {
+		return WriteResult{}, err
+	}
+	result.Pass1Output = pass1
+	return result, nil
 }

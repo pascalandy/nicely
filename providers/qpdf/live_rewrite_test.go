@@ -2,6 +2,8 @@ package qpdf
 
 import (
 	"bytes"
+	"math/rand/v2"
+	"os"
 	"testing"
 )
 
@@ -68,12 +70,51 @@ func TestLiveRewriteReplaceInput(t *testing.T) {
 
 func TestLiveOptimizeImages(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, out := r.pdf(t), r.path("optimized.pdf")
+	out := r.path("optimized.pdf")
+	rng := rand.New(rand.NewPCG(1, 2))
+	pixels := make([]byte, 64*64)
+	for i := range pixels {
+		pixels[i] = byte(118 + rng.IntN(21))
+	}
+	_, pdf := r.fixture(t, fields{"obj:7 0 R": liveStream(fields{
+		"/Type": "/XObject", "/Subtype": "/Image", "/Width": 64, "/Height": 64,
+		"/ColorSpace": "/DeviceGray", "/BitsPerComponent": 8,
+	}, pixels)})
+	liveAssertImageFilter(t, r, pdf, "/FlateDecode")
 	r.write(t, "optimize-images", pdf, out, "--jpeg-quality=80", "--keep-inline-images",
 		"--oi-min-area=0", "--oi-min-height=0", "--oi-min-width=0", "--externalize-inline-images", "--ii-min-bytes=0")
-	check := r.check(t, out)
-	images := r.inspectPages(t, out, "--with-images")[0].Images
-	if check.Version != "1.7" || len(images) != 1 || images[0].Width != 2 || images[0].Height != 2 { // job: optimize-images
-		t.Fatalf("expected a valid PDF retaining its 2x2 image: %+v", images)
+	liveEqual(t, r.check(t, out).Version, "1.7")
+	liveAssertImageFilter(t, r, out, "/DCTDecode") // job: optimize-images
+}
+
+func liveAssertImageFilter(t *testing.T, r liveRun, pdf, filter string) {
+	t.Helper()
+	images := r.inspectPages(t, pdf, "--with-images")[0].Images
+	liveEqual(t, len(images), 1)
+	liveEqual(t, images[0].Width, 64)
+	liveEqual(t, images[0].Height, 64)
+	dict := r.inspectObject(t, pdf, liveObjectFlag(images[0].Ref))
+	if !bytes.Contains(dict, []byte("/Filter "+filter+" ")) {
+		t.Fatalf("missing image filter %s: %q", filter, dict)
+	}
+}
+
+func TestLiveAtomicOverwriteFailurePreservesTarget(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, _ := r.lockedPDF(t, r.pdf(t))
+	want := []byte("preexisting output")
+	out := liveWriteFile(t, r.path("occupied.pdf"), want)
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "rewrite", pdf, out, "--force")
+	if got := liveReadFile(t, out); !bytes.Equal(got, want) {
+		t.Fatalf("failed overwrite replaced the output with %q", got)
+	}
+	entries, err := os.ReadDir(r.dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if bytes.HasPrefix([]byte(entry.Name()), []byte(".ncly-qpdf-")) {
+			t.Errorf("failed overwrite left %s", entry.Name())
+		}
 	}
 }

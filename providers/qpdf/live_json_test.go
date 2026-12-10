@@ -34,6 +34,54 @@ func TestLiveJSONWrite(t *testing.T) {
 	liveEqual(t, string(liveInflate(t, liveReadFile(t, sidecar))), liveDrawing) // job: json-write
 }
 
+func TestLiveJSONExportSchema(t *testing.T) {
+	r := newLiveRun(t)
+	got := liveDecode[struct {
+		Version  int `json:"json_version"`
+		Document fields
+	}](t, r.qpdf(t, "json", "export", r.pdf(t), "--test-json-schema"))
+	liveEqual(t, got.Version, 2)
+	liveEqual(t, got.Document["version"], any(float64(2)))
+	liveEqual(t, len(liveList(t, got.Document["pages"])), 3) // job: json-test-schema
+}
+
+func TestLiveJSONDecodeLevel(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	ref := r.firstContent(t, pdf)
+	for _, level := range []string{"none", "all"} {
+		flags := []string{"--section=qpdf", liveObjectFlag(ref), "--stream-data=inline", liveFlag("decode-level", level)}
+		export := r.document(t, pdf, flags...)
+		liveEqual(t, liveFields(t, export["parameters"])["decodelevel"], any(level))
+		liveAssertDecodedStream(t, export, ref, level) // job: json-export-decode-level
+		out := r.path(level + ".json")
+		r.write(t, "json write", pdf, out, flags...)
+		written := liveDecode[fields](t, liveReadFile(t, out))
+		liveAssertDecodedStream(t, written, ref, level) // job: json-write-decode-level
+	}
+}
+
+func liveAssertDecodedStream(t *testing.T, doc fields, ref pdfRef, level string) {
+	t.Helper()
+	stream := liveSelectedStream(t, doc, ref)
+	data, ok := stream["data"].(string)
+	if !ok {
+		t.Fatalf("missing inline content: %v", stream)
+	}
+	raw, err := base64.StdEncoding.DecodeString(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	filter := liveFields(t, stream["dict"])["/Filter"]
+	if level == "none" {
+		liveEqual(t, filter, any("/FlateDecode"))
+		raw = liveInflate(t, raw)
+	} else {
+		liveEqual(t, filter, nil)
+	}
+	liveEqual(t, string(raw), liveDrawing)
+}
+
 func TestLiveJSONCreate(t *testing.T) {
 	r := newLiveRun(t)
 	_, out := r.fixture(t, nil)

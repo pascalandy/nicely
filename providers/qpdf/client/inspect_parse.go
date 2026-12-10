@@ -30,12 +30,28 @@ func parseLinearization(input string, show bool, raw rawResult, warnings []strin
 	return LinearizationResult{}, malformed("linearization output")
 }
 
-func (r *EncryptionResult) readLine(line string, showKey bool) {
+const memoryUsagePrefix = "qpdf-max-memory-usage "
+
+func parseMemoryUsage(stderr string) (int64, error) {
+	for _, line := range textLines(stderr) {
+		if value, ok := strings.CutPrefix(line, memoryUsagePrefix); ok {
+			n, err := strconv.ParseInt(value, 10, 64)
+			if err != nil || n <= 0 {
+				return 0, malformed("memory usage")
+			}
+			return n, nil
+		}
+	}
+	// qpdf only reports memory use on supported systems.
+	return 0, nil
+}
+
+func (r *EncryptionResult) readLine(line string, showKey bool) error {
 	name, value, _ := strings.Cut(line, ": ")
 	switch name {
 	case "stream encryption method", "string encryption method", "file encryption method":
-		if value != "none" && value != "RC4" && value != "AESv2" && value != "AESv3" && value != "unknown" {
-			return
+		if value != "none" && value != "RC4" && value != "AESv2" && value != "AESv3" {
+			return malformed("encryption method")
 		}
 		switch name {
 		case "stream encryption method":
@@ -47,21 +63,32 @@ func (r *EncryptionResult) readLine(line string, showKey bool) {
 		}
 	case "extract for accessibility", "extract for any purpose", "print low resolution", "print high resolution",
 		"modify document assembly", "modify forms", "modify annotations", "modify other", "modify anything":
-		if value == "allowed" || value == "not allowed" {
-			r.Capabilities[name] = value == "allowed"
+		if value != "allowed" && value != "not allowed" {
+			return malformed("encryption permission")
 		}
+		r.Capabilities[name] = value == "allowed"
 	default:
-		if key, ok := strings.CutPrefix(line, "Encryption key = "); ok && showKey {
-			if decoded, err := hex.DecodeString(key); err == nil && len(decoded) >= 5 && len(decoded) <= 32 {
-				r.EncryptionKey = key
-			}
+		if _, ok := strings.CutPrefix(line, "User password = "); ok || line == "User password =" {
+			return nil
+		}
+		key, ok := strings.CutPrefix(line, "Encryption key = ")
+		if !ok {
+			return malformed("encryption output")
+		}
+		decoded, err := hex.DecodeString(key)
+		if err != nil || len(decoded) < 5 || len(decoded) > 32 {
+			return malformed("encryption key")
+		}
+		if showKey {
+			r.EncryptionKey = key
 		}
 	}
+	return nil
 }
 
 type PDFRef struct {
-	Object     int
-	Generation int
+	Object     int `json:"object"`
+	Generation int `json:"generation"`
 }
 
 type Page struct {

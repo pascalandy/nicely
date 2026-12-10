@@ -14,11 +14,12 @@ type ProbeReq struct {
 type CheckReq = ProbeReq
 
 type CheckResult struct {
-	PDFVersion string
-	Encrypted  bool
-	Linearized bool
-	Messages   []string
-	Warnings   []string
+	PDFVersion     string
+	Encrypted      bool
+	Linearized     bool
+	Messages       []string
+	MaxMemoryUsage int64
+	Warnings       []string
 }
 
 type EncryptedResult struct {
@@ -111,6 +112,12 @@ func (c *Client) Check(ctx context.Context, req CheckReq) (CheckResult, error) {
 		return CheckResult{}, err
 	}
 	result := CheckResult{Warnings: warnings}
+	if req.Common.ReportMemoryUsage {
+		result.MaxMemoryUsage, err = parseMemoryUsage(string(raw.stderr))
+		if err != nil {
+			return CheckResult{}, err
+		}
+	}
 	var encryptionSeen, linearizationSeen bool
 	for _, line := range textLines(string(raw.stdout)) {
 		switch line {
@@ -187,8 +194,13 @@ func (c *Client) ShowEncryption(ctx context.Context, req ShowEncryptionReq) (Enc
 		case "Supplied password is owner password":
 			result.PasswordMatch = "owner"
 		default:
-			result.readLine(line, req.ShowKey)
+			if err := result.readLine(line, req.ShowKey); err != nil {
+				return EncryptionResult{}, err
+			}
 		}
+	}
+	if req.ShowKey && result.EncryptionKey == "" {
+		return EncryptionResult{}, malformed("encryption key")
 	}
 	return result, nil
 }

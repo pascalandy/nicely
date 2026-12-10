@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -123,8 +124,12 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.Contains(s, "invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false},
 	// intake.toml: damaged-file experiment.
 	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false},
-	// Live qpdf 12.4.2 check of a file with no PDF header.
+	// intake.toml: bad-header.pdf with --suppress-recovery.
 	{func(s string) bool { return strings.Contains(s, "can't find PDF header") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	// intake.toml: damaged-xref.pdf with --suppress-recovery.
+	{func(s string) bool { return strings.Contains(s, "can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	// intake.toml: xref-stream.pdf with --ignore-xref-streams.
+	{func(s string) bool { return strings.Contains(s, "xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false},
 	// intake.toml: damaged-file experiment.
 	{func(s string) bool { return strings.Contains(s, "file is damaged") }, func(s string) error { return &InvalidPDFError{s} }, false},
 	// intake.toml: missing attachment experiment.
@@ -139,8 +144,10 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.Contains(s, "out of range") }, stderrUsage, false},
 	// intake.toml: rotate experiment.
 	{func(s string) bool { return strings.Contains(s, "invalid parameter") }, stderrUsage, false},
-	// intake.toml: known failure stderr patterns.
+	// intake.toml: --not-a-qpdf-flag on blank.pdf.
 	{func(s string) bool { return strings.Contains(s, "unrecognized argument") }, stderrUsage, false},
+	// intake.toml: 256-bit encryption with an empty owner password.
+	{func(s string) bool { return strings.Contains(s, "must also give the --allow-insecure option") }, insecureOwnerPassword, false},
 	// intake.toml: invalid key length experiment.
 	{func(s string) bool { return strings.Contains(s, "must be given as") }, stderrUsage, false},
 	// intake.toml: identical input and output experiment.
@@ -151,6 +158,15 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.HasPrefix(s, "ERROR: ") }, func(s string) error { return &CheckFailedError{s} }, true},
 }
 
+var probeAllowedStderr = []string{
+	// intake.toml: multiline password-file probe. See TestLiveInspectPassword.
+	"qpdf: WARNING: all but the first line of the password file are ignored\n",
+}
+
+func insecureOwnerPassword(detail string) error {
+	return &UsageError{Name: "owner-password-file", Reason: detail, HintKey: "insecure_owner"}
+}
+
 func stderrUsage(detail string) error {
 	return &UsageError{Reason: detail}
 }
@@ -159,8 +175,9 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 	probe := mode == modeIsEncrypted || mode == modeRequiresPassword
 	stderr := string(raw.stderr)
 	if probe {
-		// A password file with extra lines still supplies its first line.
-		stderr, _ = strings.CutPrefix(stderr, "qpdf: WARNING: all but the first line of the password file are ignored\n")
+		for _, permitted := range probeAllowedStderr {
+			stderr, _ = strings.CutPrefix(stderr, permitted)
+		}
 	}
 	switch raw.exit {
 	case 0:
@@ -194,6 +211,12 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 	case 3:
 		if !probe {
 			warnings := textLines(stderr)
+			if mode == modeCheck {
+				warnings = slices.DeleteFunc(warnings, func(line string) bool {
+					_, measurement := strings.CutPrefix(line, memoryUsagePrefix)
+					return measurement
+				})
+			}
 			if raw.passwordArgs || len(warnings) == 0 {
 				warnings = []string{"qpdf reported warnings"}
 			}

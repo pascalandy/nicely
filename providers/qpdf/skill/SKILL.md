@@ -5,6 +5,8 @@ description: Inspect, check, merge, split, rotate, overlay, encrypt, decrypt, or
 
 # qpdf
 
+qpdf runs locally and needs no account, key, or payment.
+
 Use `ncly qpdf check` to detect structural and stream errors before you rely on a PDF.
 
 Use `ncly qpdf inspect` to answer questions about encryption, passwords, or linearization.

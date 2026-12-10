@@ -130,8 +130,9 @@ type SimpleWriteReq struct {
 }
 
 type WriteResult struct {
-	Output   string
-	Warnings []string
+	Output      string
+	Pass1Output string
+	Warnings    []string
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
@@ -151,23 +152,105 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replac
 	if !replace && req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
+	if replace {
+		args := append([]string{fileArg(req.Input)}, flags...)
+		return c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
+	}
+	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
+		return WriteResult{}, err
+	}
 	input := fileArg(req.Input)
 	if empty {
 		input = "--empty"
 	}
 	args := append([]string{input}, flags...)
-	output := req.Output
-	if replace {
-		args = append(args, "--replace-input")
-		output = req.Input
-	} else {
-		args = append(args, fileArg(output))
+	return c.atomicWrite(ctx, req, args)
+}
+
+func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
+	if req.Input == "" {
+		return WriteResult{}, missing("input")
 	}
+	if req.Output == "" {
+		return WriteResult{}, missing("output")
+	}
+	args := append([]string{fileArg(req.Input)}, flags...)
+	return c.runWrite(ctx, req, req.Output, append(args, fileArg(req.Output)))
+}
+
+func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, args []string) (WriteResult, error) {
+	temp, err := stageOutput(req.Output)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	defer func() { _ = os.Remove(temp) }()
+	result, err := c.runWrite(ctx, req, req.Output, append(args, fileArg(temp)))
+	if err != nil {
+		return WriteResult{}, err
+	}
+	if err := publishOutput(temp, req.Output); err != nil {
+		return WriteResult{}, err
+	}
+	return result, nil
+}
+
+func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, output string, args []string) (WriteResult, error) {
 	_, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, discardOutput, args...)
 	if err != nil {
 		return WriteResult{}, err
 	}
 	return WriteResult{Output: output, Warnings: warnings}, nil
+}
+
+func stageOutput(dest string) (string, error) {
+	dir, _ := filepath.Split(dest)
+	if dir == "" {
+		dir = "."
+	}
+	f, err := os.CreateTemp(dir, ".ncly-qpdf-*")
+	if err != nil {
+		return "", &RuntimeError{Reason: "could not stage qpdf output"}
+	}
+	if err := f.Close(); err != nil {
+		_ = os.Remove(f.Name())
+		return "", &RuntimeError{Reason: "could not close staged qpdf output"}
+	}
+	return f.Name(), nil
+}
+
+func publishOutput(temp, dest string) error {
+	if err := os.Rename(temp, dest); err != nil {
+		return &RuntimeError{Reason: "could not install qpdf output"}
+	}
+	return nil
+}
+
+// ValidateDistinctPaths rejects paths that name the same file, including aliases.
+func ValidateDistinctPaths(first, second, field string) error {
+	if first == "" || second == "" {
+		return nil
+	}
+	a, aErr := os.Stat(first)
+	b, bErr := os.Stat(second)
+	match := first == second || aErr == nil && bErr == nil && os.SameFile(a, b)
+	aDir, aName := filepath.Split(first)
+	bDir, bName := filepath.Split(second)
+	if match || aName == bName && sameDirectory(aDir, bDir) {
+		return &UsageError{Name: field, HintKey: "distinct_paths", Reason: "qpdf input and output paths must be distinct"}
+	}
+	return nil
+}
+
+func sameDirectory(first, second string) bool {
+	if first == "" {
+		first = "."
+	}
+	if second == "" {
+		second = "."
+	}
+	a, aErr := os.Stat(first)
+	b, bErr := os.Stat(second)
+	return aErr == nil && bErr == nil && os.SameFile(a, b)
 }
 
 func missing(name string) *UsageError {

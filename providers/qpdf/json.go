@@ -9,7 +9,10 @@ import (
 
 func exportJSON(r *request) execution {
 	version, sections, objects, stream := r.jsonOptions(false)
-	req := client.JSONExportReq{Input: r.input, Version: version, Keys: sections, Objects: objects, StreamData: stream, Common: r.common}
+	req := client.JSONExportReq{
+		Input: r.input, Version: version, Keys: sections, Objects: objects, StreamData: stream, Common: r.common,
+		DecodeLevel: r.optional("decode-level", client.ValidateDecodeLevel), TestJSONSchema: r.is("test-json-schema"),
+	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		result, err := c.JSONExport(ctx, req)
 		var lines []string
@@ -36,6 +39,7 @@ func writeJSON(r *request) execution {
 	return writing(r, (*client.Client).JSONWrite, client.JSONWriteReq{
 		Input: r.input, Output: r.output, Version: version, Keys: sections,
 		Objects: objects, StreamData: stream, StreamPrefix: prefix, Common: r.common,
+		DecodeLevel: r.optional("decode-level", client.ValidateDecodeLevel),
 	})
 }
 

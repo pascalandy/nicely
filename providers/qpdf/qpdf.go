@@ -55,7 +55,7 @@ var Provider = provider.Provider{
 		"qpdf decrypt":                   handler(simpleWrite((*client.Client).Decrypt, ""), true),
 		"qpdf remove-restrictions":       handler(simpleWrite((*client.Client).RemoveRestrictions, "qpdf.confirm.restrictions"), true),
 		"qpdf copy-encryption":           handler(copyEncryption, true),
-		"qpdf linearize":                 handler(simpleWrite((*client.Client).Linearize, ""), true),
+		"qpdf linearize":                 handler(linearizePDF, true),
 		"qpdf attachment list":           handler(listAttachments, false),
 		"qpdf attachment export":         handler(exportAttachment, true),
 		"qpdf attachment add":            handler(addAttachment, true),
@@ -132,11 +132,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 func writing[T any](r *request, method writeMethod[T], req T) execution {
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		result, err := method(c, ctx, req)
-		return report{
-			data:     fields{"output": result.Output},
-			lines:    r.text("qpdf.text.written", fields{"Path": display(result.Output)}),
-			warnings: result.Warnings,
-		}, err
+		return r.writeReport(result), err
 	}
 }
 
@@ -158,6 +154,9 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	p := r.call.Printer
 	noColor := os.Getenv("NO_COLOR") != ""
 	facts := []tui.Fact{{Label: p.T("qpdf.confirm.output"), Value: display(r.output)}}
+	if r.pass1 != "" {
+		facts = append(facts, tui.Fact{Label: p.T("qpdf.confirm.pass1_output"), Value: display(r.pass1)})
+	}
 	if r.conflict && r.change != "qpdf.confirm.overwrite" {
 		facts = append(facts, tui.Fact{Label: p.T("qpdf.confirm.existing"), Value: p.T("qpdf.confirm.replace_outputs")})
 	}
@@ -175,27 +174,6 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	default:
 		return "", ""
 	}
-}
-
-type pendingCheck struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
-func (r *request) dryRun() contract.Outcome {
-	p := r.call.Printer
-	pending := []pendingCheck{{ID: "qpdf.execute", Message: p.T("qpdf.pending.execute")}}
-	if r.confirmationNeeded() {
-		pending = append(pending, pendingCheck{ID: "qpdf.confirm", Message: p.T("qpdf.pending.confirm")})
-	}
-	r.print(p.T("qpdf.text.planned", fields{"Path": display(r.output)}))
-	for _, check := range pending {
-		r.print(check.Message)
-	}
-	return contract.Outcome{Data: fields{
-		"dry_run": true, "pending_checks": pending, "input": r.input, "output": r.output,
-		"confirmation_required": r.confirmationNeeded(),
-	}}
 }
 
 func (r *request) print(line string) {

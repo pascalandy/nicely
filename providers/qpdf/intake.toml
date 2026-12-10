@@ -94,7 +94,7 @@ read = "page-selection topic and PAGE-SELECTION section"
 
 [[facts]]
 kind = "sourced"
-statement = "Gaps assessment: no-machine-output applies to human text modes (--check, --list-attachments, --show-*) and is compensated by typed client parsers returning RUNTIME on drift; exit-lies applies to --is-encrypted, --requires-password, and exit 3 warnings and is compensated in the client exit mapper; no-finish-check on writes is mitigated by dry-run checks, atomic temp-file writes where possible, and --force on overwrite/replace-input. No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
+statement = "Gaps assessment: no-machine-output applies to human text modes (--check, --list-attachments, --show-*) and is compensated by typed client parsers returning RUNTIME on drift; exit-lies applies to --is-encrypted, --requires-password, and exit 3 warnings and is compensated in the client exit mapper; Single-output writes use a temporary file in the destination directory, then rename it after qpdf succeeds. Dry runs and overwrite confirmation guard --replace-input, --split-pages, and JSON writes with stream sidecars. --force approves overwrites. No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
 source = "qpdf --help=all and qpdf(1)"
 revision = "qpdf 12.4.2"
 read = "all 20 help topics and EXIT-STATUS section"
@@ -173,3 +173,35 @@ result = "exit 2; standard error: qpdf: --bits must be given as --bits={128,256,
 [[experiments]]
 command = "qpdf blank.pdf blank.pdf"
 result = "exit 2; standard error: qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file"
+
+[[experiments]]
+command = "qpdf bad-header.pdf --check --suppress-recovery"
+result = "On a text file, exit 2. Standard error includes 'can't find PDF header' and 'can't find startxref'."
+
+[[experiments]]
+command = "qpdf damaged-xref.pdf --check --suppress-recovery"
+result = "On a PDF with startxref removed, exit 2. Standard error says 'qpdf: damaged-xref.pdf: can't find startxref'. The same check with recovery exits 3."
+
+[[experiments]]
+command = "qpdf blank.pdf --object-streams=generate xref-stream.pdf; qpdf xref-stream.pdf --check --ignore-xref-streams [--suppress-recovery]"
+result = "Generation and the ordinary check exit 0. Both checks that ignore xref streams exit 2 with 'xref not found'. Suppressing recovery leaves only that diagnostic."
+
+[[experiments]]
+command = "qpdf blank.pdf --encrypt --user-password=a --owner-password= --bits=256 -- out.pdf"
+result = "Exit 2. Standard error includes 'must also give the --allow-insecure option'."
+
+[[experiments]]
+command = "qpdf enc.pdf --password-file=multiline --requires-password"
+result = "With the valid password on line one, exit 3 and empty stdout. Standard error says 'qpdf: WARNING: all but the first line of the password file are ignored'."
+
+[[experiments]]
+command = "qpdf blank.pdf --not-a-qpdf-flag"
+result = "Exit 2. Standard error includes 'qpdf: unrecognized argument --not-a-qpdf-flag'."
+
+[[experiments]]
+command = "qpdf blank.pdf --linearize --linearize-pass1=pass1.pdf linearized.pdf; qpdf pass1.pdf --check"
+result = "Linearization exits 0. The first pass contains a PDF header and debug offsets. Checking the unfinished file exits 2 because qpdf cannot find its root dictionary."
+
+[[experiments]]
+command = "qpdf blank.pdf --static-id --static-aes-iv --encrypt --user-password=a --owner-password=b --bits=256 -- one.pdf"
+result = "Two runs produce the same 16-byte IV but different ciphertext. Both static flags yield byte-identical 128-bit AES outputs across two runs."

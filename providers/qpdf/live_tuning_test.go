@@ -7,9 +7,15 @@ import (
 
 func TestLiveTuningPasswordFile(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, password := r.lockedPDF(t, r.pdf(t))
-	got := r.pageCount(t, pdf, liveFlag("password-file", password), "--password-mode=bytes", "--suppress-password-recovery")
-	liveEqual(t, got, 3) // job: tuning-password-file
+	pdf, encrypted := r.pdf(t), r.path("unicode.pdf")
+	user := liveWriteFile(t, r.path("utf8-password"), []byte("é\n"))
+	_, owner := r.passwords(t)
+	r.write(t, "encrypt", pdf, encrypted, "--bits=256",
+		liveFlag("user-password-file", user), liveFlag("owner-password-file", owner))
+	latin := liveWriteFile(t, r.path("latin1-password"), []byte{0xe9, '\n'})
+	liveEqual(t, r.pageCount(t, encrypted, liveFlag("password-file", latin), "--password-mode=auto"), 3)
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "check", encrypted, liveFlag("password-file", latin),
+		"--password-mode=auto", "--suppress-password-recovery") // job: tuning-password-file
 }
 
 func TestLiveTuningPasswordHex(t *testing.T) {
@@ -23,15 +29,33 @@ func TestLiveTuningPasswordHex(t *testing.T) {
 
 func TestLiveTuningRecoveryControls(t *testing.T) {
 	r := newLiveRun(t)
-	got := r.pageCount(t, r.pdf(t), "--ignore-xref-streams", "--suppress-recovery")
-	liveEqual(t, got, 3) // job: tuning-recovery-controls
+	pdf := r.pdf(t)
+	damaged := r.damagedXrefPDF(t, pdf)
+	liveAssertOneWarning(t, r.check(t, damaged))
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", damaged, "--suppress-recovery")
+
+	stream := r.path("xref-stream.pdf")
+	r.write(t, "rewrite", pdf, stream, "--object-streams=generate")
+	liveEqual(t, len(r.check(t, stream).Warnings), 0)
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", stream, "--ignore-xref-streams")
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", stream, "--ignore-xref-streams", "--suppress-recovery") // job: tuning-recovery-controls
 }
 
 func TestLiveTuningGlobalLimits(t *testing.T) {
 	r := newLiveRun(t)
-	got := r.pageCount(t, r.pdf(t), "--max-stream-filters=10", "--parser-max-container-size=10000",
-		"--parser-max-container-size-damaged=5000", "--parser-max-errors=20", "--parser-max-nesting=100")
-	liveEqual(t, got, 3) // job: tuning-global-limits
+	pdf := r.pdf(t)
+	limits := []string{
+		"--max-stream-filters=10", "--parser-max-container-size-damaged=5000",
+		"--parser-max-errors=20", "--parser-max-nesting=100",
+	}
+	liveEqual(t, len(r.check(t, pdf, append(limits, "--parser-max-container-size=10000")...).Warnings), 0)
+	liveAssertOneWarning(t, r.check(t, pdf, append(limits, "--parser-max-container-size=1")...)) // job: tuning-global-limits
+}
+
+func liveAssertOneWarning(t *testing.T, got liveCheck) {
+	t.Helper()
+	liveEqual(t, len(got.Warnings), 1)
+	liveEqual(t, got.Warnings[0].Code, "QPDF_WARNINGS")
 }
 
 func TestLiveTuningGlobalNoDefaultLimits(t *testing.T) {
@@ -66,7 +90,7 @@ func TestLiveTuningDeterministicID(t *testing.T) {
 
 func TestLiveTuningDiagnostics(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, out := r.damagedXrefPDF(t), r.path("rewritten.pdf")
+	pdf, out := r.damagedXrefPDF(t, r.pdf(t)), r.path("rewritten.pdf")
 	control := liveDecode[liveEnvelope](t, r.qpdf(t, "rewrite", pdf, r.path("control.pdf")))
 	liveEqual(t, len(control.Warnings), 1)
 	liveEqual(t, control.Warnings[0].Code, "QPDF_WARNINGS")
@@ -90,19 +114,44 @@ func (r liveRun) damagedLinearPDF(t *testing.T) string {
 	return liveWriteFile(t, r.path("damaged-linear.pdf"), damaged)
 }
 
-func (r liveRun) damagedXrefPDF(t *testing.T) string {
+func (r liveRun) damagedXrefPDF(t *testing.T, pdf string) string {
 	t.Helper()
-	data := liveReadFile(t, r.pdf(t))
+	data := liveReadFile(t, pdf)
 	key := []byte("startxref\n")
 	offset := bytes.LastIndex(data, key)
 	if offset < 0 {
 		t.Fatal("fixture lacks startxref")
 	}
-	value := data[offset+len(key):]
-	size := bytes.IndexByte(value, '\n')
-	if size <= 0 {
-		t.Fatal("fixture lacks a startxref offset")
+	return liveWriteFile(t, r.path("damaged-xref.pdf"), data[:offset])
+}
+
+func TestLiveTuningStaticID(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	baseline := liveDocumentID(t, r, pdf)
+	for _, name := range []string{"static-one.pdf", "static-two.pdf"} {
+		out := r.path(name)
+		r.write(t, "rewrite", pdf, out, "--static-id")
+		got := liveDocumentID(t, r, out)
+		liveEqual(t, got[0], baseline[0])
+		liveEqual(t, got[1], any("b:31415926535897932384626433832795")) // job: tuning-static-id
 	}
-	copy(value[:size], bytes.Repeat([]byte("0"), size))
-	return liveWriteFile(t, r.path("damaged-xref.pdf"), data)
+}
+
+func liveDocumentID(t *testing.T, r liveRun, pdf string) []any {
+	t.Helper()
+	trailer := liveDict(t, liveObjects(t, r.document(t, pdf)), "trailer")
+	ids := liveList(t, trailer["/ID"])
+	liveEqual(t, len(ids), 2)
+	return ids
+}
+
+func TestLiveTuningReportMemoryUsage(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	liveEqual(t, r.check(t, pdf).MaxMemoryUsage, int64(0))
+	got := r.check(t, pdf, "--report-memory-usage")
+	if got.MaxMemoryUsage <= 0 || len(got.Warnings) != 0 { // job: tuning-report-memory-usage
+		t.Fatalf("expected peak memory usage without warnings: %+v", got)
+	}
 }

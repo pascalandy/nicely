@@ -56,16 +56,16 @@ func TestLivePageRotate(t *testing.T) {
 
 func TestLivePageOverlay(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, out := r.pdf(t), r.path("overlaid.pdf")
+	pdf, out := r.stampTarget(t), r.path("overlaid.pdf")
 	r.write(t, "page overlay", pdf, out, liveFlag("stamp", pdf), "--from=1", "--to=2-3", "--repeat=1")
-	liveAssertStamped(t, r, out) // job: page-overlay
+	liveAssertStamped(t, r, out, "/Fx0 Do", "/Fx1 Do") // job: page-overlay
 }
 
 func TestLivePageUnderlay(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, out := r.pdf(t), r.path("underlaid.pdf")
+	pdf, out := r.stampTarget(t), r.path("underlaid.pdf")
 	r.write(t, "page underlay", pdf, out, liveFlag("stamp", pdf), "--from=1", "--to=2-3", "--repeat=1")
-	liveAssertStamped(t, r, out) // job: page-underlay
+	liveAssertStamped(t, r, out, "/Fx1 Do", "/Fx0 Do") // job: page-underlay
 }
 
 func TestLivePageSetLabels(t *testing.T) {
@@ -102,7 +102,20 @@ func liveWidthsEqual(t *testing.T, r liveRun, pdf string, want ...int) {
 	}
 }
 
-func liveAssertStamped(t *testing.T, r liveRun, pdf string) {
+func (r liveRun) stampTarget(t *testing.T) string {
+	t.Helper()
+	_, pdf := r.fixture(t, fields{
+		"obj:4 0 R": liveObject(fields{
+			"/Type": "/Page", "/Parent": "2 0 R", "/MediaBox": []int{0, 0, 120, 200}, "/Contents": "8 0 R",
+		}),
+		"obj:5 0 R": liveObject(fields{
+			"/Type": "/Page", "/Parent": "2 0 R", "/MediaBox": []int{0, 0, 140, 200}, "/Contents": "8 0 R",
+		}),
+	})
+	return pdf
+}
+
+func liveAssertStamped(t *testing.T, r liveRun, pdf, first, second string) {
 	t.Helper()
 	pages := r.inspectPages(t, pdf)
 	liveEqual(t, len(pages), 3)
@@ -110,8 +123,10 @@ func liveAssertStamped(t *testing.T, r liveRun, pdf string) {
 	for _, page := range pages[1:] {
 		liveEqual(t, len(page.Contents), 1)
 		content := r.inspectObject(t, pdf, liveObjectFlag(page.Contents[0]), "--stream-data=filtered")
-		if !bytes.Contains(content, []byte(" Do")) {
-			t.Fatalf("page %d does not draw the stamp: %q", page.Number, content)
+		a := bytes.Index(content, []byte(first))
+		b := bytes.Index(content, []byte(second))
+		if a < 0 || b <= a {
+			t.Fatalf("page %d did not draw %s before %s: %q", page.Number, first, second, content)
 		}
 	}
 }

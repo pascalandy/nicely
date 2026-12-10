@@ -1,6 +1,7 @@
 package qpdf
 
 import (
+	"context"
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
@@ -14,6 +15,7 @@ func encryptPDF(r *request) execution {
 		Extract: r.flag("extract"), Form: r.flag("form"), Modify: r.flag("modify"),
 		ModifyOther: r.flag("modify-other"), Print: r.flag("print"), UseAES: r.flag("use-aes"),
 		ForceV4: r.is("force-v4"), CleartextMetadata: r.is("cleartext-metadata"), AllowInsecure: r.is("allow-insecure"),
+		StaticAESIV: r.is("static-aes-iv"),
 	}
 	r.passwordFile(req.UserPasswordFile, "user-password-file")
 	r.passwordFile(req.OwnerPasswordFile, "owner-password-file")
@@ -120,4 +122,26 @@ func optimizeImages(r *request) execution {
 		r.reject(client.ValidateJPEGQuality(*req.JPEGQuality))
 	}
 	return writing(r, (*client.Client).OptimizeImages, req)
+}
+
+func linearizePDF(r *request) execution {
+	req := client.SimpleWriteReq{Input: r.input, Output: r.output, Common: r.common}
+	r.pass1 = r.flag("pass1-output")
+	if r.pass1 == "" {
+		return writing(r, (*client.Client).Linearize, req)
+	}
+	return func(ctx context.Context, c *client.Client) (report, error) {
+		result, err := c.LinearizeWithPass1(ctx, req, r.pass1)
+		return r.writeReport(result), err
+	}
+}
+
+func (r *request) writeReport(result client.WriteResult) report {
+	data := fields{"output": result.Output}
+	lines := r.text("qpdf.text.written", fields{"Path": display(result.Output)})
+	if result.Pass1Output != "" {
+		data["pass1_output"] = result.Pass1Output
+		lines = append(lines, r.text("qpdf.text.written", fields{"Path": display(result.Pass1Output)})...)
+	}
+	return report{data: data, lines: lines, warnings: result.Warnings}
 }

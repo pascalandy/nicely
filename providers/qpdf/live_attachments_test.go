@@ -18,6 +18,31 @@ func TestLiveAttachmentList(t *testing.T) {
 	}
 }
 
+func TestLiveAttachmentListVerbose(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, out := r.pdf(t), r.path("verbose.pdf")
+	file := liveWriteFile(t, r.path("attachment.txt"), []byte("something"))
+	const name, description = "Report\nJanuary.txt", "Monthly report\nJanuary"
+	r.write(t, "attachment add", pdf, out, liveFlag("file", file), "--attachment-id=report",
+		liveFlag("filename", name), liveFlag("description", description), "--mimetype=text/plain",
+		"--creation-date=D:20250102030405Z", "--mod-date=D:20251112131415Z")
+	got := r.attachmentList(t, out, "--qpdf-verbose")
+	liveEqual(t, len(got), 1)
+	entry := got[0]
+	liveEqual(t, entry.ID, "report")
+	liveEqual(t, entry.Description, description)
+	liveEqual(t, entry.PreferredName, name)
+	liveEqual(t, entry.Names["/F"], name)
+	liveEqual(t, len(entry.Streams), 2)
+	for _, stream := range entry.Streams {
+		liveEqual(t, stream.Ref, entry.Ref)
+		liveEqual(t, stream.MimeType, "text/plain")
+		liveEqual(t, stream.CreationDate, "D:20250102030405Z")
+		liveEqual(t, stream.ModDate, "D:20251112131415Z")
+		liveEqual(t, stream.Checksum, "437b930db84b8079c2dd804a71936b5f") // job: attachment-list-verbose
+	}
+}
+
 func TestLiveAttachmentExport(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := r.attachedPDF(t, r.pdf(t), liveAttachmentID)
@@ -58,6 +83,17 @@ func TestLiveAttachmentCopy(t *testing.T) {
 	liveAssertAttachment(t, r, out, "copy-"+liveAttachmentID, livePayload()) // job: attachment-copy
 }
 
+func TestLiveAttachmentCopyPassword(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	source, password := r.lockedPDF(t, r.attachedPDF(t, pdf, liveAttachmentID))
+	out := r.path("copied.pdf")
+	r.fail(t, "QPDF_INVALID_PASSWORD", 2, "attachment", "copy", pdf, out, liveFlag("source", source))
+	r.write(t, "attachment copy", pdf, out, liveFlag("source", source),
+		liveFlag("source-password-file", password), "--prefix=copy-")
+	liveAssertAttachment(t, r, out, "copy-"+liveAttachmentID, livePayload()) // job: attachment-copy-password
+}
+
 func TestLiveAttachmentRemove(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := r.attachedPDF(t, r.pdf(t), liveAttachmentID)
@@ -78,9 +114,24 @@ func (r liveRun) attachedPDF(t *testing.T, pdf, id string) string {
 	return out
 }
 
-func (r liveRun) attachmentList(t *testing.T, pdf string) []attachment {
+type liveAttachment struct {
+	ID            string            `json:"attachment_id"`
+	Ref           pdfRef            `json:"ref"`
+	Description   string            `json:"description"`
+	PreferredName string            `json:"preferred_name"`
+	Names         map[string]string `json:"names"`
+	Streams       map[string]struct {
+		Ref          pdfRef `json:"ref"`
+		CreationDate string `json:"creation_date"`
+		ModDate      string `json:"mod_date"`
+		MimeType     string `json:"mime_type"`
+		Checksum     string `json:"checksum"`
+	} `json:"streams"`
+}
+
+func (r liveRun) attachmentList(t *testing.T, pdf string, flags ...string) []liveAttachment {
 	t.Helper()
-	got := liveDecode[struct{ Attachments []attachment }](t, r.qpdf(t, "attachment", "list", pdf))
+	got := liveDecode[struct{ Attachments []liveAttachment }](t, r.qpdf(t, append([]string{"attachment", "list", pdf}, flags...)...))
 	return got.Attachments
 }
 

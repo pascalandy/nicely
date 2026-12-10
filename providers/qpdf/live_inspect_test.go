@@ -5,7 +5,6 @@ import (
 	"compress/zlib"
 	"encoding/base64"
 	"io"
-	"strings"
 	"testing"
 )
 
@@ -80,7 +79,7 @@ func TestLiveInspectLinearizationShow(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := r.linearPDF(t)
 	got := liveDecode[struct{ Details string }](t, r.qpdf(t, "inspect", "linearization", pdf, "--details"))
-	if !strings.Contains(got.Details, "first_page_object:") || !strings.Contains(got.Details, "npages: 3") { // job: inspect-linearization-show
+	if !bytes.Contains([]byte(got.Details), []byte("first_page_object:")) || !bytes.Contains([]byte(got.Details), []byte("npages: 3")) { // job: inspect-linearization-show
 		t.Fatalf("expected three-page hint data: %q", got.Details)
 	}
 }
