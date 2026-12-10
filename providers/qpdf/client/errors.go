@@ -31,8 +31,8 @@ var stderrPatterns = []struct {
 	// intake.toml: missing-file experiment.
 	{func(s string) bool { return strings.Contains(s, "No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false, false},
 	// intake.toml: wrong-password experiment.
-	{func(s string) bool { return strings.Contains(s, "invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false, false},
-	// intake.toml: damaged-file and damaged-no-pages.pdf experiments.
+	{func(s string) bool { return strings.HasSuffix(s, ": invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false, false},
+	// intake.toml: damaged-file experiment.
 	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-no-pages.pdf experiment.
 	{func(s string) bool { return strings.Contains(s, "while recovering damaged file") }, func(s string) error { return &InvalidPDFError{s} }, false, false},

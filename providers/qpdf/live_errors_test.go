@@ -21,6 +21,8 @@ func TestLiveInvalidPDF(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := liveWriteFile(t, r.path("invalid.pdf"), []byte("this file has no PDF header"))
 	r.fail(t, "QPDF_INVALID_PDF", 2, "inspect", "page-count", pdf)
+	tricky := liveWriteFile(t, r.path("invalid password.pdf"), []byte("this file has no PDF header"))
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", tricky)
 }
 
 func TestLiveAttachmentNotFound(t *testing.T) {
