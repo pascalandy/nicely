@@ -186,7 +186,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:21"
+evidence = "providers/qpdf/live_json_test.go:22"
 
 [[jobs]]
 id = "json-write"
@@ -198,7 +198,7 @@ command = "qpdf json write"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:35"
+evidence = "providers/qpdf/live_json_test.go:36"
 
 [[jobs]]
 id = "json-create"
@@ -210,7 +210,7 @@ command = "qpdf json create"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:99"
+evidence = "providers/qpdf/live_json_test.go:130"
 
 [[jobs]]
 id = "json-update"
@@ -222,7 +222,7 @@ command = "qpdf json update"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:114"
+evidence = "providers/qpdf/live_json_test.go:145"
 
 # --- Pages and layout ---
 
@@ -418,7 +418,7 @@ command = "qpdf linearize"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_security_test.go:120"
+evidence = "providers/qpdf/live_security_test.go:137"
 
 # --- Attachments ---
 
@@ -544,7 +544,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:14"
+evidence = "providers/qpdf/live_rewrite_test.go:15"
 
 [[jobs]]
 id = "rewrite-qdf"
@@ -556,7 +556,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:24"
+evidence = "providers/qpdf/live_rewrite_test.go:25"
 
 [[jobs]]
 id = "rewrite-streams-compress"
@@ -568,7 +568,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:41"
+evidence = "providers/qpdf/live_rewrite_test.go:42"
 
 [[jobs]]
 id = "rewrite-stream-data"
@@ -580,7 +580,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:53"
+evidence = "providers/qpdf/live_rewrite_test.go:54"
 
 [[jobs]]
 id = "rewrite-versions"
@@ -592,7 +592,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:60"
+evidence = "providers/qpdf/live_rewrite_test.go:61"
 
 [[jobs]]
 id = "rewrite-replace-input"
@@ -604,7 +604,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:72"
+evidence = "providers/qpdf/live_rewrite_test.go:88"
 
 [[jobs]]
 id = "optimize-images"
@@ -616,7 +616,7 @@ command = "qpdf optimize-images"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:119"
+evidence = "providers/qpdf/live_rewrite_test.go:163"
 
 # --- Shared tuning and control options (internal) ---
 
@@ -860,7 +860,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:56"
+evidence = "providers/qpdf/live_json_test.go:87"
 
 [[jobs]]
 id = "attachment-copy-password"
@@ -896,7 +896,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:67"
+evidence = "providers/qpdf/live_json_test.go:98"
 
 [[jobs]]
 id = "json-write-decode-level"
@@ -908,4 +908,4 @@ command = "qpdf json write"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:71"
+evidence = "providers/qpdf/live_json_test.go:102"

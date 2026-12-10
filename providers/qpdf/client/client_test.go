@@ -46,6 +46,53 @@ func TestStderrCodes(t *testing.T) {
 	}
 }
 
+func TestStderrFilenameCollisions(t *testing.T) {
+	phrases := []string{
+		": No such file or directory",
+		": invalid password",
+		": unable to find trailer dictionary while recovering damaged file",
+		"unable to find any pages while recovering damaged file",
+		": unable to find /Root dictionary",
+		": can't find startxref",
+		": xref not found",
+		"qpdf: attachment sample not found",
+		": errors found in JSON",
+		": JSON: offset 7: invalid keyword garbage",
+		"QPDFJob didn't create JSON that complies with its own rules.",
+		"refusing to write a file with weak crypto",
+		"parsing numeric range",
+		"out of range",
+		"invalid parameter",
+		"unrecognized argument",
+		"qpdf: A PDF with a non-empty user password; you must also give the --allow-insecure option before the -- that follows --encrypt.",
+		"qpdf: --bits must be given as --bits={128,256,40}",
+		"input file and output file are the same",
+		"qpdf: errors detected",
+		"ERROR: file does not contain any pages",
+		"qpdf: the deterministic-id option is incompatible with encrypted output files",
+		"qpdf: QPDFWriter: unable to generated a deterministic ID because the file to be written is encrypted",
+		"qpdf: input.pdf already has attachments with the following keys: sample; use --replace to replace or --key to specify a different key",
+		"qpdf: page label spec: page 5 is more than the total number of pages (3)",
+	}
+	for _, phrase := range phrases {
+		t.Run(phrase, func(t *testing.T) {
+			line := "qpdf: open ./" + phrase + ".pdf: Permission denied"
+			_, err := mapExit(modeCheck, rawResult{exit: 2, stderr: []byte(line)})
+			assertCode(t, err, string(contract.Runtime))
+		})
+	}
+}
+
+func TestStderrJSONOffsetRequiresASCIIDigits(t *testing.T) {
+	for _, suffix := range []string{": bad keyword", "-1: bad keyword", "١: bad keyword", "9x: bad keyword", "9 without a delimiter"} {
+		t.Run(suffix, func(t *testing.T) {
+			line := "qpdf: input: JSON: offset " + suffix
+			_, err := mapExit(modeNormal, rawResult{exit: 2, stderr: []byte(line)})
+			assertCode(t, err, string(contract.Runtime))
+		})
+	}
+}
+
 func TestExitModes(t *testing.T) {
 	const runtimeCode = string(contract.Runtime)
 	cases := []struct {

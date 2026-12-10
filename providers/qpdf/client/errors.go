@@ -22,6 +22,8 @@ type rawResult struct {
 	passwordArgs bool
 }
 
+const openErrorPrefix = "qpdf: open "
+
 var stderrPatterns = []struct {
 	match     func(string) bool
 	makeError func(string) error
@@ -51,29 +53,80 @@ var stderrPatterns = []struct {
 	// intake.toml: invalid JSON experiment.
 	{func(s string) bool { return strings.HasSuffix(s, ": errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
 	// intake.toml: malformed JSON syntax experiment.
-	{func(s string) bool { return strings.Contains(s, ": JSON: offset ") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
+	{jsonOffsetError, func(s string) error { return &InvalidJSONError{s} }, false, false},
 	// intake.toml: JSON schema mismatch with exit 0.
 	{func(s string) bool { return s == "QPDFJob didn't create JSON that complies with its own rules." }, func(s string) error { return &InvalidJSONError{s} }, false, true},
 	// intake.toml: weak crypto experiment.
-	{func(s string) bool { return strings.Contains(s, "refusing to write a file with weak crypto") }, func(s string) error { return &WeakCryptoRefusedError{s} }, false, false},
+	{func(s string) bool { return s == "qpdf: refusing to write a file with weak crypto" }, func(s string) error { return &WeakCryptoRefusedError{s} }, false, false},
 	// intake.toml: numeric range experiment.
-	{func(s string) bool { return strings.Contains(s, "parsing numeric range") }, stderrUsage, false, false},
+	{func(s string) bool { return strings.HasPrefix(s, "qpdf: parsing numeric range") }, stderrRange, false, false},
 	// intake.toml: numeric range experiment.
-	{func(s string) bool { return strings.Contains(s, "out of range") }, stderrUsage, false, false},
+	{func(s string) bool {
+		return !strings.HasPrefix(s, openErrorPrefix) && strings.HasSuffix(s, " out of range")
+	}, stderrRange, false, false},
 	// intake.toml: rotate experiment.
-	{func(s string) bool { return strings.Contains(s, "invalid parameter") }, stderrUsage, false, false},
+	{func(s string) bool { return strings.HasPrefix(s, "qpdf: invalid parameter") }, stderrUsage, false, false},
 	// intake.toml: --not-a-qpdf-flag on blank.pdf.
-	{func(s string) bool { return strings.Contains(s, "unrecognized argument") }, stderrUsage, false, false},
+	{func(s string) bool { return strings.HasPrefix(s, "qpdf: unrecognized argument") }, stderrUsage, false, false},
 	// intake.toml: 256-bit encryption with an empty owner password.
-	{func(s string) bool { return strings.Contains(s, "must also give the --allow-insecure option") }, insecureOwnerPassword, false, false},
+	{func(s string) bool {
+		return strings.HasPrefix(s, "qpdf: A PDF with a non-empty user password") &&
+			strings.HasSuffix(s, "you must also give the --allow-insecure option before the -- that follows --encrypt.")
+	}, insecureOwnerPassword, false, false},
 	// intake.toml: invalid key length experiment.
-	{func(s string) bool { return strings.Contains(s, "must be given as") }, stderrUsage, false, false},
+	{func(s string) bool {
+		return strings.HasPrefix(s, "qpdf: --") && strings.Contains(s, " must be given as ")
+	}, stderrUsage, false, false},
 	// intake.toml: identical input and output experiment.
-	{func(s string) bool { return strings.Contains(s, "input file and output file are the same") }, stderrUsage, false, false},
+	{func(s string) bool { return strings.HasPrefix(s, "qpdf: input file and output file are the same") }, stderrUsage, false, false},
 	// intake.toml: empty PDF check experiment.
-	{func(s string) bool { return strings.Contains(s, "qpdf: errors detected") }, func(s string) error { return &CheckFailedError{s} }, true, false},
+	{func(s string) bool { return s == "qpdf: errors detected" }, func(s string) error { return &CheckFailedError{s} }, true, false},
 	// intake.toml: empty PDF check experiment.
 	{func(s string) bool { return strings.HasPrefix(s, "ERROR:") }, func(s string) error { return &CheckFailedError{s} }, true, false},
+	// intake.toml: --copy-encryption with --deterministic-id.
+	{func(s string) bool {
+		return s == "qpdf: the deterministic-id option is incompatible with encrypted output files"
+	}, deterministicEncryption, false, false},
+	// intake.toml: encrypted rewrite with --deterministic-id.
+	{func(s string) bool {
+		return strings.HasPrefix(s, "qpdf: QPDFWriter: unable to generated a deterministic ID because the file to be written is encrypted")
+	}, deterministicEncryption, false, false},
+	// intake.toml: --add-attachment with a duplicate key.
+	{func(s string) bool {
+		return !strings.HasPrefix(s, openErrorPrefix) &&
+			strings.HasSuffix(s, "; use --replace to replace or --key to specify a different key") &&
+			strings.Contains(s, " already has attachments with the following keys: ")
+	}, func(s string) error {
+		return &UsageError{Name: "attachment-id", Reason: s, HintKey: "attachment_exists"}
+	}, false, false},
+	// intake.toml: --set-page-labels with a page beyond the end.
+	{func(s string) bool { return strings.HasPrefix(s, "qpdf: page label spec: ") }, func(s string) error {
+		return &UsageError{Name: "spec", Reason: s, HintKey: "page_label_range"}
+	}, false, false},
+}
+
+func jsonOffsetError(line string) bool {
+	if strings.HasPrefix(line, openErrorPrefix) {
+		return false
+	}
+	for {
+		_, rest, found := strings.Cut(line, ": JSON: offset ")
+		if !found {
+			return false
+		}
+		digits := 0
+		for digits < len(rest) && rest[digits] >= '0' && rest[digits] <= '9' {
+			digits++
+		}
+		if digits > 0 && strings.HasPrefix(rest[digits:], ": ") {
+			return true
+		}
+		line = rest
+	}
+}
+
+func deterministicEncryption(detail string) error {
+	return &UsageError{Name: "deterministic-id", Reason: detail, HintKey: "deterministic_encryption"}
 }
 
 func insecureOwnerPassword(detail string) error {
@@ -82,6 +135,14 @@ func insecureOwnerPassword(detail string) error {
 
 func stderrUsage(detail string) error {
 	return &UsageError{Reason: detail}
+}
+
+func stderrRange(detail string) error {
+	// Keep the range error visible when the input path fills the message limit.
+	if separator := strings.LastIndex(detail, ": "); separator >= 0 {
+		detail = detail[separator+2:]
+	}
+	return &UsageError{Reason: detail, HintKey: "page_range"}
 }
 
 func mapExit(mode exitMode, raw rawResult) ([]string, error) {

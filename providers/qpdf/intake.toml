@@ -17,10 +17,15 @@ read = "all 20 --help=<topic> pages and --help=all"
 
 [[facts]]
 kind = "sourced"
-statement = "Effects: qpdf reads a local PDF file (or --empty / --json-input) and writes a local output file or stdout (-). It cannot read PDF input from stdin. --replace-input overwrites the input file in place. --show-attachment writes binary attachment bytes to stdout. --json-stream-data=file writes stream sidecar files."
-source = "qpdf --help=usage, --help=inspection, --help=json, and qpdf(1)"
+statement = """qpdf reads a local PDF or accepts --empty or --json-input.
+It writes a file or stdout (-) and requires a file for PDF input.
+--replace-input overwrites the resolved input in place.
+On warnings, qpdf keeps the original at <input>.~qpdf-orig and replaces any backup there.
+--show-attachment writes binary bytes to stdout.
+--json-stream-data=file writes one sidecar per stream."""
+source = "qpdf --help=usage, --help=inspection, --help=json, qpdf(1), and the replace-input experiment"
 revision = "qpdf 12.4.2"
-read = "USAGE, INSPECTION, and JSON sections"
+read = "USAGE, INSPECTION, JSON, and the observed backup path"
 
 [[facts]]
 kind = "sourced"
@@ -94,10 +99,17 @@ read = "page-selection topic and PAGE-SELECTION section"
 
 [[facts]]
 kind = "sourced"
-statement = "Gaps assessment: no-machine-output applies to human text modes (--check, --list-attachments, --show-*) and is compensated by typed client parsers returning RUNTIME on drift; exit-lies applies to --is-encrypted, --requires-password, and exit 3 warnings and is compensated in the client exit mapper; Single-output writes use a temporary file in the destination directory, then rename it after qpdf succeeds. Dry runs and overwrite confirmation guard --replace-input, --split-pages, and JSON writes with stream sidecars. --force approves overwrites. No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
-source = "qpdf --help=all and qpdf(1)"
+statement = """Typed parsers handle human text from --check, --list-attachments, and --show-* and return RUNTIME when formats drift.
+The exit mapper handles --is-encrypted, --requires-password, and exit 3 warnings.
+Ordinary single-output writes stage files beside their destinations and rename them after success.
+Dry runs and overwrite confirmation guard --replace-input, --split-pages, and JSON writes with stream sidecars.
+--force approves overwrites.
+When --replace-input keeps the original after warnings, the provider returns its <input>.~qpdf-orig path as backup_output.
+The dry run announces this possible effect.
+No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."""
+source = "qpdf --help=all, qpdf(1), and the replace-input experiment"
 revision = "qpdf 12.4.2"
-read = "all 20 help topics and EXIT-STATUS section"
+read = "All 20 help topics, EXIT-STATUS, and the observed backup path"
 
 [[facts]]
 kind = "sourced"
@@ -238,3 +250,30 @@ result = "A page stream with 26 nested FlateDecode filters exceeds the default o
 [[experiments]]
 command = "qpdf damaged-xref.pdf --no-warn --warning-exit-0 --progress --verbose progress.pdf"
 result = "Exit 0 and empty stderr. Stdout includes 'qpdf: progress.pdf: write progress: 0%' and 'qpdf: progress.pdf: write progress: 100%'."
+
+[[experiments]]
+command = "qpdf damaged.pdf --replace-input [--password-file=pass | --no-warn | --warning-exit-0]"
+result = """Remove startxref from a one-page PDF and start each run with a fresh damaged copy.
+All four calls replace the input and save the original at damaged.pdf.~qpdf-orig.
+The backup contains the exact bytes of the damaged copy.
+The first three variants exit 3. --warning-exit-0 exits 0.
+A clean replacement exits 0 and creates no backup."""
+
+[[experiments]]
+command = "qpdf blank.pdf --copy-encryption=blank.pdf --deterministic-id out.pdf"
+result = "Exit 2. Stderr says 'qpdf: the deterministic-id option is incompatible with encrypted output files' even when the source is unencrypted."
+
+[[experiments]]
+command = "qpdf enc.pdf --password-file=pass --deterministic-id out.pdf"
+result = """Exit 2 with the correct input password.
+Stderr begins 'qpdf: QPDFWriter: unable to generated a deterministic ID because the file to be written is encrypted'."""
+
+[[experiments]]
+command = "qpdf attached.pdf --add-attachment payload --key=sample -- out.pdf"
+result = """Exit 2 when attached.pdf already contains key sample.
+Stderr identifies the collision as 'already has attachments with the following keys: sample'.
+It ends with 'use --replace to replace or --key to specify a different key'."""
+
+[[experiments]]
+command = "qpdf blank.pdf --set-page-labels 1:D 5:D -- out.pdf"
+result = "Exit 2 on a one-page PDF. Stderr says 'qpdf: page label spec: page 5 is more than the total number of pages (1)'."

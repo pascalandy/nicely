@@ -2,6 +2,7 @@ package qpdf
 
 import (
 	"bytes"
+	"os"
 	"testing"
 )
 
@@ -78,6 +79,83 @@ func TestLiveWarning(t *testing.T) {
 func TestLiveUsageInvalid(t *testing.T) {
 	r := newLiveRun(t)
 	r.fail(t, "USAGE_INVALID", 2, "page", "rotate", r.pdf(t), r.path("rotated.pdf"), "--spec=45:1")
+}
+
+func TestLivePermissionDeniedFilenameCollisions(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root can read mode 000 files")
+	}
+	r := newLiveRun(t)
+	data := liveReadFile(t, r.pdf(t))
+	for _, phrase := range []string{
+		": JSON: offset 7: invalid keyword garbage",
+		"refusing to write a file with weak crypto",
+		"parsing numeric range",
+		"out of range",
+		"invalid parameter",
+		"unrecognized argument",
+		"must also give the --allow-insecure option",
+		"must be given as",
+		"input file and output file are the same",
+		"qpdf: errors detected",
+	} {
+		t.Run(phrase, func(t *testing.T) {
+			name := phrase + ".pdf"
+			path := liveWriteFile(t, r.path(name), data)
+			if err := os.Chmod(path, 0); err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() {
+				if err := os.Chmod(path, 0o600); err != nil {
+					t.Error(err)
+				}
+			})
+			r.fail(t, "RUNTIME", 1, "check", "./"+name)
+		})
+	}
+}
+
+func TestLivePageRangeErrorDetail(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	args := []string{"page", "select", pdf, r.path("unused.pdf"), "--source", ".", "--range", "5"}
+	problem := r.fail(t, "USAGE_INVALID", 2, args...)
+	liveAssertFragment(t, problem.Message, "out of range")
+	liveAssertFragment(t, problem.Hint, "ncly qpdf inspect page-count")
+
+	password := liveWriteFile(t, r.path("range-password"), []byte("fixture-password\n"))
+	redacted := r.fail(t, "USAGE_INVALID", 2, append(args, liveFlag("password-file", password))...)
+	liveEqual(t, redacted.Message, "Invalid PDF arguments: qpdf reported an error")
+	liveEqual(t, redacted.Hint, problem.Hint)
+}
+
+func TestLiveDuplicateAttachmentKey(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.attachedPDF(t, r.pdf(t), liveAttachmentID)
+	file := liveWriteFile(t, r.path("replacement.bin"), []byte("replacement"))
+	out := r.path("replaced.pdf")
+	args := []string{"attachment", "add", pdf, out, liveFlag("file", file), liveFlag("attachment-id", liveAttachmentID)}
+	problem := r.fail(t, "USAGE_INVALID", 2, args...)
+	liveAssertFragment(t, problem.Hint, "--replace-existing with --force")
+	liveAssertFragment(t, problem.Hint, "--attachment-id")
+	r.assertOutput(t, out, append(args, "--replace-existing", "--force")...)
+	extracted := r.path("extracted.bin")
+	r.qpdf(t, "attachment", "export", out, extracted, liveFlag("attachment-id", liveAttachmentID))
+	liveEqual(t, string(liveReadFile(t, extracted)), "replacement")
+}
+
+func TestLivePageLabelOutOfRange(t *testing.T) {
+	r := newLiveRun(t)
+	problem := r.fail(t, "USAGE_INVALID", 2, "page", "set-labels", r.pdf(t), r.path("unused.pdf"), "--spec=1:D", "--spec=5:D")
+	liveAssertFragment(t, problem.Hint, "ncly qpdf inspect page-count")
+	liveAssertFragment(t, problem.Hint, "--spec")
+}
+
+func liveAssertFragment(t *testing.T, text, fragment string) {
+	t.Helper()
+	if !bytes.Contains([]byte(text), []byte(fragment)) {
+		t.Fatalf("expected %q in %q", fragment, text)
+	}
 }
 
 func TestLivePrerequisiteMissing(t *testing.T) {

@@ -136,10 +136,11 @@ type SimpleWriteReq struct {
 }
 
 type WriteResult struct {
-	Output      string
-	Pass1Output string
-	Warnings    []string
-	Progress    []string
+	Output       string
+	Pass1Output  string
+	BackupOutput string
+	Warnings     []string
+	Progress     []string
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
@@ -182,10 +183,17 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 	if err != nil || !info.Mode().IsRegular() {
 		return WriteResult{}, inputFileError(req.Input, "input", err)
 	}
+	backup := path + ".~qpdf-orig"
+	beforeInfo, beforeErr := os.Lstat(backup)
 	args := append([]string{fileArg(path)}, flags...)
 	result, err := c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
 	if err != nil {
 		return WriteResult{}, err
+	}
+	afterInfo, afterErr := os.Lstat(backup)
+	if afterErr == nil && (beforeErr != nil || !os.SameFile(beforeInfo, afterInfo) ||
+		!afterInfo.ModTime().Equal(beforeInfo.ModTime()) || afterInfo.Size() != beforeInfo.Size()) {
+		result.BackupOutput = backup
 	}
 	if err := os.Chmod(path, info.Mode().Perm()); err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not restore qpdf input permissions"}

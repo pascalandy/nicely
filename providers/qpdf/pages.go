@@ -160,7 +160,7 @@ func (r *request) pageRange(field, value string) {
 	}
 	ranges, parity, hasParity := strings.Cut(value, ":")
 	if hasParity && parity != "even" && parity != "odd" {
-		r.invalid(field, "page_range")
+		r.invalid(field, "page_range_syntax")
 		return
 	}
 	first := true
@@ -168,7 +168,7 @@ func (r *request) pageRange(field, value string) {
 		body, exclusion := strings.CutPrefix(group, "x")
 		start, end, bounded := strings.Cut(body, "-")
 		if first && exclusion || !pageNumber(start) || bounded && !pageNumber(end) {
-			r.invalid(field, "page_range")
+			r.invalid(field, "page_range_syntax")
 			return
 		}
 		first = false

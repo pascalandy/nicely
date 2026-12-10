@@ -442,7 +442,7 @@ flags = [
   { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "decode-level", summary = "qpdf.flag.json_decode_level", value = "mode", values = ["none", "generalized", "specialized", "all"] },
   { name = "json-version", summary = "qpdf.flag.json_version", value = "number", type = "integer", values = ["2"], default = 2 },
-  { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "objectinfo", "objects", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
+  { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
   { name = "object", summary = "qpdf.flag.json_object", value = "ref", variadic = true },
   { name = "stream-data", summary = "qpdf.flag.write_stream_data", value = "mode", values = ["none", "inline", "file"] },
   { name = "stream-prefix", summary = "qpdf.flag.stream_prefix", value = "path" },
@@ -1618,7 +1618,7 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["output"]
-properties = { output = { type = "string", minLength = 1 }, progress = { type = "array", items = { type = "string", minLength = 1 } } }
+properties = { output = { type = "string", minLength = 1 }, backup_output = { type = "string", minLength = 1 }, progress = { type = "array", items = { type = "string", minLength = 1 } } }
 
 [commands.result.dry_run_schema]
 type = "object"

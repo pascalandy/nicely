@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/base64"
 	"fmt"
+	"slices"
 	"testing"
 )
 
@@ -33,6 +34,36 @@ func TestLiveJSONWrite(t *testing.T) {
 	sidecar := fmt.Sprintf("%s-%d", prefix, ref.Object)
 	liveEqual(t, stream["datafile"], any(sidecar))
 	liveEqual(t, string(liveInflate(t, liveReadFile(t, sidecar))), liveDrawing) // job: json-write
+}
+
+func TestLiveJSONWriteSections(t *testing.T) {
+	r := newLiveRun(t)
+	out, stderr, exit := r.invoke(t, false, "describe", "qpdf", "json", "write")
+	if exit != 0 {
+		t.Fatalf("describe exited %d: %s %s", exit, out, stderr)
+	}
+	got := liveDecode[struct {
+		Commands []struct {
+			Flags []struct {
+				Name   string
+				Values []any
+			}
+		}
+	}](t, out)
+	liveEqual(t, len(got.Commands), 1)
+	var sections []any
+	for _, flag := range got.Commands[0].Flags {
+		if flag.Name == "section" {
+			sections = flag.Values
+		}
+	}
+	if len(sections) == 0 || slices.Contains(sections, "objects") || slices.Contains(sections, "objectinfo") {
+		t.Errorf("unexpected JSON write sections: %v", sections)
+	}
+	problem := r.fail(t, "USAGE_INVALID", 2, "json", "write", r.pdf(t), r.path("unused.json"), "--section=objects")
+	if bytes.Contains([]byte(problem.Hint), []byte("version 1")) {
+		t.Fatalf("JSON write suggested unsupported version 1: %q", problem.Hint)
+	}
 }
 
 func TestLiveJSONWriteRejectsInputCollision(t *testing.T) {
