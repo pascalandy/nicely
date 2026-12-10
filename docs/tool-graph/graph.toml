@@ -5,18 +5,21 @@
 [collection.video]
 label = "Video"
 have = "a video"
-asks = "convert, compress, trim, extract the audio, download, make a GIF, add subtitles, play"
+asks = "inspect streams and codecs, convert, remux, compress, trim, extract or pass through audio, download, make a GIF, sync or add subtitles, play"
 issue = 521
 notes = [
-  "ffmpeg also serves `audio` and the video-to-GIF task of `image`",
+  "ffmpeg includes ffprobe and also serves `audio`, `movie`, and the video-to-GIF task of `image`",
   "yt-dlp also serves `audio`, `music` and `web`",
+  "HandBrakeCLI, mkvtoolnix, and mediainfo also serve `movie` for codec inspection, MKV remuxing, and playback re-encoding with custom presets and audio passthru",
+  "Legacy extension `ncly video convert` covers only one Fast 1080p30 MP4 preset, so HandBrakeCLI stays a candidate for an official provider",
 ]
 
 [tool.ffmpeg]
 kind = "cli"
-collections = ["video", "audio", "image"]
+collections = ["video", "audio", "image", "movie"]
 evidence = "brew 1,788,526 (#5)"
 status = "candidate"
+access = "open"
 
 [tool.ffmpeg.install.macos]
 with = "brew"
@@ -42,10 +45,10 @@ command = "sudo pacman -S yt-dlp"
 
 [tool.HandBrakeCLI]
 kind = "cli"
-collections = ["video"]
-evidence = "brew 21,912 (#619); provider: `ncly video convert`"
-status = "distilled"
-provider = "video"
+collections = ["video", "movie"]
+evidence = "brew 21,912 (#619); legacy extension `ncly video convert`"
+status = "candidate"
+access = "open"
 
 [tool.HandBrakeCLI.install.macos]
 with = "brew"
@@ -57,19 +60,25 @@ command = "sudo pacman -S handbrake-cli"
 
 [tool.mkvtoolnix]
 kind = "cli"
-collections = ["video"]
+collections = ["video", "movie"]
 evidence = "brew 22,617"
 status = "candidate"
+access = "open"
 
 [tool.mkvtoolnix.install.macos]
 with = "brew"
 command = "brew install mkvtoolnix"
 
+[tool.mkvtoolnix.install.linux]
+with = "pacman"
+command = "sudo pacman -S mkvtoolnix-cli"
+
 [tool.mediainfo]
 kind = "cli"
-collections = ["video"]
+collections = ["video", "movie"]
 evidence = "brew 18,018 (formula `media-info`)"
 status = "candidate"
+access = "open"
 
 [tool.mediainfo.install.macos]
 with = "brew"
@@ -955,9 +964,13 @@ status = "candidate"
 [collection.movie]
 label = "Movies and series"
 have = "a movie or a series"
-asks = "rename and sort my films, find a title, see what to watch, manage my media server"
+asks = "rename and sort my films, audit playback codecs, find a title, see what to watch, manage my media server"
 issue = 527
-notes = []
+notes = [
+  "ffmpeg with ffprobe, HandBrakeCLI, mkvtoolnix, and mediainfo, listed under `video`, handle stream inspection, MKV remuxing, and playback re-encoding for movie libraries",
+  "subliminal and ffsubsync, listed under `video`, cover subtitle lookup and timing sync for movies",
+  "media-library-cleaner sorts and verifies a movie folder locally without credentials, and uses Jellyfin for full clean cycles, folder renames, and NVIDIA SHIELD codec audits",
+]
 
 [tool.filebot]
 kind = "cli"
@@ -970,6 +983,7 @@ kind = "cli"
 collections = ["movie"]
 evidence = "pilot 1 of D073"
 status = "candidate"
+access = "open"
 
 [tool.Jellyfin]
 kind = "api"
