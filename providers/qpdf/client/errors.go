@@ -32,8 +32,10 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.Contains(s, "No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false, false},
 	// intake.toml: wrong-password experiment.
 	{func(s string) bool { return strings.Contains(s, "invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false, false},
-	// intake.toml: damaged-file experiment.
+	// intake.toml: damaged-file and damaged-no-pages.pdf experiments.
 	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	// intake.toml: damaged-no-pages.pdf experiment.
+	{func(s string) bool { return strings.Contains(s, "while recovering damaged file") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing-root.pdf with --suppress-recovery.
 	{func(s string) bool { return strings.Contains(s, "unable to find /Root dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-xref.pdf with --suppress-recovery.
@@ -44,6 +46,8 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.Contains(s, "attachment ") && strings.Contains(s, " not found") }, func(s string) error { return &AttachmentNotFoundError{s} }, false, false},
 	// intake.toml: invalid JSON experiment.
 	{func(s string) bool { return strings.Contains(s, "errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
+	// intake.toml: malformed JSON syntax experiment.
+	{func(s string) bool { return strings.Contains(s, "JSON: offset") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
 	// intake.toml: JSON schema mismatch with exit 0.
 	{func(s string) bool { return s == "QPDFJob didn't create JSON that complies with its own rules." }, func(s string) error { return &InvalidJSONError{s} }, false, true},
 	// intake.toml: weak crypto experiment.
@@ -68,12 +72,6 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.HasPrefix(s, "ERROR:") }, func(s string) error { return &CheckFailedError{s} }, true, false},
 }
 
-// These warnings identify invalid PDFs after unmatched terminal errors on exit 2.
-var warningFallbackPatterns = []string{
-	// intake.toml records the exit 2 check of damaged-no-pages.pdf.
-	"file is damaged",
-}
-
 func insecureOwnerPassword(detail string) error {
 	return &UsageError{Name: "owner-password-file", Reason: detail, HintKey: "insecure_owner"}
 }
@@ -93,9 +91,6 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 			return nil, nil
 		}
 		if err := matchTerminalError(mode, raw, stderr); err != nil {
-			return nil, err
-		}
-		if err := matchWarningFallback(raw, stderr); err != nil {
 			return nil, err
 		}
 	case 3:
@@ -122,13 +117,6 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 
 func matchTerminalError(mode exitMode, raw rawResult, stderr string) error {
 	lines := textLines(stderr)
-	if raw.exit == 2 && mode == modeCheck {
-		for line := range strings.SplitSeq(string(raw.stdout), "\n") {
-			if _, check := strings.CutPrefix(line, "ERROR:"); check {
-				lines = append(lines, line)
-			}
-		}
-	}
 	for _, pattern := range stderrPatterns {
 		if pattern.checkOnly && mode != modeCheck || raw.exit == 0 && !pattern.exitZero {
 			continue
@@ -163,20 +151,6 @@ func onlyWarnings(stderr string) bool {
 		}
 	}
 	return true
-}
-
-func matchWarningFallback(raw rawResult, stderr string) error {
-	for _, line := range textLines(stderr) {
-		if !warningLine(line) {
-			continue
-		}
-		for _, pattern := range warningFallbackPatterns {
-			if strings.Contains(line, pattern) {
-				return &InvalidPDFError{raw.errorDetail(line)}
-			}
-		}
-	}
-	return nil
 }
 
 func (raw rawResult) errorDetail(line string) string {

@@ -96,7 +96,7 @@ func appendPageSource(args []string, source PageSource) ([]string, error) {
 	} else {
 		path := source.File
 		if path != "." && !filepath.IsAbs(path) {
-			path = "./" + filepath.Clean(path)
+			path = "./" + path
 		}
 		args = append(args, path)
 	}
