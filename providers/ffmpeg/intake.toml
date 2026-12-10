@@ -1,0 +1,266 @@
+# Intake record for ffmpeg (n9.1).
+# Facts come from the live ffmpeg n9.1 binary, its -h and -h long trees, ffmpeg(1), and scratch experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and package: ffmpeg version n9.1 lives at /usr/bin/ffmpeg in Arch package ffmpeg 2:9.1-2. Companion executable ffprobe is a separate tool outside providers/ffmpeg."
+source = "ffmpeg -version and pacman -Qo /usr/bin/ffmpeg /usr/bin/ffprobe"
+revision = "ffmpeg n9.1"
+read = "stdout of ffmpeg -version and pacman -Qo"
+
+[[facts]]
+kind = "sourced"
+statement = "Access and license: ffmpeg is GPL v3 local software that needs no account, API key, login, or payment (access = open)."
+source = "ffmpeg -nostdin -hide_banner -L"
+revision = "ffmpeg n9.1"
+read = "full license output of ffmpeg -L"
+
+[[facts]]
+kind = "sourced"
+statement = "Help surface: ffmpeg -h lists 44 unique basic flags and ffmpeg -h long lists 196 unique CLI flags across information, global, per-file, per-stream, video, audio, subtitle, and data sections. Usage also defines -i for input files. ffmpeg -h full expands to 18,267 lines of per-codec, per-format, and per-filter AVOptions beyond the CLI flag table."
+source = "ffmpeg -h, ffmpeg -h long, and ffmpeg -h full"
+revision = "ffmpeg n9.1"
+read = "complete output of ffmpeg -h (86 lines), ffmpeg -h long (261 lines), and line count of ffmpeg -h full"
+
+[[facts]]
+kind = "sourced"
+statement = "Option ordering and stream specifiers: options apply to the next input (-i) or output url; global options apply to the whole program. Per-stream options accept :<stream_spec> such as :v, :a, :s, :d, :t, or stream indices. Input-only options like -display_rotation, -display_hflip, -display_vflip, -mastering_display, -content_light, -reinit_filter, -drop_changed, and -discard must precede -i."
+source = "ffmpeg(1) and live placement experiments"
+revision = "ffmpeg n9.1"
+read = "DESCRIPTION, OPTIONS, and live stderr when misplacing input/output options"
+
+[[facts]]
+kind = "sourced"
+statement = "Tool upkeep flags: -L, -license, -h, -?, -help, --help, -version, and -buildconf print license, help, version, or compile configuration."
+source = "ffmpeg -h long"
+revision = "ffmpeg n9.1"
+read = "Print help / information / capabilities and Advanced information / capabilities sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Deprecated and obsolete flags: ffmpeg(1) explicitly marks -vframes (obsolete alias for -frames:v), -aframes (obsolete alias for -frames:a), and -dframes (obsolete alias for -frames:d) as obsolete aliases."
+source = "ffmpeg(1)"
+revision = "ffmpeg n9.1"
+read = "-dframes (L1751), -vframes (L1904), and -aframes (L2548) entries"
+
+[[facts]]
+kind = "sourced"
+statement = "Documented alias and equivalent flags: -codec (-c), -vcodec (-c:v), -acodec (-c:a), -scodec (-c:s), -dcodec (-c:d), -vf (-filter:v), -af (-filter:a), -ab (-b:a), -aq (-q:a), -qscale (-q), -vtag (-tag:v), -atag (-tag:a), -stag (-tag:s), -lavfi (-filter_complex), -re (-readrate 1), -v (-loglevel), -ch_layout (-channel_layout), and -vstats (-vstats_file with auto-named CWD log)."
+source = "ffmpeg -h long and ffmpeg(1)"
+revision = "ffmpeg n9.1"
+read = "flag descriptions in ffmpeg -h long and OPTIONS entries in ffmpeg(1)"
+
+[[facts]]
+kind = "sourced"
+statement = "Interactive prompt gap (prompt): ffmpeg enables stdin keyboard interaction (-stdin) by default and prompts 'Overwrite? [y/N]' when an output exists without -y or -n. Passing -nostdin disables stdin interaction; staging writes to a fresh file beside the destination with -y after Nicely confirmation, or passing -n when refusal is required, closes the prompt gap."
+source = "ffmpeg(1) and overwrite-prompt-empty-stdin experiment"
+revision = "ffmpeg n9.1"
+read = "-stdin (L1853), -y/-n entries, and live empty-stdin overwrite experiment"
+
+[[facts]]
+kind = "sourced"
+statement = "Machine output gap (no-machine-output): capability queries (-formats, -muxers, -demuxers, -devices, -codecs, -encoders, -decoders, -filters, -pix_fmts, -sample_fmts, -layouts, -bsfs, -protocols, -dispositions, -colors, -hwaccels, -sources, -sinks) and media inspection (-i with -f ffmetadata -) emit human text tables or INI-like text rather than JSON. -print_graphs_format json outputs JSON execution graphs, and -progress pipe:1 emits key=value lines. The client parses each format into typed values under LC_ALL=C and returns RUNTIME when shapes drift."
+source = "live capability, inspect, ffmetadata, print_graphs_format json, and progress experiments"
+revision = "ffmpeg n9.1"
+read = "captured stdout and stderr of capability queries, inspect, ffmetadata, graph.json, and progress pipe"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit code and exit-lies gap (exit-lies): ffmpeg returns 0 on success, 1 on generic failure or missing output (including bare -i or bare -dump_attachment), 8 on unknown option/encoder/decoder/filter, 69 when -max_error_rate is exceeded, 88 on encoder-open failure before EOF, 183 on invalid media data, 234 on EINVAL (invalid argument, unknown format, bad filter syntax, unmatched stream map, empty output, incompatible muxer/codec, same input and output), 235 on EISDIR, 239 on EEXIST, 254 on ENOENT, and 255 on EPERM (such as unavailable CUDA device). Additionally, -sources/-sinks exits 0 even when printing 'Cannot list sources: Function not implemented' or 'Cannot list sinks: Function not implemented'; the client detects this and returns FFMPEG_DEVICE_UNSUPPORTED. Using -dump_attachment with '-t 0 -f null -' exits 0 cleanly after extracting the attachment."
+source = "ffmpeg(1) and live exit-code experiments"
+revision = "ffmpeg n9.1"
+read = "-max_error_rate (L3231) and all captured exit codes in step 2 experiments"
+
+[[facts]]
+kind = "sourced"
+statement = "Single-file writes and format detection: ffmpeg refuses in-place edits ('FFmpeg cannot edit existing files in-place') and guesses output container format from filename extensions when -f is omitted. Staging single-file outputs beside the destination with the same file extension preserves format detection and makes writes atomic. Multi-file outputs (image2 patterns like frame-%03d.png) check matching files for overwrite confirmation and guard against overwriting input paths."
+source = "ffmpeg(1) and same-input-output-y, bad-output-ext, and image2-extract experiments"
+revision = "ffmpeg n9.1"
+read = "same-input-output-y, bad-output-ext, and image2-extract stderr captures"
+
+[[facts]]
+kind = "sourced"
+statement = "Preset file lookup: -fpre reads an explicit .ffpreset path; -vpre/-apre/-spre resolve .ffpreset names via FFMPEG_DATADIR, ~/.ffmpeg, and /usr/share/ffmpeg; -pre resolves .avpreset names via AVCONV_DATADIR, ~/.avconv, and /usr/share/ffmpeg."
+source = "ffmpeg(1) and presets-ff-and-av experiment"
+revision = "ffmpeg n9.1"
+read = "Preset files section (L3387-L3440) and live preset test"
+
+[[facts]]
+kind = "sourced"
+statement = "Syntax rules for structured options: -reinit_opts uses pts=<av_time_base_pts>|key=value; -stream_group separates IAMF layer/submix clauses with ',' (for example type=iamf_audio_element:id=1:st=0:audio_element_type=channel,layer=ch_layout=mono); -target accepts vcd, svcd, dvd, dv, dv50 with optional pal-, ntsc-, or film- prefix; -max_error_rate accepts 0.0 to 1.0; -pass accepts 1 to 3; -vstats_version accepts 1 or 2; -loglevel accepts quiet, panic, fatal, error, warning, info, verbose, debug, or trace."
+source = "ffmpeg -h long and ffmpeg(1)"
+revision = "ffmpeg n9.1"
+read = "-reinit_opts (L1626), -stream_group (L1392-L1475), -target, -max_error_rate, -pass, -vstats_version, and -loglevel entries"
+
+[[facts]]
+kind = "sourced"
+statement = "Manual example calls: ffmpeg(1) demonstrates basic conversion (-i), bitrate (-b), framerate (-r), stream mapping and copy (-map, -c), multi-input muxing, complex filtergraphs (-filter_complex), audio resampling (-ar, -ac), audio/video/subtitle stream disabling (-vn, -an, -sn), image sequence extract/encode (-f image2), attachments (-attach, -dump_attachment), two-pass encoding (-pass, -passlogfile), targets (-target), bitstream filters (-bsf), metadata/dispositions (-metadata, -keep_metadata, -map_metadata, -disposition), timecode (-timecode), stream IDs (-streamid), and device sources/sinks (-sources, -sinks). Hardware capture examples (-f alsa/v4l2/x11grab) share the -f and -i flags."
+source = "ffmpeg(1)"
+revision = "ffmpeg n9.1"
+read = "DESCRIPTION (L45-L65), STREAM SELECTION, OPTIONS examples, and EXAMPLES (L3487-L3633)"
+
+[[facts]]
+kind = "sourced"
+statement = "Known failure stderr patterns: missing file prints 'Error opening input: No such file or directory' or 'Error opening output ...: No such file or directory'; corrupt/non-media prints 'Invalid data found when processing input'; unknown codec prints 'Unknown encoder', 'Unknown decoder', 'Encoder not found', or 'Decoder not found'; unknown format prints 'Requested output format', 'Unknown input format', or 'Unable to choose an output format'; bad filter prints 'No such filter:', 'Filter not found', 'Error initializing filters', or 'Error configuring filter graph'; missing stream prints 'matches no streams' or 'Output file does not contain any stream'; incompatible muxer/codec prints 'Could not write header (incorrect codec parameters ?)'; unavailable hwaccel prints 'Device creation failed:', 'Hardware device setup failed', or 'No device available for decoder'; unsupported source/sink listing prints 'Cannot list sources:' or 'Cannot list sinks:'; invalid options print 'Unrecognized option', 'Invalid duration for option', 'Unknown pixel format requested:', 'Invalid sample format', 'Unknown channel layout:', 'Failed to set value', or 'cannot be applied to'."
+source = "live ffmpeg n9.1 probes"
+revision = "ffmpeg n9.1"
+read = "captured stderr outputs in experiments below"
+
+[[facts]]
+kind = "sourced"
+statement = "No remote or paid gaps apply: ffmpeg is offline and local, so create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "ffmpeg -L and ffmpeg(1)"
+revision = "ffmpeg n9.1"
+read = "DESCRIPTION and license output"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i missing.mp4 -f null -"
+result = "exit 254; stderr: [in#0] Error opening input: No such file or directory / Error opening input files: No such file or directory"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i <dir> -f null -"
+result = "exit 235; stderr: Error opening input files: Is a directory"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i corrupt.mp4 -f null -"
+result = "exit 183; stderr: Error opening input files: Invalid data found when processing input"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i sample.mp4"
+result = "exit 1; stderr prints Input #0, Metadata, Duration, Stream lines, then 'At least one output file must be specified'"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i sample.mp4 -f ffmetadata -"
+result = "exit 0; stdout emits ;FFMETADATA1 and tags; stderr emits full Input #0 container, duration, metadata, and stream details without decoding frames"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -v error -xerror -i sample.mp4 -f null -"
+result = "exit 0; empty stdout and stderr on clean media"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -loglevel error -print_graphs_file graph.json -print_graphs_format json -i sample.mp4 -f null -"
+result = "exit 0; graph.json holds valid JSON object with top-level 'graphs' array"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -loglevel error -progress pipe:1 -i sample.mp4 -f null -"
+result = "exit 0; stdout holds key=value progress lines ending with progress=end"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -n -i sample.mp4 sample.mp4"
+result = "exit 239; stderr: File '...' already exists. Exiting. / Error opening output files: File exists"
+
+[[experiments]]
+command = "ffmpeg -hide_banner -i sample.mp4 sample.mp4 </dev/null"
+result = "exit 239; stderr: File '...' already exists. Overwrite? [y/N] Not overwriting - exiting"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 sample.mp4"
+result = "exit 234; stderr: FFmpeg cannot edit existing files in-place. / Error opening output files: Invalid argument"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -not_a_real_option -i sample.mp4 -f null -"
+result = "exit 8; stderr: Unrecognized option 'not_a_real_option'. / Error splitting the argument list: Option not found"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v nonexistent_codec out.mp4"
+result = "exit 8; stderr: Unknown encoder 'nonexistent_codec' / Error opening output files: Encoder not found"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -c:v nonexistent_dec -i sample.mp4 -f null -"
+result = "exit 8; stderr: Unknown decoder 'nonexistent_dec' / Error opening input files: Decoder not found"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -f nonexistent_fmt out.bin"
+result = "exit 234; stderr: Requested output format 'nonexistent_fmt' is not known."
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 out.unknownext123"
+result = "exit 234; stderr: Unable to choose an output format for '...'; use a standard extension for the filename or specify the format manually."
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf nonexistent_filter out.mp4"
+result = "exit 8; stderr: No such filter: 'nonexistent_filter' / Error opening output files: Filter not found"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf scale=bad:bad out.mp4"
+result = "exit 234; stderr: Error initializing filters / Error opening output files: Invalid argument"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -map 0:99 out.mp4"
+result = "exit 234; stderr: Stream map '' matches no streams. / Failed to set value '0:99' for option 'map': Invalid argument"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -ss notatime -i sample.mp4 -f null -"
+result = "exit 234; stderr: Invalid duration for option ss: notatime"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -pix_fmt nonexistent_pf out.mp4"
+result = "exit 234; stderr: Unknown pixel format requested: nonexistent_pf."
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -sample_fmt nonexistent_sf out.wav"
+result = "exit 234; stderr: Invalid sample format 'nonexistent_sf'"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -ch_layout nonexistent_cl out.wav"
+result = "exit 234; stderr: Unknown channel layout: nonexistent_cl"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 nodir/out.mp4"
+result = "exit 254; stderr: Error opening output .../nodir/out.mp4: No such file or directory"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -f lavfi -i testsrc=duration=1:size=64x64:rate=10 -vn noaudio.mp3"
+result = "exit 234; stderr: Output file does not contain any stream"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v libx264 -c:a copy bad.webm"
+result = "exit 234; stderr: Could not write header (incorrect codec parameters ?): Invalid argument"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -hwaccel cuda -i sample.mp4 -f null -"
+result = "exit 255; stderr: Device creation failed: -1. / Hardware device setup failed for decoder: Operation not permitted"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -max_error_rate 0.0 -i badframes.mp4 -f null -"
+result = "exit 69 on corrupted frame data; stderr ends with 'Conversion failed!'"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -sources lavfi"
+result = "exit 0 (exit-lies); stdout prints 'Auto-detected sources for lavfi:' and 'Cannot list sources: Function not implemented'"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -sources pulse && ffmpeg -nostdin -hide_banner -sinks pulse"
+result = "both exit 0 and list available PulseAudio source and sink devices"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -init_hw_device vaapi=va:/dev/dri/renderD128 -filter_hw_device va -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi -i sample.mp4 -f null -"
+result = "exit 0 on host with /dev/dri/renderD128"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -dump_attachment:t:0 dumped.txt -i with-att.mkv -t 0 -f null -"
+result = "exit 0; extracts exact attachment bytes without triggering the missing-output exit 1"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -display_rotation 90 -display_hflip -display_vflip -mastering_display ... -content_light 1000,400 -i sample.mp4 -stereo3d sbsl -c copy disp.mkv"
+result = "exit 0 when display/HDR flags precede -i and -stereo3d is on output"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v mpeg2video -rc_override 0,5,10 -intra_matrix ... -inter_matrix ... -chroma_intra_matrix ... -reinit_opts:v 'pts=500000|g=12' -c:a mp2 vadv.mpg"
+result = "exit 0 with valid AV_TIME_BASE pts syntax for -reinit_opts"
+
+[[experiments]]
+command = "env FFMPEG_DATADIR=presets AVCONV_DATADIR=presets ffmpeg -nostdin -hide_banner -y -i sample.mp4 -i sub.srt -c:v mpeg2video -vpre demo -pre:v demo -c:a mp2 -apre demo -c:s srt -spre demo pre.mkv"
+result = "exit 0 when matching .ffpreset and .avpreset files are present"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -t 0.1 -an -c:v libx264 -f rtp -sdp_file out.sdp rtp://127.0.0.1:50004"
+result = "exit 0; writes valid SDP description to out.sdp"
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -r 12 -fpsmax 24 -c:v libx264 out.mp4"
+result = "exit 234; stderr: [vost#0:0/libx264] Only one of -fpsmax and -r can be set for a stream."
+
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v libx264 -c:a aac -time_base 1/10 -enc_time_base -1 out.mp4"
+result = "exit 234; stderr: [vost#0:0/libx264] Invalid time base: -1"

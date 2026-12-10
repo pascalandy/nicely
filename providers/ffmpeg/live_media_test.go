@@ -1,0 +1,147 @@
+package ffmpeg
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestLiveAudioJobs(t *testing.T) {
+	r := newLiveRun(t)
+	mp4 := r.sampleMP4(t, "sample.mp4")
+	wav := r.sampleWAV(t, "tone.wav")
+
+	extracted := r.path("track.mp3")
+	r.ffmpeg(t, "audio", "extract", mp4, extracted, "--codec=libmp3lame", "--bitrate=128k")
+	extInfo := r.inspect(t, extracted)
+	if len(extInfo.Streams) != 1 || extInfo.Streams[0].Type != "audio" { // job: audio-extract
+		t.Fatalf("audio-extract failed: %+v", extInfo)
+	}
+
+	converted := r.path("converted.ogg")
+	r.ffmpeg(t, "audio", "convert", wav, converted,
+		"--codec=libvorbis", "--sample-rate=22050", "--channels=2",
+		"--sample-format=fltp", "--channel-layout=stereo", "--guess-layout-max=2",
+		"--quality=4", "--filter=volume=0.8",
+	)
+	convInfo := r.inspect(t, converted)
+	if len(convInfo.Streams) != 1 || convInfo.Streams[0].Type != "audio" { // job: audio-convert
+		t.Fatalf("audio-convert failed: %+v", convInfo)
+	}
+
+	muted := r.path("muted.mp4")
+	r.ffmpeg(t, "audio", "strip", mp4, muted, "--force")
+	mutedInfo := r.inspect(t, muted)
+	if len(mutedInfo.Streams) != 1 || mutedInfo.Streams[0].Type != "video" { // job: audio-strip
+		t.Fatalf("audio-strip failed: %+v", mutedInfo)
+	}
+}
+
+func TestLiveVideoJobs(t *testing.T) {
+	r := newLiveRun(t)
+	mp4 := r.sampleMP4(t, "sample.mp4")
+
+	gifOut := r.path("clip.gif")
+	r.ffmpeg(t, "video", "gif", mp4, gifOut, "--fps=5", "--width=80", "--duration=1")
+	if !bytes.HasPrefix(liveReadFile(t, gifOut), []byte("GIF89a")) { // job: video-gif
+		t.Fatal("video-gif did not produce GIF89a header")
+	}
+
+	framePattern := r.path("frame-%03d.png")
+	framesRes := liveDecode[liveWrite](t, r.ffmpeg(t, "video", "frames", mp4, framePattern, "--rate=2", "--frames=3"))
+	if len(framesRes.Outputs) != 3 { // job: video-frames
+		t.Fatalf("video-frames expected 3 files, got %v", framesRes.Outputs)
+	}
+
+	fromImg := r.path("from-images.mp4")
+	r.ffmpeg(t, "video", "from-images", framePattern, fromImg, "--rate=2", "--video-codec=libx264", "--pixel-format=yuv420p")
+	if r.inspect(t, fromImg).Streams[0].Codec != "h264" { // job: video-from-images
+		t.Fatal("video-from-images did not produce h264")
+	}
+
+	scaled := r.path("scaled.mp4")
+	r.ffmpeg(t, "video", "scale", mp4, scaled,
+		"--autorotate", "--apply-cropping=all", "--filter=scale=80:60",
+		"--rate=12", "--fps-mode=cfr", "--force-fps",
+		"--aspect=4:3", "--autoscale", "--pixel-format=yuv420p", "--video-codec=libx264",
+	)
+	if r.inspect(t, scaled).Streams[0].Codec != "h264" { // job: video-scale
+		t.Fatal("video-scale failed")
+	}
+
+	clamped := r.path("scaled-fpsmax.mp4")
+	r.ffmpeg(t, "video", "scale", mp4, clamped,
+		"--filter=scale=80:60", "--fps-max=24", "--fps-mode=cfr",
+		"--pixel-format=yuv420p", "--video-codec=libx264",
+	)
+	if r.inspect(t, clamped).Streams[0].Codec != "h264" { // job: video-scale-fpsmax
+		t.Fatal("video-scale-fpsmax failed")
+	}
+
+	twoPass := r.path("twopass.mp4")
+	passLog := r.path("twopass-log")
+	r.ffmpeg(t, "video", "two-pass", mp4, twoPass, "--video-codec=libx264", "--video-bitrate=180k", "--audio-codec=aac", liveFlag("pass-log-file", passLog))
+	if r.inspect(t, twoPass).Streams[0].Codec != "h264" { // job: video-two-pass
+		t.Fatal("video-two-pass failed")
+	}
+}
+
+func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
+	r := newLiveRun(t)
+	mp4 := r.sampleMP4(t, "sample.mp4")
+	srt := liveWriteFile(t, r.path("caption.srt"), []byte("1\n00:00:00,000 --> 00:00:01,000\nHello\n"))
+
+	subbed := r.path("subbed.mkv")
+	r.ffmpeg(t, "subtitle", "add", mp4, subbed, liveFlag("subtitle", srt),
+		"--subtitle-codec=srt", "--fix-sub-duration", "--fix-sub-duration-heartbeat", "--canvas-size=160x120", "--language=eng")
+	if len(r.inspect(t, subbed).Streams) != 3 { // job: subtitle-add
+		t.Fatal("subtitle-add did not add subtitle stream")
+	}
+
+	subOut := r.path("extracted.srt")
+	r.ffmpeg(t, "subtitle", "extract", subbed, subOut, "--stream=0:s:0", "--subtitle-codec=srt")
+	if !bytes.Contains(liveReadFile(t, subOut), []byte("Hello")) { // job: subtitle-extract
+		t.Fatal("subtitle-extract missing caption text")
+	}
+
+	noSub := r.path("nosub.mkv")
+	r.ffmpeg(t, "subtitle", "strip", subbed, noSub, "--force")
+	if len(r.inspect(t, noSub).Streams) != 2 { // job: subtitle-strip
+		t.Fatal("subtitle-strip did not remove subtitle stream")
+	}
+
+	tagged := r.path("tagged.mkv")
+	r.ffmpeg(t, "metadata", "set", mp4, tagged,
+		"--tag=title=Updated", "--keep-metadata=title", "--map-metadata=0", "--map-chapters=0",
+		"--disposition=a:0=default", "--timestamp=now", "--stream-copy",
+	)
+	if r.inspect(t, tagged).Metadata["title"] != "Updated" { // job: metadata-set
+		t.Fatal("metadata-set did not update title")
+	}
+
+	dispOut := r.path("display-hdr.mkv")
+	r.ffmpeg(t, "metadata", "set", mp4, dispOut,
+		"--display-rotation=90", "--display-hflip", "--display-vflip",
+		"--mastering-display=G(13250,34500)B(7500,3000)R(34000,16000)WP(15635,16450)L(10000000,1)",
+		"--content-light=1000,400", "--stereo3d=sbsl", "--stream-copy",
+	)
+	if len(r.inspect(t, dispOut).Streams) != 2 { // job: metadata-display-hdr
+		t.Fatal("metadata-display-hdr failed")
+	}
+
+	tcOut := r.path("timecode.mov")
+	r.ffmpeg(t, "metadata", "set", mp4, tcOut, "--timecode=01:02:03:04", "--rate=25")
+	if len(r.inspect(t, tcOut).Streams) < 2 { // job: metadata-timecode
+		t.Fatal("metadata-timecode failed")
+	}
+
+	attFile := liveWriteFile(t, r.path("note.txt"), []byte("attached-payload"))
+	attMKV := r.path("attached.mkv")
+	r.ffmpeg(t, "attachment", "add", mp4, attMKV, liveFlag("file", attFile), "--mime-type=text/plain")
+	if len(r.inspect(t, attMKV).Streams) != 3 { // job: attachment-add
+		t.Fatal("attachment-add did not embed attachment stream")
+	}
+
+	dumped := r.path("dumped.txt")
+	r.ffmpeg(t, "attachment", "extract", attMKV, dumped, "--stream=t:0")
+	liveEqual(t, string(liveReadFile(t, dumped)), "attached-payload") // job: attachment-extract
+}

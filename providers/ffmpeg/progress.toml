@@ -1,0 +1,1179 @@
+skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+# --- Capability queries ---
+
+[[jobs]]
+id = "list-formats"
+source = "ffmpeg"
+flags = ["-formats"]
+class = "command"
+command = "ffmpeg list formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:21"
+
+[[jobs]]
+id = "list-muxers"
+source = "ffmpeg"
+flags = ["-muxers"]
+class = "command"
+command = "ffmpeg list formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:25"
+
+[[jobs]]
+id = "list-demuxers"
+source = "ffmpeg"
+flags = ["-demuxers"]
+class = "command"
+command = "ffmpeg list formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:29"
+
+[[jobs]]
+id = "list-devices"
+source = "ffmpeg"
+flags = ["-devices"]
+class = "command"
+command = "ffmpeg list formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:33"
+
+[[jobs]]
+id = "list-codecs"
+source = "ffmpeg"
+flags = ["-codecs"]
+class = "command"
+command = "ffmpeg list codecs"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:51"
+
+[[jobs]]
+id = "list-encoders"
+source = "ffmpeg"
+flags = ["-encoders"]
+class = "command"
+command = "ffmpeg list codecs"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:55"
+
+[[jobs]]
+id = "list-decoders"
+source = "ffmpeg"
+flags = ["-decoders"]
+class = "command"
+command = "ffmpeg list codecs"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:59"
+
+[[jobs]]
+id = "list-filters"
+source = "ffmpeg"
+flags = ["-filters"]
+class = "command"
+command = "ffmpeg list filters"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:70"
+
+[[jobs]]
+id = "list-pixel-formats"
+source = "ffmpeg"
+flags = ["-pix_fmts"]
+class = "command"
+command = "ffmpeg list pixel-formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:78"
+
+[[jobs]]
+id = "list-sample-formats"
+source = "ffmpeg"
+flags = ["-sample_fmts"]
+class = "command"
+command = "ffmpeg list sample-formats"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:89"
+
+[[jobs]]
+id = "list-channel-layouts"
+source = "ffmpeg"
+flags = ["-layouts"]
+class = "command"
+command = "ffmpeg list channel-layouts"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:97"
+
+[[jobs]]
+id = "list-bitstream-filters"
+source = "ffmpeg"
+flags = ["-bsfs"]
+class = "command"
+command = "ffmpeg list bitstream-filters"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:108"
+
+[[jobs]]
+id = "list-protocols"
+source = "ffmpeg"
+flags = ["-protocols"]
+class = "command"
+command = "ffmpeg list protocols"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:113"
+
+[[jobs]]
+id = "list-dispositions"
+source = "ffmpeg"
+flags = ["-dispositions"]
+class = "command"
+command = "ffmpeg list dispositions"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:121"
+
+[[jobs]]
+id = "list-colors"
+source = "ffmpeg"
+flags = ["-colors"]
+class = "command"
+command = "ffmpeg list colors"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:129"
+
+[[jobs]]
+id = "list-hwaccels"
+source = "ffmpeg"
+flags = ["-hwaccels"]
+class = "command"
+command = "ffmpeg list hwaccels"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:137"
+
+[[jobs]]
+id = "list-sources"
+source = "ffmpeg"
+flags = ["-sources"]
+class = "command"
+command = "ffmpeg list sources"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:147"
+
+[[jobs]]
+id = "list-sinks"
+source = "ffmpeg"
+flags = ["-sinks"]
+class = "command"
+command = "ffmpeg list sinks"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_list_test.go:151"
+
+# --- Inspection and verification ---
+
+[[jobs]]
+id = "inspect-media"
+source = "ffmpeg"
+flags = ["-i", "-f"]
+class = "command"
+command = "ffmpeg inspect"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:21"
+
+[[jobs]]
+id = "inspect-graph"
+source = "ffmpeg"
+flags = ["-print_graphs", "-print_graphs_format", "-print_graphs_file", "-i", "-f"]
+class = "command"
+command = "ffmpeg inspect"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:26"
+
+[[jobs]]
+id = "inspect-packets"
+source = "ffmpeg"
+flags = ["-dump", "-hex", "-debug_ts", "-i", "-t", "-f"]
+class = "command"
+command = "ffmpeg inspect"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:31"
+
+[[jobs]]
+id = "verify-stream"
+source = "ffmpeg"
+flags = ["-xerror", "-max_error_rate", "-abort_on", "-i", "-f"]
+class = "command"
+command = "ffmpeg verify"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:52"
+
+# --- Conversion, remuxing, trimming, concat, muxing, and filtering ---
+
+[[jobs]]
+id = "convert-basic"
+source = "ffmpeg"
+flags = ["-i"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:15"
+
+[[jobs]]
+id = "convert-codec-bitrate"
+source = "ffmpeg"
+flags = ["-i", "-c", "-b", "-profile", "-pix_fmt", "-bits_per_raw_sample"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:24"
+
+[[jobs]]
+id = "convert-target"
+source = "ffmpeg"
+flags = ["-i", "-target"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:30"
+
+[[jobs]]
+id = "convert-size-bitexact"
+source = "ffmpeg"
+flags = ["-i", "-fs", "-bitexact", "-c"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:38"
+
+[[jobs]]
+id = "convert-encoder-tuning"
+source = "ffmpeg"
+flags = ["-i", "-c", "-force_key_frames", "-rc_override", "-intra_matrix", "-inter_matrix", "-chroma_intra_matrix", "-reinit_opts"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:56"
+
+[[jobs]]
+id = "convert-vstats"
+source = "ffmpeg"
+flags = ["-vstats_file", "-vstats_version", "-i", "-c"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:64"
+
+[[jobs]]
+id = "convert-stream-stats"
+source = "ffmpeg"
+flags = ["-i", "-stats_enc_pre", "-stats_enc_pre_fmt", "-stats_enc_post", "-stats_enc_post_fmt", "-stats_mux_pre", "-stats_mux_pre_fmt"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:77"
+
+[[jobs]]
+id = "convert-preset-file"
+source = "ffmpeg"
+flags = ["-i", "-c", "-fpre"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:84"
+
+[[jobs]]
+id = "convert-named-presets"
+source = "ffmpeg"
+flags = ["-i", "-c", "-pre", "-vpre", "-apre", "-spre"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:104"
+
+[[jobs]]
+id = "remux-map"
+source = "ffmpeg"
+flags = ["-i", "-map", "-c"]
+class = "command"
+command = "ffmpeg remux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:12"
+
+[[jobs]]
+id = "remux-bsf-tag"
+source = "ffmpeg"
+flags = ["-i", "-c", "-bsf", "-tag"]
+class = "command"
+command = "ffmpeg remux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:18"
+
+[[jobs]]
+id = "remux-strip-data"
+source = "ffmpeg"
+flags = ["-i", "-dn", "-c"]
+class = "command"
+command = "ffmpeg remux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:24"
+
+[[jobs]]
+id = "trim-range"
+source = "ffmpeg"
+flags = ["-ss", "-accurate_seek", "-seek_timestamp", "-i", "-to", "-c"]
+class = "command"
+command = "ffmpeg trim"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:30"
+
+[[jobs]]
+id = "trim-tail"
+source = "ffmpeg"
+flags = ["-sseof", "-i", "-t", "-c"]
+class = "command"
+command = "ffmpeg trim"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:36"
+
+[[jobs]]
+id = "concat-files"
+source = "ffmpeg"
+flags = ["-f", "-i", "-c"]
+class = "command"
+command = "ffmpeg concat"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:49"
+
+[[jobs]]
+id = "concat-loop"
+source = "ffmpeg"
+flags = ["-stream_loop", "-i", "-t", "-c"]
+class = "command"
+command = "ffmpeg concat"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:55"
+
+[[jobs]]
+id = "mux-streams"
+source = "ffmpeg"
+flags = ["-isync", "-itsoffset", "-itsscale", "-i", "-map", "-apad", "-shortest", "-shortest_buf_duration", "-c"]
+class = "command"
+command = "ffmpeg mux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:66"
+
+[[jobs]]
+id = "mux-program"
+source = "ffmpeg"
+flags = ["-i", "-program", "-streamid", "-c"]
+class = "command"
+command = "ffmpeg mux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:72"
+
+[[jobs]]
+id = "mux-stream-group"
+source = "ffmpeg"
+flags = ["-i", "-map", "-c", "-stream_group"]
+class = "command"
+command = "ffmpeg mux"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:82"
+
+[[jobs]]
+id = "filter-complex"
+source = "ffmpeg"
+flags = ["-i", "-filter_complex", "-map"]
+class = "command"
+command = "ffmpeg filter"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_streams_test.go:92"
+
+# --- Audio operations ---
+
+[[jobs]]
+id = "audio-extract"
+source = "ffmpeg"
+flags = ["-i", "-vn", "-c", "-b"]
+class = "command"
+command = "ffmpeg audio extract"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:16"
+
+[[jobs]]
+id = "audio-convert"
+source = "ffmpeg"
+flags = ["-i", "-ar", "-ac", "-sample_fmt", "-channel_layout", "-guess_layout_max", "-q", "-filter"]
+class = "command"
+command = "ffmpeg audio convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:27"
+
+[[jobs]]
+id = "audio-strip"
+source = "ffmpeg"
+flags = ["-i", "-an", "-c"]
+class = "command"
+command = "ffmpeg audio strip"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:34"
+
+# --- Video operations ---
+
+[[jobs]]
+id = "video-gif"
+source = "ffmpeg"
+flags = ["-i", "-filter_complex", "-f"]
+class = "command"
+command = "ffmpeg video gif"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:45"
+
+[[jobs]]
+id = "video-frames"
+source = "ffmpeg"
+flags = ["-i", "-r", "-frames", "-f"]
+class = "command"
+command = "ffmpeg video frames"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:51"
+
+[[jobs]]
+id = "video-from-images"
+source = "ffmpeg"
+flags = ["-f", "-i", "-r", "-c", "-pix_fmt"]
+class = "command"
+command = "ffmpeg video from-images"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:57"
+
+[[jobs]]
+id = "video-scale"
+source = "ffmpeg"
+flags = ["-autorotate", "-apply_cropping", "-i", "-filter", "-r", "-fps_mode", "-force_fps", "-aspect", "-autoscale", "-pix_fmt"]
+class = "command"
+command = "ffmpeg video scale"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:67"
+
+[[jobs]]
+id = "video-scale-fpsmax"
+source = "ffmpeg"
+flags = ["-i", "-filter", "-fpsmax", "-fps_mode", "-pix_fmt"]
+class = "command"
+command = "ffmpeg video scale"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:76"
+
+[[jobs]]
+id = "video-two-pass"
+source = "ffmpeg"
+flags = ["-i", "-c", "-b", "-pass", "-passlogfile"]
+class = "command"
+command = "ffmpeg video two-pass"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:83"
+
+# --- Subtitles, metadata, attachments, generation, and SDP ---
+
+[[jobs]]
+id = "subtitle-add"
+source = "ffmpeg"
+flags = ["-fix_sub_duration", "-canvas_size", "-i", "-fix_sub_duration_heartbeat", "-c"]
+class = "command"
+command = "ffmpeg subtitle add"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:96"
+
+[[jobs]]
+id = "subtitle-extract"
+source = "ffmpeg"
+flags = ["-i", "-vn", "-an", "-map", "-c"]
+class = "command"
+command = "ffmpeg subtitle extract"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:102"
+
+[[jobs]]
+id = "subtitle-strip"
+source = "ffmpeg"
+flags = ["-i", "-sn", "-c"]
+class = "command"
+command = "ffmpeg subtitle strip"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:108"
+
+[[jobs]]
+id = "metadata-read"
+source = "ffmpeg"
+flags = ["-i", "-f", "-map_metadata"]
+class = "command"
+command = "ffmpeg metadata read"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:39"
+
+[[jobs]]
+id = "metadata-set"
+source = "ffmpeg"
+flags = ["-i", "-metadata", "-keep_metadata", "-map_metadata", "-map_chapters", "-disposition", "-timestamp", "-c"]
+class = "command"
+command = "ffmpeg metadata set"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:117"
+
+[[jobs]]
+id = "metadata-display-hdr"
+source = "ffmpeg"
+flags = ["-display_rotation", "-display_hflip", "-display_vflip", "-mastering_display", "-content_light", "-i", "-stereo3d", "-c"]
+class = "command"
+command = "ffmpeg metadata set"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:127"
+
+[[jobs]]
+id = "metadata-timecode"
+source = "ffmpeg"
+flags = ["-i", "-timecode", "-r"]
+class = "command"
+command = "ffmpeg metadata set"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:133"
+
+[[jobs]]
+id = "attachment-add"
+source = "ffmpeg"
+flags = ["-i", "-attach", "-metadata", "-c"]
+class = "command"
+command = "ffmpeg attachment add"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:140"
+
+[[jobs]]
+id = "attachment-extract"
+source = "ffmpeg"
+flags = ["-dump_attachment", "-i", "-t", "-f"]
+class = "command"
+command = "ffmpeg attachment extract"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:146"
+
+[[jobs]]
+id = "generate-lavfi"
+source = "ffmpeg"
+flags = ["-f", "-i", "-t", "-c", "-pix_fmt"]
+class = "command"
+command = "ffmpeg generate"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:16"
+
+[[jobs]]
+id = "sdp-export"
+source = "ffmpeg"
+flags = ["-i", "-t", "-an", "-c", "-f", "-sdp_file"]
+class = "command"
+command = "ffmpeg sdp"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_inspect_test.go:59"
+
+# --- Shared tuning and control options (internal) ---
+
+[[jobs]]
+id = "tuning-banner-overwrite"
+source = "ffmpeg"
+flags = ["-hide_banner", "-y"]
+class = "internal"
+use = "suppress banner and write safely into staged temporary outputs after confirmation"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:11"
+
+[[jobs]]
+id = "tuning-no-overwrite"
+source = "ffmpeg"
+flags = ["-hide_banner", "-n"]
+class = "internal"
+use = "refuse overwriting existing outputs when running direct multi-file writes without force"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:17"
+
+[[jobs]]
+id = "tuning-loglevel-stats"
+source = "ffmpeg"
+flags = ["-loglevel", "-stats", "-stats_period"]
+class = "internal"
+use = "control diagnostic verbosity and periodic encoding statistics"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:23"
+
+[[jobs]]
+id = "tuning-progress"
+source = "ffmpeg"
+flags = ["-progress"]
+class = "internal"
+use = "emit structured key-value progress lines from ffmpeg"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:31"
+
+[[jobs]]
+id = "tuning-report"
+source = "ffmpeg"
+flags = ["-report"]
+class = "internal"
+use = "write a full ffmpeg diagnostic log to a caller-selected file via FFREPORT"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:38"
+
+[[jobs]]
+id = "tuning-benchmark"
+source = "ffmpeg"
+flags = ["-benchmark", "-benchmark_all"]
+class = "internal"
+use = "capture total and per-task CPU, real time, and peak memory timings"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:46"
+
+[[jobs]]
+id = "tuning-resources"
+source = "ffmpeg"
+flags = ["-max_alloc", "-cpuflags", "-cpucount", "-timelimit"]
+class = "internal"
+use = "bound allocation size, CPU instruction flags, thread count, and CPU user time"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:60"
+
+[[jobs]]
+id = "tuning-unknown-streams"
+source = "ffmpeg"
+flags = ["-ignore_unknown", "-copy_unknown", "-recast_media", "-find_stream_info"]
+class = "internal"
+use = "control stream discovery, unknown stream copying, and media type recasting"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:66"
+
+[[jobs]]
+id = "tuning-filter-engine"
+source = "ffmpeg"
+flags = ["-filter_threads", "-filter_buffered_frames", "-filter_complex_threads", "-auto_conversion_filters"]
+class = "internal"
+use = "tune filtergraph threads, frame buffering, and automatic conversion filters"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:75"
+
+[[jobs]]
+id = "tuning-filter-reinit"
+source = "ffmpeg"
+flags = ["-reinit_filter", "-drop_changed", "-discard"]
+class = "internal"
+use = "control input filtergraph reinitialization, changed-frame dropping, and packet discarding"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:80"
+
+[[jobs]]
+id = "tuning-timestamps"
+source = "ffmpeg"
+flags = ["-copyts", "-start_at_zero", "-copytb", "-dts_delta_threshold", "-dts_error_threshold", "-frame_drop_threshold", "-copyinkf", "-copypriorss"]
+class = "internal"
+use = "control timestamp copying, discontinuity thresholds, and initial non-keyframe handling"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:90"
+
+[[jobs]]
+id = "tuning-timebase"
+source = "ffmpeg"
+flags = ["-time_base", "-enc_time_base"]
+class = "internal"
+use = "set output stream and encoder time bases"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:96"
+
+[[jobs]]
+id = "tuning-muxing-queues"
+source = "ffmpeg"
+flags = ["-thread_queue_size", "-muxdelay", "-muxpreload", "-max_muxing_queue_size", "-muxing_queue_data_threshold"]
+class = "internal"
+use = "tune muxer packet queue sizes, preload, and delay bounds"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:105"
+
+[[jobs]]
+id = "tuning-readrate"
+source = "ffmpeg"
+flags = ["-readrate", "-readrate_initial_burst", "-readrate_catchup"]
+class = "internal"
+use = "pace input ingestion speed with burst and catchup bounds"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:112"
+
+[[jobs]]
+id = "tuning-hwaccel-vaapi"
+source = "ffmpeg"
+flags = ["-init_hw_device", "-filter_hw_device", "-hwaccel", "-hwaccel_device", "-hwaccel_output_format"]
+class = "internal"
+use = "configure hardware-accelerated decoding and filter device selection"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:128"
+
+[[jobs]]
+id = "tuning-hwaccel-vaapi-device"
+source = "ffmpeg"
+flags = ["-vaapi_device"]
+class = "internal"
+use = "select a VAAPI device directly for decoding or filtering"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:133"
+
+[[jobs]]
+id = "tuning-hwaccel-qsv-device"
+source = "ffmpeg"
+flags = ["-qsv_device"]
+class = "internal"
+use = "select a QSV device directly for decoding or filtering"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_tuning_test.go:138"
+
+# --- Out of scope ---
+
+[[jobs]]
+id = "upkeep-license-short"
+source = "ffmpeg"
+flags = ["-L"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-license"
+source = "ffmpeg"
+flags = ["-license"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-help-short"
+source = "ffmpeg"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-help-question"
+source = "ffmpeg"
+flags = ["-?"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-help"
+source = "ffmpeg"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-help-long"
+source = "ffmpeg"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-version"
+source = "ffmpeg"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-buildconf"
+source = "ffmpeg"
+flags = ["-buildconf"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "deprecated-vframes"
+source = "ffmpeg"
+flags = ["-vframes"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "deprecated-aframes"
+source = "ffmpeg"
+flags = ["-aframes"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "deprecated-dframes"
+source = "ffmpeg"
+flags = ["-dframes"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "alias-codec"
+source = "ffmpeg"
+flags = ["-codec"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-vcodec"
+source = "ffmpeg"
+flags = ["-vcodec"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-acodec"
+source = "ffmpeg"
+flags = ["-acodec"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-scodec"
+source = "ffmpeg"
+flags = ["-scodec"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-dcodec"
+source = "ffmpeg"
+flags = ["-dcodec"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-vf"
+source = "ffmpeg"
+flags = ["-vf"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-af"
+source = "ffmpeg"
+flags = ["-af"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-ab"
+source = "ffmpeg"
+flags = ["-ab"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-aq"
+source = "ffmpeg"
+flags = ["-aq"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-qscale"
+source = "ffmpeg"
+flags = ["-qscale"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-vtag"
+source = "ffmpeg"
+flags = ["-vtag"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-atag"
+source = "ffmpeg"
+flags = ["-atag"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-stag"
+source = "ffmpeg"
+flags = ["-stag"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-lavfi"
+source = "ffmpeg"
+flags = ["-lavfi"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-re"
+source = "ffmpeg"
+flags = ["-re"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-v"
+source = "ffmpeg"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-ch-layout"
+source = "ffmpeg"
+flags = ["-ch_layout"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-vstats"
+source = "ffmpeg"
+flags = ["-vstats"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "interactive-stdin"
+source = "ffmpeg"
+flags = ["-stdin"]
+status = "out-of-scope"
+reason = "interactive"

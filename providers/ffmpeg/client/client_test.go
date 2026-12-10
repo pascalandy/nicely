@@ -1,0 +1,146 @@
+package client
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestParsersRejectDriftedShapes(t *testing.T) {
+	t.Run("formats", func(t *testing.T) {
+		if _, err := parseFormats("not a formats header\n", false); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("codecs", func(t *testing.T) {
+		if _, err := parseCodecs("Codecs:\n-------\nshort\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("encoders", func(t *testing.T) {
+		if _, err := parseEncodersDecoders("wrong header\n", true); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("filters", func(t *testing.T) {
+		if _, err := parseFilters("Filters:\n------\n X\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("pixel_formats", func(t *testing.T) {
+		if _, err := parsePixelFormats("Pixel formats:\n-----\nIO yuv420p bad\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("sample_formats", func(t *testing.T) {
+		if _, err := parseSampleFormats("name depth\nu8 notanint\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("channel_layouts", func(t *testing.T) {
+		if _, err := parseChannelLayouts("Individual channels:\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("protocols", func(t *testing.T) {
+		if _, err := parseProtocols("Supported file protocols:\nInput:\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("dispositions", func(t *testing.T) {
+		if _, err := parseDispositions("two words\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("colors", func(t *testing.T) {
+		if _, err := parseColors("name #RRGGBB\nRed nothex\n"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("device_endpoints", func(t *testing.T) {
+		if _, err := parseDeviceEndpoints("Unexpected header\n", "Auto-detected sources for "); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("inspect", func(t *testing.T) {
+		if _, err := parseInspectStderr("in.mp4", "nothing here"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+	t.Run("ffmetadata", func(t *testing.T) {
+		if _, _, err := parseFFMetadata("not ffmetadata"); !isRuntime(err) {
+			t.Fatalf("expected RuntimeError, got %v", err)
+		}
+	})
+}
+
+func TestMapExitMapsEveryCodeAndFallsBackToRuntime(t *testing.T) {
+	cases := []struct {
+		name     string
+		mode     exitMode
+		raw      rawResult
+		wantCode string
+	}{
+		{"missing_file", modeNormal, rawResult{exit: 254, stderr: []byte("Error opening input files: No such file or directory\n")}, CodeFileNotFound},
+		{"corrupt_media", modeNormal, rawResult{exit: 183, stderr: []byte("Error opening input files: Invalid data found when processing input\n")}, CodeInvalidMedia},
+		{"unknown_encoder", modeNormal, rawResult{exit: 8, stderr: []byte("[vost#0:0 @ 0x1] Unknown encoder 'nope'\n")}, CodeCodecNotFound},
+		{"unknown_format", modeNormal, rawResult{exit: 234, stderr: []byte("[AVFormatContext @ 0x1] Requested output format 'nope' is not known.\n")}, CodeFormatNotFound},
+		{"unknown_filter", modeNormal, rawResult{exit: 8, stderr: []byte("[AVFilterGraph @ 0x1] No such filter: 'nope'\n")}, CodeFilterInvalid},
+		{"missing_stream", modeNormal, rawResult{exit: 234, stderr: []byte("Stream map '' matches no streams.\n")}, CodeStreamNotFound},
+		{"mux_incompatible", modeNormal, rawResult{exit: 234, stderr: []byte("[out#0/webm @ 0x1] Could not write header (incorrect codec parameters ?): Invalid argument\n")}, CodeMuxIncompatible},
+		{"hwaccel_unavailable", modeNormal, rawResult{exit: 255, stderr: []byte("Device creation failed: -1.\n")}, CodeHWAccelUnavailable},
+		{"error_rate_69", modeVerify, rawResult{exit: 69, stderr: []byte("Conversion failed!\n")}, CodeErrorRateExceeded},
+		{"device_exit_lies", modeDeviceEndpoints, rawResult{exit: 0, stdout: []byte("Auto-detected sources for lavfi:\nCannot list sources: Function not implemented\n")}, CodeDeviceUnsupported},
+		{"unmapped_runtime", modeNormal, rawResult{exit: 42, stderr: []byte("unexpected internal error\n")}, "RUNTIME"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := mapExit(tc.mode, tc.raw)
+			if err == nil {
+				t.Fatalf("expected error %s, got nil", tc.wantCode)
+			}
+			var coded interface{ Code() string }
+			if !errors.As(err, &coded) {
+				t.Fatalf("error %T lacks Code()", err)
+			}
+			if coded.Code() != tc.wantCode {
+				t.Fatalf("got code %q, want %q (%v)", coded.Code(), tc.wantCode, err)
+			}
+		})
+	}
+}
+
+func TestMatchesFramePattern(t *testing.T) {
+	if !MatchesFramePattern("frame-%03d.png", "frame-001.png") {
+		t.Fatal("expected match for frame-001.png")
+	}
+	if MatchesFramePattern("frame-%03d.png", "frame-abc.png") {
+		t.Fatal("unexpected match for non-numeric frame")
+	}
+	if !IsPattern(filepath.Join("dir", "img-%d.jpg")) {
+		t.Fatal("expected IsPattern to detect frame placeholder")
+	}
+	if IsPattern(filepath.Join("dir", "single.png")) {
+		t.Fatal("unexpected IsPattern on static filename")
+	}
+}
+
+func TestReadThroughClient(t *testing.T) {
+	if os.Getenv("NCLY_TEST_TARGET") == "" {
+		t.Skip("set NCLY_TEST_TARGET to run live client read")
+	}
+	c := NewDirect()
+	formats, err := c.ListFormats(t.Context())
+	if err != nil {
+		t.Fatalf("ListFormats failed: %v", err)
+	}
+	if len(formats) < 10 {
+		t.Fatalf("expected many formats, got %d", len(formats))
+	}
+}
+
+func isRuntime(err error) bool {
+	var rt *RuntimeError
+	return errors.As(err, &rt)
+}

@@ -1,0 +1,1129 @@
+format_version = 1
+contract_version = 1
+domain = "ffmpeg"
+
+[programs.ffmpeg]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[[errors]]
+code = "FFMPEG_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_INVALID_MEDIA"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_CODEC_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_FORMAT_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_FILTER_INVALID"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_STREAM_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_MUX_INCOMPATIBLE"
+exit = 2
+
+[[errors]]
+code = "FFMPEG_HWACCEL_UNAVAILABLE"
+exit = 78
+
+[[errors]]
+code = "FFMPEG_ERROR_RATE_EXCEEDED"
+exit = 1
+
+[[errors]]
+code = "FFMPEG_DEVICE_UNSUPPORTED"
+exit = 2
+
+# --- Groups ---
+
+[[commands]]
+path = "ffmpeg"
+summary = "ffmpeg.summary"
+examples = ["ncly ffmpeg inspect clip.mp4 --json", "ncly ffmpeg audio extract clip.mp4 audio.mp3 --dry-run"]
+
+[[commands]]
+path = "ffmpeg list"
+summary = "ffmpeg.command.list"
+
+[[commands]]
+path = "ffmpeg audio"
+summary = "ffmpeg.command.audio"
+
+[[commands]]
+path = "ffmpeg video"
+summary = "ffmpeg.command.video"
+
+[[commands]]
+path = "ffmpeg subtitle"
+summary = "ffmpeg.command.subtitle"
+
+[[commands]]
+path = "ffmpeg metadata"
+summary = "ffmpeg.command.metadata"
+
+[[commands]]
+path = "ffmpeg attachment"
+summary = "ffmpeg.command.attachment"
+
+# --- Capabilities ---
+
+[[commands]]
+path = "ffmpeg list formats"
+summary = "ffmpeg.command.list.formats"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+flags = [
+  { name = "kind", summary = "ffmpeg.flag.format_kind", value = "kind", values = ["all", "muxers", "demuxers", "devices"], default = "all" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "count", "formats"]
+properties = { kind = { type = "string" }, count = { type = "integer", minimum = 0 }, formats = { type = "array", items = { type = "object", required = ["name", "description", "demux", "mux", "device"], properties = { name = { type = "string" }, description = { type = "string" }, demux = { type = "boolean" }, mux = { type = "boolean" }, device = { type = "boolean" } } } } }
+
+[[commands]]
+path = "ffmpeg list codecs"
+summary = "ffmpeg.command.list.codecs"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+flags = [
+  { name = "kind", summary = "ffmpeg.flag.codec_kind", value = "kind", values = ["all", "encoders", "decoders"], default = "all" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "count", "codecs"]
+properties = { kind = { type = "string" }, count = { type = "integer", minimum = 0 }, codecs = { type = "array", items = { type = "object", required = ["name", "description", "media_type"], properties = { name = { type = "string" }, description = { type = "string" }, media_type = { type = "string" }, decode = { type = "boolean" }, encode = { type = "boolean" }, intra_only = { type = "boolean" }, lossy = { type = "boolean" }, lossless = { type = "boolean" }, frame_threads = { type = "boolean" }, slice_threads = { type = "boolean" }, experimental = { type = "boolean" } } } } }
+
+[[commands]]
+path = "ffmpeg list filters"
+summary = "ffmpeg.command.list.filters"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "filters"]
+properties = { count = { type = "integer", minimum = 0 }, filters = { type = "array", items = { type = "object", required = ["name", "io", "description", "timeline", "slice_threads"], properties = { name = { type = "string" }, io = { type = "string" }, description = { type = "string" }, timeline = { type = "boolean" }, slice_threads = { type = "boolean" } } } } }
+
+[[commands]]
+path = "ffmpeg list pixel-formats"
+summary = "ffmpeg.command.list.pixel_formats"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "pixel_formats"]
+properties = { count = { type = "integer", minimum = 0 }, pixel_formats = { type = "array", items = { type = "object", required = ["name", "input", "output", "hardware", "paletted", "bitstream", "components", "bits_per_pixel", "bit_depths"], properties = { name = { type = "string" }, input = { type = "boolean" }, output = { type = "boolean" }, hardware = { type = "boolean" }, paletted = { type = "boolean" }, bitstream = { type = "boolean" }, components = { type = "integer" }, bits_per_pixel = { type = "integer" }, bit_depths = { type = "string" } } } } }
+
+[[commands]]
+path = "ffmpeg list sample-formats"
+summary = "ffmpeg.command.list.sample_formats"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "sample_formats"]
+properties = { count = { type = "integer", minimum = 0 }, sample_formats = { type = "array", items = { type = "object", required = ["name", "depth"], properties = { name = { type = "string" }, depth = { type = "integer" } } } } }
+
+[[commands]]
+path = "ffmpeg list channel-layouts"
+summary = "ffmpeg.command.list.channel_layouts"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["channels", "layouts"]
+properties = { channels = { type = "array", items = { type = "object", required = ["name", "description"], properties = { name = { type = "string" }, description = { type = "string" } } } }, layouts = { type = "array", items = { type = "object", required = ["name", "decomposition"], properties = { name = { type = "string" }, decomposition = { type = "string" } } } } }
+
+[[commands]]
+path = "ffmpeg list bitstream-filters"
+summary = "ffmpeg.command.list.bitstream_filters"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bitstream_filters"]
+properties = { count = { type = "integer", minimum = 0 }, bitstream_filters = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "ffmpeg list protocols"
+summary = "ffmpeg.command.list.protocols"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output"]
+properties = { input = { type = "array", items = { type = "string" } }, output = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "ffmpeg list dispositions"
+summary = "ffmpeg.command.list.dispositions"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "dispositions"]
+properties = { count = { type = "integer", minimum = 0 }, dispositions = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "ffmpeg list colors"
+summary = "ffmpeg.command.list.colors"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "colors"]
+properties = { count = { type = "integer", minimum = 0 }, colors = { type = "array", items = { type = "object", required = ["name", "hex"], properties = { name = { type = "string" }, hex = { type = "string" } } } } }
+
+[[commands]]
+path = "ffmpeg list hwaccels"
+summary = "ffmpeg.command.list.hwaccels"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "hwaccels"]
+properties = { count = { type = "integer", minimum = 0 }, hwaccels = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "ffmpeg list sources"
+summary = "ffmpeg.command.list.sources"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "device", required = true, summary = "ffmpeg.arg.device" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "count", "endpoints"]
+properties = { device = { type = "string" }, count = { type = "integer", minimum = 0 }, endpoints = { type = "array", items = { type = "object", required = ["name", "description", "default"], properties = { name = { type = "string" }, description = { type = "string" }, default = { type = "boolean" } } } } }
+
+[[commands]]
+path = "ffmpeg list sinks"
+summary = "ffmpeg.command.list.sinks"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "device", required = true, summary = "ffmpeg.arg.device" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "count", "endpoints"]
+properties = { device = { type = "string" }, count = { type = "integer", minimum = 0 }, endpoints = { type = "array", items = { type = "object", required = ["name", "description", "default"], properties = { name = { type = "string" }, description = { type = "string" }, default = { type = "boolean" } } } } }
+
+# --- Inspect and verify ---
+
+[[commands]]
+path = "ffmpeg inspect"
+summary = "ffmpeg.command.inspect"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+]
+flags = [
+  { name = "input-format", summary = "ffmpeg.flag.input_format", value = "format" },
+  { name = "graph", summary = "ffmpeg.flag.graph" },
+  { name = "dump-packets", summary = "ffmpeg.flag.dump_packets" },
+  { name = "dump-hex", summary = "ffmpeg.flag.dump_hex" },
+  { name = "debug-timestamps", summary = "ffmpeg.flag.debug_timestamps" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "find-stream-info", summary = "ffmpeg.flag.find_stream_info" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "format", "duration", "streams"]
+properties = { input = { type = "string" }, format = { type = "string" }, duration = { type = "string" }, start = { type = "string" }, bitrate = { type = "string" }, streams = { type = "array", items = { type = "object", required = ["index", "type", "codec", "details"], properties = { index = { type = "string" }, type = { type = "string" }, codec = { type = "string" }, details = { type = "string" }, language = { type = "string" }, metadata = { type = "object" } } } }, metadata = { type = "object" }, chapters = { type = "array" }, graph = { type = "object" }, packet_lines = { type = "integer", minimum = 0 }, debug_lines = { type = "integer", minimum = 0 } }
+
+[[commands]]
+path = "ffmpeg verify"
+summary = "ffmpeg.command.verify"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+]
+flags = [
+  { name = "strict-error", summary = "ffmpeg.flag.strict_error" },
+  { name = "max-error-rate", summary = "ffmpeg.flag.max_error_rate", value = "ratio", type = "number" },
+  { name = "abort-on", summary = "ffmpeg.flag.abort_on", value = "flags" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "stats", summary = "ffmpeg.flag.stats" },
+  { name = "stats-period", summary = "ffmpeg.flag.stats_period", value = "seconds" },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+  { name = "benchmark", summary = "ffmpeg.flag.benchmark" },
+  { name = "benchmark-all", summary = "ffmpeg.flag.benchmark_all" },
+  { name = "max-alloc", summary = "ffmpeg.flag.max_alloc", value = "bytes", type = "integer" },
+  { name = "cpu-flags", summary = "ffmpeg.flag.cpu_flags", value = "flags" },
+  { name = "cpu-count", summary = "ffmpeg.flag.cpu_count", value = "count", type = "integer" },
+  { name = "time-limit", summary = "ffmpeg.flag.time_limit", value = "seconds", type = "integer" },
+  { name = "ignore-unknown", summary = "ffmpeg.flag.ignore_unknown" },
+  { name = "recast-media", summary = "ffmpeg.flag.recast_media" },
+  { name = "find-stream-info", summary = "ffmpeg.flag.find_stream_info" },
+  { name = "reinit-filter", summary = "ffmpeg.flag.reinit_filter", value = "mode", type = "integer" },
+  { name = "drop-changed", summary = "ffmpeg.flag.drop_changed", value = "mode", type = "integer" },
+  { name = "discard", summary = "ffmpeg.flag.discard", value = "mode", values = ["none", "default", "noref", "bidir", "nokey", "nointra", "all"] },
+  { name = "read-rate", summary = "ffmpeg.flag.read_rate", value = "speed", type = "number" },
+  { name = "read-rate-initial-burst", summary = "ffmpeg.flag.read_rate_initial_burst", value = "seconds", type = "number" },
+  { name = "read-rate-catchup", summary = "ffmpeg.flag.read_rate_catchup", value = "speed", type = "number" },
+  { name = "init-hw-device", summary = "ffmpeg.flag.init_hw_device", value = "spec" },
+  { name = "filter-hw-device", summary = "ffmpeg.flag.filter_hw_device", value = "name" },
+  { name = "hwaccel", summary = "ffmpeg.flag.hwaccel", value = "method" },
+  { name = "hwaccel-device", summary = "ffmpeg.flag.hwaccel_device", value = "device" },
+  { name = "hwaccel-output-format", summary = "ffmpeg.flag.hwaccel_output_format", value = "format" },
+  { name = "vaapi-device", summary = "ffmpeg.flag.vaapi_device", value = "device" },
+  { name = "qsv-device", summary = "ffmpeg.flag.qsv_device", value = "device" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+properties = { input = { type = "string" }, valid = { type = "boolean" }, progress = { type = "object" }, benchmark = { type = "object" } }
+
+# --- Convert, remux, trim, concat, mux, filter ---
+
+[[commands]]
+path = "ffmpeg convert"
+summary = "ffmpeg.command.convert"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "extra-input", summary = "ffmpeg.flag.extra_input", value = "file" },
+  { name = "format", summary = "ffmpeg.flag.format", value = "format" },
+  { name = "input-format", summary = "ffmpeg.flag.input_format", value = "format" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "subtitle-codec", summary = "ffmpeg.flag.subtitle_codec", value = "codec" },
+  { name = "video-bitrate", summary = "ffmpeg.flag.video_bitrate", value = "rate" },
+  { name = "audio-bitrate", summary = "ffmpeg.flag.audio_bitrate", value = "rate" },
+  { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
+  { name = "profile", summary = "ffmpeg.flag.profile", value = "name" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "bits-per-raw-sample", summary = "ffmpeg.flag.bits_per_raw_sample", value = "bits", type = "integer" },
+  { name = "target", summary = "ffmpeg.flag.target", value = "type", values = ["vcd", "svcd", "dvd", "dv", "dv50", "pal-vcd", "pal-svcd", "pal-dvd", "pal-dv", "pal-dv50", "ntsc-vcd", "ntsc-svcd", "ntsc-dvd", "ntsc-dv", "ntsc-dv50", "film-vcd", "film-svcd", "film-dvd", "film-dv", "film-dv50"] },
+  { name = "limit-size", summary = "ffmpeg.flag.limit_size", value = "bytes", type = "integer" },
+  { name = "bitexact", summary = "ffmpeg.flag.bitexact" },
+  { name = "video-filter", summary = "ffmpeg.flag.video_filter", value = "graph" },
+  { name = "audio-filter", summary = "ffmpeg.flag.audio_filter", value = "graph" },
+  { name = "start", summary = "ffmpeg.flag.start", value = "time" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "force-key-frames", summary = "ffmpeg.flag.force_key_frames", value = "spec" },
+  { name = "rc-override", summary = "ffmpeg.flag.rc_override", value = "spec" },
+  { name = "intra-matrix", summary = "ffmpeg.flag.intra_matrix", value = "matrix" },
+  { name = "inter-matrix", summary = "ffmpeg.flag.inter_matrix", value = "matrix" },
+  { name = "chroma-intra-matrix", summary = "ffmpeg.flag.chroma_intra_matrix", value = "matrix" },
+  { name = "reinit-opts", summary = "ffmpeg.flag.reinit_opts", value = "spec" },
+  { name = "vstats-file", summary = "ffmpeg.flag.vstats_file", value = "file" },
+  { name = "vstats-version", summary = "ffmpeg.flag.vstats_version", value = "version", type = "integer", values = ["1", "2"] },
+  { name = "stats-enc-pre", summary = "ffmpeg.flag.stats_enc_pre", value = "file" },
+  { name = "stats-enc-pre-fmt", summary = "ffmpeg.flag.stats_enc_pre_fmt", value = "format" },
+  { name = "stats-enc-post", summary = "ffmpeg.flag.stats_enc_post", value = "file" },
+  { name = "stats-enc-post-fmt", summary = "ffmpeg.flag.stats_enc_post_fmt", value = "format" },
+  { name = "stats-mux-pre", summary = "ffmpeg.flag.stats_mux_pre", value = "file" },
+  { name = "stats-mux-pre-fmt", summary = "ffmpeg.flag.stats_mux_pre_fmt", value = "format" },
+  { name = "preset-file", summary = "ffmpeg.flag.preset_file", value = "file" },
+  { name = "preset-dir", summary = "ffmpeg.flag.preset_dir", value = "dir" },
+  { name = "preset", summary = "ffmpeg.flag.preset", value = "name" },
+  { name = "video-preset", summary = "ffmpeg.flag.video_preset", value = "name" },
+  { name = "audio-preset", summary = "ffmpeg.flag.audio_preset", value = "name" },
+  { name = "subtitle-preset", summary = "ffmpeg.flag.subtitle_preset", value = "name" },
+  { name = "report-file", summary = "ffmpeg.flag.report_file", value = "file" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "stats", summary = "ffmpeg.flag.stats" },
+  { name = "stats-period", summary = "ffmpeg.flag.stats_period", value = "seconds" },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+  { name = "benchmark", summary = "ffmpeg.flag.benchmark" },
+  { name = "benchmark-all", summary = "ffmpeg.flag.benchmark_all" },
+  { name = "max-alloc", summary = "ffmpeg.flag.max_alloc", value = "bytes", type = "integer" },
+  { name = "cpu-flags", summary = "ffmpeg.flag.cpu_flags", value = "flags" },
+  { name = "cpu-count", summary = "ffmpeg.flag.cpu_count", value = "count", type = "integer" },
+  { name = "time-limit", summary = "ffmpeg.flag.time_limit", value = "seconds", type = "integer" },
+  { name = "ignore-unknown", summary = "ffmpeg.flag.ignore_unknown" },
+  { name = "copy-unknown", summary = "ffmpeg.flag.copy_unknown" },
+  { name = "recast-media", summary = "ffmpeg.flag.recast_media" },
+  { name = "find-stream-info", summary = "ffmpeg.flag.find_stream_info" },
+  { name = "filter-threads", summary = "ffmpeg.flag.filter_threads", value = "count", type = "integer" },
+  { name = "filter-buffered-frames", summary = "ffmpeg.flag.filter_buffered_frames", value = "count", type = "integer" },
+  { name = "filter-complex-threads", summary = "ffmpeg.flag.filter_complex_threads", value = "count", type = "integer" },
+  { name = "auto-conversion-filters", summary = "ffmpeg.flag.auto_conversion_filters" },
+  { name = "reinit-filter", summary = "ffmpeg.flag.reinit_filter", value = "mode", type = "integer" },
+  { name = "drop-changed", summary = "ffmpeg.flag.drop_changed", value = "mode", type = "integer" },
+  { name = "discard", summary = "ffmpeg.flag.discard", value = "mode", values = ["none", "default", "noref", "bidir", "nokey", "nointra", "all"] },
+  { name = "copy-ts", summary = "ffmpeg.flag.copy_ts" },
+  { name = "start-at-zero", summary = "ffmpeg.flag.start_at_zero" },
+  { name = "copy-tb", summary = "ffmpeg.flag.copy_tb", value = "mode", type = "integer" },
+  { name = "dts-delta-threshold", summary = "ffmpeg.flag.dts_delta_threshold", value = "seconds", type = "number" },
+  { name = "dts-error-threshold", summary = "ffmpeg.flag.dts_error_threshold", value = "seconds", type = "number" },
+  { name = "frame-drop-threshold", summary = "ffmpeg.flag.frame_drop_threshold", value = "threshold", type = "number" },
+  { name = "copy-inkf", summary = "ffmpeg.flag.copy_inkf" },
+  { name = "copy-prior-ss", summary = "ffmpeg.flag.copy_prior_ss", value = "mode", type = "integer" },
+  { name = "time-base", summary = "ffmpeg.flag.time_base", value = "ratio" },
+  { name = "enc-time-base", summary = "ffmpeg.flag.enc_time_base", value = "ratio" },
+  { name = "thread-queue-size", summary = "ffmpeg.flag.thread_queue_size", value = "packets", type = "integer" },
+  { name = "mux-delay", summary = "ffmpeg.flag.mux_delay", value = "seconds", type = "number" },
+  { name = "mux-preload", summary = "ffmpeg.flag.mux_preload", value = "seconds", type = "number" },
+  { name = "max-muxing-queue-size", summary = "ffmpeg.flag.max_muxing_queue_size", value = "packets", type = "integer" },
+  { name = "muxing-queue-data-threshold", summary = "ffmpeg.flag.muxing_queue_data_threshold", value = "bytes", type = "integer" },
+  { name = "read-rate", summary = "ffmpeg.flag.read_rate", value = "speed", type = "number" },
+  { name = "read-rate-initial-burst", summary = "ffmpeg.flag.read_rate_initial_burst", value = "seconds", type = "number" },
+  { name = "read-rate-catchup", summary = "ffmpeg.flag.read_rate_catchup", value = "speed", type = "number" },
+  { name = "init-hw-device", summary = "ffmpeg.flag.init_hw_device", value = "spec" },
+  { name = "filter-hw-device", summary = "ffmpeg.flag.filter_hw_device", value = "name" },
+  { name = "hwaccel", summary = "ffmpeg.flag.hwaccel", value = "method" },
+  { name = "hwaccel-device", summary = "ffmpeg.flag.hwaccel_device", value = "device" },
+  { name = "hwaccel-output-format", summary = "ffmpeg.flag.hwaccel_output_format", value = "format" },
+  { name = "vaapi-device", summary = "ffmpeg.flag.vaapi_device", value = "device" },
+  { name = "qsv-device", summary = "ffmpeg.flag.qsv_device", value = "device" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" }, benchmark = { type = "object" }, report_file = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg remux"
+summary = "ffmpeg.command.remux"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "format", summary = "ffmpeg.flag.format", value = "format" },
+  { name = "map", summary = "ffmpeg.flag.map", value = "spec", variadic = true },
+  { name = "bsf", summary = "ffmpeg.flag.bsf", value = "filters" },
+  { name = "video-bsf", summary = "ffmpeg.flag.video_bsf", value = "filters" },
+  { name = "audio-bsf", summary = "ffmpeg.flag.audio_bsf", value = "filters" },
+  { name = "tag", summary = "ffmpeg.flag.tag", value = "fourcc" },
+  { name = "video-tag", summary = "ffmpeg.flag.video_tag", value = "fourcc" },
+  { name = "strip-video", summary = "ffmpeg.flag.strip_video" },
+  { name = "strip-audio", summary = "ffmpeg.flag.strip_audio" },
+  { name = "strip-subtitles", summary = "ffmpeg.flag.strip_subtitles" },
+  { name = "strip-data", summary = "ffmpeg.flag.strip_data" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+  { name = "report-file", summary = "ffmpeg.flag.report_file", value = "file" },
+  { name = "ignore-unknown", summary = "ffmpeg.flag.ignore_unknown" },
+  { name = "copy-unknown", summary = "ffmpeg.flag.copy_unknown" },
+  { name = "recast-media", summary = "ffmpeg.flag.recast_media" },
+  { name = "find-stream-info", summary = "ffmpeg.flag.find_stream_info" },
+  { name = "copy-ts", summary = "ffmpeg.flag.copy_ts" },
+  { name = "start-at-zero", summary = "ffmpeg.flag.start_at_zero" },
+  { name = "copy-tb", summary = "ffmpeg.flag.copy_tb", value = "mode", type = "integer" },
+  { name = "dts-delta-threshold", summary = "ffmpeg.flag.dts_delta_threshold", value = "seconds", type = "number" },
+  { name = "dts-error-threshold", summary = "ffmpeg.flag.dts_error_threshold", value = "seconds", type = "number" },
+  { name = "frame-drop-threshold", summary = "ffmpeg.flag.frame_drop_threshold", value = "threshold", type = "number" },
+  { name = "copy-inkf", summary = "ffmpeg.flag.copy_inkf" },
+  { name = "copy-prior-ss", summary = "ffmpeg.flag.copy_prior_ss", value = "mode", type = "integer" },
+  { name = "time-base", summary = "ffmpeg.flag.time_base", value = "ratio" },
+  { name = "enc-time-base", summary = "ffmpeg.flag.enc_time_base", value = "ratio" },
+  { name = "thread-queue-size", summary = "ffmpeg.flag.thread_queue_size", value = "packets", type = "integer" },
+  { name = "mux-delay", summary = "ffmpeg.flag.mux_delay", value = "seconds", type = "number" },
+  { name = "mux-preload", summary = "ffmpeg.flag.mux_preload", value = "seconds", type = "number" },
+  { name = "max-muxing-queue-size", summary = "ffmpeg.flag.max_muxing_queue_size", value = "packets", type = "integer" },
+  { name = "muxing-queue-data-threshold", summary = "ffmpeg.flag.muxing_queue_data_threshold", value = "bytes", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" }, report_file = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg trim"
+summary = "ffmpeg.command.trim"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "start", summary = "ffmpeg.flag.start", value = "time" },
+  { name = "start-eof", summary = "ffmpeg.flag.start_eof", value = "time" },
+  { name = "end", summary = "ffmpeg.flag.end", value = "time" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "accurate-seek", summary = "ffmpeg.flag.accurate_seek" },
+  { name = "seek-timestamp", summary = "ffmpeg.flag.seek_timestamp", value = "mode", type = "integer" },
+  { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg concat"
+summary = "ffmpeg.command.concat"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "input", required = true, variadic = true, summary = "ffmpeg.flag.input_file", value = "file" },
+  { name = "stream-loop", summary = "ffmpeg.flag.stream_loop", value = "count", type = "integer" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg mux"
+summary = "ffmpeg.command.mux"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "input", required = true, variadic = true, summary = "ffmpeg.flag.input_file", value = "file" },
+  { name = "map", variadic = true, summary = "ffmpeg.flag.map", value = "spec" },
+  { name = "format", summary = "ffmpeg.flag.format", value = "format" },
+  { name = "isync", summary = "ffmpeg.flag.isync", value = "index", type = "integer" },
+  { name = "its-offset", summary = "ffmpeg.flag.its_offset", value = "offset" },
+  { name = "its-scale", summary = "ffmpeg.flag.its_scale", value = "scale", type = "number" },
+  { name = "audio-pad", summary = "ffmpeg.flag.audio_pad" },
+  { name = "shortest", summary = "ffmpeg.flag.shortest" },
+  { name = "shortest-buf-duration", summary = "ffmpeg.flag.shortest_buf_duration", value = "seconds", type = "number" },
+  { name = "program", variadic = true, summary = "ffmpeg.flag.program", value = "spec" },
+  { name = "stream-group", variadic = true, summary = "ffmpeg.flag.stream_group", value = "spec" },
+  { name = "stream-id", variadic = true, summary = "ffmpeg.flag.stream_id", value = "spec" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "audio-rate", summary = "ffmpeg.flag.sample_rate", value = "hz", type = "integer" },
+  { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg filter"
+summary = "ffmpeg.command.filter"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "input", required = true, variadic = true, summary = "ffmpeg.flag.input_file", value = "file" },
+  { name = "graph", required = true, summary = "ffmpeg.flag.filter_graph", value = "graph" },
+  { name = "map", variadic = true, summary = "ffmpeg.flag.map", value = "spec" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "format", summary = "ffmpeg.flag.format", value = "format" },
+  { name = "filter-threads", summary = "ffmpeg.flag.filter_threads", value = "count", type = "integer" },
+  { name = "filter-buffered-frames", summary = "ffmpeg.flag.filter_buffered_frames", value = "count", type = "integer" },
+  { name = "filter-complex-threads", summary = "ffmpeg.flag.filter_complex_threads", value = "count", type = "integer" },
+  { name = "auto-conversion-filters", summary = "ffmpeg.flag.auto_conversion_filters" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Audio ---
+
+[[commands]]
+path = "ffmpeg audio extract"
+summary = "ffmpeg.command.audio.extract"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "bitrate", summary = "ffmpeg.flag.audio_bitrate", value = "rate" },
+  { name = "sample-rate", summary = "ffmpeg.flag.sample_rate", value = "hz", type = "integer" },
+  { name = "channels", summary = "ffmpeg.flag.channels", value = "count", type = "integer" },
+  { name = "sample-format", summary = "ffmpeg.flag.sample_format", value = "format" },
+  { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
+  { name = "filter", summary = "ffmpeg.flag.audio_filter", value = "graph" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg audio convert"
+summary = "ffmpeg.command.audio.convert"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "bitrate", summary = "ffmpeg.flag.audio_bitrate", value = "rate" },
+  { name = "sample-rate", summary = "ffmpeg.flag.sample_rate", value = "hz", type = "integer" },
+  { name = "channels", summary = "ffmpeg.flag.channels", value = "count", type = "integer" },
+  { name = "sample-format", summary = "ffmpeg.flag.sample_format", value = "format" },
+  { name = "channel-layout", summary = "ffmpeg.flag.channel_layout", value = "layout" },
+  { name = "guess-layout-max", summary = "ffmpeg.flag.guess_layout_max", value = "channels", type = "integer" },
+  { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
+  { name = "filter", summary = "ffmpeg.flag.audio_filter", value = "graph" },
+  { name = "audio-pad", summary = "ffmpeg.flag.audio_pad" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg audio strip"
+summary = "ffmpeg.command.audio.strip"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Video ---
+
+[[commands]]
+path = "ffmpeg video gif"
+summary = "ffmpeg.command.video.gif"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "fps", summary = "ffmpeg.flag.fps", value = "rate", type = "integer", default = 10 },
+  { name = "width", summary = "ffmpeg.flag.width", value = "pixels", type = "integer", default = 320 },
+  { name = "start", summary = "ffmpeg.flag.start", value = "time" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg video frames"
+summary = "ffmpeg.command.video.frames"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.frame_output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
+  { name = "frames", summary = "ffmpeg.flag.frames", value = "count", type = "integer" },
+  { name = "start", summary = "ffmpeg.flag.start", value = "time" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "scale", summary = "ffmpeg.flag.scale", value = "size" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, outputs = { type = "array", items = { type = "string" } }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg video from-images"
+summary = "ffmpeg.command.video.from_images"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.frame_input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg video scale"
+summary = "ffmpeg.command.video.scale"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "filter", summary = "ffmpeg.flag.video_filter", value = "graph" },
+  { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
+  { name = "fps-max", summary = "ffmpeg.flag.fps_max", value = "fps" },
+  { name = "fps-mode", summary = "ffmpeg.flag.fps_mode", value = "mode", values = ["passthrough", "cfr", "vfr", "drop", "auto"] },
+  { name = "force-fps", summary = "ffmpeg.flag.force_fps" },
+  { name = "aspect", summary = "ffmpeg.flag.aspect", value = "ratio" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "autorotate", summary = "ffmpeg.flag.autorotate" },
+  { name = "autoscale", summary = "ffmpeg.flag.autoscale" },
+  { name = "apply-cropping", summary = "ffmpeg.flag.apply_cropping", value = "mode" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg video two-pass"
+summary = "ffmpeg.command.video.two_pass"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "video-bitrate", required = true, summary = "ffmpeg.flag.video_bitrate", value = "rate" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "pass-log-file", summary = "ffmpeg.flag.pass_log_file", value = "prefix" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Subtitles ---
+
+[[commands]]
+path = "ffmpeg subtitle add"
+summary = "ffmpeg.command.subtitle.add"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "subtitle", required = true, summary = "ffmpeg.flag.subtitle", value = "file" },
+  { name = "subtitle-codec", summary = "ffmpeg.flag.subtitle_codec", value = "codec" },
+  { name = "fix-sub-duration", summary = "ffmpeg.flag.fix_sub_duration" },
+  { name = "fix-sub-duration-heartbeat", summary = "ffmpeg.flag.fix_sub_duration_heartbeat" },
+  { name = "canvas-size", summary = "ffmpeg.flag.canvas_size", value = "size" },
+  { name = "language", summary = "ffmpeg.flag.language", value = "code" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg subtitle extract"
+summary = "ffmpeg.command.subtitle.extract"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "stream", summary = "ffmpeg.flag.stream", value = "spec" },
+  { name = "subtitle-codec", summary = "ffmpeg.flag.subtitle_codec", value = "codec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg subtitle strip"
+summary = "ffmpeg.command.subtitle.strip"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Metadata ---
+
+[[commands]]
+path = "ffmpeg metadata read"
+summary = "ffmpeg.command.metadata.read"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+]
+flags = [
+  { name = "map-metadata", summary = "ffmpeg.flag.map_metadata", value = "spec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "tags", "chapters"]
+properties = { input = { type = "string" }, tags = { type = "object" }, chapters = { type = "array" } }
+
+[[commands]]
+path = "ffmpeg metadata set"
+summary = "ffmpeg.command.metadata.set"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "tag", variadic = true, summary = "ffmpeg.flag.metadata_tag", value = "pair" },
+  { name = "keep-metadata", variadic = true, summary = "ffmpeg.flag.keep_metadata", value = "key" },
+  { name = "map-metadata", summary = "ffmpeg.flag.map_metadata", value = "spec" },
+  { name = "map-chapters", summary = "ffmpeg.flag.map_chapters", value = "index" },
+  { name = "disposition", variadic = true, summary = "ffmpeg.flag.disposition", value = "spec" },
+  { name = "timestamp", summary = "ffmpeg.flag.timestamp", value = "time" },
+  { name = "display-rotation", summary = "ffmpeg.flag.display_rotation", value = "degrees", type = "number" },
+  { name = "display-hflip", summary = "ffmpeg.flag.display_hflip" },
+  { name = "display-vflip", summary = "ffmpeg.flag.display_vflip" },
+  { name = "stereo3d", summary = "ffmpeg.flag.stereo3d", value = "layout" },
+  { name = "mastering-display", summary = "ffmpeg.flag.mastering_display", value = "spec" },
+  { name = "content-light", summary = "ffmpeg.flag.content_light", value = "spec" },
+  { name = "timecode", summary = "ffmpeg.flag.timecode", value = "timecode" },
+  { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
+  { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Attachments ---
+
+[[commands]]
+path = "ffmpeg attachment add"
+summary = "ffmpeg.command.attachment.add"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "file", required = true, summary = "ffmpeg.flag.attach_file", value = "file" },
+  { name = "mime-type", summary = "ffmpeg.flag.mime_type", value = "type" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg attachment extract"
+summary = "ffmpeg.command.attachment.extract"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "stream", summary = "ffmpeg.flag.stream", value = "spec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Generate and SDP ---
+
+[[commands]]
+path = "ffmpeg generate"
+summary = "ffmpeg.command.generate"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "video-source", summary = "ffmpeg.flag.video_source", value = "graph" },
+  { name = "audio-source", summary = "ffmpeg.flag.audio_source", value = "graph" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "tag", variadic = true, summary = "ffmpeg.flag.metadata_tag", value = "pair" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg sdp"
+summary = "ffmpeg.command.sdp"
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }

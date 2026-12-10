@@ -1,0 +1,1158 @@
+# English catalog for ncly ffmpeg.
+
+["ffmpeg.summary"]
+description = "Summary for the ffmpeg root command."
+other = "Convert, inspect, trim, filter, and package media with ffmpeg"
+
+["ffmpeg.command.list"]
+description = "Summary for ffmpeg list group."
+other = "Inspect installed ffmpeg formats, codecs, filters, and devices"
+
+["ffmpeg.command.list.formats"]
+description = "Summary for ffmpeg list formats."
+other = "List supported container formats, muxers, demuxers, or devices"
+
+["ffmpeg.command.list.codecs"]
+description = "Summary for ffmpeg list codecs."
+other = "List supported codecs, encoders, or decoders"
+
+["ffmpeg.command.list.filters"]
+description = "Summary for ffmpeg list filters."
+other = "List compiled libavfilter filters"
+
+["ffmpeg.command.list.pixel_formats"]
+description = "Summary for ffmpeg list pixel-formats."
+other = "List supported video pixel formats"
+
+["ffmpeg.command.list.sample_formats"]
+description = "Summary for ffmpeg list sample-formats."
+other = "List supported audio sample formats"
+
+["ffmpeg.command.list.channel_layouts"]
+description = "Summary for ffmpeg list channel-layouts."
+other = "List audio channels and standard channel layouts"
+
+["ffmpeg.command.list.bitstream_filters"]
+description = "Summary for ffmpeg list bitstream-filters."
+other = "List available bitstream filters"
+
+["ffmpeg.command.list.protocols"]
+description = "Summary for ffmpeg list protocols."
+other = "List supported input and output protocols"
+
+["ffmpeg.command.list.dispositions"]
+description = "Summary for ffmpeg list dispositions."
+other = "List supported stream dispositions"
+
+["ffmpeg.command.list.colors"]
+description = "Summary for ffmpeg list colors."
+other = "List recognized color names and hex codes"
+
+["ffmpeg.command.list.hwaccels"]
+description = "Summary for ffmpeg list hwaccels."
+other = "List available hardware acceleration methods"
+
+["ffmpeg.command.list.sources"]
+description = "Summary for ffmpeg list sources."
+other = "List auto-detected input sources for a device"
+
+["ffmpeg.command.list.sinks"]
+description = "Summary for ffmpeg list sinks."
+other = "List auto-detected output sinks for a device"
+
+["ffmpeg.command.inspect"]
+description = "Summary for ffmpeg inspect."
+other = "Read container format, streams, metadata, chapters, or execution graph"
+
+["ffmpeg.command.verify"]
+description = "Summary for ffmpeg verify."
+other = "Decode every stream to check media integrity"
+
+["ffmpeg.command.convert"]
+description = "Summary for ffmpeg convert."
+other = "Transcode media with explicit codecs, bitrates, targets, or presets"
+
+["ffmpeg.command.remux"]
+description = "Summary for ffmpeg remux."
+other = "Copy streams into another container with optional mapping or filters"
+
+["ffmpeg.command.trim"]
+description = "Summary for ffmpeg trim."
+other = "Cut a time range from a media file"
+
+["ffmpeg.command.concat"]
+description = "Summary for ffmpeg concat."
+other = "Join media files or loop one input"
+
+["ffmpeg.command.mux"]
+description = "Summary for ffmpeg mux."
+other = "Combine streams from multiple inputs with explicit mapping"
+
+["ffmpeg.command.filter"]
+description = "Summary for ffmpeg filter."
+other = "Apply a complex filtergraph across one or more inputs"
+
+["ffmpeg.command.audio"]
+description = "Summary for ffmpeg audio group."
+other = "Extract, convert, or strip audio streams"
+
+["ffmpeg.command.audio.extract"]
+description = "Summary for ffmpeg audio extract."
+other = "Extract the audio stream from a media file"
+
+["ffmpeg.command.audio.convert"]
+description = "Summary for ffmpeg audio convert."
+other = "Transcode, resample, filter, or change channels of audio"
+
+["ffmpeg.command.audio.strip"]
+description = "Summary for ffmpeg audio strip."
+other = "Strip all audio streams while copying video"
+
+["ffmpeg.command.video"]
+description = "Summary for ffmpeg video group."
+other = "Scale video, export GIFs or frames, or run two-pass encoding"
+
+["ffmpeg.command.video.gif"]
+description = "Summary for ffmpeg video gif."
+other = "Convert a video clip into a palette-optimized animated GIF"
+
+["ffmpeg.command.video.frames"]
+description = "Summary for ffmpeg video frames."
+other = "Export video frames as image files"
+
+["ffmpeg.command.video.from_images"]
+description = "Summary for ffmpeg video from-images."
+other = "Encode a numbered image sequence into a video"
+
+["ffmpeg.command.video.scale"]
+description = "Summary for ffmpeg video scale."
+other = "Resize, filter, crop, or change video frame rate and aspect"
+
+["ffmpeg.command.video.two_pass"]
+description = "Summary for ffmpeg video two-pass."
+other = "Encode video in two passes for a target bitrate"
+
+["ffmpeg.command.subtitle"]
+description = "Summary for ffmpeg subtitle group."
+other = "Add, extract, or strip subtitle streams"
+
+["ffmpeg.command.subtitle.add"]
+description = "Summary for ffmpeg subtitle add."
+other = "Mux an external subtitle file into a media container"
+
+["ffmpeg.command.subtitle.extract"]
+description = "Summary for ffmpeg subtitle extract."
+other = "Extract a subtitle stream to a separate file"
+
+["ffmpeg.command.subtitle.strip"]
+description = "Summary for ffmpeg subtitle strip."
+other = "Strip subtitle streams without re-encoding"
+
+["ffmpeg.command.metadata"]
+description = "Summary for ffmpeg metadata group."
+other = "Read or update container tags, chapters, and display metadata"
+
+["ffmpeg.command.metadata.read"]
+description = "Summary for ffmpeg metadata read."
+other = "Read container tags and chapters in structured form"
+
+["ffmpeg.command.metadata.set"]
+description = "Summary for ffmpeg metadata set."
+other = "Set metadata tags, dispositions, display orientation, HDR, or timecode"
+
+["ffmpeg.command.attachment"]
+description = "Summary for ffmpeg attachment group."
+other = "Embed or extract container attachment files"
+
+["ffmpeg.command.attachment.add"]
+description = "Summary for ffmpeg attachment add."
+other = "Embed a file as an attachment in a container"
+
+["ffmpeg.command.attachment.extract"]
+description = "Summary for ffmpeg attachment extract."
+other = "Extract an embedded attachment stream to a file"
+
+["ffmpeg.command.generate"]
+description = "Summary for ffmpeg generate."
+other = "Synthesize synthetic video or audio media with lavfi"
+
+["ffmpeg.command.sdp"]
+description = "Summary for ffmpeg sdp."
+other = "Export an RTP session description file for a media stream"
+
+# --- Arguments ---
+
+["ffmpeg.arg.input"]
+description = "Help for the input file argument."
+other = "Input media file"
+
+["ffmpeg.arg.output"]
+description = "Help for the output file argument."
+other = "Path for the resulting file"
+
+["ffmpeg.arg.frame_output"]
+description = "Help for the frame output argument."
+other = "Output image path or printf pattern such as frame-%03d.png"
+
+["ffmpeg.arg.frame_input"]
+description = "Help for the frame input pattern argument."
+other = "Input image pattern such as frame-%03d.png"
+
+["ffmpeg.arg.device"]
+description = "Help for the device argument."
+other = "Device name such as pulse or alsa"
+
+# --- Flags ---
+
+["ffmpeg.flag.force"]
+description = "Help for --force."
+other = "Confirm overwriting existing files or stripping streams without prompting"
+
+["ffmpeg.flag.format_kind"]
+description = "Help for --kind on list formats."
+other = "Subset of formats to list"
+
+["ffmpeg.flag.codec_kind"]
+description = "Help for --kind on list codecs."
+other = "Subset of codecs to list"
+
+["ffmpeg.flag.input_format"]
+description = "Help for --input-format."
+other = "Force input container or device format"
+
+["ffmpeg.flag.format"]
+description = "Help for --format."
+other = "Force output container format"
+
+["ffmpeg.flag.graph"]
+description = "Help for --graph."
+other = "Include the JSON execution filtergraph in the inspection output"
+
+["ffmpeg.flag.dump_packets"]
+description = "Help for --dump-packets."
+other = "Dump input packets while inspecting"
+
+["ffmpeg.flag.dump_hex"]
+description = "Help for --dump-hex."
+other = "Include hexadecimal payload lines when dumping packets"
+
+["ffmpeg.flag.debug_timestamps"]
+description = "Help for --debug-timestamps."
+other = "Collect timestamp debugging lines while inspecting"
+
+["ffmpeg.flag.strict_error"]
+description = "Help for --strict-error."
+other = "Stop and fail on the first decode error"
+
+["ffmpeg.flag.max_error_rate"]
+description = "Help for --max-error-rate."
+other = "Maximum decode error ratio from 0.0 to 1.0 before failing"
+
+["ffmpeg.flag.abort_on"]
+description = "Help for --abort-on."
+other = "Abort conditions such as empty_output"
+
+["ffmpeg.flag.extra_input"]
+description = "Help for --extra-input."
+other = "Additional input file such as a subtitle stream"
+
+["ffmpeg.flag.input_file"]
+description = "Help for --input."
+other = "Input media file path"
+
+["ffmpeg.flag.video_codec"]
+description = "Help for --video-codec."
+other = "Video encoder name or copy"
+
+["ffmpeg.flag.audio_codec"]
+description = "Help for --audio-codec."
+other = "Audio encoder name or copy"
+
+["ffmpeg.flag.subtitle_codec"]
+description = "Help for --subtitle-codec."
+other = "Subtitle encoder name or copy"
+
+["ffmpeg.flag.video_bitrate"]
+description = "Help for --video-bitrate."
+other = "Target video bitrate such as 1500k"
+
+["ffmpeg.flag.audio_bitrate"]
+description = "Help for --audio-bitrate."
+other = "Target audio bitrate such as 192k"
+
+["ffmpeg.flag.quality"]
+description = "Help for --quality."
+other = "Codec-specific quality scale value"
+
+["ffmpeg.flag.profile"]
+description = "Help for --profile."
+other = "Encoder profile name such as high or main"
+
+["ffmpeg.flag.pixel_format"]
+description = "Help for --pixel-format."
+other = "Output pixel format such as yuv420p"
+
+["ffmpeg.flag.bits_per_raw_sample"]
+description = "Help for --bits-per-raw-sample."
+other = "Number of bits per raw sample"
+
+["ffmpeg.flag.target"]
+description = "Help for --target."
+other = "Standard disc or tape target preset"
+
+["ffmpeg.flag.limit_size"]
+description = "Help for --limit-size."
+other = "Maximum output file size in bytes"
+
+["ffmpeg.flag.bitexact"]
+description = "Help for --bitexact."
+other = "Enable bitexact encoding and muxing for deterministic output"
+
+["ffmpeg.flag.video_filter"]
+description = "Help for --video-filter."
+other = "Video filtergraph expression"
+
+["ffmpeg.flag.audio_filter"]
+description = "Help for --audio-filter."
+other = "Audio filtergraph expression"
+
+["ffmpeg.flag.filter_graph"]
+description = "Help for --graph on filter."
+other = "Complex filtergraph expression"
+
+["ffmpeg.flag.start"]
+description = "Help for --start."
+other = "Start timestamp or offset in seconds"
+
+["ffmpeg.flag.start_eof"]
+description = "Help for --start-eof."
+other = "Negative start offset relative to end of file"
+
+["ffmpeg.flag.end"]
+description = "Help for --end."
+other = "Stop timestamp for trimming"
+
+["ffmpeg.flag.duration"]
+description = "Help for --duration."
+other = "Maximum output duration in seconds or HH:MM:SS"
+
+["ffmpeg.flag.accurate_seek"]
+description = "Help for --accurate-seek."
+other = "Enable or disable accurate seeking with start offset"
+
+["ffmpeg.flag.seek_timestamp"]
+description = "Help for --seek-timestamp."
+other = "Control seeking by timestamp (0 or 1)"
+
+["ffmpeg.flag.stream_copy"]
+description = "Help for --stream-copy."
+other = "Copy streams without re-encoding"
+
+["ffmpeg.flag.force_key_frames"]
+description = "Help for --force-key-frames."
+other = "Comma-separated timestamps or expression for keyframes"
+
+["ffmpeg.flag.rc_override"]
+description = "Help for --rc-override."
+other = "Rate control override specification"
+
+["ffmpeg.flag.intra_matrix"]
+description = "Help for --intra-matrix."
+other = "Custom intra quantization matrix coefficients"
+
+["ffmpeg.flag.inter_matrix"]
+description = "Help for --inter-matrix."
+other = "Custom inter quantization matrix coefficients"
+
+["ffmpeg.flag.chroma_intra_matrix"]
+description = "Help for --chroma-intra-matrix."
+other = "Custom chroma intra quantization matrix coefficients"
+
+["ffmpeg.flag.reinit_opts"]
+description = "Help for --reinit-opts."
+other = "Timestamped encoder reconfiguration options"
+
+["ffmpeg.flag.vstats_file"]
+description = "Help for --vstats-file."
+other = "Write video coding statistics to this file"
+
+["ffmpeg.flag.vstats_version"]
+description = "Help for --vstats-version."
+other = "Format version of the vstats file"
+
+["ffmpeg.flag.stats_enc_pre"]
+description = "Help for --stats-enc-pre."
+other = "Write pre-encoding frame statistics to this file"
+
+["ffmpeg.flag.stats_enc_pre_fmt"]
+description = "Help for --stats-enc-pre-fmt."
+other = "Format string for pre-encoding statistics"
+
+["ffmpeg.flag.stats_enc_post"]
+description = "Help for --stats-enc-post."
+other = "Write post-encoding packet statistics to this file"
+
+["ffmpeg.flag.stats_enc_post_fmt"]
+description = "Help for --stats-enc-post-fmt."
+other = "Format string for post-encoding statistics"
+
+["ffmpeg.flag.stats_mux_pre"]
+description = "Help for --stats-mux-pre."
+other = "Write pre-muxing packet statistics to this file"
+
+["ffmpeg.flag.stats_mux_pre_fmt"]
+description = "Help for --stats-mux-pre-fmt."
+other = "Format string for pre-muxing statistics"
+
+["ffmpeg.flag.preset_file"]
+description = "Help for --preset-file."
+other = "Path to an ffpreset file"
+
+["ffmpeg.flag.preset_dir"]
+description = "Help for --preset-dir."
+other = "Directory searched for named ffpreset and avpreset files"
+
+["ffmpeg.flag.preset"]
+description = "Help for --preset."
+other = "Named avpreset for the video stream"
+
+["ffmpeg.flag.video_preset"]
+description = "Help for --video-preset."
+other = "Named video ffpreset"
+
+["ffmpeg.flag.audio_preset"]
+description = "Help for --audio-preset."
+other = "Named audio ffpreset"
+
+["ffmpeg.flag.subtitle_preset"]
+description = "Help for --subtitle-preset."
+other = "Named subtitle ffpreset"
+
+["ffmpeg.flag.map"]
+description = "Help for --map."
+other = "Input stream mapping specifier such as 0:v:0"
+
+["ffmpeg.flag.bsf"]
+description = "Help for --bsf."
+other = "Comma-separated bitstream filters for output streams"
+
+["ffmpeg.flag.video_bsf"]
+description = "Help for --video-bsf."
+other = "Bitstream filters for video streams"
+
+["ffmpeg.flag.audio_bsf"]
+description = "Help for --audio-bsf."
+other = "Bitstream filters for audio streams"
+
+["ffmpeg.flag.tag"]
+description = "Help for --tag."
+other = "Force codec fourcc tag"
+
+["ffmpeg.flag.video_tag"]
+description = "Help for --video-tag."
+other = "Force video codec fourcc tag"
+
+["ffmpeg.flag.strip_video"]
+description = "Help for --strip-video."
+other = "Drop video streams from the output"
+
+["ffmpeg.flag.strip_audio"]
+description = "Help for --strip-audio."
+other = "Drop audio streams from the output"
+
+["ffmpeg.flag.strip_subtitles"]
+description = "Help for --strip-subtitles."
+other = "Drop subtitle streams from the output"
+
+["ffmpeg.flag.strip_data"]
+description = "Help for --strip-data."
+other = "Drop data streams from the output"
+
+["ffmpeg.flag.stream_loop"]
+description = "Help for --stream-loop."
+other = "Repeat a single input this many additional times"
+
+["ffmpeg.flag.isync"]
+description = "Help for --isync."
+other = "Input index used as sync reference"
+
+["ffmpeg.flag.its_offset"]
+description = "Help for --its-offset."
+other = "Input timestamp offset"
+
+["ffmpeg.flag.its_scale"]
+description = "Help for --its-scale."
+other = "Input timestamp scaling factor"
+
+["ffmpeg.flag.audio_pad"]
+description = "Help for --audio-pad."
+other = "Pad audio stream with silence"
+
+["ffmpeg.flag.shortest"]
+description = "Help for --shortest."
+other = "Finish encoding when the shortest input stream ends"
+
+["ffmpeg.flag.shortest_buf_duration"]
+description = "Help for --shortest-buf-duration."
+other = "Maximum buffering duration in seconds for shortest mode"
+
+["ffmpeg.flag.program"]
+description = "Help for --program."
+other = "Program definition such as title=Main:st=0:st=1"
+
+["ffmpeg.flag.stream_group"]
+description = "Help for --stream-group."
+other = "Stream group definition"
+
+["ffmpeg.flag.stream_id"]
+description = "Help for --stream-id."
+other = "Output stream ID mapping such as 0:100"
+
+["ffmpeg.flag.sample_rate"]
+description = "Help for --sample-rate."
+other = "Audio sample rate in Hz"
+
+["ffmpeg.flag.channels"]
+description = "Help for --channels."
+other = "Number of audio channels"
+
+["ffmpeg.flag.sample_format"]
+description = "Help for --sample-format."
+other = "Audio sample format such as s16 or fltp"
+
+["ffmpeg.flag.channel_layout"]
+description = "Help for --channel-layout."
+other = "Audio channel layout such as mono or stereo"
+
+["ffmpeg.flag.guess_layout_max"]
+description = "Help for --guess-layout-max."
+other = "Maximum channels for guessing unknown input layouts"
+
+["ffmpeg.flag.fps"]
+description = "Help for --fps."
+other = "Output GIF frames per second"
+
+["ffmpeg.flag.width"]
+description = "Help for --width."
+other = "Output GIF width in pixels"
+
+["ffmpeg.flag.rate"]
+description = "Help for --rate."
+other = "Frame rate in Hz or fraction"
+
+["ffmpeg.flag.frames"]
+description = "Help for --frames."
+other = "Maximum number of video frames to output"
+
+["ffmpeg.flag.scale"]
+description = "Help for --scale."
+other = "Frame dimensions as width:height"
+
+["ffmpeg.flag.fps_max"]
+description = "Help for --fps-max."
+other = "Maximum output frame rate"
+
+["ffmpeg.flag.fps_mode"]
+description = "Help for --fps-mode."
+other = "Video frame rate synchronization mode"
+
+["ffmpeg.flag.force_fps"]
+description = "Help for --force-fps."
+other = "Force the selected frame rate without best-match selection"
+
+["ffmpeg.flag.aspect"]
+description = "Help for --aspect."
+other = "Display aspect ratio such as 16:9 or 4:3"
+
+["ffmpeg.flag.autorotate"]
+description = "Help for --autorotate."
+other = "Enable or disable automatic rotation filters"
+
+["ffmpeg.flag.autoscale"]
+description = "Help for --autoscale."
+other = "Enable or disable automatic scale filter insertion"
+
+["ffmpeg.flag.apply_cropping"]
+description = "Help for --apply-cropping."
+other = "Cropping policy such as all, none, or container"
+
+["ffmpeg.flag.pass_log_file"]
+description = "Help for --pass-log-file."
+other = "Filename prefix for two-pass analysis logs"
+
+["ffmpeg.flag.subtitle"]
+description = "Help for --subtitle."
+other = "External subtitle file to mux"
+
+["ffmpeg.flag.fix_sub_duration"]
+description = "Help for --fix-sub-duration."
+other = "Fix subtitle packet durations"
+
+["ffmpeg.flag.fix_sub_duration_heartbeat"]
+description = "Help for --fix-sub-duration-heartbeat."
+other = "Use the video stream as heartbeat for subtitle duration fixing"
+
+["ffmpeg.flag.canvas_size"]
+description = "Help for --canvas-size."
+other = "Subtitle canvas dimensions such as 1920x1080"
+
+["ffmpeg.flag.language"]
+description = "Help for --language."
+other = "Three-letter subtitle language metadata tag"
+
+["ffmpeg.flag.stream"]
+description = "Help for --stream."
+other = "Stream specifier such as 0:s:0 or t:0"
+
+["ffmpeg.flag.metadata_tag"]
+description = "Help for --tag on metadata or generate."
+other = "Metadata assignment formatted as key=value"
+
+["ffmpeg.flag.keep_metadata"]
+description = "Help for --keep-metadata."
+other = "Metadata key to preserve when re-encoding"
+
+["ffmpeg.flag.map_metadata"]
+description = "Help for --map-metadata."
+other = "Metadata mapping specifier"
+
+["ffmpeg.flag.map_chapters"]
+description = "Help for --map-chapters."
+other = "Input index whose chapters are copied"
+
+["ffmpeg.flag.disposition"]
+description = "Help for --disposition."
+other = "Stream disposition formatted as stream=value"
+
+["ffmpeg.flag.timestamp"]
+description = "Help for --timestamp."
+other = "Recording timestamp or now"
+
+["ffmpeg.flag.display_rotation"]
+description = "Help for --display-rotation."
+other = "Counter-clockwise display rotation in degrees"
+
+["ffmpeg.flag.display_hflip"]
+description = "Help for --display-hflip."
+other = "Set horizontal display flip metadata"
+
+["ffmpeg.flag.display_vflip"]
+description = "Help for --display-vflip."
+other = "Set vertical display flip metadata"
+
+["ffmpeg.flag.stereo3d"]
+description = "Help for --stereo3d."
+other = "Stereoscopic 3D layout metadata"
+
+["ffmpeg.flag.mastering_display"]
+description = "Help for --mastering-display."
+other = "SMPTE2084 mastering display color volume metadata"
+
+["ffmpeg.flag.content_light"]
+description = "Help for --content-light."
+other = "SMPTE2084 MaxCLL and MaxFALL metadata"
+
+["ffmpeg.flag.timecode"]
+description = "Help for --timecode."
+other = "Initial timecode value such as 01:02:03:04"
+
+["ffmpeg.flag.attach_file"]
+description = "Help for --file on attachment add."
+other = "File to embed as an attachment"
+
+["ffmpeg.flag.mime_type"]
+description = "Help for --mime-type."
+other = "MIME type metadata for the embedded attachment"
+
+["ffmpeg.flag.video_source"]
+description = "Help for --video-source."
+other = "Lavfi video source expression such as testsrc=duration=1"
+
+["ffmpeg.flag.audio_source"]
+description = "Help for --audio-source."
+other = "Lavfi audio source expression such as sine=frequency=440:duration=1"
+
+# --- Shared tuning flags ---
+
+["ffmpeg.flag.report_file"]
+description = "Help for --report-file."
+other = "Write a full ffmpeg diagnostic report to this path"
+
+["ffmpeg.flag.log_level"]
+description = "Help for --log-level."
+other = "Set ffmpeg logging verbosity"
+
+["ffmpeg.flag.stats"]
+description = "Help for --stats."
+other = "Enable periodic encoding statistics"
+
+["ffmpeg.flag.stats_period"]
+description = "Help for --stats-period."
+other = "Update interval in seconds for stats and progress"
+
+["ffmpeg.flag.progress"]
+description = "Help for --progress."
+other = "Return parsed machine-readable encoding progress"
+
+["ffmpeg.flag.benchmark"]
+description = "Help for --benchmark."
+other = "Include CPU, wall time, and peak memory metrics"
+
+["ffmpeg.flag.benchmark_all"]
+description = "Help for --benchmark-all."
+other = "Include per-task benchmark timings"
+
+["ffmpeg.flag.max_alloc"]
+description = "Help for --max-alloc."
+other = "Maximum bytes for a single memory allocation"
+
+["ffmpeg.flag.cpu_flags"]
+description = "Help for --cpu-flags."
+other = "Force specific CPU instruction flags"
+
+["ffmpeg.flag.cpu_count"]
+description = "Help for --cpu-count."
+other = "Override detected CPU thread count"
+
+["ffmpeg.flag.time_limit"]
+description = "Help for --time-limit."
+other = "Maximum CPU user time in seconds"
+
+["ffmpeg.flag.ignore_unknown"]
+description = "Help for --ignore-unknown."
+other = "Ignore streams with unknown type"
+
+["ffmpeg.flag.copy_unknown"]
+description = "Help for --copy-unknown."
+other = "Allow copying streams with unknown type"
+
+["ffmpeg.flag.recast_media"]
+description = "Help for --recast-media."
+other = "Allow forcing a decoder of another media type"
+
+["ffmpeg.flag.find_stream_info"]
+description = "Help for --find-stream-info."
+other = "Enable or disable stream probing heuristics"
+
+["ffmpeg.flag.filter_threads"]
+description = "Help for --filter-threads."
+other = "Number of threads for simple filtergraphs"
+
+["ffmpeg.flag.filter_buffered_frames"]
+description = "Help for --filter-buffered-frames."
+other = "Maximum buffered frames in a filtergraph"
+
+["ffmpeg.flag.filter_complex_threads"]
+description = "Help for --filter-complex-threads."
+other = "Number of threads for complex filtergraphs"
+
+["ffmpeg.flag.auto_conversion_filters"]
+description = "Help for --auto-conversion-filters."
+other = "Enable or disable automatic format conversion filters"
+
+["ffmpeg.flag.reinit_filter"]
+description = "Help for --reinit-filter."
+other = "Reinitialize filtergraph when input parameters change"
+
+["ffmpeg.flag.drop_changed"]
+description = "Help for --drop-changed."
+other = "Drop frames when input parameters change"
+
+["ffmpeg.flag.discard"]
+description = "Help for --discard."
+other = "Input packet discard policy"
+
+["ffmpeg.flag.copy_ts"]
+description = "Help for --copy-ts."
+other = "Preserve input timestamps"
+
+["ffmpeg.flag.start_at_zero"]
+description = "Help for --start-at-zero."
+other = "Shift copied timestamps to start at zero"
+
+["ffmpeg.flag.copy_tb"]
+description = "Help for --copy-tb."
+other = "Input stream time base mode when copying (-1, 0, or 1)"
+
+["ffmpeg.flag.dts_delta_threshold"]
+description = "Help for --dts-delta-threshold."
+other = "Timestamp discontinuity delta threshold"
+
+["ffmpeg.flag.dts_error_threshold"]
+description = "Help for --dts-error-threshold."
+other = "Timestamp discontinuity error threshold"
+
+["ffmpeg.flag.frame_drop_threshold"]
+description = "Help for --frame-drop-threshold."
+other = "Frame drop threshold"
+
+["ffmpeg.flag.copy_inkf"]
+description = "Help for --copy-inkf."
+other = "Copy initial non-keyframes before the first keyframe"
+
+["ffmpeg.flag.copy_prior_ss"]
+description = "Help for --copy-prior-ss."
+other = "Copy or discard frames before start time"
+
+["ffmpeg.flag.time_base"]
+description = "Help for --time-base."
+other = "Output stream time base hint"
+
+["ffmpeg.flag.enc_time_base"]
+description = "Help for --enc-time-base."
+other = "Encoder time base setting"
+
+["ffmpeg.flag.thread_queue_size"]
+description = "Help for --thread-queue-size."
+other = "Maximum queued packets per stream on the muxer"
+
+["ffmpeg.flag.mux_delay"]
+description = "Help for --mux-delay."
+other = "Maximum demux-decode delay in seconds"
+
+["ffmpeg.flag.mux_preload"]
+description = "Help for --mux-preload."
+other = "Initial demux-decode delay in seconds"
+
+["ffmpeg.flag.max_muxing_queue_size"]
+description = "Help for --max-muxing-queue-size."
+other = "Maximum packets buffered during muxer initialization"
+
+["ffmpeg.flag.muxing_queue_data_threshold"]
+description = "Help for --muxing-queue-data-threshold."
+other = "Byte threshold for enforcing max muxing queue size"
+
+["ffmpeg.flag.read_rate"]
+description = "Help for --read-rate."
+other = "Limit input read speed relative to native rate"
+
+["ffmpeg.flag.read_rate_initial_burst"]
+description = "Help for --read-rate-initial-burst."
+other = "Initial seconds of input read before pacing applies"
+
+["ffmpeg.flag.read_rate_catchup"]
+description = "Help for --read-rate-catchup."
+other = "Temporary catchup rate when input lags"
+
+["ffmpeg.flag.init_hw_device"]
+description = "Help for --init-hw-device."
+other = "Initialize a hardware acceleration device"
+
+["ffmpeg.flag.filter_hw_device"]
+description = "Help for --filter-hw-device."
+other = "Select the initialized hardware device for filters"
+
+["ffmpeg.flag.hwaccel"]
+description = "Help for --hwaccel."
+other = "Hardware accelerated decoding method"
+
+["ffmpeg.flag.hwaccel_device"]
+description = "Help for --hwaccel-device."
+other = "Device path or index for hardware decoding"
+
+["ffmpeg.flag.hwaccel_output_format"]
+description = "Help for --hwaccel-output-format."
+other = "Pixel format kept on the hardware surface"
+
+["ffmpeg.flag.vaapi_device"]
+description = "Help for --vaapi-device."
+other = "VAAPI render node device path"
+
+["ffmpeg.flag.qsv_device"]
+description = "Help for --qsv-device."
+other = "QSV hardware device path"
+
+# --- Confirmation and dry-run ---
+
+["ffmpeg.confirm.overwrite"]
+description = "Confirmation prompt for overwriting existing output."
+other = "Overwrite the existing output file?"
+
+["ffmpeg.confirm.strip"]
+description = "Confirmation prompt for stripping streams in remux."
+other = "Drop the selected streams from the output?"
+
+["ffmpeg.confirm.strip_audio"]
+description = "Confirmation prompt for stripping audio."
+other = "Remove all audio streams from the output?"
+
+["ffmpeg.confirm.strip_subtitles"]
+description = "Confirmation prompt for stripping subtitles."
+other = "Remove all subtitle streams from the output?"
+
+["ffmpeg.confirm.output"]
+description = "Fact label for output path in confirmation."
+other = "Output"
+
+["ffmpeg.confirm.existing"]
+description = "Fact label for existing files in confirmation."
+other = "Existing"
+
+["ffmpeg.confirm.replace_outputs"]
+description = "Fact value when existing outputs will be replaced."
+other = "Existing output files will be replaced"
+
+["ffmpeg.confirm.choices"]
+description = "Yes/No choices label."
+other = "[y/N]"
+
+["ffmpeg.confirm.yes"]
+description = "Accepted yes answer."
+other = "y"
+
+["ffmpeg.confirm.required"]
+description = "Error when confirmation is needed in non-interactive mode."
+other = "Confirmation is required before overwriting or stripping streams."
+
+["ffmpeg.confirm.declined"]
+description = "Error when the user declines confirmation."
+other = "Operation cancelled."
+
+["ffmpeg.confirm.hint"]
+description = "Hint for confirmation required."
+other = "Pass --force to confirm in non-interactive mode."
+
+["ffmpeg.pending.execute"]
+description = "Dry-run pending check for ffmpeg execution."
+other = "ffmpeg will process the inputs and write the output during execution."
+
+["ffmpeg.pending.confirm"]
+description = "Dry-run pending check when confirmation is still required."
+other = "Confirmation is required unless --force is passed."
+
+# --- Human text ---
+
+["ffmpeg.text.wrote"]
+description = "Human output line after writing a file."
+other = "Wrote {{.Path}}"
+
+["ffmpeg.text.planned"]
+description = "Human output line during dry run."
+other = "Planned output {{.Path}}"
+
+["ffmpeg.text.count"]
+description = "Human output line showing item count."
+one = "{{.Count}} item"
+other = "{{.Count}} items"
+
+["ffmpeg.text.inspected"]
+description = "Human output line after inspect."
+other = "Format {{.Format}} ({{.Streams}} streams)"
+
+["ffmpeg.text.verified"]
+description = "Human output line after verify."
+other = "Verified {{.Path}}"
+
+# --- Errors and hints ---
+
+["ffmpeg.error.prerequisite"]
+description = "Error when ffmpeg is missing or too old."
+other = "ffmpeg is missing or older than the required version."
+
+["ffmpeg.hint.prerequisite"]
+description = "Hint when ffmpeg is missing."
+other = "Install ffmpeg {{.Version}} or newer and ensure it is on PATH."
+
+["ffmpeg.error.file"]
+description = "Error when an input file does not exist."
+other = "Media file not found: {{.Path}}"
+
+["ffmpeg.hint.file"]
+description = "Hint when a file is missing."
+other = "Check the file path and ensure the file exists."
+
+["ffmpeg.error.invalid_media"]
+description = "Error when ffmpeg cannot parse the input media."
+other = "Input file is corrupt or not a recognized media format."
+
+["ffmpeg.hint.invalid_media"]
+description = "Hint for invalid media."
+other = "Verify the file is intact or pass --input-format for raw streams."
+
+["ffmpeg.error.codec"]
+description = "Error when an encoder or decoder is unknown."
+other = "Requested codec is not supported by this ffmpeg build."
+
+["ffmpeg.hint.codec"]
+description = "Hint for unknown codec."
+other = "Run ncly ffmpeg list codecs --kind encoders to see supported codecs."
+
+["ffmpeg.error.format"]
+description = "Error when a container format is unknown."
+other = "Requested container format or file extension is not recognized."
+
+["ffmpeg.hint.format"]
+description = "Hint for unknown format."
+other = "Run ncly ffmpeg list formats or pass --format explicitly."
+
+["ffmpeg.error.filter"]
+description = "Error when a filtergraph is invalid."
+other = "Filter name or filtergraph expression is invalid."
+
+["ffmpeg.hint.filter"]
+description = "Hint for invalid filter."
+other = "Run ncly ffmpeg list filters and check the filtergraph syntax."
+
+["ffmpeg.error.stream"]
+description = "Error when a stream or attachment specifier matches nothing."
+other = "Requested stream or attachment was not found in the input."
+
+["ffmpeg.hint.stream"]
+description = "Hint for missing stream."
+other = "Run ncly ffmpeg inspect to check available stream indices."
+
+["ffmpeg.error.mux"]
+description = "Error when codecs are incompatible with the container."
+other = "Selected codec or stream parameters are incompatible with the output container."
+
+["ffmpeg.hint.mux"]
+description = "Hint for incompatible muxer."
+other = "Choose a compatible codec or container format."
+
+["ffmpeg.error.hwaccel"]
+description = "Error when a hardware acceleration device cannot be initialized."
+other = "Requested hardware acceleration device is unavailable on this host."
+
+["ffmpeg.hint.hwaccel"]
+description = "Hint for unavailable hwaccel."
+other = "Run ncly ffmpeg list hwaccels or omit hardware acceleration flags."
+
+["ffmpeg.error.error_rate"]
+description = "Error when media decoding fails integrity checks."
+other = "Stream decode errors exceeded the allowed threshold."
+
+["ffmpeg.hint.error_rate"]
+description = "Hint for decode error rate exceeded."
+other = "Inspect the source file for corruption or raise --max-error-rate."
+
+["ffmpeg.error.device"]
+description = "Error when a device does not support listing endpoints."
+other = "This device driver does not support listing endpoints."
+
+["ffmpeg.hint.device"]
+description = "Hint for unsupported device listing."
+other = "Run ncly ffmpeg list formats --kind devices to choose a supported device."
+
+["ffmpeg.error.usage"]
+description = "Generic usage error."
+other = "Invalid arguments for {{.Command}}."
+
+["ffmpeg.error.usage_detail"]
+description = "Usage error with detail."
+other = "Invalid ffmpeg arguments: {{.Detail}}"
+
+["ffmpeg.error.field"]
+description = "Usage error naming one field."
+other = "Invalid value for {{.Field}}."
+
+["ffmpeg.hint.usage"]
+description = "Generic usage hint."
+other = "Run ncly describe {{.Command}} --json to see valid flags."
+
+["ffmpeg.hint.required"]
+description = "Hint for a missing required field."
+other = "Provide a value for {{.Field}}."
+
+["ffmpeg.hint.regular"]
+description = "Hint when input is not a regular file."
+other = "Pass a path to an existing regular file for {{.Field}}."
+
+["ffmpeg.hint.output_file"]
+description = "Hint when output is not a regular local file."
+other = "Pass a regular local file path for {{.Field}}."
+
+["ffmpeg.hint.output_directory"]
+description = "Hint when output directory does not exist."
+other = "Ensure the parent directory exists and the path is not a directory."
+
+["ffmpeg.hint.distinct_input_output"]
+description = "Hint when input and output refer to the same file."
+other = "Choose an output path different from the input file."
+
+["ffmpeg.hint.distinct_paths"]
+description = "Hint when two paths refer to the same file."
+other = "Choose distinct paths for input and output files."
+
+["ffmpeg.hint.output_pattern_input"]
+description = "Hint when a frame pattern would overwrite the input."
+other = "Choose a frame output pattern that does not match the input file."
+
+["ffmpeg.hint.nul"]
+description = "Hint for NUL bytes in arguments."
+other = "Remove NUL bytes from command arguments."
+
+["ffmpeg.hint.integer"]
+description = "Hint for non-integer flag value."
+other = "Pass a whole number for {{.Field}}."
+
+["ffmpeg.hint.number"]
+description = "Hint for non-numeric flag value."
+other = "Pass a numeric value for {{.Field}}."
+
+["ffmpeg.hint.positive"]
+description = "Hint for non-positive number."
+other = "Pass a value greater than zero for {{.Field}}."
+
+["ffmpeg.hint.non_negative"]
+description = "Hint for negative number."
+other = "Pass zero or a positive value for {{.Field}}."
+
+["ffmpeg.hint.choice"]
+description = "Hint listing allowed enum choices."
+other = "Choose one of these values for {{.Field}}: {{.Values}}"
+
+["ffmpeg.hint.copy_tb"]
+description = "Hint for invalid copy-tb."
+other = "Use -1, 0, or 1 for --copy-tb."
+
+["ffmpeg.hint.vstats_version"]
+description = "Hint for invalid vstats-version."
+other = "Use 1 or 2 for --vstats-version."
+
+["ffmpeg.hint.error_rate_range"]
+description = "Hint for invalid max-error-rate."
+other = "Pass a number between 0.0 and 1.0 for --max-error-rate."
+
+["ffmpeg.hint.stream_loop"]
+description = "Hint for invalid stream-loop usage."
+other = "Pass exactly one --input when using --stream-loop."
+
+["ffmpeg.hint.disposition"]
+description = "Hint for invalid disposition format."
+other = "Format --disposition as stream=value such as a:0=default."
+
+["ffmpeg.hint.generate_source"]
+description = "Hint when generate lacks a source."
+other = "Set --video-source, --audio-source, or both."
+
+["ffmpeg.hint.duration"]
+description = "Hint for invalid duration or timestamp."
+other = "Use seconds or HH:MM:SS for timestamps and durations."
+
+["ffmpeg.hint.pixel_format"]
+description = "Hint for unknown pixel format."
+other = "Run ncly ffmpeg list pixel-formats to see valid names."
+
+["ffmpeg.hint.sample_format"]
+description = "Hint for unknown sample format."
+other = "Run ncly ffmpeg list sample-formats to see valid names."
+
+["ffmpeg.hint.channel_layout"]
+description = "Hint for unknown channel layout."
+other = "Run ncly ffmpeg list channel-layouts to see valid layouts."
+
+["ffmpeg.hint.rate_or_fps_max"]
+description = "Hint when both --rate and --fps-max are provided."
+other = "Pass either --rate or --fps-max, not both."
+
+["ffmpeg.hint.time_base"]
+description = "Hint for an invalid encoder time base."
+other = "Use 0, demux, filter, or a positive ratio for --enc-time-base."
+
+["ffmpeg.error.runtime"]
+description = "Generic runtime failure."
+other = "ffmpeg failed to complete the operation."
+
+["ffmpeg.hint.runtime"]
+description = "Hint for runtime failure."
+other = "Inspect the inputs and options, then run ncly ffmpeg inspect on the source file."
