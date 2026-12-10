@@ -414,7 +414,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:44"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:45"
 
 [[jobs]]
 id = "encode-filters-decomb"
@@ -426,7 +426,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:59"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:61"
 
 [[jobs]]
 id = "encode-filters-disable"
@@ -438,7 +438,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:76"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:79"
 
 # --- Transcoding: subtitles ---
 
@@ -452,7 +452,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:94"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:97"
 
 [[jobs]]
 id = "encode-subtitles-lang-all"
@@ -464,7 +464,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:111"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:114"
 
 [[jobs]]
 id = "encode-subtitles-first-native"
@@ -476,7 +476,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:127"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:130"
 
 [[jobs]]
 id = "encode-subtitles-srt"
@@ -488,7 +488,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:145"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:148"
 
 [[jobs]]
 id = "encode-subtitles-ssa"
@@ -500,7 +500,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:162"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:165"
 
 # --- Internal tuning flags ---
 

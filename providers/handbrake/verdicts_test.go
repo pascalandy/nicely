@@ -93,6 +93,13 @@ func TestFakeBinaryFailureVerdicts(t *testing.T) {
 			wantExit: 1,
 		},
 		{
+			name:     "scan missing nested fields",
+			script:   `printf 'Version: {"Version":{"Major":1,"Minor":11,"Point":2}}\nJSON Title Set: {"TitleList":[{"Index":1,"Path":"/a.mkv","Container":"mkv","VideoCodec":"h264","Geometry":{"Width":320,"Height":240},"AudioList":[{}]}]}\n'`,
+			args:     []string{"scan", in},
+			wantCode: "RUNTIME",
+			wantExit: 1,
+		},
+		{
 			name:     "drifted preset list",
 			script:   `printf 'changed output\n' >&2`,
 			args:     []string{"preset", "list"},
@@ -218,5 +225,46 @@ func TestQueueConflictsRejected(t *testing.T) {
 	}
 	for _, q := range []string{dupQueue, crossQueue} {
 		assertFakeFailure(t, `echo "HandBrake test"`, "USAGE_INVALID", 2, "queue", "run", q, "--dry-run")
+	}
+}
+
+func TestForcedQueuePublishRollback(t *testing.T) {
+	dir := t.TempDir()
+	in := filepath.Join(dir, "clip.mkv")
+	out1 := filepath.Join(dir, "out1.mkv")
+	out2 := filepath.Join(dir, "out2.mkv")
+	if err := os.WriteFile(in, []byte("sample"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(out1, []byte("original-destination"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	qFile := filepath.Join(dir, "queue.json")
+	body := `[{"Job":{"Source":{"Path":"` + in + `"},"Destination":{"File":"` + out1 + `"}}},{"Job":{"Source":{"Path":"` + in + `"},"Destination":{"File":"` + out2 + `"}}}]`
+	if err := os.WriteFile(qFile, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// Fake binary writes both staged outputs, then creates a directory at out2 before exit.
+	script := `
+qpath=""
+while [ $# -gt 0 ]; do
+	if [ "$1" = "--queue-import-file" ]; then
+		qpath="$2"
+		shift 2
+		continue
+	fi
+	shift
+done
+for f in $(/usr/bin/grep -oE '"File":"[^"]+"' "$qpath" | /usr/bin/sed 's/"File":"//;s/"$//'); do
+	printf 'encoded-bytes' > "$f"
+	printf 'Encode done!\n' >&2
+done
+/usr/bin/mkdir -p "` + out2 + `"
+printf 'HandBrake has exited.\n' >&2
+`
+	assertFakeFailure(t, script, "RUNTIME", 1, "queue", "run", qFile, "--force")
+	got, err := os.ReadFile(out1)
+	if err != nil || string(got) != "original-destination" {
+		t.Fatalf("forced queue failure overwrote out1: got %q (%v), want original-destination", got, err)
 	}
 }

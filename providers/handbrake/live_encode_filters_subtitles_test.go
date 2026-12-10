@@ -30,50 +30,53 @@ func TestLiveEncodeFiltersPrimary(t *testing.T) {
 
 func TestLiveEncodeFiltersAlt(t *testing.T) {
 	r := newLiveRun(t)
-	in, _, _ := r.sampleMKV(t)
+	in := r.interlacedMKV(t)
+	base := r.path("filters-alt-base.mkv")
 	out := r.path("filters-alt.mkv")
+	r.encodeOK(t, in, base, "--encoder", "x264", "--encoder-preset", "ultrafast", "--quality", "28")
 	r.encodeOK(t, in, out,
-		"--encoder", "x264", "--quality", "28",
+		"--encoder", "x264", "--encoder-preset", "ultrafast", "--quality", "28",
 		"--bwdif", "bob",
 		"--nlmeans", "ultralight", "--nlmeans-tune", "film",
 		"--lapsharp", "light", "--lapsharp-tune", "film",
 	)
-	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
-	liveEqual(t, scanned.Titles[0].Width, 320)
-	liveEqual(t, scanned.Titles[0].Height, 240)
+	if r.videoMD5(t, out) == r.videoMD5(t, base) {
+		t.Fatal("bwdif/nlmeans/lapsharp filters produced identical video to unfiltered control")
+	}
 }
 
 func TestLiveEncodeFiltersDecomb(t *testing.T) {
 	r := newLiveRun(t)
-	in, _, _ := r.sampleMKV(t)
+	in := r.interlacedMKV(t)
+	base := r.path("filters-decomb-base.mkv")
 	out := r.path("filters-decomb.mkv")
+	r.encodeOK(t, in, base, "--encoder", "x264", "--encoder-preset", "ultrafast", "--quality", "28")
 	r.encodeOK(t, in, out,
-		"--encoder", "x264", "--quality", "28",
+		"--encoder", "x264", "--encoder-preset", "ultrafast", "--quality", "28",
 		"--comb-detect", "default",
 		"--decomb", "bob",
 	)
-	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
-	liveEqual(t, scanned.Titles[0].Width, 320)
-	liveEqual(t, scanned.Titles[0].Height, 240)
+	if r.videoMD5(t, out) == r.videoMD5(t, base) {
+		t.Fatal("comb-detect/decomb filters produced identical video to unfiltered control")
+	}
 }
 
 func TestLiveEncodeFiltersDisable(t *testing.T) {
 	r := newLiveRun(t)
-	in, _, _ := r.sampleMKV(t)
+	in := r.interlacedMKV(t)
+	base := r.path("filters-preset-base.mkv")
 	out := r.path("filters-disable.mkv")
+	r.encodeOK(t, in, base, "--preset", "Fast 1080p30", "--encoder-preset", "ultrafast")
 	r.encodeOK(t, in, out,
-		"--encoder", "x264", "--quality", "28",
+		"--preset", "Fast 1080p30", "--encoder-preset", "ultrafast",
 		"--no-comb-detect", "--no-deinterlace", "--no-bwdif",
 		"--no-decomb", "--no-detelecine", "--no-hqdn3d",
 		"--no-nlmeans", "--no-chroma-smooth", "--no-unsharp",
 		"--no-lapsharp", "--no-deblock", "--no-grayscale",
 	)
-	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
-	liveEqual(t, scanned.Titles[0].Width, 320)
-	liveEqual(t, scanned.Titles[0].Height, 240)
+	if r.videoMD5(t, out) == r.videoMD5(t, base) {
+		t.Fatal("filter disable flags produced identical video to preset default filters")
+	}
 }
 
 func TestLiveEncodeSubtitlesTracks(t *testing.T) {

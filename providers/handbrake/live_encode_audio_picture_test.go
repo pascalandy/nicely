@@ -133,9 +133,9 @@ func TestLiveEncodePictureCustomDisplay(t *testing.T) {
 		"--keep-display-aspect", "--no-itu-par",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	if scanned.Titles[0].PARNum == scanned.Titles[0].PARDen {
-		t.Fatalf("expected non-square PAR from --display-width 480, got %d:%d", scanned.Titles[0].PARNum, scanned.Titles[0].PARDen)
-	}
+	// Omitting --display-width yields 270x240; --display-width 640 yields 320x142.
+	liveEqual(t, scanned.Titles[0].Width, 320)
+	liveEqual(t, scanned.Titles[0].Height, 190)
 }
 
 func TestLiveEncodePictureCustomPAR(t *testing.T) {

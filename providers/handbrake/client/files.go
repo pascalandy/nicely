@@ -172,6 +172,13 @@ func (s *stagedOutput) publish(allowOverwrite bool) (int64, error) {
 	return size, nil
 }
 
+type publishRecord struct {
+	staged   *stagedOutput
+	backup   string
+	backedUp bool
+	moved    bool
+}
+
 func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
 	for _, s := range outputs {
 		if _, err := s.preparePublish(); err != nil {
@@ -179,13 +186,7 @@ func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
 		}
 	}
 	if allowOverwrite {
-		for _, s := range outputs {
-			if err := os.Rename(s.path, s.dest); err != nil {
-				return &RuntimeError{Reason: "could not publish handbrake output"}
-			}
-			s.moved = true
-		}
-		return nil
+		return publishAllOverwrite(outputs)
 	}
 	linked := make([]string, 0, len(outputs))
 	for _, s := range outputs {
@@ -206,6 +207,57 @@ func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
 	for _, s := range outputs {
 		s.moved = true
 		_ = os.Remove(s.path)
+	}
+	return nil
+}
+
+func publishAllOverwrite(outputs []*stagedOutput) error {
+	records := make([]publishRecord, 0, len(outputs))
+	rollback := func() {
+		for i := len(records) - 1; i >= 0; i-- {
+			rec := records[i]
+			if rec.moved {
+				if err := os.Rename(rec.staged.dest, rec.staged.path); err != nil {
+					_ = os.Remove(rec.staged.dest)
+				}
+			}
+			if rec.backedUp {
+				_ = os.Rename(rec.backup, rec.staged.dest)
+			}
+		}
+	}
+	for _, s := range outputs {
+		rec := publishRecord{staged: s}
+		info, err := os.Lstat(s.dest)
+		switch {
+		case errors.Is(err, os.ErrNotExist):
+		case err != nil || !info.Mode().IsRegular():
+			rollback()
+			return &RuntimeError{Reason: "could not publish handbrake output"}
+		default:
+			dir, _ := filepath.Split(s.dest)
+			if dir == "" {
+				dir = "."
+			}
+			rec.backup = filepath.Join(dir, ".ncly-handbrake-bak-"+rand.Text())
+			if err := os.Rename(s.dest, rec.backup); err != nil {
+				rollback()
+				return &RuntimeError{Reason: "could not back up handbrake destination"}
+			}
+			rec.backedUp = true
+		}
+		records = append(records, rec)
+		if err := os.Rename(s.path, s.dest); err != nil {
+			rollback()
+			return &RuntimeError{Reason: "could not publish handbrake output"}
+		}
+		records[len(records)-1].moved = true
+	}
+	for _, rec := range records {
+		if rec.backedUp {
+			_ = os.Remove(rec.backup)
+		}
+		rec.staged.moved = true
 	}
 	return nil
 }

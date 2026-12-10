@@ -16,10 +16,20 @@ type rawVersionBlock struct {
 }
 
 type rawDuration struct {
-	Hours   int   `json:"Hours"`
-	Minutes int   `json:"Minutes"`
-	Seconds int   `json:"Seconds"`
-	Ticks   int64 `json:"Ticks"`
+	Hours   int    `json:"Hours"`
+	Minutes int    `json:"Minutes"`
+	Seconds int    `json:"Seconds"`
+	Ticks   *int64 `json:"Ticks"`
+}
+
+func (d rawDuration) valid(requirePositive bool) bool {
+	if d.Ticks == nil || d.Hours < 0 || d.Minutes < 0 || d.Seconds < 0 {
+		return false
+	}
+	if requirePositive {
+		return *d.Ticks > 0
+	}
+	return *d.Ticks >= 0
 }
 
 func (d rawDuration) totalSeconds() int {
@@ -116,20 +126,29 @@ func parseScanJSON(stdout []byte) (ScanResult, error) {
 	}
 	titles := make([]TitleInfo, 0, len(set.TitleList))
 	for _, t := range set.TitleList {
-		if t.Index < 1 || strings.TrimSpace(t.Path) == "" || strings.TrimSpace(t.Container) == "" || strings.TrimSpace(t.VideoCodec) == "" || t.Geometry.Width <= 0 || t.Geometry.Height <= 0 {
+		if t.Index < 1 || strings.TrimSpace(t.Path) == "" || strings.TrimSpace(t.Container) == "" ||
+			strings.TrimSpace(t.VideoCodec) == "" || t.Geometry.Width <= 0 || t.Geometry.Height <= 0 ||
+			t.Geometry.PAR.Num <= 0 || t.Geometry.PAR.Den <= 0 ||
+			t.FrameRate.Num <= 0 || t.FrameRate.Den <= 0 || !t.Duration.valid(true) {
 			return ScanResult{}, malformed("scan title fields")
 		}
 		chapters := make([]ChapterInfo, 0, len(t.ChapterList))
 		for i, ch := range t.ChapterList {
+			if !ch.Duration.valid(false) {
+				return ScanResult{}, malformed("scan chapter duration")
+			}
 			chapters = append(chapters, ChapterInfo{
 				Index:           i + 1,
 				Name:            ch.Name,
 				DurationSeconds: ch.Duration.totalSeconds(),
-				DurationTicks:   ch.Duration.Ticks,
+				DurationTicks:   *ch.Duration.Ticks,
 			})
 		}
 		audio := make([]AudioTrackInfo, 0, len(t.AudioList))
 		for _, a := range t.AudioList {
+			if a.TrackNumber < 1 || strings.TrimSpace(a.CodecName) == "" || a.SampleRate <= 0 || a.ChannelCount <= 0 {
+				return ScanResult{}, malformed("scan audio track")
+			}
 			audio = append(audio, AudioTrackInfo{
 				TrackNumber:   a.TrackNumber,
 				CodecName:     a.CodecName,
@@ -146,6 +165,9 @@ func parseScanJSON(stdout []byte) (ScanResult, error) {
 		}
 		subs := make([]SubtitleTrackInfo, 0, len(t.SubtitleList))
 		for _, s := range t.SubtitleList {
+			if s.TrackNumber < 1 || strings.TrimSpace(s.Format) == "" {
+				return ScanResult{}, malformed("scan subtitle track")
+			}
 			subs = append(subs, SubtitleTrackInfo{
 				TrackNumber:  s.TrackNumber,
 				Format:       s.Format,
@@ -178,7 +200,7 @@ func parseScanJSON(stdout []byte) (ScanResult, error) {
 			FPSNum:            t.FrameRate.Num,
 			FPSDen:            t.FrameRate.Den,
 			DurationSeconds:   t.Duration.totalSeconds(),
-			DurationTicks:     t.Duration.Ticks,
+			DurationTicks:     *t.Duration.Ticks,
 			Crop:              crop,
 			LooseCrop:         loose,
 			InterlaceDetected: t.InterlaceDetected,

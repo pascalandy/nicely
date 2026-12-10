@@ -193,6 +193,34 @@ func (r liveRun) sampleMKV(t *testing.T) (string, string, string) {
 	return out, srt, ssa
 }
 
+func (r liveRun) interlacedMKV(t *testing.T) string {
+	t.Helper()
+	out := r.path("interlaced.mkv")
+	cmd := exec.CommandContext(r.ctx, "ffmpeg", "-nostdin", "-y",
+		"-f", "lavfi", "-i", "testsrc=duration=2:size=320x240:rate=48",
+		"-vf", "tinterlace=interleave_top,format=yuv420p",
+		"-c:v", "libx264", out,
+	)
+	if combined, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("ffmpeg interlaced fixture failed: %v: %s", err, combined)
+	}
+	return out
+}
+
+func (r liveRun) videoMD5(t *testing.T, path string) string {
+	t.Helper()
+	cmd := exec.CommandContext(r.ctx, "ffmpeg", "-nostdin", "-v", "error", "-i", path, "-f", "md5", "-")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("ffmpeg md5 %s failed: %v: %s", path, err, out)
+	}
+	sum := strings.TrimSpace(string(out))
+	if _, ok := strings.CutPrefix(sum, "MD5="); !ok {
+		t.Fatalf("unexpected md5 output for %s: %q", path, sum)
+	}
+	return sum
+}
+
 type liveScanAnswer struct {
 	HandBrakeVersion string `json:"handbrake_version"`
 	MainFeature      int    `json:"main_feature"`
