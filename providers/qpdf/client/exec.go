@@ -3,12 +3,9 @@ package client
 
 import (
 	"context"
-	"fmt"
 	"io"
 	"os"
 	"os/exec"
-	"path/filepath"
-	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -43,24 +40,32 @@ func NewDirect() *Client {
 }
 
 func (c *Client) invoke(ctx context.Context, opts CommonOpts, input string, mode exitMode, output outputMode, operands ...string) (rawResult, []string, error) {
+	if input != "" {
+		if err := ValidateInputFile(input, "input"); err != nil {
+			return rawResult{}, nil, err
+		}
+	}
+	if opts.PasswordFile != "" {
+		if err := ValidateInputFile(opts.PasswordFile, "password-file"); err != nil {
+			return rawResult{}, nil, err
+		}
+	}
 	args, err := BuildCommonArgs(opts)
 	if err != nil {
 		return rawResult{}, nil, err
 	}
 	args = append(args, operands...)
-	var sensitive bool
-	for _, arg := range args {
-		if arg != "" && arg[0] == '@' {
-			return rawResult{}, nil, &UsageError{Reason: "qpdf argument files are unsupported"}
+	inline, sensitive, err := passwordArguments(args)
+	if err != nil {
+		return rawResult{}, nil, err
+	}
+	if inline {
+		path, err := writeArgumentFile(args)
+		if err != nil {
+			return rawResult{}, nil, err
 		}
-		if strings.IndexByte(arg, 0) >= 0 {
-			return rawResult{}, nil, &UsageError{Reason: "qpdf arguments cannot contain a NUL byte"}
-		}
-		name, _, _ := strings.Cut(arg, "=")
-		switch name {
-		case "--password", "--password-file", "--encryption-file-password", "--owner-password", "--user-password":
-			sensitive = true
-		}
+		defer func() { _ = os.Remove(path) }()
+		args = []string{"@" + path}
 	}
 	p := wrap.Program{
 		Name: "qpdf", Args: args, Env: map[string]string{"LC_ALL": "C"},
@@ -133,6 +138,7 @@ type WriteResult struct {
 	Output      string
 	Pass1Output string
 	Warnings    []string
+	Progress    []string
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
@@ -156,7 +162,7 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replac
 		args := append([]string{fileArg(req.Input)}, flags...)
 		return c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
 	}
-	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
+	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
 	}
 	input := fileArg(req.Input)
@@ -174,83 +180,42 @@ func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, flag
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
+	if err := validateWritePaths(req.Input, req.Output); err != nil {
+		return WriteResult{}, err
+	}
 	args := append([]string{fileArg(req.Input)}, flags...)
 	return c.runWrite(ctx, req, req.Output, append(args, fileArg(req.Output)))
 }
 
 func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, args []string) (WriteResult, error) {
-	temp, err := stageOutput(req.Output)
+	staged, err := stageOutput(req.Output)
 	if err != nil {
 		return WriteResult{}, err
 	}
-	defer func() { _ = os.Remove(temp) }()
-	result, err := c.runWrite(ctx, req, req.Output, append(args, fileArg(temp)))
+	defer staged.cleanup()
+	if err := staged.closeForQPDF(); err != nil {
+		return WriteResult{}, err
+	}
+	result, err := c.runWrite(ctx, req, req.Output, append(args, fileArg(staged.file.Name())))
 	if err != nil {
 		return WriteResult{}, err
 	}
-	if err := publishOutput(temp, req.Output); err != nil {
+	if err := staged.publish(); err != nil {
 		return WriteResult{}, err
 	}
 	return result, nil
 }
 
 func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, output string, args []string) (WriteResult, error) {
-	_, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, discardOutput, args...)
+	capture := discardOutput
+	if req.Common.Progress {
+		capture = smallOutput
+	}
+	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, capture, args...)
 	if err != nil {
 		return WriteResult{}, err
 	}
-	return WriteResult{Output: output, Warnings: warnings}, nil
-}
-
-func stageOutput(dest string) (string, error) {
-	dir, _ := filepath.Split(dest)
-	if dir == "" {
-		dir = "."
-	}
-	f, err := os.CreateTemp(dir, ".ncly-qpdf-*")
-	if err != nil {
-		return "", &RuntimeError{Reason: "could not stage qpdf output"}
-	}
-	if err := f.Close(); err != nil {
-		_ = os.Remove(f.Name())
-		return "", &RuntimeError{Reason: "could not close staged qpdf output"}
-	}
-	return f.Name(), nil
-}
-
-func publishOutput(temp, dest string) error {
-	if err := os.Rename(temp, dest); err != nil {
-		return &RuntimeError{Reason: "could not install qpdf output"}
-	}
-	return nil
-}
-
-// ValidateDistinctPaths rejects paths that name the same file, including aliases.
-func ValidateDistinctPaths(first, second, field string) error {
-	if first == "" || second == "" {
-		return nil
-	}
-	a, aErr := os.Stat(first)
-	b, bErr := os.Stat(second)
-	match := first == second || aErr == nil && bErr == nil && os.SameFile(a, b)
-	aDir, aName := filepath.Split(first)
-	bDir, bName := filepath.Split(second)
-	if match || aName == bName && sameDirectory(aDir, bDir) {
-		return &UsageError{Name: field, HintKey: "distinct_paths", Reason: "qpdf input and output paths must be distinct"}
-	}
-	return nil
-}
-
-func sameDirectory(first, second string) bool {
-	if first == "" {
-		first = "."
-	}
-	if second == "" {
-		second = "."
-	}
-	a, aErr := os.Stat(first)
-	b, bErr := os.Stat(second)
-	return aErr == nil && bErr == nil && os.SameFile(a, b)
+	return WriteResult{Output: output, Warnings: warnings, Progress: writeProgress(req.Common, output, raw.stdout)}, nil
 }
 
 func missing(name string) *UsageError {
@@ -267,33 +232,4 @@ func fileArg(path string) string {
 
 func malformed(output string) *RuntimeError {
 	return &RuntimeError{Reason: "qpdf returned malformed " + output}
-}
-
-func writeAtomicBytes(dest string, data []byte) error {
-	f, err := os.CreateTemp(filepath.Dir(dest), ".qpdf-*")
-	if err != nil {
-		return err
-	}
-	name := f.Name()
-	renamed := false
-	defer func() {
-		_ = f.Close()
-		if !renamed {
-			_ = os.Remove(name)
-		}
-	}()
-	if _, err := f.Write(data); err != nil {
-		return err
-	}
-	if err := f.Sync(); err != nil {
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	if err := os.Rename(name, dest); err != nil {
-		return fmt.Errorf("install output: %w", err)
-	}
-	renamed = true
-	return nil
 }

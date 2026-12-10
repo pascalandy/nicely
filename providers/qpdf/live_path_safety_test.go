@@ -1,0 +1,107 @@
+package qpdf
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+func TestLiveStagedWriteModeAndSymlink(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, output := r.pdf(t), r.path("mode.pdf")
+	control := r.path("mode-control")
+	if err := os.WriteFile(control, nil, 0o666); err != nil {
+		t.Fatal(err)
+	}
+	r.write(t, "rewrite", pdf, output)
+	liveEqual(t, livePerm(t, output), livePerm(t, control))
+	if err := os.Chmod(output, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	r.write(t, "rewrite", pdf, output, "--force")
+	liveEqual(t, livePerm(t, output), 0o640)
+
+	target := filepath.Join("real", "rewritten.pdf")
+	if err := os.Mkdir(r.path("real"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	link := r.path("rewrite-link.pdf")
+	liveSymlink(t, target, link)
+	r.write(t, "rewrite", pdf, link, "--force")
+	liveCheckLink(t, link, target)
+	liveEqual(t, r.pageCount(t, r.path(target)), 3)
+
+	attached := r.attachedPDF(t, pdf, liveAttachmentID)
+	attachmentTarget := r.path("real/attachment.bin")
+	link = r.path("attachment-link.bin")
+	liveSymlink(t, attachmentTarget, link)
+	if err := os.WriteFile(attachmentTarget, []byte("previous attachment"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	r.write(t, "attachment export", attached, link, "--attachment-id=report", "--force")
+	liveCheckLink(t, link, attachmentTarget)
+	if got := liveReadFile(t, attachmentTarget); !bytes.Equal(got, livePayload()) {
+		t.Fatalf("attachment target contains %v, want %v", got, livePayload())
+	}
+	liveEqual(t, livePerm(t, attachmentTarget), 0o640)
+}
+
+func TestLiveFilePathSafety(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	alias := r.path("alias.pdf")
+	liveSymlink(t, pdf, alias)
+	problem := r.fail(t, "USAGE_INVALID", 2, "rewrite", pdf, alias, "--force")
+	if !bytes.Contains([]byte(problem.Hint), []byte("--replace-input")) ||
+		!bytes.Contains([]byte(problem.Hint), []byte("--force")) {
+		t.Fatalf("same-file error lacks both flags: %s", problem.Hint)
+	}
+	r.fail(t, "USAGE_INVALID", 2, "rewrite", pdf, "-", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "rewrite", r.dir, r.path("out.pdf"))
+
+	liveWriteFile(t, r.path("@report.pdf"), liveReadFile(t, pdf))
+	liveEqual(t, r.pageCount(t, "@report.pdf"), 3)
+
+	template := r.path("report[1].pdf")
+	conflict := liveWriteFile(t, r.path("report[1]-1.pdf"), []byte("keep until forced"))
+	r.fail(t, "CONFIRMATION_REQUIRED", 2, "page", "split", pdf, template)
+	got := liveDecode[struct {
+		Files    []string
+		Progress []string
+	}](t, r.qpdf(t, "page", "split", pdf, template, "--force", "--progress"))
+	want := []string{conflict, r.path("report[1]-2.pdf"), r.path("report[1]-3.pdf")}
+	if !slices.Equal(got.Files, want) {
+		t.Fatalf("split files = %v, want %v", got.Files, want)
+	}
+	liveEqual(t, r.pageCount(t, conflict), 1)
+	if !slices.Contains(got.Progress, "qpdf: "+template+": write progress: 100%") {
+		t.Fatalf("split progress = %q, want a 100%% line", got.Progress)
+	}
+}
+
+func liveSymlink(t *testing.T, target, path string) {
+	t.Helper()
+	if err := os.Symlink(target, path); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func liveCheckLink(t *testing.T, path, target string) {
+	t.Helper()
+	got, err := os.Readlink(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	liveEqual(t, got, target)
+}
+
+func livePerm(t *testing.T, path string) os.FileMode {
+	t.Helper()
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return info.Mode().Perm()
+}

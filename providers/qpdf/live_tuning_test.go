@@ -2,6 +2,8 @@ package qpdf
 
 import (
 	"bytes"
+	"compress/zlib"
+	"slices"
 	"testing"
 )
 
@@ -60,8 +62,23 @@ func liveAssertOneWarning(t *testing.T, got liveCheck) {
 
 func TestLiveTuningGlobalNoDefaultLimits(t *testing.T) {
 	r := newLiveRun(t)
-	got := r.pageCount(t, r.pdf(t), "--no-default-limits")
-	liveEqual(t, got, 3) // job: tuning-global-no-default-limits
+	filters := make([]string, 26)
+	data := []byte(liveDrawing)
+	for i := range filters {
+		filters[i] = "/FlateDecode"
+		var compressed bytes.Buffer
+		w := zlib.NewWriter(&compressed)
+		if _, err := w.Write(data); err != nil {
+			t.Fatal(err)
+		}
+		if err := w.Close(); err != nil {
+			t.Fatal(err)
+		}
+		data = compressed.Bytes()
+	}
+	_, pdf := r.fixture(t, fields{"obj:6 0 R": liveStream(fields{"/Filter": filters}, data)})
+	r.fail(t, "QPDF_CHECK_FAILED", 1, "check", pdf)
+	liveEqual(t, len(r.check(t, pdf, "--no-default-limits").Warnings), 0) // job: tuning-global-no-default-limits
 }
 
 func TestLiveTuningFileHandles(t *testing.T) {
@@ -91,15 +108,40 @@ func TestLiveTuningDeterministicID(t *testing.T) {
 func TestLiveTuningDiagnostics(t *testing.T) {
 	r := newLiveRun(t)
 	pdf, out := r.damagedXrefPDF(t, r.pdf(t)), r.path("rewritten.pdf")
-	control := liveDecode[liveEnvelope](t, r.qpdf(t, "rewrite", pdf, r.path("control.pdf")))
+	type rewriteResponse struct {
+		liveEnvelope
+		Output   string
+		Progress []string
+	}
+	control := liveDecode[rewriteResponse](t, r.qpdf(t, "rewrite", pdf, r.path("control.pdf")))
 	liveEqual(t, len(control.Warnings), 1)
 	liveEqual(t, control.Warnings[0].Code, "QPDF_WARNINGS")
-	response := liveDecode[struct {
-		liveEnvelope
-		Output string
-	}](t, r.qpdf(t, "rewrite", pdf, out, "--no-warn", "--warning-exit-0", "--progress", "--qpdf-verbose"))
-	if len(response.Warnings) != 0 || response.Output != out || r.pageCount(t, out) != 3 { // job: tuning-diagnostics
+	message := []byte(control.Warnings[0].Message)
+	if !bytes.Contains(message, []byte("startxref")) && !bytes.Contains(message, []byte("file is damaged")) {
+		t.Fatalf("rewrite warning lacks recovery detail: %s", message)
+	}
+	liveEqual(t, control.Warnings[0].Hint, "Run ncly qpdf check to inspect the reported warnings.")
+	check := r.check(t, pdf)
+	liveAssertOneWarning(t, check)
+	liveEqual(t, check.Warnings[0].Hint, "Inspect the reported warnings and rewrite the PDF with ncly qpdf rewrite.")
+	quiet := liveDecode[liveEnvelope](t, r.qpdf(t, "rewrite", pdf, r.path("quiet.pdf"), "--no-warn"))
+	liveEqual(t, len(quiet.Warnings), 1)
+	liveEqual(t, quiet.Warnings[0].Code, "QPDF_WARNINGS")
+	liveEqual(t, quiet.Warnings[0].Message, "qpdf completed with warnings.")
+	password, _ := r.passwords(t)
+	redacted := liveDecode[liveEnvelope](t, r.qpdf(t, "rewrite", pdf, r.path("redacted.pdf"),
+		liveFlag("password-file", password)))
+	liveEqual(t, len(redacted.Warnings), 1)
+	liveEqual(t, redacted.Warnings[0].Code, "QPDF_WARNINGS")
+	liveEqual(t, redacted.Warnings[0].Message, quiet.Warnings[0].Message)
+	response := liveDecode[rewriteResponse](t, r.qpdf(t, "rewrite", pdf, out, "--no-warn", "--warning-exit-0", "--progress", "--qpdf-verbose"))
+	liveEqual(t, len(control.Progress), 0)
+	if len(response.Warnings) != 0 || response.Output != out || r.pageCount(t, out) != 3 {
 		t.Fatalf("expected a quiet rewrite of all three pages: %+v", response)
+	}
+	if !slices.Contains(response.Progress, "qpdf: "+out+": write progress: 0%") ||
+		!slices.Contains(response.Progress, "qpdf: "+out+": write progress: 100%") { // job: tuning-diagnostics
+		t.Fatalf("expected qpdf progress through 100%%: %q", response.Progress)
 	}
 }
 

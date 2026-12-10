@@ -119,11 +119,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 			outcome.Effect = contract.NonRepeatableEffect
 		}
 		if len(result.warnings) != 0 {
-			outcome.Warnings = []contract.Problem{{
-				Code:    client.WarnQPDFWarnings,
-				Message: call.Printer.T("qpdf.warning.reported"),
-				Hint:    call.Printer.T("qpdf.warning.hint"),
-			}}
+			outcome.Warnings = []contract.Problem{r.warning(result.warnings)}
 		}
 		return outcome
 	}
@@ -237,6 +233,9 @@ func (r *request) failure(err error) contract.Outcome {
 	var coded interface{ Code() string }
 	if errors.As(err, &coded) {
 		code := contract.Code(coded.Code())
+		if code == client.CodeInvalidJSON && r.call.Path == "qpdf json export" {
+			return r.problem(code, "qpdf.error.json_schema", "qpdf.hint.json_schema", nil)
+		}
 		if id, found := errorCatalog[code]; found {
 			return r.problem(code, "qpdf.error."+id, "qpdf.hint."+id, nil)
 		}

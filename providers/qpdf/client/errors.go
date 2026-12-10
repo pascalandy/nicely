@@ -4,98 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-
-	"github.com/pascalandy/nicely/sdk/contract"
 )
-
-const (
-	CodeFileNotFound       = "QPDF_FILE_NOT_FOUND"
-	CodeInvalidPassword    = "QPDF_INVALID_PASSWORD"
-	CodeInvalidPDF         = "QPDF_INVALID_PDF"
-	CodeAttachmentNotFound = "QPDF_ATTACHMENT_NOT_FOUND"
-	CodeInvalidJSON        = "QPDF_INVALID_JSON"
-	CodeWeakCryptoRefused  = "QPDF_WEAK_CRYPTO_REFUSED"
-	CodeCheckFailed        = "QPDF_CHECK_FAILED"
-	WarnQPDFWarnings       = "QPDF_WARNINGS"
-)
-
-type FileNotFoundError struct {
-	Path   string
-	Reason string
-}
-
-func (e *FileNotFoundError) Error() string  { return e.Reason }
-func (e *FileNotFoundError) Code() string   { return CodeFileNotFound }
-func (e *FileNotFoundError) Detail() string { return e.Reason }
-
-type InvalidPasswordError struct{ Reason string }
-
-func (e *InvalidPasswordError) Error() string  { return e.Reason }
-func (e *InvalidPasswordError) Code() string   { return CodeInvalidPassword }
-func (e *InvalidPasswordError) Detail() string { return e.Reason }
-
-type InvalidPDFError struct{ Reason string }
-
-func (e *InvalidPDFError) Error() string  { return e.Reason }
-func (e *InvalidPDFError) Code() string   { return CodeInvalidPDF }
-func (e *InvalidPDFError) Detail() string { return e.Reason }
-
-type AttachmentNotFoundError struct{ Reason string }
-
-func (e *AttachmentNotFoundError) Error() string  { return e.Reason }
-func (e *AttachmentNotFoundError) Code() string   { return CodeAttachmentNotFound }
-func (e *AttachmentNotFoundError) Detail() string { return e.Reason }
-
-type InvalidJSONError struct{ Reason string }
-
-func (e *InvalidJSONError) Error() string  { return e.Reason }
-func (e *InvalidJSONError) Code() string   { return CodeInvalidJSON }
-func (e *InvalidJSONError) Detail() string { return e.Reason }
-
-type WeakCryptoRefusedError struct{ Reason string }
-
-func (e *WeakCryptoRefusedError) Error() string  { return e.Reason }
-func (e *WeakCryptoRefusedError) Code() string   { return CodeWeakCryptoRefused }
-func (e *WeakCryptoRefusedError) Detail() string { return e.Reason }
-
-type CheckFailedError struct{ Reason string }
-
-func (e *CheckFailedError) Error() string  { return e.Reason }
-func (e *CheckFailedError) Code() string   { return CodeCheckFailed }
-func (e *CheckFailedError) Detail() string { return e.Reason }
-
-type UsageError struct {
-	Name     string
-	Reason   string
-	HintKey  string
-	HintData map[string]any
-}
-
-func (e *UsageError) Error() string  { return e.Reason }
-func (e *UsageError) Code() string   { return string(contract.UsageInvalid) }
-func (e *UsageError) Detail() string { return e.Reason }
-func (e *UsageError) Field() string  { return e.Name }
-
-type RuntimeError struct{ Reason string }
-
-func (e *RuntimeError) Error() string  { return e.Reason }
-func (e *RuntimeError) Code() string   { return string(contract.Runtime) }
-func (e *RuntimeError) Detail() string { return e.Reason }
-
-type WrapOutcomeError struct{ Outcome contract.Outcome }
-
-func (e *WrapOutcomeError) Error() string { return e.Detail() }
-
-func (e *WrapOutcomeError) Code() string {
-	return string(contract.Core.Decide(e.Outcome).Lead)
-}
-
-func (e *WrapOutcomeError) Detail() string {
-	if len(e.Outcome.Errors) > 0 && e.Outcome.Errors[0].Message != "" {
-		return e.Outcome.Errors[0].Message
-	}
-	return e.Code()
-}
 
 type exitMode uint8
 
@@ -117,45 +26,50 @@ var stderrPatterns = []struct {
 	match     func(string) bool
 	makeError func(string) error
 	checkOnly bool
+	exitZero  bool
 }{
 	// intake.toml: missing-file experiment.
-	{func(s string) bool { return strings.Contains(s, "No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false},
+	{func(s string) bool { return strings.Contains(s, "No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false, false},
 	// intake.toml: wrong-password experiment.
-	{func(s string) bool { return strings.Contains(s, "invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false, false},
 	// intake.toml: damaged-file experiment.
-	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	// intake.toml: missing-root.pdf with --suppress-recovery.
+	{func(s string) bool { return strings.Contains(s, "unable to find /Root dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: bad-header.pdf with --suppress-recovery.
-	{func(s string) bool { return strings.Contains(s, "can't find PDF header") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "can't find PDF header") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-xref.pdf with --suppress-recovery.
-	{func(s string) bool { return strings.Contains(s, "can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: xref-stream.pdf with --ignore-xref-streams.
-	{func(s string) bool { return strings.Contains(s, "xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-file experiment.
-	{func(s string) bool { return strings.Contains(s, "file is damaged") }, func(s string) error { return &InvalidPDFError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "file is damaged") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing attachment experiment.
-	{func(s string) bool { return strings.Contains(s, "attachment ") && strings.Contains(s, " not found") }, func(s string) error { return &AttachmentNotFoundError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "attachment ") && strings.Contains(s, " not found") }, func(s string) error { return &AttachmentNotFoundError{s} }, false, false},
 	// intake.toml: invalid JSON experiment.
-	{func(s string) bool { return strings.Contains(s, "errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
+	// intake.toml: JSON schema mismatch with exit 0.
+	{func(s string) bool { return s == "QPDFJob didn't create JSON that complies with its own rules." }, func(s string) error { return &InvalidJSONError{s} }, false, true},
 	// intake.toml: weak crypto experiment.
-	{func(s string) bool { return strings.Contains(s, "refusing to write a file with weak crypto") }, func(s string) error { return &WeakCryptoRefusedError{s} }, false},
+	{func(s string) bool { return strings.Contains(s, "refusing to write a file with weak crypto") }, func(s string) error { return &WeakCryptoRefusedError{s} }, false, false},
 	// intake.toml: numeric range experiment.
-	{func(s string) bool { return strings.Contains(s, "parsing numeric range") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "parsing numeric range") }, stderrUsage, false, false},
 	// intake.toml: numeric range experiment.
-	{func(s string) bool { return strings.Contains(s, "out of range") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "out of range") }, stderrUsage, false, false},
 	// intake.toml: rotate experiment.
-	{func(s string) bool { return strings.Contains(s, "invalid parameter") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "invalid parameter") }, stderrUsage, false, false},
 	// intake.toml: --not-a-qpdf-flag on blank.pdf.
-	{func(s string) bool { return strings.Contains(s, "unrecognized argument") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "unrecognized argument") }, stderrUsage, false, false},
 	// intake.toml: 256-bit encryption with an empty owner password.
-	{func(s string) bool { return strings.Contains(s, "must also give the --allow-insecure option") }, insecureOwnerPassword, false},
+	{func(s string) bool { return strings.Contains(s, "must also give the --allow-insecure option") }, insecureOwnerPassword, false, false},
 	// intake.toml: invalid key length experiment.
-	{func(s string) bool { return strings.Contains(s, "must be given as") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "must be given as") }, stderrUsage, false, false},
 	// intake.toml: identical input and output experiment.
-	{func(s string) bool { return strings.Contains(s, "input file and output file are the same") }, stderrUsage, false},
+	{func(s string) bool { return strings.Contains(s, "input file and output file are the same") }, stderrUsage, false, false},
 	// intake.toml: empty PDF check experiment.
-	{func(s string) bool { return strings.Contains(s, "qpdf: errors detected") }, func(s string) error { return &CheckFailedError{s} }, true},
+	{func(s string) bool { return strings.Contains(s, "qpdf: errors detected") }, func(s string) error { return &CheckFailedError{s} }, true, false},
 	// intake.toml: empty PDF check experiment.
-	{func(s string) bool { return strings.HasPrefix(s, "ERROR: ") }, func(s string) error { return &CheckFailedError{s} }, true},
+	{func(s string) bool { return strings.HasPrefix(s, "ERROR:") }, func(s string) error { return &CheckFailedError{s} }, true, false},
 }
 
 var probeAllowedStderr = []string{
@@ -181,32 +95,13 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 	}
 	switch raw.exit {
 	case 0:
-		return nil, nil
+		return nil, matchTerminalError(mode, raw, stderr)
 	case 2:
 		if probe && stderr == "" {
 			return nil, nil
 		}
-		for _, pattern := range stderrPatterns {
-			if pattern.checkOnly && mode != modeCheck {
-				continue
-			}
-			diagnostic := stderr
-			if pattern.checkOnly {
-				diagnostic += "\n" + string(raw.stdout)
-			}
-			for line := range strings.SplitSeq(diagnostic, "\n") {
-				if !pattern.match(line) {
-					continue
-				}
-				detail := strings.TrimSpace(stderr)
-				if detail == "" {
-					detail = strings.TrimSpace(line)
-				}
-				if raw.passwordArgs {
-					return nil, pattern.makeError("qpdf reported an error")
-				}
-				return nil, pattern.makeError(detail)
-			}
+		if err := matchTerminalError(mode, raw, stderr); err != nil {
+			return nil, err
 		}
 	case 3:
 		if !probe {
@@ -218,7 +113,8 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 				})
 			}
 			if raw.passwordArgs || len(warnings) == 0 {
-				warnings = []string{"qpdf reported warnings"}
+				// An empty detail signals that qpdf's warnings need a generic message.
+				warnings = []string{""}
 			}
 			return warnings, nil
 		}
@@ -227,6 +123,41 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 		}
 	}
 	return nil, &RuntimeError{Reason: fmt.Sprintf("qpdf exited with status %d", raw.exit)}
+}
+
+func matchTerminalError(mode exitMode, raw rawResult, stderr string) error {
+	lines := textLines(stderr)
+	if raw.exit == 2 && mode == modeCheck {
+		for line := range strings.SplitSeq(string(raw.stdout), "\n") {
+			if _, check := strings.CutPrefix(line, "ERROR:"); check {
+				lines = append(lines, line)
+			}
+		}
+	}
+	for _, pattern := range stderrPatterns {
+		if pattern.checkOnly && mode != modeCheck || raw.exit == 0 && !pattern.exitZero {
+			continue
+		}
+		for _, line := range lines {
+			if (raw.exit == 2 && !terminalErrorLine(mode, line)) || !pattern.match(line) {
+				continue
+			}
+			if raw.passwordArgs {
+				line = "qpdf reported an error"
+			}
+			return pattern.makeError(line)
+		}
+	}
+	return nil
+}
+
+func terminalErrorLine(mode exitMode, line string) bool {
+	if rest, qpdf := strings.CutPrefix(line, "qpdf:"); qpdf {
+		_, warning := strings.CutPrefix(strings.TrimSpace(rest), "WARNING:")
+		return !warning
+	}
+	_, check := strings.CutPrefix(line, "ERROR:")
+	return mode == modeCheck && check
 }
 
 func textLines(text string) []string {

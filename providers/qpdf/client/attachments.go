@@ -2,8 +2,6 @@ package client
 
 import (
 	"context"
-	"fmt"
-	"strconv"
 	"strings"
 )
 
@@ -231,12 +229,20 @@ func (c *Client) ExportAttachment(ctx context.Context, req ExportAttachmentReq) 
 	if req.Output == "" {
 		return ExportAttachmentResult{}, missing("output")
 	}
+	if err := validateWritePaths(req.Input, req.Output); err != nil {
+		return ExportAttachmentResult{}, err
+	}
+	staged, err := stageOutput(req.Output)
+	if err != nil {
+		return ExportAttachmentResult{}, err
+	}
+	defer staged.cleanup()
 	raw, warnings, err := c.inspect(ctx, ProbeReq{Input: req.Input, Common: req.Common}, modeNormal, largeOutput, "--show-attachment="+req.Key)
 	if err != nil {
 		return ExportAttachmentResult{}, err
 	}
-	if err := writeAtomicBytes(req.Output, raw.stdout); err != nil {
-		return ExportAttachmentResult{}, &RuntimeError{Reason: fmt.Sprintf("write attachment to %s: %v", strconv.Quote(req.Output), err)}
+	if err := staged.writeAtomicBytes(raw.stdout); err != nil {
+		return ExportAttachmentResult{}, err
 	}
 	return ExportAttachmentResult{Attachment: req.Key, Output: req.Output, Bytes: len(raw.stdout), Warnings: warnings}, nil
 }

@@ -10,7 +10,7 @@ import (
 func TestLivePageSelect(t *testing.T) {
 	r := newLiveRun(t)
 	pdf, out := r.pdf(t), r.path("selected.pdf")
-	r.write(t, "page select", pdf, out, r.sourceSpec(t, ".", "3,1", ""))
+	r.write(t, "page select", pdf, out, "--source", ".", "--range", "3,1")
 	liveWidthsEqual(t, r, out, 140, 100) // job: page-select
 }
 

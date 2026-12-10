@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -19,8 +20,9 @@ type liveRun struct {
 }
 
 type liveProblem struct {
-	Code string
-	Hint string
+	Code    string
+	Message string
+	Hint    string
 }
 
 type liveEnvelope struct {
@@ -30,13 +32,24 @@ type liveEnvelope struct {
 	Checks   []liveProblem
 }
 
+const liveFolderPrefix = "ncly-qpdf-test-"
+
+var (
+	sweepLiveOnce sync.Once
+	sweepLiveErr  error
+)
+
 func newLiveRun(t *testing.T) liveRun {
 	t.Helper()
 	target := os.Getenv("NCLY_TEST_TARGET")
 	if target == "" {
 		t.Skip("set NCLY_TEST_TARGET to run live qpdf tests")
 	}
-	dir, err := os.MkdirTemp(target, "ncly-qpdf-test-")
+	sweepLiveOnce.Do(func() { sweepLiveErr = sweepLiveFolders(target) })
+	if sweepLiveErr != nil {
+		t.Fatal(sweepLiveErr)
+	}
+	dir, err := os.MkdirTemp(target, liveFolderPrefix)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,6 +61,21 @@ func newLiveRun(t *testing.T) liveRun {
 	ctx, cancel := context.WithTimeout(t.Context(), 120*time.Second)
 	t.Cleanup(cancel)
 	return liveRun{ctx, dir}
+}
+
+func sweepLiveFolders(target string) error {
+	entries, err := os.ReadDir(target)
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		if _, stale := strings.CutPrefix(entry.Name(), liveFolderPrefix); stale {
+			if err := os.RemoveAll(filepath.Join(target, entry.Name())); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, []byte, int) {

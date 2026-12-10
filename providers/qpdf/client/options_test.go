@@ -3,6 +3,7 @@ package client
 import (
 	"errors"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -71,5 +72,19 @@ func TestCommonArguments(t *testing.T) {
 	}
 	if !slices.Equal(args, want) {
 		t.Fatalf("args = %q, want %q", args, want)
+	}
+}
+
+func TestReadPasswordFileBoundsFirstLine(t *testing.T) {
+	dir := t.TempDir()
+	large := strings.Repeat("x", 64*1024+1)
+	path := stubFixture(t, dir, "oversized-first-line", large+"\n")
+	_, err := ReadPasswordFile(path)
+	assertCode(t, err, string(contract.UsageInvalid))
+
+	path = stubFixture(t, dir, "short-first-line", "test password\r\n"+large)
+	got, err := ReadPasswordFile(path)
+	if err != nil || got != "test password" {
+		t.Fatalf("failed to read the first line: %v", err)
 	}
 }

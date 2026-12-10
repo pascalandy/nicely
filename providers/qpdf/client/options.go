@@ -114,6 +114,9 @@ func BuildCommonArgs(opts CommonOpts) ([]string, error) {
 }
 
 func ReadPasswordFile(path string) (string, error) {
+	if err := ValidateInputFile(path, "password-file"); err != nil {
+		return "", err
+	}
 	f, err := os.Open(path)
 	if errors.Is(err, fs.ErrNotExist) {
 		return "", &FileNotFoundError{Path: path, Reason: fmt.Sprintf("password file %q does not exist", path)}
@@ -122,8 +125,9 @@ func ReadPasswordFile(path string) (string, error) {
 		return "", unreadablePasswordFile(path)
 	}
 	defer func() { _ = f.Close() }()
-	line, err := bufio.NewReader(f).ReadString('\n')
-	if err != nil && !errors.Is(err, io.EOF) {
+	const limit = 64 * 1024
+	line, err := bufio.NewReader(io.LimitReader(f, limit)).ReadString('\n')
+	if err != nil && (!errors.Is(err, io.EOF) || len(line) == limit) {
 		return "", unreadablePasswordFile(path)
 	}
 	return strings.TrimRight(line, "\r\n"), nil
