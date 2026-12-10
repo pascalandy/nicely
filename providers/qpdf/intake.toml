@@ -101,7 +101,7 @@ read = "all 20 help topics and EXIT-STATUS section"
 
 [[facts]]
 kind = "sourced"
-statement = "Known failure standard error patterns: missing file prints 'No such file or directory'; wrong or missing password prints 'invalid password'; damaged non-PDF prints 'unable to find trailer dictionary' or 'file is damaged'; out-of-range pages print 'out of range' or 'parsing numeric range'; missing attachment prints 'attachment ... not found'; invalid JSON prints 'errors found in JSON'; weak crypto prints 'refusing to write a file with weak crypto'; same input/output prints 'input file and output file are the same'; invalid options print 'invalid parameter' or 'unrecognized argument' or 'must be given as'."
+statement = "Known failure standard error patterns: missing file prints 'No such file or directory'; wrong or missing password prints 'invalid password'; damaged non-PDF prints 'unable to find trailer dictionary' or 'while recovering damaged file'; out-of-range pages print 'out of range' or 'parsing numeric range'; missing attachment prints 'attachment ... not found'; invalid JSON prints 'errors found in JSON' or 'JSON: offset'; weak crypto prints 'refusing to write a file with weak crypto'; same input/output prints 'input file and output file are the same'; invalid options print 'invalid parameter' or 'unrecognized argument' or 'must be given as'."
 source = "live qpdf 12.4.2 probes and qpdf --help=exit-status"
 revision = "qpdf 12.4.2"
 read = "live standard error outputs captured in experiments below"
@@ -157,6 +157,10 @@ result = "exit 0; stdout: null"
 [[experiments]]
 command = "qpdf --json-input bad.json out.pdf"
 result = "exit 2; standard error: qpdf: bad.json: errors found in JSON"
+
+[[experiments]]
+command = "qpdf --json-input bad-syntax.json out.pdf"
+result = "On invalid JSON syntax '{\"a\": garbage}', exit 2; standard error: qpdf: bad-syntax.json: JSON: offset 13: invalid keyword garbage"
 
 [[experiments]]
 command = "qpdf blank.pdf --rotate=45 out.pdf"

@@ -81,6 +81,35 @@ func TestLiveFilePathSafety(t *testing.T) {
 	}
 }
 
+func TestLiveSymlinkParentAndAliasedPatternGuards(t *testing.T) {
+	r := newLiveRun(t)
+	three := r.pdf(t)
+	one := r.path("one.pdf")
+	r.assertOutput(t, one, "page", "select", three, one, "--source", ".", "--range", "1")
+	if err := os.MkdirAll(r.path("real/inner"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	liveWriteFile(t, r.path("real/2"), liveReadFile(t, one))
+	liveWriteFile(t, r.path("2"), liveReadFile(t, three))
+	liveSymlink(t, "real/inner", r.path("link"))
+	out := r.path("from-symlink-parent.pdf")
+	r.assertOutput(t, out, "page", "select", out, "--empty", "--source", "link/../2")
+	liveEqual(t, r.pageCount(t, out), 1)
+
+	realIn := liveWriteFile(t, r.path("real/in.pdf"), liveReadFile(t, one))
+	wantBytes := liveReadFile(t, realIn)
+	liveSymlink(t, realIn, r.path("pfx-4"))
+	r.fail(t, "USAGE_INVALID", 2, "json", "write", realIn, r.path("out.json"), "--stream-data=file", "--stream-prefix=pfx", "--force")
+	if got := liveReadFile(t, realIn); !bytes.Equal(got, wantBytes) {
+		t.Fatalf("input changed after refused sidecar alias overwrite")
+	}
+	liveSymlink(t, realIn, r.path("sl-1.pdf"))
+	r.fail(t, "USAGE_INVALID", 2, "page", "split", realIn, r.path("sl.pdf"), "--force")
+	if got := liveReadFile(t, realIn); !bytes.Equal(got, wantBytes) {
+		t.Fatalf("input changed after refused split alias overwrite")
+	}
+}
+
 func TestLiveRejectsInvalidOutputSymlinks(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := r.pdf(t)

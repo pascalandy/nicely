@@ -52,7 +52,7 @@ command = "qpdf inspect encryption"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:57"
+evidence = "providers/qpdf/live_inspect_test.go:76"
 
 [[jobs]]
 id = "inspect-encryption-hex"
@@ -64,7 +64,7 @@ command = "qpdf inspect encryption"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:66"
+evidence = "providers/qpdf/live_inspect_test.go:85"
 
 [[jobs]]
 id = "inspect-linearization-check"
@@ -76,7 +76,7 @@ command = "qpdf inspect linearization"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:73"
+evidence = "providers/qpdf/live_inspect_test.go:92"
 
 [[jobs]]
 id = "inspect-linearization-show"
@@ -88,7 +88,7 @@ command = "qpdf inspect linearization"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:82"
+evidence = "providers/qpdf/live_inspect_test.go:101"
 
 [[jobs]]
 id = "inspect-page-count"
@@ -100,7 +100,7 @@ command = "qpdf inspect page-count"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:89"
+evidence = "providers/qpdf/live_inspect_test.go:108"
 
 [[jobs]]
 id = "inspect-pages"
@@ -112,7 +112,7 @@ command = "qpdf inspect pages"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:96"
+evidence = "providers/qpdf/live_inspect_test.go:115"
 
 [[jobs]]
 id = "inspect-pages-images"
@@ -124,7 +124,7 @@ command = "qpdf inspect pages"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:107"
+evidence = "providers/qpdf/live_inspect_test.go:126"
 
 [[jobs]]
 id = "inspect-object"
@@ -136,7 +136,7 @@ command = "qpdf inspect object"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:115"
+evidence = "providers/qpdf/live_inspect_test.go:134"
 
 [[jobs]]
 id = "inspect-object-raw"
@@ -148,7 +148,7 @@ command = "qpdf inspect object"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:125"
+evidence = "providers/qpdf/live_inspect_test.go:144"
 
 [[jobs]]
 id = "inspect-object-filtered"
@@ -160,7 +160,7 @@ command = "qpdf inspect object"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:147"
+evidence = "providers/qpdf/live_inspect_test.go:166"
 
 [[jobs]]
 id = "inspect-xref"
@@ -172,7 +172,7 @@ command = "qpdf inspect xref"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_inspect_test.go:158"
+evidence = "providers/qpdf/live_inspect_test.go:177"
 
 # --- JSON export, write, create, and update ---
 
@@ -186,7 +186,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:20"
+evidence = "providers/qpdf/live_json_test.go:21"
 
 [[jobs]]
 id = "json-write"
@@ -198,7 +198,7 @@ command = "qpdf json write"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:34"
+evidence = "providers/qpdf/live_json_test.go:35"
 
 [[jobs]]
 id = "json-create"
@@ -210,7 +210,7 @@ command = "qpdf json create"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:88"
+evidence = "providers/qpdf/live_json_test.go:99"
 
 [[jobs]]
 id = "json-update"
@@ -222,7 +222,7 @@ command = "qpdf json update"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:103"
+evidence = "providers/qpdf/live_json_test.go:114"
 
 # --- Pages and layout ---
 
@@ -260,7 +260,7 @@ command = "qpdf page select"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:30"
+evidence = "providers/qpdf/live_pages_test.go:39"
 
 [[jobs]]
 id = "page-split"
@@ -272,7 +272,7 @@ command = "qpdf page split"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:41"
+evidence = "providers/qpdf/live_pages_test.go:50"
 
 [[jobs]]
 id = "page-rotate"
@@ -284,7 +284,7 @@ command = "qpdf page rotate"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:52"
+evidence = "providers/qpdf/live_pages_test.go:71"
 
 [[jobs]]
 id = "page-overlay"
@@ -296,7 +296,7 @@ command = "qpdf page overlay"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:61"
+evidence = "providers/qpdf/live_pages_test.go:80"
 
 [[jobs]]
 id = "page-underlay"
@@ -308,7 +308,7 @@ command = "qpdf page underlay"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:68"
+evidence = "providers/qpdf/live_pages_test.go:87"
 
 [[jobs]]
 id = "page-set-labels"
@@ -320,7 +320,7 @@ command = "qpdf page set-labels"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:80"
+evidence = "providers/qpdf/live_pages_test.go:99"
 
 [[jobs]]
 id = "page-remove-labels"
@@ -332,7 +332,7 @@ command = "qpdf page remove-labels"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_pages_test.go:87"
+evidence = "providers/qpdf/live_pages_test.go:106"
 
 # --- Security and linearization ---
 
@@ -604,7 +604,7 @@ command = "qpdf rewrite"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:68"
+evidence = "providers/qpdf/live_rewrite_test.go:72"
 
 [[jobs]]
 id = "optimize-images"
@@ -616,7 +616,7 @@ command = "qpdf optimize-images"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_rewrite_test.go:87"
+evidence = "providers/qpdf/live_rewrite_test.go:119"
 
 # --- Shared tuning and control options (internal) ---
 
@@ -860,7 +860,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:45"
+evidence = "providers/qpdf/live_json_test.go:56"
 
 [[jobs]]
 id = "attachment-copy-password"
@@ -896,7 +896,7 @@ command = "qpdf json export"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:56"
+evidence = "providers/qpdf/live_json_test.go:67"
 
 [[jobs]]
 id = "json-write-decode-level"
@@ -908,4 +908,4 @@ command = "qpdf json write"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_json_test.go:60"
+evidence = "providers/qpdf/live_json_test.go:71"

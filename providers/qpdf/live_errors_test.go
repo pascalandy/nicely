@@ -33,6 +33,10 @@ func TestLiveInvalidJSON(t *testing.T) {
 	r := newLiveRun(t)
 	bad := liveWriteFile(t, r.path("invalid.json"), []byte(`{"qpdf":[{"jsonversion":"not a number"},{}]}`))
 	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "create", bad, r.path("invalid.pdf"))
+	malformed := liveWriteFile(t, r.path("malformed.json"), []byte(`{"a": garbage}`))
+	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "create", malformed, r.path("malformed.pdf"))
+	damaged := r.damagedXrefPDF(t, r.pdf(t))
+	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "update", damaged, r.path("updated.pdf"), liveFlag("json-file", malformed))
 }
 
 func TestLiveWeakCryptoRefused(t *testing.T) {
