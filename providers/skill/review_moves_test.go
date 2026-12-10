@@ -168,6 +168,8 @@ func eventNames(path []checkEvent) []string {
 func TestVetSearchRunsOnlyAReadOnlySearch(t *testing.T) {
 	for command, want := range map[string]search{
 		`rg -n '^code\s*=' $P/manifest.toml`:                         {"rg", []string{"--no-config", "-n", "--regexp=^code\\s*=", "--", "providers/demo/manifest.toml"}, false},
+		`rg -n '|' $P/manifest.toml`:                                 {"rg", []string{"--no-config", "-n", "--regexp=|", "--", "providers/demo/manifest.toml"}, false},
+		`rg -n "|" $P/manifest.toml`:                                 {"rg", []string{"--no-config", "-n", "--regexp=|", "--", "providers/demo/manifest.toml"}, false},
 		`rg -n -i "(key|token)\s*[:=]\s*[\"']\w" $P --glob '!*.md'`:  {"rg", []string{"--no-config", "-n", "-i", "--glob=!*.md", "--regexp=(key|token)\\s*[:=]\\s*[\"']\\w", "--", "providers/demo"}, false},
 		`rg -o 'DEMO_[A-Z0-9_]+' $P | sort -u`:                       {"rg", []string{"--no-config", "-o", "--regexp=DEMO_[A-Z0-9_]+", "--", "providers/demo"}, true},
 		`awk '/^\[/{exit} /^(domain|name)[ \t]*=/' $P/manifest.toml`: {"awk", []string{`/^\[/{exit} /^(domain|name)[ \t]*=/`, "providers/demo/manifest.toml"}, false},
@@ -183,10 +185,28 @@ func TestVetSearchRunsOnlyAReadOnlySearch(t *testing.T) {
 		"rg -n x $P | sh", "rg -n x $P | sort -u | sh", "rg --pre=sh x $P", "rg --pre sh x $P", "rg -z x $P",
 		"rg -L x $P", "rg -n x /etc", "rg -n x ../..", "rg -n x $P/*", "rg -n x ~", "rg -n 'x", "rg -n x $P &",
 		"awk 'BEGIN{system(\"touch pwned\")}' $P", "awk -f prog.awk $P", "sh -c 'touch pwned'", "rg -n x $P #",
-		"rg -n x\\; touch pwned", "rg -n x $P\ntouch pwned", "rg", "| sort -u",
+		"rg -n x\\; touch pwned", "rg -n x $P\ntouch pwned", "rg", "| sort -u", "grep -n x $P",
 	} {
 		if s, err := vetSearch(command); err == nil {
 			t.Errorf("vetSearch accepted %q as %+v", command, s)
 		}
+	}
+}
+
+// TestReviewDetectsUnsupportedRunCommand proves that a review bullet running
+// an unallowlisted command fails as unproven or refused, never passes inert.
+func TestReviewDetectsUnsupportedRunCommand(t *testing.T) {
+	review := "- **Probe grep.** Run `grep -n foo $P`. Expect no hit\n"
+	got := proveReview(reviewInput{review: review, root: t.TempDir()})
+	if len(got) != 1 || got[0].at != unproven {
+		t.Fatalf("unclaimed grep got %+v, want unproven", got)
+	}
+	got = proveReview(reviewInput{
+		review: review,
+		root:   t.TempDir(),
+		cases:  map[string]reviewCase{"Probe grep": {must: []string{"foo"}}},
+	})
+	if len(got) != 1 || got[0].at != refused {
+		t.Fatalf("cased grep got %+v, want refused", got)
 	}
 }

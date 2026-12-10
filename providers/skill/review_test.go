@@ -74,9 +74,10 @@ var reviewExempt = map[string]string{
 var (
 	// reviewClient reads the example glob that the review gives for <client>,
 	// which a reviewer copies. At the parent of dbae1100, it was client/**.
-	reviewClient  = regexp.MustCompile("`<client>` is the glob [^`]*such as `([^`]+)`")
-	reviewCheck   = regexp.MustCompile(`^- \*\*(.+?)\.\*\* (.*)$`)
-	reviewCommand = regexp.MustCompile("`((?:rg|awk|jq|yq|git|ncly|just|env|go|comm|sort|NCLY_TEST_TARGET=\\S*) [^`]*)`")
+	reviewClient     = regexp.MustCompile("`<client>` is the glob [^`]*such as `([^`]+)`")
+	reviewCheck      = regexp.MustCompile(`^- \*\*(.+?)\.\*\* (.*)$`)
+	reviewCommand    = regexp.MustCompile("`((?:rg|awk|jq|yq|git|ncly|just|env|go|comm|sort|NCLY_TEST_TARGET=\\S*) [^`]*)`")
+	reviewRunCommand = regexp.MustCompile("(?i)\\brun\\s+`([^`]+)`(?:,?\\s*(?:then|and|or)\\s+`([^`]+)`)?")
 )
 
 func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
