@@ -188,3 +188,23 @@ func ValidateChapters(value string) error {
 	}
 	return nil
 }
+
+// ValidateVerbose checks the bounded 0..2 HandBrakeCLI verbosity range.
+func ValidateVerbose(v *int) error {
+	if v != nil && (*v < 0 || *v > 2) {
+		return &UsageError{
+			Name: "handbrake-verbose", HintKey: "range",
+			HintData: map[string]any{"Min": "0", "Max": "2"},
+			Reason:   "handbrake-verbose must be between 0 and 2",
+		}
+	}
+	return nil
+}
+
+// ValidatePresetName rejects empty or whitespace-only preset names.
+func ValidatePresetName(name string) error {
+	if strings.TrimSpace(name) == "" {
+		return &UsageError{Name: "name", HintKey: "required", Reason: "preset name is required"}
+	}
+	return nil
+}

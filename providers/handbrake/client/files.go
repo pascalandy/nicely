@@ -50,49 +50,6 @@ func ValidateRegularFile(path, field string) error {
 	return nil
 }
 
-// ValidateOutputFile checks that path names a writable file inside an existing directory.
-func ValidateOutputFile(path, field string) error {
-	_, _, err := resolveOutputTarget(path, field)
-	return err
-}
-
-// ValidateDistinctPaths forbids identical resolved source and destination paths.
-func ValidateDistinctPaths(input, output, field string) error {
-	if input == "" || output == "" {
-		return nil
-	}
-	inPath := canonicalPath(input)
-	outPath := canonicalPath(output)
-	if inPath != "" && outPath != "" && inPath == outPath {
-		return &UsageError{Name: field, HintKey: "same_path", Reason: "input and output resolve to the same file"}
-	}
-	inInfo, inErr := os.Stat(inPath)
-	outInfo, outErr := os.Stat(outPath)
-	if inErr == nil && outErr == nil && os.SameFile(inInfo, outInfo) {
-		return &UsageError{Name: field, HintKey: "same_path", Reason: "input and output refer to the same file"}
-	}
-	return nil
-}
-
-func canonicalPath(path string) string {
-	abs, err := filepath.Abs(path)
-	if err != nil {
-		return path
-	}
-	if resolved, err := filepath.EvalSymlinks(abs); err == nil {
-		return resolved
-	}
-	if resolved, err := resolveDestination(abs); err == nil {
-		abs = resolved
-	}
-	if dir, base := filepath.Split(abs); dir != "" && base != "" {
-		if realDir, err := filepath.EvalSymlinks(dir); err == nil {
-			return filepath.Join(realDir, base)
-		}
-	}
-	return abs
-}
-
 type stagedOutput struct {
 	path  string
 	dest  string
@@ -271,67 +228,4 @@ func openStagedFile(dir, ext string) (*os.File, error) {
 		}
 	}
 	return nil, errors.New("could not allocate a unique staged path")
-}
-
-func resolveOutputTarget(path, field string) (string, os.FileInfo, error) {
-	invalidFile := &UsageError{Name: field, HintKey: "output_file", Reason: "output must be a regular local file"}
-	if path == "" || path == "-" {
-		return "", nil, invalidFile
-	}
-	if strings.IndexByte(path, 0) >= 0 {
-		return "", nil, &UsageError{Name: field, HintKey: "nul", Reason: field + " contains a NUL byte"}
-	}
-	invalidDir := &UsageError{Name: field, HintKey: "output_directory", Reason: "output needs an existing parent directory"}
-	resolved, err := resolveDestination(path)
-	if err != nil {
-		return "", nil, invalidDir
-	}
-	dir, base := filepath.Split(resolved)
-	if base == "" {
-		return "", nil, invalidFile
-	}
-	if dir == "" {
-		dir = "."
-	}
-	parent, err := os.Stat(dir)
-	if err != nil || !parent.IsDir() {
-		return "", nil, invalidDir
-	}
-	info, err := os.Stat(resolved)
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return "", nil, invalidDir
-	}
-	if info != nil && !info.Mode().IsRegular() {
-		return "", nil, invalidFile
-	}
-	return resolved, info, nil
-}
-
-func resolveDestination(path string) (string, error) {
-	for range 40 {
-		info, err := os.Lstat(path)
-		if errors.Is(err, os.ErrNotExist) {
-			return path, nil
-		}
-		if err != nil {
-			return "", err
-		}
-		if info.Mode()&os.ModeSymlink == 0 {
-			return path, nil
-		}
-		resolved, err := filepath.EvalSymlinks(path)
-		if !errors.Is(err, os.ErrNotExist) {
-			return resolved, err
-		}
-		target, err := os.Readlink(path)
-		if err != nil {
-			return "", err
-		}
-		if !filepath.IsAbs(target) {
-			dir, _ := filepath.Split(path)
-			target = filepath.Join(dir, target)
-		}
-		path = target
-	}
-	return "", errors.New("too many output symlinks")
 }

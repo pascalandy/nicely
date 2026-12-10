@@ -123,14 +123,10 @@ func BuildEncodeArgs(o EncodeOpts) ([]string, error) {
 	if o.NoDVDNav {
 		args = append(args, "--no-dvdnav")
 	}
+	if err := ValidateVerbose(o.Verbose); err != nil {
+		return nil, err
+	}
 	if o.Verbose != nil {
-		if *o.Verbose < 0 || *o.Verbose > 2 {
-			return nil, &UsageError{
-				Name: "handbrake-verbose", HintKey: "range",
-				HintData: map[string]any{"Min": "0", "Max": "2"},
-				Reason:   "handbrake-verbose must be between 0 and 2",
-			}
-		}
 		args = append(args, fmt.Sprintf("--verbose=%d", *o.Verbose))
 	}
 	for _, build := range []func() ([]string, error){

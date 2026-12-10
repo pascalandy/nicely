@@ -8,7 +8,6 @@ import (
 
 func scanMedia(r *request) execution {
 	r.input = r.arg(0)
-	r.reject(client.ValidateInputSource(r.input, "input"))
 	req := client.ScanReq{
 		Input:               r.input,
 		Title:               r.integer("title"),
@@ -20,6 +19,7 @@ func scanMedia(r *request) execution {
 		NoDVDNav:            r.is("no-dvdnav"),
 		Verbose:             r.integer("handbrake-verbose"),
 	}
+	r.reject(client.ValidateScanReq(req))
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.Scan(ctx, req)
 		if err != nil {
@@ -54,6 +54,7 @@ func listPresets(r *request) execution {
 	for _, file := range req.ImportFiles {
 		r.reject(client.ValidateRegularFile(file, "preset-import-file"))
 	}
+	r.reject(client.ValidateVerbose(req.Verbose))
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.ListPresets(ctx, req)
 		if err != nil {
@@ -75,9 +76,7 @@ func listPresets(r *request) execution {
 
 func exportPreset(r *request) execution {
 	name := r.arg(0)
-	if name == "" {
-		r.invalid("name", "required")
-	}
+	r.reject(client.ValidatePresetName(name))
 	req := client.PresetExportReq{
 		Name:        name,
 		Description: r.flag("description"),
@@ -98,9 +97,7 @@ func exportPreset(r *request) execution {
 
 func writePreset(r *request) execution {
 	name, out := r.arg(0), r.arg(1)
-	if name == "" {
-		r.invalid("name", "required")
-	}
+	r.reject(client.ValidatePresetName(name))
 	r.outputs = []string{out}
 	r.singleOut = true
 	req := client.PresetWriteReq{
@@ -130,6 +127,7 @@ func encoderCapability(method encoderListMethod) prepare {
 		encoder := r.arg(0)
 		r.reject(client.ValidateChoice("encoder", encoder, client.ValidVideoEncoders))
 		verbose := r.integer("handbrake-verbose")
+		r.reject(client.ValidateVerbose(verbose))
 		return func(ctx context.Context, c *client.Client) (report, error) {
 			res, err := method(c, ctx, encoder, verbose)
 			if err != nil {
@@ -185,6 +183,7 @@ func runQueue(r *request) execution {
 		QueueFile: r.queueFile,
 		Verbose:   r.integer("handbrake-verbose"),
 	}
+	r.reject(client.ValidateVerbose(req.Verbose))
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		req.AllowOverwrite = r.allowOverwrite
 		res, err := c.RunQueue(ctx, req)

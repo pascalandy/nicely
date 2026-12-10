@@ -44,14 +44,10 @@ func (c *Client) listEncoderCapability(ctx context.Context, listFlag, valueFlag,
 		return EncoderListResult{}, err
 	}
 	args := []string{listFlag, encoder}
+	if err := ValidateVerbose(verbose); err != nil {
+		return EncoderListResult{}, err
+	}
 	if verbose != nil {
-		if *verbose < 0 || *verbose > 2 {
-			return EncoderListResult{}, &UsageError{
-				Name: "handbrake-verbose", HintKey: "range",
-				HintData: map[string]any{"Min": "0", "Max": "2"},
-				Reason:   "handbrake-verbose must be between 0 and 2",
-			}
-		}
 		args = append(args, fmt.Sprintf("--verbose=%d", *verbose))
 	}
 	raw, err := c.invoke(ctx, "", modeRead, keepStdout, args...)

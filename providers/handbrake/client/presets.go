@@ -65,14 +65,10 @@ func (c *Client) ListPresets(ctx context.Context, req PresetListReq) (PresetList
 	if req.ImportGUI {
 		args = append(args, "--preset-import-gui")
 	}
+	if err := ValidateVerbose(req.Verbose); err != nil {
+		return PresetListResult{}, err
+	}
 	if req.Verbose != nil {
-		if *req.Verbose < 0 || *req.Verbose > 2 {
-			return PresetListResult{}, &UsageError{
-				Name: "handbrake-verbose", HintKey: "range",
-				HintData: map[string]any{"Min": "0", "Max": "2"},
-				Reason:   "handbrake-verbose must be between 0 and 2",
-			}
-		}
 		args = append(args, fmt.Sprintf("--verbose=%d", *req.Verbose))
 	}
 	args = append(args, "--preset-list")
@@ -88,8 +84,8 @@ func (c *Client) ListPresets(ctx context.Context, req PresetListReq) (PresetList
 }
 
 func (c *Client) ExportPreset(ctx context.Context, req PresetExportReq) (PresetExportResult, error) {
-	if strings.TrimSpace(req.Name) == "" {
-		return PresetExportResult{}, &UsageError{Name: "name", HintKey: "required", Reason: "preset name is required"}
+	if err := ValidatePresetName(req.Name); err != nil {
+		return PresetExportResult{}, err
 	}
 	args, err := BuildEncodeArgs(req.Opts)
 	if err != nil {
@@ -111,8 +107,8 @@ func (c *Client) ExportPreset(ctx context.Context, req PresetExportReq) (PresetE
 }
 
 func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWriteResult, error) {
-	if strings.TrimSpace(req.Name) == "" {
-		return PresetWriteResult{}, &UsageError{Name: "name", HintKey: "required", Reason: "preset name is required"}
+	if err := ValidatePresetName(req.Name); err != nil {
+		return PresetWriteResult{}, err
 	}
 	args, err := BuildEncodeArgs(req.Opts)
 	if err != nil {

@@ -90,6 +90,15 @@ type ScanResult struct {
 	Titles           []TitleInfo `json:"titles"`
 }
 
+// ValidateScanReq checks deterministic scan arguments before executing HandBrakeCLI.
+func ValidateScanReq(req ScanReq) error {
+	if err := ValidateInputSource(req.Input, "input"); err != nil {
+		return err
+	}
+	_, err := buildScanArgs(req)
+	return err
+}
+
 func (c *Client) Scan(ctx context.Context, req ScanReq) (ScanResult, error) {
 	if err := ValidateInputSource(req.Input, "input"); err != nil {
 		return ScanResult{}, err
@@ -142,14 +151,10 @@ func buildScanArgs(req ScanReq) ([]string, error) {
 	if req.NoDVDNav {
 		args = append(args, "--no-dvdnav")
 	}
+	if err := ValidateVerbose(req.Verbose); err != nil {
+		return nil, err
+	}
 	if req.Verbose != nil {
-		if *req.Verbose < 0 || *req.Verbose > 2 {
-			return nil, &UsageError{
-				Name: "handbrake-verbose", HintKey: "range",
-				HintData: map[string]any{"Min": "0", "Max": "2"},
-				Reason:   "handbrake-verbose must be between 0 and 2",
-			}
-		}
 		args = append(args, fmt.Sprintf("--verbose=%d", *req.Verbose))
 	}
 	return args, nil

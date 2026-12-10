@@ -64,8 +64,6 @@ func ValidateQueueJobs(jobs []QueueJobPaths) error {
 	if len(jobs) == 0 {
 		return &InvalidQueueError{Reason: "queue file must contain at least one job"}
 	}
-	seenOut := make(map[string]struct{}, len(jobs))
-	outInfos := make([]os.FileInfo, 0, len(jobs))
 	for _, job := range jobs {
 		if err := ValidateInputSource(job.Input, "input"); err != nil {
 			return err
@@ -73,19 +71,13 @@ func ValidateQueueJobs(jobs []QueueJobPaths) error {
 		if err := ValidateOutputFile(job.Output, "output"); err != nil {
 			return err
 		}
-		canonOut := canonicalPath(job.Output)
-		if _, dup := seenOut[canonOut]; dup {
-			return &UsageError{Name: "queue-file", HintKey: "queue_conflict", Reason: "queue jobs share a destination path"}
-		}
-		if info, err := os.Stat(canonOut); err == nil {
-			for _, prev := range outInfos {
-				if os.SameFile(prev, info) {
-					return &UsageError{Name: "queue-file", HintKey: "queue_conflict", Reason: "queue jobs share a destination file"}
-				}
+	}
+	for i := range jobs {
+		for j := i + 1; j < len(jobs); j++ {
+			if err := ValidateDistinctPaths(jobs[i].Output, jobs[j].Output, "queue-file"); err != nil {
+				return &UsageError{Name: "queue-file", HintKey: "queue_conflict", Reason: "queue jobs share a destination path"}
 			}
-			outInfos = append(outInfos, info)
 		}
-		seenOut[canonOut] = struct{}{}
 	}
 	for _, job := range jobs {
 		for _, other := range jobs {
@@ -105,12 +97,13 @@ func (c *Client) RunQueue(ctx context.Context, req QueueRunReq) (QueueRunResult,
 	if err := ValidateQueueJobs(jobs); err != nil {
 		return QueueRunResult{}, err
 	}
-	if req.Verbose != nil && (*req.Verbose < 0 || *req.Verbose > 2) {
-		return QueueRunResult{}, &UsageError{
-			Name: "handbrake-verbose", HintKey: "range",
-			HintData: map[string]any{"Min": "0", "Max": "2"},
-			Reason:   "handbrake-verbose must be between 0 and 2",
+	for _, job := range jobs {
+		if err := ValidateDistinctPaths(req.QueueFile, job.Output, "output"); err != nil {
+			return QueueRunResult{}, err
 		}
+	}
+	if err := ValidateVerbose(req.Verbose); err != nil {
+		return QueueRunResult{}, err
 	}
 	staged := make([]*stagedOutput, 0, len(jobs))
 	defer func() {
