@@ -1,0 +1,620 @@
+skill = "fd0fea99ad1a77ab35d85a58947c299bb55459f7"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+# --- Inspection and validation ---
+
+[[jobs]]
+id = "check"
+source = "qpdf"
+flags = ["--check"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-encrypted"
+source = "qpdf"
+flags = ["--is-encrypted"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-password"
+source = "qpdf"
+flags = ["--requires-password"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-encryption"
+source = "qpdf"
+flags = ["--show-encryption"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-encryption-hex"
+source = "qpdf"
+flags = ["--show-encryption", "--show-encryption-key"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-linearization-check"
+source = "qpdf"
+flags = ["--check-linearization"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-linearization-show"
+source = "qpdf"
+flags = ["--show-linearization"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-page-count"
+source = "qpdf"
+flags = ["--show-npages"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-pages"
+source = "qpdf"
+flags = ["--show-pages"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-pages-images"
+source = "qpdf"
+flags = ["--show-pages", "--with-images"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-object"
+source = "qpdf"
+flags = ["--show-object"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-object-raw"
+source = "qpdf"
+flags = ["--show-object", "--raw-stream-data"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-object-filtered"
+source = "qpdf"
+flags = ["--show-object", "--filtered-stream-data"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "inspect-xref"
+source = "qpdf"
+flags = ["--show-xref"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- JSON export, write, create, and update ---
+
+[[jobs]]
+id = "json-export"
+source = "qpdf"
+flags = ["--json", "--json-key", "--json-object", "--json-stream-data"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "json-write"
+source = "qpdf"
+flags = ["--json-output", "--json-key", "--json-object", "--json-stream-data", "--json-stream-prefix"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "json-create"
+source = "qpdf"
+flags = ["--json-input"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "json-update"
+source = "qpdf"
+flags = ["--update-from-json"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Pages and layout ---
+
+[[jobs]]
+id = "page-select"
+source = "qpdf"
+flags = ["--pages"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-select-empty-password"
+source = "qpdf"
+flags = ["--empty", "--pages", "--password"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-select-options"
+source = "qpdf"
+flags = ["--pages", "--file", "--range", "--collate"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-split"
+source = "qpdf"
+flags = ["--split-pages"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-rotate"
+source = "qpdf"
+flags = ["--rotate", "--flatten-rotation"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-overlay"
+source = "qpdf"
+flags = ["--overlay", "--from", "--to", "--repeat"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-underlay"
+source = "qpdf"
+flags = ["--underlay", "--from", "--to", "--repeat"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-set-labels"
+source = "qpdf"
+flags = ["--set-page-labels"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "page-remove-labels"
+source = "qpdf"
+flags = ["--remove-page-labels"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Security and linearization ---
+
+[[jobs]]
+id = "encrypt-256"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--user-password", "--owner-password", "--accessibility", "--annotate", "--assemble", "--extract", "--form", "--modify", "--modify-other", "--print", "--cleartext-metadata", "--allow-insecure"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "encrypt-128-aes"
+source = "qpdf"
+flags = ["--encrypt", "--bits", "--use-aes", "--force-V4"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "encrypt-40-weak"
+source = "qpdf"
+flags = ["--allow-weak-crypto", "--encrypt", "--bits"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "decrypt"
+source = "qpdf"
+flags = ["--decrypt"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "remove-restrictions"
+source = "qpdf"
+flags = ["--remove-restrictions"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "copy-encryption"
+source = "qpdf"
+flags = ["--copy-encryption", "--encryption-file-password"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "linearize"
+source = "qpdf"
+flags = ["--linearize"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Attachments ---
+
+[[jobs]]
+id = "attachment-list"
+source = "qpdf"
+flags = ["--list-attachments"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "attachment-export"
+source = "qpdf"
+flags = ["--show-attachment"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "attachment-add"
+source = "qpdf"
+flags = ["--add-attachment", "--creationdate", "--description", "--filename", "--key", "--mimetype", "--moddate", "--replace"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "attachment-copy"
+source = "qpdf"
+flags = ["--copy-attachments-from", "--prefix"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "attachment-remove"
+source = "qpdf"
+flags = ["--remove-attachment"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Forms, annotations, and metadata ---
+
+[[jobs]]
+id = "form-flatten-annotations"
+source = "qpdf"
+flags = ["--flatten-annotations"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "form-generate-appearances"
+source = "qpdf"
+flags = ["--generate-appearances"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "form-remove"
+source = "qpdf"
+flags = ["--remove-acroform"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "metadata-remove"
+source = "qpdf"
+flags = ["--remove-info", "--remove-metadata", "--remove-structure"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Rewrite, streams, versions, and images ---
+
+[[jobs]]
+id = "rewrite-copy"
+source = "qpdf"
+flags = []
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "rewrite-qdf"
+source = "qpdf"
+flags = ["--qdf", "--normalize-content", "--newline-before-endstream", "--coalesce-contents"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "rewrite-streams-compress"
+source = "qpdf"
+flags = ["--compress-streams", "--recompress-flate", "--decode-level", "--compression-level", "--object-streams"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "rewrite-stream-data"
+source = "qpdf"
+flags = ["--stream-data", "--no-original-object-ids", "--preserve-unreferenced", "--remove-unreferenced-resources"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "rewrite-versions"
+source = "qpdf"
+flags = ["--min-version", "--force-version"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "rewrite-replace-input"
+source = "qpdf"
+flags = ["--replace-input"]
+class = "command"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "optimize-images"
+source = "qpdf"
+flags = ["--optimize-images", "--jpeg-quality", "--keep-inline-images", "--oi-min-area", "--oi-min-height", "--oi-min-width", "--externalize-inline-images", "--ii-min-bytes"]
+class = "command"
+wave = 1
+status = "missing"
+
+# --- Shared tuning and control options (internal) ---
+
+[[jobs]]
+id = "tuning-password-file"
+source = "qpdf"
+flags = ["--password-file", "--password-mode", "--suppress-password-recovery"]
+class = "internal"
+use = "pass user PDF password from a file and control password decoding"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-password-hex"
+source = "qpdf"
+flags = ["--password-is-hex-key"]
+class = "internal"
+use = "pass a raw hex encryption key through a password file"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-recovery-controls"
+source = "qpdf"
+flags = ["--ignore-xref-streams", "--suppress-recovery"]
+class = "internal"
+use = "control damaged PDF recovery and xref stream parsing"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-global-limits"
+source = "qpdf"
+flags = ["--global", "--max-stream-filters", "--parser-max-container-size", "--parser-max-container-size-damaged", "--parser-max-errors", "--parser-max-nesting"]
+class = "internal"
+use = "bound parser and stream filter limits across commands"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-global-no-default-limits"
+source = "qpdf"
+flags = ["--global", "--no-default-limits"]
+class = "internal"
+use = "disable default parser limits except nesting depth"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-file-handles"
+source = "qpdf"
+flags = ["--keep-files-open", "--keep-files-open-threshold"]
+class = "internal"
+use = "control open file handle reuse for multi-file calls"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-deterministic-id"
+source = "qpdf"
+flags = ["--deterministic-id"]
+class = "internal"
+use = "generate deterministic PDF document IDs"
+wave = 1
+status = "missing"
+
+[[jobs]]
+id = "tuning-diagnostics"
+source = "qpdf"
+flags = ["--no-warn", "--warning-exit-0", "--progress", "--verbose"]
+class = "internal"
+use = "control warning suppression, exit-3 handling, progress, and verbose logs"
+wave = 1
+status = "missing"
+
+# --- Out of scope ---
+
+[[jobs]]
+id = "encrypt-force-r5"
+source = "qpdf"
+flags = ["--force-R5"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "preserve-unreferenced-resources"
+source = "qpdf"
+flags = ["--preserve-unreferenced-resources"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "upkeep-help"
+source = "qpdf"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-version"
+source = "qpdf"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-copyright"
+source = "qpdf"
+flags = ["--copyright"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-show-crypto"
+source = "qpdf"
+flags = ["--show-crypto"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-zopfli"
+source = "qpdf"
+flags = ["--zopfli"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-json-help"
+source = "qpdf"
+flags = ["--json-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-job-json-help"
+source = "qpdf"
+flags = ["--job-json-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-completion-bash"
+source = "qpdf"
+flags = ["--completion-bash"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-completion-zsh"
+source = "qpdf"
+flags = ["--completion-zsh"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "testing-linearize-pass1"
+source = "qpdf"
+flags = ["--linearize-pass1"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
+
+[[jobs]]
+id = "testing-report-memory-usage"
+source = "qpdf"
+flags = ["--report-memory-usage"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
+
+[[jobs]]
+id = "testing-static-aes-iv"
+source = "qpdf"
+flags = ["--static-aes-iv"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
+
+[[jobs]]
+id = "testing-static-id"
+source = "qpdf"
+flags = ["--static-id"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
+
+[[jobs]]
+id = "testing-json-schema"
+source = "qpdf"
+flags = ["--test-json-schema"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
+
+[[jobs]]
+id = "job-json-file"
+source = "qpdf"
+flags = ["--job-json-file"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Option 1a accepted by default in feel-me: exclude qpdf internal test/debug flags and --job-json-file passthrough"
