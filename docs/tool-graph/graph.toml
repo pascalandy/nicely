@@ -47,9 +47,9 @@ command = "sudo pacman -S yt-dlp"
 [tool.HandBrakeCLI]
 kind = "cli"
 collections = ["video", "movie"]
-evidence = "brew 21,912 (#619); provider: `ncly video convert`"
+evidence = "brew 21,912 (#619); provider: `ncly handbrake`"
 status = "distilled"
-provider = "video-convert"
+provider = "handbrake"
 access = "open"
 
 [tool.HandBrakeCLI.install.macos]
