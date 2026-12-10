@@ -42,6 +42,9 @@ func (c *Client) MetadataSet(ctx context.Context, req MetadataSetReq) (WriteResu
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	var inArgs []string
 	if req.DisplayRotation != nil {
 		inArgs = append(inArgs, "-display_rotation", strconv.FormatFloat(*req.DisplayRotation, 'f', -1, 64))

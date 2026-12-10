@@ -25,8 +25,8 @@ func (c *Client) Generate(ctx context.Context, req GenerateReq) (WriteResult, er
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
-	if req.VideoSource == "" && req.AudioSource == "" {
-		return WriteResult{}, &UsageError{Name: "video-source", HintKey: "generate_source", Reason: "set video-source or audio-source"}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	var inArgs, outArgs []string
 	if req.VideoSource != "" {
@@ -76,21 +76,22 @@ func (c *Client) ExportSDP(ctx context.Context, req ExportSDPReq) (WriteResult, 
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return WriteResult{}, err
 	}
+	defer reportStaged.cleanup()
 	staged, err := stageOutput(req.Output)
 	if err != nil {
 		return WriteResult{}, err
 	}
 	defer staged.cleanup()
-	if err := staged.closeForFFmpeg(); err != nil {
-		return WriteResult{}, err
-	}
 	conn, err := net.ListenPacket("udp4", "127.0.0.1:0")
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not allocate loopback RTP port"}
@@ -110,13 +111,16 @@ func (c *Client) ExportSDP(ctx context.Context, req ExportSDPReq) (WriteResult, 
 	args = append(args, "-y")
 	args = append(args, b.input...)
 	args = append(args, "-i", fileArg(req.Input))
-	args = append(args, "-t", dur, "-an", "-c:v", codec, "-f", "rtp", "-sdp_file", fileArg(staged.file.Name()), "rtp://"+addr)
+	args = append(args, "-t", dur, "-an", "-c:v", codec, "-f", "rtp", "-sdp_file", fileArg(staged.path), "rtp://"+addr)
 	if _, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: args,
+		mode: modeNormal, output: discardOutput, unbounded: true, input: req.Input, extraEnv: b.env, args: args,
 	}); err != nil {
 		return WriteResult{}, err
 	}
 	if err := staged.publish(); err != nil {
+		return WriteResult{}, err
+	}
+	if err := reportStaged.publish(); err != nil {
 		return WriteResult{}, err
 	}
 	res := WriteResult{Output: req.Output}
@@ -146,17 +150,8 @@ func (c *Client) Capture(ctx context.Context, req CaptureReq) (WriteResult, erro
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
-	if req.InputFormat == "" {
-		return WriteResult{}, missing("input-format")
-	}
-	if req.Source == "" {
-		return WriteResult{}, missing("source")
-	}
-	if req.Duration == "" {
-		return WriteResult{}, missing("duration")
-	}
-	if req.Channels != nil && *req.Channels <= 0 {
-		return WriteResult{}, positiveError("channels")
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	inArgs := []string{"-f", req.InputFormat}
 	if req.Channels != nil {

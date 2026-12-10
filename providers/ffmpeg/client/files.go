@@ -69,20 +69,131 @@ func sameDirectory(first, second string) bool {
 	return aErr == nil && bErr == nil && a.IsDir() && os.SameFile(a, b)
 }
 
+type framePattern struct {
+	dir    string
+	prefix string
+	suffix string
+	isPat  bool
+}
+
+// parseFramePattern mirrors FFmpeg's av_get_frame_filename2 expansion across the full path.
+func parseFramePattern(pattern string) (framePattern, error) {
+	if pattern == "" {
+		return framePattern{}, nil
+	}
+	var pre, suf strings.Builder
+	found := false
+	invalidPct := false
+	for i := 0; i < len(pattern); i++ {
+		if pattern[i] != '%' {
+			if found {
+				suf.WriteByte(pattern[i])
+			} else {
+				pre.WriteByte(pattern[i])
+			}
+			continue
+		}
+		if i+1 < len(pattern) && pattern[i+1] == '%' {
+			if found {
+				suf.WriteByte('%')
+			} else {
+				pre.WriteByte('%')
+			}
+			i++
+			continue
+		}
+		j := i + 1
+		for j < len(pattern) && pattern[j] >= '0' && pattern[j] <= '9' {
+			j++
+		}
+		if j < len(pattern) && pattern[j] == 'd' {
+			if found {
+				return framePattern{}, &UsageError{
+					Name: "output", HintKey: "frame_pattern",
+					Reason: "ffmpeg frame pattern accepts at most one %d placeholder",
+				}
+			}
+			found = true
+			i = j
+			continue
+		}
+		invalidPct = true
+		if found {
+			suf.WriteByte(pattern[i])
+		} else {
+			pre.WriteByte(pattern[i])
+		}
+	}
+	if !found {
+		return framePattern{isPat: false}, nil
+	}
+	if invalidPct {
+		return framePattern{}, &UsageError{
+			Name: "output", HintKey: "frame_pattern",
+			Reason: "ffmpeg frame pattern contains an unsupported % specifier",
+		}
+	}
+	suffix := suf.String()
+	if strings.IndexByte(suffix, '/') >= 0 || strings.IndexByte(suffix, os.PathSeparator) >= 0 {
+		return framePattern{}, &UsageError{
+			Name: "output", HintKey: "frame_pattern",
+			Reason: "ffmpeg frame pattern placeholder must appear in the filename, not a directory",
+		}
+	}
+	dir, basePrefix := filepath.Split(pre.String())
+	return framePattern{dir: dir, prefix: basePrefix, suffix: suffix, isPat: true}, nil
+}
+
+// ValidateFramePattern validates image2 printf pattern syntax before dry-run or execution.
+func ValidateFramePattern(pattern, field string) error {
+	_, err := parseFramePattern(pattern)
+	if err != nil {
+		var u *UsageError
+		if errors.As(err, &u) && field != "" {
+			u.Name = field
+		}
+		return err
+	}
+	return nil
+}
+
+// PatternDir returns the expanded target directory for a frame pattern.
+func PatternDir(pattern string) string {
+	fp, err := parseFramePattern(pattern)
+	if err == nil && fp.isPat {
+		if fp.dir == "" {
+			return "."
+		}
+		return fp.dir
+	}
+	dir, _ := filepath.Split(pattern)
+	if dir == "" {
+		return "."
+	}
+	return dir
+}
+
 // MatchesFramePattern reports whether name can be produced by an image2 pattern.
 func MatchesFramePattern(pattern, name string) bool {
 	if pattern == "" {
 		return false
 	}
-	prefix, suffix, ok := splitPrintfInt(pattern)
-	if !ok {
+	fp, err := parseFramePattern(pattern)
+	if err != nil {
+		return false
+	}
+	if !fp.isPat {
 		return pattern == name
 	}
-	rest, found := strings.CutPrefix(name, prefix)
+	return fp.matchName(name)
+}
+
+func (fp framePattern) matchName(name string) bool {
+	rest, found := strings.CutPrefix(name, fp.prefix)
 	if !found {
 		return false
 	}
-	digits, found := strings.CutSuffix(rest, suffix)
+	digits, found := strings.CutSuffix(rest, fp.suffix)
 	if !found || digits == "" {
 		return false
 	}
@@ -95,31 +206,12 @@ func MatchesFramePattern(pattern, name string) bool {
 	return err == nil
 }
 
-func splitPrintfInt(pattern string) (string, string, bool) {
-	for i := 0; i < len(pattern); i++ {
-		if pattern[i] != '%' {
-			continue
-		}
-		if i+1 < len(pattern) && pattern[i+1] == '%' {
-			i++
-			continue
-		}
-		j := i + 1
-		if j < len(pattern) && pattern[j] == '0' {
-			j++
-		}
-		for j < len(pattern) && pattern[j] >= '0' && pattern[j] <= '9' {
-			j++
-		}
-		if j < len(pattern) && pattern[j] == 'd' {
-			return pattern[:i], pattern[j+1:], true
-		}
-	}
-	return "", "", false
-}
-
 // ValidateOutputPattern rejects generated frame filenames that overwrite an input.
 func ValidateOutputPattern(input, pattern, field string) error {
+	fp, err := parseFramePattern(pattern)
+	if err != nil {
+		return err
+	}
 	inputInfo, err := os.Stat(input)
 	if err != nil {
 		return inputFileError(input, "input", err)
@@ -128,10 +220,14 @@ func ValidateOutputPattern(input, pattern, field string) error {
 	if err != nil {
 		return inputFileError(input, "input", err)
 	}
-	dir, base := filepath.Split(pattern)
+	dir := fp.dir
+	if !fp.isPat {
+		dir, _ = filepath.Split(pattern)
+	}
 	for _, path := range []string{input, resolved} {
 		inputDir, inputBase := filepath.Split(path)
-		if MatchesFramePattern(base, inputBase) && sameDirectory(dir, inputDir) {
+		matched := (!fp.isPat && filepath.Base(pattern) == inputBase) || (fp.isPat && fp.matchName(inputBase))
+		if matched && sameDirectory(dir, inputDir) {
 			return &UsageError{Name: field, HintKey: "output_pattern_input", Reason: "generated frames would overwrite the input"}
 		}
 	}
@@ -144,7 +240,8 @@ func ValidateOutputPattern(input, pattern, field string) error {
 		return nil
 	}
 	for _, entry := range entries {
-		if !MatchesFramePattern(base, entry.Name()) {
+		matched := (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && fp.matchName(entry.Name()))
+		if !matched {
 			continue
 		}
 		info, statErr := os.Stat(dir + entry.Name())
@@ -157,14 +254,20 @@ func ValidateOutputPattern(input, pattern, field string) error {
 
 // IsPattern reports whether path contains an image2 printf placeholder.
 func IsPattern(path string) bool {
-	_, base := filepath.Split(path)
-	_, _, ok := splitPrintfInt(base)
-	return ok
+	fp, err := parseFramePattern(path)
+	return err == nil && fp.isPat
 }
 
-// PatternMatches lists files in pattern's directory matching its frame format.
+// PatternMatches lists files in pattern's expanded directory matching its frame format.
 func PatternMatches(pattern string) ([]string, error) {
-	dir, base := filepath.Split(pattern)
+	fp, err := parseFramePattern(pattern)
+	if err != nil {
+		return nil, err
+	}
+	dir := fp.dir
+	if !fp.isPat {
+		dir, _ = filepath.Split(pattern)
+	}
 	lookup := dir
 	if lookup == "" {
 		lookup = "."
@@ -175,7 +278,7 @@ func PatternMatches(pattern string) ([]string, error) {
 	}
 	var matched []string
 	for _, entry := range entries {
-		if MatchesFramePattern(base, entry.Name()) {
+		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && fp.matchName(entry.Name())) {
 			matched = append(matched, dir+entry.Name())
 		}
 	}

@@ -95,13 +95,14 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return InspectResult{}, err
 	}
-	if err := ValidateInspectLogLevel(req.Common.LogLevel); err != nil {
+	if err := req.Validate(); err != nil {
 		return InspectResult{}, err
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return InspectResult{}, err
 	}
+	defer reportStaged.cleanup()
 	if req.GraphFile != "" {
 		if err := ValidateOutputFile(req.GraphFile, "graph-file"); err != nil {
 			return InspectResult{}, err
@@ -200,6 +201,9 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	if req.DebugTimestamps {
 		res.DebugLines = countSubstrLines(string(raw.stderr), "pkt_pts:")
 	}
+	if err := reportStaged.publish(); err != nil {
+		return InspectResult{}, err
+	}
 	return res, nil
 }
 
@@ -211,10 +215,11 @@ func (c *Client) ReadMetadata(ctx context.Context, req MetadataReadReq) (Metadat
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return MetadataResult{}, err
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return MetadataResult{}, err
 	}
+	defer reportStaged.cleanup()
 	args := append([]string{}, b.global...)
 	args = append(args, b.input...)
 	args = append(args, "-i", fileArg(req.Input))
@@ -234,10 +239,13 @@ func (c *Client) ReadMetadata(ctx context.Context, req MetadataReadReq) (Metadat
 	if err != nil {
 		return MetadataResult{}, err
 	}
+	if err := reportStaged.publish(); err != nil {
+		return MetadataResult{}, err
+	}
 	return MetadataResult{Input: req.Input, Tags: tags, Chapters: chapters}, nil
 }
 
-// Verify decodes all streams to the null muxer and fails on decode errors.
+// Verify decodes all media streams to the null muxer and fails on decode errors.
 func (c *Client) Verify(ctx context.Context, req VerifyReq) (VerifyResult, error) {
 	if req.Input == "" {
 		return VerifyResult{}, missing("input")
@@ -245,13 +253,14 @@ func (c *Client) Verify(ctx context.Context, req VerifyReq) (VerifyResult, error
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return VerifyResult{}, err
 	}
-	if req.MaxErrorRate != nil && (*req.MaxErrorRate < 0 || *req.MaxErrorRate > 1) {
-		return VerifyResult{}, &UsageError{Name: "max-error-rate", HintKey: "error_rate_range", Reason: "max-error-rate must be between 0.0 and 1.0"}
+	if err := req.Validate(); err != nil {
+		return VerifyResult{}, err
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return VerifyResult{}, err
 	}
+	defer reportStaged.cleanup()
 	args := append([]string{}, b.global...)
 	if req.StrictError {
 		args = append(args, "-xerror")
@@ -265,16 +274,19 @@ func (c *Client) Verify(ctx context.Context, req VerifyReq) (VerifyResult, error
 	args = append(args, b.input...)
 	args = append(args, "-i", fileArg(req.Input))
 	args = append(args, b.output...)
-	args = append(args, "-f", "null", "-")
+	args = append(args, "-map", "0:v?", "-map", "0:a?", "-map", "0:s?", "-c:s", "copy", "-f", "null", "-")
 
 	capture := discardOutput
 	if req.Common.Progress {
 		capture = smallOutput
 	}
 	raw, err := c.execRaw(ctx, runSpec{
-		mode: modeVerify, output: capture, input: req.Input, extraEnv: b.env, args: args,
+		mode: modeVerify, output: capture, unbounded: true, input: req.Input, extraEnv: b.env, args: args,
 	})
 	if err != nil {
+		return VerifyResult{}, err
+	}
+	if err := reportStaged.publish(); err != nil {
 		return VerifyResult{}, err
 	}
 	res := VerifyResult{Input: req.Input, Valid: true, ReportFile: req.Common.ReportFile}

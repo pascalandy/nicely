@@ -1265,6 +1265,18 @@ other = "Pass a valid frame size such as 1280x720 or ntsc for --size."
 description = "Hint for invalid per-stream assignment."
 other = "Format {{.Field}} as stream=value such as a:0=aac."
 
+["ffmpeg.hint.single_file_format"]
+description = "Hint when an output format or extension creates multiple files."
+other = "Use a single-file container format, or use ncly ffmpeg video frames for image sequences."
+
+["ffmpeg.hint.filter_side_effect"]
+description = "Hint when a filter or option writes auxiliary files."
+other = "Remove file-writing filters or options so every output file stays declared and staged."
+
+["ffmpeg.hint.frame_pattern"]
+description = "Hint when an image2 output filename pattern is invalid."
+other = "Use at most one %d or %0Nd placeholder in the filename and escape literal percent signs as %%."
+
 ["ffmpeg.error.runtime"]
 description = "Generic runtime failure."
 other = "ffmpeg failed to complete the operation."

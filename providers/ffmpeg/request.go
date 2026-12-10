@@ -3,7 +3,6 @@ package ffmpeg
 import (
 	"errors"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -24,7 +23,12 @@ type request struct {
 	framePat   bool
 	outputDir  bool
 	noPosInput bool
+	confirmed  bool
 	err        error
+}
+
+func (r *request) forceAuthorized() bool {
+	return r.is("force") || r.confirmed
 }
 
 type inputFile struct {
@@ -247,10 +251,6 @@ func (r *request) checkOutput() {
 		return
 	}
 	conflict := false
-	if r.outputDir {
-		r.checkDirOutput()
-		return
-	}
 	if r.framePat && client.IsPattern(r.output) {
 		matches, err := client.PatternMatches(r.output)
 		if err != nil {
@@ -261,10 +261,16 @@ func (r *request) checkOutput() {
 	} else {
 		conflict = r.existingOutput(r.output, "output")
 	}
-	for _, out := range r.extraOuts {
+	for i, out := range r.extraOuts {
 		r.reject(client.ValidateOutputFile(out.path, out.field))
+		if !r.framePat || !client.IsPattern(r.output) {
+			r.reject(client.ValidateDistinctPaths(r.output, out.path, out.field))
+		}
 		for _, in := range r.files {
 			r.reject(client.ValidateDistinctPaths(in.path, out.path, out.field))
+		}
+		for j := i + 1; j < len(r.extraOuts); j++ {
+			r.reject(client.ValidateDistinctPaths(out.path, r.extraOuts[j].path, r.extraOuts[j].field))
 		}
 		conflict = r.existingOutput(out.path, out.field) || conflict
 	}
@@ -294,10 +300,11 @@ func (r *request) checkDirOutput() {
 }
 
 func (r *request) checkPatternOutput() {
-	dir, _ := filepath.Split(r.output)
-	if dir == "" {
-		dir = "."
+	r.reject(client.ValidateFramePattern(r.output, "output"))
+	if r.err != nil {
+		return
 	}
+	dir := client.PatternDir(r.output)
 	if info, err := os.Stat(dir); err != nil || !info.IsDir() {
 		r.invalid("output", "output_directory")
 		return

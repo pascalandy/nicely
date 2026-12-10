@@ -75,7 +75,7 @@ func (c *Client) Convert(ctx context.Context, req ConvertReq) (WriteResult, erro
 		}
 		inputs = append(inputs, req.ExtraInput)
 	}
-	if err := validateConvertReq(req); err != nil {
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
 	}
 
@@ -134,14 +134,26 @@ func validateConvertReq(req ConvertReq) error {
 			return err
 		}
 	}
-	for _, pair := range [][2]string{
+	extras := [][2]string{
 		{req.VStatsFile, "vstats-file"},
 		{req.StatsEncPre, "stats-enc-pre"},
 		{req.StatsEncPost, "stats-enc-post"},
 		{req.StatsMuxPre, "stats-mux-pre"},
-	} {
-		if pair[0] != "" {
-			if err := ValidateOutputFile(pair[0], pair[1]); err != nil {
+	}
+	for i, pair := range extras {
+		if pair[0] == "" {
+			continue
+		}
+		if err := ValidateOutputFile(pair[0], pair[1]); err != nil {
+			return err
+		}
+		for _, other := range []string{req.Input, req.ExtraInput, req.Output, req.Common.ReportFile} {
+			if err := ValidateDistinctPaths(other, pair[0], pair[1]); err != nil {
+				return err
+			}
+		}
+		for j := i + 1; j < len(extras); j++ {
+			if err := ValidateDistinctPaths(pair[0], extras[j][0], extras[j][1]); err != nil {
 				return err
 			}
 		}

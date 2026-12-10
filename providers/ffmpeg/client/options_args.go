@@ -50,11 +50,7 @@ func buildCommonArgs(opts CommonOpts) (builtCommon, error) {
 			return b, err
 		}
 		b.global = append(b.global, "-report")
-		level := "32"
-		if mapped, ok := reportLogLevels[opts.LogLevel]; ok {
-			level = mapped
-		}
-		b.env["FFREPORT"] = "file=" + escapeFFReport(opts.ReportFile) + ":level=" + level
+		b.env["FFREPORT"] = "file=" + escapeFFReport(opts.ReportFile) + ":level=" + reportLogLevel(opts.LogLevel)
 	}
 	if opts.Benchmark {
 		b.global = append(b.global, "-benchmark")
@@ -205,7 +201,30 @@ func appendOutputTuning(b *builtCommon, opts CommonOpts) {
 	}
 }
 
+func prepareCommonArgs(opts CommonOpts) (builtCommon, *stagedOutput, error) {
+	b, err := buildCommonArgs(opts)
+	if err != nil {
+		return b, nil, err
+	}
+	if opts.ReportFile == "" {
+		return b, nil, nil
+	}
+	reportStaged, err := stagePath(opts.ReportFile, "report-file")
+	if err != nil {
+		return b, nil, err
+	}
+	b.env["FFREPORT"] = "file=" + escapeFFReport(reportStaged.path) + ":level=" + reportLogLevel(opts.LogLevel)
+	return b, reportStaged, nil
+}
+
+func reportLogLevel(level string) string {
+	if mapped, ok := reportLogLevels[level]; ok {
+		return mapped
+	}
+	return "32"
+}
+
 func escapeFFReport(path string) string {
-	r := strings.NewReplacer(`\`, `\\`, `:`, `\:`, `'`, `\'`)
+	r := strings.NewReplacer(`\`, `\\`, `:`, `\:`, `'`, `\'`, `%`, `%%`)
 	return r.Replace(path)
 }

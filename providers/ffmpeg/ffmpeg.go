@@ -84,6 +84,7 @@ type report struct {
 type (
 	execution          func(context.Context, *client.Client) (report, error)
 	prepare            func(*request) execution
+	validatable        interface{ Validate() error }
 	writeMethod[T any] func(*client.Client, context.Context, T) (client.WriteResult, error)
 )
 
@@ -128,7 +129,8 @@ func handler(plan prepare, writes bool) provider.Handler {
 	}
 }
 
-func writing[T any](r *request, method writeMethod[T], req T) execution {
+func writing[T validatable](r *request, method writeMethod[T], req T) execution {
+	r.reject(req.Validate())
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		result, err := method(c, ctx, req)
 		if err != nil {
@@ -187,6 +189,7 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	case !yes:
 		return contract.ConfirmationRequired, "ffmpeg.confirm.declined"
 	default:
+		r.confirmed = true
 		return "", ""
 	}
 }

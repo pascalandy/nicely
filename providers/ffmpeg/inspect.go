@@ -21,6 +21,7 @@ func inspectMedia(r *request) execution {
 		Duration:        r.flag("duration"),
 		Common:          r.common,
 	}
+	r.reject(req.Validate())
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.Inspect(ctx, req)
 		if err != nil {
@@ -74,6 +75,7 @@ func verifyMedia(r *request) execution {
 		AbortOn:      r.flag("abort-on"),
 		Common:       r.common,
 	}
+	r.reject(req.Validate())
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.Verify(ctx, req)
 		if err != nil {
@@ -101,6 +103,7 @@ func metadataRead(r *request) execution {
 		MapMetadata: r.flag("map-metadata"),
 		Common:      r.common,
 	}
+	r.reject(req.Validate())
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.ReadMetadata(ctx, req)
 		if err != nil {

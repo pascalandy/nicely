@@ -37,6 +37,9 @@ func (c *Client) Remux(ctx context.Context, req RemuxReq) (WriteResult, error) {
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	inArgs := []string{"-i", fileArg(req.Input)}
 	var outArgs []string
 	for _, m := range req.Maps {
@@ -101,6 +104,9 @@ func (c *Client) Trim(ctx context.Context, req TrimReq) (WriteResult, error) {
 		return WriteResult{}, missing("output")
 	}
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
+		return WriteResult{}, err
+	}
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
 	}
 	var inArgs []string
@@ -169,6 +175,9 @@ func (c *Client) Concat(ctx context.Context, req ConcatReq) (WriteResult, error)
 		if err := ValidateInputFile(in, "input"); err != nil {
 			return WriteResult{}, err
 		}
+	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	var inArgs, outArgs []string
 	if req.StreamLoop != nil {

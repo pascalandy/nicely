@@ -32,6 +32,9 @@ func (c *Client) SubtitleAdd(ctx context.Context, req SubtitleAddReq) (WriteResu
 	if err := ValidateInputFile(req.Subtitle, "subtitle"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	var inArgs []string
 	if req.FixSubDuration {
 		inArgs = append(inArgs, "-fix_sub_duration")
@@ -80,6 +83,9 @@ func (c *Client) SubtitleExtract(ctx context.Context, req SubtitleExtractReq) (W
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	stream := req.Stream
 	if stream == "" {
 		stream = "0:s:0"
@@ -116,6 +122,9 @@ func (c *Client) SubtitleStrip(ctx context.Context, req SubtitleStripReq) (Write
 		return WriteResult{}, missing("output")
 	}
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
+		return WriteResult{}, err
+	}
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
 	}
 	return c.runWrite(ctx, writeInvocation{

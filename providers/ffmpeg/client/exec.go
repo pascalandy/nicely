@@ -18,7 +18,8 @@ import (
 )
 
 const (
-	runTimeout      = 120 * time.Second
+	probeTimeout    = 120 * time.Second
+	mediaTimeout    = time.Duration(0)
 	largeOutputSize = 16_000_000
 )
 
@@ -77,22 +78,27 @@ type WriteResult struct {
 }
 
 type runSpec struct {
-	mode     exitMode
-	output   outputMode
-	input    string
-	extraEnv map[string]string
-	args     []string
+	mode      exitMode
+	output    outputMode
+	unbounded bool
+	input     string
+	extraEnv  map[string]string
+	args      []string
 }
 
 func (c *Client) execRaw(ctx context.Context, spec runSpec) (rawResult, error) {
 	env := map[string]string{"LC_ALL": "C"}
 	maps.Copy(env, spec.extraEnv)
+	timeout := probeTimeout
+	if spec.unbounded {
+		timeout = mediaTimeout
+	}
 	p := wrap.Program{
 		Name:          "ffmpeg",
 		Args:          spec.args,
 		Env:           env,
 		Input:         spec.input,
-		Timeout:       runTimeout,
+		Timeout:       timeout,
 		OutputLimit:   wrap.OutputLimit,
 		DiscardStdout: spec.output == discardOutput,
 	}
@@ -167,10 +173,26 @@ type writeInvocation struct {
 }
 
 func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, error) {
-	b, err := buildCommonArgs(w.common)
+	if !w.direct && w.format != "image2" {
+		if err := ValidateSingleFileOutputFormat(w.format, w.output); err != nil {
+			return WriteResult{}, err
+		}
+	}
+	if w.common.ReportFile != "" {
+		if err := ValidateDistinctPaths(w.output, w.common.ReportFile, "report-file"); err != nil {
+			return WriteResult{}, err
+		}
+		for _, in := range w.inputs {
+			if err := ValidateDistinctPaths(in, w.common.ReportFile, "report-file"); err != nil {
+				return WriteResult{}, err
+			}
+		}
+	}
+	b, reportStaged, err := prepareCommonArgs(w.common)
 	if err != nil {
 		return WriteResult{}, err
 	}
+	defer reportStaged.cleanup()
 	maps.Copy(b.env, w.extraEnv)
 	capture := discardOutput
 	if w.common.Progress {
@@ -194,10 +216,7 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 			return WriteResult{}, err
 		}
 		defer staged.cleanup()
-		if err := staged.closeForFFmpeg(); err != nil {
-			return WriteResult{}, err
-		}
-		targetPath = staged.file.Name()
+		targetPath = staged.path
 	}
 
 	args := append([]string{}, b.global...)
@@ -221,7 +240,7 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 		primaryInput = w.inputs[0]
 	}
 	raw, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: capture, input: primaryInput, extraEnv: b.env, args: args,
+		mode: modeNormal, output: capture, unbounded: true, input: primaryInput, extraEnv: b.env, args: args,
 	})
 	if err != nil {
 		return WriteResult{}, err
@@ -241,10 +260,11 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 		}
 		res.Benchmark = bench
 	}
-	if staged != nil {
-		if err := staged.publish(); err != nil {
-			return WriteResult{}, err
-		}
+	if err := staged.publish(); err != nil {
+		return WriteResult{}, err
+	}
+	if err := reportStaged.publish(); err != nil {
+		return WriteResult{}, err
 	}
 	if !w.direct {
 		if info, statErr := os.Stat(w.output); statErr == nil {

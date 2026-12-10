@@ -1,6 +1,10 @@
 package ffmpeg
 
-import "github.com/pascalandy/nicely/providers/ffmpeg/client"
+import (
+	"context"
+
+	"github.com/pascalandy/nicely/providers/ffmpeg/client"
+)
 
 func audioExtract(r *request) execution {
 	in, out := r.setIO()
@@ -87,8 +91,6 @@ func videoFrames(r *request) execution {
 	if frames != nil && *frames <= 0 {
 		r.invalid("frames", "positive")
 	}
-	common := r.common
-	common.NoOverwrite = !r.is("force")
 	req := client.VideoFramesReq{
 		Input:    in,
 		Output:   out,
@@ -98,9 +100,17 @@ func videoFrames(r *request) execution {
 		Start:    r.flag("start"),
 		Duration: r.flag("duration"),
 		Scale:    r.flag("scale"),
-		Common:   common,
+		Common:   r.common,
 	}
-	return writing(r, (*client.Client).VideoFrames, req)
+	r.reject(req.Validate())
+	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Common.NoOverwrite = !r.forceAuthorized()
+		result, err := c.VideoFrames(ctx, req)
+		if err != nil {
+			return report{}, err
+		}
+		return r.writeReport(result), nil
+	}
 }
 
 func videoFromImages(r *request) execution {

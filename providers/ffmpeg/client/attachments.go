@@ -36,6 +36,9 @@ func (c *Client) AttachmentAdd(ctx context.Context, req AttachmentAddReq) (Write
 	if err := ValidateInputFile(req.File, "file"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	mime := req.MimeType
 	if mime == "" {
 		mime = "application/octet-stream"
@@ -69,10 +72,11 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return WriteResult{}, err
 	}
+	defer reportStaged.cleanup()
 	resolved, existingInfo, err := resolveOutputTarget(req.Output, "output")
 	if err != nil {
 		return WriteResult{}, err
@@ -96,7 +100,7 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 	args = append(args, b.input...)
 	args = append(args, "-dump_attachment:"+spec, fileArg(payload), "-i", fileArg(req.Input), "-t", "0", "-f", "null", "-")
 	if _, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: args,
+		mode: modeNormal, output: discardOutput, unbounded: true, input: req.Input, extraEnv: b.env, args: args,
 	}); err != nil {
 		return WriteResult{}, err
 	}
@@ -114,6 +118,9 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 	}
 	if err := os.Rename(payload, resolved); err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
+	}
+	if err := reportStaged.publish(); err != nil {
+		return WriteResult{}, err
 	}
 	return WriteResult{Output: req.Output, SizeBytes: info.Size()}, nil
 }
@@ -144,10 +151,11 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not resolve input path"}
 	}
-	b, err := buildCommonArgs(req.Common)
+	b, reportStaged, err := prepareCommonArgs(req.Common)
 	if err != nil {
 		return WriteResult{}, err
 	}
+	defer reportStaged.cleanup()
 	tmpDir, err := os.MkdirTemp(req.OutputDir, ".ncly-ffmpeg-attall-*")
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not create attachment staging directory"}
@@ -161,7 +169,7 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 
 	if err := runInDir(tmpDir, func() error {
 		_, runErr := c.execRaw(ctx, runSpec{
-			mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: args,
+			mode: modeNormal, output: discardOutput, unbounded: true, input: req.Input, extraEnv: b.env, args: args,
 		})
 		return runErr
 	}); err != nil {
@@ -185,6 +193,9 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 	}
 	if len(outputs) == 0 {
 		return WriteResult{}, &StreamNotFoundError{Reason: "no attachment streams found"}
+	}
+	if err := reportStaged.publish(); err != nil {
+		return WriteResult{}, err
 	}
 	return WriteResult{Output: req.OutputDir, Outputs: outputs}, nil
 }

@@ -30,6 +30,9 @@ func (c *Client) AudioExtract(ctx context.Context, req AudioExtractReq) (WriteRe
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	inArgs := []string{"-i", fileArg(req.Input)}
 	outArgs := []string{"-vn"}
 	if req.Codec != "" {
@@ -88,8 +91,8 @@ func (c *Client) AudioConvert(ctx context.Context, req AudioConvertReq) (WriteRe
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
-	if req.ID3v2Version != nil && *req.ID3v2Version != 0 && *req.ID3v2Version != 3 && *req.ID3v2Version != 4 {
-		return WriteResult{}, choiceError("id3v2-version", []string{"0", "3", "4"})
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	var inArgs []string
 	if req.GuessLayoutMax != nil {
@@ -149,6 +152,9 @@ func (c *Client) AudioStrip(ctx context.Context, req AudioStripReq) (WriteResult
 		return WriteResult{}, missing("output")
 	}
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
+		return WriteResult{}, err
+	}
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
 	}
 	return c.runWrite(ctx, writeInvocation{

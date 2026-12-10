@@ -45,6 +45,9 @@ func (c *Client) Mux(ctx context.Context, req MuxReq) (WriteResult, error) {
 			return WriteResult{}, err
 		}
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	var inArgs []string
 	for i, in := range req.Inputs {
 		if i == 0 {
@@ -153,8 +156,8 @@ func (c *Client) FilterComplex(ctx context.Context, req FilterReq) (WriteResult,
 	if req.Graph == "" {
 		return WriteResult{}, missing("graph")
 	}
-	if req.LoopbackCodec != "" && len(req.Inputs) == 0 {
-		return WriteResult{}, missing("input")
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	for _, in := range req.Inputs {
 		if err := ValidateInputFile(in, "input"); err != nil {

@@ -27,8 +27,8 @@ func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteRe
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
-	if req.VideoBitrate == "" {
-		return WriteResult{}, missing("video-bitrate")
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
@@ -49,7 +49,9 @@ func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteRe
 			}
 		}
 	}
-	b, err := buildCommonArgs(req.Common)
+	pass1Common := req.Common
+	pass1Common.ReportFile = ""
+	b, err := buildCommonArgs(pass1Common)
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -74,7 +76,7 @@ func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteRe
 	pass1 = append(pass1, "-i", fileArg(req.Input))
 	pass1 = append(pass1, "-c:v", codec, "-b:v", req.VideoBitrate, "-pass", "1", "-passlogfile", fileArg(logPrefix), "-an", "-f", "null", "-")
 	if _, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: pass1,
+		mode: modeNormal, output: discardOutput, unbounded: true, input: req.Input, extraEnv: b.env, args: pass1,
 	}); err != nil {
 		return WriteResult{}, err
 	}

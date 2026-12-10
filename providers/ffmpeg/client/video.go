@@ -28,6 +28,9 @@ func (c *Client) VideoGIF(ctx context.Context, req VideoGIFReq) (WriteResult, er
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
+	}
 	fps := req.FPS
 	if fps <= 0 {
 		fps = 10
@@ -77,8 +80,8 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
-	if req.Frames != nil && *req.Frames <= 0 {
-		return WriteResult{}, positiveError("frames")
+	if err := req.Validate(); err != nil {
+		return WriteResult{}, err
 	}
 	var inArgs []string
 	if req.Start != "" {
@@ -106,6 +109,8 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 		if err := ValidateOutputPattern(req.Input, req.Output, "output"); err != nil {
 			return WriteResult{}, err
 		}
+	} else {
+		outArgs = append(outArgs, "-update", "1")
 	}
 	res, err := c.runWrite(ctx, writeInvocation{
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
@@ -143,7 +148,7 @@ func (c *Client) VideoFromImages(ctx context.Context, req VideoFromImagesReq) (W
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
-	if err := ValidatePatternType(req.PatternType); err != nil {
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
 	}
 	inArgs := []string{"-f", "image2"}
@@ -208,11 +213,8 @@ func (c *Client) VideoScale(ctx context.Context, req VideoScaleReq) (WriteResult
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
 	}
-	if err := ValidateFPSMode(req.FPSMode); err != nil {
+	if err := req.Validate(); err != nil {
 		return WriteResult{}, err
-	}
-	if req.Rate != "" && req.FPSMax != "" {
-		return WriteResult{}, &UsageError{Name: "fps-max", HintKey: "rate_or_fps_max", Reason: "ffmpeg cannot set both -r and -fpsmax on one stream"}
 	}
 	var inArgs []string
 	if req.Autorotate != nil {
