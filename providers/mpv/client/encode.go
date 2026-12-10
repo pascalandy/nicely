@@ -41,7 +41,8 @@ func ValidateEncodeReq(req EncodeReq) ([]string, error) {
 	if err := ValidateInputPath(req.Input, "input"); err != nil {
 		return nil, err
 	}
-	if err := ValidateOutputFile(req.Output, "output"); err != nil {
+	resolvedOut, _, err := resolveOutputTarget(req.Output, "output")
+	if err != nil {
 		return nil, err
 	}
 	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
@@ -53,12 +54,18 @@ func ValidateEncodeReq(req EncodeReq) ([]string, error) {
 	if err := validateChoice("copy-metadata", req.CopyMetadata, []string{"yes", "no"}); err != nil {
 		return nil, err
 	}
+	if err := validateSingleFileMuxer(req.Format, req.Output, resolvedOut); err != nil {
+		return nil, err
+	}
 
 	var args []string
 	if req.Format != "" {
 		args = append(args, "--of="+req.Format)
 	}
 	if len(req.FormatOpts) > 0 {
+		if err := validateSingleFileAVOpts("format-opt", req.FormatOpts); err != nil {
+			return nil, err
+		}
 		encoded, err := validateKeyValues("format-opt", req.FormatOpts)
 		if err != nil {
 			return nil, err
@@ -69,6 +76,9 @@ func ValidateEncodeReq(req EncodeReq) ([]string, error) {
 		args = append(args, "--ovc="+req.VideoCodec)
 	}
 	if len(req.VideoOpts) > 0 {
+		if err := validateSingleFileAVOpts("video-opt", req.VideoOpts); err != nil {
+			return nil, err
+		}
 		encoded, err := validateKeyValues("video-opt", req.VideoOpts)
 		if err != nil {
 			return nil, err
@@ -79,6 +89,9 @@ func ValidateEncodeReq(req EncodeReq) ([]string, error) {
 		args = append(args, "--oac="+req.AudioCodec)
 	}
 	if len(req.AudioOpts) > 0 {
+		if err := validateSingleFileAVOpts("audio-opt", req.AudioOpts); err != nil {
+			return nil, err
+		}
 		encoded, err := validateKeyValues("audio-opt", req.AudioOpts)
 		if err != nil {
 			return nil, err
@@ -138,6 +151,9 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 		return EncodeResult{}, err
 	}
 	defer staged.cleanup()
+	if err := validateSingleFileMuxer(req.Format, req.Output, staged.dest); err != nil {
+		return EncodeResult{}, err
+	}
 
 	args := append(HeadlessBaseArgs(), "--o="+staged.path)
 	args = append(args, optArgs...)

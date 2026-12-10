@@ -21,6 +21,7 @@ type request struct {
 	isSocketOutput bool
 	change         string
 	conflict       bool
+	confirmed      bool
 	err            error
 }
 
@@ -43,6 +44,7 @@ func (r *request) arg(index int) string {
 
 func (r *request) flag(name string) string   { return r.call.Flags[name] }
 func (r *request) is(name string) bool       { return r.flag(name) == "true" }
+func (r *request) forceAuthorized() bool     { return r.is("force") || r.confirmed }
 func (r *request) list(name string) []string { return r.call.Lists[name] }
 
 func (r *request) integer(name string) *int {

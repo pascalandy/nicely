@@ -34,6 +34,7 @@ func encodeMedia(r *request) execution {
 		r.change = "mpv.confirm.metadata"
 	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.Encode(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -77,6 +78,7 @@ func extractFrames(r *request) execution {
 	r.reject(err)
 	r.frameFormat = format
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.ExtractFrames(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -106,6 +108,7 @@ func extractAudio(r *request) execution {
 	_, err := client.ValidateAudioExtractReq(req)
 	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.ExtractAudio(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -133,6 +136,7 @@ func dumpStream(r *request) execution {
 	_, err := client.ValidateStreamDumpReq(req)
 	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.StreamDump(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -158,6 +162,7 @@ func recordStream(r *request) execution {
 	_, err := client.ValidateStreamRecordReq(req)
 	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.StreamRecord(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -185,6 +190,7 @@ func dumpStats(r *request) execution {
 	_, err := client.ValidateStatsReq(req)
 	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.DumpStats(ctx, req)
 		if err != nil {
 			return report{}, err

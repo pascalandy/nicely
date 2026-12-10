@@ -16,6 +16,7 @@ import (
 )
 
 const (
+	playTimeout     = time.Duration(0)
 	runTimeout      = 120 * time.Second
 	listTimeout     = 15 * time.Second
 	inspectTimeout  = 30 * time.Second

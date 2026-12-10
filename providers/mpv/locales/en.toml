@@ -663,3 +663,7 @@ other = "Use lowercase letters, digits, hyphens, or underscores for --filter."
 ["mpv.hint.filter_only_help"]
 description = "Fix when --filter is passed with another list kind."
 other = "Pass --filter only with ncly mpv list audio-filter-help."
+
+["mpv.hint.single_file_muxer"]
+description = "Fix when encode is given a multi-file muxer or side-output muxer option."
+other = "Use a single-file container format and options that write only the staged output file."

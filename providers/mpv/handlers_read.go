@@ -97,6 +97,7 @@ func playMedia(r *request) execution {
 	_, _, _, err := client.ValidatePlayReq(req)
 	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.Force = r.forceAuthorized()
 		res, err := c.Play(ctx, req)
 		var partial *client.PartialPlaybackError
 		if err != nil && !errors.As(err, &partial) {

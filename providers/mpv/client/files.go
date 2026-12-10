@@ -1,7 +1,6 @@
 package client
 
 import (
-	"crypto/rand"
 	"errors"
 	"os"
 	"path/filepath"
@@ -167,13 +166,14 @@ func FileArg(path string) string {
 }
 
 type stagedOutput struct {
-	path  string
-	dest  string
-	mode  os.FileMode
-	moved bool
+	stageDir string
+	path     string
+	dest     string
+	mode     os.FileMode
+	moved    bool
 }
 
-// stageOutput creates a unique temp file beside dest while preserving dest's extension.
+// stageOutput creates a private staging directory beside dest so side files cannot escape into dest's directory.
 func stageOutput(dest string) (*stagedOutput, error) {
 	resolved, info, err := resolveOutputTarget(dest, "output")
 	if err != nil {
@@ -183,12 +183,16 @@ func stageOutput(dest string) (*stagedOutput, error) {
 	if dir == "" {
 		dir = "." + string(filepath.Separator)
 	}
-	ext := filepath.Ext(base)
-	file, err := openStagedFile(dir, ext)
+	stageDir, err := os.MkdirTemp(dir, ".ncly-mpv-stage-")
 	if err != nil {
+		return nil, &OutputFailedError{Reason: "could not create staged output directory"}
+	}
+	path := filepath.Join(stageDir, "out"+filepath.Ext(base))
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
+	if err != nil {
+		_ = os.RemoveAll(stageDir)
 		return nil, &OutputFailedError{Reason: "could not create staged output file"}
 	}
-	path := file.Name()
 	mode := os.FileMode(0o644)
 	if info != nil {
 		mode = info.Mode().Perm()
@@ -196,30 +200,26 @@ func stageOutput(dest string) (*stagedOutput, error) {
 		mode = st.Mode().Perm()
 	}
 	if err := file.Close(); err != nil {
-		_ = os.Remove(path)
+		_ = os.RemoveAll(stageDir)
 		return nil, &OutputFailedError{Reason: "could not prepare staged output file"}
 	}
-	return &stagedOutput{path: path, dest: resolved, mode: mode}, nil
-}
-
-func openStagedFile(dir, ext string) (*os.File, error) {
-	for range 10 {
-		candidate := filepath.Join(dir, ".ncly-mpv-"+rand.Text()+ext)
-		file, err := os.OpenFile(candidate, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
-		if !errors.Is(err, os.ErrExist) {
-			return file, err
-		}
-	}
-	return nil, errors.New("could not allocate unique staged output path")
+	return &stagedOutput{stageDir: stageDir, path: path, dest: resolved, mode: mode}, nil
 }
 
 func (s *stagedOutput) cleanup() {
-	if !s.moved {
-		_ = os.Remove(s.path)
+	if s.stageDir != "" {
+		_ = os.RemoveAll(s.stageDir)
 	}
 }
 
 func (s *stagedOutput) publish(force bool) (int64, error) {
+	entries, err := os.ReadDir(s.stageDir)
+	if err != nil {
+		return 0, &OutputFailedError{Reason: "could not inspect staged output directory"}
+	}
+	if len(entries) != 1 || entries[0].Name() != filepath.Base(s.path) {
+		return 0, &UsageError{Name: "output", HintKey: "single_file_muxer", Reason: "muxer created additional files that cannot be staged safely"}
+	}
 	info, err := os.Stat(s.path)
 	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 		return 0, &OutputFailedError{Reason: "mpv produced no output bytes"}
@@ -234,13 +234,16 @@ func (s *stagedOutput) publish(force bool) (int64, error) {
 			}
 			return 0, &OutputFailedError{Reason: "could not link staged output to destination"}
 		}
-		_ = os.Remove(s.path)
+		_ = os.RemoveAll(s.stageDir)
+		s.stageDir = ""
 		s.moved = true
 		return info.Size(), nil
 	}
 	if err := os.Rename(s.path, s.dest); err != nil {
 		return 0, &OutputFailedError{Reason: "could not move staged output to destination"}
 	}
+	_ = os.RemoveAll(s.stageDir)
+	s.stageDir = ""
 	s.moved = true
 	return info.Size(), nil
 }

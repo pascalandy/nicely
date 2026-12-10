@@ -80,6 +80,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 				if code, key := r.confirm(ctx); code != "" {
 					return r.problem(code, key, "mpv.confirm.hint", nil)
 				}
+				r.confirmed = true
 			}
 		}
 		result, err := run(ctx, c)

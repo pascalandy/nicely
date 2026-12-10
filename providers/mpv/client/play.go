@@ -224,9 +224,9 @@ func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
 		if reader == nil {
 			return PlayResult{}, &UsageError{Name: "stdin", HintKey: "stdin_input", Reason: "stdin stream is required"}
 		}
-		raw, err = c.invokeWithStdin(ctx, inputLabel, reader, modePlay, smallOutput, runTimeout, args...)
+		raw, err = c.invokeWithStdin(ctx, inputLabel, reader, modePlay, smallOutput, playTimeout, args...)
 	} else {
-		raw, err = c.invoke(ctx, inputLabel, modePlay, smallOutput, runTimeout, args...)
+		raw, err = c.invoke(ctx, inputLabel, modePlay, smallOutput, playTimeout, args...)
 	}
 
 	var partial *PartialPlaybackError

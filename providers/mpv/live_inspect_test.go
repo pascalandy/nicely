@@ -1,6 +1,9 @@
 package mpv
 
 import (
+	"net/http"
+	"net/http/httptest"
+	"os"
 	"testing"
 	"time"
 
@@ -88,4 +91,25 @@ func TestLiveInspectSocket(t *testing.T) {
 		t.Fatalf("expected pause=true on live socket, got %v", got.Pause)
 	}
 	liveEqual(t, got.Properties["title"], any("LiveIPC"))
+}
+
+func TestLiveInspectSlowHTTP(t *testing.T) {
+	r := newLiveRun(t)
+	wav := r.makeAudioOnlyWAV(t, "delayed.wav")
+	body, err := os.ReadFile(wav)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		time.Sleep(2500 * time.Millisecond)
+		w.Header().Set("Content-Type", "audio/wav")
+		_, _ = w.Write(body)
+	}))
+	t.Cleanup(srv.Close)
+
+	raw := r.mpv(t, "inspect", srv.URL+"/delayed.wav")
+	got := liveDecode[client.InspectResult](t, raw)
+	if got.FileFormat == "" || len(got.Tracks) == 0 {
+		t.Fatalf("expected valid metadata for delayed HTTP WAV, got %#v", got)
+	}
 }

@@ -75,7 +75,7 @@ func TestLivePlayLengthFrames(t *testing.T) {
 	r := newLiveRun(t)
 	sample := r.makeSampleMP4(t, "sample.mp4")
 
-	ipc, _ := r.runPlayAndInspect(t, []string{sample, "--headless", "--start", "0.1", "--length", "0.4", "--frames", "2"}, "options/start", "options/length", "options/frames")
+	ipc, _ := r.runPlayAndInspect(t, []string{sample, "--headless", "--no-audio", "--start", "0.1", "--length", "0.4", "--frames", "2"}, "options/start", "options/length", "options/frames")
 	liveEqual(t, ipc.Properties["options/start"], any("0.1"))
 	liveEqual(t, ipc.Properties["options/length"], any("0.4"))
 	liveEqual(t, ipc.Properties["options/frames"], any(float64(2)))

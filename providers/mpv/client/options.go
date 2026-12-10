@@ -175,9 +175,15 @@ func BuildRawVideoArgs(opts RawVideoOpts) ([]string, error) {
 func BuildFilterArgs(opts FilterOpts) ([]string, error) {
 	var args []string
 	if len(opts.VideoFilters) > 0 {
+		if err := validateSingleFileFilters("vf", opts.VideoFilters); err != nil {
+			return nil, err
+		}
 		args = append(args, "--vf="+strings.Join(opts.VideoFilters, ","))
 	}
 	if len(opts.AudioFilters) > 0 {
+		if err := validateSingleFileFilters("af", opts.AudioFilters); err != nil {
+			return nil, err
+		}
 		args = append(args, "--af="+strings.Join(opts.AudioFilters, ","))
 	}
 	if opts.Speed != nil {

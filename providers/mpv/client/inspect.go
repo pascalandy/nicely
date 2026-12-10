@@ -245,34 +245,6 @@ func queryInspect(ctx context.Context, conn *ipcConn, extra []string, liveSocket
 	return res, nil
 }
 
-func waitInspectReady(ctx context.Context, conn *ipcConn, liveSocket bool) error {
-	if liveSocket {
-		return nil
-	}
-	wait := 15 * time.Millisecond
-	for attempt := range maxIPCReadyAttempts {
-		_, ipcErr, err := conn.getProperty("file-format")
-		if err != nil {
-			return err
-		}
-		if ipcErr == "success" {
-			return nil
-		}
-		if attempt == maxIPCReadyAttempts-1 {
-			break
-		}
-		timer := time.NewTimer(wait)
-		select {
-		case <-ctx.Done():
-			timer.Stop()
-			return &IPCFailedError{Reason: "cancelled while loading media"}
-		case <-timer.C:
-		}
-		wait = min(wait*2, 250*time.Millisecond)
-	}
-	return &InvalidMediaError{Reason: "mpv did not finish loading media"}
-}
-
 func readDynamicProperty(conn *ipcConn, prop string) (any, error) {
 	raw, ipcErr, err := conn.getProperty(prop)
 	if err != nil {

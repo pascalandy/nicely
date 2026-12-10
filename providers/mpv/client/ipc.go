@@ -11,7 +11,6 @@ import (
 
 const (
 	maxIPCAttempts       = 10
-	maxIPCReadyAttempts  = 10
 	maxIPCMessages       = 256
 	maxInspectProperties = 64
 	ipcIOTimeout         = 5 * time.Second
@@ -31,6 +30,8 @@ type ipcResponse struct {
 	Error     string          `json:"error"`
 	RequestID int             `json:"request_id"`
 	Event     string          `json:"event"`
+	Name      string          `json:"name"`
+	Reason    string          `json:"reason"`
 }
 
 type ipcConn struct {
@@ -85,16 +86,16 @@ func openIPC(ctx context.Context, sockPath string) (*ipcConn, error) {
 	}, nil
 }
 
-func (c *ipcConn) call(command []any) (ipcResponse, error) {
+func (c *ipcConn) writeCommand(command []any) (int, error) {
 	now := time.Now()
 	if !c.overallDeadline.IsZero() && !now.Before(c.overallDeadline) {
-		return ipcResponse{}, &IPCFailedError{Reason: "exceeded overall ipc inspection deadline"}
+		return 0, &IPCFailedError{Reason: "exceeded overall ipc inspection deadline"}
 	}
 	id := c.nextID
 	c.nextID++
 	payload, err := json.Marshal(ipcRequest{Command: command, RequestID: id})
 	if err != nil {
-		return ipcResponse{}, &RuntimeError{Reason: "could not encode mpv ipc request"}
+		return 0, &RuntimeError{Reason: "could not encode mpv ipc request"}
 	}
 	payload = append(payload, '\n')
 	stepDeadline := now.Add(ipcIOTimeout)
@@ -102,10 +103,18 @@ func (c *ipcConn) call(command []any) (ipcResponse, error) {
 		stepDeadline = c.overallDeadline
 	}
 	if err := c.conn.SetDeadline(stepDeadline); err != nil {
-		return ipcResponse{}, &IPCFailedError{Reason: "could not set ipc deadline"}
+		return 0, &IPCFailedError{Reason: "could not set ipc deadline"}
 	}
 	if _, err := c.conn.Write(payload); err != nil {
-		return ipcResponse{}, &IPCFailedError{Reason: "could not write mpv ipc request"}
+		return 0, &IPCFailedError{Reason: "could not write mpv ipc request"}
+	}
+	return id, nil
+}
+
+func (c *ipcConn) call(command []any) (ipcResponse, error) {
+	id, err := c.writeCommand(command)
+	if err != nil {
+		return ipcResponse{}, err
 	}
 	for range maxIPCMessages {
 		line, err := c.reader.ReadString('\n')
