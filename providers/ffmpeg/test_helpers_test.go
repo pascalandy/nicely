@@ -47,8 +47,20 @@ func runTestCall(t *testing.T, call provider.Call) contract.Outcome {
 	return h(t.Context(), call)
 }
 
+func stubFFmpegOnPath(t *testing.T) {
+	t.Helper()
+	binDir := t.TempDir()
+	stub := filepath.Join(binDir, "ffmpeg")
+	script := "#!/bin/sh\necho \"ffmpeg version 9.1\"\n"
+	if err := os.WriteFile(stub, []byte(script), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", binDir+string(os.PathListSeparator)+os.Getenv("PATH"))
+}
+
 func localFiles(t *testing.T) testFiles {
 	t.Helper()
+	stubFFmpegOnPath(t)
 	dir := t.TempDir()
 	in := filepath.Join(dir, "input.mp4")
 	extra := filepath.Join(dir, "extra.srt")
