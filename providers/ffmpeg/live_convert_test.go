@@ -46,7 +46,7 @@ func TestLiveConvertCoreJobs(t *testing.T) {
 	}
 
 	targetOut := r.path("vcd.mpg")
-	target := liveDecode[liveWrite](t, r.ffmpeg(t, "convert", mp4, targetOut, "--target=pal-vcd"))
+	target := liveDecode[liveWrite](t, r.ffmpeg(t, "convert", mp4, targetOut, "--target=pal-vcd", "--b-frames=2"))
 	if target.Output != targetOut || r.inspect(t, targetOut).Streams[0].Codec != "mpeg1video" { // job: convert-target
 		t.Fatalf("target convert failed: %+v", target)
 	}

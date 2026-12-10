@@ -325,7 +325,7 @@ evidence = "providers/ffmpeg/live_convert_test.go:44"
 [[jobs]]
 id = "convert-target"
 source = "ffmpeg"
-flags = ["-i", "-target"]
+flags = ["-i", "-target", "-bf"]
 class = "command"
 command = "ffmpeg convert"
 wave = 1

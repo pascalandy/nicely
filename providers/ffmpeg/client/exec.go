@@ -59,9 +59,9 @@ type ProgressInfo struct {
 
 // BenchmarkInfo holds parsed summary metrics from ffmpeg -benchmark output.
 type BenchmarkInfo struct {
-	UserSeconds float64 `json:"user_seconds,omitempty"`
-	SysSeconds  float64 `json:"sys_seconds,omitempty"`
-	RealSeconds float64 `json:"real_seconds,omitempty"`
+	UserSeconds float64 `json:"user_seconds"`
+	SysSeconds  float64 `json:"sys_seconds"`
+	RealSeconds float64 `json:"real_seconds"`
 	MaxRSSKiB   int64   `json:"max_rss_kib,omitempty"`
 	TaskLines   int     `json:"task_lines,omitempty"`
 }
