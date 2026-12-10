@@ -1,0 +1,875 @@
+format_version = 1
+contract_version = 1
+domain = "qpdf"
+
+[[commands]]
+path = "qpdf"
+summary = "qpdf.qpdf.summary"
+
+[[commands]]
+path = "qpdf pdf"
+summary = "qpdf.qpdf.pdf.summary"
+
+[[commands]]
+path = "qpdf attachment"
+summary = "qpdf.qpdf.attachment.summary"
+
+[[commands]]
+path = "qpdf pdf check"
+summary = "qpdf.qpdf.pdf.check.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf linearization"
+summary = "qpdf.qpdf.pdf.linearization.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf hints"
+summary = "qpdf.qpdf.pdf.hints.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf count"
+summary = "qpdf.qpdf.pdf.count.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+[commands.result.schema]
+type = "object"
+required = ["pages"]
+properties = { pages = { type = "integer", minimum = 0 } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf encryption"
+summary = "qpdf.qpdf.pdf.encryption.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "show-key"
+summary = "qpdf.flag.show-key"
+[[commands]]
+path = "qpdf pdf encrypted"
+summary = "qpdf.qpdf.pdf.encrypted.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+[commands.result.schema]
+type = "object"
+required = ["encrypted"]
+properties = { encrypted = { type = "boolean" } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf password"
+summary = "qpdf.qpdf.pdf.password.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+[commands.result.schema]
+type = "object"
+required = ["encrypted", "requires_password"]
+properties = { encrypted = { type = "boolean" }, requires_password = { type = "boolean" } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf pages"
+summary = "qpdf.qpdf.pdf.pages.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "with-images"
+summary = "qpdf.flag.with-images"
+[[commands]]
+path = "qpdf pdf xref"
+summary = "qpdf.qpdf.pdf.xref.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf object"
+summary = "qpdf.qpdf.pdf.object.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "object"
+summary = "qpdf.flag.object"
+value = "object"
+required = true
+
+[[commands.flags]]
+name = "stream"
+summary = "qpdf.flag.stream"
+value = "mode"
+values = ["raw", "filtered"]
+[[commands]]
+path = "qpdf attachment list"
+summary = "qpdf.qpdf.attachment.list.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+result = { kind = "text" }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+[[commands]]
+path = "qpdf pdf inspect"
+summary = "qpdf.qpdf.pdf.inspect.summary"
+
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+[commands.result.schema]
+type = "object"
+required = ["document"]
+properties = { document = { type = "object" }, schema_validated = { type = "boolean" } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "show-key"
+summary = "qpdf.flag.show-key"
+
+[[commands.flags]]
+name = "key"
+summary = "qpdf.flag.json-key"
+value = "key"
+values = ["pages", "pagelabels", "outlines", "acroform", "encrypt", "attachments", "qpdf"]
+variadic = true
+
+[[commands.flags]]
+name = "object"
+summary = "qpdf.flag.object"
+value = "object"
+variadic = true
+
+[[commands.flags]]
+name = "validate-schema"
+summary = "qpdf.flag.validate-schema"
+[[commands]]
+path = "qpdf attachment extract"
+summary = "qpdf.qpdf.attachment.extract.summary"
+
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+[commands.result.schema]
+type = "object"
+required = ["output", "changed"]
+properties = { output = { type = "string" }, changed = { type = "boolean" }, diagnostics = { type = "string" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = {type = "string"}, message = {type = "string"} } } } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "key"
+summary = "qpdf.flag.key"
+value = "key"
+required = true
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.flag.output"
+value = "file"
+required = true
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.flag.force"
+[[commands]]
+path = "qpdf pdf write"
+summary = "qpdf.qpdf.pdf.write.summary"
+flag_groups = [{ flags = ["input", "empty"], min = 1, max = 1 }, { flags = ["output", "output-dir"], min = 1, max = 1 }]
+
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+[commands.result.schema]
+type = "object"
+required = ["output", "changed"]
+properties = { output = { type = "string" }, changed = { type = "boolean" }, diagnostics = { type = "string" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = {type = "string"}, message = {type = "string"} } } } }
+
+[[commands.flags]]
+name = "input"
+summary = "qpdf.flag.input"
+value = "file"
+
+[[commands.flags]]
+name = "password-file"
+summary = "qpdf.flag.password-file"
+value = "file"
+
+[[commands.flags]]
+name = "output"
+summary = "qpdf.flag.output"
+value = "file"
+
+[[commands.flags]]
+name = "output-dir"
+summary = "qpdf.flag.output-dir"
+value = "dir"
+
+[[commands.flags]]
+name = "force"
+summary = "qpdf.flag.force"
+
+[[commands.flags]]
+name = "empty"
+summary = "qpdf.flag.empty"
+
+[[commands.flags]]
+name = "replace-input"
+summary = "qpdf.flag.replace-input"
+
+[[commands.flags]]
+name = "coalesce-contents"
+summary = "qpdf.flag.coalesce-contents"
+
+[[commands.flags]]
+name = "decrypt"
+summary = "qpdf.flag.decrypt"
+
+[[commands.flags]]
+name = "deterministic-id"
+summary = "qpdf.flag.deterministic-id"
+
+[[commands.flags]]
+name = "externalize-inline-images"
+summary = "qpdf.flag.externalize-inline-images"
+
+[[commands.flags]]
+name = "flatten-rotation"
+summary = "qpdf.flag.flatten-rotation"
+
+[[commands.flags]]
+name = "generate-appearances"
+summary = "qpdf.flag.generate-appearances"
+
+[[commands.flags]]
+name = "ignore-xref-streams"
+summary = "qpdf.flag.ignore-xref-streams"
+
+[[commands.flags]]
+name = "keep-inline-images"
+summary = "qpdf.flag.keep-inline-images"
+
+[[commands.flags]]
+name = "linearize"
+summary = "qpdf.flag.linearize"
+
+[[commands.flags]]
+name = "newline-before-endstream"
+summary = "qpdf.flag.newline-before-endstream"
+
+[[commands.flags]]
+name = "no-original-object-ids"
+summary = "qpdf.flag.no-original-object-ids"
+
+[[commands.flags]]
+name = "no-warn"
+summary = "qpdf.flag.no-warn"
+
+[[commands.flags]]
+name = "optimize-images"
+summary = "qpdf.flag.optimize-images"
+
+[[commands.flags]]
+name = "password-is-hex-key"
+summary = "qpdf.flag.password-is-hex-key"
+
+[[commands.flags]]
+name = "preserve-unreferenced"
+summary = "qpdf.flag.preserve-unreferenced"
+
+[[commands.flags]]
+name = "qdf"
+summary = "qpdf.flag.qdf"
+
+[[commands.flags]]
+name = "recompress-flate"
+summary = "qpdf.flag.recompress-flate"
+
+[[commands.flags]]
+name = "remove-acroform"
+summary = "qpdf.flag.remove-acroform"
+
+[[commands.flags]]
+name = "remove-info"
+summary = "qpdf.flag.remove-info"
+
+[[commands.flags]]
+name = "remove-metadata"
+summary = "qpdf.flag.remove-metadata"
+
+[[commands.flags]]
+name = "remove-page-labels"
+summary = "qpdf.flag.remove-page-labels"
+
+[[commands.flags]]
+name = "remove-restrictions"
+summary = "qpdf.flag.remove-restrictions"
+
+[[commands.flags]]
+name = "remove-structure"
+summary = "qpdf.flag.remove-structure"
+
+[[commands.flags]]
+name = "report-memory-usage"
+summary = "qpdf.flag.report-memory-usage"
+
+[[commands.flags]]
+name = "static-aes-iv"
+summary = "qpdf.flag.static-aes-iv"
+
+[[commands.flags]]
+name = "static-id"
+summary = "qpdf.flag.static-id"
+
+[[commands.flags]]
+name = "suppress-password-recovery"
+summary = "qpdf.flag.suppress-password-recovery"
+
+[[commands.flags]]
+name = "suppress-recovery"
+summary = "qpdf.flag.suppress-recovery"
+
+[[commands.flags]]
+name = "test-json-schema"
+summary = "qpdf.flag.test-json-schema"
+
+[[commands.flags]]
+name = "warning-exit-0"
+summary = "qpdf.flag.warning-exit-0"
+
+[[commands.flags]]
+name = "normalize-content"
+summary = "qpdf.flag.normalize-content"
+value = "mode"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "compress-streams"
+summary = "qpdf.flag.compress-streams"
+value = "mode"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "stream-data"
+summary = "qpdf.flag.stream-data"
+value = "mode"
+values = ["compress", "preserve", "uncompress"]
+
+[[commands.flags]]
+name = "decode-level"
+summary = "qpdf.flag.decode-level"
+value = "mode"
+values = ["none", "generalized", "specialized", "all"]
+
+[[commands.flags]]
+name = "object-streams"
+summary = "qpdf.flag.object-streams"
+value = "mode"
+values = ["preserve", "disable", "generate"]
+
+[[commands.flags]]
+name = "keep-files-open"
+summary = "qpdf.flag.keep-files-open"
+value = "mode"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "password-mode"
+summary = "qpdf.flag.password-mode"
+value = "mode"
+values = ["auto", "bytes", "hex-bytes", "unicode"]
+
+[[commands.flags]]
+name = "remove-unreferenced-resources"
+summary = "qpdf.flag.remove-unreferenced-resources"
+value = "mode"
+values = ["auto", "yes", "no"]
+
+[[commands.flags]]
+name = "flatten-annotations"
+summary = "qpdf.flag.flatten-annotations"
+value = "mode"
+values = ["all", "print", "screen"]
+
+[[commands.flags]]
+name = "compression-level"
+summary = "qpdf.flag.compression-level"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "jpeg-quality"
+summary = "qpdf.flag.jpeg-quality"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "ii-min-bytes"
+summary = "qpdf.flag.ii-min-bytes"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "oi-min-area"
+summary = "qpdf.flag.oi-min-area"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "oi-min-height"
+summary = "qpdf.flag.oi-min-height"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "oi-min-width"
+summary = "qpdf.flag.oi-min-width"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "keep-files-open-threshold"
+summary = "qpdf.flag.keep-files-open-threshold"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "min-version"
+summary = "qpdf.flag.min-version"
+value = "version"
+
+[[commands.flags]]
+name = "force-version"
+summary = "qpdf.flag.force-version"
+value = "version"
+
+[[commands.flags]]
+name = "tool-verbose"
+summary = "qpdf.flag.tool-verbose"
+
+[[commands.flags]]
+name = "progress"
+summary = "qpdf.flag.progress"
+
+[[commands.flags]]
+name = "no-default-limits"
+summary = "qpdf.flag.no-default-limits"
+
+[[commands.flags]]
+name = "parser-max-container-size"
+summary = "qpdf.flag.parser-max-container-size"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "parser-max-container-size-damaged"
+summary = "qpdf.flag.parser-max-container-size-damaged"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "parser-max-errors"
+summary = "qpdf.flag.parser-max-errors"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "parser-max-nesting"
+summary = "qpdf.flag.parser-max-nesting"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "max-stream-filters"
+summary = "qpdf.flag.max-stream-filters"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "pages-file"
+summary = "qpdf.flag.pages-file"
+value = "file"
+
+[[commands.flags]]
+name = "collate"
+summary = "qpdf.flag.collate"
+value = "groups"
+
+[[commands.flags]]
+name = "overlay-file"
+summary = "qpdf.flag.overlay-file"
+value = "file"
+
+[[commands.flags]]
+name = "underlay-file"
+summary = "qpdf.flag.underlay-file"
+value = "file"
+
+[[commands.flags]]
+name = "attachments-file"
+summary = "qpdf.flag.attachments-file"
+value = "file"
+
+[[commands.flags]]
+name = "replace"
+summary = "qpdf.flag.replace"
+
+[[commands.flags]]
+name = "copy-attachments-from"
+summary = "qpdf.flag.copy-attachments-from"
+value = "file"
+variadic = true
+
+[[commands.flags]]
+name = "prefix"
+summary = "qpdf.flag.prefix"
+value = "text"
+
+[[commands.flags]]
+name = "copy-encryption"
+summary = "qpdf.flag.copy-encryption"
+value = "file"
+
+[[commands.flags]]
+name = "encryption-password-file"
+summary = "qpdf.flag.encryption-password-file"
+value = "file"
+
+[[commands.flags]]
+name = "encrypt"
+summary = "qpdf.flag.encrypt"
+
+[[commands.flags]]
+name = "user-password-file"
+summary = "qpdf.flag.user-password-file"
+value = "file"
+
+[[commands.flags]]
+name = "owner-password-file"
+summary = "qpdf.flag.owner-password-file"
+value = "file"
+
+[[commands.flags]]
+name = "bits"
+summary = "qpdf.flag.bits"
+value = "bits"
+values = ["40", "128", "256"]
+
+[[commands.flags]]
+name = "accessibility"
+summary = "qpdf.flag.accessibility"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "annotate"
+summary = "qpdf.flag.annotate"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "assemble"
+summary = "qpdf.flag.assemble"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "extract"
+summary = "qpdf.flag.extract"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "form"
+summary = "qpdf.flag.form"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "modify-other"
+summary = "qpdf.flag.modify-other"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "modify"
+summary = "qpdf.flag.modify"
+value = "permission"
+values = ["y", "n", "none", "assembly", "form", "annotate", "all"]
+
+[[commands.flags]]
+name = "print"
+summary = "qpdf.flag.print"
+value = "permission"
+values = ["y", "n", "none", "low", "full"]
+
+[[commands.flags]]
+name = "use-aes"
+summary = "qpdf.flag.use-aes"
+value = "permission"
+values = ["y", "n"]
+
+[[commands.flags]]
+name = "cleartext-metadata"
+summary = "qpdf.flag.cleartext-metadata"
+
+[[commands.flags]]
+name = "allow-insecure"
+summary = "qpdf.flag.allow-insecure"
+
+[[commands.flags]]
+name = "allow-weak-crypto"
+summary = "qpdf.flag.allow-weak-crypto"
+
+[[commands.flags]]
+name = "force-r5"
+summary = "qpdf.flag.force-r5"
+
+[[commands.flags]]
+name = "force-v4"
+summary = "qpdf.flag.force-v4"
+
+[[commands.flags]]
+name = "rotate"
+summary = "qpdf.flag.rotate"
+value = "rotation"
+variadic = true
+
+[[commands.flags]]
+name = "remove-attachment"
+summary = "qpdf.flag.remove-attachment"
+value = "key"
+variadic = true
+
+[[commands.flags]]
+name = "label"
+summary = "qpdf.flag.label"
+value = "label"
+variadic = true
+
+[[commands.flags]]
+name = "split-pages"
+summary = "qpdf.flag.split-pages"
+value = "count"
+type = "integer"
+
+[[commands.flags]]
+name = "json-input"
+summary = "qpdf.flag.json-input"
+
+[[commands.flags]]
+name = "update-from-json"
+summary = "qpdf.flag.update-from-json"
+value = "file"
+
+[[commands.flags]]
+name = "export-json"
+summary = "qpdf.flag.export-json"
+
+[[commands.flags]]
+name = "json-stream-data"
+summary = "qpdf.flag.json-stream-data"
+value = "mode"
+values = ["none", "inline", "file"]
+
+[[commands.flags]]
+name = "json-key"
+summary = "qpdf.flag.json-key"
+value = "key"
+variadic = true
+
+[[commands.flags]]
+name = "json-object"
+summary = "qpdf.flag.json-object"
+value = "object"
+variadic = true
+
+[[commands.flags]]
+name = "linearize-pass1"
+summary = "qpdf.flag.linearize-pass1"
+
+[[commands.flags]]
+name = "attachment-sources-file"
+summary = "qpdf.flag.attachment-sources-file"
+value = "file"
+
+[programs.qpdf]
+version = "12.4.2"
+install = { brew = ["brew", "install", "qpdf"], pacman = ["sudo", "pacman", "-S", "qpdf"] }
+
+[[errors]]
+code = "QPDF_FAILED"
+exit = 1
+
+[[errors]]
+code = "QPDF_WARNINGS"
+exit = 1
+
+[[errors]]
+code = "QPDF_PASSWORD_REJECTED"
+exit = 1
+
+[[errors]]
+code = "QPDF_ATTACHMENT_MISSING"
+exit = 1
+
+[[errors]]
+code = "QPDF_INVALID_OUTPUT"
+exit = 1

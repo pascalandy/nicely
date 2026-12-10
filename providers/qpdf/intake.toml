@@ -1,0 +1,124 @@
+[[facts]]
+kind = "sourced"
+statement = "qpdf is a local Apache-2.0 CLI. It requires no account or API key."
+source = "qpdf --copyright"
+revision = "qpdf 12.4.2"
+read = "complete output"
+
+[[facts]]
+kind = "sourced"
+statement = "The executable has no subcommands. Flags select inspection, modification, transformation, encryption, attachment, and JSON jobs."
+source = "qpdf --help=all"
+revision = "qpdf 12.4.2"
+read = "all topics and every leaf option"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 0 means success, 2 errors, and 3 warnings. Unknown exits are runtime failures."
+source = "qpdf --help=exit-status"
+revision = "qpdf 12.4.2"
+read = "complete topic"
+
+[[facts]]
+kind = "sourced"
+statement = "is-encrypted returns 0 for encrypted and 2 for unencrypted files."
+source = "qpdf --help=--is-encrypted"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "requires-password returns 0 when another password is needed, 2 for unencrypted, and 3 for an accepted password."
+source = "qpdf --help=--requires-password"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON version 2 describes pages, attachments, encryption, and PDF objects. Streams can be inline, omitted, or separate files."
+source = "qpdf --json-help"
+revision = "qpdf 12.4.2"
+read = "all keys, version 2"
+
+[[facts]]
+kind = "sourced"
+statement = "Argument files contain one argument per line. @- reads these arguments from stdin."
+source = "qpdf --help=usage"
+revision = "qpdf 12.4.2"
+read = "complete topic"
+
+[[facts]]
+kind = "sourced"
+statement = "job-json-file reads a QPDFJob JSON file. Its inputFile and outputFile set the input and destination."
+source = "qpdf --job-json-help"
+revision = "qpdf 12.4.2"
+read = "all fields"
+
+[[facts]]
+kind = "sourced"
+statement = "qpdf reads and writes local files. Output - means stdout. split-pages can create several files."
+source = "man qpdf"
+revision = "qpdf 12.4.2"
+read = "complete manual, including usage and split-pages"
+
+[[facts]]
+kind = "sourced"
+statement = "password-file uses the first line of the named file. File passwords are distinct from service API keys."
+source = "qpdf --help=--password-file"
+revision = "qpdf 12.4.2"
+read = "complete option"
+
+[[facts]]
+kind = "sourced"
+statement = "40-bit and RC4 encryption require allow-weak-crypto. Encryption bits are 40, 128, or 256."
+source = "qpdf --help=encryption"
+revision = "qpdf 12.4.2"
+read = "complete topic, including supported lengths"
+
+[[experiments]]
+command = "qpdf --version"
+result = "12.4.2, exit 0"
+
+[[experiments]]
+command = "qpdf --job-json-file=-"
+result = "Exit 2: open -: No such file or directory. Use a private job file, not stdin, for this transport."
+
+[[experiments]]
+command = "qpdf input.pdf --add-attachment payload.txt --creationdate=D:20260101000000Z --moddate=D:20260102000000Z -- output.pdf; qpdf output.pdf --json=2"
+result = "attachment-dates: /Params /ModDate is u:D:20260102000000Z, but attachments.streams.modificationdate is 2026-01-01T00:00:00Z. The client reads /ModDate from the object table."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: qpdf JSON reports the creation date as modificationdate with exit 0. The embedded stream /ModDate remains correct."
+source = "qpdf output.pdf --json=2, with the attachment-dates experiment"
+revision = "qpdf 12.4.2"
+read = "attachments.streams.modificationdate and qpdf object stream dictionaries"
+
+[[facts]]
+kind = "sourced"
+statement = "The file lifetime controls keep-files-open and keep-files-open-threshold select descriptor management when composing multiple source files; they preserve document contents."
+source = "qpdf --help=--keep-files-open and qpdf --help=--keep-files-open-threshold"
+revision = "qpdf 12.4.2"
+read = "complete options"
+
+[[experiments]]
+command = "NCLY_TEST_TARGET=<scratch> go test ./providers/qpdf/... -run '^TestLive(ParserLimits|FilterLimits|RecoveryControls)$' -count=1"
+result = "String arrays reach container limits; numeric arrays use a different parsing path. Damaged-container diagnostics name parser-max-container-size. A 26-filter ASCII85 stream reaches the default filter limit and decodes with no-default-limits."
+
+[[experiments]]
+command = "qpdf input.pdf --<flag>=<value> output.pdf for ii-min-bytes, oi-min-area, oi-min-height, oi-min-width, keep-files-open-threshold"
+result = "On 12.4.2 each accepts 0 and 2147483648. Conversion rejects values beyond a four-byte unsigned type (4294967295); the provider validates that unsigned 32-bit range."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an empty show-attachment selector exits 0 with empty stdout even when no embedded file matches. The client rejects the empty key before a dry run or extraction."
+source = "qpdf stream.pdf --show-attachment=; TestLiveEmptyAttachmentKey"
+revision = "qpdf 12.4.2"
+read = "exit 0, zero stdout and stderr bytes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: test-json-schema writes a failure diagnostic to stderr while retaining exit 0. Diagnostic JSON and exported JSON use different shapes; exports fail the diagnostic schema test. The client maps this diagnostic to QPDF_FAILED before accepting or publishing any result."
+source = "qpdf input.pdf --json-output=2 --test-json-schema output.json; TestLiveJSONSchemaFailure; TestProtocol/schema-failed-zero-exit"
+revision = "qpdf 12.4.2"
+read = "exit 0 and stderr QPDFJob didn't create JSON that complies with its own rules."

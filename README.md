@@ -60,6 +60,7 @@ The current build brings:
 - `ncly doctor`, which checks the machine, and `ncly auth`, which keeps the keys and their grants
 - The `agent` provider, which runs one trusted task through Codex and records it
 - The `transcript` provider, which transcribes one YouTube video with Deepgram, records the run, replays it, and stops cleanly on Ctrl-C
+- The `qpdf` provider, which inspects, validates, merges, splits, encrypts, and transforms local PDF files
 - `ncly run list` and `ncly run view`, which read the records of the runs
 - The [provider template](docs/commands.md#provider-template), which creates a provider repository with its tests and recipes
 - SDK checks that explain broken manifest rules and missing catalog IDs in English, with their repository file names
