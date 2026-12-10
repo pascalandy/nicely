@@ -1,0 +1,307 @@
+# The intake record of the qpdf provider: the facts of the machine contract of qpdf, and the experiments that support them.
+# Sources: `qpdf --help=all` and `man qpdf` of qpdf 12.4.2, and the manual chapter manual/cli.rst at the tag v12.4.2 (ceb29d85877b04a049dd4f6623cf4507c728d10e).
+# Each experiment ran on generated fixtures in a scratch folder, with LC_ALL=C, and neither wrote outside that folder nor billed.
+
+[[facts]]
+kind = "sourced"
+statement = "qpdf has no subcommand. Its options select each job: qpdf [infile] [options] [outfile], or qpdf --help[={topic|--option}]"
+source = "qpdf --help=usage"
+revision = "qpdf 12.4.2"
+read = "the topic usage"
+
+[[facts]]
+kind = "sourced"
+statement = "The help has 20 topics and 140 options. Each option belongs to the Related options of one topic, and --help=--option gives its text"
+source = "qpdf --help=all"
+revision = "qpdf 12.4.2"
+read = "the whole output, 1572 lines: each topic and each option"
+
+[[facts]]
+kind = "sourced"
+statement = "The manual page holds the same topics and options as --help=all, and no other example"
+source = "man qpdf"
+revision = "qpdf 12.4.2"
+read = "the whole page, 1167 lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 for no errors or warnings, 1 is not used by qpdf, 2 for errors, 3 for warnings unless --warning-exit-0 is given"
+source = "qpdf --help=exit-status"
+revision = "qpdf 12.4.2"
+read = "the topic exit-status"
+
+[[facts]]
+kind = "sourced"
+statement = "--is-encrypted exits 0 when the file is encrypted and 2 when it is not, and works without the password"
+source = "qpdf --help=--is-encrypted"
+revision = "qpdf 12.4.2"
+read = "the option --is-encrypted"
+
+[[facts]]
+kind = "sourced"
+statement = "--requires-password exits 0 when a password other than the one supplied is required, 2 when the file is not encrypted, and 3 when the supplied password is correct"
+source = "qpdf --help=--requires-password"
+revision = "qpdf 12.4.2"
+read = "the option --requires-password"
+
+[[facts]]
+kind = "sourced"
+statement = "An inspection option forbids an output file"
+source = "qpdf --help=inspection"
+revision = "qpdf 12.4.2"
+read = "the topic inspection"
+
+[[facts]]
+kind = "sourced"
+statement = "outfile may be - to write to stdout, reading from stdin is not supported, and @filename reads one argument per line from a file"
+source = "qpdf --help=usage"
+revision = "qpdf 12.4.2"
+read = "the topic usage"
+
+[[facts]]
+kind = "sourced"
+statement = "--password-file uses the first line of the file as the password, in place of --password"
+source = "qpdf --help=--password-file"
+revision = "qpdf 12.4.2"
+read = "the option --password-file"
+
+[[facts]]
+kind = "sourced"
+statement = "--encrypt takes --user-password and --owner-password before --bits, then the options of the key length, and ends at --. 40-bit and RC4 128-bit files need --allow-weak-crypto outside --encrypt"
+source = "qpdf --help=encryption"
+revision = "qpdf 12.4.2"
+read = "the topic encryption"
+
+[[facts]]
+kind = "sourced"
+statement = "A non-empty user password with an empty owner password at 256 bits needs --allow-insecure"
+source = "qpdf --help=--allow-insecure"
+revision = "qpdf 12.4.2"
+read = "the option --allow-insecure"
+
+[[facts]]
+kind = "sourced"
+statement = "--modify takes none, assembly, form, annotate, or all at 128 and 256 bits, and y or n at 40 bits. --print takes none, low, or full, and y or n at 40 bits"
+source = "qpdf --help=--modify and qpdf --help=--print"
+revision = "qpdf 12.4.2"
+read = "the options --modify and --print"
+
+[[facts]]
+kind = "sourced"
+statement = "A page range is a comma-separated list of groups: n, rn, z, a-b, an x prefix to exclude, and an :even or :odd suffix"
+source = "qpdf --help=page-ranges"
+revision = "qpdf 12.4.2"
+read = "the topic page-ranges"
+
+[[facts]]
+kind = "sourced"
+statement = "--pages takes --file=file, --range, and --password for each source until --. The file . is the primary input. --empty starts from a file with no page, and --collate=n[,m] collates"
+source = "qpdf --help=page-selection"
+revision = "qpdf 12.4.2"
+read = "the topic page-selection, with its two examples"
+
+[[facts]]
+kind = "sourced"
+statement = "--overlay and --underlay take a file, --password, --to, --from, and --repeat until --, and stack underlays, the page, then overlays"
+source = "qpdf --help=overlay-underlay"
+revision = "qpdf 12.4.2"
+read = "the topic overlay-underlay"
+
+[[facts]]
+kind = "sourced"
+statement = "--split-pages[=n] writes one file per group of n pages. It replaces %d of the output name, or inserts -range before .pdf"
+source = "qpdf --help=--split-pages"
+revision = "qpdf 12.4.2"
+read = "the option --split-pages"
+
+[[facts]]
+kind = "sourced"
+statement = "--set-page-labels takes specs first-page:[type][/start[/prefix]] until --, in increasing order, and the first starts at page 1"
+source = "qpdf --help=--set-page-labels"
+revision = "qpdf 12.4.2"
+read = "the option --set-page-labels"
+
+[[facts]]
+kind = "sourced"
+statement = "A PDF date is D:yyyymmddhhmmssz, where z is Z or an offset such as -05'00'"
+source = "qpdf --help=pdf-dates"
+revision = "qpdf 12.4.2"
+read = "the topic pdf-dates"
+
+[[facts]]
+kind = "sourced"
+statement = "--rotate=[+|-]angle[:page-range] takes 0, 90, 180, or 270"
+source = "qpdf --help=--rotate"
+revision = "qpdf 12.4.2"
+read = "the option --rotate"
+
+[[facts]]
+kind = "sourced"
+statement = "--json[=version] takes 1, 2, or latest. --json-stream-data=file writes each stream to the output name or to --json-stream-prefix, with -nnn appended"
+source = "qpdf --help=json, qpdf --help=--json, and qpdf --help=--json-stream-data"
+revision = "qpdf 12.4.2"
+read = "the topic json and its options"
+
+[[facts]]
+kind = "sourced"
+statement = "--remove-unreferenced-resources takes auto, yes, or no, and acts when qpdf splits pages"
+source = "manual/cli.rst of qpdf"
+revision = "v12.4.2, ceb29d85877b04a049dd4f6623cf4507c728d10e"
+read = "the option --remove-unreferenced-resources"
+
+[[facts]]
+kind = "sourced"
+statement = "--preserve-unreferenced-resources is a synonym of --remove-unreferenced-resources=no, and --stream-data equals combinations of --compress-streams and --decode-level"
+source = "qpdf --help=--preserve-unreferenced-resources and qpdf --help=--stream-data"
+revision = "qpdf 12.4.2"
+read = "the two options"
+
+[[facts]]
+kind = "sourced"
+statement = "--job-json-file runs a job JSON file, which holds the same options as the command line"
+source = "qpdf --help=--job-json-file and qpdf --job-json-help"
+revision = "qpdf 12.4.2"
+read = "the option and the format that --job-json-help prints"
+
+[[facts]]
+kind = "sourced"
+statement = "qpdf is licensed under the Apache License 2.0, so it answers without an account and without a key"
+source = "qpdf --copyright"
+revision = "qpdf 12.4.2"
+read = "the whole output"
+
+[[facts]]
+kind = "inference"
+statement = "The gap no-machine-output: the inspection options print text for humans, so the client parses it, with LC_ALL=C"
+
+[[facts]]
+kind = "inference"
+statement = "The gap exit-lies: --is-encrypted and --requires-password exit 2 both for a file without encryption and for an error. An error writes a line that starts with qpdf: on stderr"
+
+[[facts]]
+kind = "inference"
+statement = "qpdf opens no prompt, never updates itself, calls no network, and creates no entity, so the gaps prompt, self-update, rate-limit, create-repeats, and late-job do not apply"
+
+[[experiments]]
+command = "qpdf --check plain.pdf, damaged.pdf, notpdf.pdf, missing.pdf"
+result = "exit 0 with No syntax or stream encoding errors found; exit 3 with WARNING: lines on stderr and qpdf: operation succeeded with warnings; exit 2 with qpdf: notpdf.pdf: unable to find trailer dictionary while recovering damaged file; exit 2 with qpdf: open missing.pdf: No such file or directory"
+
+[[experiments]]
+command = "qpdf --show-npages, --show-pages --with-images, --show-xref, --show-object=1, --show-object=99, --list-attachments on image.pdf"
+result = "1; page 1: 10 0 R, images: /Im1: 12 0 R, 200 x 200, content: 11 0 R; 1/0: uncompressed; offset = 15; << /Pages 2 0 R /Type /Catalog >>; null with exit 0; image.pdf has no embedded files"
+
+[[experiments]]
+command = "qpdf --is-encrypted and --requires-password on enc.pdf, plain.pdf, notpdf.pdf"
+result = "--is-encrypted: 0, 2, and 2 with a qpdf: line on stderr. --requires-password: 0 without or with a bad password, 3 with the good one, 2 on plain.pdf, 2 with a qpdf: line on notpdf.pdf"
+
+[[experiments]]
+command = "qpdf --check --password=bad enc.pdf"
+result = "exit 2, qpdf: enc.pdf: invalid password"
+
+[[experiments]]
+command = "qpdf plain.pdf --encrypt --bits=128 -- weak.pdf"
+result = "exit 2, qpdf: refusing to write a file with RC4, a weak cryptographic algorithm, then qpdf: refusing to write a file with weak crypto"
+
+[[experiments]]
+command = "qpdf plain.pdf --encrypt --user-password=a --bits=256 -- insecure.pdf"
+result = "exit 2, qpdf: A PDF with a non-empty user password and an empty owner password encrypted with a 256-bit key is insecure"
+
+[[experiments]]
+command = "qpdf plain.pdf --encrypt --bits=256 --owner-password=o -- e.pdf, and qpdf plain.pdf --encrypt --print=low --bits=256 -- r.pdf"
+result = "exit 2, qpdf: unrecognized argument --owner-password=o (256-bit-encryption options must be terminated with --), then For help:. A password after --bits, or a restriction before it, fails"
+
+[[experiments]]
+command = "qpdf --empty --pages --file=plain.pdf --range=9 -- bad.pdf, and --range=x"
+result = "exit 2, qpdf: parsing numeric range for plain.pdf: error at * in numeric range *9: number 9 out of range, and invalid range syntax"
+
+[[experiments]]
+command = "qpdf plain.pdf --rotate=45 rot.pdf"
+result = "exit 2, qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45, then For help:"
+
+[[experiments]]
+command = "qpdf --verbose --split-pages=2 plain.pdf split/plain-%d.pdf"
+result = "exit 0, qpdf: wrote file split/plain-1-2.pdf and qpdf: wrote file split/plain-3-3.pdf on stdout"
+
+[[experiments]]
+command = "qpdf att.pdf --add-attachment note.txt --key=note -- att2.pdf, then --show-attachment=nope and --remove-attachment=nope"
+result = "exit 2, qpdf: att.pdf already has attachments with the following keys: note; use --replace to replace or --key to specify a different key; exit 2, qpdf: attachment nope not found"
+
+[[experiments]]
+command = "qpdf --list-attachments --verbose att.pdf"
+result = "note -> 11,0, then indented lines description:, preferred name:, all names:, all data streams:, creation date:, modification date:, mime type:, checksum:"
+
+[[experiments]]
+command = "qpdf att.pdf --add-attachment note.txt --key=bad --creationdate=yesterday -- att3.pdf"
+result = "exit 2, qpdf: yesterday is not a valid PDF timestamp, then For help:"
+
+[[experiments]]
+command = "qpdf plain.pdf --set-page-labels 2:D -- lab2.pdf"
+result = "exit 2, qpdf: the first page label specification must start with page 1"
+
+[[experiments]]
+command = "qpdf --json-input bad.json x.pdf"
+result = "exit 2, qpdf: bad.json: JSON: offset 4: invalid keyword nope"
+
+[[experiments]]
+command = "qpdf --json --json-key=qpdf --json-stream-data=file other.pdf sj2.json"
+result = "exit 0, writes sj2.json, sj2.json-11, and sj2.json-13"
+
+[[experiments]]
+command = "qpdf --force-version=x plain.pdf fvx.pdf"
+result = "exit 0, and the header of fvx.pdf reads %PDF-x"
+
+[[experiments]]
+command = "qpdf --no-warn damaged.pdf nw.pdf, and qpdf --warning-exit-0 damaged.pdf w0.pdf"
+result = "exit 3 and an empty stderr; exit 0 with the WARNING: lines"
+
+[[experiments]]
+command = "qpdf --global --parser-max-nesting=5 -- deep.pdf gn.pdf, and --max-stream-filters=2"
+result = "exit 3, WARNING: deep.pdf (object 10 0, offset 398): limits error(parser-max-nesting): ignoring excessively deeply nested data structure, and limits error(max-stream-filters). Each ends with qpdf: operation succeeded with warnings; resulting file may have some problems, then qpdf: some configurable limits were exceeded; for more details see https://qpdf.readthedocs.io/en/stable/cli.html#global-limits"
+
+[[experiments]]
+command = "qpdf --progress image.pdf prog.pdf, and qpdf --report-memory-usage plain.pdf mem.pdf"
+result = "qpdf: prog.pdf: write progress: 0% up to 100% on stdout; qpdf-max-memory-usage 1028123 on stderr, with an empty stdout"
+
+[[experiments]]
+command = "qpdf --split-pages --remove-unreferenced-resources=yes ur.pdf sp2/y.pdf, and the same with no"
+result = "The page of y-1.pdf keeps only the font that its content uses. The page of n-1.pdf keeps both fonts"
+
+[[experiments]]
+command = "qpdf --requires-password --password=636166c3a9 --password-mode=hex-bytes pm.pdf, and the same with --password=café"
+result = "exit 3, then exit 0"
+
+[[experiments]]
+command = "qpdf --requires-password --password=café pa.pdf, with and without --suppress-password-recovery"
+result = "exit 3 without it, and exit 0 with it"
+
+[[experiments]]
+command = "qpdf --flatten-annotations=all form.pdf fa.pdf"
+result = "exit 3, WARNING: form.pdf, object 1 0 at offset 66: document does not have updated appearance streams, so form fields will not be flattened"
+
+[[experiments]]
+command = "qpdf --remove-info plain.pdf ri.pdf, then --show-object=1 and --show-object=trailer"
+result = "The trailer has no /Info, and the catalog has no /Metadata either, though the help and manual/cli.rst name only /Info"
+
+[[experiments]]
+command = "qpdf --suppress-recovery damaged.pdf sr.pdf"
+result = "exit 2, WARNING: damaged.pdf (object 1 0, offset 22): expected n n obj, then qpdf: damaged.pdf: unable to find /Root dictionary"
+
+[[experiments]]
+command = "qpdf --check badflate.pdf, a scratch file whose content stream, object 4, claims /FlateDecode for data that is not flate"
+result = "exit 2. stdout holds the PDF version, encryption, and linearization lines. stderr holds WARNING: lines, then ERROR: page 1: content stream (content stream object 4 0): errors while decoding content stream, then qpdf: errors detected"
+
+[[experiments]]
+command = "qpdf --check-linearization and --show-linearization on a linearized file whose hint offset was changed"
+result = "--check-linearization exits 3 with WARNING: lbad.pdf: error encountered while checking linearization data. --show-linearization prints the tables, then exits 2 with qpdf: vector::_M_range_check"
+
+[[experiments]]
+command = "qpdf att.pdf --copy-attachments-from att.pdf -- cc.pdf"
+result = "exit 2, qpdf: att.pdf already has attachments with keys that conflict with attachments from other files: file: att.pdf, key: note. Use --prefix with --copy-attachments-from or manually copy individual attachments."
+
+[[experiments]]
+command = "qpdf --split-pages=-1 plain.pdf s/x-%d.pdf, and qpdf --optimize-images --oi-min-width=-1 plain.pdf o.pdf"
+result = "exit 2, qpdf: integer out of range converting -1 from a 4-byte signed type to a 8-byte unsigned type; exit 2, qpdf: underflow converting -1 to 64-bit unsigned integer"
+
+[[experiments]]
+command = "qpdf plain.pdf --set-page-labels 1:r -- --qdf out.pdf"
+result = "exit 0: a -- ends the specs, so each word after it is an option of qpdf. The provider checks each spec before the call"

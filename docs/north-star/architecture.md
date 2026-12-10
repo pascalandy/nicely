@@ -99,6 +99,7 @@ Each correction lands at the highest of four verification levels that can preven
 | `skill` | Lists, views, and checks skills for agents, including the bundled `nicely` skills | bundled |
 | `agent` | Runs one trusted Codex task with model and effort settings | external |
 | `transcript` | Transcribes one selected YouTube video | external |
+| `qpdf` | Checks, transforms, encrypts, and inspects PDF files with qpdf | external |
 | `docs` | Would show selected project docs in one local site. See [XT-104](../backlog/XT-104-docs-hub.md) | external |
 
 The [tool graph](../tool-graph/README.md) records each tool that Nicely could distill, its status, and how it installs.

@@ -1,0 +1,1035 @@
+# English catalog of the qpdf provider. Each entry needs a description of where the text appears. qpdf is the name of a program and stays as is.
+
+["qpdf.output"]
+description = "Help of each qpdf command that writes a file: the -o, --output flag, the path of the file that the command writes."
+other = "The file to write"
+
+["qpdf.force"]
+description = "Help of each qpdf command that writes a file: the -f, --force switch, which replaces a file that exists without a question."
+other = "Replace the output when it exists"
+
+["qpdf.password_file"]
+description = "Help of each qpdf command that opens a PDF: the --password-file flag, a file whose first line is the password of an encrypted input."
+other = "Read the password of the input from the first line of this file"
+
+["qpdf.file"]
+description = "Help of each qpdf command that reads a PDF: the file argument, the PDF that the command reads."
+other = "The PDF to read"
+
+["qpdf.limits.no_recovery"]
+description = "Help of qpdf check and qpdf rewrite: the --no-recovery switch, which passes --suppress-recovery to qpdf."
+other = "Fail instead of repairing a damaged cross-reference table"
+
+["qpdf.limits.ignore_xref_streams"]
+description = "Help of qpdf check and qpdf rewrite: the --ignore-xref-streams switch of qpdf."
+other = "Ignore cross-reference streams, and use tables or recovery"
+
+["qpdf.limits.max_nesting"]
+description = "Help of qpdf check and qpdf rewrite: the --max-nesting flag, the --parser-max-nesting limit of qpdf, 499 by default."
+other = "Limit how deep objects nest, 499 by default"
+
+["qpdf.limits.max_container"]
+description = "Help of qpdf check and qpdf rewrite: the --max-container flag, the --parser-max-container-size limit of qpdf."
+other = "Limit the elements of an array or a dictionary"
+
+["qpdf.limits.max_container_damaged"]
+description = "Help of qpdf check and qpdf rewrite: the --max-container-damaged flag, the --parser-max-container-size-damaged limit of qpdf, 5000 by default."
+other = "Limit the elements of a damaged array or dictionary, 5000 by default"
+
+["qpdf.limits.max_errors"]
+description = "Help of qpdf check and qpdf rewrite: the --max-errors flag, the --parser-max-errors limit of qpdf, 15 by default, where 0 means no limit."
+other = "Limit the errors while qpdf parses one object, 15 by default"
+
+["qpdf.limits.max_filters"]
+description = "Help of qpdf check and qpdf rewrite: the --max-filters flag, the --max-stream-filters limit of qpdf, 25 by default."
+other = "Limit the filters of one stream, 25 by default"
+
+["qpdf.limits.no_default_limits"]
+description = "Help of qpdf check and qpdf rewrite: the --no-default-limits switch of qpdf."
+other = "Turn off the optional default limits"
+
+["qpdf.summary"]
+description = "Summary of `ncly qpdf` in help."
+other = "Inspect, check, and transform PDF files with qpdf"
+
+["qpdf.check.summary"]
+description = "Summary of `ncly qpdf check` in help."
+other = "Check the structure of a PDF, and report its version, encryption, and linearization"
+
+["qpdf.linearization.summary"]
+description = "Summary of `ncly qpdf linearization` in help."
+other = "Check or show the linearization of a PDF, which lets a viewer show the first page early"
+
+["qpdf.linearization.check.summary"]
+description = "Summary of `ncly qpdf linearization check` in help."
+other = "Check whether a PDF is linearized, and whether its hint tables are correct"
+
+["qpdf.linearization.show.summary"]
+description = "Summary of `ncly qpdf linearization show` in help."
+other = "Show the data of the linearization hint tables of a PDF"
+
+["qpdf.encryption.summary"]
+description = "Summary of `ncly qpdf encryption` in help."
+other = "Show, check, add, remove, or copy the encryption of a PDF"
+
+["qpdf.encryption.show.summary"]
+description = "Summary of `ncly qpdf encryption show` in help."
+other = "Show the encryption parameters and the permissions of a PDF"
+
+["qpdf.encryption.show.reveal"]
+description = "Help of `ncly qpdf encryption show`: the --reveal flag."
+other = "Also show the encryption key, which needs the password"
+
+["qpdf.encryption.status.summary"]
+description = "Summary of `ncly qpdf encryption status` in help."
+other = "Tell whether a PDF is encrypted, without its password"
+
+["qpdf.encryption.add.summary"]
+description = "Summary of `ncly qpdf encryption add` in help."
+other = "Write an encrypted copy of a PDF, with passwords and permissions"
+
+["qpdf.encryption.add.bits"]
+description = "Help of `ncly qpdf encryption add`: the --bits flag."
+other = "The key length: 256, or 128 and 40 for old viewers"
+
+["qpdf.encryption.add.user_password_file"]
+description = "Help of `ncly qpdf encryption add`: the --user-password-file flag."
+other = "Read the user password, which opens the file, from this file"
+
+["qpdf.encryption.add.owner_password_file"]
+description = "Help of `ncly qpdf encryption add`: the --owner-password-file flag."
+other = "Read the owner password, which lifts the restrictions, from this file"
+
+["qpdf.encryption.add.print"]
+description = "Help of `ncly qpdf encryption add`: the --print flag."
+other = "Allow printing: none, low, or full, or y and n at 40 bits"
+
+["qpdf.encryption.add.modify"]
+description = "Help of `ncly qpdf encryption add`: the --modify flag."
+other = "Allow changes: none, assembly, form, annotate, or all, or y and n at 40 bits"
+
+["qpdf.encryption.add.extract"]
+description = "Help of `ncly qpdf encryption add`: the --extract flag."
+other = "Allow the extraction of text and graphics"
+
+["qpdf.encryption.add.annotate"]
+description = "Help of `ncly qpdf encryption add`: the --annotate flag."
+other = "Allow comments and form filling"
+
+["qpdf.encryption.add.assemble"]
+description = "Help of `ncly qpdf encryption add`: the --assemble flag."
+other = "Allow page assembly, at 128 or 256 bits"
+
+["qpdf.encryption.add.form"]
+description = "Help of `ncly qpdf encryption add`: the --form flag."
+other = "Allow form filling, at 128 or 256 bits"
+
+["qpdf.encryption.add.modify_other"]
+description = "Help of `ncly qpdf encryption add`: the --modify-other flag."
+other = "Allow other changes, at 128 or 256 bits"
+
+["qpdf.encryption.add.accessibility"]
+description = "Help of `ncly qpdf encryption add`: the --accessibility flag."
+other = "Allow extraction for accessibility, which only old formats honor"
+
+["qpdf.encryption.add.use_aes"]
+description = "Help of `ncly qpdf encryption add`: the --use-aes flag."
+other = "Use AES at 128 bits"
+
+["qpdf.encryption.add.cleartext_metadata"]
+description = "Help of `ncly qpdf encryption add`: the --cleartext-metadata flag."
+other = "Leave the metadata without encryption"
+
+["qpdf.encryption.add.force_v4"]
+description = "Help of `ncly qpdf encryption add`: the --force-v4 flag."
+other = "Force V=4 in the encryption dictionary, at 128 bits"
+
+["qpdf.encryption.add.force_r5"]
+description = "Help of `ncly qpdf encryption add`: the --force-r5 flag."
+other = "Use the deprecated R=5 encryption, at 256 bits"
+
+["qpdf.encryption.add.allow_insecure"]
+description = "Help of `ncly qpdf encryption add`: the --allow-insecure flag."
+other = "Allow a user password with an empty owner password, at 256 bits"
+
+["qpdf.encryption.add.allow_weak_crypto"]
+description = "Help of `ncly qpdf encryption add`: the --allow-weak-crypto flag."
+other = "Allow 40-bit keys and 128-bit keys without AES, which are insecure"
+
+["qpdf.encryption.add.static_id"]
+description = "Help of `ncly qpdf encryption add`: the --static-id flag."
+other = "Use a fixed document ID, for tests only"
+
+["qpdf.encryption.add.static_aes_iv"]
+description = "Help of `ncly qpdf encryption add`: the --static-aes-iv flag."
+other = "Use a fixed AES vector, for tests only, which weakens the encryption"
+
+["qpdf.encryption.remove.summary"]
+description = "Summary of `ncly qpdf encryption remove` in help."
+other = "Write a copy of an encrypted PDF without its encryption"
+
+["qpdf.encryption.remove.hex"]
+description = "Help of `ncly qpdf encryption remove`: the --hex flag."
+other = "Read the password file as the encryption key in hex"
+
+["qpdf.encryption.copy.summary"]
+description = "Summary of `ncly qpdf encryption copy` in help."
+other = "Write a copy of a PDF with the encryption of another PDF"
+
+["qpdf.encryption.copy.from"]
+description = "Help of `ncly qpdf encryption copy`: the --from flag."
+other = "The PDF whose encryption to copy"
+
+["qpdf.encryption.copy.from_password_file"]
+description = "Help of `ncly qpdf encryption copy`: the --from-password-file flag."
+other = "Read the password of the --from PDF from this file"
+
+["qpdf.password.summary"]
+description = "Summary of `ncly qpdf password` in help."
+other = "Check the password of a PDF"
+
+["qpdf.password.check.summary"]
+description = "Summary of `ncly qpdf password check` in help."
+other = "Check whether a password opens an encrypted PDF"
+
+["qpdf.password.check.password_mode"]
+description = "Help of `ncly qpdf password check`: the --password-mode flag."
+other = "How qpdf encodes the password: auto, bytes, hex-bytes, or unicode"
+
+["qpdf.password.check.hex"]
+description = "Help of `ncly qpdf password check`: the --hex flag."
+other = "Read the password file as the encryption key in hex"
+
+["qpdf.password.check.no_password_recovery"]
+description = "Help of `ncly qpdf password check`: the --no-password-recovery flag."
+other = "Try only the given encoding of a password with non-ASCII characters"
+
+["qpdf.pages.summary"]
+description = "Summary of `ncly qpdf pages` in help."
+other = "Count, list, select, split, rotate, or stack the pages of PDFs"
+
+["qpdf.pages.count.summary"]
+description = "Summary of `ncly qpdf pages count` in help."
+other = "Count the pages of a PDF"
+
+["qpdf.pages.list.summary"]
+description = "Summary of `ncly qpdf pages list` in help."
+other = "List the pages of a PDF with their objects, content streams, and images"
+
+["qpdf.pages.list.images"]
+description = "Help of `ncly qpdf pages list`: the --images flag."
+other = "Also list the images of each page"
+
+["qpdf.pages.select.files"]
+description = "Help of `ncly qpdf pages select`: the files argument, the PDFs whose pages the command takes, in order."
+other = "The PDFs to take pages from, in order"
+
+["qpdf.pages.select.summary"]
+description = "Summary of `ncly qpdf pages select` in help."
+other = "Merge PDFs, or select and reorder pages from them, into one PDF"
+
+["qpdf.pages.select.range"]
+description = "Help of `ncly qpdf pages select`: the --range flag."
+other = "The page range of each file, in the order of the files, such as 1-3,z"
+
+["qpdf.pages.select.empty"]
+description = "Help of `ncly qpdf pages select`: the --empty flag."
+other = "Start from an empty PDF, and keep no outline or metadata of the first file"
+
+["qpdf.pages.select.collate"]
+description = "Help of `ncly qpdf pages select`: the --collate flag."
+other = "Take pages in turns, n at a time, or n,m,... from each file"
+
+["qpdf.pages.select.keep_files_open"]
+description = "Help of `ncly qpdf pages select`: the --keep-files-open flag."
+other = "Keep each file open, or close it between uses"
+
+["qpdf.pages.select.keep_files_open_threshold"]
+description = "Help of `ncly qpdf pages select`: the --keep-files-open-threshold flag."
+other = "Close files when more than this many are given, 200 by default"
+
+["qpdf.pages.split.output"]
+description = "Help of `ncly qpdf pages split`: the -o, --output flag, the folder that receives the files."
+other = "The folder to write the files to"
+
+["qpdf.pages.split.summary"]
+description = "Summary of `ncly qpdf pages split` in help."
+other = "Split a PDF into one file per page, or per group of pages, in a folder"
+
+["qpdf.pages.split.size"]
+description = "Help of `ncly qpdf pages split`: the --size flag."
+other = "The number of pages per file, 1 by default"
+
+["qpdf.pages.split.unreferenced"]
+description = "Help of `ncly qpdf pages split`: the --unreferenced flag."
+other = "Remove the resources that a page never uses: auto, yes, or no"
+
+["qpdf.pages.rotate.summary"]
+description = "Summary of `ncly qpdf pages rotate` in help."
+other = "Rotate pages of a PDF, or flatten the rotation of its pages into their content"
+
+["qpdf.pages.rotate.angle"]
+description = "Help of `ncly qpdf pages rotate`: the --angle flag."
+other = "The angle: 0, 90, 180, or 270, relative with + or -"
+
+["qpdf.pages.rotate.range"]
+description = "Help of `ncly qpdf pages rotate`: the --range flag."
+other = "The pages to rotate, all by default"
+
+["qpdf.pages.rotate.flatten"]
+description = "Help of `ncly qpdf pages rotate`: the --flatten flag."
+other = "Remove the rotation of each page, and turn its content instead"
+
+["qpdf.pages.overlay.summary"]
+description = "Summary of `ncly qpdf pages overlay` in help."
+other = "Draw the pages of another PDF on top of the pages of a PDF"
+
+["qpdf.pages.overlay.with"]
+description = "Help of `ncly qpdf pages overlay`: the --with flag."
+other = "The PDF whose pages go on top"
+
+["qpdf.pages.overlay.with_password_file"]
+description = "Help of `ncly qpdf pages overlay`: the --with-password-file flag."
+other = "Read the password of the --with PDF from this file"
+
+["qpdf.pages.overlay.to"]
+description = "Help of `ncly qpdf pages overlay`: the --to flag."
+other = "The pages that receive the layer, all by default"
+
+["qpdf.pages.overlay.from"]
+description = "Help of `ncly qpdf pages overlay`: the --from flag."
+other = "The pages of the layer to use, in order"
+
+["qpdf.pages.overlay.repeat"]
+description = "Help of `ncly qpdf pages overlay`: the --repeat flag."
+other = "The pages of the layer to repeat after the --from pages"
+
+["qpdf.pages.underlay.summary"]
+description = "Summary of `ncly qpdf pages underlay` in help."
+other = "Draw the pages of another PDF below the pages of a PDF"
+
+["qpdf.pages.underlay.with"]
+description = "Help of `ncly qpdf pages underlay`: the --with flag."
+other = "The PDF whose pages go below"
+
+["qpdf.pages.underlay.with_password_file"]
+description = "Help of `ncly qpdf pages underlay`: the --with-password-file flag."
+other = "Read the password of the --with PDF from this file"
+
+["qpdf.pages.underlay.to"]
+description = "Help of `ncly qpdf pages underlay`: the --to flag."
+other = "The pages that receive the layer, all by default"
+
+["qpdf.pages.underlay.from"]
+description = "Help of `ncly qpdf pages underlay`: the --from flag."
+other = "The pages of the layer to use, in order"
+
+["qpdf.pages.underlay.repeat"]
+description = "Help of `ncly qpdf pages underlay`: the --repeat flag."
+other = "The pages of the layer to repeat after the --from pages"
+
+["qpdf.xref.summary"]
+description = "Summary of `ncly qpdf xref` in help."
+other = "Show the cross-reference data of a PDF"
+
+["qpdf.xref.list.summary"]
+description = "Summary of `ncly qpdf xref list` in help."
+other = "List the location of each object of a PDF, from its cross-reference table or stream"
+
+["qpdf.object.object"]
+description = "Help of `ncly qpdf object show` and `ncly qpdf object stream`: the object argument: trailer, an object number, or a number and a generation such as 12,0."
+other = "The object: trailer, a number, or number,generation"
+
+["qpdf.object.summary"]
+description = "Summary of `ncly qpdf object` in help."
+other = "Show the objects and the stream data of a PDF"
+
+["qpdf.object.show.summary"]
+description = "Summary of `ncly qpdf object show` in help."
+other = "Show the contents of one object of a PDF, such as the trailer"
+
+["qpdf.object.stream.summary"]
+description = "Summary of `ncly qpdf object stream` in help."
+other = "Write the stream data of one object of a PDF to a file, decoded or raw"
+
+["qpdf.object.stream.raw"]
+description = "Help of `ncly qpdf object stream`: the --raw flag."
+other = "Write the raw data, without decoding its filters"
+
+["qpdf.attachment.key"]
+description = "Help of `ncly qpdf attachment extract` and `ncly qpdf attachment remove`: the attachment argument, the key of the attachment that `ncly qpdf attachment list` shows."
+other = "The key of the attachment, as attachment list shows it"
+
+["qpdf.attachment.summary"]
+description = "Summary of `ncly qpdf attachment` in help."
+other = "List, extract, add, remove, or copy the attachments of a PDF"
+
+["qpdf.attachment.list.summary"]
+description = "Summary of `ncly qpdf attachment list` in help."
+other = "List the attachments of a PDF"
+
+["qpdf.attachment.list.details"]
+description = "Help of `ncly qpdf attachment list`: the --details flag."
+other = "Also show the name, description, dates, type, and checksum of each"
+
+["qpdf.attachment.extract.summary"]
+description = "Summary of `ncly qpdf attachment extract` in help."
+other = "Write the bytes of one attachment of a PDF to a file"
+
+["qpdf.attachment.add.attachment"]
+description = "Help of `ncly qpdf attachment add`: the attachment argument, the file to attach."
+other = "The file to attach"
+
+["qpdf.attachment.add.summary"]
+description = "Summary of `ncly qpdf attachment add` in help."
+other = "Write a copy of a PDF with a file attached"
+
+["qpdf.attachment.add.id"]
+description = "Help of `ncly qpdf attachment add`: the --id flag."
+other = "The key of the attachment, the name of the file by default"
+
+["qpdf.attachment.add.filename"]
+description = "Help of `ncly qpdf attachment add`: the --filename flag."
+other = "The name that viewers show and save, the name of the file by default"
+
+["qpdf.attachment.add.description"]
+description = "Help of `ncly qpdf attachment add`: the --description flag."
+other = "A description that some viewers show"
+
+["qpdf.attachment.add.mimetype"]
+description = "Help of `ncly qpdf attachment add`: the --mimetype flag."
+other = "The media type, such as text/csv"
+
+["qpdf.attachment.add.created"]
+description = "Help of `ncly qpdf attachment add`: the --created flag."
+other = "The creation date, as D:yyyymmddhhmmssz, now by default"
+
+["qpdf.attachment.add.modified"]
+description = "Help of `ncly qpdf attachment add`: the --modified flag."
+other = "The modification date, as D:yyyymmddhhmmssz, now by default"
+
+["qpdf.attachment.add.replace"]
+description = "Help of `ncly qpdf attachment add`: the --replace flag."
+other = "Replace an attachment with the same key"
+
+["qpdf.attachment.remove.summary"]
+description = "Summary of `ncly qpdf attachment remove` in help."
+other = "Write a copy of a PDF without one attachment"
+
+["qpdf.attachment.copy.summary"]
+description = "Summary of `ncly qpdf attachment copy` in help."
+other = "Write a copy of a PDF with the attachments of another PDF"
+
+["qpdf.attachment.copy.from"]
+description = "Help of `ncly qpdf attachment copy`: the --from flag."
+other = "The PDF whose attachments to copy"
+
+["qpdf.attachment.copy.prefix"]
+description = "Help of `ncly qpdf attachment copy`: the --prefix flag."
+other = "Put this text before each copied key"
+
+["qpdf.attachment.copy.from_password_file"]
+description = "Help of `ncly qpdf attachment copy`: the --from-password-file flag."
+other = "Read the password of the --from PDF from this file"
+
+["qpdf.json.summary"]
+description = "Summary of `ncly qpdf json` in help."
+other = "Export a PDF as qpdf JSON, or build or update a PDF from it"
+
+["qpdf.json.export.summary"]
+description = "Summary of `ncly qpdf json export` in help."
+other = "Write the qpdf JSON of a PDF to a file"
+
+["qpdf.json.export.json_version"]
+description = "Help of `ncly qpdf json export`: the --json-version flag."
+other = "The JSON version: 1, 2, or latest"
+
+["qpdf.json.export.only"]
+description = "Help of `ncly qpdf json export`: the --only flag."
+other = "Keep only this top-level key, such as pages or qpdf"
+
+["qpdf.json.export.object"]
+description = "Help of `ncly qpdf json export`: the --object flag."
+other = "Keep only this object: trailer or a number"
+
+["qpdf.json.export.streams"]
+description = "Help of `ncly qpdf json export`: the --streams flag."
+other = "Leave out the stream data, put it inline, or write each to a file: none, inline, or file"
+
+["qpdf.json.export.stream_prefix"]
+description = "Help of `ncly qpdf json export`: the --stream-prefix flag."
+other = "The path before -nnn of each stream file, the output by default"
+
+["qpdf.json.export.faithful"]
+description = "Help of `ncly qpdf json export`: the --faithful flag."
+other = "Write the most faithful JSON, which json import and json update read"
+
+["qpdf.json.export.check_schema"]
+description = "Help of `ncly qpdf json export`: the --check-schema flag."
+other = "Check the JSON against the schema of qpdf, for tests"
+
+["qpdf.json.import.file"]
+description = "Help of `ncly qpdf json import`: the file argument, a qpdf JSON file."
+other = "The qpdf JSON file to read"
+
+["qpdf.json.import.summary"]
+description = "Summary of `ncly qpdf json import` in help."
+other = "Write the PDF of a qpdf JSON file"
+
+["qpdf.json.update.summary"]
+description = "Summary of `ncly qpdf json update` in help."
+other = "Write a copy of a PDF updated from a qpdf JSON file"
+
+["qpdf.json.update.from"]
+description = "Help of `ncly qpdf json update`: the --from flag."
+other = "The qpdf JSON file with the objects to change"
+
+["qpdf.labels.summary"]
+description = "Summary of `ncly qpdf labels` in help."
+other = "Set or remove the page labels of a PDF"
+
+["qpdf.labels.set.spec"]
+description = "Help of `ncly qpdf labels set`: the spec argument, one or more specs first-page:[type][/start[/prefix]], with types D, A, a, R, and r."
+other = "Each spec, first-page:[type][/start[/prefix]], such as 1:r 5:D"
+
+["qpdf.labels.set.summary"]
+description = "Summary of `ncly qpdf labels set` in help."
+other = "Write a copy of a PDF with new page labels, such as i to iv then 1"
+
+["qpdf.labels.remove.summary"]
+description = "Summary of `ncly qpdf labels remove` in help."
+other = "Write a copy of a PDF without its page labels"
+
+["qpdf.rewrite.output"]
+description = "Help of `ncly qpdf rewrite`: the -o, --output flag, the path of the file to write. --in-place replaces it."
+other = "The file to write, unless --in-place"
+
+["qpdf.rewrite.summary"]
+description = "Summary of `ncly qpdf rewrite` in help."
+other = "Write a PDF again with structural changes, such as linearization, compression, or QDF"
+
+["qpdf.rewrite.in_place"]
+description = "Help of `ncly qpdf rewrite`: the --in-place flag."
+other = "Write over the input, which needs --force"
+
+["qpdf.rewrite.linearize"]
+description = "Help of `ncly qpdf rewrite`: the --linearize flag."
+other = "Linearize the file for the web, so a viewer shows the first page early"
+
+["qpdf.rewrite.object_streams"]
+description = "Help of `ncly qpdf rewrite`: the --object-streams flag."
+other = "Keep, remove, or create object streams: preserve, disable, or generate"
+
+["qpdf.rewrite.compress_streams"]
+description = "Help of `ncly qpdf rewrite`: the --compress-streams flag."
+other = "Compress the streams that have no compression"
+
+["qpdf.rewrite.decode_level"]
+description = "Help of `ncly qpdf rewrite`: the --decode-level flag."
+other = "Decode streams: none, generalized, specialized, or all"
+
+["qpdf.rewrite.recompress_flate"]
+description = "Help of `ncly qpdf rewrite`: the --recompress-flate flag."
+other = "Decode and compress flate streams again"
+
+["qpdf.rewrite.compression_level"]
+description = "Help of `ncly qpdf rewrite`: the --compression-level flag."
+other = "The flate level, from 1, the fastest, to 9, the smallest"
+
+["qpdf.rewrite.normalize_content"]
+description = "Help of `ncly qpdf rewrite`: the --normalize-content flag."
+other = "Use UNIX newlines in content streams"
+
+["qpdf.rewrite.coalesce_contents"]
+description = "Help of `ncly qpdf rewrite`: the --coalesce-contents flag."
+other = "Join the content streams of each page into one"
+
+["qpdf.rewrite.newline_before_endstream"]
+description = "Help of `ncly qpdf rewrite`: the --newline-before-endstream flag."
+other = "Write a newline before each endstream, which PDF/A needs"
+
+["qpdf.rewrite.preserve_unreferenced"]
+description = "Help of `ncly qpdf rewrite`: the --preserve-unreferenced flag."
+other = "Keep the objects that nothing references"
+
+["qpdf.rewrite.min_version"]
+description = "Help of `ncly qpdf rewrite`: the --min-version flag."
+other = "Raise the PDF version to at least this one, such as 1.7 or 1.7.3"
+
+["qpdf.rewrite.force_version"]
+description = "Help of `ncly qpdf rewrite`: the --force-version flag."
+other = "Set the PDF version header to this one, such as 1.4"
+
+["qpdf.rewrite.qdf"]
+description = "Help of `ncly qpdf rewrite`: the --qdf flag."
+other = "Write a QDF file, whose PDF code a text editor can change"
+
+["qpdf.rewrite.no_original_object_ids"]
+description = "Help of `ncly qpdf rewrite`: the --no-original-object-ids flag."
+other = "Leave the original object IDs out of a QDF file"
+
+["qpdf.rewrite.remove_restrictions"]
+description = "Help of `ncly qpdf rewrite`: the --remove-restrictions flag."
+other = "Remove the restrictions of a signed PDF, which disables its signatures"
+
+["qpdf.rewrite.deterministic_id"]
+description = "Help of `ncly qpdf rewrite`: the --deterministic-id flag."
+other = "Make the document ID depend only on the content"
+
+["qpdf.rewrite.static_id"]
+description = "Help of `ncly qpdf rewrite`: the --static-id flag."
+other = "Use a fixed document ID, for tests only"
+
+["qpdf.rewrite.linearize_pass1"]
+description = "Help of `ncly qpdf rewrite`: the --linearize-pass1 flag."
+other = "Write the first pass of the linearization to this file, to debug qpdf"
+
+["qpdf.rewrite.progress"]
+description = "Help of `ncly qpdf rewrite`: the --progress flag."
+other = "Report the progress of the write in the answer"
+
+["qpdf.rewrite.no_warn"]
+description = "Help of `ncly qpdf rewrite`: the --no-warn flag."
+other = "Leave the warning lines of qpdf out of the answer"
+
+["qpdf.rewrite.ignore_warnings"]
+description = "Help of `ncly qpdf rewrite`: the --ignore-warnings flag."
+other = "Leave every warning of qpdf out of the answer"
+
+["qpdf.rewrite.report_memory"]
+description = "Help of `ncly qpdf rewrite`: the --report-memory flag."
+other = "Report the most memory that qpdf used"
+
+["qpdf.images.summary"]
+description = "Summary of `ncly qpdf images` in help."
+other = "Optimize or externalize the images of a PDF"
+
+["qpdf.images.optimize.summary"]
+description = "Summary of `ncly qpdf images optimize` in help."
+other = "Write a copy of a PDF with its images in JPEG when that makes them smaller"
+
+["qpdf.images.optimize.min_width"]
+description = "Help of `ncly qpdf images optimize`: the --min-width flag."
+other = "Skip images narrower than this, 128 by default"
+
+["qpdf.images.optimize.min_height"]
+description = "Help of `ncly qpdf images optimize`: the --min-height flag."
+other = "Skip images shorter than this, 128 by default"
+
+["qpdf.images.optimize.min_area"]
+description = "Help of `ncly qpdf images optimize`: the --min-area flag."
+other = "Skip images with fewer pixels than this, 16384 by default"
+
+["qpdf.images.optimize.jpeg_quality"]
+description = "Help of `ncly qpdf images optimize`: the --jpeg-quality flag."
+other = "The JPEG quality, from 0 to 100"
+
+["qpdf.images.optimize.keep_inline"]
+description = "Help of `ncly qpdf images optimize`: the --keep-inline flag."
+other = "Leave the inline images as they are"
+
+["qpdf.images.externalize.summary"]
+description = "Summary of `ncly qpdf images externalize` in help."
+other = "Write a copy of a PDF with its inline images turned into image objects"
+
+["qpdf.images.externalize.min_bytes"]
+description = "Help of `ncly qpdf images externalize`: the --min-bytes flag."
+other = "Skip inline images smaller than this, 1024 by default, 0 for none"
+
+["qpdf.annotations.summary"]
+description = "Summary of `ncly qpdf annotations` in help."
+other = "Flatten the annotations of a PDF"
+
+["qpdf.annotations.flatten.summary"]
+description = "Summary of `ncly qpdf annotations flatten` in help."
+other = "Write a copy of a PDF with its annotations drawn into the page content"
+
+["qpdf.annotations.flatten.scope"]
+description = "Help of `ncly qpdf annotations flatten`: the --scope flag."
+other = "Which annotations: all, print, or screen, all by default"
+
+["qpdf.appearances.summary"]
+description = "Summary of `ncly qpdf appearances` in help."
+other = "Generate the appearances of the form fields of a PDF"
+
+["qpdf.appearances.generate.summary"]
+description = "Summary of `ncly qpdf appearances generate` in help."
+other = "Write a copy of a PDF with new appearance streams for its form fields"
+
+["qpdf.form.summary"]
+description = "Summary of `ncly qpdf form` in help."
+other = "Remove the interactive form of a PDF"
+
+["qpdf.form.remove.summary"]
+description = "Summary of `ncly qpdf form remove` in help."
+other = "Write a copy of a PDF without its interactive form dictionary"
+
+["qpdf.metadata.summary"]
+description = "Summary of `ncly qpdf metadata` in help."
+other = "Remove the metadata of a PDF"
+
+["qpdf.metadata.remove.summary"]
+description = "Summary of `ncly qpdf metadata remove` in help."
+other = "Write a copy of a PDF without its document information, its XMP metadata, or both"
+
+["qpdf.metadata.remove.info"]
+description = "Help of `ncly qpdf metadata remove`: the --info flag."
+other = "Remove the document information and, as qpdf 12.4.2 does, the XMP metadata too"
+
+["qpdf.metadata.remove.xmp"]
+description = "Help of `ncly qpdf metadata remove`: the --xmp flag."
+other = "Remove the XMP metadata stream"
+
+["qpdf.structure.summary"]
+description = "Summary of `ncly qpdf structure` in help."
+other = "Remove the structure tree of a PDF"
+
+["qpdf.structure.remove.summary"]
+description = "Summary of `ncly qpdf structure remove` in help."
+other = "Write a copy of a PDF without its structure tree, the tags of its content"
+
+["qpdf.error.password_invalid"]
+description = "Error of a qpdf command: qpdf refused the password of a PDF. {{.Input}} is the path of the input, and {{.Detail}} the error line of qpdf, which stays as is."
+other = "qpdf refused the password: {{.Detail}}"
+
+["qpdf.error.password_invalid_hint"]
+description = "Hint of the error qpdf.error.password_invalid. --password-file, --with-password-file, and --from-password-file are flags and stay as is."
+other = "Give the right password in the first line of the file of --password-file, or of --with-password-file or --from-password-file for the other PDF"
+
+["qpdf.error.open_failed"]
+description = "Error of a qpdf command: qpdf could not open a file. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf could not open a file: {{.Detail}}"
+
+["qpdf.error.open_failed_hint"]
+description = "Hint of the error qpdf.error.open_failed."
+other = "Check that the file exists and that you can read it"
+
+["qpdf.error.pdf_unreadable"]
+description = "Error of a qpdf command: qpdf could not read a file as a PDF, even after it tried to repair it. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf could not read the file as a PDF: {{.Detail}}"
+
+["qpdf.error.pdf_unreadable_hint"]
+description = "Hint of the error qpdf.error.pdf_unreadable."
+other = "Check that the file is a PDF, or try another copy of it"
+
+["qpdf.error.range_invalid"]
+description = "Error of a qpdf command that takes pages: qpdf refused a page range or an angle. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf refused a page range or an angle: {{.Detail}}"
+
+["qpdf.error.range_invalid_hint"]
+description = "Hint of the error qpdf.error.range_invalid. The examples are page ranges and angles, which stay as is."
+other = "Use pages that the file has, such as 1-3,z or r1, and an angle of 0, 90, 180, or 270"
+
+["qpdf.error.attachment_missing"]
+description = "Error of `ncly qpdf attachment extract` or `remove`: the PDF has no attachment with that key. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf found no such attachment: {{.Detail}}"
+
+["qpdf.error.attachment_missing_hint"]
+description = "Hint of the error qpdf.error.attachment_missing. The command stays as is, and {{.Input}} is the path of the PDF."
+other = "List the keys with: ncly qpdf attachment list {{.Input}}"
+
+["qpdf.error.attachment_exists"]
+description = "Error of `ncly qpdf attachment add`: the PDF already has an attachment with that key. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "The PDF already has an attachment with this key: {{.Detail}}"
+
+["qpdf.error.attachment_exists_hint"]
+description = "Hint of the error qpdf.error.attachment_exists. --replace and --id are flags and stay as is."
+other = "Add --replace to replace it, or give another key with --id"
+
+["qpdf.error.weak_crypto"]
+description = "Error of `ncly qpdf encryption add`: qpdf refused to write weak encryption, 40 bits or 128 bits without AES."
+other = "qpdf refused to write weak encryption: {{.Detail}}"
+
+["qpdf.error.weak_crypto_hint"]
+description = "Hint of the error qpdf.error.weak_crypto. The flags and their values stay as is."
+other = "Use --bits 256, or --use-aes y at 128 bits, or add --allow-weak-crypto for an old viewer"
+
+["qpdf.error.insecure_passwords"]
+description = "Error of `ncly qpdf encryption add`: a user password with an empty owner password at 256 bits."
+other = "qpdf refused a user password without an owner password at 256 bits"
+
+["qpdf.error.insecure_passwords_hint"]
+description = "Hint of the error qpdf.error.insecure_passwords. The flags stay as is."
+other = "Give --owner-password-file too, or add --allow-insecure"
+
+["qpdf.error.labels_invalid"]
+description = "Error of `ncly qpdf labels set`: qpdf refused the page label specs. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf refused the page labels: {{.Detail}}"
+
+["qpdf.error.labels_invalid_hint"]
+description = "Hint of the error qpdf.error.labels_invalid. The specs are examples and stay as is."
+other = "Start the first spec at page 1, give the pages in increasing order, and use first-page:[type][/start[/prefix]], such as 1:r 5:D"
+
+["qpdf.error.date_invalid"]
+description = "Error of `ncly qpdf attachment add`: qpdf refused a date. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf refused a date: {{.Detail}}"
+
+["qpdf.error.date_invalid_hint"]
+description = "Hint of the error qpdf.error.date_invalid. The date format and its example stay as is."
+other = "Give a PDF date as D:yyyymmddhhmmssz, such as D:20210207211528Z"
+
+["qpdf.error.json_invalid"]
+description = "Error of `ncly qpdf json import` or `update`: qpdf could not read the JSON file. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf could not read the JSON: {{.Detail}}"
+
+["qpdf.error.json_invalid_hint"]
+description = "Hint of the error qpdf.error.json_invalid. The command stays as is."
+other = "Give a qpdf JSON file, such as one from ncly qpdf json export --faithful"
+
+["qpdf.error.usage"]
+description = "Error of a qpdf command: qpdf refused its arguments. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf refused the call: {{.Detail}}"
+
+["qpdf.error.usage_hint"]
+description = "Hint of the error qpdf.error.usage. The command stays as is."
+other = "Fix the value that the message names, as ncly describe shows it"
+
+["qpdf.error.runtime"]
+description = "Error of a qpdf command: qpdf failed with an error that the provider does not know. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "qpdf failed: {{.Detail}}"
+
+["qpdf.error.runtime_hint"]
+description = "Hint of a RUNTIME error of a qpdf command."
+other = "Check the input and the output before you try again"
+
+["qpdf.error.local"]
+description = "Error of a qpdf command: a local file operation failed, such as a temporary file or the publication of the output. {{.Detail}} is the error of the system, which stays as is."
+other = "A file operation failed: {{.Detail}}"
+
+["qpdf.error.local_hint"]
+description = "Hint of the error qpdf.error.local."
+other = "Check the free space and the permissions of the folder"
+
+["qpdf.error.drift"]
+description = "Error of a qpdf command: the text that qpdf printed has a shape that the provider does not know. {{.Input}} is the path of the input."
+other = "qpdf printed an answer that the provider cannot read for {{.Input}}"
+
+["qpdf.error.drift_hint"]
+description = "Hint of the error qpdf.error.drift. The command stays as is."
+other = "Check the version of qpdf with ncly doctor qpdf, and report the version if it is new"
+
+["qpdf.error.newline"]
+description = "Error of a qpdf command that passes a password: an argument holds a line break, which the argument file of qpdf cannot carry. {{.Value}} is the argument."
+other = "An argument holds a line break, which qpdf cannot read with a password: {{.Value}}"
+
+["qpdf.error.newline_hint"]
+description = "Hint of the error qpdf.error.newline."
+other = "Rename the file without a line break"
+
+["qpdf.error.password_file"]
+description = "Error of a qpdf command: the provider could not read a password file. {{.Path}} is its path."
+other = "Cannot read the password file {{.Path}}"
+
+["qpdf.error.password_file_hint"]
+description = "Hint of the error qpdf.error.password_file."
+other = "Give a file that you can read, with the password on its first line"
+
+["qpdf.warning.line"]
+description = "Warning of a qpdf command: one warning line of qpdf, such as a repair of a damaged file. {{.Detail}} is the line, which stays as is."
+other = "qpdf warned: {{.Detail}}"
+
+["qpdf.warning.hidden"]
+description = "Warning of `ncly qpdf rewrite --no-warn`: qpdf warned, and --no-warn kept its lines out. --no-warn is a flag and stays as is."
+other = "qpdf warned, and --no-warn kept the details out"
+
+["qpdf.warning.hint"]
+description = "Hint of a warning of qpdf."
+other = "The file has a problem that qpdf repaired or skipped, so check the result"
+
+["qpdf.input.missing"]
+description = "Error of a qpdf command: an input file does not exist. {{.Path}} is its path."
+other = "The file {{.Path}} does not exist"
+
+["qpdf.input.missing_hint"]
+description = "Hint of the error qpdf.input.missing."
+other = "Give the path of a file that exists"
+
+["qpdf.input.unreadable"]
+description = "Error of a qpdf command: the provider cannot check an input file. {{.Path}} is its path and {{.Detail}} the error of the system."
+other = "Cannot check the file {{.Path}}: {{.Detail}}"
+
+["qpdf.input.unreadable_hint"]
+description = "Hint of the error qpdf.input.unreadable."
+other = "Give the path of a file that you can read"
+
+["qpdf.input.folder"]
+description = "Error of a qpdf command: an input is a folder. {{.Path}} is its path."
+other = "{{.Path}} is a folder, not a file"
+
+["qpdf.input.folder_hint"]
+description = "Hint of the error qpdf.input.folder."
+other = "Give the path of a file"
+
+["qpdf.output.same"]
+description = "Error of a qpdf command that writes a file: the output is one of the inputs. {{.Path}} is its path."
+other = "The output {{.Path}} is also an input"
+
+["qpdf.output.same_hint"]
+description = "Hint of the error qpdf.output.same. The command and --in-place stay as is."
+other = "Write to another file, or use ncly qpdf rewrite --in-place to replace the input"
+
+["qpdf.output.folder"]
+description = "Error of a qpdf command that writes: the folder of the output does not exist. {{.Path}} is the output, and {{.Folder}} its folder."
+other = "The folder {{.Folder}} of {{.Path}} does not exist"
+
+["qpdf.output.folder_hint"]
+description = "Hint of the error qpdf.output.folder."
+other = "Create the folder first, or write to a folder that exists"
+
+["qpdf.output.is_folder"]
+description = "Error of a qpdf command that writes a file: the output is a folder. {{.Path}} is its path."
+other = "The output {{.Path}} is a folder"
+
+["qpdf.output.is_folder_hint"]
+description = "Hint of the error qpdf.output.is_folder."
+other = "Give the path of a file in that folder"
+
+["qpdf.output.exists"]
+description = "Error of a qpdf command that writes, without --force in non-interactive mode, or after a no: a file that the command writes exists. {{.Path}} is its path, or the paths separated by commas."
+other = "The command would replace what exists at {{.Path}}"
+
+["qpdf.output.exists_hint"]
+description = "Hint of the error qpdf.output.exists. --force is a flag and stays as is."
+other = "Add --force to replace {{.Path}}, or write elsewhere"
+
+["qpdf.output.question"]
+description = "Question in a terminal before a qpdf command replaces a file or the files of a folder. {{.Path}} is its path, or the paths separated by commas."
+other = "Replace {{.Path}}?"
+
+["qpdf.output.choices"]
+description = "The answers of the question qpdf.output.question, with no as the default. The letters are the answers that qpdf.output.yes accepts."
+other = "[y/N]"
+
+["qpdf.output.yes"]
+description = "The answers that confirm the question qpdf.output.question, separated by commas."
+other = "y, yes"
+
+["qpdf.output.link_failed"]
+description = "Error of a qpdf command that writes: the hard link that publishes the output failed, such as on a file system without links. {{.Path}} is the output and {{.Detail}} the error of the system."
+other = "Cannot publish {{.Path}} without replacing a file: {{.Detail}}"
+
+["qpdf.output.link_failed_hint"]
+description = "Hint of the error qpdf.output.link_failed. --force is a flag and stays as is."
+other = "Write to a folder on a file system with hard links, or add --force to publish with a rename"
+
+["qpdf.pending.run"]
+description = "Pending check of the dry run of a qpdf command that writes: only execution shows whether qpdf reads the input and writes the output."
+other = "Only execution shows whether qpdf can read the input, with its password, and write the output"
+
+["qpdf.select.none"]
+description = "Error of `ncly qpdf pages select` without a file and without --empty. --empty is a flag and stays as is."
+other = "Give at least one PDF, or --empty for a PDF without pages"
+
+["qpdf.select.none_hint"]
+description = "Hint of the error qpdf.select.none. The command stays as is."
+other = "ncly qpdf pages select a.pdf b.pdf -o merged.pdf"
+
+["qpdf.select.ranges"]
+description = "Error of `ncly qpdf pages select`: the count of --range values differs from the count of files. {{.Files}} and {{.Ranges}} are the counts."
+other = "Give one --range per file: {{.Files}} files and {{.Ranges}} ranges"
+
+["qpdf.select.ranges_hint"]
+description = "Hint of the error qpdf.select.ranges. The range 1-z stays as is."
+other = "Give --range 1-z for each file whose pages you all take"
+
+["qpdf.split.not_folder"]
+description = "Error of `ncly qpdf pages split`: the output exists and is not a folder. {{.Path}} is its path."
+other = "{{.Path}} is not a folder"
+
+["qpdf.split.not_folder_hint"]
+description = "Hint of the error qpdf.split.not_folder."
+other = "Give the path of a folder, which the command creates when it is missing"
+
+["qpdf.version.invalid"]
+description = "Error of `ncly qpdf rewrite`: a PDF version is not major.minor[.extension-level]. {{.Flag}} is the flag and {{.Value}} its value."
+other = "{{.Flag}} {{.Value}} is not a PDF version"
+
+["qpdf.version.invalid_hint"]
+description = "Hint of the error qpdf.version.invalid. The versions are examples and stay as is."
+other = "Give a version such as 1.4, 1.7, or 1.7.3"
+
+["qpdf.human.wrote"]
+description = "Human text of a qpdf command that writes: the file that it wrote. {{.Path}} is its path."
+other = "Wrote {{.Path}}"
+
+["qpdf.human.plan"]
+description = "Human text of the dry run of a qpdf command: the command that execution would run. {{.Command}} is the command, which stays as is."
+other = "Would run: {{.Command}}"
+
+["qpdf.human.yes"]
+description = "Human text of a qpdf command: the word for true in a report, such as valid: yes."
+other = "yes"
+
+["qpdf.human.no"]
+description = "Human text of a qpdf command: the word for false in a report, such as encrypted: no."
+other = "no"
+
+["qpdf.human.check"]
+description = "Human text of `ncly qpdf check`. {{.Valid}}, {{.Encrypted}}, and {{.Linearized}} are yes or no, and {{.Version}} the PDF version, such as 1.7."
+other = "valid: {{.Valid}}, PDF {{.Version}}, encrypted: {{.Encrypted}}, linearized: {{.Linearized}}"
+
+["qpdf.human.linearization"]
+description = "Human text of `ncly qpdf linearization check`. {{.Linearized}} and {{.Valid}} are yes or no."
+other = "linearized: {{.Linearized}}, valid: {{.Valid}}"
+
+["qpdf.human.encryption"]
+description = "Human text of `ncly qpdf encryption show`. {{.Encrypted}} is yes or no, {{.R}} the revision of the encryption, and {{.Supplied}} none, user, owner, or incorrect, which stay as is."
+other = "encrypted: {{.Encrypted}}, revision {{.R}}, supplied password: {{.Supplied}}"
+
+["qpdf.human.status"]
+description = "Human text of `ncly qpdf encryption status`. {{.Encrypted}} is yes or no."
+other = "encrypted: {{.Encrypted}}"
+
+["qpdf.human.password"]
+description = "Human text of `ncly qpdf password check`. {{.Encrypted}} and {{.Correct}} are yes or no."
+other = "encrypted: {{.Encrypted}}, password correct: {{.Correct}}"
+
+["qpdf.human.pages"]
+description = "Human text of `ncly qpdf pages count`: the count of pages."
+one = "{{.Count}} page"
+other = "{{.Count}} pages"
+
+["qpdf.human.page"]
+description = "Human text of `ncly qpdf pages list`: one page. {{.Number}} is its number, {{.Object}} its object, such as 10 0 R, and {{.Contents}} its content streams."
+other = "page {{.Number}}: {{.Object}}, content {{.Contents}}"
+
+["qpdf.human.image"]
+description = "Human text of `ncly qpdf pages list --images`: one image of the page above. {{.Name}} is its name, such as /Im1, {{.Object}} its object, and {{.Width}} by {{.Height}} its size in pixels."
+other = "  image {{.Name}}: {{.Object}}, {{.Width}} x {{.Height}}"
+
+["qpdf.human.xref"]
+description = "Human text of `ncly qpdf xref list`: one entry. {{.Object}} and {{.Generation}} are numbers, and {{.Type}} the type that qpdf prints, such as uncompressed, which stays as is."
+other = "{{.Object}}/{{.Generation}}: {{.Type}}"
+
+["qpdf.human.attachments"]
+description = "Human text of `ncly qpdf attachment list`: the count of attachments."
+one = "{{.Count}} attachment"
+other = "{{.Count}} attachments"
+
+["qpdf.human.attachment"]
+description = "Human text of `ncly qpdf attachment list`: one attachment. {{.Key}} is its key and {{.Object}} its object, such as 11,0."
+other = "{{.Key}} -> {{.Object}}"
+
+["qpdf.error.attachment_conflict"]
+description = "Error of `ncly qpdf attachment copy`: an attachment of the other PDF has the key of an attachment of the input. {{.Detail}} is the error line of qpdf, which stays as is."
+other = "An attachment to copy has the key of an attachment of the input: {{.Detail}}"
+
+["qpdf.error.attachment_conflict_hint"]
+description = "Hint of the error qpdf.error.attachment_conflict. --prefix is a flag and stays as is."
+other = "Add --prefix to put a text before each copied key"
+
+["qpdf.labels.spec_invalid"]
+description = "Error of `ncly qpdf labels set`: a spec is not first-page:[type][/start[/prefix]]. {{.Spec}} is the spec."
+other = "{{.Spec}} is not a page label spec"
+
+["qpdf.labels.spec_invalid_hint"]
+description = "Hint of the error qpdf.labels.spec_invalid. The format and the examples stay as is."
+other = "Give each spec as first-page:[type][/start[/prefix]], with first-page a number, rN, or z, such as 1:r 5:D/1/A-"
+
+["qpdf.integer.invalid"]
+description = "Error of a qpdf command: an integer flag is out of its range. {{.Flag}} is the flag, {{.Value}} its value, and {{.Min}} and {{.Max}} the range."
+other = "{{.Flag}} {{.Value}} is not a whole number from {{.Min}} to {{.Max}}"
+
+["qpdf.integer.invalid_hint"]
+description = "Hint of the error qpdf.integer.invalid. {{.Flag}} is the flag."
+other = "Give {{.Flag}} a whole number from {{.Min}} to {{.Max}}"
