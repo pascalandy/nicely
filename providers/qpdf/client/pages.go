@@ -1,0 +1,231 @@
+package client
+
+import (
+	"context"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+type PageSource struct {
+	File          string
+	Range         string
+	PasswordFile  string
+	UseFlagSyntax bool
+}
+
+type PageSelectReq struct {
+	Input   string
+	Empty   bool
+	Sources []PageSource
+	Collate *string
+	Output  string
+	Common  CommonOpts
+}
+
+type PageSplitReq struct {
+	Input        string
+	Output       string
+	PagesPerFile int
+	Common       CommonOpts
+}
+
+type SplitResult struct {
+	Files    []string
+	Warnings []string
+}
+
+type PageRotateReq struct {
+	Input           string
+	Output          string
+	Rotations       []string
+	FlattenRotation bool
+	Common          CommonOpts
+}
+
+type OverlayReq struct {
+	Input             string
+	Output            string
+	Stamp             string
+	StampPasswordFile string
+	From              string
+	To                string
+	Repeat            string
+	Common            CommonOpts
+}
+
+type SetLabelsReq struct {
+	Input  string
+	Output string
+	Specs  []string
+	Common CommonOpts
+}
+
+func (c *Client) PageSelect(ctx context.Context, req PageSelectReq) (WriteResult, error) {
+	if len(req.Sources) == 0 {
+		return WriteResult{}, missing("sources")
+	}
+	args := []string{"--pages"}
+	for _, source := range req.Sources {
+		var err error
+		args, err = appendPageSource(args, source)
+		if err != nil {
+			return WriteResult{}, err
+		}
+	}
+	args = append(args, "--")
+	if req.Collate != nil {
+		if *req.Collate == "" {
+			args = append(args, "--collate")
+		} else {
+			args = valueArg(args, "collate", *req.Collate)
+		}
+	}
+	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, req.Empty, false, args)
+}
+
+func appendPageSource(args []string, source PageSource) ([]string, error) {
+	if source.File == "" {
+		return nil, missing("file")
+	}
+	if source.UseFlagSyntax {
+		args = append(args, "--file="+fileArg(source.File))
+		args = valueArg(args, "range", source.Range)
+	} else {
+		args = append(args, fileArg(source.File))
+	}
+	var err error
+	args, err = passwordArg(args, "password", source.PasswordFile)
+	if err != nil {
+		return nil, err
+	}
+	if !source.UseFlagSyntax && source.Range != "" {
+		if source.Range[0] == '-' || source.Range[0] == '@' {
+			return nil, &UsageError{Name: "range", Reason: "a page range cannot start with a dash or at sign"}
+		}
+		args = append(args, source.Range)
+	}
+	return args, nil
+}
+
+func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, error) {
+	if req.Input == "" {
+		return SplitResult{}, missing("input")
+	}
+	if req.Output == "" {
+		return SplitResult{}, missing("output")
+	}
+	if req.PagesPerFile < 0 {
+		return SplitResult{}, nonNegativeError("split-pages")
+	}
+	split := "--split-pages"
+	if req.PagesPerFile > 0 {
+		split += "=" + strconv.Itoa(req.PagesPerFile)
+	}
+	common := req.Common
+	common.Verbose = true
+	raw, warnings, err := c.invoke(ctx, common, req.Input, modeNormal, largeOutput, fileArg(req.Input), split, fileArg(req.Output))
+	if err != nil {
+		return SplitResult{}, err
+	}
+	files := splitFiles(string(raw.stdout), req.Output)
+	return SplitResult{Files: files, Warnings: warnings}, nil
+}
+
+func splitFiles(text, output string) []string {
+	prefix, suffix := splitTemplate(fileArg(output))
+	marker := "\nqpdf: wrote file " + prefix
+	files := []string{}
+	text = "\n" + text
+	for {
+		_, rest, found := strings.Cut(text, marker)
+		if !found {
+			return files
+		}
+		pageRange, _, complete := strings.Cut(rest, suffix+"\n")
+		if complete && splitRange(pageRange) {
+			originalPrefix, originalSuffix := splitTemplate(output)
+			files = append(files, originalPrefix+pageRange+originalSuffix)
+		}
+		text = rest
+	}
+}
+
+func splitTemplate(path string) (string, string) {
+	if before, after, ok := strings.Cut(path, "%d"); ok {
+		return before, after
+	}
+	ext := filepath.Ext(path)
+	if strings.ToLower(ext) == ".pdf" {
+		return path[:len(path)-len(ext)] + "-", ext
+	}
+	return path + "-", ""
+}
+
+func splitRange(value string) bool {
+	first, last, group := strings.Cut(value, "-")
+	start, err := strconv.Atoi(first)
+	if err != nil || start <= 0 || first[0] == '+' {
+		return false
+	}
+	if !group {
+		return true
+	}
+	end, err := strconv.Atoi(last)
+	return err == nil && end >= start && last[0] != '+'
+}
+
+func (c *Client) PageRotate(ctx context.Context, req PageRotateReq) (WriteResult, error) {
+	if len(req.Rotations) == 0 && !req.FlattenRotation {
+		return WriteResult{}, missing("rotate")
+	}
+	var args []string
+	for _, spec := range req.Rotations {
+		if err := ValidateRotateSpec(spec); err != nil {
+			return WriteResult{}, err
+		}
+		args = valueArg(args, "rotate", spec)
+	}
+	args = flag(args, "flatten-rotation", req.FlattenRotation)
+	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, args...)
+}
+
+func (c *Client) PageOverlay(ctx context.Context, req OverlayReq) (WriteResult, error) {
+	return c.overlay(ctx, req, "--overlay")
+}
+
+func (c *Client) PageUnderlay(ctx context.Context, req OverlayReq) (WriteResult, error) {
+	return c.overlay(ctx, req, "--underlay")
+}
+
+func (c *Client) overlay(ctx context.Context, req OverlayReq, verb string) (WriteResult, error) {
+	if req.Stamp == "" {
+		return WriteResult{}, missing("stamp")
+	}
+	args, err := passwordArg([]string{verb, fileArg(req.Stamp)}, "password", req.StampPasswordFile)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	args = valueArg(args, "from", req.From)
+	args = valueArg(args, "to", req.To)
+	args = valueArg(args, "repeat", req.Repeat)
+	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, append(args, "--")...)
+}
+
+func (c *Client) SetPageLabels(ctx context.Context, req SetLabelsReq) (WriteResult, error) {
+	if len(req.Specs) == 0 {
+		return WriteResult{}, missing("page-labels")
+	}
+	args := []string{"--set-page-labels"}
+	for _, spec := range req.Specs {
+		if spec == "" || spec[0] == '-' || spec[0] == '@' {
+			return WriteResult{}, &UsageError{Name: "page-labels", Reason: "invalid page label spec"}
+		}
+		args = append(args, spec)
+	}
+	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, append(args, "--")...)
+}
+
+func (c *Client) RemovePageLabels(ctx context.Context, req SimpleWriteReq) (WriteResult, error) {
+	return c.write(ctx, req, "--remove-page-labels")
+}
