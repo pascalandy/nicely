@@ -440,7 +440,8 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Contract: Real `ncly` invocation persistence in `$XDG_STATE_HOME/nicely/logs/history.jsonl`
 - Acceptance:
   - [ ] `go test ./cmd/ncly -run TestLogConcurrency50` launches 50 parallel `ncly` processes. Every line in `history.jsonl` parses as valid JSONL, and timed-out contenders drop silently without altering stdout, stderr, or exit code.
-  - [ ] `just scenario log_observe` passes. `--json` output matches `NCLY_NO_LOG=1` byte for byte, `DO_NOT_TRACK=1` keeps local `log` active, `ncly skill view nicely` writes 1 entry, and `ncly agent run` sub-agent calls write 2 entries.
+  - [ ] `just scenario log_observe` passes. `--json` output matches `NCLY_NO_LOG=1` byte for byte, `DO_NOT_TRACK=1` keeps local `log` active, and `ncly skill view nicely` writes 1 entry.
+  - [ ] `just scenario agent/agent_log_observe` passes using the stub-`codex` pattern from `providers/agent/testdata/script/agent_depth.txtar`, proving `ncly agent run` sub-agent calls write 2 entries.
   - [ ] `just scenario log_privacy` passes. A custom provider and a `PATH` shadow (`ncly-qpdf`) classify as `custom` and never store API keys, keychain values, raw payloads, or flag values.
   - [ ] `go test ./cmd/ncly -run TestScript` keeps `auth_dry_run`, `transcript_dry_run`, `agent_dry_run`, `skill_view`, and `skill_list` green.
 - Verify: `just check`
@@ -461,6 +462,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
     "internal/cli/observe.go",
     "testdata/script/log_observe.txtar",
     "testdata/script/log_privacy.txtar",
+    "providers/agent/testdata/script/agent_log_observe.txtar",
     "cmd/ncly/log_concurrency_test.go"
   ]
 }
@@ -476,7 +478,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - [ ] FR-06, NFR-03, NFR-04: Run `go test -race ./cmd/ncly -run TestLogConcurrency50` and `go test ./internal/cli -bench BenchmarkLogStoreAppend -benchtime=50x` on `mini`. All `history.jsonl` lines parse cleanly, `history.lock` stays intact, and the report records measured p95 latency.
   - [ ] FR-04, FR-06, NFR-04: Run `just verify step "$run" log skill view nicely --json` and `DO_NOT_TRACK=1 just verify step "$run" log doctor --json`. Inspect `$run/scratch/home/.local/state/nicely/logs/history.jsonl`. Confirm 1 entry for `skill view nicely`, local logging under `DO_NOT_TRACK=1`, and byte-identical JSON output.
   - [ ] FR-07, NFR-01, NFR-02: Run `go test ./internal/cli -run 'TestScrubber|TestFilterDoctorChecks'` and `just gitleaks` on `mini`. Every RE2 fixture, path-redaction test, retired `auth.grants` filter test, and `gitleaks` scan passes with zero new Go dependencies.
-  - [ ] FR-06, FR-07, NFR-02, NFR-05: Run a cross-task check combining `E03-T01`, `E03-T02`, and `E03-T03`. Execute `just scenario log_observe`, `just scenario log_privacy`, and `go test ./sdk/contract -run TestCompat`. Confirm live observed records match the compatibility suite and leak zero secrets.
+  - [ ] FR-06, FR-07, NFR-02, NFR-05: Run a cross-task check combining `E03-T01`, `E03-T02`, and `E03-T03`. Execute `just scenario log_observe agent/agent_log_observe log_privacy` and `go test ./sdk/contract -run TestCompatObservability`. Confirm live observed records match the compatibility suite and leak zero secrets.
 - Also check: Every verified task Acceptance item passes on the default branch. `just check` passes.
 - Traps: Want: Record the actual macOS p95 append latency number measured on `mini`. Not: Estimating latency from code inspection.
 - Output: QA report comment, verdict label, and one issue for each finding. Send the PM relay with exactly three summary lines (Scope, Verdict, and Next), scenario results, findings, and verdict. Because this epic delivers local log storage and scrubbing without a graphical interface, state `no visual evidence: CLI-only nonvisual epic`.

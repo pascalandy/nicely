@@ -277,6 +277,7 @@
         "internal/cli/observe.go",
         "testdata/script/log_observe.txtar",
         "testdata/script/log_privacy.txtar",
+        "providers/agent/testdata/script/agent_log_observe.txtar",
         "cmd/ncly/log_concurrency_test.go"
       ],
       "kind": "task",
