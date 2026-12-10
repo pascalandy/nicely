@@ -4,24 +4,24 @@ This file routes an agent to the rules for changing Nicely.
 
 ## Start a session
 
-1. Read [RULES.md](RULES.md) and each file whose row in [Find what you need](#find-what-you-need) says Every session.
-2. Run `just next` on a checkout of the latest `origin/main`, or of the top of your stack. It prints the card to do, or what unblocks it.
-3. Read what the card links under **Read**. Take rules only from files that this one or your card links, never from `docs/archived/`.
+1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
+2. Run `just next` on the latest `origin/main`, or top of your stack. It prints the next card, or what unblocks it.
+3. Read the card's **Read** links. Take rules only from files linked here or in your card, never `docs/archived/`.
 
 ## Find what you need
 
 | Question | File | Read when | Add to it when |
 |---|---|---|---|
-| What is Nicely, and how do agents use it? | [vision.md](docs/north-star/vision.md) | Every session | The purpose or the audience changes |
+| What is Nicely, and how do agents use it? | [vision.md](docs/north-star/vision.md) | Every session | Purpose or audience changes |
 | Which rules shape every design choice? | [principles.md](docs/north-star/principles.md) | Every session | Pascal changes a principle, with its decision |
-| Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Every session | A layer, a part, a package, or a domain appears |
+| Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Every session | Layer, part, package, or domain appears |
 | How does Pascal want changes made? | [dev-preferences.md](docs/north-star/dev-preferences.md) | Every session | Pascal states a new preference |
 | What does a word mean? | [glossary/](docs/north-star/glossary/README.md) | A word is unclear | Before the first use of a new term |
-| Which rules does every command follow? | [contract.md](docs/north-star/contract.md) | Your card links a section | A card adds a primitive, a verb, a flag, a code, or a format |
-| What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Your card links a section | A card adds or changes a command of core |
-| What do a provider's commands do? | `providers/<name>/spec.md` | Your card links a section | A card adds or changes a command of that provider |
+| Which rules does every command follow? | [contract.md](docs/north-star/contract.md) | Card links a section | Adds a primitive, verb, flag, code, or format |
+| What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Card links a section | Adds or changes a core command |
+| What do a provider's commands do? | `providers/<name>/spec.md` | Card links a section | Adds or changes a provider command |
 | Why does a rule exist? | [decisions/](docs/north-star/decisions/README.md) | A rule blocks your card | A rule is chosen, changed, or replaced |
-| How is the plan made? | [docs/backlog/](docs/backlog/README.md) | `just next` names an item | Planning work. Any other idea becomes a 6xx item |
+| How is the plan made? | [docs/backlog/](docs/backlog/README.md), `plan/` ([D085](docs/north-star/decisions/D085-logging-and-telemetry.md)) | `just next` or wave work | Planning work, 6xx ideas, or `plan/` waves |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
 | How is a card proven on the real `ncly`? | [verify-nicely](.agents/skills/verify-nicely/SKILL.md) | Step 6 of a card | A card changes or adds a feature |
 | How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a release | The release steps change |
