@@ -6,6 +6,7 @@
     "E01-T01": 593,
     "E01-T02": 594,
     "E01-T03": 595,
+    "E01-T04": 615,
     "E01-QA1": 600,
     "E02-T01": 596,
     "E02-T02": 597,
@@ -16,6 +17,7 @@
     "E03-T02": 602,
     "E03-T03": 604,
     "E03-QA1": 606,
+    "E04-T05": 616,
     "E04-T01": 605,
     "E04-T02": 607,
     "E04-T03": 608,
@@ -53,6 +55,7 @@
       "needs": [],
       "touches": [
         "sdk/config/config.go",
+        "sdk/config/paths.go",
         "sdk/config/config_test.go",
         "sdk/command/line.go",
         "sdk/command/line_test.go"
@@ -75,7 +78,23 @@
         "sdk/providertest/isolation_test.go",
         "sdk/providertest/predicts.go",
         "cmd/ncly/scriptcmds_test.go",
-        "cmd/ncly/script_test.go",
+        "cmd/ncly/scriptcmds_snapshot_test.go",
+        "cmd/ncly/script_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E01-T04",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines telemetry suppression across owned and release scripts"
+        }
+      ],
+      "needs": [],
+      "touches": [
         ".agents/skills/verify-nicely/scripts/verify.sh",
         "scripts/release-check.sh",
         "scripts/release-verify.sh"
@@ -89,7 +108,8 @@
       "verifies": [
         "E01-T01",
         "E01-T02",
-        "E01-T03"
+        "E01-T03",
+        "E01-T04"
       ],
       "needs": [],
       "kind": "qa",
@@ -108,6 +128,7 @@
         "sdk/command/answer.go",
         "sdk/command/answer_test.go",
         "sdk/contract/answercheck.go",
+        "sdk/contract/answercheck_summary.go",
         "sdk/contract/answercheck_test.go",
         "sdk/i18n/i18n.go",
         "sdk/i18n/i18n_test.go"
@@ -177,7 +198,6 @@
       "needs": [],
       "touches": [
         "internal/cli/root.go",
-        "internal/cli/auth.go",
         "internal/cli/dispatch.go",
         "internal/cli/doctor.go",
         "internal/cli/observe.go",
@@ -211,7 +231,7 @@
       "touches": [
         "internal/cli/log_store.go",
         "internal/cli/log_store_test.go",
-        "sdk/contract/compat_test.go"
+        "sdk/contract/compat_observability_test.go"
       ],
       "kind": "task",
       "state": "todo",
@@ -275,16 +295,38 @@
       "state": "todo"
     },
     {
+      "id": "E04-T05",
+      "blocked_by": [],
+      "needs": [],
+      "touches": [
+        "docs/north-star/core-spec.md",
+        "docs/north-star/core-spec/describe.md",
+        "docs/north-star/core-spec/run.md",
+        "docs/north-star/core-spec/doctor.md",
+        "docs/north-star/core-spec/doctor-requirements.md",
+        "docs/north-star/core-spec/auth.md",
+        "docs/north-star/core-spec/auth-grants.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
       "id": "E04-T01",
       "blocked_by": [
         {
           "id": "E02-T04",
           "why": "touches: both tasks edit internal/cli/root.go"
+        },
+        {
+          "id": "E04-T05",
+          "why": "touches: E04-T05 splits core-spec.md below the 10,000-byte limits cap before E04-T01 adds ncly log"
         }
       ],
       "needs": [],
       "touches": [
         "docs/north-star/core-spec.md",
+        "docs/north-star/core-spec/log.md",
         "docs/north-star/architecture.md",
         "docs/north-star/rules/session.md",
         "internal/cli/root.go",
@@ -353,6 +395,7 @@
     {
       "id": "E04-QA1",
       "verifies": [
+        "E04-T05",
         "E04-T01",
         "E04-T02",
         "E04-T03"
@@ -385,6 +428,7 @@
     {
       "id": "E04-QA2",
       "verifies": [
+        "E04-T05",
         "E04-T01",
         "E04-T02",
         "E04-T03",
@@ -407,6 +451,10 @@
         },
         {
           "id": "E01-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E01-T04",
           "why": "the demo shows the work of the wave"
         },
         {
@@ -435,6 +483,10 @@
         },
         {
           "id": "E03-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E04-T05",
           "why": "the demo shows the work of the wave"
         },
         {
@@ -476,6 +528,11 @@
     },
     {
       "from": "E01-T01",
+      "to": "E01-T04",
+      "why": "contract: it defines telemetry suppression across owned and release scripts"
+    },
+    {
+      "from": "E01-T01",
       "to": "E01-QA1",
       "why": "verifies"
     },
@@ -486,6 +543,11 @@
     },
     {
       "from": "E01-T03",
+      "to": "E01-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T04",
       "to": "E01-QA1",
       "why": "verifies"
     },
@@ -590,6 +652,11 @@
       "why": "touches: both tasks edit internal/cli/root.go"
     },
     {
+      "from": "E04-T05",
+      "to": "E04-T01",
+      "why": "touches: E04-T05 splits core-spec.md below the 10,000-byte limits cap before E04-T01 adds ncly log"
+    },
+    {
       "from": "E03-T01",
       "to": "E04-T02",
       "why": "contract: handlers read and clear logs/history.jsonl via log_store.go"
@@ -615,6 +682,11 @@
       "why": "code: root and describe wire log handlers from internal/cli/log.go"
     },
     {
+      "from": "E04-T05",
+      "to": "E04-QA1",
+      "why": "verifies"
+    },
+    {
       "from": "E04-T01",
       "to": "E04-QA1",
       "why": "verifies"
@@ -633,6 +705,11 @@
       "from": "E04-T03",
       "to": "E04-T04",
       "why": "code: verify-nicely feature guide and nicely skill verify the wired ncly log commands"
+    },
+    {
+      "from": "E04-T05",
+      "to": "E04-QA2",
+      "why": "verifies"
     },
     {
       "from": "E04-T01",
@@ -666,6 +743,11 @@
     },
     {
       "from": "E01-T03",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E01-T04",
       "to": "W26-DEMO",
       "why": "the demo shows the work of the wave"
     },
@@ -705,6 +787,11 @@
       "why": "the demo shows the work of the wave"
     },
     {
+      "from": "E04-T05",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
       "from": "E04-T01",
       "to": "W26-DEMO",
       "why": "the demo shows the work of the wave"
@@ -727,11 +814,13 @@
   ],
   "batches": [
     [
-      "E01-T01"
+      "E01-T01",
+      "E04-T05"
     ],
     [
       "E01-T02",
       "E01-T03",
+      "E01-T04",
       "E02-T01",
       "E02-T02",
       "E02-T03",
