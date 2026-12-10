@@ -22,6 +22,15 @@ func TestLivePageSelectEmptyPassword(t *testing.T) {
 	liveWidthsEqual(t, r, out, 120) // job: page-select-empty-password
 }
 
+func TestLivePageSelectNumericFilename(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	liveWriteFile(t, r.path("a.pdf"), liveReadFile(t, pdf))
+	r.write(t, "page select", pdf, r.path("2"), "--source", ".", "--range", "1")
+	r.assertOutput(t, "sel.pdf", "page", "select", "sel.pdf", "--empty", "--source", "a.pdf", "--source", "2")
+	liveWidthsEqual(t, r, "sel.pdf", 100, 120, 140, 100)
+}
+
 func TestLivePageSelectOptions(t *testing.T) {
 	r := newLiveRun(t)
 	pdf, out := r.pdf(t), r.path("collated.pdf")
@@ -40,6 +49,16 @@ func TestLivePageSplit(t *testing.T) {
 	}
 	liveWidthsEqual(t, r, got.Files[0], 100, 120) // job: page-split
 	liveWidthsEqual(t, r, got.Files[1], 140)
+}
+
+func TestLivePageSplitRejectsInputCollision(t *testing.T) {
+	r := newLiveRun(t)
+	original := liveReadFile(t, r.pdf(t))
+	input := liveWriteFile(t, r.path("doc-1.pdf"), original)
+	r.fail(t, "USAGE_INVALID", 2, "page", "split", input, "doc.pdf", "--force")
+	if !bytes.Equal(liveReadFile(t, input), original) {
+		t.Fatal("split changed its input")
+	}
 }
 
 func TestLivePageRotate(t *testing.T) {

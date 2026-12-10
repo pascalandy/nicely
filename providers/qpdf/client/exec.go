@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -159,8 +160,7 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replac
 		return WriteResult{}, missing("output")
 	}
 	if replace {
-		args := append([]string{fileArg(req.Input)}, flags...)
-		return c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
+		return c.replaceInput(ctx, req, flags)
 	}
 	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
@@ -171,6 +171,26 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, empty, replac
 	}
 	args := append([]string{input}, flags...)
 	return c.atomicWrite(ctx, req, args)
+}
+
+func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
+	path, err := filepath.EvalSymlinks(req.Input)
+	if err != nil {
+		return WriteResult{}, inputFileError(req.Input, "input", err)
+	}
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() {
+		return WriteResult{}, inputFileError(req.Input, "input", err)
+	}
+	args := append([]string{fileArg(path)}, flags...)
+	result, err := c.runWrite(ctx, req, req.Input, append(args, "--replace-input"))
+	if err != nil {
+		return WriteResult{}, err
+	}
+	if err := os.Chmod(path, info.Mode().Perm()); err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not restore qpdf input permissions"}
+	}
+	return result, nil
 }
 
 func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {

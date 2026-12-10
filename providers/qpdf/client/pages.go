@@ -94,7 +94,11 @@ func appendPageSource(args []string, source PageSource) ([]string, error) {
 		args = append(args, "--file="+fileArg(source.File))
 		args = valueArg(args, "range", source.Range)
 	} else {
-		args = append(args, fileArg(source.File))
+		path := source.File
+		if path != "." && !filepath.IsAbs(path) {
+			path = "./" + filepath.Clean(path)
+		}
+		args = append(args, path)
 	}
 	var err error
 	args, err = passwordArg(args, "password", source.PasswordFile)

@@ -1,6 +1,7 @@
 package qpdf
 
 import (
+	"bytes"
 	"encoding/base64"
 	"fmt"
 	"testing"
@@ -32,6 +33,16 @@ func TestLiveJSONWrite(t *testing.T) {
 	sidecar := fmt.Sprintf("%s-%d", prefix, ref.Object)
 	liveEqual(t, stream["datafile"], any(sidecar))
 	liveEqual(t, string(liveInflate(t, liveReadFile(t, sidecar))), liveDrawing) // job: json-write
+}
+
+func TestLiveJSONWriteRejectsInputCollision(t *testing.T) {
+	r := newLiveRun(t)
+	original := liveReadFile(t, r.pdf(t))
+	input := liveWriteFile(t, r.path("side-6"), original)
+	r.fail(t, "USAGE_INVALID", 2, "json", "write", input, "out.json", "--stream-data=file", "--stream-prefix=side", "--force")
+	if !bytes.Equal(liveReadFile(t, input), original) {
+		t.Fatal("JSON stream sidecar changed its input")
+	}
 }
 
 func TestLiveJSONExportSchema(t *testing.T) {

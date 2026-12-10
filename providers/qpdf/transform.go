@@ -138,13 +138,10 @@ func linearizePDF(r *request) execution {
 
 func (r *request) writeReport(result client.WriteResult) report {
 	data := fields{"output": result.Output}
-	if len(result.Progress) > 0 {
-		data["progress"] = result.Progress
-	}
 	lines := r.text("qpdf.text.written", fields{"Path": display(result.Output)})
 	if result.Pass1Output != "" {
 		data["pass1_output"] = result.Pass1Output
 		lines = append(lines, r.text("qpdf.text.written", fields{"Path": display(result.Pass1Output)})...)
 	}
-	return report{data: data, lines: lines, warnings: result.Warnings}
+	return r.writeOutcome(report{data: data, lines: lines, warnings: result.Warnings}, result.Progress)
 }

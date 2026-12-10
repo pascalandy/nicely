@@ -2,10 +2,12 @@ package qpdf
 
 import (
 	"bytes"
+	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -15,6 +17,20 @@ import (
 func TestProviderCheck(t *testing.T) {
 	if err := provider.Check(Provider); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestWarningDetailLimitsLines(t *testing.T) {
+	call := testCall(t, "rewrite")
+	var lines []string
+	for i := range 100 {
+		lines = append(lines, fmt.Sprintf("Warning %d", i+1))
+	}
+	message := (&request{call: call}).warning(lines).Message
+	_, detail, found := strings.Cut(message, "\n")
+	want := append(slices.Clone(lines[:20]), "... (+80 more warnings)")
+	if !found || !slices.Equal(strings.Split(detail, "\n"), want) {
+		t.Fatalf("unexpected warning detail: %q", message)
 	}
 }
 

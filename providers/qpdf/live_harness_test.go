@@ -80,9 +80,19 @@ func sweepLiveFolders(target string) error {
 
 func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, []byte, int) {
 	t.Helper()
-	cmd := exec.CommandContext(r.ctx, "ncly", append(args, "--json")...)
+	return r.invokeMode(t, emptyPath, true, args...)
+}
+
+func (r liveRun) invokeMode(t *testing.T, emptyPath, structured bool, args ...string) ([]byte, []byte, int) {
+	t.Helper()
+	jsonMode := "0"
+	if structured {
+		args = append(args, "--json")
+		jsonMode = "1"
+	}
+	cmd := exec.CommandContext(r.ctx, "ncly", args...)
 	cmd.Dir = r.dir
-	cmd.Env = append(cmd.Environ(), "NCLY_NO_INPUT=1", "NCLY_JSON=1")
+	cmd.Env = append(cmd.Environ(), "NCLY_NO_INPUT=1", "NCLY_JSON="+jsonMode)
 	if emptyPath {
 		cmd.Env = append(cmd.Env, "PATH=")
 	}

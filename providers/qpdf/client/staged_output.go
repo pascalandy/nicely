@@ -15,16 +15,9 @@ type stagedOutput struct {
 }
 
 func stageOutput(dest string) (*stagedOutput, error) {
-	resolved, err := resolveDestination(dest)
+	resolved, info, err := resolveOutputTarget(dest, "output")
 	if err != nil {
-		return nil, &RuntimeError{Reason: "could not resolve qpdf output"}
-	}
-	info, err := os.Stat(resolved)
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return nil, &RuntimeError{Reason: "could not inspect qpdf output"}
-	}
-	if info != nil && !info.Mode().IsRegular() {
-		return nil, &RuntimeError{Reason: "qpdf output target is not a regular file"}
+		return nil, err
 	}
 	dir, _ := filepath.Split(resolved)
 	f, err := openStagedFile(dir)
@@ -41,6 +34,36 @@ func stageOutput(dest string) (*stagedOutput, error) {
 	}
 	staged.mode = info.Mode().Perm()
 	return staged, nil
+}
+
+func resolveOutputTarget(path, field string) (string, os.FileInfo, error) {
+	invalidFile := &UsageError{Name: field, HintKey: "output_file", Reason: "qpdf output must be a regular local file"}
+	if path == "-" {
+		return "", nil, invalidFile
+	}
+	invalidPath := &UsageError{Name: field, HintKey: "output_directory", Reason: "qpdf output needs a resolvable parent directory"}
+	resolved, err := resolveDestination(path)
+	if err != nil {
+		return "", nil, invalidPath
+	}
+	dir, base := filepath.Split(resolved)
+	if base == "" {
+		return "", nil, invalidFile
+	}
+	if dir == "" {
+		dir = "."
+	}
+	if parent, err := os.Stat(dir); err != nil || !parent.IsDir() {
+		return "", nil, invalidPath
+	}
+	info, err := os.Stat(resolved)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return "", nil, invalidPath
+	}
+	if info != nil && !info.Mode().IsRegular() {
+		return "", nil, invalidFile
+	}
+	return resolved, info, nil
 }
 
 func resolveDestination(path string) (string, error) {

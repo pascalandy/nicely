@@ -81,6 +81,24 @@ func TestLiveFilePathSafety(t *testing.T) {
 	}
 }
 
+func TestLiveRejectsInvalidOutputSymlinks(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	liveWriteFile(t, r.path("regular"), nil)
+	for _, tc := range []struct{ name, target string }{
+		{"dangling", "missing/output.pdf"},
+		{"loop", "loop"},
+		{"non-directory", "regular/output.pdf"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			link := r.path(tc.name)
+			liveSymlink(t, tc.target, link)
+			r.fail(t, "USAGE_INVALID", 2, "rewrite", pdf, link, "--force")
+			liveCheckLink(t, link, tc.target)
+		})
+	}
+}
+
 func liveSymlink(t *testing.T, target, path string) {
 	t.Helper()
 	if err := os.Symlink(target, path); err != nil {

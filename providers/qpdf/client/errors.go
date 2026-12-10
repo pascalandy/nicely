@@ -36,14 +36,10 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing-root.pdf with --suppress-recovery.
 	{func(s string) bool { return strings.Contains(s, "unable to find /Root dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
-	// intake.toml: bad-header.pdf with --suppress-recovery.
-	{func(s string) bool { return strings.Contains(s, "can't find PDF header") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-xref.pdf with --suppress-recovery.
 	{func(s string) bool { return strings.Contains(s, "can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: xref-stream.pdf with --ignore-xref-streams.
 	{func(s string) bool { return strings.Contains(s, "xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
-	// intake.toml: damaged-file experiment.
-	{func(s string) bool { return strings.Contains(s, "file is damaged") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing attachment experiment.
 	{func(s string) bool { return strings.Contains(s, "attachment ") && strings.Contains(s, " not found") }, func(s string) error { return &AttachmentNotFoundError{s} }, false, false},
 	// intake.toml: invalid JSON experiment.
@@ -72,9 +68,10 @@ var stderrPatterns = []struct {
 	{func(s string) bool { return strings.HasPrefix(s, "ERROR:") }, func(s string) error { return &CheckFailedError{s} }, true, false},
 }
 
-var probeAllowedStderr = []string{
-	// intake.toml: multiline password-file probe. See TestLiveInspectPassword.
-	"qpdf: WARNING: all but the first line of the password file are ignored\n",
+// These warnings identify invalid PDFs after unmatched terminal errors on exit 2.
+var warningFallbackPatterns = []string{
+	// intake.toml records the exit 2 check of damaged-no-pages.pdf.
+	"file is damaged",
 }
 
 func insecureOwnerPassword(detail string) error {
@@ -88,19 +85,17 @@ func stderrUsage(detail string) error {
 func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 	probe := mode == modeIsEncrypted || mode == modeRequiresPassword
 	stderr := string(raw.stderr)
-	if probe {
-		for _, permitted := range probeAllowedStderr {
-			stderr, _ = strings.CutPrefix(stderr, permitted)
-		}
-	}
 	switch raw.exit {
 	case 0:
 		return nil, matchTerminalError(mode, raw, stderr)
 	case 2:
-		if probe && stderr == "" {
+		if probe && onlyWarnings(stderr) {
 			return nil, nil
 		}
 		if err := matchTerminalError(mode, raw, stderr); err != nil {
+			return nil, err
+		}
+		if err := matchWarningFallback(raw, stderr); err != nil {
 			return nil, err
 		}
 	case 3:
@@ -118,7 +113,7 @@ func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 			}
 			return warnings, nil
 		}
-		if mode == modeRequiresPassword && stderr == "" {
+		if mode == modeRequiresPassword && onlyWarnings(stderr) {
 			return nil, nil
 		}
 	}
@@ -142,22 +137,53 @@ func matchTerminalError(mode exitMode, raw rawResult, stderr string) error {
 			if (raw.exit == 2 && !terminalErrorLine(mode, line)) || !pattern.match(line) {
 				continue
 			}
-			if raw.passwordArgs {
-				line = "qpdf reported an error"
-			}
-			return pattern.makeError(line)
+			return pattern.makeError(raw.errorDetail(line))
 		}
 	}
 	return nil
 }
 
 func terminalErrorLine(mode exitMode, line string) bool {
-	if rest, qpdf := strings.CutPrefix(line, "qpdf:"); qpdf {
-		_, warning := strings.CutPrefix(strings.TrimSpace(rest), "WARNING:")
-		return !warning
+	if strings.HasPrefix(line, "qpdf:") {
+		return !warningLine(line)
 	}
 	_, check := strings.CutPrefix(line, "ERROR:")
 	return mode == modeCheck && check
+}
+
+func warningLine(line string) bool {
+	// intake.toml records both qpdf warning prefixes.
+	return strings.HasPrefix(strings.TrimSpace(strings.TrimPrefix(line, "qpdf:")), "WARNING:")
+}
+
+func onlyWarnings(stderr string) bool {
+	for line := range strings.SplitSeq(stderr, "\n") {
+		if line = strings.TrimSpace(line); line != "" && !warningLine(line) {
+			return false
+		}
+	}
+	return true
+}
+
+func matchWarningFallback(raw rawResult, stderr string) error {
+	for _, line := range textLines(stderr) {
+		if !warningLine(line) {
+			continue
+		}
+		for _, pattern := range warningFallbackPatterns {
+			if strings.Contains(line, pattern) {
+				return &InvalidPDFError{raw.errorDetail(line)}
+			}
+		}
+	}
+	return nil
+}
+
+func (raw rawResult) errorDetail(line string) string {
+	if raw.passwordArgs {
+		return "qpdf reported an error"
+	}
+	return line
 }
 
 func textLines(text string) []string {

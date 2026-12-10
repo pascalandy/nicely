@@ -176,7 +176,16 @@ result = "exit 2; standard error: qpdf: input file and output file are the same;
 
 [[experiments]]
 command = "qpdf bad-header.pdf --check --suppress-recovery"
-result = "On a text file, exit 2. Standard error includes 'can't find PDF header' and 'can't find startxref'."
+result = "On a text file, exit 2. Standard error begins with 'WARNING: bad-header.pdf: can't find PDF header' and ends with 'qpdf: bad-header.pdf: can't find startxref'."
+
+[[experiments]]
+command = "qpdf --empty blank.pdf; sed '/^startxref$/,$d' blank.pdf > damaged-no-pages.pdf; qpdf damaged-no-pages.pdf --check"
+result = """qpdf 12.4.2 exits 2 with this stderr:
+WARNING: damaged-no-pages.pdf: file is damaged
+WARNING: damaged-no-pages.pdf: can't find startxref
+WARNING: damaged-no-pages.pdf: Attempting to reconstruct cross-reference table
+qpdf: damaged-no-pages.pdf: unable to find any pages while recovering damaged file
+"""
 
 [[experiments]]
 command = "qpdf damaged-xref.pdf --check --suppress-recovery"
@@ -193,6 +202,10 @@ result = "Exit 2. Standard error includes 'must also give the --allow-insecure o
 [[experiments]]
 command = "qpdf enc.pdf --password-file=multiline --requires-password"
 result = "With the valid password on line one, exit 3 and empty stdout. Standard error says 'qpdf: WARNING: all but the first line of the password file are ignored'."
+
+[[experiments]]
+command = "qpdf damaged.pdf --is-encrypted; qpdf damaged.pdf --requires-password; qpdf damaged-enc.pdf --password-file=multiline --requires-password"
+result = "With startxref removed from one-page PDFs, qpdf 12.4.2 recovers them. Both plain probes exit 2. The valid password probe exits 3. Stderr contains only recovery warnings and, for the multiline password file, a qpdf-prefixed warning."
 
 [[experiments]]
 command = "qpdf blank.pdf --not-a-qpdf-flag"
