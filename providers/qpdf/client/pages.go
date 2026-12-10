@@ -83,7 +83,7 @@ func (c *Client) PageSelect(ctx context.Context, req PageSelectReq) (WriteResult
 			args = valueArg(args, "collate", *req.Collate)
 		}
 	}
-	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, req.Empty, false, args)
+	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, modeNormal, req.Empty, false, args)
 }
 
 func appendPageSource(args []string, source PageSource) ([]string, error) {
@@ -246,6 +246,9 @@ func (c *Client) SetPageLabels(ctx context.Context, req SetLabelsReq) (WriteResu
 	if len(req.Specs) == 0 {
 		return WriteResult{}, missing("page-labels")
 	}
+	if err := ValidatePageLabelOrder(req.Specs); err != nil {
+		return WriteResult{}, err
+	}
 	args := []string{"--set-page-labels"}
 	for _, spec := range req.Specs {
 		if spec == "" || spec[0] == '-' || spec[0] == '@' {
@@ -254,6 +257,37 @@ func (c *Client) SetPageLabels(ctx context.Context, req SetLabelsReq) (WriteResu
 		args = append(args, spec)
 	}
 	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, append(args, "--")...)
+}
+
+// ValidatePageLabelOrder checks starts that can be compared without the document's page count.
+func ValidatePageLabelOrder(specs []string) error {
+	var previous, previousReverse int
+	for _, spec := range specs {
+		page, _, separated := strings.Cut(spec, ":")
+		if !separated {
+			continue
+		}
+		reversePage, reverse := strings.CutPrefix(page, "r")
+		if page == "z" {
+			reversePage, reverse = "1", true
+		}
+		start, err := strconv.Atoi(reversePage)
+		if err != nil || start <= 0 {
+			continue
+		}
+		if reverse {
+			if previousReverse != 0 && start >= previousReverse {
+				return &UsageError{Name: "spec", HintKey: "page_label_order"}
+			}
+			previousReverse = start
+		} else {
+			if start <= previous {
+				return &UsageError{Name: "spec", HintKey: "page_label_order"}
+			}
+			previous = start
+		}
+	}
+	return nil
 }
 
 func (c *Client) RemovePageLabels(ctx context.Context, req SimpleWriteReq) (WriteResult, error) {

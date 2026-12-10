@@ -251,6 +251,11 @@ func (c *Client) AddAttachment(ctx context.Context, req AddAttachmentReq) (Write
 	if req.File == "" {
 		return WriteResult{}, missing("file")
 	}
+	if req.MIMEType != "" {
+		if err := ValidateMIMEType(req.MIMEType); err != nil {
+			return WriteResult{}, err
+		}
+	}
 	args := []string{"--add-attachment", fileArg(req.File)}
 	args = valueArg(args, "creationdate", req.CreationDate)
 	args = valueArg(args, "description", req.Description)

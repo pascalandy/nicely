@@ -194,3 +194,45 @@ func TestLiveAtomicOverwriteFailurePreservesTarget(t *testing.T) {
 		}
 	}
 }
+
+func TestLiveRewriteReplaceInputFailureCleansTemp(t *testing.T) {
+	t.Run("encrypted deterministic ID", func(t *testing.T) {
+		r := newLiveRun(t)
+		pdf, pw := r.lockedPDF(t, r.pdf(t))
+		r.fail(t, "USAGE_INVALID", 2, "rewrite", pdf, "--replace-input", "--force",
+			liveFlag("password-file", pw), "--deterministic-id")
+		if _, err := os.Lstat(pdf + ".~qpdf-temp#"); !os.IsNotExist(err) {
+			t.Fatalf("rewrite temp: want missing file, got %v", err)
+		}
+	})
+	t.Run("backup path is a directory", func(t *testing.T) {
+		r := newLiveRun(t)
+		pdf := r.damagedXrefPDF(t, r.pdf(t))
+		before := liveReadFile(t, pdf)
+		backup := pdf + ".~qpdf-orig"
+		if err := os.Mkdir(backup, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			if err := os.Remove(backup); err != nil {
+				t.Error(err)
+			}
+		})
+		r.fail(t, "RUNTIME", 1, "rewrite", pdf, "--replace-input", "--force")
+		liveEqual(t, string(liveReadFile(t, pdf)), string(before))
+		if _, err := os.Lstat(pdf + ".~qpdf-temp#"); !os.IsNotExist(err) {
+			t.Fatalf("rewrite temp: want missing file, got %v", err)
+		}
+	})
+}
+
+func TestLiveRewriteReplaceInputPreservesExistingTemp(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	original := liveReadFile(t, pdf)
+	const prior = "pre-existing file"
+	temp := liveWriteFile(t, pdf+".~qpdf-temp#", []byte(prior))
+	r.fail(t, "RUNTIME", 1, "rewrite", pdf, "--replace-input", "--force")
+	liveEqual(t, string(liveReadFile(t, temp)), prior)
+	liveEqual(t, string(liveReadFile(t, pdf)), string(original))
+}

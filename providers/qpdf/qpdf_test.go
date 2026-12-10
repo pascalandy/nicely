@@ -194,6 +194,8 @@ func TestDryRunValidatesOptions(t *testing.T) {
 	for _, tc := range []writeCase{
 		{path: "page select", lists: map[string][]string{"source-spec": {`{"file":42}`}}},
 		{path: "page rotate", lists: map[string][]string{"spec": {"+45:1-2"}}},
+		{path: "page set-labels", lists: map[string][]string{"spec": {"1:D", "3:D", "2:D"}}},
+		{path: "attachment add", flags: map[string]string{"file": f.source, "mimetype": "foo"}},
 		{path: "page split", flags: fieldsOf("pages-per-file", "0")},
 		{path: "form flatten-annotations", flags: fieldsOf("mode", "maybe")},
 		{path: "json write", flags: fieldsOf("stream-prefix", f.out)},
@@ -257,5 +259,17 @@ func TestInteractiveDecline(t *testing.T) {
 	}
 	if _, err := os.Lstat(f.out); !os.IsNotExist(err) {
 		t.Fatalf("declined operation changed the output path: %v", err)
+	}
+}
+
+func TestInvalidChoiceHintHasNoTrailingWhitespace(t *testing.T) {
+	f := localFiles(t)
+	call := testCall(t, "encrypt", f.input, f.out)
+	call.Flags["bits"] = "256"
+	call.Flags["print"] = "y"
+	got := runTestCall(t, call)
+	assertCore(t, got, contract.UsageInvalid, 2)
+	if hint := got.Errors[0].Hint; hint != "Choose one of these values for print: none low full" {
+		t.Fatalf("unexpected choice hint: %q", hint)
 	}
 }

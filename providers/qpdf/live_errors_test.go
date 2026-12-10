@@ -194,3 +194,16 @@ func TestLiveMissingRoot(t *testing.T) {
 	pdf := liveWriteFile(t, r.path("missing-root.pdf"), damaged)
 	r.fail(t, "QPDF_INVALID_PDF", 2, "check", pdf, "--suppress-recovery")
 }
+
+func TestLiveCheckWithJSONOffsetInFilename(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, _ := r.lockedPDF(t, r.pdf(t))
+	data := liveReadFile(t, pdf)
+	corrupted := bytes.Replace(data, []byte("/Filter /Standard"), []byte("/Filter /Standarx"), 1)
+	if bytes.Equal(data, corrupted) {
+		t.Fatal("fixture lacks the Standard encryption filter")
+	}
+	name := "x: JSON: offset 7: y.pdf"
+	liveWriteFile(t, r.path(name), corrupted)
+	r.fail(t, "RUNTIME", 1, "check", "./"+name)
+}

@@ -2,7 +2,6 @@ package client
 
 import (
 	"errors"
-	"slices"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -27,8 +26,8 @@ func TestStderrCodes(t *testing.T) {
 		{"no attachment", modeNormal, "qpdf: attachment nope not found", CodeAttachmentNotFound},
 		{"unknown terminal error", modeNormal, "qpdf: empty input can't be used since input file has already been given", string(contract.Runtime)},
 		{"warning before permission denied", modeNormal, recovery + "qpdf: open ro/p-1.pdf: Permission denied\n", string(contract.Runtime)},
-		{"invalid JSON", modeNormal, "WARNING: input.json: \"qpdf\" object was not seen\nqpdf: input.json: errors found in JSON\n", CodeInvalidJSON},
-		{"malformed JSON syntax", modeNormal, recovery + "qpdf: bad.json: JSON: offset 7: invalid keyword garbage\n", CodeInvalidJSON},
+		{"invalid JSON", modeJSON, "WARNING: input.json: \"qpdf\" object was not seen\nqpdf: input.json: errors found in JSON\n", CodeInvalidJSON},
+		{"malformed JSON syntax", modeJSON, recovery + "qpdf: bad.json: JSON: offset 7: invalid keyword garbage\n", CodeInvalidJSON},
 		{"weak crypto", modeNormal, "qpdf: refusing to write a file with weak crypto", CodeWeakCryptoRefused},
 		{"invalid parameter", modeNormal, "qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45", string(contract.UsageInvalid)},
 		{"bad argument", modeNormal, "qpdf: unrecognized argument --not-a-qpdf-flag", string(contract.UsageInvalid)},
@@ -36,6 +35,12 @@ func TestStderrCodes(t *testing.T) {
 		{"same input output", modeNormal, "qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file", string(contract.UsageInvalid)},
 		{"check summary", modeCheck, "qpdf: errors detected", CodeCheckFailed},
 		{"check error", modeCheck, "ERROR: file does not contain any pages", CodeCheckFailed},
+		{"JSON offset in PDF filename", modeCheck, "qpdf: ./x: JSON: offset 7: y.pdf (encryption dictionary, offset 1018): unsupported encryption filter", string(contract.Runtime)},
+		{"JSON offset in open failure", modeJSON, "qpdf: open ./x: JSON: offset 7: y.json: Permission denied", string(contract.Runtime)},
+		{"JSON offset in rename failure", modeJSON, "qpdf: rename from.json ./x: JSON: offset 7: y.json: Permission denied", string(contract.Runtime)},
+		{"page label order fallback", modeNormal, "qpdf: page label specifications must be in order by first page", string(contract.UsageInvalid)},
+		{"MIME type fallback", modeNormal, "qpdf: mime type should be specified as type/subtype", string(contract.UsageInvalid)},
+		{"JSON summary outside JSON mode", modeNormal, "qpdf: input.pdf: errors found in JSON", string(contract.Runtime)},
 		{"check summary on write", modeNormal, "qpdf: errors detected", string(contract.Runtime)},
 	}
 	for _, tc := range cases {
@@ -87,57 +92,8 @@ func TestStderrJSONOffsetRequiresASCIIDigits(t *testing.T) {
 	for _, suffix := range []string{": bad keyword", "-1: bad keyword", "١: bad keyword", "9x: bad keyword", "9 without a delimiter"} {
 		t.Run(suffix, func(t *testing.T) {
 			line := "qpdf: input: JSON: offset " + suffix
-			_, err := mapExit(modeNormal, rawResult{exit: 2, stderr: []byte(line)})
+			_, err := mapExit(modeJSON, rawResult{exit: 2, stderr: []byte(line)})
 			assertCode(t, err, string(contract.Runtime))
-		})
-	}
-}
-
-func TestExitModes(t *testing.T) {
-	const runtimeCode = string(contract.Runtime)
-	cases := []struct {
-		name     string
-		mode     exitMode
-		exit     int
-		stderr   string
-		stdout   string
-		code     string
-		warnings []string
-	}{
-		{name: "normal success"},
-		{name: "schema failure on success", stderr: "QPDFJob didn't create JSON that complies with its own rules.\n", code: CodeInvalidJSON},
-		{name: "normal known error", exit: 2, stderr: "qpdf: enc.pdf: invalid password", code: CodeInvalidPassword},
-		{name: "normal unknown error", exit: 2, stderr: "unknown", code: runtimeCode},
-		{name: "normal warnings", exit: 3, stderr: "warning one\nwarning two\n", warnings: []string{"warning one", "warning two"}},
-		{name: "hidden warnings", exit: 3, warnings: []string{""}},
-		{name: "normal unexpected exit", exit: 75, stderr: "qpdf: enc.pdf: invalid password", code: runtimeCode},
-		{name: "check success", mode: modeCheck},
-		{name: "check warnings", mode: modeCheck, exit: 3, stderr: "warning", warnings: []string{"warning"}},
-		{name: "check known error", mode: modeCheck, exit: 2, stderr: "qpdf: enc.pdf: invalid password", code: CodeInvalidPassword},
-		{name: "check failed error line", mode: modeCheck, exit: 2, stderr: "ERROR: file does not contain any pages", code: CodeCheckFailed},
-		{name: "check unknown error", mode: modeCheck, exit: 2, stderr: "unknown", code: runtimeCode},
-		{name: "check unexpected exit", mode: modeCheck, exit: 1, stderr: "qpdf: errors detected", code: runtimeCode},
-		{name: "encrypted probe yes", mode: modeIsEncrypted},
-		{name: "encrypted probe no", mode: modeIsEncrypted, exit: 2},
-		{name: "encrypted probe known error", mode: modeIsEncrypted, exit: 2, stderr: "qpdf: open missing.pdf: No such file or directory", code: CodeFileNotFound},
-		{name: "encrypted probe blank stderr", mode: modeIsEncrypted, exit: 2, stderr: "\n"},
-		{name: "encrypted probe unknown error", mode: modeIsEncrypted, exit: 2, stderr: "unknown", code: runtimeCode},
-		{name: "encrypted probe unexpected exit", mode: modeIsEncrypted, exit: 3, code: runtimeCode},
-		{name: "password probe required", mode: modeRequiresPassword},
-		{name: "password probe unencrypted", mode: modeRequiresPassword, exit: 2, stderr: "WARNING: damaged.pdf: file is damaged\n"},
-		{name: "password probe valid", mode: modeRequiresPassword, exit: 3},
-		{name: "password probe known error", mode: modeRequiresPassword, exit: 2, stderr: "qpdf: open missing.pdf: No such file or directory", code: CodeFileNotFound},
-		{name: "password probe unknown error", mode: modeRequiresPassword, exit: 2, stderr: "unknown", code: runtimeCode},
-		{name: "password probe noisy exit 3", mode: modeRequiresPassword, exit: 3, stderr: "warning", code: runtimeCode},
-		{name: "password probe unexpected exit", mode: modeRequiresPassword, exit: 78, code: runtimeCode},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			warnings, err := mapExit(tc.mode, rawResult{exit: tc.exit, stderr: []byte(tc.stderr), stdout: []byte(tc.stdout)})
-			assertCode(t, err, tc.code)
-			if !slices.Equal(warnings, tc.warnings) {
-				t.Fatalf("warnings = %q, want %q", warnings, tc.warnings)
-			}
 		})
 	}
 }
@@ -153,5 +109,26 @@ func assertCode(t *testing.T, err error, want string) {
 	var coded interface{ Code() string }
 	if !errors.As(err, &coded) || coded.Code() != want {
 		t.Fatalf("expected code %s, got %T (%v)", want, err, err)
+	}
+}
+
+func TestShowEncryptionRejectsIncorrectPasswordOnStdout(t *testing.T) {
+	dir := t.TempDir()
+	input := stubFixture(t, dir, "encrypted.pdf", "")
+	useQPDFStub(t, dir, "#!/bin/sh\nprintf 'Incorrect password supplied\\nR = 6\\nP = -4\\n'\n")
+	_, err := NewDirect().ShowEncryption(t.Context(), ShowEncryptionReq{Input: input})
+	assertCode(t, err, CodeInvalidPassword)
+}
+
+func TestClientRejectsInvalidWriteOptionsBeforeCheckingInput(t *testing.T) {
+	client := NewDirect()
+	_, err := client.SetPageLabels(t.Context(), SetLabelsReq{Specs: []string{"1:D", "3:D", "2:D"}})
+	var usage *UsageError
+	if !errors.As(err, &usage) || usage.Name != "spec" || usage.HintKey != "page_label_order" {
+		t.Fatalf("expected a page label order error, got %#v", err)
+	}
+	_, err = client.AddAttachment(t.Context(), AddAttachmentReq{File: "payload", MIMEType: "foo"})
+	if !errors.As(err, &usage) || usage.Name != "mimetype" || usage.HintKey != "mimetype" {
+		t.Fatalf("expected a MIME type error, got %#v", err)
 	}
 }

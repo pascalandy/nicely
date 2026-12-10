@@ -50,10 +50,11 @@ func addAttachment(r *request) execution {
 		r.change = "qpdf.confirm.attachment_replace"
 	}
 	creation, modification := r.date("creation-date"), r.date("mod-date")
+	mimeType := r.optional("mimetype", client.ValidateMIMEType)
 	return writing(r, (*client.Client).AddAttachment, client.AddAttachmentReq{
 		Input: r.input, Output: r.output, File: path, Common: r.common, Replace: replace,
 		Key: r.flag("attachment-id"), Filename: r.flag("filename"), Description: r.flag("description"),
-		MIMEType: r.flag("mimetype"), CreationDate: creation, ModDate: modification,
+		MIMEType: mimeType, CreationDate: creation, ModDate: modification,
 	})
 }
 

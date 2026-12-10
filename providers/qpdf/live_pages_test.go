@@ -149,3 +149,19 @@ func liveAssertStamped(t *testing.T, r liveRun, pdf, first, second string) {
 		}
 	}
 }
+
+func TestLivePageSetLabelsRejectsNonincreasingStarts(t *testing.T) {
+	r := newLiveRun(t)
+	args := []string{"page", "set-labels", r.pdf(t), r.path("unused.pdf"), "--spec=1:D"}
+	for _, specs := range [][]string{{"--spec=3:D", "--spec=2:D"}, {"--spec=1:r"}, {"--spec=r1:D", "--spec=r2:D"}} {
+		problem := r.fail(t, "USAGE_INVALID", 2, append(args, specs...)...)
+		liveAssertFragment(t, problem.Hint, "strictly increasing")
+	}
+}
+
+func TestLivePageRotateRangeErrorDetail(t *testing.T) {
+	r := newLiveRun(t)
+	problem := r.fail(t, "USAGE_INVALID", 2, "page", "rotate", r.pdf(t), r.path("unused.pdf"), "--spec=+90:7")
+	liveAssertFragment(t, problem.Message, "out of range")
+	liveAssertFragment(t, problem.Hint, "ncly qpdf inspect page-count")
+}

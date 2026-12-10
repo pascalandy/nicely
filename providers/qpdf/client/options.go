@@ -195,6 +195,15 @@ func ValidateRotateSpec(spec string) error {
 	}
 }
 
+func ValidateMIMEType(value string) error {
+	kind, subtype, separated := strings.Cut(value, "/")
+	if !separated || kind == "" || subtype == "" || strings.IndexByte(subtype, '/') >= 0 ||
+		strings.IndexFunc(value, func(r rune) bool { return r <= ' ' || r == 0x7f }) >= 0 {
+		return &UsageError{Name: "mimetype", HintKey: "mimetype"}
+	}
+	return nil
+}
+
 func ValidateYN(name, v string) error {
 	return validateOptionalChoice(name, v, "y", "n")
 }

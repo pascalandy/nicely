@@ -151,3 +151,24 @@ func liveAssertAttachment(t *testing.T, r liveRun, pdf, key string, want []byte)
 		t.Fatalf("exported attachment = %v, want %v", data, want)
 	}
 }
+
+func TestLiveAttachmentCopyKeyConflict(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.attachedPDF(t, r.pdf(t), liveAttachmentID)
+	source := r.path("copy-source.pdf")
+	r.write(t, "rewrite", pdf, source)
+	out := r.path("copied.pdf")
+	problem := r.fail(t, "USAGE_INVALID", 2, "attachment", "copy", pdf, out, liveFlag("source", source))
+	liveAssertFragment(t, problem.Hint, "--prefix")
+}
+
+func TestLiveAttachmentAddInvalidMIMEType(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	file := liveWriteFile(t, r.path("attachment.bin"), livePayload())
+	for _, value := range []string{"foo", "/plain", "text/", "text/plain/extra", "text /plain", "text/\x7fplain"} {
+		problem := r.fail(t, "USAGE_INVALID", 2, "attachment", "add", pdf, r.path("unused.pdf"),
+			liveFlag("file", file), liveFlag("mimetype", value))
+		liveAssertFragment(t, problem.Hint, "--mimetype as type/subtype")
+	}
+}
