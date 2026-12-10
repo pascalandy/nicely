@@ -1,0 +1,564 @@
+skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+# --- Scanning and discovery ---
+
+[[jobs]]
+id = "scan-all"
+source = "HandBrakeCLI"
+flags = ["--scan", "--input", "--title", "--min-duration", "--max-duration", "--keep-duplicate-titles", "--previews"]
+class = "command"
+wave = 1
+command = "handbrake scan"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:23"
+
+[[jobs]]
+id = "scan-main-feature"
+source = "HandBrakeCLI"
+flags = ["--scan", "--input", "--main-feature"]
+class = "command"
+wave = 1
+command = "handbrake scan"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:31"
+
+# --- Presets ---
+
+[[jobs]]
+id = "preset-list"
+source = "HandBrakeCLI"
+flags = ["--preset-list"]
+class = "command"
+wave = 1
+command = "handbrake preset list"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:54"
+
+[[jobs]]
+id = "preset-list-import-file"
+source = "HandBrakeCLI"
+flags = ["--preset-list", "--preset-import-file"]
+class = "command"
+wave = 1
+command = "handbrake preset list"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:75"
+
+[[jobs]]
+id = "preset-list-import-gui"
+source = "HandBrakeCLI"
+flags = ["--preset-list", "--preset-import-gui"]
+class = "command"
+wave = 1
+command = "handbrake preset list"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:110"
+
+[[jobs]]
+id = "preset-export"
+source = "HandBrakeCLI"
+flags = ["--preset-export", "--preset-export-description"]
+class = "command"
+wave = 1
+command = "handbrake preset export"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:125"
+
+[[jobs]]
+id = "preset-write"
+source = "HandBrakeCLI"
+flags = ["--preset-export", "--preset-export-file", "--preset-export-description"]
+class = "command"
+wave = 1
+command = "handbrake preset write"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:143"
+
+# --- Encoder capability lists ---
+
+[[jobs]]
+id = "encoder-presets"
+source = "HandBrakeCLI"
+flags = ["--encoder-preset-list"]
+class = "command"
+wave = 1
+command = "handbrake encoder presets"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:155"
+
+[[jobs]]
+id = "encoder-tunes"
+source = "HandBrakeCLI"
+flags = ["--encoder-tune-list"]
+class = "command"
+wave = 1
+command = "handbrake encoder tunes"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:167"
+
+[[jobs]]
+id = "encoder-profiles"
+source = "HandBrakeCLI"
+flags = ["--encoder-profile-list"]
+class = "command"
+wave = 1
+command = "handbrake encoder profiles"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:179"
+
+[[jobs]]
+id = "encoder-levels"
+source = "HandBrakeCLI"
+flags = ["--encoder-level-list"]
+class = "command"
+wave = 1
+command = "handbrake encoder levels"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:191"
+
+# --- Queue execution ---
+
+[[jobs]]
+id = "queue-run"
+source = "HandBrakeCLI"
+flags = ["--queue-import-file"]
+class = "command"
+wave = 1
+command = "handbrake queue run"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_scan_preset_test.go:207"
+
+# --- Transcoding: core, destination, source, and video ---
+
+[[jobs]]
+id = "encode-basic"
+source = "HandBrakeCLI"
+flags = ["--input", "--output"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:11"
+
+[[jobs]]
+id = "encode-preset-destination"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--preset", "--format", "--markers", "--optimize", "--ipod-atom", "--align-av", "--keep-metadata"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:28"
+
+[[jobs]]
+id = "encode-inline-parameter-sets"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--preset", "--format", "--inline-parameter-sets"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:41"
+
+[[jobs]]
+id = "encode-destination-disable"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--format", "--no-markers", "--no-optimize", "--no-ipod-atom", "--no-metadata"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:53"
+
+[[jobs]]
+id = "encode-chapters"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--title", "--chapters", "--angle"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:63"
+
+[[jobs]]
+id = "encode-time-range"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--start-at", "--stop-at"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:72"
+
+[[jobs]]
+id = "encode-preview-start"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--previews", "--start-at-preview"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:81"
+
+[[jobs]]
+id = "encode-video-quality"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--encoder", "--encoder-preset", "--encoder-tune", "--encoder-profile", "--encoder-level", "--encopts", "--quality", "--rate", "--cfr", "--hdr-dynamic-metadata"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:102"
+
+[[jobs]]
+id = "encode-video-bitrate-multipass"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--encoder", "--vb", "--multi-pass", "--turbo", "--rate", "--pfr", "--no-hdr-dynamic-metadata"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:118"
+
+[[jobs]]
+id = "encode-video-vfr-singlepass"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--no-multi-pass", "--no-turbo", "--vfr", "--disable-hw-decoding", "--disable-qsv-decoding"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:131"
+
+[[jobs]]
+id = "encode-hw-qsv-options"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--enable-hw-decoding", "--enable-qsv-decoding", "--qsv-async-depth", "--qsv-adapter"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_core_test.go:146"
+
+# --- Transcoding: audio ---
+
+[[jobs]]
+id = "encode-audio-tracks"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--audio", "--aencoder", "--audio-copy-mask", "--audio-fallback", "--ab", "--mixdown", "--normalize-mix", "--arate", "--drc", "--gain", "--aname"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:26"
+
+[[jobs]]
+id = "encode-audio-quality-dither"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--audio-lang-list", "--all-audio", "--aencoder", "--aq", "--ac", "--adither", "--keep-aname"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:44"
+
+[[jobs]]
+id = "encode-audio-first-naming"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--audio-lang-list", "--first-audio", "--no-keep-aname", "--automatic-naming-behaviour"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:59"
+
+# --- Transcoding: picture and geometry ---
+
+[[jobs]]
+id = "encode-picture-resize-crop"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--width", "--height", "--crop-mode", "--crop", "--non-anamorphic", "--modulus", "--color-range", "--color-matrix"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:77"
+
+[[jobs]]
+id = "encode-picture-bounds-auto"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--maxWidth", "--maxHeight", "--crop-mode", "--crop-threshold-pixels", "--crop-threshold-frames", "--auto-anamorphic"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:95"
+
+[[jobs]]
+id = "encode-picture-loose-anamorphic"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--loose-anamorphic", "--itu-par"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:107"
+
+[[jobs]]
+id = "encode-picture-custom-display"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--custom-anamorphic", "--display-width", "--keep-display-aspect", "--no-itu-par"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:121"
+
+[[jobs]]
+id = "encode-picture-custom-par"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--custom-anamorphic", "--pixel-aspect", "--no-keep-display-aspect"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:135"
+
+# --- Transcoding: filters ---
+
+[[jobs]]
+id = "encode-filters-primary"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--comb-detect", "--deinterlace", "--detelecine", "--hqdn3d", "--chroma-smooth", "--chroma-smooth-tune", "--unsharp", "--unsharp-tune", "--deblock", "--deblock-tune", "--rotate", "--pad", "--colorspace", "--grayscale"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:24"
+
+[[jobs]]
+id = "encode-filters-alt"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--bwdif", "--nlmeans", "--nlmeans-tune", "--lapsharp", "--lapsharp-tune"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:38"
+
+[[jobs]]
+id = "encode-filters-decomb"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--comb-detect", "--decomb"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:51"
+
+[[jobs]]
+id = "encode-filters-disable"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--no-comb-detect", "--no-deinterlace", "--no-bwdif", "--no-decomb", "--no-detelecine", "--no-hqdn3d", "--no-nlmeans", "--no-chroma-smooth", "--no-unsharp", "--no-lapsharp", "--no-deblock", "--no-grayscale"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:66"
+
+# --- Transcoding: subtitles ---
+
+[[jobs]]
+id = "encode-subtitles-tracks"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--subtitle", "--keep-subname", "--subname", "--subtitle-forced", "--subtitle-default"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:82"
+
+[[jobs]]
+id = "encode-subtitles-lang-all"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--subtitle-lang-list", "--all-subtitles", "--no-keep-subname", "--subtitle-burned"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:97"
+
+[[jobs]]
+id = "encode-subtitles-first-native"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--subtitle-lang-list", "--first-subtitle", "--native-language", "--native-dub"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:112"
+
+[[jobs]]
+id = "encode-subtitles-srt"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--srt-file", "--srt-codeset", "--srt-offset", "--srt-lang", "--srt-default", "--srt-burn"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:129"
+
+[[jobs]]
+id = "encode-subtitles-ssa"
+source = "HandBrakeCLI"
+flags = ["--input", "--output", "--ssa-file", "--ssa-offset", "--ssa-lang", "--ssa-default", "--ssa-burn"]
+class = "command"
+wave = 1
+command = "handbrake encode"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:145"
+
+# --- Internal tuning flags ---
+
+[[jobs]]
+id = "tuning-json"
+source = "HandBrakeCLI"
+flags = ["--json"]
+class = "internal"
+use = "emit structured JSON title and version blocks from HandBrakeCLI"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_tuning_errors_test.go:15"
+
+[[jobs]]
+id = "tuning-verbose"
+source = "HandBrakeCLI"
+flags = ["--verbose"]
+class = "internal"
+use = "control HandBrakeCLI diagnostic logging verbosity"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_tuning_errors_test.go:27"
+
+[[jobs]]
+id = "tuning-no-dvdnav"
+source = "HandBrakeCLI"
+flags = ["--no-dvdnav"]
+class = "internal"
+use = "disable libdvdnav when scanning or encoding DVD sources"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "1.11.2"
+evidence = "providers/handbrake/live_tuning_errors_test.go:34"
+
+# --- Out of scope ---
+
+[[jobs]]
+id = "upkeep-help"
+source = "HandBrakeCLI"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-version"
+source = "HandBrakeCLI"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "legacy-denoise"
+source = "HandBrakeCLI"
+flags = ["--denoise"]
+status = "out-of-scope"
+reason = "duplicate"

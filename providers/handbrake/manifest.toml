@@ -1,0 +1,505 @@
+format_version = 1
+contract_version = 1
+domain = "handbrake"
+
+# Arch Linux handbrake-cli 1.11.2-1 prints "HandBrake 20260607133641-9eb6c9368-makepkg"
+# on --version with no dotted number, so version is omitted per manifest.md (see intake.toml).
+[programs.HandBrakeCLI]
+install = { brew = ["brew", "install", "handbrake"], pacman = ["sudo", "pacman", "-S", "handbrake-cli"] }
+
+[[errors]]
+code = "HANDBRAKE_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_NO_TITLE"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_INVALID_PRESET"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_PRESET_IMPORT_FAILED"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_INVALID_QUEUE"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_INCOMPATIBLE_OPTIONS"
+exit = 2
+
+[[errors]]
+code = "HANDBRAKE_HARDWARE_UNAVAILABLE"
+exit = 1
+
+[[errors]]
+code = "HANDBRAKE_ENCODE_FAILED"
+exit = 1
+
+[[commands]]
+path = "handbrake"
+summary = "handbrake.summary"
+examples = [
+  "ncly handbrake scan movie.mkv",
+  "ncly handbrake preset list",
+  "ncly handbrake encode movie.mkv out.mkv --preset 'H.265 MKV 1080p30' --dry-run",
+]
+
+[[commands]]
+path = "handbrake preset"
+summary = "handbrake.command.preset"
+
+[[commands]]
+path = "handbrake encoder"
+summary = "handbrake.command.encoder"
+
+[[commands]]
+path = "handbrake queue"
+summary = "handbrake.command.queue"
+
+[[commands]]
+path = "handbrake scan"
+summary = "handbrake.command.scan"
+examples = ["ncly handbrake scan movie.mkv", "ncly handbrake scan movie.mkv --main-feature --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "input", required = true, summary = "handbrake.arg.input" },
+]
+flags = [
+  { name = "title", summary = "handbrake.flag.scan_title", value = "number", type = "integer", default = 0 },
+  { name = "main-feature", summary = "handbrake.flag.main_feature" },
+  { name = "min-duration", summary = "handbrake.flag.min_duration", value = "seconds", type = "integer" },
+  { name = "max-duration", summary = "handbrake.flag.max_duration", value = "seconds", type = "integer" },
+  { name = "keep-duplicate-titles", summary = "handbrake.flag.keep_duplicate_titles" },
+  { name = "previews", summary = "handbrake.flag.previews", value = "spec" },
+  { name = "no-dvdnav", summary = "handbrake.flag.no_dvdnav" },
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["handbrake_version", "main_feature", "titles"]
+properties = { handbrake_version = { type = "string" }, main_feature = { type = "integer", minimum = 0 }, titles = { type = "array", items = { type = "object", required = ["index", "name", "path", "container", "video_codec", "width", "height", "duration_seconds", "chapters", "audio_tracks", "subtitle_tracks"], properties = { index = { type = "integer" }, name = { type = "string" }, path = { type = "string" }, container = { type = "string" }, video_codec = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, par_num = { type = "integer" }, par_den = { type = "integer" }, fps_num = { type = "integer" }, fps_den = { type = "integer" }, duration_seconds = { type = "integer" }, duration_ticks = { type = "integer" }, crop = { type = "array", items = { type = "integer" } }, loose_crop = { type = "array", items = { type = "integer" } }, interlace_detected = { type = "boolean" }, angle_count = { type = "integer" }, color = { type = "object" }, metadata = { type = "object" }, chapters = { type = "array", items = { type = "object" } }, audio_tracks = { type = "array", items = { type = "object" } }, subtitle_tracks = { type = "array", items = { type = "object" } } } } } }
+
+[[commands]]
+path = "handbrake preset list"
+summary = "handbrake.command.preset.list"
+examples = ["ncly handbrake preset list", "ncly handbrake preset list --preset-import-file custom.json --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+flags = [
+  { name = "preset-import-file", summary = "handbrake.flag.preset_import_file", value = "file", variadic = true },
+  { name = "preset-import-gui", summary = "handbrake.flag.preset_import_gui" },
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["presets"]
+properties = { presets = { type = "array", items = { type = "object", required = ["category", "name"], properties = { category = { type = "string" }, name = { type = "string" }, description = { type = "string" } } } } }
+
+[[commands]]
+path = "handbrake preset export"
+summary = "handbrake.command.preset.export"
+examples = ["ncly handbrake preset export 'Custom HEVC' --preset 'H.265 MKV 1080p30' --encoder x265_10bit --quality 20 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "name", required = true, summary = "handbrake.arg.preset_name" },
+]
+flags = [
+  { name = "description", summary = "handbrake.flag.preset_description", value = "text" },
+  { name = "preset", summary = "handbrake.flag.preset", value = "name" },
+  { name = "preset-import-file", summary = "handbrake.flag.preset_import_file", value = "file", variadic = true },
+  { name = "preset-import-gui", summary = "handbrake.flag.preset_import_gui" },
+  { name = "format", summary = "handbrake.flag.format", value = "container", values = ["av_mp4", "av_mov", "av_mkv", "av_webm"] },
+  { name = "encoder", summary = "handbrake.flag.encoder", value = "codec", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+  { name = "encoder-preset", summary = "handbrake.flag.encoder_preset", value = "name" },
+  { name = "encoder-tune", summary = "handbrake.flag.encoder_tune", value = "name" },
+  { name = "encoder-profile", summary = "handbrake.flag.encoder_profile", value = "name" },
+  { name = "encoder-level", summary = "handbrake.flag.encoder_level", value = "name" },
+  { name = "encopts", summary = "handbrake.flag.encopts", value = "options" },
+  { name = "quality", summary = "handbrake.flag.quality", value = "rf", type = "number" },
+  { name = "vb", summary = "handbrake.flag.vb", value = "kbps", type = "integer" },
+  { name = "aencoder", summary = "handbrake.flag.aencoder", value = "codecs" },
+  { name = "audio-copy-mask", summary = "handbrake.flag.audio_copy_mask", value = "codecs" },
+  { name = "audio-fallback", summary = "handbrake.flag.audio_fallback", value = "codec" },
+  { name = "ab", summary = "handbrake.flag.ab", value = "kbps" },
+  { name = "mixdown", summary = "handbrake.flag.mixdown", value = "layouts" },
+  { name = "width", summary = "handbrake.flag.width", value = "pixels", type = "integer" },
+  { name = "height", summary = "handbrake.flag.height", value = "pixels", type = "integer" },
+  { name = "max-width", summary = "handbrake.flag.max_width", value = "pixels", type = "integer" },
+  { name = "max-height", summary = "handbrake.flag.max_height", value = "pixels", type = "integer" },
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+flag_groups = [
+  { flags = ["quality", "vb"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["preset"]
+properties = { preset = { type = "object", required = ["VersionMajor", "VersionMinor", "VersionMicro", "PresetList"], properties = { VersionMajor = { type = "integer" }, VersionMinor = { type = "integer" }, VersionMicro = { type = "integer" }, PresetList = { type = "array", items = { type = "object" } } } } }
+
+[[commands]]
+path = "handbrake preset write"
+summary = "handbrake.command.preset.write"
+examples = ["ncly handbrake preset write 'Custom HEVC' preset.json --preset 'H.265 MKV 1080p30' --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+modes = { dry_run = true }
+args = [
+  { name = "name", required = true, summary = "handbrake.arg.preset_name" },
+  { name = "output", required = true, summary = "handbrake.arg.output" },
+]
+flags = [
+  { name = "description", summary = "handbrake.flag.preset_description", value = "text" },
+  { name = "preset", summary = "handbrake.flag.preset", value = "name" },
+  { name = "preset-import-file", summary = "handbrake.flag.preset_import_file", value = "file", variadic = true },
+  { name = "preset-import-gui", summary = "handbrake.flag.preset_import_gui" },
+  { name = "format", summary = "handbrake.flag.format", value = "container", values = ["av_mp4", "av_mov", "av_mkv", "av_webm"] },
+  { name = "encoder", summary = "handbrake.flag.encoder", value = "codec", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+  { name = "encoder-preset", summary = "handbrake.flag.encoder_preset", value = "name" },
+  { name = "encoder-tune", summary = "handbrake.flag.encoder_tune", value = "name" },
+  { name = "encoder-profile", summary = "handbrake.flag.encoder_profile", value = "name" },
+  { name = "encoder-level", summary = "handbrake.flag.encoder_level", value = "name" },
+  { name = "encopts", summary = "handbrake.flag.encopts", value = "options" },
+  { name = "quality", summary = "handbrake.flag.quality", value = "rf", type = "number" },
+  { name = "vb", summary = "handbrake.flag.vb", value = "kbps", type = "integer" },
+  { name = "aencoder", summary = "handbrake.flag.aencoder", value = "codecs" },
+  { name = "audio-copy-mask", summary = "handbrake.flag.audio_copy_mask", value = "codecs" },
+  { name = "audio-fallback", summary = "handbrake.flag.audio_fallback", value = "codec" },
+  { name = "ab", summary = "handbrake.flag.ab", value = "kbps" },
+  { name = "mixdown", summary = "handbrake.flag.mixdown", value = "layouts" },
+  { name = "width", summary = "handbrake.flag.width", value = "pixels", type = "integer" },
+  { name = "height", summary = "handbrake.flag.height", value = "pixels", type = "integer" },
+  { name = "max-width", summary = "handbrake.flag.max_width", value = "pixels", type = "integer" },
+  { name = "max-height", summary = "handbrake.flag.max_height", value = "pixels", type = "integer" },
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+  { name = "force", summary = "handbrake.flag.force" },
+]
+flag_groups = [
+  { flags = ["quality", "vb"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+properties = { output = { type = "string", minLength = 1 }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "handbrake encoder presets"
+summary = "handbrake.command.encoder.presets"
+examples = ["ncly handbrake encoder presets x265_10bit"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "encoder", required = true, summary = "handbrake.arg.encoder", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+]
+flags = [
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encoder", "values"]
+properties = { encoder = { type = "string" }, values = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "handbrake encoder tunes"
+summary = "handbrake.command.encoder.tunes"
+examples = ["ncly handbrake encoder tunes x264"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "encoder", required = true, summary = "handbrake.arg.encoder", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+]
+flags = [
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encoder", "values"]
+properties = { encoder = { type = "string" }, values = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "handbrake encoder profiles"
+summary = "handbrake.command.encoder.profiles"
+examples = ["ncly handbrake encoder profiles x265_10bit"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "encoder", required = true, summary = "handbrake.arg.encoder", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+]
+flags = [
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encoder", "values"]
+properties = { encoder = { type = "string" }, values = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "handbrake encoder levels"
+summary = "handbrake.command.encoder.levels"
+examples = ["ncly handbrake encoder levels x264"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+args = [
+  { name = "encoder", required = true, summary = "handbrake.arg.encoder", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+]
+flags = [
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encoder", "values"]
+properties = { encoder = { type = "string" }, values = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "handbrake queue run"
+summary = "handbrake.command.queue.run"
+examples = ["ncly handbrake queue run queue.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+modes = { dry_run = true }
+args = [
+  { name = "queue-file", required = true, summary = "handbrake.arg.queue_file" },
+]
+flags = [
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+  { name = "force", summary = "handbrake.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["queue_file", "outputs"]
+properties = { queue_file = { type = "string", minLength = 1 }, outputs = { type = "array", items = { type = "string", minLength = 1 } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "queue_file", "outputs", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, queue_file = { type = "string", minLength = 1 }, outputs = { type = "array", items = { type = "string", minLength = 1 } }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "handbrake encode"
+summary = "handbrake.command.encode"
+examples = [
+  "ncly handbrake encode movie.mkv out.mp4 --preset 'Fast 1080p30' --dry-run",
+  "ncly handbrake encode movie.mkv out.mkv --encoder x265_10bit --quality 20 --aencoder copy:truehd,copy:ac3 --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["HandBrakeCLI"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "handbrake.arg.input" },
+  { name = "output", required = true, summary = "handbrake.arg.output" },
+]
+flags = [
+  # Preset and general
+  { name = "preset", summary = "handbrake.flag.preset", value = "name" },
+  { name = "preset-import-file", summary = "handbrake.flag.preset_import_file", value = "file", variadic = true },
+  { name = "preset-import-gui", summary = "handbrake.flag.preset_import_gui" },
+  { name = "no-dvdnav", summary = "handbrake.flag.no_dvdnav" },
+  { name = "handbrake-verbose", summary = "handbrake.flag.handbrake_verbose", value = "level", type = "integer" },
+  # Source
+  { name = "title", summary = "handbrake.flag.title", value = "number", type = "integer" },
+  { name = "main-feature", summary = "handbrake.flag.main_feature" },
+  { name = "min-duration", summary = "handbrake.flag.min_duration", value = "seconds", type = "integer" },
+  { name = "max-duration", summary = "handbrake.flag.max_duration", value = "seconds", type = "integer" },
+  { name = "keep-duplicate-titles", summary = "handbrake.flag.keep_duplicate_titles" },
+  { name = "chapters", summary = "handbrake.flag.chapters", value = "range" },
+  { name = "angle", summary = "handbrake.flag.angle", value = "number", type = "integer" },
+  { name = "previews", summary = "handbrake.flag.previews", value = "spec" },
+  { name = "start-at-preview", summary = "handbrake.flag.start_at_preview", value = "number", type = "integer" },
+  { name = "start-at", summary = "handbrake.flag.start_at", value = "offset" },
+  { name = "stop-at", summary = "handbrake.flag.stop_at", value = "offset" },
+  # Destination
+  { name = "format", summary = "handbrake.flag.format", value = "container", values = ["av_mp4", "av_mov", "av_mkv", "av_webm"] },
+  { name = "markers", summary = "handbrake.flag.markers" },
+  { name = "no-markers", summary = "handbrake.flag.no_markers" },
+  { name = "optimize", summary = "handbrake.flag.optimize" },
+  { name = "no-optimize", summary = "handbrake.flag.no_optimize" },
+  { name = "ipod-atom", summary = "handbrake.flag.ipod_atom" },
+  { name = "no-ipod-atom", summary = "handbrake.flag.no_ipod_atom" },
+  { name = "align-av", summary = "handbrake.flag.align_av" },
+  { name = "keep-metadata", summary = "handbrake.flag.keep_metadata" },
+  { name = "no-metadata", summary = "handbrake.flag.no_metadata" },
+  { name = "inline-parameter-sets", summary = "handbrake.flag.inline_parameter_sets" },
+  # Video
+  { name = "encoder", summary = "handbrake.flag.encoder", value = "codec", values = ["svt_av1", "svt_av1_10bit", "qsv_av1", "qsv_av1_10bit", "ffv1", "x264", "x264_10bit", "qsv_h264", "x265", "x265_10bit", "x265_12bit", "qsv_h265", "qsv_h265_10bit", "mpeg4", "mpeg2", "VP8", "VP9", "VP9_10bit", "dnxhr", "dnxhr_10bit", "ff_prores", "theora"] },
+  { name = "encoder-preset", summary = "handbrake.flag.encoder_preset", value = "name" },
+  { name = "encoder-tune", summary = "handbrake.flag.encoder_tune", value = "name" },
+  { name = "encoder-profile", summary = "handbrake.flag.encoder_profile", value = "name" },
+  { name = "encoder-level", summary = "handbrake.flag.encoder_level", value = "name" },
+  { name = "encopts", summary = "handbrake.flag.encopts", value = "options" },
+  { name = "quality", summary = "handbrake.flag.quality", value = "rf", type = "number" },
+  { name = "vb", summary = "handbrake.flag.vb", value = "kbps", type = "integer" },
+  { name = "multi-pass", summary = "handbrake.flag.multi_pass" },
+  { name = "no-multi-pass", summary = "handbrake.flag.no_multi_pass" },
+  { name = "turbo", summary = "handbrake.flag.turbo" },
+  { name = "no-turbo", summary = "handbrake.flag.no_turbo" },
+  { name = "rate", summary = "handbrake.flag.rate", value = "fps" },
+  { name = "rate-mode", summary = "handbrake.flag.rate_mode", value = "mode", values = ["vfr", "cfr", "pfr"] },
+  { name = "hdr-dynamic-metadata", summary = "handbrake.flag.hdr_dynamic_metadata", value = "kind", values = ["hdr10plus", "dolbyvision", "all"] },
+  { name = "no-hdr-dynamic-metadata", summary = "handbrake.flag.no_hdr_dynamic_metadata" },
+  { name = "enable-hw-decoding", summary = "handbrake.flag.enable_hw_decoding", value = "decoder", values = ["nvdec", "qsv"] },
+  { name = "disable-hw-decoding", summary = "handbrake.flag.disable_hw_decoding" },
+  # Audio
+  { name = "audio-lang-list", summary = "handbrake.flag.audio_lang_list", value = "langs" },
+  { name = "all-audio", summary = "handbrake.flag.all_audio" },
+  { name = "first-audio", summary = "handbrake.flag.first_audio" },
+  { name = "audio", summary = "handbrake.flag.audio", value = "tracks" },
+  { name = "aencoder", summary = "handbrake.flag.aencoder", value = "codecs" },
+  { name = "audio-copy-mask", summary = "handbrake.flag.audio_copy_mask", value = "codecs" },
+  { name = "audio-fallback", summary = "handbrake.flag.audio_fallback", value = "codec" },
+  { name = "ab", summary = "handbrake.flag.ab", value = "kbps" },
+  { name = "aq", summary = "handbrake.flag.aq", value = "quality" },
+  { name = "ac", summary = "handbrake.flag.ac", value = "level" },
+  { name = "mixdown", summary = "handbrake.flag.mixdown", value = "layouts" },
+  { name = "normalize-mix", summary = "handbrake.flag.normalize_mix", value = "flags" },
+  { name = "arate", summary = "handbrake.flag.arate", value = "khz" },
+  { name = "drc", summary = "handbrake.flag.drc", value = "values" },
+  { name = "gain", summary = "handbrake.flag.gain", value = "db" },
+  { name = "adither", summary = "handbrake.flag.adither", value = "methods" },
+  { name = "keep-aname", summary = "handbrake.flag.keep_aname" },
+  { name = "no-keep-aname", summary = "handbrake.flag.no_keep_aname" },
+  { name = "automatic-naming-behaviour", summary = "handbrake.flag.automatic_naming_behaviour", value = "mode", values = ["off", "unnamed", "all"] },
+  { name = "aname", summary = "handbrake.flag.aname", value = "names" },
+  # Picture
+  { name = "width", summary = "handbrake.flag.width", value = "pixels", type = "integer" },
+  { name = "height", summary = "handbrake.flag.height", value = "pixels", type = "integer" },
+  { name = "max-width", summary = "handbrake.flag.max_width", value = "pixels", type = "integer" },
+  { name = "max-height", summary = "handbrake.flag.max_height", value = "pixels", type = "integer" },
+  { name = "crop-mode", summary = "handbrake.flag.crop_mode", value = "mode", values = ["auto", "conservative", "none", "custom"] },
+  { name = "crop", summary = "handbrake.flag.crop", value = "edges" },
+  { name = "crop-threshold-pixels", summary = "handbrake.flag.crop_threshold_pixels", value = "pixels", type = "integer" },
+  { name = "crop-threshold-frames", summary = "handbrake.flag.crop_threshold_frames", value = "frames", type = "integer" },
+  { name = "anamorphic", summary = "handbrake.flag.anamorphic", value = "mode", values = ["none", "auto", "loose", "custom"] },
+  { name = "display-width", summary = "handbrake.flag.display_width", value = "pixels", type = "integer" },
+  { name = "keep-display-aspect", summary = "handbrake.flag.keep_display_aspect" },
+  { name = "no-keep-display-aspect", summary = "handbrake.flag.no_keep_display_aspect" },
+  { name = "pixel-aspect", summary = "handbrake.flag.pixel_aspect", value = "ratio" },
+  { name = "itu-par", summary = "handbrake.flag.itu_par" },
+  { name = "no-itu-par", summary = "handbrake.flag.no_itu_par" },
+  { name = "modulus", summary = "handbrake.flag.modulus", value = "pixels", type = "integer" },
+  { name = "color-range", summary = "handbrake.flag.color_range", value = "range", values = ["auto", "limited", "full"] },
+  { name = "color-matrix", summary = "handbrake.flag.color_matrix", value = "matrix", values = ["2020", "709", "601", "ntsc", "pal"] },
+  # Filters
+  { name = "comb-detect", summary = "handbrake.flag.comb_detect", value = "setting" },
+  { name = "no-comb-detect", summary = "handbrake.flag.no_comb_detect" },
+  { name = "deinterlace", summary = "handbrake.flag.deinterlace", value = "setting" },
+  { name = "no-deinterlace", summary = "handbrake.flag.no_deinterlace" },
+  { name = "bwdif", summary = "handbrake.flag.bwdif", value = "setting" },
+  { name = "no-bwdif", summary = "handbrake.flag.no_bwdif" },
+  { name = "decomb", summary = "handbrake.flag.decomb", value = "setting" },
+  { name = "no-decomb", summary = "handbrake.flag.no_decomb" },
+  { name = "detelecine", summary = "handbrake.flag.detelecine", value = "setting" },
+  { name = "no-detelecine", summary = "handbrake.flag.no_detelecine" },
+  { name = "hqdn3d", summary = "handbrake.flag.hqdn3d", value = "setting" },
+  { name = "no-hqdn3d", summary = "handbrake.flag.no_hqdn3d" },
+  { name = "nlmeans", summary = "handbrake.flag.nlmeans", value = "setting" },
+  { name = "no-nlmeans", summary = "handbrake.flag.no_nlmeans" },
+  { name = "nlmeans-tune", summary = "handbrake.flag.nlmeans_tune", value = "tune", values = ["none", "film", "grain", "highmotion", "animation", "tape", "sprite"] },
+  { name = "chroma-smooth", summary = "handbrake.flag.chroma_smooth", value = "setting" },
+  { name = "no-chroma-smooth", summary = "handbrake.flag.no_chroma_smooth" },
+  { name = "chroma-smooth-tune", summary = "handbrake.flag.chroma_smooth_tune", value = "tune", values = ["none", "tiny", "small", "medium", "wide", "verywide"] },
+  { name = "unsharp", summary = "handbrake.flag.unsharp", value = "setting" },
+  { name = "no-unsharp", summary = "handbrake.flag.no_unsharp" },
+  { name = "unsharp-tune", summary = "handbrake.flag.unsharp_tune", value = "tune", values = ["none", "ultrafine", "fine", "medium", "coarse", "verycoarse"] },
+  { name = "lapsharp", summary = "handbrake.flag.lapsharp", value = "setting" },
+  { name = "no-lapsharp", summary = "handbrake.flag.no_lapsharp" },
+  { name = "lapsharp-tune", summary = "handbrake.flag.lapsharp_tune", value = "tune", values = ["none", "film", "grain", "animation", "sprite"] },
+  { name = "deblock", summary = "handbrake.flag.deblock", value = "setting" },
+  { name = "no-deblock", summary = "handbrake.flag.no_deblock" },
+  { name = "deblock-tune", summary = "handbrake.flag.deblock_tune", value = "tune", values = ["small", "medium", "large"] },
+  { name = "rotate", summary = "handbrake.flag.rotate", value = "setting" },
+  { name = "pad", summary = "handbrake.flag.pad", value = "setting" },
+  { name = "colorspace", summary = "handbrake.flag.colorspace", value = "setting" },
+  { name = "grayscale", summary = "handbrake.flag.grayscale" },
+  { name = "no-grayscale", summary = "handbrake.flag.no_grayscale" },
+  # Subtitles
+  { name = "subtitle-lang-list", summary = "handbrake.flag.subtitle_lang_list", value = "langs" },
+  { name = "all-subtitles", summary = "handbrake.flag.all_subtitles" },
+  { name = "first-subtitle", summary = "handbrake.flag.first_subtitle" },
+  { name = "subtitle", summary = "handbrake.flag.subtitle", value = "tracks" },
+  { name = "keep-subname", summary = "handbrake.flag.keep_subname" },
+  { name = "no-keep-subname", summary = "handbrake.flag.no_keep_subname" },
+  { name = "subname", summary = "handbrake.flag.subname", value = "names" },
+  { name = "subtitle-forced", summary = "handbrake.flag.subtitle_forced", value = "tracks" },
+  { name = "subtitle-burned", summary = "handbrake.flag.subtitle_burned", value = "track" },
+  { name = "subtitle-default", summary = "handbrake.flag.subtitle_default", value = "track" },
+  { name = "native-language", summary = "handbrake.flag.native_language", value = "lang" },
+  { name = "native-dub", summary = "handbrake.flag.native_dub" },
+  { name = "srt-file", summary = "handbrake.flag.srt_file", value = "file", variadic = true },
+  { name = "srt-codeset", summary = "handbrake.flag.srt_codeset", value = "codesets" },
+  { name = "srt-offset", summary = "handbrake.flag.srt_offset", value = "ms" },
+  { name = "srt-lang", summary = "handbrake.flag.srt_lang", value = "langs" },
+  { name = "srt-default", summary = "handbrake.flag.srt_default", value = "index" },
+  { name = "srt-burn", summary = "handbrake.flag.srt_burn", value = "index" },
+  { name = "ssa-file", summary = "handbrake.flag.ssa_file", value = "file", variadic = true },
+  { name = "ssa-offset", summary = "handbrake.flag.ssa_offset", value = "ms" },
+  { name = "ssa-lang", summary = "handbrake.flag.ssa_lang", value = "langs" },
+  { name = "ssa-default", summary = "handbrake.flag.ssa_default", value = "index" },
+  { name = "ssa-burn", summary = "handbrake.flag.ssa_burn", value = "index" },
+  # Intel QSV
+  { name = "enable-qsv-decoding", summary = "handbrake.flag.enable_qsv_decoding" },
+  { name = "disable-qsv-decoding", summary = "handbrake.flag.disable_qsv_decoding" },
+  { name = "qsv-async-depth", summary = "handbrake.flag.qsv_async_depth", value = "count", type = "integer" },
+  { name = "qsv-adapter", summary = "handbrake.flag.qsv_adapter", value = "index", type = "integer" },
+  # Confirmation
+  { name = "force", summary = "handbrake.flag.force" },
+]
+flag_groups = [
+  { flags = ["markers", "no-markers"], max = 1 },
+  { flags = ["optimize", "no-optimize"], max = 1 },
+  { flags = ["ipod-atom", "no-ipod-atom"], max = 1 },
+  { flags = ["keep-metadata", "no-metadata"], max = 1 },
+  { flags = ["quality", "vb"], max = 1 },
+  { flags = ["multi-pass", "no-multi-pass"], max = 1 },
+  { flags = ["turbo", "no-turbo"], max = 1 },
+  { flags = ["hdr-dynamic-metadata", "no-hdr-dynamic-metadata"], max = 1 },
+  { flags = ["enable-hw-decoding", "disable-hw-decoding"], max = 1 },
+  { flags = ["all-audio", "first-audio"], max = 1 },
+  { flags = ["keep-aname", "no-keep-aname"], max = 1 },
+  { flags = ["display-width", "pixel-aspect"], max = 1 },
+  { flags = ["keep-display-aspect", "no-keep-display-aspect"], max = 1 },
+  { flags = ["itu-par", "no-itu-par"], max = 1 },
+  { flags = ["comb-detect", "no-comb-detect"], max = 1 },
+  { flags = ["deinterlace", "no-deinterlace"], max = 1 },
+  { flags = ["bwdif", "no-bwdif"], max = 1 },
+  { flags = ["decomb", "no-decomb"], max = 1 },
+  { flags = ["detelecine", "no-detelecine"], max = 1 },
+  { flags = ["hqdn3d", "no-hqdn3d"], max = 1 },
+  { flags = ["nlmeans", "no-nlmeans"], max = 1 },
+  { flags = ["chroma-smooth", "no-chroma-smooth"], max = 1 },
+  { flags = ["unsharp", "no-unsharp"], max = 1 },
+  { flags = ["lapsharp", "no-lapsharp"], max = 1 },
+  { flags = ["deblock", "no-deblock"], max = 1 },
+  { flags = ["grayscale", "no-grayscale"], max = 1 },
+  { flags = ["all-subtitles", "first-subtitle"], max = 1 },
+  { flags = ["keep-subname", "no-keep-subname"], max = 1 },
+  { flags = ["enable-qsv-decoding", "disable-qsv-decoding"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+properties = { output = { type = "string", minLength = 1 }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string", minLength = 1 }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }

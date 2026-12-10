@@ -1,0 +1,904 @@
+# English catalog for ncly handbrake.
+
+["handbrake.summary"]
+description = "Help summary for ncly handbrake."
+other = "Scan, transcode, and manage presets for video files with HandBrakeCLI"
+
+["handbrake.command.preset"]
+description = "Help summary for ncly handbrake preset."
+other = "List and export HandBrake presets"
+
+["handbrake.command.encoder"]
+description = "Help summary for ncly handbrake encoder."
+other = "Inspect supported options of a HandBrake video encoder"
+
+["handbrake.command.queue"]
+description = "Help summary for ncly handbrake queue."
+other = "Run HandBrake encode queue files"
+
+["handbrake.command.scan"]
+description = "Help summary for ncly handbrake scan."
+other = "Scan a media file or disc source for titles, tracks, and chapters"
+
+["handbrake.command.preset.list"]
+description = "Help summary for ncly handbrake preset list."
+other = "List built-in and imported HandBrake presets"
+
+["handbrake.command.preset.export"]
+description = "Help summary for ncly handbrake preset export."
+other = "Build a HandBrake preset JSON document from options"
+
+["handbrake.command.preset.write"]
+description = "Help summary for ncly handbrake preset write."
+other = "Write a HandBrake preset JSON document to a file"
+
+["handbrake.command.encoder.presets"]
+description = "Help summary for ncly handbrake encoder presets."
+other = "List supported speed presets for a video encoder"
+
+["handbrake.command.encoder.tunes"]
+description = "Help summary for ncly handbrake encoder tunes."
+other = "List supported tune settings for a video encoder"
+
+["handbrake.command.encoder.profiles"]
+description = "Help summary for ncly handbrake encoder profiles."
+other = "List supported codec profiles for a video encoder"
+
+["handbrake.command.encoder.levels"]
+description = "Help summary for ncly handbrake encoder levels."
+other = "List supported codec levels for a video encoder"
+
+["handbrake.command.queue.run"]
+description = "Help summary for ncly handbrake queue run."
+other = "Execute all jobs in a HandBrake JSON queue file"
+
+["handbrake.command.encode"]
+description = "Help summary for ncly handbrake encode."
+other = "Transcode a video source into MP4, MKV, MOV, or WebM"
+
+["handbrake.arg.input"]
+description = "Help for the input argument."
+other = "Input video file or disc folder"
+
+["handbrake.arg.output"]
+description = "Help for the output argument."
+other = "Path for the resulting file"
+
+["handbrake.arg.preset_name"]
+description = "Help for the preset name argument."
+other = "Name of the exported preset"
+
+["handbrake.arg.encoder"]
+description = "Help for the encoder argument."
+other = "HandBrake video encoder identifier"
+
+["handbrake.arg.queue_file"]
+description = "Help for the queue file argument."
+other = "HandBrake JSON queue file"
+
+["handbrake.flag.preset"]
+description = "Help for --preset."
+other = "Select a case-sensitive HandBrake preset by name"
+
+["handbrake.flag.preset_import_file"]
+description = "Help for --preset-import-file."
+other = "Import presets from a JSON preset file. Repeat for more files"
+
+["handbrake.flag.preset_import_gui"]
+description = "Help for --preset-import-gui."
+other = "Import presets from the HandBrake GUI configuration file"
+
+["handbrake.flag.preset_description"]
+description = "Help for --description."
+other = "Description stored inside the exported preset"
+
+["handbrake.flag.no_dvdnav"]
+description = "Help for --no-dvdnav."
+other = "Disable dvdnav when reading DVD sources"
+
+["handbrake.flag.handbrake_verbose"]
+description = "Help for --handbrake-verbose."
+other = "HandBrakeCLI logging level from 0 to 2"
+
+["handbrake.flag.scan_title"]
+description = "Help for --title on scan."
+other = "Title number to scan, or 0 for all titles"
+
+["handbrake.flag.title"]
+description = "Help for --title on encode."
+other = "Source title number to encode"
+
+["handbrake.flag.main_feature"]
+description = "Help for --main-feature."
+other = "Detect and select the main feature title"
+
+["handbrake.flag.min_duration"]
+description = "Help for --min-duration."
+other = "Ignore titles shorter than this many seconds"
+
+["handbrake.flag.max_duration"]
+description = "Help for --max-duration."
+other = "Ignore titles longer than this many seconds"
+
+["handbrake.flag.keep_duplicate_titles"]
+description = "Help for --keep-duplicate-titles."
+other = "Keep duplicate Blu-ray titles while scanning"
+
+["handbrake.flag.chapters"]
+description = "Help for --chapters."
+other = "Chapter number or range such as 1-3"
+
+["handbrake.flag.angle"]
+description = "Help for --angle."
+other = "Video angle number for DVD or Blu-ray sources"
+
+["handbrake.flag.previews"]
+description = "Help for --previews."
+other = "Preview count and disk flag in count:0 or count:1 form"
+
+["handbrake.flag.start_at_preview"]
+description = "Help for --start-at-preview."
+other = "Start encoding at this preview index"
+
+["handbrake.flag.start_at"]
+description = "Help for --start-at."
+other = "Start offset as seconds:N, frames:N, or pts:N"
+
+["handbrake.flag.stop_at"]
+description = "Help for --stop-at."
+other = "Stop duration as seconds:N, frames:N, or pts:N matching --start-at units"
+
+["handbrake.flag.format"]
+description = "Help for --format."
+other = "Output container format"
+
+["handbrake.flag.markers"]
+description = "Help for --markers."
+other = "Include chapter markers in the output"
+
+["handbrake.flag.no_markers"]
+description = "Help for --no-markers."
+other = "Disable preset chapter markers"
+
+["handbrake.flag.optimize"]
+description = "Help for --optimize."
+other = "Optimize MP4 output for HTTP fast-start streaming"
+
+["handbrake.flag.no_optimize"]
+description = "Help for --no-optimize."
+other = "Disable preset MP4 fast-start optimization"
+
+["handbrake.flag.ipod_atom"]
+description = "Help for --ipod-atom."
+other = "Add iPod 5G compatibility atom to MP4 output"
+
+["handbrake.flag.no_ipod_atom"]
+description = "Help for --no-ipod-atom."
+other = "Disable preset iPod 5G atom"
+
+["handbrake.flag.align_av"]
+description = "Help for --align-av."
+other = "Pad audio or video start so streams align"
+
+["handbrake.flag.keep_metadata"]
+description = "Help for --keep-metadata."
+other = "Preserve source metadata in the output"
+
+["handbrake.flag.no_metadata"]
+description = "Help for --no-metadata."
+other = "Disable preset metadata preservation"
+
+["handbrake.flag.inline_parameter_sets"]
+description = "Help for --inline-parameter-sets."
+other = "Insert SPS and PPS parameter sets before each IDR frame"
+
+["handbrake.flag.encoder"]
+description = "Help for --encoder."
+other = "Video encoder codec"
+
+["handbrake.flag.encoder_preset"]
+description = "Help for --encoder-preset."
+other = "Encoder speed and efficiency preset"
+
+["handbrake.flag.encoder_tune"]
+description = "Help for --encoder-tune."
+other = "Encoder content tune setting"
+
+["handbrake.flag.encoder_profile"]
+description = "Help for --encoder-profile."
+other = "Video codec profile"
+
+["handbrake.flag.encoder_level"]
+description = "Help for --encoder-level."
+other = "Video codec level"
+
+["handbrake.flag.encopts"]
+description = "Help for --encopts."
+other = "Advanced encoder options in key=value:key2=value2 format"
+
+["handbrake.flag.quality"]
+description = "Help for --quality."
+other = "Constant video quality RF value"
+
+["handbrake.flag.vb"]
+description = "Help for --vb."
+other = "Target average video bitrate in kbit/s"
+
+["handbrake.flag.multi_pass"]
+description = "Help for --multi-pass."
+other = "Enable multi-pass bitrate encoding"
+
+["handbrake.flag.no_multi_pass"]
+description = "Help for --no-multi-pass."
+other = "Disable multi-pass encoding"
+
+["handbrake.flag.turbo"]
+description = "Help for --turbo."
+other = "Use fast turbo first pass for multi-pass x264 or x265"
+
+["handbrake.flag.no_turbo"]
+description = "Help for --no-turbo."
+other = "Disable turbo first pass"
+
+["handbrake.flag.rate"]
+description = "Help for --rate."
+other = "Video frame rate between 1 and 1000"
+
+["handbrake.flag.rate_mode"]
+description = "Help for --rate-mode."
+other = "Frame rate control mode: vfr, cfr, or pfr"
+
+["handbrake.flag.hdr_dynamic_metadata"]
+description = "Help for --hdr-dynamic-metadata."
+other = "Preserve HDR10+, Dolby Vision, or all dynamic metadata"
+
+["handbrake.flag.no_hdr_dynamic_metadata"]
+description = "Help for --no-hdr-dynamic-metadata."
+other = "Disable HDR dynamic metadata passthrough"
+
+["handbrake.flag.enable_hw_decoding"]
+description = "Help for --enable-hw-decoding."
+other = "Enable NVDec or QSV hardware video decoding"
+
+["handbrake.flag.disable_hw_decoding"]
+description = "Help for --disable-hw-decoding."
+other = "Force software video decoding"
+
+["handbrake.flag.audio_lang_list"]
+description = "Help for --audio-lang-list."
+other = "Comma-separated ISO 639-2 audio languages or any"
+
+["handbrake.flag.all_audio"]
+description = "Help for --all-audio."
+other = "Select all audio tracks matching the language list"
+
+["handbrake.flag.first_audio"]
+description = "Help for --first-audio."
+other = "Select the first audio track matching the language list"
+
+["handbrake.flag.audio"]
+description = "Help for --audio."
+other = "Comma-separated audio track numbers or none"
+
+["handbrake.flag.aencoder"]
+description = "Help for --aencoder."
+other = "Comma-separated audio encoders or copy:<codec> passthrough values"
+
+["handbrake.flag.audio_copy_mask"]
+description = "Help for --audio-copy-mask."
+other = "Comma-separated audio codecs permitted for copy passthrough"
+
+["handbrake.flag.audio_fallback"]
+description = "Help for --audio-fallback."
+other = "Fallback audio encoder when passthrough is unavailable"
+
+["handbrake.flag.ab"]
+description = "Help for --ab."
+other = "Comma-separated audio bitrates in kbit/s"
+
+["handbrake.flag.aq"]
+description = "Help for --aq."
+other = "Comma-separated audio quality values"
+
+["handbrake.flag.ac"]
+description = "Help for --ac."
+other = "Comma-separated audio compression levels"
+
+["handbrake.flag.mixdown"]
+description = "Help for --mixdown."
+other = "Comma-separated audio channel mixdowns"
+
+["handbrake.flag.normalize_mix"]
+description = "Help for --normalize-mix."
+other = "Comma-separated 0 or 1 mix normalization flags"
+
+["handbrake.flag.arate"]
+description = "Help for --arate."
+other = "Comma-separated audio sample rates in kHz or auto"
+
+["handbrake.flag.drc"]
+description = "Help for --drc."
+other = "Comma-separated dynamic range compression values from 1.0 to 4.0"
+
+["handbrake.flag.gain"]
+description = "Help for --gain."
+other = "Comma-separated audio gain adjustments in dB"
+
+["handbrake.flag.adither"]
+description = "Help for --adither."
+other = "Comma-separated audio dither methods"
+
+["handbrake.flag.keep_aname"]
+description = "Help for --keep-aname."
+other = "Preserve source audio track names"
+
+["handbrake.flag.no_keep_aname"]
+description = "Help for --no-keep-aname."
+other = "Disable source audio track name passthrough"
+
+["handbrake.flag.automatic_naming_behaviour"]
+description = "Help for --automatic-naming-behaviour."
+other = "Automatic audio track naming mode"
+
+["handbrake.flag.aname"]
+description = "Help for --aname."
+other = "Comma-separated audio track names"
+
+["handbrake.flag.width"]
+description = "Help for --width."
+other = "Output storage width in pixels"
+
+["handbrake.flag.height"]
+description = "Help for --height."
+other = "Output storage height in pixels"
+
+["handbrake.flag.max_width"]
+description = "Help for --max-width."
+other = "Maximum output width in pixels"
+
+["handbrake.flag.max_height"]
+description = "Help for --max-height."
+other = "Maximum output height in pixels"
+
+["handbrake.flag.crop_mode"]
+description = "Help for --crop-mode."
+other = "Cropping mode: auto, conservative, none, or custom"
+
+["handbrake.flag.crop"]
+description = "Help for --crop."
+other = "Custom crop edges as top:bottom:left:right pixels"
+
+["handbrake.flag.crop_threshold_pixels"]
+description = "Help for --crop-threshold-pixels."
+other = "Pixel difference threshold for smart crop"
+
+["handbrake.flag.crop_threshold_frames"]
+description = "Help for --crop-threshold-frames."
+other = "Frame count threshold for smart crop"
+
+["handbrake.flag.anamorphic"]
+description = "Help for --anamorphic."
+other = "Anamorphic pixel aspect mode: none, auto, loose, or custom"
+
+["handbrake.flag.display_width"]
+description = "Help for --display-width."
+other = "Display width in pixels for custom anamorphic"
+
+["handbrake.flag.keep_display_aspect"]
+description = "Help for --keep-display-aspect."
+other = "Preserve display aspect ratio under custom anamorphic"
+
+["handbrake.flag.no_keep_display_aspect"]
+description = "Help for --no-keep-display-aspect."
+other = "Disable preset keep-display-aspect"
+
+["handbrake.flag.pixel_aspect"]
+description = "Help for --pixel-aspect."
+other = "Pixel aspect ratio as x:y for custom anamorphic"
+
+["handbrake.flag.itu_par"]
+description = "Help for --itu-par."
+other = "Use wider ITU pixel aspect values"
+
+["handbrake.flag.no_itu_par"]
+description = "Help for --no-itu-par."
+other = "Disable preset ITU pixel aspect values"
+
+["handbrake.flag.modulus"]
+description = "Help for --modulus."
+other = "Storage dimension alignment modulus in pixels"
+
+["handbrake.flag.color_range"]
+description = "Help for --color-range."
+other = "Output color range: auto, limited, or full"
+
+["handbrake.flag.color_matrix"]
+description = "Help for --color-matrix."
+other = "Output color matrix override without conversion"
+
+["handbrake.flag.comb_detect"]
+description = "Help for --comb-detect."
+other = "Comb detection preset, custom string, or default"
+
+["handbrake.flag.no_comb_detect"]
+description = "Help for --no-comb-detect."
+other = "Disable preset comb-detect filter"
+
+["handbrake.flag.deinterlace"]
+description = "Help for --deinterlace."
+other = "Yadif deinterlace preset, custom string, or default"
+
+["handbrake.flag.no_deinterlace"]
+description = "Help for --no-deinterlace."
+other = "Disable preset deinterlace filter"
+
+["handbrake.flag.bwdif"]
+description = "Help for --bwdif."
+other = "Bwdif deinterlace preset, custom string, or default"
+
+["handbrake.flag.no_bwdif"]
+description = "Help for --no-bwdif."
+other = "Disable preset bwdif filter"
+
+["handbrake.flag.decomb"]
+description = "Help for --decomb."
+other = "Decomb filter preset, custom string, or default"
+
+["handbrake.flag.no_decomb"]
+description = "Help for --no-decomb."
+other = "Disable preset decomb filter"
+
+["handbrake.flag.detelecine"]
+description = "Help for --detelecine."
+other = "Detelecine filter custom string or default"
+
+["handbrake.flag.no_detelecine"]
+description = "Help for --no-detelecine."
+other = "Disable preset detelecine filter"
+
+["handbrake.flag.hqdn3d"]
+description = "Help for --hqdn3d."
+other = "HQDN3D denoise preset, custom string, or default"
+
+["handbrake.flag.no_hqdn3d"]
+description = "Help for --no-hqdn3d."
+other = "Disable preset hqdn3d filter"
+
+["handbrake.flag.nlmeans"]
+description = "Help for --nlmeans."
+other = "NLMeans denoise preset, custom string, or default"
+
+["handbrake.flag.no_nlmeans"]
+description = "Help for --no-nlmeans."
+other = "Disable preset NLMeans filter"
+
+["handbrake.flag.nlmeans_tune"]
+description = "Help for --nlmeans-tune."
+other = "Content tune for NLMeans presets"
+
+["handbrake.flag.chroma_smooth"]
+description = "Help for --chroma-smooth."
+other = "Chroma smooth preset, custom string, or default"
+
+["handbrake.flag.no_chroma_smooth"]
+description = "Help for --no-chroma-smooth."
+other = "Disable preset chroma smooth filter"
+
+["handbrake.flag.chroma_smooth_tune"]
+description = "Help for --chroma-smooth-tune."
+other = "Tune for chroma smooth presets"
+
+["handbrake.flag.unsharp"]
+description = "Help for --unsharp."
+other = "Unsharp sharpen preset, custom string, or default"
+
+["handbrake.flag.no_unsharp"]
+description = "Help for --no-unsharp."
+other = "Disable preset unsharp filter"
+
+["handbrake.flag.unsharp_tune"]
+description = "Help for --unsharp-tune."
+other = "Tune for unsharp presets"
+
+["handbrake.flag.lapsharp"]
+description = "Help for --lapsharp."
+other = "Lapsharp sharpen preset, custom string, or default"
+
+["handbrake.flag.no_lapsharp"]
+description = "Help for --no-lapsharp."
+other = "Disable preset lapsharp filter"
+
+["handbrake.flag.lapsharp_tune"]
+description = "Help for --lapsharp-tune."
+other = "Tune for lapsharp presets"
+
+["handbrake.flag.deblock"]
+description = "Help for --deblock."
+other = "Deblock filter preset, custom string, or default"
+
+["handbrake.flag.no_deblock"]
+description = "Help for --no-deblock."
+other = "Disable preset deblock filter"
+
+["handbrake.flag.deblock_tune"]
+description = "Help for --deblock-tune."
+other = "Tune for deblock presets"
+
+["handbrake.flag.rotate"]
+description = "Help for --rotate."
+other = "Rotate and flip specification or default"
+
+["handbrake.flag.pad"]
+description = "Help for --pad."
+other = "Border padding specification"
+
+["handbrake.flag.colorspace"]
+description = "Help for --colorspace."
+other = "Colorspace conversion preset or custom specification"
+
+["handbrake.flag.grayscale"]
+description = "Help for --grayscale."
+other = "Encode video in grayscale"
+
+["handbrake.flag.no_grayscale"]
+description = "Help for --no-grayscale."
+other = "Disable preset grayscale filter"
+
+["handbrake.flag.subtitle_lang_list"]
+description = "Help for --subtitle-lang-list."
+other = "Comma-separated ISO 639-2 subtitle languages"
+
+["handbrake.flag.all_subtitles"]
+description = "Help for --all-subtitles."
+other = "Select all subtitle tracks matching the language list"
+
+["handbrake.flag.first_subtitle"]
+description = "Help for --first-subtitle."
+other = "Select the first subtitle track matching the language list"
+
+["handbrake.flag.subtitle"]
+description = "Help for --subtitle."
+other = "Comma-separated subtitle tracks, scan, or none"
+
+["handbrake.flag.keep_subname"]
+description = "Help for --keep-subname."
+other = "Preserve source subtitle track names"
+
+["handbrake.flag.no_keep_subname"]
+description = "Help for --no-keep-subname."
+other = "Disable source subtitle track name passthrough"
+
+["handbrake.flag.subname"]
+description = "Help for --subname."
+other = "Comma-separated subtitle track names"
+
+["handbrake.flag.subtitle_forced"]
+description = "Help for --subtitle-forced."
+other = "Comma-separated forced subtitle track indexes or default"
+
+["handbrake.flag.subtitle_burned"]
+description = "Help for --subtitle-burned."
+other = "Burn subtitle track index, native, none, or default"
+
+["handbrake.flag.subtitle_default"]
+description = "Help for --subtitle-default."
+other = "Default subtitle track index, none, or default"
+
+["handbrake.flag.native_language"]
+description = "Help for --native-language."
+other = "ISO 639-2 preferred native language"
+
+["handbrake.flag.native_dub"]
+description = "Help for --native-dub."
+other = "Prefer native-language audio track over subtitles"
+
+["handbrake.flag.srt_file"]
+description = "Help for --srt-file."
+other = "External SRT subtitle file. Repeat for more files"
+
+["handbrake.flag.srt_codeset"]
+description = "Help for --srt-codeset."
+other = "Comma-separated character codesets for SRT files"
+
+["handbrake.flag.srt_offset"]
+description = "Help for --srt-offset."
+other = "Comma-separated SRT offsets in milliseconds"
+
+["handbrake.flag.srt_lang"]
+description = "Help for --srt-lang."
+other = "Comma-separated ISO 639-2 languages for SRT files"
+
+["handbrake.flag.srt_default"]
+description = "Help for --srt-default."
+other = "1-based SRT track index to mark default, or default"
+
+["handbrake.flag.srt_burn"]
+description = "Help for --srt-burn."
+other = "1-based SRT track index to burn into video, or default"
+
+["handbrake.flag.ssa_file"]
+description = "Help for --ssa-file."
+other = "External SSA or ASS subtitle file. Repeat for more files"
+
+["handbrake.flag.ssa_offset"]
+description = "Help for --ssa-offset."
+other = "Comma-separated SSA offsets in milliseconds"
+
+["handbrake.flag.ssa_lang"]
+description = "Help for --ssa-lang."
+other = "Comma-separated ISO 639-2 languages for SSA files"
+
+["handbrake.flag.ssa_default"]
+description = "Help for --ssa-default."
+other = "1-based SSA track index to mark default, or default"
+
+["handbrake.flag.ssa_burn"]
+description = "Help for --ssa-burn."
+other = "1-based SSA track index to burn into video, or default"
+
+["handbrake.flag.enable_qsv_decoding"]
+description = "Help for --enable-qsv-decoding."
+other = "Allow Intel QSV hardware video decoding"
+
+["handbrake.flag.disable_qsv_decoding"]
+description = "Help for --disable-qsv-decoding."
+other = "Disable Intel QSV hardware video decoding"
+
+["handbrake.flag.qsv_async_depth"]
+description = "Help for --qsv-async-depth."
+other = "Intel QSV asynchronous pipeline depth"
+
+["handbrake.flag.qsv_adapter"]
+description = "Help for --qsv-adapter."
+other = "Intel QSV graphics adapter index"
+
+["handbrake.flag.force"]
+description = "Help for --force."
+other = "Confirm overwriting an existing output file"
+
+# Messages, hints, confirmations, and human output.
+
+["handbrake.error.prerequisite"]
+description = "HandBrakeCLI is missing from PATH."
+other = "HandBrakeCLI is not installed or not in PATH."
+
+["handbrake.hint.prerequisite"]
+description = "How to install HandBrakeCLI."
+other = "Install HandBrakeCLI with your package manager."
+
+["handbrake.error.file"]
+description = "Missing input or companion file. Path is quoted."
+other = "Cannot find {{.Path}}."
+
+["handbrake.hint.file"]
+description = "Fix for a missing file."
+other = "Check that the file exists and pass its correct path."
+
+["handbrake.error.no_title"]
+description = "HandBrakeCLI found no readable title."
+other = "HandBrakeCLI found no valid title in the source."
+
+["handbrake.hint.no_title"]
+description = "Fix when no valid title is found."
+other = "Check that the source is valid media, or lower --min-duration."
+
+["handbrake.error.invalid_preset"]
+description = "Named HandBrake preset was not found."
+other = "The HandBrake preset was not found."
+
+["handbrake.hint.invalid_preset"]
+description = "Fix for an unknown preset."
+other = "Run ncly handbrake preset list to see exact case-sensitive preset names."
+
+["handbrake.error.preset_import"]
+description = "HandBrakeCLI could not import preset JSON."
+other = "HandBrakeCLI could not import the preset file."
+
+["handbrake.hint.preset_import"]
+description = "Fix for a failed preset import."
+other = "Provide a valid HandBrake JSON preset file or create one with ncly handbrake preset write."
+
+["handbrake.error.invalid_queue"]
+description = "HandBrakeCLI queue file is invalid."
+other = "The HandBrake queue file is missing required fields or invalid JSON."
+
+["handbrake.hint.invalid_queue"]
+description = "Fix for an invalid queue file."
+other = "Provide a JSON array of HandBrake queue job objects with Source.Path and Destination.File."
+
+["handbrake.error.incompatible"]
+description = "Conflicting HandBrake options or codec/container pair."
+other = "The selected HandBrake options or codec and container are incompatible."
+
+["handbrake.hint.incompatible"]
+description = "Fix for incompatible options."
+other = "Choose a compatible container, encoder, and anamorphic option combination."
+
+["handbrake.error.hardware"]
+description = "Hardware acceleration device initialization failed."
+other = "Hardware acceleration is unavailable on this host."
+
+["handbrake.hint.hardware"]
+description = "Fix when hardware acceleration fails."
+other = "Use a software encoder such as x264 or x265_10bit, or check host GPU driver access."
+
+["handbrake.error.encode"]
+description = "HandBrakeCLI failed while encoding."
+other = "HandBrakeCLI failed to complete the encode."
+
+["handbrake.hint.encode"]
+description = "Fix after an encode failure."
+other = "Check the source media, encoder preset values, and destination permissions before retrying."
+
+["handbrake.error.usage"]
+description = "Rejected HandBrakeCLI arguments without a specific field."
+other = "The HandBrake operation has invalid arguments or options."
+
+["handbrake.error.usage_detail"]
+description = "Rejected HandBrakeCLI arguments with detail."
+other = "Invalid HandBrake arguments: {{.Detail}}"
+
+["handbrake.error.field"]
+description = "Invalid value for a named field."
+other = "Invalid value for {{.Field}}."
+
+["handbrake.hint.usage"]
+description = "Generic usage fix naming the command."
+other = "Run ncly describe {{.Command}} to see valid arguments and options."
+
+["handbrake.error.runtime"]
+description = "Unexpected HandBrakeCLI failure."
+other = "The HandBrake operation could not finish."
+
+["handbrake.hint.runtime"]
+description = "Generic runtime failure fix."
+other = "Check the inputs and destination before running the operation again."
+
+["handbrake.hint.required"]
+description = "Fix for a missing required value."
+other = "Provide a value for {{.Field}}."
+
+["handbrake.hint.integer"]
+description = "Fix for an invalid integer."
+other = "Give {{.Field}} a whole number."
+
+["handbrake.hint.number"]
+description = "Fix for an invalid decimal number."
+other = "Give {{.Field}} a finite number."
+
+["handbrake.hint.positive"]
+description = "Fix for a number below 1."
+other = "Give {{.Field}} a whole number of 1 or greater."
+
+["handbrake.hint.non_negative"]
+description = "Fix for a negative integer."
+other = "Give {{.Field}} a whole number of 0 or greater."
+
+["handbrake.hint.range"]
+description = "Fix for a value outside inclusive bounds."
+other = "Give {{.Field}} a value from {{.Min}} to {{.Max}}."
+
+["handbrake.hint.choices"]
+description = "Fix for an unsupported choice."
+other = "Choose one of these values for {{.Field}}: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["handbrake.hint.nul"]
+description = "Fix for a NUL byte in arguments."
+other = "Use arguments and options without NUL bytes."
+
+["handbrake.hint.input_source"]
+description = "Fix for an inaccessible input source."
+other = "Give {{.Field}} the path to a readable media file or disc folder."
+
+["handbrake.hint.regular"]
+description = "Fix for a non-regular file path."
+other = "Give {{.Field}} the path to a readable regular file."
+
+["handbrake.hint.output_file"]
+description = "Fix for an invalid output file path."
+other = "Choose a regular local file path for {{.Field}}."
+
+["handbrake.hint.output_directory"]
+description = "Fix for a missing or invalid output parent directory."
+other = "Choose an output path inside an existing, accessible directory."
+
+["handbrake.hint.same_path"]
+description = "Fix when input and output are identical."
+other = "Choose an output path different from the input path."
+
+["handbrake.hint.encoder"]
+description = "Fix for an unknown video encoder."
+other = "Use a supported video encoder listed by ncly describe handbrake encode."
+
+["handbrake.hint.format"]
+description = "Fix for an unknown container format."
+other = "Choose av_mp4, av_mov, av_mkv, or av_webm for --format."
+
+["handbrake.hint.aencoder"]
+description = "Fix for an unknown audio encoder."
+other = "Use a supported audio encoder or copy:<codec> value."
+
+["handbrake.hint.chapters"]
+description = "Fix for an invalid chapter specification."
+other = "Pass --chapters as a 1-based chapter number or start-end range such as 1-3."
+
+["handbrake.hint.previews"]
+description = "Fix for an invalid --previews value."
+other = "Pass --previews as count:0 or count:1, such as 10:0."
+
+["handbrake.hint.time_offset"]
+description = "Fix for an invalid --start-at or --stop-at value."
+other = "Use seconds:N, frames:N, or pts:N with a non-negative integer."
+
+["handbrake.hint.time_unit_match"]
+description = "Fix for mismatched --start-at and --stop-at units."
+other = "Use the same unit (seconds, frames, or pts) for both --start-at and --stop-at."
+
+["handbrake.hint.crop"]
+description = "Fix for an invalid --crop specification."
+other = "Pass --crop as four non-negative integers top:bottom:left:right."
+
+["handbrake.hint.pixel_aspect"]
+description = "Fix for an invalid --pixel-aspect specification."
+other = "Pass --pixel-aspect as positive integers x:y, such as 1:1."
+
+["handbrake.confirm.overwrite"]
+description = "Interactive prompt before overwriting an existing file."
+other = "Overwrite the existing output file?"
+
+["handbrake.confirm.required"]
+description = "Error when overwrite needs confirmation in non-interactive mode."
+other = "The destination file already exists and requires confirmation to overwrite."
+
+["handbrake.confirm.declined"]
+description = "Error when the user declines an interactive confirmation."
+other = "Operation cancelled before overwriting the output file."
+
+["handbrake.confirm.hint"]
+description = "Hint for passing --force to confirm overwrite."
+other = "Pass --force to overwrite existing output files."
+
+["handbrake.confirm.output"]
+description = "Fact label for the destination path in a confirmation prompt."
+other = "Output"
+
+["handbrake.confirm.choices"]
+description = "Confirmation choices suffix."
+other = "[y/N]"
+
+["handbrake.confirm.yes"]
+description = "Accepted affirmative answer for confirmation."
+other = "y"
+
+["handbrake.pending.execute"]
+description = "Dry-run pending check for HandBrakeCLI execution."
+other = "HandBrakeCLI will run and write the output file."
+
+["handbrake.pending.confirm"]
+description = "Dry-run pending check for overwrite confirmation."
+other = "Overwriting an existing destination requires --force or confirmation."
+
+["handbrake.text.planned"]
+description = "Human dry-run output line."
+other = "Planned output: {{.Path}}"
+
+["handbrake.text.wrote"]
+description = "Human success line for a written file."
+other = "Wrote {{.Path}} ({{.Bytes}} bytes)"
+
+["handbrake.text.scan_title"]
+description = "Human output line for one scanned title."
+other = "Title {{.Index}}: {{.Name}} ({{.Width}}x{{.Height}}, {{.Duration}}s, {{.Codec}})"
+
+["handbrake.text.preset"]
+description = "Human output line for one listed preset."
+other = "{{.Category}}{{.Name}}"
+
+["handbrake.text.exported"]
+description = "Human success line for exported preset JSON."
+other = "Exported preset {{.Name}}"
+
+["handbrake.text.queue_done"]
+description = "Human success line after queue execution."
+one = "Completed queue {{.Queue}} (1 output)"
+other = "Completed queue {{.Queue}} ({{.Count}} outputs)"

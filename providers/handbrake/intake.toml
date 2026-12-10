@@ -1,0 +1,210 @@
+# Intake record for HandBrakeCLI (1.11.2 / 20260607133641-9eb6c9368-makepkg).
+# Facts come from the live HandBrakeCLI 1.11.2 binary, HandBrakeCLI --help, and pacman -Qi handbrake-cli.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity, access, and package: HandBrakeCLI lives at /usr/bin/HandBrakeCLI from Arch package handbrake-cli 1.11.2-1 (GPL-2.0-only, https://handbrake.fr/). It runs locally with no account, API key, login, or payment (access = open). No man page is installed (man HandBrakeCLI exits 16)."
+source = "pacman -Qi handbrake-cli, HandBrakeCLI --json --version, and man HandBrakeCLI"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "package metadata, JSON Version block, and man exit status"
+
+[[facts]]
+kind = "sourced"
+statement = "Version probe limitation on Arch Linux: HandBrakeCLI --version prints 'HandBrake 20260607133641-9eb6c9368-makepkg' on stdout with no dotted version number, and HandBrakeCLI --json --version emits Version.{Major:1,Minor:11,Point:2} plus the same non-dotted VersionString. Because sdk/runner.CheckProgram requires a dotted [0-9]+(\\.[0-9]+)+ match when manifest programs.<name>.version is set, [programs.HandBrakeCLI] omits version and checks executable presence and install commands, matching manifest.md."
+source = "HandBrakeCLI --version, HandBrakeCLI --json --version, and sdk/runner/check.go"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "version stdout/stderr outputs and sdk/runner versionPattern"
+
+[[facts]]
+kind = "sourced"
+statement = "Help surface: HandBrakeCLI --help documents 163 unique long flags across 9 sections (General, Source, Destination, Video, Audio, Picture, Filters, Subtitles, Intel Quick Sync Video) and no subcommands. Usage syntax is: HandBrakeCLI [options] -i <source> -o <destination>."
+source = "HandBrakeCLI --help"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "all 752 lines of HandBrakeCLI --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Upkeep and duplicate flags: --help (-h) and --version are tool upkeep. --denoise is explicitly documented as 'Legacy alias for --hqdn3d' (duplicate)."
+source = "HandBrakeCLI --help"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "General Options and Filters Options sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Stream routing and stdout volume: --preset-list and --encoder-{preset,tune,profile,level}-list write their lists to stderr, leaving stdout nearly empty. --json emits labeled JSON blocks on stdout ('Version: {...}', 'JSON Title Set: {...}', and repeated 'Progress: {...}' blocks during encoding). Plain encoding also streams progress lines to stdout, which can exceed sdk/wrap's 1 MB default limit on long encodes (contract/wrap.md:26), so encode and queue calls set DiscardStdout and a 16 MB stderr capture limit."
+source = "HandBrakeCLI --help and live stream-separation experiments"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "separated stdout/stderr captures of --version, --preset-list, --encoder-preset-list, --scan, and encode"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON scan contract: HandBrakeCLI --json -i <source> --scan writes 'Version: {...}' and 'JSON Title Set: {...}' to stdout with MainFeature and TitleList (AngleCount, AudioList, ChapterList, Color, Container, Crop, Duration, FrameRate, Geometry, Index, InterlaceDetected, KeepDuplicateTitles, LooseCrop, Metadata, Name, Path, Playlist, SubtitleList, Type, VideoCodec). Passing -t 0 scans all titles; --main-feature selects the main feature."
+source = "HandBrakeCLI --help and live --json --scan experiments"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "Source Options section and scan-json-all.out"
+
+[[facts]]
+kind = "sourced"
+statement = "Preset and queue contracts: --preset-export <name> prints a JSON object with PresetList, VersionMajor, VersionMinor, VersionMicro to stdout, or writes it to --preset-export-file <path>. --preset-import-file imports custom JSON presets; --preset-import-gui loads ghb/presets.json from user config. --queue-import-file runs an array of queue job objects ([{\"Job\": {...}}]) whose Source.Path and Destination.File identify inputs and outputs."
+source = "HandBrakeCLI --help and live preset/queue experiments"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "General Options section, preset-export-stdout.out, and queue-ok.out"
+
+[[facts]]
+kind = "sourced"
+statement = "Enumerated option values: --format accepts av_mp4|av_mov|av_mkv|av_webm. --encoder accepts svt_av1|svt_av1_10bit|qsv_av1|qsv_av1_10bit|ffv1|x264|x264_10bit|qsv_h264|x265|x265_10bit|x265_12bit|qsv_h265|qsv_h265_10bit|mpeg4|mpeg2|VP8|VP9|VP9_10bit|dnxhr|dnxhr_10bit|ff_prores|theora. --hdr-dynamic-metadata accepts hdr10plus|dolbyvision|all. --enable-hw-decoding accepts nvdec|qsv. --crop-mode accepts auto|conservative|none|custom. --color-range accepts auto|limited|full. --color-matrix accepts 2020|709|601|ntsc|pal. --automatic-naming-behaviour accepts off|unnamed|all. --rate accepts 1..1000. --drc accepts 1.0..4.0. --display-width and --pixel-aspect are mutually exclusive."
+source = "HandBrakeCLI --help"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "Destination, Video, Audio, Picture, Filters, and Subtitles sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and exit-lies gap: HandBrakeCLI exits 0 cleanly on success, exits 2 when no valid title is found ('No title found.'), on an unknown preset ('Invalid preset ...'), or on an invalid/missing queue file ('Error: Invalid queue file ...'), and exits 3 on runtime encode failures ('Encode failed (error 3).'). However, HandBrakeCLI exhibits a major exit-lies gap: it exits 0 on missing input/output flags, unknown flags, incompatible options ('Incompatible options: ...'), invalid video/audio encoders, invalid container formats, incompatible encoder/muxer combinations ('ERROR: Incompatible video encoder ...' + 'Failed to initialize job'), failed preset imports ('Preset import failed, file (...)', 'Failed to load GUI presets file'), unwritable --preset-export-file (silent no-op), and invalid encoder names in --encoder-*-list ('Available ... for (null) encoder:')."
+source = "live HandBrakeCLI 1.11.2 failure experiments"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "all failure probe outputs listed in experiments below"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap compensations: no-machine-output (--preset-list and --encoder-*-list text on stderr are parsed into typed slices, returning RUNTIME on shape drift, with LC_ALL=C); exit-lies (the client inspects stderr patterns, verifies 'Encode done!' and non-empty staged outputs, validates encoder/preset/queue inputs before execution, and rejects '(null)' encoder lists); overwrite safety (encode, preset write, and queue run stage or pre-check destinations, forbid identical input/output paths, and require --force or confirmation before overwriting). No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
+source = "HandBrakeCLI --help and live experiments"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "help text and observed runtime behavior"
+
+[[facts]]
+kind = "sourced"
+statement = "Destructive input-equals-output behavior: HandBrakeCLI accepts identical -i and -o paths without refusing and overwrites the source in place. The client forbids resolved input and output paths from matching."
+source = "live same-path encode experiment"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "OP-5j same.mkv probe"
+
+[[facts]]
+kind = "sourced"
+statement = "Observed option quirks: combining --ipod-atom with --inline-parameter-sets on av_mp4 fails in libavformat ('Could not find tag for codec h264', 'ERROR: muxavformat: avformat_write_header failed!', exit 3), whereas each flag succeeds separately; the client rejects combining both. --encoder-tune-list prints 'none' as a UI sentinel for x264 and x265_10bit, but passing --encoder-tune none on CLI fails encoder initialization (exit 3); callers omit --encoder-tune for default tuning or pass an active tune. --preset-import-gui reads $XDG_CONFIG_HOME/ghb/presets.json and imports custom presets marked with Type 1 (skipping Type 0 built-in entries)."
+source = "live HandBrakeCLI 1.11.2 option quirk probes"
+revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
+read = "diag2 probes for ipod-atom, inline-parameter-sets, encoder-tune none/fastdecode, and XDG ghb/presets.json"
+
+[[experiments]]
+command = "HandBrakeCLI --version"
+result = "exit 0; stdout: 'HandBrake 20260607133641-9eb6c9368-makepkg'; stderr: libhb startup lines and 'HandBrake has exited.'"
+
+[[experiments]]
+command = "HandBrakeCLI --json --version"
+result = "exit 0; stdout: Version JSON block with Version.{Major:1,Minor:11,Point:2} and VersionString '20260607133641-9eb6c9368-makepkg'"
+
+[[experiments]]
+command = "HandBrakeCLI </dev/null"
+result = "exit 0 (exit-lies); stderr: 'Missing input device. Run HandBrakeCLI --help for syntax.'"
+
+[[experiments]]
+command = "HandBrakeCLI --unknown-flag-xyz </dev/null"
+result = "exit 0 (exit-lies); stderr: 'unknown option (--unknown-flag-xyz)'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv </dev/null"
+result = "exit 0 (exit-lies); stderr: 'Missing output file name. Run HandBrakeCLI --help for syntax.'"
+
+[[experiments]]
+command = "HandBrakeCLI -i /nonexistent/path/no-such-file.mkv --scan"
+result = "exit 2; stderr: 'hb_stream_open: open /nonexistent/path/no-such-file.mkv failed', 'scan: unrecognized file type', 'No title found.'"
+
+[[experiments]]
+command = "HandBrakeCLI --json -i bad.mkv -t 0 --scan --min-duration 0"
+result = "exit 2; stdout: Version block only (no JSON Title Set); stderr: 'scan: unrecognized file type', 'No title found.'"
+
+[[experiments]]
+command = "HandBrakeCLI --json -i sample.mkv -t 0 --scan --min-duration 0"
+result = "exit 0; stdout: Version JSON block and JSON Title Set with 1 title, 2 audio tracks (aac eng, ac3 fra), 1 subtitle (srt eng), 2 chapters"
+
+[[experiments]]
+command = "HandBrakeCLI --preset-list"
+result = "exit 0; stdout: 1 byte newline; stderr: 430 lines with categories ending in '/' and 4-space indented preset names with 8-space descriptions"
+
+[[experiments]]
+command = "HandBrakeCLI --encoder-preset-list x264 && HandBrakeCLI --encoder-preset-list nonexistent"
+result = "both exit 0; valid prints 'Available --encoder-preset values for x264 encoder:' + 10 presets on stderr; invalid prints \"Available --encoder-preset values for '(null)' encoder:\" (exit-lies)"
+
+[[experiments]]
+command = "HandBrakeCLI -Z 'H.265 MKV 1080p30' -e x265_10bit -q 20 --preset-export 'Custom HEVC' --preset-export-description 'My custom preset'"
+result = "exit 0; stdout: 129-line JSON object with PresetList[0].PresetName='Custom HEVC' and PresetDescription='My custom preset'"
+
+[[experiments]]
+command = "HandBrakeCLI --preset-export X --preset-export-file /nonexistent_dir_xyz/p.json"
+result = "exit 0 (exit-lies); stderr has no error; destination file is not created"
+
+[[experiments]]
+command = "HandBrakeCLI --preset-import-file /nonexistent/preset.json --preset-list && HandBrakeCLI --preset-import-file bad.json --preset-list"
+result = "both exit 0 (exit-lies); stderr prints 'Preset import failed, file (...)' before listing built-in presets"
+
+[[experiments]]
+command = "HandBrakeCLI --preset-import-gui --preset-list"
+result = "exit 0 (exit-lies when ghb/presets.json absent); stderr prints 'Failed to load GUI presets file' and 'Attempted: ghb/presets.json'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -Z 'No Such Preset'"
+result = "exit 2; stderr: 'Invalid preset No Such Preset' followed by valid preset list; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -e bad_encoder"
+result = "exit 0 (exit-lies); stderr: 'ERROR: Invalid video encoder (bad_encoder)' and 'Failed to initialize job'; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -f bad_fmt"
+result = "exit 0 (exit-lies); stderr: 'ERROR: Invalid container (bad_fmt)' and 'Failed to initialize job'; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -E bad_aenc"
+result = "exit 0 (exit-lies); stderr: 'ERROR: Invalid audio encoder (bad_aenc)' and 'Failed to initialize job'; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.webm -f av_webm -e x264 --min-duration 0"
+result = "exit 0 (exit-lies); stderr: 'ERROR: Incompatible video encoder (H.264 (x264)) for muxer (WebM (avformat))' and 'Failed to initialize job'; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv --custom-anamorphic --display-width 640 --pixel-aspect 1:1 --min-duration 0"
+result = "exit 0 (exit-lies); stderr: 'Incompatible options: --display-width and --pixel-aspect'; output file absent"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o /nonexistent_dir_xyz/out.mkv --min-duration 0"
+result = "exit 3; stderr: 'ERROR: avio_open2 failed, errno -2: Could not write to indicated output file.' and 'Encode failed (error 3).'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv --srt-file /nonexistent/sub.srt --min-duration 0"
+result = "exit 3; stderr: \"ERROR: Could not open the SRT subtitle file '/nonexistent/sub.srt'\" and 'Encode failed (error 3).'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -c 99 --min-duration 0"
+result = "exit 3; stderr: 'ERROR: Invalid chapter start/end indexes' and 'Encode failed (error 3).'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -e x264 --encoder-preset bogus --min-duration 0"
+result = "exit 3; stderr: \"ERROR: Failure to initialise thread 'H.264/AVC encoder (libx264)'\" and 'Encode failed (error 3).'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -e qsv_h265_10bit --enable-hw-decoding qsv --min-duration 0"
+result = "exit 3; stderr: 'No VA display found for device 0.', 'ERROR: hwaccel: failed to create hwdevice', and 'Encode failed (error 3).'"
+
+[[experiments]]
+command = "HandBrakeCLI -i sample.mkv -o out.mkv -e x264 -q 28 --enable-qsv-decoding --qsv-async-depth=4 --qsv-adapter=0 --min-duration 0"
+result = "exit 0; stderr ends with 'Encode done!'; output file created (34236 bytes)"
+
+[[experiments]]
+command = "HandBrakeCLI --queue-import-file /nonexistent/queue.json && HandBrakeCLI --queue-import-file bad.json"
+result = "both exit 2; stderr: 'Error: Invalid queue file <path>'"
+
+[[experiments]]
+command = "HandBrakeCLI --json --queue-import-file queue.json"
+result = "exit 0; stderr ends with 'Encode done!'; stdout ends with WorkDone Error 0; queue-out.mkv created (34236 bytes)"
+
+[[experiments]]
+command = "HandBrakeCLI --json -i sample.mkv -o copy-ok.mkv -a 1,2 -E copy:aac,copy:ac3 -e x264 -q 28 --min-duration 0"
+result = "exit 0; stderr ends with 'Encode done!'; muxed both audio tracks (AAC + AC3 passthru)"
+
+[[experiments]]
+command = "HandBrakeCLI --json -i sample.mkv --scan --previews 3:1 --min-duration 0"
+result = "exit 0; wrote no preview files to cwd, $TMPDIR, or ~/.config/ghb"
+
+[[experiments]]
+command = "HandBrakeCLI -i same.mkv -o same.mkv --min-duration 0"
+result = "exit 0; overwrote same.mkv in place, confirming the client must forbid identical input and output paths"

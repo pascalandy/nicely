@@ -1,0 +1,219 @@
+package client
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+)
+
+type PresetEntry struct {
+	Category    string `json:"category"`
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+}
+
+type PresetListReq struct {
+	ImportFiles []string
+	ImportGUI   bool
+	Verbose     *int
+}
+
+type PresetListResult struct {
+	Presets []PresetEntry `json:"presets"`
+}
+
+type PresetExportReq struct {
+	Name        string
+	Description string
+	Opts        EncodeOpts
+}
+
+type PresetDocument struct {
+	VersionMajor int              `json:"VersionMajor"`
+	VersionMinor int              `json:"VersionMinor"`
+	VersionMicro int              `json:"VersionMicro"`
+	PresetList   []map[string]any `json:"PresetList"`
+}
+
+type PresetExportResult struct {
+	Preset PresetDocument `json:"preset"`
+}
+
+type PresetWriteReq struct {
+	Name        string
+	Description string
+	Output      string
+	Opts        EncodeOpts
+}
+
+type PresetWriteResult struct {
+	Output string `json:"output"`
+	Bytes  int64  `json:"bytes"`
+}
+
+func (c *Client) ListPresets(ctx context.Context, req PresetListReq) (PresetListResult, error) {
+	args := []string{}
+	for _, file := range req.ImportFiles {
+		if err := ValidateRegularFile(file, "preset-import-file"); err != nil {
+			return PresetListResult{}, err
+		}
+		args = append(args, "--preset-import-file", file)
+	}
+	if req.ImportGUI {
+		args = append(args, "--preset-import-gui")
+	}
+	if req.Verbose != nil {
+		if *req.Verbose < 0 || *req.Verbose > 2 {
+			return PresetListResult{}, &UsageError{
+				Name: "handbrake-verbose", HintKey: "range",
+				HintData: map[string]any{"Min": "0", "Max": "2"},
+				Reason:   "handbrake-verbose must be between 0 and 2",
+			}
+		}
+		args = append(args, fmt.Sprintf("--verbose=%d", *req.Verbose))
+	}
+	args = append(args, "--preset-list")
+	raw, err := c.invoke(ctx, "", modeRead, keepStdout, args...)
+	if err != nil {
+		return PresetListResult{}, err
+	}
+	presets, err := parsePresetList(raw.stderr)
+	if err != nil {
+		return PresetListResult{}, err
+	}
+	return PresetListResult{Presets: presets}, nil
+}
+
+func (c *Client) ExportPreset(ctx context.Context, req PresetExportReq) (PresetExportResult, error) {
+	if strings.TrimSpace(req.Name) == "" {
+		return PresetExportResult{}, &UsageError{Name: "name", HintKey: "required", Reason: "preset name is required"}
+	}
+	args, err := BuildEncodeArgs(req.Opts)
+	if err != nil {
+		return PresetExportResult{}, err
+	}
+	args = append(args, "--preset-export", req.Name)
+	if req.Description != "" {
+		args = append(args, "--preset-export-description", req.Description)
+	}
+	raw, err := c.invoke(ctx, "", modeRead, keepStdout, args...)
+	if err != nil {
+		return PresetExportResult{}, err
+	}
+	doc, err := parsePresetDocument(raw.stdout)
+	if err != nil {
+		return PresetExportResult{}, err
+	}
+	return PresetExportResult{Preset: doc}, nil
+}
+
+func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWriteResult, error) {
+	if strings.TrimSpace(req.Name) == "" {
+		return PresetWriteResult{}, &UsageError{Name: "name", HintKey: "required", Reason: "preset name is required"}
+	}
+	args, err := BuildEncodeArgs(req.Opts)
+	if err != nil {
+		return PresetWriteResult{}, err
+	}
+	staged, err := stageOutput(req.Output)
+	if err != nil {
+		return PresetWriteResult{}, err
+	}
+	defer staged.cleanup()
+	args = append(args, "--preset-export", req.Name, "--preset-export-file", staged.path)
+	if req.Description != "" {
+		args = append(args, "--preset-export-description", req.Description)
+	}
+	if _, err := c.invoke(ctx, req.Output, modeRead, discardStdout, args...); err != nil {
+		return PresetWriteResult{}, err
+	}
+	// Verify exported JSON because HandBrakeCLI exits 0 silently on export failure (exit-lies).
+	data, err := os.ReadFile(staged.path)
+	if err != nil || len(data) == 0 {
+		return PresetWriteResult{}, &RuntimeError{Reason: "handbrake wrote no preset file"}
+	}
+	if _, err := parsePresetDocument(data); err != nil {
+		return PresetWriteResult{}, err
+	}
+	size, err := staged.publish()
+	if err != nil {
+		return PresetWriteResult{}, err
+	}
+	return PresetWriteResult{Output: req.Output, Bytes: size}, nil
+}
+
+func parsePresetDocument(raw []byte) (PresetDocument, error) {
+	var doc PresetDocument
+	if err := json.Unmarshal(raw, &doc); err != nil || len(doc.PresetList) == 0 {
+		return PresetDocument{}, malformed("exported preset JSON")
+	}
+	return doc, nil
+}
+
+func parsePresetList(stderr []byte) ([]PresetEntry, error) {
+	text := strings.ReplaceAll(string(stderr), "\r\n", "\n")
+	lines := strings.Split(text, "\n")
+	var (
+		entries    []PresetEntry
+		category   string
+		inCategory bool
+	)
+	for _, raw := range lines {
+		trimmed := strings.TrimSpace(raw)
+		if trimmed == "" || trimmed == "HandBrake has exited." {
+			continue
+		}
+		if _, noise := strings.CutPrefix(trimmed, "["); noise {
+			continue
+		}
+		if _, noise := strings.CutPrefix(trimmed, "Cannot load "); noise {
+			continue
+		}
+		if _, noise := strings.CutPrefix(trimmed, "HandBrake "); noise {
+			continue
+		}
+		if _, noise := strings.CutSuffix(trimmed, "CPUs detected"); noise {
+			continue
+		}
+		indent := leadingSpaces(raw)
+		switch {
+		case indent == 0:
+			if cat, isCat := strings.CutSuffix(trimmed, "/"); isCat {
+				category, inCategory = cat, true
+			} else {
+				category, inCategory = "", false
+				entries = append(entries, PresetEntry{Category: "", Name: trimmed})
+			}
+		case indent == 4:
+			if inCategory {
+				entries = append(entries, PresetEntry{Category: category, Name: trimmed})
+			} else if len(entries) > 0 {
+				appendDescription(&entries[len(entries)-1], trimmed)
+			}
+		case indent >= 8 && len(entries) > 0:
+			appendDescription(&entries[len(entries)-1], trimmed)
+		}
+	}
+	if len(entries) == 0 {
+		return nil, malformed("preset list")
+	}
+	return entries, nil
+}
+
+func appendDescription(entry *PresetEntry, line string) {
+	if entry.Description == "" {
+		entry.Description = line
+		return
+	}
+	entry.Description += " " + line
+}
+
+func leadingSpaces(s string) int {
+	n := 0
+	for n < len(s) && s[n] == ' ' {
+		n++
+	}
+	return n
+}
