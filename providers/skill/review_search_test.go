@@ -42,21 +42,27 @@ type search struct {
 	unique  bool
 }
 
+// shellToken is one word or an unquoted pipe from shellWords.
+type shellToken struct {
+	text string
+	pipe bool
+}
+
 // vetSearch returns the search that command runs, or an error that names
 // what it refuses. command holds the placeholders of the review already
 // filled, and $P stands for providers/demo.
 func vetSearch(command string) (search, error) {
-	words, err := shellWords(command)
+	tokens, err := shellWords(command)
 	if err != nil {
 		return search{}, err
 	}
 	stages := [][]string{nil}
-	for _, w := range words {
-		if w == "|" {
+	for _, tok := range tokens {
+		if tok.pipe {
 			stages = append(stages, nil)
 			continue
 		}
-		stages[len(stages)-1] = append(stages[len(stages)-1], w)
+		stages[len(stages)-1] = append(stages[len(stages)-1], tok.text)
 	}
 	if slices.ContainsFunc(stages, func(stage []string) bool { return len(stage) == 0 }) {
 		return search{}, errors.New("a stage of its pipe is empty")
@@ -123,18 +129,18 @@ func vetAwk(args []string) ([]string, error) {
 	return args, localPaths(args[1:])
 }
 
-// shellWords splits command into words as bash would, with $P as
-// providers/demo. A | outside quotes is a word of its own. It refuses each
-// other character that bash reads outside quotes, such as ; & < > ( ) or a
-// glob. It also refuses a variable other than $P and a command substitution.
-func shellWords(command string) ([]string, error) {
-	var words []string
+// shellWords splits command into tokens as bash would, with $P as
+// providers/demo. Only an unquoted | marks a pipe token; a quoted | stays a
+// literal word. It refuses each other shell operator outside quotes, such as
+// ; & < > ( ) or a glob, and any variable other than $P.
+func shellWords(command string) ([]shellToken, error) {
+	var tokens []shellToken
 	var word strings.Builder
 	inWord := false
 	var quote byte // ' or " inside quotes, else 0
 	flush := func() {
 		if inWord {
-			words = append(words, word.String())
+			tokens = append(tokens, shellToken{text: word.String()})
 			word.Reset()
 			inWord = false
 		}
@@ -170,7 +176,7 @@ func shellWords(command string) ([]string, error) {
 			quote, inWord = c, true
 		case c == '|':
 			flush()
-			words = append(words, "|")
+			tokens = append(tokens, shellToken{text: "|", pipe: true})
 		case strings.IndexByte(";&<>()\\*?[]{}~#!\n\r", c) >= 0:
 			return nil, fmt.Errorf("it holds %q outside quotes", c)
 		default:
@@ -182,10 +188,10 @@ func shellWords(command string) ([]string, error) {
 		return nil, errors.New("it leaves a quote open")
 	}
 	flush()
-	if len(words) == 0 {
+	if len(tokens) == 0 {
 		return nil, errors.New("it holds no command")
 	}
-	return words, nil
+	return tokens, nil
 }
 
 func isNameByte(c byte) bool {

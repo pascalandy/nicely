@@ -109,9 +109,7 @@ func proveReview(in reviewInput) []verdict {
 			continue
 		}
 		titles = append(titles, match[1])
-		for _, c := range reviewCommand.FindAllStringSubmatch(match[2], -1) {
-			commands[match[1]] = append(commands[match[1]], c[1])
-		}
+		commands[match[1]] = append(commands[match[1]], extractReviewCommands(match[2])...)
 	}
 	for title := range in.cases {
 		titles = append(titles, title)
@@ -165,8 +163,8 @@ func (in reviewInput) prove(title string, commands []string) verdict {
 	}
 	var searches []search
 	for _, c := range commands {
-		if !strings.HasPrefix(c, "rg ") && !strings.HasPrefix(c, "awk ") {
-			continue // a command for the reviewer, such as just gitleaks
+		if c == "just gitleaks" {
+			continue // reviewer-only check paired with an rg search
 		}
 		s, err := vetSearch(strings.NewReplacer("<client>", in.glob, "<TOOL>", "DEMO", "<tool>", "demo").Replace(c))
 		if err != nil {
@@ -203,4 +201,23 @@ func (in reviewInput) prove(title string, commands []string) verdict {
 	}
 	move(reported, "")
 	return v
+}
+
+// extractReviewCommands returns every command named in a check bullet,
+// combining known command prefixes with any backtick span right after "Run".
+func extractReviewCommands(body string) []string {
+	var out []string
+	add := func(cmd string) {
+		if cmd != "" && !slices.Contains(out, cmd) {
+			out = append(out, cmd)
+		}
+	}
+	for _, c := range reviewCommand.FindAllStringSubmatch(body, -1) {
+		add(c[1])
+	}
+	for _, m := range reviewRunCommand.FindAllStringSubmatch(body, -1) {
+		add(m[1])
+		add(m[2])
+	}
+	return out
 }
