@@ -49,11 +49,11 @@ Copy this checklist into the pull request, and tick each step or mark it `n/a` w
 
 | [Enforcer](docs/north-star/rules/session.md) | Rules |
 |---|---|
-| `just check` in CI, `just signoff` | Steps 3, 5, and 8, this file's size |
-| `just test` | Commands and flags of step 1, format of step 7, counts above lists, waits for done work |
+| `just check` in CI, `just signoff` | Card steps 3, 5, and 8, this file's size |
+| `just test` | Commands and flags of card step 1, format of card step 7, counts above lists, waits for done work |
 | `sdk/runner`, `sharedstream`, review test | How a child ends, who reads its streams, review searches |
-| An independent reviewer | Other rules, such as steps 2, 4, 6, 7. A card is one pull request. Write the spec first. When its source changes, fix the spec first. [Code](#code) |
-| Nobody | Step 1. Run `lefthook install` per clone. Sign off only through a recipe, not `gh signoff`. After three failures of a check, stop and report |
+| An independent reviewer | Other rules, card steps 2, 4, 6, 7. A card is one pull request. Write the spec first. Fix it first when its source changes. [Code](#code) |
+| Nobody | Session step 1. Run `lefthook install` per clone. Sign off only through a recipe, not `gh signoff`. Stop and report after three failures |
 
 ## Code
 
