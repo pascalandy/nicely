@@ -5,19 +5,20 @@
 // share a bytes.Buffer then write it at once, and the buffer panics, as #564
 // found in sdk/providerrepo/signoff_replay.go.
 //
-// The rule reads the Stdout and Stderr fields of exec.Cmd and runner.Program.
-// It reads struct literals, and assignments within one function. It reads
-// production files only, as the other rules do. A destination is a variable,
-// a field, or the operand of &, reached directly or through io.MultiWriter.
-// An *os.File is safe for concurrent use, so it may appear in both. The rule
-// follows no variable, so `w := io.MultiWriter(&b, log)` then
-// `Stdout: w, Stderr: &b` passes.
+// The rule tracks exec.Cmd and runner.Program values within one function.
+// It checks streams when a child runs, passes to a child call, or returns.
+// It resets on reassignment, separates shadowed names, and joins branches by
+// intersection, so streams fixed before use or set on separate paths pass.
+// A destination is a variable, a field, or the operand of &, reached
+// directly or through io.MultiWriter. *os.File, io.Discard, and nil are safe
+// and skipped. The rule follows no writer variable, so
+// `w := io.MultiWriter(&b, log)` then `Stdout: w, Stderr: &b` passes.
 package sharedstream
 
 import (
 	"go/ast"
+	"go/token"
 	"go/types"
-	"slices"
 	"strings"
 
 	"golang.org/x/tools/go/analysis"
@@ -33,36 +34,53 @@ var Analyzer = &analysis.Analyzer{
 
 const runnerPath = "github.com/pascalandy/nicely/sdk/runner"
 
-// streams holds the writer expressions given to the Stdout and Stderr of
-// one child, by field name.
-type streams map[string]ast.Expr
+// objKey identifies a variable or one field of a variable by its type-checked
+// object, so shadowed names never collide.
+type objKey struct {
+	base  types.Object
+	field types.Object
+}
+
+// streamState holds the Stdout and Stderr expressions currently live on one
+// child value.
+type streamState struct {
+	out ast.Expr
+	err ast.Expr
+}
+
+// dest names one concrete writer destination reached by a stream expression.
+type dest struct {
+	key  objKey
+	name string
+}
 
 func run(pass *analysis.Pass) (any, error) {
+	w := &walker{pass: pass, reported: map[token.Pos]bool{}}
 	for _, file := range pass.Files {
 		if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "_test.go") {
 			continue
 		}
-		ast.Inspect(file, func(node ast.Node) bool {
-			switch node := node.(type) {
-			case *ast.CompositeLit:
-				if isChild(pass.TypesInfo.TypeOf(node)) {
-					found := streams{}
-					for _, element := range node.Elts {
-						if pair, ok := element.(*ast.KeyValueExpr); ok {
-							if key, ok := pair.Key.(*ast.Ident); ok && isStream(key.Name) {
-								found[key.Name] = pair.Value
+		for _, decl := range file.Decls {
+			if gd, ok := decl.(*ast.GenDecl); ok {
+				for _, spec := range gd.Specs {
+					if vs, ok := spec.(*ast.ValueSpec); ok {
+						for _, val := range vs.Values {
+							if lit, ok := childLit(pass, val); ok {
+								w.check(litStreams(lit))
 							}
 						}
 					}
-					check(pass, found)
 				}
+			}
+		}
+		ast.Inspect(file, func(node ast.Node) bool {
+			switch node := node.(type) {
 			case *ast.FuncDecl:
 				if node.Body != nil {
-					assignments(pass, node.Body)
+					w.walkBlock(node.Body.List, map[objKey]streamState{})
 				}
-				return true
 			case *ast.FuncLit:
-				assignments(pass, node.Body)
+				w.walkBlock(node.Body.List, map[objKey]streamState{})
 			}
 			return true
 		})
@@ -70,64 +88,43 @@ func run(pass *analysis.Pass) (any, error) {
 	return nil, nil
 }
 
-// assignments pairs the stream fields that statements of body assign on the
-// same child, such as cmd.Stdout, cmd.Stderr = a, b. A later assignment of a
-// field replaces an earlier one.
-func assignments(pass *analysis.Pass, body *ast.BlockStmt) {
-	children := map[string]streams{}
-	var order []string
-	ast.Inspect(body, func(node ast.Node) bool {
-		if _, nested := node.(*ast.FuncLit); nested {
-			return false // its own call of assignments reads it
-		}
-		assign, ok := node.(*ast.AssignStmt)
-		if !ok || len(assign.Lhs) != len(assign.Rhs) {
-			return true
-		}
-		for i, target := range assign.Lhs {
-			selector, ok := ast.Unparen(target).(*ast.SelectorExpr)
-			if !ok || !isStream(selector.Sel.Name) || !isChild(pass.TypesInfo.TypeOf(selector.X)) {
-				continue
-			}
-			child := types.ExprString(selector.X)
-			if children[child] == nil {
-				children[child] = streams{}
-				order = append(order, child)
-			}
-			children[child][selector.Sel.Name] = assign.Rhs[i]
-		}
-		return true
-	})
-	for _, child := range order {
-		check(pass, children[child])
-	}
-}
-
 // check reports the Stderr writer when it differs from the Stdout writer and
 // both reach a destination that is not safe for concurrent use.
-func check(pass *analysis.Pass, found streams) {
-	out, err := found["Stdout"], found["Stderr"]
-	if out == nil || err == nil || sameValue(out, err) {
+func (w *walker) check(st streamState) {
+	if st.out == nil || st.err == nil || sameValue(w.pass, st.out, st.err) {
 		return
 	}
-	theirs := destinations(pass, err)
-	for _, mine := range destinations(pass, out) {
-		if slices.Contains(theirs, mine) {
-			pass.Reportf(err.Pos(), "Stdout and Stderr reach %s through two writers, which two goroutines write at once; give both streams one writer value, as os/exec and sdk/runner serialize only that", mine)
-			return
+	if w.reported[st.err.Pos()] {
+		return
+	}
+	theirs := destinations(w.pass, st.err)
+	for _, mine := range destinations(w.pass, st.out) {
+		for _, other := range theirs {
+			if sameDest(mine, other) {
+				w.reported[st.err.Pos()] = true
+				w.pass.Reportf(st.err.Pos(), "Stdout and Stderr reach %s through two writers, which two goroutines write at once; give both streams one writer value, as os/exec and sdk/runner serialize only that", mine.name)
+				return
+			}
 		}
 	}
 }
 
-// destinations lists the writers that value writes to, by their expression,
-// leaving out each *os.File.
-func destinations(pass *analysis.Pass, value ast.Expr) []string {
+func sameDest(a, b dest) bool {
+	if a.key != (objKey{}) {
+		return a.key == b.key
+	}
+	return b.key == (objKey{}) && a.name == b.name
+}
+
+// destinations lists the writers that value writes to, skipping *os.File,
+// io.Discard, and nil.
+func destinations(pass *analysis.Pass, value ast.Expr) []dest {
 	switch value := ast.Unparen(value).(type) {
 	case *ast.CallExpr:
 		if !isMultiWriter(pass, value.Fun) {
 			return nil
 		}
-		var all []string
+		var all []dest
 		for _, arg := range value.Args {
 			all = append(all, destinations(pass, arg)...)
 		}
@@ -135,10 +132,11 @@ func destinations(pass *analysis.Pass, value ast.Expr) []string {
 	case *ast.UnaryExpr:
 		return destinations(pass, value.X)
 	case *ast.Ident, *ast.SelectorExpr:
-		if isFile(pass.TypesInfo.TypeOf(value)) {
+		if isSafeWriter(pass, value) {
 			return nil
 		}
-		return []string{types.ExprString(value)}
+		key, _ := keyOf(pass, value)
+		return []dest{{key: key, name: types.ExprString(value)}}
 	}
 	return nil
 }
@@ -146,7 +144,7 @@ func destinations(pass *analysis.Pass, value ast.Expr) []string {
 // sameValue reports whether a and b name the same writer value: the same
 // variable or field, or its address. Two calls are two values, even with the
 // same text, as io.MultiWriter(&b, log) twice is.
-func sameValue(a, b ast.Expr) bool {
+func sameValue(pass *analysis.Pass, a, b ast.Expr) bool {
 	a, b = ast.Unparen(a), ast.Unparen(b)
 	if x, ok := a.(*ast.UnaryExpr); ok {
 		y, ok := b.(*ast.UnaryExpr)
@@ -155,11 +153,37 @@ func sameValue(a, b ast.Expr) bool {
 		}
 		a, b = ast.Unparen(x.X), ast.Unparen(y.X)
 	}
-	switch a.(type) {
-	case *ast.Ident, *ast.SelectorExpr:
-		return types.ExprString(a) == types.ExprString(b)
+	if ka, oka := keyOf(pass, a); oka {
+		kb, _ := keyOf(pass, b)
+		return ka == kb
+	}
+	if _, ok := a.(*ast.SelectorExpr); ok {
+		if _, ok := b.(*ast.SelectorExpr); ok {
+			return types.ExprString(a) == types.ExprString(b)
+		}
 	}
 	return false
+}
+
+func keyOf(pass *analysis.Pass, expr ast.Expr) (objKey, bool) {
+	switch e := ast.Unparen(expr).(type) {
+	case *ast.Ident:
+		if obj := pass.TypesInfo.ObjectOf(e); obj != nil {
+			return objKey{base: obj}, true
+		}
+	case *ast.SelectorExpr:
+		if x, ok := ast.Unparen(e.X).(*ast.Ident); ok {
+			base, field := pass.TypesInfo.ObjectOf(x), pass.TypesInfo.ObjectOf(e.Sel)
+			if base == nil || field == nil {
+				return objKey{}, false
+			}
+			if _, isPkg := base.(*types.PkgName); isPkg {
+				return objKey{base: field}, true
+			}
+			return objKey{base: base, field: field}, true
+		}
+	}
+	return objKey{}, false
 }
 
 func isStream(name string) bool { return name == "Stdout" || name == "Stderr" }
@@ -167,16 +191,33 @@ func isStream(name string) bool { return name == "Stdout" || name == "Stderr" }
 // isChild reports whether t, or what it points to, is exec.Cmd or
 // runner.Program.
 func isChild(t types.Type) bool {
+	return isExecCmd(t) || isRunnerProgram(t)
+}
+
+func isExecCmd(t types.Type) bool { return namedType(t, "os/exec", "Cmd") }
+
+func isRunnerProgram(t types.Type) bool { return namedType(t, runnerPath, "Program") }
+
+func namedType(t types.Type, pkgPath, name string) bool {
+	if t == nil {
+		return false
+	}
 	if pointer, ok := t.(*types.Pointer); ok {
 		t = pointer.Elem()
 	}
 	named, ok := types.Unalias(t).(*types.Named)
-	if !ok || named.Obj().Pkg() == nil {
-		return false
-	}
-	switch named.Obj().Pkg().Path() + "." + named.Obj().Name() {
-	case "os/exec.Cmd", runnerPath + ".Program":
+	return ok && named.Obj().Pkg() != nil && named.Obj().Pkg().Path() == pkgPath && named.Obj().Name() == name
+}
+
+// isSafeWriter reports whether value is nil, *os.File, or io.Discard, all of
+// which are safe when both streams reach them.
+func isSafeWriter(pass *analysis.Pass, value ast.Expr) bool {
+	if isFile(pass.TypesInfo.TypeOf(value)) || isDiscard(pass, value) {
 		return true
+	}
+	if id, ok := value.(*ast.Ident); ok {
+		_, isNil := pass.TypesInfo.ObjectOf(id).(*types.Nil)
+		return isNil
 	}
 	return false
 }
@@ -192,6 +233,20 @@ func isFile(t types.Type) bool {
 	return ok && named.Obj().Pkg() != nil && named.Obj().Pkg().Path() == "os" && named.Obj().Name() == "File"
 }
 
+func isDiscard(pass *analysis.Pass, value ast.Expr) bool {
+	var id *ast.Ident
+	switch e := ast.Unparen(value).(type) {
+	case *ast.Ident:
+		id = e
+	case *ast.SelectorExpr:
+		id = e.Sel
+	default:
+		return false
+	}
+	obj := pass.TypesInfo.ObjectOf(id)
+	return obj != nil && obj.Pkg() != nil && obj.Pkg().Path() == "io" && obj.Name() == "Discard"
+}
+
 func isMultiWriter(pass *analysis.Pass, fun ast.Expr) bool {
 	selector, ok := ast.Unparen(fun).(*ast.SelectorExpr)
 	if !ok {
@@ -199,4 +254,72 @@ func isMultiWriter(pass *analysis.Pass, fun ast.Expr) bool {
 	}
 	object := pass.TypesInfo.ObjectOf(selector.Sel)
 	return object != nil && object.Pkg() != nil && object.Pkg().Path() == "io" && object.Name() == "MultiWriter"
+}
+
+func childLit(pass *analysis.Pass, expr ast.Expr) (*ast.CompositeLit, bool) {
+	lit, ok := stripAddr(expr).(*ast.CompositeLit)
+	if !ok {
+		return nil, false
+	}
+	if !isChild(pass.TypesInfo.TypeOf(lit)) {
+		return nil, false
+	}
+	return lit, true
+}
+
+func stripAddr(expr ast.Expr) ast.Expr {
+	e := ast.Unparen(expr)
+	if u, ok := e.(*ast.UnaryExpr); ok && u.Op == token.AND {
+		return ast.Unparen(u.X)
+	}
+	return e
+}
+
+func litStreams(lit *ast.CompositeLit) streamState {
+	var st streamState
+	for _, element := range lit.Elts {
+		if pair, ok := element.(*ast.KeyValueExpr); ok {
+			if key, ok := pair.Key.(*ast.Ident); ok {
+				switch key.Name {
+				case "Stdout":
+					st.out = pair.Value
+				case "Stderr":
+					st.err = pair.Value
+				}
+			}
+		}
+	}
+	return st
+}
+
+func isExecCall(pass *analysis.Pass, sel *ast.SelectorExpr) bool {
+	switch sel.Sel.Name {
+	case "Run", "Start", "Output", "CombinedOutput":
+		return isExecCmd(pass.TypesInfo.TypeOf(sel.X))
+	}
+	return false
+}
+
+func callSignature(pass *analysis.Pass, fun ast.Expr) *types.Signature {
+	if t := pass.TypesInfo.TypeOf(fun); t != nil {
+		sig, _ := t.Underlying().(*types.Signature)
+		return sig
+	}
+	return nil
+}
+
+func paramTypeAt(params *types.Tuple, variadic bool, i int) types.Type {
+	n := params.Len()
+	if n == 0 {
+		return nil
+	}
+	if variadic && i >= n-1 {
+		if slice, ok := params.At(n - 1).Type().(*types.Slice); ok {
+			return slice.Elem()
+		}
+	}
+	if i < n {
+		return params.At(i).Type()
+	}
+	return nil
 }
