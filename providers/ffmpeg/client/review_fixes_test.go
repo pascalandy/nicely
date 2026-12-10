@@ -164,12 +164,12 @@ func TestFramePatternUnescapesDoublePercent(t *testing.T) {
 }
 
 func TestValidateDuration(t *testing.T) {
-	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "100ms", "250us", "1.5s", "00:00:01.5", "01:30", "100:00:00", "00:59:59.999"} {
+	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "1.", "100ms", "250us", "1.5s", "00:00:01.5", "00:00:0.5", "00:00:01.", "01:30", "100:00:00", "00:59:59.999"} {
 		if err := ValidateDuration(valid, "duration"); err != nil {
 			t.Fatalf("expected duration %q valid, got %v", valid, err)
 		}
 	}
-	for _, bad := range []string{"nonsense", "notatime", "--5", ".", "1:2:3:4", "10m", "1:xx", "00:99:00", "00:00:60", "99:00"} {
+	for _, bad := range []string{"nonsense", "notatime", "--5", ".", ".5", "00:00:.5", "1:2:3:4", "10m", "1:xx", "00:99:00", "00:00:60", "99:00"} {
 		if err := ValidateDuration(bad, "duration"); err == nil {
 			t.Fatalf("expected duration %q invalid", bad)
 		}
@@ -180,17 +180,19 @@ func TestValidateDuration(t *testing.T) {
 	if err := ValidateNonNegativeDuration("0", "duration"); err != nil {
 		t.Fatalf("expected zero non-negative duration valid, got %v", err)
 	}
-	for _, bad := range []string{"-1", "0", "0.0", "00:00:00", "0ms"} {
+	for _, bad := range []string{"-1", "0", "0.0", "00:00:00", "0ms", "0.1us", "0.9us", "0.0000009", "0.0009ms"} {
 		if err := ValidatePositiveDuration(bad, "stats-period"); err == nil {
 			t.Fatalf("expected non-positive stats-period %q rejected", bad)
 		}
 	}
-	if err := ValidatePositiveDuration("0.5", "stats-period"); err != nil {
-		t.Fatalf("expected positive stats-period valid, got %v", err)
+	for _, good := range []string{"0.5", "1us", "0.000001", "0.001ms"} {
+		if err := ValidatePositiveDuration(good, "stats-period"); err != nil {
+			t.Fatalf("expected positive stats-period %q valid, got %v", good, err)
+		}
 	}
 }
 
-func TestDistinctPathsCatchesDanglingSymlinkAlias(t *testing.T) {
+func TestDistinctPathsCatchesDanglingAndDotDotSymlinkAlias(t *testing.T) {
 	dir := t.TempDir()
 	future := filepath.Join(dir, "future.mkv")
 	link := filepath.Join(dir, "report.log")
@@ -199,6 +201,29 @@ func TestDistinctPathsCatchesDanglingSymlinkAlias(t *testing.T) {
 	}
 	if err := ValidateDistinctPaths(future, link, "report-file"); err == nil {
 		t.Fatal("expected dangling symlink alias to nonexistent target to be rejected")
+	}
+
+	// S9: directory symlink + ".." must resolve filesystem symlink before lexical clean.
+	realSub := filepath.Join(dir, "real", "sub")
+	if err := os.MkdirAll(realSub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	bridge := filepath.Join(dir, "bridge")
+	if err := os.Symlink(realSub, bridge); err != nil {
+		t.Fatal(err)
+	}
+	existing := filepath.Join(dir, "real", "source.mkv")
+	if err := os.WriteFile(existing, []byte("media"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	dotdotExisting := bridge + "/../source.mkv"
+	if err := ValidateDistinctPaths(dotdotExisting, existing, "output"); err == nil {
+		t.Fatal("expected bridge/../source.mkv and real/source.mkv to be detected as same file")
+	}
+	dotdotFuture := bridge + "/../new.mkv"
+	realFuture := filepath.Join(dir, "real", "new.mkv")
+	if err := ValidateDistinctPaths(dotdotFuture, realFuture, "report-file"); err == nil {
+		t.Fatal("expected bridge/../new.mkv and real/new.mkv to be detected as same nonexistent target")
 	}
 }
 

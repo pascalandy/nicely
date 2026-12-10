@@ -93,12 +93,15 @@ func resolveDestination(path string) (string, error) {
 	for range 40 {
 		info, err := os.Lstat(path)
 		if errors.Is(err, os.ErrNotExist) {
-			return path, nil
+			return resolveMissingParent(path), nil
 		}
 		if err != nil {
 			return "", err
 		}
 		if info.Mode()&os.ModeSymlink == 0 {
+			if resolved, evalErr := filepath.EvalSymlinks(path); evalErr == nil {
+				return resolved, nil
+			}
 			return path, nil
 		}
 		resolved, err := filepath.EvalSymlinks(path)
@@ -116,6 +119,22 @@ func resolveDestination(path string) (string, error) {
 		path = target
 	}
 	return "", errors.New("too many ffmpeg output symlinks")
+}
+
+func resolveMissingParent(path string) string {
+	dir, base := filepath.Split(path)
+	if base == "" {
+		return path
+	}
+	lookup := dir
+	if lookup == "" {
+		lookup = "."
+	}
+	realDir, err := filepath.EvalSymlinks(lookup)
+	if err != nil {
+		return path
+	}
+	return filepath.Join(realDir, base)
 }
 
 func (s *stagedOutput) cleanup() {

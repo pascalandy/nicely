@@ -1,6 +1,7 @@
 package client
 
 import (
+	"math"
 	"strconv"
 	"strings"
 )
@@ -8,7 +9,7 @@ import (
 // ValidateDuration validates FFmpeg signed duration/timestamp syntax:
 // [+-](HH:MM:SS[.frac] | MM:SS[.frac] | S+[.frac][s|ms|us]) with 0..59 minute/second bounds.
 func ValidateDuration(value, field string) error {
-	_, err := parseFFmpegDuration(value, field)
+	_, err := parseFFmpegDurationMicros(value, field)
 	return err
 }
 
@@ -20,7 +21,7 @@ func ValidateNonNegativeDuration(value, field string) error {
 	if value[0] == '-' {
 		return &UsageError{Name: field, HintKey: "non_negative", Reason: field + " must be non-negative"}
 	}
-	_, err := parseFFmpegDuration(value, field)
+	_, err := parseFFmpegDurationMicros(value, field)
 	return err
 }
 
@@ -32,114 +33,131 @@ func ValidatePositiveDuration(value, field string) error {
 	if value[0] == '-' {
 		return positiveError(field)
 	}
-	nonZero, err := parseFFmpegDuration(value, field)
+	micros, err := parseFFmpegDurationMicros(value, field)
 	if err != nil {
 		return err
 	}
-	if !nonZero {
+	if micros <= 0 {
 		return positiveError(field)
 	}
 	return nil
 }
 
-func parseFFmpegDuration(value, field string) (bool, error) {
+func parseFFmpegDurationMicros(value, field string) (int64, error) {
 	if value == "" {
-		return false, nil
+		return 0, nil
 	}
 	s := value
 	if s[0] == '+' || s[0] == '-' {
 		s = s[1:]
 	}
 	if s == "" {
-		return false, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
+		return 0, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
 	}
 	if strings.IndexByte(s, ':') >= 0 {
-		nonZero, ok := validSexagesimal(s)
+		micros, ok := parseSexagesimalMicros(s)
 		if !ok {
-			return false, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
+			return 0, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
 		}
-		return nonZero, nil
+		return micros, nil
 	}
+	fracDigits := 6
+	unitScale := int64(1_000_000)
 	if rest, ok := strings.CutSuffix(s, "ms"); ok {
 		s = rest
+		fracDigits = 3
+		unitScale = 1_000
 	} else if rest, ok := strings.CutSuffix(s, "us"); ok {
 		s = rest
+		fracDigits = 0
+		unitScale = 1
 	} else if rest, ok := strings.CutSuffix(s, "s"); ok {
 		s = rest
 	}
-	nonZero, ok := validDecimal(s)
+	micros, ok := parseDecimalScaled(s, unitScale, fracDigits)
 	if !ok {
-		return false, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
+		return 0, &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
 	}
-	return nonZero, nil
+	return micros, nil
 }
 
-func validSexagesimal(s string) (bool, bool) {
+func parseSexagesimalMicros(s string) (int64, bool) {
 	parts := strings.Split(s, ":")
 	if len(parts) < 2 || len(parts) > 3 {
-		return false, false
+		return 0, false
 	}
-	nonZero := false
+	var hours int64
 	if len(parts) == 3 {
 		if !allDigits(parts[0]) {
-			return false, false
+			return 0, false
 		}
-		nonZero = nonZero || hasNonZeroDigit(parts[0])
+		h, err := strconv.ParseInt(parts[0], 10, 64)
+		if err != nil {
+			return 0, false
+		}
+		hours = h
 	}
 	minPart := parts[len(parts)-2]
 	if !allDigits(minPart) {
-		return false, false
+		return 0, false
 	}
-	mins, err := strconv.Atoi(minPart)
+	mins, err := strconv.ParseInt(minPart, 10, 64)
 	if err != nil || mins >= 60 {
-		return false, false
+		return 0, false
 	}
-	nonZero = nonZero || mins > 0
 	secPart := parts[len(parts)-1]
-	secNZ, ok := validDecimal(secPart)
+	whole, _, _ := strings.Cut(secPart, ".")
+	if !allDigits(whole) {
+		return 0, false
+	}
+	secs, err := strconv.ParseInt(whole, 10, 64)
+	if err != nil || secs >= 60 {
+		return 0, false
+	}
+	secMicros, ok := parseDecimalScaled(secPart, 1_000_000, 6)
 	if !ok {
-		return false, false
+		return 0, false
 	}
-	secWhole, _, _ := strings.Cut(secPart, ".")
-	if secWhole != "" {
-		secs, err := strconv.Atoi(secWhole)
-		if err != nil || secs >= 60 {
-			return false, false
-		}
+	if hours > (math.MaxInt64/1_000_000)/3600 {
+		return 0, false
 	}
-	return nonZero || secNZ, true
+	totalSecs := hours*3600 + mins*60
+	if totalSecs > (math.MaxInt64-secMicros)/1_000_000 {
+		return 0, false
+	}
+	return totalSecs*1_000_000 + secMicros, true
 }
 
-func validDecimal(s string) (bool, bool) {
+func parseDecimalScaled(s string, unitScale int64, fracDigits int) (int64, bool) {
 	if s == "" {
-		return false, false
+		return 0, false
 	}
 	whole, frac, hasDot := strings.Cut(s, ".")
-	if !hasDot {
-		if !allDigits(whole) {
-			return false, false
+	if !allDigits(whole) {
+		return 0, false
+	}
+	if hasDot && frac != "" && !allDigits(frac) {
+		return 0, false
+	}
+	w, err := strconv.ParseInt(whole, 10, 64)
+	if err != nil || w > math.MaxInt64/unitScale {
+		return 0, false
+	}
+	var fracVal int64
+	if hasDot && fracDigits > 0 && frac != "" {
+		take := min(len(frac), fracDigits)
+		for i := range take {
+			fracVal = fracVal*10 + int64(frac[i]-'0')
 		}
-		return hasNonZeroDigit(whole), true
-	}
-	if whole == "" && frac == "" {
-		return false, false
-	}
-	if whole != "" && !allDigits(whole) {
-		return false, false
-	}
-	if frac != "" && !allDigits(frac) {
-		return false, false
-	}
-	return hasNonZeroDigit(whole) || hasNonZeroDigit(frac), true
-}
-
-func hasNonZeroDigit(s string) bool {
-	for i := range len(s) {
-		if s[i] >= '1' && s[i] <= '9' {
-			return true
+		for range fracDigits - take {
+			fracVal *= 10
 		}
 	}
-	return false
+	base := w * unitScale
+	if base > math.MaxInt64-fracVal {
+		return 0, false
+	}
+	return base + fracVal, true
 }
 
 func allDigits(s string) bool {

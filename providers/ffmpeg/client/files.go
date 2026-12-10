@@ -46,11 +46,11 @@ func ValidateDistinctPaths(first, second, field string) error {
 	secondPaths := aliasCandidates(second)
 	for _, aPath := range firstPaths {
 		a, aErr := os.Stat(aPath)
-		aDir, aName := filepath.Split(filepath.Clean(aPath))
+		aDir, aName := filepath.Split(aPath)
 		for _, bPath := range secondPaths {
 			b, bErr := os.Stat(bPath)
 			match := aPath == bPath || aErr == nil && bErr == nil && os.SameFile(a, b)
-			bDir, bName := filepath.Split(filepath.Clean(bPath))
+			bDir, bName := filepath.Split(bPath)
 			if match || aName != "" && aName == bName && sameDirectory(aDir, bDir) {
 				key := "distinct_paths"
 				if field == "output" {
@@ -64,11 +64,36 @@ func ValidateDistinctPaths(first, second, field string) error {
 }
 
 func aliasCandidates(path string) []string {
-	out := []string{filepath.Clean(path)}
+	out := []string{path}
+	add := func(p string) {
+		if p == "" {
+			return
+		}
+		for _, existing := range out {
+			if existing == p {
+				return
+			}
+		}
+		out = append(out, p)
+	}
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		add(resolved)
+	}
 	if resolved, err := resolveDestination(path); err == nil {
-		clean := filepath.Clean(resolved)
-		if clean != out[0] {
-			out = append(out, clean)
+		add(resolved)
+		if evaled, err := filepath.EvalSymlinks(resolved); err == nil {
+			add(evaled)
+		} else {
+			dir, base := filepath.Split(resolved)
+			if base != "" {
+				lookup := dir
+				if lookup == "" {
+					lookup = "."
+				}
+				if realDir, dirErr := filepath.EvalSymlinks(lookup); dirErr == nil {
+					add(filepath.Join(realDir, base))
+				}
+			}
 		}
 	}
 	return out
