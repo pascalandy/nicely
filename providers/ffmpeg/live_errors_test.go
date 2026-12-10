@@ -22,6 +22,7 @@ func TestLiveAllOwnErrorCodes(t *testing.T) {
 	r.fail(t, "FFMPEG_FILTER_INVALID", 2, "video", "scale", mp4, r.path("badfilter.mp4"), "--filter=nonexistent_filter")
 
 	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "remux", mp4, r.path("badmap.mp4"), "--map=0:99")
+	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "attachment", "extract", mp4, r.path("noatt.bin"), "--stream=t:99", "--log-level=quiet")
 
 	r.fail(t, "FFMPEG_MUX_INCOMPATIBLE", 2, "convert", mp4, r.path("bad.webm"), "--video-codec=libx264", "--audio-codec=copy")
 
@@ -44,8 +45,10 @@ func TestLiveCoreErrorsAndSafety(t *testing.T) {
 
 	r.fail(t, "USAGE_INVALID", 2, "trim", mp4, r.path("badtime.mp4"), "--start=notatime")
 	r.fail(t, "USAGE_INVALID", 2, "video", "scale", mp4, r.path("conflict.mp4"), "--rate=12", "--fps-max=24")
+	r.fail(t, "USAGE_INVALID", 2, "video", "scale", mp4, r.path("badsize.mp4"), "--size=notasize")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badtb.mp4"), "--enc-time-base=-1")
 	r.fail(t, "USAGE_INVALID", 2, "inspect", mp4, "--log-level=warning")
+	r.fail(t, "USAGE_INVALID", 2, "verify", mp4, "--benchmark", "--log-level=error")
 
 	existing := liveWriteFile(t, r.path("existing.mp4"), []byte("keep-me"))
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "convert", mp4, existing)
@@ -63,6 +66,12 @@ func TestLiveCoreErrorsAndSafety(t *testing.T) {
 	if !tpDry.ConfirmationRequired {
 		t.Fatal("expected confirmation_required=true for existing two-pass logs")
 	}
+
+	plx := r.path("x265-pass-log")
+	plxCu := liveWriteFile(t, plx+"-0.log.cutree", []byte("keepcu"))
+	r.fail(t, "CONFIRMATION_REQUIRED", 2, "video", "two-pass", mp4, r.path("tp265-blocked.mp4"),
+		"--video-codec=libx265", "--video-bitrate=180k", liveFlag("pass-log-file", plx))
+	liveEqual(t, string(liveReadFile(t, plxCu)), "keepcu")
 
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "audio", "strip", mp4, r.path("strip-blocked.mp4"))
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "subtitle", "strip", mp4, r.path("sub-blocked.mp4"))

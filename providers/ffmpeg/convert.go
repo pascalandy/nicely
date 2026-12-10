@@ -179,6 +179,9 @@ func muxMedia(r *request) execution {
 		StreamGroups:        r.list("stream-group"),
 		StreamIDs:           r.list("stream-id"),
 		Dispositions:        r.list("disposition"),
+		StreamCodecs:        r.list("stream-codec"),
+		StreamBitrates:      r.list("stream-bitrate"),
+		StreamChannels:      r.list("stream-channels"),
 		VideoCodec:          r.flag("video-codec"),
 		AudioCodec:          r.flag("audio-codec"),
 		StreamCopy:          r.is("stream-copy"),
@@ -191,9 +194,6 @@ func muxMedia(r *request) execution {
 func filterMedia(r *request) execution {
 	out := r.setOutputOnly()
 	inputs := r.list("input")
-	if len(inputs) == 0 {
-		r.invalid("input", "required")
-	}
 	for _, in := range inputs {
 		r.needFile(in, "input")
 	}
@@ -201,16 +201,24 @@ func filterMedia(r *request) execution {
 	if graph == "" {
 		r.invalid("graph", "required")
 	}
+	loopbackCodec := r.flag("loopback-codec")
+	if loopbackCodec != "" && len(inputs) == 0 {
+		r.invalid("input", "required")
+	}
 	req := client.FilterReq{
-		Inputs:      inputs,
-		Output:      out,
-		Graph:       graph,
-		Maps:        r.list("map"),
-		VideoCodec:  r.flag("video-codec"),
-		AudioCodec:  r.flag("audio-codec"),
-		PixelFormat: r.flag("pixel-format"),
-		Format:      r.flag("format"),
-		Common:      r.common,
+		Inputs:         inputs,
+		Output:         out,
+		Graph:          graph,
+		Maps:           r.list("map"),
+		Duration:       r.flag("duration"),
+		LoopbackCodec:  loopbackCodec,
+		LoopbackStream: r.flag("loopback-stream"),
+		LoopbackTarget: r.flag("loopback-target"),
+		VideoCodec:     r.flag("video-codec"),
+		AudioCodec:     r.flag("audio-codec"),
+		PixelFormat:    r.flag("pixel-format"),
+		Format:         r.flag("format"),
+		Common:         r.common,
 	}
 	return writing(r, (*client.Client).FilterComplex, req)
 }

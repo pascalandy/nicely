@@ -8,6 +8,8 @@ import (
 // CommonOpts holds shared ffmpeg tuning flags across commands.
 type CommonOpts struct {
 	LogLevel                 string
+	LogRepeat                bool
+	LogLevelPrefix           bool
 	Stats                    bool
 	StatsPeriod              string
 	Progress                 bool
@@ -68,7 +70,11 @@ var (
 		"film-vcd", "film-svcd", "film-dvd", "film-dv", "film-dv50",
 	}
 )
-var validFPSModes = []string{"passthrough", "cfr", "vfr", "drop", "auto"}
+
+var (
+	validFPSModes     = []string{"passthrough", "cfr", "vfr", "drop", "auto"}
+	validPatternTypes = []string{"sequence", "glob", "none"}
+)
 
 type builtCommon struct {
 	global []string
@@ -86,6 +92,9 @@ func ValidateCommonOpts(opts CommonOpts) error {
 func validateCommonRanges(opts CommonOpts) error {
 	if opts.LogLevel != "" && !slices.Contains(validLogLevels, opts.LogLevel) {
 		return choiceError("log-level", validLogLevels)
+	}
+	if (opts.Benchmark || opts.BenchmarkAll) && opts.LogLevel != "" && !slices.Contains(validInspectLogLevels, opts.LogLevel) {
+		return choiceError("log-level", validInspectLogLevels)
 	}
 	if opts.Discard != "" && !slices.Contains(validDiscards, opts.Discard) {
 		return choiceError("discard", validDiscards)
@@ -169,6 +178,14 @@ func ValidateFPSMode(mode string) error {
 func ValidateInspectLogLevel(level string) error {
 	if level != "" && !slices.Contains(validInspectLogLevels, level) {
 		return choiceError("log-level", validInspectLogLevels)
+	}
+	return nil
+}
+
+// ValidatePatternType checks image2 -pattern_type against documented values.
+func ValidatePatternType(patternType string) error {
+	if patternType != "" && !slices.Contains(validPatternTypes, patternType) {
+		return choiceError("pattern-type", validPatternTypes)
 	}
 	return nil
 }

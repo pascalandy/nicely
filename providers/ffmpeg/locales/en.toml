@@ -556,6 +556,42 @@ other = "Output frame size such as 1280x720"
 description = "Help for --sws-flags."
 other = "Default libswscale flags such as lanczos or bicubic"
 
+["ffmpeg.flag.framerate"]
+description = "Help for --framerate."
+other = "Input image sequence frame rate"
+
+["ffmpeg.flag.pattern_type"]
+description = "Help for --pattern-type."
+other = "Image sequence pattern mode such as sequence or glob"
+
+["ffmpeg.flag.subtitle_bsf"]
+description = "Help for --subtitle-bsf."
+other = "Bitstream filters for subtitle streams"
+
+["ffmpeg.flag.stream_codec"]
+description = "Help for --stream-codec."
+other = "Per-stream codec assignment formatted as stream=codec"
+
+["ffmpeg.flag.stream_bitrate"]
+description = "Help for --stream-bitrate."
+other = "Per-stream bitrate assignment formatted as stream=bitrate"
+
+["ffmpeg.flag.stream_channels"]
+description = "Help for --stream-channels."
+other = "Per-stream audio channel count formatted as stream=count"
+
+["ffmpeg.flag.loopback_codec"]
+description = "Help for --loopback-codec."
+other = "Video encoder fed into a loopback decoder for filtergraph comparison"
+
+["ffmpeg.flag.loopback_stream"]
+description = "Help for --loopback-stream."
+other = "Input stream specifier encoded for loopback decoding"
+
+["ffmpeg.flag.loopback_target"]
+description = "Help for --loopback-target."
+other = "Output stream index decoded by -dec such as 0:0"
+
 ["ffmpeg.flag.fps_max"]
 description = "Help for --fps-max."
 other = "Maximum output frame rate"
@@ -689,6 +725,14 @@ other = "Write a full ffmpeg diagnostic report to this path"
 ["ffmpeg.flag.log_level"]
 description = "Help for --log-level."
 other = "Set ffmpeg logging verbosity"
+
+["ffmpeg.flag.log_repeat"]
+description = "Help for --log-repeat."
+other = "Prepend repeat+ to ffmpeg loglevel to keep repeated lines"
+
+["ffmpeg.flag.log_level_prefix"]
+description = "Help for --log-level-prefix."
+other = "Prepend level+ to ffmpeg loglevel to print severity tags"
 
 ["ffmpeg.flag.stats"]
 description = "Help for --stats."
@@ -1156,6 +1200,14 @@ other = "Pass either --rate or --fps-max, not both."
 ["ffmpeg.hint.time_base"]
 description = "Hint for an invalid encoder time base."
 other = "Use 0, demux, filter, or a positive ratio for --enc-time-base."
+
+["ffmpeg.hint.frame_size"]
+description = "Hint for an invalid video frame size."
+other = "Pass a valid frame size such as 1280x720 or ntsc for --size."
+
+["ffmpeg.hint.stream_spec"]
+description = "Hint for invalid per-stream assignment."
+other = "Format {{.Field}} as stream=value such as a:0=aac."
 
 ["ffmpeg.error.runtime"]
 description = "Generic runtime failure."

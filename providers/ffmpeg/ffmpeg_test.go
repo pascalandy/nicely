@@ -169,31 +169,43 @@ func TestDryRunValidatesOptions(t *testing.T) {
 
 func TestTwoPassExistingLogsRequireConfirmation(t *testing.T) {
 	f := localFiles(t)
-	prefix := filepath.Join(filepath.Dir(f.out), "passlog")
-	log0 := prefix + "-0.log"
-	mbtree := prefix + "-0.log.mbtree"
-	writeSample(t, log0)
-	writeSample(t, mbtree)
+	for _, tc := range []struct {
+		name, codec, suffix string
+	}{
+		{"x264-log", "libx264", "-0.log"},
+		{"x264-mbtree", "libx264", "-0.log.mbtree"},
+		{"x265-cutree", "libx265", "-0.log.cutree"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			prefix := filepath.Join(t.TempDir(), "passlog")
+			existing := prefix + tc.suffix
+			writeSample(t, existing)
+			call := testCall(t, "video two-pass", f.input, f.out)
+			call.Flags["video-codec"] = tc.codec
+			call.Flags["video-bitrate"] = "200k"
+			call.Flags["pass-log-file"] = prefix
+			assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
+			assertUnchanged(t, existing)
 
-	call := testCall(t, "video two-pass", f.input, f.out)
-	call.Flags["video-bitrate"] = "200k"
-	call.Flags["pass-log-file"] = prefix
-	assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
-	assertUnchanged(t, log0)
-	assertUnchanged(t, mbtree)
-
-	call.Flags["dry-run"] = "true"
-	plan := assertPlan(t, runTestCall(t, call), f.out)
-	if plan["confirmation_required"] != true {
-		t.Fatalf("expected confirmation_required=true, got %#v", plan)
+			call.Flags["dry-run"] = "true"
+			plan := assertPlan(t, runTestCall(t, call), f.out)
+			if plan["confirmation_required"] != true {
+				t.Fatalf("expected confirmation_required=true, got %#v", plan)
+			}
+		})
 	}
 }
 
-func TestInspectRejectsQuietLogLevels(t *testing.T) {
+func TestInspectAndBenchmarkRejectQuietLogLevels(t *testing.T) {
 	f := localFiles(t)
 	for _, lvl := range []string{"quiet", "panic", "fatal", "error", "warning"} {
 		call := testCall(t, "inspect", f.input)
 		call.Flags["log-level"] = lvl
 		assertCore(t, runTestCall(t, call), contract.UsageInvalid, 2)
+
+		vcall := testCall(t, "verify", f.input)
+		vcall.Flags["benchmark"] = "true"
+		vcall.Flags["log-level"] = lvl
+		assertCore(t, runTestCall(t, vcall), contract.UsageInvalid, 2)
 	}
 }

@@ -22,7 +22,7 @@ func TestLiveTuningCoreControls(t *testing.T) {
 	}
 
 	statsOut := r.path("stats-level.mp4")
-	r.ffmpeg(t, "convert", mp4, statsOut, "--log-level=info", "--stats", "--stats-period=0.5", "--video-codec=copy", "--audio-codec=copy")
+	r.ffmpeg(t, "convert", mp4, statsOut, "--log-level=info", "--log-repeat", "--log-level-prefix", "--stats", "--stats-period=0.5", "--video-codec=copy", "--audio-codec=copy")
 	if len(r.inspect(t, statsOut).Streams) != 2 { // job: tuning-loglevel-stats
 		t.Fatal("loglevel/stats tuning failed")
 	}

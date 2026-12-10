@@ -217,6 +217,11 @@ func liveFlag(name, value string) string {
 	return "--" + name + "=" + value
 }
 
+func liveHas(text, sub string) bool {
+	_, _, ok := strings.Cut(text, sub)
+	return ok
+}
+
 func (r liveRun) path(name string) string {
 	return filepath.Join(r.dir, name)
 }

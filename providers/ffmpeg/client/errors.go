@@ -83,6 +83,10 @@ var stderrPatterns = []stderrRule{
 	{func(s string) bool {
 		return strings.HasPrefix(s, "Invalid duration for option ")
 	}, func(s string) error { return &UsageError{HintKey: "duration", Reason: s} }, false},
+	// intake.toml: exp:bad-frame-size.
+	{func(s string) bool {
+		return strings.HasPrefix(s, "[") && strings.Contains(s, "] Invalid frame size: ")
+	}, func(s string) error { return &UsageError{Name: "size", HintKey: "frame_size", Reason: s} }, false},
 	// intake.toml: exp:bad-pix-fmt.
 	{func(s string) bool {
 		return strings.HasPrefix(s, "[") && strings.Contains(s, "] Unknown pixel format requested: ")

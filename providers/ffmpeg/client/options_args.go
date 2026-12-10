@@ -23,8 +23,18 @@ func buildCommonArgs(opts CommonOpts) (builtCommon, error) {
 		return b, err
 	}
 	b.global = append(b.global, "-nostdin", "-hide_banner")
-	if opts.LogLevel != "" {
-		b.global = append(b.global, "-loglevel", opts.LogLevel)
+	if opts.LogLevel != "" || opts.LogRepeat || opts.LogLevelPrefix {
+		spec := opts.LogLevel
+		if spec == "" {
+			spec = "info"
+		}
+		if opts.LogLevelPrefix {
+			spec = "level+" + spec
+		}
+		if opts.LogRepeat {
+			spec = "repeat+" + spec
+		}
+		b.global = append(b.global, "-loglevel", spec)
 	}
 	if opts.Stats {
 		b.global = append(b.global, "-stats")

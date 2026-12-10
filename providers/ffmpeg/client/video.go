@@ -3,8 +3,6 @@ package client
 import (
 	"context"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strconv"
 )
 
@@ -60,6 +58,7 @@ type VideoFramesReq struct {
 	Input    string
 	Output   string
 	Rate     string
+	Size     string
 	Frames   *int
 	Start    string
 	Duration string
@@ -93,6 +92,9 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 	if req.Rate != "" {
 		outArgs = append(outArgs, "-r", req.Rate)
 	}
+	if req.Size != "" {
+		outArgs = append(outArgs, "-s", req.Size)
+	}
 	if req.Frames != nil {
 		outArgs = append(outArgs, "-frames:v", strconv.Itoa(*req.Frames))
 	}
@@ -125,6 +127,9 @@ type VideoFromImagesReq struct {
 	Pattern     string
 	Output      string
 	FrameRate   string
+	InputRate   string
+	PatternType string
+	Size        string
 	VideoCodec  string
 	PixelFormat string
 	Common      CommonOpts
@@ -138,12 +143,24 @@ func (c *Client) VideoFromImages(ctx context.Context, req VideoFromImagesReq) (W
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
+	if err := ValidatePatternType(req.PatternType); err != nil {
+		return WriteResult{}, err
+	}
 	inArgs := []string{"-f", "image2"}
+	if req.PatternType != "" {
+		inArgs = append(inArgs, "-pattern_type", req.PatternType)
+	}
+	if req.InputRate != "" {
+		inArgs = append(inArgs, "-framerate", req.InputRate)
+	}
 	if req.FrameRate != "" {
 		inArgs = append(inArgs, "-r", req.FrameRate)
 	}
 	inArgs = append(inArgs, "-i", fileArg(req.Pattern))
 	var outArgs []string
+	if req.Size != "" {
+		outArgs = append(outArgs, "-s", req.Size)
+	}
 	codec := req.VideoCodec
 	if codec == "" {
 		codec = "libx264"
@@ -252,94 +269,4 @@ func (c *Client) VideoScale(ctx context.Context, req VideoScaleReq) (WriteResult
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
 		inputArgs: inArgs, outputArgs: outArgs,
 	})
-}
-
-// VideoTwoPassReq configures two-pass VBR video encoding.
-type VideoTwoPassReq struct {
-	Input        string
-	Output       string
-	VideoCodec   string
-	VideoBitrate string
-	AudioCodec   string
-	PassLogFile  string
-	Common       CommonOpts
-}
-
-// VideoTwoPass runs pass 1 to null and pass 2 to a staged output file.
-func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteResult, error) {
-	if req.Input == "" {
-		return WriteResult{}, missing("input")
-	}
-	if req.Output == "" {
-		return WriteResult{}, missing("output")
-	}
-	if req.VideoBitrate == "" {
-		return WriteResult{}, missing("video-bitrate")
-	}
-	if err := ValidateInputFile(req.Input, "input"); err != nil {
-		return WriteResult{}, err
-	}
-	if err := validateWritePaths(req.Input, req.Output); err != nil {
-		return WriteResult{}, err
-	}
-	if req.PassLogFile != "" {
-		for _, logPath := range PassLogFiles(req.PassLogFile) {
-			if err := ValidateOutputFile(logPath, "pass-log-file"); err != nil {
-				return WriteResult{}, err
-			}
-			if err := ValidateDistinctPaths(req.Input, logPath, "pass-log-file"); err != nil {
-				return WriteResult{}, err
-			}
-			if err := ValidateDistinctPaths(req.Output, logPath, "pass-log-file"); err != nil {
-				return WriteResult{}, err
-			}
-		}
-	}
-	b, err := buildCommonArgs(req.Common)
-	if err != nil {
-		return WriteResult{}, err
-	}
-	codec := req.VideoCodec
-	if codec == "" {
-		codec = "libx264"
-	}
-	logPrefix := req.PassLogFile
-	if logPrefix == "" {
-		dir, mkErr := os.MkdirTemp("", "ncly-ffmpeg-2pass-")
-		if mkErr != nil {
-			return WriteResult{}, &RuntimeError{Reason: "could not create two-pass log directory"}
-		}
-		defer func() { _ = os.RemoveAll(dir) }()
-		logPrefix = filepath.Join(dir, "ffmpeg2pass")
-	}
-
-	// Pass 1 writes analysis logs without producing media output.
-	pass1 := append([]string{}, b.global...)
-	pass1 = append(pass1, "-y")
-	pass1 = append(pass1, b.input...)
-	pass1 = append(pass1, "-i", fileArg(req.Input))
-	pass1 = append(pass1, "-c:v", codec, "-b:v", req.VideoBitrate, "-pass", "1", "-passlogfile", fileArg(logPrefix), "-an", "-f", "null", "-")
-	if _, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: pass1,
-	}); err != nil {
-		return WriteResult{}, err
-	}
-
-	// Pass 2 encodes into a staged destination using pass 1 statistics.
-	outArgs := []string{"-c:v", codec, "-b:v", req.VideoBitrate, "-pass", "2", "-passlogfile", fileArg(logPrefix)}
-	if req.AudioCodec != "" {
-		outArgs = append(outArgs, "-c:a", req.AudioCodec)
-	}
-	return c.runWrite(ctx, writeInvocation{
-		inputs: []string{req.Input}, output: req.Output, common: req.Common,
-		inputArgs: []string{"-i", fileArg(req.Input)}, outputArgs: outArgs,
-	})
-}
-
-// PassLogFiles returns the analysis log paths written by ffmpeg two-pass encoding.
-func PassLogFiles(prefix string) []string {
-	if prefix == "" {
-		return nil
-	}
-	return []string{prefix + "-0.log", prefix + "-0.log.mbtree"}
 }

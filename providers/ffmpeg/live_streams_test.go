@@ -91,8 +91,20 @@ func TestLiveConcatMuxAndFilter(t *testing.T) {
 		"--map=0", "--map=1", "--stream-copy", "--disposition=v:1=attached_pic",
 	)
 	coverInfo := r.inspect(t, coverOut)
-	if len(coverInfo.Streams) != 3 || coverInfo.Streams[2].Type != "video" { // job: mux-cover-art
-		t.Fatalf("mux-cover-art expected 3 streams with cover image, got %+v", coverInfo)
+	if len(coverInfo.Streams) != 3 || coverInfo.Streams[2].Codec != "png" || !liveHas(coverInfo.Streams[2].Details, "(attached pic)") { // job: mux-cover-art
+		t.Fatalf("mux-cover-art expected 3 streams with attached pic, got %+v", coverInfo)
+	}
+
+	multiOut := r.path("per-stream.mp4")
+	r.ffmpeg(t, "mux", multiOut,
+		liveFlag("input", mp4),
+		"--map=0:v:0", "--map=0:a:0", "--map=0:a:0",
+		"--stream-codec=v:0=copy", "--stream-codec=a:0=aac", "--stream-bitrate=a:0=96k",
+		"--stream-channels=a:1=2", "--stream-codec=a:1=aac", "--stream-bitrate=a:1=128k",
+	)
+	multiInfo := r.inspect(t, multiOut)
+	if len(multiInfo.Streams) != 3 || !liveHas(multiInfo.Streams[2].Details, "stereo") { // job: mux-per-stream-codecs
+		t.Fatalf("mux-per-stream-codecs expected 3 streams with stereo second audio, got %+v", multiInfo)
 	}
 
 	filterOut := r.path("filtered.mp4")
@@ -103,5 +115,27 @@ func TestLiveConcatMuxAndFilter(t *testing.T) {
 	)
 	if len(r.inspect(t, filterOut).Streams) != 1 { // job: filter-complex
 		t.Fatal("filter-complex did not produce 1 video stream")
+	}
+
+	loopbackOut := r.path("loopback.mp4")
+	r.ffmpeg(t, "filter", loopbackOut,
+		liveFlag("input", mp4),
+		"--loopback-codec=libx264", "--loopback-stream=0:v:0", "--loopback-target=0:0",
+		"--graph=[0:v][dec:0]hstack[stack]", "--map=[stack]",
+		"--video-codec=libx264", "--pixel-format=yuv420p",
+	)
+	loopbackInfo := r.inspect(t, loopbackOut)
+	if len(loopbackInfo.Streams) != 1 || !liveHas(loopbackInfo.Streams[0].Details, "320x120") { // job: filter-loopback
+		t.Fatalf("filter-loopback expected 320x120 stacked video, got %+v", loopbackInfo)
+	}
+
+	sourceOut := r.path("filter-source.mkv")
+	r.ffmpeg(t, "filter", sourceOut,
+		"--graph=color=c=red:size=64x64:rate=10", "--duration=0.5",
+		"--video-codec=libx264", "--pixel-format=yuv420p",
+	)
+	sourceInfo := r.inspect(t, sourceOut)
+	if len(sourceInfo.Streams) != 1 || !liveHas(sourceInfo.Streams[0].Details, "64x64") { // job: filter-source
+		t.Fatalf("filter-source expected 64x64 video, got %+v", sourceInfo)
 	}
 }

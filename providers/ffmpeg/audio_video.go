@@ -88,6 +88,7 @@ func videoFrames(r *request) execution {
 		Input:    in,
 		Output:   out,
 		Rate:     r.flag("rate"),
+		Size:     r.flag("size"),
 		Frames:   frames,
 		Start:    r.flag("start"),
 		Duration: r.flag("duration"),
@@ -104,10 +105,15 @@ func videoFromImages(r *request) execution {
 		r.invalid("input", "required")
 	}
 	r.output = r.arg(1)
+	patternType := r.flag("pattern-type")
+	r.reject(client.ValidatePatternType(patternType))
 	req := client.VideoFromImagesReq{
 		Pattern:     pattern,
 		Output:      r.output,
 		FrameRate:   r.flag("rate"),
+		InputRate:   r.flag("framerate"),
+		PatternType: patternType,
+		Size:        r.flag("size"),
 		VideoCodec:  r.flag("video-codec"),
 		PixelFormat: r.flag("pixel-format"),
 		Common:      r.common,

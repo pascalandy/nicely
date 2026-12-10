@@ -136,6 +136,8 @@ func (r *request) validateArguments() {
 func (r *request) commonOptions() client.CommonOpts {
 	opts := client.CommonOpts{
 		LogLevel:                 r.flag("log-level"),
+		LogRepeat:                r.is("log-repeat"),
+		LogLevelPrefix:           r.is("log-level-prefix"),
 		Stats:                    r.is("stats"),
 		StatsPeriod:              r.flag("stats-period"),
 		Progress:                 r.is("progress"),

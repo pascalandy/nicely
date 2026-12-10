@@ -17,7 +17,7 @@ read = "full license output of ffmpeg -L"
 
 [[facts]]
 kind = "sourced"
-statement = "Help and manual flag surface: ffmpeg -h lists 44 unique basic flags and ffmpeg -h long lists 196 unique CLI flags across information, global, per-file, per-stream, video, audio, subtitle, and data sections. ffmpeg(1) documents 175 CLI option entries including -i, -s, and -sws_flags beyond -h long (199 CLI flags combined). ffmpeg -h full expands to 18,267 lines of per-codec, per-format, and per-filter AVOptions beyond the CLI flag table."
+statement = "Help and manual flag surface: ffmpeg -h lists 44 unique basic flags and ffmpeg -h long lists 196 unique CLI flags across information, global, per-file, per-stream, video, audio, subtitle, and data sections. ffmpeg(1) documents 175 CLI option entries plus loopback directive -dec, adding -i, -s, -sws_flags, and -dec beyond -h long (200 CLI flags combined). ffmpeg -h full expands to 18,267 lines of per-codec, per-format, and per-filter AVOptions beyond the CLI flag table."
 source = "ffmpeg -h, ffmpeg -h long, ffmpeg -h full, and ffmpeg(1)"
 revision = "ffmpeg n9.1"
 read = "complete output of ffmpeg -h (86 lines), ffmpeg -h long (261 lines), OPTIONS section of ffmpeg(1), and line count of ffmpeg -h full"
@@ -94,14 +94,14 @@ read = "-reinit_opts (L1626), -stream_group (L1392-L1475), -target, -max_error_r
 
 [[facts]]
 kind = "sourced"
-statement = "Manual example calls: ffmpeg(1) demonstrates basic conversion (-i), bitrate (-b), framerate (-r), stream mapping and copy (-map, -c), multi-input muxing, complex filtergraphs (-filter_complex), audio resampling (-ar, -ac), audio/video/subtitle stream disabling (-vn, -an, -sn), image sequence extract/encode (-f image2), attachments (-attach, -dump_attachment), two-pass encoding (-pass, -passlogfile), targets (-target), bitstream filters (-bsf), metadata/dispositions (-metadata, -keep_metadata, -map_metadata, -disposition), timecode (-timecode), stream IDs (-streamid), and device sources/sinks (-sources, -sinks). Hardware capture examples (-f alsa/v4l2/x11grab) share the -f and -i flags."
+statement = "Manual example calls: ffmpeg(1) demonstrates basic conversion (-i), bitrate (-b), framerate (-r), size and scaler (-s, -sws_flags), stream mapping and copy (-map, -c), multi-input and per-stream muxing (-ac, -b, -c, -disposition), complex filtergraphs with and without inputs (-filter_complex, -t), loopback decoding (-dec), loglevel modifiers (repeat+level+), audio resampling (-ar, -ac), stream disabling (-vn, -an, -sn), image sequence extract/encode (-f image2, -framerate, -pattern_type glob), subtitle bitstream filters (-bsf:s), attachments (-attach, -dump_attachment), two-pass encoding (-pass, -passlogfile), targets (-target), metadata/dispositions, timecode (-timecode), stream IDs (-streamid), and device sources/sinks (-sources, -sinks). Multi-output examples (L318, L599, L631, L644, L664-L682, L3563) duplicate running one single-output call per destination. Hardware capture examples (-f alsa/v4l2/x11grab) share -f and -i."
 source = "ffmpeg(1)"
 revision = "ffmpeg n9.1"
 read = "DESCRIPTION (L45-L65), STREAM SELECTION, OPTIONS examples, and EXAMPLES (L3487-L3633)"
 
 [[facts]]
 kind = "sourced"
-statement = "Known failure stderr patterns: missing file prints 'Error opening input files: No such file or directory' or 'Error opening output files: No such file or directory'; directory input prints 'Error opening input files: Is a directory'; corrupt/non-media prints 'Invalid data found when processing input'; unknown codec prints 'Unknown encoder', 'Unknown decoder', 'Encoder not found', or 'Decoder not found'; unknown format prints 'Requested output format', 'Unknown input format:', or 'Unable to choose an output format'; bad filter prints 'No such filter:', 'Filter not found', 'Error initializing filters', or 'Error applying option ... to filter'; missing stream prints 'matches no streams' or 'Output file does not contain any stream'; incompatible muxer/codec prints 'Could not write header (incorrect codec parameters ?)'; unavailable hwaccel prints 'Device creation failed:' or 'Hardware device setup failed'; unsupported source/sink listing prints 'Cannot list sources:' or 'Cannot list sinks:'; invalid options print 'Unrecognized option', 'Invalid duration for option', 'Unknown pixel format requested:', 'Invalid sample format', 'Unknown channel layout:', 'Failed to set value', 'Only one of -fpsmax and -r can be set for a stream.', 'Invalid time base:', or 'cannot be applied to'; decode verification failures print 'Task finished with error: Invalid data found when processing input' and 'Conversion failed!'."
+statement = "Known failure stderr patterns: missing file prints 'Error opening input files: No such file or directory' or 'Error opening output files: No such file or directory'; directory input prints 'Error opening input files: Is a directory'; corrupt/non-media prints 'Invalid data found when processing input'; unknown codec prints 'Unknown encoder', 'Unknown decoder', 'Encoder not found', or 'Decoder not found'; unknown format prints 'Requested output format', 'Unknown input format:', or 'Unable to choose an output format'; bad filter prints 'No such filter:', 'Filter not found', 'Error initializing filters', or 'Error applying option ... to filter'; missing stream prints 'matches no streams' or 'Output file does not contain any stream'; incompatible muxer/codec prints 'Could not write header (incorrect codec parameters ?)'; unavailable hwaccel prints 'Device creation failed:' or 'Hardware device setup failed'; unsupported source/sink listing prints 'Cannot list sources:' or 'Cannot list sinks:'; invalid options print 'Unrecognized option', 'Invalid duration for option', 'Invalid frame size:', 'Unknown pixel format requested:', 'Invalid sample format', 'Unknown channel layout:', 'Failed to set value', 'Only one of -fpsmax and -r can be set for a stream.', 'Invalid time base:', or 'cannot be applied to'; decode verification failures print 'Task finished with error: Invalid data found when processing input' and 'Conversion failed!'."
 source = "live ffmpeg n9.1 probes"
 revision = "ffmpeg n9.1"
 read = "captured stderr outputs in experiments below"
@@ -191,7 +191,7 @@ result = "exit 8; stderr: Unknown decoder 'nonexistent_dec' / Error opening inpu
 # exp:unknown-output-format
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -f nonexistent_fmt out.bin"
-result = "exit 234; stderr: [out#0] Requested output format 'nonexistent_fmt' is not known."
+result = "exit 234; stderr: [AVFormatContext @ ...] Requested output format 'nonexistent_fmt' is not known."
 
 # exp:unknown-input-format
 [[experiments]]
@@ -201,17 +201,17 @@ result = "exit 234; stderr: [in#0 @ ...] Unknown input format: 'nonexistent_in'"
 # exp:bad-output-ext
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 out.unknownext123"
-result = "exit 234; stderr: [out#0] Unable to choose an output format for '...'; use a standard extension for the filename or specify the format manually."
+result = "exit 234; stderr: [AVFormatContext @ ...] Unable to choose an output format for '...'; use a standard extension for the filename or specify the format manually."
 
 # exp:unknown-filter
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf nonexistent_filter out.mp4"
-result = "exit 8; stderr: [AVFilterGraph] No such filter: 'nonexistent_filter' / Error opening output files: Filter not found"
+result = "exit 8; stderr: [AVFilterGraph @ ...] No such filter: 'nonexistent_filter' / Error opening output files: Filter not found"
 
 # exp:bad-filter-syntax
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf scale=bad:bad out.mp4"
-result = "exit 234; stderr: [vf#0:0] Error initializing filters / Error opening output files: Invalid argument"
+result = "exit 234; stderr: [AVFilterGraph @ ...] Error initializing filters / Error opening output files: Invalid argument"
 
 # exp:bad-filter-option
 [[experiments]]
@@ -231,7 +231,7 @@ result = "exit 234; stderr: Invalid duration for option ss: notatime"
 # exp:bad-pix-fmt
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -pix_fmt nonexistent_pf out.mp4"
-result = "exit 234; stderr: [vf#0:0] Unknown pixel format requested: nonexistent_pf."
+result = "exit 234; stderr: [vost#0:0/libx264 @ ...] Unknown pixel format requested: nonexistent_pf."
 
 # exp:bad-sample-fmt
 [[experiments]]
@@ -337,3 +337,48 @@ result = "exit 0; scales video with explicit -s size and -sws_flags scaler"
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -i cover.png -map 0 -map 1 -c copy -disposition:v:1 attached_pic withcover.mp4"
 result = "exit 0; embeds PNG stream as (attached pic) third stream"
+
+# exp:bad-frame-size
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -s notasize out.mp4"
+result = "exit 234; stderr: [vost#0:0/libx264 @ ...] Invalid frame size: notasize."
+
+# exp:loopback-dec
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -map 0:v:0 -c:v libx264 -f null - -dec 0:0 -filter_complex '[0:v][dec:0]hstack[stack]' -map '[stack]' -c:v libx264 -pix_fmt yuv420p loop.mp4"
+result = "exit 0; loopback-decodes encoded stream 0:0 into filtergraph [dec:0]"
+
+# exp:filter-source-no-input
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -filter_complex 'color=c=red:size=64x64:rate=10' -t 0.5 -c:v libx264 -pix_fmt yuv420p red.mkv"
+result = "exit 0; generates video directly from filter_complex source without -i"
+
+# exp:image2-glob-size
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -f image2 -pattern_type glob -framerate 12 -i 'frame-*.png' -s 64x48 -c:v libx264 -pix_fmt yuv420p glob.mp4"
+result = "exit 0; encodes glob-matched images into 64x48 h264 video"
+
+# exp:subtitle-bsf-null
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sub.mkv -vn -an -map 0:s:0 -bsf:s null -c:s srt -f srt out.srt"
+result = "exit 0; extracts subtitle stream through -bsf:s and explicit format"
+
+# exp:loglevel-modifiers
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -loglevel repeat+level+info -i sample.mp4 -c copy rep.mp4"
+result = "exit 0; emits [info] level prefixes with repeat modifier"
+
+# exp:mux-per-stream
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -map 0:v:0 -map 0:a:0 -map 0:a:0 -c:v:0 copy -c:a:0 aac -b:a:0 96k -ac:a:1 2 -c:a:1 aac -b:a:1 128k multi.mp4"
+result = "exit 0; encodes distinct codec, bitrate, and channels per mapped stream"
+
+# exp:x265-two-pass-cutree
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v libx265 -b:v 150k -pass 1 -passlogfile x265pl -an -f null -"
+result = "exit 0; writes both x265pl-0.log and x265pl-0.log.cutree"
+
+# exp:dump-attachment-quiet
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -loglevel quiet -dump_attachment:t:0 out.txt -i att.mkv -t 0 -f null -"
+result = "exit 0; creates out.txt when attachment exists and creates no file when stream matches nothing"

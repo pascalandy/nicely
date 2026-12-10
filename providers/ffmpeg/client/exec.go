@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"time"
 
@@ -239,83 +238,20 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 		}
 	}
 	if w.common.Progress {
-		res.Progress = parseProgress(string(raw.stdout))
+		progress, parseErr := parseProgress(string(raw.stdout))
+		if parseErr != nil {
+			return WriteResult{}, parseErr
+		}
+		res.Progress = progress
 	}
 	if w.common.Benchmark || w.common.BenchmarkAll {
-		res.Benchmark = parseBenchmark(string(raw.stderr))
+		bench, parseErr := parseBenchmark(string(raw.stderr))
+		if parseErr != nil {
+			return WriteResult{}, parseErr
+		}
+		res.Benchmark = bench
 	}
 	return res, nil
-}
-
-func parseProgress(text string) *ProgressInfo {
-	var p ProgressInfo
-	found := false
-	for line := range strings.SplitSeq(text, "\n") {
-		key, val, ok := strings.Cut(strings.TrimSpace(line), "=")
-		if !ok {
-			continue
-		}
-		val = strings.TrimSpace(val)
-		found = true
-		switch key {
-		case "frame":
-			p.Frame, _ = strconv.ParseInt(val, 10, 64)
-		case "out_time":
-			p.OutTime = val
-		case "out_time_us":
-			p.OutTimeUS, _ = strconv.ParseInt(val, 10, 64)
-		case "dup_frames":
-			p.DupFrames, _ = strconv.ParseInt(val, 10, 64)
-		case "drop_frames":
-			p.DropFrames, _ = strconv.ParseInt(val, 10, 64)
-		case "speed":
-			p.Speed = val
-		case "progress":
-			p.Status = val
-		}
-	}
-	if !found {
-		return nil
-	}
-	return &p
-}
-
-func parseBenchmark(stderr string) *BenchmarkInfo {
-	var b BenchmarkInfo
-	found := false
-	for line := range strings.SplitSeq(stderr, "\n") {
-		rest, ok := strings.CutPrefix(strings.TrimSpace(line), "bench:")
-		if !ok {
-			continue
-		}
-		found = true
-		rest = strings.TrimSpace(rest)
-		if val, ok := strings.CutPrefix(rest, "maxrss="); ok {
-			val, _ = strings.CutSuffix(val, "KiB")
-			b.MaxRSSKiB, _ = strconv.ParseInt(val, 10, 64)
-			continue
-		}
-		if _, ok := strings.CutPrefix(rest, "utime="); ok {
-			for field := range strings.FieldsSeq(rest) {
-				if v, ok := strings.CutPrefix(field, "utime="); ok {
-					v, _ = strings.CutSuffix(v, "s")
-					b.UserSeconds, _ = strconv.ParseFloat(v, 64)
-				} else if v, ok := strings.CutPrefix(field, "stime="); ok {
-					v, _ = strings.CutSuffix(v, "s")
-					b.SysSeconds, _ = strconv.ParseFloat(v, 64)
-				} else if v, ok := strings.CutPrefix(field, "rtime="); ok {
-					v, _ = strings.CutSuffix(v, "s")
-					b.RealSeconds, _ = strconv.ParseFloat(v, 64)
-				}
-			}
-			continue
-		}
-		b.TaskLines++
-	}
-	if !found {
-		return nil
-	}
-	return &b
 }
 
 func fileArg(path string) string {

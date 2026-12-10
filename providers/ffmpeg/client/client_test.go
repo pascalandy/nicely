@@ -94,6 +94,7 @@ func TestMapExitMapsEveryCodeAndFallsBackToRuntime(t *testing.T) {
 		{"hwaccel_unavailable", modeNormal, rawResult{exit: 255, stderr: []byte("Device creation failed: -1.\n")}, CodeHWAccelUnavailable},
 		{"error_rate_69", modeVerify, rawResult{exit: 69, stderr: []byte("Conversion failed!\n")}, CodeErrorRateExceeded},
 		{"verify_xerror", modeVerify, rawResult{exit: 183, stderr: []byte("[vist#0:0/h264 @ 0x1] Task finished with error: Invalid data found when processing input\n")}, CodeErrorRateExceeded},
+		{"bad_frame_size", modeNormal, rawResult{exit: 234, stderr: []byte("[vost#0:0/libx264 @ 0x1] Invalid frame size: notasize.\n")}, "USAGE_INVALID"},
 		{"device_exit_lies", modeDeviceEndpoints, rawResult{exit: 0, stdout: []byte("Auto-detected sources for lavfi:\nCannot list sources: Function not implemented\n")}, CodeDeviceUnsupported},
 		{"unmapped_runtime", modeNormal, rawResult{exit: 42, stderr: []byte("unexpected internal error\n")}, "RUNTIME"},
 	}
@@ -147,6 +148,57 @@ func TestReportLogLevelMappingAndInspectLevel(t *testing.T) {
 	}
 	if err := ValidateInspectLogLevel("verbose"); err != nil {
 		t.Fatalf("expected ValidateInspectLogLevel to accept verbose: %v", err)
+	}
+	if err := ValidateCommonOpts(CommonOpts{Benchmark: true, LogLevel: "error"}); err == nil {
+		t.Fatal("expected ValidateCommonOpts to reject benchmark with error log level")
+	}
+}
+
+func TestProgressAndBenchmarkRejectMissingOrMalformed(t *testing.T) {
+	if _, err := parseProgress(""); !isRuntime(err) {
+		t.Fatalf("expected RuntimeError on empty progress, got %v", err)
+	}
+	if _, err := parseProgress("frame=bad\nprogress=end\n"); !isRuntime(err) {
+		t.Fatalf("expected RuntimeError on bad progress frame, got %v", err)
+	}
+	if _, err := parseBenchmark(""); !isRuntime(err) {
+		t.Fatalf("expected RuntimeError on empty benchmark, got %v", err)
+	}
+	if _, err := parseBenchmark("bench: utime=bad stime=0s rtime=0s\n"); !isRuntime(err) {
+		t.Fatalf("expected RuntimeError on bad benchmark float, got %v", err)
+	}
+	if _, err := parseBenchmark("bench: maxrss=notintKiB\nbench: utime=0.1s stime=0.1s rtime=0.1s\n"); !isRuntime(err) {
+		t.Fatalf("expected RuntimeError on bad maxrss, got %v", err)
+	}
+	p, err := parseProgress("frame=5\nout_time_us=1000\nprogress=end\n")
+	if err != nil || p.Frame != 5 || p.Status != "end" {
+		t.Fatalf("unexpected progress parse: %+v %v", p, err)
+	}
+	b, err := parseBenchmark("bench: utime=0.1s stime=0.2s rtime=0.3s\nbench: maxrss=1024KiB\n")
+	if err != nil || b.MaxRSSKiB != 1024 || b.RealSeconds != 0.3 {
+		t.Fatalf("unexpected benchmark parse: %+v %v", b, err)
+	}
+}
+
+func TestPassLogFilesDetectsCodecVariants(t *testing.T) {
+	dir := t.TempDir()
+	prefix := filepath.Join(dir, "pl")
+	custom := prefix + "-1.log.custom"
+	if err := os.WriteFile(custom, []byte("keep"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got := PassLogFiles(prefix)
+	foundCutree, foundCustom := false, false
+	for _, p := range got {
+		if p == prefix+"-0.log.cutree" {
+			foundCutree = true
+		}
+		if p == custom {
+			foundCustom = true
+		}
+	}
+	if !foundCutree || !foundCustom {
+		t.Fatalf("PassLogFiles missed expected entries: %v", got)
 	}
 }
 

@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"strconv"
+	"strings"
 )
 
 // MuxReq configures multi-input stream mapping, programs, and stream groups.
@@ -21,6 +22,9 @@ type MuxReq struct {
 	StreamGroups        []string
 	StreamIDs           []string
 	Dispositions        []string
+	StreamCodecs        []string
+	StreamBitrates      []string
+	StreamChannels      []string
 	VideoCodec          string
 	AudioCodec          string
 	StreamCopy          bool
@@ -95,35 +99,62 @@ func (c *Client) Mux(ctx context.Context, req MuxReq) (WriteResult, error) {
 	if err != nil {
 		return WriteResult{}, err
 	}
+	outArgs, err = appendStreamSpecs(outArgs, "-c:", "stream-codec", req.StreamCodecs)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	outArgs, err = appendStreamSpecs(outArgs, "-b:", "stream-bitrate", req.StreamBitrates)
+	if err != nil {
+		return WriteResult{}, err
+	}
+	outArgs, err = appendStreamSpecs(outArgs, "-ac:", "stream-channels", req.StreamChannels)
+	if err != nil {
+		return WriteResult{}, err
+	}
 	return c.runWrite(ctx, writeInvocation{
 		inputs: req.Inputs, output: req.Output, common: req.Common,
 		inputArgs: inArgs, outputArgs: outArgs, format: req.Format,
 	})
 }
 
-// FilterReq configures a complex filtergraph across one or more inputs.
+func appendStreamSpecs(outArgs []string, prefix, field string, specs []string) ([]string, error) {
+	for _, item := range specs {
+		spec, val, ok := strings.Cut(item, "=")
+		if !ok || spec == "" || val == "" {
+			return nil, &UsageError{Name: field, HintKey: "stream_spec", Reason: field + " must be stream=value"}
+		}
+		outArgs = append(outArgs, prefix+spec, val)
+	}
+	return outArgs, nil
+}
+
+// FilterReq configures a complex filtergraph across zero or more inputs.
 type FilterReq struct {
-	Inputs      []string
-	Output      string
-	Graph       string
-	Maps        []string
-	VideoCodec  string
-	AudioCodec  string
-	PixelFormat string
-	Format      string
-	Common      CommonOpts
+	Inputs         []string
+	Output         string
+	Graph          string
+	Maps           []string
+	Duration       string
+	LoopbackCodec  string
+	LoopbackStream string
+	LoopbackTarget string
+	VideoCodec     string
+	AudioCodec     string
+	PixelFormat    string
+	Format         string
+	Common         CommonOpts
 }
 
 // FilterComplex applies -filter_complex across inputs and writes a staged output.
 func (c *Client) FilterComplex(ctx context.Context, req FilterReq) (WriteResult, error) {
-	if len(req.Inputs) == 0 {
-		return WriteResult{}, missing("input")
-	}
 	if req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
 	if req.Graph == "" {
 		return WriteResult{}, missing("graph")
+	}
+	if req.LoopbackCodec != "" && len(req.Inputs) == 0 {
+		return WriteResult{}, missing("input")
 	}
 	for _, in := range req.Inputs {
 		if err := ValidateInputFile(in, "input"); err != nil {
@@ -134,7 +165,21 @@ func (c *Client) FilterComplex(ctx context.Context, req FilterReq) (WriteResult,
 	for _, in := range req.Inputs {
 		inArgs = append(inArgs, "-i", fileArg(in))
 	}
+	if req.LoopbackCodec != "" {
+		stream := req.LoopbackStream
+		if stream == "" {
+			stream = "0:v:0"
+		}
+		target := req.LoopbackTarget
+		if target == "" {
+			target = "0:0"
+		}
+		inArgs = append(inArgs, "-map", stream, "-c:v", req.LoopbackCodec, "-f", "null", "-", "-dec", target)
+	}
 	outArgs = append(outArgs, "-filter_complex", req.Graph)
+	if req.Duration != "" {
+		outArgs = append(outArgs, "-t", req.Duration)
+	}
 	for _, m := range req.Maps {
 		outArgs = append(outArgs, "-map", m)
 	}

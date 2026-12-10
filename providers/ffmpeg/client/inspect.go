@@ -279,10 +279,18 @@ func (c *Client) Verify(ctx context.Context, req VerifyReq) (VerifyResult, error
 	}
 	res := VerifyResult{Input: req.Input, Valid: true, ReportFile: req.Common.ReportFile}
 	if req.Common.Progress {
-		res.Progress = parseProgress(string(raw.stdout))
+		progress, parseErr := parseProgress(string(raw.stdout))
+		if parseErr != nil {
+			return VerifyResult{}, parseErr
+		}
+		res.Progress = progress
 	}
 	if req.Common.Benchmark || req.Common.BenchmarkAll {
-		res.Benchmark = parseBenchmark(string(raw.stderr))
+		bench, parseErr := parseBenchmark(string(raw.stderr))
+		if parseErr != nil {
+			return VerifyResult{}, parseErr
+		}
+		res.Benchmark = bench
 	}
 	return res, nil
 }

@@ -2,8 +2,9 @@ package client
 
 import (
 	"context"
-	"net"
+	"errors"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 )
@@ -26,6 +27,7 @@ type MetadataSetReq struct {
 	ContentLight     string
 	Timecode         string
 	FrameRate        string
+	Size             string
 	StreamCopy       bool
 	Common           CommonOpts
 }
@@ -71,6 +73,9 @@ func (c *Client) MetadataSet(ctx context.Context, req MetadataSetReq) (WriteResu
 	}
 	if req.FrameRate != "" {
 		outArgs = append(outArgs, "-r", req.FrameRate)
+	}
+	if req.Size != "" {
+		outArgs = append(outArgs, "-s", req.Size)
 	}
 	for _, tag := range req.Tags {
 		outArgs = append(outArgs, "-metadata", tag)
@@ -171,14 +176,20 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 	if err != nil {
 		return WriteResult{}, err
 	}
-	staged, err := stageOutput(req.Output)
+	resolved, existingInfo, err := resolveOutputTarget(req.Output, "output")
 	if err != nil {
 		return WriteResult{}, err
 	}
-	defer staged.cleanup()
-	if err := staged.closeForFFmpeg(); err != nil {
-		return WriteResult{}, err
+	dir, _ := filepath.Split(resolved)
+	if dir == "" {
+		dir = "."
 	}
+	tmpDir, err := os.MkdirTemp(dir, ".ncly-ffmpeg-att-*")
+	if err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not stage ffmpeg attachment directory"}
+	}
+	defer func() { _ = os.RemoveAll(tmpDir) }()
+	payload := filepath.Join(tmpDir, "payload")
 	spec := req.Stream
 	if spec == "" {
 		spec = "t:0"
@@ -186,141 +197,26 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 	args := append([]string{}, b.global...)
 	args = append(args, "-y")
 	args = append(args, b.input...)
-	args = append(args, "-dump_attachment:"+spec, fileArg(staged.file.Name()), "-i", fileArg(req.Input), "-t", "0", "-f", "null", "-")
-	raw, err := c.execRaw(ctx, runSpec{
-		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: args,
-	})
-	if err != nil {
-		return WriteResult{}, err
-	}
-	if countSubstrLines(string(raw.stderr), "Wrote attachment (") == 0 {
-		return WriteResult{}, &StreamNotFoundError{Reason: "no matching attachment stream found"}
-	}
-	if err := staged.publish(); err != nil {
-		return WriteResult{}, err
-	}
-	res := WriteResult{Output: req.Output}
-	if info, statErr := os.Stat(req.Output); statErr == nil {
-		res.SizeBytes = info.Size()
-	}
-	return res, nil
-}
-
-// GenerateReq configures synthesizing test media via lavfi virtual inputs.
-type GenerateReq struct {
-	Output      string
-	VideoSource string
-	AudioSource string
-	Duration    string
-	VideoCodec  string
-	AudioCodec  string
-	PixelFormat string
-	Tags        []string
-	Common      CommonOpts
-}
-
-// Generate creates synthetic video and/or audio media with -f lavfi.
-func (c *Client) Generate(ctx context.Context, req GenerateReq) (WriteResult, error) {
-	if req.Output == "" {
-		return WriteResult{}, missing("output")
-	}
-	if req.VideoSource == "" && req.AudioSource == "" {
-		return WriteResult{}, &UsageError{Name: "video-source", HintKey: "generate_source", Reason: "set video-source or audio-source"}
-	}
-	var inArgs, outArgs []string
-	if req.VideoSource != "" {
-		inArgs = append(inArgs, "-f", "lavfi", "-i", req.VideoSource)
-	}
-	if req.AudioSource != "" {
-		inArgs = append(inArgs, "-f", "lavfi", "-i", req.AudioSource)
-	}
-	if req.Duration != "" {
-		outArgs = append(outArgs, "-t", req.Duration)
-	}
-	if req.VideoCodec != "" {
-		outArgs = append(outArgs, "-c:v", req.VideoCodec)
-	}
-	if req.PixelFormat != "" {
-		outArgs = append(outArgs, "-pix_fmt", req.PixelFormat)
-	}
-	if req.AudioCodec != "" {
-		outArgs = append(outArgs, "-c:a", req.AudioCodec)
-	}
-	for _, tag := range req.Tags {
-		outArgs = append(outArgs, "-metadata", tag)
-	}
-	return c.runWrite(ctx, writeInvocation{
-		output: req.Output, common: req.Common,
-		inputArgs: inArgs, outputArgs: outArgs,
-	})
-}
-
-// ExportSDPReq configures writing an RTP SDP description file.
-type ExportSDPReq struct {
-	Input      string
-	Output     string
-	Duration   string
-	VideoCodec string
-	Common     CommonOpts
-}
-
-// ExportSDP emits an SDP file for a media stream using an ephemeral loopback RTP sink.
-func (c *Client) ExportSDP(ctx context.Context, req ExportSDPReq) (WriteResult, error) {
-	if req.Input == "" {
-		return WriteResult{}, missing("input")
-	}
-	if req.Output == "" {
-		return WriteResult{}, missing("output")
-	}
-	if err := ValidateInputFile(req.Input, "input"); err != nil {
-		return WriteResult{}, err
-	}
-	if err := validateWritePaths(req.Input, req.Output); err != nil {
-		return WriteResult{}, err
-	}
-	b, err := buildCommonArgs(req.Common)
-	if err != nil {
-		return WriteResult{}, err
-	}
-	staged, err := stageOutput(req.Output)
-	if err != nil {
-		return WriteResult{}, err
-	}
-	defer staged.cleanup()
-	if err := staged.closeForFFmpeg(); err != nil {
-		return WriteResult{}, err
-	}
-	conn, err := net.ListenPacket("udp4", "127.0.0.1:0")
-	if err != nil {
-		return WriteResult{}, &RuntimeError{Reason: "could not allocate loopback RTP port"}
-	}
-	addr := conn.LocalAddr().String()
-	_ = conn.Close()
-
-	dur := req.Duration
-	if dur == "" {
-		dur = "0.1"
-	}
-	codec := req.VideoCodec
-	if codec == "" {
-		codec = "libx264"
-	}
-	args := append([]string{}, b.global...)
-	args = append(args, "-y")
-	args = append(args, b.input...)
-	args = append(args, "-i", fileArg(req.Input))
-	args = append(args, "-t", dur, "-an", "-c:v", codec, "-f", "rtp", "-sdp_file", fileArg(staged.file.Name()), "rtp://"+addr)
+	args = append(args, "-dump_attachment:"+spec, fileArg(payload), "-i", fileArg(req.Input), "-t", "0", "-f", "null", "-")
 	if _, err := c.execRaw(ctx, runSpec{
 		mode: modeNormal, output: discardOutput, input: req.Input, extraEnv: b.env, args: args,
 	}); err != nil {
 		return WriteResult{}, err
 	}
-	if err := staged.publish(); err != nil {
-		return WriteResult{}, err
+	info, statErr := os.Stat(payload)
+	if errors.Is(statErr, os.ErrNotExist) {
+		return WriteResult{}, &StreamNotFoundError{Reason: "no matching attachment stream found"}
 	}
-	res := WriteResult{Output: req.Output}
-	if info, statErr := os.Stat(req.Output); statErr == nil {
-		res.SizeBytes = info.Size()
+	if statErr != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not inspect extracted attachment"}
 	}
-	return res, nil
+	if existingInfo != nil {
+		if err := os.Chmod(payload, existingInfo.Mode().Perm()); err != nil {
+			return WriteResult{}, &RuntimeError{Reason: "could not set attachment permissions"}
+		}
+	}
+	if err := os.Rename(payload, resolved); err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
+	}
+	return WriteResult{Output: req.Output, SizeBytes: info.Size()}, nil
 }

@@ -47,15 +47,24 @@ func TestLiveVideoJobs(t *testing.T) {
 	}
 
 	framePattern := r.path("frame-%03d.png")
-	framesRes := liveDecode[liveWrite](t, r.ffmpeg(t, "video", "frames", mp4, framePattern, "--rate=2", "--frames=3"))
-	if len(framesRes.Outputs) != 3 { // job: video-frames
-		t.Fatalf("video-frames expected 3 files, got %v", framesRes.Outputs)
+	framesRes := liveDecode[liveWrite](t, r.ffmpeg(t, "video", "frames", mp4, framePattern, "--rate=2", "--size=80x60", "--frames=3"))
+	if len(framesRes.Outputs) != 3 || !liveHas(r.inspect(t, framesRes.Outputs[0]).Streams[0].Details, "80x60") { // job: video-frames
+		t.Fatalf("video-frames expected 3 80x60 files, got %v", framesRes.Outputs)
 	}
 
 	fromImg := r.path("from-images.mp4")
 	r.ffmpeg(t, "video", "from-images", framePattern, fromImg, "--rate=2", "--video-codec=libx264", "--pixel-format=yuv420p")
 	if r.inspect(t, fromImg).Streams[0].Codec != "h264" { // job: video-from-images
 		t.Fatal("video-from-images did not produce h264")
+	}
+
+	globImg := r.path("from-images-glob.mp4")
+	r.ffmpeg(t, "video", "from-images", r.path("frame-*.png"), globImg,
+		"--pattern-type=glob", "--framerate=12", "--size=64x48", "--video-codec=libx264", "--pixel-format=yuv420p",
+	)
+	globInfo := r.inspect(t, globImg)
+	if globInfo.Streams[0].Codec != "h264" || !liveHas(globInfo.Streams[0].Details, "64x48") { // job: video-from-images-glob
+		t.Fatalf("video-from-images-glob failed: %+v", globInfo)
 	}
 
 	scaled := r.path("scaled.mp4")
@@ -81,8 +90,9 @@ func TestLiveVideoJobs(t *testing.T) {
 	r.ffmpeg(t, "video", "scale", mp4, sized,
 		"--size=80x60", "--sws-flags=lanczos", "--pixel-format=yuv420p", "--video-codec=libx264",
 	)
-	if r.inspect(t, sized).Streams[0].Codec != "h264" { // job: video-scale-size
-		t.Fatal("video-scale-size failed")
+	sizedInfo := r.inspect(t, sized)
+	if sizedInfo.Streams[0].Codec != "h264" || !liveHas(sizedInfo.Streams[0].Details, "80x60") { // job: video-scale-size
+		t.Fatalf("video-scale-size expected 80x60 h264, got %+v", sizedInfo)
 	}
 
 	twoPass := r.path("twopass.mp4")
@@ -106,7 +116,7 @@ func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
 	}
 
 	subOut := r.path("extracted.srt")
-	r.ffmpeg(t, "subtitle", "extract", subbed, subOut, "--stream=0:s:0", "--subtitle-codec=srt")
+	r.ffmpeg(t, "subtitle", "extract", subbed, subOut, "--stream=0:s:0", "--subtitle-bsf=null", "--subtitle-codec=srt", "--format=srt")
 	if !bytes.Contains(liveReadFile(t, subOut), []byte("Hello")) { // job: subtitle-extract
 		t.Fatal("subtitle-extract missing caption text")
 	}
@@ -137,9 +147,10 @@ func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
 	}
 
 	tcOut := r.path("timecode.mov")
-	r.ffmpeg(t, "metadata", "set", mp4, tcOut, "--timecode=01:02:03:04", "--rate=25")
-	if len(r.inspect(t, tcOut).Streams) < 2 { // job: metadata-timecode
-		t.Fatal("metadata-timecode failed")
+	r.ffmpeg(t, "metadata", "set", mp4, tcOut, "--timecode=01:02:03:04", "--rate=25", "--size=160x120")
+	tcInfo := r.inspect(t, tcOut)
+	if len(tcInfo.Streams) < 2 || !liveHas(tcInfo.Streams[0].Details, "160x120") { // job: metadata-timecode
+		t.Fatalf("metadata-timecode failed: %+v", tcInfo)
 	}
 
 	attFile := liveWriteFile(t, r.path("note.txt"), []byte("attached-payload"))
@@ -150,6 +161,6 @@ func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
 	}
 
 	dumped := r.path("dumped.txt")
-	r.ffmpeg(t, "attachment", "extract", attMKV, dumped, "--stream=t:0")
+	r.ffmpeg(t, "attachment", "extract", attMKV, dumped, "--stream=t:0", "--log-level=quiet")
 	liveEqual(t, string(liveReadFile(t, dumped)), "attached-payload") // job: attachment-extract
 }

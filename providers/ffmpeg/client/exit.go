@@ -17,7 +17,7 @@ func mapExit(mode exitMode, raw rawResult) error {
 	switch raw.exit {
 	case 0:
 		if mode == modeDeviceEndpoints {
-			// intake.toml: sources-lavfi exits 0 despite unsupported device listing.
+			// intake.toml: exp:sources-lavfi exits 0 despite unsupported device listing.
 			if err := matchDiagnostics(mode, stdoutLines); err != nil {
 				return err
 			}
@@ -27,7 +27,7 @@ func mapExit(mode exitMode, raw rawResult) error {
 		}
 		return nil
 	case 69:
-		// intake.toml: max-error-rate experiment exits 69 on decode errors.
+		// intake.toml: exp:max-error-rate exits 69 on decode errors.
 		return &ErrorRateExceededError{Reason: "ffmpeg decode error rate exceeded threshold"}
 	}
 	if err := matchDiagnostics(mode, stderrLines); err != nil {

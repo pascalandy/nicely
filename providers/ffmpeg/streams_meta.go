@@ -27,6 +27,8 @@ func subtitleExtract(r *request) execution {
 		Output:        out,
 		Stream:        r.flag("stream"),
 		SubtitleCodec: r.flag("subtitle-codec"),
+		SubtitleBSF:   r.flag("subtitle-bsf"),
+		Format:        r.flag("format"),
 		Common:        r.common,
 	}
 	return writing(r, (*client.Client).SubtitleExtract, req)
@@ -59,6 +61,7 @@ func metadataSet(r *request) execution {
 		ContentLight:     r.flag("content-light"),
 		Timecode:         r.flag("timecode"),
 		FrameRate:        r.flag("rate"),
+		Size:             r.flag("size"),
 		StreamCopy:       r.is("stream-copy"),
 		Common:           r.common,
 	}

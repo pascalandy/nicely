@@ -64,6 +64,8 @@ type SubtitleExtractReq struct {
 	Output        string
 	Stream        string
 	SubtitleCodec string
+	SubtitleBSF   string
+	Format        string
 	Common        CommonOpts
 }
 
@@ -86,10 +88,15 @@ func (c *Client) SubtitleExtract(ctx context.Context, req SubtitleExtractReq) (W
 	if codec == "" {
 		codec = "copy"
 	}
+	outArgs := []string{"-vn", "-an", "-map", stream}
+	if req.SubtitleBSF != "" {
+		outArgs = append(outArgs, "-bsf:s", req.SubtitleBSF)
+	}
+	outArgs = append(outArgs, "-c:s", codec)
 	return c.runWrite(ctx, writeInvocation{
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
 		inputArgs:  []string{"-i", fileArg(req.Input)},
-		outputArgs: []string{"-vn", "-an", "-map", stream, "-c:s", codec},
+		outputArgs: outArgs, format: req.Format,
 	})
 }
 
