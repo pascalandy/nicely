@@ -108,6 +108,17 @@ func TestLiveSymlinkParentAndAliasedPatternGuards(t *testing.T) {
 	if got := liveReadFile(t, realIn); !bytes.Equal(got, wantBytes) {
 		t.Fatalf("input changed after refused split alias overwrite")
 	}
+
+	liveSymlink(t, realIn, r.path("real/spfx-4"))
+	r.fail(t, "USAGE_INVALID", 2, "json", "write", realIn, r.path("out2.json"), "--stream-data=file", liveFlag("stream-prefix", r.path("link")+"/../spfx"), "--force")
+	if got := liveReadFile(t, realIn); !bytes.Equal(got, wantBytes) {
+		t.Fatalf("input changed after symlink-parent sidecar alias overwrite")
+	}
+	liveSymlink(t, realIn, r.path("real/ssl-1.pdf"))
+	r.fail(t, "USAGE_INVALID", 2, "page", "split", realIn, r.path("link")+"/../ssl.pdf", "--force")
+	if got := liveReadFile(t, realIn); !bytes.Equal(got, wantBytes) {
+		t.Fatalf("input changed after symlink-parent split alias overwrite")
+	}
 }
 
 func TestLiveRejectsInvalidOutputSymlinks(t *testing.T) {

@@ -96,7 +96,7 @@ func ValidateOutputPattern(input, pattern, field string, matches func(string, st
 		if !matches(base, entry.Name()) {
 			continue
 		}
-		info, statErr := os.Stat(filepath.Join(lookupDir, entry.Name()))
+		info, statErr := os.Stat(dir + entry.Name())
 		if statErr == nil && os.SameFile(inputInfo, info) {
 			return &UsageError{Name: field, HintKey: "output_pattern_input", Reason: "a generated output would overwrite the input"}
 		}
