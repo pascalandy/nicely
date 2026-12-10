@@ -90,7 +90,7 @@ func (e *WrapOutcomeError) Code() string {
 }
 
 func (e *WrapOutcomeError) Detail() string {
-	if len(e.Outcome.Errors) > 0 {
+	if len(e.Outcome.Errors) > 0 && e.Outcome.Errors[0].Message != "" {
 		return e.Outcome.Errors[0].Message
 	}
 	return e.Code()

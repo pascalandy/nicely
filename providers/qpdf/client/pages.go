@@ -49,6 +49,7 @@ type OverlayReq struct {
 	Stamp             string
 	StampPasswordFile string
 	From              string
+	FromSpecified     bool
 	To                string
 	Repeat            string
 	Common            CommonOpts
@@ -162,6 +163,14 @@ func splitTemplate(path string) (string, string) {
 	return path + "-", ""
 }
 
+// MatchesSplitOutput reports whether name fits the numbered files qpdf writes for template.
+func MatchesSplitOutput(template, name string) bool {
+	prefix, suffix := splitTemplate(template)
+	remainder, matchesPrefix := strings.CutPrefix(name, prefix)
+	pageRange, matchesSuffix := strings.CutSuffix(remainder, suffix)
+	return matchesPrefix && matchesSuffix && splitRange(pageRange)
+}
+
 func splitRange(value string) bool {
 	first, last, group := strings.Cut(value, "-")
 	start, err := strconv.Atoi(first)
@@ -206,7 +215,11 @@ func (c *Client) overlay(ctx context.Context, req OverlayReq, verb string) (Writ
 	if err != nil {
 		return WriteResult{}, err
 	}
-	args = valueArg(args, "from", req.From)
+	if req.FromSpecified {
+		args = append(args, "--from="+req.From)
+	} else {
+		args = valueArg(args, "from", req.From)
+	}
 	args = valueArg(args, "to", req.To)
 	args = valueArg(args, "repeat", req.Repeat)
 	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, append(args, "--")...)

@@ -12,7 +12,9 @@ source = "qpdf"
 flags = ["--check"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf check"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-encrypted"
@@ -20,7 +22,9 @@ source = "qpdf"
 flags = ["--is-encrypted"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect encrypted"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-password"
@@ -28,7 +32,9 @@ source = "qpdf"
 flags = ["--requires-password"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect password"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-encryption"
@@ -36,7 +42,9 @@ source = "qpdf"
 flags = ["--show-encryption"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect encryption"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-encryption-hex"
@@ -44,7 +52,9 @@ source = "qpdf"
 flags = ["--show-encryption", "--show-encryption-key"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect encryption"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-linearization-check"
@@ -52,7 +62,9 @@ source = "qpdf"
 flags = ["--check-linearization"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect linearization"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-linearization-show"
@@ -60,7 +72,9 @@ source = "qpdf"
 flags = ["--show-linearization"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect linearization"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-page-count"
@@ -68,7 +82,9 @@ source = "qpdf"
 flags = ["--show-npages"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect page-count"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-pages"
@@ -76,7 +92,9 @@ source = "qpdf"
 flags = ["--show-pages"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect pages"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-pages-images"
@@ -84,7 +102,9 @@ source = "qpdf"
 flags = ["--show-pages", "--with-images"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect pages"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-object"
@@ -92,7 +112,9 @@ source = "qpdf"
 flags = ["--show-object"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect object"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-object-raw"
@@ -100,7 +122,9 @@ source = "qpdf"
 flags = ["--show-object", "--raw-stream-data"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect object"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-object-filtered"
@@ -108,7 +132,9 @@ source = "qpdf"
 flags = ["--show-object", "--filtered-stream-data"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect object"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "inspect-xref"
@@ -116,7 +142,9 @@ source = "qpdf"
 flags = ["--show-xref"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf inspect xref"
+status = "implemented"
+owner = "orchestrator"
 
 # --- JSON export, write, create, and update ---
 
@@ -126,7 +154,9 @@ source = "qpdf"
 flags = ["--json", "--json-key", "--json-object", "--json-stream-data"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf json export"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "json-write"
@@ -134,7 +164,9 @@ source = "qpdf"
 flags = ["--json-output", "--json-key", "--json-object", "--json-stream-data", "--json-stream-prefix"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf json write"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "json-create"
@@ -142,7 +174,9 @@ source = "qpdf"
 flags = ["--json-input"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf json create"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "json-update"
@@ -150,7 +184,9 @@ source = "qpdf"
 flags = ["--update-from-json"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf json update"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Pages and layout ---
 
@@ -160,7 +196,9 @@ source = "qpdf"
 flags = ["--pages"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page select"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-select-empty-password"
@@ -168,7 +206,9 @@ source = "qpdf"
 flags = ["--empty", "--pages", "--password"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page select"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-select-options"
@@ -176,7 +216,9 @@ source = "qpdf"
 flags = ["--pages", "--file", "--range", "--collate"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page select"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-split"
@@ -184,7 +226,9 @@ source = "qpdf"
 flags = ["--split-pages"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page split"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-rotate"
@@ -192,7 +236,9 @@ source = "qpdf"
 flags = ["--rotate", "--flatten-rotation"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page rotate"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-overlay"
@@ -200,7 +246,9 @@ source = "qpdf"
 flags = ["--overlay", "--from", "--to", "--repeat"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page overlay"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-underlay"
@@ -208,7 +256,9 @@ source = "qpdf"
 flags = ["--underlay", "--from", "--to", "--repeat"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page underlay"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-set-labels"
@@ -216,7 +266,9 @@ source = "qpdf"
 flags = ["--set-page-labels"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page set-labels"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "page-remove-labels"
@@ -224,7 +276,9 @@ source = "qpdf"
 flags = ["--remove-page-labels"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf page remove-labels"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Security and linearization ---
 
@@ -234,7 +288,9 @@ source = "qpdf"
 flags = ["--encrypt", "--bits", "--user-password", "--owner-password", "--accessibility", "--annotate", "--assemble", "--extract", "--form", "--modify", "--modify-other", "--print", "--cleartext-metadata", "--allow-insecure"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf encrypt"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "encrypt-128-aes"
@@ -242,7 +298,9 @@ source = "qpdf"
 flags = ["--encrypt", "--bits", "--use-aes", "--force-V4"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf encrypt"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "encrypt-40-weak"
@@ -250,7 +308,9 @@ source = "qpdf"
 flags = ["--allow-weak-crypto", "--encrypt", "--bits"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf encrypt"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "decrypt"
@@ -258,7 +318,9 @@ source = "qpdf"
 flags = ["--decrypt"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf decrypt"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "remove-restrictions"
@@ -266,7 +328,9 @@ source = "qpdf"
 flags = ["--remove-restrictions"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf remove-restrictions"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "copy-encryption"
@@ -274,7 +338,9 @@ source = "qpdf"
 flags = ["--copy-encryption", "--encryption-file-password"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf copy-encryption"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "linearize"
@@ -282,7 +348,9 @@ source = "qpdf"
 flags = ["--linearize"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf linearize"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Attachments ---
 
@@ -292,7 +360,9 @@ source = "qpdf"
 flags = ["--list-attachments"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf attachment list"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "attachment-export"
@@ -300,7 +370,9 @@ source = "qpdf"
 flags = ["--show-attachment"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf attachment export"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "attachment-add"
@@ -308,7 +380,9 @@ source = "qpdf"
 flags = ["--add-attachment", "--creationdate", "--description", "--filename", "--key", "--mimetype", "--moddate", "--replace"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf attachment add"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "attachment-copy"
@@ -316,7 +390,9 @@ source = "qpdf"
 flags = ["--copy-attachments-from", "--prefix"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf attachment copy"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "attachment-remove"
@@ -324,7 +400,9 @@ source = "qpdf"
 flags = ["--remove-attachment"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf attachment remove"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Forms, annotations, and metadata ---
 
@@ -334,7 +412,9 @@ source = "qpdf"
 flags = ["--flatten-annotations"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf form flatten-annotations"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "form-generate-appearances"
@@ -342,7 +422,9 @@ source = "qpdf"
 flags = ["--generate-appearances"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf form generate-appearances"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "form-remove"
@@ -350,7 +432,9 @@ source = "qpdf"
 flags = ["--remove-acroform"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf form remove"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "metadata-remove"
@@ -358,7 +442,9 @@ source = "qpdf"
 flags = ["--remove-info", "--remove-metadata", "--remove-structure"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf metadata remove"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Rewrite, streams, versions, and images ---
 
@@ -368,7 +454,9 @@ source = "qpdf"
 flags = []
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "rewrite-qdf"
@@ -376,7 +464,9 @@ source = "qpdf"
 flags = ["--qdf", "--normalize-content", "--newline-before-endstream", "--coalesce-contents"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "rewrite-streams-compress"
@@ -384,7 +474,9 @@ source = "qpdf"
 flags = ["--compress-streams", "--recompress-flate", "--decode-level", "--compression-level", "--object-streams"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "rewrite-stream-data"
@@ -392,7 +484,9 @@ source = "qpdf"
 flags = ["--stream-data", "--no-original-object-ids", "--preserve-unreferenced", "--remove-unreferenced-resources"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "rewrite-versions"
@@ -400,7 +494,9 @@ source = "qpdf"
 flags = ["--min-version", "--force-version"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "rewrite-replace-input"
@@ -408,7 +504,9 @@ source = "qpdf"
 flags = ["--replace-input"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf rewrite"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "optimize-images"
@@ -416,7 +514,9 @@ source = "qpdf"
 flags = ["--optimize-images", "--jpeg-quality", "--keep-inline-images", "--oi-min-area", "--oi-min-height", "--oi-min-width", "--externalize-inline-images", "--ii-min-bytes"]
 class = "command"
 wave = 1
-status = "missing"
+command = "qpdf optimize-images"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Shared tuning and control options (internal) ---
 
@@ -427,7 +527,8 @@ flags = ["--password-file", "--password-mode", "--suppress-password-recovery"]
 class = "internal"
 use = "pass user PDF password from a file and control password decoding"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-password-hex"
@@ -436,7 +537,8 @@ flags = ["--password-is-hex-key"]
 class = "internal"
 use = "pass a raw hex encryption key through a password file"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-recovery-controls"
@@ -445,7 +547,8 @@ flags = ["--ignore-xref-streams", "--suppress-recovery"]
 class = "internal"
 use = "control damaged PDF recovery and xref stream parsing"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-global-limits"
@@ -454,7 +557,8 @@ flags = ["--global", "--max-stream-filters", "--parser-max-container-size", "--p
 class = "internal"
 use = "bound parser and stream filter limits across commands"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-global-no-default-limits"
@@ -463,7 +567,8 @@ flags = ["--global", "--no-default-limits"]
 class = "internal"
 use = "disable default parser limits except nesting depth"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-file-handles"
@@ -472,7 +577,8 @@ flags = ["--keep-files-open", "--keep-files-open-threshold"]
 class = "internal"
 use = "control open file handle reuse for multi-file calls"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-deterministic-id"
@@ -481,7 +587,8 @@ flags = ["--deterministic-id"]
 class = "internal"
 use = "generate deterministic PDF document IDs"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 [[jobs]]
 id = "tuning-diagnostics"
@@ -490,7 +597,8 @@ flags = ["--no-warn", "--warning-exit-0", "--progress", "--verbose"]
 class = "internal"
 use = "control warning suppression, exit-3 handling, progress, and verbose logs"
 wave = 1
-status = "missing"
+status = "implemented"
+owner = "orchestrator"
 
 # --- Out of scope ---
 
