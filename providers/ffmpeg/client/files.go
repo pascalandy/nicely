@@ -37,24 +37,41 @@ func validateWritePaths(input, output string) error {
 	return ValidateDistinctPaths(input, output, "output")
 }
 
-// ValidateDistinctPaths rejects paths that name the same file, including aliases.
+// ValidateDistinctPaths rejects paths that name the same file, including symlink aliases.
 func ValidateDistinctPaths(first, second, field string) error {
 	if first == "" || second == "" {
 		return nil
 	}
-	a, aErr := os.Stat(first)
-	b, bErr := os.Stat(second)
-	match := first == second || aErr == nil && bErr == nil && os.SameFile(a, b)
-	aDir, aName := filepath.Split(first)
-	bDir, bName := filepath.Split(second)
-	if match || aName == bName && sameDirectory(aDir, bDir) {
-		key := "distinct_paths"
-		if field == "output" {
-			key = "distinct_input_output"
+	firstPaths := aliasCandidates(first)
+	secondPaths := aliasCandidates(second)
+	for _, aPath := range firstPaths {
+		a, aErr := os.Stat(aPath)
+		aDir, aName := filepath.Split(filepath.Clean(aPath))
+		for _, bPath := range secondPaths {
+			b, bErr := os.Stat(bPath)
+			match := aPath == bPath || aErr == nil && bErr == nil && os.SameFile(a, b)
+			bDir, bName := filepath.Split(filepath.Clean(bPath))
+			if match || aName != "" && aName == bName && sameDirectory(aDir, bDir) {
+				key := "distinct_paths"
+				if field == "output" {
+					key = "distinct_input_output"
+				}
+				return &UsageError{Name: field, HintKey: key, Reason: "ffmpeg input and output paths must be distinct"}
+			}
 		}
-		return &UsageError{Name: field, HintKey: key, Reason: "ffmpeg input and output paths must be distinct"}
 	}
 	return nil
+}
+
+func aliasCandidates(path string) []string {
+	out := []string{filepath.Clean(path)}
+	if resolved, err := resolveDestination(path); err == nil {
+		clean := filepath.Clean(resolved)
+		if clean != out[0] {
+			out = append(out, clean)
+		}
+	}
+	return out
 }
 
 func sameDirectory(first, second string) bool {

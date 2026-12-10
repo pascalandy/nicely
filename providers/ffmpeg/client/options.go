@@ -99,7 +99,7 @@ func validateCommonRanges(opts CommonOpts) error {
 	if opts.Discard != "" && !slices.Contains(validDiscards, opts.Discard) {
 		return choiceError("discard", validDiscards)
 	}
-	if err := ValidateDuration(opts.StatsPeriod, "stats-period"); err != nil {
+	if err := ValidatePositiveDuration(opts.StatsPeriod, "stats-period"); err != nil {
 		return err
 	}
 	if opts.MaxAlloc != nil && *opts.MaxAlloc <= 0 {

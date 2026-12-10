@@ -48,6 +48,7 @@ var blockedFileWritingFilters = []string{
 	"ssim",
 	"ssim360",
 	"vidstabdetect",
+	"vidstabtransform",
 	"vmaf",
 	"vmafmotion",
 	"whisper",
@@ -101,6 +102,23 @@ func ValidateSingleFileOutputFormat(format, output string) error {
 func extBlocked(path string) bool {
 	ext := strings.ToLower(filepath.Ext(filepath.Base(path)))
 	return ext != "" && slices.Contains(blockedMultiFileExts, ext)
+}
+
+// ValidateFrameOutputFormat rejects image2 extensions that emit undeclared plane sidecars.
+func ValidateFrameOutputFormat(output string) error {
+	if output == "" {
+		return nil
+	}
+	for _, candidate := range aliasCandidates(output) {
+		if strings.ToLower(filepath.Ext(filepath.Base(candidate))) == ".y" {
+			return &UsageError{
+				Name:    "output",
+				HintKey: "single_file_format",
+				Reason:  "planar .y image output writes undeclared sidecar plane files",
+			}
+		}
+	}
+	return nil
 }
 
 // ValidateFilterGraph rejects filters and options that write undeclared auxiliary files.
@@ -282,77 +300,4 @@ func cutFilterEquals(s string) (string, string, bool) {
 		}
 	}
 	return s, "", false
-}
-
-// ValidateDuration validates FFmpeg duration syntax: [+-](HH:MM:SS[.frac] | S+[.frac][s|ms|us]).
-func ValidateDuration(value, field string) error {
-	if value == "" {
-		return nil
-	}
-	s := value
-	if s[0] == '+' || s[0] == '-' {
-		s = s[1:]
-	}
-	if s == "" {
-		return &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
-	}
-	if strings.IndexByte(s, ':') >= 0 {
-		if !validSexagesimal(s) {
-			return &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
-		}
-		return nil
-	}
-	if rest, ok := strings.CutSuffix(s, "ms"); ok {
-		s = rest
-	} else if rest, ok := strings.CutSuffix(s, "us"); ok {
-		s = rest
-	} else if rest, ok := strings.CutSuffix(s, "s"); ok {
-		s = rest
-	}
-	if !validDecimal(s) {
-		return &UsageError{Name: field, HintKey: "duration", Reason: "invalid ffmpeg duration"}
-	}
-	return nil
-}
-
-func validSexagesimal(s string) bool {
-	parts := strings.Split(s, ":")
-	if len(parts) < 2 || len(parts) > 3 {
-		return false
-	}
-	for i := range len(parts) - 1 {
-		if !allDigits(parts[i]) {
-			return false
-		}
-	}
-	return validDecimal(parts[len(parts)-1])
-}
-
-func validDecimal(s string) bool {
-	if s == "" {
-		return false
-	}
-	whole, frac, hasDot := strings.Cut(s, ".")
-	if !hasDot {
-		return allDigits(whole)
-	}
-	if whole == "" && frac == "" {
-		return false
-	}
-	if whole != "" && !allDigits(whole) {
-		return false
-	}
-	return frac == "" || allDigits(frac)
-}
-
-func allDigits(s string) bool {
-	if s == "" {
-		return false
-	}
-	for i := range len(s) {
-		if s[i] < '0' || s[i] > '9' {
-			return false
-		}
-	}
-	return true
 }

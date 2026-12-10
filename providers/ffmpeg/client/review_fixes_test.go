@@ -22,6 +22,7 @@ func TestValidateFilterGraphBlocksFileWritingFilters(t *testing.T) {
 		`m\etadata=print:file=side.txt`,
 		"[0:v]scale=64:64[v];[v]ametadata=print:file=side.txt[out]",
 		"vidstabdetect",
+		"vidstabtransform=input=transforms.trf:debug=1",
 		"curves=plot=out.plt",
 		"loudnorm=stats_file=stats.json",
 		"paletteuse=debug_kdtree=tree.dot",
@@ -163,15 +164,58 @@ func TestFramePatternUnescapesDoublePercent(t *testing.T) {
 }
 
 func TestValidateDuration(t *testing.T) {
-	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "100ms", "250us", "1.5s", "00:00:01.5", "01:30"} {
+	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "100ms", "250us", "1.5s", "00:00:01.5", "01:30", "100:00:00", "00:59:59.999"} {
 		if err := ValidateDuration(valid, "duration"); err != nil {
 			t.Fatalf("expected duration %q valid, got %v", valid, err)
 		}
 	}
-	for _, bad := range []string{"nonsense", "notatime", "--5", ".", "1:2:3:4", "10m", "1:xx"} {
+	for _, bad := range []string{"nonsense", "notatime", "--5", ".", "1:2:3:4", "10m", "1:xx", "00:99:00", "00:00:60", "99:00"} {
 		if err := ValidateDuration(bad, "duration"); err == nil {
 			t.Fatalf("expected duration %q invalid", bad)
 		}
+	}
+	if err := ValidateNonNegativeDuration("-1", "duration"); err == nil {
+		t.Fatal("expected negative duration rejected")
+	}
+	if err := ValidateNonNegativeDuration("0", "duration"); err != nil {
+		t.Fatalf("expected zero non-negative duration valid, got %v", err)
+	}
+	for _, bad := range []string{"-1", "0", "0.0", "00:00:00", "0ms"} {
+		if err := ValidatePositiveDuration(bad, "stats-period"); err == nil {
+			t.Fatalf("expected non-positive stats-period %q rejected", bad)
+		}
+	}
+	if err := ValidatePositiveDuration("0.5", "stats-period"); err != nil {
+		t.Fatalf("expected positive stats-period valid, got %v", err)
+	}
+}
+
+func TestDistinctPathsCatchesDanglingSymlinkAlias(t *testing.T) {
+	dir := t.TempDir()
+	future := filepath.Join(dir, "future.mkv")
+	link := filepath.Join(dir, "report.log")
+	if err := os.Symlink(future, link); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateDistinctPaths(future, link, "report-file"); err == nil {
+		t.Fatal("expected dangling symlink alias to nonexistent target to be rejected")
+	}
+}
+
+func TestFrameOutputRejectsPlanarY(t *testing.T) {
+	if err := ValidateFrameOutputFormat("frame-%02d.y"); err == nil {
+		t.Fatal("expected planar .y pattern rejected")
+	}
+	dir := t.TempDir()
+	link := filepath.Join(dir, "alias.png")
+	if err := os.Symlink(filepath.Join(dir, "target.y"), link); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateFrameOutputFormat(link); err == nil {
+		t.Fatal("expected symlink to .y rejected")
+	}
+	if err := ValidateFrameOutputFormat("frame-%02d.png"); err != nil {
+		t.Fatalf("expected png pattern allowed, got %v", err)
 	}
 }
 

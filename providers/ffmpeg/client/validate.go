@@ -61,7 +61,10 @@ func (req ConvertReq) Validate() error {
 	if err := ValidateFilterGraph(req.AudioFilter, "audio-filter"); err != nil {
 		return err
 	}
-	return validateDurations([2]string{req.Start, "start"}, [2]string{req.Duration, "duration"})
+	if err := ValidateDuration(req.Start, "start"); err != nil {
+		return err
+	}
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic RemuxReq fields before dry-run or execution.
@@ -80,12 +83,14 @@ func (req TrimReq) Validate() error {
 	if err := ValidateSingleFileOutputFormat("", req.Output); err != nil {
 		return err
 	}
-	return validateDurations(
+	if err := validateDurations(
 		[2]string{req.Start, "start"},
 		[2]string{req.StartEOF, "start-eof"},
 		[2]string{req.End, "end"},
-		[2]string{req.Duration, "duration"},
-	)
+	); err != nil {
+		return err
+	}
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic ConcatReq fields before dry-run or execution.
@@ -99,7 +104,7 @@ func (req ConcatReq) Validate() error {
 	if err := ValidateSingleFileOutputFormat("", req.Output); err != nil {
 		return err
 	}
-	return ValidateDuration(req.Duration, "duration")
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic MuxReq fields before dry-run or execution.
@@ -145,7 +150,7 @@ func (req FilterReq) Validate() error {
 	if err := ValidateFilterGraph(req.Graph, "graph"); err != nil {
 		return err
 	}
-	if err := ValidateDuration(req.Duration, "duration"); err != nil {
+	if err := ValidateNonNegativeDuration(req.Duration, "duration"); err != nil {
 		return err
 	}
 	return ValidateSingleFileOutputFormat(req.Format, req.Output)
@@ -159,7 +164,7 @@ func (req InspectReq) Validate() error {
 	if err := ValidateInspectLogLevel(req.Common.LogLevel); err != nil {
 		return err
 	}
-	return ValidateDuration(req.Duration, "duration")
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic VerifyReq fields before execution.

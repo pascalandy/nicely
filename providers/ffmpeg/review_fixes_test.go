@@ -208,7 +208,31 @@ func TestLiveReviewFixesS1ToS7(t *testing.T) {
 	}
 	r.fail(t, "FFMPEG_ERROR_RATE_EXCEEDED", 1, "verify", multi, "--strict-error")
 
-	// S7: dry-run rejects invalid mux stream-codec and invalid duration.
+	// S7: dry-run rejects invalid mux stream-codec, clock ranges, and non-positive stats-period.
 	r.fail(t, "USAGE_INVALID", 2, "mux", r.path("invalid.mkv"), liveFlag("input", mp4), "--stream-codec=nonsense", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("baddur.mp4"), "--duration=nonsense", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badclk.mp4"), "--duration=00:99:00", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badsp.mp4"), "--stats-period=-1", "--dry-run")
+
+	// S1 dangling symlink alias: report.log -> future.mkv rejected before write.
+	futureOut := r.path("future.mkv")
+	danglingRep := r.path("report-alias.log")
+	if err := os.Symlink(futureOut, danglingRep); err != nil {
+		t.Fatal(err)
+	}
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, futureOut, liveFlag("report-file", danglingRep), "--video-codec=copy", "--audio-codec=copy", "--force")
+
+	// S2 vidstabtransform debug=1 blocked in dry-run and execution.
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("stab.mp4"), "--video-filter=vidstabtransform=input=transforms.trf:debug=1", "--dry-run")
+
+	// S8 planar .y frame export blocked in dry-run and execution; input .U untouched.
+	planarIn := r.path("frame-01.U")
+	if err := os.WriteFile(planarIn, origBytes, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	r.fail(t, "USAGE_INVALID", 2, "video", "frames", planarIn, r.path("frame-%02d.y"), "--frames=1", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "video", "frames", planarIn, r.path("frame-%02d.y"), "--frames=1")
+	if !bytes.Equal(liveReadFile(t, planarIn), origBytes) {
+		t.Fatal("S8: planar input frame-01.U was modified")
+	}
 }

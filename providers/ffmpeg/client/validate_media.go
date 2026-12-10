@@ -61,7 +61,10 @@ func (req VideoGIFReq) Validate() error {
 	if req.Width < 0 {
 		return positiveError("width")
 	}
-	return validateDurations([2]string{req.Start, "start"}, [2]string{req.Duration, "duration"})
+	if err := ValidateDuration(req.Start, "start"); err != nil {
+		return err
+	}
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic VideoFramesReq fields before dry-run or execution.
@@ -75,10 +78,16 @@ func (req VideoFramesReq) Validate() error {
 	if err := ValidateFramePattern(req.Output, "output"); err != nil {
 		return err
 	}
+	if err := ValidateFrameOutputFormat(req.Output); err != nil {
+		return err
+	}
 	if err := ValidateScaleArgs(req.Scale, "scale"); err != nil {
 		return err
 	}
-	return validateDurations([2]string{req.Start, "start"}, [2]string{req.Duration, "duration"})
+	if err := ValidateDuration(req.Start, "start"); err != nil {
+		return err
+	}
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
 
 // Validate checks deterministic VideoFromImagesReq fields before dry-run or execution.
@@ -193,7 +202,7 @@ func (req GenerateReq) Validate() error {
 	if err := ValidateFilterGraph(req.AudioSource, "audio-source"); err != nil {
 		return err
 	}
-	if err := ValidateDuration(req.Duration, "duration"); err != nil {
+	if err := ValidateNonNegativeDuration(req.Duration, "duration"); err != nil {
 		return err
 	}
 	return ValidateSingleFileOutputFormat("", req.Output)
@@ -221,7 +230,7 @@ func (req CaptureReq) Validate() error {
 			return err
 		}
 	}
-	if err := ValidateDuration(req.Duration, "duration"); err != nil {
+	if err := ValidateNonNegativeDuration(req.Duration, "duration"); err != nil {
 		return err
 	}
 	return ValidateSingleFileOutputFormat("", req.Output)
@@ -232,5 +241,5 @@ func (req ExportSDPReq) Validate() error {
 	if err := ValidateCommonOpts(req.Common); err != nil {
 		return err
 	}
-	return ValidateDuration(req.Duration, "duration")
+	return ValidateNonNegativeDuration(req.Duration, "duration")
 }
