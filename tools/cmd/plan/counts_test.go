@@ -13,7 +13,7 @@ import (
 // The names of the model verification/claims/Claims.tla for each constant of
 // counts.go.
 var (
-	countPhaseNames = []string{"prose", "listing", "gap"}
+	countPhaseNames = []string{"prose", "seeking", "listing"}
 	lineKindNames   = []string{"item", "indented", "blank", "intro", "other", "end"}
 	countActNames   = []string{"keep", "count", "settle", "restart"}
 )
@@ -21,7 +21,7 @@ var (
 // TestCountMovesAreTheModel proves that the table of the counter is the
 // table that TLC checks: a change of either fails until both say the same.
 func TestCountMovesAreTheModel(t *testing.T) {
-	if len(countPhaseNames) != int(gap)+1 || len(lineKindNames) != int(endOfText)+1 || len(countActNames) != int(restart)+1 {
+	if len(countPhaseNames) != int(listing)+1 || len(lineKindNames) != int(endOfText)+1 || len(countActNames) != int(restart)+1 {
 		t.Fatal("counts_test.go names each constant of counts.go: add the name of a new one")
 	}
 	spec, err := os.ReadFile(filepath.Join("..", "..", "..", "verification", "claims", "Claims.tla"))
@@ -62,9 +62,9 @@ var sampleLines = []struct {
 }
 
 // staleCounts returns the problems of the counts of lines, read over the
-// whole file at once, as Stale of Claims.tla defines them. After its count,
-// a list holds each item and each indented line. It holds a blank line only
-// when the next line that is not blank is an item.
+// whole file at once, as Stale of Claims.tla defines them. After its count
+// and any blank lines, a list starts at an item and continues through items,
+// indented lines, and blank lines.
 func staleCounts(file string, lines []string) []string {
 	var out []string
 	for i, line := range lines {
@@ -72,17 +72,21 @@ func staleCounts(file string, lines []string) []string {
 		if kind != introLine {
 			continue
 		}
+		first := slices.IndexFunc(lines[i+1:], func(l string) bool {
+			k, _ := kindOf(l, l, false)
+			return k != blankLine
+		})
+		if first < 0 {
+			continue
+		}
+		start := i + 1 + first
+		if k, _ := kindOf(lines[start], lines[start], false); k != itemLine {
+			continue
+		}
 		items := 0
-		for j := i + 1; j < len(lines); j++ {
+		for j := start; j < len(lines); j++ {
 			k, _ := kindOf(lines[j], lines[j], false)
-			if k == blankLine {
-				next := slices.IndexFunc(lines[j+1:], func(l string) bool { return strings.TrimSpace(l) != "" })
-				if next >= 0 && listItem.MatchString(lines[j+1+next]) {
-					continue
-				}
-				break
-			}
-			if k != itemLine && k != indentedLine {
+			if k != itemLine && k != indentedLine && k != blankLine {
 				break
 			}
 			if k == itemLine {
@@ -148,5 +152,17 @@ func TestKindOfReadsEachSample(t *testing.T) {
 	}
 	if kind, _ := kindOf("It has two parts:", "It has two parts:", true); kind != otherLine {
 		t.Error("a line of a fenced block or of a table counted a list")
+	}
+	if kind, _ := kindOf("  | a | b |", "  | a | b |", true); kind != indentedLine {
+		t.Error("an indented table row broke a list")
+	}
+	if kind, _ := kindOf("The phase-two check reports:", "The phase-two check reports:", false); kind != otherLine {
+		t.Error("a hyphenated compound counted a list")
+	}
+	if kind, _ := kindOf("Two writers share a buffer, and it prints:", "Two writers share a buffer, and it prints:", false); kind != otherLine {
+		t.Error("a prior coordinate clause counted a list")
+	}
+	if kind, want := kindOf("The rename lands now, before M18, in two pull requests:", "The rename lands now, before M18, in two pull requests:", false); kind != introLine || want != 2 {
+		t.Errorf("comma-separated intro gave %s %d, want intro 2", lineKindNames[kind], want)
 	}
 }

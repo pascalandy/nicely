@@ -24,7 +24,7 @@ TLC finds a shorter case in four states: the start, a line that counts two items
 | `WriteItem` to `WriteOther` | `claims.check` of `claims.go` reads the next line of the file |
 | `EndFile` | `claims.check` reads `endOfText` after the last line |
 | `reported` | The problems that `counter.read` returns |
-| `Stale`, `Items`, `Holds` | `staleCounts` of `counts_test.go` |
+| `Stale`, `Items`, `StartsList` | `staleCounts` of `counts_test.go` |
 
 ## Rules
 
@@ -33,7 +33,7 @@ TLC finds a shorter case in four states: the start, a line that counts two items
 - `TypeOK`: the domains of the variables
 
 A count is stale when its list holds items, but not as many as it counts.
-`Stale` reads the whole file at once. After its count, a list holds each item and each indented line. It holds a blank line only when the next line that is not blank is an item.
+`Stale` reads the whole file at once. After its count and any blank lines, a list starts at an item. It continues through items, indented lines, and blank lines.
 The counter reads one line at a time, so the rules prove that its table agrees with that definition.
 
 `TestCounterTakesEachMove` of [counts_test.go](../../tools/cmd/plan/counts_test.go) runs the real check on each file of at most five lines, and compares it with `staleCounts`.

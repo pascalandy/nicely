@@ -43,6 +43,21 @@ func TestCheckClaims(t *testing.T) {
 			"docs/qa/README.md:1: the sentence counts 2 items, but its list holds 3",
 		},
 		{
+			"a count after a question mark", "docs/qa/README.md",
+			"Why two? It has three parts:\n\n- A\n- B\n",
+			"docs/qa/README.md:1: the sentence counts 3 items, but its list holds 2",
+		},
+		{
+			"a count after an exclamation mark", "docs/qa/README.md",
+			"Watch out! It has three parts:\n\n- A\n- B\n",
+			"docs/qa/README.md:1: the sentence counts 3 items, but its list holds 2",
+		},
+		{
+			"a count above a loose list with an indented block", "docs/qa/README.md",
+			"It has three stages:\n\n- One\n\n  ```sh\n  echo hi\n\n  - not an item\n  ```\n\n- Two\n",
+			"docs/qa/README.md:1: the sentence counts 3 items, but its list holds 2",
+		},
+		{
 			"a count above a list at the end of a file", "docs/qa/README.md",
 			"It has two parts:\n- A\n- B\n- C",
 			"docs/qa/README.md:1: the sentence counts 2 items, but its list holds 3",
@@ -83,6 +98,16 @@ func TestCheckClaims(t *testing.T) {
 			"It waits for [the skeleton](../backlog/COR-100-foundation.md#cor-100-t1-skeleton).\n",
 			"docs/north-star/vision.md:1: COR-100-T1 is done, but the sentence still waits for it",
 		},
+		{
+			"a wait for a linked card ID reports once", "docs/north-star/vision.md",
+			"It waits for [COR-100-T1](../backlog/COR-100-foundation.md#cor-100-t1-skeleton).\n",
+			"docs/north-star/vision.md:1: COR-100-T1 is done, but the sentence still waits for it",
+		},
+		{
+			"a done card marked not yet done", "docs/north-star/vision.md",
+			"COR-100-T1 is not yet done.\n",
+			"docs/north-star/vision.md:1: COR-100-T1 is done, but the sentence still waits for it",
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -96,8 +121,8 @@ func TestCheckClaims(t *testing.T) {
 			if err := run([]string{"check", root}, &out); err == nil {
 				t.Fatalf("check passed:\n%s", tc.text)
 			}
-			if !strings.Contains(out.String(), tc.want) {
-				t.Errorf("check lacks %q:\n%s", tc.want, out.String())
+			if count := strings.Count(out.String(), tc.want); count != 1 {
+				t.Errorf("check reported %q %d times, want 1:\n%s", tc.want, count, out.String())
 			}
 		})
 	}
@@ -106,8 +131,9 @@ func TestCheckClaims(t *testing.T) {
 // TestCheckClaimsPasses keeps the claims that hold, and the forms that no
 // check of claims.go reads.
 func TestCheckClaimsPasses(t *testing.T) {
-	root := repository(t, nil)
+	root := repository(t, map[string]string{"XT-101-host.md": host})
 	claimFixtures(t, root)
+	write(t, filepath.Join(root, "docs", "north-star", "await.md"), "# Await\n")
 	write(t, filepath.Join(root, "docs", "north-star", "vision.md"), strings.Join([]string{
 		// A count that matches, a bound, an ordinal, two counts, and a nested list.
 		"It has two parts:",
@@ -150,15 +176,102 @@ func TestCheckClaimsPasses(t *testing.T) {
 		"The steps run in two rounds:",
 		"",
 		"```sh",
+		"- not a list item",
 		"echo no list",
 		"```",
 		"",
-		// These waits hold: a milestone that is not done, a past tense, a
-		// section of a Shipped item that is no card, and code.
+		// Loose lists with blank lines before indented paragraphs, nested lists, and fences.
+		"It has two parts:",
+		"",
+		"- Part one",
+		"",
+		"  More detail about part one.",
+		"",
+		"- Part two",
+		"",
+		"It has two sections:",
+		"",
+		"- Section one",
+		"",
+		"  - nested A",
+		"  - nested B",
+		"",
+		"- Section two",
+		"",
+		"It has two stages:",
+		"",
+		"- Stage one",
+		"",
+		"  ```sh",
+		"  echo hello",
+		"",
+		"  - inside fence",
+		"  ```",
+		"",
+		"- Stage two",
+		"",
+		// Indented block before any item cancels an open count.
+		"It has two parts:",
+		"",
+		"  An indented note.",
+		"",
+		"- A",
+		"- B",
+		"- C",
+		"",
+		// Non-list counts: durations, hyphenated compounds, labels, conditionals.
+		"After two seconds, the runner checks:",
+		"",
+		"- exit code",
+		"- signal",
+		"- stdout",
+		"",
+		"The two-phase check reports:",
+		"",
+		"- stale counts",
+		"- stale waits",
+		"- broken links",
+		"",
+		"Step two runs:",
+		"",
+		"- build",
+		"- lint",
+		"- test",
+		"",
+		"When two writers share a buffer, the check prints:",
+		"",
+		"- file path",
+		"- line number",
+		"- variable name",
+		"",
+		"The check prints when two writers share a buffer:",
+		"",
+		"- file path",
+		"- line number",
+		"- variable name",
+		"",
+		"It waits two seconds:",
+		"",
+		"- retry",
+		"- warn",
+		"- fail",
+		"",
+		// These waits hold: active milestone, past tense, non-card section,
+		// code, and multi-clause sentences with done work outside the wait.
 		"It waits for [the inventory](../milestones/M17-inventory.md).",
 		"The [template](../milestones/M18-extension-template.md) that both waited for shipped with M18.",
 		"A demo waits in [the foundation](../backlog/COR-100-foundation.md#demo).",
 		"Write `waits for COR-100-T1` in a command.",
+		"[M18](../milestones/M18-extension-template.md) shipped the template, while translations still wait for [M17](../milestones/M17-inventory.md).",
+		"COR-100-T1 shipped the skeleton, and localization still waits for XT-101-T1.",
+		"After COR-100-T1 landed, the runner waits for the child process to exit.",
+		"COR-100-T1 shipped the skeleton; XT-101-T1 is not yet done.",
+		"The runner waits for the child after COR-100-T1 landed.",
+		"It waits for a check that COR-100-T1 added.",
+		"COR-100-T1 shipped a check that is upcoming in XT-101-T1.",
+		"It waits for [follow-up to COR-100-T1](../milestones/M17-inventory.md).",
+		"Read COR-100-T1 and [the guide](await.md)",
+		"Read [the guide](await.md) about COR-100-T1.",
 		"",
 		"",
 	}, "\n"))

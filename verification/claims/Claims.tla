@@ -16,21 +16,21 @@ Moves == {
     [from |-> "prose", on |-> "item", to |-> "prose", act |-> "keep"],
     [from |-> "prose", on |-> "indented", to |-> "prose", act |-> "keep"],
     [from |-> "prose", on |-> "blank", to |-> "prose", act |-> "keep"],
-    [from |-> "prose", on |-> "intro", to |-> "listing", act |-> "restart"],
+    [from |-> "prose", on |-> "intro", to |-> "seeking", act |-> "restart"],
     [from |-> "prose", on |-> "other", to |-> "prose", act |-> "keep"],
     [from |-> "prose", on |-> "end", to |-> "prose", act |-> "keep"],
+    [from |-> "seeking", on |-> "item", to |-> "listing", act |-> "count"],
+    [from |-> "seeking", on |-> "indented", to |-> "prose", act |-> "settle"],
+    [from |-> "seeking", on |-> "blank", to |-> "seeking", act |-> "keep"],
+    [from |-> "seeking", on |-> "intro", to |-> "seeking", act |-> "restart"],
+    [from |-> "seeking", on |-> "other", to |-> "prose", act |-> "settle"],
+    [from |-> "seeking", on |-> "end", to |-> "prose", act |-> "settle"],
     [from |-> "listing", on |-> "item", to |-> "listing", act |-> "count"],
     [from |-> "listing", on |-> "indented", to |-> "listing", act |-> "keep"],
-    [from |-> "listing", on |-> "blank", to |-> "gap", act |-> "keep"],
-    [from |-> "listing", on |-> "intro", to |-> "listing", act |-> "restart"],
+    [from |-> "listing", on |-> "blank", to |-> "listing", act |-> "keep"],
+    [from |-> "listing", on |-> "intro", to |-> "seeking", act |-> "restart"],
     [from |-> "listing", on |-> "other", to |-> "prose", act |-> "settle"],
-    [from |-> "listing", on |-> "end", to |-> "prose", act |-> "settle"],
-    [from |-> "gap", on |-> "item", to |-> "listing", act |-> "count"],
-    [from |-> "gap", on |-> "indented", to |-> "prose", act |-> "settle"],
-    [from |-> "gap", on |-> "blank", to |-> "gap", act |-> "keep"],
-    [from |-> "gap", on |-> "intro", to |-> "listing", act |-> "restart"],
-    [from |-> "gap", on |-> "other", to |-> "prose", act |-> "settle"],
-    [from |-> "gap", on |-> "end", to |-> "prose", act |-> "settle"]
+    [from |-> "listing", on |-> "end", to |-> "prose", act |-> "settle"]
 }
 
 \* last is the kind of the last line read, which names the step in a trace.
@@ -66,22 +66,27 @@ Done == ended /\ UNCHANGED vars
 Next == WriteItem \/ WriteIndented \/ WriteBlank \/ WriteIntro \/ WriteOther \/ EndFile \/ Done
 Spec == Init /\ [][Next]_vars
 
-\* The list of a count, read over the whole file. After the count, it holds
-\* each item and each indented line. It holds a blank line only when the next
-\* line that is not blank is an item.
+\* The list of a count, read over the whole file. After its count and any
+\* blank lines, a list starts at an item and continues through items,
+\* indented blocks, and blank lines until another line.
 Min(S) == CHOOSE x \in S : \A y \in S : x <= y
-After(j) == {k \in (j + 1)..Len(doc) : doc[k].kind # "blank"}
-Holds(j) == \/ doc[j].kind \in {"item", "indented"}
-            \/ doc[j].kind = "blank" /\ After(j) # {} /\ doc[Min(After(j))].kind = "item"
-Stop(i) == LET s == {j \in (i + 1)..Len(doc) : ~Holds(j)} IN IF s = {} THEN Len(doc) + 1 ELSE Min(s)
-Items(i) == Cardinality({j \in (i + 1)..(Stop(i) - 1) : doc[j].kind = "item"})
+After(i) == {k \in (i + 1)..Len(doc) : doc[k].kind # "blank"}
+StartsList(i) == After(i) # {} /\ doc[Min(After(i))].kind = "item"
+Stop(start) == LET s == {j \in start..Len(doc) : doc[j].kind \notin {"item", "indented", "blank"}}
+               IN IF s = {} THEN Len(doc) + 1 ELSE Min(s)
+Items(i) == IF ~StartsList(i) THEN 0
+            ELSE LET start == Min(After(i))
+                 IN Cardinality({j \in start..(Stop(start) - 1) : doc[j].kind = "item"})
 \* A count is stale when its list holds items, but not as many as it counts.
 Stale(i) == doc[i].kind = "intro" /\ Items(i) > 0 /\ Items(i) # doc[i].want
 
 TypeOK == /\ doc \in Seq(Lines) /\ Len(doc) <= MaxLines
-          /\ at \in {"prose", "listing", "gap"}
+          /\ at \in {"prose", "seeking", "listing"}
           /\ got \in Nat /\ want \in {0} \cup Counts /\ line \in Nat
           /\ reported \subseteq 1..MaxLines /\ ended \in BOOLEAN
+          /\ (at = "prose" => line = 0 /\ want = 0 /\ got = 0)
+          /\ (at = "seeking" => line > 0 /\ got = 0)
+          /\ (at = "listing" => line > 0 /\ got > 0)
 
 \* Once the file ends, the check reports each stale count.
 NoMissedCount == ended => \A i \in 1..Len(doc) : Stale(i) => i \in reported

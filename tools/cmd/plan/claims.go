@@ -29,19 +29,16 @@ type claims struct {
 }
 
 var (
-	countWord = regexp.MustCompile(`(?i)\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b`)
-	bounded   = regexp.MustCompile(`(?i)\b(at most|at least|up to|more than|fewer than|less than|over|under|about|of|first|last|next|other)\s+$`)
-	listItem  = regexp.MustCompile(`^(?:[-*+]|\d+[.)])\s`)
-	waiting   = regexp.MustCompile(`(?i)\b(wait|waits|waiting|await|awaits|awaiting|upcoming|not yet)\b`)
-	mdTarget  = regexp.MustCompile(`\]\([^)\s]*\)`)
-	status    = regexp.MustCompile(`^Status:\s*(\S+)`)
+	waitClauseCut = regexp.MustCompile(`(?i)(?:;\s*|,\s+(?:but|while|whereas|so|yet)\s+)`)
+	waitLeadSub   = regexp.MustCompile(`(?i)^\s*(?:after|before|once|since|when|while|whenever|although|though|if|unless|until|because)\b[^,]*,\s*`)
+	waitObj       = regexp.MustCompile(`(?i)\b(?:(?:wait|waits|waiting)\s+(?:for|on|in|until)|(?:await|awaits|awaiting)|upcoming\s+(?:in|for))\b`)
+	waitObjStop   = regexp.MustCompile(`(?i)\b(?:after|before|once|since|when|while|whenever|although|though|if|unless|because|that|which|who)\b`)
+	waitSubj      = regexp.MustCompile(`(?i)\b(?:is|are|has|have|stays|remains)\s+(?:upcoming|not yet)\b`)
+	waitSubjCut   = regexp.MustCompile(`(?i)(?:,|;|\b(?:that|which|who|while|whereas|but|although|though|after|before|once|since|when)\b)`)
+	mdLinkFull    = regexp.MustCompile(`\[[^\]]*\]\(([^)\s]+)\)`)
+	mdTarget      = regexp.MustCompile(`\]\([^)\s]*\)`)
+	status        = regexp.MustCompile(`^Status:\s*(\S+)`)
 )
-
-var numbers = map[string]int{
-	"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-	"eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
-	"seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
-}
 
 // newClaims reads the state of each milestone, item, and card of root.
 func newClaims(root string, items []*item) claims {
@@ -78,6 +75,7 @@ func newClaims(root string, items []*item) claims {
 func (c claims) check(file, text string) []string {
 	var problems []string
 	var f fence
+	var fenceIndented bool
 	var header []string
 	var cnt counter
 	note := func(p string) {
@@ -86,11 +84,21 @@ func (c claims) check(file, text string) []string {
 		}
 	}
 	for i, line := range strings.Split(text, "\n") {
-		quiet := f.in(line)
-		if !quiet {
-			cells, _ := tableRow(line, &header)
-			quiet = cells != nil
+		wasOpen := f.open != ""
+		inFence := f.in(line)
+		if inFence && !wasOpen {
+			fenceIndented = strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t")
 		}
+		if inFence {
+			kind := otherLine
+			if fenceIndented {
+				kind = indentedLine
+			}
+			note(cnt.read(file, 0, kind, 0))
+			continue
+		}
+		cells, _ := tableRow(line, &header)
+		quiet := cells != nil
 		prose := codeSpan.ReplaceAllString(line, "")
 		kind, want := kindOf(line, prose, quiet)
 		note(cnt.read(file, i+1, kind, want))
@@ -105,36 +113,44 @@ func (c claims) check(file, text string) []string {
 	return problems
 }
 
-// staleWaits reads prose, a line of file outside code. It returns a problem
-// for each sentence that waits for a milestone, an item, or a card that is done.
+type (
+	doneRef    struct{ key, label string }
+	clauseSpan struct{ raw, masked string }
+)
+
+// staleWaits reads prose, a line of file outside code. It reports each
+// reference that a wait phrase targets, or marks pending, once per sentence.
 func (c claims) staleWaits(file, prose string) []string {
 	var problems []string
 	for _, sentence := range sentences(prose) {
-		if !waiting.MatchString(mdTarget.ReplaceAllString(sentence, "]")) {
-			continue
-		}
+		masked := maskTargets(sentence)
+		seen := map[string]bool{}
 		var named []string
-		for _, l := range mdLink.FindAllStringSubmatch(sentence, -1) {
-			name, anchor, _ := strings.Cut(l[1], "#")
-			target := file
-			if name != "" {
-				target = path.Clean(path.Join(path.Dir(file), name))
-			}
-			// A section of a Shipped item, such as its Later, can still wait.
-			// A section that is a card is as done as that card.
-			if id := cardOfAnchor(anchor); strings.HasPrefix(target, backlogDir+"/") && anchor != "" {
-				if state, ok := c.done[id]; ok {
-					named = append(named, fmt.Sprintf("%s is %s", id, state))
+		add := func(span string) {
+			for _, ref := range c.doneRefs(file, span) {
+				if !seen[ref.key] {
+					seen[ref.key] = true
+					named = append(named, ref.label)
 				}
-				continue
-			}
-			if state, ok := c.done[target]; ok {
-				named = append(named, fmt.Sprintf("%s is %s", l[1], state))
 			}
 		}
-		for _, id := range cardRef.FindAllString(sentence, -1) {
-			if state, ok := c.done[id]; ok {
-				named = append(named, fmt.Sprintf("%s is %s", id, state))
+		for _, cl := range splitClauses(sentence, masked) {
+			raw, mcl := trimLeadSub(cl.raw, cl.masked)
+			for _, m := range waitObj.FindAllStringIndex(mcl, -1) {
+				tail := mcl[m[1]:]
+				end := len(tail)
+				if stop := waitObjStop.FindStringIndex(tail); stop != nil {
+					end = stop[0]
+				}
+				add(raw[m[1] : m[1]+end])
+			}
+			for _, m := range waitSubj.FindAllStringIndex(mcl, -1) {
+				head := mcl[:m[0]]
+				start := 0
+				if cuts := waitSubjCut.FindAllStringIndex(head, -1); len(cuts) > 0 {
+					start = cuts[len(cuts)-1][1]
+				}
+				add(raw[start:m[0]])
 			}
 		}
 		for _, n := range named {
@@ -142,6 +158,73 @@ func (c claims) staleWaits(file, prose string) []string {
 		}
 	}
 	return problems
+}
+
+// doneRefs returns each done milestone, Shipped item, or done card in span.
+// A Markdown link resolves once through its target, avoiding duplicate reports.
+func (c claims) doneRefs(file, span string) []doneRef {
+	var out []doneRef
+	bare := mdLinkFull.ReplaceAllStringFunc(span, func(match string) string {
+		l := mdLinkFull.FindStringSubmatch(match)
+		name, anchor, _ := strings.Cut(l[1], "#")
+		target := file
+		if name != "" {
+			target = path.Clean(path.Join(path.Dir(file), name))
+		}
+		// A section of a Shipped item, such as its Later, can still wait.
+		// A section that is a card is as done as that card.
+		if strings.HasPrefix(target, backlogDir+"/") && anchor != "" {
+			if id := cardOfAnchor(anchor); id != "" {
+				if state, ok := c.done[id]; ok {
+					out = append(out, doneRef{id, fmt.Sprintf("%s is %s", id, state)})
+				}
+			}
+			return ""
+		}
+		if state, ok := c.done[target]; ok {
+			out = append(out, doneRef{target, fmt.Sprintf("%s is %s", l[1], state)})
+			return ""
+		}
+		if strings.HasPrefix(target, backlogDir+"/") || strings.HasPrefix(target, milestoneDir+"/") {
+			return ""
+		}
+		return match
+	})
+	for _, id := range cardRef.FindAllString(bare, -1) {
+		if state, ok := c.done[id]; ok {
+			out = append(out, doneRef{id, fmt.Sprintf("%s is %s", id, state)})
+		}
+	}
+	return out
+}
+
+// maskTargets replaces each Markdown link target with spaces of equal byte
+// length so offsets match s while words inside URLs cannot match prose.
+func maskTargets(s string) string {
+	b := []byte(s)
+	for _, m := range mdTarget.FindAllStringIndex(s, -1) {
+		for i := m[0]; i < m[1]; i++ {
+			b[i] = ' '
+		}
+	}
+	return string(b)
+}
+
+func splitClauses(raw, masked string) []clauseSpan {
+	var out []clauseSpan
+	start := 0
+	for _, m := range waitClauseCut.FindAllStringIndex(masked, -1) {
+		out = append(out, clauseSpan{raw[start:m[0]], masked[start:m[0]]})
+		start = m[1]
+	}
+	return append(out, clauseSpan{raw[start:], masked[start:]})
+}
+
+func trimLeadSub(raw, masked string) (string, string) {
+	for loc := waitLeadSub.FindStringIndex(masked); loc != nil; loc = waitLeadSub.FindStringIndex(masked) {
+		raw, masked = raw[loc[1]:], masked[loc[1]:]
+	}
+	return raw, masked
 }
 
 // cardOfAnchor returns the card ID that an anchor of a card heading starts
