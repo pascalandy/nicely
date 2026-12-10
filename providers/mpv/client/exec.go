@@ -43,11 +43,21 @@ func NewDirect() *Client {
 	return &Client{}
 }
 
-// headlessBaseArgs isolates mpv from user configs, scripts, stdin reads, and status-line noise.
-func headlessBaseArgs() []string {
+// HeadlessBaseArgs isolates mpv from user configs, scripts, built-in Lua hooks, stdin reads, and status-line noise.
+func HeadlessBaseArgs() []string {
 	return []string{
 		"--no-config",
 		"--load-scripts=no",
+		"--ytdl=no",
+		"--osc=no",
+		"--osd-bar=no",
+		"--load-auto-profiles=no",
+		"--load-stats-overlay=no",
+		"--load-console=no",
+		"--load-commands=no",
+		"--load-select=no",
+		"--load-context-menu=no",
+		"--load-positioning=no",
 		"--input-terminal=no",
 		"--no-msg-color",
 		"--term-status-msg=",
@@ -130,6 +140,47 @@ func (c *Client) invoke(ctx context.Context, input string, mode exitMode, outMod
 	if err != nil {
 		return rawResult{}, err
 	}
+	return raw, mapExit(mode, raw)
+}
+
+func (c *Client) invokeWithStdin(ctx context.Context, input string, stdin io.Reader, mode exitMode, outMode outputMode, timeout time.Duration, args ...string) (rawResult, error) {
+	if stdin == nil {
+		return c.invoke(ctx, input, mode, outMode, timeout, args...)
+	}
+	if err := c.CheckProgram(ctx); err != nil {
+		return rawResult{}, err
+	}
+	path, err := exec.LookPath("mpv")
+	if err != nil {
+		outcome := contract.Outcome{Errors: []contract.Problem{{Code: contract.PrereqMissing}}}
+		return rawResult{}, &WrapOutcomeError{Outcome: outcome}
+	}
+	limit := wrap.OutputLimit
+	if outMode == largeOutput {
+		limit = largeOutputSize
+	}
+	stdout := runner.Capture{Limit: limit}
+	stderr := runner.Capture{Limit: limit}
+	result, err := runner.Run(ctx, runner.Program{
+		Path:   path,
+		Args:   args,
+		Env:    runner.Environ(os.Environ(), map[string]string{"LC_ALL": "C"}),
+		Stdin:  stdin,
+		Stdout: &stdout,
+		Stderr: &stderr,
+		Limit:  timeout,
+	})
+	switch {
+	case err != nil:
+		return rawResult{}, &RuntimeError{Reason: "could not start mpv with piped stdin"}
+	case result.Signal != nil:
+		return rawResult{}, &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(result.Signal)}}
+	case result.TimedOut:
+		return rawResult{}, &RuntimeError{Reason: "mpv timed out"}
+	case stdout.Over():
+		return rawResult{}, &RuntimeError{Reason: "mpv stdout exceeded output limit"}
+	}
+	raw := rawResult{exit: result.Exit, stdout: stdout.Bytes(), stderr: stderr.Bytes()}
 	return raw, mapExit(mode, raw)
 }
 

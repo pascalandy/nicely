@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"os"
@@ -76,15 +77,18 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	if err := ValidateInputPath(req.Input, "input"); err != nil {
 		return InspectResult{}, err
 	}
-	commonArgs, err := buildCommonArgs(req.Common)
+	if len(req.Properties) > maxInspectProperties {
+		return InspectResult{}, rangeError("property", 0, maxInspectProperties)
+	}
+	commonArgs, err := BuildCommonArgs(req.Common)
 	if err != nil {
 		return InspectResult{}, err
 	}
-	trackArgs, err := buildTrackArgs(req.Tracks)
+	trackArgs, err := BuildTrackArgs(req.Tracks)
 	if err != nil {
 		return InspectResult{}, err
 	}
-	rawArgs, err := buildRawVideoArgs(req.RawVideo)
+	rawArgs, err := BuildRawVideoArgs(req.RawVideo)
 	if err != nil {
 		return InspectResult{}, err
 	}
@@ -95,7 +99,7 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	defer func() { _ = os.RemoveAll(sockDir) }()
 	sockPath := filepath.Join(sockDir, "s.sock")
 
-	args := append(headlessBaseArgs(),
+	args := append(HeadlessBaseArgs(),
 		"--vo=null",
 		"--ao=null",
 		"--pause=yes",
@@ -135,7 +139,6 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	var runRes invokeOutcome
 	cancelledSelf := false
 	if quitErr != nil {
-		// Give mpv a short window to report its own exit error before cancelling.
 		grace := time.NewTimer(200 * time.Millisecond)
 		select {
 		case runRes = <-done:
@@ -160,12 +163,25 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	return result, nil
 }
 
+// InspectSubtitles inspects media together with external subtitle files.
+func (c *Client) InspectSubtitles(ctx context.Context, req InspectReq) (InspectResult, error) {
+	return c.Inspect(ctx, req)
+}
+
+// InspectRawvideo inspects a rawvideo stream with explicit demuxer geometry.
+func (c *Client) InspectRawvideo(ctx context.Context, req InspectReq) (InspectResult, error) {
+	return c.Inspect(ctx, req)
+}
+
 // InspectSocket reads live properties from an existing mpv JSON IPC Unix socket.
 func (c *Client) InspectSocket(ctx context.Context, req InspectSocketReq) (InspectResult, error) {
 	if req.Socket == "" {
 		return InspectResult{}, missing("socket")
 	}
-	conn, err := openIPC(req.Socket)
+	if len(req.Properties) > maxInspectProperties {
+		return InspectResult{}, rangeError("property", 0, maxInspectProperties)
+	}
+	conn, err := openIPC(ctx, req.Socket)
 	if err != nil {
 		return InspectResult{}, &IPCFailedError{Reason: "could not connect to mpv ipc socket"}
 	}
@@ -174,19 +190,83 @@ func (c *Client) InspectSocket(ctx context.Context, req InspectSocketReq) (Inspe
 }
 
 func queryInspect(ctx context.Context, conn *ipcConn, extra []string, liveSocket bool) (InspectResult, error) {
-	wait := 15 * time.Millisecond
-	loaded := liveSocket
-	for attempt := range maxIPCReadyAttempts {
-		if loaded {
-			break
-		}
-		_, ipcErr, err := conn.getProperty("file-format")
-		if err != nil {
+	if err := waitInspectReady(ctx, conn, liveSocket); err != nil {
+		return InspectResult{}, err
+	}
+	res := InspectResult{
+		Tracks:   []TrackInfo{},
+		Chapters: []ChapterInfo{},
+		Metadata: map[string]string{},
+	}
+	for _, fn := range []func() error{
+		func() error { return readString(conn, "filename", &res.Filename) },
+		func() error { return readString(conn, "media-title", &res.MediaTitle) },
+		func() error { return readString(conn, "file-format", &res.FileFormat) },
+		func() error { return readInt64(conn, "file-size", &res.FileSize) },
+		func() error { return readFloat(conn, "duration", &res.Duration) },
+		func() error { return readBool(conn, "seekable", &res.Seekable) },
+		func() error { return readInt(conn, "width", &res.Width) },
+		func() error { return readInt(conn, "height", &res.Height) },
+		func() error { return readInt(conn, "dwidth", &res.DisplayWidth) },
+		func() error { return readInt(conn, "dheight", &res.DisplayHeight) },
+		func() error { return readFloat(conn, "container-fps", &res.FPS) },
+		func() error { return readString(conn, "video-codec", &res.VideoCodec) },
+		func() error { return readString(conn, "audio-codec", &res.AudioCodec) },
+		func() error { return readString(conn, "audio-codec-name", &res.AudioCodecName) },
+	} {
+		if err := fn(); err != nil {
 			return InspectResult{}, err
 		}
+	}
+	if !liveSocket && res.Filename == "" {
+		return InspectResult{}, &RuntimeError{Reason: "mpv inspect returned empty filename"}
+	}
+	if liveSocket {
+		for _, fn := range []func() error{
+			func() error { return readFloat(conn, "playback-time", &res.PlaybackTime) },
+			func() error { return readBool(conn, "pause", &res.Pause) },
+			func() error { return readFloat(conn, "volume", &res.Volume) },
+			func() error { return readBool(conn, "fullscreen", &res.Fullscreen) },
+		} {
+			if err := fn(); err != nil {
+				return InspectResult{}, err
+			}
+		}
+	}
+	if err := readTracks(conn, &res.Tracks); err != nil {
+		return InspectResult{}, err
+	}
+	if err := readChapters(conn, &res.Chapters); err != nil {
+		return InspectResult{}, err
+	}
+	if err := readMetadata(conn, &res.Metadata); err != nil {
+		return InspectResult{}, err
+	}
+	if len(extra) > 0 {
+		res.Properties = make(map[string]any, len(extra))
+		for _, prop := range extra {
+			val, err := readDynamicProperty(conn, prop)
+			if err != nil {
+				return InspectResult{}, err
+			}
+			res.Properties[prop] = val
+		}
+	}
+	return res, nil
+}
+
+func waitInspectReady(ctx context.Context, conn *ipcConn, liveSocket bool) error {
+	if liveSocket {
+		return nil
+	}
+	wait := 15 * time.Millisecond
+	for attempt := range maxIPCReadyAttempts {
+		_, ipcErr, err := conn.getProperty("file-format")
+		if err != nil {
+			return err
+		}
 		if ipcErr == "success" {
-			loaded = true
-			break
+			return nil
 		}
 		if attempt == maxIPCReadyAttempts-1 {
 			break
@@ -195,63 +275,27 @@ func queryInspect(ctx context.Context, conn *ipcConn, extra []string, liveSocket
 		select {
 		case <-ctx.Done():
 			timer.Stop()
-			return InspectResult{}, &IPCFailedError{Reason: "cancelled while loading media"}
+			return &IPCFailedError{Reason: "cancelled while loading media"}
 		case <-timer.C:
 		}
 		wait = min(wait*2, 250*time.Millisecond)
 	}
-	if !loaded {
-		return InspectResult{}, &InvalidMediaError{Reason: "mpv did not finish loading media"}
-	}
+	return &InvalidMediaError{Reason: "mpv did not finish loading media"}
+}
 
-	res := InspectResult{
-		Tracks:   []TrackInfo{},
-		Chapters: []ChapterInfo{},
-		Metadata: map[string]string{},
+func readDynamicProperty(conn *ipcConn, prop string) (any, error) {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return nil, err
 	}
-	readString(conn, "filename", &res.Filename)
-	readString(conn, "media-title", &res.MediaTitle)
-	readString(conn, "file-format", &res.FileFormat)
-	readInt64(conn, "file-size", &res.FileSize)
-	readFloat(conn, "duration", &res.Duration)
-	readBool(conn, "seekable", &res.Seekable)
-	readInt(conn, "width", &res.Width)
-	readInt(conn, "height", &res.Height)
-	readInt(conn, "dwidth", &res.DisplayWidth)
-	readInt(conn, "dheight", &res.DisplayHeight)
-	readFloat(conn, "container-fps", &res.FPS)
-	readString(conn, "video-codec", &res.VideoCodec)
-	readString(conn, "audio-codec", &res.AudioCodec)
-	readString(conn, "audio-codec-name", &res.AudioCodecName)
-	if liveSocket {
-		readFloat(conn, "playback-time", &res.PlaybackTime)
-		readBool(conn, "pause", &res.Pause)
-		readFloat(conn, "volume", &res.Volume)
-		readBool(conn, "fullscreen", &res.Fullscreen)
+	if ipcErr != "success" {
+		return nil, &IPCFailedError{Reason: "mpv ipc property " + prop + ": " + ipcErr}
 	}
-	if err := readTracks(conn, &res.Tracks); err != nil {
-		return InspectResult{}, err
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	var val any
+	if err := dec.Decode(&val); err != nil {
+		return nil, &RuntimeError{Reason: "mpv returned malformed ipc property"}
 	}
-	if err := readChapters(conn, &res.Chapters); err != nil {
-		return InspectResult{}, err
-	}
-	readMetadata(conn, &res.Metadata)
-	if len(extra) > 0 {
-		res.Properties = make(map[string]any, len(extra))
-		for _, prop := range extra {
-			raw, ipcErr, err := conn.getProperty(prop)
-			if err != nil {
-				return InspectResult{}, err
-			}
-			if ipcErr != "success" {
-				return InspectResult{}, &IPCFailedError{Reason: "mpv ipc property " + prop + ": " + ipcErr}
-			}
-			var val any
-			if err := json.Unmarshal(raw, &val); err != nil {
-				return InspectResult{}, &RuntimeError{Reason: "mpv returned malformed ipc property"}
-			}
-			res.Properties[prop] = val
-		}
-	}
-	return res, nil
+	return val, nil
 }

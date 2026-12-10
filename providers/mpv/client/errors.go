@@ -28,6 +28,7 @@ type rawResult struct {
 type diagnosticRule struct {
 	match     func(string) bool
 	makeError func(string) error
+	modes     []exitMode
 	onExit0   bool
 }
 
@@ -75,6 +76,12 @@ var diagnosticPatterns = []diagnosticRule{
 		makeError: func(s string) error { return &UsageError{Name: "hwdec", Reason: s, HintKey: "hwdec"} },
 		onExit0:   true,
 	},
+	// intake.toml: U01 -- unsafe playlist protocol blocked (exit-lies on exit 0).
+	{
+		match:     func(s string) bool { return strings.HasPrefix(s, "No protocol handler found to open URL ") },
+		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
+		onExit0:   true,
+	},
 	// intake.toml: D01 -- missing input file.
 	{
 		match: func(s string) bool {
@@ -86,6 +93,18 @@ var diagnosticPatterns = []diagnosticRule{
 	{
 		match:     func(s string) bool { return s == "Failed to recognize file format." },
 		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
+	},
+	// intake.toml: E17b -- frame extract on audio-only input with --no-audio prints missing streams and exits 2.
+	{
+		match:     func(s string) bool { return s == "No video or audio streams selected." },
+		makeError: func(s string) error { return &NoVideoError{Reason: s} },
+		modes:     []exitMode{modeFrameExtract},
+	},
+	// intake.toml: E19b -- audio extract on video-only input with --no-video prints missing streams and exits 2.
+	{
+		match:     func(s string) bool { return s == "No video or audio streams selected." },
+		makeError: func(s string) error { return &NoAudioError{Reason: s} },
+		modes:     []exitMode{modeAudioExtract},
 	},
 	// intake.toml: D05 -- encoding output file could not be opened.
 	{
@@ -129,42 +148,25 @@ var diagnosticPatterns = []diagnosticRule{
 		match:     func(s string) bool { return strings.HasPrefix(s, "Error parsing option ") },
 		makeError: func(s string) error { return &UsageError{Reason: s} },
 	},
+	// intake.toml: U01 -- playlist load error exiting 0 without opening a stream.
+	{
+		match:     func(s string) bool { return s == "Exiting... (Errors when loading file)" },
+		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
+		onExit0:   true,
+	},
 }
 
 func mapExit(mode exitMode, raw rawResult) error {
 	lines := diagnosticLines(raw.stdout, raw.stderr)
 	if raw.exit == 0 {
-		for _, rule := range diagnosticPatterns {
-			if !rule.onExit0 {
-				continue
-			}
-			for _, line := range lines {
-				if rule.match(line) {
-					return rule.makeError(line)
-				}
-			}
-		}
-		return nil
+		return matchDiagnostics(mode, lines, true)
 	}
 	// intake.toml: D14 -- exit 3 reports partial success across multiple files or playlist entries.
 	if raw.exit == 3 {
 		return &PartialPlaybackError{Reason: "some media inputs could not be played"}
 	}
-	for _, rule := range diagnosticPatterns {
-		for _, line := range lines {
-			if rule.match(line) {
-				return rule.makeError(line)
-			}
-		}
-	}
-	// intake.toml: E17, E19 -- missing selected track prints "No video or audio streams selected." with exit 2.
-	if raw.exit == 2 && slices.Contains(lines, "No video or audio streams selected.") {
-		if mode == modeFrameExtract {
-			return &NoVideoError{Reason: "input has no playable video track"}
-		}
-		if mode == modeAudioExtract {
-			return &NoAudioError{Reason: "input has no playable audio track"}
-		}
+	if err := matchDiagnostics(mode, lines, false); err != nil {
+		return err
 	}
 	// intake.toml: D01, D02 -- exit 2 reports an unplayable or unreadable media input.
 	if raw.exit == 2 {
@@ -172,6 +174,23 @@ func mapExit(mode exitMode, raw rawResult) error {
 	}
 	// intake.toml: EXIT CODES -- every unmapped exit becomes RUNTIME with exit 1.
 	return &RuntimeError{Reason: fmt.Sprintf("mpv exited with status %d", raw.exit)}
+}
+
+func matchDiagnostics(mode exitMode, lines []string, exit0Only bool) error {
+	for _, rule := range diagnosticPatterns {
+		if exit0Only && !rule.onExit0 {
+			continue
+		}
+		if len(rule.modes) > 0 && !slices.Contains(rule.modes, mode) {
+			continue
+		}
+		for _, line := range lines {
+			if rule.match(line) {
+				return rule.makeError(line)
+			}
+		}
+	}
+	return nil
 }
 
 func diagnosticLines(stdout, stderr []byte) []string {

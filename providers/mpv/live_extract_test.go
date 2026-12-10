@@ -44,6 +44,13 @@ func TestLiveFrameExtractJPEG(t *testing.T) {
 	got := liveDecode[client.FrameExtractResult](t, raw)
 	liveEqual(t, got.Format, "jpg")
 	liveEqual(t, got.FrameCount, 1)
+
+	// Verify --format jpeg also discovers mpv's .jpg output cleanly.
+	jpegDir := r.path("frames-jpeg-alias")
+	jpegRaw := r.mpv(t, "frame", "extract", sample, jpegDir, "--format", "jpeg", "--frames", "1")
+	jpegGot := liveDecode[client.FrameExtractResult](t, jpegRaw)
+	liveEqual(t, jpegGot.Format, "jpeg")
+	liveEqual(t, jpegGot.FrameCount, 1)
 }
 
 func TestLiveFrameExtractWebP(t *testing.T) {

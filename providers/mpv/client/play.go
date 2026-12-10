@@ -2,15 +2,20 @@ package client
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"strings"
+	"io"
 )
 
 type PlayReq struct {
 	Inputs              []string
+	Stdin               bool
+	StdinReader         io.Reader
 	Playlist            string
 	PlaylistStart       *int
 	LoadUnsafePlaylists bool
+	ScopePlaylist       bool
+	KeepOpen            string
 	Headless            bool
 	VideoOutput         string
 	AudioOutput         string
@@ -23,6 +28,7 @@ type PlayReq struct {
 	Hwdec               string
 	HwdecCodecs         string
 	IPCServer           string
+	Force               bool
 	Tracks              TrackOpts
 	Range               RangeOpts
 	Filters             FilterOpts
@@ -30,34 +36,70 @@ type PlayReq struct {
 	Common              CommonOpts
 }
 
-type PlayResult struct {
-	Played      bool     `json:"played"`
-	Inputs      []string `json:"inputs"`
-	Playlist    string   `json:"playlist,omitempty"`
-	VideoOutput string   `json:"video_output,omitempty"`
-	AudioOutput string   `json:"audio_output,omitempty"`
-	Fullscreen  bool     `json:"fullscreen"`
+type PlayItemResult struct {
+	Input              string `json:"input"`
+	OK                 bool   `json:"-"`
+	ErrorCode          string `json:"-"`
+	VideoOutput        string `json:"video_output,omitempty"`
+	AudioOutput        string `json:"audio_output,omitempty"`
+	VideoWidth         int    `json:"video_width,omitempty"`
+	VideoHeight        int    `json:"video_height,omitempty"`
+	PixelFormat        string `json:"pixel_format,omitempty"`
+	AudioSampleRate    int    `json:"audio_sample_rate,omitempty"`
+	SelectedVideoTrack int    `json:"selected_video_track,omitempty"`
+	SelectedAudioTrack int    `json:"selected_audio_track,omitempty"`
+	SelectedSubTrack   int    `json:"selected_sub_track,omitempty"`
 }
 
-func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
-	if len(req.Inputs) == 0 && req.Playlist == "" {
-		return PlayResult{}, missing("input")
+type PlayResult struct {
+	Played             bool             `json:"played"`
+	Inputs             []string         `json:"inputs"`
+	Playlist           string           `json:"playlist,omitempty"`
+	VideoOutput        string           `json:"video_output,omitempty"`
+	AudioOutput        string           `json:"audio_output,omitempty"`
+	VideoWidth         int              `json:"video_width,omitempty"`
+	VideoHeight        int              `json:"video_height,omitempty"`
+	PixelFormat        string           `json:"pixel_format,omitempty"`
+	AudioSampleRate    int              `json:"audio_sample_rate,omitempty"`
+	SelectedVideoTrack int              `json:"selected_video_track,omitempty"`
+	SelectedAudioTrack int              `json:"selected_audio_track,omitempty"`
+	SelectedSubTrack   int              `json:"selected_sub_track,omitempty"`
+	Fullscreen         bool             `json:"fullscreen"`
+	Items              []PlayItemResult `json:"-"`
+}
+
+func ValidatePlayReq(req PlayReq) ([]string, string, string, error) {
+	if len(req.Inputs) == 0 && req.Playlist == "" && !req.Stdin {
+		return nil, "", "", missing("input")
+	}
+	if req.Stdin && (len(req.Inputs) > 0 || req.Playlist != "") {
+		return nil, "", "", &UsageError{Name: "stdin", HintKey: "stdin_input", Reason: "stdin cannot be combined with file inputs or a playlist"}
 	}
 	for _, in := range req.Inputs {
 		if err := ValidateInputPath(in, "input"); err != nil {
-			return PlayResult{}, err
+			return nil, "", "", err
 		}
 	}
 	if req.Playlist != "" {
 		if err := ValidateInputFile(req.Playlist, "playlist"); err != nil {
-			return PlayResult{}, err
+			return nil, "", "", err
 		}
 	}
-	if req.PlaylistStart != nil && (*req.PlaylistStart < 0 || *req.PlaylistStart > 2147483647) {
-		return PlayResult{}, rangeError("playlist-start", 0, 2147483647)
+	if req.ScopePlaylist && req.Playlist == "" {
+		return nil, "", "", &UsageError{Name: "scope-playlist", HintKey: "scope_playlist", Reason: "scope-playlist requires --playlist"}
 	}
-	vo := req.VideoOutput
-	ao := req.AudioOutput
+	if req.PlaylistStart != nil && (*req.PlaylistStart < 0 || *req.PlaylistStart > 2147483647) {
+		return nil, "", "", rangeError("playlist-start", 0, 2147483647)
+	}
+	if err := validateChoice("keep-open", req.KeepOpen, []string{"no", "yes", "always"}); err != nil {
+		return nil, "", "", err
+	}
+	if req.IPCServer != "" {
+		if err := ValidateIPCServer(req.IPCServer, "ipc-server"); err != nil {
+			return nil, "", "", err
+		}
+	}
+	vo, ao := req.VideoOutput, req.AudioOutput
 	if req.Headless {
 		if vo == "" {
 			vo = "null"
@@ -67,22 +109,22 @@ func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
 		}
 	}
 	if err := validateChoice("video-output", vo, validVideoOutputs); err != nil {
-		return PlayResult{}, err
+		return nil, "", "", err
 	}
 	if err := validateChoice("audio-output", ao, validAudioOutputs); err != nil {
-		return PlayResult{}, err
+		return nil, "", "", err
 	}
 	if err := validateChoice("profile", req.Profile, validProfiles); err != nil {
-		return PlayResult{}, err
+		return nil, "", "", err
 	}
 	if err := validateChoice("hwdec", req.Hwdec, validHwdecs); err != nil {
-		return PlayResult{}, err
+		return nil, "", "", err
 	}
 	if req.NoAudio && req.NoVideo {
-		return PlayResult{}, &UsageError{Name: "no-video", HintKey: "no_streams", Reason: "cannot disable both audio and video"}
+		return nil, "", "", &UsageError{Name: "no-video", HintKey: "no_streams", Reason: "cannot disable both audio and video"}
 	}
 
-	args := headlessBaseArgs()
+	args := HeadlessBaseArgs()
 	if vo != "" && vo != "auto" {
 		args = append(args, "--vo="+vo)
 	}
@@ -97,6 +139,9 @@ func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
 	}
 	if req.NoVideo {
 		args = append(args, "--no-video")
+	}
+	if req.KeepOpen != "" {
+		args = append(args, "--keep-open="+req.KeepOpen)
 	}
 	if req.Title != "" {
 		args = append(args, "--title="+req.Title)
@@ -116,32 +161,53 @@ func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
 	if req.IPCServer != "" {
 		args = append(args, "--input-ipc-server="+req.IPCServer)
 	}
-	if req.Playlist != "" {
-		args = append(args, "--playlist="+req.Playlist)
-	}
 	if req.PlaylistStart != nil {
 		args = append(args, fmt.Sprintf("--playlist-start=%d", *req.PlaylistStart))
 	}
-	if req.LoadUnsafePlaylists {
-		args = append(args, "--load-unsafe-playlists")
-	}
-
 	for _, build := range []func() ([]string, error){
-		func() ([]string, error) { return buildCommonArgs(req.Common) },
-		func() ([]string, error) { return buildTrackArgs(req.Tracks) },
-		func() ([]string, error) { return buildRangeArgs(req.Range) },
-		func() ([]string, error) { return buildFilterArgs(req.Filters) },
-		func() ([]string, error) { return buildRawVideoArgs(req.RawVideo) },
+		func() ([]string, error) { return BuildCommonArgs(req.Common) },
+		func() ([]string, error) { return BuildTrackArgs(req.Tracks) },
+		func() ([]string, error) { return BuildRangeArgs(req.Range) },
+		func() ([]string, error) { return BuildFilterArgs(req.Filters) },
+		func() ([]string, error) { return BuildRawVideoArgs(req.RawVideo) },
 	} {
 		extra, err := build()
 		if err != nil {
-			return PlayResult{}, err
+			return nil, "", "", err
 		}
 		args = append(args, extra...)
 	}
+	if req.Playlist != "" {
+		if req.ScopePlaylist {
+			args = append(args, "--{", "--playlist="+req.Playlist)
+			if req.LoadUnsafePlaylists {
+				args = append(args, "--load-unsafe-playlists")
+			}
+			args = append(args, "--}")
+		} else {
+			args = append(args, "--playlist="+req.Playlist)
+			if req.LoadUnsafePlaylists {
+				args = append(args, "--load-unsafe-playlists")
+			}
+		}
+	}
+	return args, vo, ao, nil
+}
+
+func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
+	args, vo, ao, err := ValidatePlayReq(req)
+	if err != nil {
+		return PlayResult{}, err
+	}
+	if req.IPCServer != "" && !req.Force && IPCServerExists(req.IPCServer) {
+		return PlayResult{}, &OverwriteConflictError{Path: req.IPCServer, Reason: "ipc socket already exists"}
+	}
 
 	inputLabel := req.Playlist
-	if len(req.Inputs) > 0 {
+	if req.Stdin {
+		inputLabel = "-"
+		args = append(args, "-")
+	} else if len(req.Inputs) > 0 {
 		inputLabel = req.Inputs[0]
 		args = append(args, "--")
 		for _, in := range req.Inputs {
@@ -149,45 +215,25 @@ func (c *Client) Play(ctx context.Context, req PlayReq) (PlayResult, error) {
 		}
 	}
 
-	raw, err := c.invoke(ctx, inputLabel, modePlay, smallOutput, runTimeout, args...)
-	if err != nil {
+	var raw rawResult
+	if req.Stdin {
+		reader := req.StdinReader
+		if reader == nil && c.call != nil {
+			reader = c.call.Stdin
+		}
+		if reader == nil {
+			return PlayResult{}, &UsageError{Name: "stdin", HintKey: "stdin_input", Reason: "stdin stream is required"}
+		}
+		raw, err = c.invokeWithStdin(ctx, inputLabel, reader, modePlay, smallOutput, runTimeout, args...)
+	} else {
+		raw, err = c.invoke(ctx, inputLabel, modePlay, smallOutput, runTimeout, args...)
+	}
+
+	var partial *PartialPlaybackError
+	if err != nil && !errors.As(err, &partial) {
 		return PlayResult{}, err
 	}
-	detectedVO, detectedAO := parseOutputDrivers(raw.stdout)
-	if vo == "" {
-		vo = detectedVO
-	}
-	if ao == "" {
-		ao = detectedAO
-	}
-	inputs := req.Inputs
-	if inputs == nil {
-		inputs = []string{}
-	}
-	return PlayResult{
-		Played:      true,
-		Inputs:      inputs,
-		Playlist:    req.Playlist,
-		VideoOutput: vo,
-		AudioOutput: ao,
-		Fullscreen:  req.Fullscreen,
-	}, nil
-}
 
-func parseOutputDrivers(stdout []byte) (string, string) {
-	var vo, ao string
-	for line := range strings.SplitSeq(string(stdout), "\n") {
-		trimmed := strings.TrimSpace(line)
-		if rest, ok := strings.CutPrefix(trimmed, "VO: ["); ok {
-			if name, _, found := strings.Cut(rest, "]"); found {
-				vo = name
-			}
-		}
-		if rest, ok := strings.CutPrefix(trimmed, "AO: ["); ok {
-			if name, _, found := strings.Cut(rest, "]"); found {
-				ao = name
-			}
-		}
-	}
-	return vo, ao
+	res := buildPlayResult(req, vo, ao, raw.stdout, err == nil)
+	return res, err
 }

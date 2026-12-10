@@ -14,6 +14,7 @@ import (
 type FrameExtractReq struct {
 	Input           string
 	OutputDir       string
+	Force           bool
 	Format          string
 	JPEGQuality     *int
 	JPEGSourceChrom string
@@ -127,10 +128,10 @@ func ValidateFrameExtractReq(req FrameExtractReq) (string, []string, error) {
 		args = append(args, "--vo-image-tag-colorspace="+req.TagColorspace)
 	}
 	for _, build := range []func() ([]string, error){
-		func() ([]string, error) { return buildCommonArgs(req.Common) },
-		func() ([]string, error) { return buildTrackArgs(req.Tracks) },
-		func() ([]string, error) { return buildRangeArgs(req.Range) },
-		func() ([]string, error) { return buildFilterArgs(req.Filters) },
+		func() ([]string, error) { return BuildCommonArgs(req.Common) },
+		func() ([]string, error) { return BuildTrackArgs(req.Tracks) },
+		func() ([]string, error) { return BuildRangeArgs(req.Range) },
+		func() ([]string, error) { return BuildFilterArgs(req.Filters) },
 	} {
 		extra, err := build()
 		if err != nil {
@@ -141,9 +142,17 @@ func ValidateFrameExtractReq(req FrameExtractReq) (string, []string, error) {
 	return format, args, nil
 }
 
+// frameExtension maps mpv --vo-image-format values to the actual filename extension mpv writes.
+func frameExtension(format string) string {
+	if format == "jpeg" {
+		return "jpg"
+	}
+	return format
+}
+
 // MatchesFrameOutput reports whether name matches mpv's 8-digit frame filename for format.
 func MatchesFrameOutput(name, format string) bool {
-	stem, ok := strings.CutSuffix(name, "."+format)
+	stem, ok := strings.CutSuffix(name, "."+frameExtension(format))
 	if !ok || len(stem) != 8 {
 		return false
 	}
@@ -167,7 +176,7 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	}
 	defer func() { _ = os.RemoveAll(stageDir) }()
 
-	args := append(headlessBaseArgs(),
+	args := append(HeadlessBaseArgs(),
 		"--no-audio",
 		"--ao=null",
 		"--vo=image",
@@ -189,21 +198,14 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 			names = append(names, entry.Name())
 		}
 	}
-	// intake.toml: E17 -- mpv --vo=image exits 0 with zero frames on audio-only input.
+	// intake.toml: E17 -- mpv --vo=image exits 0 with zero frames when no video frame renders.
 	if len(names) == 0 {
 		return FrameExtractResult{}, &NoVideoError{Reason: "input produced no video frames"}
 	}
 	slices.Sort(names)
-	if err := os.MkdirAll(req.OutputDir, 0o755); err != nil {
-		return FrameExtractResult{}, &OutputFailedError{Reason: "could not create output directory"}
-	}
-	files := make([]string, 0, len(names))
-	for _, name := range names {
-		dest := filepath.Join(req.OutputDir, name)
-		if err := os.Rename(filepath.Join(stageDir, name), dest); err != nil {
-			return FrameExtractResult{}, &OutputFailedError{Reason: "could not move extracted frame into output directory"}
-		}
-		files = append(files, dest)
+	files, err := publishFrames(stageDir, req.OutputDir, names, req.Force)
+	if err != nil {
+		return FrameExtractResult{}, err
 	}
 	return FrameExtractResult{
 		OutputDir:  req.OutputDir,
@@ -211,4 +213,36 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 		FrameCount: len(files),
 		Files:      files,
 	}, nil
+}
+
+// ExtractFramesPNG extracts frames in PNG format.
+func (c *Client) ExtractFramesPNG(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
+	req.Format = "png"
+	return c.ExtractFrames(ctx, req)
+}
+
+// ExtractFramesJPEG extracts frames in JPEG format.
+func (c *Client) ExtractFramesJPEG(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
+	if req.Format == "" {
+		req.Format = "jpg"
+	}
+	return c.ExtractFrames(ctx, req)
+}
+
+// ExtractFramesWebP extracts frames in WebP format.
+func (c *Client) ExtractFramesWebP(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
+	req.Format = "webp"
+	return c.ExtractFrames(ctx, req)
+}
+
+// ExtractFramesJXL extracts frames in JPEG XL format.
+func (c *Client) ExtractFramesJXL(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
+	req.Format = "jxl"
+	return c.ExtractFrames(ctx, req)
+}
+
+// ExtractFramesAVIF extracts frames in AVIF format.
+func (c *Client) ExtractFramesAVIF(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
+	req.Format = "avif"
+	return c.ExtractFrames(ctx, req)
 }

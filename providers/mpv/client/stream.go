@@ -9,6 +9,7 @@ import (
 type StreamDumpReq struct {
 	Input  string
 	Output string
+	Force  bool
 	Common CommonOpts
 }
 
@@ -21,6 +22,7 @@ type StreamDumpResult struct {
 type StreamRecordReq struct {
 	Input  string
 	Output string
+	Force  bool
 	Range  RangeOpts
 	Common CommonOpts
 }
@@ -34,6 +36,7 @@ type StreamRecordResult struct {
 type StatsReq struct {
 	Input   string
 	Output  string
+	Force   bool
 	NoAudio bool
 	NoVideo bool
 	Range   RangeOpts
@@ -47,17 +50,75 @@ type StatsResult struct {
 	Events int    `json:"events"`
 }
 
-func (c *Client) StreamDump(ctx context.Context, req StreamDumpReq) (StreamDumpResult, error) {
+func ValidateStreamDumpReq(req StreamDumpReq) ([]string, error) {
 	if err := ValidateInputPath(req.Input, "input"); err != nil {
-		return StreamDumpResult{}, err
+		return nil, err
 	}
 	if err := ValidateOutputFile(req.Output, "output"); err != nil {
-		return StreamDumpResult{}, err
+		return nil, err
 	}
 	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
-		return StreamDumpResult{}, err
+		return nil, err
 	}
-	commonArgs, err := buildCommonArgs(req.Common)
+	return BuildCommonArgs(req.Common)
+}
+
+func ValidateStreamRecordReq(req StreamRecordReq) ([]string, error) {
+	if err := ValidateInputPath(req.Input, "input"); err != nil {
+		return nil, err
+	}
+	if err := ValidateOutputFile(req.Output, "output"); err != nil {
+		return nil, err
+	}
+	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
+		return nil, err
+	}
+	commonArgs, err := BuildCommonArgs(req.Common)
+	if err != nil {
+		return nil, err
+	}
+	rangeArgs, err := BuildRangeArgs(req.Range)
+	if err != nil {
+		return nil, err
+	}
+	return append(commonArgs, rangeArgs...), nil
+}
+
+func ValidateStatsReq(req StatsReq) ([]string, error) {
+	if err := ValidateInputPath(req.Input, "input"); err != nil {
+		return nil, err
+	}
+	if err := ValidateOutputFile(req.Output, "output"); err != nil {
+		return nil, err
+	}
+	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
+		return nil, err
+	}
+	if req.NoAudio && req.NoVideo {
+		return nil, &UsageError{Name: "no-video", HintKey: "no_streams", Reason: "cannot disable both audio and video"}
+	}
+	var args []string
+	if req.NoAudio {
+		args = append(args, "--no-audio")
+	}
+	if req.NoVideo {
+		args = append(args, "--no-video")
+	}
+	commonArgs, err := BuildCommonArgs(req.Common)
+	if err != nil {
+		return nil, err
+	}
+	rangeArgs, err := BuildRangeArgs(req.Range)
+	if err != nil {
+		return nil, err
+	}
+	args = append(args, commonArgs...)
+	args = append(args, rangeArgs...)
+	return args, nil
+}
+
+func (c *Client) StreamDump(ctx context.Context, req StreamDumpReq) (StreamDumpResult, error) {
+	optArgs, err := ValidateStreamDumpReq(req)
 	if err != nil {
 		return StreamDumpResult{}, err
 	}
@@ -67,14 +128,14 @@ func (c *Client) StreamDump(ctx context.Context, req StreamDumpReq) (StreamDumpR
 	}
 	defer staged.cleanup()
 
-	args := append(headlessBaseArgs(), "--stream-dump="+staged.path)
-	args = append(args, commonArgs...)
+	args := append(HeadlessBaseArgs(), "--stream-dump="+staged.path)
+	args = append(args, optArgs...)
 	args = append(args, "--", FileArg(req.Input))
 
 	if _, err := c.invoke(ctx, req.Input, modeStreamDump, smallOutput, runTimeout, args...); err != nil {
 		return StreamDumpResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(req.Force)
 	if err != nil {
 		return StreamDumpResult{}, err
 	}
@@ -82,20 +143,7 @@ func (c *Client) StreamDump(ctx context.Context, req StreamDumpReq) (StreamDumpR
 }
 
 func (c *Client) StreamRecord(ctx context.Context, req StreamRecordReq) (StreamRecordResult, error) {
-	if err := ValidateInputPath(req.Input, "input"); err != nil {
-		return StreamRecordResult{}, err
-	}
-	if err := ValidateOutputFile(req.Output, "output"); err != nil {
-		return StreamRecordResult{}, err
-	}
-	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
-		return StreamRecordResult{}, err
-	}
-	commonArgs, err := buildCommonArgs(req.Common)
-	if err != nil {
-		return StreamRecordResult{}, err
-	}
-	rangeArgs, err := buildRangeArgs(req.Range)
+	optArgs, err := ValidateStreamRecordReq(req)
 	if err != nil {
 		return StreamRecordResult{}, err
 	}
@@ -105,15 +153,14 @@ func (c *Client) StreamRecord(ctx context.Context, req StreamRecordReq) (StreamR
 	}
 	defer staged.cleanup()
 
-	args := append(headlessBaseArgs(), "--vo=null", "--ao=null", "--stream-record="+staged.path)
-	args = append(args, commonArgs...)
-	args = append(args, rangeArgs...)
+	args := append(HeadlessBaseArgs(), "--vo=null", "--ao=null", "--stream-record="+staged.path)
+	args = append(args, optArgs...)
 	args = append(args, "--", FileArg(req.Input))
 
 	if _, err := c.invoke(ctx, req.Input, modeStreamRecord, smallOutput, runTimeout, args...); err != nil {
 		return StreamRecordResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(req.Force)
 	if err != nil {
 		return StreamRecordResult{}, err
 	}
@@ -121,23 +168,7 @@ func (c *Client) StreamRecord(ctx context.Context, req StreamRecordReq) (StreamR
 }
 
 func (c *Client) DumpStats(ctx context.Context, req StatsReq) (StatsResult, error) {
-	if err := ValidateInputPath(req.Input, "input"); err != nil {
-		return StatsResult{}, err
-	}
-	if err := ValidateOutputFile(req.Output, "output"); err != nil {
-		return StatsResult{}, err
-	}
-	if err := ValidateDistinctPaths(req.Input, req.Output, "output"); err != nil {
-		return StatsResult{}, err
-	}
-	if req.NoAudio && req.NoVideo {
-		return StatsResult{}, &UsageError{Name: "no-video", HintKey: "no_streams", Reason: "cannot disable both audio and video"}
-	}
-	commonArgs, err := buildCommonArgs(req.Common)
-	if err != nil {
-		return StatsResult{}, err
-	}
-	rangeArgs, err := buildRangeArgs(req.Range)
+	optArgs, err := ValidateStatsReq(req)
 	if err != nil {
 		return StatsResult{}, err
 	}
@@ -147,15 +178,8 @@ func (c *Client) DumpStats(ctx context.Context, req StatsReq) (StatsResult, erro
 	}
 	defer staged.cleanup()
 
-	args := append(headlessBaseArgs(), "--vo=null", "--ao=null", "--dump-stats="+staged.path)
-	if req.NoAudio {
-		args = append(args, "--no-audio")
-	}
-	if req.NoVideo {
-		args = append(args, "--no-video")
-	}
-	args = append(args, commonArgs...)
-	args = append(args, rangeArgs...)
+	args := append(HeadlessBaseArgs(), "--vo=null", "--ao=null", "--dump-stats="+staged.path)
+	args = append(args, optArgs...)
 	args = append(args, "--", FileArg(req.Input))
 
 	if _, err := c.invoke(ctx, req.Input, modeStats, smallOutput, runTimeout, args...); err != nil {
@@ -166,7 +190,7 @@ func (c *Client) DumpStats(ctx context.Context, req StatsReq) (StatsResult, erro
 		return StatsResult{}, &OutputFailedError{Reason: "mpv produced no stats file"}
 	}
 	events := bytes.Count(data, []byte("\n"))
-	size, err := staged.publish()
+	size, err := staged.publish(req.Force)
 	if err != nil {
 		return StatsResult{}, err
 	}

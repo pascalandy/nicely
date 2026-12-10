@@ -199,6 +199,36 @@ func TestDryRunRejectsMissingInputAndBadFlags(t *testing.T) {
 	bothInspect := newCall(t, "inspect", f.input)
 	bothInspect.Flags["socket"] = "/tmp/s.sock"
 	assertVerdict(t, runCall(t, bothInspect), contract.UsageInvalid, 2)
+
+	// Dry-run validation parity on stream dump, stream record, stats, and play.
+	badDump := newCall(t, "stream dump", f.input, filepath.Join(f.dir, "d.mp4"))
+	badDump.Lists["http-header"] = []string{"NoColon"}
+	badDump.Flags["dry-run"] = "true"
+	assertVerdict(t, runCall(t, badDump), contract.UsageInvalid, 2)
+
+	badRec := newCall(t, "stream record", f.input, filepath.Join(f.dir, "r.mkv"))
+	badRec.Flags["start"] = "notatime"
+	badRec.Flags["dry-run"] = "true"
+	assertVerdict(t, runCall(t, badRec), contract.UsageInvalid, 2)
+
+	badStats := newCall(t, "stats", f.input, filepath.Join(f.dir, "s.txt"))
+	badStats.Flags["frames"] = "-5"
+	badStats.Flags["dry-run"] = "true"
+	assertVerdict(t, runCall(t, badStats), contract.UsageInvalid, 2)
+
+	playDry := newCall(t, "play", f.input)
+	playDry.Flags["headless"] = "true"
+	playDry.Flags["ipc-server"] = filepath.Join(f.dir, "p.sock")
+	playDry.Flags["dry-run"] = "true"
+	assertVerdict(t, runCall(t, playDry), "", 0)
+
+	regTarget := filepath.Join(f.dir, "existing.txt")
+	if err := os.WriteFile(regTarget, []byte("keep"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	badIPC := newCall(t, "play", f.input)
+	badIPC.Flags["ipc-server"] = regTarget
+	assertVerdict(t, runCall(t, badIPC), contract.UsageInvalid, 2)
 }
 
 func TestInteractiveDeclineChangesNothing(t *testing.T) {

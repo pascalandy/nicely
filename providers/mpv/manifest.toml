@@ -63,7 +63,7 @@ summary = "mpv.command.stream"
 path = "mpv inspect"
 summary = "mpv.command.inspect"
 examples = ["ncly mpv inspect clip.mp4 --json", "ncly mpv inspect --socket /tmp/mpv.sock --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false, network = true, paid = false }
 requires = { bins = ["mpv"] }
 args = [
   { name = "input", summary = "mpv.arg.inspect_input" },
@@ -95,18 +95,21 @@ properties = { filename = { type = "string" }, media_title = { type = "string" }
 path = "mpv play"
 summary = "mpv.command.play"
 examples = ["ncly mpv play clip.mp4 --headless", "ncly mpv play --playlist list.m3u --headless"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
   { name = "input", variadic = true, summary = "mpv.arg.play_input" },
 ]
 flags = [
+  { name = "stdin", summary = "mpv.flag.stdin" },
   { name = "headless", summary = "mpv.flag.headless" },
   { name = "video-output", summary = "mpv.flag.video_output", value = "driver", values = ["auto", "null", "gpu", "gpu-next", "x11", "wlshm", "dmabuf-wayland", "vaapi", "vdpau", "xv", "sdl", "drm", "tct", "sixel", "kitty"] },
   { name = "audio-output", summary = "mpv.flag.audio_output", value = "driver", values = ["auto", "null", "pipewire", "pulse", "alsa", "jack", "openal", "sdl", "sndio"] },
   { name = "fullscreen", summary = "mpv.flag.fullscreen" },
   { name = "no-audio", summary = "mpv.flag.no_audio" },
   { name = "no-video", summary = "mpv.flag.no_video" },
+  { name = "keep-open", summary = "mpv.flag.keep_open", value = "mode", values = ["no", "yes", "always"] },
   { name = "start", summary = "mpv.flag.start", value = "time" },
   { name = "end", summary = "mpv.flag.end", value = "time" },
   { name = "length", summary = "mpv.flag.length", value = "time" },
@@ -121,7 +124,9 @@ flags = [
   { name = "playlist", summary = "mpv.flag.playlist", value = "file" },
   { name = "playlist-start", summary = "mpv.flag.playlist_start", value = "index", type = "integer" },
   { name = "load-unsafe-playlists", summary = "mpv.flag.load_unsafe_playlists" },
+  { name = "scope-playlist", summary = "mpv.flag.scope_playlist" },
   { name = "vf", summary = "mpv.flag.vf", value = "filter", variadic = true },
+  { name = "sws-allow-zimg", summary = "mpv.flag.sws_allow_zimg", value = "choice", values = ["yes", "no"] },
   { name = "af", summary = "mpv.flag.af", value = "filter", variadic = true },
   { name = "profile", summary = "mpv.flag.profile", value = "name", values = ["fast", "high-quality", "gpu-hq", "low-latency", "sw-fast", "default"] },
   { name = "untimed", summary = "mpv.flag.untimed" },
@@ -136,18 +141,42 @@ flags = [
   { name = "rawvideo-fps", summary = "mpv.flag.rawvideo_fps", value = "rate", type = "number" },
   { name = "http-header", summary = "mpv.flag.http_header", value = "header", variadic = true },
   { name = "msg-level", summary = "mpv.flag.msg_level", value = "spec" },
+  { name = "force", summary = "mpv.flag.force" },
 ]
+
+[commands.result]
+kind = "batch"
 
 [commands.result.schema]
 type = "object"
 required = ["played", "inputs", "fullscreen"]
-properties = { played = { type = "boolean" }, inputs = { type = "array", items = { type = "string" } }, playlist = { type = "string" }, video_output = { type = "string" }, audio_output = { type = "string" }, fullscreen = { type = "boolean" } }
+
+[commands.result.schema.properties]
+played = { type = "boolean" }
+inputs = { type = "array", items = { type = "string" } }
+playlist = { type = "string" }
+video_output = { type = "string" }
+audio_output = { type = "string" }
+video_width = { type = "integer" }
+video_height = { type = "integer" }
+pixel_format = { type = "string" }
+audio_sample_rate = { type = "integer" }
+selected_video_track = { type = "integer" }
+selected_audio_track = { type = "integer" }
+selected_sub_track = { type = "integer" }
+fullscreen = { type = "boolean" }
+results = { type = "array", items = { type = "object", required = ["input"], properties = { input = { type = "string" }, video_output = { type = "string" }, audio_output = { type = "string" }, video_width = { type = "integer" }, video_height = { type = "integer" }, pixel_format = { type = "string" }, audio_sample_rate = { type = "integer" }, selected_video_track = { type = "integer" }, selected_audio_track = { type = "integer" }, selected_sub_track = { type = "integer" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
 
 [[commands]]
 path = "mpv encode"
 summary = "mpv.command.encode"
 examples = ["ncly mpv encode clip.mp4 out.mkv --video-codec libx264 --audio-codec aac --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -199,7 +228,7 @@ properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array"
 path = "mpv frame extract"
 summary = "mpv.command.frame.extract"
 examples = ["ncly mpv frame extract clip.mp4 ./frames --format png --frames 2 --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -249,7 +278,7 @@ properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array"
 path = "mpv audio extract"
 summary = "mpv.command.audio.extract"
 examples = ["ncly mpv audio extract clip.mp4 out.wav --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -285,7 +314,7 @@ properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array"
 path = "mpv stream dump"
 summary = "mpv.command.stream.dump"
 examples = ["ncly mpv stream dump clip.mp4 copy.mp4 --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -312,7 +341,7 @@ properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array"
 path = "mpv stream record"
 summary = "mpv.command.stream.record"
 examples = ["ncly mpv stream record clip.mkv recorded.mkv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -342,7 +371,7 @@ properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array"
 path = "mpv stats"
 summary = "mpv.command.stats"
 examples = ["ncly mpv stats clip.mp4 stats.txt --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["mpv"] }
 args = [
@@ -378,7 +407,10 @@ examples = ["ncly mpv list video-codecs --json", "ncly mpv list protocols --json
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["mpv"] }
 args = [
-  { name = "kind", required = true, summary = "mpv.arg.list_kind", values = ["video-outputs", "audio-outputs", "video-codecs", "audio-codecs", "formats", "video-filters", "audio-filters", "profiles", "protocols", "properties", "scalers", "commands", "keys"] },
+  { name = "kind", required = true, summary = "mpv.arg.list_kind", values = ["video-outputs", "audio-outputs", "video-codecs", "audio-codecs", "video-decoders", "formats", "video-filters", "audio-filters", "audio-filter-help", "profiles", "protocols", "properties", "scalers", "commands", "keys"] },
+]
+flags = [
+  { name = "filter", summary = "mpv.flag.filter", value = "name" },
 ]
 
 [commands.result.schema]

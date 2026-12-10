@@ -10,6 +10,7 @@ func encodeMedia(r *request) execution {
 	req := client.EncodeReq{
 		Input:          r.input,
 		Output:         r.output,
+		Force:          r.is("force"),
 		Format:         r.flag("format"),
 		FormatOpts:     r.list("format-opt"),
 		VideoCodec:     r.flag("video-codec"),
@@ -52,6 +53,7 @@ func extractFrames(r *request) execution {
 	req := client.FrameExtractReq{
 		Input:           r.input,
 		OutputDir:       r.output,
+		Force:           r.is("force"),
 		Format:          r.flag("format"),
 		JPEGQuality:     r.integer("jpeg-quality"),
 		JPEGSourceChrom: r.flag("jpeg-source-chroma"),
@@ -93,6 +95,7 @@ func extractAudio(r *request) execution {
 	req := client.AudioExtractReq{
 		Input:   r.input,
 		Output:  r.output,
+		Force:   r.is("force"),
 		Raw:     r.is("raw"),
 		Append:  r.is("append"),
 		Tracks:  r.trackOpts(),
@@ -124,9 +127,11 @@ func dumpStream(r *request) execution {
 	req := client.StreamDumpReq{
 		Input:  r.input,
 		Output: r.output,
+		Force:  r.is("force"),
 		Common: r.commonOpts(),
 	}
-	r.reject(client.ValidateInputPath(req.Input, "input"))
+	_, err := client.ValidateStreamDumpReq(req)
+	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.StreamDump(ctx, req)
 		if err != nil {
@@ -146,10 +151,12 @@ func recordStream(r *request) execution {
 	req := client.StreamRecordReq{
 		Input:  r.input,
 		Output: r.output,
+		Force:  r.is("force"),
 		Range:  r.rangeOpts(),
 		Common: r.commonOpts(),
 	}
-	r.reject(client.ValidateInputPath(req.Input, "input"))
+	_, err := client.ValidateStreamRecordReq(req)
+	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.StreamRecord(ctx, req)
 		if err != nil {
@@ -169,15 +176,14 @@ func dumpStats(r *request) execution {
 	req := client.StatsReq{
 		Input:   r.input,
 		Output:  r.output,
+		Force:   r.is("force"),
 		NoAudio: r.is("no-audio"),
 		NoVideo: r.is("no-video"),
 		Range:   r.rangeOpts(),
 		Common:  r.commonOpts(),
 	}
-	r.reject(client.ValidateInputPath(req.Input, "input"))
-	if req.NoAudio && req.NoVideo {
-		r.invalid("no-video", "no_streams")
-	}
+	_, err := client.ValidateStatsReq(req)
+	r.reject(err)
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.DumpStats(ctx, req)
 		if err != nil {

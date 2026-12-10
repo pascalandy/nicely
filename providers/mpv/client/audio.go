@@ -2,6 +2,8 @@ package client
 
 import (
 	"context"
+	"errors"
+	"io"
 	"os"
 	"strconv"
 	"strings"
@@ -10,6 +12,7 @@ import (
 type AudioExtractReq struct {
 	Input   string
 	Output  string
+	Force   bool
 	Raw     bool
 	Append  bool
 	Tracks  TrackOpts
@@ -42,10 +45,10 @@ func ValidateAudioExtractReq(req AudioExtractReq) ([]string, error) {
 	}
 	var args []string
 	for _, build := range []func() ([]string, error){
-		func() ([]string, error) { return buildCommonArgs(req.Common) },
-		func() ([]string, error) { return buildTrackArgs(req.Tracks) },
-		func() ([]string, error) { return buildRangeArgs(req.Range) },
-		func() ([]string, error) { return buildFilterArgs(req.Filters) },
+		func() ([]string, error) { return BuildCommonArgs(req.Common) },
+		func() ([]string, error) { return BuildTrackArgs(req.Tracks) },
+		func() ([]string, error) { return BuildRangeArgs(req.Range) },
+		func() ([]string, error) { return BuildFilterArgs(req.Filters) },
 	} {
 		extra, err := build()
 		if err != nil {
@@ -61,15 +64,17 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 	if err != nil {
 		return AudioExtractResult{}, err
 	}
-	target := req.Output
-	var staged *stagedOutput
-	if !req.Append {
-		staged, err = stageOutput(req.Output)
-		if err != nil {
-			return AudioExtractResult{}, err
+	staged, err := stageOutput(req.Output)
+	if err != nil {
+		return AudioExtractResult{}, err
+	}
+	defer staged.cleanup()
+
+	// Copy any existing file into the staged path so append never mutates the destination on failure.
+	if req.Append {
+		if err := copyIfExists(staged.dest, staged.path); err != nil {
+			return AudioExtractResult{}, &OutputFailedError{Reason: "could not stage existing audio for append"}
 		}
-		defer staged.cleanup()
-		target = staged.path
 	}
 
 	waveHeader := "yes"
@@ -78,11 +83,11 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 		waveHeader = "no"
 		format = "pcm"
 	}
-	args := append(headlessBaseArgs(),
+	args := append(HeadlessBaseArgs(),
 		"--no-video",
 		"--vo=null",
 		"--ao=pcm",
-		"--ao-pcm-file="+target,
+		"--ao-pcm-file="+staged.path,
 		"--ao-pcm-waveheader="+waveHeader,
 	)
 	if req.Append {
@@ -99,18 +104,9 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 	if err != nil {
 		return AudioExtractResult{}, err
 	}
-	var size int64
-	if staged != nil {
-		size, err = staged.publish()
-		if err != nil {
-			return AudioExtractResult{}, err
-		}
-	} else {
-		info, statErr := os.Stat(req.Output)
-		if statErr != nil || info.Size() == 0 {
-			return AudioExtractResult{}, &OutputFailedError{Reason: "mpv produced no pcm audio bytes"}
-		}
-		size = info.Size()
+	size, err := staged.publish(req.Force)
+	if err != nil {
+		return AudioExtractResult{}, err
 	}
 	return AudioExtractResult{
 		Output:       req.Output,
@@ -120,6 +116,40 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 		Channels:     ch,
 		SampleFormat: sampleFmt,
 	}, nil
+}
+
+// ExtractAudioWAV extracts audio with a WAVE container header.
+func (c *Client) ExtractAudioWAV(ctx context.Context, req AudioExtractReq) (AudioExtractResult, error) {
+	req.Raw = false
+	req.Append = false
+	return c.ExtractAudio(ctx, req)
+}
+
+// ExtractAudioPCM extracts raw PCM audio, optionally appending atomically.
+func (c *Client) ExtractAudioPCM(ctx context.Context, req AudioExtractReq) (AudioExtractResult, error) {
+	req.Raw = true
+	return c.ExtractAudio(ctx, req)
+}
+
+func copyIfExists(src, dst string) error {
+	in, err := os.Open(src)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer func() { _ = in.Close() }()
+	out, err := os.OpenFile(dst, os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return err
+	}
+	_, copyErr := io.Copy(out, in)
+	closeErr := out.Close()
+	if copyErr != nil {
+		return copyErr
+	}
+	return closeErr
 }
 
 func parsePCMInfo(stdout []byte) (int, int, string, error) {

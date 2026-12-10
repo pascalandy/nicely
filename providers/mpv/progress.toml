@@ -57,6 +57,18 @@ tool_version = "0.42.0"
 evidence = "providers/mpv/live_play_test.go:18"
 
 [[jobs]]
+id = "play-stdin"
+source = "mpv"
+flags = ["-"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:23"
+
+[[jobs]]
 id = "play-headless"
 source = "mpv"
 flags = ["--vo", "--ao"]
@@ -78,7 +90,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:39"
+evidence = "providers/mpv/live_play_test.go:38"
 
 [[jobs]]
 id = "play-no-audio"
@@ -102,7 +114,19 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:58"
+evidence = "providers/mpv/live_play_test.go:60"
+
+[[jobs]]
+id = "play-keep-open"
+source = "mpv"
+flags = ["--keep-open"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:74"
 
 [[jobs]]
 id = "play-range"
@@ -114,7 +138,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:67"
+evidence = "providers/mpv/live_play_test.go:70"
 
 [[jobs]]
 id = "play-length-frames"
@@ -126,7 +150,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:76"
+evidence = "providers/mpv/live_play_test.go:81"
 
 [[jobs]]
 id = "play-subtitle"
@@ -138,7 +162,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:86"
+evidence = "providers/mpv/live_play_test.go:91"
 
 [[jobs]]
 id = "play-playlist"
@@ -150,7 +174,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:100"
+evidence = "providers/mpv/live_play_test.go:105"
 
 [[jobs]]
 id = "play-playlist-start"
@@ -162,7 +186,19 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:115"
+evidence = "providers/mpv/live_play_test.go:121"
+
+[[jobs]]
+id = "play-playlist-start-only"
+source = "mpv"
+flags = ["--playlist-start"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:44"
 
 [[jobs]]
 id = "play-playlist-unsafe"
@@ -174,7 +210,19 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_test.go:128"
+evidence = "providers/mpv/live_play_test.go:138"
+
+[[jobs]]
+id = "play-playlist-scoped"
+source = "mpv"
+flags = ["--{", "--playlist", "--load-unsafe-playlists", "--}"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:58"
 
 [[jobs]]
 id = "play-title"
@@ -186,7 +234,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:20"
+evidence = "providers/mpv/live_play_extra_test.go:18"
 
 [[jobs]]
 id = "play-video-filter"
@@ -198,7 +246,31 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:29"
+evidence = "providers/mpv/live_play_extra_test.go:27"
+
+[[jobs]]
+id = "play-video-filter-sws"
+source = "mpv"
+flags = ["--vf", "--sws-allow-zimg"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:113"
+
+[[jobs]]
+id = "play-audio-filter"
+source = "mpv"
+flags = ["--af"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:98"
 
 [[jobs]]
 id = "play-audio-filter-speed"
@@ -213,6 +285,18 @@ tool_version = "0.42.0"
 evidence = "providers/mpv/live_play_extra_test.go:38"
 
 [[jobs]]
+id = "play-aid"
+source = "mpv"
+flags = ["--aid"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:34"
+
+[[jobs]]
 id = "play-alang"
 source = "mpv"
 flags = ["--alang"]
@@ -222,7 +306,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:47"
+evidence = "providers/mpv/live_play_extra_test.go:49"
 
 [[jobs]]
 id = "play-slang"
@@ -234,7 +318,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:56"
+evidence = "providers/mpv/live_play_extra_test.go:58"
 
 [[jobs]]
 id = "play-profile-untimed"
@@ -246,7 +330,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:65"
+evidence = "providers/mpv/live_play_extra_test.go:66"
 
 [[jobs]]
 id = "play-hwdec"
@@ -258,7 +342,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:74"
+evidence = "providers/mpv/live_play_extra_test.go:77"
 
 [[jobs]]
 id = "play-rawvideo"
@@ -270,7 +354,19 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:89"
+evidence = "providers/mpv/live_play_extra_test.go:94"
+
+[[jobs]]
+id = "play-rawvideo-size"
+source = "mpv"
+flags = ["--demuxer", "--demuxer-rawvideo-w", "--demuxer-rawvideo-h"]
+class = "command"
+wave = 1
+command = "mpv play"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:87"
 
 [[jobs]]
 id = "play-http-headers"
@@ -282,7 +378,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:116"
+evidence = "providers/mpv/live_play_extra_test.go:123"
 
 [[jobs]]
 id = "play-ipc-server"
@@ -294,7 +390,7 @@ command = "mpv play"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_play_extra_test.go:128"
+evidence = "providers/mpv/live_play_extra_test.go:133"
 
 # --- Encoding ---
 
@@ -356,7 +452,7 @@ command = "mpv encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_encode_test.go:79"
+evidence = "providers/mpv/live_encode_test.go:83"
 
 [[jobs]]
 id = "encode-metadata"
@@ -368,7 +464,7 @@ command = "mpv encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_encode_test.go:102"
+evidence = "providers/mpv/live_encode_test.go:106"
 
 [[jobs]]
 id = "encode-filters"
@@ -380,7 +476,7 @@ command = "mpv encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_encode_test.go:127"
+evidence = "providers/mpv/live_encode_test.go:143"
 
 # --- Frame extraction ---
 
@@ -418,7 +514,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:63"
+evidence = "providers/mpv/live_extract_test.go:70"
 
 [[jobs]]
 id = "frame-extract-jxl"
@@ -430,7 +526,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:79"
+evidence = "providers/mpv/live_extract_test.go:86"
 
 [[jobs]]
 id = "frame-extract-avif"
@@ -442,7 +538,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:95"
+evidence = "providers/mpv/live_extract_test.go:102"
 
 # --- Audio extraction ---
 
@@ -456,7 +552,7 @@ command = "mpv audio extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:106"
+evidence = "providers/mpv/live_extract_test.go:113"
 
 [[jobs]]
 id = "audio-extract-pcm-append"
@@ -468,7 +564,7 @@ command = "mpv audio extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:122"
+evidence = "providers/mpv/live_extract_test.go:129"
 
 # --- Stream operations and stats ---
 
@@ -482,7 +578,7 @@ command = "mpv stream dump"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:27"
+evidence = "providers/mpv/live_stream_list_test.go:28"
 
 [[jobs]]
 id = "stream-record"
@@ -494,7 +590,7 @@ command = "mpv stream record"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:49"
+evidence = "providers/mpv/live_stream_list_test.go:47"
 
 [[jobs]]
 id = "stats-dump"
@@ -506,7 +602,7 @@ command = "mpv stats"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:60"
+evidence = "providers/mpv/live_stream_list_test.go:61"
 
 # --- Capability listings ---
 
@@ -520,7 +616,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:68"
+evidence = "providers/mpv/live_stream_list_test.go:69"
 
 [[jobs]]
 id = "list-audio-outputs"
@@ -532,7 +628,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:74"
+evidence = "providers/mpv/live_stream_list_test.go:75"
 
 [[jobs]]
 id = "list-video-codecs"
@@ -544,7 +640,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:80"
+evidence = "providers/mpv/live_stream_list_test.go:81"
 
 [[jobs]]
 id = "list-audio-codecs"
@@ -556,7 +652,19 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:86"
+evidence = "providers/mpv/live_stream_list_test.go:87"
+
+[[jobs]]
+id = "list-video-decoders"
+source = "mpv"
+flags = ["--vd=help"]
+class = "command"
+wave = 1
+command = "mpv list"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:66"
 
 [[jobs]]
 id = "list-formats"
@@ -568,7 +676,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:92"
+evidence = "providers/mpv/live_stream_list_test.go:93"
 
 [[jobs]]
 id = "list-video-filters"
@@ -580,7 +688,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:98"
+evidence = "providers/mpv/live_stream_list_test.go:99"
 
 [[jobs]]
 id = "list-audio-filters"
@@ -592,7 +700,19 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:104"
+evidence = "providers/mpv/live_stream_list_test.go:105"
+
+[[jobs]]
+id = "list-audio-filter-help"
+source = "mpv"
+flags = ["--af=rubberband=help"]
+class = "command"
+wave = 1
+command = "mpv list"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.42.0"
+evidence = "providers/mpv/live_manual_test.go:104"
 
 [[jobs]]
 id = "list-profiles"
@@ -604,7 +724,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:110"
+evidence = "providers/mpv/live_stream_list_test.go:111"
 
 [[jobs]]
 id = "list-protocols"
@@ -616,7 +736,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:116"
+evidence = "providers/mpv/live_stream_list_test.go:117"
 
 [[jobs]]
 id = "list-properties"
@@ -628,7 +748,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:122"
+evidence = "providers/mpv/live_stream_list_test.go:123"
 
 [[jobs]]
 id = "list-scalers"
@@ -640,7 +760,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:128"
+evidence = "providers/mpv/live_stream_list_test.go:129"
 
 [[jobs]]
 id = "list-commands"
@@ -652,7 +772,7 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:134"
+evidence = "providers/mpv/live_stream_list_test.go:135"
 
 [[jobs]]
 id = "list-keys"
@@ -664,21 +784,21 @@ command = "mpv list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:140"
+evidence = "providers/mpv/live_stream_list_test.go:141"
 
 # --- Shared tuning options (internal) ---
 
 [[jobs]]
 id = "tuning-headless-isolation"
 source = "mpv"
-flags = ["--no-config", "--load-scripts", "--input-terminal", "--no-msg-color", "--term-status-msg"]
+flags = ["--no-config", "--load-scripts", "--ytdl", "--osc", "--osd-bar", "--load-auto-profiles", "--load-stats-overlay", "--load-console", "--load-commands", "--load-select", "--load-context-menu", "--load-positioning", "--input-terminal", "--no-msg-color", "--term-status-msg"]
 class = "internal"
-use = "isolate non-interactive invocations from user config, Lua scripts, stdin key reads, ANSI colors, and status-line noise"
+use = "isolate non-interactive invocations from user config, user and built-in Lua scripts, yt-dlp hooks, stdin key reads, ANSI colors, and status-line noise"
 wave = 1
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:150"
+evidence = "providers/mpv/live_stream_list_test.go:181"
 
 [[jobs]]
 id = "tuning-track-ids"
@@ -690,19 +810,19 @@ wave = 1
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:159"
+evidence = "providers/mpv/live_stream_list_test.go:192"
 
 [[jobs]]
 id = "tuning-msg-level"
 source = "mpv"
 flags = ["--msg-level"]
 class = "internal"
-use = "control per-module mpv diagnostic verbosity across commands"
+use = "control per-module mpv diagnostic verbosity across commands while keeping required error channels active"
 wave = 1
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_stream_list_test.go:168"
+evidence = "providers/mpv/live_stream_list_test.go:203"
 
 # --- Out of scope ---
 

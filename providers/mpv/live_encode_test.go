@@ -72,12 +72,16 @@ func TestLiveEncodeTrim(t *testing.T) {
 func TestLiveEncodeRawts(t *testing.T) {
 	r := newLiveRun(t)
 	sample := r.makeSampleMKV(t, "sample.mkv")
+	baseline := r.path("no-rawts.mkv")
 	out := r.path("rawts.mkv")
 
-	raw := r.mpv(t, "encode", sample, out, "--raw-timestamps", "--video-codec", "libx264", "--audio-codec", "aac")
+	r.mpv(t, "encode", sample, baseline, "--start", "0.5", "--video-codec", "libx264", "--audio-codec", "aac")
+	raw := r.mpv(t, "encode", sample, out, "--start", "0.5", "--raw-timestamps", "--video-codec", "libx264", "--audio-codec", "aac")
 	got := liveDecode[client.EncodeResult](t, raw)
-	if got.Bytes <= 0 || got.VideoBytes <= 0 {
-		t.Fatalf("unexpected rawts encode: %#v", got)
+	basePTS := r.probeFirstVideoPTS(t, baseline)
+	rawPTS := r.probeFirstVideoPTS(t, out)
+	if got.Bytes <= 0 || basePTS > 0.05 || rawPTS < 0.45 {
+		t.Fatalf("expected --raw-timestamps to preserve start PTS >= 0.45s (got base=%f raw=%f)", basePTS, rawPTS)
 	}
 }
 
@@ -113,18 +117,30 @@ func TestLiveEncodeFilters(t *testing.T) {
 	r := newLiveRun(t)
 	sample := r.makeSampleMP4(t, "sample.mp4")
 	sub := r.makeSubtitleSRT(t, "sub.srt")
+	baseOut := r.path("base-filt.mkv")
 	out := r.path("filtered.mkv")
 
+	baseGot := liveDecode[client.EncodeResult](t, r.mpv(t, "encode", sample, baseOut,
+		"--video-codec", "libx264", "--audio-codec", "aac",
+		"--vf", "scale=80:60", "--af", "scaletempo,format=srate=22050",
+	))
 	raw := r.mpv(t, "encode", sample, out,
 		"--video-codec", "libx264",
 		"--audio-codec", "aac",
-		"--vf", "hflip",
-		"--af", "scaletempo",
-		"--speed", "1.2",
+		"--vf", "scale=80:60",
+		"--af", "scaletempo,format=srate=22050",
+		"--speed", "2.0",
 		"--sub-file", sub,
 	)
 	got := liveDecode[client.EncodeResult](t, raw)
-	if got.Bytes <= 0 || got.VideoBytes <= 0 {
-		t.Fatalf("unexpected filtered encode: %#v", got)
+	probe := liveDecode[client.InspectResult](t, r.mpv(t, "inspect", out))
+	var audioRate int
+	for _, tr := range probe.Tracks {
+		if tr.Type == "audio" {
+			audioRate = tr.SampleRate
+		}
+	}
+	if probe.Width == nil || *probe.Width != 80 || probe.Height == nil || *probe.Height != 60 || audioRate != 22050 || got.AudioBytes >= baseGot.AudioBytes {
+		t.Fatalf("expected 80x60, 22050Hz, and reduced audio bytes at 2x speed: probe=%#v got=%#v base=%#v", probe, got, baseGot)
 	}
 }

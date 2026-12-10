@@ -12,20 +12,22 @@ import (
 )
 
 type request struct {
-	call        provider.Call
-	input       string
-	output      string
-	frameFormat string
-	isDirOutput bool
-	change      string
-	conflict    bool
-	err         error
+	call           provider.Call
+	input          string
+	output         string
+	frameFormat    string
+	isDirOutput    bool
+	optionalOutput bool
+	isSocketOutput bool
+	change         string
+	conflict       bool
+	err            error
 }
 
 func newRequest(call provider.Call, writes bool) *request {
 	r := &request{call: call}
 	r.validateNUL()
-	if writes {
+	if writes && call.Path != "mpv play" {
 		r.input = r.arg(0)
 		r.output = r.arg(1)
 	}
@@ -131,6 +133,7 @@ func (r *request) filterOpts() client.FilterOpts {
 		VideoFilters: r.list("vf"),
 		AudioFilters: r.list("af"),
 		Speed:        r.number("speed"),
+		SwsAllowZimg: r.flag("sws-allow-zimg"),
 	}
 }
 
@@ -145,6 +148,22 @@ func (r *request) rawVideoOpts() client.RawVideoOpts {
 }
 
 func (r *request) checkOutput() {
+	if r.optionalOutput && r.output == "" {
+		return
+	}
+	if r.isSocketOutput {
+		r.reject(client.ValidateIPCServer(r.output, "ipc-server"))
+		if r.err != nil {
+			return
+		}
+		if client.IPCServerExists(r.output) {
+			r.conflict = true
+			if r.change == "" {
+				r.change = "mpv.confirm.ipc_socket"
+			}
+		}
+		return
+	}
 	if r.isDirOutput {
 		r.reject(client.ValidateOutputDir(r.output, "outdir"))
 		if r.err != nil {

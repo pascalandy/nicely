@@ -619,3 +619,47 @@ other = "Choose a supported --hwdec mode listed by ncly describe mpv play."
 ["mpv.hint.profile"]
 description = "Fix for an unknown profile name."
 other = "Run ncly mpv list profiles to see available built-in profiles."
+
+["mpv.flag.stdin"]
+description = "Flag summary for --stdin."
+other = "Read the input media stream from piped standard input."
+
+["mpv.flag.scope_playlist"]
+description = "Flag summary for --scope-playlist."
+other = "Wrap playlist options inside mpv per-file scoping braces."
+
+["mpv.flag.keep_open"]
+description = "Flag summary for --keep-open."
+other = "Keep the player open after playback ends (no, yes, or always)."
+
+["mpv.flag.sws_allow_zimg"]
+description = "Flag summary for --sws-allow-zimg."
+other = "Allow or disable zimg software scaling during video filtering."
+
+["mpv.flag.filter"]
+description = "Flag summary for --filter."
+other = "Audio filter name for audio-filter-help (defaults to rubberband)."
+
+["mpv.confirm.ipc_socket"]
+description = "Interactive confirmation question before replacing an existing IPC socket."
+other = "Replace the existing IPC socket at this path?"
+
+["mpv.hint.ipc_server"]
+description = "Fix when --ipc-server points to a non-socket path."
+other = "Choose a new Unix socket path that does not name a regular file or directory."
+
+["mpv.hint.stdin_input"]
+description = "Fix when --stdin is combined with file arguments or lacks a stream."
+other = "Pipe media bytes on stdin without positional inputs or --playlist."
+
+["mpv.hint.scope_playlist"]
+description = "Fix when --scope-playlist is used without --playlist."
+other = "Pass --playlist together with --scope-playlist."
+
+["mpv.hint.filter_name"]
+description = "Fix for an invalid audio filter name."
+other = "Use lowercase letters, digits, hyphens, or underscores for --filter."
+
+["mpv.hint.filter_only_help"]
+description = "Fix when --filter is passed with another list kind."
+other = "Pass --filter only with ncly mpv list audio-filter-help."

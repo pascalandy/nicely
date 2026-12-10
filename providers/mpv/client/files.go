@@ -72,6 +72,41 @@ func ValidateOutputFile(path, field string) error {
 	return err
 }
 
+// ValidateIPCServer checks that an IPC socket target has an existing parent directory and is not a regular file or directory.
+func ValidateIPCServer(path, field string) error {
+	if path == "" {
+		return missing(field)
+	}
+	if path == "-" {
+		return &UsageError{Name: field, HintKey: "ipc_server", Reason: "ipc server path must be a local socket path"}
+	}
+	info, err := os.Lstat(path)
+	if err == nil {
+		if info.Mode()&os.ModeSocket == 0 {
+			return &UsageError{Name: field, HintKey: "ipc_server", Reason: "ipc server path already exists as a non-socket entry"}
+		}
+		return nil
+	}
+	if !errors.Is(err, os.ErrNotExist) {
+		return &UsageError{Name: field, HintKey: "ipc_server", Reason: "ipc server path could not be inspected"}
+	}
+	parent := filepath.Dir(filepath.Clean(path))
+	pinfo, perr := os.Stat(parent)
+	if perr != nil || !pinfo.IsDir() {
+		return &UsageError{Name: field, HintKey: "output_directory", Reason: "parent of ipc server path must exist"}
+	}
+	return nil
+}
+
+// IPCServerExists reports whether a Unix socket already exists at path.
+func IPCServerExists(path string) bool {
+	if path == "" {
+		return false
+	}
+	info, err := os.Lstat(path)
+	return err == nil && info.Mode()&os.ModeSocket != 0
+}
+
 // ValidateOutputDir checks that a frame output directory is either absent under an existing parent or an existing directory.
 func ValidateOutputDir(path, field string) error {
 	if path == "" {
@@ -184,13 +219,24 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish() (int64, error) {
+func (s *stagedOutput) publish(force bool) (int64, error) {
 	info, err := os.Stat(s.path)
 	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 		return 0, &OutputFailedError{Reason: "mpv produced no output bytes"}
 	}
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return 0, &OutputFailedError{Reason: "could not set output file permissions"}
+	}
+	if !force {
+		if err := os.Link(s.path, s.dest); err != nil {
+			if errors.Is(err, os.ErrExist) {
+				return 0, &OverwriteConflictError{Path: s.dest, Reason: "destination appeared before publication"}
+			}
+			return 0, &OutputFailedError{Reason: "could not link staged output to destination"}
+		}
+		_ = os.Remove(s.path)
+		s.moved = true
+		return info.Size(), nil
 	}
 	if err := os.Rename(s.path, s.dest); err != nil {
 		return 0, &OutputFailedError{Reason: "could not move staged output to destination"}

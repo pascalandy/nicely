@@ -71,6 +71,15 @@ func (e *IPCFailedError) Error() string  { return e.Reason }
 func (e *IPCFailedError) Code() string   { return CodeIPCFailed }
 func (e *IPCFailedError) Detail() string { return e.Reason }
 
+type OverwriteConflictError struct {
+	Path   string
+	Reason string
+}
+
+func (e *OverwriteConflictError) Error() string  { return e.Reason }
+func (e *OverwriteConflictError) Code() string   { return string(contract.ConfirmationRequired) }
+func (e *OverwriteConflictError) Detail() string { return e.Reason }
+
 type UsageError struct {
 	Name     string
 	Reason   string

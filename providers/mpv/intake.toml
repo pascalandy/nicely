@@ -4,7 +4,7 @@
 
 [[facts]]
 kind = "sourced"
-statement = "Identity, package, and access: mpv v0.42.0 lives at /usr/bin/mpv (Arch package 1:0.42.0-3, GPLv2+). It runs locally with no account, key, or payment (access = open)."
+statement = "Identity, package, and access: mpv v0.42.0 lives at /usr/bin/mpv (Arch package 1:0.42.0-3, license GPL-2.0-or-later AND LGPL-2.1-or-later). It runs locally with no account, key, or payment (access = open)."
 source = "mpv --version, pacman -Qi mpv, and mpv(1)"
 revision = "mpv 0.42.0"
 read = "stdout of mpv --version, pacman -Qi mpv, and Copyright section of mpv(1)"
@@ -18,14 +18,14 @@ read = "full stdout of mpv --help and mpv --list-options"
 
 [[facts]]
 kind = "sourced"
-statement = "Manual page coverage: mpv(1) spans 22,579 lines with 27 OPTIONS subsections and 44 CLI example invocations. Lines 566 and 585 use hypothetical placeholder flags (--a, --b, --c) to illustrate --{ and --} per-file scoping syntax rather than real options."
+statement = "Manual page coverage: mpv(1) spans 22,579 lines with 25 top-level OPTIONS subsections and 53 CLI example invocations (including inline examples and two hypothetical placeholder lines 566 and 585 using --a, --b, --c to illustrate --{ and --} per-file scoping syntax)."
 source = "mpv(1)"
 revision = "mpv 0.42.0"
 read = "SYNOPSIS, DESCRIPTION, USAGE, PROTOCOLS, OPTIONS, AUDIO OUTPUT DRIVERS, VIDEO OUTPUT DRIVERS, ENCODING, COMMAND INTERFACE, JSON IPC, ENVIRONMENT VARIABLES, EXIT CODES, and FILES"
 
 [[facts]]
 kind = "sourced"
-statement = "Streams and headless isolation: mpv prints all diagnostics, warnings, and fatal errors to stdout while stderr stays empty. Passing --no-terminal silences all stdout diagnostics. Passing --no-config --load-scripts=no --input-terminal=no --no-msg-color --term-status-msg= isolates execution from user config, built-in Lua scripts, stdin key reads, ANSI escapes, and AV status-line spam while preserving error diagnostics on stdout."
+statement = "Streams and headless isolation: mpv prints all diagnostics, warnings, and fatal errors to stdout while stderr stays empty. Passing --no-terminal silences all stdout diagnostics. Passing --no-config --load-scripts=no disables user config and user scripts, while built-in Lua hooks (ytdl_hook, osc, auto_profiles, stats, console, commands, select, context_menu, positioning) require --ytdl=no --osc=no --osd-bar=no --load-auto-profiles=no --load-stats-overlay=no --load-console=no --load-commands=no --load-select=no --load-context-menu=no --load-positioning=no. Together with --input-terminal=no --no-msg-color --term-status-msg=, mpv loads zero Lua scripts, never invokes yt-dlp, ignores stdin key reads, and keeps error diagnostics on stdout."
 source = "mpv(1) and live experiments D01..D16 and C01..C12"
 revision = "mpv 0.42.0"
 read = "OPTIONS (Terminal, Input, Program Behavior) and captured stdout/stderr streams"
@@ -60,7 +60,7 @@ read = "ENCODING section (lines 13602-13710) and observed encoding runs"
 
 [[facts]]
 kind = "sourced"
-statement = "Frame extraction (--vo=image): writes numbered frames (00000001.<ext>) into --vo-image-outdir. Supported --vo-image-format values are jpg, jpeg, png, webp, jxl, and avif. Numeric bounds from --list-options: --vo-image-jpeg-quality 0..100, --vo-image-png-compression 0..9, --vo-image-png-filter 0..5, --vo-image-webp-quality 0..100, --vo-image-webp-compression 0..6, --vo-image-jxl-distance 0..15, --vo-image-jxl-effort 1..9. Boolean flags include --vo-image-jpeg-source-chroma, --vo-image-webp-lossless, --vo-image-high-bit-depth, and --vo-image-tag-colorspace. String options include --vo-image-avif-encoder and --vo-image-avif-pixfmt."
+statement = "Frame extraction (--vo=image): writes numbered frames (00000001.<ext>) into --vo-image-outdir. Supported --vo-image-format values are jpg, jpeg, png, webp, jxl, and avif; format jpeg writes files with the .jpg extension. Numeric bounds from --list-options: --vo-image-jpeg-quality 0..100, --vo-image-png-compression 0..9, --vo-image-png-filter 0..5, --vo-image-webp-quality 0..100, --vo-image-webp-compression 0..6, --vo-image-jxl-distance 0..15, --vo-image-jxl-effort 1..9. Boolean flags include --vo-image-jpeg-source-chroma, --vo-image-webp-lossless, --vo-image-high-bit-depth, and --vo-image-tag-colorspace. String options include --vo-image-avif-encoder and --vo-image-avif-pixfmt."
 source = "mpv --list-options, mpv(1), and live experiments D07a..D07d, C03, T2"
 revision = "mpv 0.42.0"
 read = "VIDEO OUTPUT DRIVERS (image, lines 12013-12072), --list-options vo-image rows, and T2 format checks"
@@ -74,17 +74,17 @@ read = "AUDIO OUTPUT DRIVERS (pcm, lines 11380-11400), --list-options ao-pcm row
 
 [[facts]]
 kind = "sourced"
-statement = "Stream dump, stream record, and stats: --stream-dump=<dest> copies raw input bytes (including local files, slice://, archive://, aes-ctr://, and http/https) and overwrites without prompting. --stream-record=<dest> records demuxed packets during playback, overwrites without asking, is marked experimental, and works best when output container matches input container. --dump-stats=<dest> writes timestamped playback timing statistics to a file."
+statement = "Stream dump, stream record, and stats: --stream-dump=<dest> copies raw input bytes (including local files, slice://, archive://, aes-ctr://, and http/https) and overwrites without prompting. --stream-record=<dest> records demuxed packets during playback, overwrites without asking, notes glitches unless output format matches input format in mpv(1), and prints '[recorder] This is an experimental feature.' on stdout at runtime. --dump-stats=<dest> writes timestamped playback timing statistics to a file."
 source = "mpv(1) and live experiments E20, E21, E27a, C06, D09a..D09c, D13, T1"
 revision = "mpv 0.42.0"
 read = "OPTIONS (Miscellaneous lines 10667-10671 and 10846-10877) and live runs"
 
 [[facts]]
 kind = "sourced"
-statement = "Capability listing options: --vo=help, --ao=help, --ovc=help, --oac=help, --of=help, --vf=help, --af=help, --profile=help, --scale=help, --list-protocols, --list-properties, --input-cmdlist, and --input-keylist exit 0 and print human-readable lists on stdout."
-source = "mpv --list-options, mpv(1), and OP-3 / E28 probes"
+statement = "Capability listing options: --vo=help, --ao=help, --ovc=help, --oac=help, --vd=help, --of=help, --vf=help, --af=help, --af=<filter>=help (such as --af=rubberband=help), --profile=help, --scale=help, --list-protocols, --list-properties, --input-cmdlist, and --input-keylist exit 0 and print human-readable lists on stdout."
+source = "mpv --list-options, mpv(1), and OP-3 / E28 / R2 probes"
 revision = "mpv 0.42.0"
-read = "stdout of all 13 list/help probes"
+read = "stdout of all 15 list/help probes"
 
 [[facts]]
 kind = "sourced"
@@ -104,9 +104,9 @@ read = "INTERACTIVE CONTROL, Disc Devices (lines 5801-5875), and COMMAND INTERFA
 kind = "sourced"
 statement = """Tool gaps and compensations:
 1. no-machine-output: capability lists (--vo=help, --list-protocols, etc.) and CLI summaries print human text on stdout. The client runs with LC_ALL=C, parses text into typed values, and returns RUNTIME on drifted format. Media inspection uses JSON IPC for native typed JSON.
-2. exit-lies: (a) encoding with an unknown --ovc prints '[encode] codec ... not found.' and exits 0 after silently dropping video; (b) unknown --ovcopts/--oacopts/--ofopts print 'AVOption ... not found.' or 'Could not set AVOption' and exit 0; (c) --stream-record to an unopenable path prints '[recorder] Failed opening output file.' and exits 0; (d) --vo=image on audio-only input exits 0 with 0 frames written; (e) unknown --hwdec prints 'Unsupported hwdec:' and exits 0; (f) exit codes 1 and 2 cover multiple failure causes. The client inspects stdout diagnostics via one pattern table and verifies created output files on disk.
-3. prompt: mpv reads key events from stdin unless --input-terminal=no is passed; the client always passes --input-terminal=no and runs through sdk/wrap (empty stdin, Setsid). Interactive window/disc jobs are out-of-scope with reason interactive.
-4. partial-batch: multi-file and playlist runs exit 3 when some inputs succeed and some fail; mapped to MPV_PARTIAL_PLAYBACK (exit 1).
+2. exit-lies: (a) encoding with an unknown --ovc prints '[encode] codec ... not found.' and exits 0 after silently dropping video; (b) unknown --ovcopts/--oacopts/--ofopts print 'AVOption ... not found.' or 'Could not set AVOption' and exit 0; (c) --stream-record to an unopenable path prints '[recorder] Failed opening output file.' and exits 0; (d) --vo=image without --no-audio on audio-only input (or --frames=0) exits 0 with 0 frames written; (e) unknown --hwdec prints 'Unsupported hwdec:' and exits 0; (f) blocked unsafe playlist URLs print 'No protocol handler found to open URL ...' and 'Exiting... (Errors when loading file)' while exiting 0; (g) exit codes 1 and 2 cover multiple failure causes. The client appends a diagnostic floor after any user --msg-level so critical modules cannot be muted, inspects stdout via one pattern table, and verifies created output files on disk.
+3. prompt: mpv reads key events from stdin unless --input-terminal=no is passed; the client always passes --input-terminal=no and runs through sdk/wrap (empty stdin, Setsid) or piped stdin when --stdin is explicitly requested. Interactive window/disc jobs are out-of-scope with reason interactive.
+4. partial-batch: multi-file and playlist runs exit 3 when some inputs succeed and some fail; the client parses per-item 'Playing:' blocks from stdout and emits batch results with per-item ok/errors plus MPV_PARTIAL_PLAYBACK (exit 1).
 No self-update, rate-limit, out-of-credit, create-repeats, no-finish-check, or late-job gap applies."""
 source = "mpv(1), providers/skill/nicely-provider/gaps.md, and live experiments D01..D16, C01..C12, T1..T8"
 revision = "mpv 0.42.0"
@@ -114,7 +114,7 @@ read = "EXIT CODES, ENCODING, VIDEO OUTPUT DRIVERS, AUDIO OUTPUT DRIVERS, and al
 
 [[facts]]
 kind = "sourced"
-statement = "Known stdout diagnostic error patterns: missing file prints 'Cannot open file ...: No such file or directory'; corrupt or unknown media prints 'Failed to recognize file format.'; unknown encoder prints \"[encode] codec '<name>' not found.\"; unknown container format prints '[encode] format not found'; unknown AVOption prints \"AVOption '<name>' not found.\" or 'Could not set AVOption '; output open failures print '[encode] could not open ', '[ao/pcm] Failed to open ', '[vo/image] Error creating output directory:', 'Error opening dump file:', or '[recorder] Failed opening output file.'; bad CLI option/value prints 'Error parsing option ', 'Invalid value for option ', \"Option <name>: \", or \"Unknown profile '\"; invalid hwdec prints 'Unsupported hwdec: '; missing audio track with --no-video exits 2 with 'Exiting... (Errors when loading file)'."
+statement = "Known stdout diagnostic error patterns: missing file prints 'Cannot open file ...: No such file or directory'; corrupt or unknown media prints 'Failed to recognize file format.'; unknown encoder prints \"[encode] codec '<name>' not found.\"; unknown container format prints '[encode] format not found'; unknown AVOption prints \"AVOption '<name>' not found.\" or 'Could not set AVOption '; output open failures print '[encode] could not open ', '[ao/pcm] Failed to open ', '[vo/image] Error creating output directory:', 'Error opening dump file:', or '[recorder] Failed opening output file.'; bad CLI option/value prints 'Error parsing option ', 'Invalid value for option ', \"Option <name>: \", or \"Unknown profile '\"; invalid hwdec prints 'Unsupported hwdec: '; unsafe playlist rejection prints 'No protocol handler found to open URL ' and 'Exiting... (Errors when loading file)' with exit 0; missing selected stream (frame extract with --no-audio on audio-only, or audio extract with --no-video on video-only) prints 'No video or audio streams selected.' and exits 2."
 source = "live experiments E03..E05, D01..D16, C03, C04, C12, T8"
 revision = "mpv 0.42.0"
 read = "captured stdout lines across all failure experiments"
@@ -172,12 +172,12 @@ command = "mpv --no-config --input-terminal=no --o=enc-badvf.mkv --vf=nosuchfilt
 result = "exit 1; stderr empty; stdout: \"Option vf: 'nosuchfilter' isn't supported.\", 'Error parsing option vf (option parameter could not be parsed)'"
 
 [[experiments]]
-command = "mpv --no-config --load-scripts=no --input-terminal=no --no-msg-color --term-status-msg= --no-audio --vo=image --vo-image-outdir=dir --vo-image-format=<jpg|jpeg|png|webp|jxl|avif> --frames=1 sample.mkv"
-result = "all 6 formats exit 0 and create 00000001.<ext> (6135, 6135, 15390, 2050, 5013, 5121 bytes). On audio-only input, exits 0 with 0 files created (exit-lies). When outdir is an existing regular file, exits 2 with '[vo/image] Error creating output directory: File exists'."
+command = "mpv --no-config --load-scripts=no --ytdl=no --input-terminal=no --no-msg-color --term-status-msg= --no-audio --vo=image --vo-image-outdir=dir --vo-image-format=<jpg|jpeg|png|webp|jxl|avif> --frames=1 sample.mkv"
+result = "all 6 formats exit 0 and create 00000001.<ext> (jpeg writes 00000001.jpg, sizes 6135, 6135, 15390, 2050, 5013, 5121 bytes). On audio-only input with --no-audio (E17b), exits 2 with 'No video or audio streams selected.'; without --no-audio (E17) or with --frames=0, exits 0 with 0 files created (exit-lies). When outdir is an existing regular file, exits 2 with '[vo/image] Error creating output directory: File exists'."
 
 [[experiments]]
-command = "mpv --no-config --load-scripts=no --input-terminal=no --no-msg-color --term-status-msg= --no-video --ao=pcm --ao-pcm-file=out.wav sample.mp4"
-result = "exit 0; creates 176468-byte WAV (176400 bytes with --ao-pcm-waveheader=no; 352800 bytes after second run with --ao-pcm-append=yes). On video-only input, exits 2 with no output file. On missing parent dir, exits 2 with '[ao/pcm] Failed to open ... for writing!'."
+command = "mpv --no-config --load-scripts=no --ytdl=no --input-terminal=no --no-msg-color --term-status-msg= --no-video --vo=null --ao=pcm --ao-pcm-file=out.wav sample.mp4 (and video-only.mp4)"
+result = "exit 0; creates 176468-byte WAV (176400 bytes with --ao-pcm-waveheader=no; 352800 bytes after second run with --ao-pcm-append=yes). On video-only input (E19b), exits 2 with 'No video or audio streams selected.' and no output file. On missing parent dir, exits 2 with '[ao/pcm] Failed to open ... for writing!'."
 
 [[experiments]]
 command = "mpv --no-config --load-scripts=no --input-terminal=no --no-msg-color --term-status-msg= --stream-dump=out sample.mp4 (and slice://0-512@... and archive://sample.zip|sample.mp4)"
@@ -202,3 +202,19 @@ result = "exit 0; local HTTP test server confirmed receipt of header 'X-Nicely-T
 [[experiments]]
 command = "mpv --no-config --input-terminal=no --vo=null --ao=null --hwdec=nosuchhwdec --frames=1 sample.mkv; mpv --no-config --profile=nosuchprofile sample.mkv"
 result = "unknown --hwdec is exit-lies: exits 0 while stdout prints 'Unsupported hwdec: nosuchhwdec'. Unknown --profile exits 1 with \"Unknown profile 'nosuchprofile'.\"."
+
+[[experiments]]
+command = "mpv --no-config --load-scripts=no --ytdl=no --osc=no --osd-bar=no --load-auto-profiles=no --load-stats-overlay=no --load-console=no --load-commands=no --load-select=no --load-context-menu=no --load-positioning=no --input-terminal=no --vo=null --ao=null --frames=1 --msg-level=all=v sample.mp4"
+result = "exit 0; zero Lua scripts loaded and yt-dlp hook disabled."
+
+[[experiments]]
+command = "mpv --no-config --load-scripts=no --ytdl=no --input-terminal=no --vo=null --ao=null --frames=1 --playlist=lavfi.m3u (without vs with --load-unsafe-playlists)"
+result = "U01: without --load-unsafe-playlists, exit-lies with exit 0 while stdout prints 'No protocol handler found to open URL av://lavfi:...' and 'Exiting... (Errors when loading file)'; with --load-unsafe-playlists, exits 0 and renders 'VO: [null] 32x32 rgb24'."
+
+[[experiments]]
+command = "mpv --no-config --load-scripts=no --ytdl=no --input-terminal=no --o=out.mkv --start=0.5 --orawts --ovc=libx264 --oac=aac sample.mkv"
+result = "exit 0; first video packet PTS preserved at 0.500000 with --orawts vs reset to 0.000000 without --orawts."
+
+[[experiments]]
+command = "mpv --no-config --vd=help; mpv --no-config --af=rubberband=help; mpv --no-config --vo=null --ao=null --frames=1 - < sample.mp4"
+result = "all exit 0; --vd=help prints 'Video decoders:' with '<name> - <desc>' rows; --af=rubberband=help prints 'Options:' rows; stdin '-' decodes piped MP4 bytes."

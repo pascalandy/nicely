@@ -1,6 +1,7 @@
 package mpv
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"testing"
@@ -24,15 +25,16 @@ func TestLiveErrorsAllOwnCodes(t *testing.T) {
 	// MPV_INVALID_MEDIA (exit 2).
 	r.fail(t, client.CodeInvalidMedia, 2, "inspect", badMedia)
 
-	// MPV_CODEC_NOT_FOUND (exit 2) -- also proves exit-lies on unknown --ovc where mpv exits 0.
+	// MPV_CODEC_NOT_FOUND (exit 2) -- proves exit-lies on unknown --ovc where mpv exits 0.
 	r.fail(t, client.CodeCodecNotFound, 2, "encode", sample, r.path("bad-ovc.mkv"), "--video-codec", "nosuchcodec")
 	r.fail(t, client.CodeCodecNotFound, 2, "encode", sample, r.path("bad-oac.mkv"), "--audio-codec", "nosuchaudiocodec")
 
 	// MPV_FORMAT_NOT_FOUND (exit 2).
 	r.fail(t, client.CodeFormatNotFound, 2, "encode", sample, r.path("bad-fmt.bin"), "--format", "nosuchfmt")
 
-	// MPV_NO_VIDEO (exit 2) -- proves exit-lies where mpv --vo=image exits 0 with 0 frames.
+	// MPV_NO_VIDEO (exit 2) -- audio-only exits 2 with missing streams; --frames 0 exits 0 with 0 frames (exit-lies).
 	r.fail(t, client.CodeNoVideo, 2, "frame", "extract", audioOnly, r.path("frames-none"))
+	r.fail(t, client.CodeNoVideo, 2, "frame", "extract", sample, r.path("frames-zero"), "--frames", "0")
 
 	// MPV_NO_AUDIO (exit 2).
 	r.fail(t, client.CodeNoAudio, 2, "audio", "extract", videoOnly, r.path("audio-none.wav"))
@@ -45,20 +47,41 @@ func TestLiveErrorsAllOwnCodes(t *testing.T) {
 	t.Cleanup(func() { _ = os.Chmod(roDir, 0o700) })
 	r.fail(t, client.CodeOutputFailed, 1, "stream", "dump", sample, filepath.Join(roDir, "out.mp4"))
 
-	// MPV_PARTIAL_PLAYBACK (exit 1) -- playlist with one valid and one missing file exits 3.
+	// MPV_PARTIAL_PLAYBACK + per-item batch results (exit 1) -- playlist with one valid and one missing file.
+	missingItem := r.path("gone.mp4")
 	partialPL := r.path("partial.m3u")
-	if err := os.WriteFile(partialPL, []byte(sample+"\n"+r.path("gone.mp4")+"\n"), 0o600); err != nil {
+	if err := os.WriteFile(partialPL, []byte(sample+"\n"+missingItem+"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	r.fail(t, client.CodePartialPlayback, 1, "play", "--headless", "--playlist", partialPL, "--frames", "1")
+	out, errOut, exit := r.invoke(t, false, "mpv", "play", "--headless", "--playlist", partialPL, "--frames", "1")
+	if exit != 1 || len(out) != 0 {
+		t.Fatalf("partial playlist exited %d (out=%s err=%s), want exit 1", exit, out, errOut)
+	}
+	lines := bytes.Split(bytes.TrimSpace(errOut), []byte("\n"))
+	batch := liveDecode[liveEnvelope](t, lines[len(lines)-1])
+	if batch.OK || len(batch.Results) != 2 || !batch.Results[0].OK || batch.Results[1].OK || len(batch.Results[1].Errors) != 1 || batch.Results[1].Errors[0].Code != client.CodeFileNotFound {
+		t.Fatalf("unexpected partial batch results: %s", errOut)
+	}
+	sawPartialCode := false
+	for _, e := range batch.Errors {
+		if e.Code == client.CodePartialPlayback {
+			sawPartialCode = true
+		}
+	}
+	if !sawPartialCode {
+		t.Fatalf("expected %s in batch errors: %s", client.CodePartialPlayback, errOut)
+	}
 
 	// MPV_IPC_FAILED (exit 1) -- nonexistent socket and unknown property.
 	r.fail(t, client.CodeIPCFailed, 1, "inspect", "--socket", r.path("missing.sock"))
 	r.fail(t, client.CodeIPCFailed, 1, "inspect", sample, "--property", "no-such-mpv-property")
 
-	// USAGE_INVALID (exit 2) -- exit-lies AVOption check and invalid filter.
-	r.fail(t, "USAGE_INVALID", 2, "encode", sample, r.path("bad-opt.mkv"), "--video-opt", "badopt=1")
+	// USAGE_INVALID (exit 2) -- exit-lies AVOption check holds even when user passes --msg-level all=no.
+	r.fail(t, "USAGE_INVALID", 2, "encode", sample, r.path("bad-opt.mkv"), "--video-opt", "badopt=1", "--msg-level", "all=no")
 	r.fail(t, "USAGE_INVALID", 2, "play", sample, "--headless", "--vf", "nosuchfilter")
+
+	// IPC server path refuses to overwrite a regular file.
+	r.fail(t, "USAGE_INVALID", 2, "play", sample, "--headless", "--ipc-server", badMedia, "--frames", "1")
 }
 
 func TestLiveDryRunsAndConfirmations(t *testing.T) {
@@ -69,6 +92,7 @@ func TestLiveDryRunsAndConfirmations(t *testing.T) {
 		args []string
 		out  string
 	}{
+		{[]string{"play", sample, "--headless", "--ipc-server", r.path("dry.sock"), "--dry-run"}, r.path("dry.sock")},
 		{[]string{"encode", sample, r.path("dry.mkv"), "--dry-run"}, r.path("dry.mkv")},
 		{[]string{"frame", "extract", sample, r.path("dry-frames"), "--dry-run"}, r.path("dry-frames")},
 		{[]string{"audio", "extract", sample, r.path("dry.wav"), "--dry-run"}, r.path("dry.wav")},

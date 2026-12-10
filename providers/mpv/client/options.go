@@ -36,12 +36,15 @@ type FilterOpts struct {
 	VideoFilters []string
 	AudioFilters []string
 	Speed        *float64
+	SwsAllowZimg string
 }
 
 type CommonOpts struct {
 	MsgLevel    string
 	HTTPHeaders []string
 }
+
+const msgLevelFloor = "encode=info,vo/lavc=warn,ao/lavc=warn,vo/image=warn,ao/pcm=info,recorder=warn,file=warn,cplayer=info"
 
 var (
 	validProfiles = []string{"fast", "high-quality", "gpu-hq", "low-latency", "sw-fast", "default"}
@@ -60,10 +63,14 @@ var (
 	validImageFormats = []string{"jpg", "jpeg", "png", "webp", "jxl", "avif"}
 )
 
-func buildCommonArgs(opts CommonOpts) ([]string, error) {
+// BuildCommonArgs validates shared verbosity and HTTP header flags.
+func BuildCommonArgs(opts CommonOpts) ([]string, error) {
 	var args []string
 	if opts.MsgLevel != "" {
-		args = append(args, "--msg-level="+opts.MsgLevel)
+		if strings.ContainsAny(opts.MsgLevel, "\r\n") {
+			return nil, &UsageError{Name: "msg-level", Reason: "msg-level must not contain newlines"}
+		}
+		args = append(args, "--msg-level="+opts.MsgLevel+","+msgLevelFloor)
 	}
 	if len(opts.HTTPHeaders) > 0 {
 		args = append(args, "--http-header-fields=")
@@ -78,7 +85,12 @@ func buildCommonArgs(opts CommonOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildTrackArgs(opts TrackOpts) ([]string, error) {
+func buildCommonArgs(opts CommonOpts) ([]string, error) {
+	return BuildCommonArgs(opts)
+}
+
+// BuildTrackArgs validates video, audio, and subtitle track selection flags.
+func BuildTrackArgs(opts TrackOpts) ([]string, error) {
 	var args []string
 	for _, spec := range []struct{ flag, name, value string }{
 		{"--vid=", "vid", opts.Vid},
@@ -108,7 +120,12 @@ func buildTrackArgs(opts TrackOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildRangeArgs(opts RangeOpts) ([]string, error) {
+func buildTrackArgs(opts TrackOpts) ([]string, error) {
+	return BuildTrackArgs(opts)
+}
+
+// BuildRangeArgs validates playback range and frame-limit flags.
+func BuildRangeArgs(opts RangeOpts) ([]string, error) {
 	var args []string
 	for _, spec := range []struct{ flag, name, value string }{
 		{"--start=", "start", opts.Start},
@@ -132,7 +149,12 @@ func buildRangeArgs(opts RangeOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildRawVideoArgs(opts RawVideoOpts) ([]string, error) {
+func buildRangeArgs(opts RangeOpts) ([]string, error) {
+	return BuildRangeArgs(opts)
+}
+
+// BuildRawVideoArgs validates demuxer and rawvideo geometry flags.
+func BuildRawVideoArgs(opts RawVideoOpts) ([]string, error) {
 	var args []string
 	if opts.Demuxer != "" {
 		args = append(args, "--demuxer="+opts.Demuxer)
@@ -161,7 +183,8 @@ func buildRawVideoArgs(opts RawVideoOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildFilterArgs(opts FilterOpts) ([]string, error) {
+// BuildFilterArgs validates video filter, audio filter, scaler, and speed flags.
+func BuildFilterArgs(opts FilterOpts) ([]string, error) {
 	var args []string
 	if len(opts.VideoFilters) > 0 {
 		args = append(args, "--vf="+strings.Join(opts.VideoFilters, ","))
@@ -175,7 +198,17 @@ func buildFilterArgs(opts FilterOpts) ([]string, error) {
 		}
 		args = append(args, "--speed="+strconv.FormatFloat(*opts.Speed, 'f', -1, 64))
 	}
+	if opts.SwsAllowZimg != "" {
+		if err := validateChoice("sws-allow-zimg", opts.SwsAllowZimg, []string{"yes", "no"}); err != nil {
+			return nil, err
+		}
+		args = append(args, "--sws-allow-zimg="+opts.SwsAllowZimg)
+	}
 	return args, nil
+}
+
+func buildFilterArgs(opts FilterOpts) ([]string, error) {
+	return BuildFilterArgs(opts)
 }
 
 func validateTrackSelector(name, value string) error {

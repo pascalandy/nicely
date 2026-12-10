@@ -10,10 +10,11 @@ import (
 )
 
 const (
-	maxIPCAttempts      = 10
-	maxIPCReadyAttempts = 10
-	maxIPCMessages      = 256
-	ipcIOTimeout        = 5 * time.Second
+	maxIPCAttempts       = 10
+	maxIPCReadyAttempts  = 10
+	maxIPCMessages       = 256
+	maxInspectProperties = 64
+	ipcIOTimeout         = 5 * time.Second
 )
 
 type invokeOutcome struct {
@@ -33,15 +34,16 @@ type ipcResponse struct {
 }
 
 type ipcConn struct {
-	conn   net.Conn
-	reader *bufio.Reader
-	nextID int
+	conn            net.Conn
+	reader          *bufio.Reader
+	nextID          int
+	overallDeadline time.Time
 }
 
 func dialIPC(ctx context.Context, sockPath string, done <-chan invokeOutcome) (*ipcConn, bool, error) {
 	wait := 15 * time.Millisecond
 	for attempt := range maxIPCAttempts {
-		if conn, err := openIPC(sockPath); err == nil {
+		if conn, err := openIPC(ctx, sockPath); err == nil {
 			return conn, false, nil
 		}
 		if attempt == maxIPCAttempts-1 {
@@ -65,15 +67,29 @@ func dialIPC(ctx context.Context, sockPath string, done <-chan invokeOutcome) (*
 	return nil, false, &IPCFailedError{Reason: "timed out waiting for mpv ipc socket"}
 }
 
-func openIPC(sockPath string) (*ipcConn, error) {
-	conn, err := net.DialTimeout("unix", sockPath, ipcIOTimeout)
+func openIPC(ctx context.Context, sockPath string) (*ipcConn, error) {
+	overall := time.Now().Add(inspectTimeout)
+	if ctxDeadline, ok := ctx.Deadline(); ok && ctxDeadline.Before(overall) {
+		overall = ctxDeadline
+	}
+	dialer := net.Dialer{Timeout: min(ipcIOTimeout, max(time.Until(overall), time.Millisecond))}
+	conn, err := dialer.DialContext(ctx, "unix", sockPath)
 	if err != nil {
 		return nil, err
 	}
-	return &ipcConn{conn: conn, reader: bufio.NewReader(conn), nextID: 1}, nil
+	return &ipcConn{
+		conn:            conn,
+		reader:          bufio.NewReader(conn),
+		nextID:          1,
+		overallDeadline: overall,
+	}, nil
 }
 
 func (c *ipcConn) call(command []any) (ipcResponse, error) {
+	now := time.Now()
+	if !c.overallDeadline.IsZero() && !now.Before(c.overallDeadline) {
+		return ipcResponse{}, &IPCFailedError{Reason: "exceeded overall ipc inspection deadline"}
+	}
 	id := c.nextID
 	c.nextID++
 	payload, err := json.Marshal(ipcRequest{Command: command, RequestID: id})
@@ -81,7 +97,11 @@ func (c *ipcConn) call(command []any) (ipcResponse, error) {
 		return ipcResponse{}, &RuntimeError{Reason: "could not encode mpv ipc request"}
 	}
 	payload = append(payload, '\n')
-	if err := c.conn.SetDeadline(time.Now().Add(ipcIOTimeout)); err != nil {
+	stepDeadline := now.Add(ipcIOTimeout)
+	if !c.overallDeadline.IsZero() && c.overallDeadline.Before(stepDeadline) {
+		stepDeadline = c.overallDeadline
+	}
+	if err := c.conn.SetDeadline(stepDeadline); err != nil {
 		return ipcResponse{}, &IPCFailedError{Reason: "could not set ipc deadline"}
 	}
 	if _, err := c.conn.Write(payload); err != nil {
@@ -118,46 +138,86 @@ func (c *ipcConn) getProperty(name string) (json.RawMessage, string, error) {
 	return resp.Data, resp.Error, nil
 }
 
-func readString(conn *ipcConn, prop string, dst *string) {
-	if raw, ipcErr, err := conn.getProperty(prop); err == nil && ipcErr == "success" {
-		_ = json.Unmarshal(raw, dst)
-	}
+func isNullJSON(raw json.RawMessage) bool {
+	return len(raw) == 0 || string(raw) == "null"
 }
 
-func readInt(conn *ipcConn, prop string, dst **int) {
-	if raw, ipcErr, err := conn.getProperty(prop); err == nil && ipcErr == "success" {
-		var v int
-		if json.Unmarshal(raw, &v) == nil {
-			*dst = &v
-		}
+func readString(conn *ipcConn, prop string, dst *string) error {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return err
 	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
+	}
+	if err := json.Unmarshal(raw, dst); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed string property " + prop}
+	}
+	return nil
 }
 
-func readInt64(conn *ipcConn, prop string, dst **int64) {
-	if raw, ipcErr, err := conn.getProperty(prop); err == nil && ipcErr == "success" {
-		var v int64
-		if json.Unmarshal(raw, &v) == nil {
-			*dst = &v
-		}
+func readInt(conn *ipcConn, prop string, dst **int) error {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return err
 	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
+	}
+	var v int
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed integer property " + prop}
+	}
+	*dst = &v
+	return nil
 }
 
-func readFloat(conn *ipcConn, prop string, dst **float64) {
-	if raw, ipcErr, err := conn.getProperty(prop); err == nil && ipcErr == "success" {
-		var v float64
-		if json.Unmarshal(raw, &v) == nil {
-			*dst = &v
-		}
+func readInt64(conn *ipcConn, prop string, dst **int64) error {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return err
 	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
+	}
+	var v int64
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed int64 property " + prop}
+	}
+	*dst = &v
+	return nil
 }
 
-func readBool(conn *ipcConn, prop string, dst **bool) {
-	if raw, ipcErr, err := conn.getProperty(prop); err == nil && ipcErr == "success" {
-		var v bool
-		if json.Unmarshal(raw, &v) == nil {
-			*dst = &v
-		}
+func readFloat(conn *ipcConn, prop string, dst **float64) error {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return err
 	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
+	}
+	var v float64
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed float property " + prop}
+	}
+	*dst = &v
+	return nil
+}
+
+func readBool(conn *ipcConn, prop string, dst **bool) error {
+	raw, ipcErr, err := conn.getProperty(prop)
+	if err != nil {
+		return err
+	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
+	}
+	var v bool
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed boolean property " + prop}
+	}
+	*dst = &v
+	return nil
 }
 
 func readTracks(conn *ipcConn, dst *[]TrackInfo) error {
@@ -165,12 +225,12 @@ func readTracks(conn *ipcConn, dst *[]TrackInfo) error {
 	if err != nil {
 		return err
 	}
-	if ipcErr != "success" || len(raw) == 0 || string(raw) == "null" {
+	if ipcErr != "success" || isNullJSON(raw) {
 		return nil
 	}
 	var items []struct {
-		ID         int               `json:"id"`
-		Type       string            `json:"type"`
+		ID         *int              `json:"id"`
+		Type       *string           `json:"type"`
 		Codec      string            `json:"codec"`
 		CodecDesc  string            `json:"codec-desc"`
 		Lang       string            `json:"lang"`
@@ -192,8 +252,11 @@ func readTracks(conn *ipcConn, dst *[]TrackInfo) error {
 	}
 	tracks := make([]TrackInfo, 0, len(items))
 	for _, it := range items {
+		if it.ID == nil || *it.ID <= 0 || it.Type == nil || *it.Type == "" {
+			return &RuntimeError{Reason: "mpv returned track missing id or type"}
+		}
 		tracks = append(tracks, TrackInfo{
-			ID: it.ID, Type: it.Type, Codec: it.Codec, CodecDesc: it.CodecDesc,
+			ID: *it.ID, Type: *it.Type, Codec: it.Codec, CodecDesc: it.CodecDesc,
 			Lang: it.Lang, Title: it.Title, Default: it.Default, Forced: it.Forced,
 			Selected: it.Selected, External: it.External, Width: it.Width, Height: it.Height,
 			FPS: it.FPS, Channels: it.Channels, SampleRate: it.SampleRate,
@@ -209,24 +272,41 @@ func readChapters(conn *ipcConn, dst *[]ChapterInfo) error {
 	if err != nil {
 		return err
 	}
-	if ipcErr != "success" || len(raw) == 0 || string(raw) == "null" {
+	if ipcErr != "success" || isNullJSON(raw) {
 		return nil
 	}
-	var chapters []ChapterInfo
-	if err := json.Unmarshal(raw, &chapters); err != nil {
+	var rawChapters []struct {
+		Title string   `json:"title"`
+		Time  *float64 `json:"time"`
+	}
+	if err := json.Unmarshal(raw, &rawChapters); err != nil {
 		return &RuntimeError{Reason: "mpv returned malformed chapter-list"}
+	}
+	chapters := make([]ChapterInfo, 0, len(rawChapters))
+	for _, ch := range rawChapters {
+		if ch.Time == nil {
+			return &RuntimeError{Reason: "mpv returned chapter missing time"}
+		}
+		chapters = append(chapters, ChapterInfo{Title: ch.Title, Time: *ch.Time})
 	}
 	*dst = chapters
 	return nil
 }
 
-func readMetadata(conn *ipcConn, dst *map[string]string) {
+func readMetadata(conn *ipcConn, dst *map[string]string) error {
 	raw, ipcErr, err := conn.getProperty("metadata")
-	if err != nil || ipcErr != "success" || len(raw) == 0 || string(raw) == "null" {
-		return
+	if err != nil {
+		return err
+	}
+	if ipcErr != "success" || isNullJSON(raw) {
+		return nil
 	}
 	var m map[string]string
-	if json.Unmarshal(raw, &m) == nil && m != nil {
+	if err := json.Unmarshal(raw, &m); err != nil {
+		return &RuntimeError{Reason: "mpv returned malformed metadata"}
+	}
+	if m != nil {
 		*dst = m
 	}
+	return nil
 }

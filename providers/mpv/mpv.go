@@ -32,7 +32,7 @@ var Provider = provider.Provider{
 	Skill:    skill,
 	Handlers: map[string]provider.Handler{
 		"mpv inspect":       handler(inspectMedia, false),
-		"mpv play":          handler(playMedia, false),
+		"mpv play":          handler(playMedia, true),
 		"mpv encode":        handler(encodeMedia, true),
 		"mpv frame extract": handler(extractFrames, true),
 		"mpv audio extract": handler(extractAudio, true),
@@ -46,8 +46,10 @@ var Provider = provider.Provider{
 type fields = map[string]any
 
 type report struct {
-	data  any
-	lines []string
+	data    any
+	results []contract.Item
+	errs    []contract.Problem
+	lines   []string
 }
 
 type (
@@ -87,8 +89,8 @@ func handler(plan prepare, writes bool) provider.Handler {
 		for _, line := range result.lines {
 			r.print(line)
 		}
-		outcome := contract.Outcome{Data: result.data}
-		if writes {
+		outcome := contract.Outcome{Data: result.data, Results: result.results, Errors: result.errs}
+		if writes && (!r.optionalOutput || r.output != "") {
 			outcome.Effect = contract.NonRepeatableEffect
 		}
 		return outcome
@@ -106,7 +108,7 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	p := r.call.Printer
 	noColor := os.Getenv("NO_COLOR") != ""
 	facts := []tui.Fact{{Label: p.T("mpv.confirm.output"), Value: display(r.output)}}
-	if r.conflict && r.change != "mpv.confirm.overwrite" && r.change != "mpv.confirm.frames" {
+	if r.conflict && r.change != "mpv.confirm.overwrite" && r.change != "mpv.confirm.frames" && r.change != "mpv.confirm.ipc_socket" {
 		facts = append(facts, tui.Fact{Label: p.T("mpv.confirm.existing"), Value: p.T("mpv.confirm.replace_outputs")})
 	}
 	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
@@ -149,18 +151,26 @@ func display(value string) string {
 	return strconv.QuoteToGraphic(i18n.Clip(value))
 }
 
-func (r *request) problem(code contract.Code, message, hint string, data fields) contract.Outcome {
-	return contract.Outcome{Errors: []contract.Problem{{
+func (r *request) makeProblem(code contract.Code, message, hint string, data fields) contract.Problem {
+	return contract.Problem{
 		Code:    code,
 		Message: r.call.Printer.T(message, data),
 		Hint:    r.call.Printer.T(hint, data),
-	}}}
+	}
+}
+
+func (r *request) problem(code contract.Code, message, hint string, data fields) contract.Outcome {
+	return contract.Outcome{Errors: []contract.Problem{r.makeProblem(code, message, hint, data)}}
 }
 
 func (r *request) failure(err error) contract.Outcome {
 	var wrapped *client.WrapOutcomeError
 	if errors.As(err, &wrapped) {
 		return wrapped.Outcome
+	}
+	var conflict *client.OverwriteConflictError
+	if errors.As(err, &conflict) {
+		return r.problem(contract.ConfirmationRequired, "mpv.confirm.required", "mpv.confirm.hint", nil)
 	}
 	var missing *client.FileNotFoundError
 	if errors.As(err, &missing) {

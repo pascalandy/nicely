@@ -9,6 +9,7 @@ import (
 type EncodeReq struct {
 	Input          string
 	Output         string
+	Force          bool
 	Format         string
 	FormatOpts     []string
 	VideoCodec     string
@@ -106,10 +107,10 @@ func ValidateEncodeReq(req EncodeReq) ([]string, error) {
 		args = append(args, "--no-video")
 	}
 	for _, build := range []func() ([]string, error){
-		func() ([]string, error) { return buildCommonArgs(req.Common) },
-		func() ([]string, error) { return buildTrackArgs(req.Tracks) },
-		func() ([]string, error) { return buildRangeArgs(req.Range) },
-		func() ([]string, error) { return buildFilterArgs(req.Filters) },
+		func() ([]string, error) { return BuildCommonArgs(req.Common) },
+		func() ([]string, error) { return BuildTrackArgs(req.Tracks) },
+		func() ([]string, error) { return BuildRangeArgs(req.Range) },
+		func() ([]string, error) { return BuildFilterArgs(req.Filters) },
 	} {
 		extra, err := build()
 		if err != nil {
@@ -131,7 +132,7 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	}
 	defer staged.cleanup()
 
-	args := append(headlessBaseArgs(), "--o="+staged.path)
+	args := append(HeadlessBaseArgs(), "--o="+staged.path)
 	args = append(args, optArgs...)
 	args = append(args, "--", FileArg(req.Input))
 
@@ -143,7 +144,7 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	if err != nil {
 		return EncodeResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(req.Force)
 	if err != nil {
 		return EncodeResult{}, err
 	}
@@ -156,30 +157,69 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	}, nil
 }
 
+// EncodeVideoOnly transcodes video without audio.
+func (c *Client) EncodeVideoOnly(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	req.NoAudio = true
+	return c.Encode(ctx, req)
+}
+
+// EncodeAudioOnly transcodes audio without video.
+func (c *Client) EncodeAudioOnly(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	req.NoVideo = true
+	return c.Encode(ctx, req)
+}
+
+// EncodeTrim transcodes a bounded time range.
+func (c *Client) EncodeTrim(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	return c.Encode(ctx, req)
+}
+
+// EncodeRawTimestamps transcodes while preserving input packet timestamps.
+func (c *Client) EncodeRawTimestamps(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	req.RawTimestamps = true
+	return c.Encode(ctx, req)
+}
+
+// EncodeMetadata transcodes while updating container metadata tags.
+func (c *Client) EncodeMetadata(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	return c.Encode(ctx, req)
+}
+
+// EncodeFiltered transcodes with video, audio, speed, or subtitle filters.
+func (c *Client) EncodeFiltered(ctx context.Context, req EncodeReq) (EncodeResult, error) {
+	return c.Encode(ctx, req)
+}
+
 func parseEncodeStats(stdout []byte) (int64, int64, int64, error) {
 	var videoBytes, audioBytes, overheadBytes int64
-	var sawEncode bool
+	var sawVideo, sawAudio, sawOverhead bool
 	for line := range strings.SplitSeq(string(stdout), "\n") {
 		trimmed := strings.TrimSpace(line)
 		if rest, ok := strings.CutPrefix(trimmed, "[encode] video: encoded "); ok {
-			if n, ok := parseByteCount(rest); ok {
-				videoBytes = n
-				sawEncode = true
+			n, valid := parseByteCount(rest)
+			if !valid {
+				return 0, 0, 0, &RuntimeError{Reason: "mpv returned malformed video encode count"}
 			}
+			videoBytes = n
+			sawVideo = true
 		} else if rest, ok := strings.CutPrefix(trimmed, "[encode] audio: encoded "); ok {
-			if n, ok := parseByteCount(rest); ok {
-				audioBytes = n
-				sawEncode = true
+			n, valid := parseByteCount(rest)
+			if !valid {
+				return 0, 0, 0, &RuntimeError{Reason: "mpv returned malformed audio encode count"}
 			}
+			audioBytes = n
+			sawAudio = true
 		} else if rest, ok := strings.CutPrefix(trimmed, "[encode] muxing overhead "); ok {
-			if n, ok := parseByteCount(rest); ok {
-				overheadBytes = n
-				sawEncode = true
+			n, valid := parseByteCount(rest)
+			if !valid {
+				return 0, 0, 0, &RuntimeError{Reason: "mpv returned malformed muxing overhead count"}
 			}
+			overheadBytes = n
+			sawOverhead = true
 		}
 	}
-	if !sawEncode {
-		return 0, 0, 0, &RuntimeError{Reason: "mpv returned malformed encode summary"}
+	if !sawOverhead || (!sawVideo && !sawAudio) {
+		return 0, 0, 0, &RuntimeError{Reason: "mpv returned incomplete encode summary"}
 	}
 	return videoBytes, audioBytes, overheadBytes, nil
 }

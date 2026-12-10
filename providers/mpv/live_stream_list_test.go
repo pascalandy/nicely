@@ -3,6 +3,7 @@ package mpv
 import (
 	"bytes"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/mpv/client"
@@ -144,28 +145,64 @@ func TestLiveTuningHeadlessIsolation(t *testing.T) {
 	r := newLiveRun(t)
 	short := r.makeShortMP4(t, "short.mp4")
 
-	// Every headless call passes --no-config, --load-scripts=no, --input-terminal=no, --no-msg-color, and --term-status-msg=.
-	raw := r.mpv(t, "play", short, "--headless", "--frames", "1")
-	got := liveDecode[client.PlayResult](t, raw)
-	liveEqual(t, got.Played, true)
+	// Install poison user config, poison Lua script, and spy yt-dlp on PATH.
+	cfgDir := filepath.Join(r.dir, "xdg-cfg", "mpv")
+	scriptDir := filepath.Join(cfgDir, "scripts")
+	spyBin := filepath.Join(r.dir, "spy-bin")
+	if err := os.MkdirAll(scriptDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(spyBin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	luaSentinel := r.path("lua-ran.txt")
+	ytdlSentinel := r.path("ytdl-ran.txt")
+	if err := os.WriteFile(filepath.Join(cfgDir, "mpv.conf"), []byte("not-a-valid-poison-option=1\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	luaCode := "local f = io.open('" + luaSentinel + "', 'w'); if f then f:write('ran'); f:close() end\n"
+	if err := os.WriteFile(filepath.Join(scriptDir, "poison.lua"), []byte(luaCode), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	spyYTDL := "#!/bin/sh\necho ran > '" + ytdlSentinel + "'\nexit 1\n"
+	if err := os.WriteFile(filepath.Join(spyBin, "yt-dlp"), []byte(spyYTDL), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	extraEnv := []string{
+		"XDG_CONFIG_HOME=" + filepath.Join(r.dir, "xdg-cfg"),
+		"PATH=" + spyBin + ":" + os.Getenv("PATH"),
+	}
+	out, errOut, exit := r.invokeCustom(t, false, nil, extraEnv, "mpv", "play", short, "--headless", "--frames", "1")
+	if exit != 0 {
+		t.Fatalf("headless isolation failed under poison config/script: exit=%d out=%s err=%s", exit, out, errOut)
+	}
+	_, luaErr := os.Lstat(luaSentinel)
+	_, ytdlErr := os.Lstat(ytdlSentinel)
+	if !os.IsNotExist(luaErr) || !os.IsNotExist(ytdlErr) {
+		t.Fatalf("isolation leaked: luaErr=%v ytdlErr=%v", luaErr, ytdlErr)
+	}
 }
 
 func TestLiveTuningTrackIDs(t *testing.T) {
 	r := newLiveRun(t)
-	sample := r.makeSampleMP4(t, "sample.mp4")
+	multi := r.makeMultiTrackMKV(t, "multi-tracks.mkv")
 
-	raw := r.mpv(t, "play", sample, "--headless", "--vid", "1", "--aid", "1", "--sid", "no", "--frames", "1")
+	raw := r.mpv(t, "play", multi, "--headless", "--vid", "1", "--aid", "2", "--sid", "2", "--frames", "1")
 	got := liveDecode[client.PlayResult](t, raw)
-	liveEqual(t, got.Played, true)
+	if got.SelectedVideoTrack != 1 || got.SelectedAudioTrack != 2 || got.SelectedSubTrack != 2 {
+		t.Fatalf("expected vid=1 aid=2 sid=2, got %#v", got)
+	}
 }
 
 func TestLiveTuningMsgLevel(t *testing.T) {
 	r := newLiveRun(t)
 	short := r.makeShortMP4(t, "short.mp4")
 
-	raw := r.mpv(t, "play", short, "--headless", "--msg-level", "all=status", "--frames", "1")
-	got := liveDecode[client.PlayResult](t, raw)
-	liveEqual(t, got.Played, true)
+	ipc, _ := r.runPlayAndInspect(t, []string{short, "--headless", "--msg-level", "all=status"}, "options/msg-level")
+	levels, ok := ipc.Properties["options/msg-level"].(map[string]any)
+	if !ok || levels["all"] != "status" {
+		t.Fatalf("expected live msg-level all=status, got %#v", ipc.Properties["options/msg-level"])
+	}
 }
 
 func assertListHas(t *testing.T, got client.ListResult, kind, want string) {

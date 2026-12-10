@@ -1,11 +1,11 @@
 package mpv
 
 import (
-	"archive/zip"
 	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"net"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -13,6 +13,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/pascalandy/nicely/providers/mpv/client"
 )
 
 type liveRun struct {
@@ -26,11 +28,27 @@ type liveProblem struct {
 	Hint    string `json:"hint"`
 }
 
+type liveBatchItem struct {
+	OK                 bool          `json:"ok"`
+	Input              string        `json:"input"`
+	VideoOutput        string        `json:"video_output"`
+	AudioOutput        string        `json:"audio_output"`
+	VideoWidth         int           `json:"video_width"`
+	VideoHeight        int           `json:"video_height"`
+	PixelFormat        string        `json:"pixel_format"`
+	AudioSampleRate    int           `json:"audio_sample_rate"`
+	SelectedVideoTrack int           `json:"selected_video_track"`
+	SelectedAudioTrack int           `json:"selected_audio_track"`
+	SelectedSubTrack   int           `json:"selected_sub_track"`
+	Errors             []liveProblem `json:"errors"`
+}
+
 type liveEnvelope struct {
-	OK       bool          `json:"ok"`
-	Errors   []liveProblem `json:"errors"`
-	Warnings []liveProblem `json:"warnings"`
-	Checks   []liveProblem `json:"checks"`
+	OK       bool            `json:"ok"`
+	Errors   []liveProblem   `json:"errors"`
+	Warnings []liveProblem   `json:"warnings"`
+	Checks   []liveProblem   `json:"checks"`
+	Results  []liveBatchItem `json:"results"`
 }
 
 const liveFolderPrefix = "ncly-mpv-test-"
@@ -85,6 +103,11 @@ func (r liveRun) path(name string) string {
 
 func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, []byte, int) {
 	t.Helper()
+	return r.invokeCustom(t, emptyPath, nil, nil, args...)
+}
+
+func (r liveRun) invokeCustom(t *testing.T, emptyPath bool, stdin []byte, extraEnv []string, args ...string) ([]byte, []byte, int) {
+	t.Helper()
 	full := append(args, "--json")
 	nclyBin, err := exec.LookPath("ncly")
 	if err != nil {
@@ -92,12 +115,13 @@ func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, [
 	}
 	cmd := exec.CommandContext(r.ctx, nclyBin, full...)
 	cmd.Dir = r.dir
-	cmd.Stdin = bytes.NewReader(nil)
+	cmd.Stdin = bytes.NewReader(stdin)
 	env := append(os.Environ(), "NCLY_NO_INPUT=1", "NCLY_JSON=1")
 	if emptyPath {
 		emptyDir := t.TempDir()
 		env = []string{"HOME=" + os.Getenv("HOME"), "PATH=" + emptyDir, "NCLY_NO_INPUT=1", "NCLY_JSON=1"}
 	}
+	env = append(env, extraEnv...)
 	cmd.Env = env
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
@@ -145,6 +169,57 @@ func (r liveRun) failWithPath(t *testing.T, emptyPath bool, code string, wantExi
 	return got.Errors[0]
 }
 
+// runPlayAndInspect starts ncly mpv play with --keep-open yes and --ipc-server,
+// queries requested live properties through ncly mpv inspect --socket, then quits mpv cleanly.
+func (r liveRun) runPlayAndInspect(t *testing.T, playArgs []string, props ...string) (client.InspectResult, []byte) {
+	t.Helper()
+	sock := filepath.Join(t.TempDir(), "play-ipc.sock")
+	fullPlay := append([]string{"mpv", "play"}, playArgs...)
+	fullPlay = append(fullPlay, "--keep-open", "yes", "--ipc-server", sock)
+
+	type playDone struct {
+		out, errOut []byte
+		exit        int
+	}
+	done := make(chan playDone, 1)
+	go func() {
+		out, errOut, exit := r.invoke(t, false, fullPlay...)
+		done <- playDone{out: out, errOut: errOut, exit: exit}
+	}()
+
+	inspectArgs := []string{"mpv", "inspect", "--socket", sock}
+	for _, prop := range props {
+		inspectArgs = append(inspectArgs, "--property", prop)
+	}
+	var rawInspect []byte
+	for range 20 {
+		out, _, exit := r.invoke(t, false, inspectArgs...)
+		if exit == 0 {
+			rawInspect = out
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	sendIPCQuit(sock)
+	finished := <-done
+	if len(rawInspect) == 0 {
+		t.Fatalf("could not inspect live play socket; play exit=%d out=%s err=%s", finished.exit, finished.out, finished.errOut)
+	}
+	if finished.exit != 0 {
+		t.Fatalf("ncly mpv play exited %d: out=%s err=%s", finished.exit, finished.out, finished.errOut)
+	}
+	return liveDecode[client.InspectResult](t, rawInspect), finished.out
+}
+
+func sendIPCQuit(sock string) {
+	conn, err := net.DialTimeout("unix", sock, time.Second)
+	if err == nil {
+		defer func() { _ = conn.Close() }()
+		_ = conn.SetDeadline(time.Now().Add(time.Second))
+		_, _ = conn.Write([]byte(`{"command":["quit"]}` + "\n"))
+	}
+}
+
 func liveDecode[T any](t *testing.T, raw []byte) T {
 	t.Helper()
 	var value T
@@ -159,154 +234,4 @@ func liveEqual[T comparable](t *testing.T, got, want T) {
 	if got != want {
 		t.Fatalf("got %v, want %v", got, want)
 	}
-}
-
-func (r liveRun) runFFmpeg(t *testing.T, args ...string) {
-	t.Helper()
-	cmd := exec.CommandContext(r.ctx, "ffmpeg", append([]string{"-v", "error", "-y"}, args...)...)
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		t.Fatalf("ffmpeg %v failed: %v: %s", args, err, out)
-	}
-}
-
-func (r liveRun) makeSampleMP4(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "testsrc=size=160x120:rate=10",
-		"-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100",
-		"-t", "1",
-		"-c:v", "libx264", "-g", "5", "-pix_fmt", "yuv420p",
-		"-c:a", "aac",
-		"-metadata", "title=DemoTitle",
-		"-metadata", "comment=DemoComment",
-		"-metadata:s:a:0", "language=eng",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeSampleMKV(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "testsrc=size=160x120:rate=10",
-		"-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100",
-		"-t", "3",
-		"-c:v", "libx264", "-g", "5", "-pix_fmt", "yuv420p",
-		"-c:a", "aac",
-		"-metadata", "title=DemoMKV",
-		"-metadata", "comment=DemoComment",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeShortMP4(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "testsrc=size=160x120:rate=10",
-		"-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100",
-		"-t", "0.2",
-		"-c:v", "libx264", "-pix_fmt", "yuv420p",
-		"-c:a", "aac",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeVideoOnlyMP4(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "testsrc=size=160x120:rate=10",
-		"-t", "0.5", "-an",
-		"-c:v", "libx264", "-pix_fmt", "yuv420p",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeAudioOnlyWAV(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100",
-		"-t", "0.5", "-ac", "1",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeRawYUV(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	r.runFFmpeg(t,
-		"-f", "lavfi", "-i", "testsrc=size=16x16:rate=10",
-		"-t", "0.2", "-pix_fmt", "yuv420p", "-f", "rawvideo",
-		dst,
-	)
-	return dst
-}
-
-func (r liveRun) makeSubtitleSRT(t *testing.T, name string) string {
-	t.Helper()
-	dst := r.path(name)
-	content := "1\n00:00:00,000 --> 00:00:01,000\nHello Nicely\n"
-	if err := os.WriteFile(dst, []byte(content), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	return dst
-}
-
-func (r liveRun) makeZipWithFile(t *testing.T, zipName, memberName, srcPath string) string {
-	t.Helper()
-	dst := r.path(zipName)
-	data, err := os.ReadFile(srcPath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	f, err := os.Create(dst)
-	if err != nil {
-		t.Fatal(err)
-	}
-	zw := zip.NewWriter(f)
-	w, err := zw.Create(memberName)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := w.Write(data); err != nil {
-		t.Fatal(err)
-	}
-	if err := zw.Close(); err != nil {
-		t.Fatal(err)
-	}
-	if err := f.Close(); err != nil {
-		t.Fatal(err)
-	}
-	return dst
-}
-
-func (r liveRun) startIPCServer(t *testing.T, media string) string {
-	t.Helper()
-	sock := filepath.Join(t.TempDir(), "live.sock")
-	cmd := exec.CommandContext(r.ctx, "mpv",
-		"--no-config", "--load-scripts=no", "--input-terminal=no",
-		"--vo=null", "--ao=null", "--pause=yes", "--keep-open=yes",
-		"--fs", "--title=LiveIPC",
-		"--input-ipc-server="+sock,
-		"--", media,
-	)
-	if err := cmd.Start(); err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		if cmd.Process != nil {
-			_ = cmd.Process.Kill()
-			_ = cmd.Wait()
-		}
-	})
-	return sock
 }
