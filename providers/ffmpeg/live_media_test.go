@@ -77,6 +77,14 @@ func TestLiveVideoJobs(t *testing.T) {
 		t.Fatal("video-scale-fpsmax failed")
 	}
 
+	sized := r.path("scaled-size.mp4")
+	r.ffmpeg(t, "video", "scale", mp4, sized,
+		"--size=80x60", "--sws-flags=lanczos", "--pixel-format=yuv420p", "--video-codec=libx264",
+	)
+	if r.inspect(t, sized).Streams[0].Codec != "h264" { // job: video-scale-size
+		t.Fatal("video-scale-size failed")
+	}
+
 	twoPass := r.path("twopass.mp4")
 	passLog := r.path("twopass-log")
 	r.ffmpeg(t, "video", "two-pass", mp4, twoPass, "--video-codec=libx264", "--video-bitrate=180k", "--audio-codec=aac", liveFlag("pass-log-file", passLog))

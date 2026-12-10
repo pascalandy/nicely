@@ -252,7 +252,7 @@ flags = [
   { name = "dump-hex", summary = "ffmpeg.flag.dump_hex" },
   { name = "debug-timestamps", summary = "ffmpeg.flag.debug_timestamps" },
   { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["info", "verbose", "debug", "trace"] },
   { name = "find-stream-info", summary = "ffmpeg.flag.find_stream_info" },
 ]
 
@@ -564,6 +564,7 @@ flags = [
   { name = "program", variadic = true, summary = "ffmpeg.flag.program", value = "spec" },
   { name = "stream-group", variadic = true, summary = "ffmpeg.flag.stream_group", value = "spec" },
   { name = "stream-id", variadic = true, summary = "ffmpeg.flag.stream_id", value = "spec" },
+  { name = "disposition", variadic = true, summary = "ffmpeg.flag.disposition", value = "spec" },
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
   { name = "audio-rate", summary = "ffmpeg.flag.sample_rate", value = "hz", type = "integer" },
@@ -816,6 +817,8 @@ args = [
 flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
   { name = "filter", summary = "ffmpeg.flag.video_filter", value = "graph" },
+  { name = "size", summary = "ffmpeg.flag.size", value = "size" },
+  { name = "sws-flags", summary = "ffmpeg.flag.sws_flags", value = "flags" },
   { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
   { name = "fps-max", summary = "ffmpeg.flag.fps_max", value = "fps" },
   { name = "fps-mode", summary = "ffmpeg.flag.fps_mode", value = "mode", values = ["passthrough", "cfr", "vfr", "drop", "auto"] },

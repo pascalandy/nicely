@@ -178,6 +178,7 @@ func muxMedia(r *request) execution {
 		Programs:            r.list("program"),
 		StreamGroups:        r.list("stream-group"),
 		StreamIDs:           r.list("stream-id"),
+		Dispositions:        r.list("disposition"),
 		VideoCodec:          r.flag("video-codec"),
 		AudioCodec:          r.flag("audio-codec"),
 		StreamCopy:          r.is("stream-copy"),

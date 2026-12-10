@@ -216,6 +216,11 @@ func writeConcatList(inputs []string) (string, error) {
 			_ = os.Remove(f.Name())
 			return "", &RuntimeError{Reason: "could not resolve concat input"}
 		}
+		if strings.ContainsAny(abs, "\r\n") {
+			_ = f.Close()
+			_ = os.Remove(f.Name())
+			return "", &UsageError{Name: "input", HintKey: "regular", Reason: "concat input path cannot contain newlines"}
+		}
 		escaped := strings.ReplaceAll(abs, "'", "'\\''")
 		sb.WriteString("file '")
 		sb.WriteString(escaped)

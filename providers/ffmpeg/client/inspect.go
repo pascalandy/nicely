@@ -95,6 +95,9 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return InspectResult{}, err
 	}
+	if err := ValidateInspectLogLevel(req.Common.LogLevel); err != nil {
+		return InspectResult{}, err
+	}
 	b, err := buildCommonArgs(req.Common)
 	if err != nil {
 		return InspectResult{}, err

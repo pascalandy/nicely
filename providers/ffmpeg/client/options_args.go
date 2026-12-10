@@ -5,6 +5,18 @@ import (
 	"strings"
 )
 
+var reportLogLevels = map[string]string{
+	"quiet":   "-8",
+	"panic":   "0",
+	"fatal":   "8",
+	"error":   "16",
+	"warning": "24",
+	"info":    "32",
+	"verbose": "40",
+	"debug":   "48",
+	"trace":   "56",
+}
+
 func buildCommonArgs(opts CommonOpts) (builtCommon, error) {
 	b := builtCommon{env: map[string]string{"LC_ALL": "C"}}
 	if err := validateCommonRanges(opts); err != nil {
@@ -29,8 +41,8 @@ func buildCommonArgs(opts CommonOpts) (builtCommon, error) {
 		}
 		b.global = append(b.global, "-report")
 		level := "32"
-		if opts.LogLevel != "" {
-			level = opts.LogLevel
+		if mapped, ok := reportLogLevels[opts.LogLevel]; ok {
+			level = mapped
 		}
 		b.env["FFREPORT"] = "file=" + escapeFFReport(opts.ReportFile) + ":level=" + level
 	}

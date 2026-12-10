@@ -1,6 +1,9 @@
 package ffmpeg
 
-import "testing"
+import (
+	"path/filepath"
+	"testing"
+)
 
 func TestLiveTuningCoreControls(t *testing.T) {
 	r := newLiveRun(t)
@@ -34,9 +37,13 @@ func TestLiveTuningCoreControls(t *testing.T) {
 
 	reportLog := r.path("ffreport.log")
 	reportOut := r.path("reported.mp4")
-	r.ffmpeg(t, "convert", mp4, reportOut, liveFlag("report-file", reportLog), "--video-codec=copy", "--audio-codec=copy")
-	if len(liveReadFile(t, reportLog)) == 0 { // job: tuning-report
-		t.Fatal("report-file was empty")
+	r.ffmpeg(t, "convert", mp4, reportOut, liveFlag("report-file", reportLog), "--log-level=info", "--video-codec=copy", "--audio-codec=copy")
+	stray, err := filepath.Glob(r.path("ffmpeg-*.log"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(liveReadFile(t, reportLog)) == 0 || len(stray) != 0 { // job: tuning-report
+		t.Fatalf("report-file empty or stray logs created: %v", stray)
 	}
 
 	benchRes := liveDecode[struct {

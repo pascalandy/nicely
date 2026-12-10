@@ -58,9 +58,10 @@ type CommonOpts struct {
 }
 
 var (
-	validLogLevels = []string{"quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"}
-	validDiscards  = []string{"none", "default", "noref", "bidir", "nokey", "nointra", "all"}
-	validTargets   = []string{
+	validLogLevels        = []string{"quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"}
+	validInspectLogLevels = []string{"info", "verbose", "debug", "trace"}
+	validDiscards         = []string{"none", "default", "noref", "bidir", "nokey", "nointra", "all"}
+	validTargets          = []string{
 		"vcd", "svcd", "dvd", "dv", "dv50",
 		"pal-vcd", "pal-svcd", "pal-dvd", "pal-dv", "pal-dv50",
 		"ntsc-vcd", "ntsc-svcd", "ntsc-dvd", "ntsc-dv", "ntsc-dv50",
@@ -160,6 +161,14 @@ func ValidateTarget(target string) error {
 func ValidateFPSMode(mode string) error {
 	if mode != "" && !slices.Contains(validFPSModes, mode) {
 		return choiceError("fps-mode", validFPSModes)
+	}
+	return nil
+}
+
+// ValidateInspectLogLevel requires info or higher so ffmpeg prints stream headers.
+func ValidateInspectLogLevel(level string) error {
+	if level != "" && !slices.Contains(validInspectLogLevels, level) {
+		return choiceError("log-level", validInspectLogLevels)
 	}
 	return nil
 }

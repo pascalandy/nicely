@@ -165,6 +165,8 @@ type VideoScaleReq struct {
 	Input         string
 	Output        string
 	Filter        string
+	Size          string
+	SWSFlags      string
 	Rate          string
 	FPSMax        string
 	FPSMode       string
@@ -211,6 +213,12 @@ func (c *Client) VideoScale(ctx context.Context, req VideoScaleReq) (WriteResult
 	var outArgs []string
 	if req.Filter != "" {
 		outArgs = append(outArgs, "-filter:v", req.Filter)
+	}
+	if req.Size != "" {
+		outArgs = append(outArgs, "-s", req.Size)
+	}
+	if req.SWSFlags != "" {
+		outArgs = append(outArgs, "-sws_flags", req.SWSFlags)
 	}
 	if req.Rate != "" {
 		outArgs = append(outArgs, "-r", req.Rate)
@@ -274,6 +282,19 @@ func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteRe
 	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
 	}
+	if req.PassLogFile != "" {
+		for _, logPath := range PassLogFiles(req.PassLogFile) {
+			if err := ValidateOutputFile(logPath, "pass-log-file"); err != nil {
+				return WriteResult{}, err
+			}
+			if err := ValidateDistinctPaths(req.Input, logPath, "pass-log-file"); err != nil {
+				return WriteResult{}, err
+			}
+			if err := ValidateDistinctPaths(req.Output, logPath, "pass-log-file"); err != nil {
+				return WriteResult{}, err
+			}
+		}
+	}
 	b, err := buildCommonArgs(req.Common)
 	if err != nil {
 		return WriteResult{}, err
@@ -313,4 +334,12 @@ func (c *Client) VideoTwoPass(ctx context.Context, req VideoTwoPassReq) (WriteRe
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
 		inputArgs: []string{"-i", fileArg(req.Input)}, outputArgs: outArgs,
 	})
+}
+
+// PassLogFiles returns the analysis log paths written by ffmpeg two-pass encoding.
+func PassLogFiles(prefix string) []string {
+	if prefix == "" {
+		return nil
+	}
+	return []string{prefix + "-0.log", prefix + "-0.log.mbtree"}
 }

@@ -17,6 +17,7 @@ func TestLiveAllOwnErrorCodes(t *testing.T) {
 	r.fail(t, "FFMPEG_CODEC_NOT_FOUND", 2, "convert", mp4, r.path("badcodec.mp4"), "--video-codec=nonexistent_codec")
 
 	r.fail(t, "FFMPEG_FORMAT_NOT_FOUND", 2, "convert", mp4, r.path("badfmt.bin"), "--format=nonexistent_fmt")
+	r.fail(t, "FFMPEG_FORMAT_NOT_FOUND", 2, "inspect", mp4, "--input-format=nonexistent_in")
 
 	r.fail(t, "FFMPEG_FILTER_INVALID", 2, "video", "scale", mp4, r.path("badfilter.mp4"), "--filter=nonexistent_filter")
 
@@ -44,10 +45,24 @@ func TestLiveCoreErrorsAndSafety(t *testing.T) {
 	r.fail(t, "USAGE_INVALID", 2, "trim", mp4, r.path("badtime.mp4"), "--start=notatime")
 	r.fail(t, "USAGE_INVALID", 2, "video", "scale", mp4, r.path("conflict.mp4"), "--rate=12", "--fps-max=24")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badtb.mp4"), "--enc-time-base=-1")
+	r.fail(t, "USAGE_INVALID", 2, "inspect", mp4, "--log-level=warning")
 
 	existing := liveWriteFile(t, r.path("existing.mp4"), []byte("keep-me"))
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "convert", mp4, existing)
 	liveEqual(t, string(liveReadFile(t, existing)), "keep-me")
+
+	pl := r.path("two-pass-log")
+	pl0 := liveWriteFile(t, pl+"-0.log", []byte("keep-log"))
+	plMB := liveWriteFile(t, pl+"-0.log.mbtree", []byte("keep-mb"))
+	r.fail(t, "CONFIRMATION_REQUIRED", 2, "video", "two-pass", mp4, r.path("tp-blocked.mp4"), "--video-bitrate=180k", liveFlag("pass-log-file", pl))
+	liveEqual(t, string(liveReadFile(t, pl0)), "keep-log")
+	liveEqual(t, string(liveReadFile(t, plMB)), "keep-mb")
+	tpDry := liveDecode[struct {
+		ConfirmationRequired bool `json:"confirmation_required"`
+	}](t, r.ffmpeg(t, "video", "two-pass", mp4, r.path("tp-dry.mp4"), "--video-bitrate=180k", liveFlag("pass-log-file", pl), "--dry-run"))
+	if !tpDry.ConfirmationRequired {
+		t.Fatal("expected confirmation_required=true for existing two-pass logs")
+	}
 
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "audio", "strip", mp4, r.path("strip-blocked.mp4"))
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "subtitle", "strip", mp4, r.path("sub-blocked.mp4"))

@@ -128,6 +128,8 @@ func videoScale(r *request) execution {
 		Input:         in,
 		Output:        out,
 		Filter:        r.flag("filter"),
+		Size:          r.flag("size"),
+		SWSFlags:      r.flag("sws-flags"),
 		Rate:          rate,
 		FPSMax:        fpsMax,
 		FPSMode:       fpsMode,
@@ -149,13 +151,17 @@ func videoTwoPass(r *request) execution {
 	if bitrate == "" {
 		r.invalid("video-bitrate", "required")
 	}
+	passLog := r.flag("pass-log-file")
+	for _, logPath := range client.PassLogFiles(passLog) {
+		r.addOutput(logPath, "pass-log-file")
+	}
 	req := client.VideoTwoPassReq{
 		Input:        in,
 		Output:       out,
 		VideoCodec:   r.flag("video-codec"),
 		VideoBitrate: bitrate,
 		AudioCodec:   r.flag("audio-codec"),
-		PassLogFile:  r.flag("pass-log-file"),
+		PassLogFile:  passLog,
 		Common:       r.common,
 	}
 	return writing(r, (*client.Client).VideoTwoPass, req)

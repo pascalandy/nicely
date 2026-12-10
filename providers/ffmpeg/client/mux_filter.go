@@ -20,6 +20,7 @@ type MuxReq struct {
 	Programs            []string
 	StreamGroups        []string
 	StreamIDs           []string
+	Dispositions        []string
 	VideoCodec          string
 	AudioCodec          string
 	StreamCopy          bool
@@ -89,6 +90,10 @@ func (c *Client) Mux(ctx context.Context, req MuxReq) (WriteResult, error) {
 	}
 	for _, sid := range req.StreamIDs {
 		outArgs = append(outArgs, "-streamid", sid)
+	}
+	outArgs, err := appendDispositions(outArgs, req.Dispositions)
+	if err != nil {
+		return WriteResult{}, err
 	}
 	return c.runWrite(ctx, writeInvocation{
 		inputs: req.Inputs, output: req.Output, common: req.Common,

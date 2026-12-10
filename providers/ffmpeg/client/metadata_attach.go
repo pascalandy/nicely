@@ -84,12 +84,9 @@ func (c *Client) MetadataSet(ctx context.Context, req MetadataSetReq) (WriteResu
 	if req.MapChapters != "" {
 		outArgs = append(outArgs, "-map_chapters", req.MapChapters)
 	}
-	for _, disp := range req.Dispositions {
-		spec, val, ok := strings.Cut(disp, "=")
-		if !ok || spec == "" || val == "" {
-			return WriteResult{}, &UsageError{Name: "disposition", HintKey: "disposition", Reason: "disposition must be stream=value"}
-		}
-		outArgs = append(outArgs, "-disposition:"+spec, val)
+	outArgs, err := appendDispositions(outArgs, req.Dispositions)
+	if err != nil {
+		return WriteResult{}, err
 	}
 	if req.Timestamp != "" {
 		outArgs = append(outArgs, "-timestamp", req.Timestamp)
@@ -98,6 +95,17 @@ func (c *Client) MetadataSet(ctx context.Context, req MetadataSetReq) (WriteResu
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
 		inputArgs: inArgs, outputArgs: outArgs,
 	})
+}
+
+func appendDispositions(outArgs, dispositions []string) ([]string, error) {
+	for _, disp := range dispositions {
+		spec, val, ok := strings.Cut(disp, "=")
+		if !ok || spec == "" || val == "" {
+			return nil, &UsageError{Name: "disposition", HintKey: "disposition", Reason: "disposition must be stream=value"}
+		}
+		outArgs = append(outArgs, "-disposition:"+spec, val)
+	}
+	return outArgs, nil
 }
 
 // AttachmentAddReq configures attaching a file to a Matroska container.

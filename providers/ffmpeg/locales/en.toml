@@ -548,6 +548,14 @@ other = "Maximum number of video frames to output"
 description = "Help for --scale."
 other = "Frame dimensions as width:height"
 
+["ffmpeg.flag.size"]
+description = "Help for --size."
+other = "Output frame size such as 1280x720"
+
+["ffmpeg.flag.sws_flags"]
+description = "Help for --sws-flags."
+other = "Default libswscale flags such as lanczos or bicubic"
+
 ["ffmpeg.flag.fps_max"]
 description = "Help for --fps-max."
 other = "Maximum output frame rate"

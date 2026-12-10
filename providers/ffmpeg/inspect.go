@@ -9,6 +9,7 @@ import (
 func inspectMedia(r *request) execution {
 	r.input = r.arg(0)
 	r.needFile(r.input, "input")
+	r.reject(client.ValidateInspectLogLevel(r.common.LogLevel))
 	req := client.InspectReq{
 		Input:           r.input,
 		InputFormat:     r.flag("input-format"),

@@ -17,10 +17,10 @@ read = "full license output of ffmpeg -L"
 
 [[facts]]
 kind = "sourced"
-statement = "Help surface: ffmpeg -h lists 44 unique basic flags and ffmpeg -h long lists 196 unique CLI flags across information, global, per-file, per-stream, video, audio, subtitle, and data sections. Usage also defines -i for input files. ffmpeg -h full expands to 18,267 lines of per-codec, per-format, and per-filter AVOptions beyond the CLI flag table."
-source = "ffmpeg -h, ffmpeg -h long, and ffmpeg -h full"
+statement = "Help and manual flag surface: ffmpeg -h lists 44 unique basic flags and ffmpeg -h long lists 196 unique CLI flags across information, global, per-file, per-stream, video, audio, subtitle, and data sections. ffmpeg(1) documents 175 CLI option entries including -i, -s, and -sws_flags beyond -h long (199 CLI flags combined). ffmpeg -h full expands to 18,267 lines of per-codec, per-format, and per-filter AVOptions beyond the CLI flag table."
+source = "ffmpeg -h, ffmpeg -h long, ffmpeg -h full, and ffmpeg(1)"
 revision = "ffmpeg n9.1"
-read = "complete output of ffmpeg -h (86 lines), ffmpeg -h long (261 lines), and line count of ffmpeg -h full"
+read = "complete output of ffmpeg -h (86 lines), ffmpeg -h long (261 lines), OPTIONS section of ffmpeg(1), and line count of ffmpeg -h full"
 
 [[facts]]
 kind = "sourced"
@@ -101,7 +101,7 @@ read = "DESCRIPTION (L45-L65), STREAM SELECTION, OPTIONS examples, and EXAMPLES 
 
 [[facts]]
 kind = "sourced"
-statement = "Known failure stderr patterns: missing file prints 'Error opening input: No such file or directory' or 'Error opening output ...: No such file or directory'; corrupt/non-media prints 'Invalid data found when processing input'; unknown codec prints 'Unknown encoder', 'Unknown decoder', 'Encoder not found', or 'Decoder not found'; unknown format prints 'Requested output format', 'Unknown input format', or 'Unable to choose an output format'; bad filter prints 'No such filter:', 'Filter not found', 'Error initializing filters', or 'Error configuring filter graph'; missing stream prints 'matches no streams' or 'Output file does not contain any stream'; incompatible muxer/codec prints 'Could not write header (incorrect codec parameters ?)'; unavailable hwaccel prints 'Device creation failed:', 'Hardware device setup failed', or 'No device available for decoder'; unsupported source/sink listing prints 'Cannot list sources:' or 'Cannot list sinks:'; invalid options print 'Unrecognized option', 'Invalid duration for option', 'Unknown pixel format requested:', 'Invalid sample format', 'Unknown channel layout:', 'Failed to set value', or 'cannot be applied to'."
+statement = "Known failure stderr patterns: missing file prints 'Error opening input files: No such file or directory' or 'Error opening output files: No such file or directory'; directory input prints 'Error opening input files: Is a directory'; corrupt/non-media prints 'Invalid data found when processing input'; unknown codec prints 'Unknown encoder', 'Unknown decoder', 'Encoder not found', or 'Decoder not found'; unknown format prints 'Requested output format', 'Unknown input format:', or 'Unable to choose an output format'; bad filter prints 'No such filter:', 'Filter not found', 'Error initializing filters', or 'Error applying option ... to filter'; missing stream prints 'matches no streams' or 'Output file does not contain any stream'; incompatible muxer/codec prints 'Could not write header (incorrect codec parameters ?)'; unavailable hwaccel prints 'Device creation failed:' or 'Hardware device setup failed'; unsupported source/sink listing prints 'Cannot list sources:' or 'Cannot list sinks:'; invalid options print 'Unrecognized option', 'Invalid duration for option', 'Unknown pixel format requested:', 'Invalid sample format', 'Unknown channel layout:', 'Failed to set value', 'Only one of -fpsmax and -r can be set for a stream.', 'Invalid time base:', or 'cannot be applied to'; decode verification failures print 'Task finished with error: Invalid data found when processing input' and 'Conversion failed!'."
 source = "live ffmpeg n9.1 probes"
 revision = "ffmpeg n9.1"
 read = "captured stderr outputs in experiments below"
@@ -113,154 +113,227 @@ source = "ffmpeg -L and ffmpeg(1)"
 revision = "ffmpeg n9.1"
 read = "DESCRIPTION and license output"
 
+# exp:missing-input
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -i missing.mp4 -f null -"
 result = "exit 254; stderr: [in#0] Error opening input: No such file or directory / Error opening input files: No such file or directory"
 
+# exp:dir-input
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -i <dir> -f null -"
 result = "exit 235; stderr: Error opening input files: Is a directory"
 
+# exp:corrupt-input
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -i corrupt.mp4 -f null -"
 result = "exit 183; stderr: Error opening input files: Invalid data found when processing input"
 
+# exp:bare-input
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -i sample.mp4"
 result = "exit 1; stderr prints Input #0, Metadata, Duration, Stream lines, then 'At least one output file must be specified'"
 
+# exp:inspect-ffmetadata
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -i sample.mp4 -f ffmetadata -"
 result = "exit 0; stdout emits ;FFMETADATA1 and tags; stderr emits full Input #0 container, duration, metadata, and stream details without decoding frames"
 
+# exp:verify-clean
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -v error -xerror -i sample.mp4 -f null -"
 result = "exit 0; empty stdout and stderr on clean media"
 
+# exp:print-graphs-json
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -loglevel error -print_graphs_file graph.json -print_graphs_format json -i sample.mp4 -f null -"
 result = "exit 0; graph.json holds valid JSON object with top-level 'graphs' array"
 
+# exp:progress-pipe
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -loglevel error -progress pipe:1 -i sample.mp4 -f null -"
 result = "exit 0; stdout holds key=value progress lines ending with progress=end"
 
+# exp:no-overwrite-n
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -n -i sample.mp4 sample.mp4"
 result = "exit 239; stderr: File '...' already exists. Exiting. / Error opening output files: File exists"
 
+# exp:overwrite-prompt-empty-stdin
 [[experiments]]
 command = "ffmpeg -hide_banner -i sample.mp4 sample.mp4 </dev/null"
 result = "exit 239; stderr: File '...' already exists. Overwrite? [y/N] Not overwriting - exiting"
 
+# exp:same-input-output-y
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 sample.mp4"
 result = "exit 234; stderr: FFmpeg cannot edit existing files in-place. / Error opening output files: Invalid argument"
 
+# exp:unknown-option
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -not_a_real_option -i sample.mp4 -f null -"
 result = "exit 8; stderr: Unrecognized option 'not_a_real_option'. / Error splitting the argument list: Option not found"
 
+# exp:option-placement
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -thread_queue_size 64 -i sample.mp4 -f null -"
+result = "exit 234; stderr: Option thread_queue_size (...) cannot be applied to input url sample.mp4"
+
+# exp:unknown-encoder
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v nonexistent_codec out.mp4"
-result = "exit 8; stderr: Unknown encoder 'nonexistent_codec' / Error opening output files: Encoder not found"
+result = "exit 8; stderr: [vost#0:0] Unknown encoder 'nonexistent_codec' / Error opening output files: Encoder not found"
 
+# exp:unknown-decoder
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -c:v nonexistent_dec -i sample.mp4 -f null -"
 result = "exit 8; stderr: Unknown decoder 'nonexistent_dec' / Error opening input files: Decoder not found"
 
+# exp:unknown-output-format
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -f nonexistent_fmt out.bin"
-result = "exit 234; stderr: Requested output format 'nonexistent_fmt' is not known."
+result = "exit 234; stderr: [out#0] Requested output format 'nonexistent_fmt' is not known."
 
+# exp:unknown-input-format
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -f nonexistent_in -i sample.mp4 -f null -"
+result = "exit 234; stderr: [in#0 @ ...] Unknown input format: 'nonexistent_in'"
+
+# exp:bad-output-ext
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 out.unknownext123"
-result = "exit 234; stderr: Unable to choose an output format for '...'; use a standard extension for the filename or specify the format manually."
+result = "exit 234; stderr: [out#0] Unable to choose an output format for '...'; use a standard extension for the filename or specify the format manually."
 
+# exp:unknown-filter
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf nonexistent_filter out.mp4"
-result = "exit 8; stderr: No such filter: 'nonexistent_filter' / Error opening output files: Filter not found"
+result = "exit 8; stderr: [AVFilterGraph] No such filter: 'nonexistent_filter' / Error opening output files: Filter not found"
 
+# exp:bad-filter-syntax
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -vf scale=bad:bad out.mp4"
-result = "exit 234; stderr: Error initializing filters / Error opening output files: Invalid argument"
+result = "exit 234; stderr: [vf#0:0] Error initializing filters / Error opening output files: Invalid argument"
 
+# exp:bad-filter-option
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -i sample.mp4 -vf scale=bad=arg=1 -f null -"
+result = "exit 8; stderr: [fc#-1 @ ...] Error applying option 'bad' to filter 'scale': Option not found"
+
+# exp:bad-stream-map
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -map 0:99 out.mp4"
 result = "exit 234; stderr: Stream map '' matches no streams. / Failed to set value '0:99' for option 'map': Invalid argument"
 
+# exp:bad-timestamp
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -ss notatime -i sample.mp4 -f null -"
 result = "exit 234; stderr: Invalid duration for option ss: notatime"
 
+# exp:bad-pix-fmt
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -pix_fmt nonexistent_pf out.mp4"
-result = "exit 234; stderr: Unknown pixel format requested: nonexistent_pf."
+result = "exit 234; stderr: [vf#0:0] Unknown pixel format requested: nonexistent_pf."
 
+# exp:bad-sample-fmt
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -sample_fmt nonexistent_sf out.wav"
-result = "exit 234; stderr: Invalid sample format 'nonexistent_sf'"
+result = "exit 234; stderr: [aost#0:0] Invalid sample format 'nonexistent_sf'"
 
+# exp:bad-channel-layout
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -ch_layout nonexistent_cl out.wav"
-result = "exit 234; stderr: Unknown channel layout: nonexistent_cl"
+result = "exit 234; stderr: [aost#0:0] Unknown channel layout: nonexistent_cl"
 
+# exp:bad-output-dir
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 nodir/out.mp4"
-result = "exit 254; stderr: Error opening output .../nodir/out.mp4: No such file or directory"
+result = "exit 254; stderr: Error opening output files: No such file or directory"
 
+# exp:no-audio-extract
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -f lavfi -i testsrc=duration=1:size=64x64:rate=10 -vn noaudio.mp3"
-result = "exit 234; stderr: Output file does not contain any stream"
+result = "exit 234; stderr: [out#0/mp3] Output file does not contain any stream"
 
+# exp:unsupported-muxer-codec
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v libx264 -c:a copy bad.webm"
-result = "exit 234; stderr: Could not write header (incorrect codec parameters ?): Invalid argument"
+result = "exit 234; stderr: [out#0/webm] Could not write header (incorrect codec parameters ?): Invalid argument"
 
+# exp:hwaccel-unavailable
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -hwaccel cuda -i sample.mp4 -f null -"
-result = "exit 255; stderr: Device creation failed: -1. / Hardware device setup failed for decoder: Operation not permitted"
+result = "exit 255; stderr: Device creation failed: -1. / [vist#0:0/h264] Hardware device setup failed for decoder: Operation not permitted"
 
+# exp:max-error-rate
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -max_error_rate 0.0 -i badframes.mp4 -f null -"
 result = "exit 69 on corrupted frame data; stderr ends with 'Conversion failed!'"
 
+# exp:verify-xerror-damaged
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -xerror -i badframes.mp4 -f null -"
+result = "exit 183; stderr: [vist#0:0/h264] [dec:h264] Task finished with error: Invalid data found when processing input / Conversion failed!"
+
+# exp:sources-lavfi
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -sources lavfi"
 result = "exit 0 (exit-lies); stdout prints 'Auto-detected sources for lavfi:' and 'Cannot list sources: Function not implemented'"
 
+# exp:sources-sinks-pulse
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -sources pulse && ffmpeg -nostdin -hide_banner -sinks pulse"
 result = "both exit 0 and list available PulseAudio source and sink devices"
 
+# exp:hwaccel-vaapi-full
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -init_hw_device vaapi=va:/dev/dri/renderD128 -filter_hw_device va -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi -i sample.mp4 -f null -"
 result = "exit 0 on host with /dev/dri/renderD128"
 
+# exp:dump-attachment
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -dump_attachment:t:0 dumped.txt -i with-att.mkv -t 0 -f null -"
 result = "exit 0; extracts exact attachment bytes without triggering the missing-output exit 1"
 
+# exp:display-hdr-metadata
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -display_rotation 90 -display_hflip -display_vflip -mastering_display ... -content_light 1000,400 -i sample.mp4 -stereo3d sbsl -c copy disp.mkv"
 result = "exit 0 when display/HDR flags precede -i and -stereo3d is on output"
 
+# exp:video-encoder-reinit-opts
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v mpeg2video -rc_override 0,5,10 -intra_matrix ... -inter_matrix ... -chroma_intra_matrix ... -reinit_opts:v 'pts=500000|g=12' -c:a mp2 vadv.mpg"
 result = "exit 0 with valid AV_TIME_BASE pts syntax for -reinit_opts"
 
+# exp:presets-ff-and-av
 [[experiments]]
 command = "env FFMPEG_DATADIR=presets AVCONV_DATADIR=presets ffmpeg -nostdin -hide_banner -y -i sample.mp4 -i sub.srt -c:v mpeg2video -vpre demo -pre:v demo -c:a mp2 -apre demo -c:s srt -spre demo pre.mkv"
 result = "exit 0 when matching .ffpreset and .avpreset files are present"
 
+# exp:sdp-export
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -t 0.1 -an -c:v libx264 -f rtp -sdp_file out.sdp rtp://127.0.0.1:50004"
 result = "exit 0; writes valid SDP description to out.sdp"
 
+# exp:fpsmax-r-conflict
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -r 12 -fpsmax 24 -c:v libx264 out.mp4"
 result = "exit 234; stderr: [vost#0:0/libx264] Only one of -fpsmax and -r can be set for a stream."
 
+# exp:invalid-enc-time-base
 [[experiments]]
 command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -c:v libx264 -c:a aac -time_base 1/10 -enc_time_base -1 out.mp4"
 result = "exit 234; stderr: [vost#0:0/libx264] Invalid time base: -1"
+
+# exp:report-numeric-level
+[[experiments]]
+command = "FFREPORT=file=rep.log:level=32 ffmpeg -nostdin -hide_banner -y -loglevel info -report -i sample.mp4 -c copy rep.mp4"
+result = "exit 0; writes report to rep.log; FFREPORT requires numeric level (non-numeric prints Invalid report file level and falls back to ffmpeg-YYYYMMDD-HHMMSS.log in CWD)"
+
+# exp:video-size-sws-flags
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -s 80x60 -sws_flags lanczos -c:v libx264 -pix_fmt yuv420p scaled.mp4"
+result = "exit 0; scales video with explicit -s size and -sws_flags scaler"
+
+# exp:mux-cover-art
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -i cover.png -map 0 -map 1 -c copy -disposition:v:1 attached_pic withcover.mp4"
+result = "exit 0; embeds PNG stream as (attached pic) third stream"

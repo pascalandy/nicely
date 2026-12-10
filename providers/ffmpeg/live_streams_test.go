@@ -83,6 +83,18 @@ func TestLiveConcatMuxAndFilter(t *testing.T) {
 		t.Fatal("mux-stream-group produced empty IAMF output")
 	}
 
+	cover := r.path("cover.png")
+	r.ffmpeg(t, "video", "frames", mp4, cover, "--frames=1")
+	coverOut := r.path("with-cover.mp4")
+	r.ffmpeg(t, "mux", coverOut,
+		liveFlag("input", mp4), liveFlag("input", cover),
+		"--map=0", "--map=1", "--stream-copy", "--disposition=v:1=attached_pic",
+	)
+	coverInfo := r.inspect(t, coverOut)
+	if len(coverInfo.Streams) != 3 || coverInfo.Streams[2].Type != "video" { // job: mux-cover-art
+		t.Fatalf("mux-cover-art expected 3 streams with cover image, got %+v", coverInfo)
+	}
+
 	filterOut := r.path("filtered.mp4")
 	r.ffmpeg(t, "filter", filterOut,
 		liveFlag("input", mp4),

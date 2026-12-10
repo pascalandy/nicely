@@ -86,11 +86,14 @@ func TestMapExitMapsEveryCodeAndFallsBackToRuntime(t *testing.T) {
 		{"corrupt_media", modeNormal, rawResult{exit: 183, stderr: []byte("Error opening input files: Invalid data found when processing input\n")}, CodeInvalidMedia},
 		{"unknown_encoder", modeNormal, rawResult{exit: 8, stderr: []byte("[vost#0:0 @ 0x1] Unknown encoder 'nope'\n")}, CodeCodecNotFound},
 		{"unknown_format", modeNormal, rawResult{exit: 234, stderr: []byte("[AVFormatContext @ 0x1] Requested output format 'nope' is not known.\n")}, CodeFormatNotFound},
+		{"unknown_input_format", modeNormal, rawResult{exit: 234, stderr: []byte("[in#0 @ 0x1] Unknown input format: 'nope'\n")}, CodeFormatNotFound},
 		{"unknown_filter", modeNormal, rawResult{exit: 8, stderr: []byte("[AVFilterGraph @ 0x1] No such filter: 'nope'\n")}, CodeFilterInvalid},
+		{"bad_filter_option", modeNormal, rawResult{exit: 8, stderr: []byte("[fc#-1 @ 0x1] Error applying option 'bad' to filter 'scale': Option not found\n")}, CodeFilterInvalid},
 		{"missing_stream", modeNormal, rawResult{exit: 234, stderr: []byte("Stream map '' matches no streams.\n")}, CodeStreamNotFound},
 		{"mux_incompatible", modeNormal, rawResult{exit: 234, stderr: []byte("[out#0/webm @ 0x1] Could not write header (incorrect codec parameters ?): Invalid argument\n")}, CodeMuxIncompatible},
 		{"hwaccel_unavailable", modeNormal, rawResult{exit: 255, stderr: []byte("Device creation failed: -1.\n")}, CodeHWAccelUnavailable},
 		{"error_rate_69", modeVerify, rawResult{exit: 69, stderr: []byte("Conversion failed!\n")}, CodeErrorRateExceeded},
+		{"verify_xerror", modeVerify, rawResult{exit: 183, stderr: []byte("[vist#0:0/h264 @ 0x1] Task finished with error: Invalid data found when processing input\n")}, CodeErrorRateExceeded},
 		{"device_exit_lies", modeDeviceEndpoints, rawResult{exit: 0, stdout: []byte("Auto-detected sources for lavfi:\nCannot list sources: Function not implemented\n")}, CodeDeviceUnsupported},
 		{"unmapped_runtime", modeNormal, rawResult{exit: 42, stderr: []byte("unexpected internal error\n")}, "RUNTIME"},
 	}
@@ -123,6 +126,27 @@ func TestMatchesFramePattern(t *testing.T) {
 	}
 	if IsPattern(filepath.Join("dir", "single.png")) {
 		t.Fatal("unexpected IsPattern on static filename")
+	}
+}
+
+func TestReportLogLevelMappingAndInspectLevel(t *testing.T) {
+	dir := t.TempDir()
+	b, err := buildCommonArgs(CommonOpts{
+		LogLevel:   "info",
+		ReportFile: filepath.Join(dir, "rep.log"),
+	})
+	if err != nil {
+		t.Fatalf("buildCommonArgs failed: %v", err)
+	}
+	want := "file=" + escapeFFReport(filepath.Join(dir, "rep.log")) + ":level=32"
+	if b.env["FFREPORT"] != want {
+		t.Fatalf("got FFREPORT %q, want %q", b.env["FFREPORT"], want)
+	}
+	if err := ValidateInspectLogLevel("warning"); err == nil {
+		t.Fatal("expected ValidateInspectLogLevel to reject warning")
+	}
+	if err := ValidateInspectLogLevel("verbose"); err != nil {
+		t.Fatalf("expected ValidateInspectLogLevel to accept verbose: %v", err)
 	}
 }
 
