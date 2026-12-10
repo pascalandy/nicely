@@ -9,6 +9,8 @@ func TestLiveEncodeBasic(t *testing.T) {
 	r.encodeOK(t, in, out)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].Container, "matroska,webm")
+	liveEqual(t, scanned.Titles[0].DurationSeconds, 2)
 }
 
 func TestLiveEncodePresetDestination(t *testing.T) {
@@ -38,7 +40,8 @@ func TestLiveEncodeInlineParameterSets(t *testing.T) {
 		"--inline-parameter-sets",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].Container, "mov,mp4,m4a,3gp,3g2,mj2")
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
 }
 
 func TestLiveEncodeDestinationDisable(t *testing.T) {
@@ -50,7 +53,9 @@ func TestLiveEncodeDestinationDisable(t *testing.T) {
 		"--no-markers", "--no-optimize", "--no-ipod-atom", "--no-metadata",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].Container, "mov,mp4,m4a,3gp,3g2,mj2")
+	liveEqual(t, scanned.Titles[0].Metadata["Name"], "")
+	liveEqual(t, scanned.Titles[0].Chapters[0].Name, "")
 }
 
 func TestLiveEncodeChapters(t *testing.T) {
@@ -69,7 +74,7 @@ func TestLiveEncodeTimeRange(t *testing.T) {
 	out := r.path("range.mkv")
 	r.encodeOK(t, in, out, "--start-at", "seconds:0", "--stop-at", "seconds:1")
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].DurationSeconds, 1)
 }
 
 func TestLiveEncodePreviewStart(t *testing.T) {
@@ -78,7 +83,8 @@ func TestLiveEncodePreviewStart(t *testing.T) {
 	out := r.path("preview-start.mkv")
 	r.encodeOK(t, in, out, "--previews", "4:0", "--start-at-preview", "1")
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].DurationSeconds, 2)
 }
 
 func TestLiveEncodeVideoQuality(t *testing.T) {
@@ -100,6 +106,7 @@ func TestLiveEncodeVideoQuality(t *testing.T) {
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, scanned.Titles[0].VideoCodec, "hevc")
 	liveEqual(t, scanned.Titles[0].Color.BitDepth, 10)
+	liveEqual(t, scanned.Titles[0].FPSNum/scanned.Titles[0].FPSDen, 24)
 }
 
 func TestLiveEncodeVideoBitrateMultipass(t *testing.T) {
@@ -116,6 +123,7 @@ func TestLiveEncodeVideoBitrateMultipass(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].FPSNum/scanned.Titles[0].FPSDen, 24)
 }
 
 func TestLiveEncodeVideoVFRSinglepass(t *testing.T) {
@@ -128,7 +136,8 @@ func TestLiveEncodeVideoVFRSinglepass(t *testing.T) {
 		"--disable-hw-decoding", "--disable-qsv-decoding",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].DurationSeconds, 2)
 }
 
 func TestLiveEncodeHWQSVOptions(t *testing.T) {
@@ -143,5 +152,7 @@ func TestLiveEncodeHWQSVOptions(t *testing.T) {
 		"--qsv-adapter", "0",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].Width, 320)
+	liveEqual(t, scanned.Titles[0].Height, 240)
 }

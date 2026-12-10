@@ -23,7 +23,10 @@ func TestLiveEncodeAudioTracks(t *testing.T) {
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].AudioTracks), 2)
 	liveEqual(t, scanned.Titles[0].AudioTracks[0].CodecName, "aac")
+	liveEqual(t, scanned.Titles[0].AudioTracks[0].Name, "Main")
+	liveEqual(t, scanned.Titles[0].AudioTracks[0].SampleRate, 48000)
 	liveEqual(t, scanned.Titles[0].AudioTracks[1].CodecName, "ac3")
+	liveEqual(t, scanned.Titles[0].AudioTracks[1].Name, "Surround")
 }
 
 func TestLiveEncodeAudioQualityDither(t *testing.T) {
@@ -42,6 +45,9 @@ func TestLiveEncodeAudioQualityDither(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].AudioTracks), 2)
+	liveEqual(t, scanned.Titles[0].AudioTracks[0].CodecName, "aac")
+	liveEqual(t, scanned.Titles[0].AudioTracks[0].Name, "English AAC")
+	liveEqual(t, scanned.Titles[0].AudioTracks[1].CodecName, "flac")
 }
 
 func TestLiveEncodeAudioFirstNaming(t *testing.T) {
@@ -57,6 +63,10 @@ func TestLiveEncodeAudioFirstNaming(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].AudioTracks), 1)
+	liveEqual(t, scanned.Titles[0].AudioTracks[0].LanguageCode, "eng")
+	if scanned.Titles[0].AudioTracks[0].Name == "English AAC" {
+		t.Fatal("--no-keep-aname preserved original track name")
+	}
 }
 
 func TestLiveEncodePictureResizeCrop(t *testing.T) {
@@ -75,6 +85,8 @@ func TestLiveEncodePictureResizeCrop(t *testing.T) {
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, scanned.Titles[0].Width, 160)
 	liveEqual(t, scanned.Titles[0].Height, 120)
+	liveEqual(t, scanned.Titles[0].Color.Range, 1)
+	liveEqual(t, scanned.Titles[0].Color.Matrix, 1)
 }
 
 func TestLiveEncodePictureBoundsAuto(t *testing.T) {
@@ -90,9 +102,8 @@ func TestLiveEncodePictureBoundsAuto(t *testing.T) {
 		"--anamorphic", "auto",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	if scanned.Titles[0].Width > 240 || scanned.Titles[0].Height > 180 {
-		t.Fatalf("exceeded bounds: %dx%d", scanned.Titles[0].Width, scanned.Titles[0].Height)
-	}
+	liveEqual(t, scanned.Titles[0].Width, 240)
+	liveEqual(t, scanned.Titles[0].Height, 180)
 }
 
 func TestLiveEncodePictureLooseAnamorphic(t *testing.T) {
@@ -101,10 +112,14 @@ func TestLiveEncodePictureLooseAnamorphic(t *testing.T) {
 	out := r.path("loose-anam.mkv")
 	r.encodeOK(t, in, out,
 		"--encoder", "x264", "--quality", "28",
+		"--width", "240",
 		"--anamorphic", "loose", "--itu-par",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].Width, 240)
+	if scanned.Titles[0].PARNum <= 0 || scanned.Titles[0].PARDen <= 0 {
+		t.Fatalf("missing PAR: %d:%d", scanned.Titles[0].PARNum, scanned.Titles[0].PARDen)
+	}
 }
 
 func TestLiveEncodePictureCustomDisplay(t *testing.T) {
@@ -114,11 +129,13 @@ func TestLiveEncodePictureCustomDisplay(t *testing.T) {
 	r.encodeOK(t, in, out,
 		"--encoder", "x264", "--quality", "28",
 		"--anamorphic", "custom",
-		"--display-width", "320",
+		"--display-width", "480",
 		"--keep-display-aspect", "--no-itu-par",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	if scanned.Titles[0].PARNum == scanned.Titles[0].PARDen {
+		t.Fatalf("expected non-square PAR from --display-width 480, got %d:%d", scanned.Titles[0].PARNum, scanned.Titles[0].PARDen)
+	}
 }
 
 func TestLiveEncodePictureCustomPAR(t *testing.T) {
@@ -128,9 +145,10 @@ func TestLiveEncodePictureCustomPAR(t *testing.T) {
 	r.encodeOK(t, in, out,
 		"--encoder", "x264", "--quality", "28",
 		"--anamorphic", "custom",
-		"--pixel-aspect", "1:1",
+		"--pixel-aspect", "4:3",
 		"--no-keep-display-aspect",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].PARNum, 4)
+	liveEqual(t, scanned.Titles[0].PARDen, 3)
 }

@@ -202,9 +202,17 @@ type liveScanAnswer struct {
 		VideoCodec      string `json:"video_codec"`
 		Width           int    `json:"width"`
 		Height          int    `json:"height"`
+		PARNum          int    `json:"par_num"`
+		PARDen          int    `json:"par_den"`
+		FPSNum          int    `json:"fps_num"`
+		FPSDen          int    `json:"fps_den"`
 		DurationSeconds int    `json:"duration_seconds"`
 		Color           struct {
 			BitDepth int `json:"bit_depth"`
+			Range    int `json:"range"`
+			Primary  int `json:"primary"`
+			Transfer int `json:"transfer"`
+			Matrix   int `json:"matrix"`
 		} `json:"color"`
 		Metadata map[string]string `json:"metadata"`
 		Chapters []struct {
@@ -216,10 +224,13 @@ type liveScanAnswer struct {
 			CodecName    string `json:"codec_name"`
 			LanguageCode string `json:"language_code"`
 			Name         string `json:"name"`
+			SampleRate   int    `json:"sample_rate"`
 		} `json:"audio_tracks"`
 		SubtitleTracks []struct {
 			TrackNumber  int    `json:"track_number"`
 			LanguageCode string `json:"language_code"`
+			Name         string `json:"name"`
+			Default      bool   `json:"default"`
 		} `json:"subtitle_tracks"`
 	} `json:"titles"`
 }

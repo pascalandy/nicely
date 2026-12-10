@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 )
 
@@ -14,11 +15,23 @@ func buildVideoAudioArgs(o EncodeOpts) ([]string, error) {
 		args = append(args, "--encoder", o.Encoder)
 	}
 	args = appendStrFlag(args, "--encoder-preset", o.EncoderPreset)
-	args = appendStrFlag(args, "--encoder-tune", o.EncoderTune)
+	if o.EncoderTune != "" {
+		// intake.toml: --encoder-tune none fails libx264/libx265 initialization (exit 3).
+		if o.EncoderTune == "none" {
+			return nil, &UsageError{
+				Name: "encoder-tune", HintKey: "encoder_tune_none",
+				Reason: "omit --encoder-tune instead of passing none",
+			}
+		}
+		args = append(args, "--encoder-tune", o.EncoderTune)
+	}
 	args = appendStrFlag(args, "--encoder-profile", o.EncoderProfile)
 	args = appendStrFlag(args, "--encoder-level", o.EncoderLevel)
 	args = appendStrFlag(args, "--encopts", o.EncOpts)
 	if o.Quality != nil {
+		if math.IsNaN(*o.Quality) || math.IsInf(*o.Quality, 0) {
+			return nil, &UsageError{Name: "quality", HintKey: "number", Reason: "quality must be a finite number"}
+		}
 		args = append(args, "--quality", strconv.FormatFloat(*o.Quality, 'f', -1, 64))
 	}
 	if o.VB != nil {
@@ -81,8 +94,18 @@ func buildVideoAudioArgs(o EncodeOpts) ([]string, error) {
 		args = append(args, "--audio-fallback", o.AudioFallback)
 	}
 	args = appendStrFlag(args, "--ab", o.AB)
-	args = appendStrFlag(args, "--aq", o.AQ)
-	args = appendStrFlag(args, "--ac", o.AC)
+	if o.AQ != "" {
+		if err := ValidateCommaFloats("aq", o.AQ); err != nil {
+			return nil, err
+		}
+		args = append(args, "--aq", o.AQ)
+	}
+	if o.AC != "" {
+		if err := ValidateCommaFloats("ac", o.AC); err != nil {
+			return nil, err
+		}
+		args = append(args, "--ac", o.AC)
+	}
 	if o.Mixdown != "" {
 		if err := ValidateCommaChoices("mixdown", o.Mixdown, ValidMixdowns); err != nil {
 			return nil, err
@@ -107,7 +130,12 @@ func buildVideoAudioArgs(o EncodeOpts) ([]string, error) {
 		}
 		args = append(args, "--drc", o.DRC)
 	}
-	args = appendStrFlag(args, "--gain", o.Gain)
+	if o.Gain != "" {
+		if err := ValidateCommaFloats("gain", o.Gain); err != nil {
+			return nil, err
+		}
+		args = append(args, "--gain", o.Gain)
+	}
 	if o.ADither != "" {
 		if err := ValidateCommaChoices("adither", o.ADither, ValidAudioDithers); err != nil {
 			return nil, err

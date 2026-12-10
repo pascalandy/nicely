@@ -80,6 +80,15 @@ func (e *UsageError) Code() string   { return string(contract.UsageInvalid) }
 func (e *UsageError) Detail() string { return e.Reason }
 func (e *UsageError) Field() string  { return e.Name }
 
+type ConfirmationRequiredError struct {
+	Path   string
+	Reason string
+}
+
+func (e *ConfirmationRequiredError) Error() string  { return e.Reason }
+func (e *ConfirmationRequiredError) Code() string   { return string(contract.ConfirmationRequired) }
+func (e *ConfirmationRequiredError) Detail() string { return e.Reason }
+
 type RuntimeError struct{ Reason string }
 
 func (e *RuntimeError) Error() string  { return e.Reason }

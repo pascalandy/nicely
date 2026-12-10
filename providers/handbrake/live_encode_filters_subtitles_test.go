@@ -21,7 +21,11 @@ func TestLiveEncodeFiltersPrimary(t *testing.T) {
 		"--grayscale",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].Width, 240)
+	liveEqual(t, scanned.Titles[0].Height, 324)
+	liveEqual(t, scanned.Titles[0].Color.Primary, 1)
+	liveEqual(t, scanned.Titles[0].Color.Transfer, 1)
+	liveEqual(t, scanned.Titles[0].Color.Matrix, 1)
 }
 
 func TestLiveEncodeFiltersAlt(t *testing.T) {
@@ -35,7 +39,9 @@ func TestLiveEncodeFiltersAlt(t *testing.T) {
 		"--lapsharp", "light", "--lapsharp-tune", "film",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].Width, 320)
+	liveEqual(t, scanned.Titles[0].Height, 240)
 }
 
 func TestLiveEncodeFiltersDecomb(t *testing.T) {
@@ -48,7 +54,9 @@ func TestLiveEncodeFiltersDecomb(t *testing.T) {
 		"--decomb", "bob",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].Width, 320)
+	liveEqual(t, scanned.Titles[0].Height, 240)
 }
 
 func TestLiveEncodeFiltersDisable(t *testing.T) {
@@ -63,7 +71,9 @@ func TestLiveEncodeFiltersDisable(t *testing.T) {
 		"--no-lapsharp", "--no-deblock", "--no-grayscale",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, scanned.Titles[0].Width, 320)
+	liveEqual(t, scanned.Titles[0].Height, 240)
 }
 
 func TestLiveEncodeSubtitlesTracks(t *testing.T) {
@@ -80,6 +90,8 @@ func TestLiveEncodeSubtitlesTracks(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].SubtitleTracks), 1)
+	liveEqual(t, scanned.Titles[0].SubtitleTracks[0].Name, "English CC")
+	liveEqual(t, scanned.Titles[0].SubtitleTracks[0].Default, true)
 }
 
 func TestLiveEncodeSubtitlesLangAll(t *testing.T) {
@@ -95,6 +107,8 @@ func TestLiveEncodeSubtitlesLangAll(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].SubtitleTracks), 1)
+	liveEqual(t, scanned.Titles[0].SubtitleTracks[0].LanguageCode, "eng")
+	liveEqual(t, scanned.Titles[0].SubtitleTracks[0].Name, "")
 }
 
 func TestLiveEncodeSubtitlesFirstNative(t *testing.T) {
@@ -110,6 +124,7 @@ func TestLiveEncodeSubtitlesFirstNative(t *testing.T) {
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
 	liveEqual(t, len(scanned.Titles[0].SubtitleTracks), 1)
+	liveEqual(t, scanned.Titles[0].SubtitleTracks[0].LanguageCode, "eng")
 }
 
 func TestLiveEncodeSubtitlesSRT(t *testing.T) {
@@ -126,7 +141,8 @@ func TestLiveEncodeSubtitlesSRT(t *testing.T) {
 		"--srt-burn", "1",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, len(scanned.Titles[0].SubtitleTracks), 0)
+	liveEqual(t, scanned.Titles[0].Width, 320)
 }
 
 func TestLiveEncodeSubtitlesSSA(t *testing.T) {
@@ -142,5 +158,6 @@ func TestLiveEncodeSubtitlesSSA(t *testing.T) {
 		"--ssa-burn", "1",
 	)
 	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, len(scanned.Titles), 1)
+	liveEqual(t, len(scanned.Titles[0].SubtitleTracks), 0)
+	liveEqual(t, scanned.Titles[0].Width, 320)
 }

@@ -2,9 +2,11 @@ package handbrake
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -162,8 +164,8 @@ func TestLiveEncoderTunes(t *testing.T) {
 		Values  []string `json:"values"`
 	}](t, r.handbrake(t, "encoder", "tunes", "x264"))
 	liveEqual(t, got.Encoder, "x264")
-	if !slices.Contains(got.Values, "film") {
-		t.Fatalf("x264 tunes missing film: %v", got.Values)
+	if slices.Contains(got.Values, "none") || !slices.Contains(got.Values, "film") {
+		t.Fatalf("unexpected x264 tunes: %v", got.Values)
 	}
 }
 
@@ -194,15 +196,47 @@ func TestLiveEncoderLevels(t *testing.T) {
 func TestLiveQueueRun(t *testing.T) {
 	r := newLiveRun(t)
 	in, _, _ := r.sampleMKV(t)
-	out := r.path("queued.mkv")
-	queue := liveWrite(t, r.path("queue.json"), `[{"Job":{"Audio":{"AudioList":[{"Bitrate":128,"Encoder":"av_aac","Mixdown":"mono","Track":0}],"CopyMask":["copy:aac"],"FallbackEncoder":"av_aac"},"Destination":{"ChapterMarkers":true,"File":"`+out+`","Mux":"mkv","Options":{"IpodAtom":false,"Optimize":false}},"Filters":{"FilterList":[{"ID":11,"Settings":{"mode":0}}]},"PAR":{"Den":1,"Num":1},"SequenceID":0,"Source":{"Path":"`+in+`","Range":{"End":2,"Start":1,"Type":"chapter"},"Title":1},"Subtitle":{"Search":{"Burn":false,"Default":false,"Enable":false,"Forced":false},"SubtitleList":[]},"Video":{"Encoder":"x264","Level":"auto","MultiPass":false,"Preset":"ultrafast","Profile":"auto","Quality":28.0,"Turbo":false}}}]`)
+	out1 := r.path("queued-1.mkv")
+	out2 := r.path("queued-2.mkv")
+	queue := liveWrite(t, r.path("queue.json"), `[`+queueJobJSON(in, out1, "ultrafast")+`,`+queueJobJSON(in, out2, "ultrafast")+`]`)
 	got := liveDecode[struct {
 		QueueFile string   `json:"queue_file"`
 		Outputs   []string `json:"outputs"`
 	}](t, r.handbrake(t, "queue", "run", queue))
 	liveEqual(t, got.QueueFile, queue)
-	liveEqual(t, len(got.Outputs), 1)
-	liveEqual(t, got.Outputs[0], out)
-	scanned := r.scan(t, out, "--min-duration", "0")
-	liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+	liveEqual(t, len(got.Outputs), 2)
+	liveEqual(t, got.Outputs[0], out1)
+	liveEqual(t, got.Outputs[1], out2)
+	for _, out := range got.Outputs {
+		scanned := r.scan(t, out, "--min-duration", "0")
+		liveEqual(t, scanned.Titles[0].VideoCodec, "h264")
+		liveEqual(t, scanned.Titles[0].DurationSeconds, 2)
+	}
+}
+
+func TestLiveQueuePartialFailureCleansUp(t *testing.T) {
+	r := newLiveRun(t)
+	in, _, _ := r.sampleMKV(t)
+	out1 := r.path("partial-1.mkv")
+	out2 := r.path("partial-2.mkv")
+	queue := liveWrite(t, r.path("partial-queue.json"), `[`+queueJobJSON(in, out1, "ultrafast")+`,`+queueJobJSON(in, out2, "bogus_preset")+`]`)
+	r.fail(t, "HANDBRAKE_ENCODE_FAILED", 1, "queue", "run", queue)
+	for _, out := range []string{out1, out2} {
+		if _, err := os.Stat(out); !errors.Is(err, os.ErrNotExist) {
+			t.Fatalf("partial queue left output %s (err=%v)", out, err)
+		}
+	}
+	entries, err := os.ReadDir(r.dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if _, staged := strings.CutPrefix(entry.Name(), ".ncly-handbrake-"); staged {
+			t.Fatalf("staged temp file left behind: %s", entry.Name())
+		}
+	}
+}
+
+func queueJobJSON(in, out, preset string) string {
+	return `{"Job":{"Audio":{"AudioList":[{"Bitrate":128,"Encoder":"av_aac","Mixdown":"mono","Track":0}],"CopyMask":["copy:aac"],"FallbackEncoder":"av_aac"},"Destination":{"ChapterMarkers":true,"File":"` + out + `","Mux":"mkv","Options":{"IpodAtom":false,"Optimize":false}},"Filters":{"FilterList":[{"ID":11,"Settings":{"mode":0}}]},"PAR":{"Den":1,"Num":1},"SequenceID":0,"Source":{"Path":"` + in + `","Range":{"End":2,"Start":1,"Type":"chapter"},"Title":1},"Subtitle":{"Search":{"Burn":false,"Default":false,"Enable":false,"Forced":false},"SubtitleList":[]},"Video":{"Encoder":"x264","Level":"auto","MultiPass":false,"Preset":"` + preset + `","Profile":"auto","Quality":28.0,"Turbo":false}}}`
 }

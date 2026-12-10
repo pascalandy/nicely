@@ -187,7 +187,13 @@ func TestValidationRejectsInvalidOptions(t *testing.T) {
 		code  contract.Code
 	}{
 		{"bad rate", map[string]string{"rate": "2000"}, contract.UsageInvalid},
+		{"nan rate", map[string]string{"rate": "NaN"}, contract.UsageInvalid},
+		{"inf rate", map[string]string{"rate": "Inf"}, contract.UsageInvalid},
 		{"bad drc", map[string]string{"drc": "5.0"}, contract.UsageInvalid},
+		{"nan drc", map[string]string{"drc": "NaN"}, contract.UsageInvalid},
+		{"nan gain", map[string]string{"gain": "NaN"}, contract.UsageInvalid},
+		{"nan quality", map[string]string{"quality": "NaN"}, contract.UsageInvalid},
+		{"none encoder tune", map[string]string{"encoder-tune": "none"}, contract.UsageInvalid},
 		{"bad crop", map[string]string{"crop": "1:2:3"}, contract.UsageInvalid},
 		{"bad start-stop units", map[string]string{"start-at": "seconds:0", "stop-at": "frames:10"}, contract.UsageInvalid},
 		{"bad previews", map[string]string{"previews": "0:0"}, contract.UsageInvalid},

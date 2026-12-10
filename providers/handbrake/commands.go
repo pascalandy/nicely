@@ -110,6 +110,7 @@ func writePreset(r *request) execution {
 		Opts:        r.encodeOpts(),
 	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.AllowOverwrite = r.allowOverwrite
 		res, err := c.WritePreset(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -155,6 +156,7 @@ func encodeMedia(r *request) execution {
 		Opts:   r.encodeOpts(),
 	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.AllowOverwrite = r.allowOverwrite
 		res, err := c.Encode(ctx, req)
 		if err != nil {
 			return report{}, err
@@ -175,9 +177,8 @@ func runQueue(r *request) execution {
 		r.reject(err)
 		return nil
 	}
+	r.reject(client.ValidateQueueJobs(jobs))
 	for _, job := range jobs {
-		r.reject(client.ValidateInputSource(job.Input, "input"))
-		r.reject(client.ValidateDistinctPaths(job.Input, job.Output, "output"))
 		r.outputs = append(r.outputs, job.Output)
 	}
 	req := client.QueueRunReq{
@@ -185,6 +186,7 @@ func runQueue(r *request) execution {
 		Verbose:   r.integer("handbrake-verbose"),
 	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.AllowOverwrite = r.allowOverwrite
 		res, err := c.RunQueue(ctx, req)
 		if err != nil {
 			return report{}, err

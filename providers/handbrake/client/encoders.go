@@ -16,7 +16,19 @@ func (c *Client) ListEncoderPresets(ctx context.Context, encoder string, verbose
 }
 
 func (c *Client) ListEncoderTunes(ctx context.Context, encoder string, verbose *int) (EncoderListResult, error) {
-	return c.listEncoderCapability(ctx, "--encoder-tune-list", "--encoder-tune", encoder, verbose)
+	res, err := c.listEncoderCapability(ctx, "--encoder-tune-list", "--encoder-tune", encoder, verbose)
+	if err != nil {
+		return EncoderListResult{}, err
+	}
+	// intake.toml: HandBrakeCLI lists "none" as a GUI sentinel that fails on CLI encode.
+	usable := make([]string, 0, len(res.Values))
+	for _, value := range res.Values {
+		if value != "none" {
+			usable = append(usable, value)
+		}
+	}
+	res.Values = usable
+	return res, nil
 }
 
 func (c *Client) ListEncoderProfiles(ctx context.Context, encoder string, verbose *int) (EncoderListResult, error) {

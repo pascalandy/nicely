@@ -121,10 +121,15 @@ func mapExit(mode exitMode, raw rawResult) error {
 }
 
 func hasExactLine(lines []string, want string) bool {
+	return countExactLine(lines, want) > 0
+}
+
+func countExactLine(lines []string, want string) int {
+	n := 0
 	for _, line := range lines {
 		if line == want {
-			return true
+			n++
 		}
 	}
-	return false
+	return n
 }

@@ -13,13 +13,14 @@ import (
 )
 
 type request struct {
-	call      provider.Call
-	input     string
-	queueFile string
-	outputs   []string
-	singleOut bool
-	conflict  bool
-	err       error
+	call           provider.Call
+	input          string
+	queueFile      string
+	outputs        []string
+	singleOut      bool
+	conflict       bool
+	allowOverwrite bool
+	err            error
 }
 
 type pendingCheck struct {

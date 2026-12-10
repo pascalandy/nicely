@@ -61,26 +61,9 @@ func ValidateDistinctPaths(input, output, field string) error {
 	if input == "" || output == "" {
 		return nil
 	}
-	inPath, err := filepath.Abs(input)
-	if err != nil {
-		return nil
-	}
-	outPath, err := filepath.Abs(output)
-	if err != nil {
-		return nil
-	}
-	if resolvedIn, err := filepath.EvalSymlinks(inPath); err == nil {
-		inPath = resolvedIn
-	}
-	if resolvedOut, err := resolveDestination(outPath); err == nil {
-		outPath = resolvedOut
-		if dir, base := filepath.Split(outPath); dir != "" {
-			if realDir, err := filepath.EvalSymlinks(dir); err == nil {
-				outPath = filepath.Join(realDir, base)
-			}
-		}
-	}
-	if inPath == outPath {
+	inPath := canonicalPath(input)
+	outPath := canonicalPath(output)
+	if inPath != "" && outPath != "" && inPath == outPath {
 		return &UsageError{Name: field, HintKey: "same_path", Reason: "input and output resolve to the same file"}
 	}
 	inInfo, inErr := os.Stat(inPath)
@@ -89,6 +72,25 @@ func ValidateDistinctPaths(input, output, field string) error {
 		return &UsageError{Name: field, HintKey: "same_path", Reason: "input and output refer to the same file"}
 	}
 	return nil
+}
+
+func canonicalPath(path string) string {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return path
+	}
+	if resolved, err := filepath.EvalSymlinks(abs); err == nil {
+		return resolved
+	}
+	if resolved, err := resolveDestination(abs); err == nil {
+		abs = resolved
+	}
+	if dir, base := filepath.Split(abs); dir != "" && base != "" {
+		if realDir, err := filepath.EvalSymlinks(dir); err == nil {
+			return filepath.Join(realDir, base)
+		}
+	}
+	return abs
 }
 
 type stagedOutput struct {
@@ -132,7 +134,7 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish() (int64, error) {
+func (s *stagedOutput) preparePublish() (int64, error) {
 	info, err := os.Stat(s.path)
 	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 		return 0, &EncodeFailedError{Reason: "handbrake produced no output file"}
@@ -140,11 +142,72 @@ func (s *stagedOutput) publish() (int64, error) {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return 0, &RuntimeError{Reason: "could not set handbrake output permissions"}
 	}
-	if err := os.Rename(s.path, s.dest); err != nil {
+	return info.Size(), nil
+}
+
+func (s *stagedOutput) publish(allowOverwrite bool) (int64, error) {
+	size, err := s.preparePublish()
+	if err != nil {
+		return 0, err
+	}
+	if allowOverwrite {
+		if err := os.Rename(s.path, s.dest); err != nil {
+			return 0, &RuntimeError{Reason: "could not publish handbrake output"}
+		}
+		s.moved = true
+		return size, nil
+	}
+	// os.Link fails atomically with os.ErrExist when a destination appeared after check time.
+	if err := os.Link(s.path, s.dest); err != nil {
+		if errors.Is(err, os.ErrExist) {
+			return 0, &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
+		}
+		if _, statErr := os.Lstat(s.dest); statErr == nil {
+			return 0, &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
+		}
 		return 0, &RuntimeError{Reason: "could not publish handbrake output"}
 	}
 	s.moved = true
-	return info.Size(), nil
+	_ = os.Remove(s.path)
+	return size, nil
+}
+
+func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
+	for _, s := range outputs {
+		if _, err := s.preparePublish(); err != nil {
+			return err
+		}
+	}
+	if allowOverwrite {
+		for _, s := range outputs {
+			if err := os.Rename(s.path, s.dest); err != nil {
+				return &RuntimeError{Reason: "could not publish handbrake output"}
+			}
+			s.moved = true
+		}
+		return nil
+	}
+	linked := make([]string, 0, len(outputs))
+	for _, s := range outputs {
+		if err := os.Link(s.path, s.dest); err != nil {
+			for _, p := range linked {
+				_ = os.Remove(p)
+			}
+			if errors.Is(err, os.ErrExist) {
+				return &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
+			}
+			if _, statErr := os.Lstat(s.dest); statErr == nil {
+				return &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
+			}
+			return &RuntimeError{Reason: "could not publish handbrake output"}
+		}
+		linked = append(linked, s.dest)
+	}
+	for _, s := range outputs {
+		s.moved = true
+		_ = os.Remove(s.path)
+	}
+	return nil
 }
 
 func openStagedFile(dir, ext string) (*os.File, error) {

@@ -96,6 +96,9 @@ func TestLiveErrorPaths(t *testing.T) {
 	r.fail(t, "HANDBRAKE_ENCODE_FAILED", 1, "encode", in, out, "--encoder", "x264", "--encoder-preset", "bogus")
 	r.fail(t, "USAGE_INVALID", 2, "encode", in, in)
 	r.fail(t, "USAGE_INVALID", 2, "encode", in, out, "--chapters", "99")
+	r.fail(t, "USAGE_INVALID", 2, "encode", in, out, "--rate", "NaN")
+	r.fail(t, "USAGE_INVALID", 2, "encode", in, out, "--drc", "NaN")
+	r.fail(t, "USAGE_INVALID", 2, "encode", in, out, "--encoder-tune", "none")
 	r.failEnv(t, true, nil, "PREREQ_MISSING", 78, "preset", "list")
 }
 

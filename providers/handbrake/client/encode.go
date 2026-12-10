@@ -3,9 +3,10 @@ package client
 import "context"
 
 type EncodeReq struct {
-	Input  string
-	Output string
-	Opts   EncodeOpts
+	Input          string
+	Output         string
+	Opts           EncodeOpts
+	AllowOverwrite bool
 }
 
 type EncodeResult struct {
@@ -33,7 +34,7 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	if _, err := c.invoke(ctx, req.Input, modeEncode, discardStdout, args...); err != nil {
 		return EncodeResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(req.AllowOverwrite)
 	if err != nil {
 		return EncodeResult{}, err
 	}

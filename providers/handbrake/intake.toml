@@ -66,7 +66,7 @@ read = "all failure probe outputs listed in experiments below"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap compensations: no-machine-output (--preset-list and --encoder-*-list text on stderr are parsed into typed slices, returning RUNTIME on shape drift, with LC_ALL=C); exit-lies (the client inspects stderr patterns, verifies 'Encode done!' and non-empty staged outputs, validates encoder/preset/queue inputs before execution, and rejects '(null)' encoder lists); overwrite safety (encode, preset write, and queue run stage or pre-check destinations, forbid identical input/output paths, and require --force or confirmation before overwriting). No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
+statement = "Gap compensations: no-machine-output (--preset-list and --encoder-*-list text on stderr are strictly parsed into typed slices, returning RUNTIME on format drift or missing required fields, with LC_ALL=C); exit-lies (the client inspects stderr patterns, verifies 'Encode done!' and non-empty staged outputs, validates encoder/preset/queue inputs before execution, and rejects '(null)' encoder lists); partial-batch (raw HandBrakeCLI --queue-import-file leaves earlier job outputs on disk when a later job fails, so the client stages every queue job output in a rewritten temporary queue file and publishes all destinations only after every job finishes, removing staged files on failure so no partial destination files remain); overwrite safety (encode, preset write, and queue run stage destinations, reject duplicate or source-conflicting queue paths, forbid identical input/output paths, require --force or confirmation before overwriting, and use atomic link-without-clobber when overwrite was not authorized). No prompt, self-update, rate-limit, out-of-credit, create-repeats, or late-job gap applies."
 source = "HandBrakeCLI --help and live experiments"
 revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
 read = "help text and observed runtime behavior"
@@ -80,7 +80,7 @@ read = "OP-5j same.mkv probe"
 
 [[facts]]
 kind = "sourced"
-statement = "Observed option quirks: combining --ipod-atom with --inline-parameter-sets on av_mp4 fails in libavformat ('Could not find tag for codec h264', 'ERROR: muxavformat: avformat_write_header failed!', exit 3), whereas each flag succeeds separately; the client rejects combining both. --encoder-tune-list prints 'none' as a UI sentinel for x264 and x265_10bit, but passing --encoder-tune none on CLI fails encoder initialization (exit 3); callers omit --encoder-tune for default tuning or pass an active tune. --preset-import-gui reads $XDG_CONFIG_HOME/ghb/presets.json and imports custom presets marked with Type 1 (skipping Type 0 built-in entries)."
+statement = "Observed option quirks: combining --ipod-atom with --inline-parameter-sets on av_mp4 fails in libavformat ('Could not find tag for codec h264', 'ERROR: muxavformat: avformat_write_header failed!', exit 3), whereas each flag succeeds separately; the client rejects combining both. --encoder-tune-list prints 'none' as a UI sentinel for x264 and x265_10bit, but passing --encoder-tune none on CLI fails encoder initialization (exit 3); ListEncoderTunes filters 'none' from usable values and BuildEncodeArgs rejects --encoder-tune none with USAGE_INVALID. --preset-import-gui reads $XDG_CONFIG_HOME/ghb/presets.json and imports custom presets marked with Type 1 (skipping Type 0 built-in entries)."
 source = "live HandBrakeCLI 1.11.2 option quirk probes"
 revision = "HandBrake 1.11.2 (20260607133641-9eb6c9368-makepkg)"
 read = "diag2 probes for ipod-atom, inline-parameter-sets, encoder-tune none/fastdecode, and XDG ghb/presets.json"
@@ -208,3 +208,7 @@ result = "exit 0; wrote no preview files to cwd, $TMPDIR, or ~/.config/ghb"
 [[experiments]]
 command = "HandBrakeCLI -i same.mkv -o same.mkv --min-duration 0"
 result = "exit 0; overwrote same.mkv in place, confirming the client must forbid identical input and output paths"
+
+[[experiments]]
+command = "HandBrakeCLI --queue-import-file two-job-second-fails.json"
+result = "exit 3; job 1 wrote 54480-byte out1.mkv and printed 'Encode done!', then job 2 failed with 'Failure to initialise thread' leaving out1.mkv on disk (partial-batch gap compensated via staged queue rewrite and rollback)"

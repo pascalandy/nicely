@@ -42,10 +42,11 @@ type PresetExportResult struct {
 }
 
 type PresetWriteReq struct {
-	Name        string
-	Description string
-	Output      string
-	Opts        EncodeOpts
+	Name           string
+	Description    string
+	Output         string
+	Opts           EncodeOpts
+	AllowOverwrite bool
 }
 
 type PresetWriteResult struct {
@@ -137,7 +138,7 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 	if _, err := parsePresetDocument(data); err != nil {
 		return PresetWriteResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(req.AllowOverwrite)
 	if err != nil {
 		return PresetWriteResult{}, err
 	}
@@ -145,24 +146,53 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 }
 
 func parsePresetDocument(raw []byte) (PresetDocument, error) {
-	var doc PresetDocument
-	if err := json.Unmarshal(raw, &doc); err != nil || len(doc.PresetList) == 0 {
+	var parsed struct {
+		VersionMajor *int             `json:"VersionMajor"`
+		VersionMinor *int             `json:"VersionMinor"`
+		VersionMicro *int             `json:"VersionMicro"`
+		PresetList   []map[string]any `json:"PresetList"`
+	}
+	if err := json.Unmarshal(raw, &parsed); err != nil {
 		return PresetDocument{}, malformed("exported preset JSON")
 	}
-	return doc, nil
+	if parsed.VersionMajor == nil || *parsed.VersionMajor <= 0 ||
+		parsed.VersionMinor == nil || *parsed.VersionMinor < 0 ||
+		parsed.VersionMicro == nil || *parsed.VersionMicro < 0 ||
+		len(parsed.PresetList) == 0 {
+		return PresetDocument{}, malformed("exported preset JSON")
+	}
+	for _, entry := range parsed.PresetList {
+		name, ok := entry["PresetName"].(string)
+		if !ok || strings.TrimSpace(name) == "" {
+			return PresetDocument{}, malformed("exported preset entry")
+		}
+	}
+	return PresetDocument{
+		VersionMajor: *parsed.VersionMajor,
+		VersionMinor: *parsed.VersionMinor,
+		VersionMicro: *parsed.VersionMicro,
+		PresetList:   parsed.PresetList,
+	}, nil
 }
 
 func parsePresetList(stderr []byte) ([]PresetEntry, error) {
 	text := strings.ReplaceAll(string(stderr), "\r\n", "\n")
 	lines := strings.Split(text, "\n")
 	var (
-		entries    []PresetEntry
-		category   string
-		inCategory bool
+		entries           []PresetEntry
+		category          string
+		inCategory        bool
+		seenCategory      bool
+		seenCategoryEntry bool
+		seenExit          bool
 	)
 	for _, raw := range lines {
 		trimmed := strings.TrimSpace(raw)
-		if trimmed == "" || trimmed == "HandBrake has exited." {
+		if trimmed == "" {
+			continue
+		}
+		if trimmed == "HandBrake has exited." {
+			seenExit = true
 			continue
 		}
 		if _, noise := strings.CutPrefix(trimmed, "["); noise {
@@ -180,23 +210,31 @@ func parsePresetList(stderr []byte) ([]PresetEntry, error) {
 		indent := leadingSpaces(raw)
 		switch {
 		case indent == 0:
-			if cat, isCat := strings.CutSuffix(trimmed, "/"); isCat {
-				category, inCategory = cat, true
-			} else {
+			if cat, isCat := strings.CutSuffix(trimmed, "/"); isCat && cat != "" {
+				category, inCategory, seenCategory = cat, true, true
+			} else if seenCategory && seenCategoryEntry {
+				// Top-level custom presets follow built-in categories in HandBrakeCLI output.
 				category, inCategory = "", false
 				entries = append(entries, PresetEntry{Category: "", Name: trimmed})
+			} else {
+				return nil, malformed("preset list")
 			}
 		case indent == 4:
 			if inCategory {
+				seenCategoryEntry = true
 				entries = append(entries, PresetEntry{Category: category, Name: trimmed})
 			} else if len(entries) > 0 {
 				appendDescription(&entries[len(entries)-1], trimmed)
+			} else {
+				return nil, malformed("preset list")
 			}
 		case indent >= 8 && len(entries) > 0:
 			appendDescription(&entries[len(entries)-1], trimmed)
+		default:
+			return nil, malformed("preset list")
 		}
 	}
-	if len(entries) == 0 {
+	if !seenCategory || !seenCategoryEntry || !seenExit || len(entries) == 0 {
 		return nil, malformed("preset list")
 	}
 	return entries, nil

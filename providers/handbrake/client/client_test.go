@@ -5,7 +5,9 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
+	"time"
 )
 
 func TestMapExitPatterns(t *testing.T) {
@@ -15,58 +17,63 @@ func TestMapExitPatterns(t *testing.T) {
 		exit     int
 		stderr   string
 		wantCode string
+		wantExit int
 	}{
-		{"unknown option exit-lies", modeRead, 0, "unknown option (--bogus)\n", "USAGE_INVALID"},
-		{"missing input exit-lies", modeEncode, 0, "Missing input device. Run HandBrakeCLI --help for syntax.\n", "USAGE_INVALID"},
-		{"missing output exit-lies", modeEncode, 0, "Missing output file name. Run HandBrakeCLI --help for syntax.\n", "USAGE_INVALID"},
-		{"incompatible options exit-lies", modeEncode, 0, "Incompatible options: --display-width and --pixel-aspect\n", CodeIncompatibleOptions},
-		{"incompatible muxer exit-lies", modeEncode, 0, "ERROR: Incompatible video encoder (H.264 (x264)) for muxer (WebM (avformat))\nFailed to initialize job\n", CodeIncompatibleOptions},
-		{"invalid encoder exit-lies", modeEncode, 0, "ERROR: Invalid video encoder (bad)\nFailed to initialize job\n", "USAGE_INVALID"},
-		{"invalid format exit-lies", modeEncode, 0, "ERROR: Invalid container (bad)\nFailed to initialize job\n", "USAGE_INVALID"},
-		{"invalid audio encoder exit-lies", modeEncode, 0, "ERROR: Invalid audio encoder (bad)\nFailed to initialize job\n", "USAGE_INVALID"},
-		{"invalid preset", modeEncode, 2, "Invalid preset Missing\n", CodeInvalidPreset},
-		{"preset import failed exit-lies", modeRead, 0, "Preset import failed, file (/bad.json)\n", CodePresetImportFailed},
-		{"gui preset import failed exit-lies", modeRead, 0, "[12:00:00] Failed to load GUI presets file\n", CodePresetImportFailed},
-		{"invalid queue", modeQueue, 2, "Error: Invalid queue file /bad.json\n", CodeInvalidQueue},
-		{"missing srt", modeEncode, 3, "ERROR: Could not open the SRT subtitle file '/x.srt'\nEncode failed (error 3).\n", CodeFileNotFound},
-		{"bad chapters", modeEncode, 3, "ERROR: Invalid chapter start/end indexes\nEncode failed (error 3).\n", "USAGE_INVALID"},
-		{"hwaccel unavailable", modeEncode, 3, "ERROR: hwaccel: failed to create hwdevice\nERROR: Failure to initialise thread 'FFMPEG encoder'\nEncode failed (error 3).\n", CodeHardwareUnavailable},
-		{"unwritable output", modeEncode, 3, "ERROR: avio_open2 failed, errno -2\nEncode failed (error 3).\n", CodeEncodeFailed},
-		{"thread init fail", modeEncode, 3, "ERROR: Failure to initialise thread 'x264'\nEncode failed (error 3).\n", CodeEncodeFailed},
-		{"no title", modeScan, 2, "No title found.\n", CodeNoTitle},
-		{"encode exit 0 without done", modeEncode, 0, "HandBrake has exited.\n", CodeEncodeFailed},
-		{"unmapped non-zero exit", modeRead, 9, "unexpected crash\n", "RUNTIME"},
+		{"unknown option exit-lies", modeRead, 0, "unknown option (--bogus)\n", "USAGE_INVALID", 2},
+		{"missing input exit-lies", modeEncode, 0, "Missing input device. Run HandBrakeCLI --help for syntax.\n", "USAGE_INVALID", 2},
+		{"missing output exit-lies", modeEncode, 0, "Missing output file name. Run HandBrakeCLI --help for syntax.\n", "USAGE_INVALID", 2},
+		{"incompatible options exit-lies", modeEncode, 0, "Incompatible options: --display-width and --pixel-aspect\n", CodeIncompatibleOptions, 2},
+		{"incompatible muxer exit-lies", modeEncode, 0, "ERROR: Incompatible video encoder (H.264 (x264)) for muxer (WebM (avformat))\nFailed to initialize job\n", CodeIncompatibleOptions, 2},
+		{"invalid encoder exit-lies", modeEncode, 0, "ERROR: Invalid video encoder (bad)\nFailed to initialize job\n", "USAGE_INVALID", 2},
+		{"invalid format exit-lies", modeEncode, 0, "ERROR: Invalid container (bad)\nFailed to initialize job\n", "USAGE_INVALID", 2},
+		{"invalid audio encoder exit-lies", modeEncode, 0, "ERROR: Invalid audio encoder (bad)\nFailed to initialize job\n", "USAGE_INVALID", 2},
+		{"invalid preset", modeEncode, 2, "Invalid preset Missing\n", CodeInvalidPreset, 2},
+		{"preset import failed exit-lies", modeRead, 0, "Preset import failed, file (/bad.json)\n", CodePresetImportFailed, 2},
+		{"gui preset import failed exit-lies", modeRead, 0, "[12:00:00] Failed to load GUI presets file\n", CodePresetImportFailed, 2},
+		{"invalid queue", modeQueue, 2, "Error: Invalid queue file /bad.json\n", CodeInvalidQueue, 2},
+		{"missing srt", modeEncode, 3, "ERROR: Could not open the SRT subtitle file '/x.srt'\nEncode failed (error 3).\n", CodeFileNotFound, 2},
+		{"bad chapters", modeEncode, 3, "ERROR: Invalid chapter start/end indexes\nEncode failed (error 3).\n", "USAGE_INVALID", 2},
+		{"hwaccel unavailable", modeEncode, 3, "ERROR: hwaccel: failed to create hwdevice\nERROR: Failure to initialise thread 'FFMPEG encoder'\nEncode failed (error 3).\n", CodeHardwareUnavailable, 1},
+		{"unwritable output", modeEncode, 3, "ERROR: avio_open2 failed, errno -2\nEncode failed (error 3).\n", CodeEncodeFailed, 1},
+		{"thread init fail", modeEncode, 3, "ERROR: Failure to initialise thread 'x264'\nEncode failed (error 3).\n", CodeEncodeFailed, 1},
+		{"no title", modeScan, 2, "No title found.\n", CodeNoTitle, 2},
+		{"encode exit 0 without done", modeEncode, 0, "HandBrake has exited.\n", CodeEncodeFailed, 1},
+		{"unmapped non-zero exit", modeRead, 9, "unexpected crash\n", "RUNTIME", 1},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			err := mapExit(tc.mode, rawResult{exit: tc.exit, stderr: []byte(tc.stderr)})
-			if err == nil {
-				t.Fatalf("expected error %s, got nil", tc.wantCode)
-			}
-			var coded interface{ Code() string }
-			if !errors.As(err, &coded) || coded.Code() != tc.wantCode {
-				t.Fatalf("got %T (%v), want code %s", err, err, tc.wantCode)
-			}
+			assertClientError(t, err, tc.wantCode, tc.wantExit)
 		})
 	}
 }
 
 func TestParsersRejectMalformedShapes(t *testing.T) {
-	if _, err := parseScanJSON([]byte("not json")); err == nil || codeOf(err) != "RUNTIME" {
-		t.Fatalf("parseScanJSON drift = %v, want RUNTIME", err)
-	}
-	if _, err := parsePresetList([]byte("[12:00:00] hb_init\nHandBrake has exited.\n")); err == nil || codeOf(err) != "RUNTIME" {
-		t.Fatalf("parsePresetList drift = %v, want RUNTIME", err)
-	}
-	if _, err := parseEncoderList([]byte("garbage\n"), "--encoder-preset"); err == nil || codeOf(err) != "RUNTIME" {
-		t.Fatalf("parseEncoderList drift = %v, want RUNTIME", err)
-	}
-	if _, err := parseEncoderList([]byte("Available --encoder-preset values for '(null)' encoder:\n    auto\n"), "--encoder-preset"); err == nil || codeOf(err) != "USAGE_INVALID" {
-		t.Fatalf("parseEncoderList null = %v, want USAGE_INVALID", err)
-	}
-	if _, err := parsePresetDocument([]byte(`{"PresetList":[]}`)); err == nil || codeOf(err) != "RUNTIME" {
-		t.Fatalf("parsePresetDocument empty = %v, want RUNTIME", err)
-	}
+	_, err := parseScanJSON([]byte("not json"))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parseScanJSON([]byte("Version: {}\nJSON Title Set: {\"TitleList\":[{}]}\n"))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parseScanJSON([]byte("Version: {\"Version\":{\"Major\":1,\"Minor\":11,\"Point\":2}}\nJSON Title Set: {\"TitleList\":[{}]}\n"))
+	assertClientError(t, err, "RUNTIME", 1)
+
+	_, err = parsePresetList([]byte("[12:00:00] hb_init\nHandBrake has exited.\n"))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parsePresetList([]byte("changed output\n"))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parsePresetList([]byte("changed output\nHandBrake has exited.\n"))
+	assertClientError(t, err, "RUNTIME", 1)
+
+	_, err = parseEncoderList([]byte("garbage\n"), "--encoder-preset")
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parseEncoderList([]byte("Available --encoder-preset values for '(null)' encoder:\n    auto\n"), "--encoder-preset")
+	assertClientError(t, err, "USAGE_INVALID", 2)
+
+	_, err = parsePresetDocument([]byte(`{"PresetList":[]}`))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parsePresetDocument([]byte(`{"PresetList":[{}]}`))
+	assertClientError(t, err, "RUNTIME", 1)
+	_, err = parsePresetDocument([]byte(`{"VersionMajor":72,"VersionMinor":0,"VersionMicro":0,"PresetList":[{}]}`))
+	assertClientError(t, err, "RUNTIME", 1)
 }
 
 func TestParsePresetListHandlesCategoriesAndCustom(t *testing.T) {
@@ -86,51 +93,80 @@ func TestParsePresetListHandlesCategoriesAndCustom(t *testing.T) {
 	}
 }
 
-func TestValidateDistinctPathsAndQueue(t *testing.T) {
+func TestValidationAndQueueConflicts(t *testing.T) {
 	dir := t.TempDir()
-	in := filepath.Join(dir, "clip.mkv")
-	if err := os.WriteFile(in, []byte("x"), 0o600); err != nil {
-		t.Fatal(err)
+	in1 := filepath.Join(dir, "clip1.mkv")
+	in2 := filepath.Join(dir, "clip2.mkv")
+	for _, p := range []string{in1, in2} {
+		if err := os.WriteFile(p, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
 	}
-	if err := ValidateDistinctPaths(in, in, "output"); codeOf(err) != "USAGE_INVALID" {
-		t.Fatalf("same path = %v, want USAGE_INVALID", err)
-	}
+	assertClientError(t, ValidateDistinctPaths(in1, in1, "output"), "USAGE_INVALID", 2)
+	assertClientError(t, ValidateRate("NaN"), "USAGE_INVALID", 2)
+	assertClientError(t, ValidateRate("Inf"), "USAGE_INVALID", 2)
+	assertClientError(t, ValidateDRC("NaN"), "USAGE_INVALID", 2)
+	assertClientError(t, ValidateCommaFloats("gain", "NaN"), "USAGE_INVALID", 2)
+	_, err := BuildEncodeArgs(EncodeOpts{EncoderTune: "none"})
+	assertClientError(t, err, "USAGE_INVALID", 2)
+
 	badQueue := filepath.Join(dir, "bad.json")
 	if err := os.WriteFile(badQueue, []byte("{bad"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := InspectQueue(badQueue); codeOf(err) != CodeInvalidQueue {
-		t.Fatalf("bad queue = %v, want %s", err, CodeInvalidQueue)
-	}
-	goodQueue := filepath.Join(dir, "good.json")
-	payload := `[{"Job":{"Source":{"Path":"` + in + `"},"Destination":{"File":"` + filepath.Join(dir, "out.mkv") + `"}}}]`
-	if err := os.WriteFile(goodQueue, []byte(payload), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	jobs, err := InspectQueue(goodQueue)
-	if err != nil || len(jobs) != 1 || jobs[0].Input != in {
-		t.Fatalf("InspectQueue = %#v, %v", jobs, err)
-	}
+	_, err = InspectQueue(badQueue)
+	assertClientError(t, err, CodeInvalidQueue, 2)
+
+	dupDest := filepath.Join(dir, "shared.mkv")
+	assertClientError(t, ValidateQueueJobs([]QueueJobPaths{
+		{Input: in1, Output: dupDest},
+		{Input: in2, Output: dupDest},
+	}), "USAGE_INVALID", 2)
+	assertClientError(t, ValidateQueueJobs([]QueueJobPaths{
+		{Input: in1, Output: in2},
+		{Input: in2, Output: filepath.Join(dir, "out2.mkv")},
+	}), "USAGE_INVALID", 2)
 }
 
 func TestLiveClientRead(t *testing.T) {
 	if os.Getenv("NCLY_TEST_TARGET") == "" {
 		t.Skip("set NCLY_TEST_TARGET to run live HandBrakeCLI client read")
 	}
+	ctx, cancel := context.WithTimeout(t.Context(), 120*time.Second)
+	defer cancel()
 	c := NewDirect()
-	presets, err := c.ListPresets(context.Background(), PresetListReq{})
+	presets, err := c.ListPresets(ctx, PresetListReq{})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(presets.Presets) < 10 {
 		t.Fatalf("expected built-in presets, got %d", len(presets.Presets))
 	}
-	enc, err := c.ListEncoderPresets(context.Background(), "x264", nil)
+	enc, err := c.ListEncoderPresets(ctx, "x264", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(enc.Values) < 5 {
 		t.Fatalf("expected x264 presets, got %v", enc.Values)
+	}
+	tunes, err := c.ListEncoderTunes(ctx, "x264", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if slices.Contains(tunes.Values, "none") || !slices.Contains(tunes.Values, "film") {
+		t.Fatalf("unexpected x264 tunes: %v", tunes.Values)
+	}
+}
+
+func assertClientError(t *testing.T, err error, wantCode string, wantExit int) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("expected error %s (exit %d), got nil", wantCode, wantExit)
+	}
+	gotCode := codeOf(err)
+	gotExit := exitForCode(gotCode)
+	if gotCode != wantCode || gotExit != wantExit {
+		t.Fatalf("got code %q exit %d (%v), want code %q exit %d", gotCode, gotExit, err, wantCode, wantExit)
 	}
 }
 
@@ -140,4 +176,17 @@ func codeOf(err error) string {
 		return coded.Code()
 	}
 	return ""
+}
+
+func exitForCode(code string) int {
+	switch code {
+	case "USAGE_INVALID", "CONFIRMATION_REQUIRED",
+		CodeFileNotFound, CodeNoTitle, CodeInvalidPreset,
+		CodePresetImportFailed, CodeInvalidQueue, CodeIncompatibleOptions:
+		return 2
+	case "RUNTIME", CodeHardwareUnavailable, CodeEncodeFailed:
+		return 1
+	default:
+		return -1
+	}
 }

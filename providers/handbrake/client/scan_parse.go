@@ -109,10 +109,16 @@ func parseScanJSON(stdout []byte) (ScanResult, error) {
 	}
 	version := fmt.Sprintf("%d.%d.%d", ver.Version.Major, ver.Version.Minor, ver.Version.Point)
 	if ver.Version.Major == 0 && ver.Version.Minor == 0 && ver.Version.Point == 0 {
-		version = ver.VersionString
+		version = strings.TrimSpace(ver.VersionString)
+	}
+	if version == "" {
+		return ScanResult{}, malformed("scan version block")
 	}
 	titles := make([]TitleInfo, 0, len(set.TitleList))
 	for _, t := range set.TitleList {
+		if t.Index < 1 || strings.TrimSpace(t.Path) == "" || strings.TrimSpace(t.Container) == "" || strings.TrimSpace(t.VideoCodec) == "" || t.Geometry.Width <= 0 || t.Geometry.Height <= 0 {
+			return ScanResult{}, malformed("scan title fields")
+		}
 		chapters := make([]ChapterInfo, 0, len(t.ChapterList))
 		for i, ch := range t.ChapterList {
 			chapters = append(chapters, ChapterInfo{

@@ -806,6 +806,14 @@ other = "Choose an output path inside an existing, accessible directory."
 description = "Fix when input and output are identical."
 other = "Choose an output path different from the input path."
 
+["handbrake.hint.queue_conflict"]
+description = "Fix when queue jobs share a destination or target a queue input."
+other = "Give each queue job a distinct output path that does not match any job input."
+
+["handbrake.hint.encoder_tune_none"]
+description = "Fix when passing the UI-only none sentinel to --encoder-tune."
+other = "Omit --encoder-tune for default tuning, or choose an active tune from ncly handbrake encoder tunes."
+
 ["handbrake.hint.encoder"]
 description = "Fix for an unknown video encoder."
 other = "Use a supported video encoder listed by ncly describe handbrake encode."

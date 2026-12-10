@@ -75,10 +75,14 @@ func handler(plan prepare, writes bool) provider.Handler {
 			if r.is("dry-run") {
 				return r.dryRun()
 			}
+			if r.is("force") {
+				r.allowOverwrite = true
+			}
 			if r.confirmationNeeded() {
 				if code, key := r.confirm(ctx); code != "" {
 					return r.problem(code, key, "handbrake.confirm.hint", nil)
 				}
+				r.allowOverwrite = true
 			}
 		}
 		result, err := run(ctx, c)
@@ -148,6 +152,10 @@ func (r *request) failure(err error) contract.Outcome {
 	var wrapped *client.WrapOutcomeError
 	if errors.As(err, &wrapped) {
 		return wrapped.Outcome
+	}
+	var confirm *client.ConfirmationRequiredError
+	if errors.As(err, &confirm) {
+		return r.problem(contract.ConfirmationRequired, "handbrake.confirm.required", "handbrake.confirm.hint", nil)
 	}
 	var missing *client.FileNotFoundError
 	if errors.As(err, &missing) {

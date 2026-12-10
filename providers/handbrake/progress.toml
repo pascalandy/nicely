@@ -16,7 +16,7 @@ command = "handbrake scan"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:23"
+evidence = "providers/handbrake/live_scan_preset_test.go:25"
 
 [[jobs]]
 id = "scan-main-feature"
@@ -28,7 +28,7 @@ command = "handbrake scan"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:31"
+evidence = "providers/handbrake/live_scan_preset_test.go:33"
 
 # --- Presets ---
 
@@ -42,7 +42,7 @@ command = "handbrake preset list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:54"
+evidence = "providers/handbrake/live_scan_preset_test.go:56"
 
 [[jobs]]
 id = "preset-list-import-file"
@@ -54,7 +54,7 @@ command = "handbrake preset list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:75"
+evidence = "providers/handbrake/live_scan_preset_test.go:77"
 
 [[jobs]]
 id = "preset-list-import-gui"
@@ -66,7 +66,7 @@ command = "handbrake preset list"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:110"
+evidence = "providers/handbrake/live_scan_preset_test.go:112"
 
 [[jobs]]
 id = "preset-export"
@@ -78,7 +78,7 @@ command = "handbrake preset export"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:125"
+evidence = "providers/handbrake/live_scan_preset_test.go:127"
 
 [[jobs]]
 id = "preset-write"
@@ -90,7 +90,7 @@ command = "handbrake preset write"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:143"
+evidence = "providers/handbrake/live_scan_preset_test.go:145"
 
 # --- Encoder capability lists ---
 
@@ -104,7 +104,7 @@ command = "handbrake encoder presets"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:155"
+evidence = "providers/handbrake/live_scan_preset_test.go:157"
 
 [[jobs]]
 id = "encoder-tunes"
@@ -116,7 +116,7 @@ command = "handbrake encoder tunes"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:167"
+evidence = "providers/handbrake/live_scan_preset_test.go:169"
 
 [[jobs]]
 id = "encoder-profiles"
@@ -128,7 +128,7 @@ command = "handbrake encoder profiles"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:179"
+evidence = "providers/handbrake/live_scan_preset_test.go:181"
 
 [[jobs]]
 id = "encoder-levels"
@@ -140,7 +140,7 @@ command = "handbrake encoder levels"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:191"
+evidence = "providers/handbrake/live_scan_preset_test.go:193"
 
 # --- Queue execution ---
 
@@ -154,7 +154,7 @@ command = "handbrake queue run"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_scan_preset_test.go:207"
+evidence = "providers/handbrake/live_scan_preset_test.go:212"
 
 # --- Transcoding: core, destination, source, and video ---
 
@@ -168,7 +168,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:11"
+evidence = "providers/handbrake/live_encode_core_test.go:13"
 
 [[jobs]]
 id = "encode-preset-destination"
@@ -180,7 +180,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:28"
+evidence = "providers/handbrake/live_encode_core_test.go:30"
 
 [[jobs]]
 id = "encode-inline-parameter-sets"
@@ -192,7 +192,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:41"
+evidence = "providers/handbrake/live_encode_core_test.go:44"
 
 [[jobs]]
 id = "encode-destination-disable"
@@ -204,7 +204,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:53"
+evidence = "providers/handbrake/live_encode_core_test.go:58"
 
 [[jobs]]
 id = "encode-chapters"
@@ -216,7 +216,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:63"
+evidence = "providers/handbrake/live_encode_core_test.go:68"
 
 [[jobs]]
 id = "encode-time-range"
@@ -228,7 +228,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:72"
+evidence = "providers/handbrake/live_encode_core_test.go:77"
 
 [[jobs]]
 id = "encode-preview-start"
@@ -240,7 +240,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:81"
+evidence = "providers/handbrake/live_encode_core_test.go:87"
 
 [[jobs]]
 id = "encode-video-quality"
@@ -252,7 +252,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:102"
+evidence = "providers/handbrake/live_encode_core_test.go:109"
 
 [[jobs]]
 id = "encode-video-bitrate-multipass"
@@ -264,7 +264,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:118"
+evidence = "providers/handbrake/live_encode_core_test.go:126"
 
 [[jobs]]
 id = "encode-video-vfr-singlepass"
@@ -276,7 +276,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:131"
+evidence = "providers/handbrake/live_encode_core_test.go:140"
 
 [[jobs]]
 id = "encode-hw-qsv-options"
@@ -288,7 +288,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_core_test.go:146"
+evidence = "providers/handbrake/live_encode_core_test.go:157"
 
 # --- Transcoding: audio ---
 
@@ -302,7 +302,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:26"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:29"
 
 [[jobs]]
 id = "encode-audio-quality-dither"
@@ -314,7 +314,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:44"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:50"
 
 [[jobs]]
 id = "encode-audio-first-naming"
@@ -326,7 +326,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:59"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:69"
 
 # --- Transcoding: picture and geometry ---
 
@@ -340,7 +340,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:77"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:89"
 
 [[jobs]]
 id = "encode-picture-bounds-auto"
@@ -352,7 +352,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:95"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:106"
 
 [[jobs]]
 id = "encode-picture-loose-anamorphic"
@@ -364,7 +364,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:107"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:122"
 
 [[jobs]]
 id = "encode-picture-custom-display"
@@ -376,7 +376,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:121"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:138"
 
 [[jobs]]
 id = "encode-picture-custom-par"
@@ -388,7 +388,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_audio_picture_test.go:135"
+evidence = "providers/handbrake/live_encode_audio_picture_test.go:153"
 
 # --- Transcoding: filters ---
 
@@ -402,7 +402,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:24"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:28"
 
 [[jobs]]
 id = "encode-filters-alt"
@@ -414,7 +414,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:38"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:44"
 
 [[jobs]]
 id = "encode-filters-decomb"
@@ -426,7 +426,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:51"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:59"
 
 [[jobs]]
 id = "encode-filters-disable"
@@ -438,7 +438,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:66"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:76"
 
 # --- Transcoding: subtitles ---
 
@@ -452,7 +452,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:82"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:94"
 
 [[jobs]]
 id = "encode-subtitles-lang-all"
@@ -464,7 +464,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:97"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:111"
 
 [[jobs]]
 id = "encode-subtitles-first-native"
@@ -476,7 +476,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:112"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:127"
 
 [[jobs]]
 id = "encode-subtitles-srt"
@@ -488,7 +488,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:129"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:145"
 
 [[jobs]]
 id = "encode-subtitles-ssa"
@@ -500,7 +500,7 @@ command = "handbrake encode"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "1.11.2"
-evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:145"
+evidence = "providers/handbrake/live_encode_filters_subtitles_test.go:162"
 
 # --- Internal tuning flags ---
 

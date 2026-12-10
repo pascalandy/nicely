@@ -1,6 +1,7 @@
 package client
 
 import (
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -84,7 +85,7 @@ func ValidateCommaChoices(field, value string, allowed []string) error {
 
 func ValidateRate(value string) error {
 	v, err := strconv.ParseFloat(value, 64)
-	if err != nil || v < 1 || v > 1000 {
+	if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 1 || v > 1000 {
 		return &UsageError{
 			Name: "rate", HintKey: "range",
 			HintData: map[string]any{"Min": "1", "Max": "1000"},
@@ -97,12 +98,25 @@ func ValidateRate(value string) error {
 func ValidateDRC(value string) error {
 	for part := range strings.SplitSeq(value, ",") {
 		v, err := strconv.ParseFloat(strings.TrimSpace(part), 64)
-		if err != nil || v < 1.0 || v > 4.0 {
+		if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 1.0 || v > 4.0 {
 			return &UsageError{
 				Name: "drc", HintKey: "range",
 				HintData: map[string]any{"Min": "1.0", "Max": "4.0"},
 				Reason:   "drc must be between 1.0 and 4.0",
 			}
+		}
+	}
+	return nil
+}
+
+func ValidateCommaFloats(field, value string) error {
+	if strings.TrimSpace(value) == "" {
+		return &UsageError{Name: field, HintKey: "required", Reason: field + " is empty"}
+	}
+	for part := range strings.SplitSeq(value, ",") {
+		v, err := strconv.ParseFloat(strings.TrimSpace(part), 64)
+		if err != nil || math.IsNaN(v) || math.IsInf(v, 0) {
+			return &UsageError{Name: field, HintKey: "number", Reason: field + " must contain finite numbers"}
 		}
 	}
 	return nil
