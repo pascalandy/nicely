@@ -112,11 +112,14 @@ func TestLiveReviewFixesS1ToS9(t *testing.T) {
 	}
 	r.fail(t, "FFMPEG_ERROR_RATE_EXCEEDED", 1, "verify", multi, "--strict-error")
 
-	// S7: dry-run rejects invalid mux stream-codec, clock ranges, fractional-only clock, and sub-microsecond stats-period.
+	// S7 & S10: dry-run rejects invalid mux stream-codec, clock ranges/widths, fractional-only clock, and sub-microsecond stats-period.
 	r.fail(t, "USAGE_INVALID", 2, "mux", r.path("invalid.mkv"), liveFlag("input", mp4), "--stream-codec=nonsense", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("baddur.mp4"), "--duration=nonsense", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badclk.mp4"), "--duration=00:99:00", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badfrac.mp4"), "--duration=00:00:.5", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "generate", r.path("wide-sec.mkv"), "--video-source=testsrc2=size=32x32:rate=10:duration=0.6", "--video-codec=ffv1", "--duration=00:00:000.5", "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "generate", r.path("wide-min.mkv"), "--video-source=testsrc2=size=32x32:rate=10:duration=0.6", "--video-codec=ffv1", "--duration=00:000:00.5", "--dry-run")
+	r.ffmpeg(t, "generate", r.path("one-digit.mkv"), "--video-source=testsrc2=size=32x32:rate=10:duration=0.6", "--video-codec=ffv1", "--duration=00:00:0.5", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badsp.mp4"), "--stats-period=-1", "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badsp-us.mp4"), "--stats-period=0.1us", "--dry-run")
 

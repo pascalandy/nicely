@@ -164,12 +164,12 @@ func TestFramePatternUnescapesDoublePercent(t *testing.T) {
 }
 
 func TestValidateDuration(t *testing.T) {
-	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "1.", "100ms", "250us", "1.5s", "00:00:01.5", "00:00:0.5", "00:00:01.", "01:30", "100:00:00", "00:59:59.999"} {
+	for _, valid := range []string{"", "0", "0.5", "-0.5", "+12", "125", "100000", "1.", "100ms", "250us", "1.5s", "00:00:01.5", "00:00:0.5", "0:0:0.5", "00:00:01.", "01:30", "100:00:00", "9999:00:00.5", "00:59:59.999"} {
 		if err := ValidateDuration(valid, "duration"); err != nil {
 			t.Fatalf("expected duration %q valid, got %v", valid, err)
 		}
 	}
-	for _, bad := range []string{"nonsense", "notatime", "--5", ".", ".5", "00:00:.5", "1:2:3:4", "10m", "1:xx", "00:99:00", "00:00:60", "99:00"} {
+	for _, bad := range []string{"nonsense", "notatime", "--5", ".", ".5", "00:00:.5", "00:00:000.5", "00:000:00.5", "000:00.5", "00:000.5", "10000:00:00.5", "1:2:3:4", "10m", "1:xx", "00:99:00", "00:00:60", "99:00"} {
 		if err := ValidateDuration(bad, "duration"); err == nil {
 			t.Fatalf("expected duration %q invalid", bad)
 		}

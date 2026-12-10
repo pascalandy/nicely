@@ -88,7 +88,7 @@ func parseSexagesimalMicros(s string) (int64, bool) {
 	}
 	var hours int64
 	if len(parts) == 3 {
-		if !allDigits(parts[0]) {
+		if len(parts[0]) > 4 || !allDigits(parts[0]) {
 			return 0, false
 		}
 		h, err := strconv.ParseInt(parts[0], 10, 64)
@@ -98,7 +98,7 @@ func parseSexagesimalMicros(s string) (int64, bool) {
 		hours = h
 	}
 	minPart := parts[len(parts)-2]
-	if !allDigits(minPart) {
+	if len(minPart) > 2 || !allDigits(minPart) {
 		return 0, false
 	}
 	mins, err := strconv.ParseInt(minPart, 10, 64)
@@ -107,7 +107,7 @@ func parseSexagesimalMicros(s string) (int64, bool) {
 	}
 	secPart := parts[len(parts)-1]
 	whole, _, _ := strings.Cut(secPart, ".")
-	if !allDigits(whole) {
+	if len(whole) > 2 || !allDigits(whole) {
 		return 0, false
 	}
 	secs, err := strconv.ParseInt(whole, 10, 64)
