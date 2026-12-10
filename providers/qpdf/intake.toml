@@ -1,0 +1,175 @@
+# Intake record for qpdf (12.4.2).
+# Facts come from the live qpdf 12.4.2 binary, its 20 --help topics, and qpdf(1).
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and package: qpdf 12.4.2 lives at /usr/bin/qpdf. Companion executables fix-qdf and zlib-flate are separate tools outside providers/qpdf."
+source = "qpdf --version and pacman -Ql qpdf"
+revision = "qpdf 12.4.2"
+read = "stdout of qpdf --version and pacman -Ql qpdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Help surface: qpdf --help=all documents 140 unique long flags across 20 topics (add-attachment, advanced-control, attachments, completion, copy-attachments, encryption, exit-status, general, global, help, inspection, json, modification, overlay-underlay, page-ranges, page-selection, pdf-dates, testing, transformation, usage) and zero short flags."
+source = "qpdf --help and qpdf --help=all"
+revision = "qpdf 12.4.2"
+read = "all 20 --help=<topic> pages and --help=all"
+
+[[facts]]
+kind = "sourced"
+statement = "Effects: qpdf reads a local PDF file (or --empty / --json-input) and writes a local output file or stdout (-). It cannot read PDF input from stdin. --replace-input overwrites the input file in place. --show-attachment writes binary attachment bytes to stdout. --json-stream-data=file writes stream sidecar files."
+source = "qpdf --help=usage, --help=inspection, --help=json, and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "USAGE, INSPECTION, and JSON sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 means clean success; 1 is unused by qpdf; 2 means errors detected; 3 means warnings detected unless --warning-exit-0 is passed. --no-warn hides warning text without changing exit code 3."
+source = "qpdf --help=exit-status and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "EXIT-STATUS section and --help=exit-status"
+
+[[facts]]
+kind = "sourced"
+statement = "Probe exit codes (exit-lies gap): --is-encrypted exits 0 when encrypted and 2 with empty stderr when not encrypted. --requires-password exits 0 when another password is required, 2 with empty stderr when not encrypted, and 3 with empty stderr when encrypted and the supplied password matches."
+source = "qpdf --help=inspection and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "--is-encrypted and --requires-password entries"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON contract: --json outputs serial version 2 with top-level keys version, parameters, pages, pagelabels, acroform, attachments, encrypt, outlines, and qpdf. --json-output defaults to key qpdf and stream-data inline. --json-input creates a PDF from qpdf JSON and --update-from-json updates an existing PDF."
+source = "qpdf --help=json and qpdf --json-help"
+revision = "qpdf 12.4.2"
+read = "--help=json and --json-help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded numeric and enum options: --compression-level is 1..9; --jpeg-quality is 0..100 (requires --optimize-images); --object-streams is preserve|disable|generate; --stream-data is compress|preserve|uncompress; --decode-level is none|generalized|specialized|all; --rotate angle is 0|90|180|270 with optional +/- and :page-range; --flatten-annotations is all|print|screen; --remove-unreferenced-resources is auto|yes|no; --password-mode is auto|bytes|hex-bytes|unicode; --json-stream-data is none|inline|file."
+source = "qpdf --help=transformation, --help=modification, --help=advanced-control, and --help=json"
+revision = "qpdf 12.4.2"
+read = "option definitions in transformation, modification, advanced-control, and json topics"
+
+[[facts]]
+kind = "sourced"
+statement = "Encryption options and doc discrepancy: --help=--bits erroneously lists 48 instead of 40, while --help=encryption and live qpdf accept only --bits={40|128|256}. 40-bit supports only --annotate, --extract, --modify, --print (y/n). 128/256-bit add --accessibility, --assemble, --form, --modify-other (y/n), --modify=none|assembly|form|annotate|all, --print=none|low|full, --cleartext-metadata. 128-bit adds --use-aes and --force-V4. 256-bit adds --allow-insecure and deprecated --force-R5. 40-bit and 128-bit RC4 require --allow-weak-crypto."
+source = "qpdf --help=encryption and qpdf --help=--bits"
+revision = "qpdf 12.4.2"
+read = "encryption topic and --help=--bits"
+
+[[facts]]
+kind = "sourced"
+statement = "Deprecated and synonym flags: --force-R5 is explicitly marked deprecated. --preserve-unreferenced-resources is a documented synonym for --remove-unreferenced-resources=no."
+source = "qpdf --help=encryption and qpdf --help=transformation"
+revision = "qpdf 12.4.2"
+read = "--force-R5 and --preserve-unreferenced-resources entries"
+
+[[facts]]
+kind = "sourced"
+statement = "Upkeep and testing flags: --help, --version, --copyright, --show-crypto, --zopfli, --json-help, --job-json-help, --completion-bash, and --completion-zsh are tool upkeep. --linearize-pass1, --report-memory-usage, --static-aes-iv, --static-id, and --test-json-schema are documented under --help=testing for automated tests of qpdf itself. --job-json-file duplicates CLI flag invocation via JSON."
+source = "qpdf --help=help, --help=completion, --help=testing, and --help=usage"
+revision = "qpdf 12.4.2"
+read = "help, completion, testing, and usage topics"
+
+[[facts]]
+kind = "sourced"
+statement = "Resource limits: --global scopes --max-stream-filters (default 25), --parser-max-container-size (default 4294967295), --parser-max-container-size-damaged (default 5000), --parser-max-errors (default 15, 0 unlimited), --parser-max-nesting (default 499, unaffected by --no-default-limits), and --no-default-limits. --keep-files-open-threshold defaults to 200. --ii-min-bytes defaults to 1024."
+source = "qpdf --help=global, --help=general, and --help=transformation"
+revision = "qpdf 12.4.2"
+read = "global, general, and transformation topics"
+
+[[facts]]
+kind = "sourced"
+statement = "Passwords and non-interactive use: qpdf has no interactive prompt. --password-file reads the password from the first line of a file. @- reads arguments from stdin and must not be passed by an unattended wrapper."
+source = "qpdf --help=general and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "--password-file and USAGE sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Manual example calls: qpdf in.pdf --pages . a.pdf b.pdf 1-z:even -- out.pdf and qpdf --empty --pages a.pdf b.pdf --password=x z-1 c.pdf 3,6."
+source = "qpdf --help=page-selection and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "page-selection topic and PAGE-SELECTION section"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: no-machine-output applies to human text modes (--check, --list-attachments, --show-*) and is compensated by typed client parsers returning RUNTIME on drift; exit-lies applies to --is-encrypted, --requires-password, and exit 3 warnings and is compensated in the client exit mapper; no-finish-check on writes is mitigated by dry-run checks, atomic temp-file writes where possible, and --force on overwrite/replace-input. No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
+source = "qpdf --help=all and qpdf(1)"
+revision = "qpdf 12.4.2"
+read = "all 20 help topics and EXIT-STATUS section"
+
+[[facts]]
+kind = "sourced"
+statement = "Known failure stderr patterns: missing file prints 'No such file or directory'; wrong or missing password prints 'invalid password'; damaged non-PDF prints 'unable to find trailer dictionary' or 'file is damaged'; out-of-range pages print 'out of range' or 'parsing numeric range'; missing attachment prints 'attachment ... not found'; invalid JSON prints 'errors found in JSON'; weak crypto prints 'refusing to write a file with weak crypto'; same input/output prints 'input file and output file are the same'; invalid options print 'invalid parameter' or 'unrecognized argument' or 'must be given as'."
+source = "live qpdf 12.4.2 probes and qpdf --help=exit-status"
+revision = "qpdf 12.4.2"
+read = "live stderr outputs captured in experiments below"
+
+[[experiments]]
+command = "qpdf --version"
+result = "exit 0; stdout: qpdf version 12.4.2"
+
+[[experiments]]
+command = "qpdf --empty --json"
+result = "exit 0; stdout: JSON object with version 2 and keys version, parameters, pages, pagelabels, acroform, attachments, encrypt, outlines, qpdf"
+
+[[experiments]]
+command = "qpdf --empty --check"
+result = "exit 2; stderr: ERROR: file does not contain any pages / qpdf: errors detected"
+
+[[experiments]]
+command = "qpdf --empty --is-encrypted"
+result = "exit 2; empty stdout and stderr (not encrypted)"
+
+[[experiments]]
+command = "qpdf --empty --requires-password"
+result = "exit 2; empty stdout and stderr (not encrypted)"
+
+[[experiments]]
+command = "qpdf enc.pdf --is-encrypted && qpdf enc.pdf --requires-password"
+result = "both exit 0 with empty stdout and stderr; with valid --password, --requires-password exits 3 with empty stdout and stderr"
+
+[[experiments]]
+command = "qpdf enc.pdf --check && qpdf enc.pdf --password=wrong --check"
+result = "both exit 2; stderr: qpdf: <file>: invalid password"
+
+[[experiments]]
+command = "qpdf missing.pdf --check"
+result = "exit 2; stderr: qpdf: open missing.pdf: No such file or directory"
+
+[[experiments]]
+command = "qpdf bad.pdf --check"
+result = "exit 2; stderr: WARNING: ... file is damaged ... qpdf: <file>: unable to find trailer dictionary while recovering damaged file"
+
+[[experiments]]
+command = "qpdf blank.pdf --pages . 1-99 -- out.pdf"
+result = "exit 2; stderr: qpdf: parsing numeric range for blank.pdf: error at * in numeric range *1-99: number 99 out of range"
+
+[[experiments]]
+command = "qpdf blank.pdf --show-attachment=missing-key"
+result = "exit 2; stderr: qpdf: attachment missing-key not found"
+
+[[experiments]]
+command = "qpdf blank.pdf --show-object=999,0"
+result = "exit 0; stdout: null"
+
+[[experiments]]
+command = "qpdf --json-input bad.json out.pdf"
+result = "exit 2; stderr: qpdf: bad.json: errors found in JSON"
+
+[[experiments]]
+command = "qpdf blank.pdf --rotate=45 out.pdf"
+result = "exit 2; stderr: qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45"
+
+[[experiments]]
+command = "qpdf blank.pdf --encrypt --user-password=a --owner-password=b --bits=40 -- out.pdf"
+result = "exit 2; stderr: qpdf: refusing to write a file with weak crypto"
+
+[[experiments]]
+command = "qpdf blank.pdf --encrypt --user-password=a --owner-password=b --bits=48 -- out.pdf"
+result = "exit 2; stderr: qpdf: --bits must be given as --bits={128,256,40}"
+
+[[experiments]]
+command = "qpdf blank.pdf blank.pdf"
+result = "exit 2; stderr: qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file"
