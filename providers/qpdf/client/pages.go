@@ -33,6 +33,7 @@ type PageSplitReq struct {
 type SplitResult struct {
 	Files    []string
 	Warnings []string
+	Progress []string
 }
 
 type PageRotateReq struct {
@@ -116,6 +117,9 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	if req.Output == "" {
 		return SplitResult{}, missing("output")
 	}
+	if err := validateWritePaths(req.Input, req.Output); err != nil {
+		return SplitResult{}, err
+	}
 	if req.PagesPerFile < 0 {
 		return SplitResult{}, nonNegativeError("split-pages")
 	}
@@ -133,29 +137,32 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	if err != nil {
 		return SplitResult{}, err
 	}
-	return SplitResult{Files: files, Warnings: warnings}, nil
+	return SplitResult{Files: files, Warnings: warnings, Progress: writeProgress(req.Common, req.Output, raw.stdout)}, nil
 }
 
 func splitFiles(text, output string) ([]string, error) {
 	prefix, suffix := splitTemplate(fileArg(output))
-	marker := "\nqpdf: wrote file " + prefix
-	files := []string{}
+	originalPrefix, originalSuffix := splitTemplate(output)
+	const marker = "\nqpdf: wrote file "
+	var files []string
 	text = "\n" + text
 	for {
 		_, rest, found := strings.Cut(text, marker)
 		if !found {
-			if len(files) == 0 {
-				return nil, malformed("split output")
-			}
-			return files, nil
+			break
 		}
-		pageRange, _, complete := strings.Cut(rest, suffix+"\n")
-		if complete && splitRange(pageRange) {
-			originalPrefix, originalSuffix := splitTemplate(output)
-			files = append(files, originalPrefix+pageRange+originalSuffix)
+		path, matchesPrefix := strings.CutPrefix(rest, prefix)
+		pageRange, remaining, complete := strings.Cut(path, suffix+"\n")
+		if !matchesPrefix || !complete || !splitRange(pageRange) {
+			return nil, malformed("split output")
 		}
-		text = rest
+		files = append(files, originalPrefix+pageRange+originalSuffix)
+		text = "\n" + remaining
 	}
+	if len(files) == 0 {
+		return nil, malformed("split output")
+	}
+	return files, nil
 }
 
 func splitTemplate(path string) (string, string) {

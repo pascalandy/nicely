@@ -630,7 +630,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:18"
+evidence = "providers/qpdf/live_tuning_test.go:20"
 
 [[jobs]]
 id = "tuning-password-hex"
@@ -642,7 +642,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:27"
+evidence = "providers/qpdf/live_tuning_test.go:29"
 
 [[jobs]]
 id = "tuning-recovery-controls"
@@ -654,7 +654,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:41"
+evidence = "providers/qpdf/live_tuning_test.go:43"
 
 [[jobs]]
 id = "tuning-global-limits"
@@ -666,7 +666,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:52"
+evidence = "providers/qpdf/live_tuning_test.go:54"
 
 [[jobs]]
 id = "tuning-global-no-default-limits"
@@ -678,7 +678,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:64"
+evidence = "providers/qpdf/live_tuning_test.go:81"
 
 [[jobs]]
 id = "tuning-file-handles"
@@ -690,7 +690,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:74"
+evidence = "providers/qpdf/live_tuning_test.go:91"
 
 [[jobs]]
 id = "tuning-deterministic-id"
@@ -702,7 +702,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:88"
+evidence = "providers/qpdf/live_tuning_test.go:105"
 
 [[jobs]]
 id = "tuning-diagnostics"
@@ -714,7 +714,7 @@ wave = 1
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:101"
+evidence = "providers/qpdf/live_tuning_test.go:143"
 
 # --- Out of scope ---
 
@@ -824,7 +824,7 @@ use = "report peak memory usage on qpdf runs"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:154"
+evidence = "providers/qpdf/live_tuning_test.go:196"
 
 [[jobs]]
 id = "tuning-static-aes-iv"
@@ -848,7 +848,7 @@ use = "write a fixed document ID for repeatable PDF output"
 status = "tested"
 owner = "orchestrator"
 tool_version = "12.4.2"
-evidence = "providers/qpdf/live_tuning_test.go:137"
+evidence = "providers/qpdf/live_tuning_test.go:179"
 
 [[jobs]]
 id = "json-test-schema"

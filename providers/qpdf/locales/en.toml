@@ -658,6 +658,14 @@ other = "qpdf could not read the JSON input."
 description = "Fix for invalid qpdf JSON input."
 other = "Use a valid qpdf JSON document, such as one saved with ncly qpdf json write."
 
+["qpdf.error.json_schema"]
+description = "qpdf generated JSON that failed its schema test."
+other = "The exported JSON failed qpdf's schema test."
+
+["qpdf.hint.json_schema"]
+description = "What to inspect after exported JSON fails qpdf's schema test."
+other = "Run ncly qpdf check on the input PDF and review the JSON export options."
+
 ["qpdf.error.weak_crypto"]
 description = "Legacy encryption was requested without permission."
 other = "qpdf refused to use legacy RC4 encryption."
@@ -823,12 +831,20 @@ description = "Fix for an invalid PDF version."
 other = "Use major.minor or major.minor.extension, such as 1.7 or 1.7.8."
 
 ["qpdf.warning.reported"]
-description = "Successful qpdf operation with warnings. Count is the number of diagnostic lines retained."
+description = "Successful qpdf operation with suppressed or redacted warnings."
 other = "qpdf completed with warnings."
 
+["qpdf.warning.detail"]
+description = "Successful qpdf operation with diagnostic detail from qpdf."
+other = "qpdf completed with warnings.\n{{.Detail}}"
+
 ["qpdf.warning.hint"]
-description = "What to inspect after qpdf reports a warning."
-other = "Use ncly qpdf check to examine the PDF structure."
+description = "What to inspect after a command other than check reports warnings."
+other = "Run ncly qpdf check to inspect the reported warnings."
+
+["qpdf.warning.check_hint"]
+description = "What to do after qpdf check reports warnings."
+other = "Inspect the reported warnings and rewrite the PDF with ncly qpdf rewrite."
 
 ["qpdf.confirm.required"]
 description = "A non-interactive call lacks permission for a removal or overwrite."
@@ -1005,3 +1021,23 @@ other = "First-pass output"
 ["qpdf.text.memory_usage"]
 description = "Peak memory use reported by qpdf. Value is the number qpdf reports."
 other = "Peak memory usage {{.Value}}."
+
+["qpdf.hint.distinct_input_output"]
+description = "Fix when qpdf input and output refer to the same file."
+other = "Choose a separate output, or use ncly qpdf rewrite with --replace-input and --force to overwrite the input."
+
+["qpdf.hint.output_file"]
+description = "Fix when the output path names stdout or a non-regular file."
+other = "Give the path of a regular local output file."
+
+["qpdf.hint.argfile_line"]
+description = "Fix when a password-protected qpdf call has an argument that spans lines."
+other = "Remove line breaks from arguments when the command reads a password."
+
+["qpdf.flag.page_source_range"]
+description = "Help for the range of a single --source file."
+other = "Select pages from a single --source"
+
+["qpdf.hint.page_source_range"]
+description = "Fix when a range is supplied without exactly one source."
+other = "Use --range with one --source. Use --source-spec to set ranges for multiple files."

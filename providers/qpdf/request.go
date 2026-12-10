@@ -202,19 +202,20 @@ func (r *request) checkFiles() {
 		if r.err != nil {
 			return
 		}
-		info, err := os.Stat(file.path)
-		switch {
-		case errors.Is(err, os.ErrNotExist):
-			r.reject(&client.FileNotFoundError{Path: file.path})
-		case err != nil || !info.Mode().IsRegular():
-			r.invalid(file.field, "regular")
-		}
+		r.reject(client.ValidateInputFile(file.path, file.field))
 	}
 }
 
 func (r *request) checkOutput() {
 	if r.output == "" {
 		r.invalid("output", "required")
+		return
+	}
+	r.reject(client.ValidateOutputFile(r.output, "output"))
+	if !r.is("replace-input") {
+		r.reject(client.ValidateDistinctPaths(r.input, r.output, "output"))
+	}
+	if r.err != nil {
 		return
 	}
 	if _, _, placeholder := strings.Cut(outputDir(r.output), "%d"); r.split && placeholder {
@@ -226,6 +227,7 @@ func (r *request) checkOutput() {
 	}
 	conflict := r.existingOutput(r.output, "output")
 	if r.pass1 != "" && r.outputDirectory(r.pass1, "pass1-output") {
+		r.reject(client.ValidateOutputFile(r.pass1, "pass1-output"))
 		r.reject(client.ValidateDistinctPaths(r.input, r.pass1, "pass1-output"))
 		r.reject(client.ValidateDistinctPaths(r.output, r.pass1, "pass1-output"))
 		conflict = r.existingOutput(r.pass1, "pass1-output") || conflict

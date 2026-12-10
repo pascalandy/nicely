@@ -23,9 +23,14 @@ func selectPages(r *request) execution {
 	if len(sources) != 0 && len(specs) != 0 {
 		r.invalid("source-spec", "page_sources")
 	}
+	pageRange, hasRange := r.call.Flags["range"]
+	if hasRange && (len(sources) != 1 || len(specs) != 0) {
+		r.invalid("range", "page_source_range")
+	}
+	r.pageRange("range", pageRange)
 	var pages []client.PageSource
 	for _, path := range sources {
-		pages = append(pages, r.pageSource(sourceSpec{File: path}))
+		pages = append(pages, r.pageSource(sourceSpec{File: path, Range: pageRange}))
 	}
 	for _, spec := range specs {
 		var source sourceSpec
@@ -77,7 +82,11 @@ func splitPages(r *request) execution {
 		for _, file := range result.Files {
 			lines = append(lines, display(file))
 		}
-		return report{fields{"files": result.Files}, lines, result.Warnings}, err
+		data := fields{"files": result.Files}
+		if len(result.Progress) > 0 {
+			data["progress"] = result.Progress
+		}
+		return report{data, lines, result.Warnings}, err
 	}
 }
 

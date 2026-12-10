@@ -1,6 +1,9 @@
 package qpdf
 
-import "testing"
+import (
+	"bytes"
+	"testing"
+)
 
 func TestLiveFileNotFound(t *testing.T) {
 	r := newLiveRun(t)
@@ -82,4 +85,24 @@ func TestLiveDoctorPrerequisiteMissing(t *testing.T) {
 	if got.OK || len(got.Errors) != 0 || len(got.Checks) != 1 || got.Checks[0].Code != "PREREQ_MISSING" {
 		t.Fatalf("expected one PREREQ_MISSING doctor check: %s", out)
 	}
+}
+
+func TestLiveRecoveryWarningsBeforeTerminalErrors(t *testing.T) {
+	r := newLiveRun(t)
+	damaged := r.damagedXrefPDF(t, r.pdf(t))
+	out := r.path("unused.pdf")
+	r.fail(t, "USAGE_INVALID", 2, "page", "select", damaged, out, "--source", ".", "--range", "1-99")
+	r.fail(t, "QPDF_ATTACHMENT_NOT_FOUND", 2, "attachment", "export", damaged, out, "--attachment-id=nope")
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", damaged, "--suppress-recovery")
+}
+
+func TestLiveMissingRoot(t *testing.T) {
+	r := newLiveRun(t)
+	data := liveReadFile(t, r.pdf(t))
+	damaged := bytes.Replace(data, []byte("\n1 0 obj\n"), []byte("\n0 0 obj\n"), 1)
+	if bytes.Equal(damaged, data) {
+		t.Fatal("fixture lacks object 1")
+	}
+	pdf := liveWriteFile(t, r.path("missing-root.pdf"), damaged)
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", pdf, "--suppress-recovery")
 }

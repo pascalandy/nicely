@@ -93,7 +93,7 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 	if req.StreamPrefix != "" && req.StreamData != "file" {
 		return WriteResult{}, &UsageError{Name: "json-stream-prefix", Reason: "a stream prefix requires json-stream-data=file"}
 	}
-	args = valueArg(args, "json-stream-prefix", req.StreamPrefix)
+	args = valueArg(args, "json-stream-prefix", fileArg(req.StreamPrefix))
 	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
 	if req.StreamData == "file" {
 		return c.writeWithSidecars(ctx, write, args)
@@ -109,7 +109,7 @@ func (c *Client) JSONUpdate(ctx context.Context, req JSONUpdateReq) (WriteResult
 	if req.JSON == "" {
 		return WriteResult{}, missing("json")
 	}
-	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+req.JSON)
+	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+fileArg(req.JSON))
 }
 
 func jsonArgs(name string, version int, keys, objects []string, streamData, decodeLevel string, allowFile bool) ([]string, error) {

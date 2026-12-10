@@ -205,3 +205,19 @@ result = "Linearization exits 0. The first pass contains a PDF header and debug 
 [[experiments]]
 command = "qpdf blank.pdf --static-id --static-aes-iv --encrypt --user-password=a --owner-password=b --bits=256 -- one.pdf"
 result = "Two runs produce the same 16-byte IV but different ciphertext. Both static flags yield byte-identical 128-bit AES outputs across two runs."
+
+[[experiments]]
+command = "qpdf missing-root.pdf --check --suppress-recovery"
+result = "Replace catalog header '1 0 obj' with '0 0 obj' at the same offset. Exit 2 follows a warning and 'qpdf: missing-root.pdf: unable to find /Root dictionary'."
+
+[[experiments]]
+command = "qpdf plain.pdf --json-output=2 --test-json-schema --json-stream-data=inline"
+result = "Exit 0. Stderr says \"QPDFJob didn't create JSON that complies with its own rules.\" The schema expects the missing top-level keys parameters and version."
+
+[[experiments]]
+command = "qpdf filters.pdf --check [--global --no-default-limits --]"
+result = "A page stream with 26 nested FlateDecode filters exceeds the default of 25. The default check exits 2. Disabling default limits permits decoding."
+
+[[experiments]]
+command = "qpdf damaged-xref.pdf --no-warn --warning-exit-0 --progress --verbose progress.pdf"
+result = "Exit 0 and empty stderr. Stdout includes 'qpdf: progress.pdf: write progress: 0%' and 'qpdf: progress.pdf: write progress: 100%'."

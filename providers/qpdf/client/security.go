@@ -2,7 +2,6 @@ package client
 
 import (
 	"context"
-	"os"
 	"strconv"
 )
 
@@ -168,7 +167,7 @@ func (c *Client) CopyEncryption(ctx context.Context, req CopyEncryptionReq) (Wri
 	if req.Source == "" {
 		return WriteResult{}, missing("source")
 	}
-	args, err := passwordArg([]string{"--copy-encryption=" + req.Source}, "encryption-file-password", req.SourcePasswordFile)
+	args, err := passwordArg([]string{"--copy-encryption=" + fileArg(req.Source)}, "encryption-file-password", req.SourcePasswordFile)
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -189,16 +188,22 @@ func (c *Client) LinearizeWithPass1(ctx context.Context, req SimpleWriteReq, pas
 			return WriteResult{}, err
 		}
 	}
-	temp, err := stageOutput(pass1)
+	if err := ValidateOutputFile(pass1, "pass1-output"); err != nil {
+		return WriteResult{}, err
+	}
+	staged, err := stageOutput(pass1)
 	if err != nil {
 		return WriteResult{}, err
 	}
-	defer func() { _ = os.Remove(temp) }()
-	result, err := c.write(ctx, req, "--linearize", "--linearize-pass1="+temp)
+	defer staged.cleanup()
+	if err := staged.closeForQPDF(); err != nil {
+		return WriteResult{}, err
+	}
+	result, err := c.write(ctx, req, "--linearize", "--linearize-pass1="+fileArg(staged.file.Name()))
 	if err != nil {
 		return WriteResult{}, err
 	}
-	if err := publishOutput(temp, pass1); err != nil {
+	if err := staged.publish(); err != nil {
 		return WriteResult{}, err
 	}
 	result.Pass1Output = pass1
