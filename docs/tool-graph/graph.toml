@@ -17,8 +17,9 @@ notes = [
 [tool.ffmpeg]
 kind = "cli"
 collections = ["video", "audio", "image", "movie"]
-evidence = "brew 1,788,526 (#5)"
-status = "candidate"
+evidence = "brew 1,788,526 (#5); provider: `ncly ffmpeg`"
+status = "distilled"
+provider = "ffmpeg"
 access = "open"
 
 [tool.ffmpeg.install.macos]
