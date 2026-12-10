@@ -23,6 +23,8 @@ func TestLiveInvalidPDF(t *testing.T) {
 	r.fail(t, "QPDF_INVALID_PDF", 2, "inspect", "page-count", pdf)
 	tricky := liveWriteFile(t, r.path("invalid password.pdf"), []byte("this file has no PDF header"))
 	r.fail(t, "QPDF_INVALID_PDF", 2, "check", tricky)
+	missingName := liveWriteFile(t, r.path("No such file or directory.pdf"), []byte("this file has no PDF header"))
+	r.fail(t, "QPDF_INVALID_PDF", 2, "check", missingName)
 }
 
 func TestLiveAttachmentNotFound(t *testing.T) {
@@ -37,6 +39,8 @@ func TestLiveInvalidJSON(t *testing.T) {
 	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "create", bad, r.path("invalid.pdf"))
 	malformed := liveWriteFile(t, r.path("malformed.json"), []byte(`{"a": garbage}`))
 	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "create", malformed, r.path("malformed.pdf"))
+	trickyJSON := liveWriteFile(t, r.path("while recovering damaged file.json"), []byte(`{"a": garbage}`))
+	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "create", trickyJSON, r.path("tricky-json.pdf"))
 	damaged := r.damagedXrefPDF(t, r.pdf(t))
 	r.fail(t, "QPDF_INVALID_JSON", 2, "json", "update", damaged, r.path("updated.pdf"), liveFlag("json-file", malformed))
 }

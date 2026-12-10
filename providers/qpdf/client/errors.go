@@ -29,25 +29,29 @@ var stderrPatterns = []struct {
 	exitZero  bool
 }{
 	// intake.toml: missing-file experiment.
-	{func(s string) bool { return strings.Contains(s, "No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, ": No such file or directory") }, func(s string) error { return &FileNotFoundError{Reason: s} }, false, false},
 	// intake.toml: wrong-password experiment.
 	{func(s string) bool { return strings.HasSuffix(s, ": invalid password") }, func(s string) error { return &InvalidPasswordError{s} }, false, false},
 	// intake.toml: damaged-file experiment.
-	{func(s string) bool { return strings.Contains(s, "unable to find trailer dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	{func(s string) bool {
+		return strings.HasSuffix(s, ": unable to find trailer dictionary while recovering damaged file")
+	}, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-no-pages.pdf experiment.
-	{func(s string) bool { return strings.Contains(s, "while recovering damaged file") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, " while recovering damaged file") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing-root.pdf with --suppress-recovery.
-	{func(s string) bool { return strings.Contains(s, "unable to find /Root dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, ": unable to find /Root dictionary") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: damaged-xref.pdf with --suppress-recovery.
-	{func(s string) bool { return strings.Contains(s, "can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, ": can't find startxref") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: xref-stream.pdf with --ignore-xref-streams.
-	{func(s string) bool { return strings.Contains(s, "xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, ": xref not found") }, func(s string) error { return &InvalidPDFError{s} }, false, false},
 	// intake.toml: missing attachment experiment.
-	{func(s string) bool { return strings.Contains(s, "attachment ") && strings.Contains(s, " not found") }, func(s string) error { return &AttachmentNotFoundError{s} }, false, false},
+	{func(s string) bool {
+		return strings.HasPrefix(s, "qpdf: attachment ") && strings.HasSuffix(s, " not found")
+	}, func(s string) error { return &AttachmentNotFoundError{s} }, false, false},
 	// intake.toml: invalid JSON experiment.
-	{func(s string) bool { return strings.Contains(s, "errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
+	{func(s string) bool { return strings.HasSuffix(s, ": errors found in JSON") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
 	// intake.toml: malformed JSON syntax experiment.
-	{func(s string) bool { return strings.Contains(s, "JSON: offset") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
+	{func(s string) bool { return strings.Contains(s, ": JSON: offset ") }, func(s string) error { return &InvalidJSONError{s} }, false, false},
 	// intake.toml: JSON schema mismatch with exit 0.
 	{func(s string) bool { return s == "QPDFJob didn't create JSON that complies with its own rules." }, func(s string) error { return &InvalidJSONError{s} }, false, true},
 	// intake.toml: weak crypto experiment.
