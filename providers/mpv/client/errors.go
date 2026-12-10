@@ -43,11 +43,10 @@ var diagnosticPatterns = []diagnosticRule{
 		makeError: func(s string) error { return &CodecNotFoundError{Reason: s} },
 		onExit0:   true,
 	},
-	// intake.toml: unknown container format experiment (--of=nosuchfmt).
+	// intake.toml: unknown container format experiment (--o=enc-badfmt.bin --of=nosuchfmt exits 1).
 	{
 		match:     func(s string) bool { return s == "[encode] format not found" },
 		makeError: func(s string) error { return &FormatNotFoundError{Reason: s} },
-		onExit0:   true,
 	},
 	// intake.toml: unknown AVOption experiment (--ovcopts=badopt=1 / --oacopts=badopt=1; exit-lies on exit 0).
 	{

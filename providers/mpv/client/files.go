@@ -205,7 +205,7 @@ func stageOutput(dest string) (*stagedOutput, error) {
 func openStagedFile(dir, ext string) (*os.File, error) {
 	for range 10 {
 		candidate := filepath.Join(dir, ".ncly-mpv-"+rand.Text()+ext)
-		file, err := os.OpenFile(candidate, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		file, err := os.OpenFile(candidate, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
 		if !errors.Is(err, os.ErrExist) {
 			return file, err
 		}

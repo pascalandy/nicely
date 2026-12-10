@@ -29,8 +29,13 @@ func TestLiveErrorsAllOwnCodes(t *testing.T) {
 	r.fail(t, client.CodeCodecNotFound, 2, "encode", sample, r.path("bad-ovc.mkv"), "--video-codec", "nosuchcodec")
 	r.fail(t, client.CodeCodecNotFound, 2, "encode", sample, r.path("bad-oac.mkv"), "--audio-codec", "nosuchaudiocodec")
 
-	// MPV_FORMAT_NOT_FOUND (exit 2).
+	// MPV_FORMAT_NOT_FOUND (exit 2) -- covers both unrecognized extension (.bin) and known extension (.mkv) silent-fallback exit-lie.
 	r.fail(t, client.CodeFormatNotFound, 2, "encode", sample, r.path("bad-fmt.bin"), "--format", "nosuchfmt")
+	badFmtMKV := r.path("bad-fmt.mkv")
+	r.fail(t, client.CodeFormatNotFound, 2, "encode", sample, badFmtMKV, "--format", "nosuchfmt")
+	if _, err := os.Lstat(badFmtMKV); !os.IsNotExist(err) {
+		t.Fatalf("unknown --format with .mkv extension wrote %s", badFmtMKV)
+	}
 
 	// MPV_NO_VIDEO (exit 2) -- audio-only exits 2 with missing streams; --frames 0 exits 0 with 0 frames (exit-lies).
 	r.fail(t, client.CodeNoVideo, 2, "frame", "extract", audioOnly, r.path("frames-none"))

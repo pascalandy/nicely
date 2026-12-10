@@ -175,4 +175,38 @@ func TestPlayItemDiagnosticsUseSingleTable(t *testing.T) {
 	if got := parseSelectedSubTrack([]byte("● Subs   --sid=1  'srt' (subrip) [external]\n")); got != 1 {
 		t.Fatalf("parseSelectedSubTrack = %d, want 1", got)
 	}
+	// Verify format name matching supports exact and comma-separated muxer aliases.
+	fmts := []ListItem{{Name: "matroska"}, {Name: "stream_segment,ssegment"}}
+	if !hasFormatName(fmts, "matroska") || !hasFormatName(fmts, "ssegment") || hasFormatName(fmts, "nosuchfmt") {
+		t.Fatal("hasFormatName misclassified container format")
+	}
+	// Verify new staged outputs respect process umask rather than forcing 0600.
+	modeDir := t.TempDir()
+	refFile, err := os.OpenFile(filepath.Join(modeDir, "ref.mkv"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
+	if err != nil {
+		t.Fatal(err)
+	}
+	refInfo, err := refFile.Stat()
+	_ = refFile.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	newDest := filepath.Join(modeDir, "new.mkv")
+	st, err := stageOutput(newDest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(st.path, []byte("ok"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.publish(false); err != nil {
+		t.Fatal(err)
+	}
+	pubInfo, err := os.Stat(newDest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pubInfo.Mode().Perm() != refInfo.Mode().Perm() {
+		t.Fatalf("new output mode = %#o, want process umask mode %#o", pubInfo.Mode().Perm(), refInfo.Mode().Perm())
+	}
 }

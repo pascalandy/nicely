@@ -127,6 +127,12 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	if err != nil {
 		return EncodeResult{}, err
 	}
+	// intake.toml: --of=nosuchfmt with a known extension (.mkv) silently falls back to the extension's muxer and exits 0.
+	if req.Format != "" {
+		if err := c.verifyOutputFormat(ctx, req.Format); err != nil {
+			return EncodeResult{}, err
+		}
+	}
 	staged, err := stageOutput(req.Output)
 	if err != nil {
 		return EncodeResult{}, err
@@ -157,6 +163,31 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 		MuxingOverheadBytes: overheadBytes,
 		SelectedSubTrack:    parseSelectedSubTrack(raw.stdout),
 	}, nil
+}
+
+func (c *Client) verifyOutputFormat(ctx context.Context, format string) error {
+	formats, err := c.List(ctx, "formats")
+	if err != nil {
+		return err
+	}
+	if !hasFormatName(formats.Items, format) {
+		return &FormatNotFoundError{Reason: "unknown mpv container format: " + format}
+	}
+	return nil
+}
+
+func hasFormatName(items []ListItem, target string) bool {
+	if target == "" || strings.IndexByte(target, ',') >= 0 {
+		return false
+	}
+	for _, item := range items {
+		for alias := range strings.SplitSeq(item.Name, ",") {
+			if alias == target {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func parseSelectedSubTrack(stdout []byte) int {
