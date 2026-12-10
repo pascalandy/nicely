@@ -575,6 +575,7 @@ collections = ["pdf"]
 evidence = "brew 69,406 (#272); menu: merge and split open the iLovePDF menu; provider: `ncly qpdf`"
 status = "distilled"
 provider = "qpdf"
+access = "open"
 
 [tool.qpdf.install.macos]
 with = "brew"

@@ -20,6 +20,7 @@ type liveRun struct {
 
 type liveProblem struct {
 	Code string
+	Hint string
 }
 
 type liveEnvelope struct {
@@ -84,12 +85,12 @@ func (r liveRun) qpdf(t *testing.T, args ...string) []byte {
 	return out
 }
 
-func (r liveRun) fail(t *testing.T, code string, wantExit int, args ...string) {
+func (r liveRun) fail(t *testing.T, code string, wantExit int, args ...string) liveProblem {
 	t.Helper()
-	r.failWithPath(t, false, code, wantExit, args...)
+	return r.failWithPath(t, false, code, wantExit, args...)
 }
 
-func (r liveRun) failWithPath(t *testing.T, emptyPath bool, code string, wantExit int, args ...string) {
+func (r liveRun) failWithPath(t *testing.T, emptyPath bool, code string, wantExit int, args ...string) liveProblem {
 	t.Helper()
 	out, errOut, exit := r.invoke(t, emptyPath, append([]string{"qpdf"}, args...)...)
 	if exit != wantExit || len(out) != 0 {
@@ -100,6 +101,7 @@ func (r liveRun) failWithPath(t *testing.T, emptyPath bool, code string, wantExi
 	if got.OK || len(got.Errors) != 1 || got.Errors[0].Code != code {
 		t.Fatalf("ncly qpdf %q returned %s, want one error %s", args, errOut, code)
 	}
+	return got.Errors[0]
 }
 
 func liveDecode[T any](t *testing.T, raw []byte) T {
@@ -171,9 +173,10 @@ func (r liveRun) check(t *testing.T, pdf string, flags ...string) liveCheck {
 
 type liveCheck struct {
 	liveEnvelope
-	Version    string `json:"pdf_version"`
-	Encrypted  *bool
-	Linearized *bool
+	Version        string `json:"pdf_version"`
+	MaxMemoryUsage int64  `json:"max_memory_usage"`
+	Encrypted      *bool
+	Linearized     *bool
 }
 
 func (r liveRun) document(t *testing.T, pdf string, flags ...string) fields {

@@ -17,7 +17,12 @@ func checkPDF(r *request) execution {
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		result, err := c.Check(ctx, r.probe())
 		data := fields{"pdf_version": result.PDFVersion, "encrypted": result.Encrypted, "linearized": result.Linearized}
-		return report{data, r.text("qpdf.text.checked", fields{"Version": result.PDFVersion}), result.Warnings}, err
+		lines := r.text("qpdf.text.checked", fields{"Version": result.PDFVersion})
+		if result.MaxMemoryUsage > 0 {
+			data["max_memory_usage"] = result.MaxMemoryUsage
+			lines = append(lines, r.text("qpdf.text.memory_usage", fields{"Value": result.MaxMemoryUsage})...)
+		}
+		return report{data, lines, result.Warnings}, err
 	}
 }
 

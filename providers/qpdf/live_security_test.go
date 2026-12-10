@@ -1,6 +1,7 @@
 package qpdf
 
 import (
+	"bytes"
 	"encoding/hex"
 	"testing"
 )
@@ -25,6 +26,22 @@ func TestLiveEncrypt256(t *testing.T) {
 	if !got.Encrypted || got.Revision != 6 || got.StreamMethod != "AESv3" || !hasRestriction(got.Capabilities, "extract for any purpose") { // job: encrypt-256
 		t.Fatal("expected AES-256 with restricted extraction")
 	}
+}
+
+func TestLiveEncryptEmptyOwnerPassword(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, out := r.pdf(t), r.path("empty-owner.pdf")
+	user, _ := r.passwords(t)
+	owner := liveWriteFile(t, r.path("empty-owner-password"), []byte("\n"))
+	userFlag, ownerFlag := liveFlag("user-password-file", user), liveFlag("owner-password-file", owner)
+	r.fail(t, "USAGE_INVALID", 2, "encrypt", pdf, out, userFlag)
+	problem := r.fail(t, "USAGE_INVALID", 2, "encrypt", pdf, out, "--bits=256", userFlag, ownerFlag)
+	if !bytes.Contains([]byte(problem.Hint), []byte("--owner-password-file")) ||
+		!bytes.Contains([]byte(problem.Hint), []byte("--allow-insecure")) {
+		t.Fatalf("missing options in hint: %q", problem.Hint)
+	}
+	r.write(t, "encrypt", pdf, out, "--bits=256", userFlag, ownerFlag, "--allow-insecure")
+	liveEqual(t, r.encryption(t, out, liveFlag("password-file", user)).StreamMethod, "AESv3")
 }
 
 func hasRestriction(capabilities map[string]bool, name string) bool {

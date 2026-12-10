@@ -75,6 +75,7 @@ args = [
   { name = "input", required = true, summary = "qpdf.arg.input" },
 ]
 flags = [
+  { name = "report-memory-usage", summary = "qpdf.flag.report_memory_usage" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -99,7 +100,7 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["pdf_version", "encrypted", "linearized"]
-properties = { pdf_version = { type = "string" }, encrypted = { type = "boolean" }, linearized = { type = "boolean" } }
+properties = { pdf_version = { type = "string" }, encrypted = { type = "boolean" }, linearized = { type = "boolean" }, max_memory_usage = { type = "integer", minimum = 1 } }
 
 [[commands]]
 path = "qpdf inspect encrypted"
@@ -395,6 +396,8 @@ args = [
   { name = "input", required = true, summary = "qpdf.arg.input" },
 ]
 flags = [
+  { name = "decode-level", summary = "qpdf.flag.json_decode_level", value = "mode", values = ["none", "generalized", "specialized", "all"] },
+  { name = "test-json-schema", summary = "qpdf.flag.test_json_schema" },
   { name = "json-version", summary = "qpdf.flag.json_version", value = "number", type = "integer", values = ["1", "2"], default = 2 },
   { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "objectinfo", "objects", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
   { name = "object", summary = "qpdf.flag.json_object", value = "ref", variadic = true },
@@ -436,6 +439,8 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
+  { name = "decode-level", summary = "qpdf.flag.json_decode_level", value = "mode", values = ["none", "generalized", "specialized", "all"] },
   { name = "json-version", summary = "qpdf.flag.json_version", value = "number", type = "integer", values = ["2"], default = 2 },
   { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "objectinfo", "objects", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
   { name = "object", summary = "qpdf.flag.json_object", value = "ref", variadic = true },
@@ -485,6 +490,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -529,6 +535,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "json-file", summary = "qpdf.flag.json_file", value = "file", required = true },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
@@ -575,6 +582,7 @@ args = [
   { name = "output", required = false, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "empty", summary = "qpdf.flag.empty" },
   { name = "source", summary = "qpdf.flag.page_source", value = "file", variadic = true },
   { name = "source-spec", summary = "qpdf.flag.source_spec", value = "object", variadic = true },
@@ -624,6 +632,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.split_output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "pages-per-file", summary = "qpdf.flag.pages_per_file", value = "number", type = "integer", default = 1 },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
@@ -669,6 +678,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "spec", summary = "qpdf.flag.rotation_spec", value = "rotation", variadic = true },
   { name = "flatten-rotation", summary = "qpdf.flag.flatten_rotation" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
@@ -715,6 +725,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "stamp", summary = "qpdf.flag.stamp", value = "file", required = true },
   { name = "stamp-password-file", summary = "qpdf.flag.stamp_password_file", value = "file" },
   { name = "from", summary = "qpdf.flag.from", value = "range" },
@@ -764,6 +775,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "stamp", summary = "qpdf.flag.stamp", value = "file", required = true },
   { name = "stamp-password-file", summary = "qpdf.flag.stamp_password_file", value = "file" },
   { name = "from", summary = "qpdf.flag.from", value = "range" },
@@ -813,6 +825,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "spec", summary = "qpdf.flag.label_spec", value = "label", variadic = true, required = true },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
@@ -858,6 +871,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -902,6 +916,8 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
+  { name = "static-aes-iv", summary = "qpdf.flag.static_aes_iv" },
   { name = "bits", summary = "qpdf.flag.bits", value = "number", type = "integer", values = ["40", "128", "256"], default = 256 },
   { name = "user-password-file", summary = "qpdf.flag.user_password_file", value = "file" },
   { name = "owner-password-file", summary = "qpdf.flag.owner_password_file", value = "file" },
@@ -961,6 +977,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -1005,6 +1022,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -1049,6 +1067,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "source", summary = "qpdf.flag.source", value = "file", required = true },
   { name = "source-password-file", summary = "qpdf.flag.source_password_file", value = "file" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
@@ -1095,6 +1114,8 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
+  { name = "pass1-output", summary = "qpdf.flag.pass1_output", value = "file" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -1121,12 +1142,12 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["output"]
-properties = { output = { type = "string", minLength = 1 } }
+properties = { output = { type = "string", minLength = 1 }, pass1_output = { type = "string", minLength = 1 } }
 
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
-properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, pass1_output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
 
 [[commands]]
 path = "qpdf attachment list"
@@ -1161,7 +1182,7 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["attachments"]
-properties = { attachments = { type = "array", items = { type = "object", required = ["attachment_id", "ref"], properties = { attachment_id = { type = "string" }, ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } } } } } }
+properties = { attachments = { type = "array", items = { type = "object", required = ["attachment_id", "ref"], properties = { attachment_id = { type = "string" }, ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } }, description = { type = "string" }, preferred_name = { type = "string" }, names = { type = "object", additionalProperties = { type = "string" } }, streams = { type = "object", additionalProperties = { type = "object", required = ["ref"], properties = { ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } }, creation_date = { type = "string" }, mod_date = { type = "string" }, mime_type = { type = "string" }, checksum = { type = "string" } } } } } } } }
 
 [[commands]]
 path = "qpdf attachment export"
@@ -1174,6 +1195,7 @@ args = [
   { name = "output", required = false, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "attachment-id", summary = "qpdf.flag.attachment_id", value = "id", required = true },
   { name = "output", summary = "qpdf.flag.output", value = "file" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
@@ -1220,6 +1242,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "file", summary = "qpdf.flag.file", value = "file", required = true },
   { name = "attachment-id", summary = "qpdf.flag.new_attachment_id", value = "id" },
   { name = "filename", summary = "qpdf.flag.filename", value = "text" },
@@ -1272,6 +1295,8 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
+  { name = "source-password-file", summary = "qpdf.flag.source_password_file", value = "file" },
   { name = "source", summary = "qpdf.flag.source", value = "file", required = true },
   { name = "prefix", summary = "qpdf.flag.prefix", value = "text" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
@@ -1318,6 +1343,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "attachment-id", summary = "qpdf.flag.attachment_id", value = "id", required = true },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
@@ -1363,6 +1389,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "mode", summary = "qpdf.flag.mode", value = "mode", values = ["all", "print", "screen"], default = "all" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
@@ -1408,6 +1435,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -1452,6 +1480,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
   { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
   { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
@@ -1496,6 +1525,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "info", summary = "qpdf.flag.info" },
   { name = "xmp", summary = "qpdf.flag.xmp" },
   { name = "structure", summary = "qpdf.flag.structure" },
@@ -1543,6 +1573,7 @@ args = [
   { name = "output", required = false, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "empty", summary = "qpdf.flag.empty" },
   { name = "replace-input", summary = "qpdf.flag.replace_input" },
   { name = "qdf", summary = "qpdf.flag.qdf" },
@@ -1604,6 +1635,7 @@ args = [
   { name = "output", required = true, summary = "qpdf.arg.output" },
 ]
 flags = [
+  { name = "static-id", summary = "qpdf.flag.static_id" },
   { name = "jpeg-quality", summary = "qpdf.flag.jpeg_quality", value = "number", type = "integer" },
   { name = "keep-inline-images", summary = "qpdf.flag.keep_inline_images" },
   { name = "oi-min-area", summary = "qpdf.flag.oi_min_area", value = "number", type = "integer" },

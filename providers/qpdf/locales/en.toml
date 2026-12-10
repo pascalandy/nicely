@@ -965,3 +965,43 @@ other = "{{.ID}} uses object {{.Object}} {{.Generation}}."
 description = "Split outcome summary. Count is the number of files written."
 one = "Wrote {{.Count}} split file."
 other = "Wrote {{.Count}} split files."
+
+["qpdf.flag.static_id"]
+description = "Help for --static-id."
+other = "Use a fixed PDF document ID for testing."
+
+["qpdf.flag.static_aes_iv"]
+description = "Help for --static-aes-iv."
+other = "Use a fixed AES initialization vector for testing. This weakens encryption."
+
+["qpdf.flag.pass1_output"]
+description = "Help for --pass1-output."
+other = "Save the unfinished first pass of linearization for debugging."
+
+["qpdf.flag.report_memory_usage"]
+description = "Help for --report-memory-usage."
+other = "Report peak memory usage when qpdf can measure it."
+
+["qpdf.flag.test_json_schema"]
+description = "Help for --test-json-schema."
+other = "Ask qpdf to validate the exported JSON against its schema."
+
+["qpdf.flag.json_decode_level"]
+description = "Help for --decode-level on JSON export and write."
+other = "Choose which stream filters qpdf decodes in JSON output."
+
+["qpdf.hint.insecure_owner"]
+description = "Fix for 256-bit encryption with a user password and an empty owner password."
+other = "Supply a nonempty --owner-password-file or explicitly pass --allow-insecure."
+
+["qpdf.hint.distinct_paths"]
+description = "Fix when two qpdf file paths refer to the same file."
+other = "Choose separate paths for the input and each output."
+
+["qpdf.confirm.pass1_output"]
+description = "Label for the first-pass output path in overwrite confirmations."
+other = "First-pass output"
+
+["qpdf.text.memory_usage"]
+description = "Peak memory use reported by qpdf. Value is the number qpdf reports."
+other = "Peak memory usage {{.Value}}."

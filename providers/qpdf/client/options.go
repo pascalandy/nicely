@@ -32,6 +32,8 @@ type CommonOpts struct {
 	KeepFilesOpen            string
 	KeepFilesOpenThreshold   *int
 	DeterministicID          bool
+	StaticID                 bool
+	ReportMemoryUsage        bool
 	NoWarn                   bool
 	WarningExit0             bool
 	Progress                 bool
@@ -103,6 +105,8 @@ func BuildCommonArgs(opts CommonOpts) ([]string, error) {
 	args = flag(args, "ignore-xref-streams", opts.IgnoreXrefStreams)
 	args = flag(args, "allow-weak-crypto", opts.AllowWeakCrypto)
 	args = flag(args, "deterministic-id", opts.DeterministicID)
+	args = flag(args, "static-id", opts.StaticID)
+	args = flag(args, "report-memory-usage", opts.ReportMemoryUsage)
 	args = flag(args, "no-warn", opts.NoWarn)
 	args = flag(args, "warning-exit-0", opts.WarningExit0)
 	args = flag(args, "progress", opts.Progress)

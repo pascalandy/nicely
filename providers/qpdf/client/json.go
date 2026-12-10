@@ -7,12 +7,14 @@ import (
 )
 
 type JSONExportReq struct {
-	Input      string
-	Version    int
-	Keys       []string
-	Objects    []string
-	StreamData string
-	Common     CommonOpts
+	Input          string
+	Version        int
+	Keys           []string
+	Objects        []string
+	StreamData     string
+	DecodeLevel    string
+	TestJSONSchema bool
+	Common         CommonOpts
 }
 
 type JSONExportResult struct {
@@ -29,6 +31,7 @@ type JSONWriteReq struct {
 	Objects      []string
 	StreamData   string
 	StreamPrefix string
+	DecodeLevel  string
 	Common       CommonOpts
 }
 
@@ -49,10 +52,11 @@ func (c *Client) JSONExport(ctx context.Context, req JSONExportReq) (JSONExportR
 	if req.Input == "" {
 		return JSONExportResult{}, missing("input")
 	}
-	args, err := jsonArgs("json", req.Version, req.Keys, req.Objects, req.StreamData, false)
+	args, err := jsonArgs("json", req.Version, req.Keys, req.Objects, req.StreamData, req.DecodeLevel, false)
 	if err != nil {
 		return JSONExportResult{}, err
 	}
+	args = flag(args, "test-json-schema", req.TestJSONSchema)
 	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeNormal, largeOutput, append([]string{fileArg(req.Input)}, args...)...)
 	if err != nil {
 		return JSONExportResult{}, err
@@ -82,7 +86,7 @@ func (c *Client) JSONExport(ctx context.Context, req JSONExportReq) (JSONExportR
 }
 
 func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, error) {
-	args, err := jsonArgs("json-output", req.Version, req.Keys, req.Objects, req.StreamData, true)
+	args, err := jsonArgs("json-output", req.Version, req.Keys, req.Objects, req.StreamData, req.DecodeLevel, true)
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -90,7 +94,11 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 		return WriteResult{}, &UsageError{Name: "json-stream-prefix", Reason: "a stream prefix requires json-stream-data=file"}
 	}
 	args = valueArg(args, "json-stream-prefix", req.StreamPrefix)
-	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, args...)
+	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
+	if req.StreamData == "file" {
+		return c.writeWithSidecars(ctx, write, args)
+	}
+	return c.write(ctx, write, args...)
 }
 
 func (c *Client) JSONCreate(ctx context.Context, req JSONCreateReq) (WriteResult, error) {
@@ -104,7 +112,7 @@ func (c *Client) JSONUpdate(ctx context.Context, req JSONUpdateReq) (WriteResult
 	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+req.JSON)
 }
 
-func jsonArgs(name string, version int, keys, objects []string, streamData string, allowFile bool) ([]string, error) {
+func jsonArgs(name string, version int, keys, objects []string, streamData, decodeLevel string, allowFile bool) ([]string, error) {
 	args := []string{"--" + name}
 	if version != 0 {
 		if version < 0 {
@@ -116,6 +124,12 @@ func jsonArgs(name string, version int, keys, objects []string, streamData strin
 		if err := ValidateJSONStreamData(streamData, allowFile); err != nil {
 			return nil, err
 		}
+	}
+	if decodeLevel != "" {
+		if err := ValidateDecodeLevel(decodeLevel); err != nil {
+			return nil, err
+		}
+		args = valueArg(args, "decode-level", decodeLevel)
 	}
 	for _, key := range keys {
 		if key == "" {

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -16,6 +17,7 @@ type request struct {
 	common   client.CommonOpts
 	input    string
 	output   string
+	pass1    string
 	files    []inputFile
 	change   string
 	conflict bool
@@ -155,6 +157,8 @@ func (r *request) commonOptions() client.CommonOpts {
 		KeepFilesOpen:            r.flag("keep-files-open"),
 		KeepFilesOpenThreshold:   r.integer("keep-files-open-threshold"),
 		DeterministicID:          r.is("deterministic-id"),
+		StaticID:                 r.is("static-id"),
+		ReportMemoryUsage:        r.is("report-memory-usage"),
 		NoWarn:                   r.is("no-warn"),
 		WarningExit0:             r.is("warning-exit-0"),
 		Progress:                 r.is("progress"),
@@ -220,7 +224,12 @@ func (r *request) checkOutput() {
 	if !r.outputDirectory(r.output, "output") {
 		return
 	}
-	conflict := r.existingOutput()
+	conflict := r.existingOutput(r.output, "output")
+	if r.pass1 != "" && r.outputDirectory(r.pass1, "pass1-output") {
+		r.reject(client.ValidateDistinctPaths(r.input, r.pass1, "pass1-output"))
+		r.reject(client.ValidateDistinctPaths(r.output, r.pass1, "pass1-output"))
+		conflict = r.existingOutput(r.pass1, "pass1-output") || conflict
+	}
 	if r.split {
 		conflict = r.patternExists(r.output, "output", client.MatchesSplitOutput) || conflict
 	}
@@ -251,12 +260,17 @@ func outputDir(path string) string {
 	return dir
 }
 
-func (r *request) existingOutput() bool {
-	_, err := os.Lstat(r.output)
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		r.invalid("output", "output_directory")
+func (r *request) existingOutput(path, field string) bool {
+	info, err := os.Lstat(path)
+	switch {
+	case errors.Is(err, os.ErrNotExist):
+		return false
+	case err != nil || info.IsDir():
+		r.invalid(field, "output_directory")
+		return false
+	default:
+		return true
 	}
-	return err == nil
 }
 
 func (r *request) patternExists(path, field string, matches func(string, string) bool) bool {
@@ -276,4 +290,30 @@ func (r *request) patternExists(path, field string, matches func(string, string)
 func matchesStreamOutput(prefix, name string) bool {
 	n, found := strings.CutPrefix(name, prefix+"-")
 	return found && positive(n)
+}
+
+type pendingCheck struct {
+	ID      string `json:"id"`
+	Message string `json:"message"`
+}
+
+func (r *request) dryRun() contract.Outcome {
+	p := r.call.Printer
+	pending := []pendingCheck{{ID: "qpdf.execute", Message: p.T("qpdf.pending.execute")}}
+	if r.confirmationNeeded() {
+		pending = append(pending, pendingCheck{ID: "qpdf.confirm", Message: p.T("qpdf.pending.confirm")})
+	}
+	r.print(p.T("qpdf.text.planned", fields{"Path": display(r.output)}))
+	data := fields{
+		"dry_run": true, "pending_checks": pending, "input": r.input, "output": r.output,
+		"confirmation_required": r.confirmationNeeded(),
+	}
+	if r.pass1 != "" {
+		data["pass1_output"] = r.pass1
+		r.print(p.T("qpdf.text.planned", fields{"Path": display(r.pass1)}))
+	}
+	for _, check := range pending {
+		r.print(check.Message)
+	}
+	return contract.Outcome{Data: data}
 }

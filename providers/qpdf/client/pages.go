@@ -129,11 +129,14 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	if err != nil {
 		return SplitResult{}, err
 	}
-	files := splitFiles(string(raw.stdout), req.Output)
+	files, err := splitFiles(string(raw.stdout), req.Output)
+	if err != nil {
+		return SplitResult{}, err
+	}
 	return SplitResult{Files: files, Warnings: warnings}, nil
 }
 
-func splitFiles(text, output string) []string {
+func splitFiles(text, output string) ([]string, error) {
 	prefix, suffix := splitTemplate(fileArg(output))
 	marker := "\nqpdf: wrote file " + prefix
 	files := []string{}
@@ -141,7 +144,10 @@ func splitFiles(text, output string) []string {
 	for {
 		_, rest, found := strings.Cut(text, marker)
 		if !found {
-			return files
+			if len(files) == 0 {
+				return nil, malformed("split output")
+			}
+			return files, nil
 		}
 		pageRange, _, complete := strings.Cut(rest, suffix+"\n")
 		if complete && splitRange(pageRange) {
