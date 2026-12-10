@@ -234,6 +234,9 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "qpdf.error.usage", "qpdf.hint.usage"
 		if usage.Name != "" {
 			message = "qpdf.error.field"
+		} else if usage.Reason != "" {
+			data["Detail"] = i18n.Clip(usage.Reason)
+			message = "qpdf.error.usage_detail"
 		}
 		if usage.HintKey != "" {
 			hint = "qpdf.hint." + usage.HintKey

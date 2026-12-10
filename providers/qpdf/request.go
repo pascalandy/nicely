@@ -13,17 +13,18 @@ import (
 )
 
 type request struct {
-	call     provider.Call
-	common   client.CommonOpts
-	input    string
-	output   string
-	pass1    string
-	files    []inputFile
-	change   string
-	conflict bool
-	split    bool
-	streams  string
-	err      error
+	call         provider.Call
+	common       client.CommonOpts
+	input        string
+	output       string
+	pass1        string
+	files        []inputFile
+	change       string
+	conflict     bool
+	replaceInput bool
+	split        bool
+	streams      string
+	err          error
 }
 
 type inputFile struct {
@@ -212,7 +213,7 @@ func (r *request) checkOutput() {
 		return
 	}
 	r.reject(client.ValidateOutputFile(r.output, "output"))
-	if !r.is("replace-input") {
+	if !r.replaceInput {
 		r.reject(client.ValidateDistinctPaths(r.input, r.output, "output"))
 	}
 	if r.err != nil {
@@ -314,6 +315,9 @@ func (r *request) dryRun() contract.Outcome {
 	pending := []pendingCheck{{ID: "qpdf.execute", Message: p.T("qpdf.pending.execute")}}
 	if r.confirmationNeeded() {
 		pending = append(pending, pendingCheck{ID: "qpdf.confirm", Message: p.T("qpdf.pending.confirm")})
+	}
+	if r.replaceInput {
+		pending = append(pending, pendingCheck{ID: "qpdf.backup", Message: p.T("qpdf.pending.backup")})
 	}
 	r.print(p.T("qpdf.text.planned", fields{"Path": display(r.output)}))
 	data := fields{

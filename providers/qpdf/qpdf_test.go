@@ -138,7 +138,8 @@ func TestDestructiveOptionsRequireConfirmation(t *testing.T) {
 			call.Flags["dry-run"] = "true"
 			plan := assertPlan(t, runTestCall(t, call), tc.out)
 			checks := plan["pending_checks"].([]pendingCheck)
-			if plan["confirmation_required"] != true || len(checks) != 2 || checks[1].ID != "qpdf.confirm" {
+			hasConfirmation := slices.ContainsFunc(checks, func(check pendingCheck) bool { return check.ID == "qpdf.confirm" })
+			if plan["confirmation_required"] != true || !hasConfirmation {
 				t.Fatalf("dry run did not report pending confirmation: %#v", plan)
 			}
 			call.Flags["force"] = "true"
@@ -211,6 +212,19 @@ func TestDryRunValidatesOptions(t *testing.T) {
 	}
 	if _, err := os.Lstat(f.out); !os.IsNotExist(err) {
 		t.Fatalf("invalid dry run changed the output path: %v", err)
+	}
+}
+
+func TestJSONWriteRejectsVersionOneSections(t *testing.T) {
+	f := localFiles(t)
+	for _, section := range []string{"objects", "objectinfo"} {
+		t.Run(section, func(t *testing.T) {
+			call := testCall(t, "json write", f.input, f.out)
+			call.Lists = map[string][]string{"section": {section}}
+			o := runTestCall(t, call)
+			assertCore(t, o, contract.UsageInvalid, 2)
+			liveEqual(t, o.Errors[0].Hint, "Use one of the section names listed by ncly describe for this command.")
+		})
 	}
 }
 

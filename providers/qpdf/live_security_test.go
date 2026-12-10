@@ -113,6 +113,23 @@ func TestLiveCopyEncryption(t *testing.T) {
 	}
 }
 
+func TestLiveDeterministicIDWithEncryption(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	out := r.path("unused.pdf")
+	t.Run("copy-encryption", func(t *testing.T) {
+		problem := r.fail(t, "USAGE_INVALID", 2, "copy-encryption", pdf, out, liveFlag("source", pdf), "--deterministic-id")
+		liveEqual(t, problem.Message, "Invalid value for deterministic-id.")
+		liveEqual(t, problem.Hint, "Omit --deterministic-id when writing an encrypted PDF.")
+	})
+	t.Run("rewrite", func(t *testing.T) {
+		locked, password := r.lockedPDF(t, pdf)
+		problem := r.fail(t, "USAGE_INVALID", 2, "rewrite", locked, out, liveFlag("password-file", password), "--deterministic-id")
+		liveEqual(t, problem.Message, "Invalid value for deterministic-id.")
+		liveEqual(t, problem.Hint, "Omit --deterministic-id when writing an encrypted PDF.")
+	})
+}
+
 func TestLiveLinearize(t *testing.T) {
 	r := newLiveRun(t)
 	out := r.linearPDF(t)

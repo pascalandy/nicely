@@ -67,7 +67,9 @@ func (r *request) jsonOptions(write bool) (int, []string, []string, string) {
 		switch section {
 		case "acroform", "attachments", "encrypt", "outlines", "pagelabels", "pages":
 		case "objectinfo", "objects":
-			if version != 1 {
+			if write {
+				r.invalid("section", "sections")
+			} else if version != 1 {
 				r.invalid("section", "sections_v1")
 			}
 		case "qpdf":

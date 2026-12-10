@@ -35,6 +35,9 @@ func copyEncryption(r *request) execution {
 	source, password := r.flag("source"), r.flag("source-password-file")
 	r.needFile(source, "source")
 	r.passwordFile(password, "source-password-file")
+	if r.common.DeterministicID {
+		r.invalid("deterministic-id", "deterministic_encryption")
+	}
 	return writing(r, (*client.Client).CopyEncryption, client.CopyEncryptionReq{
 		Input: r.input, Output: r.output, Source: source, SourcePasswordFile: password, Common: r.common,
 	})
@@ -83,6 +86,7 @@ func rewritePDF(r *request) execution {
 		r.change = "qpdf.confirm.resources"
 	}
 	if req.ReplaceInput {
+		r.replaceInput = true
 		if req.Empty || req.Output != "" {
 			r.invalid("replace-input", "replace_input")
 		}
@@ -142,6 +146,10 @@ func (r *request) writeReport(result client.WriteResult) report {
 	if result.Pass1Output != "" {
 		data["pass1_output"] = result.Pass1Output
 		lines = append(lines, r.text("qpdf.text.written", fields{"Path": display(result.Pass1Output)})...)
+	}
+	if result.BackupOutput != "" {
+		data["backup_output"] = result.BackupOutput
+		lines = append(lines, r.text("qpdf.text.backup", fields{"Path": display(result.BackupOutput)})...)
 	}
 	return r.writeOutcome(report{data: data, lines: lines, warnings: result.Warnings}, result.Progress)
 }

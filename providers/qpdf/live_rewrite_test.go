@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"math/rand/v2"
 	"os"
+	"slices"
 	"testing"
 )
 
@@ -67,7 +68,22 @@ func TestLiveRewriteReplaceInput(t *testing.T) {
 	if err := os.Chmod(pdf, 0o640); err != nil {
 		t.Fatal(err)
 	}
-	r.assertOutput(t, pdf, "rewrite", pdf, "--replace-input", "--force", "--force-version=1.6")
+	plan := liveDecode[struct {
+		Pending []pendingCheck `json:"pending_checks"`
+	}](t, r.qpdf(t, "rewrite", pdf, "--replace-input", "--dry-run"))
+	if !slices.ContainsFunc(plan.Pending, func(check pendingCheck) bool {
+		return check.ID == "qpdf.backup" && bytes.Contains([]byte(check.Message), []byte(".~qpdf-orig"))
+	}) {
+		t.Errorf("missing backup pending check: %+v", plan.Pending)
+	}
+	got := liveDecode[fields](t, r.qpdf(t, "rewrite", pdf, "--replace-input", "--force", "--force-version=1.6"))
+	liveEqual(t, got["output"], any(pdf))
+	if _, present := got["backup_output"]; present {
+		t.Errorf("clean rewrite reported a backup: %v", got["backup_output"])
+	}
+	if _, err := os.Lstat(pdf + ".~qpdf-orig"); !os.IsNotExist(err) {
+		t.Fatalf("clean rewrite backup: want missing file, got %v", err)
+	}
 	liveEqual(t, livePerm(t, pdf), 0o640)
 	liveEqual(t, r.check(t, pdf).Version, "1.6") // job: rewrite-replace-input
 }
@@ -78,17 +94,45 @@ func TestLiveRewriteReplaceInputSymlink(t *testing.T) {
 	if err := os.Chmod(pdf, 0o640); err != nil {
 		t.Fatal(err)
 	}
+	original := liveReadFile(t, pdf)
 	liveSymlink(t, "damaged-xref.pdf", link)
 	got := liveDecode[struct {
 		liveEnvelope
-		Output string
+		Output       string
+		BackupOutput string `json:"backup_output"`
 	}](t, r.qpdf(t, "rewrite", link, "--replace-input", "--force", "--force-version=1.6"))
 	liveEqual(t, got.Output, link)
+	liveEqual(t, got.BackupOutput, pdf+".~qpdf-orig")
+	if !bytes.Equal(liveReadFile(t, got.BackupOutput), original) {
+		t.Fatal("backup does not contain the original PDF")
+	}
 	liveEqual(t, len(got.Warnings), 1)
 	liveEqual(t, got.Warnings[0].Code, "QPDF_WARNINGS")
 	liveCheckLink(t, link, "damaged-xref.pdf")
 	liveEqual(t, livePerm(t, pdf), 0o640)
 	liveEqual(t, r.check(t, pdf).Version, "1.6")
+}
+
+func TestLiveRewriteReplaceInputBackupWithWarningOptions(t *testing.T) {
+	for _, option := range []string{"password-file", "warning-exit-0", "no-warn"} {
+		t.Run(option, func(t *testing.T) {
+			r := newLiveRun(t)
+			pdf := r.damagedXrefPDF(t, r.pdf(t))
+			original := liveReadFile(t, pdf)
+			backup := liveWriteFile(t, pdf+".~qpdf-orig", []byte("old backup"))
+			flag := "--" + option
+			if option == "password-file" {
+				password := liveWriteFile(t, r.path("rewrite-password"), []byte("fixture-password\n"))
+				flag = liveFlag(option, password)
+			}
+			got := liveDecode[fields](t, r.qpdf(t, "rewrite", pdf, "--replace-input", "--force", flag))
+			liveEqual(t, got["backup_output"], any(backup))
+			if !bytes.Equal(liveReadFile(t, backup), original) {
+				t.Fatal("backup does not contain the original PDF")
+			}
+			liveEqual(t, r.pageCount(t, pdf), 3)
+		})
+	}
 }
 
 func TestLiveRewriteTextProgress(t *testing.T) {

@@ -618,6 +618,10 @@ other = "Check that the input file exists and give its correct path."
 description = "Rejected options where qpdf did not identify one field."
 other = "The PDF operation has invalid arguments or options."
 
+["qpdf.error.usage_detail"]
+description = "Rejected PDF arguments with qpdf's diagnostic. Detail holds the diagnostic."
+other = "Invalid PDF arguments: {{.Detail}}"
+
 ["qpdf.error.field"]
 description = "Invalid argument or flag. Field is its command-line name."
 other = "Invalid value for {{.Field}}."
@@ -748,7 +752,19 @@ other = "Give the hexadecimal value in a file named by --password-file."
 
 ["qpdf.hint.deterministic_encryption"]
 description = "Fix for combining encryption and a deterministic ID."
-other = "Omit --deterministic-id when encrypting a PDF."
+other = "Omit --deterministic-id when writing an encrypted PDF."
+
+["qpdf.hint.attachment_exists"]
+description = "Fix for adding an attachment with a key the PDF already uses."
+other = "Pass --replace-existing with --force to replace the attachment, or choose another --attachment-id."
+
+["qpdf.hint.page_label_range"]
+description = "Fix for a page label specification outside the document."
+other = "Check the page count with ncly qpdf inspect page-count and keep each --spec page in range."
+
+["qpdf.hint.page_range"]
+description = "Fix for a rejected page range. Command names the selected command."
+other = "Check the page range with ncly qpdf inspect page-count, or run ncly describe {{.Command}}."
 
 ["qpdf.hint.object"]
 description = "Fix for a PDF object reference with invalid syntax."
@@ -794,7 +810,7 @@ other = "Give a JSON object with a file field and optional range and password_fi
 description = "Fix for invalid page collation counts."
 other = "Give one positive group size or a comma-separated list of positive sizes."
 
-["qpdf.hint.page_range"]
+["qpdf.hint.page_range_syntax"]
 description = "Fix for malformed qpdf page range syntax."
 other = "Use a range such as 1,3-5 or 1-z:odd."
 
@@ -927,6 +943,10 @@ other = "PDF content, passwords, and document-dependent checks are evaluated dur
 description = "Dry-run check for a write that requires confirmation."
 other = "Execution requires confirmation for removal or replacement."
 
+["qpdf.pending.backup"]
+description = "Dry-run notice for the backup qpdf may keep when replacing input."
+other = "If qpdf encounters warnings, it saves the original as <input>.~qpdf-orig beside the resolved input and replaces any backup there."
+
 ["qpdf.text.planned"]
 description = "Dry-run summary. Path is a quoted output pathname or split pattern."
 other = "Would write {{.Path}}."
@@ -934,6 +954,10 @@ other = "Would write {{.Path}}."
 ["qpdf.text.written"]
 description = "Successful write summary. Path is a quoted output pathname."
 other = "Wrote {{.Path}}."
+
+["qpdf.text.backup"]
+description = "Path of the original PDF saved after an in-place rewrite. Path is a quoted local pathname."
+other = "Saved the original as {{.Path}}."
 
 ["qpdf.text.checked"]
 description = "Successful check summary. Version is the PDF file version."
