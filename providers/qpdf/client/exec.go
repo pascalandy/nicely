@@ -97,9 +97,7 @@ func (c *Client) invoke(ctx context.Context, opts CommonOpts, input string, mode
 func runDirect(ctx context.Context, p wrap.Program) (rawResult, error) {
 	path, err := exec.LookPath(p.Name)
 	if err != nil {
-		outcome := contract.Outcome{Errors: []contract.Problem{{
-			Code: contract.PrereqMissing, Message: "qpdf is unavailable on PATH",
-		}}}
+		outcome := contract.Outcome{Errors: []contract.Problem{{Code: contract.PrereqMissing}}}
 		return rawResult{}, &WrapOutcomeError{Outcome: outcome}
 	}
 	stdout := runner.Capture{Limit: p.OutputLimit}

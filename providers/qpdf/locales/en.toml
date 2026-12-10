@@ -1,0 +1,967 @@
+# English catalog for ncly qpdf.
+
+["qpdf.arg.input"]
+description = "Help for the input argument."
+other = "Input PDF file"
+
+["qpdf.arg.json_input"]
+description = "Help for the input argument."
+other = "Input file in qpdf JSON format"
+
+["qpdf.arg.output"]
+description = "Help for the output argument."
+other = "Path for the resulting file"
+
+["qpdf.arg.split_output"]
+description = "Help for the output argument."
+other = "Output filename or pattern with %d for page numbers"
+
+["qpdf.arg.empty_input"]
+description = "Help for the input argument."
+other = "Input PDF, or the output pathname when starting with an empty PDF"
+
+["qpdf.arg.rewrite_input"]
+description = "Help for the input argument."
+other = "Input PDF, or the output pathname when starting with an empty PDF"
+
+["qpdf.flag.output"]
+description = "Help for --output."
+other = "Save the attachment to this path instead of giving an output argument"
+
+["qpdf.flag.attachment_id"]
+description = "Help for --attachment-id."
+other = "Identifier of the embedded file"
+
+["qpdf.flag.new_attachment_id"]
+description = "Help for --attachment-id."
+other = "Identifier of the embedded file, which defaults to its filename"
+
+["qpdf.flag.source"]
+description = "Help for --source."
+other = "PDF file to copy from"
+
+["qpdf.flag.source_password_file"]
+description = "Help for --source-password-file."
+other = "Read the source PDF password from the first line of this file"
+
+["qpdf.flag.password_file"]
+description = "Help for --password-file."
+other = "Read the input PDF password from the first line of this file"
+
+["qpdf.flag.password_mode"]
+description = "Help for --password-mode."
+other = "Choose how qpdf interprets input password bytes"
+
+["qpdf.flag.password_as_hex"]
+description = "Help for --password-as-hex."
+other = "Interpret the input password file as hexadecimal encryption data"
+
+["qpdf.flag.suppress_password_recovery"]
+description = "Help for --suppress-password-recovery."
+other = "Skip alternate encodings when checking the input password"
+
+["qpdf.flag.suppress_recovery"]
+description = "Help for --suppress-recovery."
+other = "Disable recovery of damaged PDFs"
+
+["qpdf.flag.ignore_xref_streams"]
+description = "Help for --ignore-xref-streams."
+other = "Ignore cross-reference streams in hybrid PDFs"
+
+["qpdf.flag.allow_weak_crypto"]
+description = "Help for --allow-weak-crypto."
+other = "Permit legacy RC4 encryption"
+
+["qpdf.flag.keep_files_open"]
+description = "Help for --keep-files-open."
+other = "Keep page source files open while assembling the PDF"
+
+["qpdf.flag.keep_files_open_threshold"]
+description = "Help for --keep-files-open-threshold."
+other = "Keep page source files open up to this file count"
+
+["qpdf.flag.no_warn"]
+description = "Help for --no-warn."
+other = "Suppress individual warnings from qpdf"
+
+["qpdf.flag.warning_exit_0"]
+description = "Help for --warning-exit-0."
+other = "Treat qpdf warnings as a clean exit"
+
+["qpdf.flag.progress"]
+description = "Help for --progress."
+other = "Enable progress reporting in qpdf"
+
+["qpdf.flag.qpdf_verbose"]
+description = "Help for --qpdf-verbose."
+other = "Enable qpdf diagnostic output"
+
+["qpdf.flag.no_default_limits"]
+description = "Help for --no-default-limits."
+other = "Disable default qpdf limits except parser nesting"
+
+["qpdf.flag.max_stream_filters"]
+description = "Help for --max-stream-filters."
+other = "Limit the number of filters in a PDF stream"
+
+["qpdf.flag.parser_max_container_size"]
+description = "Help for --parser-max-container-size."
+other = "Limit the number of entries in a PDF container"
+
+["qpdf.flag.parser_max_container_size_damaged"]
+description = "Help for --parser-max-container-size-damaged."
+other = "Limit entries when qpdf recovers a damaged container"
+
+["qpdf.flag.parser_max_errors"]
+description = "Help for --parser-max-errors."
+other = "Limit parser errors, with zero allowing any number"
+
+["qpdf.flag.parser_max_nesting"]
+description = "Help for --parser-max-nesting."
+other = "Limit parser nesting depth"
+
+["qpdf.flag.deterministic_id"]
+description = "Help for --deterministic-id."
+other = "Generate PDF document IDs from the contents"
+
+["qpdf.flag.force"]
+description = "Help for --force."
+other = "Confirm removal or replacement of existing content or files"
+
+["qpdf.flag.section"]
+description = "Help for --section."
+other = "Include a named JSON section. Repeat to include several sections"
+
+["qpdf.flag.json_object"]
+description = "Help for --object."
+other = "Include a PDF object using trailer or obj[,gen]. Repeat to include several objects"
+
+["qpdf.flag.empty"]
+description = "Help for --empty."
+other = "Start without a primary PDF and give the output as the sole path argument"
+
+["qpdf.summary"]
+description = "Help summary for ncly qpdf."
+other = "Inspect and transform PDF files"
+
+["qpdf.command.inspect"]
+description = "Help summary for ncly qpdf inspect."
+other = "Inspect PDF properties and objects"
+
+["qpdf.command.json"]
+description = "Help summary for ncly qpdf json."
+other = "Convert between PDF and qpdf JSON"
+
+["qpdf.command.page"]
+description = "Help summary for ncly qpdf page."
+other = "Assemble and transform PDF pages"
+
+["qpdf.command.attachment"]
+description = "Help summary for ncly qpdf attachment."
+other = "Work with files embedded in PDFs"
+
+["qpdf.command.form"]
+description = "Help summary for ncly qpdf form."
+other = "Transform PDF forms and annotations"
+
+["qpdf.command.metadata"]
+description = "Help summary for ncly qpdf metadata."
+other = "Work with PDF metadata"
+
+["qpdf.command.check"]
+description = "Help summary for ncly qpdf check."
+other = "Check a PDF for structural and stream errors"
+
+["qpdf.command.inspect.encrypted"]
+description = "Help summary for ncly qpdf inspect encrypted."
+other = "Tell whether a PDF is encrypted"
+
+["qpdf.command.inspect.password"]
+description = "Help summary for ncly qpdf inspect password."
+other = "Test whether a PDF needs a password or accepts the supplied one"
+
+["qpdf.flag.include_encryption_hex"]
+description = "Help for --include-encryption-hex."
+other = "Include the hexadecimal encryption value in the answer"
+
+["qpdf.command.inspect.encryption"]
+description = "Help summary for ncly qpdf inspect encryption."
+other = "Read PDF encryption settings and permissions"
+
+["qpdf.flag.details"]
+description = "Help for --details."
+other = "Include the linearization tables"
+
+["qpdf.command.inspect.linearization"]
+description = "Help summary for ncly qpdf inspect linearization."
+other = "Check whether a PDF can be read progressively"
+
+["qpdf.command.inspect.page_count"]
+description = "Help summary for ncly qpdf inspect page-count."
+other = "Count the pages in a PDF"
+
+["qpdf.flag.with_images"]
+description = "Help for --with-images."
+other = "Include image objects and their dimensions"
+
+["qpdf.command.inspect.pages"]
+description = "Help summary for ncly qpdf inspect pages."
+other = "List PDF page objects and their contents"
+
+["qpdf.flag.inspect_object"]
+description = "Help for --object."
+other = "PDF object as trailer or obj[,gen]"
+
+["qpdf.flag.object_stream_data"]
+description = "Help for --stream-data."
+other = "Read the raw or decoded stream bytes"
+
+["qpdf.command.inspect.object"]
+description = "Help summary for ncly qpdf inspect object."
+other = "Read a PDF object or its stream"
+
+["qpdf.command.inspect.xref"]
+description = "Help summary for ncly qpdf inspect xref."
+other = "List entries in the PDF cross-reference table"
+
+["qpdf.flag.json_version"]
+description = "Help for --json-version."
+other = "Choose the qpdf JSON format version"
+
+["qpdf.flag.export_stream_data"]
+description = "Help for --stream-data."
+other = "Omit streams or include their bytes inline"
+
+["qpdf.command.json.export"]
+description = "Help summary for ncly qpdf json export."
+other = "Read a PDF as qpdf JSON"
+
+["qpdf.flag.write_stream_data"]
+description = "Help for --stream-data."
+other = "Omit streams, include their bytes inline, or save separate stream files"
+
+["qpdf.flag.stream_prefix"]
+description = "Help for --stream-prefix."
+other = "Use this path as the prefix for separate stream files"
+
+["qpdf.command.json.write"]
+description = "Help summary for ncly qpdf json write."
+other = "Save a PDF as qpdf JSON"
+
+["qpdf.command.json.create"]
+description = "Help summary for ncly qpdf json create."
+other = "Create a PDF from qpdf JSON"
+
+["qpdf.flag.json_file"]
+description = "Help for --json-file."
+other = "qpdf JSON file with the updates"
+
+["qpdf.command.json.update"]
+description = "Help summary for ncly qpdf json update."
+other = "Apply qpdf JSON changes to a PDF"
+
+["qpdf.flag.page_source"]
+description = "Help for --source."
+other = "Select all pages from this PDF. Repeat for more PDFs"
+
+["qpdf.flag.source_spec"]
+description = "Help for --source-spec."
+other = "Select from a JSON object with file and optional range and password_file fields. Repeat for more sources"
+
+["qpdf.flag.use_flag_syntax"]
+description = "Help for --use-flag-syntax."
+other = "Use qpdf named file and range options for page sources"
+
+["qpdf.flag.collate"]
+description = "Help for --collate."
+other = "Interleave pages using one group size or a comma-separated size per source"
+
+["qpdf.command.page.select"]
+description = "Help summary for ncly qpdf page select."
+other = "Extract, reorder, or assemble pages from PDFs"
+
+["qpdf.flag.pages_per_file"]
+description = "Help for --pages-per-file."
+other = "Number of pages per output file"
+
+["qpdf.command.page.split"]
+description = "Help summary for ncly qpdf page split."
+other = "Write separate files for pages or page groups"
+
+["qpdf.flag.rotation_spec"]
+description = "Help for --spec."
+other = "Angle with an optional page range, such as +90:2-4. Repeat for more ranges"
+
+["qpdf.flag.flatten_rotation"]
+description = "Help for --flatten-rotation."
+other = "Apply the stored rotation directly to page contents"
+
+["qpdf.command.page.rotate"]
+description = "Help summary for ncly qpdf page rotate."
+other = "Rotate PDF pages or flatten their stored rotation"
+
+["qpdf.flag.stamp"]
+description = "Help for --stamp."
+other = "PDF containing the stamp pages"
+
+["qpdf.flag.stamp_password_file"]
+description = "Help for --stamp-password-file."
+other = "Read the stamp PDF password from the first line of this file"
+
+["qpdf.flag.from"]
+description = "Help for --from."
+other = "Page range in the stamp PDF"
+
+["qpdf.flag.to"]
+description = "Help for --to."
+other = "Page range in the input PDF"
+
+["qpdf.flag.repeat"]
+description = "Help for --repeat."
+other = "Stamp pages to repeat after the initial stamp pages"
+
+["qpdf.command.page.overlay"]
+description = "Help summary for ncly qpdf page overlay."
+other = "Draw pages from a stamp PDF over the input pages"
+
+["qpdf.command.page.underlay"]
+description = "Help summary for ncly qpdf page underlay."
+other = "Draw pages from a stamp PDF under the input pages"
+
+["qpdf.flag.label_spec"]
+description = "Help for --spec."
+other = "Page label in first-page:type/start/prefix form. Repeat for more labels"
+
+["qpdf.command.page.set_labels"]
+description = "Help summary for ncly qpdf page set-labels."
+other = "Set the labels displayed in PDF viewers"
+
+["qpdf.command.page.remove_labels"]
+description = "Help summary for ncly qpdf page remove-labels."
+other = "Remove custom page labels"
+
+["qpdf.flag.bits"]
+description = "Help for --bits."
+other = "Encryption key length in bits"
+
+["qpdf.flag.user_password_file"]
+description = "Help for --user-password-file."
+other = "Read the user password from the first line of this file"
+
+["qpdf.flag.owner_password_file"]
+description = "Help for --owner-password-file."
+other = "Read the owner password from the first line of this file"
+
+["qpdf.flag.use_aes"]
+description = "Help for --use-aes."
+other = "Use AES for 128-bit encryption"
+
+["qpdf.flag.force_v4"]
+description = "Help for --force-v4."
+other = "Use the version 4 security handler with 128-bit encryption"
+
+["qpdf.flag.cleartext_metadata"]
+description = "Help for --cleartext-metadata."
+other = "Leave metadata readable without decryption"
+
+["qpdf.flag.allow_insecure"]
+description = "Help for --allow-insecure."
+other = "Permit a nonempty user password and an empty owner password with 256-bit encryption"
+
+["qpdf.flag.accessibility"]
+description = "Help for --accessibility."
+other = "Allow access by assistive software"
+
+["qpdf.flag.annotate"]
+description = "Help for --annotate."
+other = "Allow annotation changes"
+
+["qpdf.flag.assemble"]
+description = "Help for --assemble."
+other = "Allow page assembly"
+
+["qpdf.flag.extract"]
+description = "Help for --extract."
+other = "Allow content extraction"
+
+["qpdf.flag.form"]
+description = "Help for --form."
+other = "Allow form filling"
+
+["qpdf.flag.modify"]
+description = "Help for --modify."
+other = "Control the level of allowed modifications"
+
+["qpdf.flag.modify_other"]
+description = "Help for --modify-other."
+other = "Allow other modifications"
+
+["qpdf.flag.print"]
+description = "Help for --print."
+other = "Control printing permissions"
+
+["qpdf.command.encrypt"]
+description = "Help summary for ncly qpdf encrypt."
+other = "Encrypt a PDF and set its access permissions"
+
+["qpdf.command.decrypt"]
+description = "Help summary for ncly qpdf decrypt."
+other = "Write an unencrypted copy of a PDF"
+
+["qpdf.command.remove_restrictions"]
+description = "Help summary for ncly qpdf remove-restrictions."
+other = "Remove PDF restrictions such as digital signature restrictions"
+
+["qpdf.command.copy_encryption"]
+description = "Help summary for ncly qpdf copy-encryption."
+other = "Copy encryption settings from another PDF"
+
+["qpdf.command.linearize"]
+description = "Help summary for ncly qpdf linearize."
+other = "Arrange a PDF for fast web viewing"
+
+["qpdf.command.attachment.list"]
+description = "Help summary for ncly qpdf attachment list."
+other = "List the files embedded in a PDF"
+
+["qpdf.command.attachment.export"]
+description = "Help summary for ncly qpdf attachment export."
+other = "Save an embedded file from a PDF"
+
+["qpdf.flag.file"]
+description = "Help for --file."
+other = "File to embed"
+
+["qpdf.flag.filename"]
+description = "Help for --filename."
+other = "Filename displayed for the embedded file"
+
+["qpdf.flag.description"]
+description = "Help for --description."
+other = "Description of the embedded file"
+
+["qpdf.flag.mimetype"]
+description = "Help for --mimetype."
+other = "Media type of the embedded file"
+
+["qpdf.flag.creation_date"]
+description = "Help for --creation-date."
+other = "Creation timestamp in PDF date format"
+
+["qpdf.flag.mod_date"]
+description = "Help for --mod-date."
+other = "Modification timestamp in PDF date format"
+
+["qpdf.flag.replace_existing"]
+description = "Help for --replace-existing."
+other = "Replace an attachment with the same identifier"
+
+["qpdf.command.attachment.add"]
+description = "Help summary for ncly qpdf attachment add."
+other = "Embed a file in a PDF"
+
+["qpdf.flag.prefix"]
+description = "Help for --prefix."
+other = "Add this prefix to copied attachment identifiers"
+
+["qpdf.command.attachment.copy"]
+description = "Help summary for ncly qpdf attachment copy."
+other = "Copy attachments from another PDF"
+
+["qpdf.command.attachment.remove"]
+description = "Help summary for ncly qpdf attachment remove."
+other = "Remove an attachment from a PDF"
+
+["qpdf.flag.mode"]
+description = "Help for --mode."
+other = "Choose all, print, or screen annotations"
+
+["qpdf.command.form.flatten_annotations"]
+description = "Help summary for ncly qpdf form flatten-annotations."
+other = "Flatten annotations and form fields into page contents"
+
+["qpdf.command.form.generate_appearances"]
+description = "Help summary for ncly qpdf form generate-appearances."
+other = "Generate missing appearance streams for form fields"
+
+["qpdf.command.form.remove"]
+description = "Help summary for ncly qpdf form remove."
+other = "Remove the interactive PDF form"
+
+["qpdf.flag.info"]
+description = "Help for --info."
+other = "Remove the document information dictionary"
+
+["qpdf.flag.xmp"]
+description = "Help for --xmp."
+other = "Remove XMP metadata"
+
+["qpdf.flag.structure"]
+description = "Help for --structure."
+other = "Remove the structure tree"
+
+["qpdf.command.metadata.remove"]
+description = "Help summary for ncly qpdf metadata remove."
+other = "Remove selected metadata from a PDF"
+
+["qpdf.flag.replace_input"]
+description = "Help for --replace-input."
+other = "Replace the input PDF in place"
+
+["qpdf.flag.qdf"]
+description = "Help for --qdf."
+other = "Write QDF format for easier editing"
+
+["qpdf.flag.normalize_content"]
+description = "Help for --normalize-content."
+other = "Normalize PDF content stream syntax"
+
+["qpdf.flag.newline_before_endstream"]
+description = "Help for --newline-before-endstream."
+other = "Insert a newline before each endstream marker"
+
+["qpdf.flag.coalesce_contents"]
+description = "Help for --coalesce-contents."
+other = "Merge each page’s content streams"
+
+["qpdf.flag.compress_streams"]
+description = "Help for --compress-streams."
+other = "Compress uncompressed streams"
+
+["qpdf.flag.recompress_flate"]
+description = "Help for --recompress-flate."
+other = "Recompress streams that already use Flate"
+
+["qpdf.flag.decode_level"]
+description = "Help for --decode-level."
+other = "Choose which stream filters qpdf decodes"
+
+["qpdf.flag.compression_level"]
+description = "Help for --compression-level."
+other = "Flate compression level from 1 to 9"
+
+["qpdf.flag.object_streams"]
+description = "Help for --object-streams."
+other = "Preserve, disable, or generate object streams"
+
+["qpdf.flag.rewrite_stream_data"]
+description = "Help for --stream-data."
+other = "Compress, preserve, or uncompress stream data"
+
+["qpdf.flag.no_original_object_ids"]
+description = "Help for --no-original-object-ids."
+other = "Omit comments about original object IDs in QDF files"
+
+["qpdf.flag.preserve_unreferenced"]
+description = "Help for --preserve-unreferenced."
+other = "Keep objects that the PDF does not reference"
+
+["qpdf.flag.remove_unreferenced_resources"]
+description = "Help for --remove-unreferenced-resources."
+other = "Remove unreferenced page resources"
+
+["qpdf.flag.min_version"]
+description = "Help for --min-version."
+other = "Set the minimum PDF version for the output"
+
+["qpdf.flag.force_version"]
+description = "Help for --force-version."
+other = "Set the exact PDF version for the output"
+
+["qpdf.command.rewrite"]
+description = "Help summary for ncly qpdf rewrite."
+other = "Write a PDF with new storage or compatibility settings"
+
+["qpdf.flag.jpeg_quality"]
+description = "Help for --jpeg-quality."
+other = "JPEG quality from 0 to 100"
+
+["qpdf.flag.keep_inline_images"]
+description = "Help for --keep-inline-images."
+other = "Keep inline images inline when optimizing"
+
+["qpdf.flag.oi_min_area"]
+description = "Help for --oi-min-area."
+other = "Minimum image area in pixels for optimization"
+
+["qpdf.flag.oi_min_height"]
+description = "Help for --oi-min-height."
+other = "Minimum image height in pixels for optimization"
+
+["qpdf.flag.oi_min_width"]
+description = "Help for --oi-min-width."
+other = "Minimum image width in pixels for optimization"
+
+["qpdf.flag.externalize_inline_images"]
+description = "Help for --externalize-inline-images."
+other = "Convert inline images to separate PDF objects"
+
+["qpdf.flag.ii_min_bytes"]
+description = "Help for --ii-min-bytes."
+other = "Minimum inline image size in bytes to convert"
+
+["qpdf.command.optimize_images"]
+description = "Help summary for ncly qpdf optimize-images."
+other = "Recompress PDF images to reduce file size"
+
+# Messages emitted while preparing or running a command.
+
+["qpdf.error.file"]
+description = "Missing input file error. Path is a quoted local pathname."
+other = "Cannot find {{.Path}}."
+
+["qpdf.hint.file"]
+description = "Fix for a missing input file."
+other = "Check that the input file exists and give its correct path."
+
+["qpdf.error.usage"]
+description = "Rejected options where qpdf did not identify one field."
+other = "The PDF operation has invalid arguments or options."
+
+["qpdf.error.field"]
+description = "Invalid argument or flag. Field is its command-line name."
+other = "Invalid value for {{.Field}}."
+
+["qpdf.hint.usage"]
+description = "Fix for usage errors without a more specific hint. Command names the selected command."
+other = "Run ncly describe {{.Command}} to see its arguments and options."
+
+["qpdf.error.password"]
+description = "qpdf rejected a PDF password."
+other = "The PDF password is missing or incorrect."
+
+["qpdf.hint.password"]
+description = "Fix for a missing or incorrect PDF password."
+other = "Give the correct password through the password-file flag for that PDF."
+
+["qpdf.error.pdf"]
+description = "qpdf could not read a PDF."
+other = "qpdf could not read the PDF structure."
+
+["qpdf.hint.pdf"]
+description = "Fix for a damaged or invalid PDF."
+other = "Check the source file or provide a valid PDF copy."
+
+["qpdf.error.attachment"]
+description = "The requested attachment is absent."
+other = "The PDF has no attachment with that identifier."
+
+["qpdf.hint.attachment"]
+description = "How to find valid attachment identifiers."
+other = "Run ncly qpdf attachment list on the PDF to find its attachment identifiers."
+
+["qpdf.error.json"]
+description = "qpdf rejected a JSON document."
+other = "qpdf could not read the JSON input."
+
+["qpdf.hint.json"]
+description = "Fix for invalid qpdf JSON input."
+other = "Use a valid qpdf JSON document, such as one saved with ncly qpdf json write."
+
+["qpdf.error.weak_crypto"]
+description = "Legacy encryption was requested without permission."
+other = "qpdf refused to use legacy RC4 encryption."
+
+["qpdf.hint.weak_crypto"]
+description = "Options when weak encryption is refused."
+other = "Choose AES encryption, or add --allow-weak-crypto when a legacy reader requires RC4."
+
+["qpdf.error.check"]
+description = "qpdf check found errors."
+other = "qpdf found errors while checking the PDF."
+
+["qpdf.hint.check"]
+description = "Fix after qpdf reports a failed check."
+other = "Obtain a valid copy of the PDF and check it again."
+
+["qpdf.error.runtime"]
+description = "qpdf stopped without completing the operation."
+other = "The qpdf operation could not finish."
+
+["qpdf.hint.runtime"]
+description = "What to inspect after a runtime error."
+other = "Check the input files and any output files before running the operation again."
+
+["qpdf.hint.required"]
+description = "Fix for a missing required path, identifier, or other argument. Field names the input."
+other = "Provide a value for {{.Field}}."
+
+["qpdf.hint.integer"]
+description = "Fix for an invalid integer. Field names the option."
+other = "Give {{.Field}} a whole number."
+
+["qpdf.hint.non_negative"]
+description = "Fix for a negative value. Field names the option."
+other = "Give {{.Field}} a whole number of zero or greater."
+
+["qpdf.hint.positive"]
+description = "Fix for a number below one. Field names the option."
+other = "Give {{.Field}} a whole number of one or greater."
+
+["qpdf.hint.range"]
+description = "Fix for an out-of-range option. Field is its name, and Min and Max are its inclusive bounds."
+other = "Give {{.Field}} a value from {{.Min}} to {{.Max}}."
+
+["qpdf.hint.minimum"]
+description = "Fix for a value below its lower bound. Field is its name and Min is the inclusive bound."
+other = "Give {{.Field}} a value of {{.Min}} or greater."
+
+["qpdf.hint.choices"]
+description = "Fix for an invalid enumerated option. Field names it and Choices lists allowed values."
+other = "Choose one of these values for {{.Field}}: {{range .Choices}}{{.}} {{end}}"
+
+["qpdf.hint.nul"]
+description = "Fix for a value with a NUL byte."
+other = "Use arguments and options without NUL bytes."
+
+["qpdf.hint.regular"]
+description = "Fix for an input that cannot be used as a file. Field is the argument or flag name."
+other = "Give {{.Field}} the path to a readable regular file."
+
+["qpdf.hint.output_directory"]
+description = "Fix for an output path whose parent directory cannot be inspected."
+other = "Choose an output path inside an existing, accessible directory."
+
+["qpdf.hint.split_pattern"]
+description = "Fix for a split placeholder in a directory component."
+other = "Put %d in the output filename inside an existing directory."
+
+["qpdf.hint.password_file"]
+description = "Fix for a password argument that is not a readable file."
+other = "Use a readable local file whose first line contains the password."
+
+["qpdf.hint.password_hex"]
+description = "Fix for the hex password switch without its file."
+other = "Give the hexadecimal value in a file named by --password-file."
+
+["qpdf.hint.deterministic_encryption"]
+description = "Fix for combining encryption and a deterministic ID."
+other = "Omit --deterministic-id when encrypting a PDF."
+
+["qpdf.hint.object"]
+description = "Fix for a PDF object reference with invalid syntax."
+other = "Use trailer or an object number with an optional comma and generation number."
+
+["qpdf.hint.object_stream"]
+description = "Fix for an unsupported inspection stream mode."
+other = "Choose raw or filtered for --stream-data."
+
+["qpdf.hint.json_version"]
+description = "Fix for an unsupported JSON version. The command describes its own versions."
+other = "Use JSON version 2. The JSON export command also accepts version 1."
+
+["qpdf.hint.sections"]
+description = "Fix for an unrecognized JSON section."
+other = "Use one of the section names listed by ncly describe for this command."
+
+["qpdf.hint.sections_v1"]
+description = "Fix for version 1 sections requested in version 2."
+other = "Use objects and objectinfo only with JSON version 1."
+
+["qpdf.hint.sections_v2"]
+description = "Fix for the version 2 section requested in version 1."
+other = "Use the qpdf section only with JSON version 2."
+
+["qpdf.hint.stream_prefix"]
+description = "Fix for a prefix without separate stream files."
+other = "Use --stream-data=file when setting --stream-prefix."
+
+["qpdf.hint.empty"]
+description = "Fix for extra positional arguments with empty PDF input."
+other = "Give only the output path when using --empty."
+
+["qpdf.hint.page_sources"]
+description = "Fix for missing sources or both source syntaxes used together."
+other = "Use one or more --source flags or one or more --source-spec flags."
+
+["qpdf.hint.source_spec"]
+description = "Fix for an invalid page source JSON object."
+other = "Give a JSON object with a file field and optional range and password_file fields."
+
+["qpdf.hint.collate"]
+description = "Fix for invalid page collation counts."
+other = "Give one positive group size or a comma-separated list of positive sizes."
+
+["qpdf.hint.page_range"]
+description = "Fix for malformed qpdf page range syntax."
+other = "Use a range such as 1,3-5 or 1-z:odd."
+
+["qpdf.hint.repeat_range"]
+description = "Fix for an explicitly empty stamp range without repeated pages."
+other = "Give a source page range or set --repeat to use only repeat pages."
+
+["qpdf.hint.rotate_or_flatten"]
+description = "Fix for a rotation command without a spec or flattening."
+other = "Give one or more --spec values or use --flatten-rotation."
+
+["qpdf.hint.rotate_spec"]
+description = "Fix for an invalid rotation angle or a missing range after the colon."
+other = "Use an angle of 0, 90, 180, or 270 with an optional sign and page range."
+
+["qpdf.hint.labels"]
+description = "Fix for a malformed or missing label specification."
+other = "Give labels as first-page:type/start/prefix, beginning at page 1. The type, start, and prefix are optional."
+
+["qpdf.hint.one_output"]
+description = "Fix for two output paths given for an attachment export."
+other = "Use either the output argument or --output."
+
+["qpdf.hint.date"]
+description = "Fix for an invalid PDF date in attachment metadata."
+other = "Use a PDF date such as D:20261209120000Z or D:20261209070000-05'00'."
+
+["qpdf.hint.metadata"]
+description = "Fix when no metadata kinds are selected."
+other = "Select at least one of --info, --xmp, or --structure."
+
+["qpdf.hint.replace_input"]
+description = "Fix for input replacement with an output path or empty input."
+other = "Give one input PDF when using --replace-input."
+
+["qpdf.hint.pdf_version"]
+description = "Fix for an invalid PDF version."
+other = "Use major.minor or major.minor.extension, such as 1.7 or 1.7.8."
+
+["qpdf.warning.reported"]
+description = "Successful qpdf operation with warnings. Count is the number of diagnostic lines retained."
+other = "qpdf completed with warnings."
+
+["qpdf.warning.hint"]
+description = "What to inspect after qpdf reports a warning."
+other = "Use ncly qpdf check to examine the PDF structure."
+
+["qpdf.confirm.required"]
+description = "A non-interactive call lacks permission for a removal or overwrite."
+other = "This operation requires confirmation."
+
+["qpdf.confirm.declined"]
+description = "The caller declined an interactive confirmation."
+other = "The operation was declined."
+
+["qpdf.confirm.hint"]
+description = "How to authorize an operation from a script."
+other = "Add --force if you intend to make this change."
+
+["qpdf.confirm.labels"]
+description = "Confirmation question before removing page labels."
+other = "Remove custom page labels?"
+
+["qpdf.confirm.restrictions"]
+description = "Confirmation question before removing PDF restrictions."
+other = "Remove the PDF restrictions?"
+
+["qpdf.confirm.form"]
+description = "Confirmation question before removing the interactive form."
+other = "Remove the interactive PDF form?"
+
+["qpdf.confirm.metadata"]
+description = "Confirmation question before removing metadata."
+other = "Remove the selected metadata?"
+
+["qpdf.confirm.resources"]
+description = "Confirmation question before removing unreferenced resources."
+other = "Remove unreferenced page resources?"
+
+["qpdf.confirm.attachment_remove"]
+description = "Confirmation question before removing an attachment."
+other = "Remove the embedded file?"
+
+["qpdf.confirm.attachment_replace"]
+description = "Confirmation question before replacing an attachment."
+other = "Replace any embedded file with the same identifier?"
+
+["qpdf.confirm.overwrite"]
+description = "Confirmation question when one or more output files already exist."
+other = "Replace existing output files?"
+
+["qpdf.confirm.output"]
+description = "Label of the output path displayed in a confirmation."
+other = "Output"
+
+["qpdf.confirm.existing"]
+description = "Label of the overwrite notice in a confirmation for another destructive change."
+other = "Existing output"
+
+["qpdf.confirm.replace_outputs"]
+description = "Value of the overwrite notice in a confirmation."
+other = "Existing files will be replaced."
+
+["qpdf.confirm.choices"]
+description = "The yes and no choices for a confirmation, with no as the default."
+other = "[y/N]"
+
+["qpdf.confirm.yes"]
+description = "Comma-separated input words that confirm the operation."
+other = "y, yes"
+
+["qpdf.pending.execute"]
+description = "Dry-run check that requires opening and processing PDF or JSON data with qpdf."
+other = "PDF content, passwords, and document-dependent checks are evaluated during execution."
+
+["qpdf.pending.confirm"]
+description = "Dry-run check for a write that requires confirmation."
+other = "Execution requires confirmation for removal or replacement."
+
+["qpdf.text.planned"]
+description = "Dry-run summary. Path is a quoted output pathname or split pattern."
+other = "Would write {{.Path}}."
+
+["qpdf.text.written"]
+description = "Successful write summary. Path is a quoted output pathname."
+other = "Wrote {{.Path}}."
+
+["qpdf.text.checked"]
+description = "Successful check summary. Version is the PDF file version."
+other = "Checked PDF version {{.Version}}."
+
+["qpdf.text.encrypted"]
+description = "Encryption probe summary. Encrypted is true when the PDF is encrypted."
+other = "{{if .Encrypted}}The PDF is encrypted.{{else}}The PDF is unencrypted.{{end}}"
+
+["qpdf.text.password"]
+description = "Password probe summary. Required and Valid are boolean properties."
+other = "{{if .Required}}The PDF needs a password.{{else if .Valid}}The supplied password is valid.{{else}}The PDF is unencrypted.{{end}}"
+
+["qpdf.text.encryption"]
+description = "Encryption details summary. Revision and Permissions are numeric PDF encryption dictionary values."
+other = "Encryption revision {{.Revision}}, permission mask {{.Permissions}}."
+
+["qpdf.text.encryption_hex"]
+description = "Hexadecimal encryption value explicitly requested by the caller."
+other = "Encryption value {{.Hex}}"
+
+["qpdf.text.linearization"]
+description = "Linearization probe summary. Linearized and Valid are boolean properties."
+other = "{{if .Linearized}}{{if .Valid}}The PDF has valid linearization.{{else}}The PDF has invalid linearization.{{end}}{{else}}The PDF is unlinearized.{{end}}"
+
+["qpdf.text.page_count"]
+description = "Page count summary. Count is the number of pages in the PDF."
+one = "{{.Count}} page"
+other = "{{.Count}} pages"
+
+["qpdf.text.page"]
+description = "Line for a page. Number is the page number, Object and Generation identify it, and Images counts the listed images."
+other = "Page {{.Number}} uses object {{.Object}} {{.Generation}} and lists {{.Images}} images."
+
+["qpdf.text.object"]
+description = "Header for an inspected object. Object is the requested reference and Bytes is the size of the result."
+other = "Object {{.Object}} ({{.Bytes}} bytes)"
+
+["qpdf.text.xref"]
+description = "Cross-reference summary. Count is the number of table entries."
+one = "{{.Count}} cross-reference entry"
+other = "{{.Count}} cross-reference entries"
+
+["qpdf.text.attachments"]
+description = "Attachment list summary. Count is the number of embedded files."
+one = "{{.Count}} embedded file"
+other = "{{.Count}} embedded files"
+
+["qpdf.text.attachment"]
+description = "Line for an embedded file. ID is the quoted identifier, and Object and Generation identify the PDF object."
+other = "{{.ID}} uses object {{.Object}} {{.Generation}}."
+
+["qpdf.text.split"]
+description = "Split outcome summary. Count is the number of files written."
+one = "Wrote {{.Count}} split file."
+other = "Wrote {{.Count}} split files."

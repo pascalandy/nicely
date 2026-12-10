@@ -1,0 +1,1645 @@
+format_version = 1
+contract_version = 1
+domain = "qpdf"
+
+[programs.qpdf]
+version = "12.4.2"
+install = { brew = ["brew", "install", "qpdf"], pacman = ["sudo", "pacman", "-S", "qpdf"] }
+
+[[errors]]
+code = "QPDF_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "QPDF_INVALID_PASSWORD"
+exit = 2
+
+[[errors]]
+code = "QPDF_INVALID_PDF"
+exit = 2
+
+[[errors]]
+code = "QPDF_ATTACHMENT_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "QPDF_INVALID_JSON"
+exit = 2
+
+[[errors]]
+code = "QPDF_WEAK_CRYPTO_REFUSED"
+exit = 2
+
+[[errors]]
+code = "QPDF_CHECK_FAILED"
+exit = 1
+
+[[warnings]]
+code = "QPDF_WARNINGS"
+
+[[commands]]
+path = "qpdf"
+summary = "qpdf.summary"
+examples = ["ncly qpdf check report.pdf", "ncly qpdf page split report.pdf page-%d.pdf --dry-run"]
+
+[[commands]]
+path = "qpdf inspect"
+summary = "qpdf.command.inspect"
+
+[[commands]]
+path = "qpdf json"
+summary = "qpdf.command.json"
+
+[[commands]]
+path = "qpdf page"
+summary = "qpdf.command.page"
+
+[[commands]]
+path = "qpdf attachment"
+summary = "qpdf.command.attachment"
+
+[[commands]]
+path = "qpdf form"
+summary = "qpdf.command.form"
+
+[[commands]]
+path = "qpdf metadata"
+summary = "qpdf.command.metadata"
+
+[[commands]]
+path = "qpdf check"
+summary = "qpdf.command.check"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["pdf_version", "encrypted", "linearized"]
+properties = { pdf_version = { type = "string" }, encrypted = { type = "boolean" }, linearized = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf inspect encrypted"
+summary = "qpdf.command.inspect.encrypted"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted"]
+properties = { encrypted = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf inspect password"
+summary = "qpdf.command.inspect.password"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted", "password_required", "password_valid"]
+properties = { encrypted = { type = "boolean" }, password_required = { type = "boolean" }, password_valid = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf inspect encryption"
+summary = "qpdf.command.inspect.encryption"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "include-encryption-hex", summary = "qpdf.flag.include_encryption_hex" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encrypted"]
+properties = { encrypted = { type = "boolean" }, revision = { type = "integer", minimum = 0 }, permissions = { type = "integer" }, password_match = { type = "string" }, stream_method = { type = "string" }, string_method = { type = "string" }, file_method = { type = "string" }, encryption_hex = { type = "string" }, capabilities = { type = "object", additionalProperties = { type = "boolean" } } }
+
+[[commands]]
+path = "qpdf inspect linearization"
+summary = "qpdf.command.inspect.linearization"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "details", summary = "qpdf.flag.details" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["linearized", "valid"]
+properties = { linearized = { type = "boolean" }, valid = { type = "boolean" }, details = { type = "string" } }
+
+[[commands]]
+path = "qpdf inspect page-count"
+summary = "qpdf.command.inspect.page_count"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["pages"]
+properties = { pages = { type = "integer", minimum = 0 } }
+
+[[commands]]
+path = "qpdf inspect pages"
+summary = "qpdf.command.inspect.pages"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "with-images", summary = "qpdf.flag.with_images" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["pages"]
+properties = { pages = { type = "array", items = { type = "object", required = ["number", "ref", "contents", "images"], properties = { number = { type = "integer", minimum = 0 }, ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } }, contents = { type = "array", items = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } } }, images = { type = "array", items = { type = "object", required = ["name", "ref", "width", "height"], properties = { name = { type = "string" }, ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } }, width = { type = "integer", minimum = 0 }, height = { type = "integer", minimum = 0 } } } } } } } }
+
+[[commands]]
+path = "qpdf inspect object"
+summary = "qpdf.command.inspect.object"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "object", summary = "qpdf.flag.inspect_object", value = "ref", required = true },
+  { name = "stream-data", summary = "qpdf.flag.object_stream_data", value = "mode", values = ["raw", "filtered"] },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["object", "data_base64"]
+properties = { object = { type = "string" }, data_base64 = { type = "string", contentEncoding = "base64" } }
+
+[[commands]]
+path = "qpdf inspect xref"
+summary = "qpdf.command.inspect.xref"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["entries"]
+properties = { entries = { type = "array", items = { type = "object", required = ["ref", "compressed", "offset", "stream", "index"], properties = { ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } }, compressed = { type = "boolean" }, offset = { type = "integer" }, stream = { type = "integer", minimum = 0 }, index = { type = "integer", minimum = 0 } } } } }
+
+[[commands]]
+path = "qpdf json export"
+summary = "qpdf.command.json.export"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "json-version", summary = "qpdf.flag.json_version", value = "number", type = "integer", values = ["1", "2"], default = 2 },
+  { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "objectinfo", "objects", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
+  { name = "object", summary = "qpdf.flag.json_object", value = "ref", variadic = true },
+  { name = "stream-data", summary = "qpdf.flag.export_stream_data", value = "mode", values = ["none", "inline"] },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["json_version", "document"]
+properties = { json_version = { type = "integer", minimum = 0 }, document = { type = "object" } }
+
+[[commands]]
+path = "qpdf json write"
+summary = "qpdf.command.json.write"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "json-version", summary = "qpdf.flag.json_version", value = "number", type = "integer", values = ["2"], default = 2 },
+  { name = "section", summary = "qpdf.flag.section", value = "name", values = ["acroform", "attachments", "encrypt", "objectinfo", "objects", "outlines", "pagelabels", "pages", "qpdf"], variadic = true },
+  { name = "object", summary = "qpdf.flag.json_object", value = "ref", variadic = true },
+  { name = "stream-data", summary = "qpdf.flag.write_stream_data", value = "mode", values = ["none", "inline", "file"] },
+  { name = "stream-prefix", summary = "qpdf.flag.stream_prefix", value = "path" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf json create"
+summary = "qpdf.command.json.create"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.json_input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf json update"
+summary = "qpdf.command.json.update"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "json-file", summary = "qpdf.flag.json_file", value = "file", required = true },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page select"
+summary = "qpdf.command.page.select"
+examples = ["ncly qpdf page select first.pdf merged.pdf --source first.pdf --source second.pdf --dry-run", "ncly qpdf page select --empty selected.pdf --source-spec '{\"file\":\"report.pdf\",\"range\":\"1,3-5\"}' --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = false, summary = "qpdf.arg.empty_input" },
+  { name = "output", required = false, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "empty", summary = "qpdf.flag.empty" },
+  { name = "source", summary = "qpdf.flag.page_source", value = "file", variadic = true },
+  { name = "source-spec", summary = "qpdf.flag.source_spec", value = "object", variadic = true },
+  { name = "use-flag-syntax", summary = "qpdf.flag.use_flag_syntax" },
+  { name = "collate", summary = "qpdf.flag.collate", value = "counts" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page split"
+summary = "qpdf.command.page.split"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.split_output" },
+]
+flags = [
+  { name = "pages-per-file", summary = "qpdf.flag.pages_per_file", value = "number", type = "integer", default = 1 },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+properties = { files = { type = "array", items = { type = "string", minLength = 1 } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page rotate"
+summary = "qpdf.command.page.rotate"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "spec", summary = "qpdf.flag.rotation_spec", value = "rotation", variadic = true },
+  { name = "flatten-rotation", summary = "qpdf.flag.flatten_rotation" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page overlay"
+summary = "qpdf.command.page.overlay"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "stamp", summary = "qpdf.flag.stamp", value = "file", required = true },
+  { name = "stamp-password-file", summary = "qpdf.flag.stamp_password_file", value = "file" },
+  { name = "from", summary = "qpdf.flag.from", value = "range" },
+  { name = "to", summary = "qpdf.flag.to", value = "range" },
+  { name = "repeat", summary = "qpdf.flag.repeat", value = "range" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page underlay"
+summary = "qpdf.command.page.underlay"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "stamp", summary = "qpdf.flag.stamp", value = "file", required = true },
+  { name = "stamp-password-file", summary = "qpdf.flag.stamp_password_file", value = "file" },
+  { name = "from", summary = "qpdf.flag.from", value = "range" },
+  { name = "to", summary = "qpdf.flag.to", value = "range" },
+  { name = "repeat", summary = "qpdf.flag.repeat", value = "range" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page set-labels"
+summary = "qpdf.command.page.set_labels"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "spec", summary = "qpdf.flag.label_spec", value = "label", variadic = true, required = true },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf page remove-labels"
+summary = "qpdf.command.page.remove_labels"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf encrypt"
+summary = "qpdf.command.encrypt"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "bits", summary = "qpdf.flag.bits", value = "number", type = "integer", values = ["40", "128", "256"], default = 256 },
+  { name = "user-password-file", summary = "qpdf.flag.user_password_file", value = "file" },
+  { name = "owner-password-file", summary = "qpdf.flag.owner_password_file", value = "file" },
+  { name = "use-aes", summary = "qpdf.flag.use_aes", value = "choice", values = ["y", "n"] },
+  { name = "force-v4", summary = "qpdf.flag.force_v4" },
+  { name = "cleartext-metadata", summary = "qpdf.flag.cleartext_metadata" },
+  { name = "allow-insecure", summary = "qpdf.flag.allow_insecure" },
+  { name = "accessibility", summary = "qpdf.flag.accessibility", value = "choice", values = ["y", "n"] },
+  { name = "annotate", summary = "qpdf.flag.annotate", value = "choice", values = ["y", "n"] },
+  { name = "assemble", summary = "qpdf.flag.assemble", value = "choice", values = ["y", "n"] },
+  { name = "extract", summary = "qpdf.flag.extract", value = "choice", values = ["y", "n"] },
+  { name = "form", summary = "qpdf.flag.form", value = "choice", values = ["y", "n"] },
+  { name = "modify", summary = "qpdf.flag.modify", value = "choice", values = ["y", "n", "none", "assembly", "form", "annotate", "all"] },
+  { name = "modify-other", summary = "qpdf.flag.modify_other", value = "choice", values = ["y", "n"] },
+  { name = "print", summary = "qpdf.flag.print", value = "choice", values = ["y", "n", "none", "low", "full"] },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf decrypt"
+summary = "qpdf.command.decrypt"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf remove-restrictions"
+summary = "qpdf.command.remove_restrictions"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf copy-encryption"
+summary = "qpdf.command.copy_encryption"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "source", summary = "qpdf.flag.source", value = "file", required = true },
+  { name = "source-password-file", summary = "qpdf.flag.source_password_file", value = "file" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf linearize"
+summary = "qpdf.command.linearize"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf attachment list"
+summary = "qpdf.command.attachment.list"
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["attachments"]
+properties = { attachments = { type = "array", items = { type = "object", required = ["attachment_id", "ref"], properties = { attachment_id = { type = "string" }, ref = { type = "object", required = ["object", "generation"], properties = { object = { type = "integer", minimum = 0 }, generation = { type = "integer", minimum = 0 } } } } } } }
+
+[[commands]]
+path = "qpdf attachment export"
+summary = "qpdf.command.attachment.export"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = false, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "attachment-id", summary = "qpdf.flag.attachment_id", value = "id", required = true },
+  { name = "output", summary = "qpdf.flag.output", value = "file" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["attachment_id", "output", "bytes"]
+properties = { attachment_id = { type = "string" }, output = { type = "string", minLength = 1 }, bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf attachment add"
+summary = "qpdf.command.attachment.add"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "file", summary = "qpdf.flag.file", value = "file", required = true },
+  { name = "attachment-id", summary = "qpdf.flag.new_attachment_id", value = "id" },
+  { name = "filename", summary = "qpdf.flag.filename", value = "text" },
+  { name = "description", summary = "qpdf.flag.description", value = "text" },
+  { name = "mimetype", summary = "qpdf.flag.mimetype", value = "type" },
+  { name = "creation-date", summary = "qpdf.flag.creation_date", value = "date" },
+  { name = "mod-date", summary = "qpdf.flag.mod_date", value = "date" },
+  { name = "replace-existing", summary = "qpdf.flag.replace_existing" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf attachment copy"
+summary = "qpdf.command.attachment.copy"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "source", summary = "qpdf.flag.source", value = "file", required = true },
+  { name = "prefix", summary = "qpdf.flag.prefix", value = "text" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf attachment remove"
+summary = "qpdf.command.attachment.remove"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "attachment-id", summary = "qpdf.flag.attachment_id", value = "id", required = true },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf form flatten-annotations"
+summary = "qpdf.command.form.flatten_annotations"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "mode", summary = "qpdf.flag.mode", value = "mode", values = ["all", "print", "screen"], default = "all" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf form generate-appearances"
+summary = "qpdf.command.form.generate_appearances"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf form remove"
+summary = "qpdf.command.form.remove"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf metadata remove"
+summary = "qpdf.command.metadata.remove"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "info", summary = "qpdf.flag.info" },
+  { name = "xmp", summary = "qpdf.flag.xmp" },
+  { name = "structure", summary = "qpdf.flag.structure" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf rewrite"
+summary = "qpdf.command.rewrite"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = false, summary = "qpdf.arg.rewrite_input" },
+  { name = "output", required = false, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "empty", summary = "qpdf.flag.empty" },
+  { name = "replace-input", summary = "qpdf.flag.replace_input" },
+  { name = "qdf", summary = "qpdf.flag.qdf" },
+  { name = "normalize-content", summary = "qpdf.flag.normalize_content", value = "choice", values = ["y", "n"] },
+  { name = "newline-before-endstream", summary = "qpdf.flag.newline_before_endstream" },
+  { name = "coalesce-contents", summary = "qpdf.flag.coalesce_contents" },
+  { name = "compress-streams", summary = "qpdf.flag.compress_streams", value = "choice", values = ["y", "n"] },
+  { name = "recompress-flate", summary = "qpdf.flag.recompress_flate" },
+  { name = "decode-level", summary = "qpdf.flag.decode_level", value = "choice", values = ["none", "generalized", "specialized", "all"] },
+  { name = "compression-level", summary = "qpdf.flag.compression_level", value = "number", type = "integer" },
+  { name = "object-streams", summary = "qpdf.flag.object_streams", value = "choice", values = ["preserve", "disable", "generate"] },
+  { name = "stream-data", summary = "qpdf.flag.rewrite_stream_data", value = "mode", values = ["compress", "preserve", "uncompress"] },
+  { name = "no-original-object-ids", summary = "qpdf.flag.no_original_object_ids" },
+  { name = "preserve-unreferenced", summary = "qpdf.flag.preserve_unreferenced" },
+  { name = "remove-unreferenced-resources", summary = "qpdf.flag.remove_unreferenced_resources", value = "choice", values = ["auto", "yes", "no"] },
+  { name = "min-version", summary = "qpdf.flag.min_version", value = "version" },
+  { name = "force-version", summary = "qpdf.flag.force_version", value = "version" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "qpdf optimize-images"
+summary = "qpdf.command.optimize_images"
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["qpdf"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "qpdf.arg.input" },
+  { name = "output", required = true, summary = "qpdf.arg.output" },
+]
+flags = [
+  { name = "jpeg-quality", summary = "qpdf.flag.jpeg_quality", value = "number", type = "integer" },
+  { name = "keep-inline-images", summary = "qpdf.flag.keep_inline_images" },
+  { name = "oi-min-area", summary = "qpdf.flag.oi_min_area", value = "number", type = "integer" },
+  { name = "oi-min-height", summary = "qpdf.flag.oi_min_height", value = "number", type = "integer" },
+  { name = "oi-min-width", summary = "qpdf.flag.oi_min_width", value = "number", type = "integer" },
+  { name = "externalize-inline-images", summary = "qpdf.flag.externalize_inline_images" },
+  { name = "ii-min-bytes", summary = "qpdf.flag.ii_min_bytes", value = "number", type = "integer" },
+  { name = "password-file", summary = "qpdf.flag.password_file", value = "file" },
+  { name = "password-mode", summary = "qpdf.flag.password_mode", value = "mode", values = ["auto", "bytes", "hex-bytes", "unicode"] },
+  { name = "password-as-hex", summary = "qpdf.flag.password_as_hex" },
+  { name = "suppress-password-recovery", summary = "qpdf.flag.suppress_password_recovery" },
+  { name = "suppress-recovery", summary = "qpdf.flag.suppress_recovery" },
+  { name = "ignore-xref-streams", summary = "qpdf.flag.ignore_xref_streams" },
+  { name = "allow-weak-crypto", summary = "qpdf.flag.allow_weak_crypto" },
+  { name = "keep-files-open", summary = "qpdf.flag.keep_files_open", value = "choice", values = ["y", "n"] },
+  { name = "keep-files-open-threshold", summary = "qpdf.flag.keep_files_open_threshold", value = "number", type = "integer" },
+  { name = "no-warn", summary = "qpdf.flag.no_warn" },
+  { name = "warning-exit-0", summary = "qpdf.flag.warning_exit_0" },
+  { name = "progress", summary = "qpdf.flag.progress" },
+  { name = "qpdf-verbose", summary = "qpdf.flag.qpdf_verbose" },
+  { name = "no-default-limits", summary = "qpdf.flag.no_default_limits" },
+  { name = "max-stream-filters", summary = "qpdf.flag.max_stream_filters", value = "number", type = "integer" },
+  { name = "parser-max-container-size", summary = "qpdf.flag.parser_max_container_size", value = "number", type = "integer" },
+  { name = "parser-max-container-size-damaged", summary = "qpdf.flag.parser_max_container_size_damaged", value = "number", type = "integer" },
+  { name = "parser-max-errors", summary = "qpdf.flag.parser_max_errors", value = "number", type = "integer" },
+  { name = "parser-max-nesting", summary = "qpdf.flag.parser_max_nesting", value = "number", type = "integer" },
+  { name = "deterministic-id", summary = "qpdf.flag.deterministic_id" },
+  { name = "force", summary = "qpdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }

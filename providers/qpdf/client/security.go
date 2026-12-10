@@ -34,6 +34,15 @@ type CopyEncryptionReq struct {
 	Common             CommonOpts
 }
 
+// ValidateEncryptionOptions checks the key length and its supported options without reading passwords.
+func ValidateEncryptionOptions(req EncryptReq) error {
+	if err := ValidateBits(req.Bits); err != nil {
+		return err
+	}
+	_, err := encryptOptions(req)
+	return err
+}
+
 func (c *Client) Encrypt(ctx context.Context, req EncryptReq) (WriteResult, error) {
 	if err := ValidateBits(req.Bits); err != nil {
 		return WriteResult{}, err

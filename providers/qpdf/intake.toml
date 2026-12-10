@@ -31,7 +31,7 @@ read = "EXIT-STATUS section and --help=exit-status"
 
 [[facts]]
 kind = "sourced"
-statement = "Probe exit codes (exit-lies gap): --is-encrypted exits 0 when encrypted and 2 with empty stderr when not encrypted. --requires-password exits 0 when another password is required, 2 with empty stderr when not encrypted, and 3 with empty stderr when encrypted and the supplied password matches."
+statement = "Probe exit codes (exit-lies gap): --is-encrypted exits 0 when encrypted and 2 with empty standard error when not encrypted. --requires-password exits 0 when another password is required, 2 with empty standard error when not encrypted, and 3 with empty standard error when encrypted and the supplied password matches."
 source = "qpdf --help=inspection and qpdf(1)"
 revision = "qpdf 12.4.2"
 read = "--is-encrypted and --requires-password entries"
@@ -101,10 +101,10 @@ read = "all 20 help topics and EXIT-STATUS section"
 
 [[facts]]
 kind = "sourced"
-statement = "Known failure stderr patterns: missing file prints 'No such file or directory'; wrong or missing password prints 'invalid password'; damaged non-PDF prints 'unable to find trailer dictionary' or 'file is damaged'; out-of-range pages print 'out of range' or 'parsing numeric range'; missing attachment prints 'attachment ... not found'; invalid JSON prints 'errors found in JSON'; weak crypto prints 'refusing to write a file with weak crypto'; same input/output prints 'input file and output file are the same'; invalid options print 'invalid parameter' or 'unrecognized argument' or 'must be given as'."
+statement = "Known failure standard error patterns: missing file prints 'No such file or directory'; wrong or missing password prints 'invalid password'; damaged non-PDF prints 'unable to find trailer dictionary' or 'file is damaged'; out-of-range pages print 'out of range' or 'parsing numeric range'; missing attachment prints 'attachment ... not found'; invalid JSON prints 'errors found in JSON'; weak crypto prints 'refusing to write a file with weak crypto'; same input/output prints 'input file and output file are the same'; invalid options print 'invalid parameter' or 'unrecognized argument' or 'must be given as'."
 source = "live qpdf 12.4.2 probes and qpdf --help=exit-status"
 revision = "qpdf 12.4.2"
-read = "live stderr outputs captured in experiments below"
+read = "live standard error outputs captured in experiments below"
 
 [[experiments]]
 command = "qpdf --version"
@@ -116,39 +116,39 @@ result = "exit 0; stdout: JSON object with version 2 and keys version, parameter
 
 [[experiments]]
 command = "qpdf --empty --check"
-result = "exit 2; stderr: ERROR: file does not contain any pages / qpdf: errors detected"
+result = "exit 2; standard error: ERROR: file does not contain any pages / qpdf: errors detected"
 
 [[experiments]]
 command = "qpdf --empty --is-encrypted"
-result = "exit 2; empty stdout and stderr (not encrypted)"
+result = "exit 2; empty stdout and standard error (not encrypted)"
 
 [[experiments]]
 command = "qpdf --empty --requires-password"
-result = "exit 2; empty stdout and stderr (not encrypted)"
+result = "exit 2; empty stdout and standard error (not encrypted)"
 
 [[experiments]]
 command = "qpdf enc.pdf --is-encrypted && qpdf enc.pdf --requires-password"
-result = "both exit 0 with empty stdout and stderr; with valid --password, --requires-password exits 3 with empty stdout and stderr"
+result = "both exit 0 with empty stdout and standard error; with valid --password, --requires-password exits 3 with empty stdout and standard error"
 
 [[experiments]]
 command = "qpdf enc.pdf --check && qpdf enc.pdf --password=wrong --check"
-result = "both exit 2; stderr: qpdf: <file>: invalid password"
+result = "both exit 2; standard error: qpdf: <file>: invalid password"
 
 [[experiments]]
 command = "qpdf missing.pdf --check"
-result = "exit 2; stderr: qpdf: open missing.pdf: No such file or directory"
+result = "exit 2; standard error: qpdf: open missing.pdf: No such file or directory"
 
 [[experiments]]
 command = "qpdf bad.pdf --check"
-result = "exit 2; stderr: WARNING: ... file is damaged ... qpdf: <file>: unable to find trailer dictionary while recovering damaged file"
+result = "exit 2; standard error: WARNING: ... file is damaged ... qpdf: <file>: unable to find trailer dictionary while recovering damaged file"
 
 [[experiments]]
 command = "qpdf blank.pdf --pages . 1-99 -- out.pdf"
-result = "exit 2; stderr: qpdf: parsing numeric range for blank.pdf: error at * in numeric range *1-99: number 99 out of range"
+result = "exit 2; standard error: qpdf: parsing numeric range for blank.pdf: error at * in numeric range *1-99: number 99 out of range"
 
 [[experiments]]
 command = "qpdf blank.pdf --show-attachment=missing-key"
-result = "exit 2; stderr: qpdf: attachment missing-key not found"
+result = "exit 2; standard error: qpdf: attachment missing-key not found"
 
 [[experiments]]
 command = "qpdf blank.pdf --show-object=999,0"
@@ -156,20 +156,20 @@ result = "exit 0; stdout: null"
 
 [[experiments]]
 command = "qpdf --json-input bad.json out.pdf"
-result = "exit 2; stderr: qpdf: bad.json: errors found in JSON"
+result = "exit 2; standard error: qpdf: bad.json: errors found in JSON"
 
 [[experiments]]
 command = "qpdf blank.pdf --rotate=45 out.pdf"
-result = "exit 2; stderr: qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45"
+result = "exit 2; standard error: qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45"
 
 [[experiments]]
 command = "qpdf blank.pdf --encrypt --user-password=a --owner-password=b --bits=40 -- out.pdf"
-result = "exit 2; stderr: qpdf: refusing to write a file with weak crypto"
+result = "exit 2; standard error: qpdf: refusing to write a file with weak crypto"
 
 [[experiments]]
 command = "qpdf blank.pdf --encrypt --user-password=a --owner-password=b --bits=48 -- out.pdf"
-result = "exit 2; stderr: qpdf: --bits must be given as --bits={128,256,40}"
+result = "exit 2; standard error: qpdf: --bits must be given as --bits={128,256,40}"
 
 [[experiments]]
 command = "qpdf blank.pdf blank.pdf"
-result = "exit 2; stderr: qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file"
+result = "exit 2; standard error: qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file"
