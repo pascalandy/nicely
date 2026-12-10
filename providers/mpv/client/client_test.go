@@ -210,23 +210,23 @@ func TestNoMachineOutputParsersRejectDrift(t *testing.T) {
 
 func TestOptionValidationBounds(t *testing.T) {
 	badSpeed := 0.0
-	if _, err := buildFilterArgs(FilterOpts{Speed: &badSpeed}); !isUsage(err) {
+	if _, err := BuildFilterArgs(FilterOpts{Speed: &badSpeed}); !isUsage(err) {
 		t.Fatalf("expected UsageError for speed=0, got %v", err)
 	}
 	negFrames := -1
-	if _, err := buildRangeArgs(RangeOpts{Frames: &negFrames}); !isUsage(err) {
+	if _, err := BuildRangeArgs(RangeOpts{Frames: &negFrames}); !isUsage(err) {
 		t.Fatalf("expected UsageError for negative frames, got %v", err)
 	}
-	if _, err := buildRangeArgs(RangeOpts{Start: "notatime"}); !isUsage(err) {
+	if _, err := BuildRangeArgs(RangeOpts{Start: "notatime"}); !isUsage(err) {
 		t.Fatalf("expected UsageError for bad start time, got %v", err)
 	}
-	if _, err := buildTrackArgs(TrackOpts{Vid: "9999"}); !isUsage(err) {
+	if _, err := BuildTrackArgs(TrackOpts{Vid: "9999"}); !isUsage(err) {
 		t.Fatalf("expected UsageError for out-of-range vid, got %v", err)
 	}
-	if _, err := buildCommonArgs(CommonOpts{HTTPHeaders: []string{"NoColonHeader"}}); !isUsage(err) {
+	if _, err := BuildCommonArgs(CommonOpts{HTTPHeaders: []string{"NoColonHeader"}}); !isUsage(err) {
 		t.Fatalf("expected UsageError for malformed header, got %v", err)
 	}
-	if _, err := buildCommonArgs(CommonOpts{HTTPHeaders: []string{"X-Test: a\r\nEvil: b"}}); !isUsage(err) {
+	if _, err := BuildCommonArgs(CommonOpts{HTTPHeaders: []string{"X-Test: a\r\nEvil: b"}}); !isUsage(err) {
 		t.Fatalf("expected UsageError for CRLF header injection, got %v", err)
 	}
 	earlyDone := make(chan invokeOutcome, 1)

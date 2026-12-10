@@ -85,10 +85,6 @@ func BuildCommonArgs(opts CommonOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildCommonArgs(opts CommonOpts) ([]string, error) {
-	return BuildCommonArgs(opts)
-}
-
 // BuildTrackArgs validates video, audio, and subtitle track selection flags.
 func BuildTrackArgs(opts TrackOpts) ([]string, error) {
 	var args []string
@@ -120,10 +116,6 @@ func BuildTrackArgs(opts TrackOpts) ([]string, error) {
 	return args, nil
 }
 
-func buildTrackArgs(opts TrackOpts) ([]string, error) {
-	return BuildTrackArgs(opts)
-}
-
 // BuildRangeArgs validates playback range and frame-limit flags.
 func BuildRangeArgs(opts RangeOpts) ([]string, error) {
 	var args []string
@@ -147,10 +139,6 @@ func BuildRangeArgs(opts RangeOpts) ([]string, error) {
 		args = append(args, fmt.Sprintf("--frames=%d", *opts.Frames))
 	}
 	return args, nil
-}
-
-func buildRangeArgs(opts RangeOpts) ([]string, error) {
-	return BuildRangeArgs(opts)
 }
 
 // BuildRawVideoArgs validates demuxer and rawvideo geometry flags.
@@ -205,10 +193,6 @@ func BuildFilterArgs(opts FilterOpts) ([]string, error) {
 		args = append(args, "--sws-allow-zimg="+opts.SwsAllowZimg)
 	}
 	return args, nil
-}
-
-func buildFilterArgs(opts FilterOpts) ([]string, error) {
-	return BuildFilterArgs(opts)
 }
 
 func validateTrackSelector(name, value string) error {

@@ -76,11 +76,10 @@ var diagnosticPatterns = []diagnosticRule{
 		makeError: func(s string) error { return &UsageError{Name: "hwdec", Reason: s, HintKey: "hwdec"} },
 		onExit0:   true,
 	},
-	// intake.toml: unsafe playlist experiment (--playlist=lavfi.m3u without --load-unsafe-playlists; exit-lies on exit 0).
+	// intake.toml: unsafe playlist experiment (--playlist=lavfi.m3u without --load-unsafe-playlists exits 2).
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "No protocol handler found to open URL ") },
 		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
-		onExit0:   true,
 	},
 	// intake.toml: missing-file experiment (missing.mp4).
 	{
@@ -152,12 +151,6 @@ var diagnosticPatterns = []diagnosticRule{
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "Failed to open ") },
 		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
-	},
-	// intake.toml: unsafe playlist experiment (--playlist=lavfi.m3u exiting 0 without opening a stream).
-	{
-		match:     func(s string) bool { return s == "Exiting... (Errors when loading file)" },
-		makeError: func(s string) error { return &InvalidMediaError{Reason: s} },
-		onExit0:   true,
 	},
 }
 

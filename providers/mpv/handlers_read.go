@@ -146,7 +146,15 @@ func listCapabilities(r *request) execution {
 	}
 	filter := r.flag("filter")
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.ListWithFilter(ctx, kind, filter)
+		var (
+			res client.ListResult
+			err error
+		)
+		if filter == "" {
+			res, err = c.List(ctx, kind)
+		} else {
+			res, err = c.ListWithFilter(ctx, kind, filter)
+		}
 		if err != nil {
 			return report{}, err
 		}
