@@ -64,8 +64,40 @@ func TestLiveRewriteReplaceInput(t *testing.T) {
 	r := newLiveRun(t)
 	pdf := r.pdf(t)
 	liveEqual(t, r.check(t, pdf).Version, "1.7")
+	if err := os.Chmod(pdf, 0o640); err != nil {
+		t.Fatal(err)
+	}
 	r.assertOutput(t, pdf, "rewrite", pdf, "--replace-input", "--force", "--force-version=1.6")
+	liveEqual(t, livePerm(t, pdf), 0o640)
 	liveEqual(t, r.check(t, pdf).Version, "1.6") // job: rewrite-replace-input
+}
+
+func TestLiveRewriteReplaceInputSymlink(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, link := r.damagedXrefPDF(t, r.pdf(t)), r.path("input-link.pdf")
+	if err := os.Chmod(pdf, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	liveSymlink(t, "damaged-xref.pdf", link)
+	got := liveDecode[struct {
+		liveEnvelope
+		Output string
+	}](t, r.qpdf(t, "rewrite", link, "--replace-input", "--force", "--force-version=1.6"))
+	liveEqual(t, got.Output, link)
+	liveEqual(t, len(got.Warnings), 1)
+	liveEqual(t, got.Warnings[0].Code, "QPDF_WARNINGS")
+	liveCheckLink(t, link, "damaged-xref.pdf")
+	liveEqual(t, livePerm(t, pdf), 0o640)
+	liveEqual(t, r.check(t, pdf).Version, "1.6")
+}
+
+func TestLiveRewriteTextProgress(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, output := r.pdf(t), r.path("progress.pdf")
+	stdout, stderr, exit := r.invokeMode(t, false, false, "qpdf", "rewrite", pdf, output, "--progress")
+	if exit != 0 || !bytes.Contains(stdout, []byte("write progress: 100%")) {
+		t.Fatalf("rewrite exited %d, want progress through 100%%: %s %s", exit, stdout, stderr)
+	}
 }
 
 func TestLiveOptimizeImages(t *testing.T) {

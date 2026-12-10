@@ -727,8 +727,12 @@ description = "Fix for an input that cannot be used as a file. Field is the argu
 other = "Give {{.Field}} the path to a readable regular file."
 
 ["qpdf.hint.output_directory"]
-description = "Fix for an output path whose parent directory cannot be inspected."
-other = "Choose an output path inside an existing, accessible directory."
+description = "Fix for an output path that loops or has an unusable parent directory."
+other = "Choose an output path that resolves to a file inside an existing, accessible directory."
+
+["qpdf.hint.output_pattern_input"]
+description = "Fix when a split PDF or JSON stream sidecar would overwrite the input."
+other = "Choose a different output filename or stream prefix to keep the input file intact."
 
 ["qpdf.hint.split_pattern"]
 description = "Fix for a split placeholder in a directory component."
@@ -837,6 +841,11 @@ other = "qpdf completed with warnings."
 ["qpdf.warning.detail"]
 description = "Successful qpdf operation with diagnostic detail from qpdf."
 other = "qpdf completed with warnings.\n{{.Detail}}"
+
+["qpdf.warning.more"]
+description = "Number of omitted warning lines. Count is the number omitted."
+one = "... (+{{.Count}} more warning)"
+other = "... (+{{.Count}} more warnings)"
 
 ["qpdf.warning.hint"]
 description = "What to inspect after a command other than check reports warnings."

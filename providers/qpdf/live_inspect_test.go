@@ -50,6 +50,25 @@ func TestLiveInspectPassword(t *testing.T) {
 	}
 }
 
+func TestLiveInspectDamagedUnencrypted(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.damagedXrefPDF(t, r.pdf(t))
+	got := liveDecode[struct{ Encrypted *bool }](t, r.qpdf(t, "inspect", "encrypted", pdf))
+	if got.Encrypted == nil || *got.Encrypted {
+		t.Fatalf("expected a recovered PDF to be unencrypted: %+v", got)
+	}
+}
+
+func TestLiveInspectDamagedPassword(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, password := r.lockedPDF(t, r.pdf(t))
+	damaged := r.damagedXrefPDF(t, pdf)
+	got := liveDecode[livePasswordProbe](t, r.qpdf(t, "inspect", "password", damaged, liveFlag("password-file", password)))
+	if got.Valid == nil || !*got.Valid {
+		t.Fatalf("expected a valid password for the recovered PDF: %+v", got)
+	}
+}
+
 func TestLiveInspectEncryption(t *testing.T) {
 	r := newLiveRun(t)
 	pdf, password := r.lockedPDF(t, r.pdf(t))

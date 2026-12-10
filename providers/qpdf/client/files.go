@@ -6,28 +6,26 @@ import (
 	"path/filepath"
 )
 
+func inputFileError(path, field string, err error) error {
+	if errors.Is(err, os.ErrNotExist) {
+		return &FileNotFoundError{Path: path, Reason: err.Error()}
+	}
+	return &UsageError{Name: field, HintKey: "regular", Reason: "qpdf input must be a regular file"}
+}
+
 // ValidateInputFile requires a regular file and follows symlinks.
 func ValidateInputFile(path, field string) error {
 	info, err := os.Stat(path)
-	switch {
-	case errors.Is(err, os.ErrNotExist):
-		return &FileNotFoundError{Path: path, Reason: err.Error()}
-	case err != nil || !info.Mode().IsRegular():
-		return &UsageError{Name: field, HintKey: "regular", Reason: "qpdf input must be a regular file"}
-	default:
-		return nil
-	}
-}
-
-// ValidateOutputFile rejects stdout and existing non-regular destinations.
-func ValidateOutputFile(path, field string) error {
-	if path == "-" {
-		return &UsageError{Name: field, HintKey: "output_file", Reason: "qpdf output must be a local file"}
-	}
-	if info, err := os.Stat(path); err == nil && !info.Mode().IsRegular() {
-		return &UsageError{Name: field, HintKey: "output_file", Reason: "qpdf output must be a regular file"}
+	if err != nil || !info.Mode().IsRegular() {
+		return inputFileError(path, field, err)
 	}
 	return nil
+}
+
+// ValidateOutputFile requires a regular destination or a new file in an existing directory.
+func ValidateOutputFile(path, field string) error {
+	_, _, err := resolveOutputTarget(path, field)
+	return err
 }
 
 func validateWritePaths(input, output string) error {
@@ -66,5 +64,21 @@ func sameDirectory(first, second string) bool {
 	}
 	a, aErr := os.Stat(first)
 	b, bErr := os.Stat(second)
-	return aErr == nil && bErr == nil && os.SameFile(a, b)
+	return aErr == nil && bErr == nil && a.IsDir() && os.SameFile(a, b)
+}
+
+// ValidateOutputPattern rejects generated filenames that would name the input or its symlink target.
+func ValidateOutputPattern(input, pattern, field string, matches func(string, string) bool) error {
+	resolved, err := filepath.EvalSymlinks(input)
+	if err != nil {
+		return inputFileError(input, "input", err)
+	}
+	dir, base := filepath.Split(pattern)
+	for _, path := range []string{input, resolved} {
+		inputDir, inputBase := filepath.Split(path)
+		if matches(base, inputBase) && sameDirectory(dir, inputDir) {
+			return &UsageError{Name: field, HintKey: "output_pattern_input", Reason: "a generated output would overwrite the input"}
+		}
+	}
+	return nil
 }

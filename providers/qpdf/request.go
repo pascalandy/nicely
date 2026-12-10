@@ -222,11 +222,17 @@ func (r *request) checkOutput() {
 		r.invalid("output", "split_pattern")
 		return
 	}
-	if !r.outputDirectory(r.output, "output") {
+	if r.split {
+		r.reject(client.ValidateOutputPattern(r.input, r.output, "output", client.MatchesSplitOutput))
+	}
+	if r.streams != "" && r.outputDirectory(r.streams, "stream-prefix") {
+		r.reject(client.ValidateOutputPattern(r.input, r.streams, "stream-prefix", matchesStreamOutput))
+	}
+	if r.err != nil {
 		return
 	}
 	conflict := r.existingOutput(r.output, "output")
-	if r.pass1 != "" && r.outputDirectory(r.pass1, "pass1-output") {
+	if r.pass1 != "" {
 		r.reject(client.ValidateOutputFile(r.pass1, "pass1-output"))
 		r.reject(client.ValidateDistinctPaths(r.input, r.pass1, "pass1-output"))
 		r.reject(client.ValidateDistinctPaths(r.output, r.pass1, "pass1-output"))
@@ -235,7 +241,7 @@ func (r *request) checkOutput() {
 	if r.split {
 		conflict = r.patternExists(r.output, "output", client.MatchesSplitOutput) || conflict
 	}
-	if r.streams != "" && r.outputDirectory(r.streams, "stream-prefix") {
+	if r.streams != "" {
 		conflict = r.patternExists(r.streams, "stream-prefix", matchesStreamOutput) || conflict
 	}
 	r.conflict = conflict
@@ -276,13 +282,17 @@ func (r *request) existingOutput(path, field string) bool {
 }
 
 func (r *request) patternExists(path, field string, matches func(string, string) bool) bool {
-	entries, err := os.ReadDir(outputDir(path))
+	dir, base := filepath.Split(path)
+	if dir == "" {
+		dir = "."
+	}
+	entries, err := os.ReadDir(dir)
 	if err != nil {
 		r.invalid(field, "output_directory")
 		return false
 	}
 	for _, entry := range entries {
-		if matches(filepath.Base(path), entry.Name()) {
+		if matches(base, entry.Name()) {
 			return true
 		}
 	}

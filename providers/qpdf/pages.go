@@ -83,10 +83,7 @@ func splitPages(r *request) execution {
 			lines = append(lines, display(file))
 		}
 		data := fields{"files": result.Files}
-		if len(result.Progress) > 0 {
-			data["progress"] = result.Progress
-		}
-		return report{data, lines, result.Warnings}, err
+		return r.writeOutcome(report{data, lines, result.Warnings}, result.Progress), err
 	}
 }
 

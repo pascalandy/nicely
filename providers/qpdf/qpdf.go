@@ -132,6 +132,16 @@ func writing[T any](r *request, method writeMethod[T], req T) execution {
 	}
 }
 
+func (r *request) writeOutcome(result report, progress []string) report {
+	if len(progress) > 0 {
+		result.data["progress"] = progress
+		if !r.call.JSON {
+			result.lines = append(result.lines, progress...)
+		}
+	}
+	return result
+}
+
 func simpleWrite(method writeMethod[client.SimpleWriteReq], change string) prepare {
 	return func(r *request) execution {
 		r.change = change

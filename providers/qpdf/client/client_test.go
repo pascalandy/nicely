@@ -8,7 +8,9 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
+// These fixtures use stderr lines captured from qpdf 12.4.2.
 func TestStderrCodes(t *testing.T) {
+	const recovery = "WARNING: damaged.pdf: file is damaged\nWARNING: damaged.pdf: can't find startxref\nWARNING: damaged.pdf: Attempting to reconstruct cross-reference table\n"
 	cases := []struct {
 		name string
 		mode exitMode
@@ -16,22 +18,20 @@ func TestStderrCodes(t *testing.T) {
 		code string
 	}{
 		{"missing file", modeNormal, "qpdf: open missing.pdf: No such file or directory", CodeFileNotFound},
-		{"bad password", modeNormal, "qpdf: bad.pdf: invalid password", CodeInvalidPassword},
-		{"no trailer", modeNormal, "qpdf: unable to find trailer dictionary while recovering damaged file", CodeInvalidPDF},
-		{"damaged", modeNormal, "qpdf: bad.pdf: file is damaged", CodeInvalidPDF},
-		{"no header", modeNormal, "qpdf: bad.pdf: can't find PDF header", CodeInvalidPDF},
-		{"warning before page error", modeNormal, "WARNING: bad.pdf: file is damaged\nqpdf: number 99 out of range", string(contract.UsageInvalid)},
-		{"prefixed warning before attachment error", modeNormal, "qpdf: WARNING: bad.pdf: file is damaged\nqpdf: attachment nope not found", CodeAttachmentNotFound},
-		{"no attachment", modeNormal, "qpdf: attachment missing-key not found", CodeAttachmentNotFound},
-		{"attachment noise", modeNormal, "WARNING: attachment x\nqpdf: input not found", string(contract.Runtime)},
-		{"invalid JSON", modeNormal, "qpdf: input.json: errors found in JSON", CodeInvalidJSON},
+		{"bad password", modeNormal, "qpdf: enc.pdf: invalid password", CodeInvalidPassword},
+		{"no trailer", modeNormal, "qpdf: bad-header.pdf: unable to find trailer dictionary while recovering damaged file", CodeInvalidPDF},
+		{"failed reconstruction", modeCheck, "WARNING: damaged-no-pages.pdf: file is damaged\nWARNING: damaged-no-pages.pdf: can't find startxref\nWARNING: damaged-no-pages.pdf: Attempting to reconstruct cross-reference table\nqpdf: damaged-no-pages.pdf: unable to find any pages while recovering damaged file\n", CodeInvalidPDF},
+		{"bad header with recovery off", modeCheck, "WARNING: bad-header.pdf: can't find PDF header\nqpdf: bad-header.pdf: can't find startxref\n", CodeInvalidPDF},
+		{"warning before page error", modeNormal, recovery + "qpdf: parsing numeric range for damaged.pdf: error at * in numeric range *99: number 99 out of range\n", string(contract.UsageInvalid)},
+		{"warning before missing attachment", modeNormal, recovery + "qpdf: attachment nope not found\n", CodeAttachmentNotFound},
+		{"no attachment", modeNormal, "qpdf: attachment nope not found", CodeAttachmentNotFound},
+		{"unknown terminal error", modeNormal, "qpdf: empty input can't be used since input file has already been given", string(contract.Runtime)},
+		{"invalid JSON", modeNormal, "WARNING: input.json: \"qpdf\" object was not seen\nqpdf: input.json: errors found in JSON\n", CodeInvalidJSON},
 		{"weak crypto", modeNormal, "qpdf: refusing to write a file with weak crypto", CodeWeakCryptoRefused},
-		{"invalid range", modeNormal, "qpdf: parsing numeric range for input.pdf", string(contract.UsageInvalid)},
-		{"out of range", modeNormal, "qpdf: number 99 out of range", string(contract.UsageInvalid)},
-		{"invalid parameter", modeNormal, "qpdf: invalid parameter to rotate: 45", string(contract.UsageInvalid)},
-		{"bad argument", modeNormal, "qpdf: unrecognized argument --example", string(contract.UsageInvalid)},
+		{"invalid parameter", modeNormal, "qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45", string(contract.UsageInvalid)},
+		{"bad argument", modeNormal, "qpdf: unrecognized argument --not-a-qpdf-flag", string(contract.UsageInvalid)},
 		{"bad syntax", modeNormal, "qpdf: --bits must be given as --bits={128,256,40}", string(contract.UsageInvalid)},
-		{"same input output", modeNormal, "qpdf: input file and output file are the same", string(contract.UsageInvalid)},
+		{"same input output", modeNormal, "qpdf: input file and output file are the same; use --replace-input to intentionally overwrite the input file", string(contract.UsageInvalid)},
 		{"check summary", modeCheck, "qpdf: errors detected", CodeCheckFailed},
 		{"check error", modeCheck, "ERROR: file does not contain any pages", CodeCheckFailed},
 		{"check summary on write", modeNormal, "qpdf: errors detected", string(contract.Runtime)},
@@ -57,24 +57,25 @@ func TestExitModes(t *testing.T) {
 	}{
 		{name: "normal success"},
 		{name: "schema failure on success", stderr: "QPDFJob didn't create JSON that complies with its own rules.\n", code: CodeInvalidJSON},
-		{name: "normal known error", exit: 2, stderr: "qpdf: invalid password", code: CodeInvalidPassword},
+		{name: "normal known error", exit: 2, stderr: "qpdf: enc.pdf: invalid password", code: CodeInvalidPassword},
 		{name: "normal unknown error", exit: 2, stderr: "unknown", code: runtimeCode},
 		{name: "normal warnings", exit: 3, stderr: "warning one\nwarning two\n", warnings: []string{"warning one", "warning two"}},
 		{name: "hidden warnings", exit: 3, warnings: []string{""}},
-		{name: "normal unexpected exit", exit: 75, stderr: "qpdf: invalid password", code: runtimeCode},
+		{name: "normal unexpected exit", exit: 75, stderr: "qpdf: enc.pdf: invalid password", code: runtimeCode},
 		{name: "check success", mode: modeCheck},
 		{name: "check warnings", mode: modeCheck, exit: 3, stderr: "warning", warnings: []string{"warning"}},
-		{name: "check known error", mode: modeCheck, exit: 2, stderr: "qpdf: invalid password", code: CodeInvalidPassword},
+		{name: "check known error", mode: modeCheck, exit: 2, stderr: "qpdf: enc.pdf: invalid password", code: CodeInvalidPassword},
 		{name: "check failed stdout", mode: modeCheck, exit: 2, stdout: "ERROR: file does not contain any pages", code: CodeCheckFailed},
 		{name: "check unknown error", mode: modeCheck, exit: 2, stderr: "unknown", code: runtimeCode},
 		{name: "check unexpected exit", mode: modeCheck, exit: 1, stderr: "qpdf: errors detected", code: runtimeCode},
 		{name: "encrypted probe yes", mode: modeIsEncrypted},
 		{name: "encrypted probe no", mode: modeIsEncrypted, exit: 2},
 		{name: "encrypted probe known error", mode: modeIsEncrypted, exit: 2, stderr: "qpdf: open missing.pdf: No such file or directory", code: CodeFileNotFound},
-		{name: "encrypted probe unknown error", mode: modeIsEncrypted, exit: 2, stderr: "\n", code: runtimeCode},
+		{name: "encrypted probe blank stderr", mode: modeIsEncrypted, exit: 2, stderr: "\n"},
+		{name: "encrypted probe unknown error", mode: modeIsEncrypted, exit: 2, stderr: "unknown", code: runtimeCode},
 		{name: "encrypted probe unexpected exit", mode: modeIsEncrypted, exit: 3, code: runtimeCode},
 		{name: "password probe required", mode: modeRequiresPassword},
-		{name: "password probe unencrypted", mode: modeRequiresPassword, exit: 2},
+		{name: "password probe unencrypted", mode: modeRequiresPassword, exit: 2, stderr: "WARNING: damaged.pdf: file is damaged\n"},
 		{name: "password probe valid", mode: modeRequiresPassword, exit: 3},
 		{name: "password probe known error", mode: modeRequiresPassword, exit: 2, stderr: "qpdf: open missing.pdf: No such file or directory", code: CodeFileNotFound},
 		{name: "password probe unknown error", mode: modeRequiresPassword, exit: 2, stderr: "unknown", code: runtimeCode},
