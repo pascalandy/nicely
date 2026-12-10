@@ -140,7 +140,9 @@ func TestLiveEncodeFilters(t *testing.T) {
 			audioRate = tr.SampleRate
 		}
 	}
-	if probe.Width == nil || *probe.Width != 80 || probe.Height == nil || *probe.Height != 60 || audioRate != 22050 || got.AudioBytes >= baseGot.AudioBytes {
-		t.Fatalf("expected 80x60, 22050Hz, and reduced audio bytes at 2x speed: probe=%#v got=%#v base=%#v", probe, got, baseGot)
+	if probe.Width == nil || *probe.Width != 80 || probe.Height == nil || *probe.Height != 60 ||
+		audioRate != 22050 || got.AudioBytes >= baseGot.AudioBytes ||
+		baseGot.SelectedSubTrack != 0 || got.SelectedSubTrack != 1 {
+		t.Fatalf("expected 80x60, 22050Hz, reduced audio bytes at 2x speed, and selected sub track 1: probe=%#v got=%#v base=%#v", probe, got, baseGot)
 	}
 }

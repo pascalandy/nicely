@@ -1,6 +1,7 @@
 package mpv
 
 import (
+	"bytes"
 	"os"
 	"testing"
 
@@ -10,11 +11,20 @@ import (
 func TestLiveFrameExtractPNG(t *testing.T) {
 	r := newLiveRun(t)
 	sample := r.makeSampleMP4(t, "sample.mp4")
+	baseDir := r.path("frames-png-base")
 	dir := r.path("frames-png")
 
+	baseGot := liveDecode[client.FrameExtractResult](t, r.mpv(t, "frame", "extract", sample, baseDir,
+		"--format", "png",
+		"--png-compression", "0",
+		"--png-filter", "0",
+		"--high-bit-depth", "no",
+		"--tag-colorspace", "no",
+		"--frames", "1",
+	))
 	raw := r.mpv(t, "frame", "extract", sample, dir,
 		"--format", "png",
-		"--png-compression", "5",
+		"--png-compression", "9",
 		"--png-filter", "3",
 		"--high-bit-depth", "no",
 		"--tag-colorspace", "yes",
@@ -24,9 +34,18 @@ func TestLiveFrameExtractPNG(t *testing.T) {
 	liveEqual(t, got.Format, "png")
 	liveEqual(t, got.FrameCount, 2)
 	liveEqual(t, len(got.Files), 2)
-	info, err := os.Stat(got.Files[0])
-	if err != nil || info.Size() == 0 {
-		t.Fatalf("missing png frame %s: %v", got.Files[0], err)
+	baseBytes, err := os.ReadFile(baseGot.Files[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	tunedBytes, err := os.ReadFile(got.Files[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Verify PNG tuning: compression 9 shrinks output vs 0, high-bit-depth=no writes 8-bit IHDR (offset 24), tag-colorspace=yes adds cICP.
+	if len(tunedBytes) >= len(baseBytes) || len(tunedBytes) <= 24 || tunedBytes[24] != 8 ||
+		!bytes.Contains(tunedBytes, []byte("cICP")) || bytes.Contains(baseBytes, []byte("cICP")) {
+		t.Fatalf("png tuning flags had no observable effect: base=%d tuned=%d bitDepth=%d", len(baseBytes), len(tunedBytes), tunedBytes[24])
 	}
 }
 

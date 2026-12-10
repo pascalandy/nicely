@@ -490,7 +490,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:25"
+evidence = "providers/mpv/live_extract_test.go:46"
 
 [[jobs]]
 id = "frame-extract-jpeg"
@@ -502,7 +502,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:46"
+evidence = "providers/mpv/live_extract_test.go:65"
 
 [[jobs]]
 id = "frame-extract-webp"
@@ -514,7 +514,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:70"
+evidence = "providers/mpv/live_extract_test.go:89"
 
 [[jobs]]
 id = "frame-extract-jxl"
@@ -526,7 +526,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:86"
+evidence = "providers/mpv/live_extract_test.go:105"
 
 [[jobs]]
 id = "frame-extract-avif"
@@ -538,7 +538,7 @@ command = "mpv frame extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:102"
+evidence = "providers/mpv/live_extract_test.go:121"
 
 # --- Audio extraction ---
 
@@ -552,7 +552,7 @@ command = "mpv audio extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:113"
+evidence = "providers/mpv/live_extract_test.go:132"
 
 [[jobs]]
 id = "audio-extract-pcm-append"
@@ -564,7 +564,7 @@ command = "mpv audio extract"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.42.0"
-evidence = "providers/mpv/live_extract_test.go:129"
+evidence = "providers/mpv/live_extract_test.go:148"
 
 # --- Stream operations and stats ---
 

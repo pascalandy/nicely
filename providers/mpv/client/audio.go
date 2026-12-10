@@ -118,19 +118,6 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 	}, nil
 }
 
-// ExtractAudioWAV extracts audio with a WAVE container header.
-func (c *Client) ExtractAudioWAV(ctx context.Context, req AudioExtractReq) (AudioExtractResult, error) {
-	req.Raw = false
-	req.Append = false
-	return c.ExtractAudio(ctx, req)
-}
-
-// ExtractAudioPCM extracts raw PCM audio, optionally appending atomically.
-func (c *Client) ExtractAudioPCM(ctx context.Context, req AudioExtractReq) (AudioExtractResult, error) {
-	req.Raw = true
-	return c.ExtractAudio(ctx, req)
-}
-
 func copyIfExists(src, dst string) error {
 	in, err := os.Open(src)
 	if errors.Is(err, os.ErrNotExist) {

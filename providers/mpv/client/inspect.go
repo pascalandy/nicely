@@ -163,16 +163,6 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	return result, nil
 }
 
-// InspectSubtitles inspects media together with external subtitle files.
-func (c *Client) InspectSubtitles(ctx context.Context, req InspectReq) (InspectResult, error) {
-	return c.Inspect(ctx, req)
-}
-
-// InspectRawvideo inspects a rawvideo stream with explicit demuxer geometry.
-func (c *Client) InspectRawvideo(ctx context.Context, req InspectReq) (InspectResult, error) {
-	return c.Inspect(ctx, req)
-}
-
 // InspectSocket reads live properties from an existing mpv JSON IPC Unix socket.
 func (c *Client) InspectSocket(ctx context.Context, req InspectSocketReq) (InspectResult, error) {
 	if req.Socket == "" {

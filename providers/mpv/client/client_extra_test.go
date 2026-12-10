@@ -133,3 +133,46 @@ func TestIPCStrictSchemaAndInt64Precision(t *testing.T) {
 		t.Fatalf("lost 64-bit integer precision: %#v (%T)", val, val)
 	}
 }
+
+func TestPlayItemDiagnosticsUseSingleTable(t *testing.T) {
+	stdout := []byte(
+		"Playing: ok.mp4\n" +
+			"VO: [null] 160x120 yuv420p\n" +
+			"Playing: missing.mp4\n" +
+			"[file] Cannot open file 'missing.mp4': No such file or directory\n" +
+			"Failed to open missing.mp4.\n" +
+			"Playing: unreadable.mp4\n" +
+			"[file] Cannot open file 'unreadable.mp4': Permission denied\n" +
+			"Failed to open unreadable.mp4.\n" +
+			"Playing: bad.txt\n" +
+			"Failed to recognize file format.\n",
+	)
+	items := parsePlayItems(stdout, "", true)
+	if len(items) != 4 {
+		t.Fatalf("got %d items, want 4", len(items))
+	}
+	if !items[0].OK || items[0].VideoWidth != 160 {
+		t.Fatalf("item 0 should be ok: %#v", items[0])
+	}
+	if items[1].OK || items[1].ErrorCode != CodeFileNotFound {
+		t.Fatalf("item 1 should be %s: %#v", CodeFileNotFound, items[1])
+	}
+	if items[2].OK || items[2].ErrorCode != CodeInvalidMedia {
+		t.Fatalf("permission-denied item 2 should be %s, not %s: %#v", CodeInvalidMedia, CodeFileNotFound, items[2])
+	}
+	if items[3].OK || items[3].ErrorCode != CodeInvalidMedia {
+		t.Fatalf("corrupt item 3 should be %s: %#v", CodeInvalidMedia, items[3])
+	}
+	// Verify mapExit also classifies Permission denied as MPV_INVALID_MEDIA rather than MPV_FILE_NOT_FOUND.
+	permErr := mapExit(modePlay, rawResult{
+		exit:   2,
+		stdout: []byte("[file] Cannot open file 'secret.mp4': Permission denied\nFailed to open secret.mp4.\n"),
+	})
+	var coded interface{ Code() string }
+	if !errors.As(permErr, &coded) || coded.Code() != CodeInvalidMedia {
+		t.Fatalf("permission-denied mapExit = %v, want %s", permErr, CodeInvalidMedia)
+	}
+	if got := parseSelectedSubTrack([]byte("● Subs   --sid=1  'srt' (subrip) [external]\n")); got != 1 {
+		t.Fatalf("parseSelectedSubTrack = %d, want 1", got)
+	}
+}

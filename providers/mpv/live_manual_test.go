@@ -108,9 +108,9 @@ func TestLivePlayVideoFilterSws(t *testing.T) {
 	r := newLiveRun(t)
 	short := r.makeShortMP4(t, "short.mp4")
 
-	raw := r.mpv(t, "play", short, "--headless", "--vf", "scale=80:60", "--sws-allow-zimg", "no", "--frames", "1")
-	got := liveDecode[client.PlayResult](t, raw)
-	if got.VideoWidth != 80 || got.VideoHeight != 60 {
-		t.Fatalf("expected 80x60 output with sws-allow-zimg=no, got %dx%d", got.VideoWidth, got.VideoHeight)
+	ipc, playOut := r.runPlayAndInspect(t, []string{short, "--headless", "--vf", "scale=80:60", "--sws-allow-zimg", "no"}, "options/sws-allow-zimg")
+	got := liveDecode[client.PlayResult](t, playOut)
+	if ipc.Properties["options/sws-allow-zimg"] != any(false) || got.VideoWidth != 80 || got.VideoHeight != 60 {
+		t.Fatalf("expected sws-allow-zimg=false and 80x60 output, got prop=%v size=%dx%d", ipc.Properties["options/sws-allow-zimg"], got.VideoWidth, got.VideoHeight)
 	}
 }

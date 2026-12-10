@@ -1,6 +1,7 @@
 package client
 
 import (
+	"errors"
 	"strconv"
 	"strings"
 )
@@ -12,7 +13,7 @@ func buildPlayResult(req PlayReq, vo, ao string, stdout []byte, allOK bool) Play
 	} else if len(req.Inputs) > 0 && req.Playlist == "" {
 		defaultInput = req.Inputs[0]
 	}
-	items := parsePlayItems(stdout, defaultInput)
+	items := parsePlayItems(stdout, defaultInput, !allOK)
 	inputs := req.Inputs
 	if req.Stdin {
 		inputs = []string{"-"}
@@ -68,8 +69,9 @@ func buildPlayResult(req PlayReq, vo, ao string, stdout []byte, allOK bool) Play
 	return res
 }
 
-func parsePlayItems(stdout []byte, defaultInput string) []PlayItemResult {
+func parsePlayItems(stdout []byte, defaultInput string, checkErrors bool) []PlayItemResult {
 	var items []PlayItemResult
+	var itemLines [][]string
 	cur := -1
 	for line := range strings.SplitSeq(string(stdout), "\n") {
 		trimmed := strings.TrimSpace(line)
@@ -78,6 +80,7 @@ func parsePlayItems(stdout []byte, defaultInput string) []PlayItemResult {
 		}
 		if target, ok := strings.CutPrefix(trimmed, "Playing: "); ok {
 			items = append(items, PlayItemResult{Input: strings.TrimSpace(target), OK: true})
+			itemLines = append(itemLines, nil)
 			cur = len(items) - 1
 			continue
 		}
@@ -86,10 +89,24 @@ func parsePlayItems(stdout []byte, defaultInput string) []PlayItemResult {
 				continue
 			}
 			items = append(items, PlayItemResult{Input: defaultInput, OK: true})
+			itemLines = append(itemLines, nil)
 			cur = 0
 		}
-		it := &items[cur]
-		parsePlayLine(it, trimmed)
+		itemLines[cur] = append(itemLines[cur], trimmed)
+		parsePlayLine(&items[cur], trimmed)
+	}
+	if checkErrors {
+		for i := range items {
+			err := matchDiagnostics(modePlay, itemLines[i], false)
+			if err == nil {
+				continue
+			}
+			items[i].OK = false
+			var coded interface{ Code() string }
+			if errors.As(err, &coded) {
+				items[i].ErrorCode = coded.Code()
+			}
+		}
 	}
 	return items
 }
@@ -130,28 +147,6 @@ func parsePlayLine(it *PlayItemResult, trimmed string) {
 	}
 	if rest, ok := strings.CutPrefix(trimmed, "● "); ok {
 		parseSelectedTrack(it, rest)
-		return
-	}
-	if _, ok := strings.CutPrefix(trimmed, "[file] Cannot open file "); ok {
-		it.OK = false
-		it.ErrorCode = CodeFileNotFound
-		return
-	}
-	if _, ok := strings.CutPrefix(trimmed, "Failed to open "); ok {
-		it.OK = false
-		if it.ErrorCode == "" {
-			it.ErrorCode = CodeInvalidMedia
-		}
-		return
-	}
-	if trimmed == "Failed to recognize file format." {
-		it.OK = false
-		it.ErrorCode = CodeInvalidMedia
-		return
-	}
-	if _, ok := strings.CutPrefix(trimmed, "No protocol handler found to open URL "); ok {
-		it.OK = false
-		it.ErrorCode = CodeInvalidMedia
 	}
 }
 

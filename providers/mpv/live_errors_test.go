@@ -47,10 +47,18 @@ func TestLiveErrorsAllOwnCodes(t *testing.T) {
 	t.Cleanup(func() { _ = os.Chmod(roDir, 0o700) })
 	r.fail(t, client.CodeOutputFailed, 1, "stream", "dump", sample, filepath.Join(roDir, "out.mp4"))
 
-	// MPV_PARTIAL_PLAYBACK + per-item batch results (exit 1) -- playlist with one valid and one missing file.
+	// MPV_PARTIAL_PLAYBACK + per-item batch results (exit 1) -- valid, missing, and unreadable (chmod 000) items.
 	missingItem := r.path("gone.mp4")
+	unreadableItem := r.path("unreadable.mp4")
+	if err := os.WriteFile(unreadableItem, []byte("secret"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(unreadableItem, 0o000); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(unreadableItem, 0o600) })
 	partialPL := r.path("partial.m3u")
-	if err := os.WriteFile(partialPL, []byte(sample+"\n"+missingItem+"\n"), 0o600); err != nil {
+	if err := os.WriteFile(partialPL, []byte(sample+"\n"+missingItem+"\n"+unreadableItem+"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	out, errOut, exit := r.invoke(t, false, "mpv", "play", "--headless", "--playlist", partialPL, "--frames", "1")
@@ -59,17 +67,14 @@ func TestLiveErrorsAllOwnCodes(t *testing.T) {
 	}
 	lines := bytes.Split(bytes.TrimSpace(errOut), []byte("\n"))
 	batch := liveDecode[liveEnvelope](t, lines[len(lines)-1])
-	if batch.OK || len(batch.Results) != 2 || !batch.Results[0].OK || batch.Results[1].OK || len(batch.Results[1].Errors) != 1 || batch.Results[1].Errors[0].Code != client.CodeFileNotFound {
+	if batch.OK || len(batch.Results) != 3 ||
+		!batch.Results[0].OK ||
+		batch.Results[1].OK || len(batch.Results[1].Errors) != 1 || batch.Results[1].Errors[0].Code != client.CodeFileNotFound ||
+		batch.Results[2].OK || len(batch.Results[2].Errors) != 1 || batch.Results[2].Errors[0].Code != client.CodeInvalidMedia {
 		t.Fatalf("unexpected partial batch results: %s", errOut)
 	}
-	sawPartialCode := false
-	for _, e := range batch.Errors {
-		if e.Code == client.CodePartialPlayback {
-			sawPartialCode = true
-		}
-	}
-	if !sawPartialCode {
-		t.Fatalf("expected %s in batch errors: %s", client.CodePartialPlayback, errOut)
+	if len(batch.Errors) != 2 || batch.Errors[0].Code != "RUNTIME" || batch.Errors[1].Code != client.CodePartialPlayback {
+		t.Fatalf("expected exact batch errors [RUNTIME, %s]: %s", client.CodePartialPlayback, errOut)
 	}
 
 	// MPV_IPC_FAILED (exit 1) -- nonexistent socket and unknown property.

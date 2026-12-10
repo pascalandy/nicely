@@ -198,7 +198,7 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 			names = append(names, entry.Name())
 		}
 	}
-	// intake.toml: E17 -- mpv --vo=image exits 0 with zero frames when no video frame renders.
+	// intake.toml: frame-extraction experiment (--vo=image with audio-only or --frames=0 exits 0 with zero frames).
 	if len(names) == 0 {
 		return FrameExtractResult{}, &NoVideoError{Reason: "input produced no video frames"}
 	}
@@ -213,36 +213,4 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 		FrameCount: len(files),
 		Files:      files,
 	}, nil
-}
-
-// ExtractFramesPNG extracts frames in PNG format.
-func (c *Client) ExtractFramesPNG(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
-	req.Format = "png"
-	return c.ExtractFrames(ctx, req)
-}
-
-// ExtractFramesJPEG extracts frames in JPEG format.
-func (c *Client) ExtractFramesJPEG(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
-	if req.Format == "" {
-		req.Format = "jpg"
-	}
-	return c.ExtractFrames(ctx, req)
-}
-
-// ExtractFramesWebP extracts frames in WebP format.
-func (c *Client) ExtractFramesWebP(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
-	req.Format = "webp"
-	return c.ExtractFrames(ctx, req)
-}
-
-// ExtractFramesJXL extracts frames in JPEG XL format.
-func (c *Client) ExtractFramesJXL(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
-	req.Format = "jxl"
-	return c.ExtractFrames(ctx, req)
-}
-
-// ExtractFramesAVIF extracts frames in AVIF format.
-func (c *Client) ExtractFramesAVIF(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
-	req.Format = "avif"
-	return c.ExtractFrames(ctx, req)
 }

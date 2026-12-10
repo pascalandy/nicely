@@ -217,7 +217,7 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["output", "bytes", "video_bytes", "audio_bytes", "muxing_overhead_bytes"]
-properties = { output = { type = "string" }, bytes = { type = "integer", minimum = 1 }, video_bytes = { type = "integer", minimum = 0 }, audio_bytes = { type = "integer", minimum = 0 }, muxing_overhead_bytes = { type = "integer", minimum = 0 } }
+properties = { output = { type = "string" }, bytes = { type = "integer", minimum = 1 }, video_bytes = { type = "integer", minimum = 0 }, audio_bytes = { type = "integer", minimum = 0 }, muxing_overhead_bytes = { type = "integer", minimum = 0 }, selected_sub_track = { type = "integer", minimum = 0 } }
 
 [commands.result.dry_run_schema]
 type = "object"

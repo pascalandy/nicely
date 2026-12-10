@@ -192,13 +192,17 @@ func (r liveRun) runPlayAndInspect(t *testing.T, playArgs []string, props ...str
 		inspectArgs = append(inspectArgs, "--property", prop)
 	}
 	var rawInspect []byte
-	for range 20 {
+	wait := 50 * time.Millisecond
+	for attempt := range 10 {
 		out, _, exit := r.invoke(t, false, inspectArgs...)
 		if exit == 0 {
 			rawInspect = out
 			break
 		}
-		time.Sleep(50 * time.Millisecond)
+		if attempt < 9 {
+			time.Sleep(wait)
+			wait = min(wait*2, 400*time.Millisecond)
+		}
 	}
 	sendIPCQuit(sock)
 	finished := <-done

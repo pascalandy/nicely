@@ -34,6 +34,7 @@ type EncodeResult struct {
 	VideoBytes          int64  `json:"video_bytes"`
 	AudioBytes          int64  `json:"audio_bytes"`
 	MuxingOverheadBytes int64  `json:"muxing_overhead_bytes"`
+	SelectedSubTrack    int    `json:"selected_sub_track,omitempty"`
 }
 
 func ValidateEncodeReq(req EncodeReq) ([]string, error) {
@@ -154,40 +155,18 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 		VideoBytes:          videoBytes,
 		AudioBytes:          audioBytes,
 		MuxingOverheadBytes: overheadBytes,
+		SelectedSubTrack:    parseSelectedSubTrack(raw.stdout),
 	}, nil
 }
 
-// EncodeVideoOnly transcodes video without audio.
-func (c *Client) EncodeVideoOnly(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	req.NoAudio = true
-	return c.Encode(ctx, req)
-}
-
-// EncodeAudioOnly transcodes audio without video.
-func (c *Client) EncodeAudioOnly(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	req.NoVideo = true
-	return c.Encode(ctx, req)
-}
-
-// EncodeTrim transcodes a bounded time range.
-func (c *Client) EncodeTrim(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	return c.Encode(ctx, req)
-}
-
-// EncodeRawTimestamps transcodes while preserving input packet timestamps.
-func (c *Client) EncodeRawTimestamps(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	req.RawTimestamps = true
-	return c.Encode(ctx, req)
-}
-
-// EncodeMetadata transcodes while updating container metadata tags.
-func (c *Client) EncodeMetadata(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	return c.Encode(ctx, req)
-}
-
-// EncodeFiltered transcodes with video, audio, speed, or subtitle filters.
-func (c *Client) EncodeFiltered(ctx context.Context, req EncodeReq) (EncodeResult, error) {
-	return c.Encode(ctx, req)
+func parseSelectedSubTrack(stdout []byte) int {
+	var item PlayItemResult
+	for line := range strings.SplitSeq(string(stdout), "\n") {
+		if rest, ok := strings.CutPrefix(strings.TrimSpace(line), "● "); ok {
+			parseSelectedTrack(&item, rest)
+		}
+	}
+	return item.SelectedSubTrack
 }
 
 func parseEncodeStats(stdout []byte) (int64, int64, int64, error) {
