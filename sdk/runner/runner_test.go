@@ -1,10 +1,10 @@
 package runner_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -119,9 +119,9 @@ func TestRunStopsAProgramThatRunsAtTheDeadline(t *testing.T) {
 	}
 }
 
-// TestRunKillsWhatHoldsAStreamWhenCleanupEnds proves that the drain never
-// delays SIGKILL: a descendant that ignores the signal and holds stdout
-// open dies once cleanup ends, before the drain limit.
+// TestRunKillsWhatHoldsAStreamWhenCleanupEnds proves that draining never
+// delays SIGKILL. A descendant that ignores SIGTERM and holds a stdout pipe
+// dies once cleanup ends, before the drain limit.
 func TestRunKillsWhatHoldsAStreamWhenCleanupEnds(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("only Linux reaches the descendant once the program exits")
@@ -129,21 +129,41 @@ func TestRunKillsWhatHoldsAStreamWhenCleanupEnds(t *testing.T) {
 	cleanup := runner.Cleanup
 	runner.Cleanup = 300 * time.Millisecond
 	t.Cleanup(func() { runner.Cleanup = cleanup })
-	ready := filepath.Join(t.TempDir(), "ready")
-	script := `trap 'exit 0' TERM; (trap '' TERM; exec sleep 30) & touch "$1"; wait`
+	dir := t.TempDir()
+	ready := filepath.Join(dir, "ready")
+	fdKind := filepath.Join(dir, "fdkind")
+	script := `if [ -p /dev/fd/1 ]; then echo pipe >"$2"; else echo notpipe >"$2"; fi; echo held; trap 'exit 0' TERM; (trap '' TERM; exec sleep 30) & touch "$1"; wait`
 	ctx, cancel := context.WithCancelCause(context.Background())
+	done := make(chan struct{})
+	defer close(done)
 	go func() {
 		for _, err := os.Stat(ready); err != nil; _, err = os.Stat(ready) {
-			time.Sleep(10 * time.Millisecond)
+			select {
+			case <-done:
+				return
+			case <-time.After(10 * time.Millisecond):
+			}
 		}
 		cancel(runner.SignalCause{Signal: syscall.SIGTERM})
 	}()
+	var out bytes.Buffer
 	start := time.Now()
-	result, err := runner.Run(ctx, runner.Program{Path: "/bin/sh", Args: []string{"-c", script, "sh", ready}, Stdout: io.Discard})
+	result, err := runner.Run(ctx, runner.Program{Path: "/bin/sh", Args: []string{"-c", script, "sh", ready, fdKind}, Stdout: &out})
+	took := time.Since(start)
 	if err != nil || result.Signal != syscall.SIGTERM {
 		t.Fatalf("Run returned %+v and %v", result, err)
 	}
-	if took := time.Since(start); took > 1500*time.Millisecond {
+	kind, err := os.ReadFile(fdKind)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(kind) != "pipe\n" {
+		t.Fatalf("stdout kind is %q, want pipe", string(kind))
+	}
+	if out.String() != "held\n" {
+		t.Fatalf("stdout buffer got %q, want %q", out.String(), "held\n")
+	}
+	if took > 1500*time.Millisecond {
 		t.Fatalf("Run took %v, so SIGKILL waited for the drain limit", took)
 	}
 }
