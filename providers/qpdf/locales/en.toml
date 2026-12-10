@@ -1086,3 +1086,11 @@ other = "Select pages from a single --source"
 ["qpdf.hint.page_source_range"]
 description = "Fix when a range is supplied without exactly one source."
 other = "Use --range with one --source. Use --source-spec to set ranges for multiple files."
+
+["qpdf.error.prerequisite"]
+description = "qpdf failed the required program check."
+other = "The required qpdf program is unavailable."
+
+["qpdf.hint.prerequisite"]
+description = "Install hint when no package manager is available. Version is the minimum qpdf version."
+other = "Install qpdf {{.Version}} or later and make it available on PATH."

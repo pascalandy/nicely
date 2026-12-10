@@ -139,7 +139,7 @@ func setLabels(r *request) execution {
 			r.invalid("spec", "labels")
 		case style != "" && (len(style) != 1 || strings.IndexByte("DAaRr", style[0]) < 0):
 			r.invalid("spec", "labels")
-		case hasStart && !positive(start):
+		case hasStart && start != "" && !positive(start):
 			r.invalid("spec", "labels")
 		}
 	}

@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -29,18 +30,24 @@ const (
 )
 
 type Client struct {
-	call *provider.Call
+	call     *provider.Call
+	manifest []byte
 }
 
-func New(call provider.Call) *Client {
-	return &Client{call: &call}
+func New(call provider.Call, manifest []byte) *Client {
+	return &Client{call: &call, manifest: manifest}
 }
 
 func NewDirect() *Client {
 	return &Client{}
 }
 
-func (c *Client) invoke(ctx context.Context, opts CommonOpts, input string, mode exitMode, output outputMode, operands ...string) (rawResult, []string, error) {
+type exitRules struct {
+	mode         exitMode
+	jsonInputArg string
+}
+
+func (c *Client) invoke(ctx context.Context, opts CommonOpts, input string, rules exitRules, output outputMode, operands ...string) (rawResult, []string, error) {
 	if input != "" {
 		if err := ValidateInputFile(input, "input"); err != nil {
 			return rawResult{}, nil, err
@@ -93,7 +100,11 @@ func (c *Client) invoke(ctx context.Context, opts CommonOpts, input string, mode
 		return rawResult{}, nil, err
 	}
 	raw.passwordArgs = sensitive
-	warnings, err := mapExit(mode, raw)
+	raw.jsonInputArg = rules.jsonInputArg
+	if rules.jsonInputArg != "" {
+		raw.pdfInputArg = fileArg(input)
+	}
+	warnings, err := mapExit(rules.mode, raw)
 	if opts.WarningExit0 {
 		warnings = nil
 	}
@@ -144,34 +155,40 @@ type WriteResult struct {
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
-	return c.writePDF(ctx, req, modeNormal, false, false, flags)
+	return c.writePDF(ctx, req, writeOptions{}, flags)
 }
 
-func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, mode exitMode, empty, replace bool, flags []string) (WriteResult, error) {
-	if empty && (req.Input != "" || replace) {
+type writeOptions struct {
+	empty, replace bool
+	jsonInputArg   string
+	scrubJSON      bool
+}
+
+func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, opts writeOptions, flags []string) (WriteResult, error) {
+	if opts.empty && (req.Input != "" || opts.replace) {
 		return WriteResult{}, &UsageError{Name: "empty", Reason: "empty input cannot be combined with an input file or replace-input"}
 	}
-	if replace && req.Output != "" {
+	if opts.replace && req.Output != "" {
 		return WriteResult{}, &UsageError{Name: "output", Reason: "replace-input takes no output file"}
 	}
-	if !empty && req.Input == "" {
+	if !opts.empty && req.Input == "" {
 		return WriteResult{}, missing("input")
 	}
-	if !replace && req.Output == "" {
+	if !opts.replace && req.Output == "" {
 		return WriteResult{}, missing("output")
 	}
-	if replace {
+	if opts.replace {
 		return c.replaceInput(ctx, req, flags)
 	}
 	if err := validateWritePaths(req.Input, req.Output); err != nil {
 		return WriteResult{}, err
 	}
 	input := fileArg(req.Input)
-	if empty {
+	if opts.empty {
 		input = "--empty"
 	}
 	args := append([]string{input}, flags...)
-	return c.atomicWrite(ctx, req, mode, args)
+	return c.atomicWrite(ctx, req, opts, args)
 }
 
 func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
@@ -190,7 +207,7 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 		return WriteResult{}, &RuntimeError{Reason: "qpdf replacement temp path is unavailable"}
 	}
 	args := append([]string{fileArg(path)}, flags...)
-	result, err := c.runWrite(ctx, req, modeNormal, req.Input, append(args, "--replace-input"))
+	result, err := c.runWrite(ctx, req, exitRules{}, req.Input, append(args, "--replace-input"))
 	if err != nil {
 		_ = os.Remove(temp)
 		return WriteResult{}, err
@@ -206,32 +223,24 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 	return result, nil
 }
 
-func (c *Client) writeWithSidecars(ctx context.Context, req SimpleWriteReq, mode exitMode, flags []string) (WriteResult, error) {
-	if req.Input == "" {
-		return WriteResult{}, missing("input")
-	}
-	if req.Output == "" {
-		return WriteResult{}, missing("output")
-	}
-	if err := validateWritePaths(req.Input, req.Output); err != nil {
-		return WriteResult{}, err
-	}
-	args := append([]string{fileArg(req.Input)}, flags...)
-	return c.runWrite(ctx, req, mode, req.Output, append(args, fileArg(req.Output)))
-}
-
-func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, mode exitMode, args []string) (WriteResult, error) {
+func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, opts writeOptions, args []string) (WriteResult, error) {
 	staged, err := stageOutput(req.Output)
 	if err != nil {
 		return WriteResult{}, err
 	}
 	defer staged.cleanup()
-	if err := staged.closeForQPDF(); err != nil {
+	if err := staged.closeForQPDF(opts.scrubJSON); err != nil {
 		return WriteResult{}, err
 	}
-	result, err := c.runWrite(ctx, req, mode, req.Output, append(args, fileArg(staged.file.Name())))
+	path := staged.file.Name()
+	result, err := c.runWrite(ctx, req, exitRules{jsonInputArg: opts.jsonInputArg}, req.Output, append(args, fileArg(path)))
 	if err != nil {
 		return WriteResult{}, err
+	}
+	if opts.scrubJSON {
+		if err := scrubJSONFile(path); err != nil {
+			return WriteResult{}, err
+		}
 	}
 	if err := staged.publish(); err != nil {
 		return WriteResult{}, err
@@ -239,12 +248,12 @@ func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, mode exitM
 	return result, nil
 }
 
-func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, mode exitMode, output string, args []string) (WriteResult, error) {
+func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, rules exitRules, output string, args []string) (WriteResult, error) {
 	capture := discardOutput
 	if req.Common.Progress {
 		capture = smallOutput
 	}
-	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, mode, capture, args...)
+	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, rules, capture, args...)
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -255,12 +264,18 @@ func missing(name string) *UsageError {
 	return &UsageError{Name: name, Reason: name + " is required"}
 }
 
-// fileArg keeps qpdf from treating a local filename as an option or argument file.
+// fileArg distinguishes relative paths from qpdf option operands and diagnostic prefixes.
 func fileArg(path string) string {
-	if path != "" && (path[0] == '@' || path[0] == '-') {
-		return "./" + path
+	if path == "" || path == "." || filepath.IsAbs(path) {
+		return path
 	}
-	return path
+	if _, explicit := strings.CutPrefix(path, "./"); explicit {
+		return path
+	}
+	if _, parent := strings.CutPrefix(path, "../"); parent {
+		return path
+	}
+	return "./" + path
 }
 
 func malformed(output string) *RuntimeError {

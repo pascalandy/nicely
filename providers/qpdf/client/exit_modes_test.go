@@ -19,7 +19,7 @@ func TestExitModes(t *testing.T) {
 		warnings []string
 	}{
 		{name: "normal success"},
-		{name: "schema failure on success", mode: modeJSON, stderr: "QPDFJob didn't create JSON that complies with its own rules.\n", code: CodeInvalidJSON},
+		{name: "schema failure on success", mode: modeJSONSchema, stderr: "QPDFJob didn't create JSON that complies with its own rules.\n", code: CodeInvalidJSON},
 		{name: "schema warning outside JSON mode", stderr: "QPDFJob didn't create JSON that complies with its own rules.\n"},
 		{name: "normal known error", exit: 2, stderr: "qpdf: enc.pdf: invalid password", code: CodeInvalidPassword},
 		{name: "normal unknown error", exit: 2, stderr: "unknown", code: runtimeCode},

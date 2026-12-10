@@ -106,9 +106,13 @@ func openStagedFile(dir string) (*os.File, error) {
 	return nil, errors.New("could not allocate a unique staged path")
 }
 
-func (s *stagedOutput) closeForQPDF() error {
-	info, err := s.file.Stat()
-	if err == nil && info.Mode().Perm()&0o200 == 0 {
+func (s *stagedOutput) closeForQPDF(private bool) error {
+	var err error
+	if private {
+		err = s.file.Chmod(0o600)
+	} else if info, statErr := s.file.Stat(); statErr != nil {
+		err = statErr
+	} else if info.Mode().Perm()&0o200 == 0 {
 		err = s.file.Chmod(info.Mode().Perm() | 0o200)
 	}
 	closeErr := s.file.Close()
