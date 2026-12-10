@@ -179,6 +179,9 @@ fct_main() {
 	fct_docs_case "a commit of a docs file that is not Markdown runs every check" log.all docs/graph.toml
 	fct_docs_case "a commit of a contract doc runs every check" log.all docs/north-star/contract/codes.md
 	fct_docs_case "a commit of the core spec runs every check" log.all docs/north-star/core-spec.md
+	fct_docs_case "a commit of plan Markdown and graph JSON runs the docs checks" log.docs plan/01-project.md plan/waves/W26-local-logging-foundation.graph.json
+	fct_docs_case "a commit of a docs JSON file runs every check" log.all docs/data.json
+	fct_docs_case "a commit of a non-doc plan file runs every check" log.all plan/script.sh
 	test_case="a commit of docs alone with a dirty tree runs every check"
 	git -C "${root}/caller" update-ref refs/remotes/origin/main HEAD
 	fct_commit docs/b.md

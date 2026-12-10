@@ -24,6 +24,8 @@ var skipped = []limitRule{
 	func(c change) bool { return path.Base(c.path) == "go.sum" || path.Base(c.path) == "go.mod" },
 	// Archives keep the text of their time.
 	func(c change) bool { return strings.HasPrefix(c.path, "docs/archived/") },
+	// Rolling-wave plans in plan/ follow their own skill templates and word limits. See D085.
+	func(c change) bool { return strings.HasPrefix(c.path, "plan/") },
 	// Text of a provider, in the contract, asks for one catalog per language.
 	func(c change) bool {
 		return path.Base(path.Dir(c.path)) == "locales" && path.Ext(c.path) == ".toml"

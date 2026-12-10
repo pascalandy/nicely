@@ -36,8 +36,9 @@ type docLink struct {
 // checkDocs reads each Markdown file outside the folders that it skips, and
 // the scriptReadme of each testdata folder. It reports each broken link, each
 // card that is not in known, what checkProse finds with codes, and each
-// claim that the repository contradicts. Frozen milestone files receive only
-// link checks, as D065 requires.
+// claim that the repository contradicts. Frozen milestone files and
+// rolling-wave plans under plan/ receive only link checks, as D065 and D085
+// require.
 func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, error) {
 	var problems []string
 	checkFile := func(rel string) {
@@ -51,7 +52,7 @@ func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, e
 				problems = append(problems, fmt.Sprintf("%s:%d: %s", rel, l.line, why))
 			}
 		}
-		if path.Dir(rel) == milestoneDir && path.Base(rel) != "README.md" {
+		if (path.Dir(rel) == milestoneDir && path.Base(rel) != "README.md") || strings.HasPrefix(rel, "plan/") {
 			return
 		}
 		for _, r := range cardRefs(string(data)) {

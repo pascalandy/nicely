@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 checks=(fmt-check lint tidy-check test race template python release-lint gitleaks-rules gitleaks "limits --base origin/main")
-# A clean commit that changes only Markdown under docs/ runs only the checks that read it.
+# A clean commit that changes only docs Markdown or plan Markdown/JSON runs only the checks that read them.
 # Go code outside tools/ reads the docs of code_docs, so a change to one runs every check.
 # Name a new such doc there. See #578.
 docs_checks=(test-docs gitleaks "limits --base origin/main")
@@ -39,7 +39,7 @@ fi
 
 if [[ -z "$(git -C "$root" status --porcelain 2>/dev/null || echo dirty)" ]] &&
 	changed="$(git -C "$root" diff --name-only origin/main...HEAD 2>/dev/null)" && [[ -n "$changed" ]] &&
-	! grep -q -v -E '^docs/.*\.md$' <<<"$changed" && ! grep -q -E "$code_docs" <<<"$changed"; then
+	! grep -q -v -E '^docs/.*\.md$|^plan/.*\.(md|json)$' <<<"$changed" && ! grep -q -E "$code_docs" <<<"$changed"; then
 	checks=("${docs_checks[@]}")
 	printf 'just check: only docs changed since origin/main, so it runs: %s\n' "${checks[*]}"
 fi

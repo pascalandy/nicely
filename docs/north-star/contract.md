@@ -67,3 +67,4 @@ Each part is one file, in reading order.
 - [Keys](contract/keys.md)
 - [Grants](contract/grants.md)
 - [Programs that ncly runs](contract/programs-that-ncly-runs.md)
+- [Observability](contract/observability.md)

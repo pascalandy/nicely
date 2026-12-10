@@ -23,6 +23,8 @@ func TestCheckDocs(t *testing.T) {
 		{"missing file in a skill of the agents", ".agents/skills/release-nicely/SKILL.md", "See [D043](gone.md).\n", ".agents/skills/release-nicely/SKILL.md:1: the link gone.md points to a missing file"},
 		{"missing file in the rules of the scenarios", "testdata/script/README.md", "See [the spec](spec.md).\n", "testdata/script/README.md:1: the link spec.md points to a missing file"},
 		{"missing file in the rules of a provider's scenarios", "providers/agent/testdata/script/README.md", "See [the spec](spec.md).\n", "providers/agent/testdata/script/README.md:1: the link spec.md points to a missing file"},
+		{"missing file in plan", "plan/01-project.md", "See [business case](missing.md).\n", "plan/01-project.md:1: the link missing.md points to a missing file"},
+		{"missing heading in plan", "plan/01-project.md", "See [Rules](../AGENTS.md#rules).\n", "plan/01-project.md:1: the link ../AGENTS.md#rules points to a missing heading"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -82,6 +84,9 @@ func TestCheckDocsPasses(t *testing.T) {
 	// would hide the headings below it.
 	write(t, filepath.Join(root, "docs", "north-star", "indented.md"), "# Indented\n\n    ~~~\n\n## Tilde\n\nText.\n\n    ```\n\n## Backtick\n")
 	write(t, filepath.Join(root, "docs", "north-star", "links.md"), "[Tilde](indented.md#tilde), [Backtick](indented.md#backtick)\n")
+	// Rolling-wave plans under plan/ receive only link checks, skipping
+	// card references, prose rules, and stale-wait claims.
+	write(t, filepath.Join(root, "plan", "00-business-case.md"), "[AGENTS](../AGENTS.md#code)\n\nIt\u2019s \u2014 XT-999-T9, code `PLAN_ONLY`, waits for COR-100-T1.\n")
 	var out strings.Builder
 	if err := run([]string{"check", root}, &out); err != nil {
 		t.Fatalf("%v\n%s", err, out.String())
