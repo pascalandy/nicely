@@ -33,18 +33,22 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 
 - Kind: chore · Executor: agent · State: todo
 - Today: `docs/north-star/contract/observability.md` defines only the channel overview and collapse placeholders from `D085`. The five sibling contract files omit observability state exemptions, `NCLY_NO_LOG`, `NCLY_NO_TELEMETRY`, `DO_NOT_TRACK`, `NCLY_INTERNAL_DESCRIBE`, and official provider provenance rules.
-- After: All six contract documents specify the W26 observability contract clearly within `just limits` word and size limits.
+- After: All six contract documents specify the approved W26 observability contract clearly within `just limits` word and size limits, so downstream implementers never need to open `00-business-case.md`.
 - Traces: [BC §3.1](../00-business-case.md#31-contrôles-de-configuration-variables-denvironnement-et-isolation), [BC §3.2](../00-business-case.md#32-point-dobservation-unique-exclusions-et-listes-blanches-officielles), [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), FR-01, FR-02
-- Contract: Updates `docs/north-star/contract/observability.md`, `global-flags.md`, `configuration.md`, `owned-runs.md`, `programs-that-ncly-runs.md`, and `providers.md`
+- Contract:
+  - `history.jsonl` schema v1 fields: `schema_version` (`1`), `ts` (UTC RFC 3339), `invocation_id` (UUIDv7), `ncly_version`, `contract_version`, `os` (`macOS`/`Linux`/`other`), `arch`, `lang` (matched catalog tag, `en-XA` mapped to `other`), `target_kind` (`core`/`bundled`/`official`/`custom`/`unknown`), `provider_slug` (real on disk, collapsed on export), `command_path`, `flag_names`, mode booleans (`json`, `no_input`, `dry_run`, `force`, `has_run_id`, `stdin_tty`, `stdout_tty`, `verbose`), `exit_code`, `ok`, `lead_error_code`, `error_codes`, `warning_codes`, `protocol_rule` (JSON mode only), `item_count`, `item_error_count`, `item_error_codes`, `run_id` (local only, omitted on report export), `duration_ms`.
+  - Local storage and lock bounds: `$XDG_STATE_HOME/nicely/logs/history.jsonl` (`0600`), 2-file `1 MB` rotation to `history.1.jsonl`, persistent `logs/history.lock`, `100 ms` passive lock wait (silent drop, no `F_FULLFSYNC`), `500 ms` `log clear` lock wait (`TEMPORARY` exit 75), empty `State` (`sdk/config/config.go:50`) no-op.
+  - Precedence and switches: `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY` obey `D066` (`1` disables, `""`/`0` off, other fails closed OFF with exit 2 `USAGE_INVALID`; `--help`, `--version`, completion allowed). `log` precedence: `NCLY_NO_LOG` > invalid config > `config.local.toml` > `config.toml` > `true` (unaffected by `DO_NOT_TRACK`). `telemetry` precedence: lenient `DO_NOT_TRACK` (`1`/`true`/`yes`/`on`/`y`) > `NCLY_NO_TELEMETRY` > invalid config > CI/dev-build > `config.local.toml` > `config.toml` > `notice-pending` > `true`.
+  - Provenance and scrubbing: `official` requires official slug, `$XDG_DATA_HOME/nicely/extensions/` path (never arbitrary `PATH` or `$XDG_CONFIG_HOME/nicely/providers/`), and zero non-allowlisted manifest entries; non-official entries collapse to `custom`, `CUSTOM_ERROR`, `CUSTOM_WARNING` and omit `command_path`, `flag_names`, `run_id`. Pure-Go RE2 scrubber covers token prefixes, `Authorization` headers, JWTs, credential URLs, emails, rune-boundary `$HOME`/user/host/custom slugs/`*_API_KEY` env values (never OS keychain), token-level path redaction keeping trailing error text, high-entropy runs (`>= 32` chars, Shannon `>= 3.5`), and structured `{id, status, code}` export for `auth.grants` and custom doctor checks.
 - Acceptance:
-  - [ ] `docs/north-star/contract/observability.md` documents the `history.jsonl` schema v1, rotation bounds, fail-closed `custom` collapse, and RE2 scrubber rules.
+  - [ ] `docs/north-star/contract/observability.md` documents every `history.jsonl` schema v1 field, rotation and lock bounds, provenance and `custom` collapse rules, and RE2 plus structured `--doctor` scrubbing rules listed in `Contract`.
   - [ ] `docs/north-star/contract/global-flags.md` documents flagless `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY` under `D066`, lenient `DO_NOT_TRACK`, and the `--dry-run` observability exemption.
-  - [ ] `docs/north-star/contract/configuration.md` documents top-level boolean keys `log` and `telemetry` and their precedence.
+  - [ ] `docs/north-star/contract/configuration.md` documents top-level boolean keys `log` and `telemetry` and both precedence chains from `Contract`.
   - [ ] `owned-runs.md`, `programs-that-ncly-runs.md`, and `providers.md` document `NCLY_NO_TELEMETRY=1`, `NCLY_TEST_TELEMETRY_ENDPOINT`, `NCLY_INTERNAL_DESCRIBE`, and `$XDG_DATA_HOME/nicely/extensions/` provenance.
   - [ ] `uv run --no-project --python 3.12 just test-docs` and `just limits --base origin/main` exit 0.
 - Verify: `just check`
-- Out of scope: `core-spec.md`, `architecture.md`, and `docs/telemetry.md` (covered in E04-T01 and W27)
-- Traps: Want: Short sentences under 25 words with no em dashes or curly quotes. Not: Long paragraphs that fail `just limits`.
+- Out of scope: `core-spec.md`, `architecture.md`, and `docs/telemetry.md` (covered in E04-T05, E04-T01, and W27)
+- Traps: Want: Short sentences under 25 words with no em dashes or curly quotes, keeping every edited file under 10,000 bytes. Not: Long paragraphs that fail `just limits`.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -77,7 +81,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - [ ] `git diff go.mod` stays empty, proving zero external Go dependencies were added.
 - Verify: `just check`
 - Out of scope: `DO_NOT_TRACK` evaluation for outbound telemetry and `notice-pending` state (W27)
-- Traps: Want: Keep `NCLY_DEBUG` behavior unchanged and check only `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY`. Not: Turning every unknown `NCLY_` variable into a refusal.
+- Traps: Want: Split path helpers from `sdk/config/config.go` (already over 10,000 bytes) into `sdk/config/paths.go` in a non-behavioral commit first so `just limits` passes, and keep `NCLY_DEBUG` unchanged. Not: Growing `sdk/config/config.go` past its existing size or turning every unknown `NCLY_` variable into a refusal.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -89,6 +93,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   "needs": [],
   "touches": [
     "sdk/config/config.go",
+    "sdk/config/paths.go",
     "sdk/config/config_test.go",
     "sdk/command/line.go",
     "sdk/command/line_test.go"
@@ -96,21 +101,21 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 }
 ```
 
-#### E01-T03: Isolate observability state across owned runs, test harnesses, and verification scripts → #595
+#### E01-T03: Isolate observability state across owned runs and Go test harnesses → #595
 
 - Kind: chore · Executor: agent · State: todo
-- Today: `owned_run.go` does not strip `NCLY_TEST_TELEMETRY_ENDPOINT` or mask `NCLY_NO_TELEMETRY=1`. `sdk/providertest/predicts.go` and `cmd/ncly/scriptcmds_test.go` flag writes under `$XDG_STATE_HOME/nicely/logs/` as unexpected side effects. `setupHome`, `verify.sh`, `release-check.sh`, and `release-verify.sh` do not guard telemetry or clear `NCLY_NO_LOG`.
-- After: Every owned run masks `NCLY_NO_TELEMETRY=1`, strips `NCLY_TEST_TELEMETRY_ENDPOINT`, and preserves caller `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY`. Both test snapshot harnesses ignore resolved `logs/` and `telemetry/` directories and newly created state ancestors. `setupHome` clears `NCLY_NO_LOG` and sets `NCLY_NO_TELEMETRY=1`.
+- Today: `owned_run.go` does not strip `NCLY_TEST_TELEMETRY_ENDPOINT` or mask `NCLY_NO_TELEMETRY=1`. `sdk/providertest/predicts.go` and `cmd/ncly/scriptcmds_test.go` (already over 10,000 bytes) flag writes under `$XDG_STATE_HOME/nicely/logs/` as unexpected side effects. `setupHome` does not set `NCLY_NO_TELEMETRY=1`.
+- After: Every owned run masks `NCLY_NO_TELEMETRY=1`, strips `NCLY_TEST_TELEMETRY_ENDPOINT`, and preserves caller `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY`. `fingerprint()` moves to `cmd/ncly/scriptcmds_snapshot_test.go` (keeping `scriptcmds_test.go` within `just limits`), both test snapshot harnesses ignore resolved `logs/` and `telemetry/` directories and newly created state ancestors, and `setupHome` sets `NCLY_NO_TELEMETRY=1`.
 - Traces: [BC §3.1](../00-business-case.md#31-contrôles-de-configuration-variables-denvironnement-et-isolation), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-02, NFR-04
-- Contract: `sdk/providerrepo/owned_run.go:50-56,120`, `sdk/providertest/predicts.go:36,154-181`, `cmd/ncly/scriptcmds_test.go:149-181`, `cmd/ncly/script_test.go:253-261`, `.agents/skills/verify-nicely/scripts/verify.sh`, `scripts/release-check.sh`, `scripts/release-verify.sh:84`
+- Contract: `sdk/providerrepo/owned_run.go:50-56,120`, `sdk/providertest/predicts.go:36,154-181`, `cmd/ncly/scriptcmds_test.go:149-181`, `cmd/ncly/scriptcmds_snapshot_test.go`, `cmd/ncly/script_test.go:253-261`
 - Acceptance:
   - [ ] `go test ./sdk/providerrepo/... ./sdk/providertest/...` passes. `TestAScratchRunKeepsNothingElse` proves `NCLY_NO_TELEMETRY=1` is masked and `NCLY_TEST_TELEMETRY_ENDPOINT` is stripped.
   - [ ] `go test ./sdk/providertest -run TestPredicts` passes. Resolved `logs/` and `telemetry/` writes and new `$XDG_STATE_HOME/nicely` ancestors pass while illegal user-file or run-record writes fail.
-  - [ ] `NCLY_NO_LOG=1 go test ./cmd/ncly -run TestScript` passes, proving `setupHome` clears `NCLY_NO_LOG` and sets `NCLY_NO_TELEMETRY=1`.
-  - [ ] `bash scripts/release-check-test.sh`, `bash scripts/release-verify-test.sh`, and `just release-lint` exit 0. `verify.sh`, `release-check.sh`, and `VERIFY_ENV` export `NCLY_NO_TELEMETRY=1`.
+  - [ ] `go test ./cmd/ncly -run TestScript` passes, proving `setupHome` sets `NCLY_NO_TELEMETRY=1` and extracted `fingerprint()` skips resolved `logs/` and `telemetry/`.
+  - [ ] `just limits --base origin/main` exits 0 without growing `cmd/ncly/scriptcmds_test.go`.
 - Verify: `just check`
-- Out of scope: Registering `ncly-telemetry-flush` in `cmd/ncly/script_test.go` (W27)
-- Traps: Want: Resolve state directories through `config.Locate` or `ts.Getenv("XDG_STATE_HOME")`. Not: Matching literal `$XDG_STATE_HOME` strings.
+- Out of scope: Shell verification and release scripts (E01-T04) and registering `ncly-telemetry-flush` in `cmd/ncly/script_test.go` (W27)
+- Traps: Want: Extract `fingerprint()` into `cmd/ncly/scriptcmds_snapshot_test.go` in a first non-behavioral commit and resolve state directories via `config.Locate` or `ts.Getenv("XDG_STATE_HOME")`. Not: Growing `scriptcmds_test.go` above its current size or matching literal `$XDG_STATE_HOME` strings.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -125,7 +130,35 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
     "sdk/providertest/isolation_test.go",
     "sdk/providertest/predicts.go",
     "cmd/ncly/scriptcmds_test.go",
-    "cmd/ncly/script_test.go",
+    "cmd/ncly/scriptcmds_snapshot_test.go",
+    "cmd/ncly/script_test.go"
+  ]
+}
+```
+
+#### E01-T04: Disable outbound telemetry in verification and release shell scripts → #615
+
+- Kind: chore · Executor: agent · State: todo
+- Today: `.agents/skills/verify-nicely/scripts/verify.sh`, `scripts/release-check.sh`, and `VERIFY_ENV` in `scripts/release-verify.sh:84` do not export `NCLY_NO_TELEMETRY=1`.
+- After: All three scripts export `NCLY_NO_TELEMETRY=1` so local verification and release checks never queue or send outbound telemetry.
+- Traces: [BC §3.1](../00-business-case.md#31-contrôles-de-configuration-variables-denvironnement-et-isolation), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-02, NFR-04
+- Contract: `NCLY_NO_TELEMETRY=1` exported in `.agents/skills/verify-nicely/scripts/verify.sh`, `scripts/release-check.sh`, and `scripts/release-verify.sh:84`
+- Acceptance:
+  - [ ] `bash scripts/release-check-test.sh` and `bash scripts/release-verify-test.sh` exit 0, confirming `release-check.sh` and `VERIFY_ENV` set `NCLY_NO_TELEMETRY=1`.
+  - [ ] `.agents/skills/verify-nicely/scripts/verify.sh` exports `NCLY_NO_TELEMETRY=1` inside the generated scratch wrapper, and `just release-lint` exits 0.
+- Verify: `just check`
+- Out of scope: Go owned-run and test-harness isolation (E01-T03)
+- Traps: Want: Preserve POSIX and Bash 3.2 compatibility tested by `just release-lint`. Not: Adding Bash 4 syntax to macOS scripts.
+- Ready review: Product Owner, 2026-12-10, plan checks pass
+
+```json
+{
+  "id": "E01-T04",
+  "blocked_by": [
+    {"id": "E01-T01", "why": "contract: it defines telemetry suppression across owned and release scripts"}
+  ],
+  "needs": [],
+  "touches": [
     ".agents/skills/verify-nicely/scripts/verify.sh",
     "scripts/release-check.sh",
     "scripts/release-verify.sh"
@@ -143,7 +176,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - [ ] FR-01, NFR-01: Run `go test ./sdk/config/... ./sdk/command/...` and `git diff origin/main -- go.mod` on `mini`. All config and `D066` tests pass, and `go.mod` shows zero new dependencies.
   - [ ] FR-01: Run `NCLY_NO_LOG=true ncly doctor --json` and `NCLY_NO_TELEMETRY=yes ncly doctor --json` via `just verify`. Both commands exit 2 with `USAGE_INVALID`, while `NCLY_NO_LOG=true ncly --help` exits 0.
   - [ ] FR-02: Run `NCLY_NO_LOG=1 NCLY_TEST_TELEMETRY_ENDPOINT=http://127.0.0.1:9999 uv run --no-project --python 3.12 just test` on `mini`. `TestAScratchRunKeepsNothingElse`, `predicts`, and all testscript scenarios pass with `NCLY_NO_TELEMETRY=1` masked in owned runs.
-  - [ ] FR-01, FR-02, NFR-04: Run a cross-task check combining `E01-T01`, `E01-T02`, and `E01-T03` via `just verify`. Set `log = false` and `telemetry = false`, run `ncly doctor --json` and `ncly auth login deepgram --dry-run --json`, and confirm identical JSON envelopes with zero unexpected writes.
+  - [ ] FR-01, FR-02, NFR-04: Run a cross-task check combining `E01-T01` through `E01-T04` via `just verify`. Set `log = false` and `telemetry = false`, run `ncly doctor --json` and `ncly auth login deepgram --dry-run --json`, and confirm identical JSON envelopes with zero unexpected writes.
 - Also check: Every verified task Acceptance item passes on the default branch. `just check` passes.
 - Traps: Want: Run each scenario once on `mini` with verbatim command transcripts. Not: Auditing unrelated providers outside E01.
 - Output: QA report comment, verdict label, and one issue for each finding. Send the PM relay with exactly three summary lines (Scope, Verdict, and Next), scenario results, findings, and verdict. Because this epic delivers CLI and SDK rules without a graphical interface, state `no visual evidence: CLI-only nonvisual epic`.
@@ -152,7 +185,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
-{"id": "E01-QA1", "verifies": ["E01-T01", "E01-T02", "E01-T03"], "needs": []}
+{"id": "E01-QA1", "verifies": ["E01-T01", "E01-T02", "E01-T03", "E01-T04"], "needs": []}
 ```
 
 ### E02: Capture every final command outcome with fail-closed official allowlists → #586
@@ -176,7 +209,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - [ ] `git diff go.mod` stays empty.
 - Verify: `just check`
 - Out of scope: Wiring these accessors into `internal/cli/root.go` (E02-T04)
-- Traps: Want: Add `command.FinishOutcome` beside `command.Finish` so existing SDK callers keep compiling. Not: Breaking the `command.Finish` signature across providers.
+- Traps: Want: Add `command.FinishOutcome` beside `command.Finish` and place the `ProviderAnswer` summary accessor in sibling `sdk/contract/answercheck_summary.go` so `answercheck.go` stays under 10,000 bytes. Not: Breaking the `command.Finish` signature or growing `answercheck.go` past `just limits`.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -190,6 +223,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
     "sdk/command/answer.go",
     "sdk/command/answer_test.go",
     "sdk/contract/answercheck.go",
+    "sdk/contract/answercheck_summary.go",
     "sdk/contract/answercheck_test.go",
     "sdk/i18n/i18n.go",
     "sdk/i18n/i18n_test.go"
@@ -277,7 +311,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - [ ] `go test -race ./internal/cli/...` passes with zero output drift on stdout or stderr.
 - Verify: `just check`
 - Out of scope: Writing observations to `logs/history.jsonl` on disk (E03-T03)
-- Traps: Want: Observe once at the single return boundary of `cli.Main`. Not: Scattering logging calls inside individual command handlers.
+- Traps: Want: Observe once at the single return boundary of `cli.Main`, reading `statusReport` directly from `outcome.Data` without modifying `internal/cli/auth.go` (over 10,000 bytes). Not: Scattering logging calls inside individual command handlers or growing `auth.go`.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -292,7 +326,6 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   "needs": [],
   "touches": [
     "internal/cli/root.go",
-    "internal/cli/auth.go",
     "internal/cli/dispatch.go",
     "internal/cli/doctor.go",
     "internal/cli/observe.go",
@@ -333,19 +366,19 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 #### E03-T01: Implement locked size-rotated local history store and schema compatibility tests → #599
 
 - Kind: feature · Executor: agent · State: todo
-- Today: `$XDG_STATE_HOME/nicely/logs/` has no Go storage layer and no stdlib UUIDv7 generator. It also lacks a bounded `logs/history.lock` writer with 2-file 1 MB rotation and a `history.jsonl` compatibility test in `sdk/contract/compat_test.go`.
-- After: `internal/cli/log_store.go` writes, rotates, reads, and clears `logs/history.jsonl` and `logs/history.1.jsonl` (`0600`) under `logs/history.lock`. Passive append waits up to 100 ms, and clear waits up to 500 ms (`TEMPORARY` exit 75). `sdk/contract/compat_test.go` protects the `history.jsonl` v1 schema.
+- Today: `$XDG_STATE_HOME/nicely/logs/` has no Go storage layer and no stdlib UUIDv7 generator. It also lacks a bounded `logs/history.lock` writer with 2-file 1 MB rotation and a `history.jsonl` compatibility test in `sdk/contract/` (`compat_test.go` is already over 10,000 bytes).
+- After: `internal/cli/log_store.go` writes, rotates, reads, and clears `logs/history.jsonl` and `logs/history.1.jsonl` (`0600`) under `logs/history.lock`. Passive append waits up to 100 ms, and clear waits up to 500 ms (`TEMPORARY` exit 75). Sibling `sdk/contract/compat_observability_test.go` protects the `history.jsonl` v1 schema.
 - Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-06, NFR-01, NFR-03, NFR-04, NFR-05
-- Contract: `logs/history.jsonl` v1 JSONL record format, 1 MB 2-file rotation, 100 ms passive lock wait, and 500 ms `clear` lock wait
+- Contract: `logs/history.jsonl` v1 JSONL record format (defined in `docs/north-star/contract/observability.md`), 1 MB 2-file rotation, 100 ms passive lock wait, and 500 ms `clear` lock wait
 - Acceptance:
   - [ ] `go test -race ./internal/cli -run TestLogStore` passes. It proves UUIDv7 monotonicity, `0600` permissions, 1 MB rotation to `history.1.jsonl`, empty `State` no-op, and silent drop on passive timeout.
   - [ ] `go test ./internal/cli -run TestLogStoreClearContention` proves `Clear` waits up to 500 ms on `logs/history.lock`, returns a `TEMPORARY` error when held, and never deletes `logs/history.lock`.
   - [ ] `go test ./internal/cli -bench BenchmarkLogStoreAppend -benchtime=50x` reports p95 append overhead without `F_FULLFSYNC`.
-  - [ ] `go test ./sdk/contract -run TestCompat` passes with new consumer compatibility cases for `history.jsonl` v1 records.
+  - [ ] `go test ./sdk/contract -run TestCompatObservability` passes with consumer compatibility cases for `history.jsonl` v1 records in `sdk/contract/compat_observability_test.go`.
   - [ ] `git diff go.mod` stays empty.
 - Verify: `just check`
 - Out of scope: Connecting `cli.Main` to `log_store.go` (E03-T03) and CLI commands `ncly log` (E04-T02)
-- Traps: Want: Plain write and close with `0600` permissions and a persistent lock file. Not: Calling `F_FULLFSYNC` per invocation or unlinking `history.lock`.
+- Traps: Want: Put compatibility tests in sibling `sdk/contract/compat_observability_test.go` and use plain write and close with persistent `history.lock`. Not: Growing `sdk/contract/compat_test.go` past `just limits`, calling `F_FULLFSYNC`, or unlinking `history.lock`.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
@@ -358,7 +391,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   "touches": [
     "internal/cli/log_store.go",
     "internal/cli/log_store_test.go",
-    "sdk/contract/compat_test.go"
+    "sdk/contract/compat_observability_test.go"
   ]
 }
 ```
@@ -462,20 +495,53 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Problem (CMO): Users and agents cannot inspect recent local logs, generate scrubbed GitHub issue reports, or clear local history through `ncly`. Neither the bundled `nicely` skill nor `verify-nicely` covers local logging.
 - Outcome (FMO): `ncly log recent`, `ncly log report`, and `ncly log clear` ship in core with full spec lockstep (`D085-log`), schemas, i18n catalog entries, bundled `nicely` skill guidance, and a `verify-nicely` feature guide.
 
+#### E04-T05: Split core-spec.md into per-command files under docs/north-star/core-spec/ → #616
+
+- Kind: chore · Executor: agent · State: todo
+- Today: `docs/north-star/core-spec.md` is 38,198 bytes, exceeding the 10,000-byte file cap in `tools/cmd/plan/limits.go`. Any PR that adds `ncly log` directly to `core-spec.md` fails `just limits`. Over 50 repository documents link to `#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`, and `#command-tree` anchors in `core-spec.md`.
+- After: Whole sections move verbatim into `docs/north-star/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`), each under 10,000 bytes. `docs/north-star/core-spec.md` stays under 3,500 bytes, retains `## Command tree`, `## ncly completion`, `## Examples`, and stub link headings for every existing anchor so all existing links and `spec_test.go` stay green with zero behavior change.
+- Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-09, NFR-05
+- Contract: Pure structural Markdown split of `docs/north-star/core-spec.md` into `docs/north-star/core-spec/*.md` preserving all existing heading anchors and `## Command tree`
+- Acceptance:
+  - [ ] `docs/north-star/core-spec.md` and each new file in `docs/north-star/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`) are each under 10,000 bytes.
+  - [ ] `docs/north-star/core-spec.md` retains `## Command tree`, `## ncly completion`, `## Examples`, and stub headings with relative links for every moved section (`#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`).
+  - [ ] `go test ./internal/cli -run TestCommandsAgreeWithTheSpec`, `just test-docs`, and `just limits --base origin/main` exit 0 with zero behavioral changes.
+- Verify: `just check`
+- Out of scope: Adding `ncly log` to the command tree or creating `docs/north-star/core-spec/log.md` (E04-T01)
+- Traps: Want: Move existing sentences verbatim in one split commit so `limits.go` recognizes prior sentences and every link stays intact. Not: Editing frozen history docs or changing command semantics during the split.
+- Ready review: Product Owner, 2026-12-10, plan checks pass
+
+```json
+{
+  "id": "E04-T05",
+  "blocked_by": [],
+  "needs": [],
+  "touches": [
+    "docs/north-star/core-spec.md",
+    "docs/north-star/core-spec/describe.md",
+    "docs/north-star/core-spec/run.md",
+    "docs/north-star/core-spec/doctor.md",
+    "docs/north-star/core-spec/doctor-requirements.md",
+    "docs/north-star/core-spec/auth.md",
+    "docs/north-star/core-spec/auth-grants.md"
+  ]
+}
+```
+
 #### E04-T01: Reserve the log domain and specify ncly log commands in core-spec and architecture → #605
 
 - Kind: chore · Executor: agent · State: todo
 - Today: `docs/north-star/architecture.md` and `internal/cli/root.go` (`reservedNames`) do not reserve `log`. `docs/north-star/core-spec.md` does not specify `ncly log recent`, `report`, or `clear`, and `internal/cli/spec_test.go` has `active = ""`.
-- After: `architecture.md` and `root.go` reserve `log`. `core-spec.md` specifies `ncly log recent|report|clear` with marker `D085-log` and 2 to 5 examples per command. `spec_test.go` sets `active = "D085-log"`, and `docs/north-star/rules/session.md` (`W03`) links the new privacy tests.
+- After: `architecture.md` and `root.go` reserve `log`. `core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` and links `docs/north-star/core-spec/log.md` (which specifies flags, JSON schemas, and 2 to 5 examples per subcommand). `spec_test.go` sets `active = "D085-log"`, and `docs/north-star/rules/session.md` (`W03`) links the new privacy tests.
 - Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), FR-09, NFR-05
-- Contract: `core-spec.md` (`D085-log` command tree and `ncly log` section), `architecture.md` domain table, `reservedNames`, and `spec_test.go` `active = "D085-log"`
+- Contract: `core-spec.md` (`D085-log` command tree entry and link), `docs/north-star/core-spec/log.md`, `architecture.md` domain table, `reservedNames`, and `spec_test.go` `active = "D085-log"`
 - Acceptance:
-  - [ ] `docs/north-star/core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` (zero wave IDs), full flag and JSON schema descriptions, and 2 to 5 examples for each subcommand.
-  - [ ] `docs/north-star/architecture.md` adds `log` as a `core` row in `Domains and commands`, and `internal/cli/root.go` adds `"log"` to `reservedNames`.
-  - [ ] `docs/north-star/rules/session.md` updates `W03` to link the local log privacy and scrubber tests.
-  - [ ] `go test ./internal/cli -run 'TestReservedNamesAgreeWithTheDomainTable|TestCommandsAgreeWithTheSpec'` and `just test-docs` exit 0.
+  - [ ] `docs/north-star/core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` (zero wave IDs) and links `docs/north-star/core-spec/log.md`.
+  - [ ] `docs/north-star/core-spec/log.md` specifies `ncly log recent`, `ncly log report`, and `ncly log clear` flags, JSON schemas, and 2 to 5 examples for each subcommand within 10,000 bytes.
+  - [ ] `docs/north-star/architecture.md` adds `log` as a `core` row in `Domains and commands`, `internal/cli/root.go` adds `"log"` to `reservedNames`, and `docs/north-star/rules/session.md` updates `W03`.
+  - [ ] `go test ./internal/cli -run 'TestReservedNamesAgreeWithTheDomainTable|TestCommandsAgreeWithTheSpec'`, `just test-docs`, and `just limits --base origin/main` exit 0.
 - Verify: `just check`
-- Out of scope: Implementing the `ncly log` handlers (E04-T02) and flipping `"D085-log"` into `shipped` (E04-T03)
+- Out of scope: Splitting existing `core-spec.md` sections (E04-T05), implementing `ncly log` handlers (E04-T02), and flipping `"D085-log"` into `shipped` (E04-T03)
 - Traps: Want: Use permanent marker `D085-log` and keep every new prose sentence within 25 words for `just limits`. Not: Writing wave ID `W26` inside `core-spec.md`.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
@@ -483,11 +549,13 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 {
   "id": "E04-T01",
   "blocked_by": [
-    {"id": "E02-T04", "why": "touches: both tasks edit internal/cli/root.go"}
+    {"id": "E02-T04", "why": "touches: both tasks edit internal/cli/root.go"},
+    {"id": "E04-T05", "why": "touches: E04-T05 splits core-spec.md below the 10,000-byte limits cap before E04-T01 adds ncly log"}
   ],
   "needs": [],
   "touches": [
     "docs/north-star/core-spec.md",
+    "docs/north-star/core-spec/log.md",
     "docs/north-star/architecture.md",
     "docs/north-star/rules/session.md",
     "internal/cli/root.go",
@@ -590,7 +658,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
-{"id": "E04-QA1", "verifies": ["E04-T01", "E04-T02", "E04-T03"], "needs": []}
+{"id": "E04-QA1", "verifies": ["E04-T05", "E04-T01", "E04-T02", "E04-T03"], "needs": []}
 ```
 
 #### E04-T04: Teach ncly log in the bundled nicely skill and update verify-nicely → #610
@@ -637,8 +705,8 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - QA scenarios (≤ 8):
   - [ ] FR-09: Run `just verify step "$run" log skill view nicely --json`. Output includes guidance for `ncly log recent`, `ncly log report`, and `ncly log clear`, and writes strictly 1 entry in `history.jsonl`.
   - [ ] FR-08, FR-09, NFR-02: Follow every step in `.agents/skills/verify-nicely/features/log.md` from start to cleanup on `mini`. Every command exits with its documented code, and `just verify quote "$run" log` leaks zero real home paths or secrets.
-  - [ ] FR-09, NFR-05: Run `uv run --no-project --python 3.12 just check` on `mini`. `spec_test.go` (`D085-log` in `shipped`), `compat_test.go`, `test-docs`, `gitleaks`, and `limits` all exit 0 without any Cloudflare token.
-  - [ ] FR-08, FR-09, NFR-04: Run a cross-task check combining `E04-T01` through `E04-T04`. Drive `ncly describe log --json`, `ncly log recent --errors-only --json`, `ncly log report --doctor`, and `ncly log clear --force --json`. Confirm runtime output matches `core-spec.md`, the `nicely` skill, and `verify-nicely`.
+  - [ ] FR-09, NFR-05: Run `uv run --no-project --python 3.12 just check` on `mini`. `spec_test.go` (`D085-log` in `shipped`), `compat_observability_test.go`, `test-docs`, `gitleaks`, and `limits` all exit 0 without any Cloudflare token.
+  - [ ] FR-08, FR-09, NFR-04: Run a cross-task check combining `E04-T05` and `E04-T01` through `E04-T04`. Drive `ncly describe log --json`, `ncly log recent --errors-only --json`, `ncly log report --doctor`, and `ncly log clear --force --json`. Confirm runtime output matches `core-spec.md` and `core-spec/log.md`, the `nicely` skill, and `verify-nicely`.
 - Also check: Every verified task Acceptance item passes on the default branch. `just check` passes.
 - Traps: Want: Drive the exact documented `verify-nicely` `log` feature procedure from scratch on `mini`. Not: Skipping cleanup after capturing quoted transcripts.
 - Output: QA report comment, verdict label, and one issue for each finding. Send the PM relay with exactly three summary lines (Scope, Verdict, and Next), scenario results, findings, and verdict. Because this epic delivers CLI commands and docs without a graphical interface, state `no visual evidence: CLI-only nonvisual epic`.
@@ -647,7 +715,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
 ```json
-{"id": "E04-QA2", "verifies": ["E04-T01", "E04-T02", "E04-T03", "E04-T04"], "needs": []}
+{"id": "E04-QA2", "verifies": ["E04-T05", "E04-T01", "E04-T02", "E04-T03", "E04-T04"], "needs": []}
 ```
 
 ## Demo
@@ -674,6 +742,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
     {"id": "E01-T01", "why": "the demo shows the work of the wave"},
     {"id": "E01-T02", "why": "the demo shows the work of the wave"},
     {"id": "E01-T03", "why": "the demo shows the work of the wave"},
+    {"id": "E01-T04", "why": "the demo shows the work of the wave"},
     {"id": "E02-T01", "why": "the demo shows the work of the wave"},
     {"id": "E02-T02", "why": "the demo shows the work of the wave"},
     {"id": "E02-T03", "why": "the demo shows the work of the wave"},
@@ -681,6 +750,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
     {"id": "E03-T01", "why": "the demo shows the work of the wave"},
     {"id": "E03-T02", "why": "the demo shows the work of the wave"},
     {"id": "E03-T03", "why": "the demo shows the work of the wave"},
+    {"id": "E04-T05", "why": "the demo shows the work of the wave"},
     {"id": "E04-T01", "why": "the demo shows the work of the wave"},
     {"id": "E04-T02", "why": "the demo shows the work of the wave"},
     {"id": "E04-T03", "why": "the demo shows the work of the wave"},
