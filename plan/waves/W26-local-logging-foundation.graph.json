@@ -1,0 +1,767 @@
+{
+  "wave_file": "W26-local-logging-foundation.md",
+  "status": "active",
+  "tbd": [],
+  "issues": {
+    "E01-T01": 593,
+    "E01-T02": 594,
+    "E01-T03": 595,
+    "E01-QA1": 600,
+    "E02-T01": 596,
+    "E02-T02": 597,
+    "E02-T03": 598,
+    "E02-T04": 601,
+    "E02-QA1": 603,
+    "E03-T01": 599,
+    "E03-T02": 602,
+    "E03-T03": 604,
+    "E03-QA1": 606,
+    "E04-T01": 605,
+    "E04-T02": 607,
+    "E04-T03": 608,
+    "E04-QA1": 609,
+    "E04-T04": 610,
+    "E04-QA2": 611,
+    "W26-DEMO": 612
+  },
+  "unread": {},
+  "nodes": [
+    {
+      "id": "E01-T01",
+      "blocked_by": [],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/observability.md",
+        "docs/north-star/contract/global-flags.md",
+        "docs/north-star/contract/configuration.md",
+        "docs/north-star/contract/owned-runs.md",
+        "docs/north-star/contract/programs-that-ncly-runs.md",
+        "docs/north-star/contract/providers.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E01-T02",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines config keys and D066 flagless switch rules"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "sdk/config/config.go",
+        "sdk/config/config_test.go",
+        "sdk/command/line.go",
+        "sdk/command/line_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E01-T03",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines owned-run and dry-run observability isolation"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "sdk/providerrepo/owned_run.go",
+        "sdk/providertest/isolation_test.go",
+        "sdk/providertest/predicts.go",
+        "cmd/ncly/scriptcmds_test.go",
+        "cmd/ncly/script_test.go",
+        ".agents/skills/verify-nicely/scripts/verify.sh",
+        "scripts/release-check.sh",
+        "scripts/release-verify.sh"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E01-QA1",
+      "verifies": [
+        "E01-T01",
+        "E01-T02",
+        "E01-T03"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E02-T01",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines observed outcome fields and resolved language tags"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "sdk/command/answer.go",
+        "sdk/command/answer_test.go",
+        "sdk/contract/answercheck.go",
+        "sdk/contract/answercheck_test.go",
+        "sdk/i18n/i18n.go",
+        "sdk/i18n/i18n_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E02-T02",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines official provenance and fail-closed allowlist rules"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "providers/skill/manifest.toml",
+        "providers/skill/spec.md",
+        "providers/skill/testdata/script/skill_status.txtar",
+        "internal/cli/observe_allowlist.go",
+        "internal/cli/observe_allowlist_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E02-T03",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines NCLY_INTERNAL_DESCRIBE forwarding rules"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "providers/skill/described.go",
+        "providers/skill/skill_test.go",
+        "internal/cli/dispatch.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E02-T04",
+      "blocked_by": [
+        {
+          "id": "E01-T02",
+          "why": "code: observation reads resolved Log config and D066 refusal state"
+        },
+        {
+          "id": "E02-T01",
+          "why": "contract: it uses FinishOutcome, ProviderAnswer summary, and Printer.Tag"
+        },
+        {
+          "id": "E02-T02",
+          "why": "contract: it applies compiled allowlists and provenance classification"
+        },
+        {
+          "id": "E02-T03",
+          "why": "touches: both tasks edit internal/cli/dispatch.go and E02-T03 defines NCLY_INTERNAL_DESCRIBE"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/root.go",
+        "internal/cli/auth.go",
+        "internal/cli/dispatch.go",
+        "internal/cli/doctor.go",
+        "internal/cli/observe.go",
+        "internal/cli/observe_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E02-QA1",
+      "verifies": [
+        "E02-T01",
+        "E02-T02",
+        "E02-T03",
+        "E02-T04"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E03-T01",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "contract: it defines history.jsonl v1 schema and rotation bounds"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/log_store.go",
+        "internal/cli/log_store_test.go",
+        "sdk/contract/compat_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E03-T02",
+      "blocked_by": [
+        {
+          "id": "E02-T02",
+          "why": "contract: doctor filter reuses compiled official check allowlists and provenance classifier"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/log_scrub.go",
+        "internal/cli/log_scrub_test.go",
+        "internal/cli/log_doctor_filter.go",
+        "internal/cli/log_doctor_filter_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E03-T03",
+      "blocked_by": [
+        {
+          "id": "E01-T03",
+          "why": "code: scenarios need isolated harness setupHome and fingerprint skips"
+        },
+        {
+          "id": "E02-T04",
+          "why": "touches: both tasks edit internal/cli/observe.go and E02-T04 builds the final-outcome record"
+        },
+        {
+          "id": "E03-T01",
+          "why": "contract: it connects observation to log_store.go"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/observe.go",
+        "testdata/script/log_observe.txtar",
+        "testdata/script/log_privacy.txtar",
+        "cmd/ncly/log_concurrency_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E03-QA1",
+      "verifies": [
+        "E03-T01",
+        "E03-T02",
+        "E03-T03"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E04-T01",
+      "blocked_by": [
+        {
+          "id": "E02-T04",
+          "why": "touches: both tasks edit internal/cli/root.go"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "docs/north-star/core-spec.md",
+        "docs/north-star/architecture.md",
+        "docs/north-star/rules/session.md",
+        "internal/cli/root.go",
+        "internal/cli/spec_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E04-T02",
+      "blocked_by": [
+        {
+          "id": "E03-T01",
+          "why": "contract: handlers read and clear logs/history.jsonl via log_store.go"
+        },
+        {
+          "id": "E03-T02",
+          "why": "contract: log report applies RE2 scrubber and structured doctor filter"
+        },
+        {
+          "id": "E04-T01",
+          "why": "contract: core-spec.md defines log command flags and schemas"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/log.go",
+        "internal/cli/log_recent_schema.json",
+        "internal/cli/log_report_schema.json",
+        "internal/cli/log_clear_schema.json",
+        "internal/cli/log_clear_dry_run_schema.json",
+        "internal/cli/log_test.go",
+        "internal/cli/locales/en.toml"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E04-T03",
+      "blocked_by": [
+        {
+          "id": "E03-T03",
+          "why": "code: scenarios verify observed records written by cli.Main"
+        },
+        {
+          "id": "E04-T02",
+          "why": "code: root and describe wire log handlers from internal/cli/log.go"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "internal/cli/root.go",
+        "internal/cli/describe.go",
+        "internal/cli/spec_test.go",
+        "testdata/script/describe_list.txtar",
+        "testdata/script/help.txtar",
+        "testdata/script/log_commands.txtar",
+        "testdata/script/log_report_doctor.txtar"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E04-QA1",
+      "verifies": [
+        "E04-T01",
+        "E04-T02",
+        "E04-T03"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E04-T04",
+      "blocked_by": [
+        {
+          "id": "E04-T03",
+          "why": "code: verify-nicely feature guide and nicely skill verify the wired ncly log commands"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "providers/skill/nicely/SKILL.md",
+        "providers/skill/spec/nicely.md",
+        ".agents/skills/verify-nicely/SKILL.md",
+        ".agents/skills/verify-nicely/features/README.md",
+        ".agents/skills/verify-nicely/features/log.md",
+        "README.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E04-QA2",
+      "verifies": [
+        "E04-T01",
+        "E04-T02",
+        "E04-T03",
+        "E04-T04"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "W26-DEMO",
+      "blocked_by": [
+        {
+          "id": "E01-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E01-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E01-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E02-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E02-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E02-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E02-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E03-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E03-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E03-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E04-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E04-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E04-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E04-T04",
+          "why": "the demo shows the work of the wave"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "docs/demos/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "E01-T01",
+      "to": "E01-T02",
+      "why": "contract: it defines config keys and D066 flagless switch rules"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E01-T03",
+      "why": "contract: it defines owned-run and dry-run observability isolation"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E01-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T02",
+      "to": "E01-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T03",
+      "to": "E01-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E02-T01",
+      "why": "contract: it defines observed outcome fields and resolved language tags"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E02-T02",
+      "why": "contract: it defines official provenance and fail-closed allowlist rules"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E02-T03",
+      "why": "contract: it defines NCLY_INTERNAL_DESCRIBE forwarding rules"
+    },
+    {
+      "from": "E01-T02",
+      "to": "E02-T04",
+      "why": "code: observation reads resolved Log config and D066 refusal state"
+    },
+    {
+      "from": "E02-T01",
+      "to": "E02-T04",
+      "why": "contract: it uses FinishOutcome, ProviderAnswer summary, and Printer.Tag"
+    },
+    {
+      "from": "E02-T02",
+      "to": "E02-T04",
+      "why": "contract: it applies compiled allowlists and provenance classification"
+    },
+    {
+      "from": "E02-T03",
+      "to": "E02-T04",
+      "why": "touches: both tasks edit internal/cli/dispatch.go and E02-T03 defines NCLY_INTERNAL_DESCRIBE"
+    },
+    {
+      "from": "E02-T01",
+      "to": "E02-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E02-T02",
+      "to": "E02-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E02-T03",
+      "to": "E02-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E02-T04",
+      "to": "E02-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T01",
+      "to": "E03-T01",
+      "why": "contract: it defines history.jsonl v1 schema and rotation bounds"
+    },
+    {
+      "from": "E02-T02",
+      "to": "E03-T02",
+      "why": "contract: doctor filter reuses compiled official check allowlists and provenance classifier"
+    },
+    {
+      "from": "E01-T03",
+      "to": "E03-T03",
+      "why": "code: scenarios need isolated harness setupHome and fingerprint skips"
+    },
+    {
+      "from": "E02-T04",
+      "to": "E03-T03",
+      "why": "touches: both tasks edit internal/cli/observe.go and E02-T04 builds the final-outcome record"
+    },
+    {
+      "from": "E03-T01",
+      "to": "E03-T03",
+      "why": "contract: it connects observation to log_store.go"
+    },
+    {
+      "from": "E03-T01",
+      "to": "E03-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E03-T02",
+      "to": "E03-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E03-T03",
+      "to": "E03-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E02-T04",
+      "to": "E04-T01",
+      "why": "touches: both tasks edit internal/cli/root.go"
+    },
+    {
+      "from": "E03-T01",
+      "to": "E04-T02",
+      "why": "contract: handlers read and clear logs/history.jsonl via log_store.go"
+    },
+    {
+      "from": "E03-T02",
+      "to": "E04-T02",
+      "why": "contract: log report applies RE2 scrubber and structured doctor filter"
+    },
+    {
+      "from": "E04-T01",
+      "to": "E04-T02",
+      "why": "contract: core-spec.md defines log command flags and schemas"
+    },
+    {
+      "from": "E03-T03",
+      "to": "E04-T03",
+      "why": "code: scenarios verify observed records written by cli.Main"
+    },
+    {
+      "from": "E04-T02",
+      "to": "E04-T03",
+      "why": "code: root and describe wire log handlers from internal/cli/log.go"
+    },
+    {
+      "from": "E04-T01",
+      "to": "E04-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T02",
+      "to": "E04-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T03",
+      "to": "E04-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T03",
+      "to": "E04-T04",
+      "why": "code: verify-nicely feature guide and nicely skill verify the wired ncly log commands"
+    },
+    {
+      "from": "E04-T01",
+      "to": "E04-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T02",
+      "to": "E04-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T03",
+      "to": "E04-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E04-T04",
+      "to": "E04-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E01-T01",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E01-T02",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E01-T03",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E02-T01",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E02-T02",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E02-T03",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E02-T04",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E03-T01",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E03-T02",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E03-T03",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E04-T01",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E04-T02",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E04-T03",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E04-T04",
+      "to": "W26-DEMO",
+      "why": "the demo shows the work of the wave"
+    }
+  ],
+  "batches": [
+    [
+      "E01-T01"
+    ],
+    [
+      "E01-T02",
+      "E01-T03",
+      "E02-T01",
+      "E02-T02",
+      "E02-T03",
+      "E03-T01"
+    ],
+    [
+      "E01-QA1",
+      "E02-T04",
+      "E03-T02"
+    ],
+    [
+      "E02-QA1",
+      "E03-T03",
+      "E04-T01"
+    ],
+    [
+      "E03-QA1",
+      "E04-T02"
+    ],
+    [
+      "E04-T03"
+    ],
+    [
+      "E04-QA1",
+      "E04-T04"
+    ],
+    [
+      "E04-QA2",
+      "W26-DEMO"
+    ]
+  ],
+  "gates": {}
+}
