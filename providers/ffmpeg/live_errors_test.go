@@ -22,7 +22,9 @@ func TestLiveAllOwnErrorCodes(t *testing.T) {
 	r.fail(t, "FFMPEG_FILTER_INVALID", 2, "video", "scale", mp4, r.path("badfilter.mp4"), "--filter=nonexistent_filter")
 
 	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "remux", mp4, r.path("badmap.mp4"), "--map=0:99")
-	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "attachment", "extract", mp4, r.path("noatt.bin"), "--stream=t:99", "--log-level=quiet")
+	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "remux", mp4, r.path("badmap-err.mp4"), "--map=0:99", "--log-level=error")
+	r.fail(t, "FFMPEG_CODEC_NOT_FOUND", 2, "convert", mp4, r.path("badcodec-err.mp4"), "--video-codec=nonexistent_codec", "--log-level=error")
+	r.fail(t, "FFMPEG_STREAM_NOT_FOUND", 2, "attachment", "extract", mp4, r.path("noatt.bin"), "--stream=t:99", "--log-level=error")
 
 	r.fail(t, "FFMPEG_MUX_INCOMPATIBLE", 2, "convert", mp4, r.path("bad.webm"), "--video-codec=libx264", "--audio-codec=copy")
 
@@ -44,6 +46,8 @@ func TestLiveCoreErrorsAndSafety(t *testing.T) {
 	mp4 := r.sampleMP4(t, "sample.mp4")
 
 	r.fail(t, "USAGE_INVALID", 2, "trim", mp4, r.path("badtime.mp4"), "--start=notatime")
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badtime-pref.mp4"), "--start=notatime", "--log-level-prefix")
+	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("quiet-lvl.mp4"), "--log-level=quiet")
 	r.fail(t, "USAGE_INVALID", 2, "video", "scale", mp4, r.path("conflict.mp4"), "--rate=12", "--fps-max=24")
 	r.fail(t, "USAGE_INVALID", 2, "video", "scale", mp4, r.path("badsize.mp4"), "--size=notasize")
 	r.fail(t, "USAGE_INVALID", 2, "convert", mp4, r.path("badtb.mp4"), "--enc-time-base=-1")

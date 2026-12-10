@@ -17,6 +17,12 @@ type ConvertReq struct {
 	SubtitleCodec      string
 	VideoBitrate       string
 	AudioBitrate       string
+	MinRate            string
+	MaxRate            string
+	BufSize            string
+	GOPSize            *int
+	BFrames            *int
+	LMax               string
 	Quality            string
 	Profile            string
 	PixelFormat        string
@@ -111,6 +117,12 @@ func validateConvertReq(req ConvertReq) error {
 	if req.BitsPerRawSample != nil && *req.BitsPerRawSample <= 0 {
 		return positiveError("bits-per-raw-sample")
 	}
+	if req.GOPSize != nil && *req.GOPSize <= 0 {
+		return positiveError("gop-size")
+	}
+	if req.BFrames != nil && *req.BFrames < 0 {
+		return nonNegativeError("b-frames")
+	}
 	if req.LimitSize != nil && *req.LimitSize <= 0 {
 		return positiveError("limit-size")
 	}
@@ -173,6 +185,24 @@ func appendConvertOutput(args []string, req ConvertReq) []string {
 	}
 	if req.AudioBitrate != "" {
 		args = append(args, "-b:a", req.AudioBitrate)
+	}
+	if req.MinRate != "" {
+		args = append(args, "-minrate", req.MinRate)
+	}
+	if req.MaxRate != "" {
+		args = append(args, "-maxrate", req.MaxRate)
+	}
+	if req.BufSize != "" {
+		args = append(args, "-bufsize", req.BufSize)
+	}
+	if req.GOPSize != nil {
+		args = append(args, "-g", strconv.Itoa(*req.GOPSize))
+	}
+	if req.BFrames != nil {
+		args = append(args, "-bf", strconv.Itoa(*req.BFrames))
+	}
+	if req.LMax != "" {
+		args = append(args, "-lmax", req.LMax)
 	}
 	if req.Quality != "" {
 		args = append(args, "-q:v", req.Quality)

@@ -2,6 +2,8 @@ package ffmpeg
 
 import (
 	"bytes"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -26,6 +28,12 @@ func TestLiveAudioJobs(t *testing.T) {
 	convInfo := r.inspect(t, converted)
 	if len(convInfo.Streams) != 1 || convInfo.Streams[0].Type != "audio" { // job: audio-convert
 		t.Fatalf("audio-convert failed: %+v", convInfo)
+	}
+
+	id3Out := r.path("id3.mp3")
+	r.ffmpeg(t, "audio", "convert", wav, id3Out, "--codec=libmp3lame", "--id3v2-version=3")
+	if !bytes.HasPrefix(liveReadFile(t, id3Out), []byte("ID3")) { // job: audio-convert-id3
+		t.Fatal("audio-convert-id3 did not write ID3 header")
 	}
 
 	muted := r.path("muted.mp4")
@@ -129,11 +137,14 @@ func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
 
 	tagged := r.path("tagged.mkv")
 	r.ffmpeg(t, "metadata", "set", mp4, tagged,
-		"--tag=title=Updated", "--keep-metadata=title", "--map-metadata=0", "--map-chapters=0",
+		"--tag=title=Updated", "--stream-tag=a:0=language=eng",
+		"--keep-metadata=title", "--keep-stream-metadata=v=handler_name",
+		"--map-metadata=0", "--map-chapters=0",
 		"--disposition=a:0=default", "--timestamp=now", "--stream-copy",
 	)
-	if r.inspect(t, tagged).Metadata["title"] != "Updated" { // job: metadata-set
-		t.Fatal("metadata-set did not update title")
+	tagInfo := r.inspect(t, tagged)
+	if tagInfo.Metadata["title"] != "Updated" || tagInfo.Streams[1].Language != "eng" { // job: metadata-set
+		t.Fatalf("metadata-set did not update global and stream tags: %+v", tagInfo)
 	}
 
 	dispOut := r.path("display-hdr.mkv")
@@ -161,6 +172,44 @@ func TestLiveSubtitlesMetadataAndAttachments(t *testing.T) {
 	}
 
 	dumped := r.path("dumped.txt")
-	r.ffmpeg(t, "attachment", "extract", attMKV, dumped, "--stream=t:0", "--log-level=quiet")
+	r.ffmpeg(t, "attachment", "extract", attMKV, dumped, "--stream=t:0", "--log-level=error")
 	liveEqual(t, string(liveReadFile(t, dumped)), "attached-payload") // job: attachment-extract
+
+	attFile2 := liveWriteFile(t, r.path("second.txt"), []byte("second-payload"))
+	attMKV2 := r.path("attached2.mkv")
+	r.ffmpeg(t, "attachment", "add", attMKV, attMKV2, liveFlag("file", attFile2), "--mime-type=text/plain")
+	allDir := r.path("all-attachments")
+	if err := os.MkdirAll(allDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	allRes := liveDecode[liveWrite](t, r.ffmpeg(t, "attachment", "extract-all", attMKV2, allDir, "--log-level=error"))
+	if len(allRes.Outputs) != 2 || string(liveReadFile(t, filepath.Join(allDir, "second.txt"))) != "second-payload" { // job: attachment-extract-all
+		t.Fatalf("attachment-extract-all unexpected outputs: %+v", allRes)
+	}
+}
+
+func TestLiveCaptureJobs(t *testing.T) {
+	r := newLiveRun(t)
+
+	audioCap := r.path("cap-audio.wav")
+	r.ffmpeg(t, "capture", audioCap, "--input-format=alsa", "--source=default", "--channels=1", "--duration=0.2")
+	audioInfo := r.inspect(t, audioCap)
+	if len(audioInfo.Streams) != 1 || audioInfo.Streams[0].Type != "audio" || !liveHas(audioInfo.Streams[0].Details, "mono") { // job: capture-audio
+		t.Fatalf("capture-audio failed: %+v", audioInfo)
+	}
+
+	disp := os.Getenv("DISPLAY")
+	if disp == "" {
+		disp = ":0"
+	}
+	screenCap := r.path("cap-screen.mp4")
+	r.ffmpeg(t, "capture", screenCap,
+		"--input-format=x11grab", liveFlag("source", disp),
+		"--video-size=64x64", "--framerate=10", "--duration=0.2",
+		"--video-codec=libx264", "--pixel-format=yuv420p",
+	)
+	screenInfo := r.inspect(t, screenCap)
+	if len(screenInfo.Streams) != 1 || screenInfo.Streams[0].Codec != "h264" || !liveHas(screenInfo.Streams[0].Details, "64x64") { // job: capture-screen
+		t.Fatalf("capture-screen failed: %+v", screenInfo)
+	}
 }

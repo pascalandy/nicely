@@ -18,6 +18,14 @@ func convertMedia(r *request) execution {
 	if bits != nil && *bits <= 0 {
 		r.invalid("bits-per-raw-sample", "positive")
 	}
+	gop := r.integer("gop-size")
+	if gop != nil && *gop <= 0 {
+		r.invalid("gop-size", "positive")
+	}
+	bframes := r.integer("b-frames")
+	if bframes != nil && *bframes < 0 {
+		r.invalid("b-frames", "non_negative")
+	}
 	limit := r.int64Flag("limit-size")
 	if limit != nil && *limit <= 0 {
 		r.invalid("limit-size", "positive")
@@ -46,6 +54,12 @@ func convertMedia(r *request) execution {
 		SubtitleCodec:      r.flag("subtitle-codec"),
 		VideoBitrate:       r.flag("video-bitrate"),
 		AudioBitrate:       r.flag("audio-bitrate"),
+		MinRate:            r.flag("min-rate"),
+		MaxRate:            r.flag("max-rate"),
+		BufSize:            r.flag("buf-size"),
+		GOPSize:            gop,
+		BFrames:            bframes,
+		LMax:               r.flag("lmax"),
 		Quality:            r.flag("quality"),
 		Profile:            r.flag("profile"),
 		PixelFormat:        r.flag("pixel-format"),

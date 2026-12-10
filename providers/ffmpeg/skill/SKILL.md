@@ -36,6 +36,7 @@ Use `ncly ffmpeg subtitle strip` to remove subtitle tracks without re-encoding.
 Use `ncly ffmpeg metadata read` to extract container tags and chapters.
 Use `ncly ffmpeg metadata set` to update tags, dispositions, recording timestamps, display orientation, HDR metadata, or timecode.
 
-Use `ncly ffmpeg attachment add` to embed a file in a Matroska container and `ncly ffmpeg attachment extract` to save one out.
+Use `ncly ffmpeg attachment add` to embed a file in a Matroska container. Use `ncly ffmpeg attachment extract` for one attachment or `ncly ffmpeg attachment extract-all` for every attachment.
 Use `ncly ffmpeg generate` to synthesize test video or audio streams without external fixtures.
+Use `ncly ffmpeg capture` to record a bounded clip from a local audio, video, or screen device.
 Use `ncly ffmpeg sdp` to export an RTP session description file for a media stream.

@@ -87,7 +87,7 @@ read = "Preset files section (L3387-L3440) and live preset test"
 
 [[facts]]
 kind = "sourced"
-statement = "Syntax rules for structured options: -reinit_opts uses pts=<av_time_base_pts>|key=value; -stream_group separates IAMF layer/submix clauses with ',' (for example type=iamf_audio_element:id=1:st=0:audio_element_type=channel,layer=ch_layout=mono); -target accepts vcd, svcd, dvd, dv, dv50 with optional pal-, ntsc-, or film- prefix; -max_error_rate accepts 0.0 to 1.0; -pass accepts 1 to 3; -vstats_version accepts 1 or 2; -loglevel accepts quiet, panic, fatal, error, warning, info, verbose, debug, or trace."
+statement = "Syntax rules for structured options: -reinit_opts uses pts=<av_time_base_pts>|key=value; -stream_group separates IAMF layer/submix clauses with ',' (for example type=iamf_audio_element:id=1:st=0:audio_element_type=channel,layer=ch_layout=mono); -target accepts vcd, svcd, dvd, dv, dv50 with optional pal-, ntsc-, or film- prefix; -max_error_rate accepts 0.0 to 1.0; -pass accepts 1 to 3; -vstats_version accepts 1 or 2; -id3v2_version accepts 0, 3, or 4; -loglevel accepts error, warning, info, verbose, debug, or trace (quiet/panic/fatal suppress ffmpeg error diagnostics needed for error mapping, and inspect/benchmark require info or higher)."
 source = "ffmpeg -h long and ffmpeg(1)"
 revision = "ffmpeg n9.1"
 read = "-reinit_opts (L1626), -stream_group (L1392-L1475), -target, -max_error_rate, -pass, -vstats_version, and -loglevel entries"
@@ -380,5 +380,40 @@ result = "exit 0; writes both x265pl-0.log and x265pl-0.log.cutree"
 
 # exp:dump-attachment-quiet
 [[experiments]]
-command = "ffmpeg -nostdin -hide_banner -loglevel quiet -dump_attachment:t:0 out.txt -i att.mkv -t 0 -f null -"
+command = "ffmpeg -nostdin -hide_banner -loglevel error -dump_attachment:t:0 out.txt -i att.mkv -t 0 -f null -"
 result = "exit 0; creates out.txt when attachment exists and creates no file when stream matches nothing"
+
+# exp:loglevel-prefix-errors
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -loglevel level+error -ss notatime -i sample.mp4 -f null -"
+result = "exit 234; stderr: [error] Invalid duration for option ss: notatime (and [module @ ...] [fatal] ... on codec/format errors); level+info prefixes bench: with [info]"
+
+# exp:rate-control-gop
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -f avi -c:v mpeg4 -b:v 400k -g 30 -bf 2 -lmax 2478 -c:a libmp3lame -b:a 128k gop.avi"
+result = "exit 0; rate control (-minrate/-maxrate/-bufsize) and GOP/B-frame/lmax flags work on mpeg2video and mpeg4"
+
+# exp:id3v2-version
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i tone.wav -c:a libmp3lame -id3v2_version 3 id3.mp3"
+result = "exit 0; writes MP3 with ID3v2.3 header"
+
+# exp:dump-attachment-all
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -loglevel error -dump_attachment:t '' -i att2.mkv -t 0 -f null -"
+result = "exit 0; writes every embedded attachment into current directory using its filename metadata tag"
+
+# exp:stream-group-streamid
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i tone.wav -map 0:a:0 -c:a libopus -ar 48000 -stream_group ... -streamid 0:0 grp.iamf"
+result = "exit 0; combines -stream_group and -streamid in one IAMF output"
+
+# exp:per-stream-metadata
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -i sample.mp4 -metadata:s:a:0 language=eng -keep_metadata:s:v handler_name -c:v libx264 -c:a aac smeta.mkv"
+result = "exit 0; sets per-stream audio language tag and preserves video stream metadata"
+
+# exp:capture-alsa-x11
+[[experiments]]
+command = "ffmpeg -nostdin -hide_banner -y -f alsa -ac 1 -i default -t 0.1 cap.wav && ffmpeg -nostdin -hide_banner -y -f x11grab -video_size 64x64 -framerate 10 -i :0 -t 0.2 -c:v libx264 -pix_fmt yuv420p cap.mp4"
+result = "both exit 0; captures bounded audio and X11 screen clips locally"

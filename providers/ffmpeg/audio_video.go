@@ -21,6 +21,10 @@ func audioExtract(r *request) execution {
 
 func audioConvert(r *request) execution {
 	in, out := r.setIO()
+	id3v2 := r.integer("id3v2-version")
+	if id3v2 != nil && *id3v2 != 0 && *id3v2 != 3 && *id3v2 != 4 {
+		r.reject(&client.UsageError{Name: "id3v2-version", HintKey: "choice", HintData: fields{"Values": "0 3 4"}})
+	}
 	req := client.AudioConvertReq{
 		Input:          in,
 		Output:         out,
@@ -33,6 +37,7 @@ func audioConvert(r *request) execution {
 		GuessLayoutMax: r.integer("guess-layout-max"),
 		Quality:        r.flag("quality"),
 		Filter:         r.flag("filter"),
+		ID3v2Version:   id3v2,
 		AudioPad:       r.is("audio-pad"),
 		Common:         r.common,
 	}

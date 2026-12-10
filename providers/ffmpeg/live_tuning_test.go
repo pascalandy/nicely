@@ -53,6 +53,14 @@ func TestLiveTuningCoreControls(t *testing.T) {
 	if !benchRes.Valid || benchRes.Benchmark == nil { // job: tuning-benchmark
 		t.Fatalf("expected benchmark metrics, got %+v", benchRes)
 	}
+
+	benchPrefOut := r.path("bench-prefixed.mp4")
+	benchPref := liveDecode[liveWrite](t, r.ffmpeg(t, "convert", mp4, benchPrefOut,
+		"--video-codec=copy", "--audio-codec=copy", "--benchmark", "--log-level-prefix",
+	))
+	if benchPref.Benchmark == nil || len(r.inspect(t, benchPrefOut).Streams) != 2 {
+		t.Fatalf("expected prefixed benchmark metrics and valid output, got %+v", benchPref)
+	}
 }
 
 func TestLiveTuningEngineAndQueues(t *testing.T) {

@@ -60,7 +60,7 @@ type CommonOpts struct {
 }
 
 var (
-	validLogLevels        = []string{"quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"}
+	validLogLevels        = []string{"error", "warning", "info", "verbose", "debug", "trace"}
 	validInspectLogLevels = []string{"info", "verbose", "debug", "trace"}
 	validDiscards         = []string{"none", "default", "noref", "bidir", "nokey", "nointra", "all"}
 	validTargets          = []string{

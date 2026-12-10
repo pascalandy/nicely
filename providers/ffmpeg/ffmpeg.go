@@ -67,7 +67,9 @@ var Provider = provider.Provider{
 		"ffmpeg metadata set":           handler(metadataSet, true),
 		"ffmpeg attachment add":         handler(attachmentAdd, true),
 		"ffmpeg attachment extract":     handler(attachmentExtract, true),
+		"ffmpeg attachment extract-all": handler(attachmentExtractAll, true),
 		"ffmpeg generate":               handler(generateMedia, true),
+		"ffmpeg capture":                handler(captureMedia, true),
 		"ffmpeg sdp":                    handler(exportSDP, true),
 	},
 }

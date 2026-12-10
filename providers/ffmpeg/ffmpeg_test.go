@@ -52,6 +52,7 @@ func writes(f testFiles) []writeCase {
 		{path: "attachment add", args: []string{f.input, f.out}, flags: fieldsOf("file", f.extra)},
 		{path: "attachment extract", args: []string{f.input, f.out}},
 		{path: "generate", args: []string{f.out}, flags: fieldsOf("video-source", "testsrc=duration=1")},
+		{path: "capture", args: []string{f.out}, flags: map[string]string{"input-format": "alsa", "source": "default", "duration": "0.1"}},
 		{path: "sdp", args: []string{f.input, f.out}},
 	}
 }
@@ -198,7 +199,12 @@ func TestTwoPassExistingLogsRequireConfirmation(t *testing.T) {
 
 func TestInspectAndBenchmarkRejectQuietLogLevels(t *testing.T) {
 	f := localFiles(t)
-	for _, lvl := range []string{"quiet", "panic", "fatal", "error", "warning"} {
+	for _, lvl := range []string{"quiet", "panic", "fatal"} {
+		ccall := testCall(t, "convert", f.input, f.out)
+		ccall.Flags["log-level"] = lvl
+		assertCore(t, runTestCall(t, ccall), contract.UsageInvalid, 2)
+	}
+	for _, lvl := range []string{"error", "warning"} {
 		call := testCall(t, "inspect", f.input)
 		call.Flags["log-level"] = lvl
 		assertCore(t, runTestCall(t, call), contract.UsageInvalid, 2)
@@ -208,4 +214,21 @@ func TestInspectAndBenchmarkRejectQuietLogLevels(t *testing.T) {
 		vcall.Flags["log-level"] = lvl
 		assertCore(t, runTestCall(t, vcall), contract.UsageInvalid, 2)
 	}
+}
+
+func TestAttachmentExtractAllDryRunAndConfirmation(t *testing.T) {
+	f := localFiles(t)
+	outDir := t.TempDir()
+	call := testCall(t, "attachment extract-all", f.input, outDir)
+	call.Flags["dry-run"] = "true"
+	plan := assertPlan(t, runTestCall(t, call), outDir)
+	if plan["confirmation_required"] != false {
+		t.Fatalf("expected empty dir confirmation_required=false, got %#v", plan)
+	}
+
+	seeded := filepath.Join(outDir, "existing.txt")
+	writeSample(t, seeded)
+	delete(call.Flags, "dry-run")
+	assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
+	assertUnchanged(t, seeded)
 }

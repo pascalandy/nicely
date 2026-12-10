@@ -299,6 +299,30 @@ tool_version = "9.1"
 evidence = "providers/ffmpeg/live_convert_test.go:24"
 
 [[jobs]]
+id = "convert-rate-control"
+source = "ffmpeg"
+flags = ["-i", "-c", "-b", "-minrate", "-maxrate", "-bufsize"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:33"
+
+[[jobs]]
+id = "convert-gop-bframes"
+source = "ffmpeg"
+flags = ["-i", "-f", "-c", "-b", "-g", "-bf", "-lmax"]
+class = "command"
+command = "ffmpeg convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_convert_test.go:44"
+
+[[jobs]]
 id = "convert-target"
 source = "ffmpeg"
 flags = ["-i", "-target"]
@@ -308,7 +332,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:30"
+evidence = "providers/ffmpeg/live_convert_test.go:50"
 
 [[jobs]]
 id = "convert-size-bitexact"
@@ -320,7 +344,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:38"
+evidence = "providers/ffmpeg/live_convert_test.go:58"
 
 [[jobs]]
 id = "convert-encoder-tuning"
@@ -332,7 +356,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:56"
+evidence = "providers/ffmpeg/live_convert_test.go:76"
 
 [[jobs]]
 id = "convert-vstats"
@@ -344,7 +368,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:64"
+evidence = "providers/ffmpeg/live_convert_test.go:84"
 
 [[jobs]]
 id = "convert-stream-stats"
@@ -356,7 +380,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:77"
+evidence = "providers/ffmpeg/live_convert_test.go:97"
 
 [[jobs]]
 id = "convert-preset-file"
@@ -368,7 +392,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:84"
+evidence = "providers/ffmpeg/live_convert_test.go:104"
 
 [[jobs]]
 id = "convert-named-presets"
@@ -380,7 +404,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_convert_test.go:104"
+evidence = "providers/ffmpeg/live_convert_test.go:124"
 
 [[jobs]]
 id = "remux-map"
@@ -493,14 +517,14 @@ evidence = "providers/ffmpeg/live_streams_test.go:72"
 [[jobs]]
 id = "mux-stream-group"
 source = "ffmpeg"
-flags = ["-i", "-map", "-c", "-stream_group"]
+flags = ["-i", "-map", "-c", "-stream_group", "-streamid"]
 class = "command"
 command = "ffmpeg mux"
 wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:82"
+evidence = "providers/ffmpeg/live_streams_test.go:83"
 
 [[jobs]]
 id = "mux-cover-art"
@@ -512,7 +536,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:94"
+evidence = "providers/ffmpeg/live_streams_test.go:95"
 
 [[jobs]]
 id = "mux-per-stream-codecs"
@@ -524,7 +548,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:106"
+evidence = "providers/ffmpeg/live_streams_test.go:107"
 
 [[jobs]]
 id = "filter-complex"
@@ -536,7 +560,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:116"
+evidence = "providers/ffmpeg/live_streams_test.go:117"
 
 [[jobs]]
 id = "filter-loopback"
@@ -548,7 +572,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:128"
+evidence = "providers/ffmpeg/live_streams_test.go:129"
 
 [[jobs]]
 id = "filter-source"
@@ -560,7 +584,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_streams_test.go:138"
+evidence = "providers/ffmpeg/live_streams_test.go:139"
 
 # --- Audio operations ---
 
@@ -574,7 +598,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:16"
+evidence = "providers/ffmpeg/live_media_test.go:18"
 
 [[jobs]]
 id = "audio-convert"
@@ -586,7 +610,19 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:27"
+evidence = "providers/ffmpeg/live_media_test.go:29"
+
+[[jobs]]
+id = "audio-convert-id3"
+source = "ffmpeg"
+flags = ["-i", "-c", "-id3v2_version"]
+class = "command"
+command = "ffmpeg audio convert"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:35"
 
 [[jobs]]
 id = "audio-strip"
@@ -598,7 +634,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:34"
+evidence = "providers/ffmpeg/live_media_test.go:42"
 
 # --- Video operations ---
 
@@ -612,7 +648,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:45"
+evidence = "providers/ffmpeg/live_media_test.go:53"
 
 [[jobs]]
 id = "video-frames"
@@ -624,7 +660,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:51"
+evidence = "providers/ffmpeg/live_media_test.go:59"
 
 [[jobs]]
 id = "video-from-images"
@@ -636,7 +672,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:57"
+evidence = "providers/ffmpeg/live_media_test.go:65"
 
 [[jobs]]
 id = "video-from-images-glob"
@@ -648,7 +684,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:66"
+evidence = "providers/ffmpeg/live_media_test.go:74"
 
 [[jobs]]
 id = "video-scale"
@@ -660,7 +696,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:76"
+evidence = "providers/ffmpeg/live_media_test.go:84"
 
 [[jobs]]
 id = "video-scale-fpsmax"
@@ -672,7 +708,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:85"
+evidence = "providers/ffmpeg/live_media_test.go:93"
 
 [[jobs]]
 id = "video-scale-size"
@@ -684,7 +720,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:94"
+evidence = "providers/ffmpeg/live_media_test.go:102"
 
 [[jobs]]
 id = "video-two-pass"
@@ -696,7 +732,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:101"
+evidence = "providers/ffmpeg/live_media_test.go:109"
 
 # --- Subtitles, metadata, attachments, generation, and SDP ---
 
@@ -710,7 +746,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:114"
+evidence = "providers/ffmpeg/live_media_test.go:122"
 
 [[jobs]]
 id = "subtitle-extract"
@@ -722,7 +758,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:120"
+evidence = "providers/ffmpeg/live_media_test.go:128"
 
 [[jobs]]
 id = "subtitle-strip"
@@ -734,7 +770,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:126"
+evidence = "providers/ffmpeg/live_media_test.go:134"
 
 [[jobs]]
 id = "metadata-read"
@@ -758,7 +794,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:135"
+evidence = "providers/ffmpeg/live_media_test.go:146"
 
 [[jobs]]
 id = "metadata-display-hdr"
@@ -770,7 +806,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:145"
+evidence = "providers/ffmpeg/live_media_test.go:156"
 
 [[jobs]]
 id = "metadata-timecode"
@@ -782,7 +818,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:152"
+evidence = "providers/ffmpeg/live_media_test.go:163"
 
 [[jobs]]
 id = "attachment-add"
@@ -794,7 +830,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:159"
+evidence = "providers/ffmpeg/live_media_test.go:170"
 
 [[jobs]]
 id = "attachment-extract"
@@ -806,7 +842,19 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_media_test.go:165"
+evidence = "providers/ffmpeg/live_media_test.go:176"
+
+[[jobs]]
+id = "attachment-extract-all"
+source = "ffmpeg"
+flags = ["-dump_attachment", "-i", "-t", "-f", "-y"]
+class = "command"
+command = "ffmpeg attachment extract-all"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:186"
 
 [[jobs]]
 id = "generate-lavfi"
@@ -819,6 +867,30 @@ status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
 evidence = "providers/ffmpeg/live_inspect_test.go:16"
+
+[[jobs]]
+id = "capture-audio"
+source = "ffmpeg"
+flags = ["-f", "-ac", "-i", "-t"]
+class = "command"
+command = "ffmpeg capture"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:197"
+
+[[jobs]]
+id = "capture-screen"
+source = "ffmpeg"
+flags = ["-f", "-video_size", "-framerate", "-i", "-t", "-c", "-pix_fmt"]
+class = "command"
+command = "ffmpeg capture"
+wave = 1
+status = "tested"
+owner = "implementation-agent"
+tool_version = "9.1"
+evidence = "providers/ffmpeg/live_media_test.go:212"
 
 [[jobs]]
 id = "sdp-export"
@@ -916,7 +988,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:67"
+evidence = "providers/ffmpeg/live_tuning_test.go:75"
 
 [[jobs]]
 id = "tuning-unknown-streams"
@@ -928,7 +1000,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:73"
+evidence = "providers/ffmpeg/live_tuning_test.go:81"
 
 [[jobs]]
 id = "tuning-filter-engine"
@@ -940,7 +1012,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:82"
+evidence = "providers/ffmpeg/live_tuning_test.go:90"
 
 [[jobs]]
 id = "tuning-filter-reinit"
@@ -952,7 +1024,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:87"
+evidence = "providers/ffmpeg/live_tuning_test.go:95"
 
 [[jobs]]
 id = "tuning-timestamps"
@@ -964,7 +1036,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:97"
+evidence = "providers/ffmpeg/live_tuning_test.go:105"
 
 [[jobs]]
 id = "tuning-timebase"
@@ -976,7 +1048,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:103"
+evidence = "providers/ffmpeg/live_tuning_test.go:111"
 
 [[jobs]]
 id = "tuning-muxing-queues"
@@ -988,7 +1060,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:112"
+evidence = "providers/ffmpeg/live_tuning_test.go:120"
 
 [[jobs]]
 id = "tuning-readrate"
@@ -1000,7 +1072,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:119"
+evidence = "providers/ffmpeg/live_tuning_test.go:127"
 
 [[jobs]]
 id = "tuning-hwaccel-vaapi"
@@ -1012,7 +1084,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:135"
+evidence = "providers/ffmpeg/live_tuning_test.go:143"
 
 [[jobs]]
 id = "tuning-hwaccel-vaapi-device"
@@ -1024,7 +1096,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:140"
+evidence = "providers/ffmpeg/live_tuning_test.go:148"
 
 [[jobs]]
 id = "tuning-hwaccel-qsv-device"
@@ -1036,7 +1108,7 @@ wave = 1
 status = "tested"
 owner = "implementation-agent"
 tool_version = "9.1"
-evidence = "providers/ffmpeg/live_tuning_test.go:145"
+evidence = "providers/ffmpeg/live_tuning_test.go:153"
 
 # --- Out of scope ---
 

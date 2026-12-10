@@ -172,9 +172,17 @@ other = "Embed a file as an attachment in a container"
 description = "Summary for ffmpeg attachment extract."
 other = "Extract an embedded attachment stream to a file"
 
+["ffmpeg.command.attachment.extract_all"]
+description = "Summary for ffmpeg attachment extract-all."
+other = "Extract every embedded attachment stream into a directory"
+
 ["ffmpeg.command.generate"]
 description = "Summary for ffmpeg generate."
 other = "Synthesize synthetic video or audio media with lavfi"
+
+["ffmpeg.command.capture"]
+description = "Summary for ffmpeg capture."
+other = "Record a bounded clip from a local audio, video, or screen device"
 
 ["ffmpeg.command.sdp"]
 description = "Summary for ffmpeg sdp."
@@ -189,6 +197,10 @@ other = "Input media file"
 ["ffmpeg.arg.output"]
 description = "Help for the output file argument."
 other = "Path for the resulting file"
+
+["ffmpeg.arg.output_dir"]
+description = "Help for the output directory argument."
+other = "Existing directory receiving extracted attachment files"
 
 ["ffmpeg.arg.frame_output"]
 description = "Help for the frame output argument."
@@ -279,6 +291,34 @@ other = "Target video bitrate such as 1500k"
 ["ffmpeg.flag.audio_bitrate"]
 description = "Help for --audio-bitrate."
 other = "Target audio bitrate such as 192k"
+
+["ffmpeg.flag.min_rate"]
+description = "Help for --min-rate."
+other = "Minimum video bitrate tolerance such as 400k"
+
+["ffmpeg.flag.max_rate"]
+description = "Help for --max-rate."
+other = "Maximum video bitrate tolerance such as 4000k"
+
+["ffmpeg.flag.buf_size"]
+description = "Help for --buf-size."
+other = "Rate control buffer size such as 1835k"
+
+["ffmpeg.flag.gop_size"]
+description = "Help for --gop-size."
+other = "Group of pictures size in frames"
+
+["ffmpeg.flag.b_frames"]
+description = "Help for --b-frames."
+other = "Maximum number of consecutive B-frames"
+
+["ffmpeg.flag.lmax"]
+description = "Help for --lmax."
+other = "Maximum Lagrange multiplier for rate control"
+
+["ffmpeg.flag.id3v2_version"]
+description = "Help for --id3v2-version."
+other = "ID3v2 tag version for MP3 output (0, 3, or 4)"
 
 ["ffmpeg.flag.quality"]
 description = "Help for --quality."
@@ -652,9 +692,17 @@ other = "Stream specifier such as 0:s:0 or t:0"
 description = "Help for --tag on metadata or generate."
 other = "Metadata assignment formatted as key=value"
 
+["ffmpeg.flag.stream_tag"]
+description = "Help for --stream-tag."
+other = "Per-stream metadata assignment formatted as stream=key=value"
+
 ["ffmpeg.flag.keep_metadata"]
 description = "Help for --keep-metadata."
 other = "Metadata key to preserve when re-encoding"
+
+["ffmpeg.flag.keep_stream_metadata"]
+description = "Help for --keep-stream-metadata."
+other = "Per-stream metadata key to preserve formatted as stream=key"
 
 ["ffmpeg.flag.map_metadata"]
 description = "Help for --map-metadata."
@@ -715,6 +763,14 @@ other = "Lavfi video source expression such as testsrc=duration=1"
 ["ffmpeg.flag.audio_source"]
 description = "Help for --audio-source."
 other = "Lavfi audio source expression such as sine=frequency=440:duration=1"
+
+["ffmpeg.flag.capture_source"]
+description = "Help for --source on capture."
+other = "Capture device identifier such as default, hw:1, or :0"
+
+["ffmpeg.flag.video_size"]
+description = "Help for --video-size."
+other = "Capture frame dimensions such as 640x480 or cif"
 
 # --- Shared tuning flags ---
 

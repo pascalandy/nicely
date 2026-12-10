@@ -45,25 +45,27 @@ func subtitleStrip(r *request) execution {
 func metadataSet(r *request) execution {
 	in, out := r.setIO()
 	req := client.MetadataSetReq{
-		Input:            in,
-		Output:           out,
-		Tags:             r.list("tag"),
-		KeepMetadata:     r.list("keep-metadata"),
-		MapMetadata:      r.flag("map-metadata"),
-		MapChapters:      r.flag("map-chapters"),
-		Dispositions:     r.list("disposition"),
-		Timestamp:        r.flag("timestamp"),
-		DisplayRotation:  r.floatFlag("display-rotation"),
-		DisplayHFlip:     r.is("display-hflip"),
-		DisplayVFlip:     r.is("display-vflip"),
-		Stereo3D:         r.flag("stereo3d"),
-		MasteringDisplay: r.flag("mastering-display"),
-		ContentLight:     r.flag("content-light"),
-		Timecode:         r.flag("timecode"),
-		FrameRate:        r.flag("rate"),
-		Size:             r.flag("size"),
-		StreamCopy:       r.is("stream-copy"),
-		Common:           r.common,
+		Input:              in,
+		Output:             out,
+		Tags:               r.list("tag"),
+		StreamTags:         r.list("stream-tag"),
+		KeepMetadata:       r.list("keep-metadata"),
+		KeepStreamMetadata: r.list("keep-stream-metadata"),
+		MapMetadata:        r.flag("map-metadata"),
+		MapChapters:        r.flag("map-chapters"),
+		Dispositions:       r.list("disposition"),
+		Timestamp:          r.flag("timestamp"),
+		DisplayRotation:    r.floatFlag("display-rotation"),
+		DisplayHFlip:       r.is("display-hflip"),
+		DisplayVFlip:       r.is("display-vflip"),
+		Stereo3D:           r.flag("stereo3d"),
+		MasteringDisplay:   r.flag("mastering-display"),
+		ContentLight:       r.flag("content-light"),
+		Timecode:           r.flag("timecode"),
+		FrameRate:          r.flag("rate"),
+		Size:               r.flag("size"),
+		StreamCopy:         r.is("stream-copy"),
+		Common:             r.common,
 	}
 	return writing(r, (*client.Client).MetadataSet, req)
 }
@@ -91,6 +93,51 @@ func attachmentExtract(r *request) execution {
 		Common: r.common,
 	}
 	return writing(r, (*client.Client).AttachmentExtract, req)
+}
+
+func attachmentExtractAll(r *request) execution {
+	in, out := r.setIO()
+	r.outputDir = true
+	req := client.AttachmentExtractAllReq{
+		Input:     in,
+		OutputDir: out,
+		Common:    r.common,
+	}
+	return writing(r, (*client.Client).AttachmentExtractAll, req)
+}
+
+func captureMedia(r *request) execution {
+	out := r.setOutputOnly()
+	inFmt := r.flag("input-format")
+	if inFmt == "" {
+		r.invalid("input-format", "required")
+	}
+	source := r.flag("source")
+	if source == "" {
+		r.invalid("source", "required")
+	}
+	dur := r.flag("duration")
+	if dur == "" {
+		r.invalid("duration", "required")
+	}
+	ch := r.integer("channels")
+	if ch != nil && *ch <= 0 {
+		r.invalid("channels", "positive")
+	}
+	req := client.CaptureReq{
+		Output:      out,
+		InputFormat: inFmt,
+		Source:      source,
+		Duration:    dur,
+		Channels:    ch,
+		VideoSize:   r.flag("video-size"),
+		FrameRate:   r.flag("framerate"),
+		VideoCodec:  r.flag("video-codec"),
+		AudioCodec:  r.flag("audio-codec"),
+		PixelFormat: r.flag("pixel-format"),
+		Common:      r.common,
+	}
+	return writing(r, (*client.Client).Capture, req)
 }
 
 func generateMedia(r *request) execution {

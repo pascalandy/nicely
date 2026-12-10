@@ -95,6 +95,8 @@ func TestMapExitMapsEveryCodeAndFallsBackToRuntime(t *testing.T) {
 		{"error_rate_69", modeVerify, rawResult{exit: 69, stderr: []byte("Conversion failed!\n")}, CodeErrorRateExceeded},
 		{"verify_xerror", modeVerify, rawResult{exit: 183, stderr: []byte("[vist#0:0/h264 @ 0x1] Task finished with error: Invalid data found when processing input\n")}, CodeErrorRateExceeded},
 		{"bad_frame_size", modeNormal, rawResult{exit: 234, stderr: []byte("[vost#0:0/libx264 @ 0x1] Invalid frame size: notasize.\n")}, "USAGE_INVALID"},
+		{"level_prefix_usage", modeNormal, rawResult{exit: 234, stderr: []byte("[error] Invalid duration for option ss: notatime\n")}, "USAGE_INVALID"},
+		{"level_prefix_codec", modeNormal, rawResult{exit: 8, stderr: []byte("[vost#0:0 @ 0x1] [fatal] Unknown encoder 'nope'\n")}, CodeCodecNotFound},
 		{"device_exit_lies", modeDeviceEndpoints, rawResult{exit: 0, stdout: []byte("Auto-detected sources for lavfi:\nCannot list sources: Function not implemented\n")}, CodeDeviceUnsupported},
 		{"unmapped_runtime", modeNormal, rawResult{exit: 42, stderr: []byte("unexpected internal error\n")}, "RUNTIME"},
 	}
@@ -177,6 +179,10 @@ func TestProgressAndBenchmarkRejectMissingOrMalformed(t *testing.T) {
 	b, err := parseBenchmark("bench: utime=0.1s stime=0.2s rtime=0.3s\nbench: maxrss=1024KiB\n")
 	if err != nil || b.MaxRSSKiB != 1024 || b.RealSeconds != 0.3 {
 		t.Fatalf("unexpected benchmark parse: %+v %v", b, err)
+	}
+	bPref, err := parseBenchmark("[info] bench: utime=0.1s stime=0.2s rtime=0.3s\n[info] bench: maxrss=2048KiB\n")
+	if err != nil || bPref.MaxRSSKiB != 2048 || bPref.UserSeconds != 0.1 {
+		t.Fatalf("unexpected prefixed benchmark parse: %+v %v", bPref, err)
 	}
 }
 

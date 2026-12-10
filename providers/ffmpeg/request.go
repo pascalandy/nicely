@@ -22,6 +22,7 @@ type request struct {
 	change     string
 	conflict   bool
 	framePat   bool
+	outputDir  bool
 	noPosInput bool
 	err        error
 }
@@ -230,6 +231,10 @@ func (r *request) checkOutput() {
 		r.invalid("output", "required")
 		return
 	}
+	if r.outputDir {
+		r.checkDirOutput()
+		return
+	}
 	if r.framePat && client.IsPattern(r.output) {
 		r.checkPatternOutput()
 	} else {
@@ -242,6 +247,10 @@ func (r *request) checkOutput() {
 		return
 	}
 	conflict := false
+	if r.outputDir {
+		r.checkDirOutput()
+		return
+	}
 	if r.framePat && client.IsPattern(r.output) {
 		matches, err := client.PatternMatches(r.output)
 		if err != nil {
@@ -262,6 +271,25 @@ func (r *request) checkOutput() {
 	r.conflict = conflict
 	if conflict && r.change == "" {
 		r.change = "ffmpeg.confirm.overwrite"
+	}
+}
+
+func (r *request) checkDirOutput() {
+	info, err := os.Stat(r.output)
+	if err != nil || !info.IsDir() {
+		r.invalid("output", "output_directory")
+		return
+	}
+	entries, err := os.ReadDir(r.output)
+	if err != nil {
+		r.invalid("output", "output_directory")
+		return
+	}
+	if len(entries) > 0 {
+		r.conflict = true
+		if r.change == "" {
+			r.change = "ffmpeg.confirm.overwrite"
+		}
 	}
 }
 

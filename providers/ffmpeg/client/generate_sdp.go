@@ -4,6 +4,7 @@ import (
 	"context"
 	"net"
 	"os"
+	"strconv"
 )
 
 // GenerateReq configures synthesizing test media via lavfi virtual inputs.
@@ -123,4 +124,64 @@ func (c *Client) ExportSDP(ctx context.Context, req ExportSDPReq) (WriteResult, 
 		res.SizeBytes = info.Size()
 	}
 	return res, nil
+}
+
+// CaptureReq configures bounded recording from an audio, video, or screen device.
+type CaptureReq struct {
+	Output      string
+	InputFormat string
+	Source      string
+	Duration    string
+	Channels    *int
+	VideoSize   string
+	FrameRate   string
+	VideoCodec  string
+	AudioCodec  string
+	PixelFormat string
+	Common      CommonOpts
+}
+
+// Capture records a bounded clip from a live capture device such as alsa, pulse, or x11grab.
+func (c *Client) Capture(ctx context.Context, req CaptureReq) (WriteResult, error) {
+	if req.Output == "" {
+		return WriteResult{}, missing("output")
+	}
+	if req.InputFormat == "" {
+		return WriteResult{}, missing("input-format")
+	}
+	if req.Source == "" {
+		return WriteResult{}, missing("source")
+	}
+	if req.Duration == "" {
+		return WriteResult{}, missing("duration")
+	}
+	if req.Channels != nil && *req.Channels <= 0 {
+		return WriteResult{}, positiveError("channels")
+	}
+	inArgs := []string{"-f", req.InputFormat}
+	if req.Channels != nil {
+		inArgs = append(inArgs, "-ac", strconv.Itoa(*req.Channels))
+	}
+	if req.VideoSize != "" {
+		inArgs = append(inArgs, "-video_size", req.VideoSize)
+	}
+	if req.FrameRate != "" {
+		inArgs = append(inArgs, "-framerate", req.FrameRate)
+	}
+	inArgs = append(inArgs, "-i", req.Source)
+
+	outArgs := []string{"-t", req.Duration}
+	if req.VideoCodec != "" {
+		outArgs = append(outArgs, "-c:v", req.VideoCodec)
+	}
+	if req.PixelFormat != "" {
+		outArgs = append(outArgs, "-pix_fmt", req.PixelFormat)
+	}
+	if req.AudioCodec != "" {
+		outArgs = append(outArgs, "-c:a", req.AudioCodec)
+	}
+	return c.runWrite(ctx, writeInvocation{
+		output: req.Output, common: req.Common,
+		inputArgs: inArgs, outputArgs: outArgs,
+	})
 }

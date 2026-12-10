@@ -72,6 +72,7 @@ type AudioConvertReq struct {
 	GuessLayoutMax *int
 	Quality        string
 	Filter         string
+	ID3v2Version   *int
 	AudioPad       bool
 	Common         CommonOpts
 }
@@ -86,6 +87,9 @@ func (c *Client) AudioConvert(ctx context.Context, req AudioConvertReq) (WriteRe
 	}
 	if err := ValidateInputFile(req.Input, "input"); err != nil {
 		return WriteResult{}, err
+	}
+	if req.ID3v2Version != nil && *req.ID3v2Version != 0 && *req.ID3v2Version != 3 && *req.ID3v2Version != 4 {
+		return WriteResult{}, choiceError("id3v2-version", []string{"0", "3", "4"})
 	}
 	var inArgs []string
 	if req.GuessLayoutMax != nil {
@@ -116,6 +120,9 @@ func (c *Client) AudioConvert(ctx context.Context, req AudioConvertReq) (WriteRe
 	}
 	if req.Filter != "" {
 		outArgs = append(outArgs, "-filter:a", req.Filter)
+	}
+	if req.ID3v2Version != nil {
+		outArgs = append(outArgs, "-id3v2_version", strconv.Itoa(*req.ID3v2Version))
 	}
 	if req.AudioPad {
 		outArgs = append(outArgs, "-apad")

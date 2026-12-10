@@ -57,7 +57,8 @@ func parseBenchmark(stderr string) (*BenchmarkInfo, error) {
 	var b BenchmarkInfo
 	hasTimes := false
 	for line := range strings.SplitSeq(stderr, "\n") {
-		rest, ok := strings.CutPrefix(strings.TrimSpace(line), "bench:")
+		normalized := stripLevelPrefix(strings.TrimSpace(line))
+		rest, ok := strings.CutPrefix(normalized, "bench:")
 		if !ok {
 			continue
 		}

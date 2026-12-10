@@ -78,6 +78,7 @@ func TestLiveConcatMuxAndFilter(t *testing.T) {
 		liveFlag("input", shortAudio), "--map=0:a:0", "--audio-codec=libopus", "--audio-rate=48000",
 		"--stream-group=type=iamf_audio_element:id=1:st=0:audio_element_type=channel,layer=ch_layout=mono",
 		"--stream-group=type=iamf_mix_presentation:id=2:stg=0:annotations=en-us=mix,submix=parameter_id=100:parameter_rate=48000:default_mix_gain=0|element=stg=0:parameter_id=101:parameter_rate=48000:default_mix_gain=0:annotations=en-us=el|layout=sound_system=mono:integrated_loudness=0:digital_peak=0",
+		"--stream-id=0:0",
 	)
 	if len(liveReadFile(t, iamfOut)) == 0 { // job: mux-stream-group
 		t.Fatal("mux-stream-group produced empty IAMF output")

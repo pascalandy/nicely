@@ -273,7 +273,7 @@ flags = [
   { name = "strict-error", summary = "ffmpeg.flag.strict_error" },
   { name = "max-error-rate", summary = "ffmpeg.flag.max_error_rate", value = "ratio", type = "number" },
   { name = "abort-on", summary = "ffmpeg.flag.abort_on", value = "flags" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "stats", summary = "ffmpeg.flag.stats" },
   { name = "stats-period", summary = "ffmpeg.flag.stats_period", value = "seconds" },
   { name = "progress", summary = "ffmpeg.flag.progress" },
@@ -328,6 +328,12 @@ flags = [
   { name = "subtitle-codec", summary = "ffmpeg.flag.subtitle_codec", value = "codec" },
   { name = "video-bitrate", summary = "ffmpeg.flag.video_bitrate", value = "rate" },
   { name = "audio-bitrate", summary = "ffmpeg.flag.audio_bitrate", value = "rate" },
+  { name = "min-rate", summary = "ffmpeg.flag.min_rate", value = "rate" },
+  { name = "max-rate", summary = "ffmpeg.flag.max_rate", value = "rate" },
+  { name = "buf-size", summary = "ffmpeg.flag.buf_size", value = "size" },
+  { name = "gop-size", summary = "ffmpeg.flag.gop_size", value = "frames", type = "integer" },
+  { name = "b-frames", summary = "ffmpeg.flag.b_frames", value = "count", type = "integer" },
+  { name = "lmax", summary = "ffmpeg.flag.lmax", value = "value" },
   { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
   { name = "profile", summary = "ffmpeg.flag.profile", value = "name" },
   { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
@@ -360,7 +366,7 @@ flags = [
   { name = "audio-preset", summary = "ffmpeg.flag.audio_preset", value = "name" },
   { name = "subtitle-preset", summary = "ffmpeg.flag.subtitle_preset", value = "name" },
   { name = "report-file", summary = "ffmpeg.flag.report_file", value = "file" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "log-repeat", summary = "ffmpeg.flag.log_repeat" },
   { name = "log-level-prefix", summary = "ffmpeg.flag.log_level_prefix" },
   { name = "stats", summary = "ffmpeg.flag.stats" },
@@ -443,7 +449,7 @@ flags = [
   { name = "strip-audio", summary = "ffmpeg.flag.strip_audio" },
   { name = "strip-subtitles", summary = "ffmpeg.flag.strip_subtitles" },
   { name = "strip-data", summary = "ffmpeg.flag.strip_data" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
   { name = "report-file", summary = "ffmpeg.flag.report_file", value = "file" },
   { name = "ignore-unknown", summary = "ffmpeg.flag.ignore_unknown" },
@@ -498,7 +504,7 @@ flags = [
   { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -529,7 +535,7 @@ flags = [
   { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -574,7 +580,7 @@ flags = [
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
   { name = "audio-rate", summary = "ffmpeg.flag.sample_rate", value = "hz", type = "integer" },
   { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -614,7 +620,7 @@ flags = [
   { name = "filter-buffered-frames", summary = "ffmpeg.flag.filter_buffered_frames", value = "count", type = "integer" },
   { name = "filter-complex-threads", summary = "ffmpeg.flag.filter_complex_threads", value = "count", type = "integer" },
   { name = "auto-conversion-filters", summary = "ffmpeg.flag.auto_conversion_filters" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -649,7 +655,7 @@ flags = [
   { name = "sample-format", summary = "ffmpeg.flag.sample_format", value = "format" },
   { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
   { name = "filter", summary = "ffmpeg.flag.audio_filter", value = "graph" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -684,8 +690,9 @@ flags = [
   { name = "guess-layout-max", summary = "ffmpeg.flag.guess_layout_max", value = "channels", type = "integer" },
   { name = "quality", summary = "ffmpeg.flag.quality", value = "value" },
   { name = "filter", summary = "ffmpeg.flag.audio_filter", value = "graph" },
+  { name = "id3v2-version", summary = "ffmpeg.flag.id3v2_version", value = "version", type = "integer" },
   { name = "audio-pad", summary = "ffmpeg.flag.audio_pad" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
   { name = "progress", summary = "ffmpeg.flag.progress" },
 ]
 
@@ -711,7 +718,7 @@ args = [
 ]
 flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -742,7 +749,7 @@ flags = [
   { name = "width", summary = "ffmpeg.flag.width", value = "pixels", type = "integer", default = 320 },
   { name = "start", summary = "ffmpeg.flag.start", value = "time" },
   { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -773,7 +780,7 @@ flags = [
   { name = "start", summary = "ffmpeg.flag.start", value = "time" },
   { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
   { name = "scale", summary = "ffmpeg.flag.scale", value = "size" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -804,7 +811,7 @@ flags = [
   { name = "size", summary = "ffmpeg.flag.size", value = "size" },
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
   { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -842,7 +849,7 @@ flags = [
   { name = "autorotate", summary = "ffmpeg.flag.autorotate" },
   { name = "autoscale", summary = "ffmpeg.flag.autoscale" },
   { name = "apply-cropping", summary = "ffmpeg.flag.apply_cropping", value = "mode" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -871,7 +878,7 @@ flags = [
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
   { name = "pass-log-file", summary = "ffmpeg.flag.pass_log_file", value = "prefix" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -904,7 +911,7 @@ flags = [
   { name = "fix-sub-duration-heartbeat", summary = "ffmpeg.flag.fix_sub_duration_heartbeat" },
   { name = "canvas-size", summary = "ffmpeg.flag.canvas_size", value = "size" },
   { name = "language", summary = "ffmpeg.flag.language", value = "code" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -933,7 +940,7 @@ flags = [
   { name = "subtitle-codec", summary = "ffmpeg.flag.subtitle_codec", value = "codec" },
   { name = "subtitle-bsf", summary = "ffmpeg.flag.subtitle_bsf", value = "filters" },
   { name = "format", summary = "ffmpeg.flag.format", value = "format" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -958,7 +965,7 @@ args = [
 ]
 flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -983,7 +990,7 @@ args = [
 ]
 flags = [
   { name = "map-metadata", summary = "ffmpeg.flag.map_metadata", value = "spec" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -1004,7 +1011,9 @@ args = [
 flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
   { name = "tag", variadic = true, summary = "ffmpeg.flag.metadata_tag", value = "pair" },
+  { name = "stream-tag", variadic = true, summary = "ffmpeg.flag.stream_tag", value = "spec" },
   { name = "keep-metadata", variadic = true, summary = "ffmpeg.flag.keep_metadata", value = "key" },
+  { name = "keep-stream-metadata", variadic = true, summary = "ffmpeg.flag.keep_stream_metadata", value = "spec" },
   { name = "map-metadata", summary = "ffmpeg.flag.map_metadata", value = "spec" },
   { name = "map-chapters", summary = "ffmpeg.flag.map_chapters", value = "index" },
   { name = "disposition", variadic = true, summary = "ffmpeg.flag.disposition", value = "spec" },
@@ -1019,7 +1028,7 @@ flags = [
   { name = "rate", summary = "ffmpeg.flag.rate", value = "fps" },
   { name = "size", summary = "ffmpeg.flag.size", value = "size" },
   { name = "stream-copy", summary = "ffmpeg.flag.stream_copy" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -1048,7 +1057,7 @@ flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
   { name = "file", required = true, summary = "ffmpeg.flag.attach_file", value = "file" },
   { name = "mime-type", summary = "ffmpeg.flag.mime_type", value = "type" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -1074,7 +1083,7 @@ args = [
 flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
   { name = "stream", summary = "ffmpeg.flag.stream", value = "spec" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
@@ -1087,7 +1096,32 @@ type = "object"
 required = ["dry_run", "pending_checks", "output", "confirmation_required"]
 properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
 
-# --- Generate and SDP ---
+[[commands]]
+path = "ffmpeg attachment extract-all"
+summary = "ffmpeg.command.attachment.extract_all"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffmpeg.arg.input" },
+  { name = "output", required = true, summary = "ffmpeg.arg.output_dir" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "outputs"]
+properties = { output = { type = "string" }, outputs = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+# --- Generate, capture, and SDP ---
 
 [[commands]]
 path = "ffmpeg generate"
@@ -1107,13 +1141,47 @@ flags = [
   { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
   { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
   { name = "tag", variadic = true, summary = "ffmpeg.flag.metadata_tag", value = "pair" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]
 type = "object"
 required = ["output"]
 properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "confirmation_required"]
+properties = { dry_run = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, output = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "ffmpeg capture"
+summary = "ffmpeg.command.capture"
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg"] }
+args = [
+  { name = "output", required = true, summary = "ffmpeg.arg.output" },
+]
+flags = [
+  { name = "force", summary = "ffmpeg.flag.force" },
+  { name = "input-format", required = true, summary = "ffmpeg.flag.input_format", value = "format" },
+  { name = "source", required = true, summary = "ffmpeg.flag.capture_source", value = "device" },
+  { name = "duration", required = true, summary = "ffmpeg.flag.duration", value = "duration" },
+  { name = "channels", summary = "ffmpeg.flag.channels", value = "count", type = "integer" },
+  { name = "video-size", summary = "ffmpeg.flag.video_size", value = "size" },
+  { name = "framerate", summary = "ffmpeg.flag.framerate", value = "fps" },
+  { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
+  { name = "audio-codec", summary = "ffmpeg.flag.audio_codec", value = "codec" },
+  { name = "pixel-format", summary = "ffmpeg.flag.pixel_format", value = "format" },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "progress", summary = "ffmpeg.flag.progress" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string" }, size_bytes = { type = "integer", minimum = 0 }, progress = { type = "object" } }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1134,7 +1202,7 @@ flags = [
   { name = "force", summary = "ffmpeg.flag.force" },
   { name = "duration", summary = "ffmpeg.flag.duration", value = "duration" },
   { name = "video-codec", summary = "ffmpeg.flag.video_codec", value = "codec" },
-  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["quiet", "panic", "fatal", "error", "warning", "info", "verbose", "debug", "trace"] },
+  { name = "log-level", summary = "ffmpeg.flag.log_level", value = "level", values = ["error", "warning", "info", "verbose", "debug", "trace"] },
 ]
 
 [commands.result.schema]

@@ -226,17 +226,7 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 	if err != nil {
 		return WriteResult{}, err
 	}
-	if staged != nil {
-		if err := staged.publish(); err != nil {
-			return WriteResult{}, err
-		}
-	}
 	res := WriteResult{Output: w.output, ReportFile: w.common.ReportFile}
-	if !w.direct {
-		if info, statErr := os.Stat(w.output); statErr == nil {
-			res.SizeBytes = info.Size()
-		}
-	}
 	if w.common.Progress {
 		progress, parseErr := parseProgress(string(raw.stdout))
 		if parseErr != nil {
@@ -250,6 +240,16 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 			return WriteResult{}, parseErr
 		}
 		res.Benchmark = bench
+	}
+	if staged != nil {
+		if err := staged.publish(); err != nil {
+			return WriteResult{}, err
+		}
+	}
+	if !w.direct {
+		if info, statErr := os.Stat(w.output); statErr == nil {
+			res.SizeBytes = info.Size()
+		}
 	}
 	return res, nil
 }

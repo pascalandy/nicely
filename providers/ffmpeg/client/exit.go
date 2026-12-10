@@ -41,8 +41,31 @@ func textLines(text string) []string {
 	var lines []string
 	for line := range strings.SplitSeq(text, "\n") {
 		if line = strings.TrimSpace(line); line != "" {
-			lines = append(lines, line)
+			lines = append(lines, stripLevelPrefix(line))
 		}
 	}
 	return lines
+}
+
+var logLevelTags = []string{
+	"[quiet] ", "[panic] ", "[fatal] ", "[error] ", "[warning] ",
+	"[info] ", "[verbose] ", "[debug] ", "[trace] ",
+}
+
+func stripLevelPrefix(line string) string {
+	for _, tag := range logLevelTags {
+		if rest, ok := strings.CutPrefix(line, tag); ok {
+			return rest
+		}
+	}
+	if _, bracketed := strings.CutPrefix(line, "["); bracketed {
+		if head, tail, ok := strings.Cut(line, "] "); ok {
+			for _, tag := range logLevelTags {
+				if rest, matched := strings.CutPrefix(tail, tag); matched {
+					return head + "] " + rest
+				}
+			}
+		}
+	}
+	return line
 }

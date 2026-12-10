@@ -25,6 +25,26 @@ func TestLiveConvertCoreJobs(t *testing.T) {
 		t.Fatalf("codec convert failed: %+v", codec)
 	}
 
+	rcOut := r.path("rate-control.mpg")
+	r.ffmpeg(t, "convert", mp4, rcOut,
+		"--video-codec=mpeg2video", "--video-bitrate=400k",
+		"--min-rate=400k", "--max-rate=400k", "--buf-size=1835k", "--audio-codec=mp2",
+	)
+	if r.inspect(t, rcOut).Streams[0].Codec != "mpeg2video" { // job: convert-rate-control
+		t.Fatal("convert-rate-control did not produce mpeg2video")
+	}
+
+	gopOut := r.path("gop.avi")
+	r.ffmpeg(t, "convert", mp4, gopOut,
+		"--format=avi", "--video-codec=mpeg4", "--video-bitrate=400k",
+		"--gop-size=30", "--b-frames=2", "--lmax=2478",
+		"--audio-codec=libmp3lame", "--audio-bitrate=128k",
+	)
+	gopInfo := r.inspect(t, gopOut)
+	if len(gopInfo.Streams) != 2 || gopInfo.Streams[0].Codec != "mpeg4" || gopInfo.Streams[1].Codec != "mp3" { // job: convert-gop-bframes
+		t.Fatalf("convert-gop-bframes unexpected output: %+v", gopInfo)
+	}
+
 	targetOut := r.path("vcd.mpg")
 	target := liveDecode[liveWrite](t, r.ffmpeg(t, "convert", mp4, targetOut, "--target=pal-vcd"))
 	if target.Output != targetOut || r.inspect(t, targetOut).Streams[0].Codec != "mpeg1video" { // job: convert-target
