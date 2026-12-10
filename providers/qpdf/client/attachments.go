@@ -69,7 +69,7 @@ func (c *Client) ListAttachments(ctx context.Context, req ProbeReq) (AttachmentL
 	}
 	attachments := []Attachment{}
 	text := string(raw.stdout)
-	if text != fileArg(req.Input)+" has no embedded files\n" {
+	if text != "" && text != fileArg(req.Input)+" has no embedded files\n" {
 		var keyStart strings.Builder
 		for text != "" {
 			line, rest, _ := strings.Cut(text, "\n")

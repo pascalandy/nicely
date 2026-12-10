@@ -158,6 +158,10 @@ func stderrUsage(detail string) error {
 func mapExit(mode exitMode, raw rawResult) ([]string, error) {
 	probe := mode == modeIsEncrypted || mode == modeRequiresPassword
 	stderr := string(raw.stderr)
+	if probe {
+		// A password file with extra lines still supplies its first line.
+		stderr, _ = strings.CutPrefix(stderr, "qpdf: WARNING: all but the first line of the password file are ignored\n")
+	}
 	switch raw.exit {
 	case 0:
 		return nil, nil

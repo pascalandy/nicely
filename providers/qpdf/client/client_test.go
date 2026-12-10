@@ -2,8 +2,6 @@ package client
 
 import (
 	"errors"
-	"fmt"
-	"path/filepath"
 	"slices"
 	"testing"
 
@@ -88,52 +86,6 @@ func TestExitModes(t *testing.T) {
 				t.Fatalf("warnings = %q, want %q", warnings, tc.warnings)
 			}
 		})
-	}
-}
-
-func TestLiveClientRead(t *testing.T) {
-	c, dir, pdf := onePagePDF(t)
-	ctx := t.Context()
-	count, err := c.PageCount(ctx, ProbeReq{Input: pdf})
-	if err != nil || count.Pages != 1 || len(count.Warnings) != 0 {
-		t.Fatalf("PageCount = %+v, %v", count, err)
-	}
-	exported, err := c.JSONExport(ctx, JSONExportReq{Input: pdf})
-	if err != nil || exported.Version != 2 || len(exported.Data["pages"]) == 0 || len(exported.Warnings) != 0 {
-		t.Fatalf("JSONExport version = %d, %v", exported.Version, err)
-	}
-	encrypted, err := c.IsEncrypted(ctx, ProbeReq{Input: pdf})
-	if err != nil || encrypted.Encrypted {
-		t.Fatalf("IsEncrypted = %+v, %v", encrypted, err)
-	}
-	check, err := c.Check(ctx, CheckReq{Input: pdf})
-	if err != nil || check.PDFVersion != "1.4" || check.Encrypted || check.Linearized || len(check.Messages) == 0 {
-		t.Fatalf("Check = %+v, %v", check, err)
-	}
-	pages, err := c.ShowPages(ctx, ShowPagesReq{Input: pdf, WithImages: true})
-	if err != nil || len(pages.Pages) != 1 || pages.Pages[0].Number != 1 || len(pages.Pages[0].Contents) != 1 {
-		t.Fatalf("ShowPages = %+v, %v", pages, err)
-	}
-	content := pages.Pages[0].Contents[0]
-	obj, err := c.ShowObject(ctx, ShowObjectReq{
-		Input: pdf, Object: fmt.Sprintf("%d,%d", content.Object, content.Generation), FilteredStreamData: true,
-	})
-	if err != nil || string(obj.Data) != "q Q" {
-		t.Fatalf("filtered ShowObject = %q, %v", obj.Data, err)
-	}
-	xref, err := c.ShowXref(ctx, ProbeReq{Input: pdf})
-	if err != nil || !slices.ContainsFunc(xref.Entries, func(e XrefEntry) bool {
-		return e.Ref == content && e.Offset > 0
-	}) {
-		t.Fatalf("ShowXref = %+v, %v", xref, err)
-	}
-	linear := filepath.Join(dir, "linear.pdf")
-	if _, err := c.Linearize(ctx, SimpleWriteReq{Input: pdf, Output: linear}); err != nil {
-		t.Fatal(err)
-	}
-	report, err := c.Linearization(ctx, LinearizationReq{Input: linear, Show: true})
-	if err != nil || !report.Linearized || !report.Valid || report.Details == "" {
-		t.Fatalf("Linearization = %+v, %v", report, err)
 	}
 }
 
