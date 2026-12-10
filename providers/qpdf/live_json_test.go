@@ -168,3 +168,55 @@ func livePageWidths(t *testing.T, doc fields) []int {
 	}
 	return widths
 }
+
+func TestLiveJSONRedactsRecoveredPassword(t *testing.T) {
+	r := newLiveRun(t)
+	pdf, encrypted := r.pdf(t), r.path("encrypted.pdf")
+	ref := r.firstContent(t, pdf)
+	user, owner := r.passwords(t)
+	r.write(t, "encrypt", pdf, encrypted, "--bits=128", "--use-aes=y",
+		liveFlag("user-password-file", user), liveFlag("owner-password-file", owner))
+	secret, _, _ := bytes.Cut(liveReadFile(t, user), []byte("\r"))
+	flags := []string{"--section=encrypt", liveFlag("password-file", owner)}
+	assertRedacted := func(t *testing.T, data []byte, doc fields) {
+		t.Helper()
+		encrypt := liveFields(t, doc["encrypt"])
+		if value, present := encrypt["recovereduserpassword"]; !present || value != nil || bytes.Contains(data, secret) {
+			t.Fatal("expected a null recovered password and no plaintext password")
+		}
+	}
+
+	for _, version := range []string{"1", "2"} {
+		t.Run("export-v"+version, func(t *testing.T) {
+			args := append([]string{"json", "export", encrypted, liveFlag("json-version", version)}, flags...)
+			raw := r.qpdf(t, args...)
+			assertRedacted(t, raw, liveDecode[struct{ Document fields }](t, raw).Document)
+		})
+	}
+
+	for _, streams := range []string{"inline", "file", "file-custom-prefix"} {
+		t.Run(streams, func(t *testing.T) {
+			out := streams + ".json"
+			args := append([]string{}, flags...)
+			prefix := out
+			switch streams {
+			case "inline":
+				args = append(args, "--stream-data=inline")
+			case "file":
+				args = append(args, "--stream-data=file", "--section=qpdf", liveObjectFlag(ref))
+			case "file-custom-prefix":
+				prefix = "stream"
+				args = append(args, "--stream-data=file", "--section=qpdf", liveObjectFlag(ref), liveFlag("stream-prefix", prefix))
+			}
+			r.write(t, "json write", encrypted, out, args...)
+			raw := liveReadFile(t, r.path(out))
+			doc := liveDecode[fields](t, raw)
+			assertRedacted(t, raw, doc)
+			if streams != "inline" {
+				sidecar := fmt.Sprintf("%s-%d", prefix, ref.Object)
+				liveEqual(t, liveSelectedStream(t, doc, ref)["datafile"], any(sidecar))
+				liveEqual(t, string(liveInflate(t, liveReadFile(t, r.path(sidecar)))), liveDrawing)
+			}
+		})
+	}
+}

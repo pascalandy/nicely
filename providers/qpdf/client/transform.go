@@ -87,7 +87,7 @@ func (c *Client) Rewrite(ctx context.Context, req RewriteReq) (WriteResult, erro
 	if err != nil {
 		return WriteResult{}, err
 	}
-	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, modeNormal, req.Empty, req.ReplaceInput, args)
+	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, writeOptions{empty: req.Empty, replace: req.ReplaceInput}, args)
 }
 
 func rewriteArgs(req RewriteReq) ([]string, error) {

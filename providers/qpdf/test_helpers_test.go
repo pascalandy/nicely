@@ -15,7 +15,11 @@ import (
 
 func localFiles(t *testing.T) testFiles {
 	t.Helper()
-	t.Setenv("PATH", t.TempDir())
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, "qpdf"), []byte("#!/bin/sh\necho 'qpdf version 12.4.2'\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
 	dir := t.TempDir()
 	f := testFiles{filepath.Join(dir, "input.pdf"), filepath.Join(dir, "source.pdf"), filepath.Join(dir, "output.pdf")}
 	writeSample(t, f.input)

@@ -3,6 +3,8 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"os"
+	"slices"
 	"strconv"
 )
 
@@ -56,8 +58,12 @@ func (c *Client) JSONExport(ctx context.Context, req JSONExportReq) (JSONExportR
 	if err != nil {
 		return JSONExportResult{}, err
 	}
-	args = flag(args, "test-json-schema", req.TestJSONSchema)
-	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, modeJSON, largeOutput, append([]string{fileArg(req.Input)}, args...)...)
+	rules := exitRules{}
+	if req.TestJSONSchema {
+		args = flag(args, "test-json-schema", true)
+		rules.mode = modeJSONSchema
+	}
+	raw, warnings, err := c.invoke(ctx, req.Common, req.Input, rules, largeOutput, append([]string{fileArg(req.Input)}, args...)...)
 	if err != nil {
 		return JSONExportResult{}, err
 	}
@@ -69,20 +75,54 @@ func (c *Client) JSONExport(ctx context.Context, req JSONExportReq) (JSONExportR
 	if err := json.Unmarshal(data["version"], &version); err != nil || version < 1 {
 		return JSONExportResult{}, malformed("JSON version")
 	}
-	if value, ok := data["encrypt"]; ok {
-		var encryption map[string]json.RawMessage
-		if err := json.Unmarshal(value, &encryption); err != nil {
-			return JSONExportResult{}, malformed("JSON encryption parameters")
-		}
-		if recovered := encryption["recovereduserpassword"]; recovered != nil && string(recovered) != "null" {
-			encryption["recovereduserpassword"] = json.RawMessage("null")
-			data["encrypt"], err = json.Marshal(encryption)
-			if err != nil {
-				return JSONExportResult{}, malformed("JSON encryption parameters")
-			}
-		}
+	if _, err := scrubEncryptedJSON(data); err != nil {
+		return JSONExportResult{}, err
 	}
 	return JSONExportResult{Version: version, Data: data, Warnings: warnings}, nil
+}
+
+func scrubEncryptedJSON(data map[string]json.RawMessage) (bool, error) {
+	value, ok := data["encrypt"]
+	if !ok {
+		return false, nil
+	}
+	var encryption map[string]json.RawMessage
+	if err := json.Unmarshal(value, &encryption); err != nil {
+		return false, malformed("JSON encryption parameters")
+	}
+	if recovered := encryption["recovereduserpassword"]; recovered == nil || string(recovered) == "null" {
+		return false, nil
+	}
+	encryption["recovereduserpassword"] = json.RawMessage("null")
+	scrubbed, err := json.Marshal(encryption)
+	if err != nil {
+		return false, malformed("JSON encryption parameters")
+	}
+	data["encrypt"] = scrubbed
+	return true, nil
+}
+
+func scrubJSONFile(path string) error {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return &RuntimeError{Reason: "could not read staged qpdf output"}
+	}
+	var data map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &data); err != nil || data == nil {
+		return malformed("JSON output")
+	}
+	changed, err := scrubEncryptedJSON(data)
+	if err != nil || !changed {
+		return err
+	}
+	raw, err = json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return malformed("JSON output")
+	}
+	if err := os.WriteFile(path, append(raw, '\n'), 0o600); err != nil {
+		return &RuntimeError{Reason: "could not write qpdf output"}
+	}
+	return nil
 }
 
 func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, error) {
@@ -93,27 +133,30 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 	if req.StreamPrefix != "" && req.StreamData != "file" {
 		return WriteResult{}, &UsageError{Name: "json-stream-prefix", Reason: "a stream prefix requires json-stream-data=file"}
 	}
-	args = valueArg(args, "json-stream-prefix", fileArg(req.StreamPrefix))
-	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
 	if req.StreamData == "file" {
-		return c.writeWithSidecars(ctx, write, modeJSON, args)
+		prefix := req.StreamPrefix
+		if prefix == "" {
+			prefix = req.Output
+		}
+		args = valueArg(args, "json-stream-prefix", prefix)
 	}
-	return c.writeJSON(ctx, write, args...)
+	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
+	// qpdf 12.4.2 emits only the qpdf key by default in JSON output files.
+	return c.writePDF(ctx, write, writeOptions{scrubJSON: slices.Contains(req.Keys, "encrypt")}, args)
 }
 
 func (c *Client) JSONCreate(ctx context.Context, req JSONCreateReq) (WriteResult, error) {
-	return c.writeJSON(ctx, SimpleWriteReq(req), "--json-input")
+	opts := writeOptions{jsonInputArg: fileArg(req.Input)}
+	return c.writePDF(ctx, SimpleWriteReq(req), opts, []string{"--json-input"})
 }
 
 func (c *Client) JSONUpdate(ctx context.Context, req JSONUpdateReq) (WriteResult, error) {
 	if req.JSON == "" {
 		return WriteResult{}, missing("json")
 	}
-	return c.writeJSON(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, "--update-from-json="+fileArg(req.JSON))
-}
-
-func (c *Client) writeJSON(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
-	return c.writePDF(ctx, req, modeJSON, false, false, flags)
+	jsonArg := fileArg(req.JSON)
+	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
+	return c.writePDF(ctx, write, writeOptions{jsonInputArg: jsonArg}, []string{"--update-from-json=" + jsonArg})
 }
 
 func jsonArgs(name string, version int, keys, objects []string, streamData, decodeLevel string, allowFile bool) ([]string, error) {

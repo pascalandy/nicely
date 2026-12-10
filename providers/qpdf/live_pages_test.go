@@ -165,3 +165,45 @@ func TestLivePageRotateRangeErrorDetail(t *testing.T) {
 	liveAssertFragment(t, problem.Message, "out of range")
 	liveAssertFragment(t, problem.Hint, "ncly qpdf inspect page-count")
 }
+
+func TestLivePageSetLabelsWithDefaultStart(t *testing.T) {
+	r := newLiveRun(t)
+	pdf := r.pdf(t)
+	for _, tc := range []struct {
+		spec  string
+		style any
+		text  any
+	}{
+		{"1:D//App-", "/D", "u:App-"},
+		{"1://App-", nil, "u:App-"},
+		{"1:D/", "/D", nil},
+	} {
+		t.Run(tc.spec, func(t *testing.T) {
+			out := r.path("labels.pdf")
+			r.write(t, "page set-labels", pdf, out, liveFlag("spec", tc.spec), "--force")
+			labels := liveList(t, r.document(t, out, "--section=pagelabels")["pagelabels"])
+			liveEqual(t, len(labels), 1)
+			entry := liveFields(t, labels[0])
+			liveEqual(t, entry["index"], any(float64(0)))
+			label := liveFields(t, entry["label"])
+			liveEqual(t, label["/S"], tc.style)
+			liveEqual(t, label["/P"], tc.text)
+			liveEqual(t, label["/St"], any(float64(1)))
+		})
+	}
+	for _, spec := range []string{"1:D/0/App-", "1:D/abc/App-"} {
+		r.fail(t, "USAGE_INVALID", 2, "page", "set-labels", pdf, r.path("unused.pdf"), liveFlag("spec", spec))
+	}
+}
+
+func TestLivePageSplitRelativeOutput(t *testing.T) {
+	r := newLiveRun(t)
+	got := liveDecode[struct{ Files []string }](t, r.qpdf(t, "page", "split", r.pdf(t), "out.pdf"))
+	want := []string{"out-1.pdf", "out-2.pdf", "out-3.pdf"}
+	if !slices.Equal(got.Files, want) {
+		t.Fatalf("split files = %v, want %v", got.Files, want)
+	}
+	for _, file := range want {
+		liveEqual(t, r.pageCount(t, file), 1)
+	}
+}

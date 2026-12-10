@@ -197,13 +197,67 @@ func TestLiveMissingRoot(t *testing.T) {
 
 func TestLiveCheckWithJSONOffsetInFilename(t *testing.T) {
 	r := newLiveRun(t)
-	pdf, _ := r.lockedPDF(t, r.pdf(t))
-	data := liveReadFile(t, pdf)
+	name := "x: JSON: offset 7: y.pdf"
+	liveWriteFile(t, r.path(name), r.badEncryptionFilter(t, r.pdf(t)))
+	r.fail(t, "RUNTIME", 1, "check", "./"+name)
+}
+
+func TestLiveJSONCommandsWithPDFError(t *testing.T) {
+	r := newLiveRun(t)
+	clean, pdf := r.fixture(t, nil)
+	name := "./x: JSON: offset 7: y.pdf"
+	liveWriteFile(t, r.path(name), r.badEncryptionFilter(t, pdf))
+	liveWriteFile(t, r.path("x"), liveReadFile(t, clean))
+	for _, tc := range []struct {
+		name string
+		args []string
+	}{
+		{"export", []string{"export", name}},
+		{"schema", []string{"export", name, "--test-json-schema"}},
+		{"write", []string{"write", name, "unused.json"}},
+		{"update", []string{"update", name, "unused.pdf", liveFlag("json-file", clean)}},
+		{"update-shared-path-prefix", []string{"update", name, "unused.pdf", "--json-file=./x"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r.fail(t, "RUNTIME", 1, append([]string{"json"}, tc.args...)...)
+		})
+	}
+}
+
+func TestLiveCheckWithUsagePrefixFilenames(t *testing.T) {
+	r := newLiveRun(t)
+	corrupted := r.badEncryptionFilter(t, r.pdf(t))
+	for _, name := range []string{
+		"parsing numeric range.pdf", "page label spec: a.pdf", "invalid parameter.pdf",
+		"unrecognized argument.pdf", "input file and output file are the same.pdf",
+	} {
+		t.Run(name, func(t *testing.T) {
+			liveWriteFile(t, r.path(name), corrupted)
+			r.fail(t, "RUNTIME", 1, "check", name)
+		})
+	}
+}
+
+func (r liveRun) badEncryptionFilter(t *testing.T, pdf string) []byte {
+	t.Helper()
+	locked, _ := r.lockedPDF(t, pdf)
+	data := liveReadFile(t, locked)
 	corrupted := bytes.Replace(data, []byte("/Filter /Standard"), []byte("/Filter /Standarx"), 1)
 	if bytes.Equal(data, corrupted) {
 		t.Fatal("fixture lacks the Standard encryption filter")
 	}
-	name := "x: JSON: offset 7: y.pdf"
-	liveWriteFile(t, r.path(name), corrupted)
-	r.fail(t, "RUNTIME", 1, "check", "./"+name)
+	return corrupted
+}
+
+func TestLiveDryRunPrerequisiteMissing(t *testing.T) {
+	r := newLiveRun(t)
+	input := liveWriteFile(t, r.path("clean.pdf"), liveReadFile(t, r.pdf(t)))
+	output := r.path("out.pdf")
+	problem := r.failWithPath(t, true, "PREREQ_MISSING", 78, "rewrite", input, output, "--dry-run")
+	if problem.Hint == "" {
+		t.Fatal("missing qpdf install hint")
+	}
+	if _, err := os.Stat(output); !os.IsNotExist(err) {
+		t.Fatalf("dry-run output should be absent: %v", err)
+	}
 }

@@ -92,13 +92,16 @@ func handler(plan prepare, writes bool) provider.Handler {
 		if r.err != nil {
 			return r.failure(r.err)
 		}
-		dryRun := r.is("dry-run")
+		c := client.New(call, manifest)
 		if writes {
 			r.checkOutput()
 			if r.err != nil {
 				return r.failure(r.err)
 			}
-			if dryRun {
+			if err := c.CheckProgram(ctx); err != nil {
+				return r.failure(err)
+			}
+			if r.is("dry-run") {
 				return r.dryRun()
 			}
 			if r.confirmationNeeded() {
@@ -107,7 +110,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 				}
 			}
 		}
-		result, err := run(ctx, client.New(call))
+		result, err := run(ctx, c)
 		if err != nil {
 			return r.failure(err)
 		}

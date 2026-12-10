@@ -11,6 +11,8 @@ type rawResult struct {
 	stdout       []byte
 	stderr       []byte
 	passwordArgs bool
+	jsonInputArg string
+	pdfInputArg  string
 }
 
 func mapExit(mode exitMode, raw rawResult) ([]string, error) {

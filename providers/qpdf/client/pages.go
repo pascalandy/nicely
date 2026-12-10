@@ -83,21 +83,18 @@ func (c *Client) PageSelect(ctx context.Context, req PageSelectReq) (WriteResult
 			args = valueArg(args, "collate", *req.Collate)
 		}
 	}
-	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, modeNormal, req.Empty, false, args)
+	return c.writePDF(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, writeOptions{empty: req.Empty}, args)
 }
 
 func appendPageSource(args []string, source PageSource) ([]string, error) {
 	if source.File == "" {
 		return nil, missing("file")
 	}
+	path := fileArg(source.File)
 	if source.UseFlagSyntax {
-		args = append(args, "--file="+fileArg(source.File))
+		args = append(args, "--file="+path)
 		args = valueArg(args, "range", source.Range)
 	} else {
-		path := source.File
-		if path != "." && !filepath.IsAbs(path) {
-			path = "./" + path
-		}
 		args = append(args, path)
 	}
 	var err error
@@ -133,7 +130,7 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	}
 	common := req.Common
 	common.Verbose = true
-	raw, warnings, err := c.invoke(ctx, common, req.Input, modeNormal, largeOutput, fileArg(req.Input), split, fileArg(req.Output))
+	raw, warnings, err := c.invoke(ctx, common, req.Input, exitRules{}, largeOutput, fileArg(req.Input), split, fileArg(req.Output))
 	if err != nil {
 		return SplitResult{}, err
 	}

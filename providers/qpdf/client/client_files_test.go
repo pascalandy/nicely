@@ -103,7 +103,7 @@ func TestPageSplitRejectsMalformedMiddleLine(t *testing.T) {
 	dir := t.TempDir()
 	input := stubFixture(t, dir, "input.pdf", "")
 	script := `#!/bin/sh
-printf 'qpdf: wrote file split-1.pdf\nqpdf: wrote file split-oops.pdf\nqpdf: wrote file split-3.pdf\n'
+printf 'qpdf: wrote file ./split-1.pdf\nqpdf: wrote file ./split-oops.pdf\nqpdf: wrote file ./split-3.pdf\n'
 `
 	useQPDFStub(t, dir, script)
 	_, err := NewDirect().PageSplit(t.Context(), PageSplitReq{Input: input, Output: "split.pdf"})

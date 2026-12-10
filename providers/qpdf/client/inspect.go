@@ -103,7 +103,7 @@ func (c *Client) inspect(ctx context.Context, req ProbeReq, mode exitMode, outpu
 	if req.Input == "" {
 		return rawResult{}, nil, missing("input")
 	}
-	return c.invoke(ctx, req.Common, req.Input, mode, output, append([]string{fileArg(req.Input)}, flags...)...)
+	return c.invoke(ctx, req.Common, req.Input, exitRules{mode: mode}, output, append([]string{fileArg(req.Input)}, flags...)...)
 }
 
 func (c *Client) Check(ctx context.Context, req CheckReq) (CheckResult, error) {

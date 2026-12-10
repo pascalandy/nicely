@@ -26,8 +26,6 @@ func TestStderrCodes(t *testing.T) {
 		{"no attachment", modeNormal, "qpdf: attachment nope not found", CodeAttachmentNotFound},
 		{"unknown terminal error", modeNormal, "qpdf: empty input can't be used since input file has already been given", string(contract.Runtime)},
 		{"warning before permission denied", modeNormal, recovery + "qpdf: open ro/p-1.pdf: Permission denied\n", string(contract.Runtime)},
-		{"invalid JSON", modeJSON, "WARNING: input.json: \"qpdf\" object was not seen\nqpdf: input.json: errors found in JSON\n", CodeInvalidJSON},
-		{"malformed JSON syntax", modeJSON, recovery + "qpdf: bad.json: JSON: offset 7: invalid keyword garbage\n", CodeInvalidJSON},
 		{"weak crypto", modeNormal, "qpdf: refusing to write a file with weak crypto", CodeWeakCryptoRefused},
 		{"invalid parameter", modeNormal, "qpdf: invalid parameter to rotate (angle must be a multiple of 90): 45", string(contract.UsageInvalid)},
 		{"bad argument", modeNormal, "qpdf: unrecognized argument --not-a-qpdf-flag", string(contract.UsageInvalid)},
@@ -36,11 +34,8 @@ func TestStderrCodes(t *testing.T) {
 		{"check summary", modeCheck, "qpdf: errors detected", CodeCheckFailed},
 		{"check error", modeCheck, "ERROR: file does not contain any pages", CodeCheckFailed},
 		{"JSON offset in PDF filename", modeCheck, "qpdf: ./x: JSON: offset 7: y.pdf (encryption dictionary, offset 1018): unsupported encryption filter", string(contract.Runtime)},
-		{"JSON offset in open failure", modeJSON, "qpdf: open ./x: JSON: offset 7: y.json: Permission denied", string(contract.Runtime)},
-		{"JSON offset in rename failure", modeJSON, "qpdf: rename from.json ./x: JSON: offset 7: y.json: Permission denied", string(contract.Runtime)},
 		{"page label order fallback", modeNormal, "qpdf: page label specifications must be in order by first page", string(contract.UsageInvalid)},
 		{"MIME type fallback", modeNormal, "qpdf: mime type should be specified as type/subtype", string(contract.UsageInvalid)},
-		{"JSON summary outside JSON mode", modeNormal, "qpdf: input.pdf: errors found in JSON", string(contract.Runtime)},
 		{"check summary on write", modeNormal, "qpdf: errors detected", string(contract.Runtime)},
 	}
 	for _, tc := range cases {
@@ -88,11 +83,35 @@ func TestStderrFilenameCollisions(t *testing.T) {
 	}
 }
 
+func TestJSONInputErrorsRequireTheJSONOperand(t *testing.T) {
+	const pdfError = "qpdf: ./x: JSON: offset 7: y.pdf (encryption dictionary, offset 1018): unsupported encryption filter"
+	const badJSON = "./bad: JSON: offset 7: file.json"
+	for _, tc := range []struct {
+		name, input, pdf, stderr, code string
+		mode                           exitMode
+	}{
+		{name: "invalid JSON", input: badJSON, stderr: "WARNING: qpdf object was not seen\nqpdf: " + badJSON + ": errors found in JSON", code: CodeInvalidJSON},
+		{name: "invalid syntax", input: badJSON, stderr: "qpdf: " + badJSON + ": JSON: offset 13: invalid keyword garbage", code: CodeInvalidJSON},
+		{name: "PDF read", stderr: pdfError, code: string(contract.Runtime)},
+		{name: "PDF schema test", stderr: pdfError, mode: modeJSONSchema, code: string(contract.Runtime)},
+		{name: "PDF update", input: "./clean.json", stderr: pdfError, code: string(contract.Runtime)},
+		{name: "PDF starts with JSON path", input: "./x", pdf: "./x: JSON: offset 7: y.pdf", stderr: pdfError, code: string(contract.Runtime)},
+		{name: "PDF update summary", input: "./clean.json", stderr: "qpdf: ./x.pdf: errors found in JSON", code: string(contract.Runtime)},
+		{name: "open failure", input: badJSON, stderr: "qpdf: open " + badJSON + ": Permission denied", code: string(contract.Runtime)},
+		{name: "rename failure", input: badJSON, stderr: "qpdf: rename from.json " + badJSON + ": Permission denied", code: string(contract.Runtime)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := mapExit(tc.mode, rawResult{exit: 2, stderr: []byte(tc.stderr), jsonInputArg: tc.input, pdfInputArg: tc.pdf})
+			assertCode(t, err, tc.code)
+		})
+	}
+}
+
 func TestStderrJSONOffsetRequiresASCIIDigits(t *testing.T) {
 	for _, suffix := range []string{": bad keyword", "-1: bad keyword", "١: bad keyword", "9x: bad keyword", "9 without a delimiter"} {
 		t.Run(suffix, func(t *testing.T) {
 			line := "qpdf: input: JSON: offset " + suffix
-			_, err := mapExit(modeJSON, rawResult{exit: 2, stderr: []byte(line)})
+			_, err := mapExit(modeNormal, rawResult{exit: 2, stderr: []byte(line), jsonInputArg: "input"})
 			assertCode(t, err, string(contract.Runtime))
 		})
 	}
