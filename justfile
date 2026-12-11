@@ -32,7 +32,7 @@ install *names:
 [group('checks')]
 [positional-arguments]
 check *flags:
-    @exec bash scripts/check-affected.sh "$@"
+    @exec bash scripts/check-affected.sh --keep-going --jobs 3 "$@"
 
 # Alias of the affected tier
 [group('checks')]

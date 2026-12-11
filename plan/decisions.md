@@ -49,6 +49,4 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 - Decision: Make `just check` select affected packages, with conservative full fallback. Keep `just check-full` exhaustive
 - Why: Subtasks need relevant feedback. Epic closure and releases need every verification suite
 - Closure: Follow [verification.md](../docs/north-star/rules/verification.md#close-an-epic)
-- Measurement: Use `NCLY_CHECK_BASE=HEAD just check` for a future leaf edit after this infrastructure change. CI uses immutable event SHAs
-- Status: H01 is unmeasured. Accept it only after the baseline comparison and defect probes
 - Affects: `justfile`, hooks, CI, releases, and epic closure

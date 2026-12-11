@@ -29,6 +29,7 @@ They discover committed, staged, unstaged, deleted, renamed, and untracked paths
 `--head <sha>` requires the exact checked-out commit.
 `--plan` prints the fresh selection and fallback reasons as JSON.
 Each executed phase reports its duration and exit code.
+`just check` runs up to three phases concurrently and collects every failure. `--jobs 1` selects serial phases.
 `--keep-going` continues after failures. `--jobs N` permits parallel phases with `--keep-going`.
 `just test-fast` executes only the selected tests. Its full fallback runs `just test`.
 
