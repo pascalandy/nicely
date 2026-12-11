@@ -4,7 +4,7 @@
 
 # fct_case_signal <signal> <exit> sends the signal to check-layers once the stub check runs in the worktree.
 fct_case_signal() {
-	local signal="${1}" expected="${2}" pid status=0 worktree layers ends
+	local signal="${1}" expected="${2}" pid status=0 worktree layers layers_pid member pgid ends
 	test_case="SIG${signal}"
 	fct_caller "signal-${signal}"
 	: >"${root}/checks"
@@ -19,11 +19,20 @@ fct_case_signal() {
 	fct_wait_for "the stub check to start" test -e "${root}/started"
 	worktree="$(cat "${root}/started")"
 	[[ "${worktree}" == "${root}/cache/nicely/check-layers/"*/worktree ]] || fct_fail "the stub check ran outside the worktree: ${worktree}"
-	kill "-${signal}" -- "-${pid}"
-	# Repeat the signal until check-layers exits, for at most 30 seconds, as just repeats a SIGTERM to its child (#316).
 	layers="${worktree%/worktree}"
+	layers_pid="${layers##*-}"
+	# Signal check-layers first, then the rest of its process group, sparing outer just.
+	# Outer just handles signals on a background thread that exits early once its child
+	# leaves, dropping the "with exit code" line on stderr even after a clean trap exit.
+	kill "-${signal}" "${layers_pid}"
+	while read -r member pgid; do
+		if [[ "${pgid}" == "${pid}" && "${member}" != "${pid}" && "${member}" != "${layers_pid}" ]]; then
+			kill "-${signal}" "${member}" 2>/dev/null || true
+		fi
+	done < <(ps -eo pid=,pgid=)
+	# Repeat the signal until check-layers exits, for at most 30 seconds, as just repeats a SIGTERM to its child (#316).
 	ends=$((SECONDS + 30))
-	while ((SECONDS < ends)) && kill "-${signal}" "${layers##*-}" 2>/dev/null; do :; done
+	while ((SECONDS < ends)) && kill "-${signal}" "${layers_pid}" 2>/dev/null; do :; done
 	fct_wait_for "check-layers to exit after SIG${signal}" fct_gone "${pid}"
 	wait "${pid}" || status=$?
 	LAYERS_TEST_GROUP=""
@@ -31,7 +40,10 @@ fct_case_signal() {
 	[[ "${status}" == "${expected}" ]] || fct_fail "expected exit ${expected}, got ${status}"
 	# Without the TERM trap, bash can still run the EXIT trap, then die by the signal, so the worktree alone proves nothing.
 	# just reports an exit code only when the script ended through its trap, and a signal otherwise.
-	grep -q "with exit code ${expected}\$" "${root}/stderr" || fct_fail "check-layers did not end through its SIG${signal} trap"
+	if ! grep -q "with exit code ${expected}\$" "${root}/stderr"; then
+		cat "${root}/stderr" >&2
+		fct_fail "check-layers did not end through its SIG${signal} trap"
+	fi
 	[[ ! -e "${worktree}" ]] || fct_fail "the worktree remains"
 	[[ ! -s "${root}/stdout" && ! -s "${worktree%/worktree}/summary.txt" ]] || fct_fail "check-layers gave a verdict for the interrupted layer"
 	[[ $(wc -l <"${root}/checks") -eq 1 ]] || fct_fail "a check started after the signal"
