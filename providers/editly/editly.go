@@ -207,14 +207,10 @@ func (r *request) failure(err error) contract.Outcome {
 	}
 	var missing *client.FileNotFoundError
 	if errors.As(err, &missing) {
-		path := missing.Path
-		if path == "" {
-			path = r.specPath
+		if missing.Path != "" {
+			return r.problem(client.CodeFileNotFound, "editly.error.file", "editly.hint.file", fields{"Path": display(missing.Path)})
 		}
-		if path == "" && len(r.call.Args) > 0 {
-			path = r.call.Args[0]
-		}
-		return r.problem(client.CodeFileNotFound, "editly.error.file", "editly.hint.file", fields{"Path": display(path)})
+		return r.problem(client.CodeFileNotFound, "editly.error.file_unknown", "editly.hint.file", nil)
 	}
 	var specErr *client.InvalidSpecError
 	if errors.As(err, &specErr) {
@@ -257,6 +253,10 @@ func (r *request) failure(err error) contract.Outcome {
 			hint = "editly.hint." + usage.HintKey
 		}
 		return r.problem(contract.UsageInvalid, msg, hint, data)
+	}
+	var rtErr *client.RuntimeError
+	if errors.As(err, &rtErr) && r.common.Verbose && rtErr.DetailText != "" {
+		return r.problem(contract.Runtime, "editly.error.runtime_detail", "editly.hint.runtime", fields{"Detail": i18n.Clip(rtErr.DetailText)})
 	}
 	return r.problem(contract.Runtime, "editly.error.runtime", "editly.hint.runtime", nil)
 }

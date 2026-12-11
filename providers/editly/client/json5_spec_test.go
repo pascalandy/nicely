@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -53,7 +54,10 @@ func TestInspectSpecValidationAndSecurity(t *testing.T) {
 	validSpec := write("valid.json5", `{
 		// JSON5 edit spec
 		outPath: 'result.mp4',
-		defaults: { layer: { fontPath: '`+font+`' } },
+		defaults: {
+			transition: { duration: 0.9, audioOutCurve: 'exp' },
+			layer: { text: 'Preset', fontPath: '`+font+`' },
+		},
 		clips: [
 			{ duration: 1, layers: { type: 'image', path: '`+img+`' } },
 			{ duration: 1, layers: [{ type: 'title', text: 'Hi' }] },
@@ -68,7 +72,7 @@ func TestInspectSpecValidationAndSecurity(t *testing.T) {
 	}
 
 	stagedOut := filepath.Join(dir, "staged.mp4")
-	stagedSpec, err := inspected.WriteStagedSpec(stagedOut, true)
+	stagedSpec, err := inspected.WriteStagedSpec(stagedOut, CommonOpts{TransitionName: "fade", FontPath: font})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,6 +87,12 @@ func TestInspectSpecValidationAndSecurity(t *testing.T) {
 	}
 	if decoded["outPath"] != stagedOut {
 		t.Fatalf("staged spec outPath = %v", decoded["outPath"])
+	}
+	defs := decoded["defaults"].(map[string]any)
+	tr := defs["transition"].(map[string]any)
+	layer := defs["layer"].(map[string]any)
+	if tr["name"] != "fade" || tr["duration"] != 0.9 || tr["audioOutCurve"] != "exp" || layer["text"] != "Preset" || layer["fontPath"] != font {
+		t.Fatalf("merged defaults clobbered sibling keys: %#v", defs)
 	}
 
 	cases := []struct {
@@ -99,10 +109,19 @@ func TestInspectSpecValidationAndSecurity(t *testing.T) {
 		{"unknown layer", `{ clips: [{ duration: 1, layers: [{ type: 'bogus' }] }] }`, CodeInvalidSpec, false},
 		{"ffmpegPath override", `{ ffmpegPath: '/bin/sh', clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, string(contract.UsageInvalid), false},
 		{"ffprobePath override", `{ ffprobePath: '/bin/sh', clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, string(contract.UsageInvalid), false},
+		{"customOutputArgs forbidden", `{ customOutputArgs: ['-i', 'http://evil'], clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, string(contract.UsageInvalid), false},
 		{"keepTmp true", `{ keepTmp: true, clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, string(contract.UsageInvalid), false},
 		{"remote denied", `{ clips: [{ duration: 1, layers: [{ type: 'image', path: 'https://example.com/a.png' }] }] }`, CodeRemoteRequestsDenied, false},
 		{"remote font rejected", `{ clips: [{ duration: 1, layers: [{ type: 'title', text: 'a', fontPath: 'https://example.com/a.ttf' }] }] }`, CodeInvalidSpec, true},
 		{"volume injection rejected", `{ outputVolume: '1,aeval=0', clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"clipsAudioVolume dB rejected", `{ clipsAudioVolume: '-6dB', clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"backgroundAudioVolume injection rejected", `{ backgroundAudioVolume: '1,aeval=0', clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"layer mixVolume injection rejected", `{ clips: [{ duration: 1, layers: [{ type: 'audio', path: '` + img + `', mixVolume: '1,aeval=0' }] }] }`, CodeInvalidSpec, false},
+		{"track mixVolume injection rejected", `{ audioTracks: [{ path: '` + img + `', mixVolume: '1,aeval=0' }], clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"default layer mixVolume rejected", `{ defaults: { layer: { mixVolume: '1,aeval=0' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"track loop invalid", `{ audioTracks: [{ path: '` + img + `', loop: 'yes' }], clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
+		{"unknown transition rejected", `{ defaults: { transition: { name: 'not_a_real_transition' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidTransition, false},
+		{"invalid easing rejected", `{ defaults: { transition: { name: 'fade', easing: 'bogus' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
 		{"curve injection rejected", `{ defaults: { transition: { audioOutCurve: 'tri:c2=exp,volume=0' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'a' }] }] }`, CodeInvalidSpec, false},
 	}
 	for _, tc := range cases {
@@ -112,4 +131,20 @@ func TestInspectSpecValidationAndSecurity(t *testing.T) {
 			assertCode(t, err, tc.code)
 		})
 	}
+}
+
+func TestSpecDepthAndSizeBounds(t *testing.T) {
+	deep := append(bytes.Repeat([]byte("["), 300), bytes.Repeat([]byte("]"), 300)...)
+	_, err := ParseJSON5(deep)
+	assertCode(t, err, CodeInvalidSpec)
+
+	dir := t.TempDir()
+	hugePath := filepath.Join(dir, "huge.json5")
+	huge := append([]byte("{ clips: [{ duration: 1, layers: [{ type: 'title', text: '"), bytes.Repeat([]byte("a"), maxSpecBytes+16)...)
+	huge = append(huge, []byte("' }] }] }")...)
+	if err := os.WriteFile(hugePath, huge, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_, err = InspectSpec(hugePath, false, "")
+	assertCode(t, err, CodeInvalidSpec)
 }

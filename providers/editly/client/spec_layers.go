@@ -1,12 +1,6 @@
 package client
 
-import (
-	"encoding/json"
-	"maps"
-	"math"
-	"os"
-	"strconv"
-)
+import "maps"
 
 var allowedLayerTypes = map[string]bool{
 	"video":            true,
@@ -137,6 +131,9 @@ func inspectLayer(layerIn map[string]any, spec *InspectedSpec) error {
 	if err := inspectOptionalFont(layer, spec); err != nil {
 		return err
 	}
+	if err := inspectMixVolume(layer); err != nil {
+		return err
+	}
 	return inspectCutAndStart(layer)
 }
 
@@ -191,9 +188,24 @@ func inspectTransitionObj(val any) error {
 	if !ok {
 		return &InvalidSpecError{Reason: "transition must be an object or null"}
 	}
+	if nameVal, exists := obj["name"]; exists && nameVal != nil {
+		nameStr, ok := nameVal.(string)
+		if !ok {
+			return &InvalidSpecError{Reason: "transition name must be a string"}
+		}
+		if err := ValidateTransitionName(nameStr); err != nil {
+			return err
+		}
+	}
 	if dur, exists := obj["duration"]; exists && dur != nil {
 		if _, ok := nonNegativeNumber(dur); !ok {
 			return &InvalidSpecError{Reason: "transition duration must be a non-negative number"}
+		}
+	}
+	if easeVal, exists := obj["easing"]; exists && easeVal != nil {
+		easeStr, ok := easeVal.(string)
+		if !ok || (easeStr != "" && easeStr != "easeOutExpo") {
+			return &InvalidSpecError{Reason: "transition easing must be null or easeOutExpo"}
 		}
 	}
 	for _, curve := range []string{"audioOutCurve", "audioInCurve"} {
@@ -247,51 +259,4 @@ func isSimpleIdentifier(value string) bool {
 		}
 	}
 	return true
-}
-
-// WriteStagedSpec writes a JSON copy pinned to stagedOutput and initialized defaults.
-func (s *InspectedSpec) WriteStagedSpec(stagedOutput string, ensureDefaults bool) (string, error) {
-	cloned := maps.Clone(s.Root)
-	cloned["outPath"] = stagedOutput
-	if ensureDefaults {
-		if _, ok := cloned["defaults"].(map[string]any); !ok {
-			cloned["defaults"] = map[string]any{}
-		}
-	}
-	encoded, err := json.Marshal(cloned)
-	if err != nil {
-		return "", &RuntimeError{Reason: "could not serialize staged editly spec"}
-	}
-	file, err := os.CreateTemp("", "ncly-editly-spec-*.json")
-	if err != nil {
-		return "", &RuntimeError{Reason: "could not create staged editly spec"}
-	}
-	name := file.Name()
-	if _, err := file.Write(encoded); err != nil {
-		_ = file.Close()
-		_ = os.Remove(name)
-		return "", &RuntimeError{Reason: "could not write staged editly spec"}
-	}
-	if err := file.Close(); err != nil {
-		_ = os.Remove(name)
-		return "", &RuntimeError{Reason: "could not close staged editly spec"}
-	}
-	return name, nil
-}
-
-func positiveNumber(val any) (float64, bool) {
-	n, ok := nonNegativeNumber(val)
-	return n, ok && n > 0
-}
-
-func nonNegativeNumber(val any) (float64, bool) {
-	num, ok := val.(json.Number)
-	if !ok {
-		return 0, false
-	}
-	f, err := strconv.ParseFloat(num.String(), 64)
-	if err != nil || math.IsNaN(f) || math.IsInf(f, 0) || f < 0 {
-		return 0, false
-	}
-	return f, true
 }

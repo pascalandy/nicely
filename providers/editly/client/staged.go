@@ -1,26 +1,33 @@
 package client
 
 import (
-	"crypto/rand"
-	"errors"
 	"os"
 	"path/filepath"
 )
 
 type stagedOutput struct {
-	path  string
-	dest  string
-	mode  os.FileMode
-	moved bool
+	dir  string
+	path string
+	dest string
+	mode os.FileMode
 }
 
+// stageOutput creates a private sibling folder so editly-tmp-* leaks stay contained and get cleaned up.
 func stageOutput(target OutputTarget) (*stagedOutput, error) {
-	dir, _ := filepath.Split(target.Resolved)
-	file, err := openStagedFile(dir, target.Ext)
+	parentDir, _ := filepath.Split(target.Resolved)
+	if parentDir == "" {
+		parentDir = "."
+	}
+	stageDir, err := os.MkdirTemp(parentDir, ".ncly-editly-*")
 	if err != nil {
 		return nil, &RuntimeError{Reason: "could not stage editly output"}
 	}
-	path := file.Name()
+	path := stageDir + string(os.PathSeparator) + "out" + target.Ext
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
+	if err != nil {
+		_ = os.RemoveAll(stageDir)
+		return nil, &RuntimeError{Reason: "could not stage editly output"}
+	}
 	mode := os.FileMode(0o644)
 	if target.ExistingInfo != nil {
 		mode = target.ExistingInfo.Mode().Perm()
@@ -28,27 +35,14 @@ func stageOutput(target OutputTarget) (*stagedOutput, error) {
 		mode = info.Mode().Perm()
 	}
 	if err := file.Close(); err != nil {
-		_ = os.Remove(path)
+		_ = os.RemoveAll(stageDir)
 		return nil, &RuntimeError{Reason: "could not prepare staged editly output"}
 	}
-	return &stagedOutput{path: path, dest: target.Resolved, mode: mode}, nil
-}
-
-func openStagedFile(dir, ext string) (*os.File, error) {
-	for range 10 {
-		path := dir + ".ncly-editly-" + rand.Text() + ext
-		file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
-		if !errors.Is(err, os.ErrExist) {
-			return file, err
-		}
-	}
-	return nil, errors.New("could not allocate a unique staged path")
+	return &stagedOutput{dir: stageDir, path: path, dest: target.Resolved, mode: mode}, nil
 }
 
 func (s *stagedOutput) cleanup() {
-	if !s.moved {
-		_ = os.Remove(s.path)
-	}
+	_ = os.RemoveAll(s.dir)
 }
 
 func (s *stagedOutput) publish() (int64, error) {
@@ -62,6 +56,5 @@ func (s *stagedOutput) publish() (int64, error) {
 	if err := os.Rename(s.path, s.dest); err != nil {
 		return 0, &RuntimeError{Reason: "could not publish editly output"}
 	}
-	s.moved = true
 	return info.Size(), nil
 }

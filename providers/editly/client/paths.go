@@ -7,6 +7,17 @@ import (
 	"strings"
 )
 
+// allowedOutputExts limits outputs to single-file video and GIF containers.
+var allowedOutputExts = map[string]bool{
+	".mp4":  true,
+	".m4v":  true,
+	".mov":  true,
+	".mkv":  true,
+	".webm": true,
+	".gif":  true,
+	".avi":  true,
+}
+
 // OutputTarget holds the raw and symlink-resolved destination metadata.
 type OutputTarget struct {
 	Raw            string
@@ -59,8 +70,8 @@ func ResolveOutputTarget(path, field string) (OutputTarget, error) {
 		return OutputTarget{}, invalidFile
 	}
 	ext := filepath.Ext(base)
-	if len(ext) <= 1 || len(base) <= len(ext) {
-		return OutputTarget{}, &UsageError{Name: field, HintKey: "output_extension", Reason: "editly output needs a media file extension"}
+	if len(ext) <= 1 || len(base) <= len(ext) || !allowedOutputExts[strings.ToLower(ext)] {
+		return OutputTarget{}, &UsageError{Name: field, HintKey: "output_extension", Reason: "editly output needs a supported single-file media extension"}
 	}
 	if dir == "" {
 		dir = "."

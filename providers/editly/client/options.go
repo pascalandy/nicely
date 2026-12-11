@@ -32,14 +32,14 @@ type CommonOpts struct {
 	Timeout             time.Duration
 }
 
-// ComposeReq builds a video or GIF from positional clips.
+// ComposeReq holds inputs for composing a video or GIF from positional clips.
 type ComposeReq struct {
 	Clips  []string
 	Output string
 	Common CommonOpts
 }
 
-// RenderReq builds a video or GIF from a JSON or JSON5 edit spec file.
+// RenderReq holds inputs for rendering a video or GIF from a JSON or JSON5 edit spec.
 type RenderReq struct {
 	SpecPath string
 	Output   string
@@ -76,7 +76,7 @@ func ValidateCommonOpts(opts CommonOpts) error {
 		return &UsageError{Name: "transition-duration", HintKey: "transition_duration", Reason: "transition-duration must be greater than zero"}
 	}
 	if opts.TransitionName != "" {
-		if err := validateTransitionName(opts.TransitionName); err != nil {
+		if err := ValidateTransitionName(opts.TransitionName); err != nil {
 			return err
 		}
 	}
@@ -109,7 +109,8 @@ func ValidateCommonOpts(opts CommonOpts) error {
 }
 
 // BuildCommonArgs converts validated tuning options into editly CLI flags.
-func BuildCommonArgs(opts CommonOpts, stagedOut string) ([]string, error) {
+// When skipDefaults is true, defaults-clobbering flags are omitted because the staged spec carries them.
+func BuildCommonArgs(opts CommonOpts, stagedOut string, skipDefaults bool) ([]string, error) {
 	if err := ValidateCommonOpts(opts); err != nil {
 		return nil, err
 	}
@@ -117,14 +118,19 @@ func BuildCommonArgs(opts CommonOpts, stagedOut string) ([]string, error) {
 	if stagedOut != "" {
 		args = append(args, "--out="+fileArg(stagedOut))
 	}
-	if opts.TransitionName != "" {
-		args = append(args, "--transition-name="+opts.TransitionName)
-	}
-	if opts.TransitionDuration != nil {
-		args = append(args, "--transition-duration="+strconv.FormatFloat(*opts.TransitionDuration, 'f', -1, 64))
-	}
-	if opts.ClipDuration != nil {
-		args = append(args, "--clip-duration="+strconv.FormatFloat(*opts.ClipDuration, 'f', -1, 64))
+	if !skipDefaults {
+		if opts.TransitionName != "" {
+			args = append(args, "--transition-name="+opts.TransitionName)
+		}
+		if opts.TransitionDuration != nil {
+			args = append(args, "--transition-duration="+strconv.FormatFloat(*opts.TransitionDuration, 'f', -1, 64))
+		}
+		if opts.ClipDuration != nil {
+			args = append(args, "--clip-duration="+strconv.FormatFloat(*opts.ClipDuration, 'f', -1, 64))
+		}
+		if opts.FontPath != "" {
+			args = append(args, "--font-path="+fileArg(opts.FontPath))
+		}
 	}
 	if opts.Width != nil {
 		args = append(args, "--width="+strconv.Itoa(*opts.Width))
@@ -134,9 +140,6 @@ func BuildCommonArgs(opts CommonOpts, stagedOut string) ([]string, error) {
 	}
 	if opts.FPS != nil {
 		args = append(args, "--fps="+strconv.FormatFloat(*opts.FPS, 'f', -1, 64))
-	}
-	if opts.FontPath != "" {
-		args = append(args, "--font-path="+fileArg(opts.FontPath))
 	}
 	if opts.AudioFilePath != "" {
 		audioArg := opts.AudioFilePath
@@ -168,17 +171,6 @@ func BuildCommonArgs(opts CommonOpts, stagedOut string) ([]string, error) {
 
 func (opts CommonOpts) needsSpecDefaults() bool {
 	return opts.TransitionName != "" || opts.TransitionDuration != nil || opts.ClipDuration != nil || opts.FontPath != ""
-}
-
-func validateTransitionName(name string) error {
-	trimmed := strings.TrimSpace(name)
-	if trimmed == "" || trimmed != name || strings.IndexByte(name, 0) >= 0 {
-		return &UsageError{Name: "transition-name", HintKey: "transition_name", Reason: "transition-name must be a non-empty identifier"}
-	}
-	if _, dash := strings.CutPrefix(name, "-"); dash {
-		return &UsageError{Name: "transition-name", HintKey: "transition_name", Reason: "transition-name cannot start with -"}
-	}
-	return nil
 }
 
 func validateVolumeString(value, field string) error {
@@ -216,8 +208,8 @@ func ValidateComposeClips(clips []string, allowRemote bool) ([]string, []string,
 			return nil, nil, &UsageError{Name: "clip", HintKey: "clip", Reason: "clip operand must be non-empty"}
 		}
 		if titleText, isTitle := IsTitleClip(clip); isTitle {
-			if titleText == "" {
-				return nil, nil, &UsageError{Name: "clip", HintKey: "title_text", Reason: "title clip text must not be empty"}
+			if titleText == "" || hasLineTerminator(titleText) {
+				return nil, nil, &UsageError{Name: "clip", HintKey: "title_text", Reason: "title clip text must be non-empty and single-line"}
 			}
 			continue
 		}
@@ -226,7 +218,7 @@ func ValidateComposeClips(clips []string, allowRemote bool) ([]string, []string,
 				return nil, nil, &RemoteRequestsDeniedError{Target: clip, Reason: "remote clip URL requires --allow-remote-requests"}
 			}
 			if !isRemoteImageURL(clip) {
-				return nil, nil, &UsageError{Name: "clip", HintKey: "remote_image", Reason: "remote clip URL must end with jpg, jpeg, png, webp, gif, or svg"}
+				return nil, nil, &UsageError{Name: "clip", HintKey: "remote_image", Reason: "remote clip URL must end with lowercase jpg, jpeg, png, webp, gif, or svg"}
 			}
 			remoteInputs = append(remoteInputs, clip)
 			continue
@@ -239,10 +231,19 @@ func ValidateComposeClips(clips []string, allowRemote bool) ([]string, []string,
 	return localInputs, remoteInputs, nil
 }
 
+func hasLineTerminator(text string) bool {
+	for _, r := range text {
+		if r == '\n' || r == '\r' || r == '\u2028' || r == '\u2029' {
+			return true
+		}
+	}
+	return false
+}
+
 func isRemoteImageURL(url string) bool {
-	lower := strings.ToLower(url)
+	// cli.js:85 uses a case-sensitive regex without /i.
 	for _, ext := range []string{".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"} {
-		if _, ok := strings.CutSuffix(lower, ext); ok {
+		if _, ok := strings.CutSuffix(url, ext); ok {
 			return true
 		}
 	}

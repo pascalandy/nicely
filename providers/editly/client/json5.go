@@ -30,14 +30,16 @@ func ParseJSON5(src []byte) (any, error) {
 	return value, nil
 }
 
+const maxJSON5Depth = 256
+
 type j5State struct {
-	src []byte
-	pos int
-	out bytes.Buffer
+	src   []byte
+	pos   int
+	depth int
+	out   bytes.Buffer
 }
 
 func normalizeJSON5(src []byte) ([]byte, error) {
-	// Strip UTF-8 BOM if present.
 	if bytes.HasPrefix(src, []byte{0xEF, 0xBB, 0xBF}) {
 		src = src[3:]
 	}
@@ -113,6 +115,11 @@ func (s *j5State) parseValue() error {
 }
 
 func (s *j5State) parseObject() error {
+	s.depth++
+	if s.depth > maxJSON5Depth {
+		return errors.New("JSON5 nesting exceeds maximum depth")
+	}
+	defer func() { s.depth-- }()
 	s.out.WriteByte('{')
 	s.pos++
 	first := true
@@ -173,6 +180,11 @@ func (s *j5State) parseObject() error {
 }
 
 func (s *j5State) parseArray() error {
+	s.depth++
+	if s.depth > maxJSON5Depth {
+		return errors.New("JSON5 nesting exceeds maximum depth")
+	}
+	defer func() { s.depth-- }()
 	s.out.WriteByte('[')
 	s.pos++
 	first := true

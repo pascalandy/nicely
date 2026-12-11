@@ -67,7 +67,7 @@ func (c *Client) Compose(ctx context.Context, req ComposeReq) (RenderResult, err
 	}
 	defer staged.cleanup()
 
-	args, err := BuildCommonArgs(req.Common, staged.path)
+	args, err := BuildCommonArgs(req.Common, staged.path, false)
 	if err != nil {
 		return RenderResult{}, err
 	}
@@ -117,13 +117,13 @@ func (c *Client) Render(ctx context.Context, req RenderReq) (RenderResult, error
 	}
 	defer staged.cleanup()
 
-	stagedSpec, err := spec.WriteStagedSpec(staged.path, req.Common.needsSpecDefaults())
+	stagedSpec, err := spec.WriteStagedSpec(staged.path, req.Common)
 	if err != nil {
 		return RenderResult{}, err
 	}
 	defer func() { _ = os.Remove(stagedSpec) }()
 
-	commonArgs, err := BuildCommonArgs(req.Common, staged.path)
+	commonArgs, err := BuildCommonArgs(req.Common, staged.path, true)
 	if err != nil {
 		return RenderResult{}, err
 	}

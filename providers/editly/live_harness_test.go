@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -239,6 +240,61 @@ func decodeLive[T any](t *testing.T, raw []byte) T {
 		t.Fatalf("decode JSON: %v: %s", err, raw)
 	}
 	return val
+}
+
+func (r liveRun) makeColorPNG(t *testing.T, name, color string) string {
+	t.Helper()
+	out := r.path(name)
+	cmd := exec.CommandContext(r.ctx, "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c="+color+":s=64x64:d=1", "-frames:v", "1", out)
+	if raw, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("ffmpeg color png %q: %v: %s", name, err, raw)
+	}
+	return out
+}
+
+func (r liveRun) measureMeanVolumeDB(t *testing.T, mediaPath, startSec, durSec string) float64 {
+	t.Helper()
+	cmd := exec.CommandContext(r.ctx, "ffmpeg", "-v", "info", "-ss", startSec, "-t", durSec, "-i", mediaPath, "-af", "volumedetect", "-f", "null", "-")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("ffmpeg volumedetect %q: %v: %s", mediaPath, err, out)
+	}
+	for line := range strings.SplitSeq(string(out), "\n") {
+		if _, after, found := strings.Cut(line, "mean_volume:"); found {
+			fields := strings.Fields(after)
+			if len(fields) > 0 {
+				v, parseErr := strconv.ParseFloat(fields[0], 64)
+				if parseErr == nil {
+					return v
+				}
+			}
+		}
+	}
+	t.Fatalf("mean_volume not found in volumedetect output for %q:\n%s", mediaPath, out)
+	return 0
+}
+
+func (r liveRun) frameHashAt(t *testing.T, mediaPath, atSec string) string {
+	t.Helper()
+	cmd := exec.CommandContext(r.ctx, "ffmpeg", "-v", "error", "-ss", atSec, "-i", mediaPath, "-frames:v", "1", "-f", "framemd5", "-")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("ffmpeg framemd5 %q: %v: %s", mediaPath, err, out)
+	}
+	var last string
+	for line := range strings.SplitSeq(string(out), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		if _, isComment := strings.CutPrefix(line, "#"); !isComment {
+			last = line
+		}
+	}
+	if last == "" {
+		t.Fatalf("no frame hash returned for %q at %ss:\n%s", mediaPath, atSec, out)
+	}
+	return last
 }
 
 func writeLiveFile(t *testing.T, path, content string) string {

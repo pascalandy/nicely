@@ -75,11 +75,19 @@ func (e *UsageError) Code() string   { return string(contract.UsageInvalid) }
 func (e *UsageError) Detail() string { return e.Reason }
 func (e *UsageError) Field() string  { return e.Name }
 
-type RuntimeError struct{ Reason string }
+type RuntimeError struct {
+	Reason     string
+	DetailText string
+}
 
-func (e *RuntimeError) Error() string  { return e.Reason }
-func (e *RuntimeError) Code() string   { return string(contract.Runtime) }
-func (e *RuntimeError) Detail() string { return e.Reason }
+func (e *RuntimeError) Error() string { return e.Reason }
+func (e *RuntimeError) Code() string  { return string(contract.Runtime) }
+func (e *RuntimeError) Detail() string {
+	if e.DetailText != "" {
+		return e.DetailText
+	}
+	return e.Reason
+}
 
 type WrapOutcomeError struct{ Outcome contract.Outcome }
 

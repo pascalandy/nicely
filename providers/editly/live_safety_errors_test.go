@@ -158,12 +158,23 @@ func TestLivePathSafetyAndSymlinks(t *testing.T) {
 	dryOut := r.path("dry-never.mp4")
 	out, errOut, exit := r.invoke(t, nil, "editly", "compose", "title:Dry", "--output", dryOut, "--dry-run")
 	if exit != 0 {
-		t.Fatalf("dry-run exited %d: %s %s", exit, out, errOut)
+		t.Fatalf("compose dry-run exited %d: %s %s", exit, out, errOut)
 	}
 	if _, err := os.Lstat(dryOut); !os.IsNotExist(err) {
-		t.Fatalf("dry-run created %s", dryOut)
+		t.Fatalf("compose dry-run created %s", dryOut)
 	}
 	if !bytes.Contains(out, []byte(`"pending_checks"`)) {
-		t.Fatalf("dry-run missing pending_checks: %s", out)
+		t.Fatalf("compose dry-run missing pending_checks: %s", out)
+	}
+	drySpec := writeLiveFile(t, r.path("dry.json5"), `{ outPath: '`+dryOut+`', clips: [{ duration: 1, layers: [{ type: 'title', text: 'Dry' }] }] }`)
+	rOut, rErr, rExit := r.invoke(t, nil, "editly", "render", drySpec, "--dry-run")
+	if rExit != 0 {
+		t.Fatalf("render dry-run exited %d: %s %s", rExit, rOut, rErr)
+	}
+	if _, err := os.Lstat(dryOut); !os.IsNotExist(err) {
+		t.Fatalf("render dry-run created %s", dryOut)
+	}
+	if !bytes.Contains(rOut, []byte(`"pending_checks"`)) {
+		t.Fatalf("render dry-run missing pending_checks: %s", rOut)
 	}
 }

@@ -94,3 +94,37 @@ func TestLiveRenderJSONOut(t *testing.T) {
 		t.Fatalf("expected gif format, got %#v", info)
 	}
 }
+
+func TestLiveReadmeFastAudio(t *testing.T) {
+	r := newLiveRun(t)
+	fx := r.makeFixtures(t)
+	out := r.path("readme-fast-audio.mp4")
+	got := r.editlyOK(t, nil, "compose", "title:My video", fx.video, fx.image, "title:THE END",
+		"--fast", "--audio-file-path", fx.audio, "--clip-duration", "1", "--output", out)
+	if !got.Fast || got.Width != 250 || got.FPS != 15 || got.SizeBytes <= 0 {
+		t.Fatalf("unexpected README fast+audio result: %#v", got)
+	}
+	info := r.probe(t, out)
+	if !info.hasCodecType("video") || !info.hasCodecType("audio") {
+		t.Fatalf("expected video and audio streams: %#v", info)
+	}
+}
+
+func TestLiveReadmeFastKeepAudioOut(t *testing.T) {
+	r := newLiveRun(t)
+	fx := r.makeFixtures(t)
+	outGif := r.path("readme-keep-audio.gif")
+	specPath := writeLiveFile(t, r.path("readme-render.json5"), `{
+		clips: [
+			{ layers: [{ type: 'video', path: '`+fx.video+`' }] },
+		],
+	}`)
+	got := r.editlyOK(t, nil, "render", specPath, "--fast", "--keep-source-audio", "--output", outGif)
+	if !got.Fast || got.Format != "gif" || got.Output != outGif || got.SizeBytes <= 0 {
+		t.Fatalf("unexpected README fast+keep-source-audio+out result: %#v", got)
+	}
+	info := r.probe(t, outGif)
+	if info.Format.FormatName != "gif" {
+		t.Fatalf("expected gif format, got %#v", info)
+	}
+}

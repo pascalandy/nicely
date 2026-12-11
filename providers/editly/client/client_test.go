@@ -132,6 +132,33 @@ func TestExitZeroWithoutOutputOrDriftedStdoutFailsSafely(t *testing.T) {
 	assertCode(t, err, string(contract.Runtime))
 }
 
+func TestFailedRenderCleansStagedDirAndTmpLeaks(t *testing.T) {
+	t.Setenv("DISPLAY", ":0")
+	outDir := t.TempDir()
+	out := filepath.Join(outDir, "result.mp4")
+
+	// Simulate editly creating editly-tmp-* beside outPath and failing before finally.
+	leakStub := `#!/bin/sh
+if [ "$1" = "--version" ]; then echo 0.14.2; exit 0; fi
+out=""
+for arg in "$@"; do
+  case "$arg" in
+    --out=*) out="${arg#--out=}" ;;
+  esac
+done
+mkdir -p "$(dirname "$out")/editly-tmp-leaked"
+echo "Command failed: ffmpeg audio error" >&2
+exit 1
+`
+	installStubs(t, leakStub, true)
+	_, err := NewDirect().Compose(t.Context(), ComposeReq{Clips: []string{"title:Leak"}, Output: out})
+	assertCode(t, err, string(contract.Runtime))
+	entries, readErr := os.ReadDir(outDir)
+	if readErr != nil || len(entries) != 0 {
+		t.Fatalf("staged cleanup leaked entries in output dir: %v %v", entries, readErr)
+	}
+}
+
 func TestLiveClientSmoke(t *testing.T) {
 	target := os.Getenv("NCLY_TEST_TARGET")
 	if target == "" {

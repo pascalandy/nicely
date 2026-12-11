@@ -47,7 +47,7 @@ func TestMapExitStderrPatterns(t *testing.T) {
 		{"transition object assert", 1, "", "Caught error AssertionError [ERR_ASSERTION]: Transition must be an object\n", CodeInvalidSpec},
 		{"cut range assert", 1, "", "Caught error AssertionError [ERR_ASSERTION]: cutFrom must be lower than cutTo\n", CodeInvalidSpec},
 		{"start stop assert", 1, "", "Caught error AssertionError [ERR_ASSERTION]: Invalid start 5 or stop 2 (1)\n", CodeInvalidSpec},
-		{"meow usage help", 2, "  Usage\n    $ editly CLIP1\n", "", string(contract.UsageInvalid)},
+		{"meow usage help", 2, "  Usage\n    $ editly CLIP1\n", "", string(contract.Runtime)},
 		{"unknown ffmpeg error", 1, "", "Command failed with EPIPE: ffmpeg\n", string(contract.Runtime)},
 		{"unknown exit code", 75, "", "transient looking message\n", string(contract.Runtime)},
 	}
@@ -56,6 +56,29 @@ func TestMapExitStderrPatterns(t *testing.T) {
 			err := mapExit(rawResult{exit: tc.exit, stdout: []byte(tc.stdout), stderr: []byte(tc.stderr)})
 			assertCode(t, err, tc.want)
 		})
+	}
+}
+
+func TestMapExitExtractsPathAndDiagnostics(t *testing.T) {
+	enoent := mapExit(rawResult{exit: 1, stderr: []byte("Caught error Error: ENOENT: no such file or directory, open 'sub/missing.mp4'\n")})
+	var missing *FileNotFoundError
+	if !errors.As(enoent, &missing) || missing.Path != "sub/missing.mp4" {
+		t.Fatalf("ENOENT path = %#v, want sub/missing.mp4", missing)
+	}
+
+	notExist := mapExit(rawResult{exit: 1, stderr: []byte("Caught error AssertionError [ERR_ASSERTION]: File does not exist nope.png\n")})
+	missing = nil
+	if !errors.As(notExist, &missing) || missing.Path != "nope.png" {
+		t.Fatalf("File does not exist path = %#v, want nope.png", missing)
+	}
+
+	noisy := mapExit(rawResult{
+		exit:   1,
+		stderr: []byte("Fontconfig warning: foo\nWARNING: ffmpeg: Unknown version string\n    at internal\nCommand failed with EPIPE: ffmpeg\n"),
+	})
+	var rtErr *RuntimeError
+	if !errors.As(noisy, &rtErr) || rtErr.DetailText != "Command failed with EPIPE: ffmpeg" {
+		t.Fatalf("RuntimeError detail = %#v", rtErr)
 	}
 }
 

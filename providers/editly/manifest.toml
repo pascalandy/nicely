@@ -67,7 +67,7 @@ args = [
 ]
 flags = [
   { name = "output", shorthand = "o", value = "file", summary = "editly.flag.output" },
-  { name = "force", shorthand = "f", summary = "editly.flag.force" },
+  { name = "force", summary = "editly.flag.force" },
   { name = "transition-name", value = "name", summary = "editly.flag.transition_name" },
   { name = "transition-duration", value = "seconds", type = "number", summary = "editly.flag.transition_duration" },
   { name = "clip-duration", value = "seconds", type = "number", summary = "editly.flag.clip_duration" },
@@ -118,7 +118,7 @@ args = [
 ]
 flags = [
   { name = "output", shorthand = "o", value = "file", summary = "editly.flag.render_output" },
-  { name = "force", shorthand = "f", summary = "editly.flag.force" },
+  { name = "force", summary = "editly.flag.force" },
   { name = "transition-name", value = "name", summary = "editly.flag.transition_name" },
   { name = "transition-duration", value = "seconds", type = "number", summary = "editly.flag.transition_duration" },
   { name = "clip-duration", value = "seconds", type = "number", summary = "editly.flag.clip_duration" },

@@ -5,38 +5,60 @@ import (
 	"net/http/httptest"
 	"os"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 )
 
 func TestLiveTuningTransitionAndTiming(t *testing.T) {
 	r := newLiveRun(t)
+	fx := r.makeFixtures(t)
+	bluePNG := r.makeColorPNG(t, "blue.png", "blue")
+	redPNG := r.makeColorPNG(t, "red.png", "red")
 
-	// Transition name on a JSON5 spec without defaults also exercises staged defaults injection.
-	noDefSpec := writeLiveFile(t, r.path("nodef.json5"), `{
+	// Transition name on compose visibly changes mid-transition pixels (fade blends, dummy cuts).
+	fadeOut := r.path("tr-fade.mp4")
+	r.editlyOK(t, nil, "compose", bluePNG, redPNG,
+		"--output", fadeOut, "--transition-name", "fade", "--transition-duration", "1",
+		"--clip-duration", "2", "--fast")
+	dummyOut := r.path("tr-dummy.mp4")
+	r.editlyOK(t, nil, "compose", bluePNG, redPNG,
+		"--output", dummyOut, "--transition-name", "dummy", "--transition-duration", "1",
+		"--clip-duration", "2", "--fast")
+	if r.frameHashAt(t, fadeOut, "1.3") == r.frameHashAt(t, dummyOut, "1.3") {
+		t.Fatalf("--transition-name fade and dummy produced identical mid-transition frame at 1.3s")
+	}
+
+	// Render with --transition-name and --font-path preserves sibling spec defaults.
+	mergedSpec := writeLiveFile(t, r.path("merged-defaults.json5"), `{
 		fast: true,
+		defaults: {
+			transition: { duration: 0.9 },
+			layer: { text: 'PreservedTitle' },
+		},
 		clips: [
-			{ duration: 1, layers: [{ type: 'title', text: 'One' }] },
-			{ duration: 1, layers: [{ type: 'title', text: 'Two' }] },
+			{ duration: 2, layers: [{ type: 'title' }] },
+			{ duration: 2, layers: [{ type: 'title' }] },
 		],
 	}`)
-	trOut := r.path("tr-name.mp4")
-	gotName := r.editlyOK(t, nil, "render", noDefSpec, "--output", trOut, "--transition-name", "fade")
-	if gotName.SizeBytes <= 0 {
-		t.Fatalf("expected non-empty transition-name output: %#v", gotName)
+	mergedOut := r.path("merged-defaults.mp4")
+	r.editlyOK(t, nil, "render", mergedSpec, "--output", mergedOut, "--transition-name", "fade", "--font-path", fx.font)
+	mergedDur, err := strconv.ParseFloat(r.probe(t, mergedOut).Format.Duration, 64)
+	if err != nil || mergedDur < 2.95 || mergedDur > 3.25 {
+		t.Fatalf("merged render duration = %v (%v), want ~3.1s preserving defaults.transition.duration=0.9", mergedDur, err)
 	}
 
-	// Transition duration shortens total clip length from 2.0s to ~1.6s.
+	// Transition duration 0.9s on two 2.0s clips yields ~3.1s (default 0.5s would yield ~3.5s).
 	trDurOut := r.path("tr-dur.mp4")
 	r.editlyOK(t, nil, "compose", "title:A", "title:B",
-		"--output", trDurOut, "--transition-name", "fade", "--transition-duration", "0.4",
-		"--clip-duration", "1", "--fast")
+		"--output", trDurOut, "--transition-name", "fade", "--transition-duration", "0.9",
+		"--clip-duration", "2", "--fast")
 	dur, err := strconv.ParseFloat(r.probe(t, trDurOut).Format.Duration, 64)
-	if err != nil || dur < 1.3 || dur > 1.9 {
-		t.Fatalf("transition-duration video length = %v (%v), want ~1.6s", dur, err)
+	if err != nil || dur < 2.95 || dur > 3.25 {
+		t.Fatalf("transition-duration video length = %v (%v), want ~3.1s", dur, err)
 	}
 
-	// Clip duration controls single-clip length.
+	// Clip duration controls single-clip length (default is 4.0s).
 	clipDurOut := r.path("clip-dur.mp4")
 	r.editlyOK(t, nil, "compose", "title:OneSec", "--output", clipDurOut, "--clip-duration", "1", "--fast")
 	clipDur, err := strconv.ParseFloat(r.probe(t, clipDurOut).Format.Duration, 64)
@@ -74,11 +96,17 @@ func TestLiveTuningAudioOptions(t *testing.T) {
 	r := newLiveRun(t)
 	fx := r.makeFixtures(t)
 
+	// 1s audio looped over a 2.5s video stays audible after 1.5s; non-looped tail is silent.
+	noLoopOut := r.path("no-loop-audio.mp4")
+	r.editlyOK(t, nil, "compose", "title:NoLoop", "--output", noLoopOut,
+		"--clip-duration", "2.5", "--audio-file-path", fx.audio, "--fast")
 	loopOut := r.path("loop-audio.mp4")
 	r.editlyOK(t, nil, "compose", "title:Loop", "--output", loopOut,
-		"--clip-duration", "2", "--audio-file-path", fx.audio, "--loop-audio", "--fast")
-	if !r.probe(t, loopOut).hasCodecType("audio") {
-		t.Fatalf("expected audio stream with --loop-audio")
+		"--clip-duration", "2.5", "--audio-file-path", fx.audio, "--loop-audio", "--fast")
+	noLoopTailDB := r.measureMeanVolumeDB(t, noLoopOut, "1.5", "0.8")
+	loopTailDB := r.measureMeanVolumeDB(t, loopOut, "1.5", "0.8")
+	if loopTailDB <= -45.0 || noLoopTailDB >= -60.0 || loopTailDB-noLoopTailDB < 30.0 {
+		t.Fatalf("--loop-audio tail loudness failed: looped=%.2f dB, unlooped=%.2f dB", loopTailDB, noLoopTailDB)
 	}
 
 	keepOut := r.path("keep-source.mp4")
@@ -87,11 +115,17 @@ func TestLiveTuningAudioOptions(t *testing.T) {
 		t.Fatalf("expected audio stream with --keep-source-audio")
 	}
 
+	// Attenuating --output-volume by -20dB lowers measured mean loudness by at least 12 dB.
+	baseVolOut := r.path("base-vol.mp4")
+	r.editlyOK(t, nil, "compose", fx.video, "--output", baseVolOut,
+		"--keep-source-audio", "--audio-file-path", fx.audio, "--fast")
 	volOut := r.path("output-vol.mp4")
 	r.editlyOK(t, nil, "compose", fx.video, "--output", volOut,
-		"--keep-source-audio", "--audio-file-path", fx.audio, "--output-volume", "-6dB", "--fast")
-	if !r.probe(t, volOut).hasCodecType("audio") {
-		t.Fatalf("expected audio stream with --output-volume")
+		"--keep-source-audio", "--audio-file-path", fx.audio, "--output-volume", "-20dB", "--fast")
+	baseDB := r.measureMeanVolumeDB(t, baseVolOut, "0.1", "0.8")
+	quietDB := r.measureMeanVolumeDB(t, volOut, "0.1", "0.8")
+	if quietDB > baseDB-12.0 {
+		t.Fatalf("--output-volume -20dB did not attenuate audio: base=%.2f dB, attenuated=%.2f dB", baseDB, quietDB)
 	}
 }
 
@@ -102,7 +136,6 @@ func TestLiveTuningRemoteFastVerbose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Local fixture server for live --allow-remote-requests verification.
 	var hits atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		hits.Add(1)
@@ -132,7 +165,14 @@ func TestLiveTuningRemoteFastVerbose(t *testing.T) {
 
 	verbOut := r.path("verbose.mp4")
 	gotVerb := r.editlyOK(t, nil, "compose", "title:Verbose", "--output", verbOut, "--clip-duration", "1", "--fast", "--editly-verbose")
-	if len(gotVerb.VerboseLines) == 0 {
-		t.Fatalf("expected verbose_lines with --editly-verbose: %#v", gotVerb)
+	sawVerboseMarker := false
+	for _, line := range gotVerb.VerboseLines {
+		if _, ok := strings.CutPrefix(line, "Writing frame:"); ok || line == "Cleanup" {
+			sawVerboseMarker = true
+			break
+		}
+	}
+	if !sawVerboseMarker {
+		t.Fatalf("expected editly verbose frame or cleanup marker in verbose_lines: %#v", gotVerb.VerboseLines)
 	}
 }

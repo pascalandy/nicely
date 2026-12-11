@@ -81,6 +81,8 @@ func TestResolveOutputTargetAndSymlinkSafety(t *testing.T) {
 	for _, bad := range []string{
 		"-",
 		filepath.Join(dir, "noext"),
+		filepath.Join(dir, "playlist.m3u8"),
+		filepath.Join(dir, "frames.txt"),
 		filepath.Join(dir, "missing", "out.mp4"),
 		dir,
 		loopLink,
@@ -91,4 +93,25 @@ func TestResolveOutputTargetAndSymlinkSafety(t *testing.T) {
 			assertCode(t, err, string(contract.UsageInvalid))
 		})
 	}
+}
+
+func TestValidateComposeClipsAndTransitions(t *testing.T) {
+	_, _, err := ValidateComposeClips([]string{"title:Line1\nLine2"}, false)
+	assertCode(t, err, string(contract.UsageInvalid))
+
+	_, _, err = ValidateComposeClips([]string{"https://example.com/A.PNG"}, true)
+	assertCode(t, err, string(contract.UsageInvalid))
+
+	_, remote, err := ValidateComposeClips([]string{"https://example.com/a.png"}, true)
+	if err != nil || len(remote) != 1 {
+		t.Fatalf("lowercase remote image failed: %v %v", remote, err)
+	}
+
+	for _, okName := range []string{"fade", "CrossWarp", "directional-left", "dummy", "random"} {
+		if err := ValidateTransitionName(okName); err != nil {
+			t.Fatalf("ValidateTransitionName(%q) failed: %v", okName, err)
+		}
+	}
+	assertCode(t, ValidateTransitionName("not_a_real_transition"), CodeInvalidTransition)
+	assertCode(t, ValidateTransitionName("-fade"), string(contract.UsageInvalid))
 }

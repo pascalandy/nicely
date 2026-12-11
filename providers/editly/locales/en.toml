@@ -188,6 +188,10 @@ other = "Set DISPLAY or install xvfb-run (for example: sudo pacman -S xorg-serve
 description = "Error message when an input file cannot be found."
 other = "Input file {{.Path}} does not exist."
 
+["editly.error.file_unknown"]
+description = "Error message when editly reports a missing input file without a path."
+other = "An input file referenced by editly does not exist."
+
 ["editly.hint.file"]
 description = "Hint for a missing input file."
 other = "Check the path and verify that the file exists before retrying."
@@ -305,8 +309,8 @@ description = "Hint when an output parent directory cannot be resolved."
 other = "Ensure the parent directory of --output exists and has no broken symlink loops."
 
 ["editly.hint.output_extension"]
-description = "Hint when an output path lacks a media file extension."
-other = "Include a supported output extension such as .mp4, .mkv, or .gif in --output."
+description = "Hint when an output path lacks a supported media extension."
+other = "Use a supported single-file extension: .mp4, .m4v, .mov, .mkv, .webm, .gif, or .avi."
 
 ["editly.hint.distinct_input_output"]
 description = "Hint when input and output paths resolve to the same file."
@@ -317,16 +321,20 @@ description = "Hint when a JSON5 spec is passed to compose."
 other = "Run `ncly editly render <spec>` to render a JSON or JSON5 edit specification."
 
 ["editly.hint.title_text"]
-description = "Hint when a title: clip has empty text."
-other = "Provide non-empty text after title:, such as title:'My video'."
+description = "Hint when a title: clip has empty or multiline text."
+other = "Provide non-empty single-line text after title:, such as title:'My video'."
 
 ["editly.hint.remote_image"]
-description = "Hint when a remote clip URL lacks a supported image extension."
-other = "Use an http or https URL ending in .jpg, .jpeg, .png, .webp, .gif, or .svg, or render from a JSON5 spec."
+description = "Hint when a remote clip URL lacks a supported lowercase image extension."
+other = "Use an http or https URL ending in lowercase .jpg, .jpeg, .png, .webp, .gif, or .svg, or render from a JSON5 spec."
 
 ["editly.hint.spec_forbidden_bin"]
 description = "Hint when a spec attempts to override ffmpegPath or ffprobePath."
 other = "Remove ffmpegPath and ffprobePath from the spec; editly uses ffmpeg and ffprobe from PATH."
+
+["editly.hint.spec_forbidden_args"]
+description = "Hint when a spec includes customOutputArgs."
+other = "Remove customOutputArgs from the spec; editly uses managed output arguments."
 
 ["editly.hint.spec_keep_tmp"]
 description = "Hint when a spec sets keepTmp to true."
@@ -336,6 +344,10 @@ other = "Remove keepTmp or set it to false so editly cleans up its working files
 description = "Generic runtime error message."
 other = "editly failed while rendering the video."
 
+["editly.error.runtime_detail"]
+description = "Runtime error message including diagnostic detail when --editly-verbose is set."
+other = "editly failed while rendering the video: {{.Detail}}"
+
 ["editly.hint.runtime"]
 description = "Generic runtime error hint."
-other = "Re-run with --editly-verbose to inspect editly and ffmpeg diagnostics."
+other = "Re-run with --editly-verbose to include the editly or ffmpeg error line."

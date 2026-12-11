@@ -2,11 +2,13 @@ package client
 
 import (
 	"encoding/json"
+	"io"
 	"math"
 	"os"
 	"strconv"
-	"strings"
 )
+
+const maxSpecBytes = 4 << 20
 
 // InspectedSpec holds validated JSON5 edit spec fields and referenced paths.
 type InspectedSpec struct {
@@ -25,9 +27,9 @@ func InspectSpec(path string, cliAllowRemote bool, cliOut string) (*InspectedSpe
 	if err := ValidateInputFile(path, "spec"); err != nil {
 		return nil, err
 	}
-	raw, err := os.ReadFile(path)
+	raw, err := readSpecFile(path)
 	if err != nil {
-		return nil, inputFileError(path, "spec", err)
+		return nil, err
 	}
 	parsed, err := ParseJSON5(raw)
 	if err != nil {
@@ -72,6 +74,9 @@ func inspectTopLevel(root map[string]any, spec *InspectedSpec) error {
 			return &UsageError{Name: "spec", HintKey: "spec_forbidden_bin", Reason: forbidden + " is not allowed in an editly spec"}
 		}
 	}
+	if _, found := root["customOutputArgs"]; found {
+		return &UsageError{Name: "spec", HintKey: "spec_forbidden_args", Reason: "customOutputArgs is not allowed in an editly spec"}
+	}
 	if keepTmp, found := root["keepTmp"]; found {
 		val, ok := keepTmp.(bool)
 		if !ok || val {
@@ -113,15 +118,17 @@ func inspectTopLevel(root map[string]any, spec *InspectedSpec) error {
 			}
 		}
 	}
-	for _, field := range []string{"outputVolume", "clipsAudioVolume", "backgroundAudioVolume"} {
-		if err := inspectVolumeField(root, field); err != nil {
-			return err
+	if err := inspectVolumeField(root, "outputVolume"); err != nil {
+		return err
+	}
+	for _, field := range []string{"clipsAudioVolume", "backgroundAudioVolume"} {
+		if val, found := root[field]; found && val != nil {
+			if _, ok := nonNegativeNumber(val); !ok {
+				return &InvalidSpecError{Reason: "spec " + field + " must be a finite non-negative number"}
+			}
 		}
 	}
 	if err := inspectAudioNorm(root); err != nil {
-		return err
-	}
-	if err := inspectCustomOutputArgs(root); err != nil {
 		return err
 	}
 	if audioVal, found := root["audioFilePath"]; found && audioVal != nil {
@@ -179,22 +186,20 @@ func inspectAudioNorm(root map[string]any) error {
 	return nil
 }
 
-func inspectCustomOutputArgs(root map[string]any) error {
-	val, found := root["customOutputArgs"]
-	if !found || val == nil {
-		return nil
+func readSpecFile(path string) ([]byte, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, inputFileError(path, "spec", err)
 	}
-	items, ok := val.([]any)
-	if !ok {
-		return &InvalidSpecError{Reason: "spec customOutputArgs must be an array of strings"}
+	defer func() { _ = file.Close() }()
+	data, err := io.ReadAll(io.LimitReader(file, maxSpecBytes+1))
+	if err != nil {
+		return nil, inputFileError(path, "spec", err)
 	}
-	for _, item := range items {
-		str, ok := item.(string)
-		if !ok || str == "" || strings.IndexByte(str, 0) >= 0 {
-			return &InvalidSpecError{Reason: "spec customOutputArgs entries must be non-empty strings"}
-		}
+	if len(data) > maxSpecBytes {
+		return nil, &InvalidSpecError{Reason: "editly spec exceeds maximum size of 4 MiB"}
 	}
-	return nil
+	return data, nil
 }
 
 func inspectDefaults(root map[string]any, spec *InspectedSpec) error {
@@ -250,6 +255,9 @@ func inspectDefaultLayerFields(obj map[string]any, spec *InspectedSpec) error {
 	if err := inspectOptionalFont(obj, spec); err != nil {
 		return err
 	}
+	if err := inspectMixVolume(obj); err != nil {
+		return err
+	}
 	if pathVal, exists := obj["path"]; exists && pathVal != nil {
 		pathStr, ok := pathVal.(string)
 		if !ok || pathStr == "" {
@@ -279,6 +287,12 @@ func inspectAudioTracks(root map[string]any, spec *InspectedSpec) error {
 			return &InvalidSpecError{Reason: "each audioTrack requires a non-empty path"}
 		}
 		spec.addMediaPath(pathStr)
+		if err := inspectMixVolume(track); err != nil {
+			return err
+		}
+		if err := inspectTrackLoop(track); err != nil {
+			return err
+		}
 		if err := inspectCutAndStart(track); err != nil {
 			return err
 		}

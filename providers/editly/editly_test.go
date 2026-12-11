@@ -145,7 +145,7 @@ func TestDryRunComposeAndRenderAndParity(t *testing.T) {
 		t.Fatalf("dry run created output: %v", err)
 	}
 
-	// Deterministic failures must fail during dry-run identically to execution.
+	// Pre-execution validation failures occur identically on dry-run and execution.
 	badCases := []struct {
 		name  string
 		sub   string
