@@ -188,6 +188,32 @@ func inspectOptionalFont(obj map[string]any, spec *InspectedSpec) error {
 	return nil
 }
 
+func inspectDefaultsTransition(val any, opts CommonOpts) error {
+	if err := inspectTransitionObj(val); err != nil {
+		return err
+	}
+	obj, ok := val.(map[string]any)
+	if !ok {
+		return nil
+	}
+	nameVal, exists := obj["name"]
+	if !exists || nameVal != nil || opts.TransitionName != "" {
+		return nil
+	}
+	if opts.TransitionDuration != nil {
+		if *opts.TransitionDuration == 0 {
+			return nil
+		}
+		return &InvalidSpecError{Reason: "spec defaults.transition.name must be a non-empty string"}
+	}
+	if dur, hasDur := obj["duration"]; hasDur && dur != nil {
+		if n, ok := nonNegativeNumber(dur); ok && n == 0 {
+			return nil
+		}
+	}
+	return &InvalidSpecError{Reason: "spec defaults.transition.name must be a non-empty string"}
+}
+
 func inspectTransitionObj(val any) error {
 	if val == nil {
 		return nil

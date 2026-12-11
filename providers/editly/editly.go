@@ -127,7 +127,7 @@ func prepareRender(r *request) execution {
 		r.invalid("spec", "required")
 		return nil
 	}
-	spec, err := client.InspectSpec(specPath, r.common.AllowRemoteRequests, r.flag("output"))
+	spec, err := client.InspectSpec(specPath, r.common.AllowRemoteRequests, r.flag("output"), r.common)
 	r.reject(err)
 	if r.err != nil {
 		return nil

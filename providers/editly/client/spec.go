@@ -23,7 +23,11 @@ type InspectedSpec struct {
 }
 
 // InspectSpec parses and validates an editly JSON or JSON5 edit spec file.
-func InspectSpec(path string, cliAllowRemote bool, cliOut string) (*InspectedSpec, error) {
+func InspectSpec(path string, cliAllowRemote bool, cliOut string, cliOpts ...CommonOpts) (*InspectedSpec, error) {
+	var opts CommonOpts
+	if len(cliOpts) > 0 {
+		opts = cliOpts[0]
+	}
 	if err := ValidateInputFile(path, "spec"); err != nil {
 		return nil, err
 	}
@@ -51,7 +55,7 @@ func InspectSpec(path string, cliAllowRemote bool, cliOut string) (*InspectedSpe
 	if cliOut != "" {
 		spec.OutPath = cliOut
 	}
-	if err := inspectDefaults(root, spec); err != nil {
+	if err := inspectDefaults(root, spec, opts); err != nil {
 		return nil, err
 	}
 	if err := inspectAudioTracks(root, spec); err != nil {
@@ -202,7 +206,7 @@ func readSpecFile(path string) ([]byte, error) {
 	return data, nil
 }
 
-func inspectDefaults(root map[string]any, spec *InspectedSpec) error {
+func inspectDefaults(root map[string]any, spec *InspectedSpec, opts CommonOpts) error {
 	val, found := root["defaults"]
 	if !found {
 		return nil
@@ -211,12 +215,16 @@ func inspectDefaults(root map[string]any, spec *InspectedSpec) error {
 	if !ok {
 		return &InvalidSpecError{Reason: "spec defaults must be an object"}
 	}
-	if dur, exists := defs["duration"]; exists && dur != nil {
-		if _, ok := positiveNumber(dur); !ok {
+	if dur, exists := defs["duration"]; exists {
+		if dur == nil {
+			if opts.ClipDuration == nil {
+				return &InvalidSpecError{Reason: "spec defaults.duration must be a positive number"}
+			}
+		} else if _, ok := positiveNumber(dur); !ok {
 			return &InvalidSpecError{Reason: "spec defaults.duration must be a positive number"}
 		}
 	}
-	if err := inspectTransitionObj(defs["transition"]); err != nil {
+	if err := inspectDefaultsTransition(defs["transition"], opts); err != nil {
 		return err
 	}
 	if layerVal, exists := defs["layer"]; exists && layerVal != nil {

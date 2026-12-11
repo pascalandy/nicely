@@ -26,6 +26,10 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 	nullDefsSpec := writeSpec("null-defs.json5", `{ defaults: null, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 	nullTracksSpec := writeSpec("null-tracks.json5", `{ audioTracks: null, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 	emptyTrSpec := writeSpec("empty-tr.json5", `{ defaults: { transition: { name: '' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	nullDurSpec := writeSpec("null-dur.json5", `{ defaults: { duration: null }, clips: [{ layers: [{ type: 'title', text: 'A' }] }] }`)
+	nullTrNameSpec := writeSpec("null-tr-name.json5", `{ defaults: { transition: { name: null } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	nullTrDurZeroSpec := writeSpec("null-tr-dur0.json5", `{ defaults: { transition: { name: null, duration: 0 } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	clipNullTrSpec := writeSpec("clip-null-tr.json5", `{ clips: [{ duration: 1, transition: { name: null }, layers: [{ type: 'title', text: 'A' }] }] }`)
 
 	cases := []struct {
 		name  string
@@ -48,6 +52,8 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 		{"defaults null rejected", "render", []string{nullDefsSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"audioTracks null rejected", "render", []string{nullTracksSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"empty transition name in spec", "render", []string{emptyTrSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"defaults duration null rejected", "render", []string{nullDurSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"defaults transition name null rejected", "render", []string{nullTrNameSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"unknown transition in spec", "render", []string{badTransSpec}, map[string]string{"output": env.out}, client.CodeInvalidTransition},
 	}
 	for _, tc := range cases {
@@ -62,6 +68,26 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 				}
 				assertVerdict(t, runCall(t, c), tc.code, 2)
 			}
+		})
+	}
+
+	for _, allowed := range []struct {
+		name  string
+		spec  string
+		flags map[string]string
+	}{
+		{"defaults duration null overridden by flag", nullDurSpec, map[string]string{"output": env.out, "clip-duration": "1"}},
+		{"defaults transition name null overridden by flag", nullTrNameSpec, map[string]string{"output": env.out, "transition-name": "fade"}},
+		{"defaults transition name null allowed with zero spec duration", nullTrDurZeroSpec, map[string]string{"output": env.out}},
+		{"clip-level transition name null remains allowed", clipNullTrSpec, map[string]string{"output": env.out}},
+	} {
+		t.Run(allowed.name, func(t *testing.T) {
+			c := testCall(t, "render", allowed.spec)
+			c.Flags["dry-run"] = "true"
+			for k, v := range allowed.flags {
+				c.Flags[k] = v
+			}
+			assertVerdict(t, runCall(t, c), "", 0)
 		})
 	}
 

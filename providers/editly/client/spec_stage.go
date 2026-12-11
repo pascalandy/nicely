@@ -69,17 +69,17 @@ func inspectTrackLoop(obj map[string]any) error {
 	}
 	if b, ok := val.(bool); ok {
 		if b {
-			return &InvalidSpecError{Reason: "audioTrack loop must be false or an integer >= -1"}
+			return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
 		}
 		return nil
 	}
 	num, ok := val.(json.Number)
 	if !ok {
-		return &InvalidSpecError{Reason: "audioTrack loop must be false or an integer >= -1"}
+		return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
 	}
 	n, err := strconv.ParseInt(num.String(), 10, 64)
 	if err != nil || n < -1 {
-		return &InvalidSpecError{Reason: "audioTrack loop must be false or an integer >= -1"}
+		return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
 	}
 	return nil
 }

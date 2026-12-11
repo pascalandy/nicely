@@ -81,9 +81,9 @@ read = "cli.js lines 79-144; glTransitions.js lines 13-15, 35-37; ffmpeg.js line
 [[facts]]
 kind = "sourced"
 statement = "Transitions: editly accepts case-sensitive built-in aliases ('random', 'dummy', 'directional-left', 'directional-right', 'directional-up', 'directional-down') plus 125 case-insensitive gl-transitions shader names from gl-transitions 1.76.1 (installed via ^1.43.0). An unknown name causes gl-transition to throw TypeError: Cannot read properties of undefined (reading 'glsl')."
-source = "transitions.js, glTransitions.js, and installed gl-transitions 1.76.1 package"
+source = "index.js, transitions.js, glTransitions.js, and installed gl-transitions 1.76.1 package"
 revision = "editly 0.14.2"
-read = "transitions.js lines 3-55; glTransitions.js lines 35-37; gl-transitions 1.76.1 package.json and names list"
+read = "index.js lines 173-177; transitions.js lines 3-55; glTransitions.js lines 35-37; gl-transitions 1.76.1 package.json and names list"
 
 [[experiments]]
 command = "editly --version"

@@ -86,7 +86,7 @@ func (c *Client) Render(ctx context.Context, req RenderReq) (RenderResult, error
 	if err := ValidateCommonOpts(req.Common); err != nil {
 		return RenderResult{}, err
 	}
-	spec, err := InspectSpec(req.SpecPath, req.Common.AllowRemoteRequests, req.Output)
+	spec, err := InspectSpec(req.SpecPath, req.Common.AllowRemoteRequests, req.Output, req.Common)
 	if err != nil {
 		return RenderResult{}, err
 	}
