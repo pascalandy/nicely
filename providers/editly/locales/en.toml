@@ -1,0 +1,341 @@
+# English catalog for ncly editly.
+
+["editly.summary"]
+description = "Summary for the editly root command."
+other = "Compose and render videos or animated GIFs with editly"
+
+["editly.command.compose"]
+description = "Summary for editly compose."
+other = "Build a video or GIF from video, image, and title clips"
+
+["editly.command.render"]
+description = "Summary for editly render."
+other = "Render a video or GIF from a JSON or JSON5 edit spec"
+
+["editly.command.status"]
+description = "Summary for editly status."
+other = "Check Linux display and headless xvfb-run readiness for editly"
+
+["editly.arg.clip"]
+description = "Help for clip positional arguments."
+other = "Video path, image path, title:<text> screen, or remote image URL"
+
+["editly.arg.spec"]
+description = "Help for the spec positional argument."
+other = "Path to a JSON or JSON5 editly specification file"
+
+["editly.flag.output"]
+description = "Help for --output on compose."
+other = "Output video or GIF path (defaults to ./editly-out.mp4)"
+
+["editly.flag.render_output"]
+description = "Help for --output on render."
+other = "Override the spec outPath with a target video or GIF file"
+
+["editly.flag.force"]
+description = "Help for --force."
+other = "Overwrite an existing output file without prompting"
+
+["editly.flag.transition_name"]
+description = "Help for --transition-name."
+other = "Default transition shader name between clips (for example fade or random)"
+
+["editly.flag.transition_duration"]
+description = "Help for --transition-duration."
+other = "Default transition overlap duration in seconds (must be greater than 0)"
+
+["editly.flag.clip_duration"]
+description = "Help for --clip-duration."
+other = "Default clip duration in seconds for images and title screens"
+
+["editly.flag.width"]
+description = "Help for --width."
+other = "Output video width in pixels"
+
+["editly.flag.height"]
+description = "Help for --height."
+other = "Output video height in pixels"
+
+["editly.flag.fps"]
+description = "Help for --fps."
+other = "Output frame rate in frames per second"
+
+["editly.flag.font_path"]
+description = "Help for --font-path."
+other = "Default TrueType font file (.ttf) for text layers"
+
+["editly.flag.audio_file_path"]
+description = "Help for --audio-file-path."
+other = "Background audio track path or URL"
+
+["editly.flag.loop_audio"]
+description = "Help for --loop-audio."
+other = "Loop the background audio track when shorter than the video"
+
+["editly.flag.keep_source_audio"]
+description = "Help for --keep-source-audio."
+other = "Preserve audio tracks from input video clips"
+
+["editly.flag.output_volume"]
+description = "Help for --output-volume."
+other = "Adjust mixed audio output volume as a multiplier or dB value"
+
+["editly.flag.allow_remote_requests"]
+description = "Help for --allow-remote-requests."
+other = "Allow http and https media URLs in clips and specs"
+
+["editly.flag.fast"]
+description = "Help for --fast."
+other = "Render a fast low-resolution 15fps preview"
+
+["editly.flag.editly_verbose"]
+description = "Help for --editly-verbose."
+other = "Include detailed editly rendering logs in the result"
+
+["editly.flag.timeout"]
+description = "Help for --timeout."
+other = "Maximum execution time for rendering (for example 30s or 5m)"
+
+["editly.confirm.overwrite"]
+description = "Confirmation prompt before overwriting an existing file."
+other = "Overwrite the existing output file?"
+
+["editly.confirm.output"]
+description = "Confirmation fact label for output path."
+other = "Output"
+
+["editly.confirm.resolved_output"]
+description = "Confirmation fact label for resolved symlink target."
+other = "Target"
+
+["editly.confirm.choices"]
+description = "Choices text for confirmation prompt."
+other = "[y/N]"
+
+["editly.confirm.yes"]
+description = "Accepted yes word for confirmation prompt."
+other = "y"
+
+["editly.confirm.required"]
+description = "Error message when overwrite confirmation is needed in non-interactive mode."
+other = "Output file already exists and requires confirmation to overwrite."
+
+["editly.confirm.declined"]
+description = "Error message when user declines interactive overwrite confirmation."
+other = "Overwrite declined; output file was left unchanged."
+
+["editly.confirm.hint"]
+description = "Hint for overwrite confirmation errors."
+other = "Re-run with --force to overwrite the existing file, or choose a new --output path."
+
+["editly.pending.execute"]
+description = "Dry-run pending check for editly execution."
+other = "editly will render the output file when run without --dry-run."
+
+["editly.pending.confirm"]
+description = "Dry-run pending check when overwrite confirmation is needed."
+other = "Overwrite confirmation will be required unless --force is passed."
+
+["editly.pending.remote"]
+description = "Dry-run pending check when remote media URLs will be fetched."
+other = "Remote media URLs will be fetched over the network during execution."
+
+["editly.text.planned"]
+description = "Human output line for a dry-run plan."
+other = "Planned output: {{.Path}} ({{.Format}})"
+
+["editly.text.rendered"]
+description = "Human output line after rendering succeeds."
+other = "Rendered {{.Path}} ({{.Width}}x{{.Height}}, {{.FPS}} fps, {{.Size}} bytes)"
+
+["editly.status.pass"]
+description = "Status label for a passing doctor check."
+other = "pass"
+
+["editly.status.fail"]
+description = "Status label for a failing doctor check."
+other = "fail"
+
+["editly.status.display_non_linux"]
+description = "Status message on non-Linux hosts."
+other = "Headless X display wrapper is not needed on this platform."
+
+["editly.status.display_set"]
+description = "Status message when DISPLAY is configured on Linux."
+other = "X display is configured in DISPLAY."
+
+["editly.status.xvfb_found"]
+description = "Status message when xvfb-run is available for headless Linux."
+other = "Headless display wrapper xvfb-run is available."
+
+["editly.status.xvfb_missing"]
+description = "Status message when headless Linux lacks xvfb-run."
+other = "DISPLAY is unset and xvfb-run is missing on PATH."
+
+["editly.error.prerequisite"]
+description = "Error message when a required program is missing or outdated."
+other = "Required program {{.Program}} is missing or below version {{.Version}}."
+
+["editly.hint.prerequisite"]
+description = "Fallback hint when no OS package manager install command applies."
+other = "Install {{.Program}} {{.Version}} or newer (for example: pnpm add -g editly) and add it to PATH."
+
+["editly.hint.xvfb"]
+description = "Hint when headless Linux lacks xvfb-run."
+other = "Set DISPLAY or install xvfb-run (for example: sudo pacman -S xorg-server-xvfb or sudo apt install -y xvfb)."
+
+["editly.error.file"]
+description = "Error message when an input file cannot be found."
+other = "Input file {{.Path}} does not exist."
+
+["editly.hint.file"]
+description = "Hint for a missing input file."
+other = "Check the path and verify that the file exists before retrying."
+
+["editly.error.spec"]
+description = "Error message when an editly JSON5 spec is invalid."
+other = "Editly specification is invalid: {{.Detail}}"
+
+["editly.hint.spec"]
+description = "Hint for an invalid editly JSON5 spec."
+other = "Fix the JSON5 syntax, clips array, or layer fields in the specification file."
+
+["editly.hint.spec_func"]
+description = "Hint when a JSON5 spec uses unsupported JS func layers."
+other = "Remove canvas, fabric, and func layers from the JSON5 spec; editly CLI only renders declarative layers."
+
+["editly.error.clip"]
+description = "Error message when a clip file is corrupt or unsupported."
+other = "Clip file is corrupt or has an unsupported media type: {{.Detail}}"
+
+["editly.hint.clip"]
+description = "Hint for an invalid clip file."
+other = "Pass a valid video file, image file, or title:<text> clip."
+
+["editly.error.transition"]
+description = "Error message when a transition shader name is unknown."
+other = "Transition name is unknown or invalid."
+
+["editly.hint.transition"]
+description = "Hint for an invalid transition name."
+other = "Choose a supported gl-transitions name such as fade, crosswarp, directional-left, dummy, or random."
+
+["editly.error.remote"]
+description = "Error message when remote URLs are used without --allow-remote-requests."
+other = "Remote media URLs require --allow-remote-requests."
+
+["editly.hint.remote"]
+description = "Hint for denied remote media URLs."
+other = "Pass --allow-remote-requests to allow http and https media downloads, or use local files."
+
+["editly.error.display"]
+description = "Error message when headless GL cannot initialize a display."
+other = "editly could not open a WebGL context on the current display."
+
+["editly.hint.display"]
+description = "Hint when WebGL context initialization fails."
+other = "Run inside a working X display, unset an invalid DISPLAY so xvfb-run is used, or install Xvfb and Mesa GL libraries."
+
+["editly.error.usage"]
+description = "Generic usage error message."
+other = "Invalid arguments for {{.Command}}."
+
+["editly.error.usage_detail"]
+description = "Detailed usage error message."
+other = "Invalid input: {{.Detail}}"
+
+["editly.error.field"]
+description = "Field-specific usage error message."
+other = "Invalid value for {{.Field}}."
+
+["editly.hint.usage"]
+description = "Generic usage error hint."
+other = "Run `ncly describe {{.Command}}` to inspect accepted arguments and flags."
+
+["editly.hint.required"]
+description = "Hint when a required argument is missing."
+other = "Provide a value for {{.Field}}."
+
+["editly.hint.nul"]
+description = "Hint when an argument contains a NUL byte."
+other = "Remove NUL bytes from arguments and flag values."
+
+["editly.hint.integer"]
+description = "Hint for a non-integer flag value."
+other = "Pass a whole number for {{.Field}}."
+
+["editly.hint.number"]
+description = "Hint for a non-numeric flag value."
+other = "Pass a finite number for {{.Field}}."
+
+["editly.hint.positive_integer"]
+description = "Hint for a non-positive integer flag."
+other = "Pass an integer greater than 0 for {{.Field}}."
+
+["editly.hint.positive_number"]
+description = "Hint for a non-positive numeric flag."
+other = "Pass a number greater than 0 for {{.Field}}."
+
+["editly.hint.transition_duration"]
+description = "Hint for an invalid --transition-duration."
+other = "Pass a number greater than 0 for --transition-duration; use a JSON5 spec with transition: null to disable transitions."
+
+["editly.hint.transition_name"]
+description = "Hint for an invalid --transition-name."
+other = "Pass a non-empty transition name without leading dashes or surrounding whitespace."
+
+["editly.hint.output_volume"]
+description = "Hint for an invalid --output-volume."
+other = "Pass a non-negative number (such as 0.5) or a decibel value (such as -6dB)."
+
+["editly.hint.timeout"]
+description = "Hint for an invalid --timeout."
+other = "Pass a positive Go duration or number of seconds up to 30m (for example 90s or 5m)."
+
+["editly.hint.regular"]
+description = "Hint when an input path is not a regular file."
+other = "Pass a path to an existing regular local file for {{.Field}}."
+
+["editly.hint.output_file"]
+description = "Hint when an output path is not a regular local file."
+other = "Pass a regular local file path for --output, not a directory or '-'."
+
+["editly.hint.output_directory"]
+description = "Hint when an output parent directory cannot be resolved."
+other = "Ensure the parent directory of --output exists and has no broken symlink loops."
+
+["editly.hint.output_extension"]
+description = "Hint when an output path lacks a media file extension."
+other = "Include a supported output extension such as .mp4, .mkv, or .gif in --output."
+
+["editly.hint.distinct_input_output"]
+description = "Hint when input and output paths resolve to the same file."
+other = "Choose an --output path that differs from every input clip, audio, font, shader, and spec file."
+
+["editly.hint.use_render"]
+description = "Hint when a JSON5 spec is passed to compose."
+other = "Run `ncly editly render <spec>` to render a JSON or JSON5 edit specification."
+
+["editly.hint.title_text"]
+description = "Hint when a title: clip has empty text."
+other = "Provide non-empty text after title:, such as title:'My video'."
+
+["editly.hint.remote_image"]
+description = "Hint when a remote clip URL lacks a supported image extension."
+other = "Use an http or https URL ending in .jpg, .jpeg, .png, .webp, .gif, or .svg, or render from a JSON5 spec."
+
+["editly.hint.spec_forbidden_bin"]
+description = "Hint when a spec attempts to override ffmpegPath or ffprobePath."
+other = "Remove ffmpegPath and ffprobePath from the spec; editly uses ffmpeg and ffprobe from PATH."
+
+["editly.hint.spec_keep_tmp"]
+description = "Hint when a spec sets keepTmp to true."
+other = "Remove keepTmp or set it to false so editly cleans up its working files."
+
+["editly.error.runtime"]
+description = "Generic runtime error message."
+other = "editly failed while rendering the video."
+
+["editly.hint.runtime"]
+description = "Generic runtime error hint."
+other = "Re-run with --editly-verbose to inspect editly and ffmpeg diagnostics."

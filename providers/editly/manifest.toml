@@ -1,0 +1,176 @@
+format_version = 1
+contract_version = 1
+domain = "editly"
+
+[programs.editly]
+version = "0.14.2"
+install = { pnpm = ["pnpm", "add", "-g", "editly"] }
+
+[programs.ffmpeg]
+version = "4.3.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"], apt = ["sudo", "apt", "install", "-y", "ffmpeg"], dnf = ["sudo", "dnf", "install", "-y", "ffmpeg"] }
+
+[programs.ffprobe]
+version = "4.3.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"], apt = ["sudo", "apt", "install", "-y", "ffmpeg"], dnf = ["sudo", "dnf", "install", "-y", "ffmpeg"] }
+
+[programs.xvfb-run]
+conditional = true
+install = { pacman = ["sudo", "pacman", "-S", "xorg-server-xvfb"], apt = ["sudo", "apt", "install", "-y", "xvfb"], dnf = ["sudo", "dnf", "install", "-y", "xorg-x11-server-Xvfb"] }
+
+[[errors]]
+code = "EDITLY_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "EDITLY_INVALID_SPEC"
+exit = 2
+
+[[errors]]
+code = "EDITLY_INVALID_CLIP"
+exit = 2
+
+[[errors]]
+code = "EDITLY_INVALID_TRANSITION"
+exit = 2
+
+[[errors]]
+code = "EDITLY_REMOTE_REQUESTS_DENIED"
+exit = 2
+
+[[errors]]
+code = "EDITLY_DISPLAY_UNAVAILABLE"
+exit = 78
+
+[[commands]]
+path = "editly"
+summary = "editly.summary"
+examples = [
+  "ncly editly compose title:'Hello' photo.png --output movie.mp4 --fast",
+  "ncly editly render storyboard.json5 --output demo.gif --dry-run",
+]
+
+[[commands]]
+path = "editly compose"
+summary = "editly.command.compose"
+examples = [
+  "ncly editly compose title:'Intro' clip1.mp4 clip2.mp4 --output reel.mp4",
+  "ncly editly compose img1.png img2.png --output anim.gif --clip-duration 1.5 --fast",
+]
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["editly", "ffmpeg", "ffprobe", "xvfb-run"] }
+args = [
+  { name = "clip", required = true, variadic = true, summary = "editly.arg.clip" },
+]
+flags = [
+  { name = "output", shorthand = "o", value = "file", summary = "editly.flag.output" },
+  { name = "force", shorthand = "f", summary = "editly.flag.force" },
+  { name = "transition-name", value = "name", summary = "editly.flag.transition_name" },
+  { name = "transition-duration", value = "seconds", type = "number", summary = "editly.flag.transition_duration" },
+  { name = "clip-duration", value = "seconds", type = "number", summary = "editly.flag.clip_duration" },
+  { name = "width", value = "pixels", type = "integer", summary = "editly.flag.width" },
+  { name = "height", value = "pixels", type = "integer", summary = "editly.flag.height" },
+  { name = "fps", value = "rate", type = "number", summary = "editly.flag.fps" },
+  { name = "font-path", value = "file", summary = "editly.flag.font_path" },
+  { name = "audio-file-path", value = "file", summary = "editly.flag.audio_file_path" },
+  { name = "loop-audio", summary = "editly.flag.loop_audio" },
+  { name = "keep-source-audio", summary = "editly.flag.keep_source_audio" },
+  { name = "output-volume", value = "volume", summary = "editly.flag.output_volume" },
+  { name = "allow-remote-requests", summary = "editly.flag.allow_remote_requests" },
+  { name = "fast", summary = "editly.flag.fast" },
+  { name = "editly-verbose", summary = "editly.flag.editly_verbose" },
+  { name = "timeout", value = "duration", default = "5m", summary = "editly.flag.timeout" },
+]
+
+[commands.result]
+kind = "object"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "width", "height", "fps", "size_bytes", "fast"]
+properties = { output = { type = "string" }, format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, fps = { type = "number", exclusiveMinimum = 0 }, size_bytes = { type = "integer", minimum = 1 }, fast = { type = "boolean" }, verbose_lines = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "resolved_output", "format", "confirmation_required", "network", "fast", "clip_count"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, output = { type = "string" }, resolved_output = { type = "string" }, format = { type = "string" }, confirmation_required = { type = "boolean" }, network = { type = "boolean" }, fast = { type = "boolean" }, clip_count = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "editly render"
+summary = "editly.command.render"
+examples = [
+  "ncly editly render storyboard.json5",
+  "ncly editly render storyboard.json5 --output preview.gif --fast",
+]
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["editly", "ffmpeg", "ffprobe", "xvfb-run"] }
+args = [
+  { name = "spec", required = true, summary = "editly.arg.spec" },
+]
+flags = [
+  { name = "output", shorthand = "o", value = "file", summary = "editly.flag.render_output" },
+  { name = "force", shorthand = "f", summary = "editly.flag.force" },
+  { name = "transition-name", value = "name", summary = "editly.flag.transition_name" },
+  { name = "transition-duration", value = "seconds", type = "number", summary = "editly.flag.transition_duration" },
+  { name = "clip-duration", value = "seconds", type = "number", summary = "editly.flag.clip_duration" },
+  { name = "width", value = "pixels", type = "integer", summary = "editly.flag.width" },
+  { name = "height", value = "pixels", type = "integer", summary = "editly.flag.height" },
+  { name = "fps", value = "rate", type = "number", summary = "editly.flag.fps" },
+  { name = "font-path", value = "file", summary = "editly.flag.font_path" },
+  { name = "audio-file-path", value = "file", summary = "editly.flag.audio_file_path" },
+  { name = "loop-audio", summary = "editly.flag.loop_audio" },
+  { name = "keep-source-audio", summary = "editly.flag.keep_source_audio" },
+  { name = "output-volume", value = "volume", summary = "editly.flag.output_volume" },
+  { name = "allow-remote-requests", summary = "editly.flag.allow_remote_requests" },
+  { name = "fast", summary = "editly.flag.fast" },
+  { name = "editly-verbose", summary = "editly.flag.editly_verbose" },
+  { name = "timeout", value = "duration", default = "5m", summary = "editly.flag.timeout" },
+]
+
+[commands.result]
+kind = "object"
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "width", "height", "fps", "size_bytes", "fast"]
+properties = { output = { type = "string" }, format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, fps = { type = "number", exclusiveMinimum = 0 }, size_bytes = { type = "integer", minimum = 1 }, fast = { type = "boolean" }, verbose_lines = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "spec", "output", "resolved_output", "format", "confirmation_required", "network", "fast"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, spec = { type = "string" }, output = { type = "string" }, resolved_output = { type = "string" }, format = { type = "string" }, confirmation_required = { type = "boolean" }, network = { type = "boolean" }, fast = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "editly status"
+summary = "editly.command.status"
+examples = ["ncly editly status", "ncly editly status --json", "ncly doctor editly"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xvfb-run"] }
+doctor = true
+
+[commands.result]
+kind = "report"
+
+[commands.result.schema]
+type = "object"
+required = ["checks"]
+properties = { checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+
+[commands.result.schema."$defs".check]
+type = "object"
+required = ["id", "component", "status", "message"]
+properties = { id = { const = "editly.display" }, component = { const = "editly" }, status = { enum = ["pass", "fail"] }, code = { const = "PREREQ_MISSING" }, message = { type = "string" }, hint = { type = "string" }, next = { type = "array", items = { type = "string" } } }

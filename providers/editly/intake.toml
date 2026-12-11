@@ -1,0 +1,178 @@
+# Intake record for editly (0.14.2).
+# Facts come from the live editly 0.14.2 binary, its --help output, README.md, and source files.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: editly 0.14.2 is a Node.js ESM CLI package (mifi/editly) published on npm with one binary entry (cli.js). It is open access and requires no account, API key, or payment."
+source = "editly --version, package.json, and README.md"
+revision = "editly 0.14.2"
+read = "package.json bin/license/version and README.md Requirements and Installing sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Runtime dependencies: editly invokes ffmpeg and ffprobe (minimum documented version 4.3.1 in ffmpeg.js) via PATH or config. On Linux, headless-gl requires an active X display (DISPLAY) or xvfb-run; with DISPLAY unset or invalid, gl(width, height) returns null and throws an Error."
+source = "README.md, ffmpeg.js, index.js, and glTransitions.js"
+revision = "editly 0.14.2"
+read = "README.md lines 48-59, ffmpeg.js lines 17-31, index.js lines 48-49 and 171, glTransitions.js lines 10-15"
+
+[[facts]]
+kind = "sourced"
+statement = "CLI surface: editly has no subcommands and exposes 16 long flags in --help (--out, --json, --transition-name, --transition-duration, --clip-duration, --width, --height, --fps, --font-path, --audio-file-path, --loop-audio, --keep-source-audio, --output-volume, --allow-remote-requests, --fast, --verbose) plus short aliases -f (--fast) and -v (--verbose) and meow upkeep flags --help and --version."
+source = "editly --help and cli.js"
+revision = "editly 0.14.2"
+read = "cli.js lines 12-64 and stdout of editly --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Two input modes: positional clip operands (video files, image files, title:<text> screens, or http/https image URLs matching ^https?://.*\\.(jpg|jpeg|png|webp|gif|svg)$) or a JSON/JSON5 edit spec passed via --json JSON_PATH. A single positional operand ending in .json, .json5, or .js is also parsed as JSON5."
+source = "cli.js and editly --help"
+revision = "editly 0.14.2"
+read = "cli.js lines 13-23 and 66-105"
+
+[[facts]]
+kind = "sourced"
+statement = "Examples in help: (1) editly title:'My video' clip1.mov clip2.mov title:'My slideshow' img1.jpg img2.jpg title:'THE END' --audio-file-path /path/to/music.mp3 --font-path /path/to/my-favorite-font.ttf; (2) editly my-editly.json5 --out output.gif."
+source = "editly --help and cli.js"
+revision = "editly 0.14.2"
+read = "cli.js lines 46-48"
+
+[[facts]]
+kind = "sourced"
+statement = "Output path and formats: --out overrides outPath in JSON5 specs and defaults to ./editly-out.mp4 when omitted. Paths ending in .gif encode an animated GIF via ffmpeg palettegen/paletteuse; other video extensions such as .mp4 or .mkv encode H.264/AAC via libx264. Paths without a file extension fail inside ffmpeg with write EPIPE. editly overwrites existing output files silently with ffmpeg -y and never prompts."
+source = "cli.js, index.js, and README.md"
+revision = "editly 0.14.2"
+read = "cli.js lines 25, 123, 138; index.js lines 51, 180-227; README.md lines 177-181"
+
+[[facts]]
+kind = "sourced"
+statement = "Relative paths and scratch directories: editly parses JSON5 without changing directory, so relative paths inside JSON5 specs resolve against the caller's working directory. During execution, editly creates editly-tmp-<nanoid> beside dirname(outPath) with mkdirp (which also creates missing output parent directories) and removes it in finally unless keepTmp is true."
+source = "cli.js and index.js"
+revision = "editly 0.14.2"
+read = "cli.js line 76; index.js lines 65-68 and 394-396"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON5 spec schema and CLI constraints: JSON5 specs support outPath, width, height, fps, allowRemoteRequests, defaults (duration, transition, layer, layerType), clips (duration, transition, layers), audioFilePath, backgroundAudioVolume, loopAudio, keepSourceAudio, clipsAudioVolume, outputVolume, audioTracks, audioNorm, customOutputArgs, enableFfmpegLog, verbose, and fast. Undocumented API fields include ffmpegPath, ffprobePath, logTimes, and keepTmp. Custom canvas and fabric layers require a JavaScript function in func, which JSON5 cannot represent, so CLI JSON5 runs always fail with AssertionError: \"func\" must be a function."
+source = "README.md, index.d.ts, index.js, and parseConfig.js"
+revision = "editly 0.14.2"
+read = "README.md lines 103-346; index.d.ts lines 1045-1119; index.js lines 19-46; parseConfig.js lines 21-110"
+
+[[facts]]
+kind = "sourced"
+statement = "Supported CLI layer types: video, audio, detached-audio, image, image-overlay, title, subtitle, title-background, news-title, slide-in-text, fill-color, pause, radial-gradient, linear-gradient, rainbow-colors, gl, and editly-banner. Text layers require non-empty text. Image, audio, video, and gl layers read local files; http/https URLs on media layers require allowRemoteRequests to be true. gl fragmentPath/vertexPath and registerFont fontPath read local files directly."
+source = "parseConfig.js, sources/frameSource.js, sources/glFrameSource.js, and util.js"
+revision = "editly 0.14.2"
+read = "parseConfig.js lines 50-165; sources/frameSource.js lines 26-59; sources/glFrameSource.js lines 16-23; util.js lines 161-169"
+
+[[facts]]
+kind = "sourced"
+statement = "CLI flag quirks and exit-lies gap: (1) cli.js lines 109-121 write params.defaults.transition/duration/layer directly, crashing with TypeError when --json omits defaults and any of --transition-name, --transition-duration, --clip-duration, or --font-path is passed; (2) cli.js line 112 tests if (transitionDuration), so --transition-duration 0 is silently ignored and falls back to 0.5s; (3) --fast overrides width and height to ~250px area and 15fps, masking negative --width; (4) no-machine-output gap: editly prints only human progress and 'Done. Output file can be found at:\\n<path>' on stdout, never JSON."
+source = "cli.js, index.js, and transitions.js"
+revision = "editly 0.14.2"
+read = "cli.js lines 107-138; index.js lines 90-164, 291-401; transitions.js lines 27-62"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and stderr patterns: exit 0 on success; exit 2 when meow shows help (no args, unknown flag, or 'Invalid file for clip <path>' on stderr); exit 1 with 'Caught error ...' on stderr for all other failures (ENOENT, SyntaxError: JSON5:, TypeError reading 'glsl', Invalid layer type, Remote requests are not allowed, 'func' must be a function, gl returned null, ffmpeg ENOENT/EPIPE). Fontconfig and ffmpeg version checks may write WARNING/Fontconfig lines to stderr even on exit 0."
+source = "cli.js, index.js, parseConfig.js, glTransitions.js, ffmpeg.js, and util.js"
+revision = "editly 0.14.2"
+read = "cli.js lines 79-144; glTransitions.js lines 13-15, 35-37; ffmpeg.js lines 17-31; util.js lines 163-172"
+
+[[facts]]
+kind = "sourced"
+statement = "Transitions: editly accepts 'random', 'dummy', directional aliases (directional-left, directional-right, directional-up, directional-down), and 125 case-insensitive gl-transitions shader names from gl-transitions 1.43.x. An unknown name causes gl-transition to throw TypeError: Cannot read properties of undefined (reading 'glsl')."
+source = "transitions.js, glTransitions.js, and installed gl-transitions package"
+revision = "editly 0.14.2"
+read = "transitions.js lines 3-55; glTransitions.js lines 35-37; gl-transitions names list"
+
+[[experiments]]
+command = "editly --version"
+result = "exit 0; stdout: 0.14.2"
+
+[[experiments]]
+command = "editly"
+result = "exit 2; stdout: help text (1573 bytes); stderr: empty"
+
+[[experiments]]
+command = "editly --not-a-real-flag title:Hi"
+result = "exit 2; stdout: help text (1573 bytes); stderr: empty"
+
+[[experiments]]
+command = "editly does-not-exist.mp4 --fast --out out_missing.mp4"
+result = "exit 1; stderr: Caught error Error: ENOENT: no such file or directory, open '.../does-not-exist.mp4'"
+
+[[experiments]]
+command = "editly --json nope.json5"
+result = "exit 1; stderr: Caught error Error: ENOENT: no such file or directory, open '.../nope.json5'"
+
+[[experiments]]
+command = "editly --json bad.json5"
+result = "exit 1; stderr: Caught error SyntaxError: JSON5: invalid character 'j' at 1:10"
+
+[[experiments]]
+command = "editly --json noclips.json5"
+result = "exit 1; stderr: Caught error TypeError: Cannot read properties of undefined (reading 'length')"
+
+[[experiments]]
+command = "editly --fast --transition-name not_a_real_transition --clip-duration 1 --out out_badtr.mp4 title:A title:B"
+result = "exit 1; stderr: Caught error TypeError: Cannot read properties of undefined (reading 'glsl')"
+
+[[experiments]]
+command = "editly --fast --out out_corrupt.mp4 fake.mp4"
+result = "exit 2; stderr: Invalid file for clip fake.mp4"
+
+[[experiments]]
+command = "editly --json remote.json5"
+result = "exit 1; stderr: Caught error AssertionError [ERR_ASSERTION]: Remote requests are not allowed"
+
+[[experiments]]
+command = "env -u DISPLAY -u WAYLAND_DISPLAY editly --fast --clip-duration 1 --out probe-nodisp.mp4 title:Hello"
+result = "exit 1; stderr: Caught error Error: gl returned null, this probably means that some dependencies are not installed. See README."
+
+[[experiments]]
+command = "DISPLAY=:99 editly --fast --clip-duration 1 --out disp99.mp4 title:Hi"
+result = "exit 1; stderr: Caught error Error: gl returned null, this probably means that some dependencies are not installed. See README."
+
+[[experiments]]
+command = "env -u DISPLAY -u WAYLAND_DISPLAY xvfb-run -a editly --fast --clip-duration 1 --out probe-xvfb.mp4 title:Hello"
+result = "exit 0; wrote 15847-byte MP4; stdout ended with Done. Output file can be found at: probe-xvfb.mp4"
+
+[[experiments]]
+command = "editly --json nodef.json5 --fast --transition-name fade --out out_nodef.mp4"
+result = "exit 1; stderr: Caught error TypeError: Cannot set properties of undefined (setting 'transition')"
+
+[[experiments]]
+command = "editly --fast --clip-duration 1 --out out_noext title:Hi"
+result = "exit 1; stderr: Command failed with EPIPE: ffmpeg ... -y out_noext"
+
+[[experiments]]
+command = "editly --fast --clip-duration 1 --font-path no.ttf --out out_nofont.mp4 title:Hi"
+result = "exit 1; stderr: Caught error Error: ENOENT: no such file or directory, lstat '.../no.ttf'"
+
+[[experiments]]
+command = "editly --json canvas.json5 --out out_canvas.mp4"
+result = "exit 1; stderr: Caught error AssertionError [ERR_ASSERTION]: \"func\" must be a function"
+
+[[experiments]]
+command = "editly --json badlayer.json5 --out out_badlayer.mp4"
+result = "exit 1; stderr: Caught error Error: Invalid layer type bogus"
+
+[[experiments]]
+command = "editly --fast --clip-duration 1 --out anim.gif img.png"
+result = "exit 0; ffprobe confirmed format_name=gif codec_name=gif 250x250 duration=1.000000"
+
+[[experiments]]
+command = "editly --out full.mp4 --width 128 --height 96 --fps 10 --clip-duration 1 --transition-name fade --transition-duration 0.3 --keep-source-audio --audio-file-path audio.mp3 --loop-audio --output-volume 0.5 --verbose clip.mp4 img.png title:End"
+result = "exit 0; ffprobe confirmed h264 128x96 10/1 fps + aac audio, duration=2.400000"
+
+[[experiments]]
+command = "editly --fast --clip-duration 1 --out existing.mp4 title:Overwrite </dev/null"
+result = "exit 0; silently overwrote existing.mp4 without prompting"
+
+[[experiments]]
+command = "editly --fast --clip-duration 1 --out=./-dash.mp4 ./-dash.png </dev/null"
+result = "exit 0; wrote 5784-byte ./-dash.mp4"
+
+[[experiments]]
+command = "editly --json subspec/rel.json5 --out out_rel.mp4"
+result = "exit 0; resolved relative image path inside subspec/rel.json5 against caller CWD"

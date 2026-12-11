@@ -1,0 +1,243 @@
+skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+# --- Primary clip and JSON5 authoring jobs ---
+
+[[jobs]]
+id = "compose-default"
+source = "editly"
+flags = []
+class = "command"
+command = "editly compose"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_compose_render_test.go:10"
+
+[[jobs]]
+id = "compose-out"
+source = "editly"
+flags = ["--out"]
+class = "command"
+command = "editly compose"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_compose_render_test.go:24"
+
+[[jobs]]
+id = "compose-audio-font"
+source = "editly"
+flags = ["--audio-file-path", "--font-path"]
+class = "command"
+command = "editly compose"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_compose_render_test.go:38"
+
+[[jobs]]
+id = "render-json"
+source = "editly"
+flags = ["--json"]
+class = "command"
+command = "editly render"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_compose_render_test.go:63"
+
+[[jobs]]
+id = "render-json-out"
+source = "editly"
+flags = ["--json", "--out"]
+class = "command"
+command = "editly render"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_compose_render_test.go:85"
+
+# --- Tuning flags shared across editly runs ---
+
+[[jobs]]
+id = "tuning-transition-name"
+source = "editly"
+flags = ["--transition-name"]
+class = "internal"
+wave = 1
+use = "select default transition shader between clips"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:24"
+
+[[jobs]]
+id = "tuning-transition-duration"
+source = "editly"
+flags = ["--transition-duration"]
+class = "internal"
+wave = 1
+use = "set default transition overlap duration in seconds"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:31"
+
+[[jobs]]
+id = "tuning-clip-duration"
+source = "editly"
+flags = ["--clip-duration"]
+class = "internal"
+wave = 1
+use = "set default duration in seconds for image and title clips"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:41"
+
+[[jobs]]
+id = "tuning-width"
+source = "editly"
+flags = ["--width"]
+class = "internal"
+wave = 1
+use = "set output video width in pixels"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:53"
+
+[[jobs]]
+id = "tuning-height"
+source = "editly"
+flags = ["--height"]
+class = "internal"
+wave = 1
+use = "set output video height in pixels"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:59"
+
+[[jobs]]
+id = "tuning-fps"
+source = "editly"
+flags = ["--fps"]
+class = "internal"
+wave = 1
+use = "set output video frame rate in frames per second"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:66"
+
+[[jobs]]
+id = "tuning-loop-audio"
+source = "editly"
+flags = ["--loop-audio"]
+class = "internal"
+wave = 1
+use = "loop the background audio track to cover video length"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:78"
+
+[[jobs]]
+id = "tuning-keep-source-audio"
+source = "editly"
+flags = ["--keep-source-audio"]
+class = "internal"
+wave = 1
+use = "preserve source audio tracks from input video clips"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:85"
+
+[[jobs]]
+id = "tuning-output-volume"
+source = "editly"
+flags = ["--output-volume"]
+class = "internal"
+wave = 1
+use = "adjust final mixed audio output volume"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:91"
+
+[[jobs]]
+id = "tuning-allow-remote-requests"
+source = "editly"
+flags = ["--allow-remote-requests"]
+class = "internal"
+wave = 1
+use = "allow http and https media URLs in clips and specs"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:122"
+
+[[jobs]]
+id = "tuning-fast"
+source = "editly"
+flags = ["--fast"]
+class = "internal"
+wave = 1
+use = "render a quick low-resolution 15fps preview"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:128"
+
+[[jobs]]
+id = "tuning-verbose"
+source = "editly"
+flags = ["--verbose"]
+class = "internal"
+wave = 1
+use = "enable detailed editly frame and ffmpeg diagnostic logging"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "0.14.2"
+evidence = "providers/editly/live_tuning_test.go:134"
+
+# --- Out-of-scope tool upkeep and short flag aliases ---
+
+[[jobs]]
+id = "upkeep-help"
+source = "editly"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-version"
+source = "editly"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "alias-fast"
+source = "editly"
+flags = ["-f"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-verbose"
+source = "editly"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "duplicate"
