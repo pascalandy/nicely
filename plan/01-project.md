@@ -23,7 +23,7 @@
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E09, D004
+Next IDs: E09, D005
 
 ## Waves
 
@@ -32,6 +32,8 @@ Next IDs: E09, D004
 | W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | active | [W26](waves/W26-local-logging-foundation.md) |
 | W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | planned | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |
-| W29 | canadian-french | Traduire `ncly`, le SDK et les providers officiels livrés en français canadien (`fr-CA`) avec parité de catalogues et contrat agent inchangé | proposed | [W29](waves/W29-canadian-french.md) |
+| W29 | languages | Établir la base i18n multilingue et les contrôles CLDR mécaniques, puis livrer `fr-CA` dans core, le SDK et les providers officiels livrés sans altérer le contrat agent | proposed | [W29](waves/W29-languages.md) |
 | W30 | aur-package | Publier le paquet AUR `ncly-bin` à chaque release GoReleaser et vérifier son installation et sa complétion bash sur Omarchy | proposed | [W30](waves/W30-aur-package.md) |
+| W31 | more-languages | Livrer les sept langues latines et cyrilliques (`es`, `pt-BR`, `de`, `it`, `tr`, `id`, `ru`) sur la base i18n de `W29` sans altérer le contrat agent | proposed | [W31](waves/W31-more-languages.md) |
+| W32 | cjk-languages | Livrer les quatre langues CJK (`zh-Hans`, `zh-Hant`, `ja`, `ko`) sur la base i18n de `W29` avec rendu double largeur vérifié et contrat agent inchangé | proposed | [W32](waves/W32-cjk-languages.md) |
 | W801 | custom-providers | Concevoir et livrer les providers personnalisés dans `~/.config/nicely/providers/<name>/` (bande de stationnement `W8xx`) | proposed | [W801](waves/W801-custom-providers.md) |
