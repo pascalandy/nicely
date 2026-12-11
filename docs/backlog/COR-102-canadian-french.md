@@ -1,7 +1,7 @@
 ---
 id: COR-102
 core: "Canadian French"
-state: "Parked. Tracked in plan/waves/W29-languages.md (fr-CA) and W31/W32 (11 more languages). Later: catalog folders"
+state: "Parked. Tracked in plan/waves/W29-i18n.md (fr-CA) and W31/W32 (11 more languages). Later: catalog folders"
 ---
 
 # COR-102 Canadian French
