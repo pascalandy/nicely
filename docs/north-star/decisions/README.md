@@ -74,7 +74,7 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D066](D066-refuse-unreadable-variables.md) | Refuse a variable or a language that ncly cannot read |
 | [D067](D067-share-verification-rules.md) | Share verification rules and keep extension facts |
 | [D068](D068-verification-map.md) | Map each check to an owner and a level |
-| [D069](D069-recorded-sessions.md) | Record the sessions of authors and reviewers |
+| [D069](D069-recorded-sessions.md) | Record the sessions of authors and reviewers (retired 2026-12-10) |
 | [D070](D070-provider.md) | Call each tool that Nicely distills a provider |
 | [D071](D071-tool-named-providers.md) | Name a provider after its tool |
 | [D072](D072-provider-languages.md) | Write core in Go, and a provider in Go or in TypeScript with Effect |

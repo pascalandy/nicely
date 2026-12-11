@@ -5,7 +5,7 @@ This file routes an agent to the rules for changing Nicely.
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
-2. Check [plan/01-project.md](plan/01-project.md) for the active wave (`W26`), or run `just next` for legacy cards.
+2. Check [plan/01-project.md](plan/01-project.md) for the active wave, or run `just next` for legacy cards.
 3. Read your brief or card links. Take rules only from files linked here or in your task, never `docs/archived/`.
 
 ## Find what you need

@@ -42,7 +42,7 @@ The video-convert adoption proved the loop on a provider that already existed.
 - The [`nicely-provider-template` skill](../../template/.agents/skills/nicely-provider-template/SKILL.md) of the new repository drives the work: intake, spec, a scenario that fails first, rounds, independent review, readiness review, and `just finish`
 - When the template, the contract, or the SDK stops the agent, it opens an issue in this repository and links it in Epic 19. The issue has the label `2-type:bug` or `2-type:task`
 - Nobody edits Nicely by hand to unblock the build
-- The pull request names the author session and the reviewer session. [D069](../north-star/decisions/D069-recorded-sessions.md) designs their capture, and #451 will enforce it
+- The pull request names the author session and the reviewer session. [D069](../north-star/decisions/D069-recorded-sessions.md) designed their capture; enforcement via #451 was retired with D069
 
 ## Cards
 

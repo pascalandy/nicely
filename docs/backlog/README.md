@@ -34,7 +34,7 @@ state: "Ready. Next card is the dry-run lock fix. Shipped by M13 and M16"
 ---
 ```
 
-Planning an idea gives it the next free 1xx ID in that plan-only pull request.
+Planning an idea now adds a wave to [plan/01-project.md](../../plan/01-project.md) instead of assigning a 1xx ID.
 Only an item without done cards can be renumbered.
 
 A 1xx item's body uses Demo, optional Scope, Open questions, Cards, optional After, and Later.
@@ -63,6 +63,8 @@ XT-107 is also an exception: its cards prove the template on a new provider, so 
 A pull request here sets each of them to done, as [Cards](#cards) says.
 
 ## Make an item ready
+
+Legacy procedure for queued backlog items. New planning adds a wave in [plan/01-project.md](../../plan/01-project.md).
 
 When `just next` names a Planned item with open questions, make it ready.
 [dev-preferences.md](../north-star/dev-preferences.md#merge-after-an-independent-review) says how many pull requests this takes.

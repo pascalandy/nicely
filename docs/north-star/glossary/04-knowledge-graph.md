@@ -196,7 +196,8 @@ core:transcriptProvider agent:ships ex:transcriptSkill .
 
 ### Sources
 
-- Items and cards: `docs/backlog/`, read with `just status` and `just next`
+- Active waves: `plan/01-project.md` (Rolling Wave Planning)
+- Legacy items and cards: `docs/backlog/`, read with `just status` and `just next`
 
 ### Facts
 

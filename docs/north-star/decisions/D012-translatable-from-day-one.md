@@ -4,7 +4,7 @@ Decided 2026-10-05. Core uses go-i18n catalogs with descriptions. Extensions own
 
 [plan/01-project.md](../../../plan/01-project.md) expands translation to 12 languages across `W29` (`fr-CA`), `W31` (7 Latin and Cyrillic languages), and `W32` (4 CJK languages).
 
-A catalog test compares entries with `en`. Today it requires `one` beside `other` when `other` reads `Count` or `N`. `W29` upgrades that check to per-language CLDR plural forms, template placeholder parity, and untranslated-entry detection.
+A catalog test compares entries with `en`. Today it requires `one` beside `other` when `other` reads `Count` or `N`. `W29` upgrades that check to per-language CLDR plural rules, placeholder parity on the union of forms, and untranslated detection. In `go-i18n` v2, `W29` accepts omitted Romance `many` forms through the `other` fallback. Russian requires `one`, `few`, `many`, and `other`; CJK and Indonesian use `other` only.
 
 **Why.** Early translation avoids revisiting every string and format. A pseudo-locale exposes missing strings and truncated layouts. Per-language CLDR plural checks catch missing forms such as Russian `few` and `many`, and accept `other`-only languages such as Japanese.
 

@@ -15,6 +15,7 @@ state: "Parked. Tracked in plan/waves/W29-i18n.md (fr-CA) and W31/W32 (11 more l
 Translate core's catalog, the SDK's catalog, and the catalogs of first-party providers that have actually shipped when this item starts.
 Parked commands and specifications require no translation.
 Keep the existing catalog parity requirement unchanged.
+[D004](../../plan/decisions.md) supersedes the legacy parity sentence above and the More languages section below through waves W29, W31, and W32.
 Later items add their own `fr-CA` entries as they go.
 Each command's scenarios have run once under the pseudo-locale since M00, so most missing strings surfaced in the milestone that added them.
 

@@ -69,6 +69,6 @@ Video-convert adopted the loop through [COR-104-T10](backlog/COR-104-verificatio
 Its signoff and release passed on 2026-11-04. Pascal's UAT and the gate review remain pending under COR-104's After.
 
 Active planning converged into [plan/01-project.md](../plan/01-project.md) under Rolling Wave Planning.
-Wave `W26` (`local-logging-foundation`) is active, and `W27` (`outbound-telemetry-worker`) is planned.
+Check `plan/01-project.md` for the active, planned, proposed, and `W8xx` waves.
 [COR-106](backlog/COR-106-looks-themes.md), [COR-102](backlog/COR-102-canadian-french.md), and [COR-105](backlog/COR-105-aur-package.md) are parked as proposed waves `W28`, `W29`, and `W30`.
-Proposed waves `W31` and `W32` expand translation to 12 languages total, and [COR-642](backlog/COR-642-custom-providers.md) sits in the `W8xx` band as `W801`.
+Waves `W29`, `W31`, and `W32` cover 12 languages, and [COR-642](backlog/COR-642-custom-providers.md) sits in the `W8xx` band as `W801`.
