@@ -121,6 +121,8 @@ func exportTimeline(r *request) execution {
 	}
 	r.output = output
 	r.outKind = outputSingle
+	r.requiredExt = formatExt
+	r.exportFormat = exportOpts.Format
 	r.dryRunExtra = fields{"inputs": inputs, "format": exportOpts.Format}
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		res, err := c.Export(ctx, inputs, output, exportOpts, editOpts, timeout)

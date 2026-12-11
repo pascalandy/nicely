@@ -67,14 +67,36 @@ func validateSampleRate(value string) error {
 		raw = strings.TrimSpace(numStr)
 	}
 	n, err := strconv.ParseFloat(raw, 64)
-	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) {
-		return &UsageError{Name: "sample-rate", HintKey: "sample_rate", Reason: "sample-rate must be a number with optional Hz or kHz"}
+	if !isPlainDecimal(raw) || err != nil || math.IsNaN(n) || math.IsInf(n, 0) {
+		return &UsageError{Name: "sample-rate", HintKey: "sample_rate", Reason: "sample-rate must be a decimal number with optional Hz or kHz"}
 	}
 	hz := n * mult
 	if hz < 100 || hz > 768000 {
 		return &UsageError{Name: "sample-rate", HintKey: "sample_rate", Reason: "sample-rate must be between 100 and 768000 Hz"}
 	}
 	return nil
+}
+
+func isPlainDecimal(s string) bool {
+	if s == "" {
+		return false
+	}
+	digits := 0
+	dots := 0
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c >= '0' && c <= '9' {
+			digits++
+		} else if c == '.' {
+			dots++
+			if dots > 1 {
+				return false
+			}
+		} else {
+			return false
+		}
+	}
+	return digits > 0
 }
 
 func validateMarker(spec string) error {
@@ -86,7 +108,7 @@ func validateMarker(spec string) error {
 		return &UsageError{Name: "marker", HintKey: "marker", Reason: "marker time must not be empty"}
 	}
 	if len(parts) >= 3 {
-		if color := strings.TrimSpace(parts[2]); color != "" && !slices.Contains(markerColors, color) {
+		if color := strings.TrimSpace(parts[2]); color != "" && !slices.Contains(markerColors, strings.ToLower(color)) {
 			return &UsageError{Name: "marker", HintKey: "marker", Reason: "unknown marker color: " + color}
 		}
 	}
@@ -121,14 +143,15 @@ func validatePositiveRational(name, hintKey, value string) error {
 	if numStr, denStr, isFrac := strings.Cut(value, "/"); isFrac {
 		num, nErr := strconv.ParseFloat(numStr, 64)
 		den, dErr := strconv.ParseFloat(denStr, 64)
-		if nErr != nil || dErr != nil || num <= 0 || den <= 0 || math.IsNaN(num) || math.IsNaN(den) {
-			return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a positive number or fraction"}
+		if nErr != nil || dErr != nil || num <= 0 || den <= 0 ||
+			math.IsNaN(num) || math.IsNaN(den) || math.IsInf(num, 0) || math.IsInf(den, 0) {
+			return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a finite positive number or fraction"}
 		}
 		return nil
 	}
 	n, err := strconv.ParseFloat(value, 64)
 	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) || n <= 0 {
-		return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a positive number"}
+		return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a finite positive number"}
 	}
 	return nil
 }

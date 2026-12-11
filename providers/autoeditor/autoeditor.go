@@ -124,6 +124,12 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	if r.output != "" {
 		facts = append(facts, tui.Fact{Label: p.T("autoeditor.confirm.output"), Value: display(r.output)})
 	}
+	if len(r.staleCandidates) > 0 {
+		facts = append(facts, tui.Fact{
+			Label: p.T("autoeditor.confirm.delete_clips"),
+			Value: display(strings.Join(r.staleCandidates, ", ")),
+		})
+	}
 	if len(r.sidecarTargets) > 0 {
 		facts = append(facts, tui.Fact{
 			Label: p.T("autoeditor.confirm.sidecars"),

@@ -49,7 +49,7 @@ func ValidateExecutableFile(path, field string) error {
 	return nil
 }
 
-// ResolveExecutablePath resolves an executable path POSIX symlink-first to an absolute path.
+// ResolveExecutablePath resolves an executable path against the physical working directory.
 func ResolveExecutablePath(path, field string) (string, error) {
 	if err := ValidateExecutableFile(path, field); err != nil {
 		return "", err
@@ -58,15 +58,18 @@ func ResolveExecutablePath(path, field string) (string, error) {
 	if dir == "" {
 		dir = "."
 	}
+	if !filepath.IsAbs(dir) {
+		cwd, err := unix.Getwd()
+		if err != nil {
+			return "", &UsageError{Name: field, HintKey: "executable", Reason: "could not determine working directory"}
+		}
+		dir = joinDirBase(cwd, dir)
+	}
 	realDir, err := filepath.EvalSymlinks(dir)
 	if err != nil {
 		return "", &UsageError{Name: field, HintKey: "executable", Reason: "could not resolve executable directory"}
 	}
-	absDir, err := filepath.Abs(realDir)
-	if err != nil {
-		return "", &UsageError{Name: field, HintKey: "executable", Reason: "could not resolve absolute executable path"}
-	}
-	return joinDirBase(absDir, base), nil
+	return joinDirBase(realDir, base), nil
 }
 
 // ResolveOutputTarget resolves symlinks POSIX-first without Clean/Abs/Join beforehand.
@@ -96,7 +99,7 @@ func ResolveOutputTarget(path, field string) (ResolvedTarget, error) {
 		return ResolvedTarget{}, invalidDir
 	}
 	if err := unix.Access(realDir, unix.W_OK|unix.X_OK); err != nil {
-		return ResolvedTarget{}, invalidDir
+		return ResolvedTarget{}, &UsageError{Name: field, HintKey: "output_writable", Reason: "output directory is not writable"}
 	}
 	canonical := joinDirBase(realDir, base)
 	info, err := os.Stat(canonical)

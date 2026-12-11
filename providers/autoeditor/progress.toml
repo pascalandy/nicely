@@ -80,15 +80,59 @@ tool_version = "31.12.0"
 evidence = "providers/autoeditor/live_inspect_test.go:42"
 
 [[jobs]]
-id = "levels"
+id = "levels-default"
 source = "levels"
+flags = []
 class = "command"
 wave = 1
 status = "tested"
 command = "autoeditor levels"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:48"
+evidence = "providers/autoeditor/live_inspect_test.go:55"
+
+[[jobs]]
+id = "levels-motion"
+source = "levels"
+flags = ["--edit"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor levels"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:62"
+
+[[jobs]]
+id = "levels-display"
+source = "levels"
+flags = ["--display"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor levels"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:69"
+
+[[jobs]]
+id = "levels-tuning"
+source = "levels"
+flags = ["--timebase", "--no-cache"]
+class = "internal"
+use = "set analysis timebase and bypass levels cache"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:76"
+
+[[jobs]]
+id = "levels-help"
+source = "levels"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
 
 [[jobs]]
 id = "subdump"
@@ -99,7 +143,7 @@ status = "tested"
 command = "autoeditor subdump"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:59"
+evidence = "providers/autoeditor/live_inspect_test.go:82"
 
 [[jobs]]
 id = "cache-list"
@@ -110,7 +154,7 @@ status = "tested"
 command = "autoeditor cache list"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:91"
+evidence = "providers/autoeditor/live_inspect_test.go:114"
 
 [[jobs]]
 id = "cache-clean"
@@ -121,7 +165,7 @@ status = "tested"
 command = "autoeditor cache clear"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:104"
+evidence = "providers/autoeditor/live_inspect_test.go:127"
 
 [[jobs]]
 id = "cache-clear"
@@ -199,7 +243,7 @@ status = "tested"
 command = "autoeditor preview"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:66"
+evidence = "providers/autoeditor/live_inspect_test.go:89"
 
 [[jobs]]
 id = "edit-default"
@@ -441,7 +485,7 @@ wave = 1
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:201"
+evidence = "providers/autoeditor/live_render_test.go:234"
 
 # --- Out of scope: synonyms, interactive, and tool upkeep ---
 

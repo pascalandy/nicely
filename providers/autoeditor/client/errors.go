@@ -98,6 +98,7 @@ var stderrPatterns = []struct {
 		return strings.HasPrefix(s, "Error! Unknown option:") ||
 			strings.HasPrefix(s, "Error! Invalid number:") ||
 			strings.HasPrefix(s, "Error! Rational cannot be zero:") ||
+			strings.HasPrefix(s, "Error! Rational cannot have a zero denominator:") ||
 			strings.HasPrefix(s, "Error! Failed to rational:") ||
 			strings.Contains(s, " needs argument, got option:") ||
 			strings.Contains(s, " has too few arguments") ||

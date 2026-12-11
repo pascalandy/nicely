@@ -34,7 +34,7 @@ type AudioStream struct {
 // SubtitleStream represents one subtitle stream in `auto-editor info --json`.
 type SubtitleStream struct {
 	Duration float64 `json:"duration"`
-	CodecID  int     `json:"codecId"`
+	CodecID  int     `json:"codec_id"`
 	Lang     string  `json:"lang"`
 }
 
@@ -61,12 +61,12 @@ type rawContainerInfo struct {
 }
 
 type rawMediaInfo struct {
-	Type                *string           `json:"type"`
-	RecommendedTimebase *string           `json:"recommendedTimebase"`
-	Video               *[]VideoStream    `json:"video"`
-	Audio               *[]AudioStream    `json:"audio"`
-	Subtitle            *[]SubtitleStream `json:"subtitle"`
-	Container           *rawContainerInfo `json:"container"`
+	Type                *string              `json:"type"`
+	RecommendedTimebase *string              `json:"recommendedTimebase"`
+	Video               *[]rawVideoStream    `json:"video"`
+	Audio               *[]rawAudioStream    `json:"audio"`
+	Subtitle            *[]rawSubtitleStream `json:"subtitle"`
+	Container           *rawContainerInfo    `json:"container"`
 }
 
 // InfoMedia inspects one or more media files and absorbs the exit-lies gap.
@@ -109,13 +109,25 @@ func (c *Client) InfoMedia(ctx context.Context, files []string) ([]MediaInfo, er
 			entry.Container == nil || entry.Container.Duration == nil || entry.Container.Bitrate == nil {
 			return nil, malformed("info JSON")
 		}
+		videoStreams, err := decodeVideoStreams(*entry.Video)
+		if err != nil {
+			return nil, err
+		}
+		audioStreams, err := decodeAudioStreams(*entry.Audio)
+		if err != nil {
+			return nil, err
+		}
+		subtitleStreams, err := decodeSubtitleStreams(*entry.Subtitle)
+		if err != nil {
+			return nil, err
+		}
 		results = append(results, MediaInfo{
 			Path:                orig,
 			Type:                *entry.Type,
 			RecommendedTimebase: *entry.RecommendedTimebase,
-			Video:               *entry.Video,
-			Audio:               *entry.Audio,
-			Subtitle:            *entry.Subtitle,
+			Video:               videoStreams,
+			Audio:               audioStreams,
+			Subtitle:            subtitleStreams,
 			Container: ContainerInfo{
 				Duration: *entry.Container.Duration,
 				Bitrate:  *entry.Container.Bitrate,

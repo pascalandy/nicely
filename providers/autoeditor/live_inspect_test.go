@@ -45,15 +45,38 @@ func TestLiveInspectCommands(t *testing.T) {
 	liveEqual(t, descs.Files[0].Description, "nicely live clip")
 	liveEqual(t, descs.Files[1].HasDescription, false)
 
-	lvl := liveDecode[client.LevelsResult](t, r.autoeditor(t, "levels", clip, "--edit", "audio", "--timebase", "10", "--display", "float", "--no-cache"))
-	liveEqual(t, lvl.Display, "float")
-	if len(lvl.Values) < 20 {
-		t.Fatalf("expected per-frame level values, got %d", len(lvl.Values))
+	lvlTmp := r.path("levels-tmp")
+	if err := os.MkdirAll(lvlTmp, 0o700); err != nil {
+		t.Fatal(err)
 	}
-	lvlD16 := liveDecode[client.LevelsResult](t, r.autoeditor(t, "levels", clip, "--edit", "audio", "--timebase", "10", "--display", "d16", "--no-cache"))
+	lvlEnv := []string{"TMPDIR=" + lvlTmp}
+
+	// levels-default: no flags.
+	lvlDef := liveDecode[client.LevelsResult](t, r.autoeditorEnv(t, lvlEnv, "levels", clip))
+	liveEqual(t, lvlDef.Method, "audio")
+	if len(lvlDef.Values) < 60 {
+		t.Fatalf("expected default per-frame level values, got %d", len(lvlDef.Values))
+	}
+
+	// levels-motion: --edit motion.
+	lvlMotion := liveDecode[client.LevelsResult](t, r.autoeditorEnv(t, lvlEnv, "levels", clip, "--edit", "motion"))
+	liveEqual(t, lvlMotion.Method, "motion")
+	if len(lvlMotion.Values) < 60 {
+		t.Fatalf("expected motion level values, got %d", len(lvlMotion.Values))
+	}
+
+	// levels-display: --display d16.
+	lvlD16 := liveDecode[client.LevelsResult](t, r.autoeditorEnv(t, lvlEnv, "levels", clip, "--display", "d16"))
 	liveEqual(t, lvlD16.Display, "d16")
-	if len(lvlD16.Values) < 20 {
+	if len(lvlD16.Values) < 60 {
 		t.Fatalf("expected d16 level values, got %d", len(lvlD16.Values))
+	}
+
+	// levels-tuning: --timebase and --no-cache.
+	lvlTune := liveDecode[client.LevelsResult](t, r.autoeditor(t, "levels", clip, "--timebase", "10", "--no-cache"))
+	liveEqual(t, lvlTune.Timebase, "10")
+	if len(lvlTune.Values) < 20 {
+		t.Fatalf("expected timebase 10 level values, got %d", len(lvlTune.Values))
 	}
 
 	subs := liveDecode[struct{ Files []client.SubdumpFile }](t, r.autoeditor(t, "subdump", subClip))

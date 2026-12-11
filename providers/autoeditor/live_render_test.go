@@ -141,16 +141,49 @@ func TestLiveEditURLAndLicenseKey(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// edit-url: all row flags in one call using bare relative shim name.
+	// edit-url: all row flags in one call using bare relative shim name and render template.
 	outURL := r.path("from_url.mp4")
 	urlRes := liveDecode[client.EditResult](t, r.autoeditor(t,
 		"edit-url", "https://example.invalid/sample",
 		"--yt-dlp-location", "fake-ytdlp.sh",
-		"--output-format", "dl.%(ext)s",
+		"--output-format", "render.%(ext)s",
 		"--output", outURL,
 	))
 	liveEqual(t, urlRes.Output, outURL)
 	assertValidMedia(t, r, outURL)
+
+	// Symlinked working directory resolves relative --yt-dlp-location physically, not via $PWD.
+	symRoot := r.path("symcwd")
+	physSub := filepath.Join(symRoot, "real", "sub")
+	physBin := filepath.Join(symRoot, "real", "bin")
+	decoyBin := filepath.Join(symRoot, "bin")
+	for _, d := range []string{physSub, physBin, decoyBin} {
+		if err := os.MkdirAll(d, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(physBin, "yt"), []byte(shimBody), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	decoyHit := filepath.Join(symRoot, "decoy.hit")
+	if err := os.WriteFile(filepath.Join(decoyBin, "yt"), []byte("#!/bin/sh\necho decoy > '"+decoyHit+"'\nexit 1\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	cwdLink := filepath.Join(symRoot, "link")
+	liveSymlink(t, filepath.Join("real", "sub"), cwdLink)
+	symRun := liveRun{ctx: r.ctx, dir: cwdLink}
+	symOut := r.path("from_symcwd.mp4")
+	symRes := liveDecode[client.EditResult](t, symRun.autoeditorEnv(t,
+		[]string{"PWD=" + cwdLink},
+		"edit-url", "https://example.invalid/sym",
+		"--yt-dlp-location", "../bin/yt",
+		"--output", symOut,
+	))
+	liveEqual(t, symRes.Output, symOut)
+	assertValidMedia(t, r, symOut)
+	if _, err := os.Stat(decoyHit); !os.IsNotExist(err) {
+		t.Fatalf("logical decoy yt-dlp ran instead of physical executable")
+	}
 
 	badShim := r.path("fail-ytdlp.sh")
 	if err := os.WriteFile(badShim, []byte("#!/bin/sh\necho 'ERROR: download failed' >&2\nexit 1\n"), 0o700); err != nil {

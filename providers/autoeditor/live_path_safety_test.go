@@ -40,9 +40,11 @@ func TestLiveDryRunDoesNotMutate(t *testing.T) {
 		})
 	}
 
-	// Timeline export extensions are refused in edit (both dry-run and run).
+	// Timeline export extensions are refused in edit, and media extensions in export.
 	r.fail(t, "USAGE_INVALID", 2, "edit", clip, "--output", r.path("bad.v3"), "--dry-run")
 	r.fail(t, "USAGE_INVALID", 2, "edit", clip, "--output", r.path("bad.xml"))
+	r.fail(t, "USAGE_INVALID", 2, "export", clip, "--format", "premiere", "--output", r.path("bad.mp4"), "--dry-run")
+	r.fail(t, "USAGE_INVALID", 2, "export", clip, "--format", "premiere", "--output", r.path("bad.mp4"))
 }
 
 func TestLiveStagedWriteModeAndSymlink(t *testing.T) {
@@ -76,26 +78,44 @@ func TestLiveStagedWriteModeAndSymlink(t *testing.T) {
 	liveCheckLink(t, dangling, relTarget)
 	assertValidMedia(t, r, r.path(relTarget))
 
-	// Forced clip-sequence requires confirmation and removes stale higher-numbered clips.
+	// Forced clip-sequence deletes only stale contiguous 0-based clips, keeping non-contiguous user files.
 	staleBase := r.path("stale.mp4")
 	for i := range 6 {
 		if err := os.WriteFile(r.path(fmt.Sprintf("stale-%d.mp4", i)), []byte("old"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
+	userFile := r.path("stale-2024.mp4")
+	if err := os.WriteFile(userFile, []byte("precious user data"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	drySeq := liveDecode[struct {
-		ExistingFiles        []string `json:"existing_files"`
-		ConfirmationRequired bool     `json:"confirmation_required"`
+		PendingChecks        []pendingCheck `json:"pending_checks"`
+		ExistingFiles        []string       `json:"existing_files"`
+		ConfirmationRequired bool           `json:"confirmation_required"`
 	}](t, r.autoeditor(t, "clip-sequence", clip, "--output", staleBase, "--dry-run"))
 	liveEqual(t, drySeq.ConfirmationRequired, true)
-	liveEqual(t, len(drySeq.ExistingFiles), 6)
+	liveEqual(t, len(drySeq.ExistingFiles), 7)
+	foundStaleCheck := false
+	for _, check := range drySeq.PendingChecks {
+		if check.ID == "autoeditor.stale_clips" {
+			foundStaleCheck = true
+		}
+	}
+	if !foundStaleCheck {
+		t.Fatalf("missing autoeditor.stale_clips pending check: %#v", drySeq.PendingChecks)
+	}
 	r.fail(t, "CONFIRMATION_REQUIRED", 2, "clip-sequence", clip, "--output", staleBase)
 	seqRes := liveDecode[client.ClipSequenceResult](t, r.autoeditor(t, "clip-sequence", clip, "--output", staleBase, "--force"))
 	liveEqual(t, len(seqRes.Files), 2)
+	liveEqual(t, len(seqRes.Removed), 4)
 	for i := 2; i < 6; i++ {
 		if _, err := os.Stat(r.path(fmt.Sprintf("stale-%d.mp4", i))); !os.IsNotExist(err) {
 			t.Fatalf("stale clip stale-%d.mp4 remained after forced clip-sequence", i)
 		}
+	}
+	if got, err := os.ReadFile(userFile); err != nil || string(got) != "precious user data" {
+		t.Fatalf("unrelated user file stale-2024.mp4 was modified or deleted: %v %q", err, got)
 	}
 
 	// Staged directories must be removed after a failed render.
@@ -128,6 +148,13 @@ func TestLiveSymlinkParentAndSidecarSafety(t *testing.T) {
 	dashOut := r.path("from_dash.mp4")
 	r.autoeditor(t, "edit", "--output", dashOut, "--", "-dash.mp4")
 	assertValidMedia(t, r, dashOut)
+
+	// Output inside a relative directory starting with '--' stages safely.
+	if err := os.MkdirAll(r.path("--dir"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	r.autoeditor(t, "edit", clip, "--output=--dir/o.mp4")
+	assertValidMedia(t, r, r.path("--dir/o.mp4"))
 
 	// Directory symlink `..` alias must not overwrite input.
 	if err := os.MkdirAll(r.path("tree/sub"), 0o700); err != nil {

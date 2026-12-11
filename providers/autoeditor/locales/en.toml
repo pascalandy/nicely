@@ -376,6 +376,14 @@ other = "Confirm overwriting existing files or clearing cache without prompting"
 description = "Confirmation prompt when an output file already exists."
 other = "Overwrite existing output files?"
 
+["autoeditor.confirm.clip_sequence"]
+description = "Confirmation prompt when clip-sequence will overwrite existing clips and delete extra higher-numbered clips."
+other = "Overwrite existing clips and delete extra higher-numbered clips from the prior sequence?"
+
+["autoeditor.confirm.delete_clips"]
+description = "Label for existing contiguous clips that may be overwritten or deleted."
+other = "Existing clips (extra clips deleted)"
+
 ["autoeditor.confirm.cache_clear"]
 description = "Confirmation prompt when clearing the auto-editor cache."
 other = "Delete all cached auto-editor entries?"
@@ -419,6 +427,10 @@ other = "Confirm overwriting existing files or deleting cache entries"
 ["autoeditor.pending.sidecars"]
 description = "Dry-run pending check message when sibling subtitle sidecars will also be written."
 other = "Write retimed sibling subtitle sidecars beside the output"
+
+["autoeditor.pending.stale_clips"]
+description = "Dry-run pending check message when forced clip-sequence may delete extra clips from the prior sequence."
+other = "Overwrite existing numbered clips and delete extra higher-numbered clips from the prior sequence"
 
 ["autoeditor.pending.download"]
 description = "Dry-run pending check message for downloading media from a URL."
@@ -619,6 +631,10 @@ other = "Choose a regular local output file path, not a directory or '-'."
 description = "Hint when the output parent directory does not exist."
 other = "Create the parent directory first or choose an existing folder."
 
+["autoeditor.hint.output_writable"]
+description = "Hint when the output parent directory exists but is not writable."
+other = "Choose a folder you can write to, or change its permissions."
+
 ["autoeditor.hint.distinct_input_output"]
 description = "Hint when output aliases an input file."
 other = "Choose an output path distinct from every input file and its subtitle sidecars."
@@ -634,6 +650,10 @@ other = "Use a supported container extension such as mp4, mkv, mov, or wav."
 ["autoeditor.hint.media_extension"]
 description = "Hint when a timeline export extension is passed to a media render command."
 other = "Use a media extension such as .mp4 or .mkv, or run `ncly autoeditor export` for timeline files."
+
+["autoeditor.hint.export_extension"]
+description = "Hint when an export output filename does not use the format extension."
+other = "Use the {{.Ext}} extension for {{.Format}} exports."
 
 ["autoeditor.hint.sample_rate"]
 description = "Hint for an invalid sample rate."
@@ -717,7 +737,7 @@ other = "Use a filename template without directory separators, such as download.
 
 ["autoeditor.hint.timeout"]
 description = "Hint for an invalid timeout duration."
-other = "Pass a positive duration such as 30s, 2m, or a number of seconds."
+other = "Pass a positive duration up to 24h, such as 30s, 5m, or a number of seconds."
 
 ["autoeditor.error.runtime"]
 description = "Generic runtime failure message."

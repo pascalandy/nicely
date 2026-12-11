@@ -54,14 +54,18 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	if dlTemplate == "" {
 		dlTemplate = "download.%(ext)s"
 	}
-	stagedDownload := stage.path(dlTemplate)
+	dlDir := stage.path("dl")
+	if err := os.Mkdir(dlDir, 0o700); err != nil {
+		return EditResult{}, &RuntimeError{Reason: "could not create download staging directory"}
+	}
+	stagedDownload := joinDirBase(dlDir, dlTemplate)
 	stagedPath := stage.path("render" + ext)
 
-	args := []string{rawURL, "--output-format", stagedDownload}
-	args = pairArg(args, "--yt-dlp-location", ytDlpPath)
+	args := []string{rawURL, "--output-format", safeFileArg(stagedDownload)}
+	args = pairArg(args, "--yt-dlp-location", safeFileArg(ytDlpPath))
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
-	args = append(args, "--output", stagedPath)
+	args = append(args, "--output", safeFileArg(stagedPath))
 	_, warnings, err := c.invoke(ctx, invokeOpts{input: rawURL, output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return EditResult{}, err

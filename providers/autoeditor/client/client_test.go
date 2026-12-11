@@ -65,6 +65,7 @@ func TestMapExitPatternsAndFallback(t *testing.T) {
 		{"bad sample rate unit", 1, "Error! Unknown unit: 'k'\n", string(contract.UsageInvalid)},
 		{"bad marker color", 1, "Error! --marker color must be one of: blue, red; got 'bogus'\n", string(contract.UsageInvalid)},
 		{"got option", 1, "Error! --margin needs argument, got option: --foo\n", string(contract.UsageInvalid)},
+		{"zero denom", 1, "Error! Rational cannot have a zero denominator: 1/0\n", string(contract.UsageInvalid)},
 		{"unknown fallback", 75, "unexpected fatal crash\n", string(contract.Runtime)},
 	}
 	for _, tc := range cases {
@@ -111,6 +112,18 @@ func TestJSONMissingRequiredFieldsReturnRuntime(t *testing.T) {
 
 	installStub(t, `printf '{"%s":{"type":"media"}}\n' "$2"`)
 	_, err := c.InfoMedia(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
+
+	installStub(t, `printf '{"%s":{"type":"media","recommendedTimebase":"30/1","video":[{"fps":"30"}],"audio":[],"subtitle":[],"container":{"duration":1,"bitrate":100}}}\n' "$2"`)
+	_, err = c.InfoMedia(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
+
+	installStub(t, `printf '{"%s":{"type":"media","recommendedTimebase":"30/1","video":[],"audio":[{"codec":"aac"}],"subtitle":[],"container":{"duration":1,"bitrate":100}}}\n' "$2"`)
+	_, err = c.InfoMedia(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
+
+	installStub(t, `printf '{"%s":{"type":"media","recommendedTimebase":"30/1","video":[],"audio":[],"subtitle":[{"duration":1}],"container":{"duration":1,"bitrate":100}}}\n' "$2"`)
+	_, err = c.InfoMedia(t.Context(), []string{sample})
 	assertCode(t, err, string(contract.Runtime))
 
 	installStub(t, `printf '{"%s":[{"stream":0}]}\n' "$2"`)

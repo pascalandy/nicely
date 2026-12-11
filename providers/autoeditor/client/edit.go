@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -22,9 +23,10 @@ type ExportResult struct {
 	Warnings []string `json:"-"`
 }
 
-// ClipSequenceResult holds the published clip files and any sidecars.
+// ClipSequenceResult holds the published clip files, removed stale clips, and sidecars.
 type ClipSequenceResult struct {
 	Files    []string `json:"files"`
+	Removed  []string `json:"removed,omitempty"`
 	Sidecars []string `json:"sidecars,omitempty"`
 	Warnings []string `json:"-"`
 }
@@ -84,7 +86,7 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	}
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
-	args = append(args, "--output", stagedPath)
+	args = append(args, "--output", safeFileArg(stagedPath))
 	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return EditResult{}, err
@@ -123,6 +125,14 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 	if err != nil {
 		return ExportResult{}, err
 	}
+	if strings.ToLower(filepath.Ext(target.Base)) != formatExt {
+		return ExportResult{}, &UsageError{
+			Name:     "output",
+			HintKey:  "export_extension",
+			HintData: map[string]any{"Ext": formatExt, "Format": exportOpts.Format},
+			Reason:   "output extension must match export format " + formatExt,
+		}
+	}
 	for _, in := range inputs {
 		if err := ValidateDistinctFromTarget(in, target, "output"); err != nil {
 			return ExportResult{}, err
@@ -144,7 +154,7 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 		args = append(args, safeFileArg(in))
 	}
 	args = append(args, editArgs...)
-	args = append(args, "--export", exportSpec, "--output", stagedPath)
+	args = append(args, "--export", exportSpec, "--output", safeFileArg(stagedPath))
 	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return ExportResult{}, err
@@ -178,7 +188,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if err := ValidateClipSequenceGuards(input, target, sidecarExts); err != nil {
 		return ClipSequenceResult{}, err
 	}
-	prevFiles, err := ExistingClipSequence(target)
+	prevContiguous, err := ContiguousClipSequence(target)
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
@@ -200,7 +210,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	args := []string{safeFileArg(input)}
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
-	args = append(args, "--export", "clip-sequence", "--output", stagedBase)
+	args = append(args, "--export", "clip-sequence", "--output", safeFileArg(stagedBase))
 	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return ClipSequenceResult{}, err
@@ -236,7 +246,8 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 		published = append(published, destPath)
 		publishedSet[destPath] = true
 	}
-	for _, prev := range prevFiles {
+	var removed []string
+	for _, prev := range prevContiguous {
 		if publishedSet[prev] {
 			continue
 		}
@@ -244,6 +255,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 			if rmErr := os.Remove(prev); rmErr != nil {
 				return ClipSequenceResult{}, &RuntimeError{Reason: "could not remove stale clip file"}
 			}
+			removed = append(removed, prev)
 		}
 	}
 	stem := target.Base[:len(target.Base)-len(ext)]
@@ -251,5 +263,5 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
-	return ClipSequenceResult{Files: published, Sidecars: sidecars, Warnings: warnings}, nil
+	return ClipSequenceResult{Files: published, Removed: removed, Sidecars: sidecars, Warnings: warnings}, nil
 }

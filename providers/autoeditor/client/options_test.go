@@ -29,6 +29,14 @@ func TestOptionValidators(t *testing.T) {
 	assertCode(t, err, usage)
 	_, err = BuildEditArgs(EditOpts{SampleRate: "abc"})
 	assertCode(t, err, usage)
+	_, err = BuildEditArgs(EditOpts{SampleRate: "1e5"})
+	assertCode(t, err, usage)
+	_, err = BuildEditArgs(EditOpts{FrameRate: "inf/1"})
+	assertCode(t, err, usage)
+	_, err = BuildEditArgs(EditOpts{FrameRate: "1/inf"})
+	assertCode(t, err, usage)
+	_, err = BuildEditArgs(EditOpts{FrameRate: "nan/1"})
+	assertCode(t, err, usage)
 	_, err = BuildEditArgs(EditOpts{Marker: []string{"1s,Intro,bogus"}})
 	assertCode(t, err, usage)
 	_, err = BuildEditArgs(EditOpts{Margin: "--foo"})
@@ -64,6 +72,8 @@ func TestOptionValidators(t *testing.T) {
 	assertCode(t, err, usage)
 	_, err = BuildLevelsArgs(LevelsOpts{Timebase: "ntsc"})
 	assertCode(t, err, usage)
+	_, err = BuildLevelsArgs(LevelsOpts{Timebase: "inf/1"})
+	assertCode(t, err, usage)
 
 	_, err = BuildWhisperArgs(WhisperOpts{Threads: &zeroInt})
 	assertCode(t, err, usage)
@@ -91,7 +101,7 @@ func TestValidNamedFrameRatesSampleRatesAndTiers(t *testing.T) {
 		Margin:    "-0.1s",
 		EditLevel: []string{"2:audio:-12dB"},
 		WhenLevel: []string{"2:speed:1.5"},
-		Marker:    []string{"1s,Intro,blue,hello"},
+		Marker:    []string{"1s,Intro,Blue,hello"},
 	})
 	if err != nil {
 		t.Fatalf("valid tiered edit args rejected: %v", err)

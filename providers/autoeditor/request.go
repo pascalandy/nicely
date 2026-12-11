@@ -20,25 +20,32 @@ const (
 	outputClipSeq
 )
 
-const defaultCommandTimeout = 5 * time.Minute
+const (
+	defaultCommandTimeout = 5 * time.Minute
+	maxCommandTimeout     = 24 * time.Hour
+	maxCommandTimeoutSecs = float64(24 * 3600)
+)
 
 type request struct {
-	call           provider.Call
-	writes         bool
-	programs       []string
-	inputs         []string
-	files          []checkedFile
-	distinctFiles  []string
-	output         string
-	outKind        outputKind
-	needMediaExt   bool
-	checkSidecars  bool
-	sidecarTargets []string
-	existingClips  []string
-	change         string
-	dryRunExtra    fields
-	dryRunPending  []pendingCheck
-	err            error
+	call            provider.Call
+	writes          bool
+	programs        []string
+	inputs          []string
+	files           []checkedFile
+	distinctFiles   []string
+	output          string
+	outKind         outputKind
+	needMediaExt    bool
+	requiredExt     string
+	exportFormat    string
+	checkSidecars   bool
+	sidecarTargets  []string
+	existingClips   []string
+	staleCandidates []string
+	change          string
+	dryRunExtra     fields
+	dryRunPending   []pendingCheck
+	err             error
 }
 
 type checkedFile struct {
@@ -114,14 +121,14 @@ func (r *request) duration(name string, fallback time.Duration) time.Duration {
 		return fallback
 	}
 	if d, err := time.ParseDuration(value); err == nil {
-		if d <= 0 {
+		if d <= 0 || d > maxCommandTimeout {
 			r.invalid(name, "timeout")
 			return 0
 		}
 		return d
 	}
 	secs, err := strconv.ParseFloat(value, 64)
-	if err != nil || math.IsNaN(secs) || math.IsInf(secs, 0) || secs <= 0 {
+	if err != nil || math.IsNaN(secs) || math.IsInf(secs, 0) || secs <= 0 || secs > maxCommandTimeoutSecs {
 		r.invalid(name, "timeout")
 		return 0
 	}
@@ -235,6 +242,15 @@ func (r *request) checkOutput() {
 			return
 		}
 	}
+	if r.requiredExt != "" && strings.ToLower(filepath.Ext(target.Base)) != r.requiredExt {
+		r.reject(&client.UsageError{
+			Name:     "output",
+			HintKey:  "export_extension",
+			HintData: fields{"Ext": r.requiredExt, "Format": r.exportFormat},
+			Reason:   "output extension must match export format",
+		})
+		return
+	}
 	var sidecarExts []string
 	if r.checkSidecars {
 		sidecarExts = client.ActiveSidecarExts(r.inputs)
@@ -247,6 +263,12 @@ func (r *request) checkOutput() {
 		if r.err != nil {
 			return
 		}
+		staleCandidates, err := client.ContiguousClipSequence(target)
+		if err != nil {
+			r.reject(err)
+			return
+		}
+		r.staleCandidates = staleCandidates
 		existingClips, err := client.ExistingClipSequence(target)
 		if err != nil {
 			r.reject(err)
@@ -258,7 +280,9 @@ func (r *request) checkOutput() {
 			r.reject(err)
 			return
 		}
-		if conflict && r.change == "" {
+		if len(r.staleCandidates) > 0 && r.change == "" {
+			r.change = "autoeditor.confirm.clip_sequence"
+		} else if conflict && r.change == "" {
 			r.change = "autoeditor.confirm.overwrite"
 		}
 		return
@@ -301,6 +325,9 @@ func (r *request) dryRun() contract.Outcome {
 	pending = append(pending, r.dryRunPending...)
 	if len(r.sidecarTargets) > 0 {
 		pending = append(pending, pendingCheck{ID: "autoeditor.sidecars", Message: p.T("autoeditor.pending.sidecars")})
+	}
+	if len(r.staleCandidates) > 0 {
+		pending = append(pending, pendingCheck{ID: "autoeditor.stale_clips", Message: p.T("autoeditor.pending.stale_clips")})
 	}
 	if r.confirmationNeeded() {
 		pending = append(pending, pendingCheck{ID: "autoeditor.confirm", Message: p.T("autoeditor.pending.confirm")})

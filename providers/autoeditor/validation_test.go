@@ -1,6 +1,7 @@
 package autoeditor
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"testing"
@@ -34,8 +35,10 @@ func TestDryRunValidationParity(t *testing.T) {
 		{"bad-gop", "edit", []string{f.input}, map[string]string{"output": f.out, "gop": "-1"}, nil, contract.UsageInvalid},
 		{"bad-scale", "edit", []string{f.input}, map[string]string{"output": f.out, "scale": "0"}, nil, contract.UsageInvalid},
 		{"bad-fps", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "0"}, nil, contract.UsageInvalid},
+		{"bad-fps-inf", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "inf/1"}, nil, contract.UsageInvalid},
 		{"bad-sample-rate-range", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "44.1"}, nil, contract.UsageInvalid},
 		{"bad-sample-rate-unit", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "48k"}, nil, contract.UsageInvalid},
+		{"bad-sample-rate-exp", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "1e5"}, nil, contract.UsageInvalid},
 		{"bad-res", "edit", []string{f.input}, map[string]string{"output": f.out, "resolution": "1920"}, nil, contract.UsageInvalid},
 		{"bad-transition", "edit", []string{f.input}, map[string]string{"output": f.out, "transition": "dissolve"}, nil, contract.UsageInvalid},
 		{"bad-cut-out", "edit", []string{f.input}, map[string]string{"output": f.out}, map[string][]string{"cut-out": {"onlyone"}}, contract.UsageInvalid},
@@ -47,6 +50,7 @@ func TestDryRunValidationParity(t *testing.T) {
 		{"bad-anorm", "edit", []string{f.input}, map[string]string{"output": f.out, "audio-normalize": "rms"}, nil, contract.UsageInvalid},
 		{"bad-progress", "edit", []string{f.input}, map[string]string{"output": f.out, "progress": "spinner"}, nil, contract.UsageInvalid},
 		{"bad-edit-timeout", "edit", []string{f.input}, map[string]string{"output": f.out, "timeout": "-1s"}, nil, contract.UsageInvalid},
+		{"bad-timeout-overflow", "edit", []string{f.input}, map[string]string{"output": f.out, "timeout": "1e10"}, nil, contract.UsageInvalid},
 		{"conflict-faststart", "edit", []string{f.input}, map[string]string{"output": f.out, "faststart": "true", "no-faststart": "true"}, nil, contract.UsageInvalid},
 		{"missing-ext", "edit", []string{f.input}, map[string]string{"output": filepath.Join(f.dir, "noext")}, nil, contract.UsageInvalid},
 		{"export-ext-v3-in-edit", "edit", []string{f.input}, map[string]string{"output": filepath.Join(f.dir, "out.v3")}, nil, contract.UsageInvalid},
@@ -56,6 +60,7 @@ func TestDryRunValidationParity(t *testing.T) {
 		{"symlink-parent-alias", "edit", []string{victim}, map[string]string{"output": dirLink + "/../victim.mp4"}, nil, contract.UsageInvalid},
 		{"nul-byte", "edit", []string{f.input}, map[string]string{"output": f.out, "edit": "audio\x00bad"}, nil, contract.UsageInvalid},
 		{"bad-export-fmt", "export", []string{f.input}, map[string]string{"format": "avi", "output": filepath.Join(f.dir, "o.xml")}, nil, contract.UsageInvalid},
+		{"bad-export-ext", "export", []string{f.input}, map[string]string{"format": "premiere", "output": filepath.Join(f.dir, "o.mp4")}, nil, contract.UsageInvalid},
 		{"bad-export-attr", "export", []string{f.input}, map[string]string{"format": "premiere", "output": filepath.Join(f.dir, "o.xml")}, map[string][]string{"export-attr": {"noequals"}}, contract.UsageInvalid},
 		{"bad-export-attr-comma", "export", []string{f.input}, map[string]string{"format": "premiere", "output": filepath.Join(f.dir, "o.xml")}, map[string][]string{"export-attr": {"name=A,B"}}, contract.UsageInvalid},
 		{"bad-url-scheme", "edit-url", []string{"ftp://example.com/a.mp4"}, map[string]string{"output": f.out}, nil, contract.UsageInvalid},
@@ -92,7 +97,11 @@ func TestReadOnlyDirAndTimeoutOffline(t *testing.T) {
 		call := testCall(t, "edit", f.input)
 		call.Flags["dry-run"] = "true"
 		call.Flags["output"] = filepath.Join(roDir, "out.mp4")
-		assertCore(t, runTestCall(t, call), contract.UsageInvalid, 2)
+		got := runTestCall(t, call)
+		assertCore(t, got, contract.UsageInvalid, 2)
+		if len(got.Errors) != 1 || !bytes.Contains([]byte(got.Errors[0].Hint), []byte("write")) {
+			t.Fatalf("expected writable-directory hint, got %#v", got.Errors)
+		}
 	}
 
 	stubPrograms(t, "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo '31.12.0'; exit 0; fi\nwhile :; do :; done\n", "")

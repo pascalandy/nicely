@@ -1,6 +1,7 @@
 package client
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -143,6 +144,29 @@ func ValidateSidecarGuards(inputs []string, target ResolvedTarget, sidecarExts [
 		}
 	}
 	return nil
+}
+
+// ContiguousClipSequence returns the 0-based contiguous run <stem>-0<ext>, <stem>-1<ext>, ...
+func ContiguousClipSequence(target ResolvedTarget) ([]string, error) {
+	entries, err := os.ReadDir(target.Dir)
+	if err != nil {
+		return nil, &UsageError{Name: "output", HintKey: "output_directory", Reason: err.Error()}
+	}
+	present := make(map[string]bool, len(entries))
+	for _, entry := range entries {
+		present[entry.Name()] = true
+	}
+	ext := filepath.Ext(target.Base)
+	stem := target.Base[:len(target.Base)-len(ext)]
+	var paths []string
+	for i := range len(entries) {
+		name := fmt.Sprintf("%s-%d%s", stem, i, ext)
+		if !present[name] {
+			break
+		}
+		paths = append(paths, joinDirBase(target.Dir, name))
+	}
+	return paths, nil
 }
 
 // ExistingClipSequence returns sorted existing <stem>-<digits><ext> paths in target.Dir.

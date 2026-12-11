@@ -102,7 +102,7 @@ func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, 
 	ext := filepath.Ext(target.Base)
 	stagedPath := stage.path("transcript" + ext)
 	args := append([]string{"whisper", safeFileArg(input), safeFileArg(model)}, optArgs...)
-	args = append(args, "--output", stagedPath)
+	args = append(args, "--output", safeFileArg(stagedPath))
 	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, timeout: timeout}, args...)
 	if err != nil {
 		return WhisperWriteResult{}, err
