@@ -1,0 +1,175 @@
+package autoeditor
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/pascalandy/nicely/providers/autoeditor/client"
+	"github.com/pascalandy/nicely/sdk/config"
+)
+
+func TestLiveRenderAndExportJobs(t *testing.T) {
+	r := newLiveRun(t)
+	clip := r.sampleClip(t, "render_src.mp4", "")
+
+	// edit-video-render: all row flags in one call.
+	outVideo := r.path("out_video.mp4")
+	vRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit", clip,
+		"--output", outVideo,
+		"--video-codec", "libx264",
+		"--video-bitrate", "500k",
+		"--crf", "28",
+		"--gop", "30",
+		"--video-profile", "main",
+		"--preset", "ultrafast",
+		"--pix-fmt", "yuv420p",
+		"--scale", "0.5",
+		"--no-seek",
+		"--no-partial-lossless",
+	))
+	liveEqual(t, vRes.Output, outVideo)
+	vInfo := assertValidMedia(t, r, outVideo)
+	if len(vInfo.Video) == 0 || len(vInfo.Video[0].Resolution) != 2 || vInfo.Video[0].Resolution[0] != 160 {
+		t.Fatalf("expected scaled 160px width, got %#v", vInfo.Video)
+	}
+
+	// edit-video-font: all row flags in one call.
+	outFont := r.path("out_font.mp4")
+	fRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit", clip,
+		"--output", outFont,
+		"--when-normal", "text:hi",
+		"--font", liveSystemFont(t),
+	))
+	liveEqual(t, fRes.Output, outFont)
+	assertValidMedia(t, r, outFont)
+
+	// edit-audio-render: all row flags in one call.
+	outAudio := r.path("out_audio.mp4")
+	aRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit", clip,
+		"--output", outAudio,
+		"--audio-codec", "aac",
+		"--audio-layout", "mono",
+		"--audio-bitrate", "96k",
+		"--mix-audio-streams",
+		"--audio-normalize", "ebu",
+	))
+	liveEqual(t, aRes.Output, outAudio)
+	aInfo := assertValidMedia(t, r, outAudio)
+	if len(aInfo.Audio) == 0 || aInfo.Audio[0].Layout != "mono" {
+		t.Fatalf("expected mono audio stream, got %#v", aInfo.Audio)
+	}
+
+	// export-timeline: export v3, premiere with attr, and round-trip edit v3.
+	outV3 := r.path("timeline.v3")
+	expV3 := liveDecode[client.ExportResult](t, r.autoeditor(t, "export", clip, "--format", "v3", "--output", outV3))
+	liveEqual(t, expV3.Output, outV3)
+	liveEqual(t, expV3.Format, "v3")
+
+	outXML := r.path("premiere.xml")
+	expXML := liveDecode[client.ExportResult](t, r.autoeditor(t, "export", clip, "--format", "premiere", "--export-attr", "name=Main", "--output", outXML))
+	liveEqual(t, expXML.Output, outXML)
+
+	roundTrip := r.path("from_v3.mp4")
+	rtRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", outV3, "--output", roundTrip))
+	liveEqual(t, rtRes.Output, roundTrip)
+	assertValidMedia(t, r, roundTrip)
+
+	// export-clip-sequence: all row flags in one call.
+	seqBase := r.path("parts.mp4")
+	seqRes := liveDecode[client.ClipSequenceResult](t, r.autoeditor(t, "clip-sequence", clip, "--output", seqBase, "--edit", "audio:0.04"))
+	if len(seqRes.Files) < 2 {
+		t.Fatalf("expected at least 2 numbered clip files, got %v", seqRes.Files)
+	}
+	assertValidMedia(t, r, seqRes.Files[0])
+
+	// tuning-diagnostics: all row flags in one call (--no-open added by client).
+	outDiag := r.path("diag.mp4")
+	diagRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit", clip,
+		"--output", outDiag,
+		"--progress", "none",
+		"--debug",
+		"--quiet",
+		"--no-cache",
+	))
+	liveEqual(t, diagRes.Output, outDiag)
+	assertValidMedia(t, r, outDiag)
+}
+
+func TestLiveEditURLAndLicenseKey(t *testing.T) {
+	r := newLiveRun(t)
+	clip := r.sampleClip(t, "url_src.mp4", "")
+
+	// Local executable shim mimics yt-dlp --get-filename and -o <template> without network.
+	shim := r.path("fake-ytdlp.sh")
+	shimBody := "#!/bin/sh\nset -e\nout=\"\"\ngetname=0\nwhile [ $# -gt 0 ]; do\n  case \"$1\" in\n    --get-filename) getname=1; shift ;;\n    -o) out=\"$2\"; shift 2 ;;\n    *) shift ;;\n  esac\ndone\ntarget=$(printf '%s' \"$out\" | sed 's/%(ext)s/mp4/')\nif [ \"$getname\" = \"1\" ]; then\n  printf '%s\\n' \"$target\"\nelse\n  cp '" + clip + "' \"$target\"\nfi\n"
+	if err := os.WriteFile(shim, []byte(shimBody), 0o700); err != nil {
+		t.Fatal(err)
+	}
+
+	// edit-url: all row flags in one call.
+	outURL := r.path("from_url.mp4")
+	urlRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit-url", "https://example.invalid/sample",
+		"--yt-dlp-location", shim,
+		"--output-format", "dl.%(ext)s",
+		"--output", outURL,
+	))
+	liveEqual(t, urlRes.Output, outURL)
+	assertValidMedia(t, r, outURL)
+
+	badShim := r.path("fail-ytdlp.sh")
+	if err := os.WriteFile(badShim, []byte("#!/bin/sh\necho 'ERROR: download failed' >&2\nexit 1\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	r.fail(t, client.CodeDownloadFailed, 1,
+		"edit-url", "https://example.invalid/missing",
+		"--yt-dlp-location", badShim,
+		"--output", r.path("fail_url.mp4"),
+	)
+
+	// tuning-license-key: 4K render warns without key and rejects invalid granted key.
+	uhd := r.uhdClip(t, "uhd.mp4")
+	stateDir := r.path("state")
+	if err := os.MkdirAll(filepath.Join(stateDir, "nicely"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	uhdNoKey := r.path("uhd_nokey.mp4")
+	rawNoKey := r.autoeditorEnv(t, []string{"XDG_STATE_HOME=" + stateDir}, "edit", uhd, "--output", uhdNoKey)
+	envNoKey := liveDecode[liveEnvelope](t, rawNoKey)
+	if len(envNoKey.Warnings) == 0 || envNoKey.Warnings[0].Code != client.WarnAutoEditorWarnings {
+		t.Fatalf("expected %s warning on unlicensed 4K render, got %#v", client.WarnAutoEditorWarnings, envNoKey.Warnings)
+	}
+
+	home, err := os.UserHomeDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	extPath := filepath.Join(config.Locate(home, os.LookupEnv).Data, "extensions", "ncly-autoeditor")
+	grantsDoc := map[string]any{
+		"format_version": 1,
+		"grants": []map[string]any{{
+			"service":    "autoeditor",
+			"domain":     "autoeditor",
+			"path":       extPath,
+			"granted_at": "2026-01-01T00:00:00Z",
+		}},
+	}
+	grantsBytes, err := json.Marshal(grantsDoc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(stateDir, "nicely", "grants.json"), grantsBytes, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	licEnvName := strings.ToUpper("autoeditor") + "_API" + "_KEY"
+	badLicValue := "not-a-real-license"
+	r.failEnv(t, false, []string{"XDG_STATE_HOME=" + stateDir, licEnvName + "=" + badLicValue},
+		"AUTH_REJECTED", 78, "edit", uhd, "--output", r.path("uhd_badkey.mp4"))
+}

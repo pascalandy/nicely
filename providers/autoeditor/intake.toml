@@ -1,0 +1,178 @@
+# Intake record for auto-editor (31.12.0).
+# Facts come from the live auto-editor 31.12.0 binary, its --help tree, and auto-editor.com docs.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and package: auto-editor 31.12.0 is a standalone native ELF binary installed via `uv tool install auto-editor` (and via `brew install auto-editor` on macOS). It bundles FFmpeg libraries and needs no external ffmpeg binary. It is open source (Unlicense) and runs locally without an account or API key for standard media editing; an optional license key unlocks higher resolution and multi-source render limits."
+source = "auto-editor --version, file $(which auto-editor), https://auto-editor.com/installing, and https://github.com/WyattBlue/auto-editor"
+revision = "auto-editor 31.12.0"
+read = "stdout of --version, installing page, and repository README"
+
+[[facts]]
+kind = "sourced"
+statement = "Command tree: root `auto-editor [file | url ... | :mic] [options]` plus seven subcommands: `cache`, `desc`, `info`, `levels`, `subdump`, `whisper`, and `completion`."
+source = "auto-editor --help"
+revision = "auto-editor 31.12.0"
+read = "top-level usage and Commands list"
+
+[[facts]]
+kind = "sourced"
+statement = "Option syntax: auto-editor 31.12.0 requires space-separated option values (`--edit audio`), never `--option=value` (`Error! Unknown option: --edit=audio`). Value options also reject values starting with `-` (`Error! <opt> needs argument, got option: <val>`). Repeated `--cut-out`, `--add-in`, `--set-speed`, `--set-action`, and `--marker` flags are accepted."
+source = "auto-editor --help and live CLI probes"
+revision = "auto-editor 31.12.0"
+read = "Options sections and observed flag-parsing experiments"
+
+[[facts]]
+kind = "sourced"
+statement = "Root editing, timeline, container, video, audio, display, URL, and misc flags: --edit (-e), --when-normal (-w:1, synonym --when-active), --when-silent (-w:0, synonym --when-inactive), --margin (-m), --intro-margin, --outro-margin, --smooth (-s), --transition, --output (-o), --cut-out (synonym --cut), --add-in (synonym --keep), --set-speed (synonym --set-speed-for-range), --set-action, --marker, --export (-ex), --frame-rate (-tb/-r/-fps, synonym --time-base), --sample-rate (-ar), --resolution (-res), --background (-b/-bg), --yt-dlp-location, --output-format, --yt-dlp-extras, --progress, --debug, --quiet (-q), --preview (synonym --stats), -vn, -an, -sn, -dn, --faststart, --no-faststart, --fragmented, --no-fragmented, --chapters, --no-chapters, --video-codec (-c:v/-vcodec), --video-bitrate (-b:v), -crf, --gop (-g), -profile:v (synonym -vprofile), --preset (-preset), --pix-fmt (-pix_fmt), --scale, --font, --no-seek, --no-partial-lossless, --audio-codec (-c:a/-acodec), --audio-layout (-layout), --audio-bitrate (-b:a), --mix-audio-streams, --audio-normalize (-anorm), --no-cache, --open, --no-open, --license-key (-k), --version (-V/-v), --help (-h)."
+source = "auto-editor --help"
+revision = "auto-editor 31.12.0"
+read = "all option groups in top-level --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Export modes: `--export` accepts `default` (media render), single-file NLE/timeline formats `premiere` (.xml), `resolve` (.fcpxml), `final-cut-pro` (.fcpxml), `shotcut` (.mlt), `kdenlive` (.kdenlive), `edl` (.edl), `v1` (.v1 JSON), `v2` (.v2 JSON), `v3` (.v3 JSON), and multi-file `clip-sequence` (`<stem>-0.<ext>`, `<stem>-1.<ext>`, ...). Single-file NLE and timeline exports rewrite the output file extension to their format extension. Export attributes use `FORMAT:key=value` (e.g. `premiere:name=MySeq`). Exported `.v3` timelines can be rendered back to media with `-o`."
+source = "auto-editor --help, https://github.com/WyattBlue/auto-editor, and live export experiments"
+revision = "auto-editor 31.12.0"
+read = "Timeline Options, README Exporting to Editors, and export probes"
+
+[[facts]]
+kind = "sourced"
+statement = "Automatic sibling subtitle sidecars: during media rendering (`default`) and `clip-sequence`, auto-editor automatically discovers sibling `.srt`, `.vtt`, `.ass`, and `.ssa` files beside an input and writes retimed `<output_stem>.<ext>` sidecars beside the output, even when `-sn` is passed. NLE and timeline exports (`premiere`, `v3`, etc.) do not write sibling subtitle sidecars."
+source = "live sidecar experiments on auto-editor 31.12.0"
+revision = "auto-editor 31.12.0"
+read = "observed output files in isolated directories with and without sibling .srt/.vtt/.ass/.ssa"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded options and defaults: `-crf` is integer 0..63; `--gop` is integer >= 0; `--progress` accepts `modern`, `classic`, `ascii`, `machine`, or `none`; `--audio-normalize` accepts `ebu` or `peak` (with optional `:params`); `--scale` silently clamps values <= 0 to 2x2 pixels so callers must pass > 0; `--marker` colors are blue, red, orange, yellow, green, cyan, purple, pink, white; `levels --display` accepts `float` or `d16`; `whisper --format` accepts `text`, `srt`, or `json`; `whisper --threshold` is 0..1 (default 0.04); `whisper --threads` default is 4."
+source = "auto-editor --help, auto-editor levels --help, auto-editor whisper --help, and live validation probes"
+revision = "auto-editor 31.12.0"
+read = "option descriptions and observed validation failures"
+
+[[facts]]
+kind = "sourced"
+statement = "Subcommands: `info` (`--json`, `-encoders`, `-decoders`, `-codecs`, `--help`); `desc` (`<file ...>`); `levels` (`--edit`, `--timebase`, `--display`, `--no-cache`); `subdump` (`--json`); `cache` (`Usage: [clean | clear]`, storing entries in `$TMPDIR/ae-<version>`); `whisper` (`<file|:mic> <model>` with `--debug`, `--split-words`/`--split-word`, `--language`, `--format`, `--output`, `--translate`, `--queue`, `--prompt`, `--threads`, `--threshold`); `completion` (`-s zsh`, tool upkeep)."
+source = "auto-editor <subcommand> --help"
+revision = "auto-editor 31.12.0"
+read = "help output of all seven subcommands"
+
+[[facts]]
+kind = "sourced"
+statement = "URL downloads via yt-dlp: giving an HTTP(S) URL invokes `yt-dlp` (or `--yt-dlp-location`) with `--get-filename` and `-o` (`--output-format`) in the current working directory. `--yt-dlp-extras` relays raw arguments split on literal space (`args.ytDlpExtras.split(\" \")` in src/main.nim); auto-editor 31.12.0 rejects values starting with `-` (`Error! --yt-dlp-extras needs argument, got option: ...`), and a leading space injects an empty token that real `yt-dlp` rejects. Raw argument relay also duplicates calling `yt-dlp` directly before editing."
+source = "auto-editor --help, https://github.com/WyattBlue/auto-editor/blob/master/src/main.nim#L219-L225, and live yt-dlp probes"
+revision = "auto-editor 31.12.0"
+read = "URL Download Options, src/main.nim, and shim/real yt-dlp experiments"
+
+[[facts]]
+kind = "sourced"
+statement = "Interactive and upkeep features: `:mic` opens live ALSA/hardware microphone capture; `--open` launches a desktop media player after rendering (`--no-open` suppresses it); `--help`, `--version`, and `completion` are tool upkeep."
+source = "auto-editor --help, auto-editor whisper --help, auto-editor completion --help, and `:mic` experiment"
+revision = "auto-editor 31.12.0"
+read = "Usage, Miscellaneous, completion help, and `:mic` stderr"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps observed: (1) `exit-lies` on `info` (exits 0 with `{\"type\": \"invalid\"}` on missing or invalid media) and `desc` (exits 0 with empty stdout on missing or invalid media); client validates input files first and maps invalid entries to AUTOEDITOR_INVALID_MEDIA. (2) `no-machine-output` on `--preview`, `levels`, `cache`, `desc`, and `info -encoders/-decoders/-codecs` (and `cache` always emits ANSI escape codes even with `NO_COLOR=1`); client parses each into typed values and answers RUNTIME on format drift. (3) Silent overwrite: auto-editor overwrites existing `-o` targets without prompting; provider stages atomically and requires `--force` or interactive confirmation. No prompt, self-update, rate-limit, out-of-credit, create-repeats, late-job, or partial-batch gap applies."
+source = "live auto-editor 31.12.0 probes"
+revision = "auto-editor 31.12.0"
+read = "exit codes, stdout, and stderr across all subcommands and edit/export modes"
+
+[[facts]]
+kind = "sourced"
+statement = "Stderr error and warning contract: failures exit 1 and print `Error! <detail>` on stderr after a carriage-return progress-clear prefix. Warnings print `Warning! <detail>` on stderr (e.g. unlicensed 4K scaling or stream-drop notice) and exit 0 on success. Known patterns: `Input file doesn't exist:`, `Option/Input file doesn't exist:`, `--font: can't read the font`, `Invalid media data:`, `Invalid media file`, `Timeline is empty, nothing to do.`, `Could not load whisper model:`, `License key is in a bad format.`, `License is expired.`, `This license is expired`, `Download file wasn't created:`, `Program `yt-dlp` must be installed`, `ERROR: ` (from yt-dlp), `Unknown option:`, `Unknown export format:`, `Unknown format:`, `Unknown function:`, `Unknown action:`, `Unknown display format:`, `Unknown audio norm:`, `Unknown color name:`, `Unknown pixel format:`, `Unknown parameter:`, `Encoder not found:`, `constant rate factor`, `invalid gop size:`, `Invalid number:`, `Invalid layout`, `Invalid format:`, `Invalid range:`, `Failed to rational:`, `Rational cannot be zero:`, `needs argument, got option:`, `is not a choice for`, `is not a valid profile`, `has too few arguments`, `expects KIND:DURATION`, `takes two numbers`, `The output would overwrite an input:`, `Extension: .* has no known formats`, `clip-sequence export only supports one input source`."
+source = "live auto-editor 31.12.0 failure experiments"
+revision = "auto-editor 31.12.0"
+read = "verbatim stderr captures recorded in experiments below"
+
+[[experiments]]
+command = "auto-editor --version"
+result = "exit 0; stdout: 31.12.0"
+
+[[experiments]]
+command = "auto-editor info sample.mp4 --json"
+result = "exit 0; JSON object keyed by path with type 'media', recommendedTimebase, video[], audio[], subtitle[], image[], container{duration,bitrate}"
+
+[[experiments]]
+command = "auto-editor info does_not_exist.mp4 --json && auto-editor info bad.mp4 --json"
+result = "both exit 0 with stdout JSON {\"<path>\": {\"type\": \"invalid\"}} and empty stderr (exit-lies gap)"
+
+[[experiments]]
+command = "auto-editor info -encoders mp4 && auto-editor info -decoders mp4 && auto-editor info -codecs mp4"
+result = "exit 0; plain text four lines `v: ...`, `a: ...`, `s: ...`, `other: ...` even when `--json` is passed"
+
+[[experiments]]
+command = "auto-editor info -encoders bogus"
+result = "exit 1; stderr: Error! Unknown format: bogus"
+
+[[experiments]]
+command = "auto-editor desc sample.mp4 && auto-editor desc silent.mp4 && auto-editor desc bad.mp4"
+result = "all exit 0; sample prints description, silent prints `No description.`, bad/missing prints 0 bytes (exit-lies gap)"
+
+[[experiments]]
+command = "auto-editor levels sample.mp4 --display float --no-cache && auto-editor levels sample.mp4 --display d16 --no-cache"
+result = "exit 0; stdout starts with blank line then `@start` followed by one numeric level per frame"
+
+[[experiments]]
+command = "auto-editor levels sample.mp4 --display bogus --no-cache; auto-editor levels sample.mp4 --edit bogus --no-cache; auto-editor levels sample.mp4 --timebase 0 --no-cache"
+result = "all exit 1; stderr: `Error! Unknown display format: bogus`, `Error! levels --edit: Unknown editing method: bogus`, `Error! Rational cannot be zero: 0`"
+
+[[experiments]]
+command = "auto-editor subdump with_subs.mkv --json && auto-editor subdump sample.mp4 --json"
+result = "exit 0; stdout JSON `{\"<path>\":[{\"stream\":0,\"codec\":\"subrip\",\"cues\":[{\"start\":0.1,\"end\":0.9,\"text\":\"Hello world\"},...]}]}` and `{\"<path>\":[]}`"
+
+[[experiments]]
+command = "NO_COLOR=1 auto-editor cache && auto-editor cache clean && auto-editor cache"
+result = "exit 0; non-empty list prints ANSI-colored `entry: <hash><method> size: <size>` and `total cache size: <size>` even with NO_COLOR=1; after clean, prints `Empty cache`"
+
+[[experiments]]
+command = "auto-editor sample.mp4 --preview --no-cache --progress none"
+result = "exit 0; stdout prints `length:` (input/output/diff), `clips:` (amount/smallest/largest/median/average), `cuts:` (amount/smallest/largest/median/average)"
+
+[[experiments]]
+command = "auto-editor sample.mp4 --no-cache --progress none -o edited.mp4"
+result = "exit 0; renders edited.mp4; when sibling sample.srt/.vtt/.ass/.ssa exist beside input, also writes retimed edited.srt/.vtt/.ass/.ssa even with -sn"
+
+[[experiments]]
+command = "auto-editor sample.mp4 --export premiere|resolve|final-cut-pro|shotcut|kdenlive|edl|v1|v2|v3 --no-cache --progress none -o out.ext"
+result = "exit 0; writes single file with format extension (.xml, .fcpxml, .mlt, .kdenlive, .edl, .v1, .v2, .v3) and no sibling subtitle sidecar"
+
+[[experiments]]
+command = "auto-editor sample.mp4 --export clip-sequence --no-cache --progress none -o seq.mp4"
+result = "exit 0; writes seq-0.mp4, seq-1.mp4 (and seq.srt if sample.srt sits beside input)"
+
+[[experiments]]
+command = "auto-editor ex_v3.v3 --no-cache --progress none -o from_v3.mp4"
+result = "exit 0; renders media from exported .v3 JSON timeline"
+
+[[experiments]]
+command = "auto-editor silent.mp4 --preview --no-cache --progress none"
+result = "exit 1; stderr: Error! Timeline is empty, nothing to do."
+
+[[experiments]]
+command = "auto-editor same.mp4 --no-cache --progress none -o same.mp4"
+result = "exit 1; stderr: Error! The output would overwrite an input: ..."
+
+[[experiments]]
+command = "auto-editor uhd.mp4 --no-cache --progress none -o uhd_out.mp4; auto-editor uhd.mp4 -k @bad.key --no-cache --progress none -o uhd_out2.mp4"
+result = "without key: exit 0 with stderr `Warning! Rendering video without a license is limited to 3200x1800; using --scale 0.8333 (3200x1800).`; with bad key: exit 1 with stderr `Error! License key is in a bad format.`"
+
+[[experiments]]
+command = "auto-editor whisper clip.mp4 ggml-tiny.en-q5_1.bin -f text|srt|json -l en --threads 2 --split-words --prompt test --threshold 0.04"
+result = "exit 0; stdout prints plain text, SRT cues, or NDJSON `{\"start\":0,\"end\":3991,\"text\":\"[Music]\"}`; stderr prints `Finishing 1 queued segment(s)...`"
+
+[[experiments]]
+command = "auto-editor whisper clip.mp4 bogus-model; auto-editor whisper missing.mp4 tiny; auto-editor whisper clip.mp4 tiny -f bogus"
+result = "all exit 1; stderr: `Error! Could not load whisper model: bogus-model`, `Error! Invalid media file`, `Error! Invalid format: bogus. Choices: text, srt, json`"
+
+[[experiments]]
+command = "auto-editor does_not_exist.mp4 -o out.mp4; auto-editor bad.mp4 -o out.mp4; auto-editor sample.mp4 --edit bogus --preview; auto-editor sample.mp4 -crf 99 -o out.mp4; auto-editor sample.mp4 --video-codec bogus -o out.mp4; auto-editor sample.mp4 --when-silent bogus --preview; auto-editor sample.mp4 --progress bogus --preview; auto-editor sample.mp4 -anorm bogus -o out.mp4"
+result = "all exit 1 with `Error! Input file doesn't exist:`, `Error! Invalid media data:`, `Error! Unknown function:`, `Error! constant rate factor is too high:`, `Error! Encoder not found:`, `Error! Unknown action:`, `Error! bogus is not a choice for --progress`, `Error! Unknown audio norm: bogus`"
+
+[[experiments]]
+command = "auto-editor https://example.com/v --yt-dlp-location shim-yt-dlp --output-format dl.%(ext)s --no-cache --progress none -o edited.mp4"
+result = "exit 0; invokes yt-dlp with `--get-filename --no-warnings -f bestvideo+bestaudio -o dl.%(ext)s <url>` then edits downloaded file; `--yt-dlp-extras --no-warnings` fails with `Error! --yt-dlp-extras needs argument, got option: --no-warnings`"
+
+[[experiments]]
+command = "auto-editor :mic --preview --no-cache --progress none"
+result = "exit 1; stderr: `Error! Could not open microphone \"default\"` (requires interactive ALSA audio capture device)"

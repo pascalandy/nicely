@@ -1,0 +1,700 @@
+# English catalog for ncly autoeditor.
+
+["autoeditor.summary"]
+description = "One-line summary for the autoeditor root command."
+other = "Cut silence and motion in video or audio, export timelines, inspect media, and transcribe with Whisper"
+
+["autoeditor.command.info"]
+description = "Summary for the info command group."
+other = "Inspect media properties and container codec support"
+
+["autoeditor.command.info.media"]
+description = "Summary for autoeditor info media."
+other = "Inspect video, audio, subtitle, and container metadata"
+
+["autoeditor.command.info.encoders"]
+description = "Summary for autoeditor info encoders."
+other = "List usable encoders for a container extension"
+
+["autoeditor.command.info.decoders"]
+description = "Summary for autoeditor info decoders."
+other = "List usable decoders for a container extension"
+
+["autoeditor.command.info.codecs"]
+description = "Summary for autoeditor info codecs."
+other = "List usable codecs for a container extension"
+
+["autoeditor.command.desc"]
+description = "Summary for autoeditor desc."
+other = "Display media file description metadata"
+
+["autoeditor.command.levels"]
+description = "Summary for autoeditor levels."
+other = "Extract per-frame loudness or motion detection levels"
+
+["autoeditor.command.subdump"]
+description = "Summary for autoeditor subdump."
+other = "Dump embedded text subtitles as structured cues"
+
+["autoeditor.command.cache"]
+description = "Summary for the cache command group."
+other = "Inspect or clear auto-editor analysis cache"
+
+["autoeditor.command.cache.list"]
+description = "Summary for autoeditor cache list."
+other = "List cached auto-editor analysis entries and total size"
+
+["autoeditor.command.cache.clear"]
+description = "Summary for autoeditor cache clear."
+other = "Delete all cached auto-editor analysis entries"
+
+["autoeditor.command.whisper"]
+description = "Summary for the whisper command group."
+other = "Transcribe audio with local ggml Whisper models"
+
+["autoeditor.command.whisper.transcribe"]
+description = "Summary for autoeditor whisper transcribe."
+other = "Transcribe media with a local ggml model to stdout"
+
+["autoeditor.command.whisper.write"]
+description = "Summary for autoeditor whisper write."
+other = "Transcribe media with a local ggml model to a file"
+
+["autoeditor.command.preview"]
+description = "Summary for autoeditor preview."
+other = "Calculate edit cut statistics without rendering output"
+
+["autoeditor.command.edit"]
+description = "Summary for autoeditor edit."
+other = "Cut silence or motion and render edited media"
+
+["autoeditor.command.export"]
+description = "Summary for autoeditor export."
+other = "Export an NLE project or JSON timeline file"
+
+["autoeditor.command.clip_sequence"]
+description = "Summary for autoeditor clip-sequence."
+other = "Export each kept segment as a numbered media file"
+
+["autoeditor.command.edit_url"]
+description = "Summary for autoeditor edit-url."
+other = "Download media from an HTTP URL with yt-dlp and render edits"
+
+["autoeditor.arg.input"]
+description = "Help for the input file argument."
+other = "Input media or timeline file"
+
+["autoeditor.arg.ext"]
+description = "Help for the container extension argument."
+other = "Container file extension such as mp4 or mkv"
+
+["autoeditor.arg.model"]
+description = "Help for the whisper model argument."
+other = "Path to a local ggml Whisper model file"
+
+["autoeditor.arg.output"]
+description = "Help for the output file argument."
+other = "Path for the resulting file"
+
+["autoeditor.arg.url"]
+description = "Help for the URL argument."
+other = "HTTP or HTTPS URL of the media to download and edit"
+
+["autoeditor.flag.output"]
+description = "Help for --output."
+other = "Path for the rendered or exported file"
+
+["autoeditor.flag.clip_sequence_output"]
+description = "Help for clip-sequence --output."
+other = "Base output file path for numbered clip files"
+
+["autoeditor.flag.edit"]
+description = "Help for --edit."
+other = "Expression selecting active segments, such as audio:0.04 or motion:0.02"
+
+["autoeditor.flag.levels_edit"]
+description = "Help for levels --edit."
+other = "Detection method to analyze, such as audio or motion"
+
+["autoeditor.flag.when_normal"]
+description = "Help for --when-normal."
+other = "Action applied to active segments"
+
+["autoeditor.flag.when_silent"]
+description = "Help for --when-silent."
+other = "Action applied to inactive segments"
+
+["autoeditor.flag.margin"]
+description = "Help for --margin."
+other = "Padding kept around active segments, such as 0.2s or 0.1s,0.3s"
+
+["autoeditor.flag.intro_margin"]
+description = "Help for --intro-margin."
+other = "Padding kept before the first active segment"
+
+["autoeditor.flag.outro_margin"]
+description = "Help for --outro-margin."
+other = "Padding kept after the last active segment"
+
+["autoeditor.flag.smooth"]
+description = "Help for --smooth."
+other = "Minimum cut and minimum clip durations, such as 0.2s,0.1s"
+
+["autoeditor.flag.transition"]
+description = "Help for --transition."
+other = "Transition specification in KIND:DURATION[:MIN-CUT] format"
+
+["autoeditor.flag.cut_out"]
+description = "Help for --cut-out."
+other = "Time range START,STOP forced to cut"
+
+["autoeditor.flag.add_in"]
+description = "Help for --add-in."
+other = "Time range START,STOP forced to stay unchanged"
+
+["autoeditor.flag.set_speed"]
+description = "Help for --set-speed."
+other = "Speed override SPEED,START,STOP for a time range"
+
+["autoeditor.flag.set_action"]
+description = "Help for --set-action."
+other = "Action override ACTION,START,END for a time range"
+
+["autoeditor.flag.marker"]
+description = "Help for --marker."
+other = "Timeline marker TIME[..END][,NAME[,COLOR[,NOTE]]]"
+
+["autoeditor.flag.frame_rate"]
+description = "Help for --frame-rate."
+other = "Timeline frame rate as a number or fraction"
+
+["autoeditor.flag.sample_rate"]
+description = "Help for --sample-rate."
+other = "Timeline audio sample rate in hertz"
+
+["autoeditor.flag.resolution"]
+description = "Help for --resolution."
+other = "Timeline dimensions as WIDTH,HEIGHT"
+
+["autoeditor.flag.background"]
+description = "Help for --background."
+other = "Background color as RGB name, hex, or yuv#YYUUVV"
+
+["autoeditor.flag.no_video"]
+description = "Help for --no-video."
+other = "Omit video streams from the output container"
+
+["autoeditor.flag.no_audio"]
+description = "Help for --no-audio."
+other = "Omit audio streams from the output container"
+
+["autoeditor.flag.no_subtitles"]
+description = "Help for --no-subtitles."
+other = "Omit embedded subtitle streams from the output container"
+
+["autoeditor.flag.no_data"]
+description = "Help for --no-data."
+other = "Omit data streams from the output container"
+
+["autoeditor.flag.faststart"]
+description = "Help for --faststart."
+other = "Enable MP4/MOV faststart atom placement"
+
+["autoeditor.flag.no_faststart"]
+description = "Help for --no-faststart."
+other = "Disable MP4/MOV faststart atom placement"
+
+["autoeditor.flag.fragmented"]
+description = "Help for --fragmented."
+other = "Write fragmented MP4/MOV output"
+
+["autoeditor.flag.no_fragmented"]
+description = "Help for --no-fragmented."
+other = "Disable fragmented MP4/MOV output"
+
+["autoeditor.flag.chapters"]
+description = "Help for --chapters."
+other = "Write named markers as media chapters"
+
+["autoeditor.flag.no_chapters"]
+description = "Help for --no-chapters."
+other = "Do not write named markers as media chapters"
+
+["autoeditor.flag.video_codec"]
+description = "Help for --video-codec."
+other = "Video encoder name for rendered media"
+
+["autoeditor.flag.video_bitrate"]
+description = "Help for --video-bitrate."
+other = "Target video bitrate such as 2M or 500k"
+
+["autoeditor.flag.crf"]
+description = "Help for --crf."
+other = "Constant Rate Factor quality value between 0 and 63"
+
+["autoeditor.flag.gop"]
+description = "Help for --gop."
+other = "Maximum frames between video keyframes"
+
+["autoeditor.flag.video_profile"]
+description = "Help for --video-profile."
+other = "Video encoder profile such as high, main, or baseline"
+
+["autoeditor.flag.preset"]
+description = "Help for --preset."
+other = "Video encoder speed preset such as ultrafast or medium"
+
+["autoeditor.flag.pix_fmt"]
+description = "Help for --pix-fmt."
+other = "Output pixel format such as yuv420p"
+
+["autoeditor.flag.scale"]
+description = "Help for --scale."
+other = "Positive resolution scale multiplier"
+
+["autoeditor.flag.font"]
+description = "Help for --font."
+other = "Font file (.ttf, .otf, or .ttc) for text or burn actions"
+
+["autoeditor.flag.no_seek"]
+description = "Help for --no-seek."
+other = "Disable file seeking during video decoding"
+
+["autoeditor.flag.no_partial_lossless"]
+description = "Help for --no-partial-lossless."
+other = "Re-encode the entire video instead of copying intact GOPs"
+
+["autoeditor.flag.audio_codec"]
+description = "Help for --audio-codec."
+other = "Audio encoder name for rendered media"
+
+["autoeditor.flag.audio_layout"]
+description = "Help for --audio-layout."
+other = "Output audio channel layout such as mono or stereo"
+
+["autoeditor.flag.audio_bitrate"]
+description = "Help for --audio-bitrate."
+other = "Target audio bitrate such as 128k"
+
+["autoeditor.flag.mix_audio_streams"]
+description = "Help for --mix-audio-streams."
+other = "Mix all audio streams into one stream"
+
+["autoeditor.flag.audio_normalize"]
+description = "Help for --audio-normalize."
+other = "Audio normalization mode: ebu or peak with optional parameters"
+
+["autoeditor.flag.export_format"]
+description = "Help for export --format."
+other = "Target NLE project or timeline format"
+
+["autoeditor.flag.export_attr"]
+description = "Help for --export-attr."
+other = "Export attribute in key=value form such as name=Main"
+
+["autoeditor.flag.timebase"]
+description = "Help for levels --timebase."
+other = "Timebase or chunk rate to analyze at"
+
+["autoeditor.flag.display"]
+description = "Help for levels --display."
+other = "Output level representation: float or d16"
+
+["autoeditor.flag.whisper_format"]
+description = "Help for whisper --format."
+other = "Transcript output format: text, srt, or json"
+
+["autoeditor.flag.language"]
+description = "Help for whisper --language."
+other = "Spoken language code or name such as en or english"
+
+["autoeditor.flag.split_words"]
+description = "Help for whisper --split-words."
+other = "Emit one cue per word instead of full segments"
+
+["autoeditor.flag.translate"]
+description = "Help for whisper --translate."
+other = "Translate speech to English"
+
+["autoeditor.flag.queue"]
+description = "Help for whisper --queue."
+other = "Maximum length in seconds for one transcription segment"
+
+["autoeditor.flag.prompt"]
+description = "Help for whisper --prompt."
+other = "Vocabulary hint to bias transcription spelling"
+
+["autoeditor.flag.threads"]
+description = "Help for whisper --threads."
+other = "CPU thread count for Whisper transcription"
+
+["autoeditor.flag.threshold"]
+description = "Help for whisper --threshold."
+other = "Silence threshold between 0 and 1"
+
+["autoeditor.flag.yt_dlp_location"]
+description = "Help for --yt-dlp-location."
+other = "Custom path to the yt-dlp executable"
+
+["autoeditor.flag.output_format"]
+description = "Help for --output-format."
+other = "Filename template for the staged yt-dlp download"
+
+["autoeditor.flag.timeout"]
+description = "Help for --timeout."
+other = "Maximum duration for download and edit, such as 2m or 30s"
+
+["autoeditor.flag.progress"]
+description = "Help for --progress."
+other = "auto-editor progress bar style"
+
+["autoeditor.flag.debug"]
+description = "Help for --debug."
+other = "Enable auto-editor debugging messages"
+
+["autoeditor.flag.quiet"]
+description = "Help for --quiet."
+other = "Display less diagnostic output from auto-editor"
+
+["autoeditor.flag.no_cache"]
+description = "Help for --no-cache."
+other = "Disable reading and writing auto-editor cache files"
+
+["autoeditor.flag.force"]
+description = "Help for --force."
+other = "Confirm overwriting existing files or clearing cache without prompting"
+
+["autoeditor.confirm.overwrite"]
+description = "Confirmation prompt when an output file already exists."
+other = "Overwrite existing output files?"
+
+["autoeditor.confirm.cache_clear"]
+description = "Confirmation prompt when clearing the auto-editor cache."
+other = "Delete all cached auto-editor entries?"
+
+["autoeditor.confirm.output"]
+description = "Label for the output path in a confirmation prompt."
+other = "Output"
+
+["autoeditor.confirm.sidecars"]
+description = "Label for sidecar files in a confirmation prompt."
+other = "Sidecars"
+
+["autoeditor.confirm.choices"]
+description = "Choice hint for confirmation prompts."
+other = "[y/N]"
+
+["autoeditor.confirm.yes"]
+description = "Accepted affirmative reply word."
+other = "yes"
+
+["autoeditor.confirm.required"]
+description = "Error when confirmation is needed in non-interactive mode."
+other = "Confirmation is required before modifying or replacing existing state."
+
+["autoeditor.confirm.declined"]
+description = "Error when the user declines confirmation."
+other = "Action canceled by user."
+
+["autoeditor.confirm.hint"]
+description = "Hint when confirmation is required or declined."
+other = "Pass --force to confirm, or run interactively in a terminal."
+
+["autoeditor.pending.execute"]
+description = "Dry-run pending check message for running auto-editor."
+other = "Run auto-editor against the selected inputs and options"
+
+["autoeditor.pending.confirm"]
+description = "Dry-run pending check message for overwrite or delete confirmation."
+other = "Confirm overwriting existing files or deleting cache entries"
+
+["autoeditor.pending.sidecars"]
+description = "Dry-run pending check message when sibling subtitle sidecars will also be written."
+other = "Write retimed sibling subtitle sidecars beside the output"
+
+["autoeditor.pending.download"]
+description = "Dry-run pending check message for downloading media from a URL."
+other = "Download the media URL through yt-dlp before editing"
+
+["autoeditor.text.planned"]
+description = "Human dry-run summary line."
+other = "Planned output: {{.Path}}"
+
+["autoeditor.text.planned_cache_clear"]
+description = "Human dry-run summary line for cache clear."
+other = "Planned action: delete all cached auto-editor entries"
+
+["autoeditor.text.wrote"]
+description = "Human success line after writing one file."
+other = "Wrote {{.Path}}"
+
+["autoeditor.text.wrote_clips"]
+description = "Human success line after writing clip sequence files."
+one = "Wrote {{.Count}} clip file"
+other = "Wrote {{.Count}} clip files"
+
+["autoeditor.text.cache_cleared"]
+description = "Human success line after clearing cache."
+other = "Cleared auto-editor cache"
+
+["autoeditor.text.cache_empty"]
+description = "Human output when cache is empty."
+other = "Cache is empty"
+
+["autoeditor.text.cache_total"]
+description = "Human summary for non-empty cache."
+one = "{{.Count}} entry, total {{.Total}}"
+other = "{{.Count}} entries, total {{.Total}}"
+
+["autoeditor.text.preview"]
+description = "Human summary line for preview."
+other = "Input {{.Input}} -> Output {{.Output}} ({{.Percent}}%), {{.Clips}} clips, {{.Cuts}} cuts"
+
+["autoeditor.text.info_media"]
+description = "Human summary line for info media."
+other = "{{.Path}}: {{.Video}} video, {{.Audio}} audio, {{.Subtitle}} subtitle streams ({{.Duration}}s)"
+
+["autoeditor.text.formats"]
+description = "Human summary line for info encoders/decoders/codecs."
+other = "{{.Ext}} {{.Kind}}: {{.Video}} video, {{.Audio}} audio, {{.Subtitle}} subtitle"
+
+["autoeditor.text.desc"]
+description = "Human summary line for desc."
+other = "{{.Path}}: {{.Description}}"
+
+["autoeditor.text.no_desc"]
+description = "Fallback text when a file has no description metadata."
+other = "(no description)"
+
+["autoeditor.text.levels"]
+description = "Human summary line for levels."
+one = "{{.Input}}: {{.Count}} frame ({{.Method}}, {{.Display}})"
+other = "{{.Input}}: {{.Count}} frames ({{.Method}}, {{.Display}})"
+
+["autoeditor.text.subdump"]
+description = "Human summary line for subdump."
+other = "{{.Path}}: {{.Tracks}} subtitle tracks"
+
+["autoeditor.warning.autoeditor"]
+description = "Warning message wrapping auto-editor stderr warnings."
+other = "auto-editor reported warnings: {{.Detail}}"
+
+["autoeditor.warning.hint"]
+description = "Hint accompanying auto-editor warnings."
+other = "Review the warning details and adjust flags or license settings if needed."
+
+["autoeditor.error.prerequisite"]
+description = "Error message when a required program is missing or too old."
+other = "Required program {{.Program}} is missing or unsupported."
+
+["autoeditor.hint.prerequisite"]
+description = "Hint when a required program is missing."
+other = "Install {{.Program}} (version {{.Version}} or newer) with `brew install auto-editor` or `uv tool install auto-editor`."
+
+["autoeditor.error.file"]
+description = "Error when a referenced input, model, or font file does not exist."
+other = "File not found: {{.Path}}"
+
+["autoeditor.hint.file"]
+description = "Hint when a file is missing."
+other = "Check the file path and try again."
+
+["autoeditor.error.invalid_media"]
+description = "Error when auto-editor rejects a file as invalid media."
+other = "Invalid or unreadable media file: {{.Path}}"
+
+["autoeditor.hint.invalid_media"]
+description = "Hint for invalid media."
+other = "Provide a valid media or timeline file supported by auto-editor."
+
+["autoeditor.error.empty_timeline"]
+description = "Error when the edit expression cuts the entire input."
+other = "The edit expression removed the entire timeline."
+
+["autoeditor.hint.empty_timeline"]
+description = "Hint for an empty timeline."
+other = "Lower the threshold in --edit, adjust --margin, or add kept ranges with --add-in."
+
+["autoeditor.error.whisper_model"]
+description = "Error when auto-editor cannot load the Whisper model."
+other = "Could not load the Whisper model file."
+
+["autoeditor.hint.whisper_model"]
+description = "Hint for a failed Whisper model load."
+other = "Pass a valid local ggml Whisper model file path such as ggml-tiny.en.bin."
+
+["autoeditor.error.download"]
+description = "Error when yt-dlp fails to download the URL."
+other = "Failed to download media from the URL."
+
+["autoeditor.hint.download"]
+description = "Hint for a failed URL download."
+other = "Verify the URL and ensure yt-dlp can download it, or download first with yt-dlp and run ncly autoeditor edit."
+
+["autoeditor.error.auth_rejected"]
+description = "Error when auto-editor rejects a license key."
+other = "auto-editor rejected the license key."
+
+["autoeditor.hint.auth_rejected"]
+description = "Hint for a rejected license key."
+other = "Update the stored key with `ncly auth login autoeditor` or revoke the grant to run without a license key."
+
+["autoeditor.error.usage"]
+description = "Generic usage error message."
+other = "Invalid arguments for {{.Command}}."
+
+["autoeditor.error.usage_detail"]
+description = "Usage error with detail text."
+other = "Invalid arguments for {{.Command}}: {{.Detail}}"
+
+["autoeditor.error.field"]
+description = "Usage error naming a specific argument or flag."
+other = "Invalid value for {{.Field}}."
+
+["autoeditor.hint.usage"]
+description = "Default usage error hint."
+other = "Run `ncly describe {{.Command}}` to check accepted arguments and flags."
+
+["autoeditor.hint.required"]
+description = "Hint for a missing required argument or flag."
+other = "Provide a value for {{.Field}}."
+
+["autoeditor.hint.nul"]
+description = "Hint when an argument contains a NUL byte."
+other = "Remove NUL characters from arguments and flags."
+
+["autoeditor.hint.integer"]
+description = "Hint for an invalid integer flag."
+other = "Pass a whole number for {{.Field}}."
+
+["autoeditor.hint.number"]
+description = "Hint for an invalid numeric flag."
+other = "Pass a finite decimal number for {{.Field}}."
+
+["autoeditor.hint.non_negative"]
+description = "Hint for a negative value where zero or greater is required."
+other = "Pass zero or a positive integer for {{.Field}}."
+
+["autoeditor.hint.positive"]
+description = "Hint for a non-positive value where greater than zero is required."
+other = "Pass a positive number greater than zero for {{.Field}}."
+
+["autoeditor.hint.positive_int"]
+description = "Hint for a non-positive integer."
+other = "Pass an integer of 1 or more for {{.Field}}."
+
+["autoeditor.hint.crf"]
+description = "Hint for an out-of-range CRF value."
+other = "Pass an integer from 0 to 63 for --crf."
+
+["autoeditor.hint.threshold"]
+description = "Hint for an out-of-range Whisper threshold."
+other = "Pass a number between 0 and 1 for --threshold."
+
+["autoeditor.hint.choices"]
+description = "Hint for an enum mismatch."
+other = "Choose one of the documented values for {{.Field}}."
+
+["autoeditor.hint.regular"]
+description = "Hint when a file path is not a regular file."
+other = "Provide a path to an existing regular file."
+
+["autoeditor.hint.executable"]
+description = "Hint when a custom binary path is not executable."
+other = "Provide a path to an existing executable file."
+
+["autoeditor.hint.output_file"]
+description = "Hint for an invalid output file path."
+other = "Choose a regular local output file path, not a directory or '-'."
+
+["autoeditor.hint.output_directory"]
+description = "Hint when the output parent directory does not exist."
+other = "Create the parent directory first or choose an existing folder."
+
+["autoeditor.hint.distinct_input_output"]
+description = "Hint when output aliases an input file."
+other = "Choose an output path distinct from every input file and its subtitle sidecars."
+
+["autoeditor.hint.distinct_paths"]
+description = "Hint when two paths alias the same file."
+other = "Choose distinct file paths."
+
+["autoeditor.hint.extension"]
+description = "Hint for an unsupported container extension."
+other = "Use a supported container extension such as mp4, mkv, mov, or wav."
+
+["autoeditor.hint.export_format"]
+description = "Hint for an unknown export format."
+other = "Choose premiere, resolve, final-cut-pro, shotcut, kdenlive, edl, v1, v2, or v3."
+
+["autoeditor.hint.export_attr"]
+description = "Hint for an invalid export attribute."
+other = "Pass export attributes in key=value form, such as name=Main."
+
+["autoeditor.hint.edit_expr"]
+description = "Hint for an invalid edit expression."
+other = "Use an auto-editor edit expression such as audio:0.04 or motion:0.02."
+
+["autoeditor.hint.display"]
+description = "Hint for an invalid levels display format."
+other = "Choose float or d16 for --display."
+
+["autoeditor.hint.whisper_format"]
+description = "Hint for an invalid whisper format."
+other = "Choose text, srt, or json for --format."
+
+["autoeditor.hint.audio_normalize"]
+description = "Hint for an invalid audio-normalize value."
+other = "Use ebu or peak, optionally followed by :key=value parameters."
+
+["autoeditor.hint.codec"]
+description = "Hint for an unknown encoder name."
+other = "Run `ncly autoeditor info encoders <ext>` to list supported encoders."
+
+["autoeditor.hint.progress"]
+description = "Hint for an invalid progress value."
+other = "Choose modern, classic, ascii, machine, or none for --progress."
+
+["autoeditor.hint.resolution"]
+description = "Hint for an invalid resolution."
+other = "Pass positive integers as WIDTH,HEIGHT, such as 1920,1080."
+
+["autoeditor.hint.transition"]
+description = "Hint for an invalid transition specification."
+other = "Pass KIND:DURATION or KIND:DURATION:MIN-CUT, such as dissolve:0.2s:1s."
+
+["autoeditor.hint.range_spec"]
+description = "Hint for an invalid range specification."
+other = "Pass comma-separated range fields such as 0,5s or 2,0,5s."
+
+["autoeditor.hint.set_action"]
+description = "Hint for an invalid set-action specification."
+other = "Pass ACTION,START,END, such as nil,0,5s."
+
+["autoeditor.hint.marker"]
+description = "Hint for an invalid marker specification."
+other = "Pass TIME[..END][,NAME[,COLOR[,NOTE]]], such as 30s,Intro."
+
+["autoeditor.hint.mutually_exclusive"]
+description = "Hint when opposing switches are combined."
+other = "Pass only one of the conflicting switches."
+
+["autoeditor.hint.url"]
+description = "Hint for an invalid URL."
+other = "Pass a valid http:// or https:// media URL."
+
+["autoeditor.hint.output_format"]
+description = "Hint for an invalid download template."
+other = "Use a filename template without directory separators, such as download.%(ext)s."
+
+["autoeditor.hint.timeout"]
+description = "Hint for an invalid timeout duration."
+other = "Pass a positive duration such as 30s, 2m, or a number of seconds."
+
+["autoeditor.error.runtime"]
+description = "Generic runtime failure message."
+other = "auto-editor failed unexpectedly."
+
+["autoeditor.hint.runtime"]
+description = "Hint for an unexpected runtime failure."
+other = "Check the inputs and flags, or run `ncly doctor autoeditor` to verify the environment."

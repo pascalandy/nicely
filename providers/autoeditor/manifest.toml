@@ -1,0 +1,581 @@
+format_version = 1
+contract_version = 1
+domain = "autoeditor"
+
+[programs.auto-editor]
+version = "31.12.0"
+install = { brew = ["brew", "install", "auto-editor"], uv = ["uv", "tool", "install", "auto-editor"] }
+
+[programs.yt-dlp]
+version = "2024.01.01"
+conditional = true
+install = { brew = ["brew", "install", "yt-dlp"], pacman = ["sudo", "pacman", "-S", "yt-dlp"] }
+
+[keys.autoeditor]
+optional = true
+
+[[errors]]
+code = "AUTOEDITOR_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "AUTOEDITOR_INVALID_MEDIA"
+exit = 2
+
+[[errors]]
+code = "AUTOEDITOR_EMPTY_TIMELINE"
+exit = 1
+
+[[errors]]
+code = "AUTOEDITOR_WHISPER_MODEL_FAILED"
+exit = 2
+
+[[errors]]
+code = "AUTOEDITOR_DOWNLOAD_FAILED"
+exit = 1
+
+[[warnings]]
+code = "AUTOEDITOR_WARNINGS"
+
+[[commands]]
+path = "autoeditor"
+summary = "autoeditor.summary"
+examples = ["ncly autoeditor preview clip.mp4 --json", "ncly autoeditor edit clip.mp4 --output edited.mp4 --dry-run"]
+
+[[commands]]
+path = "autoeditor info"
+summary = "autoeditor.command.info"
+
+[[commands]]
+path = "autoeditor cache"
+summary = "autoeditor.command.cache"
+
+[[commands]]
+path = "autoeditor whisper"
+summary = "autoeditor.command.whisper"
+
+[[commands]]
+path = "autoeditor info media"
+summary = "autoeditor.command.info.media"
+examples = ["ncly autoeditor info media clip.mp4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+properties = { files = { type = "array", items = { type = "object", required = ["path", "type", "recommended_timebase", "video", "audio", "subtitle", "container"], properties = { path = { type = "string" }, type = { type = "string" }, recommended_timebase = { type = "string" }, video = { type = "array" }, audio = { type = "array" }, subtitle = { type = "array" }, container = { type = "object", required = ["duration", "bitrate"], properties = { duration = { type = "number" }, bitrate = { type = "integer" } } } } } } }
+
+[[commands]]
+path = "autoeditor info encoders"
+summary = "autoeditor.command.info.encoders"
+examples = ["ncly autoeditor info encoders mp4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "ext", required = true, summary = "autoeditor.arg.ext" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "ext", "video", "audio", "subtitle", "other"]
+properties = { kind = { const = "encoders" }, ext = { type = "string" }, video = { type = "array", items = { type = "string" } }, audio = { type = "array", items = { type = "string" } }, subtitle = { type = "array", items = { type = "string" } }, other = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "autoeditor info decoders"
+summary = "autoeditor.command.info.decoders"
+examples = ["ncly autoeditor info decoders mp4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "ext", required = true, summary = "autoeditor.arg.ext" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "ext", "video", "audio", "subtitle", "other"]
+properties = { kind = { const = "decoders" }, ext = { type = "string" }, video = { type = "array", items = { type = "string" } }, audio = { type = "array", items = { type = "string" } }, subtitle = { type = "array", items = { type = "string" } }, other = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "autoeditor info codecs"
+summary = "autoeditor.command.info.codecs"
+examples = ["ncly autoeditor info codecs mp4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "ext", required = true, summary = "autoeditor.arg.ext" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "ext", "video", "audio", "subtitle", "other"]
+properties = { kind = { const = "codecs" }, ext = { type = "string" }, video = { type = "array", items = { type = "string" } }, audio = { type = "array", items = { type = "string" } }, subtitle = { type = "array", items = { type = "string" } }, other = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "autoeditor desc"
+summary = "autoeditor.command.desc"
+examples = ["ncly autoeditor desc clip.mp4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+properties = { files = { type = "array", items = { type = "object", required = ["path", "has_description", "description"], properties = { path = { type = "string" }, has_description = { type = "boolean" }, description = { type = "string" } } } } }
+
+[[commands]]
+path = "autoeditor levels"
+summary = "autoeditor.command.levels"
+examples = ["ncly autoeditor levels clip.mp4 --edit audio --display float --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, summary = "autoeditor.arg.input" },
+]
+flags = [
+  { name = "edit", summary = "autoeditor.flag.levels_edit", value = "method", default = "audio" },
+  { name = "timebase", summary = "autoeditor.flag.timebase", value = "rate", default = "30" },
+  { name = "display", summary = "autoeditor.flag.display", value = "format", values = ["float", "d16"], default = "float" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "method", "timebase", "display", "values"]
+properties = { input = { type = "string" }, method = { type = "string" }, timebase = { type = "string" }, display = { type = "string", enum = ["float", "d16"] }, values = { type = "array", items = { type = "number" } } }
+
+[[commands]]
+path = "autoeditor subdump"
+summary = "autoeditor.command.subdump"
+examples = ["ncly autoeditor subdump clip.mkv --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+properties = { files = { type = "array", items = { type = "object", required = ["path", "tracks"], properties = { path = { type = "string" }, tracks = { type = "array", items = { type = "object", required = ["stream", "codec", "cues"], properties = { stream = { type = "integer", minimum = 0 }, codec = { type = "string" }, cues = { type = "array", items = { type = "object", required = ["start", "end", "text"], properties = { start = { type = "number" }, end = { type = "number" }, text = { type = "string" } } } } } } } } } } }
+
+[[commands]]
+path = "autoeditor cache list"
+summary = "autoeditor.command.cache.list"
+examples = ["ncly autoeditor cache list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "total_text", "total_bytes"]
+properties = { entries = { type = "array", items = { type = "object", required = ["key", "size_text", "size_bytes"], properties = { key = { type = "string" }, size_text = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } } } }, total_text = { type = "string" }, total_bytes = { type = "integer", minimum = 0 } }
+
+[[commands]]
+path = "autoeditor cache clear"
+summary = "autoeditor.command.cache.clear"
+examples = ["ncly autoeditor cache clear --dry-run", "ncly autoeditor cache clear --force"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor"] }
+flags = [
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["cleared"]
+properties = { cleared = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "autoeditor whisper transcribe"
+summary = "autoeditor.command.whisper.transcribe"
+examples = ["ncly autoeditor whisper transcribe clip.mp4 ggml-tiny.en.bin --format json --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, summary = "autoeditor.arg.input" },
+  { name = "model", required = true, summary = "autoeditor.arg.model" },
+]
+flags = [
+  { name = "format", summary = "autoeditor.flag.whisper_format", value = "format", values = ["text", "srt", "json"], default = "text" },
+  { name = "language", summary = "autoeditor.flag.language", value = "lang" },
+  { name = "split-words", summary = "autoeditor.flag.split_words" },
+  { name = "translate", summary = "autoeditor.flag.translate" },
+  { name = "queue", summary = "autoeditor.flag.queue", value = "seconds", type = "number" },
+  { name = "prompt", summary = "autoeditor.flag.prompt", value = "text" },
+  { name = "threads", summary = "autoeditor.flag.threads", value = "count", type = "integer" },
+  { name = "threshold", summary = "autoeditor.flag.threshold", value = "level", type = "number" },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "model", "format", "text"]
+properties = { input = { type = "string" }, model = { type = "string" }, format = { type = "string", enum = ["text", "srt", "json"] }, text = { type = "string" }, cues = { type = "array", items = { type = "object", required = ["start", "end", "text"], properties = { start = { type = "integer" }, end = { type = "integer" }, text = { type = "string" } } } } }
+
+[[commands]]
+path = "autoeditor whisper write"
+summary = "autoeditor.command.whisper.write"
+examples = ["ncly autoeditor whisper write clip.mp4 ggml-tiny.en.bin out.srt --format srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor"] }
+args = [
+  { name = "input", required = true, summary = "autoeditor.arg.input" },
+  { name = "model", required = true, summary = "autoeditor.arg.model" },
+  { name = "output", required = true, summary = "autoeditor.arg.output" },
+]
+flags = [
+  { name = "format", summary = "autoeditor.flag.whisper_format", value = "format", values = ["text", "srt", "json"], default = "text" },
+  { name = "language", summary = "autoeditor.flag.language", value = "lang" },
+  { name = "split-words", summary = "autoeditor.flag.split_words" },
+  { name = "translate", summary = "autoeditor.flag.translate" },
+  { name = "queue", summary = "autoeditor.flag.queue", value = "seconds", type = "number" },
+  { name = "prompt", summary = "autoeditor.flag.prompt", value = "text" },
+  { name = "threads", summary = "autoeditor.flag.threads", value = "count", type = "integer" },
+  { name = "threshold", summary = "autoeditor.flag.threshold", value = "level", type = "number" },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format"]
+properties = { output = { type = "string", minLength = 1 }, format = { type = "string", enum = ["text", "srt", "json"] } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "autoeditor preview"
+summary = "autoeditor.command.preview"
+examples = ["ncly autoeditor preview clip.mp4 --edit audio:0.04 --margin 0.2s --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["auto-editor"], keys = ["autoeditor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+flags = [
+  { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
+  { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
+  { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
+  { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
+  { name = "smooth", summary = "autoeditor.flag.smooth", value = "spec" },
+  { name = "transition", summary = "autoeditor.flag.transition", value = "spec" },
+  { name = "cut-out", summary = "autoeditor.flag.cut_out", value = "range", variadic = true },
+  { name = "add-in", summary = "autoeditor.flag.add_in", value = "range", variadic = true },
+  { name = "set-speed", summary = "autoeditor.flag.set_speed", value = "spec", variadic = true },
+  { name = "set-action", summary = "autoeditor.flag.set_action", value = "spec", variadic = true },
+  { name = "marker", summary = "autoeditor.flag.marker", value = "spec", variadic = true },
+  { name = "frame-rate", summary = "autoeditor.flag.frame_rate", value = "rate" },
+  { name = "sample-rate", summary = "autoeditor.flag.sample_rate", value = "rate" },
+  { name = "resolution", summary = "autoeditor.flag.resolution", value = "size" },
+  { name = "background", summary = "autoeditor.flag.background", value = "color" },
+  { name = "progress", summary = "autoeditor.flag.progress", value = "mode", values = ["modern", "classic", "ascii", "machine", "none"] },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["length", "clips", "cuts"]
+properties = { length = { type = "object", required = ["input", "output", "diff"] }, clips = { type = "object", required = ["amount"] }, cuts = { type = "object", required = ["amount"] } }
+
+[[commands]]
+path = "autoeditor edit"
+summary = "autoeditor.command.edit"
+examples = ["ncly autoeditor edit clip.mp4 --output edited.mp4 --dry-run", "ncly autoeditor edit clip.mp4 --edit audio:0.05 --margin 0.2s --output edited.mp4"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor"], keys = ["autoeditor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+flags = [
+  { name = "output", shorthand = "o", summary = "autoeditor.flag.output", value = "file" },
+  { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
+  { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
+  { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
+  { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
+  { name = "smooth", summary = "autoeditor.flag.smooth", value = "spec" },
+  { name = "transition", summary = "autoeditor.flag.transition", value = "spec" },
+  { name = "cut-out", summary = "autoeditor.flag.cut_out", value = "range", variadic = true },
+  { name = "add-in", summary = "autoeditor.flag.add_in", value = "range", variadic = true },
+  { name = "set-speed", summary = "autoeditor.flag.set_speed", value = "spec", variadic = true },
+  { name = "set-action", summary = "autoeditor.flag.set_action", value = "spec", variadic = true },
+  { name = "marker", summary = "autoeditor.flag.marker", value = "spec", variadic = true },
+  { name = "frame-rate", summary = "autoeditor.flag.frame_rate", value = "rate" },
+  { name = "sample-rate", summary = "autoeditor.flag.sample_rate", value = "rate" },
+  { name = "resolution", summary = "autoeditor.flag.resolution", value = "size" },
+  { name = "background", summary = "autoeditor.flag.background", value = "color" },
+  { name = "no-video", summary = "autoeditor.flag.no_video" },
+  { name = "no-audio", summary = "autoeditor.flag.no_audio" },
+  { name = "no-subtitles", summary = "autoeditor.flag.no_subtitles" },
+  { name = "no-data", summary = "autoeditor.flag.no_data" },
+  { name = "faststart", summary = "autoeditor.flag.faststart" },
+  { name = "no-faststart", summary = "autoeditor.flag.no_faststart" },
+  { name = "fragmented", summary = "autoeditor.flag.fragmented" },
+  { name = "no-fragmented", summary = "autoeditor.flag.no_fragmented" },
+  { name = "chapters", summary = "autoeditor.flag.chapters" },
+  { name = "no-chapters", summary = "autoeditor.flag.no_chapters" },
+  { name = "video-codec", summary = "autoeditor.flag.video_codec", value = "encoder" },
+  { name = "video-bitrate", summary = "autoeditor.flag.video_bitrate", value = "rate" },
+  { name = "crf", summary = "autoeditor.flag.crf", value = "number", type = "integer" },
+  { name = "gop", summary = "autoeditor.flag.gop", value = "number", type = "integer" },
+  { name = "video-profile", summary = "autoeditor.flag.video_profile", value = "profile" },
+  { name = "preset", summary = "autoeditor.flag.preset", value = "preset" },
+  { name = "pix-fmt", summary = "autoeditor.flag.pix_fmt", value = "format" },
+  { name = "scale", summary = "autoeditor.flag.scale", value = "factor", type = "number" },
+  { name = "font", summary = "autoeditor.flag.font", value = "file" },
+  { name = "no-seek", summary = "autoeditor.flag.no_seek" },
+  { name = "no-partial-lossless", summary = "autoeditor.flag.no_partial_lossless" },
+  { name = "audio-codec", summary = "autoeditor.flag.audio_codec", value = "encoder" },
+  { name = "audio-layout", summary = "autoeditor.flag.audio_layout", value = "layout" },
+  { name = "audio-bitrate", summary = "autoeditor.flag.audio_bitrate", value = "rate" },
+  { name = "mix-audio-streams", summary = "autoeditor.flag.mix_audio_streams" },
+  { name = "audio-normalize", summary = "autoeditor.flag.audio_normalize", value = "spec" },
+  { name = "progress", summary = "autoeditor.flag.progress", value = "mode", values = ["modern", "classic", "ascii", "machine", "none"] },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+flag_groups = [
+  { flags = ["faststart", "no-faststart"], max = 1 },
+  { flags = ["fragmented", "no-fragmented"], max = 1 },
+  { flags = ["chapters", "no-chapters"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 }, sidecars = { type = "array", items = { type = "string", minLength = 1 } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "inputs", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, inputs = { type = "array", items = { type = "string" } }, output = { type = "string", minLength = 1 }, sidecars = { type = "array", items = { type = "string" } }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "autoeditor export"
+summary = "autoeditor.command.export"
+examples = ["ncly autoeditor export clip.mp4 --format premiere --output timeline.xml --dry-run", "ncly autoeditor export clip.mp4 --format v3 --output timeline.v3"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor"], keys = ["autoeditor"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "autoeditor.arg.input" },
+]
+flags = [
+  { name = "format", required = true, summary = "autoeditor.flag.export_format", value = "format", values = ["premiere", "resolve", "final-cut-pro", "shotcut", "kdenlive", "edl", "v1", "v2", "v3"] },
+  { name = "export-attr", summary = "autoeditor.flag.export_attr", value = "attr", variadic = true },
+  { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.output", value = "file" },
+  { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
+  { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
+  { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
+  { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
+  { name = "smooth", summary = "autoeditor.flag.smooth", value = "spec" },
+  { name = "transition", summary = "autoeditor.flag.transition", value = "spec" },
+  { name = "cut-out", summary = "autoeditor.flag.cut_out", value = "range", variadic = true },
+  { name = "add-in", summary = "autoeditor.flag.add_in", value = "range", variadic = true },
+  { name = "set-speed", summary = "autoeditor.flag.set_speed", value = "spec", variadic = true },
+  { name = "set-action", summary = "autoeditor.flag.set_action", value = "spec", variadic = true },
+  { name = "marker", summary = "autoeditor.flag.marker", value = "spec", variadic = true },
+  { name = "frame-rate", summary = "autoeditor.flag.frame_rate", value = "rate" },
+  { name = "sample-rate", summary = "autoeditor.flag.sample_rate", value = "rate" },
+  { name = "resolution", summary = "autoeditor.flag.resolution", value = "size" },
+  { name = "background", summary = "autoeditor.flag.background", value = "color" },
+  { name = "progress", summary = "autoeditor.flag.progress", value = "mode", values = ["modern", "classic", "ascii", "machine", "none"] },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format"]
+properties = { output = { type = "string", minLength = 1 }, format = { type = "string", enum = ["premiere", "resolve", "final-cut-pro", "shotcut", "kdenlive", "edl", "v1", "v2", "v3"] } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "inputs", "output", "format", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, inputs = { type = "array", items = { type = "string" } }, output = { type = "string", minLength = 1 }, format = { type = "string" }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "autoeditor clip-sequence"
+summary = "autoeditor.command.clip_sequence"
+examples = ["ncly autoeditor clip-sequence clip.mp4 --output parts.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor"], keys = ["autoeditor"] }
+args = [
+  { name = "input", required = true, summary = "autoeditor.arg.input" },
+]
+flags = [
+  { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.clip_sequence_output", value = "file" },
+  { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
+  { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
+  { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
+  { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
+  { name = "smooth", summary = "autoeditor.flag.smooth", value = "spec" },
+  { name = "transition", summary = "autoeditor.flag.transition", value = "spec" },
+  { name = "cut-out", summary = "autoeditor.flag.cut_out", value = "range", variadic = true },
+  { name = "add-in", summary = "autoeditor.flag.add_in", value = "range", variadic = true },
+  { name = "set-speed", summary = "autoeditor.flag.set_speed", value = "spec", variadic = true },
+  { name = "set-action", summary = "autoeditor.flag.set_action", value = "spec", variadic = true },
+  { name = "marker", summary = "autoeditor.flag.marker", value = "spec", variadic = true },
+  { name = "frame-rate", summary = "autoeditor.flag.frame_rate", value = "rate" },
+  { name = "sample-rate", summary = "autoeditor.flag.sample_rate", value = "rate" },
+  { name = "resolution", summary = "autoeditor.flag.resolution", value = "size" },
+  { name = "background", summary = "autoeditor.flag.background", value = "color" },
+  { name = "no-video", summary = "autoeditor.flag.no_video" },
+  { name = "no-audio", summary = "autoeditor.flag.no_audio" },
+  { name = "no-subtitles", summary = "autoeditor.flag.no_subtitles" },
+  { name = "no-data", summary = "autoeditor.flag.no_data" },
+  { name = "faststart", summary = "autoeditor.flag.faststart" },
+  { name = "no-faststart", summary = "autoeditor.flag.no_faststart" },
+  { name = "fragmented", summary = "autoeditor.flag.fragmented" },
+  { name = "no-fragmented", summary = "autoeditor.flag.no_fragmented" },
+  { name = "chapters", summary = "autoeditor.flag.chapters" },
+  { name = "no-chapters", summary = "autoeditor.flag.no_chapters" },
+  { name = "video-codec", summary = "autoeditor.flag.video_codec", value = "encoder" },
+  { name = "video-bitrate", summary = "autoeditor.flag.video_bitrate", value = "rate" },
+  { name = "crf", summary = "autoeditor.flag.crf", value = "number", type = "integer" },
+  { name = "gop", summary = "autoeditor.flag.gop", value = "number", type = "integer" },
+  { name = "video-profile", summary = "autoeditor.flag.video_profile", value = "profile" },
+  { name = "preset", summary = "autoeditor.flag.preset", value = "preset" },
+  { name = "pix-fmt", summary = "autoeditor.flag.pix_fmt", value = "format" },
+  { name = "scale", summary = "autoeditor.flag.scale", value = "factor", type = "number" },
+  { name = "font", summary = "autoeditor.flag.font", value = "file" },
+  { name = "no-seek", summary = "autoeditor.flag.no_seek" },
+  { name = "no-partial-lossless", summary = "autoeditor.flag.no_partial_lossless" },
+  { name = "audio-codec", summary = "autoeditor.flag.audio_codec", value = "encoder" },
+  { name = "audio-layout", summary = "autoeditor.flag.audio_layout", value = "layout" },
+  { name = "audio-bitrate", summary = "autoeditor.flag.audio_bitrate", value = "rate" },
+  { name = "mix-audio-streams", summary = "autoeditor.flag.mix_audio_streams" },
+  { name = "audio-normalize", summary = "autoeditor.flag.audio_normalize", value = "spec" },
+  { name = "progress", summary = "autoeditor.flag.progress", value = "mode", values = ["modern", "classic", "ascii", "machine", "none"] },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+flag_groups = [
+  { flags = ["faststart", "no-faststart"], max = 1 },
+  { flags = ["fragmented", "no-fragmented"], max = 1 },
+  { flags = ["chapters", "no-chapters"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+properties = { files = { type = "array", items = { type = "string", minLength = 1 } }, sidecars = { type = "array", items = { type = "string", minLength = 1 } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, sidecars = { type = "array", items = { type = "string" } }, confirmation_required = { type = "boolean" } }
+
+[[commands]]
+path = "autoeditor edit-url"
+summary = "autoeditor.command.edit_url"
+examples = ["ncly autoeditor edit-url https://example.com/video --output edited.mp4 --dry-run"]
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["auto-editor", "yt-dlp"], keys = ["autoeditor"] }
+args = [
+  { name = "url", required = true, summary = "autoeditor.arg.url" },
+]
+flags = [
+  { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.output", value = "file" },
+  { name = "yt-dlp-location", summary = "autoeditor.flag.yt_dlp_location", value = "file" },
+  { name = "output-format", summary = "autoeditor.flag.output_format", value = "template" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "2m" },
+  { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
+  { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
+  { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
+  { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
+  { name = "smooth", summary = "autoeditor.flag.smooth", value = "spec" },
+  { name = "transition", summary = "autoeditor.flag.transition", value = "spec" },
+  { name = "cut-out", summary = "autoeditor.flag.cut_out", value = "range", variadic = true },
+  { name = "add-in", summary = "autoeditor.flag.add_in", value = "range", variadic = true },
+  { name = "set-speed", summary = "autoeditor.flag.set_speed", value = "spec", variadic = true },
+  { name = "set-action", summary = "autoeditor.flag.set_action", value = "spec", variadic = true },
+  { name = "marker", summary = "autoeditor.flag.marker", value = "spec", variadic = true },
+  { name = "frame-rate", summary = "autoeditor.flag.frame_rate", value = "rate" },
+  { name = "sample-rate", summary = "autoeditor.flag.sample_rate", value = "rate" },
+  { name = "resolution", summary = "autoeditor.flag.resolution", value = "size" },
+  { name = "background", summary = "autoeditor.flag.background", value = "color" },
+  { name = "no-video", summary = "autoeditor.flag.no_video" },
+  { name = "no-audio", summary = "autoeditor.flag.no_audio" },
+  { name = "no-subtitles", summary = "autoeditor.flag.no_subtitles" },
+  { name = "no-data", summary = "autoeditor.flag.no_data" },
+  { name = "faststart", summary = "autoeditor.flag.faststart" },
+  { name = "no-faststart", summary = "autoeditor.flag.no_faststart" },
+  { name = "fragmented", summary = "autoeditor.flag.fragmented" },
+  { name = "no-fragmented", summary = "autoeditor.flag.no_fragmented" },
+  { name = "chapters", summary = "autoeditor.flag.chapters" },
+  { name = "no-chapters", summary = "autoeditor.flag.no_chapters" },
+  { name = "video-codec", summary = "autoeditor.flag.video_codec", value = "encoder" },
+  { name = "video-bitrate", summary = "autoeditor.flag.video_bitrate", value = "rate" },
+  { name = "crf", summary = "autoeditor.flag.crf", value = "number", type = "integer" },
+  { name = "gop", summary = "autoeditor.flag.gop", value = "number", type = "integer" },
+  { name = "video-profile", summary = "autoeditor.flag.video_profile", value = "profile" },
+  { name = "preset", summary = "autoeditor.flag.preset", value = "preset" },
+  { name = "pix-fmt", summary = "autoeditor.flag.pix_fmt", value = "format" },
+  { name = "scale", summary = "autoeditor.flag.scale", value = "factor", type = "number" },
+  { name = "font", summary = "autoeditor.flag.font", value = "file" },
+  { name = "no-seek", summary = "autoeditor.flag.no_seek" },
+  { name = "no-partial-lossless", summary = "autoeditor.flag.no_partial_lossless" },
+  { name = "audio-codec", summary = "autoeditor.flag.audio_codec", value = "encoder" },
+  { name = "audio-layout", summary = "autoeditor.flag.audio_layout", value = "layout" },
+  { name = "audio-bitrate", summary = "autoeditor.flag.audio_bitrate", value = "rate" },
+  { name = "mix-audio-streams", summary = "autoeditor.flag.mix_audio_streams" },
+  { name = "audio-normalize", summary = "autoeditor.flag.audio_normalize", value = "spec" },
+  { name = "progress", summary = "autoeditor.flag.progress", value = "mode", values = ["modern", "classic", "ascii", "machine", "none"] },
+  { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
+  { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
+]
+flag_groups = [
+  { flags = ["faststart", "no-faststart"], max = 1 },
+  { flags = ["fragmented", "no-fragmented"], max = 1 },
+  { flags = ["chapters", "no-chapters"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output"]
+properties = { output = { type = "string", minLength = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "url", "output", "confirmation_required"]
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, url = { type = "string" }, output = { type = "string", minLength = 1 }, confirmation_required = { type = "boolean" } }

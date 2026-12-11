@@ -93,12 +93,18 @@ command = "sudo pacman -S mediainfo"
 [tool.auto-editor]
 kind = "cli"
 collections = ["video"]
-evidence = "brew 3,051"
-status = "candidate"
+evidence = "brew 3,051; provider: `ncly autoeditor`"
+status = "distilled"
+provider = "autoeditor"
+access = "open"
 
 [tool.auto-editor.install.macos]
 with = "brew"
 command = "brew install auto-editor"
+
+[tool.auto-editor.install.linux]
+with = "uv"
+command = "uv tool install auto-editor"
 
 [tool.gpac]
 kind = "cli"

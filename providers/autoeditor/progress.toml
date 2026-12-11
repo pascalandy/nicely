@@ -1,0 +1,451 @@
+skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+# --- Inspection and metadata subcommands ---
+
+[[jobs]]
+id = "info-media"
+source = "info"
+flags = ["--json"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor info media"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:17"
+
+[[jobs]]
+id = "info-encoders"
+source = "info"
+flags = ["-encoders"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor info encoders"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:24"
+
+[[jobs]]
+id = "info-decoders"
+source = "info"
+flags = ["-decoders"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor info decoders"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:30"
+
+[[jobs]]
+id = "info-codecs"
+source = "info"
+flags = ["-codecs"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor info codecs"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:36"
+
+[[jobs]]
+id = "info-help"
+source = "info"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "desc"
+source = "desc"
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor desc"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:42"
+
+[[jobs]]
+id = "levels"
+source = "levels"
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor levels"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:48"
+
+[[jobs]]
+id = "subdump"
+source = "subdump"
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor subdump"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:59"
+
+[[jobs]]
+id = "cache-list"
+source = "cache"
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor cache list"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:85"
+
+[[jobs]]
+id = "cache-clean"
+source = "cache clean"
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor cache clear"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:98"
+
+[[jobs]]
+id = "cache-clear"
+source = "cache clear"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "completion"
+source = "completion"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+# --- Whisper transcription subcommand ---
+
+[[jobs]]
+id = "whisper-transcribe"
+source = "whisper"
+flags = ["--format", "--language", "--split-words", "--translate", "--queue", "--prompt", "--threads", "--threshold", "--debug"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor whisper transcribe"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_whisper_test.go:35"
+
+[[jobs]]
+id = "whisper-write"
+source = "whisper"
+flags = ["--output", "--format", "--language", "--threads"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor whisper write"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_whisper_test.go:72"
+
+[[jobs]]
+id = "whisper-split-word"
+source = "whisper"
+flags = ["--split-word"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "whisper-help"
+source = "whisper"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+# --- Root auto-editor: preview, edit, export, clip-sequence, URL ---
+
+[[jobs]]
+id = "preview"
+source = "auto-editor"
+flags = ["--preview"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor preview"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_inspect_test.go:66"
+
+[[jobs]]
+id = "edit-default"
+source = "auto-editor"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:21"
+
+[[jobs]]
+id = "edit-output"
+source = "auto-editor"
+flags = ["--output", "--edit", "--when-normal", "--when-silent", "--margin", "--intro-margin", "--outro-margin", "--smooth"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:27"
+
+[[jobs]]
+id = "edit-ranges-and-actions"
+source = "auto-editor"
+flags = ["--output", "--cut-out", "--add-in", "--set-speed", "--set-action"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:46"
+
+[[jobs]]
+id = "edit-transitions-and-markers"
+source = "auto-editor"
+flags = ["--output", "--transition", "--marker", "--chapters"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:59"
+
+[[jobs]]
+id = "edit-timeline"
+source = "auto-editor"
+flags = ["--output", "--frame-rate", "--sample-rate", "--resolution", "--background"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:71"
+
+[[jobs]]
+id = "edit-container-streams"
+source = "auto-editor"
+flags = ["--output", "-an", "-sn", "-dn", "--no-faststart", "--fragmented", "--no-chapters"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:87"
+
+[[jobs]]
+id = "edit-container-audio-only"
+source = "auto-editor"
+flags = ["--output", "-vn", "--faststart", "--no-fragmented"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_edit_test.go:105"
+
+[[jobs]]
+id = "edit-video-render"
+source = "auto-editor"
+flags = ["--output", "--video-codec", "--video-bitrate", "-crf", "--gop", "-profile:v", "--preset", "--pix-fmt", "--scale", "--no-seek", "--no-partial-lossless"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:20"
+
+[[jobs]]
+id = "edit-video-font"
+source = "auto-editor"
+flags = ["--output", "--when-normal", "--font"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:42"
+
+[[jobs]]
+id = "edit-audio-render"
+source = "auto-editor"
+flags = ["--output", "--audio-codec", "--audio-layout", "--audio-bitrate", "--mix-audio-streams", "--audio-normalize"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:53"
+
+[[jobs]]
+id = "export-timeline"
+source = "auto-editor"
+flags = ["--export", "--output"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor export"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:70"
+
+[[jobs]]
+id = "export-clip-sequence"
+source = "auto-editor"
+flags = ["--export", "--output", "--edit"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor clip-sequence"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:85"
+
+[[jobs]]
+id = "edit-url"
+source = "auto-editor"
+flags = ["--yt-dlp-location", "--output-format", "--output"]
+class = "command"
+wave = 1
+status = "tested"
+command = "autoeditor edit-url"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:118"
+
+# --- Shared internal tuning flags ---
+
+[[jobs]]
+id = "tuning-diagnostics"
+source = "auto-editor"
+flags = ["--progress", "--debug", "--quiet", "--no-cache", "--no-open"]
+class = "internal"
+use = "control progress formatting, diagnostics, cache bypass, and non-interactive execution"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:93"
+
+[[jobs]]
+id = "tuning-license-key"
+source = "auto-editor"
+flags = ["--license-key"]
+class = "internal"
+use = "pass an optional granted license key file to unlock high-resolution rendering"
+wave = 1
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "31.12.0"
+evidence = "providers/autoeditor/live_render_test.go:173"
+
+# --- Out of scope: synonyms, interactive, and tool upkeep ---
+
+[[jobs]]
+id = "synonym-when-active"
+source = "auto-editor"
+flags = ["--when-active"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-when-inactive"
+source = "auto-editor"
+flags = ["--when-inactive"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-cut"
+source = "auto-editor"
+flags = ["--cut"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-keep"
+source = "auto-editor"
+flags = ["--keep"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-set-speed-for-range"
+source = "auto-editor"
+flags = ["--set-speed-for-range"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-time-base"
+source = "auto-editor"
+flags = ["--time-base"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-stats"
+source = "auto-editor"
+flags = ["--stats"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "synonym-vprofile"
+source = "auto-editor"
+flags = ["-vprofile"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "url-yt-dlp-extras"
+source = "auto-editor"
+flags = ["--yt-dlp-extras"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "interactive-open"
+source = "auto-editor"
+flags = ["--open"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "upkeep-version"
+source = "auto-editor"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "upkeep-help"
+source = "auto-editor"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"

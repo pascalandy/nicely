@@ -1,0 +1,229 @@
+package client
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"slices"
+)
+
+// EditResult holds the published file and any retimed subtitle sidecars.
+type EditResult struct {
+	Output   string   `json:"output"`
+	Sidecars []string `json:"sidecars,omitempty"`
+	Warnings []string `json:"-"`
+}
+
+// ExportResult holds the published single-file NLE or timeline artifact.
+type ExportResult struct {
+	Output   string   `json:"output"`
+	Format   string   `json:"format"`
+	Warnings []string `json:"-"`
+}
+
+// ClipSequenceResult holds the published clip files and any sidecars.
+type ClipSequenceResult struct {
+	Files    []string `json:"files"`
+	Sidecars []string `json:"sidecars,omitempty"`
+	Warnings []string `json:"-"`
+}
+
+// Edit renders one or more media or timeline inputs to an atomically staged file.
+func (c *Client) Edit(ctx context.Context, inputs []string, output string, editOpts EditOpts, renderOpts RenderOpts) (EditResult, error) {
+	if len(inputs) == 0 {
+		return EditResult{}, &UsageError{Name: "input", HintKey: "required", Reason: "at least one input file is required"}
+	}
+	for _, in := range inputs {
+		if err := ValidateInputFile(in, "input"); err != nil {
+			return EditResult{}, err
+		}
+	}
+	if output == "" {
+		output = DefaultOutputPath(inputs[0])
+	}
+	target, err := ResolveOutputTarget(output, "output")
+	if err != nil {
+		return EditResult{}, err
+	}
+	for _, in := range inputs {
+		if err := ValidateDistinctFromTarget(in, target, "output"); err != nil {
+			return EditResult{}, err
+		}
+	}
+	ext := filepath.Ext(target.Base)
+	if ext == "" {
+		return EditResult{}, &UsageError{Name: "output", HintKey: "extension", Reason: "output filename must include a media extension"}
+	}
+	sidecarExts := ActiveSidecarExts(inputs)
+	if err := ValidateSidecarGuards(inputs, target, sidecarExts); err != nil {
+		return EditResult{}, err
+	}
+	editArgs, err := BuildEditArgs(editOpts)
+	if err != nil {
+		return EditResult{}, err
+	}
+	renderArgs, err := BuildRenderArgs(renderOpts)
+	if err != nil {
+		return EditResult{}, err
+	}
+	stage, err := newStagedDir(target)
+	if err != nil {
+		return EditResult{}, err
+	}
+	defer stage.cleanup()
+
+	stageStem := "render"
+	stagedPath := stage.path(stageStem + ext)
+	args := make([]string, 0, len(inputs)+len(editArgs)+len(renderArgs)+4)
+	for _, in := range inputs {
+		args = append(args, safeFileArg(in))
+	}
+	args = append(args, editArgs...)
+	args = append(args, renderArgs...)
+	args = append(args, "--output", stagedPath)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true}, args...)
+	if err != nil {
+		return EditResult{}, err
+	}
+	if _, statErr := os.Stat(stagedPath); statErr != nil {
+		return EditResult{}, &RuntimeError{Reason: "auto-editor did not write the staged output"}
+	}
+	if err := stage.publishFile(stagedPath, target); err != nil {
+		return EditResult{}, err
+	}
+	sidecars, err := stage.publishSidecars(stageStem, sidecarExts)
+	if err != nil {
+		return EditResult{}, err
+	}
+	return EditResult{Output: output, Sidecars: sidecars, Warnings: warnings}, nil
+}
+
+// Export writes a single-file NLE project or JSON timeline via atomic staging.
+func (c *Client) Export(ctx context.Context, inputs []string, output string, exportOpts ExportOpts, editOpts EditOpts) (ExportResult, error) {
+	if len(inputs) == 0 {
+		return ExportResult{}, &UsageError{Name: "input", HintKey: "required", Reason: "at least one input file is required"}
+	}
+	for _, in := range inputs {
+		if err := ValidateInputFile(in, "input"); err != nil {
+			return ExportResult{}, err
+		}
+	}
+	target, err := ResolveOutputTarget(output, "output")
+	if err != nil {
+		return ExportResult{}, err
+	}
+	for _, in := range inputs {
+		if err := ValidateDistinctFromTarget(in, target, "output"); err != nil {
+			return ExportResult{}, err
+		}
+	}
+	exportSpec, formatExt, err := BuildExportSpec(exportOpts)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	editArgs, err := BuildEditArgs(editOpts)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	stage, err := newStagedDir(target)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	defer stage.cleanup()
+
+	stagedPath := stage.path("export" + formatExt)
+	args := make([]string, 0, len(inputs)+len(editArgs)+6)
+	for _, in := range inputs {
+		args = append(args, safeFileArg(in))
+	}
+	args = append(args, editArgs...)
+	args = append(args, "--export", exportSpec, "--output", stagedPath)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true}, args...)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	if _, statErr := os.Stat(stagedPath); statErr != nil {
+		return ExportResult{}, &RuntimeError{Reason: "auto-editor did not write the staged export"}
+	}
+	if err := stage.publishFile(stagedPath, target); err != nil {
+		return ExportResult{}, err
+	}
+	return ExportResult{Output: output, Format: exportOpts.Format, Warnings: warnings}, nil
+}
+
+// ClipSequence exports each kept clip as a numbered file in target.Dir.
+func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpts EditOpts, renderOpts RenderOpts) (ClipSequenceResult, error) {
+	if err := ValidateInputFile(input, "input"); err != nil {
+		return ClipSequenceResult{}, err
+	}
+	target, err := ResolveOutputTarget(output, "output")
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	if filepath.Ext(target.Base) == "" {
+		return ClipSequenceResult{}, &UsageError{Name: "output", HintKey: "extension", Reason: "output filename must include a media extension"}
+	}
+	sidecarExts := ActiveSidecarExts([]string{input})
+	if err := ValidateClipSequenceGuards(input, target, sidecarExts); err != nil {
+		return ClipSequenceResult{}, err
+	}
+	editArgs, err := BuildEditArgs(editOpts)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	renderArgs, err := BuildRenderArgs(renderOpts)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	stage, err := newStagedDir(target)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	defer stage.cleanup()
+
+	stagedBase := stage.path(target.Base)
+	args := []string{safeFileArg(input)}
+	args = append(args, editArgs...)
+	args = append(args, renderArgs...)
+	args = append(args, "--export", "clip-sequence", "--output", stagedBase)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, allowLicense: true}, args...)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	entries, err := os.ReadDir(stage.dir)
+	if err != nil {
+		return ClipSequenceResult{}, &RuntimeError{Reason: "could not read staged clip sequence"}
+	}
+	var clipNames []string
+	for _, entry := range entries {
+		if !entry.IsDir() && MatchesClipSequence(target.Base, entry.Name()) {
+			clipNames = append(clipNames, entry.Name())
+		}
+	}
+	slices.Sort(clipNames)
+	if len(clipNames) == 0 {
+		return ClipSequenceResult{}, &RuntimeError{Reason: "auto-editor produced no clip sequence files"}
+	}
+	published := make([]string, 0, len(clipNames))
+	for _, name := range clipNames {
+		destPath := joinDirBase(target.Dir, name)
+		destTarget, err := ResolveOutputTarget(destPath, "output")
+		if err != nil {
+			return ClipSequenceResult{}, err
+		}
+		if err := ValidateDistinctFromTarget(input, destTarget, "output"); err != nil {
+			return ClipSequenceResult{}, err
+		}
+		if err := stage.publishFile(stage.path(name), destTarget); err != nil {
+			return ClipSequenceResult{}, err
+		}
+		published = append(published, destPath)
+	}
+	ext := filepath.Ext(target.Base)
+	stem := target.Base[:len(target.Base)-len(ext)]
+	sidecars, err := stage.publishSidecars(stem, sidecarExts)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	return ClipSequenceResult{Files: published, Sidecars: sidecars, Warnings: warnings}, nil
+}
