@@ -1,21 +1,19 @@
 # Backlog
 
-This folder holds one file per provider or core item and the ordered delivery queue.
+This folder holds shipped 1xx history, parked items, and 6xx ideas.
+Active planning moved to [plan/01-project.md](../../plan/01-project.md) under Rolling Wave Planning.
 [D065](../north-star/decisions/D065-backlog-items.md) owns IDs, number bands, and release versions.
 [D042](../north-star/decisions/D042-milestones-and-cards.md) keeps each item to one capability and each card one pull request.
 
 ## Queue
 
-1. COR-106
-2. COR-102
-3. COR-105
-
 ## Plan rules
 
-The queue lists exactly the Planned, Ready, and Active items.
-`just next` serves its first item.
-That item has a GitHub milestone named after its ID and title, such as `COR-101 release checks`, which holds its open issues.
-The pull request that changes the first item moves that milestone.
+Active planning lives in [plan/01-project.md](../../plan/01-project.md) under Rolling Wave Planning.
+This folder keeps shipped 1xx history, parked items, and 6xx ideas.
+GitHub milestones are retired from planning rules.
+The queue lists Planned, Ready, and Active items when any exist.
+`just next` serves the first queued item, or points to `plan/01-project.md` when the queue is empty.
 `just status` reads the frontmatter and prints the provider and core tables.
 Parked items and ideas wait outside this queue.
 Process work stays in issues and gets no item ID.

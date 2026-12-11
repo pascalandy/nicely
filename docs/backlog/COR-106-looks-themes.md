@@ -1,7 +1,7 @@
 ---
 id: COR-106
 core: "looks and themes"
-state: "Ready. COR-106-T1 waits on Pascal's pick from the published mockup nicely-look-themes"
+state: "Parked. Tracked in plan/waves/W28-looks-and-themes.md; COR-106-T1 waits on Pascal's pick from nicely-look-themes"
 ---
 
 # COR-106 looks and themes

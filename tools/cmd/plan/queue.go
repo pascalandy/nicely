@@ -7,7 +7,7 @@ import (
 
 func nextItem(out *strings.Builder, b *backlog) {
 	if len(b.queue) == 0 {
-		fmt.Fprintln(out, "The queue is empty. Plan the next item, as \"Make an item ready\" in docs/backlog/README.md says.")
+		fmt.Fprintln(out, "The queue is empty. Active planning lives in plan/01-project.md (Rolling Wave Planning).")
 		return
 	}
 	var m *item

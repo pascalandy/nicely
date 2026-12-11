@@ -5,8 +5,8 @@ This file routes an agent to the rules for changing Nicely.
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
-2. Run `just next` on the latest `origin/main`, or top of your stack. It prints the next card, or what unblocks it.
-3. Read the card's **Read** links. Take rules only from files linked here or in your card, never `docs/archived/`.
+2. Check [plan/01-project.md](plan/01-project.md) for the active wave (`W26`), or run `just next` for legacy cards.
+3. Read your brief or card links. Take rules only from files linked here or in your task, never `docs/archived/`.
 
 ## Find what you need
 
@@ -21,7 +21,7 @@ This file routes an agent to the rules for changing Nicely.
 | What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Card links a section | Adds or changes a core command |
 | What do a provider's commands do? | `providers/<name>/spec.md` | Card links a section | Adds or changes a provider command |
 | Why does a rule exist? | [decisions/](docs/north-star/decisions/README.md) | A rule blocks your card | A rule is chosen, changed, or replaced |
-| How is the plan made? | [docs/backlog/](docs/backlog/README.md), `plan/` ([D085](docs/north-star/decisions/D085-logging-and-telemetry.md)) | `just next` or wave work | Planning work, 6xx ideas, or `plan/` waves |
+| How is the plan made? | [plan/01-project.md](plan/01-project.md), [docs/backlog/](docs/backlog/README.md) | Active wave or backlog | Waves, parked items, or 6xx ideas |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
 | How is a card proven on the real `ncly`? | [verify-nicely](.agents/skills/verify-nicely/SKILL.md) | Step 6 of a card | A card changes or adds a feature |
 | How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a release | The release steps change |
@@ -32,7 +32,7 @@ This file routes an agent to the rules for changing Nicely.
 
 ## Work on a card
 
-Do the card that `just next` prints, and only that card. An issue that Pascal assigns outside the plan is your card, and its pull request says so. For a card that waits on Pascal, prepare what it asks if nobody has, tell Pascal, and stop once no agent card can start.
+Do the active wave task in [plan/01-project.md](plan/01-project.md), or the card `just next` prints. An issue that Pascal assigns outside the plan is your task, and its pull request says so. For work waiting on Pascal, prepare what it asks if nobody has, tell Pascal, and stop once no agent work can start.
 
 Copy this checklist into the pull request, and tick each step or mark it `n/a` with a reason.
 

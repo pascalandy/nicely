@@ -1,7 +1,7 @@
 ---
 id: COR-642
 core: "custom providers in the config folder"
-state: "Idea from D083 of 2026-12-09. Revisit next, after the pull request that records D083"
+state: "Idea from D083 of 2026-12-09. Tracked in the W8xx parking band as plan/waves/W801-custom-providers.md"
 ---
 
 # COR-642 custom providers in the config folder

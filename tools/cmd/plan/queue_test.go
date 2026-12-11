@@ -61,3 +61,16 @@ func TestReadyRule(t *testing.T) {
 		t.Fatalf("next and dev-preferences must share the readiness rule: %q", readyRule)
 	}
 }
+
+func TestNextEmptyQueuePointsToPlan(t *testing.T) {
+	root := repository(t, map[string]string{})
+	var out strings.Builder
+	if err := run([]string{"next", root}, &out); err != nil {
+		t.Fatalf("%v\n%s", err, out.String())
+	}
+	for _, want := range []string{"The queue is empty.", "plan/01-project.md"} {
+		if !strings.Contains(out.String(), want) {
+			t.Fatalf("next lacks %q:\n%s", want, out.String())
+		}
+	}
+}

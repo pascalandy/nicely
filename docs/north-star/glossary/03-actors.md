@@ -31,7 +31,7 @@
 - Reviewer
   - Role: runs the readiness review and records its verdict
   - Class: `agent:Agent`
-  - Limit: works in a recorded session that differs from each author's, as D069 decides
+  - Limit: works in an independent review session that differs from each author's
 - Tool
   - Role: answers the live tests, and is the authority on what it does
   - Class: `distill:Tool`

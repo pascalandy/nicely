@@ -1,7 +1,7 @@
 ---
 id: COR-105
 core: "AUR package"
-state: "Ready. T1 waits on Pascal"
+state: "Parked. Tracked in plan/waves/W30-aur-package.md; T1 waits on Pascal"
 ---
 
 # COR-105 AUR package

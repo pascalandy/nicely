@@ -1,6 +1,6 @@
 # Current build
 
-This page answers what the current build of `ncly` does, command by command. [README.md](../README.md#status) gives one line for each part, and [the backlog queue](backlog/README.md#queue) lists the work in order. A card that changes what a user sees adds its line to README.md and its detail here. The build also establishes the JSON error contract, configuration, and English message catalog.
+This page answers what the current build of `ncly` does, command by command. [README.md](../README.md#status) gives one line for each part, and [plan/01-project.md](../plan/01-project.md) lists active waves in order. A card that changes what a user sees adds its line to README.md and its detail here. The build also establishes the JSON error contract, configuration, and English message catalog.
 
 ## Commands and providers
 
@@ -61,14 +61,14 @@ It rejects open findings and a generated view that differs from its records.
 An existing provider adopts it through `just update`, then starts its first build after the update commit.
 [Finish gate](north-star/contract/finish-gate.md) lists the checks.
 
-## Verification and queue
+## Verification and active plan
 
 [COR-104](backlog/COR-104-verification-map.md) delivered T1 through T9 in core and the template.
 The SDK now provides analyzers, [owned runs](north-star/contract/owned-runs.md), typed build records, acceptance checks, publication checks, and the TLC runner.
 Video-convert adopted the loop through [COR-104-T10](backlog/COR-104-verification-map.md#cor-104-t10-video-convert-adopts-the-loop).
 Its signoff and release passed on 2026-11-04. Pascal's UAT and the gate review remain pending under COR-104's After.
 
-The queue is COR-106 looks and themes, then COR-102 Canadian French, then COR-105 AUR package.
-COR-106-T1 waits on Pascal's pick from the mockup `nicely-look-themes`, and `just next` serves COR-106-T2.
-COR-105-T1 waits on Pascal's AUR account and release key.
-After COR-102 ships, XT-602 returns for one small useful slice through the loop.
+Active planning converged into [plan/01-project.md](../plan/01-project.md) under Rolling Wave Planning.
+Wave `W26` (`local-logging-foundation`) is active, and `W27` (`outbound-telemetry-worker`) is planned.
+[COR-106](backlog/COR-106-looks-themes.md), [COR-102](backlog/COR-102-canadian-french.md), and [COR-105](backlog/COR-105-aur-package.md) are parked as proposed waves `W28`, `W29`, and `W30`.
+[COR-642](backlog/COR-642-custom-providers.md) sits in the `W8xx` parking band as `W801`.

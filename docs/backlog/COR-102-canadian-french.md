@@ -1,7 +1,7 @@
 ---
 id: COR-102
 core: "Canadian French"
-state: "Ready. Three agent cards from M25. Later: more languages, catalog folders"
+state: "Parked. Tracked in plan/waves/W29-canadian-french.md. Later: more languages, catalog folders"
 ---
 
 # COR-102 Canadian French

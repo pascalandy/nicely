@@ -22,10 +22,11 @@ Nicely-authored internal state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` i
 Therefore `ncly log clear` and `ncly telemetry reset-id` unlink those state files directly.
 Both commands still require `--dry-run` support and either `--force` or `[y/N]` terminal confirmation.
 
-## Rolling-wave planning coexistence
+## Rolling-wave planning convergence
 
-This observability initiative uses Rolling Wave Planning under `plan/` starting at `W26`, continuing after frozen history in `docs/milestones/`.
-Files under `plan/` coexist with [docs/backlog/](../../backlog/README.md).
+Active planning converged into Rolling Wave Planning under `plan/` starting at `W26`, after frozen history in `docs/milestones/`.
+Waves `W28` to `W30` hold parked backlog items, and the `W8xx` band (`W801`) holds deferred ideas.
+[docs/backlog/](../../backlog/README.md) keeps shipped 1xx history, parked items, and 6xx ideas, and GitHub milestones are retired.
 `tools/cmd/plan/limits.go` skips `plan/`, and `tools/cmd/plan/docs.go` runs link checks only on `plan/`.
 `scripts/check.sh` includes `plan/` Markdown and JSON files in its docs fast path.
 
@@ -34,7 +35,7 @@ Files under `plan/` coexist with [docs/backlog/](../../backlog/README.md).
 - [D014](D014-public-from-day-one.md), [README.md](../../../README.md), and [vision.md](../vision.md): Nicely adds opt-out pseudonymous product telemetry before v1.0.0, with transparent user controls and public Worker source.
 - [vision.md](../vision.md) and [Programs that ncly runs](../contract/programs-that-ncly-runs.md): core may spawn one bounded, short-lived opportunistic flusher (`ncly-telemetry-flush`, max 4 s). It is never a daemon or scheduler.
 - [Global flags](../contract/global-flags.md): `--dry-run` changes no user file, config, key, grant, or persistent run record. Observability state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is exempt when enabled.
-- [D065](D065-backlog-items.md): allows `plan/` Rolling Wave Planning trees to coexist with `docs/backlog/` for multi-wave initiatives.
+- [D065](D065-backlog-items.md): converges active planning into `plan/` Rolling Wave Planning and retires GitHub milestones. `docs/backlog/` keeps shipped history, parked items, and 6xx ideas.
 
 ## Why
 

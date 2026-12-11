@@ -1,5 +1,10 @@
 # D069 Record the sessions of authors and reviewers
 
+Retired 2026-12-10 by Pascal.
+[D073](D073-providers-in-the-repository.md) keeps official providers in this repository, and Rolling Wave Planning uses independent QA sessions instead of Git-notes capture.
+Issues #458, #451, #478, #479, and #480 are closed as not planned.
+The original design record stays below as history.
+
 Chosen for [#450](https://github.com/pascalandy/nicely/issues/450), after Pascal chose recorded session IDs on 2026-11-03.
 This decision specifies the recording design. It does not add production enforcement.
 Today, `just finish` still accepts the reviewer name of its existing record.

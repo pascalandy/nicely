@@ -56,12 +56,12 @@
   - On violation: block
   - Enforced by: documented only
   - Why: a row without its evidence hides work that remains
-- G-reviewer-other-session: a readiness review runs in a recorded session that differs from each author's session
+- G-reviewer-other-session: a readiness review runs in an independent session that differs from each author's session
   - Type: policy
   - On violation: block
   - Enforced by: documented only
-  - Why: D069. An author does not review its own work
-  - Note: D069 specifies the recording, and #451 adds its enforcement
+  - Why: an author does not review its own work
+  - Note: D069 (Git-notes session capture) was retired on 2026-12-10
 - G-tested-needs-live-test: a row is `tested` only after a live test against the real tool passes
   - Type: provenance
   - On violation: block
