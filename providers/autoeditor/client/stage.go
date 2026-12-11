@@ -40,13 +40,19 @@ func (s *stagedDir) publishFile(stagedPath string, destTarget ResolvedTarget) er
 	return nil
 }
 
-func (s *stagedDir) publishSidecars(stageStem string, exts []string) ([]string, error) {
+type stagedOutput struct {
+	src    string
+	path   string
+	target ResolvedTarget
+}
+
+func (s *stagedDir) resolveSidecarOutputs(stageStem string, exts []string, reserved ...ResolvedTarget) ([]stagedOutput, error) {
 	if len(exts) == 0 {
 		return nil, nil
 	}
 	destExt := filepath.Ext(s.target.Base)
 	destStem := s.target.Base[:len(s.target.Base)-len(destExt)]
-	var published []string
+	var planned []stagedOutput
 	for _, subExt := range exts {
 		src := s.path(stageStem + subExt)
 		if info, err := os.Stat(src); err != nil || !info.Mode().IsRegular() {
@@ -57,12 +63,62 @@ func (s *stagedDir) publishSidecars(stageStem string, exts []string) ([]string, 
 		if err != nil {
 			return nil, err
 		}
-		if err := s.publishFile(src, destTarget); err != nil {
+		if targetsAlias(destTarget, s.target) {
+			return nil, outputCollisionError("sidecar path aliases output destination")
+		}
+		for _, res := range reserved {
+			if targetsAlias(destTarget, res) {
+				return nil, outputCollisionError("sidecar path aliases another output destination")
+			}
+		}
+		for _, prev := range planned {
+			if targetsAlias(destTarget, prev.target) {
+				return nil, outputCollisionError("sidecar paths alias the same destination")
+			}
+		}
+		planned = append(planned, stagedOutput{src: src, path: destPath, target: destTarget})
+	}
+	return planned, nil
+}
+
+func (s *stagedDir) publishOutputs(planned []stagedOutput) ([]string, error) {
+	if len(planned) == 0 {
+		return nil, nil
+	}
+	published := make([]string, 0, len(planned))
+	for _, item := range planned {
+		if err := s.publishFile(item.src, item.target); err != nil {
 			return nil, err
 		}
-		published = append(published, destPath)
+		published = append(published, item.path)
 	}
 	return published, nil
+}
+
+func (s *stagedDir) resolveClipOutputs(input string, clipNames []string) ([]stagedOutput, []ResolvedTarget, error) {
+	planned := make([]stagedOutput, 0, len(clipNames))
+	targets := make([]ResolvedTarget, 0, len(clipNames))
+	for _, name := range clipNames {
+		destPath := joinDirBase(s.target.Dir, name)
+		destTarget, err := ResolveOutputTarget(destPath, "output")
+		if err != nil {
+			return nil, nil, err
+		}
+		if err := ValidateDistinctFromTarget(input, destTarget, "output"); err != nil {
+			return nil, nil, err
+		}
+		if targetsAlias(destTarget, s.target) {
+			return nil, nil, outputCollisionError("numbered clip path aliases output destination")
+		}
+		for _, prev := range targets {
+			if targetsAlias(destTarget, prev) {
+				return nil, nil, outputCollisionError("numbered clip paths alias the same destination")
+			}
+		}
+		planned = append(planned, stagedOutput{src: s.path(name), path: destPath, target: destTarget})
+		targets = append(targets, destTarget)
+	}
+	return planned, targets, nil
 }
 
 func desiredMode(existing os.FileInfo, stageDir string) (os.FileMode, error) {

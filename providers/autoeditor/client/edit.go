@@ -93,10 +93,14 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	if _, statErr := os.Stat(stagedPath); statErr != nil {
 		return EditResult{}, &RuntimeError{Reason: "auto-editor did not write the staged output"}
 	}
+	plannedSidecars, err := stage.resolveSidecarOutputs(stageStem, sidecarExts)
+	if err != nil {
+		return EditResult{}, err
+	}
 	if err := stage.publishFile(stagedPath, target); err != nil {
 		return EditResult{}, err
 	}
-	sidecars, err := stage.publishSidecars(stageStem, sidecarExts)
+	sidecars, err := stage.publishOutputs(plannedSidecars)
 	if err != nil {
 		return EditResult{}, err
 	}
@@ -228,22 +232,22 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if len(clipNames) == 0 {
 		return ClipSequenceResult{}, &RuntimeError{Reason: "auto-editor produced no clip sequence files"}
 	}
-	published := make([]string, 0, len(clipNames))
-	publishedSet := make(map[string]bool, len(clipNames))
-	for _, name := range clipNames {
-		destPath := joinDirBase(target.Dir, name)
-		destTarget, err := ResolveOutputTarget(destPath, "output")
-		if err != nil {
-			return ClipSequenceResult{}, err
-		}
-		if err := ValidateDistinctFromTarget(input, destTarget, "output"); err != nil {
-			return ClipSequenceResult{}, err
-		}
-		if err := stage.publishFile(stage.path(name), destTarget); err != nil {
-			return ClipSequenceResult{}, err
-		}
-		published = append(published, destPath)
-		publishedSet[destPath] = true
+	plannedClips, clipTargets, err := stage.resolveClipOutputs(input, clipNames)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	stem := target.Base[:len(target.Base)-len(ext)]
+	plannedSidecars, err := stage.resolveSidecarOutputs(stem, sidecarExts, clipTargets...)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	published, err := stage.publishOutputs(plannedClips)
+	if err != nil {
+		return ClipSequenceResult{}, err
+	}
+	publishedSet := make(map[string]bool, len(published))
+	for _, path := range published {
+		publishedSet[path] = true
 	}
 	var removed []string
 	for _, prev := range prevContiguous {
@@ -257,8 +261,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 			removed = append(removed, prev)
 		}
 	}
-	stem := target.Base[:len(target.Base)-len(ext)]
-	sidecars, err := stage.publishSidecars(stem, sidecarExts)
+	sidecars, err := stage.publishOutputs(plannedSidecars)
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
