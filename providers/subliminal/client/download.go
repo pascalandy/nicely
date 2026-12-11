@@ -103,23 +103,13 @@ func PrepareDownload(req DownloadRequest) (DownloadPlan, error) {
 			return DownloadPlan{}, err
 		}
 	}
-	cacheDirRaw := req.CacheDir
-	if cacheDirRaw == "" {
-		cacheDirRaw = cfg.CacheDir
-	}
-	if cacheDirRaw == "" {
-		cacheDirRaw, err = DefaultCacheDir()
-		if err != nil {
-			return DownloadPlan{}, &RuntimeError{Reason: "cannot determine default cache directory"}
-		}
-	}
-	cacheDir, err := ValidateCacheDir(cacheDirRaw)
+	cacheDir, err := resolveEffectiveCacheDir(req.CacheDir, cfg.CacheDir)
 	if err != nil {
 		return DownloadPlan{}, err
 	}
-	logfile := req.Logfile
-	if logfile == "" {
-		logfile = cfg.Logfile
+	logfile, err := resolveEffectiveLogfile(req.Logfile, cfg.Logfile)
+	if err != nil {
+		return DownloadPlan{}, err
 	}
 	inputs := make([]InputInfo, 0, len(req.Paths))
 	targets := make([][]videoTarget, 0, len(req.Paths))
@@ -207,4 +197,34 @@ func (c *Client) Download(ctx context.Context, req DownloadRequest) (DownloadRes
 		return DownloadResult{}, err
 	}
 	return buildDownloadResult(plan, parsed, beforeSnaps, afterSnaps, configWarnings, plan.EffectiveForceExternal)
+}
+
+func resolveEffectiveCacheDir(explicit, fromCfg string) (string, error) {
+	raw := fromCfg
+	if explicit != "" {
+		expanded, err := expandHomePath(explicit)
+		if err != nil {
+			return "", &UsageError{Name: "cache-dir", HintKey: "cache_dir", Reason: err.Error()}
+		}
+		raw = expanded
+	}
+	if raw == "" {
+		def, err := DefaultCacheDir()
+		if err != nil {
+			return "", &RuntimeError{Reason: "cannot determine default cache directory"}
+		}
+		raw = def
+	}
+	return ValidateCacheDir(raw)
+}
+
+func resolveEffectiveLogfile(explicit, fromCfg string) (string, error) {
+	if explicit == "" {
+		return fromCfg, nil
+	}
+	expanded, err := expandHomePath(explicit)
+	if err != nil {
+		return "", &UsageError{Name: "logfile", HintKey: "logfile", Reason: err.Error()}
+	}
+	return expanded, nil
 }

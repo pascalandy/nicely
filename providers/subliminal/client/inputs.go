@@ -185,6 +185,11 @@ func scanDirConflicts(dir, stem string, protected []string, forceExternal bool) 
 			}
 			continue
 		}
+		for _, other := range protected {
+			if samePathOrFile(full, full, other) {
+				return nil, &UsageError{Name: "directory", HintKey: "symlink_alias", Reason: "subtitle file aliases a protected file"}
+			}
+		}
 		if forceExternal {
 			conflicts = append(conflicts, full)
 		}

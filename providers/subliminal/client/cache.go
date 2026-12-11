@@ -35,7 +35,12 @@ func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
 		return CachePlan{}, err
 	}
 	dir := req.CacheDir
-	if dir == "" {
+	if dir != "" {
+		dir, err = expandHomePath(dir)
+		if err != nil {
+			return CachePlan{}, &UsageError{Name: "cache-dir", HintKey: "cache_dir", Reason: err.Error()}
+		}
+	} else {
 		dir = cfg.CacheDir
 	}
 	if dir == "" {
@@ -50,6 +55,15 @@ func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
 	}
 	existing, err := listCacheFiles(resolved)
 	if err != nil {
+		return CachePlan{}, err
+	}
+	protected := make([]string, 0, len(existing)+2)
+	if cfg.Path != "" {
+		protected = append(protected, cfg.Path)
+	}
+	protected = append(protected, resolved+string(os.PathSeparator)+"subliminal.dbm")
+	protected = append(protected, existing...)
+	if err := ValidateLogfile(cfg.Logfile, protected); err != nil {
 		return CachePlan{}, err
 	}
 	return CachePlan{ConfigPath: cfg.Path, ConfigExists: cfg.Exists, CacheDir: resolved, ExistingFiles: existing}, nil
@@ -68,11 +82,11 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 			RemovedFiles: []string{},
 		}, nil
 	}
-	args := make([]string, 0, 6)
+	args := make([]string, 0, 8)
 	if plan.ConfigPath != "" {
 		args = append(args, "--config", plan.ConfigPath)
 	}
-	args = append(args, "--cache-dir", plan.CacheDir, "cache", "--clear-subliminal")
+	args = append(args, "--logfile", "", "--cache-dir", plan.CacheDir, "cache", "--clear-subliminal")
 	raw, warnings, err := c.invoke(ctx, args, 30*time.Second, plan.CacheDir)
 	if err != nil {
 		return CacheClearResult{}, err
