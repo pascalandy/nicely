@@ -6,7 +6,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
 | G01 | Read each file of Every session, and `RULES.md`, in each session | [AGENTS.md][agents] | Prose only |
-| G02 | Start with `just next` on the latest `origin/main`, or on the top of the stack | [AGENTS.md][agents] | Prose only |
+| G02 | Check `plan/01-project.md` for the active wave on the latest `origin/main`, or run `just next` for legacy cards | [AGENTS.md][agents] | Prose only |
 | G03 | Read the links of the card, and take rules only from routed files, never from `docs/archived/` | [AGENTS.md][agents] | Prose only |
 | G04 | Run `lefthook install` once per clone | [AGENTS.md][agents] | Prose only |
 | G05 | Update the file that owns a question when its subject changes | [AGENTS.md][agents] | Prose only |

@@ -48,7 +48,7 @@ flowchart TB
 - A provider reaches core through its environment and the CLI, and another provider only through the CLI, the same interface that agents use.
 - Adding a domain never edits core.
 
-Core says where a feature lives, not when it ships. The backlog queue decides timing.
+Core says where a feature lives, not when it ships. [The rolling-wave plan](../../plan/01-project.md) decides timing.
 
 ## Code map
 
@@ -75,7 +75,7 @@ Each part has one owner: one package and one spec section.
 | 0 | Platform | Durable writes, locks, and process tree. [COR-629](../backlog/COR-629-os-trash.md) would add the OS trash | `sdk/platform/` | [Record format](contract/record-format.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
 | 0 | Keychain | Keys in the OS keychain, which reach a provider only through grants, and the time limit of each keychain call | `internal/keychain/` | [Keys](contract/keys.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
 
-A later shared service starts in `sdk/`. Core keeps in `internal/` only what a provider never runs: the host, core's commands and catalog, and the keychain. [The backlog](../backlog/README.md) records when each implementation arrives.
+A later shared service starts in `sdk/`. Core keeps in `internal/` only what a provider never runs: the host, core's commands and catalog, and the keychain. [The rolling-wave plan](../../plan/01-project.md) records when each implementation arrives.
 
 [Other folders](architecture/other-folders.md) says what each folder outside the code map holds, such as `cmd/ncly/`, `testdata/`, `template/`, and `tools/`.
 

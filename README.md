@@ -51,7 +51,7 @@ A custom provider is one that you keep for yourself, in `~/.config/nicely/provid
 
 ## Status
 
-Nicely is in early development. [The vision](docs/north-star/vision.md) explains what it is and why, and [the backlog queue](docs/backlog/README.md#queue) lists the work in order.
+Nicely is in early development. [The vision](docs/north-star/vision.md) explains what it is and why, and [the rolling-wave plan](plan/01-project.md) lists active and planned waves.
 
 The current build brings:
 
