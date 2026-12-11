@@ -1,0 +1,27 @@
+skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
+
+[[waves]]
+id = 1
+chosen = "all"
+
+[[jobs]]
+id = "cache-clear"
+source = "cache"
+class = "command"
+wave = 1
+command = "subliminal cache clear"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "2.8.0"
+evidence = "providers/subliminal/live_test.go:42"
+
+[[jobs]]
+id = "download"
+source = "download"
+class = "command"
+wave = 1
+command = "subliminal download"
+status = "tested"
+owner = "gemini-4-neon"
+tool_version = "2.8.0"
+evidence = "providers/subliminal/live_test.go:113"

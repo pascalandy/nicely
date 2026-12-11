@@ -1,0 +1,168 @@
+# Intake record for subliminal (2.8.0).
+# Facts come from the live subliminal 2.8.0 binary, its --help pages,
+# its installed Python package source, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and package: subliminal 2.8.0 ships one executable named subliminal, installed without sudo via uv tool install subliminal. Homebrew Core also provides subliminal 2.8.0 via brew install subliminal (1,343 installs on request over 365 days). Arch pacman has no subliminal or python-subliminal package."
+source = "subliminal --version, uv tool list, pacman -Si subliminal python-subliminal, and https://formulae.brew.sh/formula/subliminal"
+revision = "subliminal 2.8.0"
+read = "stdout of version, uv tool list, pacman query, and Homebrew formula page"
+
+[[facts]]
+kind = "sourced"
+statement = "Command tree: subliminal is a Click CLI with two subcommands, cache and download. Running subliminal without a subcommand prints root usage on stderr and exits 2. Running an unknown subcommand prints Error: No such command on stderr and exits 2. Root upkeep options are --version and --help."
+source = "subliminal --help, subliminal cache --help, subliminal download --help, and subliminal/cli/cli.py"
+revision = "subliminal 2.8.0"
+read = "root help, cache help, download help, and cli.py lines 51-248"
+
+[[facts]]
+kind = "sourced"
+statement = "Cache command and exit-lies bug: subliminal cache without --clear-subliminal prints Nothing done. and exits 0. With --clear-subliminal, cli.py line 234 runs (cache_dir_path / 'subliminal.dbm').glob('*'), which yields nothing because subliminal.dbm is a file, not a directory. It prints Subliminal's cache cleared. and exits 0 while leaving subliminal.dbm untouched on disk."
+source = "subliminal/cli/cli.py and cache-clear experiments"
+revision = "subliminal 2.8.0"
+read = "cli.py lines 132-146 and 223-239, plus cache-clear-populated and populated addic7ed cache check"
+
+[[facts]]
+kind = "sourced"
+statement = "Download command inputs and outputs: subliminal download requires at least one -l/--language IETF tag and one or more PATH operands (video files, directories, or virtual video names). It has no machine-readable JSON flag (no-machine-output gap). With -vv, stdout prints Collecting videos, optional '<path> errored' lines, optional ignored lines, '<N> video(s) collected / <M> video(s) ignored / <E> error(s)', optional 'No provider was selected to download subtitles.', Downloading subtitles, optional provider error lines, per-video '<K> subtitle(s) downloaded for <basename>', and indented subtitle match lines."
+source = "subliminal download --help, subliminal/cli/commands/download_best.py, and subliminal/cli/commands/_format.py"
+revision = "subliminal 2.8.0"
+read = "download_best.py lines 59-708 and _format.py lines 60-82"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded options and choices: -p/-pp/-P accept ALL, addic7ed, bsplayer, gestdown, napiprojekt, opensubtitles, opensubtitlescom, opensubtitlescomvip, opensubtitlesvip, podnapisi, subtis, subtitulamos, tvsubtitles. -r/-rr/-R accept ALL, hash, metadata, omdb, tmdb, tvdb. -m/--min-score is integer 0..100. -w/--max-workers is integer 1..50. --use-absolute-path is fallback|always|never. --logfile-level is DEBUG|INFO|WARNING|ERROR|CRITICAL. -a/--age matches ^(?P<weeks>\\d+w)?(?P<days>\\d+d)?(?P<hours>\\d+h)?$. -C/--subtitle-categories accepts comma-separated hi, fo, n. -F/--subtitle-format supports srt, ass, ssa, microdvd, mpl2, tmp, vtt, or empty string for original. --language-format accepts alpha2, alpha3, alpha3b, alpha3t, name. --refiner.metadata.metadata_provider accepts mediainfo, ffmpeg, mkvmerge, enzyme."
+source = "subliminal --help, subliminal download --help, subliminal/cli/commands/_format.py, subliminal/subtitle.py, and subliminal/refiners/metadata.py"
+revision = "subliminal 2.8.0"
+read = "_format.py lines 20-58, subtitle.py lines 27-39, 101-141, 818-840, and metadata.py lines 33-99"
+
+[[facts]]
+kind = "sourced"
+statement = "Name resolver rules: -n/--name accepts either one static name or one or more sed-like expressions s<delim>pattern<delim>replacement<delim>flags where delim is non-alphanumeric, non-backslash, non-whitespace and flags are drawn from g and i. Mixing multiple static names or a static name with sed expressions exits 2 with Click BadParameter."
+source = "subliminal/utils.py and invalid-name experiments"
+revision = "subliminal 2.8.0"
+read = "utils.py lines 118-260 and invalid-name-mixed, invalid-name-sed-flag, invalid-name-sed-regex experiments"
+
+[[facts]]
+kind = "sourced"
+statement = "Deprecated options: root options --addic7ed, --opensubtitles, --opensubtitlescom and download options -fo/--foreign-only, -FO/--no-foreign-only, -hi/--hearing-impaired, -HI/--no-hearing-impaired, and --language-type-suffix are marked deprecated in CLI source. The provider omits deprecated flags in favor of their current replacements."
+source = "subliminal/cli/cli.py and subliminal/cli/commands/download_best.py"
+revision = "subliminal 2.8.0"
+read = "cli.py lines 75-98, 204-221 and download_best.py lines 206-288"
+
+[[facts]]
+kind = "sourced"
+statement = "Access and provider credentials: subliminal is MIT-licensed and open (works without accounts or API keys). Nine providers are enabled by default (addic7ed, gestdown, napiprojekt, opensubtitles, opensubtitlescom, podnapisi, subtis, subtitulamos, tvsubtitles); three are disabled by default (bsplayer, opensubtitlesvip, opensubtitlescomvip). Live probes downloaded subtitles anonymously from gestdown, addic7ed, opensubtitles, subtitulamos, and subtis. Optional credentials for addic7ed, opensubtitles, opensubtitlescom, VIP providers, and refiner API keys (tmdb, tvdb, omdb) can be supplied via a user TOML config file (--config) rather than CLI secret flags. Partially specifying username without password raises ConfigurationError in the provider."
+source = "subliminal/extensions.py, subliminal/providers/*.py, subliminal/refiners/*.py, and live provider probes"
+revision = "subliminal 2.8.0"
+read = "extensions.py lines 148-200, provider and refiner constructors, and live probe outputs"
+
+[[facts]]
+kind = "sourced"
+statement = "Optional metadata backends: refiners/metadata.py uses pymediainfo by default (mediainfo), pure-Python enzyme, or external binaries ffmpeg and mkvmerge when explicitly chosen via --refiner.metadata.metadata_provider. Arch Linux provides mkvmerge via pacman package mkvtoolnix-cli and ffmpeg via pacman package ffmpeg."
+source = "subliminal/refiners/metadata.py and pacman -Si mkvtoolnix-cli"
+revision = "subliminal 2.8.0"
+read = "metadata.py lines 22-104 and pacman -Si output"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and error patterns: Click parameter errors exit 2 with 'Error: Invalid value for ...' or 'Error: Missing option ...'. Invalid IETF languages raise an uncaught Python ValueError ending with \"is not a valid language\" and exit 1. Unknown encodings raise LookupError: unknown encoding: <enc> and exit 1 when saving. Missing -d/--directory raises FileNotFoundError: [Errno 2] No such file or directory when saving and exits 1. Unsupported config keys exit 2 with 'Invalid configuration file, the following keys are not supported:'. Unused provider/refiner config keys print 'Warning: Unused entries in the configuration file:' on stderr and exit 0. Non-writable --cache-dir exits 2 with \"Error: Invalid value for '--cache-dir': Directory '...' is not writable.\"."
+source = "offline and live error experiments and subliminal/cli/helpers.py"
+revision = "subliminal 2.8.0"
+read = "experiments.txt, experiments2.txt, helpers.py lines 109-238, and core.py lines 968-977"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) no-machine-output applies and is compensated with LC_ALL=C, NO_COLOR=1, -vv, typed stdout parsing, and RUNTIME on drift. (2) exit-lies applies in five places: cache --clear-subliminal leaves subliminal.dbm untouched with exit 0; download exits 0 when providers error; download exits 0 when paths error; malformed TOML in --config is silently ignored with exit 0; unknown -F/--subtitle-format silently skips conversion with exit 0. All five are compensated in client and shared preparation. (3) partial-batch applies when download receives multiple paths and is compensated with result.kind = 'batch' reporting per-item ok and errors with exit 1 on partial failure. (4) Overwrites: save_subtitles writes directly without confirmation; provider guards overwrites with --force or terminal confirmation and POSIX symlink-first path checks. (5) prompt, self-update, create-repeats, no-finish-check, late-job, out-of-credit, and retryable rate-limit exit 75 do not apply."
+source = "subliminal/cli/cli.py, subliminal/cli/commands/download_best.py, subliminal/cli/helpers.py, subliminal/core.py, and all experiments"
+revision = "subliminal 2.8.0"
+read = "cli.py, download_best.py, helpers.py, core.py, subtitle.py, and observed experiment outcomes"
+
+[[experiments]]
+command = "subliminal --version"
+result = "exit 0; stdout: subliminal, version 2.8.0"
+
+[[experiments]]
+command = "subliminal"
+result = "exit 2; stderr: root usage text"
+
+[[experiments]]
+command = "subliminal bogus"
+result = "exit 2; stderr: Error: No such command 'bogus'."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache1 cache"
+result = "exit 0; stdout: Nothing done.; created 12288-byte subliminal.dbm"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache_addic7ed cache --clear-subliminal"
+result = "exit 0; stdout: Subliminal's cache cleared.; subliminal.dbm remained 184320 bytes before and after (exit-lies bug)"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/ro cache --clear-subliminal"
+result = "exit 2; stderr: Error: Invalid value for '--cache-dir': Directory '<exp>/ro' is not writable."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l notalang -P ALL <video.mkv>"
+result = "exit 1; stderr ends with ValueError: 'notalang' is not a valid language"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l zz -p gestdown -R ALL -d <exp>/subs <video.mkv>"
+result = "exit 2; stderr: Error: Invalid value for '-l' / '--language': zz is not a valid language"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -a 99z -P ALL <video.mkv>"
+result = "exit 2; stderr: Error: Invalid value for '-a' / '--age': 99z is not a valid age"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -m 101 -P ALL <video.mkv>"
+result = "exit 2; stderr: Error: Invalid value for '-m' / '--min-score': 101 is not in the range 0<=x<=100."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -w 0 -P ALL <video.mkv>"
+result = "exit 2; stderr: Error: Invalid value for '-w' / '--max-workers': 0 is not in the range 1<=x<=50."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -P ALL -n 'Movie A' -n 'Movie B' <video.mkv>"
+result = "exit 2; stderr: Error: Invalid value for --name: A static name was found mixed-in with sed-expressions or other static names: ['Movie A', 'Movie B']"
+
+[[experiments]]
+command = "subliminal --debug --config <exp>/bad.toml --cache-dir <exp>/c1 cache"
+result = "exit 0; stdout: Nothing done.; stderr logs TOMLKitError EmptyTableNameError (malformed TOML silently ignored)"
+
+[[experiments]]
+command = "subliminal --config <exp>/badkey.toml --cache-dir <exp>/c1 cache"
+result = "exit 2; stderr: Error: Invalid value for '-c' / '--config': Invalid configuration file, the following keys are not supported: ['bogus_key']"
+
+[[experiments]]
+command = "subliminal --config <exp>/unused.toml --cache-dir <exp>/c1 cache"
+result = "exit 0; stdout: Nothing done.; stderr: Warning: Unused entries in the configuration file: ['provider.podnapisi.bogus']"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -P ALL -R ALL -vv <exp>/foo.txt"
+result = "exit 0; stdout: '<exp>/foo.txt errored' and '0 video collected / 0 video ignored / 1 error' (exit-lies)"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download --force -l en -P ALL -R ALL -vv <video.mkv> <exp>/foo.txt"
+result = "exit 0; stdout: '<exp>/foo.txt errored' and '1 video collected / 0 video ignored / 1 error' (partial-batch)"
+
+[[experiments]]
+command = "subliminal --config <exp>/partial.toml --cache-dir <exp>/c1 download -l en -p opensubtitles -R ALL --force -vv -d <exp>/out <episode.mkv>"
+result = "exit 0; stdout: 'These providers had an error and found no subtitles: opensubtitles.' and '0 subtitle downloaded for ...' (exit-lies)"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache_gestdown download -l en -p gestdown -R ALL --force -vv -d <exp>/out_gestdown <episode.mkv>"
+result = "exit 0; stdout: '1 subtitle downloaded for ...' and '  - [ 94.6] English subtitle from gestdown (...)'; saved 29741-byte .en.srt"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache_gestdown download -l en -p gestdown -R ALL --force -vv -d <exp>/does-not-exist-dir <episode.mkv>"
+result = "exit 1; stderr ends with FileNotFoundError: [Errno 2] No such file or directory: '<exp>/does-not-exist-dir/...'"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache_gestdown download -l en -p gestdown -R ALL --force -vv -e not-a-real-encoding -d <exp>/out <episode.mkv>"
+result = "exit 1; stderr ends with LookupError: unknown encoding: not-a-real-encoding"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/cache_gestdown download -l en -p gestdown -R ALL --force -vv -F not-a-real-format -d <exp>/out <episode.mkv>"
+result = "exit 0; silently ignored invalid format and wrote unconverted .en.srt (exit-lies)"
