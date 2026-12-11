@@ -41,3 +41,14 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
   4. Garder les langues de droite à gauche (`ar`, `he`) hors portée jusqu'à une demande du PM. La revue de ton `fr-CA` par Pascal reste un UAT PM après `W29` (sans tâche UAT dans le plan, selon `RWP_01`), tandis que `W31` et `W32` reposent sur la suite mécanique sans relecture humaine.
 - Why: Le jeu de douze langues et les trois vagues suivent la décision déjà arrêtée par le PM dans Mixtape (`D131`) tout en tenant compte des spécificités CLI Go (`go-i18n` v2, CLDR, confirmations ASCII sans IME, largeur double CJK). Placer `W31` et `W32` après `W30` laisse `W29` prouver la base mécanique et le glossaire avant d'ajouter onze catalogues, sans retarder le paquet AUR.
 - Affects: `01-project.md`, `W29`, `W31` (nouvelle), `W32` (nouvelle), [COR-102](../docs/backlog/COR-102-canadian-french.md), [D012](../docs/north-star/decisions/D012-translatable-from-day-one.md), [D085](../docs/north-star/decisions/D085-logging-and-telemetry.md)
+
+## D005: Affected checks for subtasks, full proof for epic closure
+
+- Date: 2026-12-11
+- Trigger: PM request to reduce ordinary PR check time
+- Decision: Make `just check` select affected packages, with conservative full fallback. Keep `just check-full` exhaustive
+- Why: Subtasks need relevant feedback. Epic closure and releases need every verification suite
+- Closure: Follow [verification.md](../docs/north-star/rules/verification.md#close-an-epic)
+- Measurement: Use `NCLY_CHECK_BASE=HEAD just check` for a future leaf edit after this infrastructure change. CI uses immutable event SHAs
+- Status: H01 is unmeasured. Accept it only after the baseline comparison and defect probes
+- Affects: `justfile`, hooks, CI, releases, and epic closure

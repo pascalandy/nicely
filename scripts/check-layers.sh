@@ -13,6 +13,8 @@
 # branch, the full SHA checked, and the verdict of each finished layer.
 # scripts/check-layers-test.sh proves it on a scratch stack. See #58.
 set -Eeuo pipefail
+# Every layer uses the repository base, regardless of a caller's measurement override.
+unset NCLY_CHECK_BASE
 # A hook or a caller can export GIT_DIR, which would point git -C at the caller's repository.
 while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
 # A caller can export JUST_JUSTFILE or JUST_NO_DEPS, which would run the nested just check on the caller, or run nothing.

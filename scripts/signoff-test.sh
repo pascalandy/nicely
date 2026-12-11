@@ -63,7 +63,7 @@ check: signoff-test-check
 
 signoff-test-check:
     @git rev-parse HEAD >>"${NCLY_SIGNOFF_TEST}/checked"
-    @test -z "${GIT_DIR-}${GIT_WORK_TREE-}${GIT_SIGNOFF_TEST-}${JUST_SIGNOFF_TEST-}${JUST_NO_DEPS-}"
+    @test -z "${GIT_DIR-}${GIT_WORK_TREE-}${GIT_SIGNOFF_TEST-}${JUST_SIGNOFF_TEST-}${JUST_NO_DEPS-}${NCLY_CHECK_BASE-}"
     @test "$(cat fix.txt)" = fixed || { echo COMMITTED-FAILURE >&2; exit 1; }
     @go test -count=1 ./signoff-fixture
     @go env GOPRIVATE >"${NCLY_SIGNOFF_TEST}/goprivate"
@@ -134,11 +134,12 @@ fct_main() {
 	jq -n --arg fixed "${root}/caller/signoff-fixture/fix.go" '{Replace:{"signoff-fixture/fix.go":$fixed}}' >"${root}/overlay.json"
 	printf 'GOFLAGS=-overlay=%s/overlay.json\n' "${root}" >"${root}/go-env"
 	local form
-	for form in GOFLAGS GOENV; do
+	for form in GOFLAGS GOENV NCLY_CHECK_BASE; do
 		test_case="dirty Go fix through ${form}"
 		case "${form}" in
 		GOFLAGS) fct_run fails env GOFLAGS="-overlay=${root}/overlay.json" just signoff ;;
 		GOENV) fct_run fails env GOENV="${root}/go-env" just signoff ;;
+		NCLY_CHECK_BASE) fct_run fails env NCLY_CHECK_BASE=HEAD just signoff ;;
 		esac
 		grep -qF COMMITTED-FAILURE "${root}/output" || fct_fail 'the overlay bypassed the committed Go defect'
 		[[ ! -s "${root}/signed" ]] || fct_fail 'signed the overlay-fixed commit'

@@ -10,18 +10,17 @@ pre-commit:
       glob: "*.go"
       run: just fmt {staged_files}
       stage_fixed: true
-    2_lint:
-      glob: "*.go"
-      run: just lint
-    3_gitleaks:
+    2_gitleaks:
       run: just gitleaks-staged
-    4_limits:
+    3_limits:
       run: just limits
+    4_check:
+      run: just check
 
 pre-push:
   commands:
-    test:
-      run: just test
+    check:
+      run: just check
 
 # Fleet sync: when a fetch or a push moves origin's default branch, each
 # machine of the fleet fast-forwards this clone; see the fleet skill

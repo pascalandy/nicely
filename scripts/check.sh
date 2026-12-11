@@ -1,29 +1,32 @@
 #!/usr/bin/env bash
-# check.sh runs every check that signoff requires, in the order of checks, for
-# just check. It stops at the first check that fails, with its exit code. With
-# --keep-going, it runs every check, then prints each one with its exit code,
-# and exits 1 when one failed. It first exits 1 when python3 is older than
-# the transcript scenarios need. A clean commit that changes only docs runs
-# docs_checks instead. It runs on macOS and Linux, with bash 3.2.
-# scripts/check-test.sh proves it. See #357 and #380.
+# Run the exhaustive tier for just check-full. Preserve order and failure exits.
+# --keep-going runs every check and reports each exit. Full checks include docs.
 set -Eeuo pipefail
 
-checks=(fmt-check lint tidy-check test race template python release-lint gitleaks-rules gitleaks "limits --base origin/main")
-# A clean commit that changes only docs Markdown or plan Markdown/JSON runs only the checks that read them.
-# Go code outside tools/ reads the docs of code_docs, so a change to one runs every check.
-# Name a new such doc there. See #578.
-docs_checks=(test-docs gitleaks "limits --base origin/main")
-code_docs='^docs/north-star/(contract/|architecture\.md$|core-spec\.md$)'
-
 keep_going=""
-case "$*" in
-"") ;;
---keep-going) keep_going=1 ;;
-*)
-	echo "usage: just check [--keep-going]" >&2
-	exit 2
-	;;
-esac
+check_flags="$*"
+base=origin/main
+while (($# > 0)); do
+	case "$1" in
+	--keep-going)
+		keep_going=1
+		shift
+		;;
+	--base)
+		if (($# < 2)); then
+			echo "usage: just check-full [--keep-going] [--base <ref>]" >&2
+			exit 2
+		fi
+		base="$2"
+		shift 2
+		;;
+	*)
+		echo "usage: just check-full [--keep-going] [--base <ref>]" >&2
+		exit 2
+		;;
+	esac
+done
+checks=(fmt-check lint tidy-check test race template python release-lint gitleaks-rules gitleaks "limits --base ${base}")
 
 root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 
@@ -33,15 +36,8 @@ minimum="$(sed -n 's/^# requires-python = ">=\([0-9.]*\)"$/\1/p' "$root/provider
 if ! version="$(python3 -c 'import sys; print("%d.%d.%d" % sys.version_info[:3]); sys.exit(sys.version_info < tuple(map(int, sys.argv[1].split("."))))' "$minimum" 2>/dev/null)"; then
 	found="is missing"
 	if command -v python3 >/dev/null; then found="$version at $(command -v python3)"; fi
-	printf 'just check: python3 %s: Python %s or later required\nhint: run under uv: uv run --no-project --python %s just check%s\n' "$found" "$minimum" "$minimum" "${*:+ $*}" >&2
+	printf 'just check-full: python3 %s: Python %s or later required\nhint: run under uv: uv run --no-project --python %s just check-full%s\n' "$found" "$minimum" "$minimum" "${check_flags:+ $check_flags}" >&2
 	exit 1
-fi
-
-if [[ -z "$(git -C "$root" status --porcelain 2>/dev/null || echo dirty)" ]] &&
-	changed="$(git -C "$root" diff --name-only origin/main...HEAD 2>/dev/null)" && [[ -n "$changed" ]] &&
-	! grep -q -v -E '^docs/.*\.md$|^plan/.*\.(md|json)$' <<<"$changed" && ! grep -q -E "$code_docs" <<<"$changed"; then
-	checks=("${docs_checks[@]}")
-	printf 'just check: only docs changed since origin/main, so it runs: %s\n' "${checks[*]}"
 fi
 
 # A Ctrl-C stops every check, not only the one that runs.
@@ -53,7 +49,9 @@ summary=""
 for check in "${checks[@]}"; do
 	read -r -a words <<<"$check"
 	code=0
+	started="${SECONDS}"
 	just --justfile "$root/justfile" --working-directory "$root" "${words[@]}" || code=$?
+	printf 'check phase=%s seconds=%s exit=%s\n' "${words[0]}" "$((SECONDS - started))" "${code}" >&2
 	if [[ -z "$keep_going" && "$code" != 0 ]]; then
 		exit "$code"
 	fi
@@ -61,7 +59,7 @@ for check in "${checks[@]}"; do
 	summary+="$(printf '%-16s exit %s' "${words[0]}" "$code")"$'\n'
 done
 if [[ -n "$keep_going" ]]; then
-	printf '\njust check --keep-going:\n%s' "$summary"
+	printf '\njust check-full --keep-going:\n%s' "$summary"
 	if ((failed > 0)); then
 		printf '%s of %s checks failed\n' "$failed" "${#checks[@]}"
 		exit 1

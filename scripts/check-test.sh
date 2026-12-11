@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-test.sh proves just check for just test: by default it runs the checks
+# Prove the exhaustive shell loop for just test: by default it runs the checks
 # in order and stops at the first failure with its code, and with --keep-going
 # it runs every check, then sums up each exit code. A python3 older than
 # transcript.py needs stops it before any check. It runs on macOS and Linux,
@@ -28,8 +28,9 @@ fct_fail() {
 }
 
 fct_setup() {
-	local repo_root line check name
-	local -a checks=() docs_checks=()
+	# shellcheck disable=SC2034 # check.sh's checks assignment expands base through eval below.
+	local repo_root line check name base=origin/main
+	local -a checks=()
 	repo_root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 	root="$(mktemp -d "${TMPDIR:-/tmp}/ncly-check-test.XXXXXXXX")"
 	CHECK_TEST_ROOT="${root}"
@@ -44,18 +45,21 @@ fct_setup() {
 	line="$(grep '^checks=(' "${repo_root}/scripts/check.sh")"
 	eval "${line}"
 	[[ ${#checks[@]} -gt 0 ]] || fct_fail "check.sh lists no checks"
-	line="$(grep '^docs_checks=(' "${repo_root}/scripts/check.sh")"
-	eval "${line}"
-	[[ ${#docs_checks[@]} -gt 0 ]] || fct_fail "check.sh lists no docs checks"
 	printf '\nset allow-duplicate-recipes\n' >>"${root}/caller/justfile"
-	for check in "${checks[@]}" test-docs; do
+	# Exercise the exhaustive loop without package discovery, which the command fixtures own.
+	cat >>"${root}/caller/justfile" <<'JUST'
+
+[positional-arguments]
+check-full *flags:
+    @exec bash scripts/check.sh "$@"
+JUST
+	for check in "${checks[@]}"; do
 		name="${check%% *}"
 		# shellcheck disable=SC2016 # the stub recipe expands these
 		printf '\n[positional-arguments]\n%s *args:\n    @echo "%s${*:+ $*}" >>"${NCLY_CHECK_TEST}/log"; exit "$(cat "${NCLY_CHECK_TEST}/code-%s" 2>/dev/null || echo 0)"\n' \
 			"${name}" "${name}" "${name}" >>"${root}/caller/justfile"
 	done
 	printf '%s\n' "${checks[@]}" >"${root}/log.all"
-	printf '%s\n' "${docs_checks[@]}" >"${root}/log.docs"
 }
 
 # fct_commit <path>... writes each path, then commits them in the caller.
@@ -70,7 +74,7 @@ fct_commit() {
 }
 
 # fct_docs_case <name> <expected log> <path>... commits the paths on a fresh
-# origin/main, runs just check, and requires the expected log.
+# origin/main, runs just check-full, and requires the expected log.
 fct_docs_case() {
 	test_case="${1}"
 	local expected="${2}"
@@ -90,15 +94,15 @@ fct_python() {
 	chmod 755 "${root}/bin/python3"
 }
 
-# fct_run <expected exit> <just check arguments>... runs just check in the caller.
+# fct_run <expected exit> <just check-full arguments>... runs just check-full in the caller.
 fct_run() {
 	local expected="${1}" status=0
 	shift
 	: >"${root}/log"
-	(cd "${root}/caller" && just check "$@") >"${root}/output" 2>&1 </dev/null || status=$?
+	(cd "${root}/caller" && just check-full "$@") >"${root}/output" 2>&1 </dev/null || status=$?
 	if [[ "${status}" != "${expected}" ]]; then
 		cat "${root}/output" >&2
-		fct_fail "just check $* exited ${status}, not ${expected}"
+		fct_fail "just check-full $* exited ${status}, not ${expected}"
 	fi
 }
 
@@ -130,6 +134,9 @@ fct_main() {
 	fct_run 0
 	fct_log "${all}"
 	grep -q '^limits --base origin/main$' "${root}/log" || fct_fail "limits lost its arguments"
+	test_case="explicit comparison base"
+	fct_run 0 --base HEAD
+	grep -qx 'limits --base HEAD' "${root}/log" || fct_fail "limits lost the explicit base"
 
 	test_case="test fails"
 	echo 3 >"${root}/code-test"
@@ -161,25 +168,24 @@ fct_main() {
 	test_case="unknown flag"
 	fct_run 2 --keep-goin
 	fct_log 0
-	fct_said "usage: just check [--keep-going]"
+	fct_said "usage: just check-full [--keep-going]"
 
 	test_case="python3 too old, with --keep-going"
 	fct_python 'echo 3.9.6; exit 1'
 	fct_run 1 --keep-going
 	fct_log 0
-	fct_said "just check: python3 3.9.6 at ${root}/bin/python3: Python 3.12 or later required"
-	fct_said "hint: run under uv: uv run --no-project --python 3.12 just check --keep-going"
+	fct_said "just check-full: python3 3.9.6 at ${root}/bin/python3: Python 3.12 or later required"
+	fct_said "hint: run under uv: uv run --no-project --python 3.12 just check-full --keep-going"
 
 	fct_python 'echo 3.12.7'
 	git -C "${root}/caller" init -q
 	fct_commit README.md
-	fct_docs_case "a commit of docs alone runs the docs checks" log.docs docs/a.md docs/north-star/vision.md
-	fct_said "just check: only docs changed since origin/main"
+	fct_docs_case "docs alone still run every full check" log.all docs/a.md docs/north-star/vision.md
 	fct_docs_case "a commit of docs and code runs every check" log.all docs/a.md main.go
 	fct_docs_case "a commit of a docs file that is not Markdown runs every check" log.all docs/graph.toml
 	fct_docs_case "a commit of a contract doc runs every check" log.all docs/north-star/contract/codes.md
 	fct_docs_case "a commit of the core spec runs every check" log.all docs/north-star/core-spec.md
-	fct_docs_case "a commit of plan Markdown and graph JSON runs the docs checks" log.docs plan/01-project.md plan/waves/W26-local-logging-foundation.graph.json
+	fct_docs_case "plan Markdown and graph JSON still run every full check" log.all plan/01-project.md plan/waves/W26-local-logging-foundation.graph.json
 	fct_docs_case "a commit of a docs JSON file runs every check" log.all docs/data.json
 	fct_docs_case "a commit of a non-doc plan file runs every check" log.all plan/script.sh
 	test_case="a commit of docs alone with a dirty tree runs every check"
@@ -188,7 +194,7 @@ fct_main() {
 	echo dirty >>"${root}/caller/main.go"
 	fct_run 0
 	fct_log "${all}"
-	printf 'just check stops at the first failure with its code, --keep-going runs every check, then sums them up, an old python3 stops both first, and a clean commit of docs alone runs only the docs checks\n'
+	printf 'just check-full stops at the first failure with its code, --keep-going runs every check, then sums them up, an old python3 stops both first, and docs still run every full check\n'
 }
 
 fct_main

@@ -95,7 +95,7 @@ fct_execute_this() {
 		cp -p "${root}/${file}" "${tree}/${file}"
 	done <"${RELEASE_SCRATCH}/tracked.before"
 	fct_same_sources "${root}" "${tree}"
-	(cd "${root}" && just check)
+	(cd "${root}" && just check-full)
 	fct_same_sources "${root}" "${tree}"
 	go_path="$(go env GOPATH)"
 	go_cache="$(go env GOCACHE)"

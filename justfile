@@ -1,7 +1,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-# A shebang recipe writes its script here. The Codex sandbox makes just's default, $XDG_RUNTIME_DIR/just, read-only.
-# A nested just reads this setting again, but not the --tempdir of its caller. JUST_TEMPDIR and --tempdir still win. See #79.
+# Shebang recipes need a writable folder in the Codex sandbox. See #79.
 set tempdir := "/tmp"
 
 go-tools := 'GOTOOLCHAIN="$(go -C "' + justfile_directory() + '/tools" env GOVERSION)" go tool -modfile="' + justfile_directory() + '/tools/go.mod"'
@@ -29,11 +28,29 @@ status:
 install *names:
     @exec bash scripts/install.sh "$@"
 
-# Run every check that signoff requires, up to the first failure, or each one with --keep-going
+# Check affected packages, with full fallback for unknown inputs; --plan explains the selection
 [group('checks')]
 [positional-arguments]
 check *flags:
-    @exec bash scripts/check.sh "$@"
+    @exec bash scripts/check-affected.sh "$@"
+
+# Alias of the affected tier
+[group('checks')]
+[positional-arguments]
+check-fast *flags:
+    @just check "$@"
+
+# Run all checks in order, including every nested suite
+[group('checks')]
+[positional-arguments]
+check-full *flags:
+    @exec bash scripts/check-affected.sh --full "$@"
+
+# Run affected tests; unknown inputs run the complete test recipe
+[group('checks')]
+[positional-arguments]
+test-fast *flags:
+    @just check --phase test "$@"
 
 # Run just check on each layer of a stack, bottom to top, as origin holds it
 [group('checks')]
@@ -71,7 +88,7 @@ test *args:
     go test ./... ./testdata/providers/... {{ args }}
     # Its test kit builds ncly, whose source the test cache of the fixture never rechecks.
     for dir in {{ standalone }}; do go -C "$dir" test -count=1 ./... {{ args }}; done
-    # Go's test cache never rechecks a file outside the tools module, such as the docs or the release workflow, so these tests run uncached.
+    # Tools tests read files outside their module and run uncached.
     (cd tools && go test -count=1 ./cmd/... {{ args }})
     bash scripts/release-check-test.sh
     bash scripts/release-verify-test.sh
@@ -84,13 +101,13 @@ test *args:
     bash scripts/install-test.sh
     bash scripts/fleet-apply-test.sh
 
-# Run only the uncached Go tests of tools/ that test runs, which check the docs, for just check on a commit of docs alone
+# Run the tools tests that read documentation
 [group('checks')]
 test-docs:
     #!/usr/bin/env bash
     set -Eeuo pipefail
     while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
-    # Go's test cache never rechecks a file outside the tools module, such as the docs or the release workflow, so these tests run uncached.
+    # Tools tests read files outside their module and run uncached.
     cd tools && go test -count=1 ./cmd/...
 
 # Check the TLA+ models of verification/tlc.json with the pinned TLC, then write their record. A local jar needs the pinned SHA-256 too

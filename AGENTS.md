@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This file routes an agent to the rules for changing Nicely.
-
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
@@ -29,6 +27,8 @@ This file routes an agent to the rules for changing Nicely.
 | Where does a new rule go? | The file whose question it answers | Before you write a rule | Never in this file |
 | Where does a new check go? | [D067](docs/north-star/decisions/D067-share-verification-rules.md) | Before you add a check | The placement rule changes |
 | Which check enforces a rule? | [rules/](docs/north-star/rules/README.md) | Before you add a rule or a check | A rule or its enforcer changes |
+
+For epic closure, follow [verification.md](docs/north-star/rules/verification.md#close-an-epic).
 
 ## Work on a card
 

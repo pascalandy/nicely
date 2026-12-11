@@ -11,6 +11,8 @@
 - Source : [Business case](00-business-case.md) (`W26`–`W27`), [Décisions d'architecture](../docs/north-star/decisions/README.md) et [docs/backlog/](../docs/backlog/README.md) (`W28`+, `W8xx`) · Agent file : [AGENTS.md](../AGENTS.md)
 - QA machine : `mini`
 
+For epic closure, follow [verification.md](../docs/north-star/rules/verification.md#close-an-epic).
+
 ## Open questions
 
 1. Domaine Cloudflare de l'endpoint d'ingestion (`https://ingest.<domain>/v1/events`) : choix réservé au PM pour `W27` (`E05`) → asked to PM
@@ -23,7 +25,7 @@
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E09, D005
+Next IDs: E09, D006
 
 ## Waves
 

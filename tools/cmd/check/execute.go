@@ -1,0 +1,225 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+)
+
+func child(ctx context.Context, dir string, env []string, args ...string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
+	cmd.Dir, cmd.Env = dir, append(cleanEnv(), env...)
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	cmd.Cancel = func() error {
+		if err := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL); err != nil && !errors.Is(err, syscall.ESRCH) {
+			return err
+		}
+		return nil
+	}
+	cmd.WaitDelay = 5 * time.Second
+	return cmd
+}
+
+func command(ctx context.Context, dir string, env []string, args ...string) error {
+	cmd := child(ctx, dir, env, args...)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	return cmd.Run()
+}
+
+func recipe(ctx context.Context, root string, args ...string) error {
+	prefix := []string{"just", "--justfile", filepath.Join(root, "justfile"), "--working-directory", root}
+	return command(ctx, root, nil, append(prefix, args...)...)
+}
+
+func execute(ctx context.Context, o options, p plan) error {
+	if p.Tier == "full" {
+		start := time.Now()
+		var err error
+		if o.phase == "test" {
+			err = recipe(ctx, o.root, "test")
+		} else {
+			securityStart := time.Now()
+			securityErr := security(ctx, o.root, p)
+			timing("security", securityStart, securityErr)
+			if securityErr != nil && !o.keep {
+				return securityErr
+			}
+			args := []string{"bash", filepath.Join(o.root, "scripts/check.sh"), "--base", p.Base}
+			if o.keep {
+				args = append(args, "--keep-going")
+			}
+			err = errors.Join(securityErr, command(ctx, o.root, nil, args...))
+		}
+		timing("full", start, err)
+		return err
+	}
+	phases := []string{"build", "format", "lint", "vet", "test", "security", "limits"}
+	if o.phase == "test" {
+		phases = []string{"test"}
+	}
+	var toolchain, vettool string
+	if len(p.Targets) > 0 && o.phase != "test" {
+		data, err := output(ctx, repositoryPath(o.root, "tools"), "go", "env", "GOVERSION")
+		if err != nil {
+			return err
+		}
+		toolchain = strings.TrimSpace(string(data))
+		needsVet := false
+		for _, target := range p.Targets {
+			needsVet = needsVet || target.Module != "tools"
+		}
+		if needsVet {
+			data, err = output(ctx, o.root, "go", "tool", "-n", "nicelyvet")
+			if err != nil {
+				return err
+			}
+			vettool = strings.TrimSpace(string(data))
+		}
+	}
+	runPhase := func(phase string) error {
+		start := time.Now()
+		var err error
+		switch phase {
+		case "security":
+			err = security(ctx, o.root, p)
+		case "limits":
+			err = recipe(ctx, o.root, "limits", "--base", p.Base)
+		default:
+			err = packagePhase(ctx, o.root, p, phase, toolchain, vettool)
+		}
+		timing(phase, start, err)
+		return err
+	}
+	if o.jobs == 1 {
+		var failures []error
+		for _, phase := range phases {
+			err := runPhase(phase)
+			if err != nil {
+				if !o.keep {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", phase, err))
+			}
+			if ctx.Err() != nil {
+				break
+			}
+		}
+		return errors.Join(failures...)
+	}
+	var wg sync.WaitGroup
+	results := make([]error, len(phases))
+	slots := make(chan struct{}, o.jobs)
+	for i, phase := range phases {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			results[i] = runPhase(phase)
+		}()
+	}
+	wg.Wait()
+	return errors.Join(results...)
+}
+
+func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, vettool string) error {
+	for _, m := range modules() {
+		var selected []string
+		var formatFiles []string
+		for _, target := range p.Targets {
+			if target.Module == m.dir {
+				pattern := target.Package
+				if phase == "lint" {
+					rel, err := filepath.Rel(repositoryPath(root, m.dir), repositoryPath(root, target.Dir))
+					if err != nil {
+						return err
+					}
+					pattern = "./" + filepath.ToSlash(rel)
+				}
+				selected = append(selected, pattern)
+				if phase == "format" {
+					dir := repositoryPath(root, target.Dir)
+					entries, err := os.ReadDir(dir)
+					if err != nil {
+						return err
+					}
+					for _, entry := range entries {
+						if strings.HasSuffix(entry.Name(), ".go") && !strings.HasPrefix(entry.Name(), ".") {
+							if !entry.Type().IsRegular() {
+								return fmt.Errorf("irregular Go formatter input in %q", target.Dir)
+							}
+							formatFiles = append(formatFiles, filepath.Join(dir, entry.Name()))
+						}
+					}
+				}
+			}
+		}
+		if len(selected) == 0 || (phase == "vet" && m.dir == "tools") {
+			continue
+		}
+		dir := repositoryPath(root, m.dir)
+		if phase == "test" {
+			for _, fresh := range []bool{false, true} {
+				var batch []string
+				for _, target := range p.Targets {
+					if target.Module == m.dir && target.Fresh == fresh {
+						batch = append(batch, target.Package)
+					}
+				}
+				if len(batch) == 0 {
+					continue
+				}
+				args := []string{"go", "test"}
+				if fresh {
+					args = append(args, "-count=1")
+				}
+				if err := command(ctx, dir, nil, append(args, batch...)...); err != nil {
+					return err
+				}
+			}
+			continue
+		}
+		var args, env []string
+		var buildDir string
+		switch phase {
+		case "build":
+			var err error
+			buildDir, err = os.MkdirTemp("", "ncly-affected-build-")
+			if err != nil {
+				return err
+			}
+			args = []string{"go", "build", "-o", buildDir + string(filepath.Separator)}
+		case "format", "lint":
+			args = []string{"go", "tool", "-modfile=" + filepath.Join(root, "tools/go.mod"), "golangci-lint"}
+			env = []string{"GOTOOLCHAIN=" + toolchain}
+			if phase == "format" {
+				args = append(args, "fmt", "--diff")
+				// golangci fmt accepts filesystem paths, while run accepts package patterns.
+				selected = formatFiles
+			} else {
+				args = append(args, "run")
+			}
+		case "vet":
+			args = []string{"go", "vet", "-vettool=" + vettool}
+		default:
+			return fmt.Errorf("unknown phase %q", phase)
+		}
+		err := command(ctx, dir, env, append(args, selected...)...)
+		if buildDir != "" {
+			if cleanup := os.RemoveAll(buildDir); err == nil {
+				err = cleanup
+			}
+		}
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
