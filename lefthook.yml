@@ -15,12 +15,12 @@ pre-commit:
     3_limits:
       run: just limits
     4_check:
-      run: just check
+      run: just check --phase code
 
 pre-push:
   commands:
     check:
-      run: just check
+      run: just test-fast
 
 # Fleet sync: when a fetch or a push moves origin's default branch, each
 # machine of the fleet fast-forwards this clone; see the fleet skill

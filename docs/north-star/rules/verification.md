@@ -31,17 +31,36 @@ They discover committed, staged, unstaged, deleted, renamed, and untracked paths
 Each executed phase reports its duration and exit code.
 `just check` runs up to three phases concurrently and collects every failure. `--jobs 1` selects serial phases.
 `--keep-going` continues after failures. `--jobs N` permits parallel phases with `--keep-going`.
-`just test-fast` executes only the selected tests. Its full fallback runs `just test`.
+`just test-fast` executes only the selected tests. Unknown inputs run `just test` unless `--full` requests every check.
+`just check --phase code` executes affected builds, formatting, both Go lint mechanisms, changed-content security, and limits without tests.
+Unknown code inputs build every registered module pattern, then run the original `fmt-check`, `lint`, and `tidy-check` recipes.
+This fallback also scans changed content and the committed range, then checks limits against the resolved base.
+These fallback phases run serially. Affected phases retain the selected concurrency.
+Explicit `--full` overrides both `code` and `test` and runs every original check and nested suite.
 
 The graph includes production, test, and external-test imports across the four module contexts of `justfile`.
 Root fixture providers have explicit package patterns because `./...` omits `testdata`.
-Unknown packages, non-Go inputs, configuration, shared runtime readers, and provider scenarios select full checks.
+Known documentation paths add every tools command test to the Go selection.
+These paths are Markdown under `docs/`, Markdown and JSON under `plan/`, exact `README.md`, and provider specs.
+Provider specs match `providers/*/spec.md` and `providers/*/spec/*.md`.
+Contract Markdown also selects uncached assertions in `internal/cli`, `sdk/contract`, and `providers/skill`.
+Exact architecture and core-spec Markdown select uncached `internal/cli` assertions.
+Documentation assertions skip separate build, format, lint, and vet phases. A Go demand restores those phases.
+Plan JSON admission preserves existing policy. It adds no syntax or semantic validator, and limits skips `plan/`.
+Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
+Deleted Go paths with surviving package ownership also select documentation readers for link checks.
+Unknown inputs, embedded assets, skills, template files, configuration, and checker edits select full checks.
+Missing required owners select full checks.
 Discovery errors and modules outside full-tier coverage fail the command.
-Pure Go tests keep Go's test cache. Selected tools and standalone tests run uncached because they read external inputs.
+Pure Go tests keep Go's test cache.
+Selected tools, standalone, `cmd/ncly`, and `sdk/providertest` tests run uncached because they read external inputs.
 Live qpdf tests run uncached when `NCLY_TEST_TARGET` selects external binaries.
 The checker keeps standard Go and golangci caches. It stores no passing-result cache.
 
-Hooks format staged Go files, then check the workspace with the same affected policy.
+Pre-commit formats staged Go files, scans the index for secrets, checks limits, then runs `just check --phase code`.
+Pre-push runs `just test-fast` with the same selector and a fresh Git input union.
+Documentation assertions selected as `tests_only` wait for pre-push. Mixed Go targets retain their code checks at pre-commit.
+Pre-commit provides Go-focused feedback. Bash checks, Python checks, and exhaustive verification require `just check-full`.
 The staged secret scan and limits still check the hook's index, including temporary indexes.
 Workspace feedback does not certify staged bytes.
 Root signoff still resolves and checks one SHA in its existing isolated checkout.
@@ -51,6 +70,8 @@ Signoff and stack checks ignore a caller's measurement base override.
 Main, release rehearsal, and macOS release verification select this tier explicitly.
 Ordinary PR CI selects the affected tier, with full fallback when ownership is uncertain.
 CI checks the immutable PR head against the immutable event base. Benchmark base overrides never enter CI.
+Scope reports integration prerequisites separately from the check tier.
+Broad Go and documentation consumers retain the full tool setup. Only the proven qpdf leaf graph skips that setup.
 
 ## Close an epic
 

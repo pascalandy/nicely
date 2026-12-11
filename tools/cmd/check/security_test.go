@@ -61,7 +61,7 @@ func TestFullDispatchIncludesExplicitAndConservativeTiers(t *testing.T) {
 	if _, err := exec.LookPath("gitleaks"); err != nil {
 		t.Skip("gitleaks is required for full dispatch")
 	}
-	for _, mode := range []string{"explicit", "docs fallback", "security failure with keep-going"} {
+	for _, mode := range []string{"explicit with docs", "unknown docs input", "code with explicit full", "test with explicit full", "security failure with keep-going"} {
 		t.Run(mode, func(t *testing.T) {
 			root := fixture(t)
 			put(t, root, ".gitleaks.toml", "[[rules]]\nid = 'check-probe'\nregex = 'CHECKER_SECRET_SENTINEL_[0-9]+'\n")
@@ -75,16 +75,26 @@ exit 23
 			testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "executor fixture")
 			testGit(t, root, "tag", "-f", "base")
 			args := []string{"--full"}
-			if mode == "docs fallback" {
+			if mode == "explicit with docs" {
 				put(t, root, "docs/change.md", "changed\n")
+				put(t, root, "providers/qpdf/warnings.go", "package qpdf\nconst Value = 2\n")
+			}
+			if mode == "unknown docs input" {
+				put(t, root, "docs/data.json", "{}\n")
 				args = nil
+			}
+			if mode == "code with explicit full" {
+				args = append(args, "--phase", "code")
+			}
+			if mode == "test with explicit full" {
+				args = append(args, "--phase", "test")
 			}
 			if mode == "security failure with keep-going" {
 				put(t, root, "changed.txt", "CHECKER_SECRET_SENTINEL_0123456789\n")
 				args = append(args, "--keep-going")
 			}
 			r := invoke(t, root, args...)
-			if r.err == nil || !strings.Contains(r.out, "exhaustive executor reached") {
+			if r.err == nil || !strings.Contains(r.out, "exhaustive executor reached") || !strings.Contains(r.stderr, "exit status 23") {
 				t.Fatalf("full executor or its failure was skipped: %+v", r)
 			}
 		})

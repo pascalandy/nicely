@@ -64,6 +64,11 @@ func TestGitWorkspaceUnion(t *testing.T) {
 	if p.Tier != "affected" || !selected(p, "example.com/check-fixture/providers/leaf") {
 		t.Fatalf("existing package deletion and rename lost ownership: %+v", p)
 	}
+	if !slices.ContainsFunc(p.Targets, func(target target) bool {
+		return target.Module == "tools" && target.Fresh && target.TestsOnly
+	}) {
+		t.Fatal("renamed Go link targets lost documentation readers")
+	}
 }
 
 func TestOwnershipAndModuleBoundaries(t *testing.T) {
@@ -76,6 +81,17 @@ func TestOwnershipAndModuleBoundaries(t *testing.T) {
 		{"named standalone", "testdata/providers/standalone-named/fixture.go", "package standalone\nconst Value = 2\n", "affected", ""},
 		{"unknown package", "unowned/testdata/input.go", "package input\n", "full", ""},
 		{"external input", "providers/leaf/testdata/input.txt", "changed\n", "full", ""},
+		{"docs data", "docs/data.json", "{}\n", "full", ""},
+		{"plan script", "plan/script.sh", "exit 0\n", "full", ""},
+		{"embedded skill", "providers/skill/nicely/SKILL.md", "changed\n", "full", ""},
+		{"template", "template/spec.md.jinja", "changed\n", "full", ""},
+		{"manifest", "providers/leaf/manifest.toml", "changed\n", "full", ""},
+		{"workflow", ".github/workflows/check.yml", "changed\n", "full", ""},
+		{"checker", "tools/cmd/check/new.go", "package main\n", "full", ""},
+		{"module", "go.mod", "module example.com/check-fixture\n\ngo 1.27.1\n", "full", ""},
+		{"standalone spec", "testdata/providers/standalone/spec.md", "changed\n", "full", ""},
+		{"unknown provider doc", "providers/leaf/README.md", "changed\n", "full", ""},
+		{"nested provider spec", "providers/leaf/spec/nested/input.md", "changed\n", "full", ""},
 		{"new module", "new/go.mod", "module example.com/new\n\ngo 1.27.0\n", "", "lacks full-tier coverage"},
 	}
 	for _, tc := range cases {
@@ -94,8 +110,10 @@ func TestOwnershipAndModuleBoundaries(t *testing.T) {
 				t.Fatalf("unexpected selection: %+v", p)
 			}
 			if tc.name == "tools" || strings.Contains(tc.name, "standalone") {
-				if !p.Targets[0].Fresh {
-					t.Fatal("external-input module lost uncached execution")
+				for _, target := range p.Targets {
+					if target.Module != "." && !target.Fresh {
+						t.Fatal("external-input module lost uncached execution")
+					}
 				}
 			}
 		})

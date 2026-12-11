@@ -53,8 +53,8 @@ func run(ctx context.Context, args []string) error {
 	flags.StringVar(&o.root, "root", ".", "repository root")
 	flags.StringVar(&o.base, "base", base, "merge-base reference; overrides NCLY_CHECK_BASE")
 	flags.StringVar(&o.head, "head", "", "require this immutable HEAD SHA")
-	flags.StringVar(&o.phase, "phase", "all", "all checks, or test only")
-	flags.StringVar(&o.githubOutput, "github-output", "", "append tier output for GitHub Actions")
+	flags.StringVar(&o.phase, "phase", "all", "all checks, code without tests, or test only; --full overrides")
+	flags.StringVar(&o.githubOutput, "github-output", "", "append tier and integration prerequisites for GitHub Actions")
 	flags.BoolVar(&o.planOnly, "plan", false, "print the fresh selection as JSON without executing checks")
 	flags.BoolVar(&o.full, "full", false, "select the exhaustive tier")
 	flags.BoolVar(&o.keep, "keep-going", false, "run each selected check after failures")
@@ -65,8 +65,8 @@ func run(ctx context.Context, args []string) error {
 		}
 		return usageError{err}
 	}
-	if flags.NArg() != 0 || !slices.Contains([]string{"all", "test"}, o.phase) || o.jobs < 1 || (o.jobs > 1 && !o.keep) {
-		return usageError{errors.New("use --phase all|test and --jobs N with --keep-going for parallel phases")}
+	if flags.NArg() != 0 || !slices.Contains([]string{"all", "code", "test"}, o.phase) || o.jobs < 1 || (o.jobs > 1 && !o.keep) {
+		return usageError{errors.New("use --phase all|code|test and --jobs N with --keep-going for parallel phases")}
 	}
 	root, err := filepath.Abs(o.root)
 	if err != nil {
@@ -98,7 +98,7 @@ func run(ctx context.Context, args []string) error {
 		if err != nil {
 			return err
 		}
-		_, writeErr := fmt.Fprintf(file, "full=%t\n", p.Tier == "full")
+		_, writeErr := fmt.Fprintf(file, "full=%t\nintegration=%t\n", p.Tier == "full", p.Integration)
 		closeErr := file.Close()
 		if err := errors.Join(writeErr, closeErr); err != nil {
 			return err

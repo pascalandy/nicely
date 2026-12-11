@@ -65,15 +65,15 @@ jobs:
             golangci-${{ runner.os }}-${{ hashFiles('**/go.sum', '.golangci.yml') }}-
 
       - name: Set up uv
-        if: steps.scope.outputs.full == 'true'
+        if: steps.scope.outputs.integration == 'true'
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
 
       # The tests of tools/cmd/release-artifacts run ruby -c on the Homebrew formula,
       # and preflight-test.sh runs the real sqlite3 on a fake TCC.db (#371).
       # The review test of providers/skill runs the rg searches of the provider review.
       # The Linux Verify integration needs a private D-Bus and Secret Service.
-      - name: Install full check tools
-        if: steps.scope.outputs.full == 'true'
+      - name: Install integration check tools
+        if: steps.scope.outputs.integration == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail

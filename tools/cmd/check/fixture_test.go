@@ -49,14 +49,24 @@ func fixture(t *testing.T) string {
 	t.Setenv("NCLY_TEST_TARGET", "")
 	t.Setenv("NCLY_CHECK_BASE", "base")
 	files := map[string]string{
-		"go.mod":                              "module example.com/check-fixture\n\ngo 1.27.0\n",
-		"root.go":                             "package fixture\nconst Value = 1\n",
-		"providers/leaf/leaf.go":              "package leaf\nconst Value = 1\n",
-		"providers/leaf/spare.go":             "package leaf\nconst Spare = 2\n",
-		"providers/other/other.go":            "package other\nconst Value = 3\n",
-		"testdata/providers/sample/sample.go": "package sample\nconst Value = 4\n",
-		"tools/go.mod":                        "module example.com/check-tools\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\nreplace example.com/check-fixture => ..\n",
-		"tools/cmd/read/main.go":              "package main\nfunc main() {}\n",
+		"go.mod":                               "module example.com/check-fixture\n\ngo 1.27.0\n",
+		"root.go":                              "package fixture\nconst Value = 1\n",
+		"README.md":                            "valid\n",
+		"cmd/ncly/main.go":                     "package main\nfunc main() {}\n",
+		"internal/cli/cli.go":                  "package cli\nconst Value = 1\n",
+		"sdk/contract/contract.go":             "package contract\nconst Value = 1\n",
+		"sdk/providertest/kit.go":              "package providertest\nconst Value = 1\n",
+		"providers/skill/skill.go":             "package skill\nconst Value = 1\n",
+		"providers/qpdf/warnings.go":           "package qpdf\nconst Value = 1\n",
+		"providers/qpdf/cmd/ncly-qpdf/main.go": "package main\nimport \"example.com/check-fixture/providers/qpdf\"\nfunc main() { _ = qpdf.Value }\n",
+		"providers/leaf/leaf.go":               "package leaf\nconst Value = 1\n",
+		"providers/leaf/spare.go":              "package leaf\nconst Spare = 2\n",
+		"providers/other/other.go":             "package other\nconst Value = 3\n",
+		"testdata/providers/sample/sample.go":  "package sample\nconst Value = 4\n",
+		"tools/go.mod":                         "module example.com/check-tools\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\nreplace example.com/check-fixture => ..\n",
+		"tools/cmd/read/main.go":               "package main\nfunc main() {}\n",
+		"tools/cmd/plan/main.go":               "package main\nfunc main() {}\n",
+		"tools/cmd/toolgraph/main.go":          "package main\nfunc main() {}\n",
 	}
 	for _, name := range []string{"standalone", "standalone-named"} {
 		base := "testdata/providers/" + name + "/"

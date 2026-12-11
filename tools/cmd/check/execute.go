@@ -42,7 +42,9 @@ func execute(ctx context.Context, o options, p plan) error {
 	if p.Tier == "full" {
 		start := time.Now()
 		var err error
-		if o.phase == "test" {
+		if o.phase == "code" && !o.full {
+			err = fullCode(ctx, o, p)
+		} else if o.phase == "test" && !o.full {
 			err = recipe(ctx, o.root, "test")
 		} else {
 			securityStart := time.Now()
@@ -61,20 +63,24 @@ func execute(ctx context.Context, o options, p plan) error {
 		return err
 	}
 	phases := []string{"build", "format", "lint", "vet", "test", "security", "limits"}
-	if o.phase == "test" {
+	switch o.phase {
+	case "code":
+		phases = []string{"build", "format", "lint", "vet", "security", "limits"}
+	case "test":
 		phases = []string{"test"}
 	}
 	var toolchain, vettool string
-	if len(p.Targets) > 0 && o.phase != "test" {
+	needsCode, needsVet := false, false
+	for _, target := range p.Targets {
+		needsCode = needsCode || !target.TestsOnly
+		needsVet = needsVet || !target.TestsOnly && target.Module != "tools"
+	}
+	if needsCode && o.phase != "test" {
 		data, err := output(ctx, repositoryPath(o.root, "tools"), "go", "env", "GOVERSION")
 		if err != nil {
 			return err
 		}
 		toolchain = strings.TrimSpace(string(data))
-		needsVet := false
-		for _, target := range p.Targets {
-			needsVet = needsVet || target.Module != "tools"
-		}
 		if needsVet {
 			data, err = output(ctx, o.root, "go", "tool", "-n", "nicelyvet")
 			if err != nil {
@@ -134,7 +140,7 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 		var selected []string
 		var formatFiles []string
 		for _, target := range p.Targets {
-			if target.Module == m.dir {
+			if target.Module == m.dir && (phase == "test" || !target.TestsOnly) {
 				pattern := target.Package
 				if phase == "lint" {
 					rel, err := filepath.Rel(repositoryPath(root, m.dir), repositoryPath(root, target.Dir))
@@ -187,15 +193,9 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 			continue
 		}
 		var args, env []string
-		var buildDir string
 		switch phase {
 		case "build":
-			var err error
-			buildDir, err = os.MkdirTemp("", "ncly-affected-build-")
-			if err != nil {
-				return err
-			}
-			args = []string{"go", "build", "-o", buildDir + string(filepath.Separator)}
+			args = []string{"go", "build", "-o", os.DevNull}
 		case "format", "lint":
 			args = []string{"go", "tool", "-modfile=" + filepath.Join(root, "tools/go.mod"), "golangci-lint"}
 			env = []string{"GOTOOLCHAIN=" + toolchain}
@@ -212,11 +212,6 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 			return fmt.Errorf("unknown phase %q", phase)
 		}
 		err := command(ctx, dir, env, append(args, selected...)...)
-		if buildDir != "" {
-			if cleanup := os.RemoveAll(buildDir); err == nil {
-				err = cleanup
-			}
-		}
 		if err != nil {
 			return err
 		}
