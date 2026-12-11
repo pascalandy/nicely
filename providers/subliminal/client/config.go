@@ -3,6 +3,7 @@ package client
 import (
 	"errors"
 	"os"
+	"os/user"
 	"slices"
 	"strings"
 
@@ -39,19 +40,32 @@ func ValidateConfigFile(path string) error {
 // LoadEffectiveConfig loads explicit --config or an existing default config file.
 func LoadEffectiveConfig(explicit string) (LoadedConfig, error) {
 	if explicit != "" {
-		return loadConfigFile(explicit)
+		expanded, err := expandHomePath(explicit)
+		if err != nil {
+			return LoadedConfig{}, &ConfigInvalidError{Path: explicit, Reason: err.Error()}
+		}
+		return loadConfigFile(expanded)
 	}
 	implicit := DefaultConfigPath()
 	if implicit == "" {
 		return LoadedConfig{}, nil
 	}
-	if _, err := os.Stat(implicit); errors.Is(err, os.ErrNotExist) {
-		return LoadedConfig{Path: implicit}, nil
+	expanded, err := expandHomePath(implicit)
+	if err != nil {
+		return LoadedConfig{}, &ConfigInvalidError{Path: implicit, Reason: err.Error()}
 	}
-	return loadConfigFile(implicit)
+	if _, err := os.Stat(expanded); errors.Is(err, os.ErrNotExist) {
+		return LoadedConfig{Path: expanded}, nil
+	}
+	return loadConfigFile(expanded)
 }
 
 func loadConfigFile(path string) (LoadedConfig, error) {
+	expanded, err := expandHomePath(path)
+	if err != nil {
+		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
+	}
+	path = expanded
 	info, err := os.Stat(path)
 	if err != nil {
 		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
@@ -211,8 +225,8 @@ func cfgStringSlice(path, key string, val any) ([]string, error) {
 }
 
 func expandHomePath(raw string) (string, error) {
-	if raw == "" {
-		return "", nil
+	if raw == "" || raw[0] != '~' {
+		return raw, nil
 	}
 	if raw == "~" {
 		return os.UserHomeDir()
@@ -224,5 +238,13 @@ func expandHomePath(raw string) (string, error) {
 		}
 		return home + string(os.PathSeparator) + rest, nil
 	}
-	return raw, nil
+	name, rest, hasSlash := strings.Cut(raw[1:], "/")
+	u, err := user.Lookup(name)
+	if err != nil {
+		return raw, nil
+	}
+	if !hasSlash {
+		return u.HomeDir, nil
+	}
+	return u.HomeDir + string(os.PathSeparator) + rest, nil
 }

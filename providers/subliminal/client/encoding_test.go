@@ -9,8 +9,11 @@ import (
 )
 
 func TestEncodingTableSortedAndValidation(t *testing.T) {
-	if !slices.IsSorted(pythonTextEncodings) {
-		t.Fatal("pythonTextEncodings must be sorted for binary search")
+	if !slices.IsSorted(pythonCanonicalTextCodecs) {
+		t.Fatal("pythonCanonicalTextCodecs must be sorted for binary search")
+	}
+	if !slices.IsSorted(pythonTextEncodingAliases) {
+		t.Fatal("pythonTextEncodingAliases must be sorted for binary search")
 	}
 	for _, good := range []string{"", `""`, "''", "utf-8", "UTF-8", "utf_8_sig", "latin-1", "iso-8859-1", "cp1252", "windows-1252", "shift-jis", "gb18030", "locale"} {
 		if err := ValidateEncoding(good); err != nil {

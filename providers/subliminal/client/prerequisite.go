@@ -85,6 +85,9 @@ func DefaultCacheDir() (string, error) {
 // DefaultConfigPath returns platformdirs' default subliminal TOML config path.
 func DefaultConfigPath() string {
 	if env := os.Getenv("SUBLIMINAL_CONFIG"); env != "" {
+		if expanded, err := expandHomePath(env); err == nil {
+			return expanded
+		}
 		return env
 	}
 	if runtime.GOOS == "darwin" {

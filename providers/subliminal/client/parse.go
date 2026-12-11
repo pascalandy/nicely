@@ -212,13 +212,13 @@ func unescapePythonRepr(s string) string {
 				}
 			case 'u':
 				if r, ok := parseHexRune(s, i+2, 4); ok {
-					b.WriteRune(r)
+					writePythonReprRune(&b, r)
 					i += 5
 					continue
 				}
 			case 'U':
 				if r, ok := parseHexRune(s, i+2, 8); ok {
-					b.WriteRune(r)
+					writePythonReprRune(&b, r)
 					i += 9
 					continue
 				}
@@ -227,6 +227,15 @@ func unescapePythonRepr(s string) string {
 		b.WriteByte(s[i])
 	}
 	return b.String()
+}
+
+func writePythonReprRune(b *strings.Builder, r rune) {
+	// Python PEP 383 surrogateescape encodes raw non-UTF-8 path bytes as U+DC80..U+DCFF.
+	if r >= 0xdc80 && r <= 0xdcff {
+		b.WriteByte(byte(r - 0xdc00))
+		return
+	}
+	b.WriteRune(r)
 }
 
 func parseHexRune(s string, start, width int) (rune, bool) {
