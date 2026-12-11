@@ -14,6 +14,7 @@ type CacheClearRequest struct {
 }
 
 type CachePlan struct {
+	ConfigPath    string
 	CacheDir      string
 	ExistingFiles []string
 }
@@ -28,12 +29,15 @@ type CacheClearResult struct {
 
 // PrepareCacheClear validates inputs and lists existing cache files without writing.
 func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
-	if err := validateEffectiveConfig(req.Config); err != nil {
+	cfg, err := LoadEffectiveConfig(req.Config)
+	if err != nil {
 		return CachePlan{}, err
 	}
 	dir := req.CacheDir
 	if dir == "" {
-		var err error
+		dir = cfg.CacheDir
+	}
+	if dir == "" {
 		dir, err = DefaultCacheDir()
 		if err != nil {
 			return CachePlan{}, &RuntimeError{Reason: "cannot determine default cache directory"}
@@ -47,7 +51,7 @@ func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
 	if err != nil {
 		return CachePlan{}, err
 	}
-	return CachePlan{CacheDir: resolved, ExistingFiles: existing}, nil
+	return CachePlan{ConfigPath: cfg.Path, CacheDir: resolved, ExistingFiles: existing}, nil
 }
 
 // ClearCache runs subliminal cache --clear-subliminal and removes leftover DBM files.
@@ -56,7 +60,7 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 	if err != nil {
 		return CacheClearResult{}, err
 	}
-	if len(plan.ExistingFiles) == 0 && req.Config == "" {
+	if len(plan.ExistingFiles) == 0 && plan.ConfigPath == "" {
 		return CacheClearResult{
 			CacheDir:     plan.CacheDir,
 			Cleared:      false,
@@ -64,8 +68,8 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 		}, nil
 	}
 	args := make([]string, 0, 6)
-	if req.Config != "" {
-		args = append(args, "--config", req.Config)
+	if plan.ConfigPath != "" {
+		args = append(args, "--config", plan.ConfigPath)
 	}
 	args = append(args, "--cache-dir", plan.CacheDir, "cache", "--clear-subliminal")
 	raw, warnings, err := c.invoke(ctx, args, 30*time.Second, plan.CacheDir)
@@ -95,20 +99,6 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 	}, nil
 }
 
-func validateEffectiveConfig(explicit string) error {
-	if explicit != "" {
-		return ValidateConfigFile(explicit)
-	}
-	implicit := DefaultConfigPath()
-	if implicit == "" {
-		return nil
-	}
-	if _, err := os.Stat(implicit); errors.Is(err, os.ErrNotExist) {
-		return nil
-	}
-	return ValidateConfigFile(implicit)
-}
-
 func listCacheFiles(dir string) ([]string, error) {
 	entries, err := os.ReadDir(dir)
 	if errors.Is(err, os.ErrNotExist) {
@@ -117,7 +107,7 @@ func listCacheFiles(dir string) ([]string, error) {
 	if err != nil {
 		return nil, &UsageError{Name: "cache-dir", HintKey: "cache_dir", Reason: "cannot read cache directory"}
 	}
-	var files []string
+	files := []string{}
 	for _, entry := range entries {
 		if !isCacheFileName(entry.Name()) {
 			continue

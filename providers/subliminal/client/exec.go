@@ -5,6 +5,7 @@ import (
 	"context"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -14,9 +15,10 @@ import (
 )
 
 const (
-	DefaultTimeout = 120 * time.Second
-	MaxTimeout     = time.Hour
-	outputLimit    = 8_000_000
+	DefaultTimeout   = 120 * time.Second
+	MaxTimeout       = time.Hour
+	preflightTimeout = 15 * time.Second
+	outputLimit      = 8_000_000
 )
 
 type Client struct {
@@ -32,6 +34,36 @@ func NewDirect() *Client {
 	return &Client{}
 }
 
+// subliminalEnv scrubs Click auto-envvar overrides while keeping provider/refiner plugin env vars.
+func subliminalEnv() map[string]string {
+	env := map[string]string{"LC_ALL": "C", "NO_COLOR": "1"}
+	for _, entry := range os.Environ() {
+		name, _, _ := strings.Cut(entry, "=")
+		rest, ok := strings.CutPrefix(name, "SUBLIMINAL_")
+		if !ok {
+			continue
+		}
+		_, isProvider := strings.CutPrefix(rest, "PROVIDER_")
+		_, isRefiner := strings.CutPrefix(rest, "REFINER_")
+		if !isProvider && !isRefiner {
+			env[name] = ""
+		}
+	}
+	return env
+}
+
+// PreflightDownload validates babelfish languages, sed regexes, and Click config without network or writes.
+func (c *Client) PreflightDownload(ctx context.Context, req DownloadRequest, plan DownloadPlan) error {
+	tmp, err := os.MkdirTemp("", "ncly-subliminal-preflight-*")
+	if err != nil {
+		return &RuntimeError{Reason: "could not create preflight cache directory"}
+	}
+	defer func() { _ = os.RemoveAll(tmp) }()
+	args := buildPreflightArgs(req, plan, tmp)
+	_, _, err = c.invoke(ctx, args, preflightTimeout, "")
+	return err
+}
+
 func (c *Client) invoke(ctx context.Context, args []string, timeout time.Duration, input string) (rawResult, []string, error) {
 	if timeout <= 0 {
 		timeout = DefaultTimeout
@@ -39,7 +71,7 @@ func (c *Client) invoke(ctx context.Context, args []string, timeout time.Duratio
 	p := wrap.Program{
 		Name:        "subliminal",
 		Args:        args,
-		Env:         map[string]string{"LC_ALL": "C", "NO_COLOR": "1"},
+		Env:         subliminalEnv(),
 		Input:       input,
 		Timeout:     timeout,
 		OutputLimit: outputLimit,

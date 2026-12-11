@@ -119,7 +119,11 @@ func parseDownloadLine(parsed *ParsedDownload, line, trimmed string) error {
 		return nil
 	}
 	if count, videoName, ok := parseVideoDownloadHeader(trimmed); ok {
-		parsed.Downloads = append(parsed.Downloads, VideoDownload{VideoName: videoName, Count: count})
+		parsed.Downloads = append(parsed.Downloads, VideoDownload{
+			VideoName: videoName,
+			Count:     count,
+			Subtitles: []SubtitleMatch{},
+		})
 		return nil
 	}
 	return &RuntimeError{Reason: "subliminal returned unexpected download output: " + trimmed}
@@ -166,15 +170,45 @@ func parseCountUnit(segment, noun, tail string) (int, bool) {
 }
 
 func parseIgnoredLine(line string) (string, string, bool) {
-	rest, ok := strings.CutPrefix(line, "'")
-	if !ok {
+	if len(line) < 2 || (line[0] != '\'' && line[0] != '"') {
 		return "", "", false
 	}
-	name, detail, found := strings.Cut(rest, "' ignored - ")
-	if !found || name == "" {
+	quote := line[0]
+	sep := string(quote) + " ignored - "
+	rawName, detail, found := strings.Cut(line[1:], sep)
+	if !found || rawName == "" {
 		return "", "", false
 	}
-	return name, detail, true
+	return unescapePythonRepr(rawName), detail, true
+}
+
+func unescapePythonRepr(s string) string {
+	var b strings.Builder
+	b.Grow(len(s))
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\\' && i+1 < len(s) {
+			switch s[i+1] {
+			case '\\', '\'', '"':
+				b.WriteByte(s[i+1])
+				i++
+				continue
+			case 'n':
+				b.WriteByte('\n')
+				i++
+				continue
+			case 'r':
+				b.WriteByte('\r')
+				i++
+				continue
+			case 't':
+				b.WriteByte('\t')
+				i++
+				continue
+			}
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
 }
 
 func parseProviderErrorsLine(line string) (failed, discarded []string, ok bool) {
@@ -268,7 +302,7 @@ func parseSubtitleMatchLine(line string) (SubtitleMatch, bool) {
 	if !closed {
 		return SubtitleMatch{}, false
 	}
-	var matches []string
+	matches := []string{}
 	for item := range strings.SplitSeq(matchesText, ",") {
 		if m := strings.TrimSpace(item); m != "" {
 			matches = append(matches, m)

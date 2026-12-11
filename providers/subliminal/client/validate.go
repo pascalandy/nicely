@@ -39,6 +39,7 @@ func ValidateLanguages(langs []string) error {
 	return nil
 }
 
+// validLanguageTag mirrors babelfish Language.fromietf order: ll[-CC][-Script].
 func validLanguageTag(tag string) bool {
 	if tag == "" {
 		return false
@@ -50,21 +51,14 @@ func validLanguageTag(tag string) bool {
 	if !allASCII(parts[0], isLetter) || len(parts[0]) < 2 || len(parts[0]) > 3 {
 		return false
 	}
-	if len(parts) == 1 {
-		return true
-	}
 	idx := 1
-	if len(parts[idx]) == 4 && allASCII(parts[idx], isLetter) {
+	if idx < len(parts) && len(parts[idx]) == 2 && allASCII(parts[idx], isLetter) {
 		idx++
-		if idx == len(parts) {
-			return true
-		}
 	}
-	if idx != len(parts)-1 {
-		return false
+	if idx < len(parts) && len(parts[idx]) == 4 && allASCII(parts[idx], isLetter) {
+		idx++
 	}
-	region := parts[idx]
-	return (len(region) == 2 && allASCII(region, isLetter)) || (len(region) == 3 && allASCII(region, isDigit))
+	return idx == len(parts)
 }
 
 // ValidateAge checks subliminal's ordered weeks/days/hours age syntax.
@@ -147,9 +141,6 @@ func parseSedName(expr string) (bool, error) {
 	segments := splitEscaped(expr[2:], delim)
 	if len(segments) != 3 {
 		return false, nil
-	}
-	if segments[0] == "" {
-		return true, &UsageError{Name: "name", HintKey: "name", Reason: "sed pattern cannot be empty"}
 	}
 	for i := range len(segments[2]) {
 		if segments[2][i] != 'g' && segments[2][i] != 'i' {

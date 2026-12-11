@@ -100,7 +100,10 @@ printf "Collecting videos\n`+bad+` errored\n1 video collected / 0 video ignored 
 	if len(out.Warnings) != 2 || out.Warnings[0].Code != client.WarnConfigWarning || out.Warnings[1].Code != client.WarnProviderWarning {
 		t.Fatalf("expected config and provider warnings, got %+v", out.Warnings)
 	}
-	m, _ := contract.ParseManifest(manifest, "")
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
 	ans := m.Registry().Finish(out, func(code contract.Code) contract.Problem { return contract.Problem{Code: code} })
 	var outBuf, errBuf bytes.Buffer
 	if err := ans.WriteJSON(&outBuf, &errBuf); err != nil {

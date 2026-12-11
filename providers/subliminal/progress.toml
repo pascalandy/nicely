@@ -7,13 +7,21 @@ chosen = "all"
 [[jobs]]
 id = "cache-clear"
 source = "cache"
+flags = ["--clear-subliminal"]
 class = "command"
 wave = 1
 command = "subliminal cache clear"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/subliminal/live_test.go:42"
+evidence = "providers/subliminal/live_test.go:46"
+
+[[jobs]]
+id = "cache-help"
+source = "cache"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
 
 [[jobs]]
 id = "download"
@@ -24,4 +32,4 @@ command = "subliminal download"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/subliminal/live_test.go:113"
+evidence = "providers/subliminal/live_test.go:121"

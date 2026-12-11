@@ -60,14 +60,14 @@ read = "extensions.py lines 148-200, provider and refiner constructors, and live
 
 [[facts]]
 kind = "sourced"
-statement = "Optional metadata backends: refiners/metadata.py uses pymediainfo by default (mediainfo), pure-Python enzyme, or external binaries ffmpeg and mkvmerge when explicitly chosen via --refiner.metadata.metadata_provider. Arch Linux provides mkvmerge via pacman package mkvtoolnix-cli and ffmpeg via pacman package ffmpeg."
-source = "subliminal/refiners/metadata.py and pacman -Si mkvtoolnix-cli"
+statement = "Optional metadata backends: refiners/metadata.py delegates to knowit, which uses pymediainfo by default (mediainfo), pure-Python enzyme, or external binaries ffprobe (knowit/providers/ffmpeg.py line 114, installed with the ffmpeg package) and mkvmerge when chosen via --refiner.metadata.metadata_provider. Arch Linux provides mkvmerge via pacman package mkvtoolnix-cli and ffprobe via pacman package ffmpeg."
+source = "subliminal/refiners/metadata.py, knowit/providers/ffmpeg.py, ffprobe -version, and pacman -Si mkvtoolnix-cli"
 revision = "subliminal 2.8.0"
-read = "metadata.py lines 22-104 and pacman -Si output"
+read = "metadata.py lines 22-104, knowit/providers/ffmpeg.py line 114, ffprobe -version, and pacman -Si output"
 
 [[facts]]
 kind = "sourced"
-statement = "Exit codes and error patterns: Click parameter errors exit 2 with 'Error: Invalid value for ...' or 'Error: Missing option ...'. Invalid IETF languages raise an uncaught Python ValueError ending with \"is not a valid language\" and exit 1. Unknown encodings raise LookupError: unknown encoding: <enc> and exit 1 when saving. Missing -d/--directory raises FileNotFoundError: [Errno 2] No such file or directory when saving and exits 1. Unsupported config keys exit 2 with 'Invalid configuration file, the following keys are not supported:'. Unused provider/refiner config keys print 'Warning: Unused entries in the configuration file:' on stderr and exit 0. Non-writable --cache-dir exits 2 with \"Error: Invalid value for '--cache-dir': Directory '...' is not writable.\"."
+statement = "Exit codes and error patterns: Click parameter errors exit 2 with 'Error: Invalid value for ...' or 'Error: Missing option ...'. Invalid IETF languages exit 2 via Click for unknown alpha2 codes or exit 1 with babelfish ValueError ('is not a valid language', 'is not a valid country', 'is not a valid script', or 'Wrong IETF format. Unmatched subtags'). Unknown encodings raise LookupError: unknown encoding: <enc> and exit 1 when saving. Missing -d/--directory raises FileNotFoundError: [Errno 2] No such file or directory when saving and exits 1. Unsupported config keys exit 2 with 'Invalid configuration file, the following keys are not supported:'. Unused provider/refiner config keys print 'Warning: Unused entries in the configuration file:' on stderr and exit 0. Non-writable --cache-dir exits 2 with \"Error: Invalid value for '--cache-dir': Directory '...' is not writable.\"."
 source = "offline and live error experiments and subliminal/cli/helpers.py"
 revision = "subliminal 2.8.0"
 read = "experiments.txt, experiments2.txt, helpers.py lines 109-238, and core.py lines 968-977"
@@ -110,6 +110,38 @@ result = "exit 1; stderr ends with ValueError: 'notalang' is not a valid languag
 [[experiments]]
 command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l zz -p gestdown -R ALL -d <exp>/subs <video.mkv>"
 result = "exit 2; stderr: Error: Invalid value for '-l' / '--language': zz is not a valid language"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en-ZZ -P ALL -R ALL -- Show.S01E01.mkv"
+result = "exit 1; stderr ends with ValueError: 'ZZ' is not a valid country"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l sr-Latn-RS -P ALL -R ALL -- Show.S01E01.mkv"
+result = "exit 1; stderr ends with ValueError: Wrong IETF format. Unmatched subtags: ['RS']"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l sr-RS-Latn -P ALL -R ALL -- Show.S01E01.mkv"
+result = "exit 0; stdout: 1 video collected / 0 video ignored / 0 error"
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -p bogus -- Show.S01E01.mkv"
+result = "exit 2; stderr: Error: Invalid value for '-p' / '--provider': 'bogus' is not one of ..."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -r bogus -- Show.S01E01.mkv"
+result = "exit 2; stderr: Error: Invalid value for '-r' / '--refiner': 'bogus' is not one of ..."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -w 51 -P ALL -R ALL -- Show.S01E01.mkv"
+result = "exit 2; stderr: Error: Invalid value for '-w' / '--max-workers': 51 is not in the range 1<=x<=50."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -n 's/(/x/' -P ALL -R ALL -- Show.S01E01.mkv"
+result = "exit 2; stderr: Error: Invalid value for --name: Invalid regular expression '(' in name expression 's/(/x/': ..."
+
+[[experiments]]
+command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -vv -l en -P ALL -R ALL -- <exp>/It's.Always.Sunny.S01E01.mkv"
+result = "exit 0; stdout uses Python repr double quotes: \"It's.Always.Sunny.S01E01.mkv\" ignored - existing subtitles: en - age: 0 day"
 
 [[experiments]]
 command = "subliminal --config <exp>/no.toml --cache-dir <exp>/c1 download -l en -a 99z -P ALL <video.mkv>"

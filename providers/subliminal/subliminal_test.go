@@ -116,12 +116,12 @@ func TestPrereqMissingOnCleanPath(t *testing.T) {
 		t.Fatalf("download dry-run on empty PATH: exit=%d lead=%s errors=%+v", v.Exit, v.Lead, out.Errors)
 	}
 
-	// Conditional metadata-provider ffmpeg requires ffmpeg on PATH.
+	// Conditional metadata-provider ffmpeg requires ffprobe on PATH.
 	installFakeBin(t, "subliminal", `if [ "$1" = "--version" ]; then echo "subliminal, version 2.8.0"; exit 0; fi`)
 	call, _ = makeCall(t, "subliminal download", []string{vid}, map[string]string{"dry-run": "true", "metadata-provider": "ffmpeg"}, map[string][]string{"language": {"en"}})
 	out, v = runHandler(t, call)
 	if v.Exit != contract.ExitHuman || v.Lead != contract.PrereqMissing {
-		t.Fatalf("download with missing ffmpeg: exit=%d lead=%s errors=%+v", v.Exit, v.Lead, out.Errors)
+		t.Fatalf("download with missing ffprobe: exit=%d lead=%s errors=%+v", v.Exit, v.Lead, out.Errors)
 	}
 }
 

@@ -90,6 +90,11 @@ func sweepLiveFolders(target string) error {
 
 func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, []byte, int) {
 	t.Helper()
+	return r.invokeEnv(t, emptyPath, nil, args...)
+}
+
+func (r liveRun) invokeEnv(t *testing.T, emptyPath bool, extraEnv []string, args ...string) ([]byte, []byte, int) {
+	t.Helper()
 	args = append(args, "--json")
 	nclyBin, err := exec.LookPath("ncly")
 	if err != nil {
@@ -105,6 +110,7 @@ func (r liveRun) invoke(t *testing.T, emptyPath bool, args ...string) ([]byte, [
 		"XDG_CACHE_HOME="+filepath.Join(r.dir, "xdg-cache"),
 		"SUBLIMINAL_CONFIG=",
 	)
+	env = append(env, extraEnv...)
 	if emptyPath {
 		env = append(env, "PATH="+t.TempDir())
 	}

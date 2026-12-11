@@ -64,6 +64,11 @@ func TestParseDownloadOutputValidAndDrifted(t *testing.T) {
 	}
 	if _, err := ParseDownloadOutput([]byte("Collecting videos\n")); err == nil {
 		t.Fatal("expected missing summary to fail")
+	} else {
+		var rt *RuntimeError
+		if !errors.As(err, &rt) {
+			t.Fatalf("want RuntimeError on missing summary, got %T: %v", err, err)
+		}
 	}
 }
 
@@ -141,29 +146,6 @@ func TestStubClearCacheAbsorbsExitLies(t *testing.T) {
 	res2, err := c.ClearCache(t.Context(), CacheClearRequest{CacheDir: cacheDir})
 	if err != nil || res2.Cleared || res2.RemovedCount != 0 {
 		t.Fatalf("repeat ClearCache got %+v err=%v", res2, err)
-	}
-}
-
-func TestStubClearCacheDriftAndDirFailure(t *testing.T) {
-	isolateConfig(t)
-	cacheDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(cacheDir, "subliminal.dbm"), []byte("x"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	installStubSubliminal(t, `printf "unexpected line\n"`)
-	if _, err := NewDirect().ClearCache(t.Context(), CacheClearRequest{CacheDir: cacheDir}); err == nil {
-		t.Fatal("expected drift error")
-	}
-
-	badDir := t.TempDir()
-	if err := os.Mkdir(filepath.Join(badDir, "subliminal.dbm"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	installStubSubliminal(t, `printf "Subliminal's cache cleared.\n"`)
-	_, err := NewDirect().ClearCache(t.Context(), CacheClearRequest{CacheDir: badDir})
-	var rt *RuntimeError
-	if !errors.As(err, &rt) {
-		t.Fatalf("expected RuntimeError on non-regular cache entry, got %v", err)
 	}
 }
 

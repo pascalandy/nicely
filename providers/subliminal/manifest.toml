@@ -6,12 +6,15 @@ domain = "subliminal"
 version = "2.8.0"
 install = { brew = ["brew", "install", "subliminal"], uv = ["uv", "tool", "install", "subliminal"] }
 
-[programs.ffmpeg]
+[programs.ffprobe]
 conditional = true
+version = "4.0"
+probe = ["-version"]
 install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
 
 [programs.mkvmerge]
 conditional = true
+version = "50.0"
 install = { brew = ["brew", "install", "mkvtoolnix"], pacman = ["sudo", "pacman", "-S", "mkvtoolnix-cli"] }
 
 [[errors]]
@@ -120,7 +123,7 @@ examples = [
 ]
 effects = { user_writes = true, network = true, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["subliminal", "ffmpeg", "mkvmerge"] }
+requires = { bins = ["subliminal", "ffprobe", "mkvmerge"] }
 args = [
   { name = "paths", required = true, variadic = true, summary = "subliminal.arg.paths" },
 ]

@@ -153,6 +153,10 @@ func (r *request) failure(err error) contract.Outcome {
 		}
 		return r.fail(contract.UsageInvalid, message, hint, data)
 	}
+	var rtErr *client.RuntimeError
+	if errors.As(err, &rtErr) && rtErr.Reason != "" {
+		return r.fail(contract.Runtime, "subliminal.error.runtime_detail", "subliminal.hint.runtime", fields{"Detail": i18n.Clip(rtErr.Reason)})
+	}
 	return r.fail(contract.Runtime, "subliminal.error.runtime", "subliminal.hint.runtime", nil)
 }
 

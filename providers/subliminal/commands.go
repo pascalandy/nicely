@@ -108,6 +108,9 @@ func handleDownload(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	needsConfirm := len(plan.Conflicts) > 0 && !r.is("force")
 	if r.is("dry-run") {
+		if err := c.PreflightDownload(ctx, req, plan); err != nil {
+			return r.failure(err)
+		}
 		return r.downloadDryRun(req, plan, needsConfirm)
 	}
 	if needsConfirm {

@@ -182,3 +182,31 @@ func TestValidatorsAndConfigCheck(t *testing.T) {
 		t.Fatalf("expected unknown provider key to pass validation for runtime warning, got %v", err)
 	}
 }
+
+func TestStubClearCacheDriftAndDirFailure(t *testing.T) {
+	isolateConfig(t)
+	cacheDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(cacheDir, "subliminal.dbm"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	installStubSubliminal(t, `printf "unexpected line\n"`)
+	if _, err := NewDirect().ClearCache(t.Context(), CacheClearRequest{CacheDir: cacheDir}); err == nil {
+		t.Fatal("expected drift error")
+	} else {
+		var rt *RuntimeError
+		if !errors.As(err, &rt) {
+			t.Fatalf("want RuntimeError on cache drift, got %T: %v", err, err)
+		}
+	}
+
+	badDir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(badDir, "subliminal.dbm"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	installStubSubliminal(t, `printf "Subliminal's cache cleared.\n"`)
+	_, err := NewDirect().ClearCache(t.Context(), CacheClearRequest{CacheDir: badDir})
+	var rt *RuntimeError
+	if !errors.As(err, &rt) {
+		t.Fatalf("expected RuntimeError on non-regular cache entry, got %v", err)
+	}
+}

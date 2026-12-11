@@ -9,9 +9,6 @@ func validateDownloadOptions(req DownloadRequest) error {
 	if err := ValidateLanguages(req.Languages); err != nil {
 		return err
 	}
-	if err := validateEffectiveConfig(req.Config); err != nil {
-		return err
-	}
 	for _, p := range req.Providers {
 		if err := ValidateEnum("provider", p, "provider", validProviders); err != nil {
 			return err
@@ -86,14 +83,14 @@ func validateDownloadOptions(req DownloadRequest) error {
 
 func buildDownloadArgs(req DownloadRequest, plan DownloadPlan) []string {
 	var args []string
-	if req.Config != "" {
-		args = append(args, "--config", req.Config)
+	if plan.ConfigPath != "" {
+		args = append(args, "--config", plan.ConfigPath)
 	}
 	if plan.CacheDir != "" {
 		args = append(args, "--cache-dir", plan.CacheDir)
 	}
-	if req.Logfile != "" {
-		args = append(args, "--logfile", req.Logfile)
+	if plan.Logfile != "" {
+		args = append(args, "--logfile", plan.Logfile)
 	}
 	if req.LogfileLevel != "" {
 		args = append(args, "--logfile-level", req.LogfileLevel)
@@ -201,5 +198,60 @@ func buildDownloadArgs(req DownloadRequest, plan DownloadPlan) []string {
 	}
 	args = append(args, "--")
 	args = append(args, req.Paths...)
+	return args
+}
+
+func buildPreflightArgs(req DownloadRequest, plan DownloadPlan, tmpCacheDir string) []string {
+	args := make([]string, 0, 24)
+	if plan.ConfigPath != "" {
+		args = append(args, "--config", plan.ConfigPath)
+	}
+	args = append(args, "--cache-dir", tmpCacheDir, "--logfile", "")
+	if req.LogfileLevel != "" {
+		args = append(args, "--logfile-level", req.LogfileLevel)
+	}
+	args = append(args, "download")
+	for _, l := range req.Languages {
+		args = append(args, "-l", l)
+	}
+	for _, p := range req.Providers {
+		args = append(args, "-p", p)
+	}
+	for _, p := range req.ExtendProviders {
+		args = append(args, "-pp", p)
+	}
+	args = append(args, "-P", "ALL")
+	for _, r := range req.Refiners {
+		args = append(args, "-r", r)
+	}
+	for _, r := range req.ExtendRefiners {
+		args = append(args, "-rr", r)
+	}
+	args = append(args, "-R", "ALL")
+	if req.Age != "" {
+		args = append(args, "-a", req.Age)
+	}
+	if req.SubtitleFormat != "" {
+		args = append(args, "-F", req.SubtitleFormat)
+	}
+	if req.SubtitleCategories != "" {
+		args = append(args, "-C", req.SubtitleCategories)
+	}
+	if req.MinScore != nil {
+		args = append(args, "-m", strconv.Itoa(*req.MinScore))
+	}
+	if req.LanguageFormat != "" {
+		args = append(args, "--language-format", req.LanguageFormat)
+	}
+	if req.MaxWorkers != nil {
+		args = append(args, "-w", strconv.Itoa(*req.MaxWorkers))
+	}
+	if req.UseAbsolutePath != "" {
+		args = append(args, "--use-absolute-path", req.UseAbsolutePath)
+	}
+	for _, n := range req.Names {
+		args = append(args, "-n", n)
+	}
+	args = append(args, "--", "Show.S01E01.mkv")
 	return args
 }

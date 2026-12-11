@@ -456,6 +456,10 @@ other = "Inspect each failed entry in results and fix its path or --name overrid
 description = "Generic runtime error"
 other = "Subliminal failed to complete the operation."
 
+["subliminal.error.runtime_detail"]
+description = "Runtime error with clipped diagnostic detail"
+other = "Subliminal failed: {{.Detail}}"
+
 ["subliminal.hint.runtime"]
 description = "Generic runtime hint"
-other = "Re-run with --verbose to inspect subliminal diagnostics."
+other = "Check inputs, network access, and config file, or pass --logfile on download to capture subliminal logs."

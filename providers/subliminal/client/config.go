@@ -1,11 +1,22 @@
 package client
 
 import (
+	"errors"
 	"os"
 	"slices"
+	"strings"
 
 	"github.com/BurntSushi/toml"
 )
+
+type LoadedConfig struct {
+	Path                   string
+	CacheDir               string
+	Logfile                string
+	Directory              string
+	Force                  bool
+	ForceExternalSubtitles bool
+}
 
 var validDefaultConfigKeys = []string{
 	"addic7ed", "cache_dir", "debug", "logfile", "logfile_level", "opensubtitles", "opensubtitlescom",
@@ -15,59 +26,132 @@ var validCacheConfigKeys = []string{
 	"clear_subliminal",
 }
 
-var validDownloadConfigKeys = []string{
-	"age", "archives", "category_suffix", "directory", "encoding",
-	"extend_provider", "extend_refiner", "force", "force_embedded_subtitles",
-	"force_external_subtitles", "foreign_only", "hearing_impaired",
-	"ignore_provider", "ignore_refiner", "ignore_subtitles", "language",
-	"language_format", "language_type_suffix", "max_workers", "min_score",
-	"name", "path", "provider", "refiner", "single", "skip_wrong_fps",
-	"subtitle_categories", "subtitle_format", "use_absolute_path",
-	"use_ctime", "verbose",
-}
-
-// ValidateConfigFile checks TOML syntax, top-level sections, and known command keys.
+// ValidateConfigFile checks TOML syntax, sections, keys, and typed values.
 func ValidateConfigFile(path string) error {
 	if path == "" {
 		return nil
 	}
+	_, err := loadConfigFile(path)
+	return err
+}
+
+// LoadEffectiveConfig loads explicit --config or an existing default config file.
+func LoadEffectiveConfig(explicit string) (LoadedConfig, error) {
+	if explicit != "" {
+		return loadConfigFile(explicit)
+	}
+	implicit := DefaultConfigPath()
+	if implicit == "" {
+		return LoadedConfig{}, nil
+	}
+	if _, err := os.Stat(implicit); errors.Is(err, os.ErrNotExist) {
+		return LoadedConfig{}, nil
+	}
+	return loadConfigFile(implicit)
+}
+
+func loadConfigFile(path string) (LoadedConfig, error) {
 	info, err := os.Stat(path)
 	if err != nil {
-		return &ConfigInvalidError{Path: path, Reason: err.Error()}
+		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
 	}
 	if !info.Mode().IsRegular() {
-		return &ConfigInvalidError{Path: path, Reason: "config path must be a regular file"}
+		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: "config path must be a regular file"}
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return &ConfigInvalidError{Path: path, Reason: err.Error()}
+		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
 	}
 	var parsed map[string]any
 	if _, err := toml.Decode(string(data), &parsed); err != nil {
-		return &ConfigInvalidError{Path: path, Reason: err.Error()}
+		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
 	}
+	cfg := LoadedConfig{Path: path}
 	for section, raw := range parsed {
 		table, isTable := raw.(map[string]any)
 		if !isTable {
-			return &ConfigInvalidError{Path: path, Reason: "config section " + section + " must be a table"}
+			return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: "config section " + section + " must be a table"}
 		}
 		switch section {
 		case "default":
-			if err := checkConfigKeys(path, section, table, validDefaultConfigKeys); err != nil {
-				return err
+			if err := parseDefaultConfig(path, table, &cfg); err != nil {
+				return LoadedConfig{}, err
 			}
 		case "cache":
-			if err := checkConfigKeys(path, section, table, validCacheConfigKeys); err != nil {
-				return err
+			if err := parseCacheConfig(path, table); err != nil {
+				return LoadedConfig{}, err
 			}
 		case "download":
-			if err := checkConfigKeys(path, section, table, validDownloadConfigKeys); err != nil {
-				return err
+			if err := parseDownloadConfig(path, table, &cfg); err != nil {
+				return LoadedConfig{}, err
 			}
 		case "provider", "refiner":
-			// Unknown keys under [provider.*] and [refiner.*] emit SUBLIMINAL_CONFIG_WARNING at runtime.
+			for plugin, sub := range table {
+				if _, ok := sub.(map[string]any); !ok {
+					return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: section + "." + plugin + " must be a table"}
+				}
+			}
 		default:
-			return &ConfigInvalidError{Path: path, Reason: "unsupported config section " + section}
+			return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: "unsupported config section " + section}
+		}
+	}
+	return cfg, nil
+}
+
+func parseDefaultConfig(path string, table map[string]any, cfg *LoadedConfig) error {
+	if err := checkConfigKeys(path, "default", table, validDefaultConfigKeys); err != nil {
+		return err
+	}
+	for key, val := range table {
+		switch key {
+		case "cache_dir":
+			s, err := cfgString(path, "default.cache_dir", val)
+			if err != nil {
+				return err
+			}
+			expanded, err := expandHomePath(s)
+			if err != nil {
+				return &ConfigInvalidError{Path: path, Reason: err.Error()}
+			}
+			cfg.CacheDir = expanded
+		case "logfile":
+			s, err := cfgString(path, "default.logfile", val)
+			if err != nil {
+				return err
+			}
+			expanded, err := expandHomePath(s)
+			if err != nil {
+				return &ConfigInvalidError{Path: path, Reason: err.Error()}
+			}
+			cfg.Logfile = expanded
+		case "logfile_level":
+			s, err := cfgString(path, "default.logfile_level", val)
+			if err != nil {
+				return err
+			}
+			if !slices.Contains(validLogLevels, s) {
+				return &ConfigInvalidError{Path: path, Reason: "invalid default.logfile_level"}
+			}
+		case "debug":
+			if _, err := cfgBool(path, "default.debug", val); err != nil {
+				return err
+			}
+		case "addic7ed", "opensubtitles", "opensubtitlescom":
+			if _, err := cfgStringSlice(path, "default."+key, val); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func parseCacheConfig(path string, table map[string]any) error {
+	if err := checkConfigKeys(path, "cache", table, validCacheConfigKeys); err != nil {
+		return err
+	}
+	if val, ok := table["clear_subliminal"]; ok {
+		if _, err := cfgBool(path, "cache.clear_subliminal", val); err != nil {
+			return err
 		}
 	}
 	return nil
@@ -80,4 +164,64 @@ func checkConfigKeys(path, section string, table map[string]any, allowed []strin
 		}
 	}
 	return nil
+}
+
+func cfgString(path, key string, val any) (string, error) {
+	s, ok := val.(string)
+	if !ok {
+		return "", &ConfigInvalidError{Path: path, Reason: key + " must be a string"}
+	}
+	return s, nil
+}
+
+func cfgBool(path, key string, val any) (bool, error) {
+	b, ok := val.(bool)
+	if !ok {
+		return false, &ConfigInvalidError{Path: path, Reason: key + " must be a boolean"}
+	}
+	return b, nil
+}
+
+func cfgInt(path, key string, val any) (int, error) {
+	n, ok := val.(int64)
+	if !ok {
+		return 0, &ConfigInvalidError{Path: path, Reason: key + " must be an integer"}
+	}
+	return int(n), nil
+}
+
+func cfgStringSlice(path, key string, val any) ([]string, error) {
+	if s, ok := val.(string); ok {
+		return []string{s}, nil
+	}
+	items, ok := val.([]any)
+	if !ok {
+		return nil, &ConfigInvalidError{Path: path, Reason: key + " must be a string or array of strings"}
+	}
+	out := make([]string, 0, len(items))
+	for _, item := range items {
+		s, ok := item.(string)
+		if !ok {
+			return nil, &ConfigInvalidError{Path: path, Reason: key + " entries must be strings"}
+		}
+		out = append(out, s)
+	}
+	return out, nil
+}
+
+func expandHomePath(raw string) (string, error) {
+	if raw == "" {
+		return "", nil
+	}
+	if raw == "~" {
+		return os.UserHomeDir()
+	}
+	if rest, ok := strings.CutPrefix(raw, "~/"); ok {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		return home + string(os.PathSeparator) + rest, nil
+	}
+	return raw, nil
 }

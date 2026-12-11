@@ -15,11 +15,14 @@ var stderrPatterns = []struct {
 	match     func(string) bool
 	makeError func(string) error
 }{
-	// intake.toml: invalid-language experiment (Click exit 2 or ValueError).
+	// intake.toml: invalid-language, lang-en-ZZ, and lang-sr-Latn-RS experiments.
 	{
 		func(s string) bool {
 			return strings.HasPrefix(s, "Error: Invalid value for '-l' / '--language':") ||
-				(strings.HasPrefix(s, "ValueError:") && strings.HasSuffix(s, "is not a valid language"))
+				(strings.HasPrefix(s, "ValueError:") && (strings.HasSuffix(s, "is not a valid language") ||
+					strings.HasSuffix(s, "is not a valid country") ||
+					strings.HasSuffix(s, "is not a valid script") ||
+					strings.Contains(s, "Wrong IETF format.")))
 		},
 		func(s string) error { return &InvalidLanguageError{Reason: s} },
 	},
@@ -56,12 +59,12 @@ var stderrPatterns = []struct {
 		func(s string) bool { return strings.HasPrefix(s, "Error: Invalid value for '-m' / '--min-score':") },
 		func(s string) error { return &UsageError{Name: "min-score", HintKey: "min_score", Reason: s} },
 	},
-	// intake.toml: max-workers-zero and max-workers-51 experiments (exit 2).
+	// intake.toml: -w 0 and -w 51 experiments (exit 2).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Error: Invalid value for '-w' / '--max-workers':") },
 		func(s string) error { return &UsageError{Name: "max-workers", HintKey: "max_workers", Reason: s} },
 	},
-	// intake.toml: invalid-provider experiment (exit 2).
+	// intake.toml: -p bogus experiment (exit 2).
 	{
 		func(s string) bool {
 			return strings.HasPrefix(s, "Error: Invalid value for '-p' / '--provider':") ||
@@ -70,7 +73,7 @@ var stderrPatterns = []struct {
 		},
 		func(s string) error { return &UsageError{Name: "provider", HintKey: "provider", Reason: s} },
 	},
-	// intake.toml: invalid-refiner experiment (exit 2).
+	// intake.toml: -r bogus experiment (exit 2).
 	{
 		func(s string) bool {
 			return strings.HasPrefix(s, "Error: Invalid value for '-r' / '--refiner':") ||
@@ -79,7 +82,7 @@ var stderrPatterns = []struct {
 		},
 		func(s string) error { return &UsageError{Name: "refiner", HintKey: "refiner", Reason: s} },
 	},
-	// intake.toml: invalid-name-mixed, invalid-name-sed-flag, invalid-name-sed-regex experiments (exit 2).
+	// intake.toml: -n mixed static and -n 's/(/x/' experiments (exit 2).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Error: Invalid value for --name:") },
 		func(s string) error { return &UsageError{Name: "name", HintKey: "name", Reason: s} },
@@ -103,6 +106,9 @@ func mapExit(raw rawResult) ([]string, error) {
 	}
 	if err := matchStderrError(string(raw.stderr)); err != nil {
 		return warnings, err
+	}
+	if lines := nonEmptyLines(string(raw.stderr)); len(lines) > 0 {
+		return warnings, &RuntimeError{Reason: lines[len(lines)-1]}
 	}
 	return warnings, &RuntimeError{Reason: fmt.Sprintf("subliminal exited with status %d", raw.exit)}
 }

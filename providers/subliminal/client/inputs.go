@@ -63,33 +63,30 @@ func effectiveDir(fallback, override string) (string, error) {
 	return ValidateOutputDir(target)
 }
 
-// InspectSubtitleConflicts detects symlink aliases and existing subtitles that would be overwritten.
-func InspectSubtitleConflicts(inputs []InputInfo, req DownloadRequest) ([]string, error) {
-	protected := make([]string, 0, len(inputs)+2)
-	for _, in := range inputs {
-		if in.Kind == InputFile {
-			protected = append(protected, in.Raw)
-		}
-	}
-	if req.Config != "" {
-		protected = append(protected, req.Config)
-	}
-	if req.Logfile != "" {
-		protected = append(protected, req.Logfile)
-	}
-	var conflicts []string
+type videoTarget struct {
+	path string
+	dir  string
+	name string
+	stem string
+}
+
+// inspectSubtitleConflicts detects symlink aliases and existing subtitles that would be overwritten.
+func inspectSubtitleConflicts(
+	inputs []InputInfo,
+	targets [][]videoTarget,
+	protected []string,
+	outputDir string,
+	forceExternal bool,
+) ([]string, error) {
+	conflicts := []string{}
 	seen := map[string]bool{}
-	for _, in := range inputs {
-		targets, err := candidateVideos(in)
-		if err != nil {
-			return nil, err
-		}
-		for _, video := range targets {
+	for i, in := range inputs {
+		for _, video := range targets[i] {
 			dir := video.dir
-			if req.Directory != "" {
+			if outputDir != "" {
 				dir = in.EffectiveDir
 			}
-			found, err := scanDirConflicts(dir, video.stem, protected, req)
+			found, err := scanDirConflicts(dir, video.stem, protected, forceExternal)
 			if err != nil {
 				return nil, err
 			}
@@ -105,14 +102,14 @@ func InspectSubtitleConflicts(inputs []InputInfo, req DownloadRequest) ([]string
 	return conflicts, nil
 }
 
-type videoTarget struct {
-	dir  string
-	stem string
-}
-
 func candidateVideos(in InputInfo) ([]videoTarget, error) {
 	if in.Kind != InputDir {
-		return []videoTarget{{dir: in.EffectiveDir, stem: in.Stem}}, nil
+		path := ""
+		if in.Kind == InputFile {
+			path = in.Raw
+		}
+		_, base := filepath.Split(in.Raw)
+		return []videoTarget{{path: path, dir: in.EffectiveDir, name: base, stem: in.Stem}}, nil
 	}
 	var out []videoTarget
 	err := filepath.WalkDir(in.SourceDir, func(path string, d os.DirEntry, walkErr error) error {
@@ -131,7 +128,12 @@ func candidateVideos(in InputInfo) ([]videoTarget, error) {
 			return nil
 		}
 		if hasVideoExtension(d.Name()) {
-			out = append(out, videoTarget{dir: strings.TrimSuffix(rawDir(path), string(os.PathSeparator)), stem: fileStem(path)})
+			out = append(out, videoTarget{
+				path: path,
+				dir:  strings.TrimSuffix(rawDir(path), string(os.PathSeparator)),
+				name: d.Name(),
+				stem: fileStem(path),
+			})
 		}
 		return nil
 	})
@@ -141,7 +143,7 @@ func candidateVideos(in InputInfo) ([]videoTarget, error) {
 	return out, nil
 }
 
-func scanDirConflicts(dir, stem string, protected []string, req DownloadRequest) ([]string, error) {
+func scanDirConflicts(dir, stem string, protected []string, forceExternal bool) ([]string, error) {
 	if stem == "" {
 		return nil, nil
 	}
@@ -178,12 +180,12 @@ func scanDirConflicts(dir, stem string, protected []string, req DownloadRequest)
 				conflicts = append(conflicts, full)
 				continue
 			}
-			if req.Force || req.ForceExternalSubtitles {
+			if forceExternal {
 				conflicts = append(conflicts, full)
 			}
 			continue
 		}
-		if req.Force || req.ForceExternalSubtitles {
+		if forceExternal {
 			conflicts = append(conflicts, full)
 		}
 	}
@@ -244,7 +246,7 @@ func snapshotSubtitleDir(dir string, recursive bool) (map[string]fileSnap, error
 }
 
 func diffSubtitleFiles(before, after map[string]fileSnap, stem string, allowUnchanged bool) []string {
-	var saved []string
+	saved := []string{}
 	for path, now := range after {
 		_, base := filepath.Split(path)
 		if stem != "" && !matchesVideoSubtitle(base, stem) {

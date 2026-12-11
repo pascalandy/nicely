@@ -17,12 +17,14 @@ func TestLiveCacheClear(t *testing.T) {
 	}
 
 	// Dry run reports pending_checks and leaves cache intact.
+	dryRaw := r.ok(t, "cache", "clear", "--cache-dir", r.cacheDir, "--dry-run")
+	assertManifestSchema(t, "subliminal cache clear", true, dryRaw)
 	dry := liveDecode[struct {
 		DryRun               bool              `json:"dry_run"`
 		ExistingFiles        []string          `json:"existing_files"`
 		ConfirmationRequired bool              `json:"confirmation_required"`
 		PendingChecks        []json.RawMessage `json:"pending_checks"`
-	}](t, r.ok(t, "cache", "clear", "--cache-dir", r.cacheDir, "--dry-run"))
+	}](t, dryRaw)
 	if !dry.DryRun || len(dry.ExistingFiles) != 1 || !dry.ConfirmationRequired || len(dry.PendingChecks) == 0 {
 		t.Fatalf("unexpected cache clear dry-run: %+v", dry)
 	}
@@ -34,11 +36,13 @@ func TestLiveCacheClear(t *testing.T) {
 	r.fail(t, false, "CONFIRMATION_REQUIRED", 2, "cache", "clear", "--cache-dir", r.cacheDir)
 
 	// Real clear with --force removes subliminal.dbm (compensating for subliminal 2.8.0 bug).
+	clearedRaw := r.ok(t, "cache", "clear", "--cache-dir", r.cacheDir, "--force")
+	assertManifestSchema(t, "subliminal cache clear", false, clearedRaw)
 	cleared := liveDecode[struct {
 		Cleared      bool     `json:"cleared"`
 		RemovedCount int      `json:"removed_count"`
 		RemovedFiles []string `json:"removed_files"`
-	}](t, r.ok(t, "cache", "clear", "--cache-dir", r.cacheDir, "--force"))
+	}](t, clearedRaw)
 	if !cleared.Cleared || cleared.RemovedCount != 1 || len(cleared.RemovedFiles) != 1 {
 		t.Fatalf("unexpected cache clear result: %+v", cleared)
 	}
@@ -90,10 +94,12 @@ func TestLiveDownload(t *testing.T) {
 	}
 
 	// Dry run leaves output directory empty and reports pending_checks.
+	dryRaw := r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, "--dry-run", video)
+	assertManifestSchema(t, "subliminal download", true, dryRaw)
 	dry := liveDecode[struct {
 		DryRun        bool              `json:"dry_run"`
 		PendingChecks []json.RawMessage `json:"pending_checks"`
-	}](t, r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, "--dry-run", video))
+	}](t, dryRaw)
 	if !dry.DryRun || len(dry.PendingChecks) == 0 {
 		t.Fatalf("unexpected download dry-run: %+v", dry)
 	}
@@ -102,6 +108,8 @@ func TestLiveDownload(t *testing.T) {
 	}
 
 	// Real live download from anonymous open provider gestdown.
+	gotRaw := r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, video)
+	assertManifestSchema(t, "subliminal download", false, gotRaw)
 	got := liveDecode[struct {
 		Downloaded int `json:"downloaded"`
 		Results    []struct {
@@ -109,7 +117,7 @@ func TestLiveDownload(t *testing.T) {
 			SavedFiles []string               `json:"saved_files"`
 			Subtitles  []client.SubtitleMatch `json:"subtitles"`
 		} `json:"results"`
-	}](t, r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, video))
+	}](t, gotRaw)
 	if got.Downloaded != 1 || len(got.Results) != 1 || !got.Results[0].OK || len(got.Results[0].SavedFiles) != 1 {
 		t.Fatalf("unexpected live download result: %+v", got)
 	}
@@ -119,10 +127,12 @@ func TestLiveDownload(t *testing.T) {
 	}
 
 	// Repeat without --force skips existing subtitle cleanly (idempotent).
+	repeatRaw := r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, video)
+	assertManifestSchema(t, "subliminal download", false, repeatRaw)
 	repeat := liveDecode[struct {
 		Ignored    int `json:"ignored"`
 		Downloaded int `json:"downloaded"`
-	}](t, r.ok(t, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, video))
+	}](t, repeatRaw)
 	if repeat.Ignored != 1 || repeat.Downloaded != 0 {
 		t.Fatalf("expected repeat download to skip existing subtitle: %+v", repeat)
 	}
