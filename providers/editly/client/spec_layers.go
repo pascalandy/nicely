@@ -146,10 +146,9 @@ func inspectLayer(layerIn map[string]any, spec *InspectedSpec) error {
 }
 
 func inspectGLLayer(layer map[string]any, spec *InspectedSpec) error {
-	fragPath, _ := layer["fragmentPath"].(string)
-	fragSrc, _ := layer["fragmentSrc"].(string)
-	if fragPath == "" && fragSrc == "" {
-		return &InvalidSpecError{Reason: "gl layer requires fragmentPath or fragmentSrc"}
+	fragPath, ok := layer["fragmentPath"].(string)
+	if !ok || fragPath == "" {
+		return &InvalidSpecError{Reason: "gl layer requires a non-empty local fragmentPath"}
 	}
 	return inspectOptionalGLPaths(layer, spec)
 }

@@ -30,6 +30,10 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 	nullTrNameSpec := writeSpec("null-tr-name.json5", `{ defaults: { transition: { name: null } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 	nullTrDurZeroSpec := writeSpec("null-tr-dur0.json5", `{ defaults: { transition: { name: null, duration: 0 } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 	clipNullTrSpec := writeSpec("clip-null-tr.json5", `{ clips: [{ duration: 1, transition: { name: null }, layers: [{ type: 'title', text: 'A' }] }] }`)
+	shaderFile := writeSpec("shader.frag", `precision mediump float; void main() { gl_FragColor = vec4(1.0); }`)
+	glSrcOnlySpec := writeSpec("gl-src-only.json5", `{ clips: [{ duration: 1, layers: [{ type: 'gl', fragmentSrc: 'precision mediump float; void main() { gl_FragColor=vec4(1.0); }' }] }] }`)
+	glPathSpec := writeSpec("gl-path.json5", `{ clips: [{ duration: 1, layers: [{ type: 'gl', fragmentPath: '`+shaderFile+`' }] }] }`)
+	glDefaultPathSpec := writeSpec("gl-default-path.json5", `{ defaults: { layerType: { gl: { fragmentPath: '`+shaderFile+`' } } }, clips: [{ duration: 1, layers: [{ type: 'gl' }] }] }`)
 
 	cases := []struct {
 		name  string
@@ -54,6 +58,7 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 		{"empty transition name in spec", "render", []string{emptyTrSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"defaults duration null rejected", "render", []string{nullDurSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"defaults transition name null rejected", "render", []string{nullTrNameSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"gl fragmentSrc without fragmentPath rejected", "render", []string{glSrcOnlySpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"unknown transition in spec", "render", []string{badTransSpec}, map[string]string{"output": env.out}, client.CodeInvalidTransition},
 	}
 	for _, tc := range cases {
@@ -80,6 +85,8 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 		{"defaults transition name null overridden by flag", nullTrNameSpec, map[string]string{"output": env.out, "transition-name": "fade"}},
 		{"defaults transition name null allowed with zero spec duration", nullTrDurZeroSpec, map[string]string{"output": env.out}},
 		{"clip-level transition name null remains allowed", clipNullTrSpec, map[string]string{"output": env.out}},
+		{"gl layer with local fragmentPath allowed", glPathSpec, map[string]string{"output": env.out}},
+		{"gl layer inheriting default fragmentPath allowed", glDefaultPathSpec, map[string]string{"output": env.out}},
 	} {
 		t.Run(allowed.name, func(t *testing.T) {
 			c := testCall(t, "render", allowed.spec)
