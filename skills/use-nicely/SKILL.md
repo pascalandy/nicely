@@ -1,6 +1,6 @@
 ---
 name: use-nicely
-description: Use when asked to use nicely or ncly, or for a job of a Nicely provider. Such jobs are transcribing a YouTube video, converting a video to MP4, making an image smaller, and running a task through Codex. They include inspecting, merging, splitting, rotating, encrypting, decrypting, linearizing, optimizing, and editing PDFs. They cover playing, recording, and dumping streams with mpv; inspecting, transcoding, remuxing, trimming, concatenating, muxing, filtering, scaling, and editing media with ffmpeg; scanning titles, managing presets or queues, and transcoding video with HandBrake; and composing or rendering videos and GIFs from clips or JSON5 specs with editly.
+description: Use when asked to use nicely or ncly, or for a job of a Nicely provider. Such jobs are transcribing a YouTube video, converting a video to MP4, downloading video subtitles, making an image smaller, and running a task through Codex. They include inspecting, merging, splitting, rotating, encrypting, decrypting, linearizing, optimizing, and editing PDFs. They cover playing, recording, and dumping streams with mpv; inspecting, transcoding, remuxing, trimming, concatenating, muxing, filtering, scaling, and editing media with ffmpeg; scanning titles, managing presets or queues, and transcoding video with HandBrake; and composing or rendering videos and GIFs from clips or JSON5 specs with editly.
 ---
 
 # Use Nicely

@@ -149,8 +149,18 @@ status = "candidate"
 [tool.subliminal]
 kind = "cli"
 collections = ["video"]
-evidence = "unverified"
-status = "candidate"
+evidence = "brew 1,343; provider: `ncly subliminal`"
+status = "distilled"
+provider = "subliminal"
+access = "open"
+
+[tool.subliminal.install.macos]
+with = "brew"
+command = "brew install subliminal"
+
+[tool.subliminal.install.linux]
+with = "uv"
+command = "uv tool install subliminal"
 
 [tool.mpv]
 kind = "cli"
