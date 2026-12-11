@@ -7,20 +7,51 @@ import (
 	"github.com/pascalandy/nicely/providers/autoeditor/client"
 )
 
+func copyClip(t *testing.T, src, dst string) string {
+	t.Helper()
+	data, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(dst, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return dst
+}
+
 func TestLiveEditJobs(t *testing.T) {
 	r := newLiveRun(t)
 	clip := r.sampleClip(t, "edit_src.mp4", "")
 
 	// edit-default: omits --output to produce <stem>_ALTERED.mp4.
-	defCopy := r.path("default_clip.mp4")
-	if data, err := os.ReadFile(clip); err != nil {
-		t.Fatal(err)
-	} else if err := os.WriteFile(defCopy, data, 0o600); err != nil {
-		t.Fatal(err)
-	}
+	defCopy := copyClip(t, clip, r.path("default_clip.mp4"))
 	defRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", defCopy))
 	liveEqual(t, defRes.Output, r.path("default_clip_ALTERED.mp4"))
 	assertValidMedia(t, r, defRes.Output)
+
+	// edit-margin: README example with --margin alone.
+	marginCopy := copyClip(t, clip, r.path("margin_clip.mp4"))
+	marginRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", marginCopy, "--margin", "0.2sec"))
+	liveEqual(t, marginRes.Output, r.path("margin_clip_ALTERED.mp4"))
+	assertValidMedia(t, r, marginRes.Output)
+
+	// edit-method: README example with --edit alone.
+	methodCopy := copyClip(t, clip, r.path("method_clip.mp4"))
+	methodRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", methodCopy, "--edit", "motion:threshold=2%"))
+	liveEqual(t, methodRes.Output, r.path("method_clip_ALTERED.mp4"))
+	assertValidMedia(t, r, methodRes.Output)
+
+	// edit-when-actions: README example with active and inactive actions.
+	whenCopy := copyClip(t, clip, r.path("when_clip.mp4"))
+	whenRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", whenCopy, "--when-normal", "nil", "--when-silent", "cut"))
+	liveEqual(t, whenRes.Output, r.path("when_clip_ALTERED.mp4"))
+	assertValidMedia(t, r, whenRes.Output)
+
+	// edit-tiered: README example with --edit:2 and --when:2.
+	tierCopy := copyClip(t, clip, r.path("tier_clip.mp4"))
+	tierRes := liveDecode[client.EditResult](t, r.autoeditor(t, "edit", tierCopy, "--edit-level", "2:audio:-12dB", "--when-level", "2:speed:1.5"))
+	liveEqual(t, tierRes.Output, r.path("tier_clip_ALTERED.mp4"))
+	assertValidMedia(t, r, tierRes.Output)
 
 	// edit-output: all row flags in one call.
 	outEdit := r.path("out_edit.mp4")
@@ -60,7 +91,7 @@ func TestLiveEditJobs(t *testing.T) {
 		"edit", clip,
 		"--output", outTrans,
 		"--transition", "dissolve:0.1s",
-		"--marker", "0.5s,Intro",
+		"--marker", "0.5s,Intro,blue",
 		"--chapters",
 	))
 	liveEqual(t, transRes.Output, outTrans)
@@ -71,8 +102,8 @@ func TestLiveEditJobs(t *testing.T) {
 	tlRes := liveDecode[client.EditResult](t, r.autoeditor(t,
 		"edit", clip,
 		"--output", outTimeline,
-		"--frame-rate", "24",
-		"--sample-rate", "44100",
+		"--frame-rate", "ntsc",
+		"--sample-rate", "44.1kHz",
 		"--resolution", "320,180",
 		"--background", "#101010",
 	))

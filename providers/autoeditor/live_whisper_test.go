@@ -31,6 +31,12 @@ func TestLiveWhisperJobs(t *testing.T) {
 	clip := r.sampleClip(t, "whisper_src.mp4", "")
 	model := liveWhisperModel(t)
 
+	// whisper-default: usage call with no flags.
+	def := liveDecode[client.WhisperResult](t, r.autoeditor(t, "whisper", "transcribe", clip, model))
+	liveEqual(t, def.Format, "text")
+	liveEqual(t, def.Input, clip)
+	liveEqual(t, def.Model, model)
+
 	// whisper-transcribe: all row flags in one call.
 	tr := liveDecode[client.WhisperResult](t, r.autoeditor(t,
 		"whisper", "transcribe", clip, model,

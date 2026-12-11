@@ -1,6 +1,7 @@
 package client
 
 import (
+	"fmt"
 	"math"
 	"slices"
 	"strconv"
@@ -20,14 +21,27 @@ var ExportFormats = map[string]string{
 	"v3":            ".v3",
 }
 
+// IsExportExt reports whether ext names a timeline or NLE export format.
+func IsExportExt(ext string) bool {
+	lower := strings.ToLower(ext)
+	for _, formatExt := range ExportFormats {
+		if lower == formatExt {
+			return true
+		}
+	}
+	return false
+}
+
 // ProgressChoices lists the valid --progress values documented by auto-editor.
 var ProgressChoices = []string{"modern", "classic", "ascii", "machine", "none"}
 
 // EditOpts holds editing, timeline, and diagnostic options shared across runs.
 type EditOpts struct {
 	Edit        string
+	EditLevel   []string
 	WhenNormal  string
 	WhenSilent  string
+	WhenLevel   []string
 	Margin      string
 	IntroMargin string
 	OutroMargin string
@@ -80,18 +94,34 @@ type RenderOpts struct {
 
 // BuildEditArgs validates EditOpts and returns space-separated auto-editor args.
 func BuildEditArgs(o EditOpts) ([]string, error) {
+	if err := checkNoOptionPrefixes([][2]string{
+		{"edit", o.Edit},
+		{"when-normal", o.WhenNormal},
+		{"when-silent", o.WhenSilent},
+		{"margin", o.Margin},
+		{"intro-margin", o.IntroMargin},
+		{"outro-margin", o.OutroMargin},
+		{"smooth", o.Smooth},
+		{"transition", o.Transition},
+		{"frame-rate", o.FrameRate},
+		{"sample-rate", o.SampleRate},
+		{"resolution", o.Resolution},
+		{"background", o.Background},
+		{"progress", o.Progress},
+	}); err != nil {
+		return nil, err
+	}
 	if o.Progress != "" && !slices.Contains(ProgressChoices, o.Progress) {
 		return nil, choiceError("progress", ProgressChoices...)
 	}
 	if o.FrameRate != "" {
-		if err := validatePositiveRational("frame-rate", o.FrameRate); err != nil {
+		if err := validateFrameRate(o.FrameRate); err != nil {
 			return nil, err
 		}
 	}
 	if o.SampleRate != "" {
-		trimmed := strings.TrimSpace(o.SampleRate)
-		if trimmed == "" || trimmed[0] == '-' || trimmed == "0" {
-			return nil, &UsageError{Name: "sample-rate", HintKey: "positive", Reason: "sample-rate must be positive"}
+		if err := validateSampleRate(o.SampleRate); err != nil {
+			return nil, err
 		}
 	}
 	if o.Resolution != "" {
@@ -123,14 +153,28 @@ func BuildEditArgs(o EditOpts) ([]string, error) {
 		}
 	}
 	for _, spec := range o.Marker {
-		if strings.TrimSpace(spec) == "" {
-			return nil, &UsageError{Name: "marker", HintKey: "marker", Reason: "marker must not be empty"}
+		if err := validateMarker(spec); err != nil {
+			return nil, err
 		}
 	}
 	var args []string
 	args = pairArg(args, "--edit", o.Edit)
+	for _, spec := range o.EditLevel {
+		lvl, val, err := validateLevelSpec("edit-level", spec)
+		if err != nil {
+			return nil, err
+		}
+		args = append(args, fmt.Sprintf("--edit:%d", lvl), val)
+	}
 	args = pairArg(args, "--when-normal", o.WhenNormal)
 	args = pairArg(args, "--when-silent", o.WhenSilent)
+	for _, spec := range o.WhenLevel {
+		lvl, val, err := validateLevelSpec("when-level", spec)
+		if err != nil {
+			return nil, err
+		}
+		args = append(args, fmt.Sprintf("--when:%d", lvl), val)
+	}
 	args = pairArg(args, "--margin", o.Margin)
 	args = pairArg(args, "--intro-margin", o.IntroMargin)
 	args = pairArg(args, "--outro-margin", o.OutroMargin)
@@ -169,6 +213,19 @@ func BuildEditArgs(o EditOpts) ([]string, error) {
 
 // BuildRenderArgs validates RenderOpts and returns space-separated args.
 func BuildRenderArgs(o RenderOpts) ([]string, error) {
+	if err := checkNoOptionPrefixes([][2]string{
+		{"video-codec", o.VideoCodec},
+		{"video-bitrate", o.VideoBitrate},
+		{"video-profile", o.VideoProfile},
+		{"preset", o.Preset},
+		{"pix-fmt", o.PixFmt},
+		{"audio-codec", o.AudioCodec},
+		{"audio-layout", o.AudioLayout},
+		{"audio-bitrate", o.AudioBitrate},
+		{"audio-normalize", o.AudioNormalize},
+	}); err != nil {
+		return nil, err
+	}
 	if o.Faststart && o.NoFaststart {
 		return nil, &UsageError{Name: "faststart", HintKey: "mutually_exclusive", Reason: "faststart and no-faststart cannot both be set"}
 	}

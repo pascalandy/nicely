@@ -29,8 +29,9 @@ func whisperTranscribe(r *request) execution {
 	model := r.arg(1)
 	r.needFile(model, "model")
 	opts := r.whisperOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.WhisperTranscribe(ctx, input, model, opts)
+		res, err := c.WhisperTranscribe(ctx, input, model, opts, timeout)
 		if err != nil {
 			return report{}, err
 		}
@@ -52,11 +53,12 @@ func whisperWrite(r *request) execution {
 	r.distinctFiles = append(r.distinctFiles, model)
 	output := r.arg(2)
 	opts := r.whisperOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	r.output = output
 	r.outKind = outputSingle
 	r.dryRunExtra = fields{"input": input}
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.WhisperWrite(ctx, input, model, output, opts)
+		res, err := c.WhisperWrite(ctx, input, model, output, opts, timeout)
 		if err != nil {
 			return report{}, err
 		}

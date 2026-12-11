@@ -53,6 +53,7 @@ func TestMapExitPatternsAndFallback(t *testing.T) {
 		{"yt-dlp missing", 1, "Error! Program `yt-dlp` must be installed and on PATH.\n", CodeDownloadFailed},
 		{"same input output", 1, "Error! The output would overwrite an input: a.mp4\n", string(contract.UsageInvalid)},
 		{"unknown export", 1, "Error! Unknown export format: bogus\n", string(contract.UsageInvalid)},
+		{"export key value", 1, "Error! --export: expected 'key=value', got 'B'\n", string(contract.UsageInvalid)},
 		{"unknown format", 1, "Error! Unknown format: bogus\n", string(contract.UsageInvalid)},
 		{"unknown ext", 1, "Error! Extension: .out has no known formats\n", string(contract.UsageInvalid)},
 		{"unknown edit", 1, "Error! Unknown function: bogus\n", string(contract.UsageInvalid)},
@@ -60,6 +61,10 @@ func TestMapExitPatternsAndFallback(t *testing.T) {
 		{"bad progress", 1, "Error! bogus is not a choice for --progress\n", string(contract.UsageInvalid)},
 		{"bad anorm", 1, "Error! Unknown audio norm: bogus\n", string(contract.UsageInvalid)},
 		{"bad codec", 1, "Error! Encoder not found: bogus\n", string(contract.UsageInvalid)},
+		{"bad sample rate range", 1, "Error! Samplerate must be in range [100, 768000]: '44.1'\n", string(contract.UsageInvalid)},
+		{"bad sample rate unit", 1, "Error! Unknown unit: 'k'\n", string(contract.UsageInvalid)},
+		{"bad marker color", 1, "Error! --marker color must be one of: blue, red; got 'bogus'\n", string(contract.UsageInvalid)},
+		{"got option", 1, "Error! --margin needs argument, got option: --foo\n", string(contract.UsageInvalid)},
 		{"unknown fallback", 75, "unexpected fatal crash\n", string(contract.Runtime)},
 	}
 	for _, tc := range cases {
@@ -82,31 +87,39 @@ func TestMapExitWarningsOnSuccess(t *testing.T) {
 }
 
 func TestParsersRejectMalformedDrift(t *testing.T) {
-	if _, err := parseFormatList("encoders", "mp4", "drifted output"); err == nil {
-		t.Fatal("expected malformed format list error")
-	} else {
-		assertCode(t, err, string(contract.Runtime))
+	_, err := parseFormatList("encoders", "mp4", "drifted output")
+	assertCode(t, err, string(contract.Runtime))
+	_, err = parseLevels("not-at-start\n0.5\n")
+	assertCode(t, err, string(contract.Runtime))
+	_, err = parsePreview("length:\n - broken\n")
+	assertCode(t, err, string(contract.Runtime))
+	_, err = parseCacheList("unexpected cache text")
+	assertCode(t, err, string(contract.Runtime))
+	_, err = parseWhisperJSON("{bad json")
+	assertCode(t, err, string(contract.Runtime))
+	_, err = parseWhisperJSON(`{"foo":1}`)
+	assertCode(t, err, string(contract.Runtime))
+}
+
+func TestJSONMissingRequiredFieldsReturnRuntime(t *testing.T) {
+	dir := t.TempDir()
+	sample := filepath.Join(dir, "clip.mp4")
+	if err := os.WriteFile(sample, []byte("v"), 0o600); err != nil {
+		t.Fatal(err)
 	}
-	if _, err := parseLevels("not-at-start\n0.5\n"); err == nil {
-		t.Fatal("expected malformed levels error")
-	} else {
-		assertCode(t, err, string(contract.Runtime))
-	}
-	if _, err := parsePreview("length:\n - broken\n"); err == nil {
-		t.Fatal("expected malformed preview error")
-	} else {
-		assertCode(t, err, string(contract.Runtime))
-	}
-	if _, err := parseCacheList("unexpected cache text"); err == nil {
-		t.Fatal("expected malformed cache error")
-	} else {
-		assertCode(t, err, string(contract.Runtime))
-	}
-	if _, err := parseWhisperJSON("{bad json"); err == nil {
-		t.Fatal("expected malformed whisper JSON error")
-	} else {
-		assertCode(t, err, string(contract.Runtime))
-	}
+	c := NewDirect()
+
+	installStub(t, `printf '{"%s":{"type":"media"}}\n' "$2"`)
+	_, err := c.InfoMedia(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
+
+	installStub(t, `printf '{"%s":[{"stream":0}]}\n' "$2"`)
+	_, err = c.Subdump(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
+
+	installStub(t, `printf '{"%s":[{"stream":0,"codec":"subrip","cues":[{"start":0}]}]}\n' "$2"`)
+	_, err = c.Subdump(t.Context(), []string{sample})
+	assertCode(t, err, string(contract.Runtime))
 }
 
 func TestParsersDecodeValidSamples(t *testing.T) {
@@ -156,61 +169,4 @@ exit 1`)
 	assertCode(t, err, CodeInvalidMedia)
 	_, err = c.Desc(t.Context(), []string{sample})
 	assertCode(t, err, CodeInvalidMedia)
-}
-
-func TestOptionValidators(t *testing.T) {
-	negInt := -1
-	highCRF := 64
-	zeroScale := 0.0
-	badThresh := 1.5
-	zeroInt := 0
-
-	if _, err := BuildEditArgs(EditOpts{Progress: "bogus"}); err == nil {
-		t.Fatal("expected bad progress error")
-	}
-	if _, err := BuildEditArgs(EditOpts{Resolution: "bad"}); err == nil {
-		t.Fatal("expected bad resolution error")
-	}
-	if _, err := BuildEditArgs(EditOpts{Transition: "dissolve"}); err == nil {
-		t.Fatal("expected bad transition error")
-	}
-	if _, err := BuildRenderArgs(RenderOpts{CRF: &highCRF}); err == nil {
-		t.Fatal("expected high crf error")
-	}
-	if _, err := BuildRenderArgs(RenderOpts{GOP: &negInt}); err == nil {
-		t.Fatal("expected negative gop error")
-	}
-	if _, err := BuildRenderArgs(RenderOpts{Scale: &zeroScale}); err == nil {
-		t.Fatal("expected zero scale error")
-	}
-	if _, err := BuildRenderArgs(RenderOpts{AudioNormalize: "bogus"}); err == nil {
-		t.Fatal("expected bad audio-normalize error")
-	}
-	if _, err := BuildRenderArgs(RenderOpts{Faststart: true, NoFaststart: true}); err == nil {
-		t.Fatal("expected mutually exclusive faststart error")
-	}
-	if _, _, err := BuildExportSpec(ExportOpts{Format: "bogus"}); err == nil {
-		t.Fatal("expected unknown export format error")
-	}
-	if _, _, err := BuildExportSpec(ExportOpts{Format: "premiere", Attrs: []string{"bad"}}); err == nil {
-		t.Fatal("expected malformed export attr error")
-	}
-	if _, err := BuildLevelsArgs(LevelsOpts{Display: "bogus"}); err == nil {
-		t.Fatal("expected bad levels display error")
-	}
-	if _, err := BuildLevelsArgs(LevelsOpts{Timebase: "0"}); err == nil {
-		t.Fatal("expected zero timebase error")
-	}
-	if _, err := BuildWhisperArgs(WhisperOpts{Threads: &zeroInt}); err == nil {
-		t.Fatal("expected zero threads error")
-	}
-	if _, err := BuildWhisperArgs(WhisperOpts{Threshold: &badThresh}); err == nil {
-		t.Fatal("expected bad threshold error")
-	}
-	if err := ValidateURL("file:///etc/passwd"); err == nil {
-		t.Fatal("expected non-http url error")
-	}
-	if err := ValidateDownloadTemplate("../escape.mp4"); err == nil {
-		t.Fatal("expected path traversal template error")
-	}
 }

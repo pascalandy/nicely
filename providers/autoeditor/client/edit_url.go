@@ -15,8 +15,11 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	if err := ValidateDownloadTemplate(urlOpts.OutputFormat); err != nil {
 		return EditResult{}, err
 	}
+	ytDlpPath := ""
 	if urlOpts.YtDlpLocation != "" {
-		if err := ValidateExecutableFile(urlOpts.YtDlpLocation, "yt-dlp-location"); err != nil {
+		var err error
+		ytDlpPath, err = ResolveExecutablePath(urlOpts.YtDlpLocation, "yt-dlp-location")
+		if err != nil {
 			return EditResult{}, err
 		}
 	} else if err := c.CheckProgram(ctx, "yt-dlp"); err != nil {
@@ -29,6 +32,9 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	ext := filepath.Ext(target.Base)
 	if ext == "" {
 		return EditResult{}, &UsageError{Name: "output", HintKey: "extension", Reason: "output filename must include a media extension"}
+	}
+	if IsExportExt(ext) {
+		return EditResult{}, &UsageError{Name: "output", HintKey: "media_extension", Reason: "output extension is a timeline export format; use export"}
 	}
 	editArgs, err := BuildEditArgs(editOpts)
 	if err != nil {
@@ -52,7 +58,7 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	stagedPath := stage.path("render" + ext)
 
 	args := []string{rawURL, "--output-format", stagedDownload}
-	args = pairArg(args, "--yt-dlp-location", safeFileArg(urlOpts.YtDlpLocation))
+	args = pairArg(args, "--yt-dlp-location", ytDlpPath)
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
 	args = append(args, "--output", stagedPath)

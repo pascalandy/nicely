@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // LevelsResult holds parsed per-frame detection values from `auto-editor levels`.
@@ -17,7 +18,7 @@ type LevelsResult struct {
 }
 
 // Levels extracts per-frame detection values from one media file.
-func (c *Client) Levels(ctx context.Context, input string, opts LevelsOpts) (LevelsResult, error) {
+func (c *Client) Levels(ctx context.Context, input string, opts LevelsOpts, timeout time.Duration) (LevelsResult, error) {
 	if err := ValidateInputFile(input, "input"); err != nil {
 		return LevelsResult{}, err
 	}
@@ -26,7 +27,7 @@ func (c *Client) Levels(ctx context.Context, input string, opts LevelsOpts) (Lev
 		return LevelsResult{}, err
 	}
 	args := append([]string{"levels", safeFileArg(input)}, optArgs...)
-	raw, _, err := c.invoke(ctx, invokeOpts{input: input, output: largeOutput}, args...)
+	raw, _, err := c.invoke(ctx, invokeOpts{input: input, output: largeOutput, timeout: timeout}, args...)
 	if err != nil {
 		return LevelsResult{}, err
 	}
@@ -115,28 +116,46 @@ func (c *Client) Subdump(ctx context.Context, files []string) ([]SubdumpFile, er
 	if err != nil {
 		return nil, err
 	}
-	var decoded map[string][]SubtitleTrack
+	var decoded map[string]*[]rawSubtitleTrack
 	if err := json.Unmarshal(raw.stdout, &decoded); err != nil {
 		return nil, malformed("subdump JSON")
 	}
 	out := make([]SubdumpFile, 0, len(files))
 	for i, orig := range files {
-		tracks, ok := decoded[safePaths[i]]
+		rawTracks, ok := decoded[safePaths[i]]
 		if !ok {
-			tracks, ok = decoded[orig]
+			rawTracks, ok = decoded[orig]
 		}
-		if !ok {
+		if !ok || rawTracks == nil {
 			return nil, malformed("subdump JSON")
 		}
-		if tracks == nil {
-			tracks = []SubtitleTrack{}
-		}
-		for j := range tracks {
-			if tracks[j].Cues == nil {
-				tracks[j].Cues = []SubtitleCue{}
+		tracks := make([]SubtitleTrack, 0, len(*rawTracks))
+		for _, rt := range *rawTracks {
+			if rt.Stream == nil || *rt.Stream < 0 || rt.Codec == nil || rt.Cues == nil {
+				return nil, malformed("subdump JSON")
 			}
+			cues := make([]SubtitleCue, 0, len(*rt.Cues))
+			for _, rc := range *rt.Cues {
+				if rc.Start == nil || rc.End == nil || rc.Text == nil {
+					return nil, malformed("subdump JSON")
+				}
+				cues = append(cues, SubtitleCue{Start: *rc.Start, End: *rc.End, Text: *rc.Text})
+			}
+			tracks = append(tracks, SubtitleTrack{Stream: *rt.Stream, Codec: *rt.Codec, Cues: cues})
 		}
 		out = append(out, SubdumpFile{Path: orig, Tracks: tracks})
 	}
 	return out, nil
+}
+
+type rawSubtitleCue struct {
+	Start *float64 `json:"start"`
+	End   *float64 `json:"end"`
+	Text  *string  `json:"text"`
+}
+
+type rawSubtitleTrack struct {
+	Stream *int              `json:"stream"`
+	Codec  *string           `json:"codec"`
+	Cues   *[]rawSubtitleCue `json:"cues"`
 }

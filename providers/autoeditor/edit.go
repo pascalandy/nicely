@@ -2,7 +2,6 @@ package autoeditor
 
 import (
 	"context"
-	"time"
 
 	"github.com/pascalandy/nicely/providers/autoeditor/client"
 )
@@ -10,8 +9,10 @@ import (
 func (r *request) editOptions() client.EditOpts {
 	opts := client.EditOpts{
 		Edit:        r.flag("edit"),
+		EditLevel:   r.list("edit-level"),
 		WhenNormal:  r.flag("when-normal"),
 		WhenSilent:  r.flag("when-silent"),
+		WhenLevel:   r.list("when-level"),
 		Margin:      r.flag("margin"),
 		IntroMargin: r.flag("intro-margin"),
 		OutroMargin: r.flag("outro-margin"),
@@ -78,6 +79,7 @@ func editMedia(r *request) execution {
 	inputs := r.needInputs()
 	editOpts := r.editOptions()
 	renderOpts := r.renderOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	output := r.flag("output")
 	if output == "" && len(inputs) > 0 {
 		output = client.DefaultOutputPath(inputs[0])
@@ -88,7 +90,7 @@ func editMedia(r *request) execution {
 	r.checkSidecars = true
 	r.dryRunExtra = fields{"inputs": inputs}
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.Edit(ctx, inputs, output, editOpts, renderOpts)
+		res, err := c.Edit(ctx, inputs, output, editOpts, renderOpts, timeout)
 		if err != nil {
 			return report{}, err
 		}
@@ -100,22 +102,28 @@ func editMedia(r *request) execution {
 func exportTimeline(r *request) execution {
 	inputs := r.needInputs()
 	editOpts := r.editOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	exportOpts := client.ExportOpts{
 		Format: r.flag("format"),
 		Attrs:  r.list("export-attr"),
 	}
+	formatExt := ""
 	if exportOpts.Format == "" {
 		r.invalid("format", "required")
 	} else {
-		_, _, err := client.BuildExportSpec(exportOpts)
+		_, ext, err := client.BuildExportSpec(exportOpts)
 		r.reject(err)
+		formatExt = ext
 	}
 	output := r.flag("output")
+	if output == "" && len(inputs) > 0 && formatExt != "" {
+		output = client.DefaultExportPath(inputs[0], formatExt)
+	}
 	r.output = output
 	r.outKind = outputSingle
 	r.dryRunExtra = fields{"inputs": inputs, "format": exportOpts.Format}
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.Export(ctx, inputs, output, exportOpts, editOpts)
+		res, err := c.Export(ctx, inputs, output, exportOpts, editOpts, timeout)
 		if err != nil {
 			return report{}, err
 		}
@@ -128,6 +136,7 @@ func clipSequence(r *request) execution {
 	input := r.needSingleInput()
 	editOpts := r.editOptions()
 	renderOpts := r.renderOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	output := r.flag("output")
 	r.output = output
 	r.outKind = outputClipSeq
@@ -135,7 +144,7 @@ func clipSequence(r *request) execution {
 	r.checkSidecars = true
 	r.dryRunExtra = fields{"input": input}
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.ClipSequence(ctx, input, output, editOpts, renderOpts)
+		res, err := c.ClipSequence(ctx, input, output, editOpts, renderOpts, timeout)
 		if err != nil {
 			return report{}, err
 		}
@@ -162,7 +171,7 @@ func editURL(r *request) execution {
 	} else {
 		r.programs = append(r.programs, "yt-dlp")
 	}
-	timeout := r.duration("timeout", 2*time.Minute)
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	editOpts := r.editOptions()
 	renderOpts := r.renderOptions()
 	output := r.flag("output")

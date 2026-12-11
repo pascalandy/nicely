@@ -2,6 +2,8 @@ package autoeditor
 
 import (
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -65,11 +67,19 @@ func TestLiveRenderAndExportJobs(t *testing.T) {
 		t.Fatalf("expected mono audio stream, got %#v", aInfo.Audio)
 	}
 
-	// export-timeline: export v3, premiere with attr, and round-trip edit v3.
+	// export-default: README example with --export premiere and omitted --output.
+	expCopy := copyClip(t, clip, r.path("exp_default.mp4"))
+	expDef := liveDecode[client.ExportResult](t, r.autoeditor(t, "export", expCopy, "--format", "premiere"))
+	liveEqual(t, expDef.Output, r.path("exp_default_ALTERED.xml"))
+	liveEqual(t, expDef.Format, "premiere")
+
+	// export-timeline: export v3, overwrite confirmation, premiere attr, and round-trip edit v3.
 	outV3 := r.path("timeline.v3")
 	expV3 := liveDecode[client.ExportResult](t, r.autoeditor(t, "export", clip, "--format", "v3", "--output", outV3))
 	liveEqual(t, expV3.Output, outV3)
 	liveEqual(t, expV3.Format, "v3")
+	r.fail(t, "CONFIRMATION_REQUIRED", 2, "export", clip, "--format", "v3", "--output", outV3)
+	r.autoeditor(t, "export", clip, "--format", "v3", "--output", outV3, "--force")
 
 	outXML := r.path("premiere.xml")
 	expXML := liveDecode[client.ExportResult](t, r.autoeditor(t, "export", clip, "--format", "premiere", "--export-attr", "name=Main", "--output", outXML))
@@ -106,18 +116,36 @@ func TestLiveEditURLAndLicenseKey(t *testing.T) {
 	r := newLiveRun(t)
 	clip := r.sampleClip(t, "url_src.mp4", "")
 
-	// Local executable shim mimics yt-dlp --get-filename and -o <template> without network.
+	// Real yt-dlp download from an in-process local DASH HTTP server (no --yt-dlp-location).
+	dashDir := r.path("dash")
+	if err := os.MkdirAll(dashDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	r.ffmpeg(t, "-i", clip, "-c", "copy", "-f", "dash", filepath.Join(dashDir, "stream.mpd"))
+	srv := httptest.NewServer(http.FileServer(http.Dir(dashDir)))
+	defer srv.Close()
+
+	outHTTP := r.path("from_real_ytdlp.mp4")
+	realRes := liveDecode[client.EditResult](t, r.autoeditor(t,
+		"edit-url", srv.URL+"/stream.mpd",
+		"--output", outHTTP,
+	))
+	liveEqual(t, realRes.Output, outHTTP)
+	assertValidMedia(t, r, outHTTP)
+	r.fail(t, "CONFIRMATION_REQUIRED", 2, "edit-url", srv.URL+"/stream.mpd", "--output", outHTTP)
+
+	// Bare relative --yt-dlp-location resolves inside working directory, not PATH.
 	shim := r.path("fake-ytdlp.sh")
 	shimBody := "#!/bin/sh\nset -e\nout=\"\"\ngetname=0\nwhile [ $# -gt 0 ]; do\n  case \"$1\" in\n    --get-filename) getname=1; shift ;;\n    -o) out=\"$2\"; shift 2 ;;\n    *) shift ;;\n  esac\ndone\ntarget=$(printf '%s' \"$out\" | sed 's/%(ext)s/mp4/')\nif [ \"$getname\" = \"1\" ]; then\n  printf '%s\\n' \"$target\"\nelse\n  cp '" + clip + "' \"$target\"\nfi\n"
 	if err := os.WriteFile(shim, []byte(shimBody), 0o700); err != nil {
 		t.Fatal(err)
 	}
 
-	// edit-url: all row flags in one call.
+	// edit-url: all row flags in one call using bare relative shim name.
 	outURL := r.path("from_url.mp4")
 	urlRes := liveDecode[client.EditResult](t, r.autoeditor(t,
 		"edit-url", "https://example.invalid/sample",
-		"--yt-dlp-location", shim,
+		"--yt-dlp-location", "fake-ytdlp.sh",
 		"--output-format", "dl.%(ext)s",
 		"--output", outURL,
 	))

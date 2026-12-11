@@ -87,8 +87,9 @@ func levelsMedia(r *request) execution {
 	}
 	_, err := client.BuildLevelsArgs(opts)
 	r.reject(err)
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.Levels(ctx, input, opts)
+		res, err := c.Levels(ctx, input, opts, timeout)
 		if err != nil {
 			return report{}, err
 		}
@@ -159,8 +160,9 @@ func cacheClear(r *request) execution {
 func previewMedia(r *request) execution {
 	inputs := r.needInputs()
 	opts := r.editOptions()
+	timeout := r.duration("timeout", defaultCommandTimeout)
 	return func(ctx context.Context, c *client.Client) (report, error) {
-		res, err := c.Preview(ctx, inputs, opts)
+		res, err := c.Preview(ctx, inputs, opts, timeout)
 		if err != nil {
 			return report{}, err
 		}

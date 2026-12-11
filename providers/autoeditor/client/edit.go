@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"time"
 )
 
 // EditResult holds the published file and any retimed subtitle sidecars.
@@ -29,7 +30,7 @@ type ClipSequenceResult struct {
 }
 
 // Edit renders one or more media or timeline inputs to an atomically staged file.
-func (c *Client) Edit(ctx context.Context, inputs []string, output string, editOpts EditOpts, renderOpts RenderOpts) (EditResult, error) {
+func (c *Client) Edit(ctx context.Context, inputs []string, output string, editOpts EditOpts, renderOpts RenderOpts, timeout time.Duration) (EditResult, error) {
 	if len(inputs) == 0 {
 		return EditResult{}, &UsageError{Name: "input", HintKey: "required", Reason: "at least one input file is required"}
 	}
@@ -53,6 +54,9 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	ext := filepath.Ext(target.Base)
 	if ext == "" {
 		return EditResult{}, &UsageError{Name: "output", HintKey: "extension", Reason: "output filename must include a media extension"}
+	}
+	if IsExportExt(ext) {
+		return EditResult{}, &UsageError{Name: "output", HintKey: "media_extension", Reason: "output extension is a timeline export format; use export"}
 	}
 	sidecarExts := ActiveSidecarExts(inputs)
 	if err := ValidateSidecarGuards(inputs, target, sidecarExts); err != nil {
@@ -81,7 +85,7 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
 	args = append(args, "--output", stagedPath)
-	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true}, args...)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return EditResult{}, err
 	}
@@ -99,7 +103,7 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 }
 
 // Export writes a single-file NLE project or JSON timeline via atomic staging.
-func (c *Client) Export(ctx context.Context, inputs []string, output string, exportOpts ExportOpts, editOpts EditOpts) (ExportResult, error) {
+func (c *Client) Export(ctx context.Context, inputs []string, output string, exportOpts ExportOpts, editOpts EditOpts, timeout time.Duration) (ExportResult, error) {
 	if len(inputs) == 0 {
 		return ExportResult{}, &UsageError{Name: "input", HintKey: "required", Reason: "at least one input file is required"}
 	}
@@ -107,6 +111,13 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 		if err := ValidateInputFile(in, "input"); err != nil {
 			return ExportResult{}, err
 		}
+	}
+	exportSpec, formatExt, err := BuildExportSpec(exportOpts)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	if output == "" {
+		output = DefaultExportPath(inputs[0], formatExt)
 	}
 	target, err := ResolveOutputTarget(output, "output")
 	if err != nil {
@@ -116,10 +127,6 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 		if err := ValidateDistinctFromTarget(in, target, "output"); err != nil {
 			return ExportResult{}, err
 		}
-	}
-	exportSpec, formatExt, err := BuildExportSpec(exportOpts)
-	if err != nil {
-		return ExportResult{}, err
 	}
 	editArgs, err := BuildEditArgs(editOpts)
 	if err != nil {
@@ -138,7 +145,7 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 	}
 	args = append(args, editArgs...)
 	args = append(args, "--export", exportSpec, "--output", stagedPath)
-	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true}, args...)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return ExportResult{}, err
 	}
@@ -152,7 +159,7 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 }
 
 // ClipSequence exports each kept clip as a numbered file in target.Dir.
-func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpts EditOpts, renderOpts RenderOpts) (ClipSequenceResult, error) {
+func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpts EditOpts, renderOpts RenderOpts, timeout time.Duration) (ClipSequenceResult, error) {
 	if err := ValidateInputFile(input, "input"); err != nil {
 		return ClipSequenceResult{}, err
 	}
@@ -160,11 +167,19 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
-	if filepath.Ext(target.Base) == "" {
+	ext := filepath.Ext(target.Base)
+	if ext == "" {
 		return ClipSequenceResult{}, &UsageError{Name: "output", HintKey: "extension", Reason: "output filename must include a media extension"}
+	}
+	if IsExportExt(ext) {
+		return ClipSequenceResult{}, &UsageError{Name: "output", HintKey: "media_extension", Reason: "output extension is a timeline export format; use export"}
 	}
 	sidecarExts := ActiveSidecarExts([]string{input})
 	if err := ValidateClipSequenceGuards(input, target, sidecarExts); err != nil {
+		return ClipSequenceResult{}, err
+	}
+	prevFiles, err := ExistingClipSequence(target)
+	if err != nil {
 		return ClipSequenceResult{}, err
 	}
 	editArgs, err := BuildEditArgs(editOpts)
@@ -186,7 +201,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	args = append(args, editArgs...)
 	args = append(args, renderArgs...)
 	args = append(args, "--export", "clip-sequence", "--output", stagedBase)
-	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, allowLicense: true}, args...)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
@@ -205,6 +220,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 		return ClipSequenceResult{}, &RuntimeError{Reason: "auto-editor produced no clip sequence files"}
 	}
 	published := make([]string, 0, len(clipNames))
+	publishedSet := make(map[string]bool, len(clipNames))
 	for _, name := range clipNames {
 		destPath := joinDirBase(target.Dir, name)
 		destTarget, err := ResolveOutputTarget(destPath, "output")
@@ -218,8 +234,18 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 			return ClipSequenceResult{}, err
 		}
 		published = append(published, destPath)
+		publishedSet[destPath] = true
 	}
-	ext := filepath.Ext(target.Base)
+	for _, prev := range prevFiles {
+		if publishedSet[prev] {
+			continue
+		}
+		if info, statErr := os.Lstat(prev); statErr == nil && info.Mode().IsRegular() {
+			if rmErr := os.Remove(prev); rmErr != nil {
+				return ClipSequenceResult{}, &RuntimeError{Reason: "could not remove stale clip file"}
+			}
+		}
+	}
 	stem := target.Base[:len(target.Base)-len(ext)]
 	sidecars, err := stage.publishSidecars(stem, sidecarExts)
 	if err != nil {

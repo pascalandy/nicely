@@ -55,13 +55,18 @@ type MediaInfo struct {
 	Container           ContainerInfo    `json:"container"`
 }
 
+type rawContainerInfo struct {
+	Duration *float64 `json:"duration"`
+	Bitrate  *int64   `json:"bitrate"`
+}
+
 type rawMediaInfo struct {
-	Type                string           `json:"type"`
-	RecommendedTimebase string           `json:"recommendedTimebase"`
-	Video               []VideoStream    `json:"video"`
-	Audio               []AudioStream    `json:"audio"`
-	Subtitle            []SubtitleStream `json:"subtitle"`
-	Container           ContainerInfo    `json:"container"`
+	Type                *string           `json:"type"`
+	RecommendedTimebase *string           `json:"recommendedTimebase"`
+	Video               *[]VideoStream    `json:"video"`
+	Audio               *[]AudioStream    `json:"audio"`
+	Subtitle            *[]SubtitleStream `json:"subtitle"`
+	Container           *rawContainerInfo `json:"container"`
 }
 
 // InfoMedia inspects one or more media files and absorbs the exit-lies gap.
@@ -93,29 +98,28 @@ func (c *Client) InfoMedia(ctx context.Context, files []string) ([]MediaInfo, er
 		if !ok {
 			entry, ok = decoded[orig]
 		}
-		if !ok || entry.Type == "" {
+		if !ok || entry.Type == nil || *entry.Type == "" {
 			return nil, malformed("info JSON")
 		}
-		if entry.Type == "invalid" {
+		if *entry.Type == "invalid" {
 			return nil, &InvalidMediaError{Path: orig, Reason: "auto-editor reported invalid media"}
 		}
-		if entry.Video == nil {
-			entry.Video = []VideoStream{}
-		}
-		if entry.Audio == nil {
-			entry.Audio = []AudioStream{}
-		}
-		if entry.Subtitle == nil {
-			entry.Subtitle = []SubtitleStream{}
+		if entry.RecommendedTimebase == nil || *entry.RecommendedTimebase == "" ||
+			entry.Video == nil || entry.Audio == nil || entry.Subtitle == nil ||
+			entry.Container == nil || entry.Container.Duration == nil || entry.Container.Bitrate == nil {
+			return nil, malformed("info JSON")
 		}
 		results = append(results, MediaInfo{
 			Path:                orig,
-			Type:                entry.Type,
-			RecommendedTimebase: entry.RecommendedTimebase,
-			Video:               entry.Video,
-			Audio:               entry.Audio,
-			Subtitle:            entry.Subtitle,
-			Container:           entry.Container,
+			Type:                *entry.Type,
+			RecommendedTimebase: *entry.RecommendedTimebase,
+			Video:               *entry.Video,
+			Audio:               *entry.Audio,
+			Subtitle:            *entry.Subtitle,
+			Container: ContainerInfo{
+				Duration: *entry.Container.Duration,
+				Bitrate:  *entry.Container.Bitrate,
+			},
 		})
 	}
 	return results, nil

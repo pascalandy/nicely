@@ -1,7 +1,6 @@
 package client
 
 import (
-	"fmt"
 	"math"
 	"net/url"
 	"strconv"
@@ -51,6 +50,12 @@ func BuildExportSpec(o ExportOpts) (string, string, error) {
 		return o.Format, ext, nil
 	}
 	for _, attr := range o.Attrs {
+		if err := rejectOptionPrefix("export-attr", attr); err != nil {
+			return "", "", err
+		}
+		if strings.IndexByte(attr, ',') >= 0 {
+			return "", "", &UsageError{Name: "export-attr", HintKey: "export_attr", Reason: "export attribute must not contain commas"}
+		}
 		key, val, found := strings.Cut(attr, "=")
 		if !found || strings.TrimSpace(key) == "" || strings.TrimSpace(val) == "" {
 			return "", "", &UsageError{Name: "export-attr", HintKey: "export_attr", Reason: "export attribute must be key=value"}
@@ -61,11 +66,16 @@ func BuildExportSpec(o ExportOpts) (string, string, error) {
 
 // BuildLevelsArgs validates LevelsOpts and builds CLI args.
 func BuildLevelsArgs(o LevelsOpts) ([]string, error) {
+	if err := checkNoOptionPrefixes([][2]string{
+		{"edit", o.Edit}, {"timebase", o.Timebase}, {"display", o.Display},
+	}); err != nil {
+		return nil, err
+	}
 	if o.Display != "" && o.Display != "float" && o.Display != "d16" {
 		return nil, choiceError("display", "float", "d16")
 	}
 	if o.Timebase != "" {
-		if err := validatePositiveRational("timebase", o.Timebase); err != nil {
+		if err := validatePositiveRational("timebase", "positive", o.Timebase); err != nil {
 			return nil, err
 		}
 	}
@@ -79,6 +89,11 @@ func BuildLevelsArgs(o LevelsOpts) ([]string, error) {
 
 // BuildWhisperArgs validates WhisperOpts and builds CLI args.
 func BuildWhisperArgs(o WhisperOpts) ([]string, error) {
+	if err := checkNoOptionPrefixes([][2]string{
+		{"format", o.Format}, {"language", o.Language}, {"prompt", o.Prompt},
+	}); err != nil {
+		return nil, err
+	}
 	if o.Format != "" && o.Format != "text" && o.Format != "srt" && o.Format != "json" {
 		return nil, choiceError("format", "text", "srt", "json")
 	}
@@ -129,93 +144,4 @@ func ValidateDownloadTemplate(template string) error {
 		return &UsageError{Name: "output-format", HintKey: "output_format", Reason: "output-format must be a filename template without directory separators"}
 	}
 	return nil
-}
-
-func validateResolution(value string) error {
-	wStr, hStr, ok := strings.Cut(value, ",")
-	if !ok {
-		return &UsageError{Name: "resolution", HintKey: "resolution", Reason: "resolution must be WIDTH,HEIGHT"}
-	}
-	w, wErr := strconv.Atoi(strings.TrimSpace(wStr))
-	h, hErr := strconv.Atoi(strings.TrimSpace(hStr))
-	if wErr != nil || hErr != nil || w <= 0 || h <= 0 {
-		return &UsageError{Name: "resolution", HintKey: "resolution", Reason: "resolution width and height must be positive integers"}
-	}
-	return nil
-}
-
-func validateAudioNormalize(value string) error {
-	kind, rest, hasParams := strings.Cut(value, ":")
-	if kind != "ebu" && kind != "peak" {
-		return &UsageError{Name: "audio-normalize", HintKey: "audio_normalize", Reason: "audio-normalize must start with ebu or peak"}
-	}
-	if hasParams && strings.TrimSpace(rest) == "" {
-		return &UsageError{Name: "audio-normalize", HintKey: "audio_normalize", Reason: "audio-normalize parameters cannot be empty"}
-	}
-	return nil
-}
-
-func validatePositiveRational(name, value string) error {
-	if numStr, denStr, isFrac := strings.Cut(value, "/"); isFrac {
-		num, nErr := strconv.ParseFloat(numStr, 64)
-		den, dErr := strconv.ParseFloat(denStr, 64)
-		if nErr != nil || dErr != nil || num <= 0 || den <= 0 || math.IsNaN(num) || math.IsNaN(den) {
-			return &UsageError{Name: name, HintKey: "positive", Reason: name + " must be a positive number or fraction"}
-		}
-		return nil
-	}
-	n, err := strconv.ParseFloat(value, 64)
-	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) || n <= 0 {
-		return &UsageError{Name: name, HintKey: "positive", Reason: name + " must be a positive number"}
-	}
-	return nil
-}
-
-func validateCommaCount(name, value string, want int) error {
-	parts := strings.Split(value, ",")
-	if len(parts) != want {
-		return &UsageError{Name: name, HintKey: "range_spec", Reason: fmt.Sprintf("%s expects %d comma-separated fields", name, want)}
-	}
-	for _, p := range parts {
-		if strings.TrimSpace(p) == "" {
-			return &UsageError{Name: name, HintKey: "range_spec", Reason: name + " contains an empty field"}
-		}
-	}
-	return nil
-}
-
-func validateMinCommas(name, value string, minCommas int) error {
-	parts := strings.Split(value, ",")
-	if len(parts) < minCommas+1 {
-		return &UsageError{Name: name, HintKey: "set_action", Reason: name + " expects ACTION,START,END"}
-	}
-	for _, p := range parts {
-		if strings.TrimSpace(p) == "" {
-			return &UsageError{Name: name, HintKey: "set_action", Reason: name + " contains an empty field"}
-		}
-	}
-	return nil
-}
-
-func choiceError(name string, choices ...string) *UsageError {
-	return &UsageError{
-		Name:     name,
-		Reason:   fmt.Sprintf("%s must be one of %s", name, strings.Join(choices, ", ")),
-		HintKey:  "choices",
-		HintData: map[string]any{"Field": name, "Choices": choices},
-	}
-}
-
-func pairArg(args []string, flagName, value string) []string {
-	if value == "" {
-		return args
-	}
-	return append(args, flagName, value)
-}
-
-func boolArg(args []string, flagName string, enabled bool) []string {
-	if enabled {
-		return append(args, flagName)
-	}
-	return args
 }

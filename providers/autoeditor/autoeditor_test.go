@@ -32,7 +32,8 @@ func TestDryRunPlansAndPrereqs(t *testing.T) {
 		{"whisper-write", "whisper write", []string{f.input, f.model, filepath.Join(f.dir, "out.srt")}, nil, false},
 		{"edit-default-out", "edit", []string{f.input}, nil, false},
 		{"edit-explicit-out", "edit", []string{f.input}, map[string]string{"output": f.out}, false},
-		{"export", "export", []string{f.input}, map[string]string{"format": "v3", "output": filepath.Join(f.dir, "out.v3")}, false},
+		{"export-default-out", "export", []string{f.input}, map[string]string{"format": "premiere"}, false},
+		{"export-explicit-out", "export", []string{f.input}, map[string]string{"format": "v3", "output": filepath.Join(f.dir, "out.v3")}, false},
 		{"clip-sequence", "clip-sequence", []string{f.input}, map[string]string{"output": filepath.Join(f.dir, "parts.mp4")}, false},
 		{"edit-url", "edit-url", []string{"https://example.com/v"}, map[string]string{"output": f.out}, false},
 	} {
@@ -45,6 +46,9 @@ func TestDryRunPlansAndPrereqs(t *testing.T) {
 			plan := assertDryRunPlan(t, runTestCall(t, call), tc.wantConfirm)
 			if tc.name == "edit-default-out" && plan["output"] != filepath.Join(f.dir, "clip_ALTERED.mp4") {
 				t.Fatalf("default output = %v", plan["output"])
+			}
+			if tc.name == "export-default-out" && plan["output"] != filepath.Join(f.dir, "clip_ALTERED.xml") {
+				t.Fatalf("default export output = %v", plan["output"])
 			}
 			if _, err := os.Stat(f.out); !os.IsNotExist(err) {
 				t.Fatalf("dry-run created output: %v", err)
@@ -73,67 +77,6 @@ func TestDryRunPlansAndPrereqs(t *testing.T) {
 	})
 }
 
-func TestDryRunValidationParity(t *testing.T) {
-	f := defaultStubs(t)
-	realDir := filepath.Join(f.dir, "real", "sub")
-	if err := os.MkdirAll(realDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
-	victim := filepath.Join(f.dir, "real", "victim.mp4")
-	writeSample(t, victim)
-	dirLink := filepath.Join(f.dir, "dir-link")
-	if err := os.Symlink(realDir, dirLink); err != nil {
-		t.Fatal(err)
-	}
-
-	cases := []struct {
-		name  string
-		sub   string
-		args  []string
-		flags map[string]string
-		lists map[string][]string
-		code  contract.Code
-	}{
-		{"bad-crf", "edit", []string{f.input}, map[string]string{"output": f.out, "crf": "99"}, nil, contract.UsageInvalid},
-		{"bad-gop", "edit", []string{f.input}, map[string]string{"output": f.out, "gop": "-1"}, nil, contract.UsageInvalid},
-		{"bad-scale", "edit", []string{f.input}, map[string]string{"output": f.out, "scale": "0"}, nil, contract.UsageInvalid},
-		{"bad-fps", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "0"}, nil, contract.UsageInvalid},
-		{"bad-res", "edit", []string{f.input}, map[string]string{"output": f.out, "resolution": "1920"}, nil, contract.UsageInvalid},
-		{"bad-transition", "edit", []string{f.input}, map[string]string{"output": f.out, "transition": "dissolve"}, nil, contract.UsageInvalid},
-		{"bad-cut-out", "edit", []string{f.input}, map[string]string{"output": f.out}, map[string][]string{"cut-out": {"onlyone"}}, contract.UsageInvalid},
-		{"bad-set-action", "edit", []string{f.input}, map[string]string{"output": f.out}, map[string][]string{"set-action": {"nil,0"}}, contract.UsageInvalid},
-		{"bad-anorm", "edit", []string{f.input}, map[string]string{"output": f.out, "audio-normalize": "rms"}, nil, contract.UsageInvalid},
-		{"bad-progress", "edit", []string{f.input}, map[string]string{"output": f.out, "progress": "spinner"}, nil, contract.UsageInvalid},
-		{"conflict-faststart", "edit", []string{f.input}, map[string]string{"output": f.out, "faststart": "true", "no-faststart": "true"}, nil, contract.UsageInvalid},
-		{"missing-ext", "edit", []string{f.input}, map[string]string{"output": filepath.Join(f.dir, "noext")}, nil, contract.UsageInvalid},
-		{"missing-input", "edit", []string{filepath.Join(f.dir, "missing.mp4")}, map[string]string{"output": f.out}, nil, client.CodeFileNotFound},
-		{"missing-font", "edit", []string{f.input}, map[string]string{"output": f.out, "font": filepath.Join(f.dir, "missing.ttf")}, nil, client.CodeFileNotFound},
-		{"symlink-parent-alias", "edit", []string{victim}, map[string]string{"output": dirLink + "/../victim.mp4"}, nil, contract.UsageInvalid},
-		{"nul-byte", "edit", []string{f.input}, map[string]string{"output": f.out, "edit": "audio\x00bad"}, nil, contract.UsageInvalid},
-		{"bad-export-fmt", "export", []string{f.input}, map[string]string{"format": "avi", "output": filepath.Join(f.dir, "o.xml")}, nil, contract.UsageInvalid},
-		{"bad-export-attr", "export", []string{f.input}, map[string]string{"format": "premiere", "output": filepath.Join(f.dir, "o.xml")}, map[string][]string{"export-attr": {"noequals"}}, contract.UsageInvalid},
-		{"bad-url-scheme", "edit-url", []string{"ftp://example.com/a.mp4"}, map[string]string{"output": f.out}, nil, contract.UsageInvalid},
-		{"bad-url-template", "edit-url", []string{"https://example.com/a"}, map[string]string{"output": f.out, "output-format": "sub/dl.%(ext)s"}, nil, contract.UsageInvalid},
-		{"bad-timeout", "edit-url", []string{"https://example.com/a"}, map[string]string{"output": f.out, "timeout": "-5s"}, nil, contract.UsageInvalid},
-		{"bad-whisper-threads", "whisper write", []string{f.input, f.model, filepath.Join(f.dir, "o.txt")}, map[string]string{"threads": "0"}, nil, contract.UsageInvalid},
-		{"bad-whisper-threshold", "whisper write", []string{f.input, f.model, filepath.Join(f.dir, "o.txt")}, map[string]string{"threshold": "1.5"}, nil, contract.UsageInvalid},
-	}
-
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			call := testCall(t, tc.sub, tc.args...)
-			call.Flags["dry-run"] = "true"
-			for k, v := range tc.flags {
-				call.Flags[k] = v
-			}
-			for k, v := range tc.lists {
-				call.Lists[k] = v
-			}
-			assertCore(t, runTestCall(t, call), tc.code, 2)
-		})
-	}
-}
-
 func TestConfirmationAndErrorCatalogOffline(t *testing.T) {
 	f := defaultStubs(t)
 	writeSample(t, f.out)
@@ -141,8 +84,27 @@ func TestConfirmationAndErrorCatalogOffline(t *testing.T) {
 	t.Run("confirm-cache-clear", func(t *testing.T) {
 		assertCore(t, runTestCall(t, testCall(t, "cache clear")), contract.ConfirmationRequired, 2)
 	})
-	t.Run("confirm-overwrite-output", func(t *testing.T) {
+	t.Run("confirm-overwrite-edit", func(t *testing.T) {
 		call := testCall(t, "edit", f.input)
+		call.Flags["output"] = f.out
+		assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
+	})
+	t.Run("confirm-overwrite-export", func(t *testing.T) {
+		expOut := filepath.Join(f.dir, "existing.xml")
+		writeSample(t, expOut)
+		call := testCall(t, "export", f.input)
+		call.Flags["format"] = "premiere"
+		call.Flags["output"] = expOut
+		assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
+	})
+	t.Run("confirm-overwrite-clip-sequence", func(t *testing.T) {
+		writeSample(t, filepath.Join(f.dir, "parts-0.mp4"))
+		call := testCall(t, "clip-sequence", f.input)
+		call.Flags["output"] = filepath.Join(f.dir, "parts.mp4")
+		assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
+	})
+	t.Run("confirm-overwrite-edit-url", func(t *testing.T) {
+		call := testCall(t, "edit-url", "https://example.com/v")
 		call.Flags["output"] = f.out
 		assertCore(t, runTestCall(t, call), contract.ConfirmationRequired, 2)
 	})

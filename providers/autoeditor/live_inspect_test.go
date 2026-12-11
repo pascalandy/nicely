@@ -81,8 +81,14 @@ func TestLiveCacheAndErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	r.autoeditor(t, "levels", clip, "--edit", "audio", "--timebase", "10")
-	listed := liveDecode[client.CacheListResult](t, r.autoeditor(t, "cache", "list"))
+	cacheTmp := r.path("cache-tmp")
+	if err := os.MkdirAll(cacheTmp, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	cacheEnv := []string{"TMPDIR=" + cacheTmp}
+
+	r.autoeditorEnv(t, cacheEnv, "levels", clip, "--edit", "audio", "--timebase", "10")
+	listed := liveDecode[client.CacheListResult](t, r.autoeditorEnv(t, cacheEnv, "cache", "list"))
 	if listed.TotalBytes <= 0 || len(listed.Entries) == 0 {
 		t.Fatalf("expected cached entries after levels: %#v", listed)
 	}
@@ -90,15 +96,15 @@ func TestLiveCacheAndErrors(t *testing.T) {
 	dry := liveDecode[struct {
 		DryRun               bool `json:"dry_run"`
 		ConfirmationRequired bool `json:"confirmation_required"`
-	}](t, r.autoeditor(t, "cache", "clear", "--dry-run"))
+	}](t, r.autoeditorEnv(t, cacheEnv, "cache", "clear", "--dry-run"))
 	liveEqual(t, dry.DryRun, true)
 	liveEqual(t, dry.ConfirmationRequired, true)
 
-	r.fail(t, "CONFIRMATION_REQUIRED", 2, "cache", "clear")
-	cleared := liveDecode[struct{ Cleared bool }](t, r.autoeditor(t, "cache", "clear", "--force"))
+	r.failEnv(t, false, cacheEnv, "CONFIRMATION_REQUIRED", 2, "cache", "clear")
+	cleared := liveDecode[struct{ Cleared bool }](t, r.autoeditorEnv(t, cacheEnv, "cache", "clear", "--force"))
 	liveEqual(t, cleared.Cleared, true)
 
-	after := liveDecode[client.CacheListResult](t, r.autoeditor(t, "cache", "list"))
+	after := liveDecode[client.CacheListResult](t, r.autoeditorEnv(t, cacheEnv, "cache", "list"))
 	liveEqual(t, len(after.Entries), 0)
 
 	r.fail(t, client.CodeFileNotFound, 2, "info", "media", r.path("missing.mp4"))

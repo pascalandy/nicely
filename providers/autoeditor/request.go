@@ -20,6 +20,8 @@ const (
 	outputClipSeq
 )
 
+const defaultCommandTimeout = 5 * time.Minute
+
 type request struct {
 	call           provider.Call
 	writes         bool
@@ -32,6 +34,7 @@ type request struct {
 	needMediaExt   bool
 	checkSidecars  bool
 	sidecarTargets []string
+	existingClips  []string
 	change         string
 	dryRunExtra    fields
 	dryRunPending  []pendingCheck
@@ -221,9 +224,16 @@ func (r *request) checkOutput() {
 		r.reject(err)
 		return
 	}
-	if r.needMediaExt && filepath.Ext(target.Base) == "" {
-		r.invalid("output", "extension")
-		return
+	if r.needMediaExt {
+		ext := filepath.Ext(target.Base)
+		if ext == "" {
+			r.invalid("output", "extension")
+			return
+		}
+		if client.IsExportExt(ext) {
+			r.invalid("output", "media_extension")
+			return
+		}
 	}
 	var sidecarExts []string
 	if r.checkSidecars {
@@ -237,6 +247,12 @@ func (r *request) checkOutput() {
 		if r.err != nil {
 			return
 		}
+		existingClips, err := client.ExistingClipSequence(target)
+		if err != nil {
+			r.reject(err)
+			return
+		}
+		r.existingClips = existingClips
 		conflict, err := client.ClipSequenceConflicts(target, sidecarExts)
 		if err != nil {
 			r.reject(err)
@@ -310,6 +326,9 @@ func (r *request) dryRun() contract.Outcome {
 	}
 	if len(r.sidecarTargets) > 0 {
 		data["sidecars"] = r.sidecarTargets
+	}
+	if len(r.existingClips) > 0 {
+		data["existing_files"] = r.existingClips
 	}
 	return contract.Outcome{Data: data}
 }

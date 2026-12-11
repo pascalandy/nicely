@@ -82,7 +82,15 @@ var stderrPatterns = []struct {
 	// intake.toml: invalid background color experiment.
 	{func(s string) bool { return strings.HasPrefix(s, "Error! Unknown color name:") }, usageWith("background", "usage")},
 	// intake.toml: invalid export attribute experiment.
-	{func(s string) bool { return strings.HasPrefix(s, "Error! Unknown parameter:") }, usageWith("export-attr", "export_attr")},
+	{func(s string) bool {
+		return strings.HasPrefix(s, "Error! Unknown parameter:") || strings.HasPrefix(s, "Error! --export: expected 'key=value'")
+	}, usageWith("export-attr", "export_attr")},
+	// intake.toml: invalid sample rate range or unit experiments.
+	{func(s string) bool {
+		return strings.HasPrefix(s, "Error! Samplerate must be in range") || strings.HasPrefix(s, "Error! Unknown unit:")
+	}, usageWith("sample-rate", "sample_rate")},
+	// intake.toml: invalid marker color experiment.
+	{func(s string) bool { return strings.HasPrefix(s, "Error! --marker color must be one of:") }, usageWith("marker", "marker")},
 	// intake.toml: invalid audio layout experiment.
 	{func(s string) bool { return s == "Error! Invalid layout" }, usageWith("audio-layout", "usage")},
 	// intake.toml: invalid timebase, frame rate, number, resolution, transition, range, option experiments.

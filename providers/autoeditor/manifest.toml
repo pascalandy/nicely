@@ -7,7 +7,7 @@ version = "31.12.0"
 install = { brew = ["brew", "install", "auto-editor"], uv = ["uv", "tool", "install", "auto-editor"] }
 
 [programs.yt-dlp]
-version = "2024.01.01"
+version = "2026.11.23"
 conditional = true
 install = { brew = ["brew", "install", "yt-dlp"], pacman = ["sudo", "pacman", "-S", "yt-dlp"] }
 
@@ -143,6 +143,7 @@ flags = [
   { name = "timebase", summary = "autoeditor.flag.timebase", value = "rate", default = "30" },
   { name = "display", summary = "autoeditor.flag.display", value = "format", values = ["float", "d16"], default = "float" },
   { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
 ]
 
 [commands.result.schema]
@@ -218,6 +219,7 @@ flags = [
   { name = "threads", summary = "autoeditor.flag.threads", value = "count", type = "integer" },
   { name = "threshold", summary = "autoeditor.flag.threshold", value = "level", type = "number" },
   { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
 ]
 
 [commands.result.schema]
@@ -247,6 +249,7 @@ flags = [
   { name = "threads", summary = "autoeditor.flag.threads", value = "count", type = "integer" },
   { name = "threshold", summary = "autoeditor.flag.threshold", value = "level", type = "number" },
   { name = "debug", summary = "autoeditor.flag.debug" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
   { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
 ]
 
@@ -271,8 +274,10 @@ args = [
 ]
 flags = [
   { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "edit-level", summary = "autoeditor.flag.edit_level", value = "level-method", variadic = true },
   { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
   { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "when-level", summary = "autoeditor.flag.when_level", value = "level-action", variadic = true },
   { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
   { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
   { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
@@ -291,6 +296,7 @@ flags = [
   { name = "debug", summary = "autoeditor.flag.debug" },
   { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
   { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
 ]
 
 [commands.result.schema]
@@ -311,8 +317,10 @@ args = [
 flags = [
   { name = "output", shorthand = "o", summary = "autoeditor.flag.output", value = "file" },
   { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "edit-level", summary = "autoeditor.flag.edit_level", value = "level-method", variadic = true },
   { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
   { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "when-level", summary = "autoeditor.flag.when_level", value = "level-action", variadic = true },
   { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
   { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
   { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
@@ -357,6 +365,7 @@ flags = [
   { name = "debug", summary = "autoeditor.flag.debug" },
   { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
   { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
   { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
 ]
 flag_groups = [
@@ -388,10 +397,12 @@ args = [
 flags = [
   { name = "format", required = true, summary = "autoeditor.flag.export_format", value = "format", values = ["premiere", "resolve", "final-cut-pro", "shotcut", "kdenlive", "edl", "v1", "v2", "v3"] },
   { name = "export-attr", summary = "autoeditor.flag.export_attr", value = "attr", variadic = true },
-  { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.output", value = "file" },
+  { name = "output", shorthand = "o", summary = "autoeditor.flag.output", value = "file" },
   { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "edit-level", summary = "autoeditor.flag.edit_level", value = "level-method", variadic = true },
   { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
   { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "when-level", summary = "autoeditor.flag.when_level", value = "level-action", variadic = true },
   { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
   { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
   { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
@@ -410,6 +421,7 @@ flags = [
   { name = "debug", summary = "autoeditor.flag.debug" },
   { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
   { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
   { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
 ]
 
@@ -436,8 +448,10 @@ args = [
 flags = [
   { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.clip_sequence_output", value = "file" },
   { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "edit-level", summary = "autoeditor.flag.edit_level", value = "level-method", variadic = true },
   { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
   { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "when-level", summary = "autoeditor.flag.when_level", value = "level-action", variadic = true },
   { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
   { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
   { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },
@@ -482,6 +496,7 @@ flags = [
   { name = "debug", summary = "autoeditor.flag.debug" },
   { name = "quiet", shorthand = "q", summary = "autoeditor.flag.quiet" },
   { name = "no-cache", summary = "autoeditor.flag.no_cache" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
   { name = "force", shorthand = "f", summary = "autoeditor.flag.force" },
 ]
 flag_groups = [
@@ -498,7 +513,7 @@ properties = { files = { type = "array", items = { type = "string", minLength = 
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "pending_checks", "input", "output", "confirmation_required"]
-properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, sidecars = { type = "array", items = { type = "string" } }, confirmation_required = { type = "boolean" } }
+properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, input = { type = "string" }, output = { type = "string", minLength = 1 }, sidecars = { type = "array", items = { type = "string" } }, existing_files = { type = "array", items = { type = "string" } }, confirmation_required = { type = "boolean" } }
 
 [[commands]]
 path = "autoeditor edit-url"
@@ -514,10 +529,12 @@ flags = [
   { name = "output", shorthand = "o", required = true, summary = "autoeditor.flag.output", value = "file" },
   { name = "yt-dlp-location", summary = "autoeditor.flag.yt_dlp_location", value = "file" },
   { name = "output-format", summary = "autoeditor.flag.output_format", value = "template" },
-  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "2m" },
+  { name = "timeout", summary = "autoeditor.flag.timeout", value = "duration", default = "5m" },
   { name = "edit", summary = "autoeditor.flag.edit", value = "method" },
+  { name = "edit-level", summary = "autoeditor.flag.edit_level", value = "level-method", variadic = true },
   { name = "when-normal", summary = "autoeditor.flag.when_normal", value = "action" },
   { name = "when-silent", summary = "autoeditor.flag.when_silent", value = "action" },
+  { name = "when-level", summary = "autoeditor.flag.when_level", value = "level-action", variadic = true },
   { name = "margin", summary = "autoeditor.flag.margin", value = "length" },
   { name = "intro-margin", summary = "autoeditor.flag.intro_margin", value = "length" },
   { name = "outro-margin", summary = "autoeditor.flag.outro_margin", value = "length" },

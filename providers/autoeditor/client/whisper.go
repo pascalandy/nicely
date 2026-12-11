@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // WhisperCue represents one JSON cue emitted by `auto-editor whisper -f json`.
@@ -33,7 +34,7 @@ type WhisperWriteResult struct {
 }
 
 // WhisperTranscribe transcribes a media file using a local ggml model to stdout.
-func (c *Client) WhisperTranscribe(ctx context.Context, input, model string, opts WhisperOpts) (WhisperResult, error) {
+func (c *Client) WhisperTranscribe(ctx context.Context, input, model string, opts WhisperOpts, timeout time.Duration) (WhisperResult, error) {
 	if err := ValidateInputFile(input, "input"); err != nil {
 		return WhisperResult{}, err
 	}
@@ -45,7 +46,7 @@ func (c *Client) WhisperTranscribe(ctx context.Context, input, model string, opt
 		return WhisperResult{}, err
 	}
 	args := append([]string{"whisper", safeFileArg(input), safeFileArg(model)}, optArgs...)
-	raw, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: largeOutput}, args...)
+	raw, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: largeOutput, timeout: timeout}, args...)
 	if err != nil {
 		return WhisperResult{}, err
 	}
@@ -71,7 +72,7 @@ func (c *Client) WhisperTranscribe(ctx context.Context, input, model string, opt
 }
 
 // WhisperWrite transcribes a media file to an atomically staged output file.
-func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, opts WhisperOpts) (WhisperWriteResult, error) {
+func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, opts WhisperOpts, timeout time.Duration) (WhisperWriteResult, error) {
 	if err := ValidateInputFile(input, "input"); err != nil {
 		return WhisperWriteResult{}, err
 	}
@@ -102,7 +103,7 @@ func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, 
 	stagedPath := stage.path("transcript" + ext)
 	args := append([]string{"whisper", safeFileArg(input), safeFileArg(model)}, optArgs...)
 	args = append(args, "--output", stagedPath)
-	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput}, args...)
+	_, warnings, err := c.invoke(ctx, invokeOpts{input: input, output: discardOutput, timeout: timeout}, args...)
 	if err != nil {
 		return WhisperWriteResult{}, err
 	}
@@ -119,6 +120,12 @@ func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, 
 	return WhisperWriteResult{Output: output, Format: format, Warnings: warnings}, nil
 }
 
+type rawWhisperCue struct {
+	Start *int64  `json:"start"`
+	End   *int64  `json:"end"`
+	Text  *string `json:"text"`
+}
+
 func parseWhisperJSON(raw string) ([]WhisperCue, error) {
 	cues := []WhisperCue{}
 	for line := range strings.SplitSeq(raw, "\n") {
@@ -126,11 +133,14 @@ func parseWhisperJSON(raw string) ([]WhisperCue, error) {
 		if line == "" {
 			continue
 		}
-		var cue WhisperCue
+		var cue rawWhisperCue
 		if err := json.Unmarshal([]byte(line), &cue); err != nil {
 			return nil, malformed("whisper JSON")
 		}
-		cues = append(cues, cue)
+		if cue.Start == nil || cue.End == nil || cue.Text == nil {
+			return nil, malformed("whisper JSON")
+		}
+		cues = append(cues, WhisperCue{Start: *cue.Start, End: *cue.End, Text: *cue.Text})
 	}
 	return cues, nil
 }

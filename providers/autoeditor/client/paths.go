@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"golang.org/x/sys/unix"
 )
 
 // ResolvedTarget holds the canonical filesystem location of an output path.
@@ -47,6 +49,26 @@ func ValidateExecutableFile(path, field string) error {
 	return nil
 }
 
+// ResolveExecutablePath resolves an executable path POSIX symlink-first to an absolute path.
+func ResolveExecutablePath(path, field string) (string, error) {
+	if err := ValidateExecutableFile(path, field); err != nil {
+		return "", err
+	}
+	dir, base := filepath.Split(path)
+	if dir == "" {
+		dir = "."
+	}
+	realDir, err := filepath.EvalSymlinks(dir)
+	if err != nil {
+		return "", &UsageError{Name: field, HintKey: "executable", Reason: "could not resolve executable directory"}
+	}
+	absDir, err := filepath.Abs(realDir)
+	if err != nil {
+		return "", &UsageError{Name: field, HintKey: "executable", Reason: "could not resolve absolute executable path"}
+	}
+	return joinDirBase(absDir, base), nil
+}
+
 // ResolveOutputTarget resolves symlinks POSIX-first without Clean/Abs/Join beforehand.
 func ResolveOutputTarget(path, field string) (ResolvedTarget, error) {
 	invalidFile := &UsageError{Name: field, HintKey: "output_file", Reason: "output must be a regular local file"}
@@ -71,6 +93,9 @@ func ResolveOutputTarget(path, field string) (ResolvedTarget, error) {
 	}
 	parent, err := os.Stat(realDir)
 	if err != nil || !parent.IsDir() {
+		return ResolvedTarget{}, invalidDir
+	}
+	if err := unix.Access(realDir, unix.W_OK|unix.X_OK); err != nil {
 		return ResolvedTarget{}, invalidDir
 	}
 	canonical := joinDirBase(realDir, base)
@@ -207,4 +232,12 @@ func DefaultOutputPath(input string) string {
 	ext := filepath.Ext(base)
 	stem := base[:len(base)-len(ext)]
 	return dir + stem + "_ALTERED" + ext
+}
+
+// DefaultExportPath derives auto-editor's default <stem>_ALTERED<formatExt> path.
+func DefaultExportPath(input, formatExt string) string {
+	dir, base := filepath.Split(input)
+	ext := filepath.Ext(base)
+	stem := base[:len(base)-len(ext)]
+	return dir + stem + "_ALTERED" + formatExt
 }

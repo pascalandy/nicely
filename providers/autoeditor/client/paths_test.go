@@ -31,11 +31,7 @@ func TestResolveOutputTargetAndSymlinkParentAliases(t *testing.T) {
 	if exists, err := OutputExists(target, "output"); err != nil || !exists {
 		t.Fatalf("OutputExists = %v, %v; want true", exists, err)
 	}
-	if err := ValidateDistinctPaths(victim, aliasPath, "output"); err == nil {
-		t.Fatal("expected dir-link/../victim.mp4 to be rejected as aliasing input")
-	} else {
-		assertCode(t, err, string(contract.UsageInvalid))
-	}
+	assertCode(t, ValidateDistinctPaths(victim, aliasPath, "output"), string(contract.UsageInvalid))
 
 	// Dangling symlink through a directory symlink resolves into real/, not root/.
 	dangling := filepath.Join(root, "dangling.mp4")
@@ -60,6 +56,7 @@ func TestResolveOutputTargetAndSymlinkParentAliases(t *testing.T) {
 
 func TestResolveOutputTargetRejectsLoopsAndInvalidTargets(t *testing.T) {
 	root := t.TempDir()
+	usage := string(contract.UsageInvalid)
 	loopA := filepath.Join(root, "loopA")
 	loopB := filepath.Join(root, "loopB")
 	if err := os.Symlink("loopB", loopA); err != nil {
@@ -68,22 +65,29 @@ func TestResolveOutputTargetRejectsLoopsAndInvalidTargets(t *testing.T) {
 	if err := os.Symlink("loopA", loopB); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ResolveOutputTarget(loopA, "output"); err == nil {
-		t.Fatal("expected symlink loop rejection")
-	}
-	if _, err := ResolveOutputTarget("-", "output"); err == nil {
-		t.Fatal("expected stdout dash rejection")
-	}
-	if _, err := ResolveOutputTarget(root, "output"); err == nil {
-		t.Fatal("expected directory output rejection")
-	}
-	if _, err := ResolveOutputTarget(filepath.Join(root, "missing", "out.mp4"), "output"); err == nil {
-		t.Fatal("expected missing parent directory rejection")
+	_, err := ResolveOutputTarget(loopA, "output")
+	assertCode(t, err, usage)
+	_, err = ResolveOutputTarget("-", "output")
+	assertCode(t, err, usage)
+	_, err = ResolveOutputTarget(root, "output")
+	assertCode(t, err, usage)
+	_, err = ResolveOutputTarget(filepath.Join(root, "missing", "out.mp4"), "output")
+	assertCode(t, err, usage)
+
+	if os.Geteuid() != 0 {
+		roDir := filepath.Join(root, "readonly")
+		if err := os.Mkdir(roDir, 0o500); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = os.Chmod(roDir, 0o700) })
+		_, err = ResolveOutputTarget(filepath.Join(roDir, "out.mp4"), "output")
+		assertCode(t, err, usage)
 	}
 }
 
 func TestClipSequenceAndSidecarAliasGuards(t *testing.T) {
 	root := t.TempDir()
+	usage := string(contract.UsageInvalid)
 	realDir := filepath.Join(root, "real")
 	if err := os.MkdirAll(filepath.Join(realDir, "sub"), 0o700); err != nil {
 		t.Fatal(err)
@@ -107,18 +111,14 @@ func TestClipSequenceAndSidecarAliasGuards(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := ValidateClipSequenceGuards(input, target, []string{".srt"}); err == nil {
-		t.Fatal("expected clip-sequence symlink alias to input to be rejected")
-	}
+	assertCode(t, ValidateClipSequenceGuards(input, target, []string{".srt"}), usage)
 
 	// Sidecar collision against input sidecar is rejected too.
 	outTarget, err := ResolveOutputTarget(link+"/../in.mkv", "output")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := ValidateSidecarGuards([]string{input}, outTarget, []string{".srt"}); err == nil {
-		t.Fatal("expected sidecar collision with in.srt to be rejected")
-	}
+	assertCode(t, ValidateSidecarGuards([]string{input}, outTarget, []string{".srt"}), usage)
 }
 
 func TestSafeFileArg(t *testing.T) {

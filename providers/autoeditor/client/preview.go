@@ -4,6 +4,7 @@ import (
 	"context"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // LengthMetric holds one duration/frame/percent row of `auto-editor --preview`.
@@ -46,7 +47,7 @@ type PreviewResult struct {
 }
 
 // Preview computes edit statistics without writing any output file.
-func (c *Client) Preview(ctx context.Context, inputs []string, opts EditOpts) (PreviewResult, error) {
+func (c *Client) Preview(ctx context.Context, inputs []string, opts EditOpts, timeout time.Duration) (PreviewResult, error) {
 	if len(inputs) == 0 {
 		return PreviewResult{}, &UsageError{Name: "input", HintKey: "required", Reason: "at least one input file is required"}
 	}
@@ -63,7 +64,7 @@ func (c *Client) Preview(ctx context.Context, inputs []string, opts EditOpts) (P
 	}
 	args = append(args, editArgs...)
 	args = append(args, "--preview")
-	raw, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: smallOutput, allowLicense: true}, args...)
+	raw, warnings, err := c.invoke(ctx, invokeOpts{input: inputs[0], output: smallOutput, allowLicense: true, timeout: timeout}, args...)
 	if err != nil {
 		return PreviewResult{}, err
 	}

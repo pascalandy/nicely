@@ -112,6 +112,10 @@ other = "Base output file path for numbered clip files"
 description = "Help for --edit."
 other = "Expression selecting active segments, such as audio:0.04 or motion:0.02"
 
+["autoeditor.flag.edit_level"]
+description = "Help for --edit-level."
+other = "Tiered edit expression LEVEL:METHOD for integer LEVEL >= 2, such as 2:audio:-12dB"
+
 ["autoeditor.flag.levels_edit"]
 description = "Help for levels --edit."
 other = "Detection method to analyze, such as audio or motion"
@@ -123,6 +127,10 @@ other = "Action applied to active segments"
 ["autoeditor.flag.when_silent"]
 description = "Help for --when-silent."
 other = "Action applied to inactive segments"
+
+["autoeditor.flag.when_level"]
+description = "Help for --when-level."
+other = "Tiered action LEVEL:ACTION for integer LEVEL >= 2, such as 2:speed:1.5"
 
 ["autoeditor.flag.margin"]
 description = "Help for --margin."
@@ -342,7 +350,7 @@ other = "Filename template for the staged yt-dlp download"
 
 ["autoeditor.flag.timeout"]
 description = "Help for --timeout."
-other = "Maximum duration for download and edit, such as 2m or 30s"
+other = "Maximum duration for auto-editor execution, such as 5m or 30s"
 
 ["autoeditor.flag.progress"]
 description = "Help for --progress."
@@ -623,13 +631,33 @@ other = "Choose distinct file paths."
 description = "Hint for an unsupported container extension."
 other = "Use a supported container extension such as mp4, mkv, mov, or wav."
 
+["autoeditor.hint.media_extension"]
+description = "Hint when a timeline export extension is passed to a media render command."
+other = "Use a media extension such as .mp4 or .mkv, or run `ncly autoeditor export` for timeline files."
+
+["autoeditor.hint.sample_rate"]
+description = "Hint for an invalid sample rate."
+other = "Pass a sample rate between 100 and 768000 Hz, such as 44100, 48000Hz, or 44.1kHz."
+
+["autoeditor.hint.frame_rate"]
+description = "Hint for an invalid frame rate."
+other = "Pass a positive number, fraction, or named rate (ntsc, film, pal, ntsc_film)."
+
+["autoeditor.hint.level_spec"]
+description = "Hint for an invalid tiered edit or action specification."
+other = "Pass LEVEL:VALUE with integer LEVEL >= 2, such as 2:audio:-12dB or 2:speed:1.5."
+
+["autoeditor.hint.option_prefix"]
+description = "Hint when a flag value starts with '--'."
+other = "Pass a value that does not start with '--'."
+
 ["autoeditor.hint.export_format"]
 description = "Hint for an unknown export format."
 other = "Choose premiere, resolve, final-cut-pro, shotcut, kdenlive, edl, v1, v2, or v3."
 
 ["autoeditor.hint.export_attr"]
 description = "Hint for an invalid export attribute."
-other = "Pass export attributes in key=value form, such as name=Main."
+other = "Pass each export attribute in key=value form without commas, such as name=Main."
 
 ["autoeditor.hint.edit_expr"]
 description = "Hint for an invalid edit expression."
@@ -673,7 +701,7 @@ other = "Pass ACTION,START,END, such as nil,0,5s."
 
 ["autoeditor.hint.marker"]
 description = "Hint for an invalid marker specification."
-other = "Pass TIME[..END][,NAME[,COLOR[,NOTE]]], such as 30s,Intro."
+other = "Pass TIME[..END][,NAME[,COLOR[,NOTE]]] using a valid color (blue, red, orange, yellow, green, cyan, purple, pink, white)."
 
 ["autoeditor.hint.mutually_exclusive"]
 description = "Hint when opposing switches are combined."
