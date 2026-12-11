@@ -1,0 +1,212 @@
+format_version = 1
+contract_version = 1
+domain = "subliminal"
+
+[programs.subliminal]
+version = "2.8.0"
+install = { brew = ["brew", "install", "subliminal"], uv = ["uv", "tool", "install", "subliminal"] }
+
+[programs.ffmpeg]
+conditional = true
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[programs.mkvmerge]
+conditional = true
+install = { brew = ["brew", "install", "mkvtoolnix"], pacman = ["sudo", "pacman", "-S", "mkvtoolnix-cli"] }
+
+[[errors]]
+code = "SUBLIMINAL_INVALID_LANGUAGE"
+exit = 2
+commands = ["subliminal download"]
+
+[[errors]]
+code = "SUBLIMINAL_INVALID_ENCODING"
+exit = 2
+commands = ["subliminal download"]
+modes = ["run"]
+
+[[errors]]
+code = "SUBLIMINAL_CONFIG_INVALID"
+exit = 2
+commands = ["subliminal download", "subliminal cache clear"]
+
+[[errors]]
+code = "SUBLIMINAL_DIRECTORY_NOT_FOUND"
+exit = 2
+commands = ["subliminal download"]
+
+[[errors]]
+code = "SUBLIMINAL_VIDEO_ERROR"
+exit = 1
+commands = ["subliminal download"]
+modes = ["run"]
+
+[[errors]]
+code = "SUBLIMINAL_PROVIDER_FAILED"
+exit = 1
+commands = ["subliminal download"]
+modes = ["run"]
+
+[[warnings]]
+code = "SUBLIMINAL_PROVIDER_WARNING"
+commands = ["subliminal download"]
+modes = ["run"]
+
+[[warnings]]
+code = "SUBLIMINAL_CONFIG_WARNING"
+commands = ["subliminal download", "subliminal cache clear"]
+modes = ["run"]
+
+[[commands]]
+path = "subliminal"
+summary = "subliminal.summary"
+examples = [
+  "ncly subliminal download -l en Show.S01E01.mkv --dry-run",
+  "ncly subliminal cache clear --dry-run",
+]
+
+[[commands]]
+path = "subliminal cache"
+summary = "subliminal.command.cache"
+
+[[commands]]
+path = "subliminal cache clear"
+summary = "subliminal.command.cache.clear"
+examples = [
+  "ncly subliminal cache clear --dry-run",
+  "ncly subliminal cache clear --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["subliminal"] }
+flags = [
+  { name = "cache-dir", value = "dir", summary = "subliminal.flag.cache_dir" },
+  { name = "config", shorthand = "c", value = "file", summary = "subliminal.flag.config" },
+  { name = "force", shorthand = "f", summary = "subliminal.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["cache_dir", "cleared", "removed_files", "removed_count"]
+
+[commands.result.schema.properties]
+cache_dir = { type = "string" }
+cleared = { type = "boolean" }
+removed_files = { type = "array", items = { type = "string" } }
+removed_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "cache_dir", "existing_files", "confirmation_required", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+cache_dir = { type = "string" }
+existing_files = { type = "array", items = { type = "string" } }
+confirmation_required = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "subliminal download"
+summary = "subliminal.command.download"
+examples = [
+  "ncly subliminal download -l en Show.S01E01.mkv --dry-run",
+  "ncly subliminal download -l en -p gestdown -d subtitles Show.S01E01.mkv --json",
+]
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["subliminal", "ffmpeg", "mkvmerge"] }
+args = [
+  { name = "paths", required = true, variadic = true, summary = "subliminal.arg.paths" },
+]
+flags = [
+  { name = "language", shorthand = "l", value = "ietf", required = true, variadic = true, summary = "subliminal.flag.language" },
+  { name = "provider", shorthand = "p", value = "name", variadic = true, values = ["ALL", "addic7ed", "bsplayer", "gestdown", "napiprojekt", "opensubtitles", "opensubtitlescom", "opensubtitlescomvip", "opensubtitlesvip", "podnapisi", "subtis", "subtitulamos", "tvsubtitles"], summary = "subliminal.flag.provider" },
+  { name = "extend-provider", value = "name", variadic = true, values = ["ALL", "addic7ed", "bsplayer", "gestdown", "napiprojekt", "opensubtitles", "opensubtitlescom", "opensubtitlescomvip", "opensubtitlesvip", "podnapisi", "subtis", "subtitulamos", "tvsubtitles"], summary = "subliminal.flag.extend_provider" },
+  { name = "ignore-provider", shorthand = "P", value = "name", variadic = true, values = ["ALL", "addic7ed", "bsplayer", "gestdown", "napiprojekt", "opensubtitles", "opensubtitlescom", "opensubtitlescomvip", "opensubtitlesvip", "podnapisi", "subtis", "subtitulamos", "tvsubtitles"], summary = "subliminal.flag.ignore_provider" },
+  { name = "refiner", shorthand = "r", value = "name", variadic = true, values = ["ALL", "hash", "metadata", "omdb", "tmdb", "tvdb"], summary = "subliminal.flag.refiner" },
+  { name = "extend-refiner", value = "name", variadic = true, values = ["ALL", "hash", "metadata", "omdb", "tmdb", "tvdb"], summary = "subliminal.flag.extend_refiner" },
+  { name = "ignore-refiner", shorthand = "R", value = "name", variadic = true, values = ["ALL", "hash", "metadata", "omdb", "tmdb", "tvdb"], summary = "subliminal.flag.ignore_refiner" },
+  { name = "ignore-subtitles", shorthand = "I", value = "id", variadic = true, summary = "subliminal.flag.ignore_subtitles" },
+  { name = "age", shorthand = "a", value = "age", summary = "subliminal.flag.age" },
+  { name = "no-use-ctime", summary = "subliminal.flag.no_use_ctime" },
+  { name = "directory", shorthand = "d", value = "dir", summary = "subliminal.flag.directory" },
+  { name = "encoding", shorthand = "e", value = "enc", default = "utf-8", summary = "subliminal.flag.encoding" },
+  { name = "subtitle-format", shorthand = "F", value = "format", values = ["srt", "ass", "ssa", "microdvd", "mpl2", "tmp", "vtt"], summary = "subliminal.flag.subtitle_format" },
+  { name = "single", shorthand = "s", summary = "subliminal.flag.single" },
+  { name = "force-external-subtitles", summary = "subliminal.flag.force_external_subtitles" },
+  { name = "force-embedded-subtitles", summary = "subliminal.flag.force_embedded_subtitles" },
+  { name = "force", shorthand = "f", summary = "subliminal.flag.force" },
+  { name = "skip-wrong-fps", shorthand = "W", summary = "subliminal.flag.skip_wrong_fps" },
+  { name = "subtitle-categories", shorthand = "C", value = "list", summary = "subliminal.flag.subtitle_categories" },
+  { name = "min-score", shorthand = "m", value = "score", type = "integer", default = 0, summary = "subliminal.flag.min_score" },
+  { name = "category-suffix", summary = "subliminal.flag.category_suffix" },
+  { name = "language-format", value = "format", values = ["alpha2", "alpha3", "alpha3b", "alpha3t", "name"], default = "alpha2", summary = "subliminal.flag.language_format" },
+  { name = "max-workers", shorthand = "w", value = "count", type = "integer", summary = "subliminal.flag.max_workers" },
+  { name = "no-archives", shorthand = "Z", summary = "subliminal.flag.no_archives" },
+  { name = "use-absolute-path", value = "mode", values = ["fallback", "always", "never"], default = "fallback", summary = "subliminal.flag.use_absolute_path" },
+  { name = "name", value = "expr", variadic = true, summary = "subliminal.flag.name" },
+  { name = "config", shorthand = "c", value = "file", summary = "subliminal.flag.config" },
+  { name = "cache-dir", value = "dir", summary = "subliminal.flag.cache_dir" },
+  { name = "logfile", value = "file", summary = "subliminal.flag.logfile" },
+  { name = "logfile-level", value = "level", values = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], default = "DEBUG", summary = "subliminal.flag.logfile_level" },
+  { name = "metadata-provider", value = "backend", values = ["mediainfo", "ffmpeg", "mkvmerge", "enzyme"], summary = "subliminal.flag.metadata_provider" },
+  { name = "addic7ed-allow-searches", summary = "subliminal.flag.addic7ed_allow_searches" },
+  { name = "bsplayer-search-url", value = "url", summary = "subliminal.flag.bsplayer_search_url" },
+  { name = "opensubtitlescom-max-result-pages", value = "count", type = "integer", default = 0, summary = "subliminal.flag.opensubtitlescom_max_result_pages" },
+  { name = "omdb-force", summary = "subliminal.flag.omdb_force" },
+  { name = "tmdb-force", summary = "subliminal.flag.tmdb_force" },
+  { name = "tvdb-force", summary = "subliminal.flag.tvdb_force" },
+  { name = "timeout", value = "duration", default = "120s", summary = "subliminal.flag.timeout" },
+]
+
+[commands.result]
+kind = "batch"
+
+[commands.result.schema]
+type = "object"
+required = ["collected", "ignored", "downloaded", "error_count", "no_providers", "failed_providers", "discarded_providers"]
+
+[commands.result.schema.properties]
+collected = { type = "integer", minimum = 0 }
+ignored = { type = "integer", minimum = 0 }
+downloaded = { type = "integer", minimum = 0 }
+error_count = { type = "integer", minimum = 0 }
+no_providers = { type = "boolean" }
+failed_providers = { type = "array", items = { type = "string" } }
+discarded_providers = { type = "array", items = { type = "string" } }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["path", "kind", "downloaded", "ignored", "saved_files", "subtitles"]
+properties = { path = { type = "string" }, kind = { enum = ["file", "directory", "name"] }, downloaded = { type = "integer", minimum = 0 }, ignored = { type = "boolean" }, saved_files = { type = "array", items = { type = "string" } }, subtitles = { type = "array", items = { "$ref" = "#/$defs/subtitle" } } }
+
+[commands.result.schema."$defs".subtitle]
+type = "object"
+required = ["score", "language", "provider", "matches"]
+properties = { score = { type = "number" }, language = { type = "string" }, provider = { type = "string" }, matches = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "paths", "languages", "conflicts", "confirmation_required", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+paths = { type = "array", items = { type = "string" } }
+languages = { type = "array", items = { type = "string" } }
+directory = { type = "string" }
+cache_dir = { type = "string" }
+conflicts = { type = "array", items = { type = "string" } }
+confirmation_required = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

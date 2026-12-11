@@ -1,0 +1,165 @@
+package client
+
+import (
+	"context"
+	"errors"
+	"os"
+	"slices"
+	"time"
+)
+
+type CacheClearRequest struct {
+	CacheDir string
+	Config   string
+}
+
+type CachePlan struct {
+	CacheDir      string
+	ExistingFiles []string
+}
+
+type CacheClearResult struct {
+	CacheDir       string
+	Cleared        bool
+	RemovedFiles   []string
+	RemovedCount   int
+	ConfigWarnings []string
+}
+
+// PrepareCacheClear validates inputs and lists existing cache files without writing.
+func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
+	if err := validateEffectiveConfig(req.Config); err != nil {
+		return CachePlan{}, err
+	}
+	dir := req.CacheDir
+	if dir == "" {
+		var err error
+		dir, err = DefaultCacheDir()
+		if err != nil {
+			return CachePlan{}, &RuntimeError{Reason: "cannot determine default cache directory"}
+		}
+	}
+	resolved, err := ValidateCacheDir(dir)
+	if err != nil {
+		return CachePlan{}, err
+	}
+	existing, err := listCacheFiles(resolved)
+	if err != nil {
+		return CachePlan{}, err
+	}
+	return CachePlan{CacheDir: resolved, ExistingFiles: existing}, nil
+}
+
+// ClearCache runs subliminal cache --clear-subliminal and removes leftover DBM files.
+func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheClearResult, error) {
+	plan, err := PrepareCacheClear(req)
+	if err != nil {
+		return CacheClearResult{}, err
+	}
+	if len(plan.ExistingFiles) == 0 && req.Config == "" {
+		return CacheClearResult{
+			CacheDir:     plan.CacheDir,
+			Cleared:      false,
+			RemovedFiles: []string{},
+		}, nil
+	}
+	args := make([]string, 0, 6)
+	if req.Config != "" {
+		args = append(args, "--config", req.Config)
+	}
+	args = append(args, "--cache-dir", plan.CacheDir, "cache", "--clear-subliminal")
+	raw, warnings, err := c.invoke(ctx, args, 30*time.Second, plan.CacheDir)
+	if err != nil {
+		return CacheClearResult{}, err
+	}
+	if err := ParseCacheClearOutput(raw.stdout); err != nil {
+		return CacheClearResult{}, err
+	}
+	if err := removeRemainingCacheFiles(plan.CacheDir); err != nil {
+		return CacheClearResult{}, err
+	}
+	remaining, err := listCacheFiles(plan.CacheDir)
+	if err != nil || len(remaining) > 0 {
+		return CacheClearResult{}, &RuntimeError{Reason: "subliminal cache files remain after clear"}
+	}
+	removed := plan.ExistingFiles
+	if removed == nil {
+		removed = []string{}
+	}
+	return CacheClearResult{
+		CacheDir:       plan.CacheDir,
+		Cleared:        len(removed) > 0,
+		RemovedFiles:   removed,
+		RemovedCount:   len(removed),
+		ConfigWarnings: warnings,
+	}, nil
+}
+
+func validateEffectiveConfig(explicit string) error {
+	if explicit != "" {
+		return ValidateConfigFile(explicit)
+	}
+	implicit := DefaultConfigPath()
+	if implicit == "" {
+		return nil
+	}
+	if _, err := os.Stat(implicit); errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	return ValidateConfigFile(implicit)
+}
+
+func listCacheFiles(dir string) ([]string, error) {
+	entries, err := os.ReadDir(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return []string{}, nil
+	}
+	if err != nil {
+		return nil, &UsageError{Name: "cache-dir", HintKey: "cache_dir", Reason: "cannot read cache directory"}
+	}
+	var files []string
+	for _, entry := range entries {
+		if !isCacheFileName(entry.Name()) {
+			continue
+		}
+		full := dir + string(os.PathSeparator) + entry.Name()
+		info, lErr := os.Lstat(full)
+		if lErr != nil {
+			return nil, &RuntimeError{Reason: "cannot inspect cache file"}
+		}
+		if info.Mode()&os.ModeSymlink != 0 {
+			return nil, &UsageError{Name: "cache-dir", HintKey: "cache_symlink", Reason: "cache file must not be a symlink"}
+		}
+		files = append(files, full)
+	}
+	slices.Sort(files)
+	return files, nil
+}
+
+// removeRemainingCacheFiles absorbs subliminal 2.8.0's cache --clear-subliminal bug (cli.py:234).
+func removeRemainingCacheFiles(dir string) error {
+	entries, err := os.ReadDir(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return &RuntimeError{Reason: "cannot read cache directory after clear"}
+	}
+	for _, entry := range entries {
+		if !isCacheFileName(entry.Name()) {
+			continue
+		}
+		full := dir + string(os.PathSeparator) + entry.Name()
+		info, lErr := os.Lstat(full)
+		if lErr != nil {
+			return &RuntimeError{Reason: "cannot inspect leftover cache file"}
+		}
+		if info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+			return &RuntimeError{Reason: "refusing to remove non-regular cache entry"}
+		}
+		if err := os.Remove(full); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return &RuntimeError{Reason: "could not remove leftover cache file"}
+		}
+	}
+	return nil
+}

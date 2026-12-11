@@ -1,0 +1,461 @@
+# English catalog for ncly subliminal.
+
+["subliminal.summary"]
+description = "One-line summary of the subliminal provider"
+other = "Download subtitles for videos and manage the subliminal cache"
+
+["subliminal.command.cache"]
+description = "Summary of the subliminal cache group"
+other = "Manage the local subliminal cache"
+
+["subliminal.command.cache.clear"]
+description = "Summary of subliminal cache clear"
+other = "Clear cached subliminal database files"
+
+["subliminal.command.download"]
+description = "Summary of subliminal download"
+other = "Download best matching subtitles for video files, directories, or names"
+
+["subliminal.arg.paths"]
+description = "Description of the paths positional argument"
+other = "Video files, directories containing videos, or video names"
+
+["subliminal.flag.language"]
+description = "Summary of --language"
+other = "Subtitle language as an IETF code, such as en or pt-BR (repeatable)"
+
+["subliminal.flag.provider"]
+description = "Summary of --provider"
+other = "Subtitle provider to query (repeatable)"
+
+["subliminal.flag.extend_provider"]
+description = "Summary of --extend-provider"
+other = "Subtitle provider to add on top of the default list (repeatable)"
+
+["subliminal.flag.ignore_provider"]
+description = "Summary of --ignore-provider"
+other = "Subtitle provider to exclude (repeatable)"
+
+["subliminal.flag.refiner"]
+description = "Summary of --refiner"
+other = "Metadata refiner to run (repeatable)"
+
+["subliminal.flag.extend_refiner"]
+description = "Summary of --extend-refiner"
+other = "Metadata refiner to add on top of the default list (repeatable)"
+
+["subliminal.flag.ignore_refiner"]
+description = "Summary of --ignore-refiner"
+other = "Metadata refiner to exclude (repeatable)"
+
+["subliminal.flag.ignore_subtitles"]
+description = "Summary of --ignore-subtitles"
+other = "Subtitle ID to skip (repeatable)"
+
+["subliminal.flag.age"]
+description = "Summary of --age"
+other = "Only process videos newer than AGE, such as 12h or 1w2d"
+
+["subliminal.flag.no_use_ctime"]
+description = "Summary of --no-use-ctime"
+other = "Compute video age from modification time only"
+
+["subliminal.flag.directory"]
+description = "Summary of --directory"
+other = "Existing directory where subtitles are saved"
+
+["subliminal.flag.encoding"]
+description = "Summary of --encoding"
+other = "Output text encoding, or empty string to keep the original"
+
+["subliminal.flag.subtitle_format"]
+description = "Summary of --subtitle-format"
+other = "Convert saved subtitles to this format"
+
+["subliminal.flag.single"]
+description = "Summary of --single"
+other = "Save one subtitle without a language code in the filename"
+
+["subliminal.flag.force_external_subtitles"]
+description = "Summary of --force-external-subtitles"
+other = "Download even when an external subtitle file already exists"
+
+["subliminal.flag.force_embedded_subtitles"]
+description = "Summary of --force-embedded-subtitles"
+other = "Download even when an embedded subtitle track already exists"
+
+["subliminal.flag.force"]
+description = "Summary of --force"
+other = "Confirm overwrites or deletions and force downloading existing subtitles"
+
+["subliminal.flag.skip_wrong_fps"]
+description = "Summary of --skip-wrong-fps"
+other = "Skip subtitles whose FPS does not match the video"
+
+["subliminal.flag.subtitle_categories"]
+description = "Summary of --subtitle-categories"
+other = "Comma-separated ordered categories from hi, fo, and n"
+
+["subliminal.flag.min_score"]
+description = "Summary of --min-score"
+other = "Minimum match score from 0 to 100"
+
+["subliminal.flag.category_suffix"]
+description = "Summary of --category-suffix"
+other = "Add a category suffix ([hi] or [fo]) to saved filenames"
+
+["subliminal.flag.language_format"]
+description = "Summary of --language-format"
+other = "Language code format in saved subtitle filenames"
+
+["subliminal.flag.max_workers"]
+description = "Summary of --max-workers"
+other = "Maximum provider worker threads, from 1 to 50"
+
+["subliminal.flag.no_archives"]
+description = "Summary of --no-archives"
+other = "Do not scan archives for videos"
+
+["subliminal.flag.use_absolute_path"]
+description = "Summary of --use-absolute-path"
+other = "Whether to resolve paths to absolute paths when guessing metadata"
+
+["subliminal.flag.name"]
+description = "Summary of --name"
+other = "Override name or sed substitution s/pattern/replacement/flags for guessing"
+
+["subliminal.flag.config"]
+description = "Summary of --config"
+other = "Path to a subliminal TOML configuration file"
+
+["subliminal.flag.cache_dir"]
+description = "Summary of --cache-dir"
+other = "Directory holding subliminal cache files"
+
+["subliminal.flag.logfile"]
+description = "Summary of --logfile"
+other = "File path where subliminal appends log output"
+
+["subliminal.flag.logfile_level"]
+description = "Summary of --logfile-level"
+other = "Logging level written to the logfile"
+
+["subliminal.flag.metadata_provider"]
+description = "Summary of --metadata-provider"
+other = "Backend used by the metadata refiner"
+
+["subliminal.flag.addic7ed_allow_searches"]
+description = "Summary of --addic7ed-allow-searches"
+other = "Allow the slower Addic7ed search endpoint"
+
+["subliminal.flag.bsplayer_search_url"]
+description = "Summary of --bsplayer-search-url"
+other = "Override the BSPlayer SOAP endpoint URL"
+
+["subliminal.flag.opensubtitlescom_max_result_pages"]
+description = "Summary of --opensubtitlescom-max-result-pages"
+other = "Maximum OpenSubtitles.com search result pages (0 means unlimited)"
+
+["subliminal.flag.omdb_force"]
+description = "Summary of --omdb-force"
+other = "Refine via OMDb even when an IMDb ID is already known"
+
+["subliminal.flag.tmdb_force"]
+description = "Summary of --tmdb-force"
+other = "Refine via TMDB even when a TMDB ID is already known"
+
+["subliminal.flag.tvdb_force"]
+description = "Summary of --tvdb-force"
+other = "Refine via TVDB even when TVDB IDs are already known"
+
+["subliminal.flag.timeout"]
+description = "Summary of --timeout"
+other = "Maximum time for the subliminal call, such as 120s or 5m (default 120s)"
+
+["subliminal.confirm.cache_clear"]
+description = "Interactive confirmation question before clearing the cache"
+other = "Clear subliminal cache files?"
+
+["subliminal.confirm.overwrite"]
+description = "Interactive confirmation question before overwriting subtitles"
+other = "Overwrite existing subtitle files?"
+
+["subliminal.confirm.cache_dir"]
+description = "Confirmation fact label for cache directory"
+other = "Cache directory"
+
+["subliminal.confirm.files"]
+description = "Confirmation fact label for affected files"
+other = "Files"
+
+["subliminal.confirm.choices"]
+description = "Confirmation choices prompt"
+other = "[y/N]"
+
+["subliminal.confirm.yes"]
+description = "Affirmative answer token for confirmation"
+other = "y"
+
+["subliminal.confirm.required"]
+description = "Error when destructive action lacks --force in non-interactive mode"
+other = "Confirmation is required before modifying or deleting existing files."
+
+["subliminal.confirm.declined"]
+description = "Error when interactive user declines confirmation"
+other = "Action canceled."
+
+["subliminal.confirm.hint"]
+description = "Hint for confirmation required"
+other = "Pass --force to confirm, or run interactively in a terminal."
+
+["subliminal.pending.execute"]
+description = "Pending check message for executing subliminal"
+other = "Subliminal will query providers and write any matching subtitle files during execution."
+
+["subliminal.pending.cache_clear"]
+description = "Pending check message for clearing subliminal cache"
+other = "Existing cache files will be deleted during execution."
+
+["subliminal.pending.confirm"]
+description = "Pending check message when confirmation is needed"
+other = "Confirmation via --force or a terminal prompt is required before modifying existing files."
+
+["subliminal.text.cache_cleared"]
+description = "Human output after clearing cache files"
+one = "Cleared {{.Count}} cache file in {{.Dir}}."
+other = "Cleared {{.Count}} cache files in {{.Dir}}."
+
+["subliminal.text.cache_already_clean"]
+description = "Human output when cache had no files to remove"
+other = "No subliminal cache files found in {{.Dir}}."
+
+["subliminal.text.cache_dry_run"]
+description = "Human output for cache clear dry run"
+one = "Planned cache clear for {{.Dir}} ({{.Count}} existing file)."
+other = "Planned cache clear for {{.Dir}} ({{.Count}} existing files)."
+
+["subliminal.text.download_dry_run"]
+description = "Human output for download dry run"
+one = "Planned subtitle download for {{.Count}} input path."
+other = "Planned subtitle download for {{.Count}} input paths."
+
+["subliminal.text.download_summary"]
+description = "Human output summary for download"
+one = "Downloaded {{.Count}} subtitle (collected {{.Collected}}, ignored {{.Ignored}}, errors {{.Errors}})."
+other = "Downloaded {{.Count}} subtitles (collected {{.Collected}}, ignored {{.Ignored}}, errors {{.Errors}})."
+
+["subliminal.text.download_saved"]
+description = "Human output line for a saved subtitle file"
+other = "Saved {{.Path}}"
+
+["subliminal.warning.provider"]
+description = "Warning message when some providers errored during download"
+other = "Some subtitle providers failed: {{.Providers}}."
+
+["subliminal.warning.provider_hint"]
+description = "Hint for partial provider failures"
+other = "Retry later or select working providers with --provider."
+
+["subliminal.warning.config"]
+description = "Warning message for unused configuration entries"
+other = "Subliminal reported unused configuration entries: {{.Detail}}"
+
+["subliminal.warning.config_hint"]
+description = "Hint for unused configuration entries"
+other = "Remove or correct the unused entries in your subliminal TOML config file."
+
+["subliminal.error.prerequisite"]
+description = "Error when a required program is missing or too old"
+other = "Required program {{.Program}} is missing or too old."
+
+["subliminal.hint.prerequisite"]
+description = "Fallback install hint for a missing prerequisite without a version floor"
+other = "Install {{.Program}} and make sure it is on PATH."
+
+["subliminal.hint.prerequisite_version"]
+description = "Fallback install hint for a missing prerequisite with a minimum version"
+other = "Install {{.Program}} (version {{.Version}} or later) and make sure it is on PATH."
+
+["subliminal.error.usage"]
+description = "Generic usage error message"
+other = "Invalid arguments for {{.Command}}."
+
+["subliminal.error.usage_detail"]
+description = "Usage error with detail"
+other = "Invalid arguments for {{.Command}}: {{.Detail}}"
+
+["subliminal.error.field"]
+description = "Usage error naming one field"
+other = "Invalid value for --{{.Field}}."
+
+["subliminal.hint.usage"]
+description = "Generic usage hint"
+other = "Run ncly describe {{.Command}} to see accepted flags and values."
+
+["subliminal.hint.nul"]
+description = "Hint when an argument holds a NUL byte"
+other = "Remove NUL bytes from arguments and flag values."
+
+["subliminal.hint.integer"]
+description = "Hint when an integer flag is malformed"
+other = "Pass a valid integer value."
+
+["subliminal.hint.language"]
+description = "Hint for invalid --language"
+other = "Pass an IETF language code such as en, fr, or pt-BR."
+
+["subliminal.hint.provider"]
+description = "Hint for invalid provider name"
+other = "Choose a supported provider from ncly describe subliminal download."
+
+["subliminal.hint.refiner"]
+description = "Hint for invalid refiner name"
+other = "Choose a supported refiner from ncly describe subliminal download."
+
+["subliminal.hint.age"]
+description = "Hint for invalid --age"
+other = "Use ordered units w, d, and h, such as 12h or 1w2d."
+
+["subliminal.hint.min_score"]
+description = "Hint for invalid --min-score"
+other = "Pass an integer from 0 to 100."
+
+["subliminal.hint.max_workers"]
+description = "Hint for invalid --max-workers"
+other = "Pass an integer from 1 to 50."
+
+["subliminal.hint.categories"]
+description = "Hint for invalid --subtitle-categories"
+other = "Use a comma-separated list of unique values from hi, fo, and n."
+
+["subliminal.hint.subtitle_format"]
+description = "Hint for invalid --subtitle-format"
+other = "Choose one of srt, ass, ssa, microdvd, mpl2, tmp, or vtt."
+
+["subliminal.hint.language_format"]
+description = "Hint for invalid --language-format"
+other = "Choose one of alpha2, alpha3, alpha3b, alpha3t, or name."
+
+["subliminal.hint.use_absolute_path"]
+description = "Hint for invalid --use-absolute-path"
+other = "Choose one of fallback, always, or never."
+
+["subliminal.hint.name"]
+description = "Hint for invalid --name"
+other = "Pass one static name or one or more s/pattern/replacement/[gi] substitutions."
+
+["subliminal.hint.logfile"]
+description = "Hint for invalid --logfile"
+other = "Pass a regular file path inside an existing directory."
+
+["subliminal.hint.logfile_alias"]
+description = "Hint when --logfile aliases an input or config file"
+other = "Choose a logfile path distinct from video inputs and config files."
+
+["subliminal.hint.logfile_level"]
+description = "Hint for invalid --logfile-level"
+other = "Choose one of DEBUG, INFO, WARNING, ERROR, or CRITICAL."
+
+["subliminal.hint.metadata_provider"]
+description = "Hint for invalid --metadata-provider"
+other = "Choose one of mediainfo, ffmpeg, mkvmerge, or enzyme."
+
+["subliminal.hint.url"]
+description = "Hint for invalid URL flag"
+other = "Pass an http:// or https:// URL."
+
+["subliminal.hint.non_negative"]
+description = "Hint for negative integer flag"
+other = "Pass an integer greater than or equal to 0."
+
+["subliminal.hint.timeout"]
+description = "Hint for invalid --timeout"
+other = "Pass a positive duration up to 1h, such as 90s or 5m."
+
+["subliminal.hint.cache_dir"]
+description = "Hint for invalid --cache-dir"
+other = "Pass a writable directory path whose parent directory exists."
+
+["subliminal.hint.cache_symlink"]
+description = "Hint when a cache DBM file is a symlink"
+other = "Remove symlinked subliminal.dbm entries from the cache directory before running."
+
+["subliminal.hint.paths"]
+description = "Hint for invalid positional paths"
+other = "Pass one or more video files, existing directories, or video names."
+
+["subliminal.hint.broken_symlink"]
+description = "Hint for broken input symlink"
+other = "Fix or remove the broken symlink before running subliminal."
+
+["subliminal.hint.input_type"]
+description = "Hint for non-regular input path"
+other = "Pass regular files or directories only."
+
+["subliminal.hint.symlink_alias"]
+description = "Hint when a subtitle symlink aliases a protected file"
+other = "Remove symlinks in the subtitle directory that point to input or config files."
+
+["subliminal.error.invalid_language"]
+description = "Error when a language code is rejected"
+other = "Invalid subtitle language: {{.Detail}}"
+
+["subliminal.hint.invalid_language"]
+description = "Hint when a language code is rejected"
+other = "Pass a valid IETF language code such as en, fr, es, or pt-BR."
+
+["subliminal.error.invalid_encoding"]
+description = "Error when subtitle encoding is unknown"
+other = "Unknown subtitle encoding: {{.Detail}}"
+
+["subliminal.hint.invalid_encoding"]
+description = "Hint when subtitle encoding is unknown"
+other = "Pass a valid Python codec name such as utf-8 or latin-1, or empty string to keep the original."
+
+["subliminal.error.config_invalid"]
+description = "Error when a subliminal TOML config file is invalid"
+other = "Subliminal configuration file is invalid: {{.Detail}}"
+
+["subliminal.hint.config_invalid"]
+description = "Hint when a subliminal TOML config file is invalid"
+other = "Fix the TOML syntax, section names, and keys in the configuration file."
+
+["subliminal.error.directory_not_found"]
+description = "Error when output directory does not exist"
+other = "Subtitle output directory does not exist: {{.Detail}}"
+
+["subliminal.hint.directory_not_found"]
+description = "Hint when output directory does not exist"
+other = "Create the directory first or pass an existing directory with --directory."
+
+["subliminal.error.video_error"]
+description = "Error when subliminal fails to scan or guess a video path"
+other = "Subliminal could not process {{.Path}}."
+
+["subliminal.hint.video_error"]
+description = "Hint when subliminal fails to scan a video path"
+other = "Use a supported video file or supply a clearer title with --name."
+
+["subliminal.error.provider_failed"]
+description = "Error when subtitle providers failed and no subtitles were downloaded"
+other = "Subtitle providers failed without returning subtitles: {{.Providers}}."
+
+["subliminal.hint.provider_failed"]
+description = "Hint when subtitle providers failed"
+other = "Check network access, credentials in --config, or try another provider with --provider."
+
+["subliminal.error.batch_failed"]
+description = "Top-level error when one or more batch items failed"
+other = "One or more video paths failed during subtitle download."
+
+["subliminal.hint.batch_failed"]
+description = "Hint when one or more batch items failed"
+other = "Inspect each failed entry in results and fix its path or --name override."
+
+["subliminal.error.runtime"]
+description = "Generic runtime error"
+other = "Subliminal failed to complete the operation."
+
+["subliminal.hint.runtime"]
+description = "Generic runtime hint"
+other = "Re-run with --verbose to inspect subliminal diagnostics."
