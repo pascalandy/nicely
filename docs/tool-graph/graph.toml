@@ -127,8 +127,18 @@ command = "sudo pacman -S streamlink"
 [tool.editly]
 kind = "cli"
 collections = ["video"]
-evidence = "list"
-status = "candidate"
+evidence = "list; provider: `ncly editly`"
+status = "distilled"
+provider = "editly"
+access = "open"
+
+[tool.editly.install.macos]
+with = "pnpm"
+command = "pnpm add -g editly"
+
+[tool.editly.install.linux]
+with = "pnpm"
+command = "pnpm add -g editly"
 
 [tool.ffsubsync]
 kind = "cli"
