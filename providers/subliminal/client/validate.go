@@ -39,7 +39,7 @@ func ValidateLanguages(langs []string) error {
 	return nil
 }
 
-// validLanguageTag mirrors babelfish Language.fromietf order: ll[-CC][-Script].
+// validLanguageTag mirrors babelfish Language.fromietf plus trakit's 3-digit scripts (e.g. es-419).
 func validLanguageTag(tag string) bool {
 	if tag == "" {
 		return false
@@ -55,7 +55,7 @@ func validLanguageTag(tag string) bool {
 	if idx < len(parts) && len(parts[idx]) == 2 && allASCII(parts[idx], isLetter) {
 		idx++
 	}
-	if idx < len(parts) && len(parts[idx]) == 4 && allASCII(parts[idx], isLetter) {
+	if idx < len(parts) && ((len(parts[idx]) == 4 && allASCII(parts[idx], isLetter)) || (len(parts[idx]) == 3 && allASCII(parts[idx], isDigit))) {
 		idx++
 	}
 	return idx == len(parts)

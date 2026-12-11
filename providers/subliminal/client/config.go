@@ -11,6 +11,7 @@ import (
 
 type LoadedConfig struct {
 	Path                   string
+	Exists                 bool
 	CacheDir               string
 	Logfile                string
 	Directory              string
@@ -45,7 +46,7 @@ func LoadEffectiveConfig(explicit string) (LoadedConfig, error) {
 		return LoadedConfig{}, nil
 	}
 	if _, err := os.Stat(implicit); errors.Is(err, os.ErrNotExist) {
-		return LoadedConfig{}, nil
+		return LoadedConfig{Path: implicit}, nil
 	}
 	return loadConfigFile(implicit)
 }
@@ -66,7 +67,7 @@ func loadConfigFile(path string) (LoadedConfig, error) {
 	if _, err := toml.Decode(string(data), &parsed); err != nil {
 		return LoadedConfig{}, &ConfigInvalidError{Path: path, Reason: err.Error()}
 	}
-	cfg := LoadedConfig{Path: path}
+	cfg := LoadedConfig{Path: path, Exists: true}
 	for section, raw := range parsed {
 		table, isTable := raw.(map[string]any)
 		if !isTable {

@@ -15,6 +15,7 @@ type CacheClearRequest struct {
 
 type CachePlan struct {
 	ConfigPath    string
+	ConfigExists  bool
 	CacheDir      string
 	ExistingFiles []string
 }
@@ -51,7 +52,7 @@ func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
 	if err != nil {
 		return CachePlan{}, err
 	}
-	return CachePlan{ConfigPath: cfg.Path, CacheDir: resolved, ExistingFiles: existing}, nil
+	return CachePlan{ConfigPath: cfg.Path, ConfigExists: cfg.Exists, CacheDir: resolved, ExistingFiles: existing}, nil
 }
 
 // ClearCache runs subliminal cache --clear-subliminal and removes leftover DBM files.
@@ -60,7 +61,7 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 	if err != nil {
 		return CacheClearResult{}, err
 	}
-	if len(plan.ExistingFiles) == 0 && plan.ConfigPath == "" {
+	if len(plan.ExistingFiles) == 0 && !plan.ConfigExists {
 		return CacheClearResult{
 			CacheDir:     plan.CacheDir,
 			Cleared:      false,

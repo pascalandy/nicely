@@ -204,11 +204,40 @@ func unescapePythonRepr(s string) string {
 				b.WriteByte('\t')
 				i++
 				continue
+			case 'x':
+				if r, ok := parseHexRune(s, i+2, 2); ok {
+					b.WriteRune(r)
+					i += 3
+					continue
+				}
+			case 'u':
+				if r, ok := parseHexRune(s, i+2, 4); ok {
+					b.WriteRune(r)
+					i += 5
+					continue
+				}
+			case 'U':
+				if r, ok := parseHexRune(s, i+2, 8); ok {
+					b.WriteRune(r)
+					i += 9
+					continue
+				}
 			}
 		}
 		b.WriteByte(s[i])
 	}
 	return b.String()
+}
+
+func parseHexRune(s string, start, width int) (rune, bool) {
+	if start+width > len(s) {
+		return 0, false
+	}
+	n, err := strconv.ParseUint(s[start:start+width], 16, 32)
+	if err != nil {
+		return 0, false
+	}
+	return rune(n), true
 }
 
 func parseProviderErrorsLine(line string) (failed, discarded []string, ok bool) {

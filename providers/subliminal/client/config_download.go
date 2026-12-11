@@ -155,8 +155,13 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return &ConfigInvalidError{Path: path, Reason: "invalid download.name"}
 		}
 	case "encoding":
-		_, err := cfgString(path, "download.encoding", val)
-		return err
+		s, err := cfgString(path, "download.encoding", val)
+		if err != nil {
+			return err
+		}
+		if err := ValidateEncoding(s); err != nil {
+			return &ConfigInvalidError{Path: path, Reason: "invalid download.encoding"}
+		}
 	case "ignore_subtitles", "path":
 		_, err := cfgStringSlice(path, "download."+key, val)
 		return err

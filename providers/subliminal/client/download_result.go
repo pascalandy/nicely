@@ -28,6 +28,28 @@ func snapshotAllDirs(plan DownloadPlan) (map[snapKey]map[string]fileSnap, error)
 	return snaps, nil
 }
 
+// cleanupEmptyNewSubtitles removes 0-byte orphan subtitles created during a failed save.
+func cleanupEmptyNewSubtitles(plan DownloadPlan, before map[snapKey]map[string]fileSnap) {
+	after, err := snapshotAllDirs(plan)
+	if err != nil {
+		return
+	}
+	for key, files := range after {
+		prev := before[key]
+		for path, snap := range files {
+			if snap.size != 0 {
+				continue
+			}
+			if _, existed := prev[path]; existed {
+				continue
+			}
+			if info, lErr := os.Lstat(path); lErr == nil && info.Mode().IsRegular() {
+				_ = os.Remove(path)
+			}
+		}
+	}
+}
+
 func buildDownloadResult(
 	plan DownloadPlan,
 	parsed ParsedDownload,

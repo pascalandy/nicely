@@ -142,7 +142,14 @@ func TestLiveDownload(t *testing.T) {
 
 	// Failure paths: invalid language, invalid encoding, missing directory, invalid config.
 	r.fail(t, false, client.CodeInvalidLanguage, 2, "download", "-l", "zz", "-p", "gestdown", "-R", "ALL", "-d", outDir, "--cache-dir", r.cacheDir, video)
+	beforeSub, err := os.ReadFile(savedPath)
+	if err != nil {
+		t.Fatal(err)
+	}
 	r.fail(t, false, client.CodeInvalidEncoding, 2, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "--force", "-e", "not-a-real-encoding", "-d", outDir, "--cache-dir", r.cacheDir, video)
+	if afterSub, err := os.ReadFile(savedPath); err != nil || string(afterSub) != string(beforeSub) {
+		t.Fatalf("invalid encoding modified existing subtitle: len before=%d after=%d err=%v", len(beforeSub), len(afterSub), err)
+	}
 	r.fail(t, false, client.CodeDirectoryNotFound, 2, "download", "-l", "en", "-p", "gestdown", "-R", "ALL", "-d", filepath.Join(r.dir, "nope"), "--cache-dir", r.cacheDir, video)
 	badKeyCfg := filepath.Join(r.dir, "badkey.toml")
 	if err := os.WriteFile(badKeyCfg, []byte("[download]\nbogus_key = 1\n"), 0o600); err != nil {

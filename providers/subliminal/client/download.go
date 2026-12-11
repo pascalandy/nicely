@@ -195,6 +195,7 @@ func (c *Client) Download(ctx context.Context, req DownloadRequest) (DownloadRes
 	}
 	raw, configWarnings, err := c.invoke(ctx, args, req.Timeout, firstInput)
 	if err != nil {
+		cleanupEmptyNewSubtitles(plan, beforeSnaps)
 		return DownloadResult{}, err
 	}
 	parsed, err := ParseDownloadOutput(raw.stdout)

@@ -26,7 +26,6 @@ commands = ["subliminal download"]
 code = "SUBLIMINAL_INVALID_ENCODING"
 exit = 2
 commands = ["subliminal download"]
-modes = ["run"]
 
 [[errors]]
 code = "SUBLIMINAL_CONFIG_INVALID"

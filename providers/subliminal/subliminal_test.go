@@ -144,6 +144,7 @@ func TestDryRunParityRejectsInvalidInputs(t *testing.T) {
 		wantCode contract.Code
 	}{
 		{"bad-lang", map[string]string{"dry-run": "true"}, map[string][]string{"language": {"notalang"}}, client.CodeInvalidLanguage},
+		{"bad-encoding", map[string]string{"dry-run": "true", "encoding": "not-a-real-encoding"}, map[string][]string{"language": {"en"}}, client.CodeInvalidEncoding},
 		{"bad-age", map[string]string{"dry-run": "true", "age": "99z"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
 		{"bad-score", map[string]string{"dry-run": "true", "min-score": "101"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
 		{"bad-workers", map[string]string{"dry-run": "true", "max-workers": "0"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},

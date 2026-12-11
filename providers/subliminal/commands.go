@@ -172,6 +172,9 @@ func (r *request) downloadOutcome(res client.DownloadResult) contract.Outcome {
 			"saved_files": it.SavedFiles,
 			"subtitles":   it.Subtitles,
 		}
+		for _, saved := range it.SavedFiles {
+			r.print(p.T("subliminal.text.download_saved", fields{"Path": display(saved)}))
+		}
 		if it.Error != nil {
 			anyFailed = true
 			items[i] = contract.Item{
@@ -181,9 +184,6 @@ func (r *request) downloadOutcome(res client.DownloadResult) contract.Outcome {
 			continue
 		}
 		items[i] = contract.Item{Data: itemData}
-		for _, saved := range it.SavedFiles {
-			r.print(p.T("subliminal.text.download_saved", fields{"Path": display(saved)}))
-		}
 	}
 	failedProviders := res.FailedProviders
 	if failedProviders == nil {

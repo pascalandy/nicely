@@ -42,6 +42,11 @@ func validateDownloadOptions(req DownloadRequest) error {
 	if err := ValidateAge(req.Age); err != nil {
 		return err
 	}
+	if req.EncodingSet {
+		if err := ValidateEncoding(req.Encoding); err != nil {
+			return err
+		}
+	}
 	if err := ValidateEnum("subtitle-format", req.SubtitleFormat, "subtitle_format", validSubtitleFormats); err != nil {
 		return err
 	}
