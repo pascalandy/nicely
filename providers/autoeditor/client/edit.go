@@ -4,7 +4,6 @@ import (
 	"context"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 )
@@ -225,7 +224,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 			clipNames = append(clipNames, entry.Name())
 		}
 	}
-	slices.Sort(clipNames)
+	sortClipSequenceNames(target.Base, clipNames)
 	if len(clipNames) == 0 {
 		return ClipSequenceResult{}, &RuntimeError{Reason: "auto-editor produced no clip sequence files"}
 	}

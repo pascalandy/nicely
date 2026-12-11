@@ -85,9 +85,11 @@ var stderrPatterns = []struct {
 	{func(s string) bool {
 		return strings.HasPrefix(s, "Error! Unknown parameter:") || strings.HasPrefix(s, "Error! --export: expected 'key=value'")
 	}, usageWith("export-attr", "export_attr")},
-	// intake.toml: invalid sample rate range or unit experiments.
+	// intake.toml: invalid sample rate range, unit, or codec-disallowed sample rate experiments.
 	{func(s string) bool {
-		return strings.HasPrefix(s, "Error! Samplerate must be in range") || strings.HasPrefix(s, "Error! Unknown unit:")
+		return strings.HasPrefix(s, "Error! Samplerate must be in range") ||
+			strings.HasPrefix(s, "Error! Unknown unit:") ||
+			(strings.HasPrefix(s, "Error! samplerate ") && strings.Contains(s, " not allowed for "))
 	}, usageWith("sample-rate", "sample_rate")},
 	// intake.toml: invalid marker color experiment.
 	{func(s string) bool { return strings.HasPrefix(s, "Error! --marker color must be one of:") }, usageWith("marker", "marker")},

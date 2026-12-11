@@ -145,6 +145,9 @@ func TestLiveEditJobs(t *testing.T) {
 	if len(audInfo.Video) != 0 || len(audInfo.Audio) == 0 {
 		t.Fatalf("expected audio-only output, got %#v", audInfo)
 	}
+
+	// Codec-disallowed sample rate maps to USAGE_INVALID (exit 2) rather than RUNTIME.
+	r.fail(t, "USAGE_INVALID", 2, "edit", clip, "--output", r.path("bad_sr.mp4"), "--sample-rate", "500")
 }
 
 func assertValidMedia(t *testing.T, r liveRun, path string) client.MediaInfo {

@@ -62,6 +62,7 @@ func TestMapExitPatternsAndFallback(t *testing.T) {
 		{"bad anorm", 1, "Error! Unknown audio norm: bogus\n", string(contract.UsageInvalid)},
 		{"bad codec", 1, "Error! Encoder not found: bogus\n", string(contract.UsageInvalid)},
 		{"bad sample rate range", 1, "Error! Samplerate must be in range [100, 768000]: '44.1'\n", string(contract.UsageInvalid)},
+		{"bad sample rate codec", 1, "Error! samplerate '500' not allowed for aac.\n", string(contract.UsageInvalid)},
 		{"bad sample rate unit", 1, "Error! Unknown unit: 'k'\n", string(contract.UsageInvalid)},
 		{"bad marker color", 1, "Error! --marker color must be one of: blue, red; got 'bogus'\n", string(contract.UsageInvalid)},
 		{"got option", 1, "Error! --margin needs argument, got option: --foo\n", string(contract.UsageInvalid)},

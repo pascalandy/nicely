@@ -141,19 +141,34 @@ func validateAudioNormalize(value string) error {
 
 func validatePositiveRational(name, hintKey, value string) error {
 	if numStr, denStr, isFrac := strings.Cut(value, "/"); isFrac {
-		num, nErr := strconv.ParseFloat(numStr, 64)
-		den, dErr := strconv.ParseFloat(denStr, 64)
-		if nErr != nil || dErr != nil || num <= 0 || den <= 0 ||
-			math.IsNaN(num) || math.IsNaN(den) || math.IsInf(num, 0) || math.IsInf(den, 0) {
+		num, nOK := parsePlainPositiveDecimal(numStr)
+		den, dOK := parsePlainPositiveDecimal(denStr)
+		if !nOK || !dOK || num <= 0 || den <= 0 {
 			return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a finite positive number or fraction"}
 		}
 		return nil
 	}
-	n, err := strconv.ParseFloat(value, 64)
-	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) || n <= 0 {
+	if _, ok := parsePlainPositiveDecimal(value); !ok {
 		return &UsageError{Name: name, HintKey: hintKey, Reason: name + " must be a finite positive number"}
 	}
 	return nil
+}
+
+func parsePlainPositiveDecimal(raw string) (float64, bool) {
+	if raw == "" {
+		return 0, false
+	}
+	for i := range len(raw) {
+		switch raw[i] {
+		case '_', 'x', 'X', 'p', 'P', ' ', '\t', '\r', '\n':
+			return 0, false
+		}
+	}
+	n, err := strconv.ParseFloat(raw, 64)
+	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) || n <= 0 {
+		return 0, false
+	}
+	return n, true
 }
 
 func validateCommaCount(name, value string, want int) error {

@@ -36,6 +36,12 @@ func TestDryRunValidationParity(t *testing.T) {
 		{"bad-scale", "edit", []string{f.input}, map[string]string{"output": f.out, "scale": "0"}, nil, contract.UsageInvalid},
 		{"bad-fps", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "0"}, nil, contract.UsageInvalid},
 		{"bad-fps-inf", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "inf/1"}, nil, contract.UsageInvalid},
+		{"bad-fps-hex", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "0x1p4"}, nil, contract.UsageInvalid},
+		{"bad-fps-underscore", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "1_0"}, nil, contract.UsageInvalid},
+		{"bad-fps-frac-hex", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "0x1p4/1"}, nil, contract.UsageInvalid},
+		{"bad-fps-frac-underscore", "edit", []string{f.input}, map[string]string{"output": f.out, "frame-rate": "30/1_0"}, nil, contract.UsageInvalid},
+		{"bad-levels-tb-hex", "levels", []string{f.input}, map[string]string{"timebase": "0x1p4"}, nil, contract.UsageInvalid},
+		{"bad-levels-tb-underscore", "levels", []string{f.input}, map[string]string{"timebase": "1_0"}, nil, contract.UsageInvalid},
 		{"bad-sample-rate-range", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "44.1"}, nil, contract.UsageInvalid},
 		{"bad-sample-rate-unit", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "48k"}, nil, contract.UsageInvalid},
 		{"bad-sample-rate-exp", "edit", []string{f.input}, map[string]string{"output": f.out, "sample-rate": "1e5"}, nil, contract.UsageInvalid},
@@ -73,7 +79,9 @@ func TestDryRunValidationParity(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			call := testCall(t, tc.sub, tc.args...)
-			call.Flags["dry-run"] = "true"
+			if tc.sub != "levels" {
+				call.Flags["dry-run"] = "true"
+			}
 			for k, v := range tc.flags {
 				call.Flags[k] = v
 			}
@@ -81,6 +89,16 @@ func TestDryRunValidationParity(t *testing.T) {
 				call.Lists[k] = v
 			}
 			assertCore(t, runTestCall(t, call), tc.code, 2)
+		})
+	}
+
+	for _, validFPS := range []string{"1e1", "+30", ".5", "30.", "30/1.5"} {
+		t.Run("valid-fps-"+validFPS, func(t *testing.T) {
+			call := testCall(t, "edit", f.input)
+			call.Flags["dry-run"] = "true"
+			call.Flags["output"] = f.out
+			call.Flags["frame-rate"] = validFPS
+			assertCore(t, runTestCall(t, call), "", 0)
 		})
 	}
 }
