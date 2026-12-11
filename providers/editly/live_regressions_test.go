@@ -25,8 +25,12 @@ func TestLiveRegressionsGuardsAndCleanup(t *testing.T) {
 		t.Fatalf("-f modified existing output")
 	}
 
-	// Reject multi-file container extension .m3u8 and multiline title text.
+	// Reject incompatible containers (.m3u8, .webm), mixed-case aliases, and multiline title text.
 	r.editlyFail(t, nil, "USAGE_INVALID", 2, "compose", "title:HLS", "--output", r.path("out.m3u8"))
+	r.editlyFail(t, nil, "USAGE_INVALID", 2, "compose", "title:WebM", "--output", r.path("out.webm"), "--dry-run")
+	r.editlyFail(t, nil, "USAGE_INVALID", 2, "compose", "title:WebM", "--output", r.path("out.webm"))
+	r.editlyFail(t, nil, "EDITLY_INVALID_TRANSITION", 2, "compose", "title:A", "title:B", "--transition-name", "Random", "--output", r.path("mix.mp4"), "--dry-run")
+	r.editlyFail(t, nil, "EDITLY_INVALID_TRANSITION", 2, "compose", "title:A", "title:B", "--transition-name", "Random", "--output", r.path("mix.mp4"))
 	r.editlyFail(t, nil, "USAGE_INVALID", 2, "compose", "title:Line1\nLine2", "--output", r.path("nl.mp4"), "--dry-run")
 	r.editlyFail(t, nil, "USAGE_INVALID", 2, "compose", "title:Line1\nLine2", "--output", r.path("nl.mp4"))
 

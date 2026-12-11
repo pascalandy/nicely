@@ -310,7 +310,7 @@ other = "Ensure the parent directory of --output exists and has no broken symlin
 
 ["editly.hint.output_extension"]
 description = "Hint when an output path lacks a supported media extension."
-other = "Use a supported single-file extension: .mp4, .m4v, .mov, .mkv, .webm, .gif, or .avi."
+other = "Use a supported single-file extension: .mp4, .m4v, .mov, .mkv, .gif, or .avi."
 
 ["editly.hint.distinct_input_output"]
 description = "Hint when input and output paths resolve to the same file."
@@ -351,3 +351,7 @@ other = "editly failed while rendering the video: {{.Detail}}"
 ["editly.hint.runtime"]
 description = "Generic runtime error hint."
 other = "Re-run with --editly-verbose to include the editly or ffmpeg error line."
+
+["editly.hint.runtime_verbose"]
+description = "Runtime error hint when --editly-verbose already surfaced the diagnostic line."
+other = "Check the editly or ffmpeg error above and verify your inputs and options."

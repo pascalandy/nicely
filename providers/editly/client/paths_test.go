@@ -81,6 +81,7 @@ func TestResolveOutputTargetAndSymlinkSafety(t *testing.T) {
 	for _, bad := range []string{
 		"-",
 		filepath.Join(dir, "noext"),
+		filepath.Join(dir, "out.webm"),
 		filepath.Join(dir, "playlist.m3u8"),
 		filepath.Join(dir, "frames.txt"),
 		filepath.Join(dir, "missing", "out.mp4"),
@@ -113,5 +114,8 @@ func TestValidateComposeClipsAndTransitions(t *testing.T) {
 		}
 	}
 	assertCode(t, ValidateTransitionName("not_a_real_transition"), CodeInvalidTransition)
+	assertCode(t, ValidateTransitionName("Random"), CodeInvalidTransition)
+	assertCode(t, ValidateTransitionName("DUMMY"), CodeInvalidTransition)
+	assertCode(t, ValidateTransitionName("Directional-Left"), CodeInvalidTransition)
 	assertCode(t, ValidateTransitionName("-fade"), string(contract.UsageInvalid))
 }

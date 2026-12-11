@@ -204,7 +204,7 @@ func readSpecFile(path string) ([]byte, error) {
 
 func inspectDefaults(root map[string]any, spec *InspectedSpec) error {
 	val, found := root["defaults"]
-	if !found || val == nil {
+	if !found {
 		return nil
 	}
 	defs, ok := val.(map[string]any)
@@ -270,7 +270,7 @@ func inspectDefaultLayerFields(obj map[string]any, spec *InspectedSpec) error {
 
 func inspectAudioTracks(root map[string]any, spec *InspectedSpec) error {
 	val, found := root["audioTracks"]
-	if !found || val == nil {
+	if !found {
 		return nil
 	}
 	tracks, ok := val.([]any)

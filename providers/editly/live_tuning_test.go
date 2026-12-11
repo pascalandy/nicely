@@ -16,7 +16,7 @@ func TestLiveTuningTransitionAndTiming(t *testing.T) {
 	bluePNG := r.makeColorPNG(t, "blue.png", "blue")
 	redPNG := r.makeColorPNG(t, "red.png", "red")
 
-	// Transition name on compose visibly changes mid-transition pixels (fade blends, dummy cuts).
+	// Transition name on compose deterministically selects dummy vs fade (never random fallback).
 	fadeOut := r.path("tr-fade.mp4")
 	r.editlyOK(t, nil, "compose", bluePNG, redPNG,
 		"--output", fadeOut, "--transition-name", "fade", "--transition-duration", "1",
@@ -25,8 +25,13 @@ func TestLiveTuningTransitionAndTiming(t *testing.T) {
 	r.editlyOK(t, nil, "compose", bluePNG, redPNG,
 		"--output", dummyOut, "--transition-name", "dummy", "--transition-duration", "1",
 		"--clip-duration", "2", "--fast")
-	if r.frameHashAt(t, fadeOut, "1.3") == r.frameHashAt(t, dummyOut, "1.3") {
-		t.Fatalf("--transition-name fade and dummy produced identical mid-transition frame at 1.3s")
+	dummyStart := r.frameHashAt(t, dummyOut, "0.5")
+	dummyBefore := r.frameHashAt(t, dummyOut, "1.3")
+	dummyAfter := r.frameHashAt(t, dummyOut, "1.7")
+	dummyEnd := r.frameHashAt(t, dummyOut, "2.5")
+	fadeMid := r.frameHashAt(t, fadeOut, "1.3")
+	if dummyStart == dummyEnd || dummyBefore != dummyStart || dummyAfter != dummyEnd || fadeMid == dummyStart || fadeMid == dummyEnd {
+		t.Fatalf("--transition-name check failed: dummy=(%s,%s,%s,%s) fadeMid=%s", dummyStart, dummyBefore, dummyAfter, dummyEnd, fadeMid)
 	}
 
 	// Render with --transition-name and --font-path preserves sibling spec defaults.

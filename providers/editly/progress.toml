@@ -114,7 +114,7 @@ use = "set default transition overlap duration in seconds"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:53"
+evidence = "providers/editly/live_tuning_test.go:58"
 
 [[jobs]]
 id = "tuning-clip-duration"
@@ -126,7 +126,7 @@ use = "set default duration in seconds for image and title clips"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:63"
+evidence = "providers/editly/live_tuning_test.go:68"
 
 [[jobs]]
 id = "tuning-width"
@@ -138,7 +138,7 @@ use = "set output video width in pixels"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:75"
+evidence = "providers/editly/live_tuning_test.go:80"
 
 [[jobs]]
 id = "tuning-height"
@@ -150,7 +150,7 @@ use = "set output video height in pixels"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:81"
+evidence = "providers/editly/live_tuning_test.go:86"
 
 [[jobs]]
 id = "tuning-fps"
@@ -162,7 +162,7 @@ use = "set output video frame rate in frames per second"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:88"
+evidence = "providers/editly/live_tuning_test.go:93"
 
 [[jobs]]
 id = "tuning-loop-audio"
@@ -174,7 +174,7 @@ use = "loop the background audio track to cover video length"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:104"
+evidence = "providers/editly/live_tuning_test.go:109"
 
 [[jobs]]
 id = "tuning-keep-source-audio"
@@ -186,7 +186,7 @@ use = "preserve source audio tracks from input video clips"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:113"
+evidence = "providers/editly/live_tuning_test.go:118"
 
 [[jobs]]
 id = "tuning-output-volume"
@@ -198,7 +198,7 @@ use = "adjust final mixed audio output volume"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:123"
+evidence = "providers/editly/live_tuning_test.go:128"
 
 [[jobs]]
 id = "tuning-allow-remote-requests"
@@ -210,7 +210,7 @@ use = "allow http and https media URLs in clips and specs"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:155"
+evidence = "providers/editly/live_tuning_test.go:160"
 
 [[jobs]]
 id = "tuning-fast"
@@ -222,7 +222,7 @@ use = "render a quick low-resolution 15fps preview"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:161"
+evidence = "providers/editly/live_tuning_test.go:166"
 
 [[jobs]]
 id = "tuning-verbose"
@@ -234,7 +234,7 @@ use = "enable detailed editly frame and ffmpeg diagnostic logging"
 status = "tested"
 owner = "gemini-4-neon"
 tool_version = "0.14.2"
-evidence = "providers/editly/live_tuning_test.go:167"
+evidence = "providers/editly/live_tuning_test.go:172"
 
 # --- Out-of-scope tool upkeep and short flag aliases ---
 

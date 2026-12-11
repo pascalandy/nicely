@@ -1,6 +1,9 @@
 package client
 
-import "maps"
+import (
+	"errors"
+	"maps"
+)
 
 var allowedLayerTypes = map[string]bool{
 	"video":            true,
@@ -134,6 +137,11 @@ func inspectLayer(layerIn map[string]any, spec *InspectedSpec) error {
 	if err := inspectMixVolume(layer); err != nil {
 		return err
 	}
+	if layerType == "audio" || layerType == "detached-audio" {
+		if err := inspectTrackLoop(layer); err != nil {
+			return err
+		}
+	}
 	return inspectCutAndStart(layer)
 }
 
@@ -190,10 +198,14 @@ func inspectTransitionObj(val any) error {
 	}
 	if nameVal, exists := obj["name"]; exists && nameVal != nil {
 		nameStr, ok := nameVal.(string)
-		if !ok {
-			return &InvalidSpecError{Reason: "transition name must be a string"}
+		if !ok || nameStr == "" {
+			return &InvalidSpecError{Reason: "transition name must be a non-empty string"}
 		}
 		if err := ValidateTransitionName(nameStr); err != nil {
+			var usage *UsageError
+			if errors.As(err, &usage) {
+				return &InvalidSpecError{Reason: usage.Reason}
+			}
 			return err
 		}
 	}

@@ -22,6 +22,10 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 	customArgsSpec := writeSpec("custom-args.json5", `{ customOutputArgs: ['-i', 'http://evil'], clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 	mixVolSpec := writeSpec("mixvol.json5", `{ clips: [{ duration: 1, layers: [{ type: 'audio', path: '`+env.img+`', mixVolume: '1,aeval=0' }] }] }`)
 	badTransSpec := writeSpec("badtr.json5", `{ defaults: { transition: { name: 'bogus_shader' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	loopTrueSpec := writeSpec("loop-true.json5", `{ audioTracks: [{ path: '`+env.img+`', loop: true }], clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	nullDefsSpec := writeSpec("null-defs.json5", `{ defaults: null, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	nullTracksSpec := writeSpec("null-tracks.json5", `{ audioTracks: null, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
+	emptyTrSpec := writeSpec("empty-tr.json5", `{ defaults: { transition: { name: '' } }, clips: [{ duration: 1, layers: [{ type: 'title', text: 'A' }] }] }`)
 
 	cases := []struct {
 		name  string
@@ -33,9 +37,17 @@ func TestDryRunParityForNewGuardsAndShorthands(t *testing.T) {
 		{"multiline title", "compose", []string{"title:Line1\nLine2"}, map[string]string{"output": env.out}, contract.UsageInvalid},
 		{"uppercase remote image", "compose", []string{"https://example.com/A.PNG"}, map[string]string{"output": env.out, "allow-remote-requests": "true"}, contract.UsageInvalid},
 		{"unknown transition flag", "compose", []string{env.img}, map[string]string{"output": env.out, "transition-name": "not_a_real_transition"}, client.CodeInvalidTransition},
+		{"mixed-case Random alias", "compose", []string{env.img}, map[string]string{"output": env.out, "transition-name": "Random"}, client.CodeInvalidTransition},
+		{"mixed-case DUMMY alias", "compose", []string{env.img}, map[string]string{"output": env.out, "transition-name": "DUMMY"}, client.CodeInvalidTransition},
+		{"mixed-case Directional-Left alias", "compose", []string{env.img}, map[string]string{"output": env.out, "transition-name": "Directional-Left"}, client.CodeInvalidTransition},
+		{"webm output rejected", "compose", []string{env.img}, map[string]string{"output": filepath.Join(env.dir, "out.webm")}, contract.UsageInvalid},
 		{"m3u8 output rejected", "compose", []string{env.img}, map[string]string{"output": filepath.Join(env.dir, "out.m3u8")}, contract.UsageInvalid},
 		{"customOutputArgs rejected", "render", []string{customArgsSpec}, map[string]string{"output": env.out}, contract.UsageInvalid},
 		{"mixVolume injection rejected", "render", []string{mixVolSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"audioTracks loop true rejected", "render", []string{loopTrueSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"defaults null rejected", "render", []string{nullDefsSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"audioTracks null rejected", "render", []string{nullTracksSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
+		{"empty transition name in spec", "render", []string{emptyTrSpec}, map[string]string{"output": env.out}, client.CodeInvalidSpec},
 		{"unknown transition in spec", "render", []string{badTransSpec}, map[string]string{"output": env.out}, client.CodeInvalidTransition},
 	}
 	for _, tc := range cases {
@@ -86,6 +98,9 @@ func TestRuntimeVerboseDetailAndMissingFileFallback(t *testing.T) {
 	assertVerdict(t, vOut, contract.Runtime, 1)
 	if !bytes.Contains([]byte(vOut.Errors[0].Message), []byte("ffmpeg mux error")) {
 		t.Fatalf("verbose runtime error omitted diagnostic detail: %q", vOut.Errors[0].Message)
+	}
+	if bytes.Contains([]byte(vOut.Errors[0].Hint), []byte("--editly-verbose")) {
+		t.Fatalf("verbose runtime hint redundantly suggests --editly-verbose: %q", vOut.Errors[0].Hint)
 	}
 
 	// Missing file without a reported path must not blame Args[0].

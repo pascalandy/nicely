@@ -246,7 +246,7 @@ func parseSummary(stdout []byte, keepVerbose bool) (renderSummary, error) {
 	}
 	if keepVerbose && len(lines) > 0 {
 		if len(lines) > maxVerboseKeep {
-			summary.verbose = append([]string{}, lines[:maxVerboseKeep]...)
+			summary.verbose = append([]string{}, lines[len(lines)-maxVerboseKeep:]...)
 		} else {
 			summary.verbose = lines
 		}

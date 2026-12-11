@@ -2,14 +2,18 @@ package client
 
 import "strings"
 
-// knownTransitions lists editly 0.14.2 built-in aliases and gl-transitions 1.76.1 shaders (lowercase).
-var knownTransitions = map[string]bool{
-	"random":                    true,
-	"dummy":                     true,
-	"directional-left":          true,
-	"directional-right":         true,
-	"directional-up":            true,
-	"directional-down":          true,
+// exactTransitionAliases lists editly 0.14.2 case-sensitive built-in transition aliases.
+var exactTransitionAliases = map[string]bool{
+	"random":            true,
+	"dummy":             true,
+	"directional-left":  true,
+	"directional-right": true,
+	"directional-up":    true,
+	"directional-down":  true,
+}
+
+// knownGLTransitions lists gl-transitions 1.76.1 shaders matched case-insensitively by editly.
+var knownGLTransitions = map[string]bool{
 	"advancedmosaic":            true,
 	"blockdissolve":             true,
 	"bookflip":                  true,
@@ -146,8 +150,8 @@ func ValidateTransitionName(name string) error {
 	if _, dash := strings.CutPrefix(name, "-"); dash {
 		return &UsageError{Name: "transition-name", HintKey: "transition_name", Reason: "transition-name cannot start with -"}
 	}
-	if !knownTransitions[strings.ToLower(name)] {
-		return &InvalidTransitionError{Name: name, Reason: "unknown editly transition name " + name}
+	if exactTransitionAliases[name] || knownGLTransitions[strings.ToLower(name)] {
+		return nil
 	}
-	return nil
+	return &InvalidTransitionError{Name: name, Reason: "unknown editly transition name " + name}
 }

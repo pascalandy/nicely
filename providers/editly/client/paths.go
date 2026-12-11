@@ -7,15 +7,14 @@ import (
 	"strings"
 )
 
-// allowedOutputExts limits outputs to single-file video and GIF containers.
+// allowedOutputExts limits outputs to single-file H.264 video and GIF containers.
 var allowedOutputExts = map[string]bool{
-	".mp4":  true,
-	".m4v":  true,
-	".mov":  true,
-	".mkv":  true,
-	".webm": true,
-	".gif":  true,
-	".avi":  true,
+	".mp4": true,
+	".m4v": true,
+	".mov": true,
+	".mkv": true,
+	".gif": true,
+	".avi": true,
 }
 
 // OutputTarget holds the raw and symlink-resolved destination metadata.

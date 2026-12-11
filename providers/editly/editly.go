@@ -256,7 +256,7 @@ func (r *request) failure(err error) contract.Outcome {
 	}
 	var rtErr *client.RuntimeError
 	if errors.As(err, &rtErr) && r.common.Verbose && rtErr.DetailText != "" {
-		return r.problem(contract.Runtime, "editly.error.runtime_detail", "editly.hint.runtime", fields{"Detail": i18n.Clip(rtErr.DetailText)})
+		return r.problem(contract.Runtime, "editly.error.runtime_detail", "editly.hint.runtime_verbose", fields{"Detail": i18n.Clip(rtErr.DetailText)})
 	}
 	return r.problem(contract.Runtime, "editly.error.runtime", "editly.hint.runtime", nil)
 }
