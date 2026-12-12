@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 )
 
 type module struct {
@@ -81,15 +82,34 @@ func checkModules(ctx context.Context, root string) error {
 }
 
 func packages(ctx context.Context, root string) ([]pkg, error) {
+	type result struct {
+		data []byte
+		err  error
+	}
+	moduleList := modules()
+	results := make([]result, len(moduleList))
+	var wg sync.WaitGroup
+	for i, m := range moduleList {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			dir := repositoryPath(root, m.dir)
+			args := append([]string{
+				"go", "list", "-deps", "-test",
+				"-json=Dir,ImportPath,ForTest,Imports,TestImports,XTestImports,GoFiles,CgoFiles,TestGoFiles,XTestGoFiles,Error",
+			}, m.patterns...)
+			data, err := output(ctx, dir, args...)
+			results[i] = result{data, err}
+		}()
+	}
+	wg.Wait()
 	var all []pkg
-	for _, m := range modules() {
-		dir := repositoryPath(root, m.dir)
-		args := append([]string{"go", "list", "-deps", "-test", "-json"}, m.patterns...)
-		data, err := output(ctx, dir, args...)
-		if err != nil {
-			return nil, err
+	for i, m := range moduleList {
+		if results[i].err != nil {
+			return nil, results[i].err
 		}
-		decoder := json.NewDecoder(bytes.NewReader(data))
+		dir := repositoryPath(root, m.dir)
+		decoder := json.NewDecoder(bytes.NewReader(results[i].data))
 		for {
 			var p metadata
 			if err := decoder.Decode(&p); err == io.EOF {
