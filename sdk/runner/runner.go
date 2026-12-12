@@ -151,6 +151,7 @@ func Run(ctx context.Context, p Program) (Result, error) {
 	}()
 	var result Result
 	var descendants sync.WaitGroup
+	tree := platform.Track(os.Getpid())
 	o := policyOf(p)
 	for at := running; at != done; {
 		var e event
@@ -182,12 +183,12 @@ func Run(ctx context.Context, p Program) (Result, error) {
 			}
 		case stopping:
 			cleanupEnds := time.Now().Add(Cleanup)
-			signalTree(result.Signal, 0)
-			waitCleanup(waited, cmd.Process.Pid, cleanupEnds, p.CleanupReserve)
-			descendants.Go(func() { stopDescendants(cleanupEnds) })
+			signalTree(tree, result.Signal, 0)
+			waitCleanup(tree, waited, cmd.Process.Pid, cleanupEnds, p.CleanupReserve)
+			descendants.Go(func() { stopDescendants(tree, cleanupEnds) })
 			e = cleaned
 		case killing:
-			signalTree(syscall.SIGKILL, 0)
+			signalTree(tree, syscall.SIGKILL, 0)
 			<-waited
 			drain(streams, time.Now())
 			e = killed
@@ -199,7 +200,7 @@ func Run(ctx context.Context, p Program) (Result, error) {
 			e = drained
 		case reading:
 			drain(streams, limitEnds)
-			signalTree(syscall.SIGKILL, 0)
+			signalTree(tree, syscall.SIGKILL, 0)
 			e = drained
 		}
 		m := next(at, e, o)
@@ -230,42 +231,16 @@ func endOf(ctx context.Context) event {
 // within a millisecond. A signal that arrives later changes nothing.
 const signalSettle = 25 * time.Millisecond
 
-// stopDescendants waits until no descendant of ncly runs, and sends SIGKILL
-// to those that still run once cleanup ends.
-func stopDescendants(cleanupEnds time.Time) {
-	for len(platform.Descendants(os.Getpid())) > 0 {
-		if time.Now().After(cleanupEnds) {
-			signalTree(syscall.SIGKILL, 0)
-			return
-		}
-		time.Sleep(50 * time.Millisecond)
-	}
-}
-
 // Stop sends sig to every descendant of ncly, then waits until none runs,
 // and sends SIGKILL to those that still run once cleanup ends, as
 // Cancellation in contract.md defines. It reaches a program that starts
 // outside Run, such as the security program that go-keyring starts on
 // macOS, so a command that a signal ends while it waits for one calls it.
 func Stop(sig os.Signal) {
+	tree := platform.Track(os.Getpid())
 	cleanupEnds := time.Now().Add(Cleanup)
-	signalTree(sig, 0)
-	stopDescendants(cleanupEnds)
-}
-
-// signalTree sends sig to every descendant of ncly except keep, when nonzero.
-func signalTree(sig os.Signal, keep int) {
-	for _, pid := range platform.Descendants(os.Getpid()) {
-		if pid == keep {
-			continue
-		}
-		if process, err := os.FindProcess(pid); err == nil {
-			_ = process.Signal(sig)
-			// On Linux, FindProcess opens a pidfd that only Release or the
-			// garbage collector closes.
-			_ = process.Release()
-		}
-	}
+	signalTree(tree, sig, 0)
+	stopDescendants(tree, cleanupEnds)
 }
 
 func exitCode(state *os.ProcessState) int {

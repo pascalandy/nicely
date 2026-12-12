@@ -13,11 +13,17 @@ func processes() ([]process, error) {
 	}
 	table := make([]process, 0, len(procs))
 	for _, p := range procs {
-		table = append(table, process{pid: int(p.Proc.P_pid), ppid: int(p.Eproc.Ppid), zombie: p.Proc.P_stat == zombie})
+		table = append(table, process{
+			pid:    int(p.Proc.P_pid),
+			ppid:   int(p.Eproc.Ppid),
+			start:  processStart{sec: int64(p.Proc.P_starttime.Sec), sub: int64(p.Proc.P_starttime.Usec)},
+			zombie: p.Proc.P_stat == zombie,
+		})
 	}
 	return table, nil
 }
 
 // BecomeSubreaper does nothing: macOS has no subreaper, so a descendant
-// whose parent exited before the signal escapes cleanup there.
+// whose parent exited before cleanup observed it escapes cleanup there.
+// Tree retains verified (pid, start) identities for observed descendants.
 func BecomeSubreaper() error { return nil }

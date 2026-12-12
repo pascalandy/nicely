@@ -1,26 +1,64 @@
 package runner
 
 import (
+	"os"
 	"syscall"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // waitCleanup reserves a tail of the existing deadline for the direct program
 // after forcing its descendants to stop. The final deadline never moves.
-func waitCleanup(exited <-chan struct{}, program int, ends time.Time, reserve time.Duration) {
+func waitCleanup(tree *platform.Tree, exited <-chan struct{}, program int, ends time.Time, reserve time.Duration) {
 	reserve = min(max(reserve, 0), Cleanup)
 	if reserve > 0 {
 		select {
 		case <-exited:
 			return
 		case <-time.After(time.Until(ends) - reserve):
-			signalTree(syscall.SIGKILL, program)
+			signalTree(tree, syscall.SIGKILL, program)
 		}
 	}
 	select {
 	case <-exited:
 	case <-time.After(time.Until(ends)):
-		signalTree(syscall.SIGKILL, 0)
+		signalTree(tree, syscall.SIGKILL, 0)
 		<-exited
+	}
+}
+
+// stopDescendants waits until no observed or attached descendant runs, then
+// sends SIGKILL to survivors once cleanup ends and waits briefly for exit.
+func stopDescendants(tree *platform.Tree, cleanupEnds time.Time) {
+	for len(tree.Live()) > 0 {
+		if time.Now().After(cleanupEnds) {
+			signalTree(tree, syscall.SIGKILL, 0)
+			reapEnds := time.Now().Add(time.Second)
+			for len(tree.Live()) > 0 && time.Now().Before(reapEnds) {
+				signalTree(tree, syscall.SIGKILL, 0)
+				time.Sleep(20 * time.Millisecond)
+			}
+			return
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+// signalTree refreshes observed descendants and sends sig leaves-first to
+// every running descendant except keep, when nonzero.
+func signalTree(tree *platform.Tree, sig os.Signal, keep int) {
+	pids := tree.Live()
+	for i := len(pids) - 1; i >= 0; i-- {
+		pid := pids[i]
+		if pid == keep {
+			continue
+		}
+		if process, err := os.FindProcess(pid); err == nil {
+			_ = process.Signal(sig)
+			// On Linux, FindProcess opens a pidfd that only Release or the
+			// garbage collector closes.
+			_ = process.Release()
+		}
 	}
 }

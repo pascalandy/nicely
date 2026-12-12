@@ -26,12 +26,21 @@ func processes() ([]process, error) {
 		}
 		// The command name sits between parentheses and may hold any
 		// character, so the fields start after the last parenthesis.
-		fields := bytes.Fields(stat[bytes.LastIndexByte(stat, ')')+1:])
-		if len(fields) < 2 {
+		// Field 4 (index 1) is ppid; field 22 (index 19) is starttime.
+		end := bytes.LastIndexByte(stat, ')')
+		if end < 0 {
+			continue
+		}
+		fields := bytes.Fields(stat[end+1:])
+		if len(fields) < 20 {
 			continue
 		}
 		ppid, _ := strconv.Atoi(string(fields[1]))
-		table = append(table, process{pid: pid, ppid: ppid, zombie: string(fields[0]) == "Z"})
+		start, err := strconv.ParseInt(string(fields[19]), 10, 64)
+		if err != nil {
+			continue
+		}
+		table = append(table, process{pid: pid, ppid: ppid, start: processStart{sub: start}, zombie: string(fields[0]) == "Z"})
 	}
 	return table, nil
 }
