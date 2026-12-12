@@ -89,10 +89,12 @@ func signoffCommit(recipes []string) (string, error) {
 			return "", err
 		}
 		check := []string{"just", "--justfile", filepath.Join(worktree, "justfile"), "--working-directory", worktree, recipe}
-		// Recipes run serially, so the runner owns every descendant until cleanup finishes.
+		// Recipes run serially, and the runner tracks attached and observed descendants.
+		// KeepParentReaper leaves orphan reaping to the parent reaper for nested test suites.
 		checked, err := runner.Run(ctx, runner.Program{
 			Path: check[0], Args: check[1:], Env: env,
 			Stdout: io.MultiWriter(os.Stdout, log), Stderr: io.MultiWriter(os.Stderr, log),
+			KeepParentReaper: true,
 		})
 		exit := checked.Exit
 		if err != nil || ctx.Err() != nil || checked.Signal != nil || exit < 0 {

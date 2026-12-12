@@ -65,6 +65,10 @@ type Program struct {
 	// force-stopping its descendants. Zero keeps the ordinary single deadline.
 	// The reservation is clamped to zero through Cleanup; it never extends it.
 	CleanupReserve time.Duration
+	// KeepParentReaper skips subreaper registration on Linux.
+	// Use it for long-lived runners whose nested test orphans must be reaped
+	// by the parent reaper instead of lingering as zombies.
+	KeepParentReaper bool
 }
 
 // Result is how a program ended.
@@ -118,9 +122,11 @@ func Run(ctx context.Context, p Program) (Result, error) {
 		cmd.Stderr, err = attach(p.Stderr, p.Terminal, &streams)
 	}
 	if err == nil {
-		// A descendant whose parent exits becomes a child of ncly, so
-		// cleanup still reaches it. Only Linux offers this.
-		_ = platform.BecomeSubreaper()
+		if !p.KeepParentReaper {
+			// A descendant whose parent exits becomes a child of ncly, so
+			// cleanup still reaches it. Only Linux offers this.
+			_ = platform.BecomeSubreaper()
+		}
 		closeInheritedTerminals()
 		err = cmd.Start()
 	}
