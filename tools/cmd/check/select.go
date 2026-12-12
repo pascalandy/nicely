@@ -165,8 +165,8 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	add := func(pkg pkg, testsOnly, fresh bool) {
 		rel := directories[pkg.dir]
 		fresh = fresh || pkg.module != "." || rel == "cmd/ncly" || rel == "sdk/providertest"
-		// Live qpdf tests execute the installed ncly and qpdf binaries, whose bytes Go cannot cache.
-		if rel == "providers/qpdf" && os.Getenv("NCLY_TEST_TARGET") != "" {
+		// Live provider tests execute installed programs whose bytes Go cannot cache.
+		if strings.HasPrefix(rel, "providers/") && os.Getenv("NCLY_TEST_TARGET") != "" {
 			fresh = true
 		}
 		key := pkg.module + "\x00" + pkg.name

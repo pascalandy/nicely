@@ -54,7 +54,7 @@ Missing required owners select full checks.
 Discovery errors and modules outside full-tier coverage fail the command.
 Pure Go tests keep Go's test cache.
 Selected tools, standalone, `cmd/ncly`, and `sdk/providertest` tests run uncached because they read external inputs.
-Live qpdf tests run uncached when `NCLY_TEST_TARGET` selects external binaries.
+Live provider tests run uncached when `NCLY_TEST_TARGET` selects external binaries.
 The checker keeps standard Go and golangci caches. It stores no passing-result cache.
 
 Pre-commit formats staged Go files, scans the index for secrets, checks limits, then runs `just check --phase code`.
