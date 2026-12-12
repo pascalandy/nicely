@@ -8,8 +8,8 @@ on:
     types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]
 
 concurrency:
-  group: check-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CHECK_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
+      EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
       CHECK_FULL: ${{ github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'epic-close') }}
     steps:
@@ -50,10 +50,17 @@ jobs:
         id: scope
         shell: bash
         run: |
+          base="${EVENT_BASE}"
+          if [[ "${GITHUB_EVENT_NAME}" == push ]]; then
+            if [[ -z "${base}" || "${base}" =~ ^0+$ ]] || ! git merge-base "${base}" "${CHECK_HEAD}" >/dev/null 2>&1; then
+              base="$(git rev-parse --verify --quiet "${CHECK_HEAD}~1^{commit}" || printf '%s\n' "${CHECK_HEAD}")"
+            fi
+          fi
+          printf 'CHECK_BASE=%s\n' "${base}" >>"${GITHUB_ENV}"
           flags=()
           if [[ "${CHECK_FULL}" == true ]]; then flags+=(--full); fi
           bash scripts/check-affected.sh \
-            --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --plan \
+            --base "${base}" --head "${CHECK_HEAD}" --plan \
             --github-output "${GITHUB_OUTPUT}" "${flags[@]}"
 
       - name: Cache golangci analysis
