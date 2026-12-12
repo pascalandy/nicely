@@ -13,6 +13,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/runner"
 )
 
 // signoff checks one frozen commit, without the caller's uncommitted files or task environment.
@@ -87,10 +89,22 @@ func signoffCommit(recipes []string) (string, error) {
 			return "", err
 		}
 		check := []string{"just", "--justfile", filepath.Join(worktree, "justfile"), "--working-directory", worktree, recipe}
-		cmd := signoffCommand(ctx, env, worktree, check[0], check[1:]...)
-		cmd.Stdout, cmd.Stderr = io.MultiWriter(os.Stdout, log), io.MultiWriter(os.Stderr, log)
-		err := cmd.Run()
-		receipt.Checks = append(receipt.Checks, signoffCheck{Command: check, Exit: signoffExit(err)})
+		// Recipes run serially, so the runner owns every descendant until cleanup finishes.
+		checked, err := runner.Run(ctx, runner.Program{
+			Path: check[0], Args: check[1:], Env: env,
+			Stdout: io.MultiWriter(os.Stdout, log), Stderr: io.MultiWriter(os.Stderr, log),
+		})
+		exit := checked.Exit
+		if err != nil || ctx.Err() != nil || checked.Signal != nil || exit < 0 {
+			exit = 1
+			if err == nil {
+				err = ctx.Err()
+			}
+		}
+		if err == nil && exit != 0 {
+			err = fmt.Errorf("exit status %d", exit)
+		}
+		receipt.Checks = append(receipt.Checks, signoffCheck{Command: check, Exit: exit})
 		if writeErr := receipt.write(run); writeErr != nil {
 			return "", writeErr
 		}

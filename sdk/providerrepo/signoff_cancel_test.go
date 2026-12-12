@@ -1,0 +1,31 @@
+package providerrepo
+
+import (
+	"crypto/sha256"
+	"fmt"
+	"path/filepath"
+	"syscall"
+	"testing"
+)
+
+// TestSignoffCancellation composes isolated signoff with the real checker's signal handler.
+func TestSignoffCancellation(t *testing.T) {
+	source, err := filepath.Abs("../..")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bin := cancelCanonical(t, t.TempDir())
+	cancelCommand(t, source, nil, "go", "build", "-o", filepath.Join(bin, "providerrepo"), "./sdk/providerrepo/cmd/providerrepo")
+	cancelCommand(t, filepath.Join(source, "tools"), nil, "go", "build", "-o", filepath.Join(bin, "checker"), "./cmd/check")
+	for _, name := range []string{"providerrepo", "checker"} {
+		t.Logf("binary=%s sha256=%x", name, sha256.Sum256(cancelRead(t, filepath.Join(bin, name))))
+	}
+	for _, mode := range []string{"metadata", "execution", "stubborn"} {
+		for _, sig := range []syscall.Signal{syscall.SIGINT, syscall.SIGTERM} {
+			if mode == "stubborn" && sig == syscall.SIGINT {
+				continue
+			}
+			t.Run(fmt.Sprintf("%s/%s", mode, sig), func(t *testing.T) { cancelCase(t, bin, mode, sig) })
+		}
+	}
+}

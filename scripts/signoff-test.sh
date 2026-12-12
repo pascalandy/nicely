@@ -204,6 +204,19 @@ fct_main() {
 		grep -q 'during the check' "${root}/output" || fct_fail 'failed before the checkout guard'
 		mv "${root}/${form}" "${root}/${form}-done"
 	done
+	test_case="recipe exit code"
+	cat >>"${root}/caller/justfile" <<'JUST'
+
+check:
+    @git rev-parse HEAD >>"${NCLY_SIGNOFF_TEST}/checked"
+    @exit 23
+JUST
+	git -C "${root}/caller" add justfile
+	git -C "${root}/caller" commit -qm 'recipe exits 23'
+	sha="$(git -C "${root}/caller" rev-parse HEAD)"
+	fct_run fails just signoff
+	[[ ! -s "${root}/signed" ]] || fct_fail 'signed after a nonzero recipe exit'
+	fct_receipt "${root}" "${sha}" 23 null
 	printf 'signoff: dirty fixes fail, frozen SHAs pass, caller files stay, and failed gates sign nothing\n'
 }
 
@@ -211,3 +224,6 @@ fct_main() {
 source "${BASH_SOURCE[0]%/*}/signoff-test-receipt.sh"
 
 fct_main
+
+# The real checker is built from another module, so this composition must run uncached.
+(cd "${BASH_SOURCE[0]%/*}/.." && go test -count=1 ./sdk/providerrepo -run '^TestSignoffCancellation$')
