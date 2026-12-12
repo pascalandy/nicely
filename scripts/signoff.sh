@@ -5,4 +5,5 @@ set -Eeuo pipefail
 unset NCLY_CHECK_BASE
 root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 cd "$root"
-exec go run ./sdk/providerrepo/cmd/providerrepo signoff
+bin="$(go tool -n github.com/pascalandy/nicely/sdk/providerrepo/cmd/providerrepo)"
+exec "${bin}" signoff

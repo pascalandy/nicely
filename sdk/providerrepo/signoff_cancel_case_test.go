@@ -14,10 +14,10 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-func cancelCase(t *testing.T, bin, mode string, sig syscall.Signal) {
+func cancelCase(t *testing.T, source, bin, mode string, sig syscall.Signal) {
 	dir := cancelCanonical(t, t.TempDir())
 	caller := filepath.Join(dir, "caller")
-	for _, name := range []string{"bin", "events", "cache", "caller/tools/cmd/probe", "caller/testdata/providers/standalone", "caller/testdata/providers/standalone-named"} {
+	for _, name := range []string{"bin", "events", "cache", "caller/scripts", "caller/tools/cmd/probe", "caller/testdata/providers/standalone", "caller/testdata/providers/standalone-named"} {
 		if err := os.MkdirAll(filepath.Join(dir, name), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -45,8 +45,9 @@ git rev-parse HEAD >"$events/checker.sha"
 if git symbolic-ref --quiet HEAD; then exit 95; fi
 exec "$NCLY_SIGNOFF_CANCEL_BIN/checker" "$@"
 `)
+	cancelWrite(t, filepath.Join(caller, "scripts/signoff.sh"), string(cancelRead(t, filepath.Join(source, "scripts/signoff.sh"))))
 	cancelWrite(t, filepath.Join(caller, "justfile"), `signoff:
-    @echo "$$" >"$NCLY_SIGNOFF_CANCEL_ROOT/events/owner.pid"; exec "$NCLY_SIGNOFF_CANCEL_BIN/providerrepo" signoff
+    @echo "$$" >"$NCLY_SIGNOFF_CANCEL_ROOT/events/owner.pid"; exec bash scripts/signoff.sh
 
 check:
     @exec "$NCLY_SIGNOFF_CANCEL_ROOT/bin/checker-entry" --root . --base base --head "$(git rev-parse HEAD)" --phase code

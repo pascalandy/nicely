@@ -25,7 +25,7 @@ func TestSignoffCancellation(t *testing.T) {
 			if mode == "stubborn" && sig == syscall.SIGINT {
 				continue
 			}
-			t.Run(fmt.Sprintf("%s/%s", mode, sig), func(t *testing.T) { cancelCase(t, bin, mode, sig) })
+			t.Run(fmt.Sprintf("%s/%s", mode, sig), func(t *testing.T) { cancelCase(t, source, bin, mode, sig) })
 		}
 	}
 }

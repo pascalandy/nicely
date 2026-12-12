@@ -132,6 +132,9 @@ func TestSignoffCancelHelper(t *testing.T) {
 		case slices.Equal(args[1:], []string{"env", "GOVERSION"}):
 			fmt.Println("go1.27.0")
 			code = 0
+		case slices.Equal(args[1:], []string{"tool", "-n", "github.com/pascalandy/nicely/sdk/providerrepo/cmd/providerrepo"}):
+			fmt.Println(filepath.Join(os.Getenv("NCLY_SIGNOFF_CANCEL_BIN"), "providerrepo"))
+			code = 0
 		case len(args) > 4 && slices.Equal(args[1:4], []string{"list", "-deps", "-test"}):
 			if os.Getenv("NCLY_SIGNOFF_CANCEL_MODE") == "metadata" {
 				cancelBlock(t, events, "metadata-"+filepath.Base(cwd))
