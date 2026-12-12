@@ -121,7 +121,7 @@ fct_main() {
 	fct_run fails just signoff
 	grep -qF COMMITTED-FAILURE "${root}/output" || fct_fail 'the committed defect did not fail the check'
 	[[ ! -s "${root}/signed" ]] || fct_fail 'signed the unfixed commit'
-	fct_receipt 1 null
+	fct_receipt "${root}" "${sha}" 1 null
 
 	git -C "${root}/caller" add fix.txt
 	git -C "${root}/caller" commit -qm 'committed fix'
@@ -130,7 +130,7 @@ fct_main() {
 	fct_run fails just signoff
 	grep -qF COMMITTED-FAILURE "${root}/output" || fct_fail 'the committed Go defect did not fail the check'
 	[[ ! -s "${root}/signed" ]] || fct_fail 'signed the unfixed Go commit'
-	fct_receipt 1 null
+	fct_receipt "${root}" "${sha}" 1 null
 	jq -n --arg fixed "${root}/caller/signoff-fixture/fix.go" '{Replace:{"signoff-fixture/fix.go":$fixed}}' >"${root}/overlay.json"
 	printf 'GOFLAGS=-overlay=%s/overlay.json\n' "${root}" >"${root}/go-env"
 	local form
@@ -143,7 +143,7 @@ fct_main() {
 		esac
 		grep -qF COMMITTED-FAILURE "${root}/output" || fct_fail 'the overlay bypassed the committed Go defect'
 		[[ ! -s "${root}/signed" ]] || fct_fail 'signed the overlay-fixed commit'
-		fct_receipt 1 null
+		fct_receipt "${root}" "${sha}" 1 null
 	done
 	git -C "${root}/caller" add signoff-fixture/fix.go
 	git -C "${root}/caller" commit -qm 'committed Go fix'
@@ -174,7 +174,7 @@ fct_main() {
 		[[ "$(cat "${root}/signed")" == "signoff --commit ${sha}" ]] || fct_fail 'gh did not receive the frozen full SHA'
 		[[ "$(cat "${root}/signed-head")" == "${sha}" ]] || fct_fail 'gh ran outside the frozen checkout'
 		grep -qxF "Signed off on ${sha}" "${root}/output" || fct_fail 'missing landing-script output'
-		fct_receipt 0 0
+		fct_receipt "${root}" "${sha}" 0 0
 	done
 	git -C "${root}/caller" diff >"${root}/after"
 	cmp -s "${root}/before" "${root}/after" || fct_fail 'signoff changed the caller'
@@ -185,7 +185,7 @@ fct_main() {
 	: >"${root}/move-caller"
 	fct_run passes just signoff
 	[[ "$(cat "${root}/signed")" == "signoff --commit ${sha}" ]] || fct_fail 'signed the moved caller HEAD'
-	fct_receipt 0 0
+	fct_receipt "${root}" "${sha}" 0 0
 	[[ "$(git -C "${root}/caller" rev-parse HEAD)" != "${sha}" ]] || fct_fail 'caller HEAD did not move'
 	sha="$(git -C "${root}/caller" rev-parse HEAD)"
 	mv "${root}/move-caller" "${root}/caller-moved"
@@ -194,7 +194,7 @@ fct_main() {
 	: >"${root}/gh-fails"
 	fct_run fails just signoff
 	if grep -q '^Signed off on ' "${root}/output"; then fct_fail 'reported success after gh failed'; fi
-	fct_receipt 0 1
+	fct_receipt "${root}" "${sha}" 0 1
 	mv "${root}/gh-fails" "${root}/gh-failed"
 	for form in move-head change-tracked; do
 		test_case="${form} during the check"
@@ -207,18 +207,7 @@ fct_main() {
 	printf 'signoff: dirty fixes fail, frozen SHAs pass, caller files stay, and failed gates sign nothing\n'
 }
 
-fct_receipt() {
-	local receipt
-	receipt="$(sed -n 's/^signoff: receipt in //p' "${root}/output")"
-	[[ "${receipt}" == "${root}/cache/nicely/signoff/"*/receipt.json ]] || fct_fail 'receipt is not outside the repository'
-	jq -e --arg sha "${sha}" --argjson check "${1}" --argjson signoff "${2}" '
-        .sha == $sha and (.os == "linux" or .os == "darwin") and
-        ([.tools.git, .tools.go, .tools.just, .tools.gh] | all(type == "string" and length > 0)) and
-        (.checks | length == 1) and .checks[0].command[0] == "just" and .checks[0].exit == $check and
-        (if $signoff == null then .signoff == null
-         else .signoff.command == ["gh", "signoff", "--commit", $sha] and .signoff.exit == $signoff end)
-    ' "${receipt}" >/dev/null || fct_fail 'receipt does not describe the actual run'
-	[[ -s "${receipt%/*}/check.log" ]] || fct_fail 'receipt has no check log'
-}
+# shellcheck source=scripts/signoff-test-receipt.sh
+source "${BASH_SOURCE[0]%/*}/signoff-test-receipt.sh"
 
 fct_main
