@@ -52,7 +52,7 @@ jobs:
         run: |
           flags=()
           if [[ "${CHECK_FULL}" == true ]]; then flags+=(--full); fi
-          go -C tools run ./cmd/check --root "${GITHUB_WORKSPACE}" \
+          bash scripts/check-affected.sh \
             --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --plan \
             --github-output "${GITHUB_OUTPUT}" "${flags[@]}"
 
