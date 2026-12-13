@@ -50,3 +50,20 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 - Why: Subtasks need relevant feedback. Epic closure and releases need every verification suite
 - Closure: Follow [verification.md](../docs/north-star/rules/verification.md#close-an-epic)
 - Affects: `justfile`, hooks, CI, releases, and epic closure
+
+## D006: Insert W27B before expanding the provider catalog
+
+- Date: 2026-12-12
+- Trigger: Le PM demande une vague dédiée aux contrôles exécutables de distillation
+- Decision: Insérer [W27B](waves/W27B-provider-distillation.md) après W27, au premier rang disponible des vagues proposées. Conserver W26 active et W27 planifiée. Revoir cette priorité au bilan de W26 si W27 attend encore ses prérequis humains
+- Why: Sur `9d7817a0`, retirer `tuning-password-file` de la vague qpdf en mémoire a changé le résultat de 67 sur 67 à 66 sur 66. La [requête de fin](../providers/skill/nicely-provider/review/jobs.md#the-wave) a accepté les deux résultats pour la même demande `Jobs: all`
+- Affects: [Ordre des vagues](01-project.md#waves), [COR-635](../docs/backlog/COR-635-progress-validator.md) et la partie de [COR-636](../docs/backlog/COR-636-upstream-scan.md) qui compare les versions sur demande. La surveillance périodique reste hors portée
+
+## D007: Bound the review of one distillation attempt
+
+- Date: 2026-12-12
+- Trigger: Le PM fixe un budget normal de trois revues et réserve deux prolongations à l'agent principal
+- Decision: Chaque ronde a un nouveau réviseur indépendant de l'auteur. La première couvre toute la demande. Les suivantes couvrent les constats ouverts, les corrections et leurs effets. Une revue propre de la révision courante termine le cycle dès la première ronde possible
+- Decision: Après trois rondes, la tentative s'arrête avec ses constats, sauf autorisation motivée de l'agent principal pour la quatrième. La cinquième exige sa propre autorisation. Une reprise conserve le compteur. Après cinq rondes, tout constat bloquant ou correctif non revu empêche le verdict `ready`
+- Why: L'auteur de la [tentative qpdf](https://github.com/pascalandy/nicely/pull/579) a corrigé six constats après la troisième revue sans nouvelle vérification. La [distillation de FFmpeg](https://github.com/pascalandy/nicely/pull/614) a obtenu un verdict favorable à la cinquième
+- Affects: Le verdict des providers officiels dans [W27B](waves/W27B-provider-distillation.md). Le [banc d'essai](qa.md#provider-distillation) mesure séparément le succès dans le budget normal. La QA indépendante des épopées garde ses propres règles
