@@ -17,7 +17,7 @@ func checkCoverage(root records.Table, inv Inventory, jobs map[string]Job, items
 	}
 	for i, c := range inv.Coverage {
 		r, j := rows[i], jobs[c.Job]
-		if !identifier.MatchString(c.ID) || seen[c.ID] {
+		if !records.IsID(c.ID) || seen[c.ID] {
 			r.Issue("id", "invalid or duplicate coverage ID")
 		}
 		if !sources[c.SourceID] {

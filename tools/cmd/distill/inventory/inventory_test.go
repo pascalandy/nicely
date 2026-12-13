@@ -72,6 +72,7 @@ func TestSourceCoverage(t *testing.T) {
 	}
 	duplicate := "\n[[jobs]]\nid='encrypt-copy'\nclass='command'\ndepends_on=[]\n" + strings.ReplaceAll(strings.ReplaceAll(example, "example-encrypt", "duplicate-encrypt"), "job='encrypt'", "job='encrypt-copy'")
 	cases := []struct{ name, data, field string }{
+		{"orphan-quote", strings.Replace(fixture(), "depends_on=[]", "depends_on=[]\nquote='Unused words'", 1), "jobs[0].quote"},
 		{"dependency-cycle", strings.Replace(fixture(), "depends_on=[]", "depends_on=['encrypt']", 1), "jobs[0].depends_on"},
 		{"unknown-dependency", strings.Replace(fixture(), "depends_on=[]", "depends_on=['absent']", 1), "jobs[0].depends_on"},
 		{"parameter-class", strings.Replace(fixture(), "target='parameter'", "target='result'", 1), "coverage[1].target"},
@@ -79,6 +80,9 @@ func TestSourceCoverage(t *testing.T) {
 		{"shared-effect", strings.Replace(fixture(), "encrypt-accessibility", "encrypt-result", 1), "coverage[1].assertion"},
 		{"missing-example", strings.Replace(fixture(), example, "", 1), "coverage.example-encrypt"},
 		{"duplicate-pair", strings.Replace(fixture(), "'example-encrypt']", "'example-encrypt','duplicate-encrypt']", 1) + duplicate, "coverage[3].flags"},
+	}
+	for _, name := range []string{"single-file-cli", "qpdf-2", "a-1-2-3"} {
+		cases = append(cases, struct{ name, data, field string }{name, strings.Replace(fixture(), "public_name='qpdf'", "public_name='"+name+"'", 1), "tool.public_name"})
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -94,12 +98,21 @@ func TestSourceCoverage(t *testing.T) {
 }
 
 func TestExplicitAliases(t *testing.T) {
-	catalog := []Identity{{"magick", "imagemagick", []string{"ImageMagick"}}, {"rg", "rg", []string{"ripgrep"}}, {"rga", "ripgrep-all", nil}}
-	for _, tc := range []struct{ request, executable, public string }{{"ImageMagick", "magick", "imagemagick"}, {"rg", "rg", "rg"}, {"ripgrep-all", "rga", "ripgrep-all"}} {
+	catalog := []Identity{{"magick", "imagemagick", []string{"ImageMagick"}}, {"rg", "rg", []string{"ripgrep"}}, {"rga", "ripgrep-all", nil}, {"qpdf", "qpdf", nil}}
+	for _, tc := range []struct{ request, executable, public string }{{"ImageMagick", "magick", "imagemagick"}, {"rg", "rg", "rg"}, {"ripgrep-all", "rga", "ripgrep-all"}, {"qpdf", "qpdf", "qpdf"}} {
 		got, ds := Resolve(tc.request, catalog)
 		if len(ds) != 0 || got.Executable != tc.executable || got.PublicName != tc.public {
 			t.Fatalf("resolve %s: %#v, %#v", tc.request, got, ds)
 		}
+	}
+	for _, name := range []string{"single-file-cli", "qpdf-2", "foo-bar-baz"} {
+		got, ds := Resolve("bad", []Identity{{"bad", name, nil}})
+		if got.PublicName != "" || len(ds) != 1 || ds[0].Field != "tool.public_name" {
+			t.Fatalf("invalid resolved identity %s: %#v, %#v", name, got, ds)
+		}
+	}
+	if _, ds := Resolve("unlisted", catalog); len(ds) != 1 || !strings.Contains(ds[0].Message, "unknown tool") {
+		t.Fatalf("unknown alias: %#v", ds)
 	}
 	catalog = append(catalog, Identity{"gm", "graphicsmagick", []string{"ImageMagick"}})
 	got, ds := Resolve("ImageMagick", catalog)

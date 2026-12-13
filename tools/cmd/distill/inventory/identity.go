@@ -13,6 +13,11 @@ type Identity struct {
 	Aliases                []string
 }
 
+func validProviderName(name string) bool {
+	parts := strings.Split(name, "-")
+	return len(parts) <= 2 && !slices.ContainsFunc(parts, func(part string) bool { return !records.IsID(part) })
+}
+
 func Resolve(request string, catalog []Identity) (Identity, []records.Diagnostic) {
 	var matches []Identity
 	var candidates []string
@@ -28,7 +33,13 @@ func Resolve(request string, catalog []Identity) (Identity, []records.Diagnostic
 		}
 	}
 	if len(matches) == 1 {
+		if !validProviderName(matches[0].PublicName) {
+			return Identity{}, []records.Diagnostic{{Field: "tool.public_name", Message: "invalid public provider name: " + matches[0].PublicName}}
+		}
 		return matches[0], nil
+	}
+	if len(matches) == 0 {
+		return Identity{}, []records.Diagnostic{{Field: "tool.requested", Message: fmt.Sprintf("unknown tool alias %q", request)}}
 	}
 	slices.Sort(candidates)
 	return Identity{}, []records.Diagnostic{{Field: "tool.requested", Message: fmt.Sprintf("tool alias %q resolves to %d identities; candidates: %s", request, len(matches), strings.Join(candidates, ", "))}}

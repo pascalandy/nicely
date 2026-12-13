@@ -3,13 +3,10 @@ package inventory
 
 import (
 	"io/fs"
-	"regexp"
 	"slices"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
-
-var identifier = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
 
 type Tool struct {
 	Requested, Executable, PublicName, Version string
@@ -46,15 +43,15 @@ func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
 	inv := Inventory{Versions: r.ReadVersions()}
 	t := r.Table("tool", true)
 	inv.Tool = Tool{t.String("requested", true), t.String("executable", true), t.String("public_name", true), t.String("version", true)}
-	if !identifier.MatchString(inv.Tool.PublicName) {
-		t.Issue("public_name", "expected a lowercase provider name")
+	if !validProviderName(inv.Tool.PublicName) {
+		t.Issue("public_name", "expected one or two lowercase provider words joined by a hyphen")
 	}
 	t.Finish()
 	items, sourceIDs := map[string]string{}, map[string]bool{}
 	for _, table := range r.Tables("sources", true) {
 		table = table.WithJob("")
 		s := Source{ID: table.String("id", true), Kind: table.String("kind", true), Revision: table.String("revision", true), SHA256: table.Hash("sha256", 64, true), Location: table.String("location", true), Items: table.Strings("items", true, true)}
-		if !identifier.MatchString(s.ID) || sourceIDs[s.ID] {
+		if !records.IsID(s.ID) || sourceIDs[s.ID] {
 			table.Issue("id", "invalid or duplicate source ID")
 		}
 		if !slices.Contains([]string{"help", "manual", "openapi", "graphql", "docs"}, s.Kind) {
@@ -65,7 +62,7 @@ func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
 		}
 		sourceIDs[s.ID] = true
 		for _, id := range s.Items {
-			if !identifier.MatchString(id) || items[id] != "" {
+			if !records.IsID(id) || items[id] != "" {
 				table.Issue("items", "invalid or duplicate source item ID")
 			}
 			items[id] = s.ID
@@ -77,17 +74,20 @@ func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
 	jobRows := r.Tables("jobs", true)
 	for _, table := range jobRows {
 		j := Job{ID: table.String("id", true), Class: table.String("class", true), Reason: table.String("reason", false), Quote: table.String("quote", false), DependsOn: table.Strings("depends_on", true, true)}
-		if !identifier.MatchString(j.ID) || jobs[j.ID].ID != "" {
+		if !records.IsID(j.ID) || jobs[j.ID].ID != "" {
 			table.Issue("id", "invalid or duplicate job ID")
 		}
 		if j.Class != "command" && j.Class != "internal" {
 			table.Issue("class", "expected command or internal")
 		}
-		if j.Reason != "" && !slices.Contains([]string{"deprecated", "duplicate", "interactive", "tool-upkeep", "excluded-by-human"}, j.Reason) {
+		if j.Reason != "" && !records.IsExclusionReason(j.Reason) {
 			table.Issue("reason", "unknown exclusion reason")
 		}
 		if j.Reason == "excluded-by-human" && j.Quote == "" {
 			table.Issue("quote", "human exclusion requires its original words")
+		}
+		if table.Has("quote") && j.Reason != "excluded-by-human" {
+			table.Issue("quote", "quote requires a human exclusion")
 		}
 		table.Finish()
 		jobs[j.ID], inv.Jobs = j, append(inv.Jobs, j)
