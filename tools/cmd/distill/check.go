@@ -1,0 +1,111 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
+	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
+)
+
+type result struct {
+	Tool        string               `json:"tool"`
+	Legacy      bool                 `json:"legacy"`
+	Expected    int                  `json:"expected"`
+	Tested      int                  `json:"tested"`
+	Missing     []string             `json:"missing,omitempty"`
+	Added       []string             `json:"added,omitempty"`
+	Excluded    []string             `json:"excluded,omitempty"`
+	Ready       bool                 `json:"ready"`
+	Diagnostics []records.Diagnostic `json:"diagnostics,omitempty"`
+}
+
+// Discover from intake as well as progress so a deleted progress file cannot hide its provider.
+func checkProviders(parent, tool string) ([]result, error) {
+	entries, err := os.ReadDir(parent)
+	if err != nil {
+		return nil, err
+	}
+	var results []result
+	for _, entry := range entries {
+		name := entry.Name()
+		if !entry.IsDir() || (name != tool && tool != "--all") {
+			continue
+		}
+		dir := filepath.Join(parent, name)
+		files, err := os.ReadDir(dir)
+		if err != nil {
+			return nil, err
+		}
+		known, versioned := false, false
+		for _, f := range files {
+			switch f.Name() {
+			case "intake.toml", "progress.toml":
+				known = true
+			case "selection.toml", "inventory.toml", "selection.sha256":
+				versioned = true
+			}
+		}
+		if !known && !versioned {
+			continue
+		}
+		root, err := os.OpenRoot(dir)
+		if err != nil {
+			return nil, err
+		}
+		results = append(results, checkRecord(name, root.FS(), versioned))
+		if err := root.Close(); err != nil {
+			return nil, err
+		}
+	}
+	if len(results) == 0 {
+		return nil, fmt.Errorf("no distillation records for %q", tool)
+	}
+	return results, nil
+}
+
+func checkRecord(name string, files fs.FS, versioned bool) result {
+	r := result{Tool: name}
+	invalid := func(file, field, msg string) result {
+		r.Diagnostics = []records.Diagnostic{{File: file, Field: field, Message: msg}}
+		return r
+	}
+	data, err := fs.ReadFile(files, "progress.toml")
+	if err != nil {
+		return invalid("progress.toml", "record", "cannot read provider progress")
+	}
+	p, ds := records.DecodeProgress("progress.toml", data)
+	if len(ds) > 0 {
+		r.Diagnostics = ds
+		return r
+	}
+	if p.FormatVersion == 0 {
+		if versioned {
+			return invalid("progress.toml", "format_version", "legacy progress cannot replace versioned progress")
+		}
+		r.Legacy = true
+		return r
+	}
+	pin, err := fs.ReadFile(files, "selection.sha256")
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return invalid("selection.sha256", "selection", "missing independent decision fingerprint")
+		}
+		return invalid("selection.sha256", "selection", "cannot read decision fingerprint")
+	}
+	frozen, ds := selection.Freeze(files, strings.TrimSpace(string(pin)))
+	if len(ds) > 0 {
+		r.Diagnostics = ds
+		return r
+	}
+	report, ds := frozen.Check(p, 0)
+	r.Expected, r.Tested = report.Expected, report.Tested
+	r.Missing, r.Added, r.Excluded = report.Missing, report.Added, report.Excluded
+	// A declaration in progress does not establish live proof or independent approval.
+	r.Diagnostics = ds
+	return r
+}

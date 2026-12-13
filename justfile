@@ -28,6 +28,12 @@ status:
 install *names:
     @exec bash scripts/install.sh "$@"
 
+# Check provider records offline with just distill check <tool|--all>
+[group('checks')]
+[positional-arguments]
+distill +args:
+    @exec go -C tools run ./cmd/distill "$@"
+
 # Check affected packages, with full fallback for unknown inputs; --plan explains the selection
 [group('checks')]
 [positional-arguments]

@@ -26,6 +26,21 @@ SHA-256 fields contain 64 lowercase hexadecimal characters and hash the referenc
 Record paths are relative to the provider directory. Files remain distinct throughout a resumption.
 Historical records without versions retain their legacy format until explicitly migrated.
 
+## Offline validation
+
+Run `just distill check qpdf` for one provider or `just distill check --all` for the catalog.
+The checker reads provider directories without installing or executing a provider.
+It prints one JSON object per provider. An invalid record gives field diagnostics and a nonzero exit.
+An unknown provider also fails.
+
+For a versioned record, save the approved selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
+Copy this value from the initiating decision. Never derive it from a progress update.
+The pin and selection belong to the scope decision. Review a change to either against that decision.
+
+A valid unfinished record passes validation. The report lists missing jobs and counts declared tests.
+Legacy records have no independent selection, so their historical tests earn no credit.
+An offline check alone never produces a ready verdict.
+
 ## Inventory
 
 `tool` is a table with required string fields `requested`, `executable`, `public_name`, and `version`.

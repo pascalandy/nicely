@@ -47,6 +47,8 @@ Contract Markdown also selects uncached assertions in `internal/cli`, `sdk/contr
 Exact architecture and core-spec Markdown select uncached `internal/cli` assertions.
 Documentation assertions skip separate build, format, lint, and vet phases. A Go demand restores those phases.
 Plan JSON admission preserves existing policy. It adds no syntax or semantic validator, and limits skips `plan/`.
+Changes to provider progress, inventory, selection or the selection digest run the [offline record tests](../contract/distillation-records.md#offline-validation) without caching.
+Full checks run the same tests for the complete catalog.
 Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
 Deleted Go paths with surviving package ownership also select documentation readers for link checks.
 Unknown inputs, embedded assets, skills, template files, configuration, and checker edits select full checks.

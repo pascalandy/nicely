@@ -41,9 +41,17 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	if full {
 		return fallback("explicit full tier")
 	}
-	docs := false
+	docs, distill := false, false
 	assertions := map[string]bool{}
 	for _, name := range c.Paths {
+		parts := strings.Split(name, "/")
+		if len(parts) == 3 && parts[0] == "providers" {
+			switch parts[2] {
+			case "progress.toml", "inventory.toml", "selection.toml", "selection.sha256":
+				distill = true
+				continue
+			}
+		}
 		if owners, known := documentOwners(name); known {
 			docs = true
 			for _, dir := range owners {
@@ -182,6 +190,14 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		if selected[pkg.name] {
 			add(pkg, false, false)
 		}
+	}
+	if distill {
+		owner, ok := byDir["tools/cmd/distill"]
+		if !ok || owner.module != "tools" {
+			return fallback("missing distillation test owner: tools/cmd/distill")
+		}
+		add(owner, true, true)
+		p.Reasons = append(p.Reasons, "provider records require uncached distillation tests")
 	}
 	if docs || broad {
 		for _, dir := range []string{"tools/cmd/plan", "tools/cmd/toolgraph"} {
