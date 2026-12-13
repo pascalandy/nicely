@@ -60,6 +60,16 @@ func TestSourceCoverage(t *testing.T) {
 	if _, ds := Decode("inventory.toml", []byte(internal)); len(ds) != 0 {
 		t.Fatalf("internal effects: %#v", ds)
 	}
+	excluded := strings.Replace(fixture(), "depends_on=[]", "depends_on=[]\nreason='excluded-by-human'\nquote='Exclude encryption from this request'", 1)
+	for _, target := range []string{"result", "parameter"} {
+		excluded = strings.ReplaceAll(excluded, "target='"+target+"'", "target='exclusion'")
+	}
+	for _, field := range []string{"name='accessibility'\n", "assertion='encrypt-result'\n", "assertion='encrypt-accessibility'\n"} {
+		excluded = strings.ReplaceAll(excluded, field, "")
+	}
+	if _, ds := Decode("inventory.toml", []byte(excluded)); len(ds) != 0 {
+		t.Fatalf("justified encryption exclusion: %#v", ds)
+	}
 	duplicate := "\n[[jobs]]\nid='encrypt-copy'\nclass='command'\ndepends_on=[]\n" + strings.ReplaceAll(strings.ReplaceAll(example, "example-encrypt", "duplicate-encrypt"), "job='encrypt'", "job='encrypt-copy'")
 	cases := []struct{ name, data, field string }{
 		{"dependency-cycle", strings.Replace(fixture(), "depends_on=[]", "depends_on=['encrypt']", 1), "jobs[0].depends_on"},

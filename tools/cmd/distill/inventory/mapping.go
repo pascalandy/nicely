@@ -52,7 +52,7 @@ func checkCoverage(root records.Table, inv Inventory, jobs map[string]Job, items
 		default:
 			r.Issue("target", "unknown coverage target")
 		}
-		if inv.Tool.Executable == "qpdf" && c.Kind == "flag" && slices.Contains(c.Flags, "--accessibility") && (c.Target != "parameter" || !encryption[c.Job]) {
+		if inv.Tool.Executable == "qpdf" && c.Target != "exclusion" && c.Kind == "flag" && slices.Contains(c.Flags, "--accessibility") && (c.Target != "parameter" || !encryption[c.Job]) {
 			r.Issue("target", "qpdf accessibility must be a parameter of encryption")
 		}
 		pair := fmt.Sprintf("%q %q", c.Source, c.Flags)
