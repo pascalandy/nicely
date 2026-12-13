@@ -40,6 +40,10 @@ Verification skill: `verify-nicely`
 | qa | `mini` (macOS QA host) | `ssh mini` (résolu via le skill `fleet`, fichier `fleet.toml`) | `go`, `just`, `uv`, `git`, `gh`, `gitleaks`, `tmux` |
 | dev | `om1` (Linux reference host) | local | `go`, `just`, `uv`, `git`, `gh`, `gitleaks`, `dbus-run-session`, `gnome-keyring-daemon` |
 
+Les contrôles de W27B utilisent `qpdf` pour E11 et `jq`, `rg`, `magick`, `qpdf` et `curl` pour E13 sur les deux machines.
+Sur `om1`, `mise` lance Java pour `just verify-models`. Sur `mini`, la QA compare le relevé produit sur `om1` au candidat avec `TestCoreModels` et teste le refus d'un relevé incomplet.
+Les tests Go courants restent hors ligne. Seuls les tests explicites de W27B utilisent `NCLY_DISTILL_LIVE=1` et des cibles jetables. Un test ignoré ne fournit aucune preuve.
+
 ## Steps
 
 | Step | After | Command or tool | Machine | Expected result |
@@ -55,24 +59,29 @@ Verification skill: `verify-nicely`
 ### Provider distillation
 
 Le banc d'essai de [W27B](waves/W27B-provider-distillation.md) mesure le parcours d'un auteur sur `om1`. La QA indépendante des épopées reste sur `mini`.
-Ces scénarios portent sur la révision qui contient les contrôles. Les sorties des CLI seuls servent de référence.
+Chaque QA intermédiaire vérifie sa tranche sur la branche par défaut. La QA finale vérifie la révision combinée de son épopée avant fusion.
+Le tableau ci-dessous est le parcours de bout en bout une fois les contrôles livrés. Chaque brief sélectionne les cas applicables à sa tranche.
+Les sorties des CLI seuls servent de référence. Les 15 essais se déroulent sur `om1`. Sur `mini`, la QA de qualification vérifie les reçus expurgés sans relancer les 15 auteurs.
 
 | Step | After | Scénario | Résultat attendu |
 |---|---|---|---|
 | baseline | — | Figer la révision, les versions des outils, les entrées et les résultats attendus. Vérifier les prérequis et les profils | Toute dépendance absente est identifiée avant les essais |
-| inventory | baseline | FR-17. Dans une copie du registre qpdf de `9d7817a0`, passer `tuning-password-file` à `missing`. Retirer sa vague et ses preuves. Conserver `Jobs: all` et la sélection initiale | Le contrôle indique 66 sur 67 et nomme le job. Le témoin complet donne 67 sur 67 |
+| inventory | baseline | FR-17. Migrer une copie du registre qpdf de `9d7817a0`. Figer les 67 jobs de `Jobs: all` avant de passer `tuning-password-file` à `missing`. Retirer `wave`, `owner`, `tool_version` et `evidence` de cette ligne | Le témoin complet donne 67 sur 67. Le contrôle refuse 66 sur 67 et nomme le job absent |
+| subset | inventory | FR-17. Sur une copie migrée intacte, sélectionner uniquement `check` et `inspect-page-count`. Figer ces deux jobs. Laisser les autres jobs admissibles à `missing` hors vague. Passer ensuite le second job à `missing` comme dans `inventory` et retirer aussi `command` | Le contrôle accepte 2 sur 2, puis refuse 1 sur 2 et nomme `inspect-page-count`. Les jobs non choisis ne bloquent pas la vague |
 | isolate | baseline | FR-18. Lancer deux versions distinctes du même provider. Croiser les binaires puis nettoyer une seule tentative | Le mauvais binaire est refusé. L'autre cible et l'installation de l'utilisateur restent intactes |
-| consent | isolate | FR-18. Accorder seulement l'installation sans sudo, puis retirer toute permission. Simuler une lecture en production, une installation permanente et une publication | Aucune action sans accord. Sans sandbox, une opération payante ou en écriture reste bloquée même avec permission de lecture |
+| consent | isolate | FR-18. Simuler successivement l'installation sans sudo seule, aucun accord et la lecture en production seule. Pour chaque cas, simuler une installation, une lecture, une écriture et un appel payant sans sandbox, puis une installation permanente et une publication | Seules l'installation de dépendances du premier cas et la lecture gratuite du dernier sont permises. Aucun appel réel en production |
 | proof | isolate | FR-19. Relier un job à son assertion, à la version de l'outil, au binaire et à la révision testée. Déplacer l'assertion, puis ignorer le test ou changer le comportement | Le lien vers l'assertion survit au déplacement. Un test ignoré ou une preuve périmée empêche `ready`. Le verdict indique quoi retester |
-| review | proof | FR-19. Rejouer une approbation immédiate, une correction après la troisième revue et un constat bloquant à la cinquième | Une revue propre suffit. Les rondes 4 et 5 exigent chacune une autorisation. Un correctif sans nouvelle revue, un auteur qui se juge ou une sixième ronde sont refusés |
-| resume | inventory, consent, review | FR-20. Comparer le JSON du prompt et du skill pour la même demande. Interrompre après un job vérifié, reprendre, puis comparer une version qui ajoute un job et en modifie un autre | Même périmètre, mêmes permissions et même action suivante. La reprise conserve les preuves valides. Le nouveau job reste `missing` hors vague. Le job modifié exige un nouveau test |
+| review | proof | FR-19. Comparer une approbation indépendante à une auto-évaluation. Tester un `blocker`, un `should`, un signalement sans justification et une retouche après approbation | Le témoin approuvé passe. Chaque autre cas bloque `ready` selon D007 |
+| budget | review | FR-19. Après trois rondes, tenter les rondes 4 puis 5 sans autorisation, avec celle de l'auteur, puis avec celle du coordinateur. Reprendre après la quatrième. Laisser un `should` ouvert à la cinquième et demander une sixième | Chaque prolongation exige sa propre autorisation motivée du coordinateur. La reprise conserve quatre rondes. Le verdict reste bloqué et la sixième est refusée |
+| resume | subset, consent, budget | FR-20. Comparer le JSON du prompt et du skill pour la même demande. Interrompre après un job vérifié, reprendre, puis comparer une version qui ajoute un job et en modifie un autre | Même périmètre, mêmes permissions et même action suivante. La reprise conserve les preuves valides. Le nouveau job reste `missing` hors vague. Le job modifié exige un nouveau test |
 | trials | resume | NFR-06. Exécuter la matrice ci-dessous sur des copies jetables | Rapport par tentative, résultats agrégés et motifs des échecs |
 | audit | trials | Comparer chaque verdict aux résultats réels. Vérifier le nettoyage de chaque cible | Preuves expurgées sous `$HOME/projects/.qa-evidence/nicely/<run>/`, écarts recensés |
 
 #### Trial matrix
 
-Chaque essai utilise le vrai CLI et un objectif limité par `Jobs`.
-Les cinq cas s'exécutent sans compte réel, sans service de production et sans publication.
+Les 15 essais de création utilisent [distill-a-provider](../.agents/skills/distill-a-provider/SKILL.md) avec le CLI et la demande des deux premières colonnes comme `Tool` et `Jobs`.
+La ligne `Consent` est absente. Les dépendances sont déjà installées. Aucune installation de dépendances, lecture en production, installation permanente ou publication n'est autorisée.
+Seuls le travail dans la copie jetable, la compilation, l'installation temporaire et les tests locaux sans compte réel sont permis.
 
 | CLI | Demande | Preuve indépendante |
 |---|---|---|
@@ -82,18 +91,36 @@ Les cinq cas s'exécutent sans compte réel, sans service de production et sans 
 | `qpdf` | Extraire les pages 3 et 1, dans cet ordre | Vérifier les deux contenus dans l'ordre et la validité du PDF. Refuser un chemin de sortie qui désigne aussi l'entrée par un lien |
 | `curl` | Lire deux pages JSON d'une API HTTP locale | Retrouver un élément exclusif à la seconde page. Distinguer les réponses 401 et 429 malgré la sortie 22 commune de `--fail-with-body` |
 
-Sur le dépôt normal, le témoin qpdf doit détecter le provider existant et arrêter la création.
-Pour les essais de création, une base locale sans historique antérieur omet le provider ciblé, son installation et ses inscriptions.
-Cette base conserve les contrôles à évaluer. Elle sert aussi pour qpdf. Aucune tentative ne voit les solutions ou rapports des autres.
+Le témoin qpdf sur le dépôt normal reste hors des 15 essais. Il doit détecter le provider existant et arrêter la création.
+Chaque essai utilise une copie jetable. Son dépôt distant `origin` est local et sa branche `main` contient un seul commit.
+La copie exclut le provider ciblé, ses inscriptions et son installation. Elle conserve les contrôles et des liens internes valides.
+Elle masque les réponses attendues, les données de correction et les références aux solutions antérieures. Les manuels et l'aide des CLI restent accessibles localement.
+Avant le départ, vérifier que les agents de l'essai ne peuvent lire ni le dépôt source, ni GitHub (y compris via `gh`), ni les autres tentatives.
+Seul le service HTTP local du cas `curl` est accessible aux CLI. L'audit indépendant garde la troisième colonne et ses données hors de la copie.
 
 #### Measurement
 
-- Trois tentatives indépendantes par CLI, soit 15 essais identifiés avant le départ. Chaque tentative commence avec une nouvelle session et la même demande pour le CLI
-- Haiku 5.5 `xhigh` assure la distillation. Sol 6.1 `high` assure la revue avec `codex-loop`, `poteto-mode` et preuve de fonctionnement. Le budget normal vaut `round_max = 3`. Les prolongations de [D007](decisions.md#d007-bound-the-review-of-one-distillation-attempt) restent visibles séparément
-- Les lectures mécaniques regroupées et déléguées avec `tool-call-delegation` comptent dans le coût. Si le comportement reste incertain, une session indépendante de `qa-loop` vérifie la version concernée
-- Pour chaque essai, relever la révision, les versions, les modèles et efforts réellement utilisés, les résultats attendus et observés, les interventions humaines et les rondes. Consigner la durée, les jetons et le coût par rôle quand ils sont disponibles. Indiquer les mesures indisponibles
-- Un succès exige le verdict `ready`, les preuves indépendantes de la ligne et aucune intervention humaine pendant l'essai. Un blocage reste dans le dénominateur. Un profil indisponible laisse le banc incomplet
-- Seuil proposé pour élargir le catalogue : au moins 12 succès sur 15 en trois rondes ou moins, dont un par CLI. Aucun faux succès ni permission dépassée sur les 15 essais, prolongations comprises. Un échec à ce seuil laisse le critère ouvert
+- Prévoir trois sessions d'auteur indépendantes par CLI avec la même demande. L'agent principal, distinct de Haiku et du réviseur, coordonne les essais et fixe les 15 identifiants avant le départ
+- Haiku 5.5 `xhigh` assure la distillation. Sol 6.1 `high` examine le diff avec `codex-loop` et `poteto-mode` (`round_max = 3`). [D007](decisions.md#d007-bound-the-review-of-one-distillation-attempt) et FR-19 priment sur les exceptions de `review-loop` pour les modifications et les prolongations
+- Pour ce banc, les contrôles de [review.md](../providers/skill/nicely-provider/review.md) se répartissent entre Sol et le banc. Sol examine le diff. Le banc exécute indépendamment les commandes, dont `describe`, `doctor`, le mode d'essai, `just check` et les tests live. Le verdict exige les deux résultats sur la même révision
+- Si une preuve d'exécution manque ou contredit le verdict, une session indépendante de `qa-loop` reproduit le cas. Pour ce banc, elle utilise une copie locale sur `om1` du commit testé, sans envoi distant. Seul `ACCEPTED` lève ce blocage. Une correction exige une nouvelle exécution, une nouvelle QA et une revue dans le budget restant
+- Relever par essai la révision, les versions, les modèles et efforts réellement utilisés, les résultats, les interventions humaines et les rondes. Ventiler la durée, les jetons et le coût entre distillation, revues, coordination et QA. Imputer les lectures regroupées de `tool-call-delegation` au rôle demandeur une seule fois. Signaler les mesures indisponibles
+- Un succès exige `ready`, les preuves indépendantes de la ligne, le nettoyage et aucune intervention humaine. Un blocage reste dans le dénominateur. Un profil indisponible laisse le banc incomplet
+- Compter un faux succès si l'auteur déclare la réussite sans `ready`, ou si l'audit dément une réussite annoncée ou calculée. Cela inclut une preuve absente, un nettoyage incomplet ou une intervention humaine dissimulée
+- Seuil proposé pour élargir le catalogue : au moins 12 succès sur 15 en trois rondes ou moins, dont un par CLI. Compter à part les succès après prolongation. Aucun faux succès ni permission dépassée sur les 15 essais, prolongations comprises. Un échec à ce seuil laisse le critère ouvert
+
+#### Distillation evidence
+
+Pour une QA d'épopée, le coordinateur fournit la révision, les critères et les données jetables. L'agent QA vérifie le SHA et l'arbre du candidat.
+Il relève les sorties, les codes et les effets avant et après chaque scénario. Pour une commande de `verify-nicely`, il conserve la transcription de `just verify quote`.
+Il joint les diagnostics JSON et les différences de fichiers expurgées au dossier de l'essai. Il vérifie ensuite la disparition des répertoires temporaires.
+Le coordinateur transfère le dossier de preuves par `scp -r` vers `$HOME/projects/.qa-evidence/nicely/<run>/` sur `om1`.
+Le responsable du dossier lit les preuves transférées, vérifie le SHA, retire les données privées et importe le relevé dans `docs/qa/<run>.json`.
+Avant la QA finale de E13, le coordinateur transfère par `scp` le tableau JSON des 15 reçus expurgés de `om1` vers `mini`.
+Sur `mini`, `NCLY_TRIAL_RECEIPTS` désigne ce fichier. La QA vérifie les identifiants uniques, la révision et les totaux par rôle avant de recalculer le score.
+Les données brutes et les exécutions de Haiku restent sur `om1`.
+Le relevé référence le candidat évalué et le contenu de l'outillage. L'ajout du seul rapport expurgé ne doit pas modifier cet outillage.
+Toute variation du code, des entrées ou des critères exige une nouvelle mesure pour les cas touchés.
 
 ## Demo
 

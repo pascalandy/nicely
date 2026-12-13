@@ -3,7 +3,8 @@
 ## Summary
 
 - [D003](decisions.md) regroupe les vagues de Nicely dans ce plan. Le [dossier d'affaires](00-business-case.md) couvre `W26` et `W27`. Chaque vague suivante cite ses sources
-- [W27B](waves/W27B-provider-distillation.md) permet à un agent de vérifier ce qui manque à un provider officiel avant de le déclarer prêt. Le [banc d'essai](qa.md#provider-distillation) mesure cette autonomie sur cinq CLI
+- Priorité du PM ([D008](decisions.md#d008-prioritize-w27b-and-pause-w26)) : [W27B](waves/W27B-provider-distillation.md) devient active avant W26 et W27. [Dossier de conception](provider-distillation.md) · [Protocole de QA](qa.md#provider-distillation) · [Reprise de W26](waves/W26-local-logging-foundation.md#changes-since-original-plan)
+- Critères de W27B : SC7 conserve la sélection des jobs, SC8 isole chaque tentative, SC9 exige des preuves actuelles, SC10 guide la reprise et SC11 mesure le coût et l'autonomie sur cinq CLI. [Critères de sortie](waves/W27B-provider-distillation.md#exit-criteria)
 - Objectif (`W26`–`W27`) : doter `ncly` d'une journalisation locale structurée (`log`) et d'une télémétrie produit sortante pseudonyme (`telemetry`) via un Worker Cloudflare Alchemy v2 vers PostHog Cloud US, sans ajouter aucune dépendance Go externe ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Parties prenantes : Pascal (PM et mainteneur), utilisateurs humains de `ncly`, agents IA opérant `ncly` en mode JSON ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Critères de succès (`W26`–`W27`) : SC1 journal local 2 fichiers 1 Mo sans dépendance externe ni dérive de contrat; SC2 point d'observation unique complet sans double comptage `skill` et avec sous-appels `agent`; SC3 fail-closed `custom`/shadow et nettoyeur RE2 + filtrage structuré `--doctor`; SC4 commandes `ncly log` conformes et vérifiées Linux/macOS; SC5 commandes `ncly telemetry`, `notice-pending`, garde-fous et flusher détaché avec `last_flush`/`retry_after` distincts; SC6 Worker Cloudflare Alchemy v2 auditable vers PostHog US et CI sans jeton Cloudflare ([BC §2](00-business-case.md#2-critères-de-succès))
@@ -26,15 +27,15 @@ For epic closure, follow [verification.md](../docs/north-star/rules/verification
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E09, D008
+Next IDs: E14, D009
 
 ## Waves
 
 | ID | Name | Goal | Status | File |
 |---|---|---|---|---|
-| W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | active | [W26](waves/W26-local-logging-foundation.md) |
-| W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | planned | [W27](waves/W27-outbound-telemetry-worker.md) |
-| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel, puis mesurer l'autonomie de Haiku sur cinq CLI | proposed | [W27B](waves/W27B-provider-distillation.md) |
+| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel, puis mesurer l'autonomie de Haiku sur cinq CLI | active | [W27B](waves/W27B-provider-distillation.md) |
+| W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | planned | [W26](waves/W26-local-logging-foundation.md) |
+| W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | proposed | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |
 | W29 | i18n | Établir la base i18n multilingue et les contrôles CLDR mécaniques, puis livrer `fr-CA` dans core, le SDK et les providers officiels livrés sans altérer le contrat agent | proposed | [W29](waves/W29-i18n.md) |
 | W30 | aur-package | Publier le paquet AUR `ncly-bin` à chaque release GoReleaser et vérifier son installation et sa complétion bash sur Omarchy | proposed | [W30](waves/W30-aur-package.md) |

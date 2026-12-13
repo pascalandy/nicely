@@ -63,7 +63,21 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 
 - Date: 2026-12-12
 - Trigger: Le PM fixe un budget normal de trois revues et réserve deux prolongations à l'agent principal
-- Decision: Chaque ronde a un nouveau réviseur indépendant de l'auteur. La première couvre toute la demande. Les suivantes couvrent les constats ouverts, les corrections et leurs effets. Une revue propre de la révision courante termine le cycle dès la première ronde possible
-- Decision: Après trois rondes, la tentative s'arrête avec ses constats, sauf autorisation motivée de l'agent principal pour la quatrième. La cinquième exige sa propre autorisation. Une reprise conserve le compteur. Après cinq rondes, tout constat bloquant ou correctif non revu empêche le verdict `ready`
+- Decision:
+  1. Un nouveau réviseur indépendant de l'auteur couvre toute la demande à la première ronde. Chaque ronde suivante confie les constats ouverts, les corrections et leurs effets à un nouveau réviseur indépendant
+  2. Dès la première approbation de la révision courante, la revue peut se terminer. À chaque ronde, un `blocker` ou un `should` ouvert, un [signalement](../providers/skill/nicely-provider/review.md) sans justification ou une modification non revue, même rédactionnelle, interdit `ready`
+  3. L'agent principal coordonne la tentative sans écrire ni réviser le provider. Après trois rondes, lui seul peut autoriser la quatrième, puis la cinquième, chacune par décision motivée. Il faut un constat documenté à résoudre ou une correction à revérifier. Une reprise conserve le compteur. Aucune sixième ronde
 - Why: L'auteur de la [tentative qpdf](https://github.com/pascalandy/nicely/pull/579) a corrigé six constats après la troisième revue sans nouvelle vérification. La [distillation de FFmpeg](https://github.com/pascalandy/nicely/pull/614) a obtenu un verdict favorable à la cinquième
 - Affects: Le verdict des providers officiels dans [W27B](waves/W27B-provider-distillation.md). Le [banc d'essai](qa.md#provider-distillation) mesure séparément le succès dans le budget normal. La QA indépendante des épopées garde ses propres règles
+
+## D008: Prioritize W27B and pause W26
+
+- Date: 2026-12-12
+- Trigger: Pascal demande le statut actif pour la distillation et autorise la suspension de W26 en conservant ses tâches, puis W27
+- Decision:
+  1. Par dérogation aux transitions ordinaires, placer W27B en tête comme seule vague active, W26 en `planned` et W27 en `proposed`. Les identifiants restent fixes. Cet ordre remplace celui de D006
+  2. Conserver les [briefs W26](suspended/W26-local-logging-foundation.md), leur [graphe](suspended/W26-local-logging-foundation.graph.json) et les [épopées W27](suspended/W27-outbound-telemetry-worker.md) à l'identique de `9d7817a0`. Ces instantanés historiques sont hors du répertoire des vagues exécutables
+  3. Garder ouvertes les 26 issues W26 et les quatre épopées W27. Poser `0-impediment` sur les 22 tâches W26, QA et démo comprises. Cette suspension préserve les liens, les affectations et les résultats. Aucun de ces 22 éléments ne portait ce blocage au départ
+  4. Au bilan de W27B, rapprocher les instantanés de GitHub. Restaurer les briefs W26 et les épopées W27 avec leurs numéros. Réévaluer les dépendances, les vérifications et les nouvelles exigences de QA avant de régénérer le graphe. Après accord du PM, retirer uniquement les blocages de cette suspension encore sans autre motif. Vérifier les tâches prêtes avant la reprise
+- Why: Une seule vague reste exécutable. Aucune livraison, démo ou QA des vagues déplacées n'est présumée terminée
+- Affects: [Projet](01-project.md#waves), W27B, W26, W27 et [QA](qa.md#provider-distillation). Le dossier d'affaires de W26 et W27 reste inchangé

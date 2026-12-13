@@ -1,0 +1,1496 @@
+{
+  "wave_file": "W27B-provider-distillation.md",
+  "status": "active",
+  "tbd": [],
+  "issues": {
+    "E09-T01": 634,
+    "E09-T02": 636,
+    "E09-QA1": 641,
+    "E09-T03": 637,
+    "E09-T04": 642,
+    "E09-T05": 645,
+    "E09-QA2": 648,
+    "E10-T01": 635,
+    "E10-T02": 638,
+    "E10-QA1": 643,
+    "E10-T03": 639,
+    "E10-T04": 649,
+    "E10-QA2": 651,
+    "E11-T01": 640,
+    "E11-T02": 646,
+    "E11-T03": 652,
+    "E11-QA1": 654,
+    "E11-T04": 655,
+    "E11-T05": 658,
+    "E11-QA2": 660,
+    "E12-T01": 644,
+    "E12-T02": 661,
+    "E12-QA1": 665,
+    "E12-T03": 656,
+    "E12-T04": 659,
+    "E12-T05": 662,
+    "E12-T06": 663,
+    "E12-T07": 666,
+    "E12-T08": 667,
+    "E12-QA2": 668,
+    "E13-T01": 647,
+    "E13-T02": 653,
+    "E13-T03": 650,
+    "E13-QA1": 657,
+    "E13-T04": 664,
+    "E13-T05": 669,
+    "E13-QA2": 670,
+    "W27B-DEMO": 671
+  },
+  "unread": {},
+  "nodes": [
+    {
+      "id": "E09-T01",
+      "blocked_by": [],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/distillation-records.md",
+        "docs/north-star/contract.md",
+        "providers/skill/nicely-provider/progress.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E09-T02",
+      "blocked_by": [
+        {
+          "id": "E09-T01",
+          "why": "contract for record fields"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/records/**",
+        "providers/skill/nicely-provider/review/jobs.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E09-QA1",
+      "verifies": [
+        "E09-T01",
+        "E09-T02"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E09-T03",
+      "blocked_by": [
+        {
+          "id": "E09-T01",
+          "why": "contract for source identity and coverage links"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/inventory/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E09-T04",
+      "blocked_by": [
+        {
+          "id": "E09-T02",
+          "why": "needs validated rows"
+        },
+        {
+          "id": "E09-T03",
+          "why": "needs the independent inventory"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/selection/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E09-T05",
+      "blocked_by": [
+        {
+          "id": "E09-T04",
+          "why": "needs the selection comparison"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "justfile",
+        "tools/cmd/distill/main.go",
+        "tools/cmd/distill/check.go",
+        "tools/cmd/distill/check_test.go",
+        "tools/cmd/check/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E09-QA2",
+      "verifies": [
+        "E09-T01",
+        "E09-T02",
+        "E09-T03",
+        "E09-T04",
+        "E09-T05"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E10-T01",
+      "blocked_by": [],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/distillation-attempts.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E10-T02",
+      "blocked_by": [
+        {
+          "id": "E10-T01",
+          "why": "contract for attempt ownership"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/workspace/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E10-QA1",
+      "verifies": [
+        "E10-T01",
+        "E10-T02"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E10-T03",
+      "blocked_by": [
+        {
+          "id": "E10-T01",
+          "why": "contract for permissions and targets"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/access/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E10-T04",
+      "blocked_by": [
+        {
+          "id": "E10-T02",
+          "why": "needs verified workspace paths"
+        },
+        {
+          "id": "E10-T03",
+          "why": "needs the permission check"
+        },
+        {
+          "id": "E09-T05",
+          "why": "shared path tools/cmd/distill/main.go and checked selection"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/main.go",
+        "tools/cmd/distill/init.go",
+        "tools/cmd/distill/init_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E10-QA2",
+      "verifies": [
+        "E10-T01",
+        "E10-T02",
+        "E10-T03",
+        "E10-T04"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E11-T01",
+      "blocked_by": [
+        {
+          "id": "E09-T01",
+          "why": "record and selection types"
+        },
+        {
+          "id": "E10-T01",
+          "why": "attempt identity"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/distillation-verdict.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E11-T02",
+      "blocked_by": [
+        {
+          "id": "E11-T01",
+          "why": "state and review event contract"
+        },
+        {
+          "id": "E09-T04",
+          "why": "needs the independent denominator"
+        }
+      ],
+      "needs": [
+        {
+          "what": "Java launcher for the pinned model suite",
+          "check": "command -v mise"
+        }
+      ],
+      "touches": [
+        "tools/cmd/distill/state/**",
+        "verification/distill/**",
+        "verification/tlc.json",
+        "verification/tlc-record.json",
+        "sdk/verification/verification_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E11-T03",
+      "blocked_by": [
+        {
+          "id": "E10-T04",
+          "why": "needs the active workspace and CLI dispatcher"
+        },
+        {
+          "id": "E11-T01",
+          "why": "receipt schema"
+        }
+      ],
+      "needs": [
+        {
+          "what": "Local PDF fixture",
+          "check": "qpdf --version"
+        }
+      ],
+      "touches": [
+        "tools/cmd/distill/live/**",
+        "tools/cmd/distill/main.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E11-QA1",
+      "verifies": [
+        "E11-T01",
+        "E11-T02",
+        "E11-T03"
+      ],
+      "needs": [
+        {
+          "what": "Local PDF fixture",
+          "check": "qpdf --version"
+        },
+        {
+          "what": "Pinned model receipt from om1, including checks that use mise there",
+          "check": "go test -count=1 ./sdk/verification -run '^TestCoreModels$'"
+        }
+      ],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E11-T04",
+      "blocked_by": [
+        {
+          "id": "E11-T02",
+          "why": "needs state transitions"
+        },
+        {
+          "id": "E11-T03",
+          "why": "shared dispatcher and live proof"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/review/**",
+        "tools/cmd/distill/main.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E11-T05",
+      "blocked_by": [
+        {
+          "id": "E11-T04",
+          "why": "needs the review verdict and dispatcher"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/finish/**",
+        "tools/cmd/distill/main.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E11-QA2",
+      "verifies": [
+        "E11-T01",
+        "E11-T02",
+        "E11-T03",
+        "E11-T04",
+        "E11-T05"
+      ],
+      "needs": [
+        {
+          "what": "Local PDF fixture",
+          "check": "qpdf --version"
+        },
+        {
+          "what": "Pinned model receipt from om1, including checks that use mise there",
+          "check": "go test -count=1 ./sdk/verification -run '^TestCoreModels$'"
+        }
+      ],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E12-T01",
+      "blocked_by": [
+        {
+          "id": "E11-T01",
+          "why": "needs the attempt and evidence contract"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/distillation-status.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T02",
+      "blocked_by": [
+        {
+          "id": "E12-T01",
+          "why": "JSON response contract"
+        },
+        {
+          "id": "E11-T05",
+          "why": "shared dispatcher and final verdict"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/status/**",
+        "tools/cmd/distill/main.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-QA1",
+      "verifies": [
+        "E12-T01",
+        "E12-T02"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E12-T03",
+      "blocked_by": [
+        {
+          "id": "E12-T01",
+          "why": "next action semantics"
+        },
+        {
+          "id": "E11-T03",
+          "why": "receipt compatibility"
+        },
+        {
+          "id": "E09-T04",
+          "why": "frozen selection"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/refresh/**",
+        "providers/skill/nicely-provider/refresh.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T04",
+      "blocked_by": [
+        {
+          "id": "E11-T03",
+          "why": "stable assertion identifiers"
+        },
+        {
+          "id": "E12-T03",
+          "why": "compatibility decisions"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/migration/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T05",
+      "blocked_by": [
+        {
+          "id": "E12-T04",
+          "why": "needs the migration and its report"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "providers/qpdf/progress.toml",
+        "providers/ffmpeg/progress.toml",
+        "providers/autoeditor/progress.toml"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T06",
+      "blocked_by": [
+        {
+          "id": "E12-T04",
+          "why": "needs the migration and its report"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "providers/handbrake/progress.toml",
+        "providers/mpv/progress.toml",
+        "providers/editly/progress.toml",
+        "providers/subliminal/progress.toml"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T07",
+      "blocked_by": [
+        {
+          "id": "E12-T02",
+          "why": "needs status and finish"
+        },
+        {
+          "id": "E12-T05",
+          "why": "needs migrated records for the reference journey"
+        },
+        {
+          "id": "E12-T06",
+          "why": "needs migrated records for the other four tools"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "AGENTS.md",
+        "README.md",
+        "docs/official-provider.md",
+        ".agents/skills/distill-a-provider/SKILL.md",
+        "providers/skill/nicely-provider/**",
+        "providers/skill/testdata/script/skill_provider.txtar",
+        "providers/skill/review_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-T08",
+      "blocked_by": [
+        {
+          "id": "E12-T07",
+          "why": "needs both final entry points"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        ".agents/skills/verify-nicely/**",
+        "docs/demos/TEMPLATE.md",
+        "docs/demos/README.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E12-QA2",
+      "verifies": [
+        "E12-T01",
+        "E12-T02",
+        "E12-T03",
+        "E12-T04",
+        "E12-T05",
+        "E12-T06",
+        "E12-T07",
+        "E12-T08"
+      ],
+      "needs": [],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E13-T01",
+      "blocked_by": [
+        {
+          "id": "E10-T01",
+          "why": "needs the grant and isolation contract"
+        },
+        {
+          "id": "E12-T01",
+          "why": "requires status fields"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "docs/north-star/contract/distillation-trials.md"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E13-T02",
+      "blocked_by": [
+        {
+          "id": "E13-T01",
+          "why": "trial isolation rules"
+        },
+        {
+          "id": "E10-T04",
+          "why": "owned attempt and duplicate detection"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/sandbox/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E13-T03",
+      "blocked_by": [
+        {
+          "id": "E13-T01",
+          "why": "independent input and expected result definitions"
+        }
+      ],
+      "needs": [
+        {
+          "what": "All five CLI fixtures",
+          "check": "for tool in jq rg magick qpdf curl; do \"$tool\" --version >/dev/null 2>&1 || exit 1; done"
+        }
+      ],
+      "touches": [
+        "tools/cmd/distill/fixtures/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E13-QA1",
+      "verifies": [
+        "E13-T01",
+        "E13-T02",
+        "E13-T03"
+      ],
+      "needs": [
+        {
+          "what": "All five CLI fixtures",
+          "check": "for tool in jq rg magick qpdf curl; do \"$tool\" --version >/dev/null 2>&1 || exit 1; done"
+        }
+      ],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "E13-T04",
+      "blocked_by": [
+        {
+          "id": "E13-T01",
+          "why": "result schema"
+        },
+        {
+          "id": "E11-T05",
+          "why": "final verdict and review counts"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/score/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E13-T05",
+      "blocked_by": [
+        {
+          "id": "E13-T02",
+          "why": "needs isolated sources"
+        },
+        {
+          "id": "E13-T03",
+          "why": "needs grading fixtures"
+        },
+        {
+          "id": "E13-T04",
+          "why": "needs trial accounting"
+        },
+        {
+          "id": "E12-T08",
+          "why": "needs the verified final author journey"
+        }
+      ],
+      "needs": [
+        {
+          "what": "All five CLI fixtures",
+          "check": "for tool in jq rg magick qpdf curl; do \"$tool\" --version >/dev/null 2>&1 || exit 1; done"
+        },
+        {
+          "what": "Host and private evidence area",
+          "check": "test \"$(hostname -s)\" = om1 && test -w \"$HOME/projects/.qa-evidence\""
+        }
+      ],
+      "touches": [
+        "docs/qa/distillation/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    },
+    {
+      "id": "E13-QA2",
+      "verifies": [
+        "E13-T01",
+        "E13-T02",
+        "E13-T03",
+        "E13-T04",
+        "E13-T05"
+      ],
+      "needs": [
+        {
+          "what": "All five CLI fixtures",
+          "check": "for tool in jq rg magick qpdf curl; do \"$tool\" --version >/dev/null 2>&1 || exit 1; done"
+        },
+        {
+          "what": "Sanitized trial evidence sent to mini for this candidate",
+          "check": "test -n \"$NCLY_TRIAL_RECEIPTS\" && jq -e 'type == \"array\" and length == 15 and (map(.id) | unique | length) == 15' \"$NCLY_TRIAL_RECEIPTS\" >/dev/null"
+        }
+      ],
+      "kind": "qa",
+      "state": "todo"
+    },
+    {
+      "id": "W27B-DEMO",
+      "blocked_by": [
+        {
+          "id": "E09-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E09-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E09-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E09-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E09-T05",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E10-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E10-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E10-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E10-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T05",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T05",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T06",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T07",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E12-T08",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E13-T01",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E13-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E13-T03",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E13-T04",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E13-T05",
+          "why": "the demo shows the work of the wave"
+        }
+      ],
+      "needs": [
+        {
+          "what": "Video encoder",
+          "check": "command -v ffmpeg"
+        }
+      ],
+      "touches": [
+        "docs/demos/**"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "E09-T01",
+      "to": "E09-T02",
+      "why": "contract for record fields"
+    },
+    {
+      "from": "E09-T01",
+      "to": "E09-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T02",
+      "to": "E09-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T01",
+      "to": "E09-T03",
+      "why": "contract for source identity and coverage links"
+    },
+    {
+      "from": "E09-T02",
+      "to": "E09-T04",
+      "why": "needs validated rows"
+    },
+    {
+      "from": "E09-T03",
+      "to": "E09-T04",
+      "why": "needs the independent inventory"
+    },
+    {
+      "from": "E09-T04",
+      "to": "E09-T05",
+      "why": "needs the selection comparison"
+    },
+    {
+      "from": "E09-T01",
+      "to": "E09-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T02",
+      "to": "E09-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T03",
+      "to": "E09-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T04",
+      "to": "E09-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T05",
+      "to": "E09-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E10-T02",
+      "why": "contract for attempt ownership"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E10-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T02",
+      "to": "E10-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E10-T03",
+      "why": "contract for permissions and targets"
+    },
+    {
+      "from": "E10-T02",
+      "to": "E10-T04",
+      "why": "needs verified workspace paths"
+    },
+    {
+      "from": "E10-T03",
+      "to": "E10-T04",
+      "why": "needs the permission check"
+    },
+    {
+      "from": "E09-T05",
+      "to": "E10-T04",
+      "why": "shared path tools/cmd/distill/main.go and checked selection"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E10-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T02",
+      "to": "E10-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T03",
+      "to": "E10-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T04",
+      "to": "E10-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T01",
+      "to": "E11-T01",
+      "why": "record and selection types"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E11-T01",
+      "why": "attempt identity"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E11-T02",
+      "why": "state and review event contract"
+    },
+    {
+      "from": "E09-T04",
+      "to": "E11-T02",
+      "why": "needs the independent denominator"
+    },
+    {
+      "from": "E10-T04",
+      "to": "E11-T03",
+      "why": "needs the active workspace and CLI dispatcher"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E11-T03",
+      "why": "receipt schema"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E11-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T02",
+      "to": "E11-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T03",
+      "to": "E11-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T02",
+      "to": "E11-T04",
+      "why": "needs state transitions"
+    },
+    {
+      "from": "E11-T03",
+      "to": "E11-T04",
+      "why": "shared dispatcher and live proof"
+    },
+    {
+      "from": "E11-T04",
+      "to": "E11-T05",
+      "why": "needs the review verdict and dispatcher"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T02",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T03",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T04",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T05",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E12-T01",
+      "why": "needs the attempt and evidence contract"
+    },
+    {
+      "from": "E12-T01",
+      "to": "E12-T02",
+      "why": "JSON response contract"
+    },
+    {
+      "from": "E11-T05",
+      "to": "E12-T02",
+      "why": "shared dispatcher and final verdict"
+    },
+    {
+      "from": "E12-T01",
+      "to": "E12-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T02",
+      "to": "E12-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T01",
+      "to": "E12-T03",
+      "why": "next action semantics"
+    },
+    {
+      "from": "E11-T03",
+      "to": "E12-T03",
+      "why": "receipt compatibility"
+    },
+    {
+      "from": "E09-T04",
+      "to": "E12-T03",
+      "why": "frozen selection"
+    },
+    {
+      "from": "E11-T03",
+      "to": "E12-T04",
+      "why": "stable assertion identifiers"
+    },
+    {
+      "from": "E12-T03",
+      "to": "E12-T04",
+      "why": "compatibility decisions"
+    },
+    {
+      "from": "E12-T04",
+      "to": "E12-T05",
+      "why": "needs the migration and its report"
+    },
+    {
+      "from": "E12-T04",
+      "to": "E12-T06",
+      "why": "needs the migration and its report"
+    },
+    {
+      "from": "E12-T02",
+      "to": "E12-T07",
+      "why": "needs status and finish"
+    },
+    {
+      "from": "E12-T05",
+      "to": "E12-T07",
+      "why": "needs migrated records for the reference journey"
+    },
+    {
+      "from": "E12-T06",
+      "to": "E12-T07",
+      "why": "needs migrated records for the other four tools"
+    },
+    {
+      "from": "E12-T07",
+      "to": "E12-T08",
+      "why": "needs both final entry points"
+    },
+    {
+      "from": "E12-T01",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T02",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T03",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T04",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T05",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T06",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T07",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E12-T08",
+      "to": "E12-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E10-T01",
+      "to": "E13-T01",
+      "why": "needs the grant and isolation contract"
+    },
+    {
+      "from": "E12-T01",
+      "to": "E13-T01",
+      "why": "requires status fields"
+    },
+    {
+      "from": "E13-T01",
+      "to": "E13-T02",
+      "why": "trial isolation rules"
+    },
+    {
+      "from": "E10-T04",
+      "to": "E13-T02",
+      "why": "owned attempt and duplicate detection"
+    },
+    {
+      "from": "E13-T01",
+      "to": "E13-T03",
+      "why": "independent input and expected result definitions"
+    },
+    {
+      "from": "E13-T01",
+      "to": "E13-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T02",
+      "to": "E13-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T03",
+      "to": "E13-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T01",
+      "to": "E13-T04",
+      "why": "result schema"
+    },
+    {
+      "from": "E11-T05",
+      "to": "E13-T04",
+      "why": "final verdict and review counts"
+    },
+    {
+      "from": "E13-T02",
+      "to": "E13-T05",
+      "why": "needs isolated sources"
+    },
+    {
+      "from": "E13-T03",
+      "to": "E13-T05",
+      "why": "needs grading fixtures"
+    },
+    {
+      "from": "E13-T04",
+      "to": "E13-T05",
+      "why": "needs trial accounting"
+    },
+    {
+      "from": "E12-T08",
+      "to": "E13-T05",
+      "why": "needs the verified final author journey"
+    },
+    {
+      "from": "E13-T01",
+      "to": "E13-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T02",
+      "to": "E13-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T03",
+      "to": "E13-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T04",
+      "to": "E13-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E13-T05",
+      "to": "E13-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E09-T01",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E09-T02",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E09-T03",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E09-T04",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E09-T05",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E10-T01",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E10-T02",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E10-T03",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E10-T04",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T01",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T02",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T03",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T04",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T05",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T01",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T02",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T03",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T04",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T05",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T06",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T07",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E12-T08",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E13-T01",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E13-T02",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E13-T03",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E13-T04",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E13-T05",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    }
+  ],
+  "batches": [
+    [
+      "E09-T01",
+      "E10-T01"
+    ],
+    [
+      "E09-T02",
+      "E09-T03",
+      "E10-T02",
+      "E10-T03",
+      "E11-T01"
+    ],
+    [
+      "E09-QA1",
+      "E09-T04",
+      "E10-QA1",
+      "E12-T01"
+    ],
+    [
+      "E09-T05",
+      "E11-T02",
+      "E13-T01"
+    ],
+    [
+      "E09-QA2",
+      "E10-T04",
+      "E13-T03"
+    ],
+    [
+      "E10-QA2",
+      "E11-T03",
+      "E13-T02"
+    ],
+    [
+      "E11-QA1",
+      "E11-T04",
+      "E12-T03",
+      "E13-QA1"
+    ],
+    [
+      "E11-T05",
+      "E12-T04"
+    ],
+    [
+      "E11-QA2",
+      "E12-T02",
+      "E12-T05",
+      "E12-T06",
+      "E13-T04"
+    ],
+    [
+      "E12-QA1",
+      "E12-T07"
+    ],
+    [
+      "E12-T08"
+    ],
+    [
+      "E12-QA2",
+      "E13-T05"
+    ],
+    [
+      "E13-QA2",
+      "W27B-DEMO"
+    ]
+  ],
+  "gates": {}
+}
