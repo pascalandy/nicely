@@ -13,3 +13,4 @@ This part of [Architecture](../architecture.md#code-map) says what each folder o
 - `copier.yml` and `template/`: the provider template, which creates a provider repository. Its Go files end in `.jinja`, so `./...` never builds them. `just template` renders it with `scripts/template-test.sh` and checks the rendered repository
 - `tools/`: a separate module that pins the dev tools and holds the plan checker behind `just next`, `just status`, and `just test`. Its `check` command selects and executes affected verification for core. It also checks the [rule indexes](../rules/README.md). Its `toolgraph` command checks and shows the [tool graph](../../tool-graph/README.md), and renders its GitHub issues
   - `cmd/distill/records/` parses and validates distillation records offline, without executing a provider or changing its files
+  - `cmd/distill/inventory/` maps source items to jobs and effects, checks saved sources, and resolves explicit tool identities
