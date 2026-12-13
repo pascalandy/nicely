@@ -259,7 +259,7 @@ for f in $(/usr/bin/grep -oE '"File":"[^"]+"' "$qpath" | /usr/bin/sed 's/"File":
 	printf 'encoded-bytes' > "$f"
 	printf 'Encode done!\n' >&2
 done
-/usr/bin/mkdir -p "` + out2 + `"
+/bin/mkdir -p "` + out2 + `"
 printf 'HandBrake has exited.\n' >&2
 `
 	assertFakeFailure(t, script, "RUNTIME", 1, "queue", "run", qFile, "--force")

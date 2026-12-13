@@ -16,7 +16,7 @@ func processes() ([]process, error) {
 		table = append(table, process{
 			pid:    int(p.Proc.P_pid),
 			ppid:   int(p.Eproc.Ppid),
-			start:  processStart{sec: int64(p.Proc.P_starttime.Sec), sub: int64(p.Proc.P_starttime.Usec)},
+			start:  processStart{sec: p.Proc.P_starttime.Sec, sub: int64(p.Proc.P_starttime.Usec)},
 			zombie: p.Proc.P_stat == zombie,
 		})
 	}
