@@ -89,7 +89,7 @@ Cette base conserve les contrôles à évaluer. Elle sert aussi pour qpdf. Aucun
 #### Measurement
 
 - Trois tentatives indépendantes par CLI, soit 15 essais identifiés avant le départ. Chaque tentative commence avec une nouvelle session et la même demande pour le CLI
-- Haiku 5.5 `xhigh` assure la distillation. Sol 6.1 `xhigh` assure la revue avec `codex-loop`, `poteto-mode` et preuve de fonctionnement. Le budget normal vaut `round_max = 3`. Les prolongations de [D007](decisions.md#d007-bound-the-review-of-one-distillation-attempt) restent visibles séparément
+- Haiku 5.5 `xhigh` assure la distillation. Sol 6.1 `high` assure la revue avec `codex-loop`, `poteto-mode` et preuve de fonctionnement. Le budget normal vaut `round_max = 3`. Les prolongations de [D007](decisions.md#d007-bound-the-review-of-one-distillation-attempt) restent visibles séparément
 - Les lectures mécaniques regroupées et déléguées avec `tool-call-delegation` comptent dans le coût. Si le comportement reste incertain, une session indépendante de `qa-loop` vérifie la version concernée
 - Pour chaque essai, relever la révision, les versions, les modèles et efforts réellement utilisés, les résultats attendus et observés, les interventions humaines et les rondes. Consigner la durée, les jetons et le coût par rôle quand ils sont disponibles. Indiquer les mesures indisponibles
 - Un succès exige le verdict `ready`, les preuves indépendantes de la ligne et aucune intervention humaine pendant l'essai. Un blocage reste dans le dénominateur. Un profil indisponible laisse le banc incomplet
