@@ -45,7 +45,8 @@ An agent reads `nicely` before every call, and each provider ships a skill for i
 
 ### Add a tool to Nicely
 
-If you think that a tool should ship with Nicely, use [the prompt of an official provider](docs/official-provider.md). Your agent builds the provider, then proposes it in a pull request.
+To propose a tool for Nicely, use the [official provider prompt](docs/official-provider.md).
+In a Nicely checkout, you can also ask your agent to use [`distill-a-provider`](.agents/skills/distill-a-provider/SKILL.md).
 
 A custom provider is one that you keep for yourself, in `~/.config/nicely/providers/<name>/` beside your config. [COR-642](docs/backlog/COR-642-custom-providers.md) brings it, with its own prompt.
 

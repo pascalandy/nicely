@@ -19,6 +19,8 @@ stdout '"name":"nicely-provider","path":null,"source":"bundled"\}$'
 grep '^1\. \*\*Access, a test target, and the tools\.\*\*' provider.md
 grep '^8\. \*\*Definition of done\.\*\*' provider.md
 grep -count=7 '^   Done when ' provider.md
+# Parallel and previous runs must not influence a distillation
+grep -count=1 'Continue independently without reading or reusing other pull requests or prior runs' provider.md
 # A provider takes the name of its tool through the manifest of today
 grep 'Its manifest sets `domain = "<tool>"` and no `name`' provider.md
 # A new agent reviews with the checklist beside the skill in the checkout

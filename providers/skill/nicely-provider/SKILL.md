@@ -5,7 +5,7 @@ description: Use to distill a CLI or an HTTP API into an ncly provider, to exten
 
 # Nicely providers
 
-Distillation turns a tool into a provider that `ncly` runs. The live tool is the only authority. A job is done when its live test passes against the real tool. A provider is done when the wave that the human chose is verified.
+Distillation turns a tool into a provider that `ncly` runs. A job is done when its live test passes against the real tool. A provider is done when the wave that the human chose is verified.
 
 ## Words
 
@@ -26,7 +26,7 @@ Version 1 distills CLIs and HTTP APIs, GraphQL included. The source of an HTTP A
 - Name the provider after its tool, in one lowercase word, such as `jellyfin` or `mlc`. Its manifest sets `domain = "<tool>"` and no `name`, and its own codes start with `<TOOL>_`. This name wins over "Neither part names the wrapped tool" in `docs/north-star/contract/provider-identity.md` until the contract follows it
 - `providers/skill/nicely-provider/rules.md` holds the rules of the code, the records, the errors, the tests, the checklist, and the skill. Read it before step 1
 - A key never enters the repository, a flag, or a log. Declare it in `requires.keys`. The human stores and grants it, as `ncly skill view nicely-auth` says
-- The live tool and its docs are the only sources. A former run of the same provider, on any branch, is no source
+- Use only the live tool and its docs. Continue independently without reading or reusing other pull requests or prior runs for this provider, on any branch
 - The prompt of `docs/official-provider.md` holds the answers of the human. `Jobs` names the first wave in their words, and `all`, or no `Jobs` line, means each row in scope. `Consent` lets you install a missing program without sudo. It also lets you test the read-only jobs of a service without a sandbox, within its published limits
 - Ask no question while a step can continue. A step may need what only the human can give, such as a key grant, a sandbox, or a login. Then do each step that does not need it. Then end the run with the final message of step 8
 
