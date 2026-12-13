@@ -29,6 +29,8 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
     - unknown: nobody can give it yet
 - Intake
   - Def: the step that records facts and experiments in `intake.toml`
+- Inventory
+  - Def: the source facts, job identities, dependencies, exclusions, and coverage links in `inventory.toml`
 - Job
   - Def: one result that a caller asks of a tool
   - Avoid: tool operation
@@ -45,6 +47,8 @@ This part of the [taxonomy](../01-taxonomy.md#distillation-distill) holds the te
   - Avoid: operation index
 - Readiness review
   - Def: a review by another session that ends with a verdict
+- Selection
+  - Def: the frozen human request and expected job IDs in `selection.toml`
 - Task
   - Def: one thing that a person asks of a collection, such as searching the web, whatever tool serves it
   - Is not: a job, which one tool answers; a card

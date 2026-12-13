@@ -28,6 +28,10 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Intake
   - Id: `distill:Intake`
   - Kind: entity
+- Inventory
+  - Id: `distill:Inventory`
+  - Kind: aggregate
+  - Note: [Distillation records](../../contract/distillation-records.md) defines its source facts and coverage links
 - Ladder
   - Id: `distill:Ladder`
   - Kind: value
@@ -47,6 +51,10 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Readiness review
   - Id: `distill:ReadinessReview`
   - Kind: event
+- Selection
+  - Id: `distill:Selection`
+  - Kind: value
+  - Note: [Distillation records](../../contract/distillation-records.md) defines its frozen request and expected IDs
 - Task
   - Id: `distill:Task`
   - Kind: entity
@@ -83,6 +91,12 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Intake records Fact
   - Id: `distill:records`
   - Cardinality: 0..*
+- Inventory lists Job
+  - Id: `distill:inventoryJobs`
+  - Cardinality: 1..*
+- Selection selects Job
+  - Id: `distill:selectedJobs`
+  - Cardinality: 1..*
 - Job becomes `core:Command`
   - Id: `distill:becomes`
   - Cardinality: 0..*

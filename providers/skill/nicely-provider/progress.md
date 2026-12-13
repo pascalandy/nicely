@@ -1,6 +1,10 @@
 # The progress record
 
-`providers/<tool>/progress.toml` holds the state of a distillation, in TOML like `manifest.toml`. Prose never holds a state. A key that this file does not define is an error.
+`providers/<tool>/progress.toml` holds mutable job state. Prose never holds a state.
+[Distillation records](../../../docs/north-star/contract/distillation-records.md) separates versioned inventory facts, frozen selections, and progress.
+Its [examples](../../../docs/north-star/contract/distillation-examples.md) retain full and restricted requests, including selected internal jobs.
+The example below describes the legacy format. Historical files retain it until migration.
+A key that neither format defines is an error.
 
 ```toml
 skill = "<full SHA>"
@@ -35,8 +39,10 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 
 | Key | Meaning | Required for |
 |---|---|---|
+| `format_version`, `contract_version` | Integer versions from [Distillation records](../../../docs/north-star/contract/distillation-records.md#versions-and-files) | Versioned records |
+| `selection_sha256` | Digest of the independently approved selection | Versioned progress |
 | `skill` | The SHA that `git log -1 --format=%H -- providers/skill/nicely-provider` prints when you write the record | The record |
-| `waves` | One table per wave: its `id`, a number from 1, and `chosen`, the words of the human that chose its jobs. The first wave quotes the `Jobs` line of the prompt | The record |
+| `waves` | Legacy wave decisions. Versioned records keep them in `selection.toml` | Legacy records |
 | `id` | The name of the job, unique, in lowercase words joined by `-` | Each row |
 | `source` | The job as [its source](#the-source-of-a-job) names it | Each row |
 | `flags` | The flags of a flag-selected job, in the order of the call | A flag-selected job |
@@ -53,7 +59,9 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `reason` | `deprecated`, `duplicate`, `interactive`, `tool-upkeep`, or `excluded-by-human` | `out-of-scope` |
 | `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
 
-A wave is verified when each of its jobs is `tested`. The provider is done for a wave when that wave and each earlier one are verified. Only the human moves a job to another wave.
+A legacy wave is verified when each of its jobs is `tested`.
+Versioned completion compares every expected ID with current progress and evidence, as [Distillation records](../../../docs/north-star/contract/distillation-records.md#progress-and-completion) requires.
+Only the human moves a job to another wave.
 
 `tool-upkeep` is the upkeep of the installation of the tool itself, such as its own update. The help, the licence notice, and the shell completion of the tool are `tool-upkeep` too. It never fits a foundational tool, which other providers need, such as `uv`, `pnpm`, `go`, or `bun`. Its install, its update, and its status are jobs in scope.
 

@@ -54,6 +54,7 @@ Each part is one file, in reading order.
   - [Provider repository](contract/provider-repository.md)
     - [Finish gate](contract/finish-gate.md)
     - [Build records](contract/build-records.md)
+    - [Distillation records](contract/distillation-records.md)
     - [Update a provider](contract/update-a-provider.md)
     - [Analyzers](contract/analyzers.md)
     - [Owned runs](contract/owned-runs.md)
