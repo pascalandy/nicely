@@ -73,6 +73,7 @@ Each `waves` table has positive integer `id`, string `chosen`, and string-array 
 Wave IDs are unique. `chosen` quotes the human's decision for that wave.
 The first wave's `chosen` equals `request`. `selected` is nonempty and contains inventory job IDs.
 Each selected job appears in only one wave. All transitive internal dependencies are selected too.
+Each internal dependency belongs to the same wave as its consumer, or an earlier wave.
 Excluded jobs cannot be selected.
 For `all`, the first selection contains every eligible inventory job, including internal jobs.
 For a restricted request, unselected jobs stay in the inventory and remain outside every wave.

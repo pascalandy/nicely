@@ -75,7 +75,9 @@ Only the human moves a job to another wave.
 | A page of the docs | One operation that no document holds | `GET https://a.example.com/items`, with the host when several hosts share the path |
 | A flag-driven command path | One flag-selected job | The command path, with `flags` |
 
-The tool is the executable that the human names, and each other executable of its package is another tool. An operation that answers but that the current docs no longer show is `out-of-scope` with `deprecated`. The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand. For such a path:
+The tool is the executable that the human names, and each other executable of its package is another tool. An operation that answers but that the current docs no longer show is `out-of-scope` with `deprecated`. The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand.
+Versioned records map documented calls through [inventory coverage](../../../docs/north-star/contract/distillation-records.md#inventory), including variants and parameters of one job.
+The following per-call progress-row requirements apply only to legacy records:
 
 - Each call that the manual or the help shows has a row. So the path has two rows or more, and none without `flags`
 - The call without a flag has a row with `flags = []`, when it gives a result
