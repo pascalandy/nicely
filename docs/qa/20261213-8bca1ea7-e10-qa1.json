@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "run_id": "20261213-8bca1ea7-e10-qa1",
+  "recorded_at": "2026-12-13T13:48:37.256884+00:00",
+  "project": "Nicely",
+  "wave": "W27B",
+  "task": "E10-QA1",
+  "issue": 643,
+  "verifies": [
+    635,
+    638
+  ],
+  "verdict": "accepted",
+  "findings": [],
+  "summary": [
+    "Independent macOS QA covered E10-T01 and E10-T02.",
+    "Both scenarios, eight acceptance items and the requested checks passed.",
+    "The coordinator received and verified the report."
+  ],
+  "tested": {"sha": "8bca1ea78cb9130d96777b558b90e9345c2f6b71","tree": "b48c693cbb4367a7035e9c9377866c694a08021a","published_branch": "main","checkout": "detached; clean","machine": "qa-host","os": "Darwin","arch": "arm64","source_changes": false},
+  "prerequisites": {"authorization": "Nonvisual QA on the designated QA host.","readiness": "Coordinator reports #635 and #638 closed completed; #643 ready and claimed by coordinator","needs": [],"gui_reservation": "not applicable; wholly nonvisual Go library QA"},
+  "independence": "Fresh QA session with no implementation or review participation. The session ran scenarios before reading the diff or PR discussion.",
+  "scenarios": [
+    {"id":"FR18-competing-builds","result":"passed","evidence":["independent-scenarios.txt","driver.go"],"observed":["Two versions of the same Go fixture provider were built with workspace.Build","Executable paths and SHA-256 fingerprints differ","Each version ran its job in its own target with isolated HOME, TMPDIR, PATH and XDG folders","Crossed executables A/B and crossed manifests A/B were refused before launch","Each refusal left the job target byte-identical","Restored builds ran again successfully"]},
+    {"id":"FR18-interruption","result":"passed","evidence":["independent-scenarios.txt","cleanup.txt","driver.go"],"observed":["Normal cleanup removed only the named attempt","A cleanup subprocess received SIGKILL after a confirmed first deletion","The owner marker survived; ResumeCleanup completed exact-path removal","The other build and target, same-prefix sibling, and user-data fixtures remained byte-identical","The surviving build still ran its expected version","Both built attempts were cleaned; repeated cleanup was idempotent"]}
+  ],
+  "acceptance": [
+    {"id":"E10-T01-1","criterion":"All eight permission-table actions have one outcome in each of three consent cases","result":"passed","evidence":["contract-review.txt"]},
+    {"id":"E10-T01-2","criterion":"Permanent installation and publication each require an independent explicit grant","result":"passed","evidence":["contract-review.txt"]},
+    {"id":"E10-T01-3","criterion":"Restart preserves identity; parallel attempt has a new identity; conflicting identity is refused","result":"passed","evidence":["contract-review.txt","independent-scenarios.txt"]},
+    {"id":"E10-T01-4","criterion":"Key grant, interactive login and sudo remain human actions","result":"passed","evidence":["contract-review.txt"]},
+    {"id":"E10-T02-1","criterion":"Two real Go builds have distinct paths and fingerprints","result":"passed","evidence":["independent-scenarios.txt"]},
+    {"id":"E10-T02-2","criterion":"Crossed executables and manifests are refused before job launch in both attempts","result":"passed","evidence":["independent-scenarios.txt"]},
+    {"id":"E10-T02-3","criterion":"Normal, interrupted and resumed cleanup preserve a same-prefix sibling and other target","result":"passed","evidence":["independent-scenarios.txt","cleanup.txt"]},
+    {"id":"E10-T02-4","criterion":"Regular installation fingerprints match before scenarios, after scenarios and after all checks","result":"passed","evidence":["regular-installation-before.json","regular-installation-final.json"]}
+  ],
+  "builds": {"a": {"attempt": "attempt-a","executable": "<scratch>/fixtures/attempt-a/bin/ncly-qa-probe","revision": "fixture-1.0.0","sha256": "a84ee9c862bdaf5807893f437c717d9ae82c7c7f2ca2ba940c6e9d0425617a51"},"b": {"attempt": "attempt-b","executable": "<scratch>/fixtures/attempt-b/bin/ncly-qa-probe","revision": "fixture-2.0.0","sha256": "ffd8c5f9cc70d56d822a900294e16af4f87669a3676dd64c78bcb748bd17ef82"}},
+  "commands": [
+    {"id":"tested-identity","command":["git","show","-s","--format=%H%n%T%n%D","HEAD"],"exit_code":0,"duration_seconds":0.012,"output":"tested-identity.txt"},
+    {"id":"build-independent-driver","command":["go","-C","tools","build","-o","<scratch>/driver","<evidence>/driver.go"],"exit_code":0,"duration_seconds":2.054,"output":"build-independent-driver.txt"},
+    {"id":"independent-scenarios","command":["<scratch>/driver"],"exit_code":0,"duration_seconds":5.606,"output":"independent-scenarios.txt"},
+    {"id":"workspace-tests","command":["go","-C","tools","test","-count=1","-v","./cmd/distill/workspace/..."],"exit_code":0,"duration_seconds":2.846,"output":"workspace-tests.txt"},
+    {"id":"verify-test-docs","command":["uv","run","--no-project","--python","3.12","just","test-docs"],"exit_code":0,"duration_seconds":53.23,"output":"verify-test-docs.txt"},
+    {"id":"verify-check-fast","command":["uv","run","--no-project","--python","3.12","just","check-fast"],"exit_code":0,"duration_seconds":0.951,"output":"verify-check-fast.txt"},
+    {"id":"playbook-check-suite","command":["uv","run","--no-project","--python","3.12","just","check"],"exit_code":0,"duration_seconds":0.454,"output":"playbook-check-suite.txt"},
+    {"id":"affected-check-fast","command":["uv","run","--no-project","--python","3.12","just","check-fast","--base","e7bd6ce2d283516fb4bacb0384f8cf4146551405","--head","8bca1ea78cb9130d96777b558b90e9345c2f6b71"],"exit_code":0,"duration_seconds":19.583,"output":"affected-check-fast.txt"},
+    {"id":"verify-workspace-exact","command":["go","-C","tools","test","-count=1","./cmd/distill/workspace/..."],"exit_code":0,"duration_seconds":2.21,"output":"verify-workspace-exact.txt"},
+    {"id":"verify-contract","command":["uv","run","--no-project","--python","3.12","python","<evidence>/review-contract.py"],"exit_code":0,"duration_seconds":0.021,"output":"verify-contract.txt"},
+    {"id":"evidence-security","command":["gitleaks","dir","--no-banner","--redact","<evidence>"],"exit_code":0,"duration_seconds":0.024,"output":"evidence-security.txt"}
+  ],
+  "extra_checks": [
+    "Modified catalog and skill are refused before launch",
+    "Missing executable is refused before launch",
+    "A replaced target symlink blocks both normal and resumed cleanup",
+    "Restart preserves ownership and build receipt bytes",
+    "Conflicting ID and duplicate attempt creation are refused",
+    "Environment excludes caller configuration and synthetic credential sentinel"
+  ],
+  "evidence": {"folder": "nicely/20261213-8bca1ea7-e10-qa1","paths": ["SHA256SUMS","affected-check-fast.txt","build-independent-driver.txt","checkout-status.txt","cleanup.txt","commands.json","contract-review.txt","driver.go","environment.txt","evidence-security.txt","final-checks.py","independent-scenarios.txt","playbook-check-suite.txt","qa.json","regular-installation-after-all-checks.json","regular-installation-after-scenarios.json","regular-installation-before.json","regular-installation-final.json","report.md","review-contract.py","run-state.json","run.py","supplement.py","tested-identity.txt","verify-check-fast.txt","verify-contract.txt","verify-test-docs.txt","verify-workspace-exact.txt","workspace-tests.txt","write-record.py"]},
+  "visual_evidence": "no visual evidence: Go workspace library only; no changed screen or visible journey",
+  "scope_notes": [
+    "E10-T01 is a contract task; permission and human-action acceptance was checked against normative prose",
+    "No permission simulation performed production effects; dynamic gate behavior is outside E10-QA1",
+    "Standalone standard-library Go fixture providers exercise workspace.Build, Verified, Command and cleanup; no installed ncly dispatch was exercised",
+    "verify-nicely launch and doctor are not applicable to this library-only slice",
+    "Default-base check-fast and playbook check had no changed packages because origin/main equals HEAD; security and limits still executed",
+    "A supplemental affected check against the E10-T02 parent exercised its build, format, lint, tests, security and limits",
+    "The requested documentation command tested all tools command packages; the exact workspace command and verbose workspace run passed",
+    "No exhaustive check-full claim is made by this intermediate QA"
+  ],
+  "cleanup": {"result": "passed","proof": "cleanup.txt","regular_installation_unchanged": true,"attempts_removed": true,"outer_scratch_working_path_absent": true,"outer_scratch_disposal": "OS Trash","qa_checkout_retained": true,"retention_until": "Coordinator secures transferred evidence and committed record PR"},
+  "handoff": {"state": "All 29 checksums verified after transfer","transfer_actor": "coordinator","record_owner": "designated record implementer","issue_publication": "https://github.com/pascalandy/nicely/issues/643#issuecomment-7673468992","rechecks": "No finding-recheck task assigned in this brief"},
+  "constraints": {"permanent_installs": 0,"production_calls": 0,"commits": 0,"pull_requests": 0,"github_writes": 0,"other_agents": 0,"thread_messages": 0,"mbp_tests": 0},
+  "privacy": "Public record uses synthetic attempt names, relative evidence references and redacted path placeholders; regular location names are anonymized"
+}

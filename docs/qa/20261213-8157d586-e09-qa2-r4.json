@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "run": "20261213-8157d586-e09-qa2-r4",
+  "task": "E09-QA2",
+  "wave": "W27B",
+  "stage": "independent-pre-merge-final",
+  "verdict": "accepted",
+  "summary": [
+    "Four scenarios, 19 acceptance items and four edge cases remain passing from checksum-verified independent r2 evidence.",
+    "The final check-fast run passed every phase, including template and 87 Python cases. All six distinct verification commands passed.",
+    "No findings or QA blockers."
+  ],
+  "tested_sha": "8157d586f16fe1f494ec15f30db8d3a8f4efedad",
+  "tested_tree": "6833540cb8170519667eec7d0c314514877de504",
+  "base_sha": "8bca1ea78cb9130d96777b558b90e9345c2f6b71",
+  "machine": "qa-host",
+  "platform": "Darwin arm64",
+  "independence": "Independent QA session on macOS. No implementation or review of this candidate. Prior evidence was retained after verification of its revision and checksums.",
+  "scope": [
+    "E09-T01",
+    "E09-T02",
+    "E09-T03",
+    "E09-T04",
+    "E09-T05"
+  ],
+  "prerequisites": {
+    "needs": "E09-QA2 and all five tasks have empty needs lists",
+    "checkout": "existing detached checkout; exact SHA, tree and base verified before and after; clean",
+    "preflight_sha256": "b2a34de791e39689a0af3e20ba9d6faa28ec269f453b99e4515d9ab329682feb",
+    "preflight": "verified and read before sourcing; all checks passed before check-fast"
+  },
+  "environment": {
+    "uv": "0.11.17",
+    "python": "3.12.13",
+    "ruff": "0.16.9",
+    "copier": "9.19.1",
+    "TMPDIR": "new short physical disposable directory",
+    "UV_CACHE_DIR": "coordinator-provided cache",
+    "UV_OFFLINE": "1",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOMAXPROCS": "2",
+    "GOFLAGS": "-p=1",
+    "NCLY_JSON": "unset",
+    "NCLY_NO_INPUT": "unset",
+    "NCLY_TEST_TARGET": "unset",
+    "coverage_changes": false
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "result": "pass",
+      "detail": "67/67 -> 66/67 missing tuning-password-file; 2/2 -> 1/2 missing inspect-page-count; frozen expected IDs retained",
+      "evidence": [
+        "../20261213-8157d586-e09-qa2-r2/S1-full-control.json",
+        "../20261213-8157d586-e09-qa2-r2/S1-full-missing.json",
+        "../20261213-8157d586-e09-qa2-r2/S1-subset-control.json",
+        "../20261213-8157d586-e09-qa2-r2/S1-subset-missing.json"
+      ],
+      "evidence_origin": "r2 preserved; checksum matched before and after r4"
+    },
+    {
+      "id": "S2",
+      "result": "pass",
+      "detail": "Removing only the example coverage reports coverage.qa-example while retaining option links",
+      "evidence": [
+        "../20261213-8157d586-e09-qa2-r2/S2-example-control.json",
+        "../20261213-8157d586-e09-qa2-r2/S2-example-removed.json"
+      ],
+      "evidence_origin": "r2 preserved; checksum matched before and after r4"
+    },
+    {
+      "id": "S3",
+      "result": "pass",
+      "detail": "Numeric owner rejected as jobs[0].owner by JSON recipe, actual affected repository command and independent affected/full executor fixture; no skipped dispatch subtests",
+      "evidence": [
+        "../20261213-8157d586-e09-qa2-r2/S3-numeric-owner.json",
+        "../20261213-8157d586-e09-qa2-r2/transcripts/S3-repository-both-tiers.txt",
+        "../20261213-8157d586-e09-qa2-r2/transcripts/A05-repository-affected-rejection.txt"
+      ],
+      "evidence_origin": "r2 preserved; checksum matched before and after r4"
+    },
+    {
+      "id": "S4",
+      "result": "pass",
+      "detail": "Seven legacy inputs validate offline, tested=0, ready=false",
+      "evidence": [
+        "../20261213-8157d586-e09-qa2-r2/seven-legacy.json",
+        "../20261213-8157d586-e09-qa2-r2/transcripts/S4-seven-legacy.txt"
+      ],
+      "evidence_origin": "r2 preserved; checksum matched before and after r4"
+    }
+  ],
+  "behavior_items": {
+    "E09-T01.1": "pass",
+    "E09-T01.2": "pass",
+    "E09-T01.3": "pass",
+    "E09-T02.1": "pass",
+    "E09-T02.2": "pass",
+    "E09-T02.3": "pass",
+    "E09-T02.4": "pass",
+    "E09-T03.1": "pass",
+    "E09-T03.2": "pass",
+    "E09-T03.3": "pass",
+    "E09-T03.4": "pass",
+    "E09-T04.1": "pass",
+    "E09-T04.2": "pass",
+    "E09-T04.3": "pass",
+    "E09-T04.4": "pass",
+    "E09-T05.1": "pass",
+    "E09-T05.2": "pass",
+    "E09-T05.3": "pass",
+    "E09-T05.4": "pass"
+  },
+  "behavior_evidence": "../20261213-8157d586-e09-qa2-r2/qa.json",
+  "edge_cases": {
+    "result": "pass",
+    "cases": [
+      "Whole selected internal row deletion preserves denominator 67",
+      "Tested declaration assigned to wrong wave is not credited",
+      "Saved-source byte change is detected",
+      "Mutable progress hash cannot replace missing independent pin"
+    ],
+    "evidence": "../20261213-8157d586-e09-qa2-r2/edges.json"
+  },
+  "verify_commands": [
+    {
+      "name": "verify-records",
+      "command": [
+        "go",
+        "-C",
+        "tools",
+        "test",
+        "-count=1",
+        "./cmd/distill/records/..."
+      ],
+      "exit": 0,
+      "evidence_origin": "r2 preserved",
+      "evidence": "../20261213-8157d586-e09-qa2-r2/qa.json"
+    },
+    {
+      "name": "verify-inventory",
+      "command": [
+        "go",
+        "-C",
+        "tools",
+        "test",
+        "-count=1",
+        "./cmd/distill/inventory/..."
+      ],
+      "exit": 0,
+      "evidence_origin": "r2 preserved",
+      "evidence": "../20261213-8157d586-e09-qa2-r2/qa.json"
+    },
+    {
+      "name": "verify-selection",
+      "command": [
+        "go",
+        "-C",
+        "tools",
+        "test",
+        "-count=1",
+        "./cmd/distill/selection/..."
+      ],
+      "exit": 0,
+      "evidence_origin": "r2 preserved",
+      "evidence": "../20261213-8157d586-e09-qa2-r2/qa.json"
+    },
+    {
+      "name": "verify-distill",
+      "command": [
+        "go",
+        "-C",
+        "tools",
+        "test",
+        "-count=1",
+        "./cmd/distill/..."
+      ],
+      "exit": 0,
+      "evidence_origin": "r2 preserved",
+      "evidence": "../20261213-8157d586-e09-qa2-r2/qa.json"
+    },
+    {
+      "name": "verify-docs",
+      "command": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "just",
+        "test-docs"
+      ],
+      "exit": 0,
+      "evidence_origin": "r2 preserved",
+      "evidence": "../20261213-8157d586-e09-qa2-r2/qa.json"
+    },
+    {
+      "name": "check-fast",
+      "command": "uv run --no-project --python 3.12 just check-fast",
+      "exit": 0,
+      "evidence_origin": "r4 single attempt",
+      "evidence": "transcripts/verify-check-fast.txt"
+    }
+  ],
+  "check_fast": {
+    "started_at_utc": "2026-12-13T15:55:44.671955+00:00",
+    "completed_at_utc": "2026-12-13T16:27:45.502040+00:00",
+    "elapsed_seconds": 1920.868,
+    "exit": 0,
+    "attempts": 1,
+    "retry": false,
+    "selected_tier": "full",
+    "reason": "external input or configuration: justfile",
+    "phases_evidence": "check-fast-phases.json",
+    "python_cases_passed": 87
+  },
+  "prior_evidence": {
+    "r2": {
+      "record": "../20261213-8157d586-e09-qa2-r2/qa.json",
+      "report": "../20261213-8157d586-e09-qa2-r2/report.md",
+      "files_verified": 288,
+      "manifest_sha256": "b594da0417913d24d391d84fa2fc3f0496b3ce6b99c595b98abfdc9960ae7f76"
+    },
+    "r3": {
+      "record": "../20261213-8157d586-e09-qa2-r3/qa.json",
+      "report": "../20261213-8157d586-e09-qa2-r3/report.md",
+      "files_verified": 19,
+      "manifest_sha256": "0fa0559575912413c5fc813aecc33e74b75e4c953f4a27a0fc6847d4c5afaaa8"
+    },
+    "checksums_match_before_and_after": true,
+    "separate_preserved_tests_reexecuted": false
+  },
+  "findings": [],
+  "blockers": [],
+  "attempt_status": "complete",
+  "visual_evidence": "no visual evidence: repository libraries and offline TOML/JSON commands; no changed screen or interactive journey",
+  "installation_unchanged": true,
+  "cleanup": {
+    "state": "complete",
+    "command": "trash <own-new-scratch>",
+    "exit": 0,
+    "scratch_removed": true,
+    "retained_checkout": true,
+    "retained_r2_r3_evidence": true,
+    "retained_provided_preflight_and_cache": true,
+    "installation_digests_unchanged": 50
+  },
+  "handoff": {
+    "actor": "Coordinator",
+    "state": "The coordinator verified all 326 checksums after transfer.",
+    "publication": "deferred; no issue or PR writes",
+    "next": "The coordinator must confirm post-QA verification and a matching integration before publishing the verdict.",
+    "live_proof": "No fresh qpdf live execution proof claimed; typed-record counts remain declarations"
+  },
+  "completed_at_utc": "2026-12-13T16:29:40.275012+00:00"
+}

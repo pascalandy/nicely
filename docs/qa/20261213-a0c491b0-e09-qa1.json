@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "run_id": "20261213-a0c491b0-e09-qa1",
+  "project": "NCLY",
+  "wave": "W27B",
+  "qa_task": "E09-QA1",
+  "issue_number": 641,
+  "tested_tasks": [
+    "E09-T01",
+    "E09-T02"
+  ],
+  "tested_issue_numbers": [
+    634,
+    636
+  ],
+  "created_at_utc": "2026-12-13T13:28:53.451978+00:00",
+  "tested_sha": "a0c491b00e96d350444b91646ec2df6ea5b784f9",
+  "tested_tree": "fc6b515d610b789de9105ebb2285e061ee3e8bcd",
+  "default_branch": "main",
+  "checkout_detached": true,
+  "machine": "qa-host",
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "go": "go1.27.4",
+    "python": "3.12.13",
+    "network": "denied during QA"
+  },
+  "verdict": "accepted",
+  "summary": [
+    "Offline TOML QA covers E09-T01 and E09-T02 on the pinned default-branch candidate.",
+    "Accepted: two scenarios, seven acceptance items, 73 assertions and all three required Verify commands passed.",
+    "No findings. The coordinator verified the transferred evidence and published the verdict."
+  ],
+  "scenarios": [
+    {
+      "id": "QA1-S1",
+      "requirement": "FR-17",
+      "result": "passed",
+      "description": "Materialize both documented selections; reject numeric owner with exact field and job",
+      "evidence": [
+        "transcripts/documented-examples.txt",
+        "assertions/qa1-numeric-owner.json",
+        "assertions/full-numeric-owner.json",
+        "assertions/restricted-numeric-owner.json"
+      ]
+    },
+    {
+      "id": "QA1-S2",
+      "requirement": "FR-17",
+      "result": "passed",
+      "description": "Reject invented gap; accept out-of-credit with a cause while preserving blocked status",
+      "evidence": [
+        "assertions/qa1-invented-gap.json",
+        "assertions/qa1-out-of-credit.json",
+        "assertions/results.json"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "E09-T01-A1",
+      "result": "passed",
+      "description": "Full request retains 67 IDs including all 11 internal jobs; restricted request retains two IDs and its internal dependency. Both preserve original text; 65 unselected eligible jobs remain missing outside every wave",
+      "evidence": [
+        "fixtures/full-selection.toml",
+        "fixtures/restricted-selection.toml",
+        "assertions/results.json"
+      ]
+    },
+    {
+      "id": "E09-T01-A2",
+      "result": "passed",
+      "description": "In-memory prose edit regenerates all eight example files identically; both version integers remain 1",
+      "evidence": [
+        "transcripts/prose-edit-regenerate.txt",
+        "assertions/results.json"
+      ]
+    },
+    {
+      "id": "E09-T01-A3",
+      "result": "passed",
+      "description": "Contract requires independent approval for completion. Decoders reject absent selection input, absent selection reference, empty selections and replacement metadata without approval",
+      "scope_note": "T01 defines a format. Full cross-file completion and independently approved fingerprint enforcement belong to later E09 tasks; those future features are not proven here.",
+      "evidence": [
+        "assertions/absent-selection.json",
+        "assertions/missing-selection-reference.json",
+        "assertions/empty-selection.json",
+        "assertions/unapproved-replacement.json",
+        "assertions/results.json"
+      ]
+    },
+    {
+      "id": "E09-T02-A1",
+      "result": "passed",
+      "description": "Reject unknown key, uppercase ID, numeric owner and duplicate wave ID separately; duplicate waves tested in versioned and legacy formats",
+      "evidence": [
+        "assertions/unknown-key.json",
+        "assertions/uppercase-id.json",
+        "assertions/qa1-numeric-owner.json",
+        "assertions/duplicate-wave.json",
+        "assertions/legacy-duplicate-wave.json"
+      ]
+    },
+    {
+      "id": "E09-T02-A2",
+      "result": "passed",
+      "description": "Reject tested command without command and blocked row without cause",
+      "evidence": [
+        "assertions/tested-no-command.json",
+        "assertions/blocked-no-cause.json"
+      ]
+    },
+    {
+      "id": "E09-T02-A3",
+      "result": "passed",
+      "description": "Accept justified credit block; reject invented gap and tested interactive prompt",
+      "evidence": [
+        "assertions/qa1-out-of-credit.json",
+        "assertions/qa1-invented-gap.json",
+        "assertions/tested-prompt-replay.json"
+      ]
+    },
+    {
+      "id": "E09-T02-A4",
+      "result": "passed",
+      "description": "Accept all five statuses and missing row outside a wave",
+      "evidence": [
+        "assertions/status-missing.json",
+        "assertions/status-implemented.json",
+        "assertions/status-tested.json",
+        "assertions/status-blocked.json",
+        "assertions/status-out-of-scope.json"
+      ]
+    }
+  ],
+  "assertion_count": 73,
+  "assertions_passed": 73,
+  "verify_commands": [
+    {
+      "id": "verify-records",
+      "command": "go -C tools test -count=1 ./cmd/distill/records/...",
+      "cwd": "<checkout>",
+      "exit_code": 0,
+      "duration_seconds": 1.041,
+      "evidence": "transcripts/verify-records.txt"
+    },
+    {
+      "id": "verify-docs",
+      "command": "uv run --no-project --python 3.12 just test-docs",
+      "cwd": "<checkout>",
+      "exit_code": 0,
+      "duration_seconds": 52.588,
+      "evidence": "transcripts/verify-docs.txt"
+    },
+    {
+      "id": "verify-fast",
+      "command": "uv run --no-project --python 3.12 just check-fast",
+      "cwd": "<checkout>",
+      "exit_code": 0,
+      "duration_seconds": 0.941,
+      "evidence": "transcripts/verify-fast.txt"
+    }
+  ],
+  "check_fast_scope": "With HEAD equal to origin/main, affected tier selected no packages; security and limits executed. Records tests and the complete tools documentation suite ran separately.",
+  "findings": [],
+  "blockers": [],
+  "harness_note": "Initial prompt expectation named jobs[0].status. Product correctly rejected on jobs[0].gap. Unchanged-fixture replay passed; original expectation is preserved in assertions/harness-correction.json.",
+  "independence": "Fresh QA session on the configured QA host; no implementation or review participation; no diff or PR discussion read; actual exported Go APIs exercised with external fixtures.",
+  "no_visual_evidence": "Offline TOML decoder libraries have no visible journey. Gallery, screenshots and video are not applicable.",
+  "cleanup": {
+    "status": "passed",
+    "method": "OS trash of the single run-owned temporary directory",
+    "temporary_fixture_directory_absent": true,
+    "temporary_build_cache_directory_absent": true,
+    "temporary_binary_absent": true,
+    "temporary_example_directories_absent": true,
+    "durable_sanitized_fixture_copies_retained": true,
+    "qa_checkout_retained": true,
+    "qa_checkout_clean": true,
+    "source_clone_clean": true,
+    "qa_checkout_sha": "a0c491b00e96d350444b91646ec2df6ea5b784f9",
+    "qa_checkout_tree": "fc6b515d610b789de9105ebb2285e061ee3e8bcd",
+    "source_clone_sha_at_end": "95847ffbb057cf9d7eadeea17fd183647d8e094b",
+    "source_clone_tree_at_end": "9a6d5a808e610839bbcd1127b9faae1d8c8999a0",
+    "source_clone_note": "Source clone advanced through other workspace activity. The isolated QA checkout stayed pinned. No results apply to the new revision.",
+    "retention_reason": "Coordinator owns checkout cleanup after transfer and readback",
+    "commands": [
+      "trash <scratch>",
+      "test ! -e <scratch>",
+      "git -C <checkout> status --porcelain",
+      "git -C <checkout> rev-parse HEAD HEAD^{tree}"
+    ],
+    "observed_output": [
+      "scratch_absent=true",
+      "git status: empty",
+      "a0c491b00e96d350444b91646ec2df6ea5b784f9",
+      "fc6b515d610b789de9105ebb2285e061ee3e8bcd"
+    ]
+  },
+  "handoff": {
+    "status": "verified",
+    "transfer_actor": "coordinator",
+    "transfer_method": "scp -r",
+    "destination": "same relative durable run folder",
+    "remote_readback": "All 119 checksums verified by the coordinator",
+    "issue_writes_performed": false,
+    "publication": "https://github.com/pascalandy/nicely/issues/641#issuecomment-7673191150",
+    "record_owner": "coordinator-designated implementer"
+  },
+  "evidence_paths": [
+    "README.md",
+    "commands.json",
+    "assertions/results.json",
+    "assertions/harness-correction.json",
+    "setup.json",
+    "cleanup.json",
+    "probe.go",
+    "run_qa.py",
+    "supplement.py",
+    "example-command.sh",
+    "transcripts",
+    "assertions",
+    "fixtures"
+  ]
+}
