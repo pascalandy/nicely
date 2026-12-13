@@ -107,13 +107,13 @@ func readWaves(r Table, selected bool) []Wave {
 		}
 		ids[w.ID] = true
 		if selected {
-			w.Selected = row.Strings("selected", true, true)
+			w.Selected = row.Strings("selected", true, false)
 			if len(w.Selected) == 0 {
 				row.Issue("selected", "selection must not be empty")
 			}
 			for _, id := range w.Selected {
 				if !jobID.MatchString(id) || jobs[id] {
-					row.Issue("selected", "invalid or duplicate selected job ID")
+					row.WithJob(id).Issue("selected", "invalid or duplicate selected job ID")
 				}
 				jobs[id] = true
 			}

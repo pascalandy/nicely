@@ -46,7 +46,7 @@ func ParseTable(file string, data []byte) (Table, []Diagnostic) {
 func (r Table) Issue(key, message string) {
 	field := r.path + key
 	for _, d := range *r.issues {
-		if d.Field == field {
+		if d.Field == field && d.Job == r.job {
 			return
 		}
 	}
@@ -113,8 +113,16 @@ func (r Table) Tables(key string, required bool) []Table {
 		return nil
 	}
 	values, ok := v.([]map[string]any)
-	if empty, isArray := v.([]any); isArray && len(empty) == 0 {
-		return nil
+	if entries, isArray := v.([]any); isArray {
+		ok = true
+		for i, entry := range entries {
+			table, valid := entry.(map[string]any)
+			if !valid {
+				r.Issue(fmt.Sprintf("%s[%d]", key, i), "expected a table")
+				return nil
+			}
+			values = append(values, table)
+		}
 	}
 	if !ok {
 		r.Issue(key, "expected an array of tables")

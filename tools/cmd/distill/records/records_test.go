@@ -31,6 +31,10 @@ func progressFixture(status string) string {
 }
 
 func TestReadableStatuses(t *testing.T) {
+	_, inline := DecodeProgress("progress.toml", []byte(header+"jobs=[{id='check',source='qpdf',class='command',status='missing'}]"))
+	if len(inline) != 0 {
+		t.Fatalf("valid inline tables: %#v", inline)
+	}
 	for _, status := range []string{"missing", "implemented", "tested", "blocked", "out-of-scope"} {
 		t.Run(status, func(t *testing.T) {
 			got, diagnostics := DecodeProgress("progress.toml", []byte(progressFixture(status)))
@@ -51,6 +55,7 @@ func TestReadableStatuses(t *testing.T) {
 func TestInvalidJobFields(t *testing.T) {
 	tested := progressFixture("tested")
 	cases := []struct{ name, data, field, job string }{
+		{"scalar-inline-table", header + "jobs=[1]", "jobs[0]", ""},
 		{"unknown", tested + "surprise = true\n", "jobs[0].surprise", "check"},
 		{"uppercase", strings.Replace(tested, "id = 'check'", "id = 'Check'", 1), "jobs[0].id", "Check"},
 		{"numeric-owner", strings.Replace(tested, "owner = 'agent'", "owner = 7", 1), "jobs[0].owner", "check"},
@@ -77,6 +82,12 @@ func TestInvalidJobFields(t *testing.T) {
 func TestSelectionWaveIdentity(t *testing.T) {
 	data := "format_version = 1\ncontract_version = 1\ninventory_sha256 = '" + strings.Repeat("a", 64) + "'\nrequest = 'all'\n"
 	wave := "[[waves]]\nid = 1\nchosen = 'all'\nselected = ['check']\n"
+	for _, tc := range []struct{ selected, job string }{{"['Check']", "Check"}, {"['check','check']", "check"}} {
+		_, ds := DecodeSelection("selection.toml", []byte(data+strings.Replace(wave, "['check']", tc.selected, 1)))
+		if len(ds) != 1 || ds[0].Field != "waves[0].selected" || ds[0].Job != tc.job {
+			t.Fatalf("selected identity %s: %#v", tc.selected, ds)
+		}
+	}
 	selection, diagnostics := DecodeSelection("selection.toml", []byte(data+wave))
 	if len(diagnostics) != 0 || len(selection.Waves) != 1 || selection.Request != "all" {
 		t.Fatalf("valid selection: %#v, %#v", selection, diagnostics)
