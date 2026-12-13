@@ -1,0 +1,107 @@
+package records
+
+import (
+	"fmt"
+	"os"
+	"slices"
+	"strings"
+	"testing"
+)
+
+const header = "format_version = 1\ncontract_version = 1\nskill = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\nselection_sha256 = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'\n"
+
+func progressFixture(status string) string {
+	row := fmt.Sprintf("[[jobs]]\nid = 'check'\nsource = 'qpdf'\nclass = 'command'\nstatus = '%s'\n", status)
+	if status == "implemented" || status == "tested" || status == "blocked" {
+		row += "wave = 1\nowner = 'agent'\n"
+	}
+	if status == "implemented" || status == "tested" {
+		row += "command = 'qpdf check'\n"
+	}
+	if status == "tested" {
+		row += "tool_version = '12.4.2'\nevidence = 'live_test.go:14'\n"
+	}
+	if status == "blocked" {
+		row += "last_failure = 'missing sandbox'\n"
+	}
+	if status == "out-of-scope" {
+		row += "reason = 'tool-upkeep'\n"
+	}
+	return header + row
+}
+
+func TestReadableStatuses(t *testing.T) {
+	for _, status := range []string{"missing", "implemented", "tested", "blocked", "out-of-scope"} {
+		t.Run(status, func(t *testing.T) {
+			got, diagnostics := DecodeProgress("progress.toml", []byte(progressFixture(status)))
+			if len(diagnostics) != 0 || len(got.Jobs) != 1 || got.Jobs[0].Status != status {
+				t.Fatalf("status %s: %#v, diagnostics %#v", status, got, diagnostics)
+			}
+			if status == "missing" && got.Jobs[0].Wave != 0 {
+				t.Fatal("missing job acquired a wave")
+			}
+		})
+	}
+	_, diagnostics := DecodeProgress("progress.toml", []byte(progressFixture("blocked")+"gap = 'out-of-credit'\n"))
+	if len(diagnostics) != 0 {
+		t.Fatalf("justified credit block: %#v", diagnostics)
+	}
+}
+
+func TestInvalidJobFields(t *testing.T) {
+	tested := progressFixture("tested")
+	cases := []struct{ name, data, field, job string }{
+		{"unknown", tested + "surprise = true\n", "jobs[0].surprise", "check"},
+		{"uppercase", strings.Replace(tested, "id = 'check'", "id = 'Check'", 1), "jobs[0].id", "Check"},
+		{"numeric-owner", strings.Replace(tested, "owner = 'agent'", "owner = 7", 1), "jobs[0].owner", "check"},
+		{"no-command", strings.Replace(tested, "command = 'qpdf check'\n", "", 1), "jobs[0].command", "check"},
+		{"no-cause", strings.Replace(progressFixture("blocked"), "last_failure = 'missing sandbox'\n", "", 1), "jobs[0].last_failure", "check"},
+		{"invented-gap", progressFixture("blocked") + "gap = 'invented'\n", "jobs[0].gap", "check"},
+		{"tested-prompt", tested + "gap = 'prompt'\n", "jobs[0].gap", "check"},
+		{"flags-type", tested + "flags = [1]\n", "jobs[0].flags", "check"},
+		{"zero-wave", strings.Replace(tested, "wave = 1", "wave = 0", 1), "jobs[0].wave", "check"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			_, diagnostics := DecodeProgress("progress.toml", []byte(tc.data))
+			for _, d := range diagnostics {
+				if d.File == "progress.toml" && d.Field == tc.field && d.Job == tc.job && d.Message != "" {
+					return
+				}
+			}
+			t.Fatalf("want file/field/job diagnostic for %s: %#v", tc.field, diagnostics)
+		})
+	}
+}
+
+func TestSelectionWaveIdentity(t *testing.T) {
+	data := "format_version = 1\ncontract_version = 1\ninventory_sha256 = '" + strings.Repeat("a", 64) + "'\nrequest = 'all'\n"
+	wave := "[[waves]]\nid = 1\nchosen = 'all'\nselected = ['check']\n"
+	selection, diagnostics := DecodeSelection("selection.toml", []byte(data+wave))
+	if len(diagnostics) != 0 || len(selection.Waves) != 1 || selection.Request != "all" {
+		t.Fatalf("valid selection: %#v, %#v", selection, diagnostics)
+	}
+	_, diagnostics = DecodeSelection("selection.toml", []byte(data+wave+wave))
+	for _, d := range diagnostics {
+		if d.File == "selection.toml" && d.Field == "waves[1].id" && strings.Contains(d.Message, "duplicate") {
+			return
+		}
+	}
+	t.Fatalf("duplicate wave: %#v", diagnostics)
+}
+
+func TestGapVocabularyMatchesContract(t *testing.T) {
+	data, err := os.ReadFile("../../../../providers/skill/nicely-provider/gaps.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var documented []string
+	for line := range strings.SplitSeq(string(data), "\n") {
+		if rest, ok := strings.CutPrefix(line, "| `"); ok {
+			documented = append(documented, strings.SplitN(rest, "`", 2)[0])
+		}
+	}
+	if !slices.Equal(documented, gapNames) {
+		t.Fatalf("gap vocabulary drift: contract %v, validator %v", documented, gapNames)
+	}
+}

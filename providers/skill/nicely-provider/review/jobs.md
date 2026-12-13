@@ -2,6 +2,11 @@
 
 This file holds section 0 of the [provider review](../review.md). Its checks read `$P/progress.toml`, which `providers/skill/nicely-provider/progress.md` defines.
 
+Versioned records follow [Distillation records](../../../../docs/north-star/contract/distillation-records.md).
+The repository's `tools/cmd/distill/records` package validates their TOML types, status fields, wave identities, and gap names offline.
+Its diagnostics identify the file, field, and job when available. Valid incomplete rows remain readable.
+The manual queries below apply to legacy records only. They do not establish approval of a versioned selection.
+
 The checks need `yq`, which reads TOML. `yq --version` must name `mikefarah/yq`, and a package manager installs it, such as `brew install yq`. Start with:
 
 ```sh
@@ -21,7 +26,7 @@ A command that prints a line found a hit. A `jq` or `yq` command that fails is a
   jq -r '.jobs[] | "\(.id)", "\(.source) \(.flags | tojson)"' $T/progress.json | sort | uniq -d
   ```
 
-- **Each row holds what its status asks.** Run `jq -r '.jobs[] | select((.status == "tested" and ((.evidence // "") == "" or (.tool_version // "") == "" or has("last_failure"))) or (.status == "blocked" and (.last_failure // "") == "") or ((.status | IN("implemented","tested","blocked")) and ((.owner // "") == "" or (has("wave") | not))) or (.status == "out-of-scope" and (.reason | IN("deprecated","duplicate","interactive","tool-upkeep","excluded-by-human") | not)) or (.reason == "excluded-by-human" and (.quote // "") == "") or (.class == "command" and (.status | IN("implemented","tested")) and (.command // "") == "") or (.class == "internal" and (.use // "") == "") or (has("gap") and (.status != "blocked" or (.gap | IN("no-machine-output","exit-lies","create-repeats","no-finish-check","late-job","self-update","rate-limit","partial-batch") | not)))) | .id' $T/progress.json`. Expect no output. Then read each `blocked` row. Expect the exact error, or the missing access or sandbox, in `last_failure`
+- **Each row holds what its status asks.** Run `jq -r '.jobs[] | select((.status == "tested" and ((.evidence // "") == "" or (.tool_version // "") == "" or has("last_failure"))) or (.status == "blocked" and (.last_failure // "") == "") or ((.status | IN("implemented","tested","blocked")) and ((.owner // "") == "" or (has("wave") | not))) or (.status == "out-of-scope" and (.reason | IN("deprecated","duplicate","interactive","tool-upkeep","excluded-by-human") | not)) or (.reason == "excluded-by-human" and (.quote // "") == "") or (.class == "command" and (.status | IN("implemented","tested")) and (.command // "") == "") or (.class == "internal" and (.use // "") == "") or (has("gap") and (.status != "blocked" or (.gap | IN("no-machine-output","exit-lies","create-repeats","no-finish-check","late-job","self-update","rate-limit","out-of-credit","partial-batch") | not)))) | .id' $T/progress.json`. Expect no output. Then read each `blocked` row. Expect the exact error, or the missing access or sandbox, in `last_failure`
 - **The record follows the current skill.** Compare `jq -r .skill $T/progress.json` with `git log -1 --format=%H -- providers/skill/nicely-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
 
 ## Each job has one row
