@@ -50,11 +50,23 @@ func TestReadableStatuses(t *testing.T) {
 	if len(diagnostics) != 0 {
 		t.Fatalf("justified credit block: %#v", diagnostics)
 	}
+	interactive := strings.Replace(progressFixture("out-of-scope"), "reason = 'tool-upkeep'", "reason = 'interactive'", 1) + "gap = 'prompt'\n"
+	if _, ds := DecodeProgress("progress.toml", []byte(interactive)); len(ds) != 0 {
+		t.Fatalf("interactive exclusion: %#v", ds)
+	}
+	human := strings.Replace(progressFixture("out-of-scope"), "reason = 'tool-upkeep'", "reason = 'excluded-by-human'", 1) + "quote = 'Exclude this job'\n"
+	if _, ds := DecodeProgress("progress.toml", []byte(human)); len(ds) != 0 {
+		t.Fatalf("human exclusion: %#v", ds)
+	}
 }
 
 func TestInvalidJobFields(t *testing.T) {
 	tested := progressFixture("tested")
 	cases := []struct{ name, data, field, job string }{
+		{"tested-reason", tested + "reason = 'invented'\n", "jobs[0].reason", "check"},
+		{"tested-interactive", tested + "reason = 'interactive'\n", "jobs[0].reason", "check"},
+		{"tested-quote", tested + "quote = 'Exclude this job'\n", "jobs[0].quote", "check"},
+		{"orphan-quote", progressFixture("out-of-scope") + "quote = 'Unrelated words'\n", "jobs[0].quote", "check"},
 		{"scalar-inline-table", header + "jobs=[1]", "jobs[0]", ""},
 		{"unknown", tested + "surprise = true\n", "jobs[0].surprise", "check"},
 		{"uppercase", strings.Replace(tested, "id = 'check'", "id = 'Check'", 1), "jobs[0].id", "Check"},
@@ -65,6 +77,11 @@ func TestInvalidJobFields(t *testing.T) {
 		{"tested-prompt", tested + "gap = 'prompt'\n", "jobs[0].gap", "check"},
 		{"flags-type", tested + "flags = [1]\n", "jobs[0].flags", "check"},
 		{"zero-wave", strings.Replace(tested, "wave = 1", "wave = 0", 1), "jobs[0].wave", "check"},
+	}
+	for _, status := range []string{"missing", "implemented", "blocked"} {
+		for _, field := range []string{"reason", "quote"} {
+			cases = append(cases, struct{ name, data, field, job string }{status + "-" + field, progressFixture(status) + field + " = 'unused'\n", "jobs[0]." + field, "check"})
+		}
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -91,6 +108,14 @@ func TestSelectionWaveIdentity(t *testing.T) {
 	selection, diagnostics := DecodeSelection("selection.toml", []byte(data+wave))
 	if len(diagnostics) != 0 || len(selection.Waves) != 1 || selection.Request != "all" {
 		t.Fatalf("valid selection: %#v, %#v", selection, diagnostics)
+	}
+	later := "[[waves]]\nid = 2\nchosen = 'later decision'\nselected = ['other']\n"
+	if _, ds := DecodeSelection("selection.toml", []byte(data+later+wave)); len(ds) != 0 {
+		t.Fatalf("reordered waves: %#v", ds)
+	}
+	wrong := strings.Replace(wave, "chosen = 'all'", "chosen = 'wrong request'", 1)
+	if _, ds := DecodeSelection("selection.toml", []byte(data+strings.Replace(later, "later decision", "all", 1)+wrong)); len(ds) != 1 || ds[0].Field != "waves[1].chosen" {
+		t.Fatalf("earliest decision: %#v", ds)
 	}
 	_, diagnostics = DecodeSelection("selection.toml", []byte(data+wave+wave))
 	for _, d := range diagnostics {

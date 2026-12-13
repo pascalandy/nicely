@@ -9,6 +9,12 @@ import (
 
 var jobID = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
 
+func IsID(id string) bool { return jobID.MatchString(id) }
+
+func IsExclusionReason(reason string) bool {
+	return slices.Contains([]string{"deprecated", "duplicate", "interactive", "tool-upkeep", "excluded-by-human"}, reason)
+}
+
 var gapNames = []string{"no-machine-output", "exit-lies", "create-repeats", "no-finish-check", "late-job", "prompt", "self-update", "rate-limit", "out-of-credit", "partial-batch"}
 
 type Diagnostic struct {
@@ -89,8 +95,16 @@ func DecodeSelection(file string, data []byte) (Selection, []Diagnostic) {
 	s.Waves = readWaves(r, true)
 	if len(s.Waves) == 0 {
 		r.Issue("waves", "selection needs a nonempty wave")
-	} else if s.Waves[0].Chosen != s.Request {
-		r.Issue("waves[0].chosen", "first choice must preserve the original request")
+	} else {
+		first := 0
+		for i, wave := range s.Waves {
+			if wave.ID < s.Waves[first].ID {
+				first = i
+			}
+		}
+		if s.Waves[first].Chosen != s.Request {
+			r.Issue(fmt.Sprintf("waves[%d].chosen", first), "earliest wave must preserve the original request")
+		}
 	}
 	r.Finish()
 	return s, *r.issues
@@ -112,7 +126,7 @@ func readWaves(r Table, selected bool) []Wave {
 				row.Issue("selected", "selection must not be empty")
 			}
 			for _, id := range w.Selected {
-				if !jobID.MatchString(id) || jobs[id] {
+				if !IsID(id) || jobs[id] {
 					row.WithJob(id).Issue("selected", "invalid or duplicate selected job ID")
 				}
 				jobs[id] = true
@@ -126,7 +140,7 @@ func readWaves(r Table, selected bool) []Wave {
 
 func readJob(r Table) Job {
 	j := Job{ID: r.String("id", true), Source: r.String("source", true), Status: r.String("status", true)}
-	if !jobID.MatchString(j.ID) {
+	if !IsID(j.ID) {
 		r.Issue("id", "expected lowercase job words joined by hyphens")
 	}
 	if !slices.Contains([]string{"missing", "implemented", "tested", "blocked", "out-of-scope"}, j.Status) {
@@ -145,8 +159,14 @@ func readJob(r Table) Job {
 		r.Issue("last_failure", "tested jobs cannot retain an active failure")
 	}
 	j.Gap, j.Reason, j.Quote = r.String("gap", false), r.String("reason", j.Status == "out-of-scope"), r.String("quote", false)
-	if j.Status == "out-of-scope" && !slices.Contains([]string{"deprecated", "duplicate", "interactive", "tool-upkeep", "excluded-by-human"}, j.Reason) {
+	if j.Status == "out-of-scope" && !IsExclusionReason(j.Reason) {
 		r.Issue("reason", "unknown exclusion reason")
+	}
+	if r.Has("reason") && j.Status != "out-of-scope" {
+		r.Issue("reason", "exclusion reason requires out-of-scope status")
+	}
+	if r.Has("quote") && (j.Status != "out-of-scope" || j.Reason != "excluded-by-human") {
+		r.Issue("quote", "quote requires a human exclusion")
 	}
 	if j.Reason == "excluded-by-human" && j.Quote == "" {
 		r.Issue("quote", "human exclusion requires the original words")
