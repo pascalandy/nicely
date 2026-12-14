@@ -102,6 +102,9 @@ Any uncertainty requires a fresh live test. Reuse never transfers a review to a 
 
 ## Review events
 
+Use `just distill review <tool> --workspace <dir>` to replay the saved reviews.
+Add `--event <file>` to record one JSON [event](../../../tools/cmd/distill/review/review.go) from the trusted coordinator.
+
 [D007](../../../plan/decisions.md#d007-bound-the-review-of-one-distillation-attempt) limits one attempt across restarts.
 Each round records the attempt, round number, revision, reviewer session, scope, execution checks, findings, and verdict.
 The coordinator neither writes nor reviews the provider.

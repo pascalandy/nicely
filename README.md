@@ -49,6 +49,7 @@ To propose a tool for Nicely, use the [official provider prompt](docs/official-p
 In a Nicely checkout, you can also ask your agent to use [`distill-a-provider`](.agents/skills/distill-a-provider/SKILL.md).
 Use [`just distill init`](docs/north-star/contract/distillation-attempts.md#start-or-restart-an-attempt) to prepare an isolated workspace for an approved selection.
 Use [`just distill live qpdf`](docs/north-star/contract/distillation-verdict.md#live-evidence) to verify page counts and invalid PDF refusals in that workspace.
+Use [`just distill review`](docs/north-star/contract/distillation-verdict.md#review-events) to check independent approval for the current commit.
 
 A custom provider is one that you keep for yourself, in `~/.config/nicely/providers/<name>/` beside your config. [COR-642](docs/backlog/COR-642-custom-providers.md) brings it, with its own prompt.
 

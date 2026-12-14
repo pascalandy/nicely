@@ -13,11 +13,15 @@ import (
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/access"
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
+	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 )
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
 func run(args []string, out, stderr io.Writer) int {
+	if len(args) >= 2 && args[0] == "review" {
+		return runReview(args[1], args[2:], out, stderr)
+	}
 	if len(args) >= 2 && args[0] == "live" {
 		return runLive(args[1], args[2:], out, stderr)
 	}
@@ -25,7 +29,7 @@ func run(args []string, out, stderr io.Writer) int {
 		return runInit(args[1], args[2:], out, stderr)
 	}
 	if len(args) != 2 || args[0] != "check" {
-		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
+		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
 		return 2
 	}
 	reports, err := checkProviders(filepath.Join("..", "providers"), args[1])
@@ -122,6 +126,41 @@ func runInit(tool string, args []string, out, stderr io.Writer) int {
 	}
 	if err != nil {
 		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
+	return 0
+}
+
+func runReview(tool string, args []string, out, stderr io.Writer) int {
+	flags := flag.NewFlagSet("review", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	dir := flags.String("workspace", "", "saved attempt workspace")
+	path := flags.String("event", "", "one JSON review or coordinator extension; omit for read-only replay")
+	if err := flags.Parse(args); err != nil || flags.NArg() != 0 {
+		return 2
+	}
+	a, err := LoadAttempt(*dir, tool)
+	var event *review.Event
+	if err == nil && *path != "" {
+		event = &review.Event{}
+		err = readJSONFile(*path, event)
+	}
+	var result review.Result
+	if err == nil {
+		var repo string
+		repo, err = filepath.Abs("..")
+		if err == nil {
+			result, err = review.Check(a.Workspace, review.Binding{Attempt: a.Record.ID, SelectionSHA256: a.Record.SelectionSHA256, Repository: repo}, event)
+		}
+	}
+	if err == nil {
+		err = json.NewEncoder(out).Encode(result)
+	}
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
+	if result.Diagnostic != "" && (event == nil || event.Extension == nil) {
 		return 1
 	}
 	return 0
