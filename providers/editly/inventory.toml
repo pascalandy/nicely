@@ -1,0 +1,342 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "editly"
+executable = "editly"
+public_name = "editly"
+version = "0.14.2"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "44515b48ae602a084f2a00d11a0d0e29848f415aa3708af35d8732e7468d58f1"
+items = ["compose-default","compose-out","compose-audio-font","render-json","render-json-out","readme-fast-audio","readme-fast-keep-audio-out","tuning-transition-name","tuning-transition-duration","tuning-clip-duration","tuning-width","tuning-height","tuning-fps","tuning-loop-audio","tuning-keep-source-audio","tuning-output-volume","tuning-allow-remote-requests","tuning-fast","tuning-verbose","upkeep-help","upkeep-version","alias-fast","alias-verbose"]
+
+[[jobs]]
+id = "compose-default"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "compose-default"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = []
+target = "result"
+job = "compose-default"
+
+[[jobs]]
+id = "compose-out"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "compose-out"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--out"]
+target = "result"
+job = "compose-out"
+
+[[jobs]]
+id = "compose-audio-font"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "compose-audio-font"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--audio-file-path","--font-path"]
+target = "result"
+job = "compose-audio-font"
+
+[[jobs]]
+id = "render-json"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "render-json"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--json"]
+target = "result"
+job = "render-json"
+
+[[jobs]]
+id = "render-json-out"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "render-json-out"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--json","--out"]
+target = "result"
+job = "render-json-out"
+
+[[jobs]]
+id = "readme-fast-audio"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "readme-fast-audio"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--fast","--audio-file-path"]
+target = "result"
+job = "readme-fast-audio"
+
+[[jobs]]
+id = "readme-fast-keep-audio-out"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "readme-fast-keep-audio-out"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--fast","--keep-source-audio","--out"]
+target = "result"
+job = "readme-fast-keep-audio-out"
+
+[[jobs]]
+id = "tuning-transition-name"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-transition-name"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--transition-name"]
+target = "internal"
+job = "tuning-transition-name"
+
+[[jobs]]
+id = "tuning-transition-duration"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-transition-duration"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--transition-duration"]
+target = "internal"
+job = "tuning-transition-duration"
+
+[[jobs]]
+id = "tuning-clip-duration"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-clip-duration"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--clip-duration"]
+target = "internal"
+job = "tuning-clip-duration"
+
+[[jobs]]
+id = "tuning-width"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-width"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--width"]
+target = "internal"
+job = "tuning-width"
+
+[[jobs]]
+id = "tuning-height"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-height"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--height"]
+target = "internal"
+job = "tuning-height"
+
+[[jobs]]
+id = "tuning-fps"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-fps"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--fps"]
+target = "internal"
+job = "tuning-fps"
+
+[[jobs]]
+id = "tuning-loop-audio"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-loop-audio"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--loop-audio"]
+target = "internal"
+job = "tuning-loop-audio"
+
+[[jobs]]
+id = "tuning-keep-source-audio"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-keep-source-audio"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--keep-source-audio"]
+target = "internal"
+job = "tuning-keep-source-audio"
+
+[[jobs]]
+id = "tuning-output-volume"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-output-volume"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--output-volume"]
+target = "internal"
+job = "tuning-output-volume"
+
+[[jobs]]
+id = "tuning-allow-remote-requests"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-allow-remote-requests"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--allow-remote-requests"]
+target = "internal"
+job = "tuning-allow-remote-requests"
+
+[[jobs]]
+id = "tuning-fast"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-fast"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--fast"]
+target = "internal"
+job = "tuning-fast"
+
+[[jobs]]
+id = "tuning-verbose"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-verbose"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--verbose"]
+target = "internal"
+job = "tuning-verbose"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["--version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "alias-fast"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-fast"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["-f"]
+target = "exclusion"
+job = "alias-fast"
+
+[[jobs]]
+id = "alias-verbose"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-verbose"
+source_id = "historical-progress"
+kind = "operation"
+source = "editly"
+flags = ["-v"]
+target = "exclusion"
+job = "alias-verbose"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "93412e46cdc75ba77d43ff65551dcaaa31fbbe9a2d4c05249a8c2858ae9bfc7a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["cache-clear","download"]

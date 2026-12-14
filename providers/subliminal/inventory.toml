@@ -1,0 +1,59 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "subliminal"
+executable = "subliminal"
+public_name = "subliminal"
+version = "2.8.0"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "03826306cccdd44bbff52027b462f5383ec90d631e0d13d41bdb6a18a1a91420"
+items = ["cache-clear","cache-help","download"]
+
+[[jobs]]
+id = "cache-clear"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "cache-clear"
+source_id = "historical-progress"
+kind = "operation"
+source = "cache"
+flags = ["--clear-subliminal"]
+target = "result"
+job = "cache-clear"
+
+[[jobs]]
+id = "cache-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "cache-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "cache"
+flags = ["--help"]
+target = "exclusion"
+job = "cache-help"
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "download"
+source_id = "historical-progress"
+kind = "operation"
+source = "download"
+flags = []
+target = "result"
+job = "download"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6822b5a2c851b378a32cdde795805a904fcc3aba816024019848099ba6052db8"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["inspect-media","inspect-subtitles","inspect-rawvideo","play-media","play-stdin","play-headless","play-fullscreen","play-no-audio","play-no-video","play-keep-open","play-range","play-length-frames","play-subtitle","play-playlist","play-playlist-start","play-playlist-start-only","play-playlist-unsafe","play-playlist-scoped","play-title","play-video-filter","play-video-filter-sws","play-audio-filter","play-audio-filter-speed","play-aid","play-alang","play-slang","play-profile-untimed","play-hwdec","play-rawvideo","play-rawvideo-size","play-http-headers","play-ipc-server","encode-media","encode-video-only","encode-audio-only","encode-trim","encode-rawts","encode-metadata","encode-filters","frame-extract-png","frame-extract-jpeg","frame-extract-webp","frame-extract-jxl","frame-extract-avif","audio-extract-wav","audio-extract-pcm-append","stream-dump","stream-record","stats-dump","list-video-outputs","list-audio-outputs","list-video-codecs","list-audio-codecs","list-video-decoders","list-formats","list-video-filters","list-audio-filters","list-audio-filter-help","list-profiles","list-protocols","list-properties","list-scalers","list-commands","list-keys","tuning-headless-isolation","tuning-track-ids","tuning-msg-level"]

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "04739605e828cf857985067d569399b6ed18ba3a00bf59cd7f3448c7c577469e"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["scan-all","scan-main-feature","preset-list","preset-list-import-file","preset-list-import-gui","preset-export","preset-write","encoder-presets","encoder-tunes","encoder-profiles","encoder-levels","queue-run","encode-basic","encode-preset-destination","encode-inline-parameter-sets","encode-destination-disable","encode-chapters","encode-time-range","encode-preview-start","encode-video-quality","encode-video-bitrate-multipass","encode-video-vfr-singlepass","encode-hw-qsv-options","encode-audio-tracks","encode-audio-quality-dither","encode-audio-first-naming","encode-picture-resize-crop","encode-picture-bounds-auto","encode-picture-loose-anamorphic","encode-picture-custom-display","encode-picture-custom-par","encode-filters-primary","encode-filters-alt","encode-filters-decomb","encode-filters-disable","encode-subtitles-tracks","encode-subtitles-lang-all","encode-subtitles-first-native","encode-subtitles-srt","encode-subtitles-ssa","tuning-json","tuning-verbose","tuning-no-dvdnav"]

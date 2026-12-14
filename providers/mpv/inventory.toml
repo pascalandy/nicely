@@ -1,0 +1,1074 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mpv"
+executable = "mpv"
+public_name = "mpv"
+version = "0.42.0"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "5e8fa1cf25838f718a8b1f3f4a1a24e979139a6f12ef9775f30d5470d048533a"
+items = ["inspect-media","inspect-subtitles","inspect-rawvideo","play-media","play-stdin","play-headless","play-fullscreen","play-no-audio","play-no-video","play-keep-open","play-range","play-length-frames","play-subtitle","play-playlist","play-playlist-start","play-playlist-start-only","play-playlist-unsafe","play-playlist-scoped","play-title","play-video-filter","play-video-filter-sws","play-audio-filter","play-audio-filter-speed","play-aid","play-alang","play-slang","play-profile-untimed","play-hwdec","play-rawvideo","play-rawvideo-size","play-http-headers","play-ipc-server","encode-media","encode-video-only","encode-audio-only","encode-trim","encode-rawts","encode-metadata","encode-filters","frame-extract-png","frame-extract-jpeg","frame-extract-webp","frame-extract-jxl","frame-extract-avif","audio-extract-wav","audio-extract-pcm-append","stream-dump","stream-record","stats-dump","list-video-outputs","list-audio-outputs","list-video-codecs","list-audio-codecs","list-video-decoders","list-formats","list-video-filters","list-audio-filters","list-audio-filter-help","list-profiles","list-protocols","list-properties","list-scalers","list-commands","list-keys","tuning-headless-isolation","tuning-track-ids","tuning-msg-level","upkeep-help","upkeep-h","upkeep-list-options","upkeep-version","interactive-input-test","interactive-dvd-device","interactive-dvda-device","interactive-bluray-device"]
+
+[[jobs]]
+id = "inspect-media"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-media"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-ipc-server","--pause","--keep-open"]
+target = "result"
+job = "inspect-media"
+
+[[jobs]]
+id = "inspect-subtitles"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-subtitles"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-ipc-server","--pause","--keep-open","--sub-file"]
+target = "result"
+job = "inspect-subtitles"
+
+[[jobs]]
+id = "inspect-rawvideo"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-rawvideo"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-ipc-server","--pause","--keep-open","--demuxer","--demuxer-rawvideo-w","--demuxer-rawvideo-h","--demuxer-rawvideo-mp-format","--demuxer-rawvideo-fps"]
+target = "result"
+job = "inspect-rawvideo"
+
+[[jobs]]
+id = "play-media"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-media"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = []
+target = "result"
+job = "play-media"
+
+[[jobs]]
+id = "play-stdin"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-stdin"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["-"]
+target = "result"
+job = "play-stdin"
+
+[[jobs]]
+id = "play-headless"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-headless"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo","--ao"]
+target = "result"
+job = "play-headless"
+
+[[jobs]]
+id = "play-fullscreen"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-fullscreen"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--fs"]
+target = "result"
+job = "play-fullscreen"
+
+[[jobs]]
+id = "play-no-audio"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-no-audio"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--no-audio"]
+target = "result"
+job = "play-no-audio"
+
+[[jobs]]
+id = "play-no-video"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-no-video"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--no-video"]
+target = "result"
+job = "play-no-video"
+
+[[jobs]]
+id = "play-keep-open"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-keep-open"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--keep-open"]
+target = "result"
+job = "play-keep-open"
+
+[[jobs]]
+id = "play-range"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-range"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--start","--end"]
+target = "result"
+job = "play-range"
+
+[[jobs]]
+id = "play-length-frames"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-length-frames"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--start","--length","--frames"]
+target = "result"
+job = "play-length-frames"
+
+[[jobs]]
+id = "play-subtitle"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-subtitle"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--sub-file"]
+target = "result"
+job = "play-subtitle"
+
+[[jobs]]
+id = "play-playlist"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-playlist"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--playlist"]
+target = "result"
+job = "play-playlist"
+
+[[jobs]]
+id = "play-playlist-start"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-playlist-start"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--playlist","--playlist-start"]
+target = "result"
+job = "play-playlist-start"
+
+[[jobs]]
+id = "play-playlist-start-only"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-playlist-start-only"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--playlist-start"]
+target = "result"
+job = "play-playlist-start-only"
+
+[[jobs]]
+id = "play-playlist-unsafe"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-playlist-unsafe"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--playlist","--load-unsafe-playlists"]
+target = "result"
+job = "play-playlist-unsafe"
+
+[[jobs]]
+id = "play-playlist-scoped"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-playlist-scoped"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--{","--playlist","--load-unsafe-playlists","--}"]
+target = "result"
+job = "play-playlist-scoped"
+
+[[jobs]]
+id = "play-title"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-title"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--title"]
+target = "result"
+job = "play-title"
+
+[[jobs]]
+id = "play-video-filter"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-video-filter"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vf"]
+target = "result"
+job = "play-video-filter"
+
+[[jobs]]
+id = "play-video-filter-sws"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-video-filter-sws"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vf","--sws-allow-zimg"]
+target = "result"
+job = "play-video-filter-sws"
+
+[[jobs]]
+id = "play-audio-filter"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-audio-filter"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--af"]
+target = "result"
+job = "play-audio-filter"
+
+[[jobs]]
+id = "play-audio-filter-speed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-audio-filter-speed"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--af","--speed"]
+target = "result"
+job = "play-audio-filter-speed"
+
+[[jobs]]
+id = "play-aid"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-aid"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--aid"]
+target = "result"
+job = "play-aid"
+
+[[jobs]]
+id = "play-alang"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-alang"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--alang"]
+target = "result"
+job = "play-alang"
+
+[[jobs]]
+id = "play-slang"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-slang"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--slang"]
+target = "result"
+job = "play-slang"
+
+[[jobs]]
+id = "play-profile-untimed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-profile-untimed"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--profile","--untimed"]
+target = "result"
+job = "play-profile-untimed"
+
+[[jobs]]
+id = "play-hwdec"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-hwdec"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--hwdec","--hwdec-codecs"]
+target = "result"
+job = "play-hwdec"
+
+[[jobs]]
+id = "play-rawvideo"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-rawvideo"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--demuxer","--demuxer-rawvideo-w","--demuxer-rawvideo-h","--demuxer-rawvideo-mp-format","--demuxer-rawvideo-fps"]
+target = "result"
+job = "play-rawvideo"
+
+[[jobs]]
+id = "play-rawvideo-size"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-rawvideo-size"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--demuxer","--demuxer-rawvideo-w","--demuxer-rawvideo-h"]
+target = "result"
+job = "play-rawvideo-size"
+
+[[jobs]]
+id = "play-http-headers"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-http-headers"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--http-header-fields"]
+target = "result"
+job = "play-http-headers"
+
+[[jobs]]
+id = "play-ipc-server"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "play-ipc-server"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-ipc-server"]
+target = "result"
+job = "play-ipc-server"
+
+[[jobs]]
+id = "encode-media"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-media"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--of","--ofopts","--ovc","--ovcopts","--oac","--oacopts"]
+target = "result"
+job = "encode-media"
+
+[[jobs]]
+id = "encode-video-only"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-video-only"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--ovc","--no-audio"]
+target = "result"
+job = "encode-video-only"
+
+[[jobs]]
+id = "encode-audio-only"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-audio-only"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--oac","--no-video"]
+target = "result"
+job = "encode-audio-only"
+
+[[jobs]]
+id = "encode-trim"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-trim"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--start","--length"]
+target = "result"
+job = "encode-trim"
+
+[[jobs]]
+id = "encode-rawts"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-rawts"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--orawts"]
+target = "result"
+job = "encode-rawts"
+
+[[jobs]]
+id = "encode-metadata"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-metadata"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--ocopy-metadata","--oset-metadata","--oremove-metadata"]
+target = "result"
+job = "encode-metadata"
+
+[[jobs]]
+id = "encode-filters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-filters"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--o","--vf","--af","--speed","--sub-file"]
+target = "result"
+job = "encode-filters"
+
+[[jobs]]
+id = "frame-extract-png"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "frame-extract-png"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=image","--vo-image-outdir","--vo-image-format","--vo-image-png-compression","--vo-image-png-filter","--vo-image-high-bit-depth","--vo-image-tag-colorspace"]
+target = "result"
+job = "frame-extract-png"
+
+[[jobs]]
+id = "frame-extract-jpeg"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "frame-extract-jpeg"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=image","--vo-image-outdir","--vo-image-format","--vo-image-jpeg-quality","--vo-image-jpeg-source-chroma"]
+target = "result"
+job = "frame-extract-jpeg"
+
+[[jobs]]
+id = "frame-extract-webp"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "frame-extract-webp"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=image","--vo-image-outdir","--vo-image-format","--vo-image-webp-lossless","--vo-image-webp-quality","--vo-image-webp-compression"]
+target = "result"
+job = "frame-extract-webp"
+
+[[jobs]]
+id = "frame-extract-jxl"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "frame-extract-jxl"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=image","--vo-image-outdir","--vo-image-format","--vo-image-jxl-distance","--vo-image-jxl-effort"]
+target = "result"
+job = "frame-extract-jxl"
+
+[[jobs]]
+id = "frame-extract-avif"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "frame-extract-avif"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=image","--vo-image-outdir","--vo-image-format","--vo-image-avif-encoder","--vo-image-avif-pixfmt"]
+target = "result"
+job = "frame-extract-avif"
+
+[[jobs]]
+id = "audio-extract-wav"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-extract-wav"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--ao=pcm","--ao-pcm-file","--ao-pcm-waveheader"]
+target = "result"
+job = "audio-extract-wav"
+
+[[jobs]]
+id = "audio-extract-pcm-append"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-extract-pcm-append"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--ao=pcm","--ao-pcm-file","--ao-pcm-waveheader","--ao-pcm-append"]
+target = "result"
+job = "audio-extract-pcm-append"
+
+[[jobs]]
+id = "stream-dump"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stream-dump"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--stream-dump"]
+target = "result"
+job = "stream-dump"
+
+[[jobs]]
+id = "stream-record"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stream-record"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--stream-record"]
+target = "result"
+job = "stream-record"
+
+[[jobs]]
+id = "stats-dump"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stats-dump"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--dump-stats"]
+target = "result"
+job = "stats-dump"
+
+[[jobs]]
+id = "list-video-outputs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-video-outputs"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vo=help"]
+target = "result"
+job = "list-video-outputs"
+
+[[jobs]]
+id = "list-audio-outputs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-audio-outputs"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--ao=help"]
+target = "result"
+job = "list-audio-outputs"
+
+[[jobs]]
+id = "list-video-codecs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-video-codecs"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--ovc=help"]
+target = "result"
+job = "list-video-codecs"
+
+[[jobs]]
+id = "list-audio-codecs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-audio-codecs"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--oac=help"]
+target = "result"
+job = "list-audio-codecs"
+
+[[jobs]]
+id = "list-video-decoders"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-video-decoders"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vd=help"]
+target = "result"
+job = "list-video-decoders"
+
+[[jobs]]
+id = "list-formats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-formats"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--of=help"]
+target = "result"
+job = "list-formats"
+
+[[jobs]]
+id = "list-video-filters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-video-filters"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vf=help"]
+target = "result"
+job = "list-video-filters"
+
+[[jobs]]
+id = "list-audio-filters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-audio-filters"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--af=help"]
+target = "result"
+job = "list-audio-filters"
+
+[[jobs]]
+id = "list-audio-filter-help"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-audio-filter-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--af=rubberband=help"]
+target = "result"
+job = "list-audio-filter-help"
+
+[[jobs]]
+id = "list-profiles"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-profiles"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--profile=help"]
+target = "result"
+job = "list-profiles"
+
+[[jobs]]
+id = "list-protocols"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-protocols"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--list-protocols"]
+target = "result"
+job = "list-protocols"
+
+[[jobs]]
+id = "list-properties"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-properties"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--list-properties"]
+target = "result"
+job = "list-properties"
+
+[[jobs]]
+id = "list-scalers"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-scalers"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--scale=help"]
+target = "result"
+job = "list-scalers"
+
+[[jobs]]
+id = "list-commands"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-commands"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-cmdlist"]
+target = "result"
+job = "list-commands"
+
+[[jobs]]
+id = "list-keys"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-keys"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-keylist"]
+target = "result"
+job = "list-keys"
+
+[[jobs]]
+id = "tuning-headless-isolation"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-headless-isolation"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--no-config","--load-scripts","--ytdl","--osc","--osd-bar","--load-auto-profiles","--load-stats-overlay","--load-console","--load-commands","--load-select","--load-context-menu","--load-positioning","--input-terminal","--no-msg-color","--term-status-msg"]
+target = "internal"
+job = "tuning-headless-isolation"
+
+[[jobs]]
+id = "tuning-track-ids"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-track-ids"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--vid","--aid","--sid"]
+target = "internal"
+job = "tuning-track-ids"
+
+[[jobs]]
+id = "tuning-msg-level"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-msg-level"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--msg-level"]
+target = "internal"
+job = "tuning-msg-level"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help"
+
+[[jobs]]
+id = "upkeep-h"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-h"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--h"]
+target = "exclusion"
+job = "upkeep-h"
+
+[[jobs]]
+id = "upkeep-list-options"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-list-options"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--list-options"]
+target = "exclusion"
+job = "upkeep-list-options"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "interactive-input-test"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-input-test"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--input-test","--force-window","--idle"]
+target = "exclusion"
+job = "interactive-input-test"
+
+[[jobs]]
+id = "interactive-dvd-device"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-dvd-device"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--dvd-device"]
+target = "exclusion"
+job = "interactive-dvd-device"
+
+[[jobs]]
+id = "interactive-dvda-device"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-dvda-device"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--dvda-device"]
+target = "exclusion"
+job = "interactive-dvda-device"
+
+[[jobs]]
+id = "interactive-bluray-device"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-bluray-device"
+source_id = "historical-progress"
+kind = "operation"
+source = "mpv"
+flags = ["--bluray-device"]
+target = "exclusion"
+job = "interactive-bluray-device"

@@ -1,0 +1,663 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "HandBrakeCLI"
+executable = "HandBrakeCLI"
+public_name = "handbrake"
+version = "1.11.2"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "defd015139217cbe300891744927f8da67eea8ceea618194c21767e1b609720d"
+items = ["scan-all","scan-main-feature","preset-list","preset-list-import-file","preset-list-import-gui","preset-export","preset-write","encoder-presets","encoder-tunes","encoder-profiles","encoder-levels","queue-run","encode-basic","encode-preset-destination","encode-inline-parameter-sets","encode-destination-disable","encode-chapters","encode-time-range","encode-preview-start","encode-video-quality","encode-video-bitrate-multipass","encode-video-vfr-singlepass","encode-hw-qsv-options","encode-audio-tracks","encode-audio-quality-dither","encode-audio-first-naming","encode-picture-resize-crop","encode-picture-bounds-auto","encode-picture-loose-anamorphic","encode-picture-custom-display","encode-picture-custom-par","encode-filters-primary","encode-filters-alt","encode-filters-decomb","encode-filters-disable","encode-subtitles-tracks","encode-subtitles-lang-all","encode-subtitles-first-native","encode-subtitles-srt","encode-subtitles-ssa","tuning-json","tuning-verbose","tuning-no-dvdnav","upkeep-help","upkeep-version","legacy-denoise"]
+
+[[jobs]]
+id = "scan-all"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "scan-all"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--scan","--input","--title","--min-duration","--max-duration","--keep-duplicate-titles","--previews"]
+target = "result"
+job = "scan-all"
+
+[[jobs]]
+id = "scan-main-feature"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "scan-main-feature"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--scan","--input","--main-feature"]
+target = "result"
+job = "scan-main-feature"
+
+[[jobs]]
+id = "preset-list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset-list"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--preset-list"]
+target = "result"
+job = "preset-list"
+
+[[jobs]]
+id = "preset-list-import-file"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset-list-import-file"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--preset-list","--preset-import-file"]
+target = "result"
+job = "preset-list-import-file"
+
+[[jobs]]
+id = "preset-list-import-gui"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset-list-import-gui"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--preset-list","--preset-import-gui"]
+target = "result"
+job = "preset-list-import-gui"
+
+[[jobs]]
+id = "preset-export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset-export"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--preset-export","--preset-export-description"]
+target = "result"
+job = "preset-export"
+
+[[jobs]]
+id = "preset-write"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset-write"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--preset-export","--preset-export-file","--preset-export-description"]
+target = "result"
+job = "preset-write"
+
+[[jobs]]
+id = "encoder-presets"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encoder-presets"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--encoder-preset-list"]
+target = "result"
+job = "encoder-presets"
+
+[[jobs]]
+id = "encoder-tunes"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encoder-tunes"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--encoder-tune-list"]
+target = "result"
+job = "encoder-tunes"
+
+[[jobs]]
+id = "encoder-profiles"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encoder-profiles"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--encoder-profile-list"]
+target = "result"
+job = "encoder-profiles"
+
+[[jobs]]
+id = "encoder-levels"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encoder-levels"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--encoder-level-list"]
+target = "result"
+job = "encoder-levels"
+
+[[jobs]]
+id = "queue-run"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "queue-run"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--queue-import-file"]
+target = "result"
+job = "queue-run"
+
+[[jobs]]
+id = "encode-basic"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-basic"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output"]
+target = "result"
+job = "encode-basic"
+
+[[jobs]]
+id = "encode-preset-destination"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-preset-destination"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--preset","--format","--markers","--optimize","--ipod-atom","--align-av","--keep-metadata"]
+target = "result"
+job = "encode-preset-destination"
+
+[[jobs]]
+id = "encode-inline-parameter-sets"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-inline-parameter-sets"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--preset","--format","--inline-parameter-sets"]
+target = "result"
+job = "encode-inline-parameter-sets"
+
+[[jobs]]
+id = "encode-destination-disable"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-destination-disable"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--format","--no-markers","--no-optimize","--no-ipod-atom","--no-metadata"]
+target = "result"
+job = "encode-destination-disable"
+
+[[jobs]]
+id = "encode-chapters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-chapters"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--title","--chapters","--angle"]
+target = "result"
+job = "encode-chapters"
+
+[[jobs]]
+id = "encode-time-range"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-time-range"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--start-at","--stop-at"]
+target = "result"
+job = "encode-time-range"
+
+[[jobs]]
+id = "encode-preview-start"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-preview-start"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--previews","--start-at-preview"]
+target = "result"
+job = "encode-preview-start"
+
+[[jobs]]
+id = "encode-video-quality"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-video-quality"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--encoder","--encoder-preset","--encoder-tune","--encoder-profile","--encoder-level","--encopts","--quality","--rate","--cfr","--hdr-dynamic-metadata"]
+target = "result"
+job = "encode-video-quality"
+
+[[jobs]]
+id = "encode-video-bitrate-multipass"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-video-bitrate-multipass"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--encoder","--vb","--multi-pass","--turbo","--rate","--pfr","--no-hdr-dynamic-metadata"]
+target = "result"
+job = "encode-video-bitrate-multipass"
+
+[[jobs]]
+id = "encode-video-vfr-singlepass"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-video-vfr-singlepass"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--no-multi-pass","--no-turbo","--vfr","--disable-hw-decoding","--disable-qsv-decoding"]
+target = "result"
+job = "encode-video-vfr-singlepass"
+
+[[jobs]]
+id = "encode-hw-qsv-options"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-hw-qsv-options"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--enable-hw-decoding","--enable-qsv-decoding","--qsv-async-depth","--qsv-adapter"]
+target = "result"
+job = "encode-hw-qsv-options"
+
+[[jobs]]
+id = "encode-audio-tracks"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-audio-tracks"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--audio","--aencoder","--audio-copy-mask","--audio-fallback","--ab","--mixdown","--normalize-mix","--arate","--drc","--gain","--aname"]
+target = "result"
+job = "encode-audio-tracks"
+
+[[jobs]]
+id = "encode-audio-quality-dither"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-audio-quality-dither"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--audio-lang-list","--all-audio","--aencoder","--aq","--ac","--adither","--keep-aname"]
+target = "result"
+job = "encode-audio-quality-dither"
+
+[[jobs]]
+id = "encode-audio-first-naming"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-audio-first-naming"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--audio-lang-list","--first-audio","--no-keep-aname","--automatic-naming-behaviour"]
+target = "result"
+job = "encode-audio-first-naming"
+
+[[jobs]]
+id = "encode-picture-resize-crop"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-picture-resize-crop"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--width","--height","--crop-mode","--crop","--non-anamorphic","--modulus","--color-range","--color-matrix"]
+target = "result"
+job = "encode-picture-resize-crop"
+
+[[jobs]]
+id = "encode-picture-bounds-auto"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-picture-bounds-auto"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--maxWidth","--maxHeight","--crop-mode","--crop-threshold-pixels","--crop-threshold-frames","--auto-anamorphic"]
+target = "result"
+job = "encode-picture-bounds-auto"
+
+[[jobs]]
+id = "encode-picture-loose-anamorphic"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-picture-loose-anamorphic"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--loose-anamorphic","--itu-par"]
+target = "result"
+job = "encode-picture-loose-anamorphic"
+
+[[jobs]]
+id = "encode-picture-custom-display"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-picture-custom-display"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--custom-anamorphic","--display-width","--keep-display-aspect","--no-itu-par"]
+target = "result"
+job = "encode-picture-custom-display"
+
+[[jobs]]
+id = "encode-picture-custom-par"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-picture-custom-par"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--custom-anamorphic","--pixel-aspect","--no-keep-display-aspect"]
+target = "result"
+job = "encode-picture-custom-par"
+
+[[jobs]]
+id = "encode-filters-primary"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-filters-primary"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--comb-detect","--deinterlace","--detelecine","--hqdn3d","--chroma-smooth","--chroma-smooth-tune","--unsharp","--unsharp-tune","--deblock","--deblock-tune","--rotate","--pad","--colorspace","--grayscale"]
+target = "result"
+job = "encode-filters-primary"
+
+[[jobs]]
+id = "encode-filters-alt"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-filters-alt"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--bwdif","--nlmeans","--nlmeans-tune","--lapsharp","--lapsharp-tune"]
+target = "result"
+job = "encode-filters-alt"
+
+[[jobs]]
+id = "encode-filters-decomb"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-filters-decomb"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--comb-detect","--decomb"]
+target = "result"
+job = "encode-filters-decomb"
+
+[[jobs]]
+id = "encode-filters-disable"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-filters-disable"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--no-comb-detect","--no-deinterlace","--no-bwdif","--no-decomb","--no-detelecine","--no-hqdn3d","--no-nlmeans","--no-chroma-smooth","--no-unsharp","--no-lapsharp","--no-deblock","--no-grayscale"]
+target = "result"
+job = "encode-filters-disable"
+
+[[jobs]]
+id = "encode-subtitles-tracks"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-subtitles-tracks"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--subtitle","--keep-subname","--subname","--subtitle-forced","--subtitle-default"]
+target = "result"
+job = "encode-subtitles-tracks"
+
+[[jobs]]
+id = "encode-subtitles-lang-all"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-subtitles-lang-all"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--subtitle-lang-list","--all-subtitles","--no-keep-subname","--subtitle-burned"]
+target = "result"
+job = "encode-subtitles-lang-all"
+
+[[jobs]]
+id = "encode-subtitles-first-native"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-subtitles-first-native"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--subtitle-lang-list","--first-subtitle","--native-language","--native-dub"]
+target = "result"
+job = "encode-subtitles-first-native"
+
+[[jobs]]
+id = "encode-subtitles-srt"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-subtitles-srt"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--srt-file","--srt-codeset","--srt-offset","--srt-lang","--srt-default","--srt-burn"]
+target = "result"
+job = "encode-subtitles-srt"
+
+[[jobs]]
+id = "encode-subtitles-ssa"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encode-subtitles-ssa"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--input","--output","--ssa-file","--ssa-offset","--ssa-lang","--ssa-default","--ssa-burn"]
+target = "result"
+job = "encode-subtitles-ssa"
+
+[[jobs]]
+id = "tuning-json"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-json"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--json"]
+target = "internal"
+job = "tuning-json"
+
+[[jobs]]
+id = "tuning-verbose"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-verbose"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--verbose"]
+target = "internal"
+job = "tuning-verbose"
+
+[[jobs]]
+id = "tuning-no-dvdnav"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-no-dvdnav"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--no-dvdnav"]
+target = "internal"
+job = "tuning-no-dvdnav"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "legacy-denoise"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "legacy-denoise"
+source_id = "historical-progress"
+kind = "operation"
+source = "HandBrakeCLI"
+flags = ["--denoise"]
+target = "exclusion"
+job = "legacy-denoise"

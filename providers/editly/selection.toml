@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "37ef84cff967b65f818e7659defdbe42c8b9eb33c8feb87786c003a23a525e16"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["compose-default","compose-out","compose-audio-font","render-json","render-json-out","readme-fast-audio","readme-fast-keep-audio-out","tuning-transition-name","tuning-transition-duration","tuning-clip-duration","tuning-width","tuning-height","tuning-fps","tuning-loop-audio","tuning-keep-source-audio","tuning-output-volume","tuning-allow-remote-requests","tuning-fast","tuning-verbose"]
