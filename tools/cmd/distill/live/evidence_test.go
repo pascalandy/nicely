@@ -66,6 +66,7 @@ func TestSavedEvidence(t *testing.T) {
 	b := Binding{Attempt: "first", Tool: "example", Version: "1", Executable: "example", SelectionSHA256: strings.Repeat("a", 64), Required: map[string][]string{"bad": {"reject"}}, Coverage: []inventory.Coverage{approved("bad", "reject", "invalid-pdf")}}
 	a := Assertion{Job: "bad", ID: "reject", Args: []string{"check", "bad.pdf", "--json"}, Expected: Outcome{Code: "QPDF_INVALID_PDF", Exit: 2}}
 	p := Plan{Program: filepath.Join(src, "main.go"), Fixtures: map[string][]byte{"bad.pdf": []byte("data")}, Cases: []Case{{ID: "original", Assertions: []Assertion{a}}}}
+	must(t, os.Chmod(p.Program, 0o700))
 	tool, err := fileHash(p.Program)
 	must(t, err)
 	o := observation{a.Job, a.ID, a.Expected, hash([]byte("private stderr"))}
@@ -81,6 +82,10 @@ func TestSavedEvidence(t *testing.T) {
 	if len(report.Receipts) != 1 || len(report.Missing) != 0 {
 		t.Fatalf("invalid result: %+v", report)
 	}
+	report.Receipts[0].Clean = true
+	if saveReport(w, &report) == nil || report.Receipts[0].Audit != "" {
+		t.Error("saved inconsistent cleanup")
+	}
 	report.Clean = true
 	report.Receipts[0].Clean = true
 	must(t, saveReport(w, &report))
@@ -92,6 +97,11 @@ func TestSavedEvidence(t *testing.T) {
 	}
 	p.Cases[0].ID = "moved"
 	must(t, Resolve(w, b, p, a, r))
+	must(t, os.Chmod(p.Program, 0o600))
+	if Resolve(w, b, p, a, r) == nil {
+		t.Error("accepted a tool without execution permission")
+	}
+	must(t, os.Chmod(p.Program, 0o700))
 	changed := a
 	changed.ID = "different"
 	if Resolve(w, b, p, changed, r) == nil {

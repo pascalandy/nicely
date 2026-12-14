@@ -115,6 +115,9 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if err != nil {
 		return refuse("tool")
 	}
+	if info, err := os.Stat(program); err != nil || info.Mode()&0o111 == 0 {
+		return refuse("tool permissions")
+	}
 	toolHash, err := fileHash(program)
 	if err != nil || r.Tool != b.Tool || r.ToolVersion != b.Version || r.ToolSHA256 != toolHash {
 		return refuse("tool")
@@ -156,6 +159,11 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 }
 
 func saveReport(w *workspace.Workspace, report *Report) (resultErr error) {
+	for _, receipt := range report.Receipts {
+		if receipt.Clean != report.Clean {
+			return fmt.Errorf("receipt and report disagree about cleanup")
+		}
+	}
 	root, err := os.OpenRoot(w.Dir())
 	if err != nil {
 		return err
