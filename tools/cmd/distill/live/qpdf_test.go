@@ -1,6 +1,7 @@
 package live
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -164,4 +165,46 @@ func twoPagePDF() []byte {
 	}
 	fmt.Fprintf(&b, "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xref)
 	return []byte(b.String())
+}
+
+func TestHarnessWireKeys(t *testing.T) {
+	dir := t.TempDir()
+	goPath, err := exec.LookPath("go")
+	must(t, err)
+	repo, err := filepath.Abs("../../../..")
+	must(t, err)
+	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
+	must(t, err)
+	provider := filepath.Join(dir, "ncly-qpdf")
+	put(t, provider+".toml", string(manifest))
+	put(t, provider, `#!/bin/sh
+if [ "$1" = count ]; then
+  echo '{"ok":true,"contract_version":1,"Pages":2}'
+else
+  echo '{"ok":false,"contract_version":1,"errors":[{"code":"QPDF_FILE_NOT_FOUND","Code":"QPDF_INVALID_PDF","message":"missing","hint":"check"}]}' >&2
+  exit 2
+fi
+`)
+	must(t, os.Chmod(provider, 0o700))
+	put(t, filepath.Join(dir, "harness_test.go"), harness)
+	for _, id := range []string{"count", "refuse"} {
+		input, err := json.Marshal(harnessInput{Executable: provider, Target: dir, Cases: []Case{{ID: id, Assertions: []Assertion{{Job: id, ID: id, Args: []string{id}}}}}})
+		must(t, err)
+		put(t, filepath.Join(dir, "input.json"), string(input))
+		cmd := exec.CommandContext(t.Context(), goPath, "test", "-json", "-count=1", filepath.Join(dir, "harness_test.go"))
+		cmd.Dir = repo
+		raw, runErr := cmd.Output()
+		events, err := readEvents(bytes.NewReader(raw))
+		if id == "count" {
+			if runErr == nil || !bytes.Contains(raw, []byte("missing page count")) {
+				t.Error("Pages must not supply pages")
+			}
+			continue
+		}
+		must(t, runErr)
+		must(t, err)
+		if events["TestDistill/refuse"][0].Observed.Code != "QPDF_FILE_NOT_FOUND" {
+			t.Error("Code overrode code")
+		}
+	}
 }

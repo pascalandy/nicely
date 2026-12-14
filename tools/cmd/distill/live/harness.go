@@ -49,14 +49,18 @@ func TestDistill(t *testing.T) {
    lines:=bytes.Split(bytes.TrimSpace(stderr.Bytes()),[]byte("\n"))
    answer,err:=contract.CheckAnswer(m,contract.ResultObject,contract.Reply{Exit:got.Exit,Stdout:out,Last:lines[len(lines)-1]})
    if err!=nil || got.Exit==0 && stderr.Len()!=0 { t.Fatal("invalid provider answer") }
-   var fields struct{ Pages *float64; Errors []struct{Code string} }
+   // Match the SDK's exact JSON keys. Go struct fields also match keys with different case.
+   var fields map[string]json.RawMessage
    if json.Unmarshal(answer.Line,&fields)!=nil {t.Fatal("invalid result")}
    if got.Exit!=0 {
-    if len(fields.Errors)!=1{t.Fatal("expected one refusal")}
-    got.Code=fields.Errors[0].Code
+    var problems []map[string]json.RawMessage
+    if json.Unmarshal(fields["errors"],&problems)!=nil || len(problems)!=1 || json.Unmarshal(problems[0]["code"],&got.Code)!=nil || got.Code=="" {
+     t.Fatal("expected one refusal")
+    }
    } else {
-    if fields.Pages==nil{t.Fatal("missing page count")}
-    got.Fields["pages"]=*fields.Pages
+    var pages *float64
+    if json.Unmarshal(fields["pages"],&pages)!=nil || pages==nil {t.Fatal("missing page count")}
+    got.Fields["pages"]=*pages
    }
    audit := sha256.New(); audit.Write(out); audit.Write([]byte{0}); audit.Write(stderr.Bytes())
    raw, err := json.Marshal(observation{a.Job, a.ID, got, fmt.Sprintf("%x",audit.Sum(nil))})
