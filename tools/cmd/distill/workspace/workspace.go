@@ -48,6 +48,15 @@ func Create(parent, id string) (*Workspace, error) {
 	if err != nil {
 		return nil, err
 	}
+	// A parent cleanup removes its entire tree, including workspaces nested below its target.
+	for dir := base; ; dir = filepath.Dir(dir) {
+		if _, err := os.Lstat(filepath.Join(dir, marker)); !errors.Is(err, fs.ErrNotExist) {
+			return nil, fmt.Errorf("workspace parent is owned or cannot be verified at %s", dir)
+		}
+		if dir == filepath.Dir(dir) {
+			break
+		}
+	}
 	dir := filepath.Join(base, id)
 	if strings.ContainsRune(dir, os.PathListSeparator) {
 		return nil, fmt.Errorf("ambiguous PATH entry %s", dir)

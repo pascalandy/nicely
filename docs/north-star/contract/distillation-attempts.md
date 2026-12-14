@@ -28,6 +28,36 @@ A restart never broadens a grant from the caller's environment or an earlier pro
 | Start the same tool and selection in parallel | New `attempt-b` | Separate workspace, target, build, and denied grants |
 | Restart `attempt-a` for another tool or selection | Refused | Original state remains unchanged |
 
+## Start or restart an attempt
+
+Run the repository recipe from your checkout.
+Prepare the [inventory, selection and saved sources](distillation-records.md#offline-validation) in one input folder.
+Set `input` to its absolute path. Set `pin` to the SHA-256 from the original decision.
+Set `parent` to an existing directory outside other attempts.
+The final component of the new workspace must equal the attempt ID.
+
+```sh
+workspace="$(cd "$parent" && pwd -P)/jq-first"
+just distill init jq --mode new --attempt jq-first --workspace "$workspace" \
+  --input "$input" --selection-sha256 "$pin"
+just distill init jq --mode restart --attempt jq-first --workspace "$workspace"
+```
+
+`new` rejects a registered provider before creating the workspace.
+For an existing provider, choose `extend` or `refresh` instead. Each creates a separate attempt.
+Initialization saves the approved scope and optional progress. It does not install a provider or contact upstream services.
+Restart uses the saved copy. Omit new input and grants.
+
+To record explicit permissions at creation, pass `--grants` with the absolute path of a JSON file.
+The following example permits only dependency installation inside the attempt.
+
+```json
+{"dependencies": true, "production_read": "", "permanent_install": "", "publication": ""}
+```
+
+Each nonempty target string applies only to its named action and exact destination.
+Without a grant file, every external permission starts denied.
+
 ## Owned workspace and build
 
 Every temporary write belongs to the attempt's workspace, including fixtures, dependencies, binaries, and generated provider files.

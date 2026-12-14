@@ -47,6 +47,7 @@ An agent reads `nicely` before every call, and each provider ships a skill for i
 
 To propose a tool for Nicely, use the [official provider prompt](docs/official-provider.md).
 In a Nicely checkout, you can also ask your agent to use [`distill-a-provider`](.agents/skills/distill-a-provider/SKILL.md).
+Use [`just distill init`](docs/north-star/contract/distillation-attempts.md#start-or-restart-an-attempt) to prepare an isolated workspace for an approved selection.
 
 A custom provider is one that you keep for yourself, in `~/.config/nicely/providers/<name>/` beside your config. [COR-642](docs/backlog/COR-642-custom-providers.md) brings it, with its own prompt.
 
