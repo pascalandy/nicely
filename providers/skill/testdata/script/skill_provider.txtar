@@ -19,6 +19,22 @@ stdout '"name":"nicely-provider","path":null,"source":"bundled"\}$'
 grep '^1\. \*\*Access, a test target, and the tools\.\*\*' provider.md
 grep '^8\. \*\*Definition of done\.\*\*' provider.md
 grep -count=7 '^   Done when ' provider.md
+# The same workflow denies external actions and prepares registrations before review
+grep -count=8 '^[1-8]\. \*\*' provider.md
+grep 'Without .*Consent.* deny all four grants' provider.md
+grep 'dependencies.*production_read.*permanent_install.*publication' provider.md
+grep 'just distill init <tool> --mode restart' provider.md
+grep 'just distill status <tool> --workspace' provider.md
+grep 'just distill check <tool>' provider.md
+grep 'input folder outside .providers/' provider.md
+grep 'Only after successful initialization, copy intake' provider.md
+grep '^6\. .*docs/tool-graph/graph\.toml.*skills/use-nicely/SKILL\.md' provider.md
+grep 'NCLY_TEST_TARGET=<target> NCLY_DISTILL_LIVE=1 .* -run .*<approved-ids>' provider.md
+! grep ' -run .*\^TestLive' provider.md
+grep '^7\. .*just distill review <tool> --workspace' provider.md
+grep '^8\. .*just distill finish <tool> --workspace' provider.md
+grep 'Only after .*ready.*each granted delivery once' provider.md
+! grep 'just install' provider.md
 # Parallel and previous runs must not influence a distillation
 grep -count=1 'Continue independently without reading or reusing other pull requests or prior runs' provider.md
 # A provider takes the name of its tool through the manifest of today

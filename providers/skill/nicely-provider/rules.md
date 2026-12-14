@@ -1,6 +1,6 @@
 # Rules of the code
 
-This file holds rules of the `nicely-provider` skill. They cover the code, the records, the error map, the tests, the checklist, and the skill of a provider. Read it before step 1.
+Read the section needed for the current step.
 
 ## Code
 
@@ -12,8 +12,12 @@ This file holds rules of the `nicely-provider` skill. They cover the code, the r
 - Each retry or poll stops after at most 10 attempts and 60 seconds of backoff. Each test stops after at most 120 seconds
 - When `just limits` or another hook refuses what you wrote, change what you wrote. Never change a check, its limits, or a decision record
 - The manifest of a provider stays one file, because the host reads it whole. `just limits` skips it, as it skips the intake and the progress record
-- These steps replace the Copier template and its `nicely-provider-template` skill for a tool
-- `just install` builds each folder of `providers/` that has a main in `cmd/ncly-<slug>/`
+- Reserve Copier and `nicely-provider-template` for standalone repositories
+- Start with an empty environment. Set absolute scratch paths for HOME, TMPDIR and all XDG directories, including XDG_BIN_HOME and XDG_DATA_HOME
+- Put the owned bin directory first on PATH. Include only verified tools and keep builds offline
+- Verify that both XDG_BIN_HOME and XDG_DATA_HOME resolve inside the [owned environment](../../../docs/north-star/contract/distillation-attempts.md#owned-workspace-and-build). Stop otherwise
+- Only there, run `just install ncly <tool>` for temporary verification. Permanent installation requires a separate grant after `ready`
+- Check the resolved executable, provider, manifest, catalogs and skill against their recorded paths and fingerprints before use
 
 ## Records
 

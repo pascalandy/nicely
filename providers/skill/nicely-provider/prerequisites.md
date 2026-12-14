@@ -4,7 +4,10 @@ This file holds the tools of the steps, the access branches, and the test target
 
 ## The tools of the steps
 
-The steps run `git`, `go`, `just`, `jq`, `rg`, and `yq` of `mikefarah/yq`. For a CLI, they also run the tool. Check each one with `<name> --version`, or `go version` for Go. Under `Consent`, install each missing one with a command that needs no sudo, such as `brew install yq`. Otherwise, the final message gives its install command.
+The steps run `git`, `go`, `just`, `jq`, `rg`, and `yq` of `mikefarah/yq`. For a CLI, they also run the tool. Check each one with `<name> --version`, or `go version` for Go. Check QA fixtures and models separately. A working program may still lack required data.
+Install missing dependencies only after initialization with the saved dependency grant.
+Use only attempt-owned paths without sudo. Verify each resolved path and version.
+Otherwise report the missing prerequisite, its owner and its fix.
 
 ## Access
 
@@ -22,7 +25,10 @@ State the access in the skill of the provider, so an agent knows before a call w
 
 ## A service without a sandbox
 
-This rule applies with each access branch. Under `Consent`, or once the human agrees, the service is the test target of each job that neither writes nor bills. Live tests stay within its published limits. Each job of the wave that writes or bills is `blocked`. No live test runs it, and its `last_failure` names the missing sandbox. Step 6 deletes no entity on such a service.
+Check the saved `production_read` grant before any production request.
+Allow only free reads of the exact approved service within its published limits.
+Block every write or billable job. Record the missing sandbox in `last_failure`.
+Never create or clean up test entities on production.
 
 ## Programs
 

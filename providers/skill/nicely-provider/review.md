@@ -1,8 +1,13 @@
 # Provider review
 
-A new agent that wrote none of the provider runs this review, at step 7 of the `nicely-provider` skill. `ncly skill view nicely-provider` prints that skill. `ncly` serves no copy of this file, so read it in the Nicely checkout that holds the provider.
+Use a fresh independent reviewer for each round. Follow [review events](../../../docs/north-star/contract/distillation-verdict.md#review-events).
+Review the full request first, then corrections, open findings and affected checks.
+Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
+Keep all effects inside the authorized scope. Never publish or install permanently during review.
 
-The checks need `rg` and `jq`: `rg --version` and `jq --version` confirm them. A package manager installs both, such as `brew install ripgrep jq`. Run every check from the root of the checkout, after `P=providers/<tool>`. A search finds candidates, so read each hit. `<client>` is the glob of the client's files from the root of the checkout, such as `providers/<tool>/client/**`. `providers/skill/review_test.go` runs each search on a planted provider, a fixture with one defect for each check. A search that misses its defect fails `just test`. That test runs no shell: only rg with `-n`, `-i`, `-o`, `-l`, and `--glob`, an awk program that it approves, and then `| sort -u`.
+Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
+`<client>` is the glob for client files, such as `providers/<tool>/client/**`.
+Read every hit.
 
 Report one row per check, in this form:
 
@@ -10,11 +15,14 @@ Report one row per check, in this form:
 | Check | Command | Count | Hits without a reason | Accepted hits, each with a reason |
 ```
 
-Give the file and the line of each hit. "Looks fine" is not an answer. The verdict is clean only when no hit lacks a reason.
+Give each hit's file and line. Reject unexplained hits and open blockers or should findings.
 
 ## 0. Coverage
 
-Run each check of [Coverage](review/jobs.md) first. The other sections judge only the code that exists.
+For versioned records, run `just distill check <tool>` and `just distill status <tool> --workspace <dir>`.
+Compare the inventory with saved sources and the selection with the human decision.
+Check every selected ID against current receipts, including earlier waves and internal jobs.
+Use the manual [coverage queries](review/jobs.md) only for legacy records.
 
 ## 1. Identity and home
 
@@ -46,11 +54,11 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 - **Each command is a bounded operation.** Read each handler. Expect no relay of arbitrary arguments to the tool
 - **Text lives in the catalog.** Run `rg -n 'fmt\.Errorf\("[A-Z]|errors\.New\("[A-Z]|[Mm]essage:|[Hh]int:' $P`. Expect each message and hint in `$P/locales/en.toml`
 - **The skill teaches when.** Run `ncly skill view <tool>`. Expect exit 0, only the commands of the manifest, and no list of the flags that describe gives
-- **The jobs reach the use-nicely skill.** Read the description of `skills/use-nicely/SKILL.md`. Expect the jobs of the provider, in plain words
+- **The jobs reach the use-nicely skill.** Read the description of `skills/use-nicely/SKILL.md`. Manually confirm the public tool name and selected jobs
 
 ## 5. Prerequisites
 
-`providers/skill/nicely-provider/prerequisites.md` holds the rules of this section.
+See [prerequisites](prerequisites.md).
 
 - **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
 - **A clean PATH fails with a fix.** For a provider that declares a program that is not `conditional`, run `env -i HOME="$HOME" PATH="$(mktemp -d)" "$(command -v ncly)" doctor <tool> --json`. Expect exit 78. Expect a failed check with `PREREQ_MISSING` and a hint for each program that is not `conditional`. Then run, with the same prefix, one call of the wave that runs such a program. Expect `PREREQ_MISSING` with exit 78, never exit 1. Skip this part when no call of the wave runs one
@@ -62,7 +70,7 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 
 ## 6. Effects and gaps
 
-`providers/skill/nicely-provider/effects.md` and `providers/skill/nicely-provider/gaps.md` hold the rules of this section.
+See [effects](effects.md) and [gaps](gaps.md).
 
 - **A create never runs twice.** Read each command that creates an entity in a tool with the `create-repeats` gap. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`
 - **A bill or partial work is recorded.** Read each command that bills or can leave reusable partial work. Expect `modes.recorded`, and a `paid` step for each request that may bill
@@ -78,11 +86,11 @@ Run each check of [Coverage](review/jobs.md) first. The other sections judge onl
 
 ## 8. Live tests
 
-- **Each tested row has its own evidence.** For each `tested` row, open its `evidence`. Expect a passing assertion there that exercised that job on the test target. A test of a shared command proves only the job that it exercised, so paging needs a result from the second page. A skipped test is no evidence
+- **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Require a passing result per job and a second page for paging. Reject skips
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
 - **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of `providers/skill/nicely-provider/rules.md`
-- **The checks stay offline.** Run `just check` with no test target in the environment. Expect it to pass without a live test
-- **The live tests pass.** Run `NCLY_TEST_TARGET=<target> go test ./providers/<tool>/... -run '^TestLive' -count=1`, under `fnox exec` when the keys live in fnox. Report the counts of passed, failed, and skipped tests
-- **The test target is clean.** After the run, list the test target. Expect no entity with the test prefix
+- **The checks stay offline.** Unset both `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `just check`. Expect it to pass without a live test
+- **The live tests pass.** Check each test and its effects first. Block prefix sweeps. Use an empty owned local target. Map frozen jobs to exact authorized test names. Run `NCLY_TEST_TARGET=<target> NCLY_DISTILL_LIVE=1 go test ./providers/<tool>/... -run '^(<approved-ids>)$' -count=1 -v`, under `fnox exec` when the keys live in fnox. Count passes, failures and skips. Reject missing tests. Raw tests earn no credit
+- **The test target is clean.** After the run, list the test target. Expect an empty target and unchanged siblings
 - **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access or sandbox, or the exact error after the fix rounds of step 6

@@ -1,10 +1,11 @@
 ---
 name: distill-a-provider
-description: Use when asked to distill a CLI or HTTP API into a new official Nicely provider.
+description: Use to create, resume, extend or refresh an official Nicely provider in this repository.
 ---
 
 # Distill an official provider
 
-Follow the [official provider prompt](../../../docs/official-provider.md#the-prompt) with the user's tool and requested jobs.
-Include only permissions the user granted in `Consent`. Omit that line if the user gave none.
-If the user did not ask for a pull request, report the result of step 8 and stop before pushing.
+Use the [official prompt](../../../docs/official-provider.md#the-prompt) with the user's exact `Tool` and `Jobs`.
+Replace the example. Never supply missing consent or infer permission from a request to build.
+Pass only explicit grants and targets to the same eight steps in `providers/skill/nicely-provider/SKILL.md`.
+Keep any explicit mode and attempt ID. Follow the prompt's checkout rules and stop at the same verdict.

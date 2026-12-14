@@ -6,30 +6,44 @@ An official provider gives `ncly` the commands of one tool, such as a CLI or an 
 
 ## The prompt
 
-You need Go, `just`, `gh`, and an agent with shell access.
-In a Nicely checkout, you can ask your agent to use [`distill-a-provider`](../.agents/skills/distill-a-provider/SKILL.md) and name the tool.
-You can also paste the prompt below and fill in the `Tool` line.
+In a Nicely checkout, ask your agent to use [`distill-a-provider`](../.agents/skills/distill-a-provider/SKILL.md).
+Give it the same request you would paste below. Replace the example tool and jobs with yours.
 
 ```text
-Use Nicely to build an official ncly provider for a tool, and propose it to Nicely in a pull request.
+Build an official Nicely provider. Read AGENTS.md in the Nicely checkout first.
+If I lack a checkout, ask me where to clone it first.
+Follow the eight steps in providers/skill/nicely-provider/SKILL.md with my exact request.
+For a new attempt, use a separate worktree on a fresh branch from origin/main.
+Stop on a collision. Resume only the named attempt when I explicitly request a restart.
+Deny every external action unless I grant that specific action and scope.
 
-Tool: <a CLI or an HTTP API, such as qpdf or the Open-Meteo API>
-Jobs: all
-Consent: install what the tool needs without sudo, and test its read-only jobs on production when it has no sandbox, within its published limits
-
-- If the Tool line is empty or still holds angle brackets, ask me which tool, then wait
-- Work in my checkout of https://github.com/pascalandy/nicely. If I have none, ask me where to clone it. Read its AGENTS.md first
-- Use the provider name from the skill. If `providers/<name>/` already exists on the latest `origin/main`, stop and tell me
-- Ignore open pull requests for the same provider. Continue independently without reading them
-- Make a new worktree and branch from the latest origin/main. Name both `<tool>-<4 random hex characters>`, such as `qpdf-7f3a`. If that folder or that branch exists, stop and tell me. Change the repository only in that worktree
-- Read `ncly skill view nicely`. Then follow `providers/skill/nicely-provider/SKILL.md` of the worktree: its eight steps, in order, with my Jobs and Consent lines
-- After step 8, run `just install <tool>` in the worktree, then show me `ncly describe <tool> --json`
-- If a row of the wave is not `tested`, stop there and show me the final message of step 8
-- Otherwise, push the branch, to my fork if I cannot push to Nicely, and open a pull request to Nicely. Its description quotes the final message of step 8
+Tool: ImageMagick (magick)
+Jobs: Convert a JPEG image to WebP
 ```
 
-## What happens
+## Choose the scope
 
-The agent follows the `nicely-provider` skill of your checkout, and asks no question during the run. `Jobs: all` builds each job of the tool. To build fewer, replace `all` with what you want, in your words. The `Consent` line lets the agent install what the tool needs, and test a service that has no sandbox. Delete it to keep both decisions for yourself.
+Name the results you want in your own words. Use `Jobs: all` to select every eligible job.
+Both entries use the same [request and status](north-star/contract/distillation-status.md#equivalent-requests).
+An ambiguous name or request needs clarification before any write.
+A new attempt stops if the provider already exists.
+Ask explicitly to extend an existing provider or refresh its upstream version.
+Each gets a separate attempt. A restart keeps its selection, grants, evidence and review count.
 
-Step 8 marks the tool `distilled` in the tool graph when the graph lists it, and adds its jobs to the `use-nicely` skill. Then agents of every user find it. The agent ends with what only you can do, such as storing a key with `ncly auth login` and granting it with `ncly auth grant`. When a key or a login blocks a row, the agent opens no pull request. Do that action, then ask your agent to continue. A maintainer reviews the pull request, as [RULES.md](../RULES.md) says.
+## Grant only what you need
+
+Omit `Consent` to keep all four [permissions](north-star/contract/distillation-attempts.md#independent-grants) denied.
+To allow only temporary dependencies, append this line to either request.
+
+```text
+Consent: install dependencies without sudo in the attempt workspace
+```
+
+For a free production read without a sandbox, name the approved service and scope separately.
+Production writes and paid calls without a sandbox stay blocked.
+Permanent installation needs its own destination. Publication needs its own destination and permission to push or open a pull request.
+
+The agent builds in isolation and prepares registrations in the candidate before independent review.
+It reports verified jobs, exclusions, obstacles and any action you must take.
+A [ready verdict](north-star/contract/distillation-verdict.md#final-result) alone triggers no delivery.
+For a standalone provider in your own repository, use `ncly skill view nicely-providers` and its Copier template.
