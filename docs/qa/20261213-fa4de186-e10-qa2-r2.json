@@ -1,0 +1,293 @@
+{
+ "run": "20261213-fa4de186-e10-qa2-r2",
+ "task": "W27B E10-QA2",
+ "issue": 651,
+ "pull_requests": [
+  687
+ ],
+ "phase": "independent pre-merge QA, authorized infrastructure resumption",
+ "verdict": "accepted",
+ "machine": "qa-host",
+ "os": "macOS arm64",
+ "candidate": {
+  "head": "fa4de186b00ef3824d6581a006d8291ac15b100f",
+  "tree": "df6c02094018fd93b20fd1699cfb50314d5ff7b8",
+  "base": "d3be7a5693dbb8d7c57193a1310ed1e23a04ca0d",
+  "clean": true,
+  "detached": true
+ },
+ "summary": [
+  "Accepted on the same pinned candidate: all four E10-QA2 scenarios and all sixteen E10-T01 through E10-T04 acceptance items pass",
+  "Fresh isolated builds, consent, init, prerequisites, five required commands and verify-nicely baseline pass; regular paths unchanged throughout",
+  "Prior evidence preserved. Fresh installation checks passed after the unrelated deployment ended."
+ ],
+ "scenarios": [
+  {
+   "id": "FR18-isolate-consent",
+   "result": "pass",
+   "evidence": [
+    "library.log",
+    "build-receipts.json",
+    "regular-before.json",
+    "regular-after-cleanup.json",
+    "installation-phases.json"
+   ],
+   "details": "Two isolated builds, eight artifact-swap refusals, all sixteen grant combinations and exact-path cleanup pass. Fresh installation snapshots match before tests, after each phase and after cleanup."
+  },
+  {
+   "id": "FR18-init-restart",
+   "result": "pass",
+   "evidence": [
+    "init.log",
+    "init-results.json"
+   ],
+   "details": "Actual just recipe; restart byte-identical; parallel identity distinct; wrong tool and binding conflicts refused"
+  },
+  {
+   "id": "FR18-model-fixture",
+   "result": "pass",
+   "evidence": [
+    "library.log",
+    "access.log"
+   ],
+   "details": "CLI availability and required model availability checked separately; missing fixture never executes a job or download"
+  },
+  {
+   "id": "FR18-existing-provider",
+   "result": "pass",
+   "evidence": [
+    "init.log",
+    "init-results.json"
+   ],
+   "details": "qpdf collision rejected before workspace creation; provider directory and manifest bytes unchanged"
+  }
+ ],
+ "acceptance": [
+  {
+   "task": "E10-T01",
+   "items": [
+    {
+     "item": 1,
+     "result": "pass",
+     "observation": "Permission table reviewed: none, dependencies-only and production-read-only each have one outcome; exercised all 16 grant combinations"
+    },
+    {
+     "item": 2,
+     "result": "pass",
+     "observation": "Permanent installation and publication require independent exact-destination grants plus verified delivery; no delivery performed"
+    },
+    {
+     "item": 3,
+     "result": "pass",
+     "observation": "Actual init restart retains identity and bytes; parallel init has independent ID and target"
+    },
+    {
+     "item": 4,
+     "result": "pass",
+     "observation": "Key grant, login and sudo refused with human-only actor under all grant combinations"
+    }
+   ]
+  },
+  {
+   "task": "E10-T02",
+   "items": [
+    {
+     "item": 1,
+     "result": "pass",
+     "observation": "Two versions built in separate owned attempts; executable paths and SHA-256 differ"
+    },
+    {
+     "item": 2,
+     "result": "pass",
+     "observation": "Executable, manifest, catalog and skill exchanges rejected in both directions before Command returns a process"
+    },
+    {
+     "item": 3,
+     "result": "pass",
+     "observation": "Exact-path normal cleanup and resumed partial cleanup remove only the selected attempt; same-prefix sibling unchanged"
+    },
+    {
+     "item": 4,
+     "result": "pass",
+     "observation": "Fresh fingerprints match before, after init, isolated builds and consent, each required command, baseline and cleanup; includes config, data, state, cache, installed marker and all ncly* binaries"
+    }
+   ]
+  },
+  {
+   "task": "E10-T03",
+   "items": [
+    {
+     "item": 1,
+     "result": "pass",
+     "observation": "Counted loopback endpoint requests and scratch writes match grants for all combinations; three required consent cases included"
+    },
+    {
+     "item": 2,
+     "result": "pass",
+     "observation": "Model removed while CLI remains: missing-fixture, fixture-owner, model requirement; effect count remains zero"
+    },
+    {
+     "item": 3,
+     "result": "pass",
+     "observation": "Occupied Unix display fixture skipped; selected alternative separately verified unavailable; occupied-only and failed probes refused"
+    },
+    {
+     "item": 4,
+     "result": "pass",
+     "observation": "Removed executable: missing-program with human actor and explicit fix; no installation effect"
+    }
+   ]
+  },
+  {
+   "task": "E10-T04",
+   "items": [
+    {
+     "item": 1,
+     "result": "pass",
+     "observation": "Actual just distill init jq --mode new succeeds with validated disposable records and denied grants"
+    },
+    {
+     "item": 2,
+     "result": "pass",
+     "observation": "Actual qpdf new request fails before workspace creation; provider tree and registered manifests unchanged"
+    },
+    {
+     "item": 3,
+     "result": "pass",
+     "observation": "Actual restart preserves target, selection, review and evidence; wrong tool, duplicate ID, changed pin/input/grants refused"
+    },
+    {
+     "item": 4,
+     "result": "pass",
+     "observation": "Denied external job does not prevent an independent scratch job; TestInitIndependentActionsAndBindings also verifies saved grant removal"
+    }
+   ]
+  }
+ ],
+ "verify_commands": [
+  {
+   "command": "uv run --no-project --python 3.12 just test-docs",
+   "runs_this_resumption": 1,
+   "prior_run_exit": 0,
+   "exit_code": 0,
+   "transcript": "test-docs.log"
+  },
+  {
+   "command": "go -C tools test -count=1 ./cmd/distill/workspace/...",
+   "runs_this_resumption": 1,
+   "prior_run_exit": 0,
+   "exit_code": 0,
+   "transcript": "workspace.log"
+  },
+  {
+   "command": "go -C tools test -count=1 ./cmd/distill/access/...",
+   "runs_this_resumption": 1,
+   "prior_run_exit": 0,
+   "exit_code": 0,
+   "transcript": "access.log"
+  },
+  {
+   "command": "go -C tools test -count=1 ./cmd/distill/...",
+   "runs_this_resumption": 1,
+   "prior_run_exit": 0,
+   "exit_code": 0,
+   "transcript": "distill.log"
+  },
+  {
+   "command": "uv run --no-project --python 3.12 just check-fast",
+   "runs_this_resumption": 1,
+   "prior_run_exit": 0,
+   "exit_code": 0,
+   "transcript": "check-fast.log"
+  }
+ ],
+ "baseline": {
+  "result": "pass",
+  "evidence": [
+   "verify-result.txt",
+   "verify-quote.txt",
+   "verify-evidence/commit.txt"
+  ],
+  "commands": [
+   "just verify",
+   "just verify step <run> doctor --version",
+   "just verify step <run> doctor doctor",
+   "just verify cleanup <run>",
+   "just verify quote <run>"
+  ]
+ },
+ "edge_cases": {
+  "result": "pass",
+  "cases": [
+   "wrong tool",
+   "duplicate attempt",
+   "conflicting selection pin",
+   "restart input or grant broadening",
+   "invalid input or pin before creation",
+   "wrong cleanup ID",
+   "same-prefix sibling",
+   "artifact tampering",
+   "all grant combinations",
+   "unapproved destination",
+   "missing model",
+   "missing program",
+   "occupied display",
+   "failed display probe",
+   "traversal",
+   "symlink target",
+   "unknown action",
+   "independent action after refusal"
+  ],
+  "evidence": [
+   "init.log",
+   "library.log",
+   "distill.log"
+  ]
+ },
+ "evidence": {
+  "directory": "~/projects/.qa-evidence/nicely/20261213-fa4de186-e10-qa2-r2",
+  "checksums": "CHECKSUMS.sha256",
+  "raw_session": "session.log",
+  "fixtures": "input-fixtures.tar.gz",
+  "no_visual_evidence": "Wholly nonvisual repository CLI and library QA; no changed screen or GUI journey"
+ },
+ "cleanup": {
+  "result": "pass",
+  "attempt_workspaces_removed": true,
+  "verification_scratch_and_build_removed": true,
+  "other_owned_scratch_removed": true,
+  "regular_installation_unchanged": true,
+  "clean_detached_checkout_retained": true,
+  "bare_source_refs_unchanged": true,
+  "shared_caches_retained": true,
+  "prior_evidence_unchanged": true
+ },
+ "findings": [],
+ "independence": "A fresh macOS QA session verified the pinned candidate independently. It checked the earlier drivers and used new disposable paths.",
+ "constraints": [
+  "Local exec only; no SSH, agents, source changes, real installation, key changes, GitHub or external requests",
+  "Counted loopback HTTP and local Unix-socket fixtures only; permanent installation/publication checked without delivery",
+  "No failure retried; all five distinct required Verify commands ran once in resumption",
+  "The coordinator verified all transferred checksums. Post-QA checks and integration are separate requirements."
+ ],
+ "resumption": {
+  "prior_run": "20261213-fa4de186-e10-qa2",
+  "prior_verdict": "blocked",
+  "prior_evidence_files_verified": 43,
+  "prior_manifest_sha256": "ba1377cf48830607bac1e0e87412b80daa5b601b06fb2e168aa026243ddebe37",
+  "matching_results": "All prior functional results preserved; all four scenarios and required commands also passed freshly",
+  "blocker": "Prior installation comparison was contaminated by an authorized concurrent fleet deployment of #686, as cleared by the coordinator",
+  "independent_resolution": "Current installation matches prior final fingerprints. All ten originally changed Go binaries embed base d3be7a5693dbb8d7c57193a1310ed1e23a04ca0d with vcs.modified=false. Fresh before/after comparisons match, including after cleanup. No waiver or deploy.",
+  "evidence": [
+   "prior-evidence-verification.json",
+   "resumption-basis.json",
+   "installed-build-metadata.json",
+   "installation-phases.json"
+  ]
+ },
+ "gaps": [
+  "No remaining E10-QA2 scenario or acceptance gap",
+  "Real production, paid effects and delivery intentionally not exercised; consent gating proved with disposable local fixtures",
+  "Post-QA Full and full CI remain required on exact candidate before merge; QA alone does not close epic"
+ ]
+}
