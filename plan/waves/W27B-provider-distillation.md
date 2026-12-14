@@ -1,10 +1,14 @@
 ---
 id: W27B
 project: NCLY
-status: active
+status: ready
+active: true
 label: wave:W27B
 skill_version: "4.6.0"
 executor: agent
+created_with: "4.6.0"
+validated_with: "5.0.0"
+validation_sha256: "d9bf7881221694ec981b1939b9c23d522589062304a957a9cb3e750a194fb63c"
 ---
 
 # W27B: provider-distillation
@@ -35,7 +39,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-T01: Define the versioned inventory and selection records → #634
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: done
 - Today: The record stores a skill commit and mutable job rows. It has no separate set of expected IDs.
 - After: A documented format separates source facts, user choices and mutable progress.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -63,7 +67,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-T02: Validate TOML types, job fields and gap names → #636
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: The manual queries accept a numeric owner and an invalid job ID. They omit the out-of-credit gap.
 - After: Each diagnostic identifies the file, field and job. Valid incomplete records remain readable.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -96,7 +100,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-QA1: QA: Reject malformed records → #641
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: done · Verdict: accepted
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: The queries count editable rows. Dropping a job can leave a perfect score. An offline check compares the original selection with every job. Its diagnostics name invalid fields, exclusions and missing work.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -122,7 +126,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-T03: Map source examples to jobs, variants and parameters → #637
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: Three qpdf inventories cover 140 options but count 129, 133 and 67 tested jobs.
 - After: Each source example and flag maps to a result, variant, parameter, internal use or justified exclusion.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -154,7 +158,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-T04: Freeze both full and partial job selections → #642
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: The wave query in review/jobs.md counts only rows with a wave number.
 - After: The expected IDs survive removal, substitution and reassignment of progress rows.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -190,7 +194,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-T05: Expose the offline check in both verification tiers → #645
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: The repository limits exempt progress records. No executable check validates their meaning.
 - After: Affected checks include changed records. Full verification covers every provider, including supported legacy inputs.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -226,7 +230,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E09-QA2: QA: Detect a missing job against the original request → #648
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: done · Verdict: accepted
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: The queries count editable rows. Dropping a job can leave a perfect score. An offline check compares the original selection with every job. Its diagnostics name invalid fields, exclusions and missing work.
 - Traces: [Design](../provider-distillation.md#selection), [QA](../qa.md#provider-distillation), SC7, FR-17
@@ -265,7 +269,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-T01: Specify attempt identity and independent permissions → #635
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: done
 - Today: The prompt combines dependency installation with production reads. The default installation uses shared paths.
 - After: One attempt owns its workspace, binaries, target and grants.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -292,7 +296,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-T02: Build the provider in an owned scratch environment → #638
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: scripts/install.sh uses shared XDG defaults. Live tests resolve ncly from PATH.
 - After: Each attempt owns its PATH, XDG folders, target and build. Cleanup preserves sibling targets.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -324,7 +328,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-QA1: QA: Isolate competing builds → #643
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: done · Verdict: accepted
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: Two worktrees can install the same binary in a shared folder. A prefix sweep can remove another attempt's files. Each attempt verifies its own binary in disposable storage. Unapproved effects stop before they occur.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -350,7 +354,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-T03: Check access and QA prerequisites before effects → #639
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: A missing Whisper model stops a test after doctor succeeds. An X display can already be active.
 - After: The attempt distinguishes user prerequisites from fixtures. Effective grants limit external actions.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -382,7 +386,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-T04: Start or resume exactly one isolated attempt → #649
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: The prompt checks origin/main for an existing provider. A restart does not identify which work to keep.
 - After: Creation detects collisions. A restart keeps only the selected attempt's state and permissions.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -424,7 +428,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E10-QA2: QA: Keep concurrent attempts and user permissions separate → #651
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: done · Verdict: accepted
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: Two worktrees can install the same binary in a shared folder. A prefix sweep can remove another attempt's files. Each attempt verifies its own binary in disposable storage. Unapproved effects stop before they occur.
 - Traces: [Design](../provider-distillation.md#author-journey), [QA](../qa.md#provider-distillation), SC8, FR-18
@@ -462,7 +466,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E11-T01: Define evidence, review events and valid transitions → #640
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: done
 - Today: Line numbers drift. The provider template's finish gate reads different records from those of official providers.
 - After: The contract identifies each assertion, its inputs and its result. It lists every permitted transition and refusal.
 - Traces: [Design](../provider-distillation.md#state-model), [QA](../qa.md#provider-distillation), SC9, FR-19
@@ -542,6 +546,77 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 }
 ```
 
+#### E11-T06: Check the approved action and build inputs before execution → #690
+
+- Kind: feature · Executor: agent · State: todo
+- Today: An attempt has a selection, but a live plan can request an unrelated action.
+- After: The runner can reject an unapproved action or source before it runs a provider.
+- Traces: [Design](../provider-distillation.md#state-model), [QA](../qa.md#provider-distillation), SC9, FR-19, [D009](../decisions.md#d009-split-live-verification)
+- Contract: Bind each assertion to an inventory effect and the local build to the selected revision.
+- Acceptance:
+  - [ ] Reject an unknown effect, a repeated assertion and a fixture outside the target.
+  - [ ] Reject a different executable or an action that does not match its approved result.
+  - [ ] Read the pinned source without untracked files. Reject a revision mismatch and caller-supplied sidecars.
+- Verify: `go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline.
+- Out of scope: Starting a live command or publishing a provider.
+- Ready review: Coordinator, 2026-12-14, plan checks pass
+
+```json
+{
+  "id": "E11-T06",
+  "blocked_by": [
+    {
+      "id": "E10-T04",
+      "why": "owned attempt and saved selection"
+    },
+    {
+      "id": "E11-T01",
+      "why": "assertion identity and input rules"
+    }
+  ],
+  "needs": [],
+  "touches": [
+    "tools/cmd/distill/live/types.go",
+    "tools/cmd/distill/live/source.go",
+    "tools/cmd/distill/live/preflight_test.go"
+  ]
+}
+```
+
+#### E11-T07: Check individual test events and saved evidence → #691
+
+- Kind: feature · Executor: agent · State: todo
+- Today: A package can pass when a child test skips an assertion.
+- After: Only a named assertion in a fresh passing test can prove its result.
+- Traces: [Design](../provider-distillation.md#state-model), [QA](../qa.md#provider-distillation), SC9, FR-19, [D009](../decisions.md#d009-split-live-verification)
+- Contract: Bind each result to its job, attempt, inputs, executable, sidecars and cleanup report.
+- Acceptance:
+  - [ ] Reject cached events, skipped tests and an empty test selection.
+  - [ ] Check the output and exact refusal. Keep private output out of the saved report.
+  - [ ] Reject a changed artifact, another attempt and a changed assertion. A line move alone keeps valid evidence.
+- Verify: `go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline.
+- Out of scope: Starting a live command or publishing a provider.
+- Ready review: Coordinator, 2026-12-14, plan checks pass
+
+```json
+{
+  "id": "E11-T07",
+  "blocked_by": [
+    {
+      "id": "E11-T06",
+      "why": "validated assertion scope and artifact identity"
+    }
+  ],
+  "needs": [],
+  "touches": [
+    "tools/cmd/distill/live/events.go",
+    "tools/cmd/distill/live/harness.go",
+    "tools/cmd/distill/live/receipt.go",
+    "tools/cmd/distill/live/evidence_test.go"
+  ]
+}
+```
+
 #### E11-T03: Record live assertions from the verified binary → #652
 
 - Kind: feature · Executor: agent · State: todo
@@ -563,6 +638,10 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 {
   "id": "E11-T03",
   "blocked_by": [
+    {
+      "id": "E11-T07",
+      "why": "verified assertions and saved evidence"
+    },
     {
       "id": "E10-T04",
       "why": "needs the active workspace and CLI dispatcher"
@@ -597,7 +676,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   - [ ] FR-19: Run proof on two jobs sharing a test. Only a distinct executed assertion grants credit.
   - [ ] FR-19: Swap a sidecar and try a receipt from a sibling attempt. Both fail before completion.
   - [ ] FR-19: Replay the missing-job counterexample and compare the model with the reported total.
-- Intermediate QA: Test the first 3 tasks together on the default branch. Report the tested SHA and tree.
+- Intermediate QA: Test the five listed tasks together on the default branch. Report the tested SHA and tree.
 - Output after the QA issue is ready: Report each scenario and finding on the QA issue. Apply the verdict label. File one issue per finding. Relay Scope, Verdict and Next to the PM. Include the gallery, screenshots and guided videos for visible journeys. For nonvisual cases, state why no visual evidence applies.
 - Record owner: The local record implementer on om1 imports `qa.json` from `$HOME/projects/.qa-evidence/nicely/<run>/` into `docs/qa/<run>.json`. That implementer owns the record checks and delivery. QA makes no commit or PR.
 - Evidence handoff: The Coordinator copies the run folder from mini to the same relative path on om1 with `scp -r`. Verify the record and transcripts there. Follow the [evidence recipe](../qa.md#distillation-evidence).
@@ -609,6 +688,8 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   "verifies": [
     "E11-T01",
     "E11-T02",
+    "E11-T06",
+    "E11-T07",
     "E11-T03"
   ],
   "needs": [
@@ -719,6 +800,8 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   "verifies": [
     "E11-T01",
     "E11-T02",
+    "E11-T06",
+    "E11-T07",
     "E11-T03",
     "E11-T04",
     "E11-T05"
@@ -746,7 +829,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E12-T01: Define the status response and the two entry modes → #644
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: done
 - Today: The short skill forwards a request to a prompt with broader defaults. Agents reconstruct the current phase from prose.
 - After: One documented response identifies the requested set, counts, gaps, permissions, phase and next action.
 - Traces: [Design](../provider-distillation.md#agent-interface), [QA](../qa.md#provider-distillation), SC10, FR-20
@@ -1107,7 +1190,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E13-T01: Specify independent trial inputs and scoring → #647
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: done
 - Today: The previous experiments did not use a fixed denominator or separate prompts from expected results.
 - After: Each preassigned trial has one request and a private evaluation with fixed pass criteria.
 - Traces: [Design](../provider-distillation.md#qualification), [QA](../qa.md#provider-distillation), SC11, NFR-06
@@ -1447,6 +1530,14 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
       "why": "the demo shows the work of the wave"
     },
     {
+      "id": "E11-T06",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "id": "E11-T07",
+      "why": "the demo shows the work of the wave"
+    },
+    {
       "id": "E11-T03",
       "why": "the demo shows the work of the wave"
     },
@@ -1530,5 +1621,7 @@ Les cas de [l'audit initial](../provider-distillation.md#evidence) sont repris d
 ## Changes since original plan
 
 Le PM a avancé W27B et suspendu W26 ([D008](../decisions.md#d008-prioritize-w27b-and-pause-w26)). Les limites de tâches restent celles du [projet](../01-project.md#limits).
+
+[D009](../decisions.md#d009-split-live-verification) répartit la préparation, la vérification des preuves et la commande de E11-T03 entre trois tâches. Les critères de sortie restent identiques.
 
 ## Learnings

@@ -1,6 +1,116 @@
 {
+  "schema_version": "5.0.0",
+  "created_with": "4.6.0",
+  "planned_with": null,
+  "validated_with": "5.0.0",
+  "validation": "current",
+  "wave": "W27B",
+  "executor": "agent",
+  "epic_count": 5,
+  "epics": {
+    "E09": {
+      "title": "Detect a missing job against the original request",
+      "full_check": "After independent final QA, the E09-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).",
+      "executor": "agent",
+      "tasks": [
+        "E09-T01",
+        "E09-T02",
+        "E09-T03",
+        "E09-T04",
+        "E09-T05"
+      ],
+      "qa": [
+        "E09-QA1",
+        "E09-QA2"
+      ],
+      "final_qa": [
+        "E09-QA2"
+      ]
+    },
+    "E10": {
+      "title": "Keep concurrent attempts and user permissions separate",
+      "full_check": "After independent final QA, the E10-T04 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).",
+      "executor": "agent",
+      "tasks": [
+        "E10-T01",
+        "E10-T02",
+        "E10-T03",
+        "E10-T04"
+      ],
+      "qa": [
+        "E10-QA1",
+        "E10-QA2"
+      ],
+      "final_qa": [
+        "E10-QA2"
+      ]
+    },
+    "E11": {
+      "title": "Refuse completion without current independent evidence",
+      "full_check": "After independent final QA, the E11-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).",
+      "executor": "agent",
+      "tasks": [
+        "E11-T01",
+        "E11-T02",
+        "E11-T06",
+        "E11-T07",
+        "E11-T03",
+        "E11-T04",
+        "E11-T05"
+      ],
+      "qa": [
+        "E11-QA1",
+        "E11-QA2"
+      ],
+      "final_qa": [
+        "E11-QA2"
+      ]
+    },
+    "E12": {
+      "title": "Give a small agent one reliable next action",
+      "full_check": "After independent final QA, the E12-T08 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).",
+      "executor": "agent",
+      "tasks": [
+        "E12-T01",
+        "E12-T03",
+        "E12-T04",
+        "E12-T02",
+        "E12-T05",
+        "E12-T06",
+        "E12-T07",
+        "E12-T08"
+      ],
+      "qa": [
+        "E12-QA1",
+        "E12-QA2"
+      ],
+      "final_qa": [
+        "E12-QA2"
+      ]
+    },
+    "E13": {
+      "title": "Measure whether small agents can complete the five CLI jobs",
+      "full_check": "After independent final QA, the E13-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).",
+      "executor": "agent",
+      "tasks": [
+        "E13-T01",
+        "E13-T03",
+        "E13-T02",
+        "E13-T04",
+        "E13-T05"
+      ],
+      "qa": [
+        "E13-QA1",
+        "E13-QA2"
+      ],
+      "final_qa": [
+        "E13-QA2"
+      ]
+    }
+  },
   "wave_file": "W27B-provider-distillation.md",
-  "status": "active",
+  "status": "ready",
+  "active": true,
   "tbd": [],
   "issues": {
     "E09-T01": 634,
@@ -18,6 +128,8 @@
     "E10-QA2": 651,
     "E11-T01": 640,
     "E11-T02": 646,
+    "E11-T06": 690,
+    "E11-T07": 691,
     "E11-T03": 652,
     "E11-QA1": 654,
     "E11-T04": 655,
@@ -40,7 +152,12 @@
     "E13-T04": 664,
     "E13-T05": 669,
     "E13-QA2": 670,
-    "W27B-DEMO": 671
+    "W27B-DEMO": 671,
+    "E09": 629,
+    "E10": 630,
+    "E11": 631,
+    "E12": 632,
+    "E13": 633
   },
   "unread": {},
   "nodes": [
@@ -54,8 +171,9 @@
         "providers/skill/nicely-provider/progress.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E09-T02",
@@ -71,8 +189,9 @@
         "providers/skill/nicely-provider/review/jobs.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/records/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E09-QA1",
@@ -82,7 +201,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E09-T03",
@@ -97,8 +216,9 @@
         "tools/cmd/distill/inventory/**"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/inventory/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E09-T04",
@@ -117,8 +237,9 @@
         "tools/cmd/distill/selection/**"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/selection/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E09-T05",
@@ -137,8 +258,9 @@
         "tools/cmd/check/**"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E09-QA2",
@@ -151,7 +273,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E10-T01",
@@ -161,8 +283,9 @@
         "docs/north-star/contract/distillation-attempts.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E10-T02",
@@ -177,8 +300,9 @@
         "tools/cmd/distill/workspace/**"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/workspace/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E10-QA1",
@@ -188,7 +312,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E10-T03",
@@ -203,8 +327,9 @@
         "tools/cmd/distill/access/**"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/access/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E10-T04",
@@ -229,8 +354,9 @@
         "tools/cmd/distill/init_test.go"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E10-QA2",
@@ -242,7 +368,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E11-T01",
@@ -261,8 +387,9 @@
         "docs/north-star/contract/distillation-verdict.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E11-T02",
@@ -291,11 +418,59 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go test -count=1 ./sdk/verification -run '^TestCoreModels$'`, `go -C tools test -count=1 ./cmd/distill/state/...` and `uv run --no-project --python 3.12 just check-fast`. All exit 0."
+    },
+    {
+      "id": "E11-T06",
+      "blocked_by": [
+        {
+          "id": "E10-T04",
+          "why": "owned attempt and saved selection"
+        },
+        {
+          "id": "E11-T01",
+          "why": "assertion identity and input rules"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/live/types.go",
+        "tools/cmd/distill/live/source.go",
+        "tools/cmd/distill/live/preflight_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline."
+    },
+    {
+      "id": "E11-T07",
+      "blocked_by": [
+        {
+          "id": "E11-T06",
+          "why": "validated assertion scope and artifact identity"
+        }
+      ],
+      "needs": [],
+      "touches": [
+        "tools/cmd/distill/live/events.go",
+        "tools/cmd/distill/live/harness.go",
+        "tools/cmd/distill/live/receipt.go",
+        "tools/cmd/distill/live/evidence_test.go"
+      ],
+      "kind": "task",
+      "state": "todo",
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline."
     },
     {
       "id": "E11-T03",
       "blocked_by": [
+        {
+          "id": "E11-T07",
+          "why": "verified assertions and saved evidence"
+        },
         {
           "id": "E10-T04",
           "why": "needs the active workspace and CLI dispatcher"
@@ -317,13 +492,16 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline. Run `NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/live/... -run '^TestLiveQPDF$'` separately. Require the named test to pass with no skipped cases."
     },
     {
       "id": "E11-QA1",
       "verifies": [
         "E11-T01",
         "E11-T02",
+        "E11-T06",
+        "E11-T07",
         "E11-T03"
       ],
       "needs": [
@@ -358,7 +536,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E11-T05",
@@ -375,13 +554,16 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E11-QA2",
       "verifies": [
         "E11-T01",
         "E11-T02",
+        "E11-T06",
+        "E11-T07",
         "E11-T03",
         "E11-T04",
         "E11-T05"
@@ -412,8 +594,9 @@
         "docs/north-star/contract/distillation-status.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T02",
@@ -434,7 +617,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-QA1",
@@ -469,7 +653,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/refresh/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T04",
@@ -489,7 +674,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/migration/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T05",
@@ -507,7 +693,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T06",
@@ -526,7 +713,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T07",
@@ -556,7 +744,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just scenario skill/skill_provider skill/skill_list` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-T08",
@@ -574,7 +763,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E12-QA2",
@@ -609,8 +799,9 @@
         "docs/north-star/contract/distillation-trials.md"
       ],
       "kind": "task",
-      "state": "todo",
-      "executor": "agent"
+      "state": "done",
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E13-T02",
@@ -630,7 +821,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/sandbox/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E13-T03",
@@ -651,7 +843,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/fixtures/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline. Run `NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/fixtures/... -run '^TestLiveFixtures$'` separately. Require the named test to pass with no skipped cases."
     },
     {
       "id": "E13-QA1",
@@ -687,7 +880,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`go -C tools test -count=1 ./cmd/distill/score/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
     {
       "id": "E13-T05",
@@ -724,7 +918,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "On om1, run `go -C tools test -count=1 ./cmd/distill/score/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0. Run the live fixture check from E13-T03 before the campaign."
     },
     {
       "id": "E13-QA2",
@@ -793,6 +988,14 @@
         },
         {
           "id": "E11-T02",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T06",
+          "why": "the demo shows the work of the wave"
+        },
+        {
+          "id": "E11-T07",
           "why": "the demo shows the work of the wave"
         },
         {
@@ -871,7 +1074,8 @@
       ],
       "kind": "task",
       "state": "todo",
-      "executor": "agent"
+      "executor": "agent",
+      "verify": "`uv run --no-project --python 3.12 just check-fast` exits 0."
     }
   ],
   "edges": [
@@ -1012,6 +1216,26 @@
     },
     {
       "from": "E10-T04",
+      "to": "E11-T06",
+      "why": "owned attempt and saved selection"
+    },
+    {
+      "from": "E11-T01",
+      "to": "E11-T06",
+      "why": "assertion identity and input rules"
+    },
+    {
+      "from": "E11-T06",
+      "to": "E11-T07",
+      "why": "validated assertion scope and artifact identity"
+    },
+    {
+      "from": "E11-T07",
+      "to": "E11-T03",
+      "why": "verified assertions and saved evidence"
+    },
+    {
+      "from": "E10-T04",
       "to": "E11-T03",
       "why": "needs the active workspace and CLI dispatcher"
     },
@@ -1027,6 +1251,16 @@
     },
     {
       "from": "E11-T02",
+      "to": "E11-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T06",
+      "to": "E11-QA1",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T07",
       "to": "E11-QA1",
       "why": "verifies"
     },
@@ -1057,6 +1291,16 @@
     },
     {
       "from": "E11-T02",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T06",
+      "to": "E11-QA2",
+      "why": "verifies"
+    },
+    {
+      "from": "E11-T07",
       "to": "E11-QA2",
       "why": "verifies"
     },
@@ -1346,6 +1590,16 @@
       "why": "the demo shows the work of the wave"
     },
     {
+      "from": "E11-T06",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
+      "from": "E11-T07",
+      "to": "W27B-DEMO",
+      "why": "the demo shows the work of the wave"
+    },
+    {
       "from": "E11-T03",
       "to": "W27B-DEMO",
       "why": "the demo shows the work of the wave"
@@ -1456,14 +1710,20 @@
     ],
     [
       "E10-QA2",
-      "E11-T03",
+      "E11-T06",
       "E13-T02"
+    ],
+    [
+      "E11-T07",
+      "E13-QA1"
+    ],
+    [
+      "E11-T03"
     ],
     [
       "E11-QA1",
       "E11-T04",
-      "E12-T03",
-      "E13-QA1"
+      "E12-T03"
     ],
     [
       "E11-T05",

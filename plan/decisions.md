@@ -81,3 +81,11 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
   4. Au bilan de W27B, rapprocher les instantanés de GitHub. Restaurer les briefs W26 et les épopées W27 avec leurs numéros. Réévaluer les dépendances, les vérifications et les nouvelles exigences de QA avant de régénérer le graphe. Après accord du PM, retirer uniquement les blocages de cette suspension encore sans autre motif. Vérifier les tâches prêtes avant la reprise
 - Why: Une seule vague reste exécutable. Aucune livraison, démo ou QA des vagues déplacées n'est présumée terminée
 - Affects: [Projet](01-project.md#waves), W27B, W26, W27 et [QA](qa.md#provider-distillation). Le dossier d'affaires de W26 et W27 reste inchangé
+
+## D009: Split live verification
+
+- Date: 2026-12-14
+- Trigger: Le brouillon de [E11-T03](https://github.com/pascalandy/nicely/issues/652) modifie 1 705 lignes avec les tests
+- Decision: E11-T06 valide les actions et les sources. E11-T07 vérifie les événements et les preuves. E11-T03 conserve la commande et son essai réel avec qpdf
+- Why: Chaque partie peut échouer séparément. Les contrôles hors ligne peuvent précéder l'exécution locale
+- Affects: [W27B](waves/W27B-provider-distillation.md), les deux QA de E11 et la démo. Les autorisations, les scénarios et les critères de réussite restent identiques

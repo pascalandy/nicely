@@ -27,13 +27,13 @@ For epic closure, follow [verification.md](../docs/north-star/rules/verification
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E14, D009
+Next IDs: E14, D010
 
 ## Waves
 
 | ID | Name | Goal | Status | File |
 |---|---|---|---|---|
-| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel, puis mesurer l'autonomie de Haiku sur cinq CLI | active | [W27B](waves/W27B-provider-distillation.md) |
+| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel, puis mesurer l'autonomie de Haiku sur cinq CLI | ready (active) | [W27B](waves/W27B-provider-distillation.md) |
 | W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | planned | [W26](waves/W26-local-logging-foundation.md) |
 | W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | proposed | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |
