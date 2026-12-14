@@ -44,11 +44,9 @@ An obstacle on one job leaves independent work available.
 | `blocked` | Name the obstacle, the responsible actor, and the fix when no independent work remains | Recompute after the fix |
 | `stopped` | Report an explicit stop or exhausted budget | A restart respects the same review limit |
 
-For example, intake identifies qpdf and the disposable PDF. The inventory maps page counting to `inspect-page-count`.
-The human selects that job. The author implements the command and checks the page count against the known input.
-If the fixture is absent, the job becomes `blocked`. The fixture owner supplies it.
-The existing command returns to `implemented`. A fresh live assertion must pass before the job becomes `tested`.
-The attempt can then complete verification and proceed to review.
+For qpdf, select `inspect-page-count` and check a known PDF.
+A missing fixture blocks the job. When its owner restores the PDF, the job returns to `implemented`.
+A fresh passing assertion moves it to `tested` before review.
 
 ## Live evidence
 
@@ -135,7 +133,9 @@ No event permits a sixth review.
 
 ## Final result
 
-`just distill finish <tool>` returns exit 0 only for `ready`.
+`just distill finish <tool> --workspace <dir>` returns exit 0 only for `ready`.
+It checks `records/progress.toml` and the last complete report identified by `live-report.sha256`.
+A failed execution clears that reference. Earlier evidence stays available for diagnosis.
 Every selected job through the requested wave must have current passing evidence, including internal jobs and earlier waves.
 The provider must use its client for every tool call.
 The tool graph and `use-nicely` must include the provider's registrations.

@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/access"
+	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 )
@@ -22,14 +23,14 @@ func run(args []string, out, stderr io.Writer) int {
 	if len(args) >= 2 && args[0] == "review" {
 		return runReview(args[1], args[2:], out, stderr)
 	}
-	if len(args) >= 2 && args[0] == "live" {
-		return runLive(args[1], args[2:], out, stderr)
+	if len(args) >= 2 && (args[0] == "live" || args[0] == "finish") {
+		return runLive(args[0], args[1], args[2:], out, stderr)
 	}
 	if len(args) >= 2 && args[0] == "init" {
 		return runInit(args[1], args[2:], out, stderr)
 	}
 	if len(args) != 2 || args[0] != "check" {
-		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
+		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | finish <tool> --workspace <absolute-path> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
 		return 2
 	}
 	reports, err := checkProviders(filepath.Join("..", "providers"), args[1])
@@ -52,16 +53,26 @@ func run(args []string, out, stderr io.Writer) int {
 	return 0
 }
 
-func runLive(tool string, args []string, out, stderr io.Writer) int {
-	flags := flag.NewFlagSet("live", flag.ContinueOnError)
+func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
+	flags := flag.NewFlagSet(mode, flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	dir := flags.String("workspace", "", "saved attempt workspace")
-	filter := flags.String("run", "", "uncached Go test filter")
+	var filter string
+	if mode == "live" {
+		flags.StringVar(&filter, "run", "", "uncached Go test filter")
+	}
 	if err := flags.Parse(args); err != nil || flags.NArg() != 0 {
 		return 2
 	}
+	failure := func(err error) int {
+		if mode == "finish" {
+			_ = json.NewEncoder(out).Encode(map[string]any{"ready": false, "reason": err.Error(), "next": "Correct the reported prerequisite and repeat finish."})
+		}
+		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
 	a, err := LoadAttempt(*dir, tool)
-	if err == nil {
+	if err == nil && mode == "live" {
 		err = a.CheckAction(access.Request{Action: access.Scratch, Target: "target"})
 	}
 	var p live.Plan
@@ -69,11 +80,10 @@ func runLive(tool string, args []string, out, stderr io.Writer) int {
 		err = readJSONFile(filepath.Join(a.Workspace.Dir(), "live.json"), &p)
 	}
 	if err != nil {
-		_, _ = fmt.Fprintln(stderr, err)
-		return 1
+		return failure(err)
 	}
-	if *filter != "" {
-		p.Filter = *filter
+	if filter != "" {
+		p.Filter = filter
 	}
 	b := live.Binding{Attempt: a.Record.ID, SelectionSHA256: a.Record.SelectionSHA256, Tool: a.Record.Tool, Executable: a.Record.Executable, Version: a.Inventory.Tool.Version}
 	b.Coverage = a.Inventory.Coverage
@@ -82,15 +92,22 @@ func runLive(tool string, args []string, out, stderr io.Writer) int {
 		b.Repository, err = filepath.EvalSymlinks(b.Repository)
 	}
 	if err != nil {
-		_, _ = fmt.Fprintln(stderr, err)
-		return 1
+		return failure(err)
 	}
 	b.Required, err = live.Required(a.Inventory.Coverage, a.Frozen.Expected(0))
 	if err != nil {
-		_, _ = fmt.Fprintln(stderr, err)
-		return 1
+		return failure(err)
 	}
-	report, err := live.Run(context.Background(), a.Workspace, b, p)
+	if mode == "finish" {
+		if err := finish.Check(a.Workspace, b, p, a.Frozen); err != nil {
+			return failure(err)
+		}
+		if err := json.NewEncoder(out).Encode(map[string]bool{"ready": true}); err != nil {
+			return failure(err)
+		}
+		return 0
+	}
+	report, err := finish.Execute(context.Background(), a.Workspace, b, p)
 	err = errors.Join(err, json.NewEncoder(out).Encode(report))
 	if err != nil {
 		_, _ = fmt.Fprintln(stderr, err)

@@ -119,6 +119,7 @@ func TestLiveQPDF(t *testing.T) {
 		}
 		t.Logf("%s: exit=%d code=%q fields=%v passed=%t clean=%t qpdf=%s revision=%s", receipt.Assertion, receipt.Observed.Exit, receipt.Observed.Code, receipt.Observed.Fields, receipt.Passed, receipt.Clean, receipt.ToolVersion, receipt.Revision)
 	}
+	checkFinish(t, cli, dir, hash([]byte(sel)), revision, version)
 	// A stored result follows the assertion when its case moves, but never follows a changed binary.
 	b := Binding{Repository: repo, Attempt: "qpdf-proof", Tool: "qpdf", Executable: "qpdf", Version: version, SelectionSHA256: hash([]byte(sel)), Required: map[string][]string{}}
 	for _, a := range p.Cases[0].Assertions {
