@@ -2,7 +2,9 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -10,16 +12,20 @@ import (
 	"path/filepath"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/access"
+	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 )
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
 func run(args []string, out, stderr io.Writer) int {
+	if len(args) >= 2 && args[0] == "live" {
+		return runLive(args[1], args[2:], out, stderr)
+	}
 	if len(args) >= 2 && args[0] == "init" {
 		return runInit(args[1], args[2:], out, stderr)
 	}
 	if len(args) != 2 || args[0] != "check" {
-		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
+		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
 		return 2
 	}
 	reports, err := checkProviders(filepath.Join("..", "providers"), args[1])
@@ -37,6 +43,53 @@ func run(args []string, out, stderr io.Writer) int {
 		failed = failed || len(r.Diagnostics) > 0
 	}
 	if failed {
+		return 1
+	}
+	return 0
+}
+
+func runLive(tool string, args []string, out, stderr io.Writer) int {
+	flags := flag.NewFlagSet("live", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	dir := flags.String("workspace", "", "saved attempt workspace")
+	filter := flags.String("run", "", "uncached Go test filter")
+	if err := flags.Parse(args); err != nil || flags.NArg() != 0 {
+		return 2
+	}
+	a, err := LoadAttempt(*dir, tool)
+	if err == nil {
+		err = a.CheckAction(access.Request{Action: access.Scratch, Target: "target"})
+	}
+	var p live.Plan
+	if err == nil {
+		err = readJSONFile(filepath.Join(a.Workspace.Dir(), "live.json"), &p)
+	}
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
+	if *filter != "" {
+		p.Filter = *filter
+	}
+	b := live.Binding{Attempt: a.Record.ID, SelectionSHA256: a.Record.SelectionSHA256, Tool: a.Record.Tool, Executable: a.Record.Executable, Version: a.Inventory.Tool.Version}
+	b.Coverage = a.Inventory.Coverage
+	b.Repository, err = filepath.Abs("..")
+	if err == nil {
+		b.Repository, err = filepath.EvalSymlinks(b.Repository)
+	}
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
+	b.Required, err = live.Required(a.Inventory.Coverage, a.Frozen.Expected(0))
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, err)
+		return 1
+	}
+	report, err := live.Run(context.Background(), a.Workspace, b, p)
+	err = errors.Join(err, json.NewEncoder(out).Encode(report))
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, err)
 		return 1
 	}
 	return 0

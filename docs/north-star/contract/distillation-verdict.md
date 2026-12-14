@@ -52,6 +52,13 @@ The attempt can then complete verification and proceed to review.
 
 ## Live evidence
 
+Run `NCLY_DISTILL_LIVE=1 just distill live qpdf --workspace <absolute-path>` from the checkout.
+Prepare `live.json` in that workspace with the [qpdf example](../../../tools/cmd/distill/live/qpdf_test.go).
+Use the current commit ID, an installed qpdf and the approved jobs.
+The runner builds offline and supports only page counts and invalid PDF refusals.
+Use `--run <test-filter>` to select tests. Missing assertions still fail the run.
+Read the JSON report on stdout and the saved results in `evidence/live/`.
+
 Each receipt records one assertion on the [verified build and owned target](distillation-attempts.md#owned-workspace-and-build).
 The following example shows the required facts for one result. Letters stand for full fingerprints and the Git revision.
 
