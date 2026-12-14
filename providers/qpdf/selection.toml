@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "5ef3e8a7cfed7ba7ee31a730dfab2979165d5eb1464eba7e3b9e64e8646a6781"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["check","inspect-encrypted","inspect-password","inspect-encryption","inspect-encryption-hex","inspect-linearization-check","inspect-linearization-show","inspect-page-count","inspect-pages","inspect-pages-images","inspect-object","inspect-object-raw","inspect-object-filtered","inspect-xref","json-export","json-write","json-create","json-update","page-select","page-select-empty-password","page-select-options","page-split","page-rotate","page-overlay","page-underlay","page-set-labels","page-remove-labels","encrypt-256","encrypt-128-aes","encrypt-40-weak","decrypt","remove-restrictions","copy-encryption","linearize","attachment-list","attachment-export","attachment-add","attachment-copy","attachment-remove","form-flatten-annotations","form-generate-appearances","form-remove","metadata-remove","rewrite-copy","rewrite-qdf","rewrite-streams-compress","rewrite-stream-data","rewrite-versions","rewrite-replace-input","optimize-images","tuning-password-file","tuning-password-hex","tuning-recovery-controls","tuning-global-limits","tuning-global-no-default-limits","tuning-file-handles","tuning-deterministic-id","tuning-diagnostics","linearize-pass1","tuning-report-memory-usage","tuning-static-aes-iv","tuning-static-id","json-test-schema","attachment-copy-password","attachment-list-verbose","json-export-decode-level","json-write-decode-level"]

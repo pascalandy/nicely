@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "07bcd5011aa42d5212e9ba41312083f2ac29ad69d2146b7302197c6d38c7b144"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["list-formats","list-muxers","list-demuxers","list-devices","list-codecs","list-encoders","list-decoders","list-filters","list-pixel-formats","list-sample-formats","list-channel-layouts","list-bitstream-filters","list-protocols","list-dispositions","list-colors","list-hwaccels","list-sources","list-sinks","inspect-media","inspect-graph","inspect-packets","verify-stream","convert-basic","convert-codec-bitrate","convert-rate-control","convert-gop-bframes","convert-target","convert-size-bitexact","convert-encoder-tuning","convert-vstats","convert-stream-stats","convert-preset-file","convert-named-presets","remux-map","remux-bsf-tag","remux-strip-data","trim-range","trim-tail","concat-files","concat-loop","mux-streams","mux-program","mux-stream-group","mux-cover-art","mux-per-stream-codecs","filter-complex","filter-loopback","filter-source","audio-extract","audio-convert","audio-convert-id3","audio-strip","video-gif","video-frames","video-from-images","video-from-images-glob","video-scale","video-scale-fpsmax","video-scale-size","video-two-pass","subtitle-add","subtitle-extract","subtitle-strip","metadata-read","metadata-set","metadata-display-hdr","metadata-timecode","attachment-add","attachment-extract","attachment-extract-all","generate-lavfi","capture-audio","capture-screen","sdp-export","tuning-banner-overwrite","tuning-no-overwrite","tuning-loglevel-stats","tuning-progress","tuning-report","tuning-benchmark","tuning-resources","tuning-unknown-streams","tuning-filter-engine","tuning-filter-reinit","tuning-timestamps","tuning-timebase","tuning-muxing-queues","tuning-readrate","tuning-hwaccel-vaapi","tuning-hwaccel-vaapi-device","tuning-hwaccel-qsv-device"]

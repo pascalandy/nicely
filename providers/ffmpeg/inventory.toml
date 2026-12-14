@@ -1,0 +1,1770 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ffmpeg"
+executable = "ffmpeg"
+public_name = "ffmpeg"
+version = "9.1"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "27048e50f64a44cd1239af94913ecfce406dfede5f112496a0a648b48308fba5"
+items = ["list-formats","list-muxers","list-demuxers","list-devices","list-codecs","list-encoders","list-decoders","list-filters","list-pixel-formats","list-sample-formats","list-channel-layouts","list-bitstream-filters","list-protocols","list-dispositions","list-colors","list-hwaccels","list-sources","list-sinks","inspect-media","inspect-graph","inspect-packets","verify-stream","convert-basic","convert-codec-bitrate","convert-rate-control","convert-gop-bframes","convert-target","convert-size-bitexact","convert-encoder-tuning","convert-vstats","convert-stream-stats","convert-preset-file","convert-named-presets","remux-map","remux-bsf-tag","remux-strip-data","trim-range","trim-tail","concat-files","concat-loop","mux-streams","mux-program","mux-stream-group","mux-cover-art","mux-per-stream-codecs","filter-complex","filter-loopback","filter-source","audio-extract","audio-convert","audio-convert-id3","audio-strip","video-gif","video-frames","video-from-images","video-from-images-glob","video-scale","video-scale-fpsmax","video-scale-size","video-two-pass","subtitle-add","subtitle-extract","subtitle-strip","metadata-read","metadata-set","metadata-display-hdr","metadata-timecode","attachment-add","attachment-extract","attachment-extract-all","generate-lavfi","capture-audio","capture-screen","sdp-export","tuning-banner-overwrite","tuning-no-overwrite","tuning-loglevel-stats","tuning-progress","tuning-report","tuning-benchmark","tuning-resources","tuning-unknown-streams","tuning-filter-engine","tuning-filter-reinit","tuning-timestamps","tuning-timebase","tuning-muxing-queues","tuning-readrate","tuning-hwaccel-vaapi","tuning-hwaccel-vaapi-device","tuning-hwaccel-qsv-device","upkeep-license-short","upkeep-license","upkeep-help-short","upkeep-help-question","upkeep-help","upkeep-help-long","upkeep-version","upkeep-buildconf","deprecated-vframes","deprecated-aframes","deprecated-dframes","alias-codec","alias-vcodec","alias-acodec","alias-scodec","alias-dcodec","alias-vf","alias-af","alias-ab","alias-aq","alias-qscale","alias-vtag","alias-atag","alias-stag","alias-lavfi","alias-re","alias-v","alias-ch-layout","alias-vstats","interactive-stdin","multi-output-filtergraph","multi-output-encode"]
+
+[[jobs]]
+id = "list-formats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-formats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-formats"]
+target = "result"
+job = "list-formats"
+
+[[jobs]]
+id = "list-muxers"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-muxers"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-muxers"]
+target = "result"
+job = "list-muxers"
+
+[[jobs]]
+id = "list-demuxers"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-demuxers"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-demuxers"]
+target = "result"
+job = "list-demuxers"
+
+[[jobs]]
+id = "list-devices"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-devices"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-devices"]
+target = "result"
+job = "list-devices"
+
+[[jobs]]
+id = "list-codecs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-codecs"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-codecs"]
+target = "result"
+job = "list-codecs"
+
+[[jobs]]
+id = "list-encoders"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-encoders"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-encoders"]
+target = "result"
+job = "list-encoders"
+
+[[jobs]]
+id = "list-decoders"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-decoders"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-decoders"]
+target = "result"
+job = "list-decoders"
+
+[[jobs]]
+id = "list-filters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-filters"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-filters"]
+target = "result"
+job = "list-filters"
+
+[[jobs]]
+id = "list-pixel-formats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-pixel-formats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-pix_fmts"]
+target = "result"
+job = "list-pixel-formats"
+
+[[jobs]]
+id = "list-sample-formats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-sample-formats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-sample_fmts"]
+target = "result"
+job = "list-sample-formats"
+
+[[jobs]]
+id = "list-channel-layouts"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-channel-layouts"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-layouts"]
+target = "result"
+job = "list-channel-layouts"
+
+[[jobs]]
+id = "list-bitstream-filters"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-bitstream-filters"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-bsfs"]
+target = "result"
+job = "list-bitstream-filters"
+
+[[jobs]]
+id = "list-protocols"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-protocols"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-protocols"]
+target = "result"
+job = "list-protocols"
+
+[[jobs]]
+id = "list-dispositions"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-dispositions"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dispositions"]
+target = "result"
+job = "list-dispositions"
+
+[[jobs]]
+id = "list-colors"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-colors"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-colors"]
+target = "result"
+job = "list-colors"
+
+[[jobs]]
+id = "list-hwaccels"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-hwaccels"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-hwaccels"]
+target = "result"
+job = "list-hwaccels"
+
+[[jobs]]
+id = "list-sources"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-sources"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-sources"]
+target = "result"
+job = "list-sources"
+
+[[jobs]]
+id = "list-sinks"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list-sinks"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-sinks"]
+target = "result"
+job = "list-sinks"
+
+[[jobs]]
+id = "inspect-media"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-media"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-f"]
+target = "result"
+job = "inspect-media"
+
+[[jobs]]
+id = "inspect-graph"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-graph"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-print_graphs","-print_graphs_format","-print_graphs_file","-i","-f"]
+target = "result"
+job = "inspect-graph"
+
+[[jobs]]
+id = "inspect-packets"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-packets"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dump","-hex","-debug_ts","-i","-t","-f"]
+target = "result"
+job = "inspect-packets"
+
+[[jobs]]
+id = "verify-stream"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "verify-stream"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-xerror","-max_error_rate","-abort_on","-i","-f"]
+target = "result"
+job = "verify-stream"
+
+[[jobs]]
+id = "convert-basic"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-basic"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i"]
+target = "result"
+job = "convert-basic"
+
+[[jobs]]
+id = "convert-codec-bitrate"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-codec-bitrate"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-b","-profile","-pix_fmt","-bits_per_raw_sample"]
+target = "result"
+job = "convert-codec-bitrate"
+
+[[jobs]]
+id = "convert-rate-control"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-rate-control"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-b","-minrate","-maxrate","-bufsize"]
+target = "result"
+job = "convert-rate-control"
+
+[[jobs]]
+id = "convert-gop-bframes"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-gop-bframes"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-f","-c","-b","-g","-bf","-lmax"]
+target = "result"
+job = "convert-gop-bframes"
+
+[[jobs]]
+id = "convert-target"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-target"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-target","-bf"]
+target = "result"
+job = "convert-target"
+
+[[jobs]]
+id = "convert-size-bitexact"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-size-bitexact"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-fs","-bitexact","-c"]
+target = "result"
+job = "convert-size-bitexact"
+
+[[jobs]]
+id = "convert-encoder-tuning"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-encoder-tuning"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-force_key_frames","-rc_override","-intra_matrix","-inter_matrix","-chroma_intra_matrix","-reinit_opts"]
+target = "result"
+job = "convert-encoder-tuning"
+
+[[jobs]]
+id = "convert-vstats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-vstats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vstats_file","-vstats_version","-i","-c"]
+target = "result"
+job = "convert-vstats"
+
+[[jobs]]
+id = "convert-stream-stats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-stream-stats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-stats_enc_pre","-stats_enc_pre_fmt","-stats_enc_post","-stats_enc_post_fmt","-stats_mux_pre","-stats_mux_pre_fmt"]
+target = "result"
+job = "convert-stream-stats"
+
+[[jobs]]
+id = "convert-preset-file"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-preset-file"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-fpre"]
+target = "result"
+job = "convert-preset-file"
+
+[[jobs]]
+id = "convert-named-presets"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert-named-presets"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-pre","-vpre","-apre","-spre"]
+target = "result"
+job = "convert-named-presets"
+
+[[jobs]]
+id = "remux-map"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "remux-map"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-c"]
+target = "result"
+job = "remux-map"
+
+[[jobs]]
+id = "remux-bsf-tag"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "remux-bsf-tag"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-bsf","-tag"]
+target = "result"
+job = "remux-bsf-tag"
+
+[[jobs]]
+id = "remux-strip-data"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "remux-strip-data"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-dn","-c"]
+target = "result"
+job = "remux-strip-data"
+
+[[jobs]]
+id = "trim-range"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "trim-range"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-ss","-accurate_seek","-seek_timestamp","-i","-to","-c"]
+target = "result"
+job = "trim-range"
+
+[[jobs]]
+id = "trim-tail"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "trim-tail"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-sseof","-i","-t","-c"]
+target = "result"
+job = "trim-tail"
+
+[[jobs]]
+id = "concat-files"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "concat-files"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-i","-c"]
+target = "result"
+job = "concat-files"
+
+[[jobs]]
+id = "concat-loop"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "concat-loop"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-stream_loop","-i","-t","-c"]
+target = "result"
+job = "concat-loop"
+
+[[jobs]]
+id = "mux-streams"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mux-streams"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-isync","-itsoffset","-itsscale","-i","-map","-apad","-shortest","-shortest_buf_duration","-c"]
+target = "result"
+job = "mux-streams"
+
+[[jobs]]
+id = "mux-program"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mux-program"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-program","-streamid","-c"]
+target = "result"
+job = "mux-program"
+
+[[jobs]]
+id = "mux-stream-group"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mux-stream-group"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-c","-stream_group","-streamid"]
+target = "result"
+job = "mux-stream-group"
+
+[[jobs]]
+id = "mux-cover-art"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mux-cover-art"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-c","-disposition"]
+target = "result"
+job = "mux-cover-art"
+
+[[jobs]]
+id = "mux-per-stream-codecs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mux-per-stream-codecs"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-c","-b","-ac"]
+target = "result"
+job = "mux-per-stream-codecs"
+
+[[jobs]]
+id = "filter-complex"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "filter-complex"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-filter_complex","-map"]
+target = "result"
+job = "filter-complex"
+
+[[jobs]]
+id = "filter-loopback"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "filter-loopback"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-c","-f","-dec","-filter_complex"]
+target = "result"
+job = "filter-loopback"
+
+[[jobs]]
+id = "filter-source"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "filter-source"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-filter_complex","-t"]
+target = "result"
+job = "filter-source"
+
+[[jobs]]
+id = "audio-extract"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-extract"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-vn","-c","-b"]
+target = "result"
+job = "audio-extract"
+
+[[jobs]]
+id = "audio-convert"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-convert"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-ar","-ac","-sample_fmt","-channel_layout","-guess_layout_max","-q","-filter"]
+target = "result"
+job = "audio-convert"
+
+[[jobs]]
+id = "audio-convert-id3"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-convert-id3"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-id3v2_version"]
+target = "result"
+job = "audio-convert-id3"
+
+[[jobs]]
+id = "audio-strip"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "audio-strip"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-an","-c"]
+target = "result"
+job = "audio-strip"
+
+[[jobs]]
+id = "video-gif"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-gif"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-filter_complex","-f"]
+target = "result"
+job = "video-gif"
+
+[[jobs]]
+id = "video-frames"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-frames"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-r","-s","-frames","-f"]
+target = "result"
+job = "video-frames"
+
+[[jobs]]
+id = "video-from-images"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-from-images"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-i","-r","-c","-pix_fmt"]
+target = "result"
+job = "video-from-images"
+
+[[jobs]]
+id = "video-from-images-glob"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-from-images-glob"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-pattern_type","-framerate","-i","-s","-c","-pix_fmt"]
+target = "result"
+job = "video-from-images-glob"
+
+[[jobs]]
+id = "video-scale"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-scale"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-autorotate","-apply_cropping","-i","-filter","-r","-fps_mode","-force_fps","-aspect","-autoscale","-pix_fmt"]
+target = "result"
+job = "video-scale"
+
+[[jobs]]
+id = "video-scale-fpsmax"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-scale-fpsmax"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-filter","-fpsmax","-fps_mode","-pix_fmt"]
+target = "result"
+job = "video-scale-fpsmax"
+
+[[jobs]]
+id = "video-scale-size"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-scale-size"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-s","-sws_flags","-pix_fmt","-c"]
+target = "result"
+job = "video-scale-size"
+
+[[jobs]]
+id = "video-two-pass"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "video-two-pass"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-c","-b","-pass","-passlogfile"]
+target = "result"
+job = "video-two-pass"
+
+[[jobs]]
+id = "subtitle-add"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "subtitle-add"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-fix_sub_duration","-canvas_size","-i","-fix_sub_duration_heartbeat","-c"]
+target = "result"
+job = "subtitle-add"
+
+[[jobs]]
+id = "subtitle-extract"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "subtitle-extract"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-vn","-an","-map","-bsf","-c","-f"]
+target = "result"
+job = "subtitle-extract"
+
+[[jobs]]
+id = "subtitle-strip"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "subtitle-strip"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-sn","-c"]
+target = "result"
+job = "subtitle-strip"
+
+[[jobs]]
+id = "metadata-read"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "metadata-read"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-f","-map_metadata"]
+target = "result"
+job = "metadata-read"
+
+[[jobs]]
+id = "metadata-set"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "metadata-set"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-metadata","-keep_metadata","-map_metadata","-map_chapters","-disposition","-timestamp","-c"]
+target = "result"
+job = "metadata-set"
+
+[[jobs]]
+id = "metadata-display-hdr"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "metadata-display-hdr"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-display_rotation","-display_hflip","-display_vflip","-mastering_display","-content_light","-i","-stereo3d","-c"]
+target = "result"
+job = "metadata-display-hdr"
+
+[[jobs]]
+id = "metadata-timecode"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "metadata-timecode"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-timecode","-r","-s"]
+target = "result"
+job = "metadata-timecode"
+
+[[jobs]]
+id = "attachment-add"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-add"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-attach","-metadata","-c"]
+target = "result"
+job = "attachment-add"
+
+[[jobs]]
+id = "attachment-extract"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-extract"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dump_attachment","-i","-t","-f"]
+target = "result"
+job = "attachment-extract"
+
+[[jobs]]
+id = "attachment-extract-all"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-extract-all"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dump_attachment","-i","-t","-f","-y"]
+target = "result"
+job = "attachment-extract-all"
+
+[[jobs]]
+id = "generate-lavfi"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "generate-lavfi"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-i","-t","-c","-pix_fmt"]
+target = "result"
+job = "generate-lavfi"
+
+[[jobs]]
+id = "capture-audio"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "capture-audio"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-ac","-i","-t"]
+target = "result"
+job = "capture-audio"
+
+[[jobs]]
+id = "capture-screen"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "capture-screen"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-f","-video_size","-framerate","-i","-t","-c","-pix_fmt"]
+target = "result"
+job = "capture-screen"
+
+[[jobs]]
+id = "sdp-export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sdp-export"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-t","-an","-c","-f","-sdp_file"]
+target = "result"
+job = "sdp-export"
+
+[[jobs]]
+id = "tuning-banner-overwrite"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-banner-overwrite"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-hide_banner","-y"]
+target = "internal"
+job = "tuning-banner-overwrite"
+
+[[jobs]]
+id = "tuning-no-overwrite"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-no-overwrite"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-hide_banner","-n"]
+target = "internal"
+job = "tuning-no-overwrite"
+
+[[jobs]]
+id = "tuning-loglevel-stats"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-loglevel-stats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-loglevel","-stats","-stats_period"]
+target = "internal"
+job = "tuning-loglevel-stats"
+
+[[jobs]]
+id = "tuning-progress"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-progress"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-progress"]
+target = "internal"
+job = "tuning-progress"
+
+[[jobs]]
+id = "tuning-report"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-report"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-report"]
+target = "internal"
+job = "tuning-report"
+
+[[jobs]]
+id = "tuning-benchmark"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-benchmark"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-benchmark","-benchmark_all"]
+target = "internal"
+job = "tuning-benchmark"
+
+[[jobs]]
+id = "tuning-resources"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-resources"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-max_alloc","-cpuflags","-cpucount","-timelimit"]
+target = "internal"
+job = "tuning-resources"
+
+[[jobs]]
+id = "tuning-unknown-streams"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-unknown-streams"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-ignore_unknown","-copy_unknown","-recast_media","-find_stream_info"]
+target = "internal"
+job = "tuning-unknown-streams"
+
+[[jobs]]
+id = "tuning-filter-engine"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-filter-engine"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-filter_threads","-filter_buffered_frames","-filter_complex_threads","-auto_conversion_filters"]
+target = "internal"
+job = "tuning-filter-engine"
+
+[[jobs]]
+id = "tuning-filter-reinit"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-filter-reinit"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-reinit_filter","-drop_changed","-discard"]
+target = "internal"
+job = "tuning-filter-reinit"
+
+[[jobs]]
+id = "tuning-timestamps"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-timestamps"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-copyts","-start_at_zero","-copytb","-dts_delta_threshold","-dts_error_threshold","-frame_drop_threshold","-copyinkf","-copypriorss"]
+target = "internal"
+job = "tuning-timestamps"
+
+[[jobs]]
+id = "tuning-timebase"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-timebase"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-time_base","-enc_time_base"]
+target = "internal"
+job = "tuning-timebase"
+
+[[jobs]]
+id = "tuning-muxing-queues"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-muxing-queues"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-thread_queue_size","-muxdelay","-muxpreload","-max_muxing_queue_size","-muxing_queue_data_threshold"]
+target = "internal"
+job = "tuning-muxing-queues"
+
+[[jobs]]
+id = "tuning-readrate"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-readrate"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-readrate","-readrate_initial_burst","-readrate_catchup"]
+target = "internal"
+job = "tuning-readrate"
+
+[[jobs]]
+id = "tuning-hwaccel-vaapi"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-hwaccel-vaapi"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-init_hw_device","-filter_hw_device","-hwaccel","-hwaccel_device","-hwaccel_output_format"]
+target = "internal"
+job = "tuning-hwaccel-vaapi"
+
+[[jobs]]
+id = "tuning-hwaccel-vaapi-device"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-hwaccel-vaapi-device"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vaapi_device"]
+target = "internal"
+job = "tuning-hwaccel-vaapi-device"
+
+[[jobs]]
+id = "tuning-hwaccel-qsv-device"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-hwaccel-qsv-device"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-qsv_device"]
+target = "internal"
+job = "tuning-hwaccel-qsv-device"
+
+[[jobs]]
+id = "upkeep-license-short"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-license-short"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-L"]
+target = "exclusion"
+job = "upkeep-license-short"
+
+[[jobs]]
+id = "upkeep-license"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-license"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-license"]
+target = "exclusion"
+job = "upkeep-license"
+
+[[jobs]]
+id = "upkeep-help-short"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help-short"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-h"]
+target = "exclusion"
+job = "upkeep-help-short"
+
+[[jobs]]
+id = "upkeep-help-question"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help-question"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-?"]
+target = "exclusion"
+job = "upkeep-help-question"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-help"]
+target = "exclusion"
+job = "upkeep-help"
+
+[[jobs]]
+id = "upkeep-help-long"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help-long"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help-long"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "upkeep-buildconf"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-buildconf"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-buildconf"]
+target = "exclusion"
+job = "upkeep-buildconf"
+
+[[jobs]]
+id = "deprecated-vframes"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "deprecated-vframes"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vframes"]
+target = "exclusion"
+job = "deprecated-vframes"
+
+[[jobs]]
+id = "deprecated-aframes"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "deprecated-aframes"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-aframes"]
+target = "exclusion"
+job = "deprecated-aframes"
+
+[[jobs]]
+id = "deprecated-dframes"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "deprecated-dframes"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dframes"]
+target = "exclusion"
+job = "deprecated-dframes"
+
+[[jobs]]
+id = "alias-codec"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-codec"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-codec"]
+target = "exclusion"
+job = "alias-codec"
+
+[[jobs]]
+id = "alias-vcodec"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-vcodec"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vcodec"]
+target = "exclusion"
+job = "alias-vcodec"
+
+[[jobs]]
+id = "alias-acodec"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-acodec"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-acodec"]
+target = "exclusion"
+job = "alias-acodec"
+
+[[jobs]]
+id = "alias-scodec"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-scodec"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-scodec"]
+target = "exclusion"
+job = "alias-scodec"
+
+[[jobs]]
+id = "alias-dcodec"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-dcodec"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-dcodec"]
+target = "exclusion"
+job = "alias-dcodec"
+
+[[jobs]]
+id = "alias-vf"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-vf"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vf"]
+target = "exclusion"
+job = "alias-vf"
+
+[[jobs]]
+id = "alias-af"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-af"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-af"]
+target = "exclusion"
+job = "alias-af"
+
+[[jobs]]
+id = "alias-ab"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-ab"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-ab"]
+target = "exclusion"
+job = "alias-ab"
+
+[[jobs]]
+id = "alias-aq"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-aq"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-aq"]
+target = "exclusion"
+job = "alias-aq"
+
+[[jobs]]
+id = "alias-qscale"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-qscale"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-qscale"]
+target = "exclusion"
+job = "alias-qscale"
+
+[[jobs]]
+id = "alias-vtag"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-vtag"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vtag"]
+target = "exclusion"
+job = "alias-vtag"
+
+[[jobs]]
+id = "alias-atag"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-atag"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-atag"]
+target = "exclusion"
+job = "alias-atag"
+
+[[jobs]]
+id = "alias-stag"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-stag"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-stag"]
+target = "exclusion"
+job = "alias-stag"
+
+[[jobs]]
+id = "alias-lavfi"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-lavfi"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-lavfi"]
+target = "exclusion"
+job = "alias-lavfi"
+
+[[jobs]]
+id = "alias-re"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-re"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-re"]
+target = "exclusion"
+job = "alias-re"
+
+[[jobs]]
+id = "alias-v"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-v"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-v"]
+target = "exclusion"
+job = "alias-v"
+
+[[jobs]]
+id = "alias-ch-layout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-ch-layout"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-ch_layout"]
+target = "exclusion"
+job = "alias-ch-layout"
+
+[[jobs]]
+id = "alias-vstats"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "alias-vstats"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-vstats"]
+target = "exclusion"
+job = "alias-vstats"
+
+[[jobs]]
+id = "interactive-stdin"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-stdin"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-stdin"]
+target = "exclusion"
+job = "interactive-stdin"
+
+[[jobs]]
+id = "multi-output-filtergraph"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "multi-output-filtergraph"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-filter_complex"]
+target = "exclusion"
+job = "multi-output-filtergraph"
+
+[[jobs]]
+id = "multi-output-encode"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "multi-output-encode"
+source_id = "historical-progress"
+kind = "operation"
+source = "ffmpeg"
+flags = ["-i","-map","-b"]
+target = "exclusion"
+job = "multi-output-encode"

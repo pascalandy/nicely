@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "2ef5bb6611693040e4774cd12bbd12ae7f3307a943833e5901ed59543a698f45"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["info-media","info-encoders","info-decoders","info-codecs","desc","levels-default","levels-motion","levels-display","levels-tuning","subdump","cache-list","cache-clean","whisper-default","whisper-transcribe","whisper-write","preview","edit-default","edit-margin","edit-method","edit-when-actions","edit-tiered","edit-output","edit-ranges-and-actions","edit-transitions-and-markers","edit-timeline","edit-container-streams","edit-container-audio-only","edit-video-render","edit-video-font","edit-audio-render","export-default","export-timeline","export-clip-sequence","edit-url","tuning-diagnostics","tuning-license-key"]

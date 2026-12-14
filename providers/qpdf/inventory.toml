@@ -1,0 +1,1134 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "qpdf"
+executable = "qpdf"
+public_name = "qpdf"
+version = "12.4.2"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "b94937489cd71d0b18ee84594189a97c530788e303b7911de2b44f3fb8adf544"
+items = ["check","inspect-encrypted","inspect-password","inspect-encryption","inspect-encryption-hex","inspect-linearization-check","inspect-linearization-show","inspect-page-count","inspect-pages","inspect-pages-images","inspect-object","inspect-object-raw","inspect-object-filtered","inspect-xref","json-export","json-write","json-create","json-update","page-select","page-select-empty-password","page-select-options","page-split","page-rotate","page-overlay","page-underlay","page-set-labels","page-remove-labels","encrypt-256","encrypt-128-aes","encrypt-40-weak","decrypt","remove-restrictions","copy-encryption","linearize","attachment-list","attachment-export","attachment-add","attachment-copy","attachment-remove","form-flatten-annotations","form-generate-appearances","form-remove","metadata-remove","rewrite-copy","rewrite-qdf","rewrite-streams-compress","rewrite-stream-data","rewrite-versions","rewrite-replace-input","optimize-images","tuning-password-file","tuning-password-hex","tuning-recovery-controls","tuning-global-limits","tuning-global-no-default-limits","tuning-file-handles","tuning-deterministic-id","tuning-diagnostics","encrypt-force-r5","preserve-unreferenced-resources","upkeep-help","upkeep-version","upkeep-copyright","upkeep-show-crypto","upkeep-zopfli","upkeep-json-help","upkeep-job-json-help","upkeep-completion-bash","upkeep-completion-zsh","job-json-file","linearize-pass1","tuning-report-memory-usage","tuning-static-aes-iv","tuning-static-id","json-test-schema","attachment-copy-password","attachment-list-verbose","json-export-decode-level","json-write-decode-level"]
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "check"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--check"]
+target = "result"
+job = "check"
+
+[[jobs]]
+id = "inspect-encrypted"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-encrypted"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--is-encrypted"]
+target = "result"
+job = "inspect-encrypted"
+
+[[jobs]]
+id = "inspect-password"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-password"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--requires-password"]
+target = "result"
+job = "inspect-password"
+
+[[jobs]]
+id = "inspect-encryption"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-encryption"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-encryption"]
+target = "result"
+job = "inspect-encryption"
+
+[[jobs]]
+id = "inspect-encryption-hex"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-encryption-hex"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-encryption","--show-encryption-key"]
+target = "result"
+job = "inspect-encryption-hex"
+
+[[jobs]]
+id = "inspect-linearization-check"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-linearization-check"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--check-linearization"]
+target = "result"
+job = "inspect-linearization-check"
+
+[[jobs]]
+id = "inspect-linearization-show"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-linearization-show"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-linearization"]
+target = "result"
+job = "inspect-linearization-show"
+
+[[jobs]]
+id = "inspect-page-count"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-page-count"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-npages"]
+target = "result"
+job = "inspect-page-count"
+
+[[jobs]]
+id = "inspect-pages"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-pages"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-pages"]
+target = "result"
+job = "inspect-pages"
+
+[[jobs]]
+id = "inspect-pages-images"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-pages-images"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-pages","--with-images"]
+target = "result"
+job = "inspect-pages-images"
+
+[[jobs]]
+id = "inspect-object"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-object"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-object"]
+target = "result"
+job = "inspect-object"
+
+[[jobs]]
+id = "inspect-object-raw"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-object-raw"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-object","--raw-stream-data"]
+target = "result"
+job = "inspect-object-raw"
+
+[[jobs]]
+id = "inspect-object-filtered"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-object-filtered"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-object","--filtered-stream-data"]
+target = "result"
+job = "inspect-object-filtered"
+
+[[jobs]]
+id = "inspect-xref"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "inspect-xref"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-xref"]
+target = "result"
+job = "inspect-xref"
+
+[[jobs]]
+id = "json-export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-export"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json","--json-key","--json-object","--json-stream-data"]
+target = "result"
+job = "json-export"
+
+[[jobs]]
+id = "json-write"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-write"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json-output","--json-key","--json-object","--json-stream-data","--json-stream-prefix"]
+target = "result"
+job = "json-write"
+
+[[jobs]]
+id = "json-create"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-create"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json-input"]
+target = "result"
+job = "json-create"
+
+[[jobs]]
+id = "json-update"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-update"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--update-from-json"]
+target = "result"
+job = "json-update"
+
+[[jobs]]
+id = "page-select"
+class = "command"
+depends_on = ["tuning-password-file"]
+
+[[coverage]]
+id = "page-select"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--pages"]
+target = "result"
+job = "page-select"
+
+[[jobs]]
+id = "page-select-empty-password"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-select-empty-password"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--empty","--pages","--password"]
+target = "result"
+job = "page-select-empty-password"
+
+[[jobs]]
+id = "page-select-options"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-select-options"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--pages","--file","--range","--collate"]
+target = "result"
+job = "page-select-options"
+
+[[jobs]]
+id = "page-split"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-split"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--split-pages"]
+target = "result"
+job = "page-split"
+
+[[jobs]]
+id = "page-rotate"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-rotate"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--rotate","--flatten-rotation"]
+target = "result"
+job = "page-rotate"
+
+[[jobs]]
+id = "page-overlay"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-overlay"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--overlay","--from","--to","--repeat"]
+target = "result"
+job = "page-overlay"
+
+[[jobs]]
+id = "page-underlay"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-underlay"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--underlay","--from","--to","--repeat"]
+target = "result"
+job = "page-underlay"
+
+[[jobs]]
+id = "page-set-labels"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-set-labels"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--set-page-labels"]
+target = "result"
+job = "page-set-labels"
+
+[[jobs]]
+id = "page-remove-labels"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "page-remove-labels"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--remove-page-labels"]
+target = "result"
+job = "page-remove-labels"
+
+[[jobs]]
+id = "encrypt-256"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encrypt-256"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--encrypt","--bits","--user-password","--owner-password","--accessibility","--annotate","--assemble","--extract","--form","--modify","--modify-other","--print","--cleartext-metadata","--allow-insecure"]
+target = "result"
+job = "encrypt-256"
+
+[[jobs]]
+id = "encrypt-128-aes"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encrypt-128-aes"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--encrypt","--bits","--use-aes","--force-V4"]
+target = "result"
+job = "encrypt-128-aes"
+
+[[jobs]]
+id = "encrypt-40-weak"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "encrypt-40-weak"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--allow-weak-crypto","--encrypt","--bits"]
+target = "result"
+job = "encrypt-40-weak"
+
+[[jobs]]
+id = "decrypt"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "decrypt"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--decrypt"]
+target = "result"
+job = "decrypt"
+
+[[jobs]]
+id = "remove-restrictions"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "remove-restrictions"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--remove-restrictions"]
+target = "result"
+job = "remove-restrictions"
+
+[[jobs]]
+id = "copy-encryption"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "copy-encryption"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--copy-encryption","--encryption-file-password"]
+target = "result"
+job = "copy-encryption"
+
+[[jobs]]
+id = "linearize"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "linearize"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--linearize"]
+target = "result"
+job = "linearize"
+
+[[jobs]]
+id = "attachment-list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-list"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--list-attachments"]
+target = "result"
+job = "attachment-list"
+
+[[jobs]]
+id = "attachment-export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-export"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-attachment"]
+target = "result"
+job = "attachment-export"
+
+[[jobs]]
+id = "attachment-add"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-add"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--add-attachment","--creationdate","--description","--filename","--key","--mimetype","--moddate","--replace"]
+target = "result"
+job = "attachment-add"
+
+[[jobs]]
+id = "attachment-copy"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-copy"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--copy-attachments-from","--prefix"]
+target = "result"
+job = "attachment-copy"
+
+[[jobs]]
+id = "attachment-remove"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-remove"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--remove-attachment"]
+target = "result"
+job = "attachment-remove"
+
+[[jobs]]
+id = "form-flatten-annotations"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "form-flatten-annotations"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--flatten-annotations"]
+target = "result"
+job = "form-flatten-annotations"
+
+[[jobs]]
+id = "form-generate-appearances"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "form-generate-appearances"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--generate-appearances"]
+target = "result"
+job = "form-generate-appearances"
+
+[[jobs]]
+id = "form-remove"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "form-remove"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--remove-acroform"]
+target = "result"
+job = "form-remove"
+
+[[jobs]]
+id = "metadata-remove"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "metadata-remove"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--remove-info","--remove-metadata","--remove-structure"]
+target = "result"
+job = "metadata-remove"
+
+[[jobs]]
+id = "rewrite-copy"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-copy"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = []
+target = "result"
+job = "rewrite-copy"
+
+[[jobs]]
+id = "rewrite-qdf"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-qdf"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--qdf","--normalize-content","--newline-before-endstream","--coalesce-contents"]
+target = "result"
+job = "rewrite-qdf"
+
+[[jobs]]
+id = "rewrite-streams-compress"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-streams-compress"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--compress-streams","--recompress-flate","--decode-level","--compression-level","--object-streams"]
+target = "result"
+job = "rewrite-streams-compress"
+
+[[jobs]]
+id = "rewrite-stream-data"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-stream-data"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--stream-data","--no-original-object-ids","--preserve-unreferenced","--remove-unreferenced-resources"]
+target = "result"
+job = "rewrite-stream-data"
+
+[[jobs]]
+id = "rewrite-versions"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-versions"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--min-version","--force-version"]
+target = "result"
+job = "rewrite-versions"
+
+[[jobs]]
+id = "rewrite-replace-input"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rewrite-replace-input"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--replace-input"]
+target = "result"
+job = "rewrite-replace-input"
+
+[[jobs]]
+id = "optimize-images"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "optimize-images"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--optimize-images","--jpeg-quality","--keep-inline-images","--oi-min-area","--oi-min-height","--oi-min-width","--externalize-inline-images","--ii-min-bytes"]
+target = "result"
+job = "optimize-images"
+
+[[jobs]]
+id = "tuning-password-file"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-password-file"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--password-file","--password-mode","--suppress-password-recovery"]
+target = "internal"
+job = "tuning-password-file"
+
+[[jobs]]
+id = "tuning-password-hex"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-password-hex"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--password-is-hex-key"]
+target = "internal"
+job = "tuning-password-hex"
+
+[[jobs]]
+id = "tuning-recovery-controls"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-recovery-controls"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--ignore-xref-streams","--suppress-recovery"]
+target = "internal"
+job = "tuning-recovery-controls"
+
+[[jobs]]
+id = "tuning-global-limits"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-global-limits"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--global","--max-stream-filters","--parser-max-container-size","--parser-max-container-size-damaged","--parser-max-errors","--parser-max-nesting"]
+target = "internal"
+job = "tuning-global-limits"
+
+[[jobs]]
+id = "tuning-global-no-default-limits"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-global-no-default-limits"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--global","--no-default-limits"]
+target = "internal"
+job = "tuning-global-no-default-limits"
+
+[[jobs]]
+id = "tuning-file-handles"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-file-handles"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--keep-files-open","--keep-files-open-threshold"]
+target = "internal"
+job = "tuning-file-handles"
+
+[[jobs]]
+id = "tuning-deterministic-id"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-deterministic-id"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--deterministic-id"]
+target = "internal"
+job = "tuning-deterministic-id"
+
+[[jobs]]
+id = "tuning-diagnostics"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-diagnostics"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--no-warn","--warning-exit-0","--progress","--verbose"]
+target = "internal"
+job = "tuning-diagnostics"
+
+[[jobs]]
+id = "encrypt-force-r5"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "encrypt-force-r5"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--force-R5"]
+target = "exclusion"
+job = "encrypt-force-r5"
+
+[[jobs]]
+id = "preserve-unreferenced-resources"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "preserve-unreferenced-resources"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--preserve-unreferenced-resources"]
+target = "exclusion"
+job = "preserve-unreferenced-resources"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "upkeep-copyright"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-copyright"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--copyright"]
+target = "exclusion"
+job = "upkeep-copyright"
+
+[[jobs]]
+id = "upkeep-show-crypto"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-show-crypto"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--show-crypto"]
+target = "exclusion"
+job = "upkeep-show-crypto"
+
+[[jobs]]
+id = "upkeep-zopfli"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-zopfli"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--zopfli"]
+target = "exclusion"
+job = "upkeep-zopfli"
+
+[[jobs]]
+id = "upkeep-json-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-json-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json-help"]
+target = "exclusion"
+job = "upkeep-json-help"
+
+[[jobs]]
+id = "upkeep-job-json-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-job-json-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--job-json-help"]
+target = "exclusion"
+job = "upkeep-job-json-help"
+
+[[jobs]]
+id = "upkeep-completion-bash"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-completion-bash"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--completion-bash"]
+target = "exclusion"
+job = "upkeep-completion-bash"
+
+[[jobs]]
+id = "upkeep-completion-zsh"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-completion-zsh"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--completion-zsh"]
+target = "exclusion"
+job = "upkeep-completion-zsh"
+
+[[jobs]]
+id = "job-json-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "job-json-file"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--job-json-file"]
+target = "exclusion"
+job = "job-json-file"
+
+[[jobs]]
+id = "linearize-pass1"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "linearize-pass1"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--linearize","--linearize-pass1"]
+target = "result"
+job = "linearize-pass1"
+
+[[jobs]]
+id = "tuning-report-memory-usage"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-report-memory-usage"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--report-memory-usage"]
+target = "internal"
+job = "tuning-report-memory-usage"
+
+[[jobs]]
+id = "tuning-static-aes-iv"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-static-aes-iv"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--static-aes-iv"]
+target = "internal"
+job = "tuning-static-aes-iv"
+
+[[jobs]]
+id = "tuning-static-id"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-static-id"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--static-id"]
+target = "internal"
+job = "tuning-static-id"
+
+[[jobs]]
+id = "json-test-schema"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-test-schema"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json","--test-json-schema"]
+target = "result"
+job = "json-test-schema"
+
+[[jobs]]
+id = "attachment-copy-password"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-copy-password"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--copy-attachments-from","--password"]
+target = "result"
+job = "attachment-copy-password"
+
+[[jobs]]
+id = "attachment-list-verbose"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "attachment-list-verbose"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--list-attachments","--verbose"]
+target = "result"
+job = "attachment-list-verbose"
+
+[[jobs]]
+id = "json-export-decode-level"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-export-decode-level"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json","--decode-level"]
+target = "result"
+job = "json-export-decode-level"
+
+[[jobs]]
+id = "json-write-decode-level"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json-write-decode-level"
+source_id = "historical-progress"
+kind = "operation"
+source = "qpdf"
+flags = ["--json-output","--decode-level"]
+target = "result"
+job = "json-write-decode-level"

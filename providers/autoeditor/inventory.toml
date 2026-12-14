@@ -1,0 +1,820 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "auto-editor"
+executable = "auto-editor"
+public_name = "autoeditor"
+version = "31.12.0"
+
+[[sources]]
+id = "historical-progress"
+kind = "docs"
+revision = "9d7817a0"
+location = "source-progress.toml"
+sha256 = "76dc3cd530fbad480c19c9dac2baf266227f4b5ab98960987e291ca3a4a4e2b6"
+items = ["info-text","info-media","info-encoders","info-decoders","info-codecs","info-help","desc","levels-default","levels-motion","levels-display","levels-tuning","levels-help","subdump","cache-list","cache-clean","cache-clear","completion","whisper-default","whisper-transcribe","whisper-write","whisper-split-word","whisper-help","preview","edit-default","edit-margin","edit-method","edit-when-actions","edit-tiered","edit-output","edit-ranges-and-actions","edit-transitions-and-markers","edit-timeline","edit-container-streams","edit-container-audio-only","edit-video-render","edit-video-font","edit-audio-render","export-default","export-timeline","export-clip-sequence","edit-url","tuning-diagnostics","tuning-license-key","synonym-when-active","synonym-when-inactive","synonym-when-active-inactive","synonym-cut","synonym-keep","synonym-set-speed-for-range","synonym-time-base","synonym-stats","synonym-vprofile","url-yt-dlp-extras","interactive-open","upkeep-version","upkeep-help"]
+
+[[jobs]]
+id = "info-text"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "info-text"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = []
+target = "exclusion"
+job = "info-text"
+
+[[jobs]]
+id = "info-media"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "info-media"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = ["--json"]
+target = "result"
+job = "info-media"
+
+[[jobs]]
+id = "info-encoders"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "info-encoders"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = ["-encoders"]
+target = "result"
+job = "info-encoders"
+
+[[jobs]]
+id = "info-decoders"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "info-decoders"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = ["-decoders"]
+target = "result"
+job = "info-decoders"
+
+[[jobs]]
+id = "info-codecs"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "info-codecs"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = ["-codecs"]
+target = "result"
+job = "info-codecs"
+
+[[jobs]]
+id = "info-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "info-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "info"
+flags = ["--help"]
+target = "exclusion"
+job = "info-help"
+
+[[jobs]]
+id = "desc"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "desc"
+source_id = "historical-progress"
+kind = "operation"
+source = "desc"
+flags = []
+target = "result"
+job = "desc"
+
+[[jobs]]
+id = "levels-default"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "levels-default"
+source_id = "historical-progress"
+kind = "operation"
+source = "levels"
+flags = []
+target = "result"
+job = "levels-default"
+
+[[jobs]]
+id = "levels-motion"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "levels-motion"
+source_id = "historical-progress"
+kind = "operation"
+source = "levels"
+flags = ["--edit"]
+target = "result"
+job = "levels-motion"
+
+[[jobs]]
+id = "levels-display"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "levels-display"
+source_id = "historical-progress"
+kind = "operation"
+source = "levels"
+flags = ["--display"]
+target = "result"
+job = "levels-display"
+
+[[jobs]]
+id = "levels-tuning"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "levels-tuning"
+source_id = "historical-progress"
+kind = "operation"
+source = "levels"
+flags = ["--timebase","--no-cache"]
+target = "internal"
+job = "levels-tuning"
+
+[[jobs]]
+id = "levels-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "levels-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "levels"
+flags = ["--help"]
+target = "exclusion"
+job = "levels-help"
+
+[[jobs]]
+id = "subdump"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "subdump"
+source_id = "historical-progress"
+kind = "operation"
+source = "subdump"
+flags = []
+target = "result"
+job = "subdump"
+
+[[jobs]]
+id = "cache-list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "cache-list"
+source_id = "historical-progress"
+kind = "operation"
+source = "cache"
+flags = []
+target = "result"
+job = "cache-list"
+
+[[jobs]]
+id = "cache-clean"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "cache-clean"
+source_id = "historical-progress"
+kind = "operation"
+source = "cache clean"
+flags = []
+target = "result"
+job = "cache-clean"
+
+[[jobs]]
+id = "cache-clear"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "cache-clear"
+source_id = "historical-progress"
+kind = "operation"
+source = "cache clear"
+flags = []
+target = "exclusion"
+job = "cache-clear"
+
+[[jobs]]
+id = "completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "completion"
+source_id = "historical-progress"
+kind = "operation"
+source = "completion"
+flags = []
+target = "exclusion"
+job = "completion"
+
+[[jobs]]
+id = "whisper-default"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "whisper-default"
+source_id = "historical-progress"
+kind = "operation"
+source = "whisper"
+flags = []
+target = "result"
+job = "whisper-default"
+
+[[jobs]]
+id = "whisper-transcribe"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "whisper-transcribe"
+source_id = "historical-progress"
+kind = "operation"
+source = "whisper"
+flags = ["--format","--language","--split-words","--translate","--queue","--prompt","--threads","--threshold","--debug"]
+target = "result"
+job = "whisper-transcribe"
+
+[[jobs]]
+id = "whisper-write"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "whisper-write"
+source_id = "historical-progress"
+kind = "operation"
+source = "whisper"
+flags = ["--output","--format","--language","--threads"]
+target = "result"
+job = "whisper-write"
+
+[[jobs]]
+id = "whisper-split-word"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "whisper-split-word"
+source_id = "historical-progress"
+kind = "operation"
+source = "whisper"
+flags = ["--split-word"]
+target = "exclusion"
+job = "whisper-split-word"
+
+[[jobs]]
+id = "whisper-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "whisper-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "whisper"
+flags = ["--help"]
+target = "exclusion"
+job = "whisper-help"
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preview"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--preview"]
+target = "result"
+job = "preview"
+
+[[jobs]]
+id = "edit-default"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-default"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = []
+target = "result"
+job = "edit-default"
+
+[[jobs]]
+id = "edit-margin"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-margin"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--margin"]
+target = "result"
+job = "edit-margin"
+
+[[jobs]]
+id = "edit-method"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-method"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--edit"]
+target = "result"
+job = "edit-method"
+
+[[jobs]]
+id = "edit-when-actions"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-when-actions"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--when-normal","--when-silent"]
+target = "result"
+job = "edit-when-actions"
+
+[[jobs]]
+id = "edit-tiered"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-tiered"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--edit:2","--when:2"]
+target = "result"
+job = "edit-tiered"
+
+[[jobs]]
+id = "edit-output"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-output"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--edit","--when-normal","--when-silent","--margin","--intro-margin","--outro-margin","--smooth"]
+target = "result"
+job = "edit-output"
+
+[[jobs]]
+id = "edit-ranges-and-actions"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-ranges-and-actions"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--cut-out","--add-in","--set-speed","--set-action"]
+target = "result"
+job = "edit-ranges-and-actions"
+
+[[jobs]]
+id = "edit-transitions-and-markers"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-transitions-and-markers"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--transition","--marker","--chapters"]
+target = "result"
+job = "edit-transitions-and-markers"
+
+[[jobs]]
+id = "edit-timeline"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-timeline"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--frame-rate","--sample-rate","--resolution","--background"]
+target = "result"
+job = "edit-timeline"
+
+[[jobs]]
+id = "edit-container-streams"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-container-streams"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","-an","-sn","-dn","--no-faststart","--fragmented","--no-chapters"]
+target = "result"
+job = "edit-container-streams"
+
+[[jobs]]
+id = "edit-container-audio-only"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-container-audio-only"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","-vn","--faststart","--no-fragmented"]
+target = "result"
+job = "edit-container-audio-only"
+
+[[jobs]]
+id = "edit-video-render"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-video-render"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--video-codec","--video-bitrate","-crf","--gop","-profile:v","--preset","--pix-fmt","--scale","--no-seek","--no-partial-lossless"]
+target = "result"
+job = "edit-video-render"
+
+[[jobs]]
+id = "edit-video-font"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-video-font"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--when-normal","--font"]
+target = "result"
+job = "edit-video-font"
+
+[[jobs]]
+id = "edit-audio-render"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-audio-render"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--output","--audio-codec","--audio-layout","--audio-bitrate","--mix-audio-streams","--audio-normalize"]
+target = "result"
+job = "edit-audio-render"
+
+[[jobs]]
+id = "export-default"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "export-default"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--export"]
+target = "result"
+job = "export-default"
+
+[[jobs]]
+id = "export-timeline"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "export-timeline"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--export","--output"]
+target = "result"
+job = "export-timeline"
+
+[[jobs]]
+id = "export-clip-sequence"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "export-clip-sequence"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--export","--output","--edit"]
+target = "result"
+job = "export-clip-sequence"
+
+[[jobs]]
+id = "edit-url"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "edit-url"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--yt-dlp-location","--output-format","--output"]
+target = "result"
+job = "edit-url"
+
+[[jobs]]
+id = "tuning-diagnostics"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-diagnostics"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--progress","--debug","--quiet","--no-cache","--no-open"]
+target = "internal"
+job = "tuning-diagnostics"
+
+[[jobs]]
+id = "tuning-license-key"
+class = "internal"
+depends_on = []
+
+[[coverage]]
+id = "tuning-license-key"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--license-key"]
+target = "internal"
+job = "tuning-license-key"
+
+[[jobs]]
+id = "synonym-when-active"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-when-active"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--when-active"]
+target = "exclusion"
+job = "synonym-when-active"
+
+[[jobs]]
+id = "synonym-when-inactive"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-when-inactive"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--when-inactive"]
+target = "exclusion"
+job = "synonym-when-inactive"
+
+[[jobs]]
+id = "synonym-when-active-inactive"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-when-active-inactive"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--when-active","--when-inactive"]
+target = "exclusion"
+job = "synonym-when-active-inactive"
+
+[[jobs]]
+id = "synonym-cut"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-cut"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--cut"]
+target = "exclusion"
+job = "synonym-cut"
+
+[[jobs]]
+id = "synonym-keep"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-keep"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--keep"]
+target = "exclusion"
+job = "synonym-keep"
+
+[[jobs]]
+id = "synonym-set-speed-for-range"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-set-speed-for-range"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--set-speed-for-range"]
+target = "exclusion"
+job = "synonym-set-speed-for-range"
+
+[[jobs]]
+id = "synonym-time-base"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-time-base"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--time-base"]
+target = "exclusion"
+job = "synonym-time-base"
+
+[[jobs]]
+id = "synonym-stats"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-stats"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--stats"]
+target = "exclusion"
+job = "synonym-stats"
+
+[[jobs]]
+id = "synonym-vprofile"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "synonym-vprofile"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["-vprofile"]
+target = "exclusion"
+job = "synonym-vprofile"
+
+[[jobs]]
+id = "url-yt-dlp-extras"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "url-yt-dlp-extras"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--yt-dlp-extras"]
+target = "exclusion"
+job = "url-yt-dlp-extras"
+
+[[jobs]]
+id = "interactive-open"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive-open"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--open"]
+target = "exclusion"
+job = "interactive-open"
+
+[[jobs]]
+id = "upkeep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-version"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--version"]
+target = "exclusion"
+job = "upkeep-version"
+
+[[jobs]]
+id = "upkeep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "upkeep-help"
+source_id = "historical-progress"
+kind = "operation"
+source = "auto-editor"
+flags = ["--help"]
+target = "exclusion"
+job = "upkeep-help"

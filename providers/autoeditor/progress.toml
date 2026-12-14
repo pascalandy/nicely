@@ -1,8 +1,7 @@
+format_version = 1
+contract_version = 1
 skill = "1eb1d089a7b0591c51ff3f7ab3336aa92f35b04e"
-
-[[waves]]
-id = 1
-chosen = "all"
+selection_sha256 = "0f9ffa467816fb4dbc57784bb067a3ee7dbe332ed914895dda6c14fd30470357"
 
 # --- Inspection and metadata subcommands ---
 
@@ -19,11 +18,9 @@ source = "info"
 flags = ["--json"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor info media"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:17"
 
 [[jobs]]
 id = "info-encoders"
@@ -31,11 +28,9 @@ source = "info"
 flags = ["-encoders"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor info encoders"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:24"
 
 [[jobs]]
 id = "info-decoders"
@@ -43,11 +38,9 @@ source = "info"
 flags = ["-decoders"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor info decoders"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:30"
 
 [[jobs]]
 id = "info-codecs"
@@ -55,11 +48,9 @@ source = "info"
 flags = ["-codecs"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor info codecs"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:36"
 
 [[jobs]]
 id = "info-help"
@@ -73,11 +64,9 @@ id = "desc"
 source = "desc"
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor desc"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:42"
 
 [[jobs]]
 id = "levels-default"
@@ -85,11 +74,9 @@ source = "levels"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor levels"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:55"
 
 [[jobs]]
 id = "levels-motion"
@@ -97,11 +84,9 @@ source = "levels"
 flags = ["--edit"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor levels"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:62"
 
 [[jobs]]
 id = "levels-display"
@@ -109,11 +94,9 @@ source = "levels"
 flags = ["--display"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor levels"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:69"
 
 [[jobs]]
 id = "levels-tuning"
@@ -122,10 +105,8 @@ flags = ["--timebase", "--no-cache"]
 class = "internal"
 use = "set analysis timebase and bypass levels cache"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:76"
 
 [[jobs]]
 id = "levels-help"
@@ -139,33 +120,27 @@ id = "subdump"
 source = "subdump"
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor subdump"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:82"
 
 [[jobs]]
 id = "cache-list"
 source = "cache"
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor cache list"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:114"
 
 [[jobs]]
 id = "cache-clean"
 source = "cache clean"
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor cache clear"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:127"
 
 [[jobs]]
 id = "cache-clear"
@@ -187,11 +162,9 @@ source = "whisper"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor whisper transcribe"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_whisper_test.go:35"
 
 [[jobs]]
 id = "whisper-transcribe"
@@ -199,11 +172,9 @@ source = "whisper"
 flags = ["--format", "--language", "--split-words", "--translate", "--queue", "--prompt", "--threads", "--threshold", "--debug"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor whisper transcribe"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_whisper_test.go:41"
 
 [[jobs]]
 id = "whisper-write"
@@ -211,11 +182,9 @@ source = "whisper"
 flags = ["--output", "--format", "--language", "--threads"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor whisper write"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_whisper_test.go:78"
 
 [[jobs]]
 id = "whisper-split-word"
@@ -239,11 +208,9 @@ source = "auto-editor"
 flags = ["--preview"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor preview"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_inspect_test.go:89"
 
 [[jobs]]
 id = "edit-default"
@@ -251,11 +218,9 @@ source = "auto-editor"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:28"
 
 [[jobs]]
 id = "edit-margin"
@@ -263,11 +228,9 @@ source = "auto-editor"
 flags = ["--margin"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:34"
 
 [[jobs]]
 id = "edit-method"
@@ -275,11 +238,9 @@ source = "auto-editor"
 flags = ["--edit"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:40"
 
 [[jobs]]
 id = "edit-when-actions"
@@ -287,11 +248,9 @@ source = "auto-editor"
 flags = ["--when-normal", "--when-silent"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:46"
 
 [[jobs]]
 id = "edit-tiered"
@@ -299,11 +258,9 @@ source = "auto-editor"
 flags = ["--edit:2", "--when:2"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:52"
 
 [[jobs]]
 id = "edit-output"
@@ -311,11 +268,9 @@ source = "auto-editor"
 flags = ["--output", "--edit", "--when-normal", "--when-silent", "--margin", "--intro-margin", "--outro-margin", "--smooth"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:58"
 
 [[jobs]]
 id = "edit-ranges-and-actions"
@@ -323,11 +278,9 @@ source = "auto-editor"
 flags = ["--output", "--cut-out", "--add-in", "--set-speed", "--set-action"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:77"
 
 [[jobs]]
 id = "edit-transitions-and-markers"
@@ -335,11 +288,9 @@ source = "auto-editor"
 flags = ["--output", "--transition", "--marker", "--chapters"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:90"
 
 [[jobs]]
 id = "edit-timeline"
@@ -347,11 +298,9 @@ source = "auto-editor"
 flags = ["--output", "--frame-rate", "--sample-rate", "--resolution", "--background"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:102"
 
 [[jobs]]
 id = "edit-container-streams"
@@ -359,11 +308,9 @@ source = "auto-editor"
 flags = ["--output", "-an", "-sn", "-dn", "--no-faststart", "--fragmented", "--no-chapters"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:118"
 
 [[jobs]]
 id = "edit-container-audio-only"
@@ -371,11 +318,9 @@ source = "auto-editor"
 flags = ["--output", "-vn", "--faststart", "--no-fragmented"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_edit_test.go:136"
 
 [[jobs]]
 id = "edit-video-render"
@@ -383,11 +328,9 @@ source = "auto-editor"
 flags = ["--output", "--video-codec", "--video-bitrate", "-crf", "--gop", "-profile:v", "--preset", "--pix-fmt", "--scale", "--no-seek", "--no-partial-lossless"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:22"
 
 [[jobs]]
 id = "edit-video-font"
@@ -395,11 +338,9 @@ source = "auto-editor"
 flags = ["--output", "--when-normal", "--font"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:44"
 
 [[jobs]]
 id = "edit-audio-render"
@@ -407,11 +348,9 @@ source = "auto-editor"
 flags = ["--output", "--audio-codec", "--audio-layout", "--audio-bitrate", "--mix-audio-streams", "--audio-normalize"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:55"
 
 [[jobs]]
 id = "export-default"
@@ -419,11 +358,9 @@ source = "auto-editor"
 flags = ["--export"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor export"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:72"
 
 [[jobs]]
 id = "export-timeline"
@@ -431,11 +368,9 @@ source = "auto-editor"
 flags = ["--export", "--output"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor export"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:78"
 
 [[jobs]]
 id = "export-clip-sequence"
@@ -443,11 +378,9 @@ source = "auto-editor"
 flags = ["--export", "--output", "--edit"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor clip-sequence"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:95"
 
 [[jobs]]
 id = "edit-url"
@@ -455,11 +388,9 @@ source = "auto-editor"
 flags = ["--yt-dlp-location", "--output-format", "--output"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "autoeditor edit-url"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:146"
 
 # --- Shared internal tuning flags ---
 
@@ -470,10 +401,8 @@ flags = ["--progress", "--debug", "--quiet", "--no-cache", "--no-open"]
 class = "internal"
 use = "control progress formatting, diagnostics, cache bypass, and non-interactive execution"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:103"
 
 [[jobs]]
 id = "tuning-license-key"
@@ -482,10 +411,8 @@ flags = ["--license-key"]
 class = "internal"
 use = "pass an optional granted license key file to unlock high-resolution rendering"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "gemini-4-neon"
-tool_version = "31.12.0"
-evidence = "providers/autoeditor/live_render_test.go:234"
 
 # --- Out of scope: synonyms, interactive, and tool upkeep ---
 
