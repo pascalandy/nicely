@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime"
 	"time"
 
 	"golang.org/x/sys/unix"
@@ -31,4 +32,6 @@ func holdLock() {
 		os.Exit(1)
 	}
 	time.Sleep(time.Minute)
+	// The file must stay open while the scenario expects the lock to be held.
+	runtime.KeepAlive(f)
 }
