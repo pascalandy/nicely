@@ -1,0 +1,235 @@
+{
+  "run": "20261214-5f583a37-e12-qa1",
+  "task": "W27B E12-QA1",
+  "issue": 665,
+  "phase": "fresh independent intermediate QA on supplied main",
+  "verdict": "accepted",
+  "candidate": {
+    "head": "5f583a37f1dc1339698f64fe7f18b156276ad34f",
+    "tree": "bfc54d4e1e332713317d2f0379966891c8f16b48",
+    "origin_main": "5f583a37f1dc1339698f64fe7f18b156276ad34f",
+    "detached": true,
+    "clean_before": true,
+    "clean_after": true,
+    "tags_verified": {
+      "v0.23.2": "be894d6560338a7676c078c1ebe5763a86ad361e",
+      "v0.23.4": "64b377bb4dc7cb6b5bcb95273a281903f19fd19a"
+    }
+  },
+  "machine": "mini",
+  "identity": {
+    "local_execution": true,
+    "ssh_used": false
+  },
+  "coverage_refs": [
+    685,
+    703
+  ],
+  "coverage_ref_source": "coordinator brief; no GitHub queries or PR discussions",
+  "summary": [
+    "Both FR-20 scenarios and all seven E12-T01/T02 acceptance items pass on the pinned main revision.",
+    "Accepted: three distinct Verify commands passed once, with zero product findings and no suite retries.",
+    "QA cleaned up its scratch files. The coordinator verified the transferred snapshots and checksums."
+  ],
+  "counts": {
+    "scenarios_passed": 2,
+    "acceptance_passed": 7,
+    "distinct_verify_commands_passed": 3,
+    "product_findings": 0,
+    "suite_retries": 0,
+    "live_execution_credit": 0,
+    "command_invocations": 34,
+    "test_docs_packages_passed": 20,
+    "distill_packages_passed": 16
+  },
+  "scenarios": [
+    {
+      "id": "missing-job",
+      "result": "pass",
+      "expected": 67,
+      "tested": 0,
+      "missing": [
+        "tuning-password-file"
+      ],
+      "next": {
+        "job": "tuning-password-file",
+        "action": "restore-job"
+      },
+      "evidence": [
+        "scenario-missing-1.stdout",
+        "scenario-missing-2.stdout",
+        "scenario-missing-snapshots.json",
+        "edge-lost-wave.stdout"
+      ]
+    },
+    {
+      "id": "blocked-independent-action",
+      "result": "pass",
+      "expected": 2,
+      "tested": 0,
+      "blocked": "fetch-report: missing-key; human",
+      "next": {
+        "job": "parse-report",
+        "action": "verify-job"
+      },
+      "evidence": [
+        "scenario-blocked-1.stdout",
+        "scenario-blocked-2.stdout",
+        "scenario-blocked-snapshots.json"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "task": "E12-T01",
+      "item": 1,
+      "result": "pass",
+      "evidence": "entry-review.json",
+      "observation": "Matching prompt and skill example fields resolve imagemagick/magick, jpeg-to-webp, denied grants and denied publication; dependency-only consent changes only its grant"
+    },
+    {
+      "task": "E12-T01",
+      "item": 2,
+      "result": "pass",
+      "evidence": "entry-review.json",
+      "observation": "Validated the normative 66/67, missing-key, missing-reviewer and completed examples; complete has ready true and next null. Examples supply no execution credit"
+    },
+    {
+      "task": "E12-T01",
+      "item": 3,
+      "result": "pass",
+      "evidence": "entry-review.json",
+      "observation": "Write-only tool requires a safe free probe or recorded limit before the first verified disposable write; production read never grants write"
+    },
+    {
+      "task": "E12-T02",
+      "item": 1,
+      "result": "pass",
+      "evidence": "scenario-missing-1.stdout",
+      "observation": "67 selected historical IDs, missing tuning-password-file, next restore-job. Actual verified tested=0, implemented=66; frozen scope never shrinks"
+    },
+    {
+      "task": "E12-T02",
+      "item": 2,
+      "result": "pass",
+      "evidence": "unrelated-graph.stdout",
+      "observation": "Adding an unrelated tool graph entry leaves the complete status object identical"
+    },
+    {
+      "task": "E12-T02",
+      "item": 3,
+      "result": "pass",
+      "evidence": "scenario-missing-snapshots.json; owned-missing-snapshots.json; scenario-blocked-snapshots.json",
+      "observation": "Repeated status preserves bytes, paths, mode, size and mtime in provider and owned workspace; grants unchanged"
+    },
+    {
+      "task": "E12-T02",
+      "item": 4,
+      "result": "pass",
+      "evidence": "scenario-blocked-1.stdout; edge-only-human.stdout",
+      "observation": "All five counts present, including zeros; explicit exclusion reason, blocked row, empty findings and human grant-key requirement reported"
+    }
+  ],
+  "edge_cases": [
+    "lost wave and absent internal row keep expected=67",
+    "dependency precedes consumer; restricted unselected job stays outside denominator",
+    "all work blocked yields explicit human grant-key",
+    "invalid numeric owner exits 1 with file, field, job and correction",
+    "unrelated graph entry has no effect",
+    "owned attempt repeated status is read-only",
+    "duplicate self-asserted receipts earn no credit"
+  ],
+  "verify_commands": [
+    {
+      "command": "uv run --no-project --python 3.12 just test-docs",
+      "runs": 1,
+      "exit_code": 0,
+      "seconds": 87.468,
+      "evidence": "verify-test-docs.stdout"
+    },
+    {
+      "command": "go -C tools test -count=1 ./cmd/distill/...",
+      "runs": 1,
+      "exit_code": 0,
+      "seconds": 19.232,
+      "evidence": "verify-distill.stdout"
+    },
+    {
+      "command": "uv run --no-project --python 3.12 just check-fast",
+      "runs": 1,
+      "exit_code": 0,
+      "seconds": 0.961,
+      "evidence": "verify-check-fast.stdout"
+    }
+  ],
+  "versions": {
+    "go": "1.27.4 darwin/arm64",
+    "uv": "0.11.17",
+    "python": "3.12.13",
+    "just": "1.51.0",
+    "git": "2.54.0 (Apple Git-157)",
+    "ncly": "v0.28.1-0.20261214114003-5f583a37f1dc"
+  },
+  "environment": {
+    "UV_OFFLINE": "1",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOMAXPROCS": "2",
+    "GOFLAGS": "-p=1",
+    "GOTOOLCHAIN": "local",
+    "short_canonical_tmpdir": true,
+    "unset": [
+      "NCLY_JSON",
+      "NCLY_NO_INPUT",
+      "NCLY_TEST_TARGET",
+      "NCLY_DISTILL_LIVE"
+    ]
+  },
+  "baseline": {
+    "result": "pass",
+    "version_matches_commit": true,
+    "doctor_exit": 0,
+    "warnings": [
+      "KEYRING_ENV_ONLY",
+      "SKILL_NO_SOURCE"
+    ],
+    "cleanup_exit": 0,
+    "evidence": "verify-quote.stdout",
+    "feature_scope": "repository tooling, with real ncly baseline only"
+  },
+  "cleanup": {
+    "result": "pass",
+    "evidence": "cleanup.json",
+    "checkout_retained": true,
+    "supplied_bare_and_uv_cache_retained": true
+  },
+  "harness_errors": {
+    "count": 3,
+    "product_failures": 0,
+    "detail": "harness-corrections.json",
+    "initial_refusal": "harness-initial-refusal.txt",
+    "suite_retries": 0
+  },
+  "findings": [],
+  "evidence": {
+    "folder": "20261214-5f583a37-e12-qa1",
+    "checksums": "CHECKSUMS.sha256",
+    "checksum_readback": "checksum-readback.json",
+    "fixtures": "fixtures.tar.gz",
+    "report": "report.md",
+    "no_visual_evidence": "Wholly nonvisual repository status tooling and disposable CLI fixtures; no changed screen or GUI journey"
+  },
+  "independence": "Fresh session on mini, no prior implementation context, no product edits, no diff or PR discussion; tested coordinator-designated #685 #703 coverage at pinned candidate",
+  "limitations": [
+    "E12-T01 verifies normative examples and prose; no author model, provider-construction campaign or publication replay was run. Later E12-T07 entry alignment is outside this tranche.",
+    "The 66/67 documentary example and TestMissingInternalJob use synthetic validated evidence. Real CLI probes grant zero live credit; no runtime ready/completed attempt is claimed.",
+    "check-fast sees HEAD equal to origin/main and selects zero packages; security and limits run. Explicit test-docs and distill suites independently pass.",
+    "Live opt-in tests remain offline; their successful package suites do not imply live execution or zero live skips. No real credentials or services used.",
+    "The full suite, final epic QA, GitHub readiness/claim checks and PR membership were not independently queried; coordinator supplied readiness, ownership and coverage references."
+  ],
+  "handoff": {
+    "checksums_verified_on_receipt": 92,
+    "original_record_sha256": "9c453d31b36757d7c5dbc16bf715333495795b8b7e89d77c40e1889a04db47c1",
+    "manifest_sha256": "d46970db4cc9c91d6fee4c3d6337a05038ebba7f70a5ad063a6fd678890e0a79"
+  }
+}
