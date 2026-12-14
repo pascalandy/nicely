@@ -417,7 +417,7 @@
         "sdk/verification/verification_test.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go test -count=1 ./sdk/verification -run '^TestCoreModels$'`, `go -C tools test -count=1 ./cmd/distill/state/...` and `uv run --no-project --python 3.12 just check-fast`. All exit 0."
     },
@@ -440,7 +440,7 @@
         "tools/cmd/distill/live/preflight_test.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline."
     },
@@ -460,7 +460,7 @@
         "tools/cmd/distill/live/evidence_test.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/live/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline."
     },
@@ -491,7 +491,7 @@
         "tools/cmd/distill/main.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline. Run `NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/live/... -run '^TestLiveQPDF$'` separately. Require the named test to pass with no skipped cases."
     },
@@ -515,7 +515,7 @@
         }
       ],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E11-T04",
@@ -535,7 +535,7 @@
         "tools/cmd/distill/main.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -553,7 +553,7 @@
         "tools/cmd/distill/main.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -579,7 +579,7 @@
         }
       ],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E12-T01",
@@ -616,7 +616,7 @@
         "tools/cmd/distill/main.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -628,7 +628,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E12-T03",
@@ -652,7 +652,7 @@
         "providers/skill/nicely-provider/refresh.md"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/refresh/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -673,7 +673,7 @@
         "tools/cmd/distill/migration/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/migration/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -692,7 +692,7 @@
         "providers/autoeditor/progress.toml"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -712,7 +712,7 @@
         "providers/subliminal/progress.toml"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -820,7 +820,7 @@
         "tools/cmd/distill/sandbox/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/sandbox/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -842,7 +842,7 @@
         "tools/cmd/distill/fixtures/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/fixtures/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0 offline. Run `NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/fixtures/... -run '^TestLiveFixtures$'` separately. Require the named test to pass with no skipped cases."
     },
@@ -860,7 +860,7 @@
         }
       ],
       "kind": "qa",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "E13-T04",
@@ -879,7 +879,7 @@
         "tools/cmd/distill/score/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`go -C tools test -count=1 ./cmd/distill/score/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },

@@ -89,3 +89,14 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 - Decision: E11-T06 valide les actions et les sources. E11-T07 vérifie les événements et les preuves. E11-T03 conserve la commande et son essai réel avec qpdf
 - Why: Chaque partie peut échouer séparément. Les contrôles hors ligne peuvent précéder l'exécution locale
 - Affects: [W27B](waves/W27B-provider-distillation.md), les deux QA de E11 et la démo. Les autorisations, les scénarios et les critères de réussite restent identiques
+
+## D010: Qualify Haiku with Terra on five tools
+
+- Date: 2026-12-14
+- Trigger: Pascal confirme le duo du pilote jq pour les 15 essais officiels. Le vérificateur actuel ne couvre que deux lectures qpdf
+- Decision:
+  1. Confier les 15 distillations à Haiku 5.5 `xhigh` via Claude (hub) et les revues à Terra 6.1 `high`. Garder [D007](#d007-bound-the-review-of-one-distillation-attempt). Exclure le pilote jq et toute comparaison de modèles
+  2. Avant de figer la campagne, livrer séparément les adaptations du vérificateur demandées par Pascal. Prouver les cinq exercices et leurs refus dans des environnements isolés. Conserver les mêmes critères de preuve, de nettoyage et de revue pour `ready`
+  3. Avant toute session, réserver son maximum dans le plafond commun de 3 000 000 de jetons. Arrêter si la consommation ou la borne ne peut être vérifiée. Compter les entrées et sorties de la distillation, des revues, de la coordination et de la QA
+- Why: Les deux lectures qpdf ne permettent de valider aucun des cinq exercices. Des essais prématurés mesureraient cette limite du vérificateur
+- Affects: [Mesure](qa.md#measurement), [qualification](waves/W27B-provider-distillation.md#epics) et QA finale de E13. Les résultats antérieurs restent distincts
