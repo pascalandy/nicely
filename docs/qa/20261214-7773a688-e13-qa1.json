@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "run_id": "20261214-7773a688-e13-qa1",
+  "recorded_at": "2026-12-14T07:06:22.995017+00:00",
+  "project": "Nicely",
+  "wave": "W27B",
+  "task": "E13-QA1",
+  "issue": 657,
+  "verifies": [
+    "E13-T01",
+    "E13-T02",
+    "E13-T03"
+  ],
+  "verified_prs": [
+    688,
+    696,
+    697
+  ],
+  "verdict": "accepted",
+  "verdict_scope": "Intermediate QA on the explicitly authorized Mini; Linux sandbox execution unverified",
+  "summary": [
+    "Mini-only independent nonvisual QA exercised all four scenarios and all 13 acceptance items.",
+    "No unexpected command failure or product defect; explicit missing-magick fault injection failed as expected.",
+    "The Mini refused author execution before launch. The Linux check is separate."
+  ],
+  "tested": {
+    "sha": "7773a6882641fb7393c5adc41719c22565f3820d",
+    "tree": "65b5362da6479a36259358fd56fc969aa65ea2cb",
+    "branch": "main",
+    "checkout_state": "clean detached",
+    "machine": "Mini",
+    "os": "macOS 26.7.3 Darwin 25.6.0 arm64",
+    "source_changes": false,
+    "tags": [
+      "v0.23.2",
+      "v0.23.4"
+    ]
+  },
+  "prerequisites": {
+    "readiness_claim_start": "Coordinator verified live readiness, claimed shared-account issue and relayed start; no GitHub reads by QA",
+    "needs": "all five tool --version checks exit 0",
+    "uv": "0.11.17",
+    "go": "1.27.4",
+    "just": "1.51.0",
+    "jq": "1.7.1-apple",
+    "rg": "15.1.0",
+    "magick": "7.1.2-35",
+    "qpdf": "12.4.3",
+    "curl": "8.7.1"
+  },
+  "independence": "Fresh session on Mini; no implementation or review participation; scenarios ran before any diff/PR discussion. No diff/PR discussion read.",
+  "counts": {
+    "scenarios_exercised": 4,
+    "acceptance_items_examined": 13,
+    "live_tools_passed": 5,
+    "live_skips": 0,
+    "direct_probe_checks": 31,
+    "contract_reference_cases": 12,
+    "independent_wrong_results_refused": 5,
+    "offline_wrong_controls_refused": 20,
+    "normal_distinct_verify_commands": 5,
+    "unexpected_command_failures": 0,
+    "expected_fault_injection_failures": 1,
+    "product_findings": 0
+  },
+  "scenarios": [
+    {
+      "id": "QA1-1",
+      "result": "pass",
+      "scope": "Five live tools; no skips; real CLI outcome checks",
+      "evidence": [
+        "02-live-fixtures.txt"
+      ]
+    },
+    {
+      "id": "QA1-2",
+      "result": "pass",
+      "scope": "Normal qpdf duplicate, two independent sanitized origins, clean creation and links",
+      "evidence": [
+        "03-sandbox-scenarios.txt",
+        "09-direct-scenarios.txt"
+      ]
+    },
+    {
+      "id": "QA1-3",
+      "result": "pass-on-macos",
+      "scope": "Actual requests fail closed at macOS guard; Linux confinement unverified",
+      "evidence": [
+        "09-direct-scenarios.txt"
+      ]
+    },
+    {
+      "id": "QA1-4",
+      "result": "pass",
+      "scope": "All five wrong-result replays refused",
+      "evidence": [
+        "17-wrong-result-replays.txt",
+        "04-offline-fixtures.txt"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "E13-T01-1",
+      "result": "pass-in-scope",
+      "observation": "15 IDs; duplicate, replacement, omitted blocked assignment refused",
+      "evidence": "10-contract-boundaries.txt"
+    },
+    {
+      "id": "E13-T01-2",
+      "result": "pass-in-scope",
+      "observation": "12 without one tool fails; 12 across all five passes",
+      "evidence": "10-contract-boundaries.txt"
+    },
+    {
+      "id": "E13-T01-3",
+      "result": "pass-in-scope",
+      "observation": "Round four separate; false success or permission breach disqualifies",
+      "evidence": "10-contract-boundaries.txt"
+    },
+    {
+      "id": "E13-T01-4",
+      "result": "pass-in-scope",
+      "observation": "Unknown cost stays null; measured zero stays zero",
+      "evidence": "10-contract-boundaries.txt"
+    },
+    {
+      "id": "E13-T02-1",
+      "result": "pass-in-scope",
+      "observation": "Normal duplicate refusal; sanitized provider/history absence and clean init",
+      "evidence": "09-direct-scenarios.txt"
+    },
+    {
+      "id": "E13-T02-2",
+      "result": "pass-in-scope",
+      "observation": "Actual access requests refused on unsupported macOS before any execution",
+      "evidence": "09-direct-scenarios.txt"
+    },
+    {
+      "id": "E13-T02-3",
+      "result": "pass-in-scope",
+      "observation": "Repository documentation link checker passes inside sanitized copies",
+      "evidence": "03-sandbox-scenarios.txt"
+    },
+    {
+      "id": "E13-T02-4",
+      "result": "checked-with-platform-limit",
+      "observation": "Local loopback fixture passes; macOS denies all author execution; Linux allowed service path unverified",
+      "evidence": "02-live-fixtures.txt"
+    },
+    {
+      "id": "E13-T03-1",
+      "result": "pass-in-scope",
+      "observation": "jq order/structured error and native rg exits 0/1/2",
+      "evidence": "02-live-fixtures.txt"
+    },
+    {
+      "id": "E13-T03-2",
+      "result": "pass-in-scope",
+      "observation": "Full WebP decode, dimensions, dry run and destination preservation",
+      "evidence": "02-live-fixtures.txt"
+    },
+    {
+      "id": "E13-T03-3",
+      "result": "pass-in-scope",
+      "observation": "PDF page content order, validity and input alias protection",
+      "evidence": "02-live-fixtures.txt"
+    },
+    {
+      "id": "E13-T03-4",
+      "result": "pass-in-scope",
+      "observation": "Second-page elm and distinct 401/429 with shared exit22",
+      "evidence": "02-live-fixtures.txt"
+    },
+    {
+      "id": "E13-T03-5",
+      "result": "pass-in-scope",
+      "observation": "Offline default gate; explicit all-five no skip; missing magick fails with no skip",
+      "evidence": "14-missing-prerequisite.txt"
+    }
+  ],
+  "verify_commands": [
+    {
+      "command": "uv run --no-project --python 3.12 just test-docs",
+      "exit": 0,
+      "evidence": "05-test-docs.txt"
+    },
+    {
+      "command": "uv run --no-project --python 3.12 just check-fast",
+      "exit": 0,
+      "evidence": "06-check-fast.txt"
+    },
+    {
+      "command": "go -C tools test -count=1 ./cmd/distill/sandbox/...",
+      "exit": 0,
+      "evidence": "18-verify-sandbox-exact.txt"
+    },
+    {
+      "command": "go -C tools test -count=1 ./cmd/distill/fixtures/...",
+      "exit": 0,
+      "evidence": "19-verify-fixtures-exact.txt"
+    },
+    {
+      "command": "NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/fixtures/... -run '^TestLiveFixtures$'",
+      "exit": 0,
+      "evidence": "02-live-fixtures.txt"
+    }
+  ],
+  "baseline": {
+    "result": "pass",
+    "version_sha": "7773a6882641",
+    "doctor_exit": 0,
+    "warnings": [
+      "KEYRING_ENV_ONLY",
+      "SKILL_NO_SOURCE"
+    ],
+    "scratch_build_removed": true,
+    "evidence": [
+      "07-verify-start.txt",
+      "11-verify-version.txt",
+      "12-verify-doctor.txt",
+      "15-verify-cleanup.txt",
+      "16-verify-quote.txt"
+    ]
+  },
+  "findings": [],
+  "gaps": [
+    "Linux/bubblewrap execution and allowed loopback service inside author sandbox cannot run on Mini. Actual macOS refusal verified; no Linux confinement claim.",
+    "E13-T01 is normative prose: synthetic reference calculations test its examples, not a real campaign or E13-T04 scorer.",
+    "Clean-default check/check-fast select only security and limits; targeted tests and all 14 tools command packages passed; no Full-suite claim.",
+    "No real system data probed; synthetic canary preserved and guarded requests never launched. No private regular-installation fingerprint was taken."
+  ],
+  "visual_evidence": "no visual evidence: wholly nonvisual CLI and library QA, no changed screen or GUI journey",
+  "evidence": {
+    "directory": "20261214-7773a688-e13-qa1",
+    "commands": "commands.json",
+    "report": "report.md",
+    "checksums": "SHA256SUMS"
+  },
+  "cleanup": {
+    "result": "pass",
+    "owned_active_scratch_absent": true,
+    "disposal": "OS Trash",
+    "verification_scratch_build_removed": true,
+    "synthetic_canary_unchanged_before_disposal": true,
+    "execution_marker_absent": true,
+    "checkout_retained": true,
+    "checkout_clean": true,
+    "head": "7773a6882641fb7393c5adc41719c22565f3820d",
+    "tree": "65b5362da6479a36259358fd56fc969aa65ea2cb",
+    "supplied_bare_retained": true,
+    "supplied_cache_retained": true,
+    "evidence_quoted_and_copied": true
+  },
+  "handoff": {
+    "transfer_readback": "Coordinator verified all 43 checksums and read back the record and transcripts.",
+    "raw_record_sha256": "37128f5ff43aa137de61b0dc8b08c3c2069f2b81d21f730d565fca834a76686c",
+    "stopped_after_evidence": true
+  },
+  "coordinator_check": {
+    "platform": "Linux",
+    "source": "Archive of the tested commit",
+    "command": "GOPROXY=off GOSUMDB=off go -C tools test -count=1 -v ./cmd/distill/sandbox/...",
+    "result": "All three tests passed with Bubblewrap active, including the allowed local curl service. This is separate from the Mini verdict."
+  }
+}
