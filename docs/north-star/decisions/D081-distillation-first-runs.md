@@ -20,6 +20,15 @@ One run cut the wording of its intake to fit, which the size fix of `just limits
 Open-Meteo has no sandbox, and step 1 said that a test target is never production.
 One run called the public API, and the other refused every call.
 
+## Verified migration records
+
+On 2026-12-14, Pascal extended the size exception to verified inventories and copies of historical progress from the seven-provider migration.
+Only the exact oversized outputs of the [converter](../../../tools/cmd/distill/migration/migration.go) qualify.
+The [size check](../../../tools/cmd/plan/limits.go) matches the provider path, file name and SHA-256 of each approved file.
+The checks apply to the staged bytes or the working tree, according to the command.
+Changing an oversized file requires verification again, even if its size stays the same.
+Keep detailed migration reports outside the repository.
+
 **Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
 
 **Revised by.** [D082](D082-distill-without-questions.md), whose `Consent` line gives the agreement of the third rule in the prompt.

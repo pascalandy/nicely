@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"go/ast"
@@ -18,6 +19,30 @@ type change struct {
 }
 
 type limitRule func(change) bool
+
+// D081 keeps these generated records whole. TestLimitsMigration reproduces them from the pinned historical decisions.
+var migrationDigests = map[string]string{
+	"providers/autoeditor/inventory.toml":       "2ef5bb6611693040e4774cd12bbd12ae7f3307a943833e5901ed59543a698f45",
+	"providers/autoeditor/source-progress.toml": "76dc3cd530fbad480c19c9dac2baf266227f4b5ab98960987e291ca3a4a4e2b6",
+	"providers/ffmpeg/inventory.toml":           "07bcd5011aa42d5212e9ba41312083f2ac29ad69d2146b7302197c6d38c7b144",
+	"providers/ffmpeg/source-progress.toml":     "27048e50f64a44cd1239af94913ecfce406dfede5f112496a0a648b48308fba5",
+	"providers/handbrake/inventory.toml":        "04739605e828cf857985067d569399b6ed18ba3a00bf59cd7f3448c7c577469e",
+	"providers/handbrake/source-progress.toml":  "defd015139217cbe300891744927f8da67eea8ceea618194c21767e1b609720d",
+	"providers/mpv/inventory.toml":              "6822b5a2c851b378a32cdde795805a904fcc3aba816024019848099ba6052db8",
+	"providers/mpv/source-progress.toml":        "5e8fa1cf25838f718a8b1f3f4a1a24e979139a6f12ef9775f30d5470d048533a",
+	"providers/qpdf/inventory.toml":             "5ef3e8a7cfed7ba7ee31a730dfab2979165d5eb1464eba7e3b9e64e8646a6781",
+	"providers/qpdf/source-progress.toml":       "b94937489cd71d0b18ee84594189a97c530788e303b7911de2b44f3fb8adf544",
+}
+
+func exceedsLimit(c change, maxBytes int) bool {
+	if len(c.new) <= maxBytes {
+		return false
+	}
+	if pin, ok := migrationDigests[c.path]; ok {
+		return fmt.Sprintf("%x", sha256.Sum256(c.new)) != pin
+	}
+	return c.old == nil || len(c.new) > len(c.old)
+}
 
 var skipped = []limitRule{
 	// The go command writes go.sum and go.mod.
@@ -56,7 +81,7 @@ var skipped = []limitRule{
 		if content == nil {
 			content = c.old
 		}
-		return bytes.IndexByte(content[:min(8000, len(content))], 0) >= 0
+		return migrationDigests[c.path] == "" && bytes.IndexByte(content[:min(8000, len(content))], 0) >= 0
 	},
 }
 
@@ -114,14 +139,18 @@ func runLimits(args []string) error {
 		if c.path == "AGENTS.md" {
 			cap = 1250
 		}
-		if len(c.new) > cap*4 && (c.old == nil || len(c.new) > len(c.old)) {
+		if exceedsLimit(c, cap*4) {
 			problem := fmt.Sprintf("%s holds %d tokens (bytes/4), more than %d", c.path, (len(c.new)+3)/4, cap)
-			if c.old != nil {
+			if c.old != nil && len(c.new) > len(c.old) {
 				problem += fmt.Sprintf(", and the change grows it by %d bytes", len(c.new)-len(c.old))
 			}
 			problems = append(problems, problem)
 			agents = agents || c.path == "AGENTS.md"
-			size = size || c.path != "AGENTS.md"
+			if migrationDigests[c.path] != "" {
+				problems = append(problems, "Regenerate the complete record from the verified baseline and check its SHA-256 under D081.")
+			} else if c.path != "AGENTS.md" {
+				size = true
+			}
 		}
 		for _, s := range extractSentences(c.path, c.new) {
 			if s.words > 25 && !previous[s.text] {

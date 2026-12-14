@@ -52,7 +52,9 @@ func readChanges(root string, refs []string, old string, worktree bool) ([]chang
 			continue
 		}
 		c := change{path: after}
-		if status != "A" && oldMode != gitlink {
+		// A verified record loses its size exception when it moves to another path.
+		movedRecord := before != after && migrationDigests[before] != ""
+		if status != "A" && oldMode != gitlink && !movedRecord {
 			c.old, err = limitsGit(root, "show", old+":./"+before)
 			if err != nil {
 				return nil, err

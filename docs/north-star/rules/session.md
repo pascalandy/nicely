@@ -28,6 +28,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G21 | Write the spec first, and fix it first when a source that it cites changes | [AGENTS.md][agents] | Prose only |
 | G22 | Stop and report when one check fails three times | [AGENTS.md][agents] | Prose only |
 | G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | [Runtime rules][runtime] S50, S69, and S70, partial: how a child ends, a discarded stream, and two writers on one child |
+| G24 | Apply the provider migration size exception only to the verified inventory and historical progress files | [D081](../decisions/D081-distillation-first-runs.md) | [limits][limits] and [migration checks](../../../tools/cmd/plan/limits_migration_test.go) |
 | W01 | Write code, comments, docs, and commit messages in English | [RULES.md][rules] | Prose only |
 | W02 | Use placeholders for personal paths and private addresses | [RULES.md][rules] | [Gitleaks rules][gitleaks], partial: known patterns |
 | W03 | Keep keys out of every log | [RULES.md][rules] | [Auth login scenario][auth-login], partial: tested outputs |
