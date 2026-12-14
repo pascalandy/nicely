@@ -1,0 +1,320 @@
+{
+  "run": "20261214-a9bd76a9-e11-qa2-r2",
+  "task": "W27B E11-QA2",
+  "issue": 660,
+  "pull_request": 702,
+  "phase": "independent pre-merge infrastructure resumption",
+  "verdict": "accepted",
+  "machine": "mini",
+  "candidate": {
+    "head": "a9bd76a94224f85845f2327097fcba9d6edb6968",
+    "tree": "bcb5d474d77786b01093be9fabebbc06c6fef419",
+    "origin_main": "2040ccb632b9e4419c81eb393265a0118d6a7697",
+    "merge_base": "2040ccb632b9e4419c81eb393265a0118d6a7697",
+    "clean": true,
+    "detached": true
+  },
+  "prior_run": "20261214-a9bd76a9-e11-qa2",
+  "prior_manifest_sha256": "153266ec0102aa93081fb4395be429cf40b6d3613ae5eb53ebadef0e3db82eb0",
+  "counts": {
+    "scenarios_passed": 6,
+    "distinct_verify_commands_passed": 7,
+    "explicit_live_tests_passed": 1,
+    "explicit_live_assertions": 2,
+    "explicit_live_skips": 0,
+    "required_receipt_field_omissions_rejected": 23,
+    "model_results_checked": 13,
+    "integration_commands": 53,
+    "integration_subprocesses_exit_1": 32,
+    "harness_errors": 4,
+    "distinct_verify_commands_run": 7,
+    "functional_acceptance_items_with_passing_evidence": 28,
+    "distinct_verify_commands_failed_current": 0,
+    "distinct_verify_commands_failed_first_attempt": 1,
+    "mandatory_verify_invocations_cumulative": 8,
+    "retry_full_checks_passed": 11,
+    "retry_full_checks_failed": 0,
+    "full_fallback_checks_passed_first_attempt": 10,
+    "full_fallback_checks_failed_first_attempt": 1
+  },
+  "scenarios": [
+    {
+      "id": "live-qpdf",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "qpdf 12.4.3 reported two pages and exit 0. The invalid PDF returned QPDF_INVALID_PDF and exit 2."
+    },
+    {
+      "id": "model-receipt",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "The pinned TLC record matched 13 results. Removing DistillSixthRound invalidated the copy."
+    },
+    {
+      "id": "review-through-finish",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "An open finding blocked finish. A new revision invalidated the approval from round three."
+    },
+    {
+      "id": "budget-through-finish",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "Separate extensions allowed rounds four and five. Round four survived restart. A clean fifth passed finish and a sixth review was refused."
+    },
+    {
+      "id": "cleanup-proof",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "Removing the live report reference prevented completion and produced a next action."
+    },
+    {
+      "id": "prior-wave",
+      "result": "pass",
+      "source": "prior/qa.json",
+      "observation": "Wave two was complete. The blocked page-count job in wave one made finish refuse the overall verdict."
+    }
+  ],
+  "acceptance": [
+    {
+      "task": "E11-T01",
+      "passed": 4,
+      "total": 4,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T02",
+      "passed": 5,
+      "total": 5,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T06",
+      "passed": 3,
+      "total": 3,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T07",
+      "passed": 3,
+      "total": 3,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T03",
+      "passed": 5,
+      "total": 5,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T04",
+      "passed": 4,
+      "total": 4,
+      "source": "prior/qa.json"
+    },
+    {
+      "task": "E11-T05",
+      "passed": 4,
+      "total": 4,
+      "source": "prior/qa.json"
+    }
+  ],
+  "inherited_verify_commands": [
+    {
+      "command": "qpdf --version && go test -count=1 ./sdk/verification -run '^TestCoreModels$'",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/needs.txt"
+    },
+    {
+      "command": "go -C tools test -count=1 -v ./cmd/distill/state/...",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/verify-state.txt"
+    },
+    {
+      "command": "go -C tools test -count=1 -v ./cmd/distill/live/...",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/verify-live-offline.txt"
+    },
+    {
+      "command": "go -C tools test -count=1 -v ./cmd/distill/...",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/verify-distill.txt"
+    },
+    {
+      "command": "uv run --no-project --python 3.12 just test-docs",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/verify-docs.txt"
+    },
+    {
+      "command": "NCLY_DISTILL_LIVE=1 go -C tools test -count=1 -v ./cmd/distill/live/... -run '^TestLiveQPDF$'",
+      "runs": 1,
+      "exit_code": 0,
+      "transcript": "prior/live-qpdf.txt"
+    },
+    {
+      "command": "uv run --no-project --python 3.12 just check-fast",
+      "runs": 1,
+      "exit_code": 1,
+      "transcript": "prior/check-fast.txt"
+    }
+  ],
+  "baseline": {
+    "result": "pass",
+    "source": "prior/qa.json",
+    "evidence": [
+      "prior/verify-baseline.txt",
+      "prior/verify-quote.txt"
+    ],
+    "rerun": false
+  },
+  "retry": {
+    "command": "uv run --no-project --python 3.12 just check-fast",
+    "exit_code": 0,
+    "duration_seconds": 1949.64,
+    "started_utc": "2026-12-14T10:11:07.409039+00:00",
+    "finished_utc": "2026-12-14T10:43:37.078342+00:00",
+    "invocations": 1,
+    "command_completed": true,
+    "temporary_git_settings": {
+      "maintenance.autoDetach": false,
+      "gc.autoDetach": false
+    }
+  },
+  "retry_phases": [
+    {
+      "phase": "discovery",
+      "seconds": 0.077,
+      "exit": 0
+    },
+    {
+      "phase": "security",
+      "seconds": 0.059,
+      "exit": 0
+    },
+    {
+      "phase": "fmt-check",
+      "seconds": 7.0,
+      "exit": 0
+    },
+    {
+      "phase": "lint",
+      "seconds": 4.0,
+      "exit": 0
+    },
+    {
+      "phase": "tidy-check",
+      "seconds": 1.0,
+      "exit": 0
+    },
+    {
+      "phase": "test",
+      "seconds": 879.0,
+      "exit": 0
+    },
+    {
+      "phase": "race",
+      "seconds": 522.0,
+      "exit": 0
+    },
+    {
+      "phase": "template",
+      "seconds": 525.0,
+      "exit": 0
+    },
+    {
+      "phase": "python",
+      "seconds": 5.0,
+      "exit": 0
+    },
+    {
+      "phase": "release-lint",
+      "seconds": 4.0,
+      "exit": 0
+    },
+    {
+      "phase": "gitleaks-rules",
+      "seconds": 0.0,
+      "exit": 0
+    },
+    {
+      "phase": "gitleaks",
+      "seconds": 2.0,
+      "exit": 0
+    },
+    {
+      "phase": "limits",
+      "seconds": 1.0,
+      "exit": 0
+    },
+    {
+      "phase": "full",
+      "seconds": 1949.468,
+      "exit": 0
+    }
+  ],
+  "first_attempt_failure": {
+    "exit_code": 1,
+    "duration_seconds": 1648.231,
+    "phase": "template",
+    "template_seconds": 217,
+    "copier_clone_exit": 128,
+    "symptom": "failed to copy object fd/231887194ad57c6605a9894dee72deaafe3b4a: No such file or directory",
+    "source": [
+      "prior/check-fast.txt",
+      "prior/check-phases.json"
+    ],
+    "superseded_by_authorized_retry_pass": true
+  },
+  "helper_deviations": [
+    "Four original QA harness errors retained: overly specific model-refusal message; malformed first-wave chosen string; combined JSON/stderr parsing; unused import in generated probe",
+    "One helper build was rerun after the unused-import failure before its negative probe executed; the negative case executed once",
+    "Original seven mandatory Verify invocations each ran once; this resumption adds exactly one coordinator-authorized check-fast invocation"
+  ],
+  "findings": [],
+  "remaining_failures": [],
+  "missing_required_phases": [],
+  "independence": "Fresh session on mini, no implementation context; verified PRs #681 #693 #694 #695 #698 #700 #702 through the pinned candidate.",
+  "no_visual_evidence": "Wholly nonvisual local repository checks; no screen or GUI journey",
+  "scope": {
+    "rerun_passed_scenarios": false,
+    "rerun_prior_six_passed_verify_commands": false,
+    "rerun_baseline": false,
+    "diff_or_implementation_review": false,
+    "external_services": false,
+    "model_trials": false,
+    "github_actions": false,
+    "issue_writes": false,
+    "subagents": false,
+    "prs": false,
+    "external_or_permanent_installations": false
+  },
+  "cleanup": {
+    "result": "pass",
+    "owned_scratch_removed": true,
+    "command_process_group_empty": true,
+    "owned_scratch_processes_absent": true,
+    "checkout_config_origin_shared_caches_preserved": true
+  },
+  "evidence": {
+    "report": "report.md",
+    "transcript": "check-fast.txt",
+    "stdout": "check-fast.stdout.txt",
+    "stderr": "check-fast.stderr.txt",
+    "checksums": "CHECKSUMS.sha256",
+    "prior": "prior/"
+  },
+  "gaps": [
+    "TLC/mise generation remains supplied om1 evidence; no regeneration on Mini"
+  ],
+  "qa_stopped": true,
+  "transfer": {
+    "original_checksums_verified": 73,
+    "cumulative_checksums_verified": 86,
+    "raw_record_sha256": "1ea14854fe9c26dc1fb7d39bd43ce92f242762ea263170f00454c9ff77e82e29"
+  }
+}
