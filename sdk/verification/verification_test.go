@@ -146,7 +146,8 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 // At the parent of 0cbe36f8, the check read no count, and it violates
 // NoMissedCount. Its fourth model is the verdicts of the review test of
 // providers/skill. At 220d9be9, the test ran each command through bash -c,
-// and it violates NoUnvettedRun.
+// and it violates NoUnvettedRun. The distillation model checks the frozen
+// selection, proof ownership, current approval, and round limit separately.
 func TestCoreModels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	if problems := CheckRecord(root); len(problems) != 0 {
@@ -165,6 +166,12 @@ func TestCoreModels(t *testing.T) {
 		"ClaimsPreFix":  {Name: "ClaimsPreFix", Exit: 12, Violation: "NoMissedCount"},
 		"ReviewCurrent": {Name: "ReviewCurrent"},
 		"ReviewPreFix":  {Name: "ReviewPreFix", Exit: 12, Violation: "NoUnvettedRun"},
+
+		"DistillCurrent":       {Name: "DistillCurrent"},
+		"DistillLostSelection": {Name: "DistillLostSelection", Exit: 12, Violation: "FrozenSelection"},
+		"DistillForeignProof":  {Name: "DistillForeignProof", Exit: 12, Violation: "OwnEvidence"},
+		"DistillStaleApproval": {Name: "DistillStaleApproval", Exit: 12, Violation: "CurrentApproval"},
+		"DistillSixthRound":    {Name: "DistillSixthRound", Exit: 12, Violation: "ReviewBudget"},
 	}
 	for _, r := range record.Results {
 		w, ok := want[r.Name]
