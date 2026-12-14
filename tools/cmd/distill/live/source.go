@@ -1,17 +1,16 @@
 package live
 
 import (
-	"archive/tar"
 	"bytes"
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
@@ -22,7 +21,7 @@ func sourceRevision(ctx context.Context, repo string) (string, error) {
 	if err != nil || real != repo || !filepath.IsAbs(repo) {
 		return "", fmt.Errorf("live requires a canonical local repository")
 	}
-	cmd := exec.CommandContext(ctx, "git", "--no-replace-objects", "-C", repo, "rev-parse", "--show-toplevel", "HEAD")
+	cmd := gitRead(ctx, repo, "rev-parse", "--show-toplevel", "HEAD")
 	out, err := cmd.Output()
 	if err != nil {
 		return "", err
@@ -46,55 +45,67 @@ func snapshot(ctx context.Context, repo, dst string, build workspace.Build) (res
 	if revision != build.Revision || build.Name != "ncly-qpdf" || build.Package != "./providers/qpdf/cmd/ncly-qpdf" {
 		return fmt.Errorf("expected the pinned HEAD and qpdf package")
 	}
+	info, err := os.Lstat(dst)
+	if err != nil || !info.IsDir() {
+		return fmt.Errorf("expected a fresh source directory")
+	}
 	root, err := os.OpenRoot(dst)
 	if err != nil {
 		return err
 	}
 	defer func() { resultErr = errors.Join(resultErr, root.Close()) }()
-	cmd := exec.CommandContext(ctx, "git", "--no-replace-objects", "-C", repo, "archive", "--format=tar", revision)
-	raw, err := cmd.Output()
+	entries, err := fs.ReadDir(root.FS(), ".")
+	if err != nil || len(entries) != 0 {
+		return fmt.Errorf("source stage must be empty")
+	}
+
+	// Read Git blobs directly. Archive attributes can omit or rewrite tracked files.
+	tree, err := gitRead(ctx, repo, "ls-tree", "-rz", revision).Output()
 	if err != nil {
 		return err
 	}
-	reader := tar.NewReader(bytes.NewReader(raw))
-	for {
-		h, err := reader.Next()
-		if errors.Is(err, io.EOF) {
-			return nil
-		}
-		if err != nil {
-			return err
-		}
-		// Git stores the commit ID as metadata ahead of the archived files.
-		if h.Typeflag == tar.TypeXGlobalHeader {
-			if h.PAXRecords["comment"] != revision {
-				return fmt.Errorf("archive commit differs from the pinned revision")
-			}
+	var names, ids []string
+	for entry := range strings.SplitSeq(string(tree), "\x00") {
+		if entry == "" {
 			continue
 		}
-		name := strings.TrimSuffix(h.Name, "/")
-		if !fs.ValidPath(name) {
-			return fmt.Errorf("unsafe pinned source path")
-		}
-		path := filepath.FromSlash(name)
-		if h.Typeflag == tar.TypeDir {
-			if err := root.MkdirAll(path, 0o700); err != nil {
-				return err
-			}
-			continue
-		}
-		if h.Typeflag != tar.TypeReg {
+		fields, name, ok := strings.Cut(entry, "\t")
+		parts := strings.Fields(fields)
+		if !ok || len(parts) != 3 || parts[1] != "blob" || (parts[0] != "100644" && parts[0] != "100755") || !fs.ValidPath(name) {
 			return fmt.Errorf("unsupported pinned source entry")
 		}
-		if err := root.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-			return err
-		}
-		data, err := io.ReadAll(reader)
-		if err != nil {
-			return err
-		}
-		if err := root.WriteFile(path, data, 0o600); err != nil {
-			return err
-		}
+		names = append(names, filepath.FromSlash(name))
+		ids = append(ids, parts[2])
 	}
+	if len(names) == 0 {
+		return fmt.Errorf("empty source tree")
+	}
+	batch := gitRead(ctx, repo, "cat-file", "--batch")
+	batch.Stdin = strings.NewReader(strings.Join(ids, "\n") + "\n")
+	raw, err := batch.Output()
+	if err != nil {
+		return err
+	}
+	for i, name := range names {
+		header, rest, ok := bytes.Cut(raw, []byte{'\n'})
+		size, match := strings.CutPrefix(string(header), ids[i]+" blob ")
+		n, err := strconv.Atoi(size)
+		if !ok || !match || err != nil || n < 0 || n >= len(rest) || rest[n] != '\n' {
+			return fmt.Errorf("invalid pinned source blob")
+		}
+		if err := root.MkdirAll(filepath.Dir(name), 0o700); err != nil {
+			return err
+		}
+		if err := root.WriteFile(name, rest[:n], 0o600); err != nil {
+			return err
+		}
+		raw = rest[n+1:]
+	}
+	return nil
+}
+
+func gitRead(ctx context.Context, repo string, args ...string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, "git", append([]string{"--no-replace-objects", "-C", repo}, args...)...)
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull, "GIT_ALLOW_PROTOCOL=", "GIT_NO_LAZY_FETCH=1"}
+	return cmd
 }

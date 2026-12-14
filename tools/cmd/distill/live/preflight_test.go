@@ -128,6 +128,12 @@ func TestPinnedSource(t *testing.T) {
 			t.Fatalf("accepted %s", change)
 		}
 	}
+	dirty := t.TempDir()
+	put(t, filepath.Join(dirty, "stale.go"), "foreign")
+	if snapshot(t.Context(), repo, dirty, build) == nil {
+		t.Error("accepted nonempty stage")
+	}
+	put(t, filepath.Join(repo, ".git/info/attributes"), "src/a export-ignore\n")
 	dest := t.TempDir()
 	must(t, snapshot(t.Context(), repo, dest, build))
 	data, err := os.ReadFile(filepath.Join(dest, "src/a"))
