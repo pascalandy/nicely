@@ -59,6 +59,9 @@ That write requires a verified disposable target inside the attempt. A productio
 ## Status response
 
 `just distill status <tool>` reads the attempt in the working directory.
+Use `just distill status <tool> --workspace <absolute-path>` for a saved attempt elsewhere.
+Without an attempt, the command reads the provider's versioned records in this checkout.
+Those records describe the selection and work remaining. Only an owned attempt can supply verified live evidence.
 It returns one JSON object without changing files, permissions, grants or review history.
 It performs no network request, live test or installation.
 Identical inputs give identical results. Unrelated graph entries have no effect.

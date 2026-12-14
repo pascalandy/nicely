@@ -10,11 +10,14 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/access"
 	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/review"
+	"github.com/pascalandy/nicely/tools/cmd/distill/status"
 )
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
@@ -23,14 +26,14 @@ func run(args []string, out, stderr io.Writer) int {
 	if len(args) >= 2 && args[0] == "review" {
 		return runReview(args[1], args[2:], out, stderr)
 	}
-	if len(args) >= 2 && (args[0] == "live" || args[0] == "finish") {
+	if len(args) >= 2 && (args[0] == "live" || args[0] == "finish" || args[0] == "status") {
 		return runLive(args[0], args[1], args[2:], out, stderr)
 	}
 	if len(args) >= 2 && args[0] == "init" {
 		return runInit(args[1], args[2:], out, stderr)
 	}
 	if len(args) != 2 || args[0] != "check" {
-		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | finish <tool> --workspace <absolute-path> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
+		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | status <tool> [--workspace <absolute-path>] | finish <tool> --workspace <absolute-path> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
 		return 2
 	}
 	reports, err := checkProviders(filepath.Join("..", "providers"), args[1])
@@ -71,6 +74,24 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 		_, _ = fmt.Fprintln(stderr, err)
 		return 1
 	}
+	if mode == "status" && *dir == "" {
+		for _, path := range []string{".", ".."} {
+			if _, err := os.Lstat(filepath.Join(path, attemptFile)); !errors.Is(err, os.ErrNotExist) {
+				absolute, err := filepath.Abs(path)
+				if err != nil {
+					return failure(err)
+				}
+				*dir = absolute
+				break
+			}
+		}
+		if *dir == "" {
+			if err := providerStatus(tool, out); err != nil {
+				return failure(err)
+			}
+			return 0
+		}
+	}
 	a, err := LoadAttempt(*dir, tool)
 	if err == nil && mode == "live" {
 		err = a.CheckAction(access.Request{Action: access.Scratch, Target: "target"})
@@ -78,6 +99,9 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 	var p live.Plan
 	if err == nil {
 		err = readJSONFile(filepath.Join(a.Workspace.Dir(), "live.json"), &p)
+		if mode == "status" && errors.Is(err, os.ErrNotExist) {
+			err = nil
+		}
 	}
 	if err != nil {
 		return failure(err)
@@ -98,6 +122,13 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 	if err != nil {
 		return failure(err)
 	}
+	if mode == "status" {
+		s := status.Scope{Inventory: a.Inventory, Selection: a.Selection, Frozen: a.Frozen, Grants: a.Record.Grants, Workspace: a.Workspace, Binding: b, Plan: p}
+		if err := s.Write(filepath.Join(*dir, "records"), out); err != nil {
+			return failure(err)
+		}
+		return 0
+	}
 	if mode == "finish" {
 		if err := finish.Check(a.Workspace, b, p, a.Frozen); err != nil {
 			return failure(err)
@@ -114,6 +145,35 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+func providerStatus(tool string, out io.Writer) error {
+	if !records.IsID(tool) {
+		return fmt.Errorf("specify a public provider name")
+	}
+	dir := filepath.Join("..", "providers", tool)
+	info, err := os.Lstat(dir)
+	if err != nil || !info.IsDir() {
+		return fmt.Errorf("no distillation records for %q", tool)
+	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = root.Close() }()
+	pin, err := root.ReadFile("selection.sha256")
+	if err != nil {
+		return fmt.Errorf("selection.sha256: restore the approved selection or specify --workspace")
+	}
+	var s status.Scope
+	s.Inventory, s.Selection, s.Frozen, err = readScope(root.FS(), strings.TrimSpace(string(pin)))
+	if err != nil {
+		return err
+	}
+	if s.Inventory.Tool.PublicName != tool {
+		return fmt.Errorf("inventory.toml: restore the public_name for %s", tool)
+	}
+	return s.Write(dir, out)
 }
 
 func runInit(tool string, args []string, out, stderr io.Writer) int {
