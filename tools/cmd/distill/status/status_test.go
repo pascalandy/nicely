@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/review"
@@ -73,9 +74,18 @@ func TestCorrection(t *testing.T) {
 		action    string
 	}{{"old", 0, "resolve-findings"}, {"new", 0, "authorize-review"}, {"new", 4, "assign-reviewer"}} {
 		report := Report{Findings: []string{"check access"}}
-		report.choose(review.Event{Round: 3, Revision: "old"}, review.Result{Revision: tc.rev, ExtensionFor: tc.extension, Diagnostic: "stale"}, nil, func() error { return errors.New("stale") })
+		report.choose(review.Event{Round: 3, Revision: "old"}, review.Result{Revision: tc.rev, ExtensionFor: tc.extension, Diagnostic: "stale"}, tc.rev, nil, func() error { return errors.New("stale") })
 		if report.Next == nil || report.Next.Action != tc.action || len(report.Findings) != 1 {
 			t.Errorf("wanted %s got %+v", tc.action, report)
 		}
+	}
+}
+
+func TestExtensionRevision(t *testing.T) {
+	r := Report{}
+	checks := review.Result{Revision: "newer", ExtensionFor: 4, Diagnostic: "stale"}
+	r.choose(review.Event{Revision: "old", Round: 3}, checks, "authorized", nil, func() error { return errors.New("stale") })
+	if r.Next == nil || r.Next.Action != "restore-authorized-revision" || len(r.Blocked) != 1 || r.Blocked[0].Actor != "coordinator" || !strings.Contains(r.Blocked[0].Fix, "authorized") {
+		t.Fatalf("did not block stale authorization: %+v", r)
 	}
 }

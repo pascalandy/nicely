@@ -112,13 +112,16 @@ func (s Scope) verdict(root *os.Root, r *Report) error {
 		return fmt.Errorf("restore review.jsonl")
 	}
 	var last review.Event
+	var authorized string
 	for line := range bytes.Lines(log) {
 		var event review.Event
 		if err := json.Unmarshal(line, &event); err != nil {
 			return err
 		}
 		if event.Review != nil {
-			last = event
+			last, authorized = event, ""
+		} else if event.Extension != nil {
+			authorized = event.Revision
 		}
 	}
 	r.ReviewRound = last.Round
@@ -133,15 +136,18 @@ func (s Scope) verdict(root *os.Root, r *Report) error {
 		}
 		slices.Sort(r.Findings)
 	}
-	r.choose(last, checks, err, func() error { return finish.Check(s.Workspace, s.Binding, s.Plan, s.Frozen) })
+	r.choose(last, checks, authorized, err, func() error { return finish.Check(s.Workspace, s.Binding, s.Plan, s.Frozen) })
 	return nil
 }
 
-func (r *Report) choose(last review.Event, checks review.Result, err error, verify func() error) {
+func (r *Report) choose(last review.Event, checks review.Result, authorized string, err error, verify func() error) {
 	switch {
 	case !state.CanReview(last.Round, last.Round+1) && checks.ApprovedRevision == "":
 		r.Phase, r.Next, r.Sources = "stopped", &action{Action: "stop"}, []string{}
 	case r.Next != nil:
+	case err == nil && checks.ExtensionFor != 0 && authorized != checks.Revision:
+		r.Phase, r.Next = "blocked", &action{Action: "restore-authorized-revision"}
+		r.Blocked = append(r.Blocked, block{"", "stale-extension", "coordinator", "Restore revision " + authorized + " before assigning a reviewer."})
 	case len(r.Findings) > 0 && (err != nil || last.Revision == checks.Revision):
 		r.Phase, r.Next = "reviewing", &action{Action: "resolve-findings"}
 	default:
