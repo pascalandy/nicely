@@ -1,0 +1,109 @@
+package live
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/inventory"
+	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
+)
+
+func TestFreshEvents(t *testing.T) {
+	const child = "TestDistill/read"
+	obs := observation{"pages", "count", Outcome{Fields: map[string]any{"pages": float64(2)}}, hash([]byte("answer"))}
+	raw, err := json.Marshal(obs)
+	must(t, err)
+	events := []event{{Action: "start"}, {Action: "run", Test: "TestDistill"}, {Action: "run", Test: child}, {Action: "output", Test: child, Output: "DISTILL_OBSERVATION " + string(raw)}, {Action: "pass", Test: child}, {Action: "pass", Test: "TestDistill"}, {Action: "pass"}}
+	for _, test := range []string{"valid", "skipped", "cached", "empty", "orphan", "repeated", "unsuccessful"} {
+		stream := append([]event{}, events...)
+		switch test {
+		case "skipped":
+			stream[4].Action = "skip"
+		case "cached":
+			stream[6].Output = "(cached)"
+		case "empty":
+			stream = []event{events[0], events[6]}
+		case "orphan":
+			stream[2].Action = "output"
+		case "repeated":
+			stream = append(stream[:4:4], stream[3:]...)
+		case "unsuccessful":
+			stream[6].Action = "fail"
+		}
+		var buf bytes.Buffer
+		for _, e := range stream {
+			must(t, json.NewEncoder(&buf).Encode(e))
+		}
+		got, err := readEvents(&buf)
+		if test == "valid" {
+			must(t, err)
+			if len(got[child]) != 1 {
+				t.Fatal("lost observation")
+			}
+		} else if err == nil || len(got) > 0 {
+			t.Errorf("%s credited: %v", test, got)
+		}
+	}
+}
+
+func TestSavedEvidence(t *testing.T) {
+	w, err := workspace.Create(t.TempDir(), "first")
+	must(t, err)
+	goPath, err := exec.LookPath("go")
+	must(t, err)
+	src := filepath.Join(w.Dir(), "source")
+	put(t, filepath.Join(src, "go.mod"), "module example.com/fixture\n\ngo 1.27.0\n")
+	put(t, filepath.Join(src, "main.go"), "package main\nfunc main(){}\n")
+	build := workspace.Build{Go: goPath, Source: src, Package: "./main.go", Name: "ncly-example", Revision: strings.Repeat("b", 40), Sidecars: map[string][]byte{"ncly-example.toml": []byte("fixture")}}
+	must(t, w.Build(t.Context(), build))
+	verified, err := w.Verified()
+	must(t, err)
+	b := Binding{Attempt: "first", Tool: "example", Version: "1", Executable: "example", SelectionSHA256: strings.Repeat("a", 64), Required: map[string][]string{"bad": {"reject"}}, Coverage: []inventory.Coverage{approved("bad", "reject", "invalid-pdf")}}
+	a := Assertion{Job: "bad", ID: "reject", Args: []string{"check", "bad.pdf", "--json"}, Expected: Outcome{Code: "QPDF_INVALID_PDF", Exit: 2}}
+	p := Plan{Program: filepath.Join(src, "main.go"), Fixtures: map[string][]byte{"bad.pdf": []byte("data")}, Cases: []Case{{ID: "original", Assertions: []Assertion{a}}}}
+	tool, err := fileHash(p.Program)
+	must(t, err)
+	o := observation{a.Job, a.ID, a.Expected, hash([]byte("private stderr"))}
+	makeReport := func() Report {
+		return compare(b, p, verified, map[string]string{"bad.pdf": hash(p.Fixtures["bad.pdf"])}, tool, map[string][]observation{"TestDistill/original": {o}})
+	}
+	o.Observed.Exit = 1
+	if len(makeReport().Missing) != 1 {
+		t.Fatal("wrong exit accepted")
+	}
+	o.Observed = a.Expected
+	report := makeReport()
+	if len(report.Receipts) != 1 || len(report.Missing) != 0 {
+		t.Fatalf("invalid result: %+v", report)
+	}
+	report.Clean = true
+	report.Receipts[0].Clean = true
+	must(t, saveReport(w, &report))
+	r := report.Receipts[0]
+	raw, err := os.ReadFile(filepath.Join(w.Dir(), r.Audit))
+	must(t, err)
+	if bytes.Contains(raw, []byte("private stderr")) {
+		t.Fatal("raw diagnostic leaked")
+	}
+	p.Cases[0].ID = "moved"
+	must(t, Resolve(w, b, p, a, r))
+	changed := a
+	changed.ID = "different"
+	if Resolve(w, b, p, changed, r) == nil {
+		t.Fatal("changed assertion")
+	}
+	foreign := b
+	foreign.Attempt = "other"
+	if Resolve(w, foreign, p, a, r) == nil {
+		t.Fatal("foreign attempt")
+	}
+	put(t, filepath.Join(w.Dir(), "bin", "ncly-example.toml"), "changed")
+	if Resolve(w, b, p, a, r) == nil {
+		t.Fatal("changed sidecar")
+	}
+}
