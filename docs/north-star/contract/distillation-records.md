@@ -34,7 +34,8 @@ It prints one JSON object per provider. An invalid record gives field diagnostic
 An unknown provider also fails.
 
 For a versioned record, save the approved selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
-Copy this value from the initiating decision. Never derive it from a progress update.
+Copy this value from the initiating decision or the [independent match](distillation-request.md#independent-match) recorded by the coordinator.
+Never derive it from a progress update or an unchecked proposal.
 The pin and selection belong to the scope decision. Review a change to either against that decision.
 
 A valid unfinished record passes validation. The report lists missing jobs and counts declared tests.

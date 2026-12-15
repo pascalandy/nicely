@@ -20,8 +20,8 @@ import (
 const attemptFile = "attempt.json"
 
 type InitOptions struct {
-	Mode, ID, Workspace, Input, SelectionSHA256 string
-	Grants                                      *access.Grants
+	Mode, ID, Workspace, Input, SelectionSHA256, Request string
+	Grants                                               *access.Grants
 }
 
 // AttemptRecord binds immutable intake decisions. Review and evidence files remain separate and survive restarts.
@@ -110,6 +110,9 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if !slices.Contains([]string{"new", "restart", "extend", "refresh"}, options.Mode) || !records.IsID(options.ID) || !filepath.IsAbs(options.Workspace) || filepath.Clean(options.Workspace) != options.Workspace || filepath.Base(options.Workspace) != options.ID {
 		return nil, fmt.Errorf("specify an explicit mode, attempt ID, and absolute workspace ending in that ID")
 	}
+	if options.Request != "" && (options.Mode != "new" || options.SelectionSHA256 != "") {
+		return nil, fmt.Errorf("--request requires new mode without --selection-sha256")
+	}
 	if options.Mode == "restart" {
 		a, err := LoadAttempt(options.Workspace, tool)
 		if err != nil {
@@ -145,17 +148,29 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if parent != filepath.Dir(options.Workspace) || strings.ContainsRune(options.Workspace, os.PathListSeparator) {
 		return nil, fmt.Errorf("workspace must have an existing canonical parent")
 	}
-	if options.Input == "" || options.SelectionSHA256 == "" {
-		return nil, fmt.Errorf("supply --input and the independently approved --selection-sha256 before creation")
+	if options.Input == "" || (options.SelectionSHA256 == "" && options.Request == "") {
+		return nil, fmt.Errorf("supply --input and an independent --selection-sha256 or --request before creation")
 	}
 	input, err := os.OpenRoot(options.Input)
 	if err != nil {
 		return nil, err
 	}
 	defer func() { _ = input.Close() }()
-	inv, _, frozen, err := readScope(input.FS(), options.SelectionSHA256)
+	if options.Request != "" {
+		proposal, err := input.ReadFile("selection.toml")
+		if err != nil {
+			return nil, err
+		}
+		options.SelectionSHA256 = digest(proposal)
+	}
+	inv, proposed, frozen, err := readScope(input.FS(), options.SelectionSHA256)
 	if err != nil {
 		return nil, err
+	}
+	if options.Request != "" {
+		if err := matchRequest(repo, options, identity, inv, proposed); err != nil {
+			return nil, err
+		}
 	}
 	requested, _, err := resolveTool(repo, inv.Tool.Requested)
 	if err != nil || requested.PublicName != identity.PublicName || inv.Tool.PublicName != identity.PublicName || inv.Tool.Executable != identity.Executable {

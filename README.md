@@ -47,6 +47,7 @@ An agent reads `nicely` before every call, and each provider ships a skill for i
 
 To propose a tool for Nicely, use the [official provider prompt](docs/official-provider.md).
 In a Nicely checkout, you can also ask your agent to use [`distill-a-provider`](.agents/skills/distill-a-provider/SKILL.md).
+For a new tool, a coordinator can [match the selection to your request](docs/north-star/contract/distillation-request.md) without asking you for a file hash.
 Both entries follow the same eight steps. Without explicit permission, neither installs dependencies, reads production, installs permanently or publishes.
 For a standalone repository, use `ncly skill view nicely-providers` instead.
 Use [`just distill init`](docs/north-star/contract/distillation-attempts.md#start-or-restart-an-attempt) to prepare an isolated workspace for an approved selection.

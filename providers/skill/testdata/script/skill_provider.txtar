@@ -28,6 +28,9 @@ grep 'just distill status <tool> --workspace' provider.md
 grep 'just distill check <tool>' provider.md
 grep 'input folder outside .providers/' provider.md
 grep 'Only after successful initialization, copy intake' provider.md
+grep 'A missing digest never blocks this preparation. Never approve your own selection.' provider.md
+grep 'The coordinator runs initialization and returns the saved attempt' provider.md
+grep 'docs/north-star/contract/distillation-request\.md' provider.md
 grep '^6\. .*docs/tool-graph/graph\.toml.*skills/use-nicely/SKILL\.md' provider.md
 grep 'NCLY_TEST_TARGET=<target> NCLY_DISTILL_LIVE=1 .* -run .*<approved-ids>' provider.md
 ! grep ' -run .*\^TestLive' provider.md

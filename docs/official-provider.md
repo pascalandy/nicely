@@ -24,6 +24,8 @@ Jobs: Convert a JPEG image to WebP
 ## Choose the scope
 
 Name the results you want in your own words. Use `Jobs: all` to select every eligible job.
+For a clear new request, your words define the scope. You need no selection file or hash.
+The [independent coordinator](north-star/contract/distillation-request.md) checks the proposed selection before development.
 Both entries use the same [request and status](north-star/contract/distillation-status.md#equivalent-requests).
 An ambiguous name or request needs clarification before any write.
 A new attempt stops if the provider already exists.

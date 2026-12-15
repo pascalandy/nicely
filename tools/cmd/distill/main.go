@@ -33,7 +33,7 @@ func run(args []string, out, stderr io.Writer) int {
 		return runInit(args[1], args[2:], out, stderr)
 	}
 	if len(args) != 2 || args[0] != "check" {
-		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | status <tool> [--workspace <absolute-path>] | finish <tool> --workspace <absolute-path> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> --selection-sha256 <approved-digest>]")
+		_, _ = fmt.Fprintln(stderr, "usage: just distill check <tool|--all> | status <tool> [--workspace <absolute-path>] | finish <tool> --workspace <absolute-path> | review <tool> --workspace <absolute-path> [--event <json-file>] | live <tool> --workspace <absolute-path> [--run <test-filter>] | init <tool> --mode <new|restart|extend|refresh> --attempt <id> --workspace <absolute-path> [--input <folder> (--selection-sha256 <approved-digest> | --request <coordinator-file>)]")
 		return 2
 	}
 	reports, err := checkProviders(filepath.Join("..", "providers"), args[1])
@@ -183,7 +183,8 @@ func runInit(tool string, args []string, out, stderr io.Writer) int {
 	flags.StringVar(&options.Mode, "mode", "", "new, restart, extend, or refresh")
 	flags.StringVar(&options.ID, "attempt", "", "named attempt")
 	flags.StringVar(&options.Workspace, "workspace", "", "absolute owned workspace ending in the attempt ID")
-	flags.StringVar(&options.Input, "input", "", "approved inventory and selection folder")
+	flags.StringVar(&options.Input, "input", "", "inventory and proposed selection folder")
+	flags.StringVar(&options.Request, "request", "", "independent coordinator match for a new request")
 	flags.StringVar(&options.SelectionSHA256, "selection-sha256", "", "independently approved selection digest")
 	repo := flags.String("repo", "..", "source checkout (read only)")
 	grants := flags.String("grants", "", "JSON file with independent grants; creation only")

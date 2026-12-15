@@ -32,7 +32,9 @@ A restart never broadens a grant from the caller's environment or an earlier pro
 
 Run the repository recipe from your checkout.
 Prepare the [inventory, selection and saved sources](distillation-records.md#offline-validation) in one input folder.
-Set `input` to its absolute path. Set `pin` to the SHA-256 from the original decision.
+Set `input` to its absolute path.
+For a clear new request without a pin, follow [Initialize from a request](distillation-request.md).
+For a previously approved selection, set `pin` to its independently retained SHA-256.
 Set `parent` to an existing directory outside other attempts.
 The final component of the new workspace must equal the attempt ID.
 
