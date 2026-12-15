@@ -170,3 +170,45 @@ func TestRequestInternalDependencies(t *testing.T) {
 		t.Fatal("internal job accepted as command")
 	}
 }
+
+func TestRequestQualifiedInventory(t *testing.T) {
+	for _, tc := range []struct {
+		tool, public, exe, requested string
+		ok                           bool
+	}{
+		{"ripgrep (rg)", "rg", "rg", "ripgrep (rg)", true},
+		{"ImageMagick (magick)", "imagemagick", "magick", "ImageMagick (magick)", true},
+		{"ripgrep (rg)", "rg", "rg", "ripgrep (rga)", false},
+		{"ripgrep (rg)", "rg", "rg", "jq (rg)", false},
+	} {
+		t.Run(tc.requested, func(t *testing.T) {
+			repo, o, match := requestFixture(t, tc.public, tc.exe)
+			invPath := filepath.Join(o.Input, "inventory.toml")
+			selPath := filepath.Join(o.Input, "selection.toml")
+			inv, err := os.ReadFile(invPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sel, err := os.ReadFile(selPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			changed := strings.Replace(string(inv), "requested="+quoteInit(tc.public), "requested="+quoteInit(tc.requested), 1)
+			newHash := digest([]byte(changed))
+			putInit(t, invPath, changed)
+			putInit(t, selPath, strings.Replace(string(sel), digest(inv), newHash, 1))
+			o.Request = filepath.Join(filepath.Dir(repo), "match.toml")
+			match = strings.Replace(match, quoteInit(tc.public), quoteInit(tc.tool), 1)
+			putInit(t, o.Request, strings.Replace(match, digest(inv), newHash, 1))
+			o.SelectionSHA256 = ""
+			a, err := InitAttempt(repo, tc.public, o)
+			if tc.ok {
+				if err != nil || a.Inventory.Tool.Requested != tc.requested {
+					t.Fatalf("qualified inventory not preserved: %v", err)
+				}
+			} else if _, stat := os.Lstat(o.Workspace); err == nil || !os.IsNotExist(stat) {
+				t.Fatalf("accepted a different tool or executable: %v", err)
+			}
+		})
+	}
+}

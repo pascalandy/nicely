@@ -172,7 +172,7 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 			return nil, err
 		}
 	}
-	requested, _, err := resolveTool(repo, inv.Tool.Requested)
+	requested, _, err := resolveTool(repo, strings.TrimSuffix(inv.Tool.Requested, " ("+identity.Executable+")"))
 	if err != nil || requested.PublicName != identity.PublicName || inv.Tool.PublicName != identity.PublicName || inv.Tool.Executable != identity.Executable {
 		return nil, fmt.Errorf("inventory.toml: tool conflicts with resolved graph identity")
 	}

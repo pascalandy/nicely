@@ -45,7 +45,7 @@ An offline check alone never produces a ready verdict.
 ## Inventory
 
 `tool` is a table with required string fields `requested`, `executable`, `public_name`, and `version`.
-`requested` preserves the user's tool name. `public_name` follows the [provider identity](provider-identity.md) grammar.
+`requested` preserves the user's tool name. A parenthesized executable must match the resolved executable. `public_name` follows the [provider identity](provider-identity.md) grammar.
 Resolution uses an explicit tool-graph identity, before writing files.
 ImageMagick resolves to executable `magick` and public name `imagemagick`.
 An ambiguous alias reports its candidates and writes nothing. `rg` and `ripgrep-all` identify distinct tools.
