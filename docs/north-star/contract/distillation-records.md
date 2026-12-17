@@ -76,6 +76,7 @@ Repeated example flags do not erase an example's identity.
 `target` is `result`, `variant`, `parameter`, `internal`, or `exclusion`.
 `job` names an inventory job. `variant` and `parameter` additionally require string `name` and `assertion`.
 `assertion` identifies the distinct observable effect that must pass, including a parameter's effect.
+When present, `assertion` is an identifier, not prose.
 `internal` targets an internal job. `exclusion` targets an excluded job.
 The qpdf `--accessibility` flag is an encryption parameter. Acceptance of its argument alone proves no effect.
 Source items never create extra jobs merely because their flags differ.

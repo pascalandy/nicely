@@ -77,6 +77,8 @@ func TestSourceCoverage(t *testing.T) {
 		{"unknown-dependency", strings.Replace(fixture(), "depends_on=[]", "depends_on=['absent']", 1), "jobs[0].depends_on"},
 		{"parameter-class", strings.Replace(fixture(), "target='parameter'", "target='result'", 1), "coverage[1].target"},
 		{"missing-effect", strings.Replace(fixture(), "assertion='encrypt-accessibility'\n", "", 1), "coverage[1].assertion"},
+		{"prose-assertion", strings.Replace(fixture(), "encrypt-accessibility'", "checks the accessibility setting'", 1), "coverage[1].assertion"},
+		{"prose-result", strings.Replace(fixture(), "encrypt-result'", "checks the result'", 1), "coverage[0].assertion"},
 		{"shared-effect", strings.Replace(fixture(), "encrypt-accessibility", "encrypt-result", 1), "coverage[1].assertion"},
 		{"missing-example", strings.Replace(fixture(), example, "", 1), "coverage.example-encrypt"},
 		{"duplicate-pair", strings.Replace(fixture(), "'example-encrypt']", "'example-encrypt','duplicate-encrypt']", 1) + duplicate, "coverage[3].flags"},

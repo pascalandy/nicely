@@ -102,6 +102,9 @@ func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
 		c.Target, c.Flags = table.String("target", true), table.Strings("flags", true, false)
 		effect := c.Target == "variant" || c.Target == "parameter"
 		c.Name, c.Assertion = table.String("name", effect), table.String("assertion", effect)
+		if c.Assertion != "" && !records.IsID(c.Assertion) {
+			table.Issue("assertion", "expected an assertion ID")
+		}
 		table.Finish()
 		inv.Coverage = append(inv.Coverage, c)
 	}
