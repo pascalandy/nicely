@@ -89,9 +89,19 @@ func TestRegistration(t *testing.T) {
 	if registrations(repo, "qpdf", "qpdf") == nil {
 		t.Error("accepted another entry in place of the tool's own")
 	}
-	// A tool named as requested is found by its provider. The description names the tool or the provider.
-	write("docs/tool-graph/graph.toml", "[tool.QPDF-Tool]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'")
-	for description, want := range map[string]bool{"Inspect PDFs with qpdf": true, "Inspect PDFs with QPDF-Tool": true, "Inspect PDFs with a tool": false} {
+	// A tool named as requested is found by its provider, and its executable still counts.
+	write("docs/tool-graph/graph.toml", "[tool.QPDF-Tool]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'\nexecutable='other'")
+	if file, err := Registered(repo, "qpdf", "qpdf"); err == nil || file != GraphFile {
+		t.Errorf("accepted another executable: %v in %q", err, file)
+	}
+	if _, err := Registered(repo, "qpdf", "other"); err != nil {
+		t.Error(err)
+	}
+	// The description names the tool, by its public name or by its name in the graph, with a qpdf job.
+	for description, want := range map[string]bool{
+		"Inspect PDFs with qpdf": true, "Inspect PDFs with QPDF-Tool": true,
+		"Inspect PDFs with a tool": false, "Merge files with qpdf": false,
+	} {
 		write("skills/use-nicely/SKILL.md", "---\nname: use-nicely\ndescription: "+description+"\n---\n")
 		if file, err := Registered(repo, "qpdf", ""); (err == nil) != want || !want && file != GuideFile {
 			t.Errorf("description %q: %v in %q", description, err, file)

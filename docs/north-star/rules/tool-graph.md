@@ -14,7 +14,7 @@ This part of the [core rule index](README.md) holds the rules of the [tool graph
 | T08 | An install or an access enters the graph only after a check, never from memory | [Tool graph][readme] | Prose on purpose: only the author knows where an install or an access comes from |
 | T09 | The graph file is exempt from the size limit, and no other file of its folder is | [D079][d079] | [Limits][limits], [limits test][limits-test] |
 | T10 | Epic #520 and each collection issue show what the graph holds | [Tool graph][readme] | Prose on purpose: Pascal decides when the issues change, and `just tool-issues` names each issue that differs |
-| T11 | A provider with distillation records and a manifest has a distilled entry that names it. The `use-nicely` description names the tool or the provider | [Distillation records][records] | [Record check][record-check], [record test][record-test] |
+| T11 | A provider with distillation records and a manifest has a distilled entry that names it. The `use-nicely` description names the tool, by its public name or by its name in the graph | [Distillation records][records] | [Record check][record-check], [record test][record-test] |
 
 [readme]: ../../tool-graph/README.md
 [records]: ../contract/distillation-records.md#offline-validation
