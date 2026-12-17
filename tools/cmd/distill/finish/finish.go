@@ -171,26 +171,49 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 	return nil
 }
 
-// Check the graph and the job description that agents use for tool discovery.
-func registrations(repo, tool, executable string) error {
+// The files that register a provider for tool discovery.
+const (
+	GraphFile = "docs/tool-graph/graph.toml"
+	GuideFile = "skills/use-nicely/SKILL.md"
+)
+
+// Registered checks the graph and the job description that agents use for tool discovery.
+// The graph names a tool as requested, so its provider finds the entry. On an error, the file is the one to fix.
+// An empty executable accepts the executable of the entry.
+func Registered(repo, tool, executable string) (file string, err error) {
 	var graph struct {
 		Tool map[string]struct{ Kind, Status, Provider, Executable string }
 	}
-	_, err := toml.DecodeFile(filepath.Join(repo, "docs/tool-graph/graph.toml"), &graph)
-	entry := graph.Tool[tool]
-	if err != nil || entry.Kind != "cli" || entry.Provider != tool || entry.Status != "distilled" || entry.Executable != "" && entry.Executable != executable {
-		return fmt.Errorf("restore the distilled %s provider in the tool graph", tool)
+	_, err = toml.DecodeFile(filepath.Join(repo, GraphFile), &graph)
+	names := []string{tool}
+	for name, entry := range graph.Tool {
+		same := executable == "" || entry.Executable == "" || entry.Executable == executable
+		if entry.Kind == "cli" && entry.Provider == tool && entry.Status == "distilled" && same {
+			names = append(names, name)
+		}
 	}
-	data, err := os.ReadFile(filepath.Join(repo, "skills/use-nicely/SKILL.md"))
+	if err != nil || len(names) == 1 {
+		return GraphFile, fmt.Errorf("restore the distilled %s provider in the tool graph", tool)
+	}
+	data, err := os.ReadFile(filepath.Join(repo, GuideFile))
 	header, ok := strings.CutPrefix(string(data), "---\n")
 	header, _, end := strings.Cut(header, "\n---\n")
 	var skill struct{ Name, Description string }
 	if err != nil || !ok || !end || yaml.Unmarshal([]byte(header), &skill) != nil || skill.Name != "use-nicely" {
-		return fmt.Errorf("restore use-nicely skill metadata")
+		return GuideFile, fmt.Errorf("restore use-nicely skill metadata")
 	}
-	named := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(tool) + `\b`).MatchString(skill.Description)
+	named := slices.ContainsFunc(names, func(name string) bool {
+		return regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(name) + `\b`).MatchString(skill.Description)
+	})
 	if !named || len(strings.Fields(skill.Description)) < 3 || tool == "qpdf" && !regexp.MustCompile(`(?i)\b(inspect(ing)?|check(ing)?|count(ing)?)\b[^.]*\bPDFs?\b`).MatchString(skill.Description) {
-		return fmt.Errorf("add the %s jobs to the use-nicely description", tool)
+		return GuideFile, fmt.Errorf("add the %s jobs to the use-nicely description", tool)
+	}
+	return "", nil
+}
+
+func registrations(repo, tool, executable string) error {
+	if _, err := Registered(repo, tool, executable); err != nil {
+		return err
 	}
 	return clientBoundary(filepath.Join(repo, "providers", tool), tool)
 }

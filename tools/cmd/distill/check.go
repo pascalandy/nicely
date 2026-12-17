@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
 )
@@ -57,7 +58,12 @@ func checkProviders(parent, tool string) ([]result, error) {
 		if err != nil {
 			return nil, err
 		}
-		results = append(results, checkRecord(name, root.FS(), versioned))
+		r := checkRecord(name, root.FS(), versioned)
+		// Finish checks the registration last, after live proof. A provider that never gets there still needs it.
+		if file, err := finish.Registered(filepath.Dir(parent), name, ""); err != nil {
+			r.Diagnostics = append(r.Diagnostics, records.Diagnostic{File: file, Field: "registration", Message: err.Error()})
+		}
+		results = append(results, r)
 		if err := root.Close(); err != nil {
 			return nil, err
 		}

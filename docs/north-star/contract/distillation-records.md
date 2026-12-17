@@ -31,6 +31,7 @@ Historical records without versions retain their legacy format until explicitly 
 Run `just distill check qpdf` for one provider or `just distill check --all` for the catalog.
 The checker reads provider directories without installing or executing a provider.
 It prints one JSON object per provider. An invalid record gives field diagnostics and a nonzero exit.
+A provider that the tool graph or the `use-nicely` description does not register gives a diagnostic that names the file.
 An unknown provider also fails.
 
 For a versioned record, save the approved selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.

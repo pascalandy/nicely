@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 )
 
 func TestAllProviderRecords(t *testing.T) {
@@ -29,9 +31,24 @@ func TestAllProviderRecords(t *testing.T) {
 }
 
 func TestCheckOffline(t *testing.T) {
-	parent := t.TempDir()
+	repo := t.TempDir()
+	parent := filepath.Join(repo, "providers")
 	path := filepath.Join(parent, "example")
-	if err := os.Mkdir(path, 0o700); err != nil {
+	graph := "[tool.Example]\nkind='cli'\nstatus='distilled'\nprovider='example'\n"
+	guide := "---\nname: use-nicely\ndescription: Inspect files with Example\n---\n"
+	register := func(file, data string) {
+		t.Helper()
+		target := filepath.Join(repo, file)
+		if err := os.MkdirAll(filepath.Dir(target), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(target, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	register(finish.GraphFile, graph)
+	register(finish.GuideFile, guide)
+	if err := os.MkdirAll(path, 0o700); err != nil {
 		t.Fatal(err)
 	}
 	write := func(name, data string) string {
@@ -99,6 +116,18 @@ flags=[]
 	write("selection.sha256", pin+"\n")
 	if got := inspect(); got.Legacy || len(got.Diagnostics) > 0 || got.Expected != 1 || got.Tested != 0 || len(got.Missing) != 1 {
 		t.Fatalf("unfinished: %+v", got)
+	}
+	for _, tc := range []struct{ file, data string }{
+		{finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1)},
+		{finish.GraphFile, strings.Replace(graph, "provider='example'", "provider='other'", 1)},
+		{finish.GuideFile, strings.Replace(guide, "Example", "a tool", 1)},
+	} {
+		register(tc.file, tc.data)
+		if got := inspect(); len(got.Diagnostics) != 1 || got.Diagnostics[0].File != tc.file || got.Expected != 1 {
+			t.Errorf("unregistered in %s: %+v", tc.file, got)
+		}
+		register(finish.GraphFile, graph)
+		register(finish.GuideFile, guide)
 	}
 	write("progress.toml", legacy)
 	if got := inspect(); len(got.Diagnostics) == 0 {
