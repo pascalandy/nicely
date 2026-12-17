@@ -30,6 +30,7 @@ Changing an oversized file requires verification again, even if its size stays t
 Keep detailed migration reports outside the repository.
 
 New provider inventories and saved sources also stay whole and are exempt from the size and sentence limits.
+The record check refuses a file of the `sources` folder that the inventory does not declare.
 The pinned historical migration inventories and progress records still require their approved hashes.
 
 **Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
