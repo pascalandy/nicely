@@ -82,8 +82,13 @@ owner=`
 			t.Fatalf("lost record owner for %q: %+v", input, p)
 		}
 	}
+	// A saved source has two owners: the record tests check its fingerprint, and the provider package follows.
 	put(t, root, "providers/qpdf/sources/manual.txt", "changed\n")
+	if p := planned(t, root); p.Tier != "affected" || !hasTarget(p, "tools/cmd/distill") || !hasTarget(p, "providers/qpdf") {
+		t.Fatalf("lost the owners of a saved source: %+v", p)
+	}
+	put(t, root, "providers/qpdf/notes.txt", "changed\n")
 	if p := planned(t, root); p.Tier != "full" {
-		t.Fatalf("unknown source input lost full coverage: %+v", p)
+		t.Fatalf("unknown provider input lost full coverage: %+v", p)
 	}
 }

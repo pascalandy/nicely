@@ -42,7 +42,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		return fallback("explicit full tier")
 	}
 	docs, distill := false, false
-	assertions := map[string]bool{}
+	assertions, providers := map[string]bool{}, map[string]bool{}
 	for _, name := range c.Paths {
 		parts := strings.Split(name, "/")
 		if len(parts) == 3 && parts[0] == "providers" {
@@ -57,6 +57,15 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			for _, dir := range owners {
 				assertions[dir] = true
 			}
+			continue
+		}
+		// The files that a provider reads, and the two files that register it, have known test owners.
+		if owner, static := providerFile(parts); static {
+			providers[owner], distill = true, true
+			continue
+		}
+		if name == "docs/tool-graph/graph.toml" || name == "skills/use-nicely/SKILL.md" {
+			docs, distill = true, true
 			continue
 		}
 		if filepath.Ext(name) != ".go" {
@@ -93,6 +102,12 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			selected[pkg.name] = true
 		}
 		return ok
+	}
+	// A provider with scenarios then selects every Go package below, as its Go files do.
+	for dir := range providers {
+		if !require(dir) {
+			return fallback("provider files without a Go package: " + dir)
+		}
 	}
 	for _, name := range c.Paths {
 		if filepath.Ext(name) != ".go" {
@@ -228,6 +243,20 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		return strings.Compare(a.Module+"\x00"+a.Package, b.Module+"\x00"+b.Package)
 	})
 	return p, nil
+}
+
+// providerFile names the provider package that tests a file which the provider reads when it runs or is proven.
+// Test data belongs to the package of its folder, as Go reads it.
+func providerFile(parts []string) (string, bool) {
+	if len(parts) < 3 || parts[0] != "providers" || parts[1] == "skill" {
+		return "", false
+	}
+	if i := slices.Index(parts, "testdata"); i >= 2 && i < len(parts)-1 {
+		return strings.Join(parts[:i], "/"), true
+	}
+	root := len(parts) == 3 && slices.Contains([]string{"manifest.toml", "intake.toml", "live.json"}, parts[2])
+	folder := len(parts) > 3 && slices.Contains([]string{"locales", "skill", "sources"}, parts[2])
+	return "providers/" + parts[1], root || folder
 }
 
 func documentOwners(name string) ([]string, bool) {
