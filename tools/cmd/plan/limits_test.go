@@ -89,6 +89,14 @@ func TestLimitsSavedSources(t *testing.T) {
 			assertLimits(t, root, tc.want)
 		})
 	}
+	// The staged check reads the staged inventory, not the one of the working tree.
+	root := limitsRepository(t, nil)
+	write(t, filepath.Join(root, "providers/flac/sources/manual.md"), large)
+	limitsTestGit(t, root, "add", ".")
+	write(t, filepath.Join(root, "providers/flac/inventory.toml"), inventory)
+	assertLimits(t, root, []string{"providers/flac/sources/manual.md holds"})
+	limitsTestGit(t, root, "add", ".")
+	assertLimits(t, root, nil)
 }
 
 func limitsRepository(t *testing.T, files map[string]string) string {

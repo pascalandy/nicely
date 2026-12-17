@@ -9,7 +9,6 @@ import (
 	"go/parser"
 	"go/token"
 	"path"
-	"path/filepath"
 	"slices"
 	"strings"
 
@@ -112,25 +111,36 @@ Do not delete comments or text to make room.`
 
 // savedSource exempts a file of a sources folder that the inventory of its provider declares.
 // The inventory pins each declared source by its hash. Any other file there keeps the limits.
-func savedSource(root string) limitRule {
+// The inventory comes from where the checked bytes come from: the working tree, or the index.
+func savedSource(root string, worktree bool) limitRule {
 	return func(c change) bool {
 		parts := strings.Split(c.path, "/")
 		if len(parts) < 4 || parts[0] != "providers" || parts[2] != "sources" {
 			return false
+		}
+		name := path.Join("providers", parts[1], "inventory.toml")
+		var data []byte
+		var err error
+		if worktree {
+			data, err = readWorktreeFile(root, name)
+		} else {
+			data, err = limitsGit(root, "show", ":./"+name)
 		}
 		var inventory struct {
 			Sources []struct {
 				Location string `toml:"location"`
 			} `toml:"sources"`
 		}
-		_, err := toml.DecodeFile(filepath.Join(root, "providers", parts[1], "inventory.toml"), &inventory)
+		if err != nil || toml.Unmarshal(data, &inventory) != nil {
+			return false
+		}
 		location := strings.Join(parts[2:], "/")
-		return err == nil && slices.ContainsFunc(inventory.Sources, func(s struct {
-			Location string `toml:"location"`
-		},
-		) bool {
-			return s.Location == location
-		})
+		for _, source := range inventory.Sources {
+			if source.Location == location {
+				return true
+			}
+		}
+		return false
 	}
 }
 
@@ -155,7 +165,7 @@ func runLimits(args []string) error {
 	var problems []string
 	var size, agents, sentences bool
 	previous := map[string]bool{}
-	skipped := append(slices.Clone(skipped), savedSource(args[0]))
+	skipped := append(slices.Clone(skipped), savedSource(args[0], worktree))
 	for _, c := range changes {
 		if slices.ContainsFunc(skipped, func(r limitRule) bool { return r(c) }) {
 			continue

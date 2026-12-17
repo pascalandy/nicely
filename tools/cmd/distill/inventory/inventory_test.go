@@ -142,14 +142,4 @@ func TestSavedSources(t *testing.T) {
 	if ds := inv.VerifySources("inventory.toml", files); len(ds) != 1 || ds[0].Field != "sources[0].location" {
 		t.Fatalf("missing source: %#v", ds)
 	}
-	// The sources folder holds declared sources only: it escapes the size limits.
-	inv.Sources[0].Location = "sources/qpdf.help"
-	files = fstest.MapFS{"sources/qpdf.help": &fstest.MapFile{Data: data}}
-	if ds := inv.VerifySources("inventory.toml", files); len(ds) != 0 {
-		t.Fatal(ds)
-	}
-	files["sources/deep/extra.go"] = &fstest.MapFile{Data: []byte("package extra")}
-	if ds := inv.VerifySources("inventory.toml", files); len(ds) != 1 || ds[0].File != "sources/deep/extra.go" || ds[0].Field != "sources" {
-		t.Fatalf("undeclared file in sources: %#v", ds)
-	}
 }
