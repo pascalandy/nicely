@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"fmt"
 	"io"
 	"os"
 	"time"
@@ -72,6 +73,14 @@ func (l loaded) handle(s selection, p *i18n.Printer, g command.Globals, codes co
 	}
 	if out.Err() != nil {
 		return command.Report(p, g, codes, command.WriteFailure(p), stdout, stderr)
+	}
+	if !g.JSON && kind != contract.ResultText && !out.Used() && codes.Decide(o).Exit == contract.ExitOK {
+		// Only the JSON answer is built for the handler. A person who runs
+		// a handler that printed nothing would otherwise see nothing.
+		_, _ = fmt.Fprint(out, command.Done(p, call.Flags[contract.DryRunFlag.Name] == "true", o.Data))
+		if out.Err() != nil {
+			return command.Report(p, g, codes, command.WriteFailure(p), stdout, stderr)
+		}
 	}
 	if kind == contract.ResultText && codes.Decide(o).Exit == contract.ExitOK {
 		// A text result prints its text, never an answer, so its warnings

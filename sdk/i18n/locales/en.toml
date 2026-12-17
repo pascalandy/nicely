@@ -453,6 +453,14 @@ other = "Examples"
 description = "Error block: label that leads an error message. {{.Code}} is a code such as USAGE_INVALID, which stays as is. French puts a space before the colon."
 other = "error[{{.Code}}]:"
 
+["answer.done"]
+description = "Human output: the line that a command prints after it succeeded, when the command itself printed nothing. The plain keys of its result follow, one per line."
+other = "Done."
+
+["answer.dry_run"]
+description = "Human output: the line that a command prints after a dry run succeeded, when the command itself printed nothing. The plain keys of its plan follow, one per line."
+other = "Dry run: nothing was changed."
+
 ["warning.label"]
 description = "Error block: label that leads a warning message. {{.Code}} is a code such as CONFIG_UNKNOWN_KEY, which stays as is. French puts a space before the colon."
 other = "warning[{{.Code}}]:"

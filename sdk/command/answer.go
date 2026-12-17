@@ -1,11 +1,16 @@
 package command
 
 import (
+	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
+	"slices"
+	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -16,12 +21,14 @@ import (
 // reports success. Beyond Write, it keeps Fd, for terminal detection, and
 // File, for a program that writes to the file itself. Write and Err are safe
 // for concurrent use, because a handler that outlives its time may still
-// write while the provider answers.
+// write while the provider answers. It also records whether anything wrote,
+// so a command that printed nothing still tells a person what it did.
 type Output struct {
 	file *os.File
 	// mu guards err alone, so a write that blocks never delays Err.
-	mu  sync.Mutex
-	err error
+	mu   sync.Mutex
+	err  error
+	used atomic.Bool
 }
 
 // NewOutput wraps a file, such as stdout.
@@ -29,6 +36,9 @@ func NewOutput(file *os.File) *Output { return &Output{file: file} }
 
 func (o *Output) Write(b []byte) (int, error) {
 	n, err := o.file.Write(b)
+	if n > 0 {
+		o.used.Store(true)
+	}
 	if err != nil {
 		o.mu.Lock()
 		if o.err == nil {
@@ -44,7 +54,48 @@ func (o *Output) Fd() uintptr { return o.file.Fd() }
 // File returns the file, for a program that the runner starts, which then
 // sees a terminal when the file is one. The program reports its own failed
 // writes through its exit code.
-func (o *Output) File() *os.File { return o.file }
+func (o *Output) File() *os.File {
+	o.used.Store(true)
+	return o.file
+}
+
+// Used reports whether a write reached the file, or whether a program got
+// the file and may have written to it.
+func (o *Output) Used() bool { return o.used.Load() }
+
+// Done returns the text that a successful command prints for a person when
+// its handler printed none. One line says whether the command ran or only
+// planned. Each plain key of the data follows, in the order of the names.
+// Lists and objects stay in the JSON answer.
+func Done(p *i18n.Printer, dryRun bool, data any) string {
+	key := "answer.done"
+	if dryRun {
+		key = "answer.dry_run"
+	}
+	lines := []string{p.T(key)}
+	raw, err := json.Marshal(data)
+	if err != nil {
+		return lines[0] + "\n"
+	}
+	d := json.NewDecoder(bytes.NewReader(raw))
+	d.UseNumber()
+	var keys map[string]any
+	if d.Decode(&keys) != nil {
+		return lines[0] + "\n"
+	}
+	names := make([]string, 0, len(keys))
+	for name := range keys {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	for _, name := range names {
+		switch v := keys[name].(type) {
+		case string, bool, json.Number:
+			lines = append(lines, fmt.Sprintf("%s: %v", name, v))
+		}
+	}
+	return strings.Join(lines, "\n") + "\n"
+}
 
 // Err returns the first write error, or nil.
 func (o *Output) Err() error {
