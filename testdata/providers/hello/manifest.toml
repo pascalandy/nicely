@@ -18,6 +18,11 @@ type = "object"
 required = ["stage"]
 properties = { stage = { type = "string" } }
 
+[commands.result.dry_run_schema]
+type = "object"
+required = ["stage", "writes"]
+properties = { stage = { type = "string" }, writes = { type = "array", items = { type = "string" } } }
+
 [[commands]]
 path = "hello"
 summary = "hello.summary"

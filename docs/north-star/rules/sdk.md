@@ -35,7 +35,7 @@ This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK
 | S54 | `## Publication` of `spec.md` declares each mode of each command that may write a user file. A passing check proves each obligation, or a reason covers it | [Publication declaration][publication-contract] | [publication.go][publication], [publication_row.go][publication-row], [publication_report.go][publication-report], [publication test][publication-test], [predicts test][predicts-test], [template recipes test][recipes-test], partial: the reviewer accepts each reason |
 | S55 | A successful dry run changes no file, and predicts the destination and the overwrite choice of its run | [Scenario commands][scenario-commands] | [predicts.go][predicts], [publication test][publication-test], [predicts test][predicts-test], partial: only Linux removes an ability of the destination, with `without` of [S61](publication.md) |
 | S66 | Every update program gets an explicit environment without any caller `GIT_*` setting, including Git that Copier starts | [Update a provider][update-contract] | [update.go][update], [poisoned update test][update-test], [callerenv scope test][callerenv-scope] |
-| S71 | A command that declares `user_writes` offers a dry run | [Global flags][flags] | [Manifest check][dry], [manifest scenario][dry-test] |
+| S71 | A running command that sets `user_writes` to `true` offers a dry run | [Global flags][flags] | [Manifest check][dry], [manifest scenario][dry-test] |
 
 [analyzers]: ../contract/analyzers.md
 [update-contract]: ../contract/update-a-provider.md

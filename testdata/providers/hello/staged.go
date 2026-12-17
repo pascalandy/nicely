@@ -14,12 +14,29 @@ import (
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
+// stagePattern is what a dry run can say of a stage, whose name is random.
+const stagePattern = ".ncly-stage-*"
+
 // staged models a handler whose worker writes into private staging. Cleanup
 // takes a little time after Run returns, as removing a real staging tree does.
 func staged(ctx context.Context, call provider.Call) contract.Outcome {
-	// The stage gets a random name, so a dry run can only name its pattern.
+	// A dry run shares this preparation, so it refuses what the run refuses.
+	count := 0
+	if value := os.Getenv("CLEANUP_FILES"); value != "" {
+		parsed, err := strconv.Atoi(value)
+		if err != nil || parsed < 0 {
+			return stageFailure(call)
+		}
+		count = parsed
+	}
+	if _, err := os.Stat(call.Args[0]); err != nil {
+		return stageFailure(call)
+	}
+	// The stage gets a random name, so a dry run names its pattern. Cleanup leaves the two files.
 	if call.Flags[contract.DryRunFlag.Name] == "true" {
-		return contract.Outcome{Data: map[string]string{"stage": ".ncly-stage-*"}}
+		writes := []string{"cleanup.json", "cleanup.done"}
+		_, _ = fmt.Fprintln(call.Stdout, call.Printer.T("hello.staged.plan", map[string]any{"Stage": stagePattern, "First": writes[0], "Second": writes[1]}))
+		return contract.Outcome{Data: map[string]any{"stage": stagePattern, "writes": writes}}
 	}
 	stage, err := os.MkdirTemp(".", ".ncly-stage-")
 	if err != nil {
@@ -36,15 +53,9 @@ func staged(ctx context.Context, call provider.Call) contract.Outcome {
 		_ = os.WriteFile("cleanup.json", stats, 0o600)
 		_ = os.WriteFile("cleanup.done", []byte("done\n"), 0o600)
 	}()
-	if value := os.Getenv("CLEANUP_FILES"); value != "" {
-		count, err := strconv.Atoi(value)
-		if err != nil || count < 0 {
+	for i := range count {
+		if err := os.WriteFile(filepath.Join(stage, fmt.Sprintf("f%d", i)), nil, 0o600); err != nil {
 			return stageFailure(call)
-		}
-		for i := range count {
-			if err := os.WriteFile(filepath.Join(stage, fmt.Sprintf("f%d", i)), nil, 0o600); err != nil {
-				return stageFailure(call)
-			}
 		}
 	}
 	_, err = runner.Run(ctx, runner.Program{

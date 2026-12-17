@@ -1,0 +1,42 @@
+# The dry run of hello staged shares the preparation of its run and names each planned write.
+install hello
+
+# A refusal of the preparation is the same in both modes
+env CLEANUP_FILES=many
+exits 1 ncly hello staged worker.sh --dry-run --json
+answer stderr RUNTIME
+exits 1 ncly hello staged worker.sh --json
+answer stderr RUNTIME
+env CLEANUP_FILES=
+exits 1 ncly hello staged missing.sh --dry-run --json
+answer stderr RUNTIME
+exits 1 ncly hello staged missing.sh --json
+answer stderr RUNTIME
+! exists cleanup.done
+
+# A dry run names the stage and the files that cleanup leaves, and writes none of them
+exec ncly hello staged worker.sh --dry-run --json
+stdout '"stage":"\.ncly-stage-\*"'
+stdout '"writes":\["cleanup.json","cleanup.done"\]'
+! exists cleanup.json
+! exists cleanup.done
+exec sh check.sh
+exec ncly hello staged worker.sh --dry-run
+stdout 'Would create a private folder named \.ncly-stage-\*, then write cleanup.json and cleanup.done\.'
+! exists cleanup.done
+
+# The run then writes exactly these files
+exec ncly hello staged worker.sh --json
+exists cleanup.json
+exists cleanup.done
+exec sh check.sh
+
+-- worker.sh --
+exit 0
+-- check.sh --
+for stage in .ncly-stage-*; do
+  if [ -e "$stage" ]; then
+    echo "private staging remains: $stage" >&2
+    exit 91
+  fi
+done

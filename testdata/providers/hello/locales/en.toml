@@ -155,6 +155,10 @@ other = "{{.File}} is no file that hello can scan."
 ["hello.scan.done"]
 description = "Text of hello scan once its worker read the whole file. {{.File}} is the path that the caller gave."
 other = "Scanned {{.File}}"
+["hello.staged.plan"]
+description = "Dry run of the handler cleanup fixture. {{.Stage}} is the pattern of a folder name, and {{.First}} and {{.Second}} are file names."
+other = "Would create a private folder named {{.Stage}}, then write {{.First}} and {{.Second}}."
+
 ["hello.staged.summary"]
 description = "Summary of the handler cleanup fixture."
 other = "Run a worker with private staging"
