@@ -115,7 +115,8 @@ Do not delete comments or text to make room.`
 func savedSource(root string, worktree bool) limitRule {
 	return func(c change) bool {
 		parts := strings.Split(c.path, "/")
-		if len(parts) < 3 || parts[0] != "providers" {
+		// A pinned historical record keeps its hash check, even when an inventory declares it.
+		if len(parts) < 3 || parts[0] != "providers" || migrationDigests[c.path] != "" {
 			return false
 		}
 		name := path.Join("providers", parts[1], "inventory.toml")

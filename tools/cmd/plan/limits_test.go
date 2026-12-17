@@ -92,6 +92,12 @@ func TestLimitsSavedSources(t *testing.T) {
 			assertLimits(t, root, tc.want)
 		})
 	}
+	// A pinned historical record keeps its hash check, even when its inventory declares it.
+	pinned := limitsRepository(t, nil)
+	write(t, filepath.Join(pinned, "providers/qpdf/inventory.toml"), "[[sources]]\nlocation = \"source-progress.toml\"\n[[sources]]\nlocation = \"inventory.toml\"\n# "+large+"\n")
+	write(t, filepath.Join(pinned, "providers/qpdf/source-progress.toml"), large)
+	limitsTestGit(t, pinned, "add", ".")
+	assertLimits(t, pinned, []string{"providers/qpdf/inventory.toml holds", "providers/qpdf/source-progress.toml holds"})
 	// The staged check reads the staged inventory, not the one of the working tree.
 	root := limitsRepository(t, nil)
 	write(t, filepath.Join(root, "providers/flac/sources/manual.md"), large)
