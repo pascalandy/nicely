@@ -4,6 +4,7 @@
 # Go build and test output
 /ncly
 /bin/
+/tools/distill
 /dist/
 /.release/
 *.test

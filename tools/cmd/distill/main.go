@@ -131,6 +131,7 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 	if err != nil {
 		return failure(err)
 	}
+	p.Cases = live.Scoped(p.Cases, b.Required)
 	if mode == "status" {
 		s := status.Scope{Inventory: a.Inventory, Selection: a.Selection, Frozen: a.Frozen, Grants: a.Record.Grants, Workspace: a.Workspace, Binding: b, Plan: p}
 		if err := s.Write(filepath.Join(*dir, "records"), out); err != nil {

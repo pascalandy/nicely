@@ -47,6 +47,9 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err != nil || !filepath.IsAbs(program) {
 		return report, fmt.Errorf("supply the resolved upstream executable")
 	}
+	if err := confined(program); err != nil {
+		return report, err
+	}
 	toolHash, err := fileHash(program)
 	if err != nil {
 		return report, err

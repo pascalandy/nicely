@@ -115,6 +115,17 @@ func TestPinnedPlan(t *testing.T) {
 	if len(fresh.Cases) != 1 {
 		t.Fatal("read the working tree")
 	}
+	// One committed plan serves a smaller selection. An unapproved ID of a selected job stays for validation.
+	cases := []Case{{ID: "a", Assertions: []Assertion{{Job: "convert", ID: "convert"}, {Job: "decode", ID: "decode"}}}, {ID: "b", Assertions: []Assertion{{Job: "decode", ID: "raw"}}}, {ID: "c", Assertions: []Assertion{{Job: "convert", ID: "extra"}}}}
+	scoped := Scoped(cases, map[string][]string{"convert": {"convert"}})
+	if len(scoped) != 2 || len(scoped[0].Assertions) != 1 || scoped[0].Assertions[0].Job != "convert" || scoped[1].Assertions[0].ID != "extra" || len(cases[0].Assertions) != 2 {
+		t.Fatalf("wrong scope: %+v", scoped)
+	}
+	for path, inside := range map[string]bool{"/usr/bin/flac": true, "/usr/local/bin/flac": true, "/opt/tool/bin/flac": false, "/usr/../opt/flac": false, "/usrx/flac": false} {
+		if (confined(path) == nil) != inside {
+			t.Errorf("%s: confined = %v", path, !inside)
+		}
+	}
 	for name, tool := range map[string]string{"own-cases": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
 		bad := Plan{}
 		bad.Build.Revision = rev

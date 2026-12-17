@@ -23,11 +23,11 @@ A changed assertion needs a new revision and a new review.
 The [qpdf plan](../../../providers/qpdf/live.json) is a full example.
 
 Each approved assertion ID of each selected job needs one assertion.
-A plan cannot add an ID to the approved scope.
+A plan cannot add an ID to the approved scope. The runner ignores an assertion of a job outside the selection.
 
 ## What the runner accepts
 
-- The system installed the program as `<executable>` in `/usr/bin` or `/usr/local/bin`
+- The system installed the program as `<executable>` in `/usr/bin` or `/usr/local/bin`, and it resolves inside `/usr`
 - The pinned manifest declares the program. Its probe is `--version`, `-version`, `-V`, `-v` or `version`
 - The first word of the probe output that starts with numbers joined by a dot equals the approved version
 - The arguments start with a command that the manifest declares and runs. They end with `--json`
@@ -35,7 +35,8 @@ A plan cannot add an ID to the approved scope.
 - The command declares its effects, with no network use, no billing and no key
 - No argument is an absolute path, starts with `~` or has a `..` path element
 
-A provider that needs two programs, a key or the network has no live proof yet. Report that as a blocker.
+A provider that needs two programs, a key, the network or a system file outside `/usr` has no live proof yet.
+Report that as a blocker.
 
 ## Folder of an assertion
 
@@ -44,7 +45,8 @@ A file from one assertion never reaches the next one.
 To prove a refusal on an occupied output, supply that output as a fixture.
 
 The runner confines the provider with bubblewrap, so a live proof needs Linux.
-The provider gets no network. It reads `/usr`, its own files and the program. It writes only in the folder of the assertion.
+The provider gets no network. It reads `/usr`, its own files and the program.
+It writes in the folder of the assertion. Its `/tmp` and its home folders start empty and vanish after the command.
 The runner never falls back to a command without that sandbox.
 
 ## Expected outcome

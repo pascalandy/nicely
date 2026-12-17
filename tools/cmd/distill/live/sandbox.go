@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
@@ -22,6 +23,14 @@ func sandboxReady(ctx context.Context) error {
 	probe.Env = []string{}
 	if err := probe.Run(); err != nil {
 		return fmt.Errorf("live proof requires a working %s: %w", bubblewrap, err)
+	}
+	return nil
+}
+
+// confined refuses a program that the sandbox cannot read. A link in a trusted folder can lead out of /usr.
+func confined(program string) error {
+	if !strings.HasPrefix(filepath.Clean(program), "/usr/") {
+		return fmt.Errorf("the trusted program must resolve inside /usr, where the sandbox reads it")
 	}
 	return nil
 }
