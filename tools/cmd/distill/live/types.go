@@ -23,6 +23,7 @@ type Binding struct {
 
 // Plan describes work to execute. It cannot declare an observed result or successful test.
 // Public runs derive source and sidecars from the local checkout HEAD. Caller-prepared source is rejected.
+// The workspace gives Build, Go, Program and Filter. PinnedPlan reads Fixtures and Cases from the tested revision.
 type Plan struct {
 	Build               workspace.Build
 	Go, Program, Filter string
@@ -151,7 +152,7 @@ func safeLocal(b Binding, p Plan) error {
 	if !records.IsID(b.Executable) {
 		return fmt.Errorf("live binding requires the approved executable")
 	}
-	for _, dir := range []string{"/usr/bin", "/usr/local/bin", "/opt/homebrew/bin"} {
+	for _, dir := range []string{"/usr/bin", "/usr/local/bin"} {
 		if sameExecutable(p.Program, filepath.Join(dir, b.Executable)) {
 			return nil
 		}

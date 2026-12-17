@@ -86,7 +86,7 @@ See [effects](effects.md) and [gaps](gaps.md).
 
 ## 8. Live tests
 
-- **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Expect each assertion of `live.json` to show its job. Require a passing result per job and a second page for paging. Reject skips
+- **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Expect each assertion of `$P/live.json` to show its job. Require a passing result per job and a second page for paging. Reject skips
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
 - **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of `providers/skill/nicely-provider/rules.md`

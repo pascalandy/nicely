@@ -2,7 +2,8 @@ package live
 
 // The isolated harness uses the pinned SDK and emits observations from actual commands.
 // It never reads caller credentials or accepts pre-recorded test events.
-// Each assertion runs a declared local command in a fresh folder that holds a copy of every fixture.
+// Each assertion runs the command of its job in a fresh folder that holds a copy of every fixture.
+// The sandbox gives the provider no network and no folder to write but that one.
 const harness = `package liveharness
 import (
  "bytes"
@@ -26,7 +27,7 @@ type file struct { Exists bool; Prefix string ` + "`json:\",omitempty\"`" + `; S
 type outcome struct { Exit int; Code string; Fields map[string]any; Files map[string]file ` + "`json:\",omitempty\"`" + ` }
 type assertion struct { Job, ID string; Args []string; Expected outcome }
 type testCase struct { ID string; Skip bool; Assertions []assertion }
-type input struct { Tool, Executable, Target string; Env []string; Hashes, Fixtures map[string]string; Cases []testCase }
+type input struct { Tool, Executable, Target, Sandbox string; Env, Visible, Scratch []string; Hashes, Fixtures, Commands map[string]string; Cases []testCase }
 type observation struct { Job, ID string; Observed outcome; AuditSHA256 string }
 func sum(data []byte) string { return fmt.Sprintf("%x", sha256.Sum256(data)) }
 // declared returns the longest command that the manifest runs for these arguments.
@@ -53,6 +54,7 @@ func TestDistill(t *testing.T) {
    }
    command, ok := declared(m, a.Args)
    if !ok { t.Fatal("no declared command for the arguments") }
+   if want, bound := in.Commands[a.Job]; bound && strings.Join(command.Path, " ") != want { t.Fatal("assertion must run the command of its job") }
    if command.Effects == nil || command.Effects.Network || command.Effects.Paid || len(command.Requires.Keys) != 0 { t.Fatal("only local commands are supported") }
    if command.Effects.UserWrites && a.Expected.Exit == 0 && len(a.Expected.Files) == 0 { t.Fatal("a command that writes needs an expected file") }
    runs++
@@ -63,7 +65,15 @@ func TestDistill(t *testing.T) {
     if err := os.WriteFile(filepath.Join(dir, name), data, 0o600); err != nil { t.Fatal(err) }
    }
    ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
-   cmd := exec.CommandContext(ctx, in.Executable, a.Args...)
+   argv := append([]string{in.Executable}, a.Args...)
+   if in.Sandbox != "" {
+    opts := []string{in.Sandbox, "--unshare-all", "--new-session", "--die-with-parent", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--setenv", "TMPDIR", "/tmp",
+     "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache"}
+    for _, path := range in.Visible { opts = append(opts, "--ro-bind", path, path) }
+    for _, path := range in.Scratch { opts = append(opts, "--tmpfs", path) }
+    argv = append(append(opts, "--bind", dir, dir, "--chdir", dir, "--"), argv...)
+   }
+   cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
    cmd.Dir, cmd.Env = dir, in.Env
    var stderr bytes.Buffer; cmd.Stderr = &stderr
    out, err := cmd.Output(); cancel()

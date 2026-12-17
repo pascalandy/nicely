@@ -1,0 +1,41 @@
+package live
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"regexp"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
+)
+
+var revisionForm = regexp.MustCompile("^([0-9a-f]{40}|[0-9a-f]{64})$")
+
+// PinnedPlan adds the cases and fixtures of the tested revision to the run settings of the workspace.
+// The independent review approves that revision, so it approves what each assertion proves.
+// An author cannot change an assertion after the review without a new revision.
+func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
+	file := "providers/" + tool + "/live.json"
+	if len(p.Cases) != 0 || len(p.Fixtures) != 0 {
+		return fmt.Errorf("live.json: keep the cases and fixtures in %s of the tested revision", file)
+	}
+	if !records.IsID(tool) || !revisionForm.MatchString(p.Build.Revision) {
+		return fmt.Errorf("live.json: name the tested revision in Build")
+	}
+	data, err := gitRead(ctx, repo, "show", p.Build.Revision+":"+file).Output()
+	if err != nil {
+		return fmt.Errorf("%s: commit the live plan of the candidate", file)
+	}
+	var pinned struct {
+		Fixtures map[string][]byte
+		Cases    []Case
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&pinned); err != nil {
+		return fmt.Errorf("%s: %w", file, err)
+	}
+	p.Fixtures, p.Cases = pinned.Fixtures, pinned.Cases
+	return nil
+}

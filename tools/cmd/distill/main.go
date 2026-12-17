@@ -97,8 +97,10 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 		err = a.CheckAction(access.Request{Action: access.Scratch, Target: "target"})
 	}
 	var p live.Plan
+	settings := false
 	if err == nil {
 		err = readJSONFile(filepath.Join(a.Workspace.Dir(), "live.json"), &p)
+		settings = err == nil
 		if mode == "status" && errors.Is(err, os.ErrNotExist) {
 			err = nil
 		}
@@ -114,6 +116,13 @@ func runLive(mode, tool string, args []string, out, stderr io.Writer) int {
 	b.Repository, err = filepath.Abs("..")
 	if err == nil {
 		b.Repository, err = filepath.EvalSymlinks(b.Repository)
+	}
+	// The workspace holds the run settings. The tested revision holds what each assertion proves.
+	if err == nil && settings {
+		err = live.PinnedPlan(context.Background(), b.Repository, b.Tool, &p)
+		if mode == "status" && err != nil {
+			p.Cases, p.Fixtures, err = nil, nil, nil
+		}
 	}
 	if err != nil {
 		return failure(err)

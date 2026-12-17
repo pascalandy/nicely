@@ -7,40 +7,68 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
+	"slices"
+	"strings"
 
 	"github.com/BurntSushi/toml"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
-// The first run of numbers joined by dots, as the SDK reads the version that a program prints.
-var versionPattern = regexp.MustCompile(`[0-9]+(\.[0-9]+)+`)
+// The only probes that the runner sends to a program. Each one only asks for the version.
+var probes = []string{"--version", "-version", "-V", "-v", "version"}
 
-// checkVersion runs the probe that the pinned manifest declares for the approved program.
-// The version that the program prints must equal the approved inventory.
-func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage, program string) error {
-	var manifest struct {
+// probeOf reads the probe that the pinned manifest declares for the approved program.
+// A manifest cannot choose other arguments: the probe runs before any check of an effect.
+func probeOf(manifest []byte, executable string) (string, error) {
+	var declared struct {
 		Programs map[string]struct{ Probe []string }
 	}
-	if _, err := toml.DecodeFile(filepath.Join(stage, "providers", b.Tool, "manifest.toml"), &manifest); err != nil {
-		return fmt.Errorf("read the pinned manifest: %w", err)
+	if err := toml.Unmarshal(manifest, &declared); err != nil {
+		return "", fmt.Errorf("read the pinned manifest: %w", err)
 	}
-	entry, declared := manifest.Programs[b.Executable]
-	if !declared {
-		return fmt.Errorf("the manifest must declare the program %s", b.Executable)
+	entry, ok := declared.Programs[executable]
+	switch {
+	case !ok:
+		return "", fmt.Errorf("the manifest must declare the program %s", executable)
+	case entry.Probe == nil:
+		return probes[0], nil
+	case len(entry.Probe) != 1 || !slices.Contains(probes, entry.Probe[0]):
+		return "", fmt.Errorf("unsupported version probe; use one of %s", strings.Join(probes, ", "))
 	}
-	args := entry.Probe
-	if len(args) == 0 {
-		args = []string{"--version"}
+	return entry.Probe[0], nil
+}
+
+// versionIn returns the first word that starts with two numbers joined by a dot.
+// The whole word is the version, so 1.2.3-rc1 never passes for 1.2.3.
+func versionIn(text string) string {
+	for word := range strings.FieldsSeq(text) {
+		word = strings.Trim(word, "(),;:")
+		rest := strings.TrimLeft(word, "0123456789")
+		if rest != word && strings.HasPrefix(rest, ".") && len(rest) > 1 && rest[1] >= '0' && rest[1] <= '9' {
+			return word
+		}
+	}
+	return ""
+}
+
+// checkVersion requires that the trusted program prints the version of the approved inventory.
+func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage, program string) error {
+	manifest, err := os.ReadFile(filepath.Join(stage, "providers", b.Tool, "manifest.toml"))
+	if err != nil {
+		return err
+	}
+	arg, err := probeOf(manifest, b.Executable)
+	if err != nil {
+		return err
 	}
 	var stdout, stderr bytes.Buffer
-	probe := exec.CommandContext(ctx, program, args...)
+	probe := exec.CommandContext(ctx, program, arg)
 	probe.Dir, probe.Env, probe.Stdout, probe.Stderr = w.Target(), w.Environment(), &stdout, &stderr
-	err := probe.Run()
-	version := versionPattern.FindString(stdout.String())
+	err = probe.Run()
+	version := versionIn(stdout.String())
 	if version == "" {
-		version = versionPattern.FindString(stderr.String())
+		version = versionIn(stderr.String())
 	}
 	if err != nil || version != b.Version {
 		return fmt.Errorf("upstream version differs from the approved inventory")

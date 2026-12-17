@@ -1,0 +1,116 @@
+{
+  "Fixtures": {
+    "two.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAyIC9LaWRzIFszIDAgUiA0IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDIwMCAyMDBdID4+CmVuZG9iagp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAxOTIgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA1IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgoyNjMKJSVFT0YK",
+    "invalid.pdf": "aW52YWxpZCBQREYK",
+    "kept.pdf": "a2VwdAo="
+  },
+  "Cases": [
+    {
+      "ID": "qpdf",
+      "Assertions": [
+        {
+          "Job": "inspect-page-count",
+          "ID": "inspect-page-count",
+          "Args": [
+            "inspect",
+            "page-count",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "encrypted": false,
+              "linearized": false
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "invalid-pdf",
+          "Args": [
+            "check",
+            "invalid.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QPDF_INVALID_PDF"
+          }
+        },
+        {
+          "Job": "rewrite-copy",
+          "ID": "rewrite-copy",
+          "Args": [
+            "rewrite",
+            "two.pdf",
+            "out.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rewrite-copy",
+          "ID": "dry-run",
+          "Args": [
+            "rewrite",
+            "two.pdf",
+            "out.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rewrite-copy",
+          "ID": "occupied",
+          "Args": [
+            "rewrite",
+            "two.pdf",
+            "kept.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.pdf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -18,11 +18,12 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
+// Sandbox is empty only in tests of the harness itself. Run always confines the provider.
 type harnessInput struct {
-	Tool, Executable, Target string
-	Env                      []string
-	Hashes, Fixtures         map[string]string
-	Cases                    []Case
+	Tool, Executable, Target, Sandbox string
+	Env, Visible, Scratch             []string
+	Hashes, Fixtures, Commands        map[string]string
+	Cases                             []Case
 }
 
 // Run uses the verified Go toolchain and only local commands of the approved tool.
@@ -31,6 +32,9 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		return report, err
 	}
 	if err := safeLocal(b, p); err != nil {
+		return report, err
+	}
+	if err := sandboxReady(ctx); err != nil {
 		return report, err
 	}
 	//nolint:staticcheck // Bind the compiler to the running toolchain.
@@ -83,6 +87,10 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := checkVersion(ctx, w, b, stage, program); err != nil {
 		return report, err
 	}
+	commands, err := jobCommands(stage, b)
+	if err != nil {
+		return report, err
+	}
 	build, err := w.Verified()
 	if err != nil {
 		return report, err
@@ -119,7 +127,15 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	for name, digest := range inputs {
 		hashes[filepath.Join(store, name)] = digest
 	}
-	raw, err := json.Marshal(harnessInput{b.Tool, build.Executable, target, env, hashes, inputs, p.Cases})
+	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: bubblewrap, Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
+	in.Visible = []string{filepath.Dir(build.Executable), programs}
+	if build.Core != "" {
+		in.Visible = append(in.Visible, filepath.Dir(build.Core))
+	}
+	for _, name := range []string{"home", "config", "data", "state", "cache"} {
+		in.Scratch = append(in.Scratch, filepath.Join(w.Dir(), name))
+	}
+	raw, err := json.Marshal(in)
 	if err != nil {
 		return report, err
 	}

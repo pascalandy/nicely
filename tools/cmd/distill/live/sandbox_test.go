@@ -1,0 +1,131 @@
+package live
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// The fake provider reports what it can reach: a file outside its folder, the network and another folder.
+const prober = `#!/bin/sh
+outside=true; printf x 2>/dev/null > "$3" || outside=false
+other=true; ls "$4" >/dev/null 2>&1 || other=false
+echo "{\"ok\":true,\"contract_version\":1,\"outside\":$outside,\"other\":$other,\"interfaces\":$(grep -c -v -e lo: -e '|' /proc/net/dev)}"
+`
+
+func TestHarnessSandbox(t *testing.T) {
+	if sandboxReady(t.Context()) != nil {
+		t.Skip("bubblewrap cannot confine a command on this system")
+	}
+	goPath, err := exec.LookPath("go")
+	must(t, err)
+	repo, err := filepath.Abs("../../../..")
+	must(t, err)
+	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
+	must(t, err)
+	for _, sandbox := range []string{bubblewrap, ""} {
+		dir, other := t.TempDir(), t.TempDir()
+		provider, outside := filepath.Join(dir, "ncly-qpdf"), filepath.Join(other, "outside.txt")
+		put(t, provider, prober)
+		must(t, os.Chmod(provider, 0o700))
+		put(t, provider+".toml", string(manifest))
+		put(t, filepath.Join(dir, "fixtures/two.pdf"), "fixture")
+		a := Assertion{Job: "job", ID: "reach", Args: []string{"rewrite", "two.pdf", outside, other, "--json"}}
+		a.Expected = Outcome{Fields: map[string]any{"outside": false, "other": false, "interfaces": float64(0)}, Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
+		in := harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Sandbox: sandbox, Visible: []string{dir}, Fixtures: map[string]string{"two.pdf": hash([]byte("fixture"))}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
+		input, err := json.Marshal(in)
+		must(t, err)
+		put(t, filepath.Join(dir, "input.json"), string(input))
+		put(t, filepath.Join(dir, "harness_test.go"), harness)
+		cmd := exec.CommandContext(t.Context(), goPath, "test", "-json", "-count=1", filepath.Join(dir, "harness_test.go"))
+		cmd.Dir = repo
+		raw, runErr := cmd.Output()
+		events, err := readEvents(bytes.NewReader(raw))
+		if runErr != nil || err != nil {
+			t.Fatalf("%v, %v: %s", runErr, err, raw)
+		}
+		got := events["TestDistill/case"][0].Observed
+		_, statErr := os.Stat(outside)
+		confined := matches(got, a.Expected) && os.IsNotExist(statErr)
+		// Without the sandbox, the same provider reaches the file and the folder.
+		if confined != (sandbox != "") {
+			t.Fatalf("sandbox %q: observed %+v, outside file: %v", sandbox, got, statErr)
+		}
+	}
+}
+
+func TestJobCommands(t *testing.T) {
+	head := "format_version=1\ncontract_version=1\nskill='" + strings.Repeat("a", 40) + "'\nselection_sha256='" + strings.Repeat("b", 64) + "'\n"
+	row := func(id, more string) string {
+		return "[[jobs]]\nid='" + id + "'\nsource='flac'\nowner='author'\nstatus='implemented'\nwave=1\n" + more
+	}
+	command, internal := row("convert", "class='command'\ncommand='flac convert'\n"), row("quiet", "class='internal'\nuse='silence'\nflags=['--silent']\n")
+	b := Binding{Tool: "flac", Required: map[string][]string{"convert": {"convert"}, "quiet": {"quiet"}}}
+	for name, progress := range map[string]string{"bound": head + command + internal, "no-row": head + command, "no-command": head + row("convert", "class='command'\n") + internal, "absent": ""} {
+		stage := t.TempDir()
+		if progress != "" {
+			put(t, filepath.Join(stage, "providers/flac/progress.toml"), progress)
+		}
+		got, err := jobCommands(stage, b)
+		if name != "bound" {
+			if err == nil {
+				t.Errorf("%s: accepted %v", name, got)
+			}
+			continue
+		}
+		must(t, err)
+		if len(got) != 1 || got["convert"] != "flac convert" {
+			t.Errorf("bound: %v", got)
+		}
+	}
+}
+
+func TestPinnedPlan(t *testing.T) {
+	repo, err := filepath.EvalSymlinks(t.TempDir())
+	must(t, err)
+	git := func(args ...string) {
+		cmd := exec.CommandContext(t.Context(), "git", append([]string{"-c", "user.name=Fixture", "-c", "user.email=test@example.com"}, args...)...)
+		cmd.Dir, cmd.Env = repo, []string{"PATH=" + os.Getenv("PATH"), "HOME=" + repo, "GIT_CONFIG_NOSYSTEM=1"}
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("%v: %s", err, out)
+		}
+	}
+	git("init", "-q")
+	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Fixtures":{"in.wav":"UklGRg=="},"Cases":[{"ID":"convert","Assertions":[{"Job":"convert","ID":"convert","Args":["convert","in.wav","--json"],"Expected":{"Exit":0}}]}]}`)
+	put(t, filepath.Join(repo, "providers/lame/live.json"), `{"Cases":[],"Build":{"Revision":"x"}}`)
+	git("add", ".")
+	git("commit", "-qm", "fixture")
+	rev, err := sourceRevision(t.Context(), repo)
+	must(t, err)
+	p := Plan{Program: "/usr/bin/flac"}
+	p.Build.Revision = rev
+	must(t, PinnedPlan(t.Context(), repo, "flac", &p))
+	if len(p.Cases) != 1 || string(p.Fixtures["in.wav"]) != "RIFF" || p.Program != "/usr/bin/flac" {
+		t.Fatalf("lost the pinned plan: %+v", p)
+	}
+	// The plan of the working tree gives no case: only the tested revision does.
+	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Cases":[]}`)
+	fresh := Plan{}
+	fresh.Build.Revision = rev
+	must(t, PinnedPlan(t.Context(), repo, "flac", &fresh))
+	if len(fresh.Cases) != 1 {
+		t.Fatal("read the working tree")
+	}
+	for name, tool := range map[string]string{"own-cases": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
+		bad := Plan{}
+		bad.Build.Revision = rev
+		switch name {
+		case "own-cases":
+			bad.Cases = p.Cases
+		case "revision":
+			bad.Build.Revision = "HEAD"
+		}
+		if PinnedPlan(t.Context(), repo, tool, &bad) == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
