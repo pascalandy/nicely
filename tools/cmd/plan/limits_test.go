@@ -42,8 +42,6 @@ func TestLimits(t *testing.T) {
 		{"intake record", "providers/qpdf/intake.toml", "", large, nil},
 		{"provider manifest", "providers/qpdf/manifest.toml", "", large, nil},
 		{"new inventory", "providers/flac/inventory.toml", "", large, nil},
-		{"saved source", "providers/flac/sources/manual.md", "", long + large, nil},
-		{"nested saved source", "providers/flac/sources/manual/page.md", "", long + large, nil},
 		{"other source", "providers/flac/client/sources/manual.md", "", long + large, []string{"more than 2500", "26 words"}},
 		{"manifest of a nested folder", "providers/qpdf/client/manifest.toml", "", large, []string{"providers/qpdf/client/manifest.toml holds 2501"}},
 		{"beside the records", "providers/qpdf/notes.toml", "", large, []string{"providers/qpdf/notes.toml holds 2501"}},
@@ -58,6 +56,35 @@ func TestLimits(t *testing.T) {
 			}
 			root := limitsRepository(t, before)
 			write(t, filepath.Join(root, filepath.FromSlash(tc.file)), tc.new)
+			limitsTestGit(t, root, "add", ".")
+			assertLimits(t, root, tc.want)
+		})
+	}
+}
+
+// A sources folder is exempt for the files that the inventory of its provider declares, and for no other.
+func TestLimitsSavedSources(t *testing.T) {
+	long := strings.Repeat("word ", 25) + "last.\n"
+	large := strings.Repeat("x", 10001)
+	inventory := "[[sources]]\nlocation = \"sources/manual.md\"\n[[sources]]\nlocation = \"sources/manual/page.md\"\n"
+	cases := []struct {
+		name, file string
+		want       []string
+	}{
+		{"declared", "providers/flac/sources/manual.md", nil},
+		{"declared and nested", "providers/flac/sources/manual/page.md", nil},
+		{"undeclared", "providers/flac/sources/notes.md", []string{"providers/flac/sources/notes.md holds", "26 words"}},
+		{"undeclared code", "providers/flac/sources/extra.go", []string{"providers/flac/sources/extra.go holds"}},
+		{"without an inventory", "providers/orphan/sources/manual.md", []string{"providers/orphan/sources/manual.md holds", "26 words"}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			root := limitsRepository(t, map[string]string{"providers/flac/inventory.toml": inventory})
+			text := long + large
+			if strings.HasSuffix(tc.file, ".go") {
+				text = "package sources\n\n// " + large + "\n"
+			}
+			write(t, filepath.Join(root, filepath.FromSlash(tc.file)), text)
 			limitsTestGit(t, root, "add", ".")
 			assertLimits(t, root, tc.want)
 		})

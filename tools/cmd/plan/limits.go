@@ -9,8 +9,11 @@ import (
 	"go/parser"
 	"go/token"
 	"path"
+	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/BurntSushi/toml"
 )
 
 type change struct {
@@ -64,14 +67,11 @@ var skipped = []limitRule{
 		return len(parts) == 3 && parts[0] == "providers" &&
 			(parts[2] == "intake.toml" || parts[2] == "progress.toml" || parts[2] == "manifest.toml")
 	},
-	// New inventories and saved sources must retain the complete upstream record.
+	// A new inventory must retain the complete upstream record.
 	func(c change) bool {
 		parts := strings.Split(c.path, "/")
-		if len(parts) < 3 || parts[0] != "providers" || parts[1] == "" {
-			return false
-		}
-		return len(parts) == 3 && parts[2] == "inventory.toml" && migrationDigests[c.path] == "" ||
-			len(parts) >= 4 && parts[2] == "sources"
+		return len(parts) == 3 && parts[0] == "providers" && parts[1] != "" &&
+			parts[2] == "inventory.toml" && migrationDigests[c.path] == ""
 	},
 	// Generators own generated Go files.
 	func(c change) bool {
@@ -110,6 +110,30 @@ const sizeFix = `Split each file in its own commit, with no change of behavior, 
 - Markdown: move whole sections to files in a folder named after the file, such as contract/ for contract.md. Keep the opening in the file, and link each moved section. ` + "`just test`" + ` lists the links to fix
 Do not delete comments or text to make room.`
 
+// savedSource exempts a file of a sources folder that the inventory of its provider declares.
+// The inventory pins each declared source by its hash. Any other file there keeps the limits.
+func savedSource(root string) limitRule {
+	return func(c change) bool {
+		parts := strings.Split(c.path, "/")
+		if len(parts) < 4 || parts[0] != "providers" || parts[2] != "sources" {
+			return false
+		}
+		var inventory struct {
+			Sources []struct {
+				Location string `toml:"location"`
+			} `toml:"sources"`
+		}
+		_, err := toml.DecodeFile(filepath.Join(root, "providers", parts[1], "inventory.toml"), &inventory)
+		location := strings.Join(parts[2:], "/")
+		return err == nil && slices.ContainsFunc(inventory.Sources, func(s struct {
+			Location string `toml:"location"`
+		},
+		) bool {
+			return s.Location == location
+		})
+	}
+}
+
 func runLimits(args []string) error {
 	if len(args) != 1 && (len(args) != 3 || args[1] != "--base") {
 		return errors.New("usage: plan limits <repository root> [--base <ref>]")
@@ -131,6 +155,7 @@ func runLimits(args []string) error {
 	var problems []string
 	var size, agents, sentences bool
 	previous := map[string]bool{}
+	skipped := append(slices.Clone(skipped), savedSource(args[0]))
 	for _, c := range changes {
 		if slices.ContainsFunc(skipped, func(r limitRule) bool { return r(c) }) {
 			continue
