@@ -1,7 +1,6 @@
 package live
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -40,16 +39,20 @@ func TestLiveQPDF(t *testing.T) {
 		t.Fatal("unexpected qpdf version output")
 	}
 	version := words[2]
-	source := "page-count\ninvalid-pdf\n"
+	source := "page-count\ninvalid-pdf\nrewrite\n"
 	put(t, filepath.Join(input, "source.txt"), source)
 	inv := versions + "[tool]\nrequested='qpdf'\npublic_name='qpdf'\nexecutable='qpdf'\nversion='" + version + "'\n"
-	inv += "[[sources]]\nid='help'\nkind='help'\nlocation='source.txt'\nrevision='" + version + "'\nsha256='" + hash([]byte(source)) + "'\nitems=['source-page-count','source-invalid-pdf']\n"
-	for _, id := range []string{"page-count", "invalid-pdf"} {
+	inv += "[[sources]]\nid='help'\nkind='help'\nlocation='source.txt'\nrevision='" + version + "'\nsha256='" + hash([]byte(source)) + "'\nitems=['source-page-count','source-invalid-pdf','source-rewrite','source-dry-run','source-occupied']\n"
+	for _, id := range []string{"page-count", "invalid-pdf", "rewrite"} {
 		inv += "[[jobs]]\nid='" + id + "'\nclass='command'\ndepends_on=[]\n"
 		inv += "[[coverage]]\nid='source-" + id + "'\nsource_id='help'\nkind='operation'\nsource='" + id + "'\nflags=[]\ntarget='result'\njob='" + id + "'\n"
 	}
+	// A job that writes has one assertion for each variant of its effect.
+	for _, id := range []string{"dry-run", "occupied"} {
+		inv += "[[coverage]]\nid='source-" + id + "'\nsource_id='help'\nkind='flag'\nsource='rewrite'\nflags=['--" + id + "']\ntarget='variant'\nname='" + id + "'\nassertion='" + id + "'\njob='rewrite'\n"
+	}
 	put(t, filepath.Join(input, "inventory.toml"), inv)
-	sel := versions + "inventory_sha256='" + hash([]byte(inv)) + "'\nrequest='Count pages and reject invalid PDF'\n[[waves]]\nid=1\nchosen='Count pages and reject invalid PDF'\nselected=['page-count','invalid-pdf']\n"
+	sel := versions + "inventory_sha256='" + hash([]byte(inv)) + "'\nrequest='Count pages and reject invalid PDF'\n[[waves]]\nid=1\nchosen='Count pages and reject invalid PDF'\nselected=['page-count','invalid-pdf','rewrite']\n"
 	put(t, filepath.Join(input, "selection.toml"), sel)
 	cli := func(args ...string) ([]byte, error) {
 		t.Helper()
@@ -65,11 +68,11 @@ func TestLiveQPDF(t *testing.T) {
 	must(t, err)
 	p := Plan{
 		Build: workspace.Build{Go: goPath, Package: "./providers/qpdf/cmd/ncly-qpdf", Name: "ncly-qpdf", Revision: revision},
-		Go:    goPath, Program: program, Fixtures: map[string][]byte{"two.pdf": twoPagePDF(), "invalid.pdf": []byte("invalid PDF\n")},
-		Cases: []Case{{ID: "qpdf", Assertions: []Assertion{
+		Go:    goPath, Program: program, Fixtures: map[string][]byte{"two.pdf": twoPagePDF(), "invalid.pdf": []byte("invalid PDF\n"), "kept.pdf": []byte("kept\n")},
+		Cases: []Case{{ID: "qpdf", Assertions: append([]Assertion{
 			{Job: "page-count", ID: "page-count", Args: []string{"inspect", "page-count", "two.pdf", "--json"}, Expected: Outcome{Fields: map[string]any{"pages": float64(2)}}},
 			{Job: "invalid-pdf", ID: "invalid-pdf", Args: []string{"check", "invalid.pdf", "--json"}, Expected: Outcome{Exit: 2, Code: "QPDF_INVALID_PDF"}},
-		}}},
+		}, rewriteAssertions()...)}},
 	}
 	savePlan := func() {
 		t.Helper()
@@ -110,21 +113,21 @@ func TestLiveQPDF(t *testing.T) {
 	}
 	var report Report
 	must(t, json.Unmarshal(out, &report))
-	if !report.Clean || len(report.Receipts) != 2 || len(report.Missing) != 0 {
+	if !report.Clean || len(report.Receipts) != 5 || len(report.Missing) != 0 {
 		t.Fatalf("incomplete proof: %+v", report)
 	}
 	for _, receipt := range report.Receipts {
 		if receipt.Revision != revision || !receipt.Passed || !receipt.Clean || len(receipt.Sidecars) < 3 {
 			t.Fatalf("invalid receipt: %+v", receipt)
 		}
-		t.Logf("%s: exit=%d code=%q fields=%v passed=%t clean=%t qpdf=%s revision=%s", receipt.Assertion, receipt.Observed.Exit, receipt.Observed.Code, receipt.Observed.Fields, receipt.Passed, receipt.Clean, receipt.ToolVersion, receipt.Revision)
+		t.Logf("%s: exit=%d code=%q fields=%v files=%v passed=%t clean=%t qpdf=%s revision=%s", receipt.Assertion, receipt.Observed.Exit, receipt.Observed.Code, receipt.Observed.Fields, receipt.Observed.Files, receipt.Passed, receipt.Clean, receipt.ToolVersion, receipt.Revision)
 	}
 	checkFinish(t, cli, dir, hash([]byte(sel)), revision, version)
 	// A stored result follows the assertion when its case moves, but never follows a changed binary.
 	b := Binding{Repository: repo, Attempt: "qpdf-proof", Tool: "qpdf", Executable: "qpdf", Version: version, SelectionSHA256: hash([]byte(sel)), Required: map[string][]string{}}
 	for _, a := range p.Cases[0].Assertions {
 		b.Coverage = append(b.Coverage, approved(a.Job, a.ID, a.Job))
-		b.Required[a.Job] = []string{a.ID}
+		b.Required[a.Job] = append(b.Required[a.Job], a.ID)
 	}
 	p.Cases[0].ID = "moved"
 	a := p.Cases[0].Assertions[0]
@@ -136,9 +139,17 @@ func TestLiveQPDF(t *testing.T) {
 	}
 	p.Cases[0].Assertions = []Assertion{a}
 	partial, err := Run(t.Context(), w, b, p)
-	if err == nil || !partial.Clean || len(partial.Receipts) != 1 || !partial.Receipts[0].Passed || !slices.Equal(partial.Missing, []string{"invalid-pdf/invalid-pdf"}) {
+	if err == nil || !partial.Clean || len(partial.Receipts) != 1 || !partial.Receipts[0].Passed || !slices.Equal(partial.Missing, []string{"invalid-pdf/invalid-pdf", "rewrite/dry-run", "rewrite/occupied", "rewrite/rewrite"}) {
 		t.Fatalf("partial: %+v, %v", partial, err)
 	}
+	// A dry run that writes nothing cannot prove a written file. A failed harness credits nothing.
+	wrong := rewriteAssertions()[1]
+	wrong.Expected.Files = map[string]File{"out.pdf": {Exists: true}}
+	p.Cases[0].Assertions = []Assertion{a, wrong}
+	if got, err := Run(t.Context(), w, b, p); err == nil || !got.Clean || len(got.Receipts) != 2 || got.Receipts[1].Passed || !slices.Contains(got.Missing, "rewrite/dry-run") {
+		t.Fatalf("credited an absent file: %+v, %v", got, err)
+	}
+	p.Cases[0].Assertions = []Assertion{a}
 	for _, mode := range []string{"skip", "empty"} {
 		p.Cases[0].Skip = mode == "skip"
 		if mode == "empty" {
@@ -166,46 +177,4 @@ func twoPagePDF() []byte {
 	}
 	fmt.Fprintf(&b, "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xref)
 	return []byte(b.String())
-}
-
-func TestHarnessWireKeys(t *testing.T) {
-	dir := t.TempDir()
-	goPath, err := exec.LookPath("go")
-	must(t, err)
-	repo, err := filepath.Abs("../../../..")
-	must(t, err)
-	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
-	must(t, err)
-	provider := filepath.Join(dir, "ncly-qpdf")
-	put(t, provider+".toml", string(manifest))
-	put(t, provider, `#!/bin/sh
-if [ "$1" = count ]; then
-  echo '{"ok":true,"contract_version":1,"Pages":2}'
-else
-  echo '{"ok":false,"contract_version":1,"errors":[{"code":"QPDF_FILE_NOT_FOUND","Code":"QPDF_INVALID_PDF","message":"missing","hint":"check"}]}' >&2
-  exit 2
-fi
-`)
-	must(t, os.Chmod(provider, 0o700))
-	put(t, filepath.Join(dir, "harness_test.go"), harness)
-	for _, id := range []string{"count", "refuse"} {
-		input, err := json.Marshal(harnessInput{Executable: provider, Target: dir, Cases: []Case{{ID: id, Assertions: []Assertion{{Job: id, ID: id, Args: []string{id}}}}}})
-		must(t, err)
-		put(t, filepath.Join(dir, "input.json"), string(input))
-		cmd := exec.CommandContext(t.Context(), goPath, "test", "-json", "-count=1", filepath.Join(dir, "harness_test.go"))
-		cmd.Dir = repo
-		raw, runErr := cmd.Output()
-		events, err := readEvents(bytes.NewReader(raw))
-		if id == "count" {
-			if runErr == nil || !bytes.Contains(raw, []byte("missing page count")) {
-				t.Error("Pages must not supply pages")
-			}
-			continue
-		}
-		must(t, runErr)
-		must(t, err)
-		if events["TestDistill/refuse"][0].Observed.Code != "QPDF_FILE_NOT_FOUND" {
-			t.Error("Code overrode code")
-		}
-	}
 }

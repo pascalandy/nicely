@@ -14,7 +14,7 @@ import (
 func checkFinish(t *testing.T, cli func(...string) ([]byte, error), dir, pin, revision, version string) {
 	t.Helper()
 	progress := fmt.Sprintf("format_version=1\ncontract_version=1\nskill=%q\nselection_sha256=%q\n", strings.Repeat("a", 40), pin)
-	for _, id := range []string{"page-count", "invalid-pdf"} {
+	for _, id := range []string{"page-count", "invalid-pdf", "rewrite"} {
 		progress += fmt.Sprintf("[[jobs]]\nid=%[1]q\nsource=%[1]q\nclass='command'\ncommand=%[1]q\nowner='fixture'\nstatus='tested'\nwave=1\ntool_version=%[2]q\nevidence='live-report.sha256'\n", id, version)
 	}
 	put(t, filepath.Join(dir, "records/progress.toml"), progress)

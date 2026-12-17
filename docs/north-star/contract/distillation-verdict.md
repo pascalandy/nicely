@@ -50,10 +50,10 @@ A fresh passing assertion moves it to `tested` before review.
 
 ## Live evidence
 
-Run `NCLY_DISTILL_LIVE=1 just distill live qpdf --workspace <absolute-path>` from the checkout.
-Prepare `live.json` in that workspace with the [qpdf example](../../../tools/cmd/distill/live/qpdf_test.go).
-Use the current commit ID, an installed qpdf and the approved jobs.
-The runner builds offline and supports only page counts and invalid PDF refusals.
+Run `NCLY_DISTILL_LIVE=1 just distill live <tool> --workspace <absolute-path>` from the checkout.
+Prepare `live.json` in that workspace as the [live plan](distillation-live.md) describes.
+Use the current commit ID, the installed tool and the approved jobs.
+The runner builds offline and runs only local commands of that tool.
 Use `--run <test-filter>` to select tests. Missing assertions still fail the run.
 Read the JSON report on stdout and the saved results in `evidence/live/`.
 

@@ -15,13 +15,13 @@ import (
 )
 
 func prepare(ctx context.Context, w *workspace.Workspace, b Binding, p Plan, stage string) error {
-	if err := snapshot(ctx, b.Repository, stage, p.Build); err != nil {
+	if err := snapshot(ctx, b.Repository, stage, b.Tool, p.Build); err != nil {
 		return err
 	}
 	build := p.Build
 	build.Source = stage
 	build.Sidecars = map[string][]byte{}
-	provider := filepath.Join(stage, "providers/qpdf")
+	provider := filepath.Join(stage, "providers", b.Tool)
 	manifest, err := os.ReadFile(filepath.Join(provider, "manifest.toml"))
 	if err != nil {
 		return err

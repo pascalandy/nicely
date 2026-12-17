@@ -52,7 +52,7 @@ Both entries follow the same eight steps. Without explicit permission, neither i
 For a standalone repository, use `ncly skill view nicely-providers` instead.
 Use [`just distill init`](docs/north-star/contract/distillation-attempts.md#start-or-restart-an-attempt) to prepare an isolated workspace for an approved selection.
 Use [`just distill status`](docs/north-star/contract/distillation-status.md#status-response) to find the next action without running the provider.
-Use [`just distill live qpdf`](docs/north-star/contract/distillation-verdict.md#live-evidence) to verify page counts and invalid PDF refusals in that workspace.
+Use [`just distill live`](docs/north-star/contract/distillation-live.md) to prove each approved job against the installed tool in that workspace.
 Use [`just distill review`](docs/north-star/contract/distillation-verdict.md#review-events) to check independent approval for the current commit.
 Use [`just distill finish`](docs/north-star/contract/distillation-verdict.md#final-result) to verify all selected jobs without publishing.
 

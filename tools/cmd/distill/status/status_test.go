@@ -15,7 +15,6 @@ import (
 )
 
 // Simulate already validated evidence for the documented 66/67 example.
-// The live runner currently supports only page counts and invalid PDF refusals.
 func TestMissingInternalJob(t *testing.T) {
 	const lost = "tuning-password-file"
 	s := Scope{Inventory: inventory.Inventory{Tool: inventory.Tool{PublicName: "qpdf", Version: "12.4.2"}, Jobs: []inventory.Job{{ID: "help", Reason: "tool-upkeep"}, {ID: lost, Class: "internal"}}}}

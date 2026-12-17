@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
@@ -34,7 +35,7 @@ func sourceRevision(ctx context.Context, repo string) (string, error) {
 }
 
 // snapshot reads only tracked bytes from the approved checkout commit into a fresh stage.
-func snapshot(ctx context.Context, repo, dst string, build workspace.Build) (resultErr error) {
+func snapshot(ctx context.Context, repo, dst, tool string, build workspace.Build) (resultErr error) {
 	if build.Source != "" || len(build.Sidecars) != 0 {
 		return fmt.Errorf("omit prepared source and sidecars")
 	}
@@ -42,8 +43,8 @@ func snapshot(ctx context.Context, repo, dst string, build workspace.Build) (res
 	if err != nil {
 		return err
 	}
-	if revision != build.Revision || build.Name != "ncly-qpdf" || build.Package != "./providers/qpdf/cmd/ncly-qpdf" {
-		return fmt.Errorf("expected the pinned HEAD and qpdf package")
+	if !records.IsID(tool) || revision != build.Revision || build.Name != "ncly-"+tool || build.Package != "./providers/"+tool+"/cmd/ncly-"+tool {
+		return fmt.Errorf("expected the pinned HEAD and provider package")
 	}
 	info, err := os.Lstat(dst)
 	if err != nil || !info.IsDir() {

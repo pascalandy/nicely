@@ -66,7 +66,7 @@ func auditData(r Receipt) []byte {
 }
 
 func matches(a, b Outcome) bool {
-	return a.Exit == b.Exit && a.Code == b.Code && maps.EqualFunc(a.Fields, b.Fields, reflect.DeepEqual)
+	return a.Exit == b.Exit && a.Code == b.Code && maps.EqualFunc(a.Fields, b.Fields, reflect.DeepEqual) && maps.Equal(a.Files, b.Files)
 }
 
 // Resolve checks a saved receipt against current artifacts, assertion semantics, and relevant input bytes.
@@ -75,12 +75,11 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	refuse := func(field string) error {
 		return fmt.Errorf("%s/%s: invalid or stale %s; execute the assertion again", a.Job, a.ID, field)
 	}
-	effects, err := approvedEffects(b)
-	if err != nil {
+	if err := approvedScope(b); err != nil {
 		return err
 	}
-	if err := checkEffect(effects[a.Job+"/"+a.ID], a); err != nil {
-		return err
+	if err := checkAssertion(a, p.Fixtures); err != nil {
+		return fmt.Errorf("%s/%s: %w", a.Job, a.ID, err)
 	}
 	if b.Repository != "" {
 		revision, err := sourceRevision(context.Background(), b.Repository)
@@ -149,7 +148,7 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	for name, data := range p.Fixtures {
 		inputs[name] = hash(data)
 	}
-	if _, ok := inputs[a.Args[len(a.Args)-2]]; !ok || !maps.Equal(inputs, r.Inputs) {
+	if !maps.Equal(inputs, r.Inputs) {
 		return refuse("inputs")
 	}
 	if !r.Passed || !r.Clean || !digest.MatchString(r.AuditSHA256) || !matches(r.Expected, a.Expected) || !matches(r.Observed, a.Expected) {

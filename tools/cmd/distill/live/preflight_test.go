@@ -41,28 +41,41 @@ func TestPreflight(t *testing.T) {
 	}
 	b, p := setup()
 	must(t, validate(w, b, p))
-	for _, test := range []string{"unknown", "duplicate", "sibling", "unlisted", "write", "mismatch", "wrong-refusal", "missing", "invalid-hash", "extra-flag", "wrong-job"} {
+	// Another tool, a flag value, a refusal and file states pass the same checks.
+	b.Tool, b.Executable = "flac", "flac"
+	p.Cases[0].Assertions[0] = Assertion{Job: "count", ID: "pages", Args: []string{"convert", "two.pdf", "out.flac", "--level=8", "--json"}, Expected: Outcome{Files: map[string]File{"out.flac": {Exists: true, Prefix: "664c6143"}, "two.pdf": {Exists: true, Same: true}}}}
+	must(t, validate(w, b, p))
+	p.Cases[0].Assertions[0].Expected = Outcome{Exit: 2, Code: "FLAC_OUTPUT_EXISTS", Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
+	must(t, validate(w, b, p))
+	b, p = setup()
+	tests := []string{"excluded", "duplicate", "sibling", "absolute", "flag-path", "envelope", "text", "no-outcome", "refusal-without-code", "success-with-code", "refusal-with-field", "missing", "invalid-hash", "extra-flag", "wrong-job", "no-command", "file-path", "absent-prefix", "same-without-fixture", "bad-prefix"}
+	for _, test := range tests {
 		t.Run(test, func(t *testing.T) {
 			b, p := setup()
 			a := &p.Cases[0].Assertions[0]
 			switch test {
-			case "unknown":
-				b.Coverage[0].Source = "other"
+			case "excluded":
+				b.Coverage[0].Target = "exclusion"
 			case "duplicate":
 				p.Cases[0].Assertions = append(p.Cases[0].Assertions, *a)
 			case "sibling":
 				a.Args[2] = "../two.pdf"
-				p.Fixtures[a.Args[2]] = nil
-			case "unlisted":
-				delete(p.Fixtures, "two.pdf")
-			case "write":
-				a.Args = []string{"transform", "two.pdf", "--json"}
-			case "mismatch":
+			case "absolute":
+				a.Args[2] = "/etc/hostname"
+			case "flag-path":
+				a.Args = []string{"inspect", "page-count", "--password-file=sub/../../key", "two.pdf", "--json"}
+			case "envelope":
 				a.Expected.Fields = map[string]any{"ok": true}
-			case "wrong-refusal":
-				b.Coverage[0].Source = "invalid-pdf"
-				a.Args = []string{"check", "two.pdf", "--json"}
-				a.Expected = Outcome{Code: "QPDF_INVALID_PDF", Exit: 1}
+			case "text":
+				a.Expected.Fields = map[string]any{"pages": "2"}
+			case "no-outcome":
+				a.Expected = Outcome{}
+			case "refusal-without-code":
+				a.Expected = Outcome{Exit: 2}
+			case "success-with-code":
+				a.Expected.Code = "QPDF_INVALID_PDF"
+			case "refusal-with-field":
+				a.Expected = Outcome{Exit: 2, Code: "QPDF_INVALID_PDF", Fields: map[string]any{"pages": float64(2)}}
 			case "missing":
 				b.Coverage = nil
 			case "invalid-hash":
@@ -71,6 +84,16 @@ func TestPreflight(t *testing.T) {
 				a.Args = append(a.Args, "--output=file")
 			case "wrong-job":
 				a.Job = "second"
+			case "no-command":
+				a.Args = []string{"--json"}
+			case "file-path":
+				a.Expected.Files = map[string]File{"sub/out.pdf": {Exists: true}}
+			case "absent-prefix":
+				a.Expected.Files = map[string]File{"out.pdf": {Prefix: "25"}}
+			case "same-without-fixture":
+				a.Expected.Files = map[string]File{"out.pdf": {Exists: true, Same: true}}
+			case "bad-prefix":
+				a.Expected.Files = map[string]File{"out.pdf": {Exists: true, Prefix: "%PDF"}}
 			}
 			if validate(w, b, p) == nil {
 				t.Fatal("unexpected approval")
@@ -84,11 +107,19 @@ func TestPreflight(t *testing.T) {
 	if _, err := Required(b.Coverage, []string{"count"}); err == nil {
 		t.Fatal("duplicate effect")
 	}
-	p.Program = filepath.Join(w.Dir(), "qpdf")
+	p.Program = filepath.Join(w.Dir(), "sh")
 	put(t, p.Program, "#!/bin/sh\nexit 0\n")
 	must(t, os.Chmod(p.Program, 0o700))
+	b.Executable = "sh"
 	if safeLocal(b, p) == nil {
 		t.Fatal("accepted substitute executable")
+	}
+	// The name selects the trusted program, so a trusted path of another program is refused.
+	p.Program = "/usr/bin/sh"
+	must(t, safeLocal(b, p))
+	b.Executable = "env"
+	if safeLocal(b, p) == nil {
+		t.Fatal("accepted another program")
 	}
 }
 
@@ -124,18 +155,18 @@ func TestPinnedSource(t *testing.T) {
 		case "package":
 			bad.Package = "./other"
 		}
-		if snapshot(t.Context(), repo, t.TempDir(), bad) == nil {
+		if snapshot(t.Context(), repo, t.TempDir(), "qpdf", bad) == nil {
 			t.Fatalf("accepted %s", change)
 		}
 	}
 	dirty := t.TempDir()
 	put(t, filepath.Join(dirty, "stale.go"), "foreign")
-	if snapshot(t.Context(), repo, dirty, build) == nil {
+	if snapshot(t.Context(), repo, dirty, "qpdf", build) == nil {
 		t.Error("accepted nonempty stage")
 	}
 	put(t, filepath.Join(repo, ".git/info/attributes"), "src/a export-ignore\n")
 	dest := t.TempDir()
-	must(t, snapshot(t.Context(), repo, dest, build))
+	must(t, snapshot(t.Context(), repo, dest, "qpdf", build))
 	data, err := os.ReadFile(filepath.Join(dest, "src/a"))
 	must(t, err)
 	if string(data) != "committed" {
@@ -143,5 +174,18 @@ func TestPinnedSource(t *testing.T) {
 	}
 	if _, err = os.Stat(filepath.Join(dest, "src/b")); !os.IsNotExist(err) {
 		t.Fatal("copied untracked file")
+	}
+	other := workspace.Build{Revision: rev, Package: "./providers/flac/cmd/ncly-flac", Name: "ncly-flac"}
+	must(t, snapshot(t.Context(), repo, t.TempDir(), "flac", other))
+	if snapshot(t.Context(), repo, t.TempDir(), "qpdf", other) == nil {
+		t.Fatal("accepted another provider's package")
+	}
+	wrongName := other
+	wrongName.Name = "ncly-qpdf"
+	if snapshot(t.Context(), repo, t.TempDir(), "flac", wrongName) == nil {
+		t.Fatal("accepted another provider's executable name")
+	}
+	if snapshot(t.Context(), repo, t.TempDir(), "../flac", other) == nil {
+		t.Fatal("accepted an unsafe provider name")
 	}
 }

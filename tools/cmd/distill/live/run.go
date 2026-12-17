@@ -13,20 +13,19 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
-	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
 type harnessInput struct {
-	Executable, Target string
-	Env                []string
-	Hashes             map[string]string
-	Cases              []Case
+	Tool, Executable, Target string
+	Env                      []string
+	Hashes, Fixtures         map[string]string
+	Cases                    []Case
 }
 
-// Run uses the verified Go toolchain and only local, approved qpdf actions.
+// Run uses the verified Go toolchain and only local commands of the approved tool.
 func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report Report, resultErr error) {
 	if err := validate(w, b, p); err != nil {
 		return report, err
@@ -47,13 +46,6 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	toolHash, err := fileHash(program)
 	if err != nil {
 		return report, err
-	}
-	probe := exec.CommandContext(ctx, program, "--version")
-	probe.Dir, probe.Env = w.Target(), w.Environment()
-	version, err := probe.Output()
-	words := strings.Fields(string(version))
-	if err != nil || len(words) < 3 || !slices.Equal(words[:3], []string{b.Executable, "version", b.Version}) {
-		return report, fmt.Errorf("upstream version differs from the approved inventory")
 	}
 	root, err := os.OpenRoot(w.Dir())
 	if err != nil {
@@ -88,6 +80,9 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := prepare(ctx, w, b, p, stage); err != nil {
 		return report, err
 	}
+	if err := checkVersion(ctx, w, b, stage, program); err != nil {
+		return report, err
+	}
 	build, err := w.Verified()
 	if err != nil {
 		return report, err
@@ -96,10 +91,14 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err != nil {
 		return report, err
 	}
+	// The harness copies these fixtures into a fresh folder for each assertion.
+	store := filepath.Join(target, "fixtures")
+	if err := os.Mkdir(store, 0o700); err != nil {
+		return report, err
+	}
 	inputs := map[string]string{}
 	for name, data := range p.Fixtures {
-		path := filepath.Join(target, name)
-		if err := os.WriteFile(path, data, 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(store, name), data, 0o600); err != nil {
 			return report, err
 		}
 		inputs[name] = hash(data)
@@ -118,9 +117,9 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		hashes[build.Core] = build.CoreSHA256
 	}
 	for name, digest := range inputs {
-		hashes[filepath.Join(target, name)] = digest
+		hashes[filepath.Join(store, name)] = digest
 	}
-	raw, err := json.Marshal(harnessInput{build.Executable, target, env, hashes, p.Cases})
+	raw, err := json.Marshal(harnessInput{b.Tool, build.Executable, target, env, hashes, inputs, p.Cases})
 	if err != nil {
 		return report, err
 	}

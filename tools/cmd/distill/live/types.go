@@ -3,7 +3,6 @@ package live
 
 import (
 	"fmt"
-	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -44,10 +43,20 @@ type Assertion struct {
 }
 
 // Fields compares top-level numeric and boolean JSON values. Text is excluded from portable receipts.
+// Files compares named files in the assertion folder after the command.
 type Outcome struct {
 	Exit   int
 	Code   string
 	Fields map[string]any
+	Files  map[string]File `json:",omitempty"`
+}
+
+// File is the state of one file. Prefix holds its first bytes in hexadecimal.
+// Same means that the file still holds the bytes of the fixture with its name.
+type File struct {
+	Exists bool
+	Prefix string `json:",omitempty"`
+	Same   bool   `json:",omitempty"`
 }
 
 // Required rejects shared identities for distinct inventory effects, including implicit result IDs.
@@ -109,8 +118,7 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 			seen[id] = true
 		}
 	}
-	effects, err := approvedEffects(b)
-	if err != nil {
+	if err := approvedScope(b); err != nil {
 		return err
 	}
 	seen, cases := map[string]bool{}, map[string]bool{}
@@ -121,15 +129,12 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 		cases[c.ID] = true
 		for _, a := range c.Assertions {
 			key := a.Job + "/" + a.ID
-			if !slices.Contains(b.Required[a.Job], a.ID) || seen[key] || len(a.Args) == 0 {
+			if !slices.Contains(b.Required[a.Job], a.ID) || seen[key] {
 				return fmt.Errorf("%s: assertion must be unique and belong to the approved scope", key)
 			}
 			seen[key] = true
-			if err := checkEffect(effects[key], a); err != nil {
+			if err := checkAssertion(a, p.Fixtures); err != nil {
 				return fmt.Errorf("%s: %w", key, err)
-			}
-			if _, ok := p.Fixtures[a.Args[len(a.Args)-2]]; !ok || a.Args[len(a.Args)-1] != "--json" {
-				return fmt.Errorf("%s: expected a named fixture and JSON output", key)
 			}
 		}
 	}
@@ -141,20 +146,17 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 	return nil
 }
 
+// safeLocal accepts only the program that the system installed under the approved name.
 func safeLocal(b Binding, p Plan) error {
-	if b.Tool != "qpdf" || b.Executable != "qpdf" {
-		return fmt.Errorf("only approved local qpdf reads are supported")
+	if !records.IsID(b.Executable) {
+		return fmt.Errorf("live binding requires the approved executable")
 	}
-	trusted := false
-	for _, path := range []string{"/usr/bin/qpdf", "/usr/local/bin/qpdf", "/opt/homebrew/bin/qpdf"} {
-		if sameExecutable(p.Program, path) {
-			trusted = true
+	for _, dir := range []string{"/usr/bin", "/usr/local/bin", "/opt/homebrew/bin"} {
+		if sameExecutable(p.Program, filepath.Join(dir, b.Executable)) {
+			return nil
 		}
 	}
-	if !trusted {
-		return fmt.Errorf("upstream executable is not the trusted local qpdf")
-	}
-	return nil
+	return fmt.Errorf("upstream executable is not the trusted local %s", b.Executable)
 }
 
 func sameExecutable(path, trusted string) bool {
@@ -169,47 +171,25 @@ func sameExecutable(path, trusted string) bool {
 	return err == nil && os.SameFile(a, b)
 }
 
-// Coverage comes from the approved inventory, never from assertion names in the plan.
-func approvedEffects(b Binding) (map[string]string, error) {
-	effects := map[string]string{}
+// approvedScope requires an approved inventory effect behind every required assertion.
+// The plan can name an assertion. It cannot add one to the scope.
+func approvedScope(b Binding) error {
+	backed := map[string]bool{}
 	for _, c := range b.Coverage {
 		id := c.Assertion
 		if id == "" {
 			id = c.Job
 		}
-		if !slices.Contains(b.Required[c.Job], id) {
-			continue
+		if c.Target != "exclusion" {
+			backed[c.Job+"/"+id] = true
 		}
-		key := c.Job + "/" + id
-		if c.Kind != "operation" || c.Target != "result" || c.Name != "" || len(c.Flags) != 0 || (c.Source != "page-count" && c.Source != "invalid-pdf") {
-			return nil, fmt.Errorf("%s: unsupported approved operation/effect: %s/%s/%s", key, c.Source, c.Target, c.Name)
-		}
-		if old := effects[key]; old != "" && old != c.Source {
-			return nil, fmt.Errorf("%s: ambiguous approved operation", key)
-		}
-		effects[key] = c.Source
 	}
 	for job, ids := range b.Required {
 		for _, id := range ids {
-			if effects[job+"/"+id] == "" {
-				return nil, fmt.Errorf("%s/%s: missing approved operation/effect", job, id)
+			if !backed[job+"/"+id] {
+				return fmt.Errorf("%s/%s: missing approved operation/effect", job, id)
 			}
 		}
 	}
-	return effects, nil
-}
-
-func checkEffect(effect string, a Assertion) error {
-	switch effect {
-	case "page-count":
-		pages, ok := a.Expected.Fields["pages"].(float64)
-		if len(a.Args) == 4 && a.Args[0] == "inspect" && a.Args[1] == "page-count" && a.Expected.Exit == 0 && a.Expected.Code == "" && len(a.Expected.Fields) == 1 && ok && pages >= 0 && !math.IsInf(pages, 0) && pages == math.Trunc(pages) {
-			return nil
-		}
-	case "invalid-pdf":
-		if len(a.Args) == 3 && a.Args[0] == "check" && a.Expected.Exit == 2 && a.Expected.Code == "QPDF_INVALID_PDF" && len(a.Expected.Fields) == 0 {
-			return nil
-		}
-	}
-	return fmt.Errorf("assertion must exercise its approved operation with effect-specific output")
+	return nil
 }
