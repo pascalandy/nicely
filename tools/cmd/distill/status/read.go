@@ -84,9 +84,23 @@ func (s Scope) proven(root *os.Root) map[string]bool {
 	if len(receipts) != 0 {
 		return nil
 	}
+	return credit(s.Binding.Required, s.Plan.Cases, passed)
+}
+
+// credit proves a job when each approved assertion and each assertion that the plan adds to it passed.
+// An added assertion with a lost receipt cannot hide behind the approved ones.
+func credit(required map[string][]string, cases []live.Case, passed map[string]bool) map[string]bool {
+	failed := map[string]bool{}
+	for _, c := range cases {
+		for _, a := range c.Assertions {
+			if !passed[a.Job+"/"+a.ID] {
+				failed[a.Job] = true
+			}
+		}
+	}
 	proven := map[string]bool{}
-	for job, ids := range s.Binding.Required {
-		proven[job] = !slices.ContainsFunc(ids, func(id string) bool { return !passed[job+"/"+id] })
+	for job, ids := range required {
+		proven[job] = !failed[job] && !slices.ContainsFunc(ids, func(id string) bool { return !passed[job+"/"+id] })
 	}
 	return proven
 }

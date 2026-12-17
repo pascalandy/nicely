@@ -11,6 +11,7 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/inventory"
+	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
 
@@ -86,5 +87,27 @@ func TestExtensionRevision(t *testing.T) {
 	r.choose(review.Event{Revision: "old", Round: 3}, checks, "authorized", nil, func() error { return errors.New("stale") })
 	if r.Next == nil || r.Next.Action != "restore-authorized-revision" || len(r.Blocked) != 1 || r.Blocked[0].Actor != "coordinator" || !strings.Contains(r.Blocked[0].Fix, "authorized") {
 		t.Fatalf("did not block stale authorization: %+v", r)
+	}
+}
+
+func TestCreditNeedsAddedAssertions(t *testing.T) {
+	required := map[string][]string{"convert": {"convert"}, "probe": {"probe"}}
+	plan := []live.Case{{ID: "all", Assertions: []live.Assertion{{Job: "convert", ID: "convert"}, {Job: "convert", ID: "occupied"}, {Job: "probe", ID: "probe"}}}}
+	passed := map[string]bool{"convert/convert": true, "convert/occupied": true, "probe/probe": true}
+	if got := credit(required, plan, passed); !got["convert"] || !got["probe"] {
+		t.Fatalf("lost credit: %v", got)
+	}
+	// An added assertion with an invalid receipt removes the credit of its job only.
+	passed["convert/occupied"] = false
+	if got := credit(required, plan, passed); got["convert"] || !got["probe"] {
+		t.Fatalf("credited a job with a failed added assertion: %v", got)
+	}
+	passed["convert/occupied"], passed["convert/convert"] = true, false
+	if got := credit(required, plan, passed); got["convert"] {
+		t.Fatal("credited a job without its approved assertion")
+	}
+	// An approved assertion that the plan no longer holds earns nothing.
+	if got := credit(required, plan[:0], map[string]bool{}); got["convert"] || got["probe"] {
+		t.Fatalf("credited an empty plan: %v", got)
 	}
 }
