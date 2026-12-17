@@ -1,0 +1,49 @@
+# A command that writes offers a dry run, as Global flags promises.
+# The fixture appends its name to $WORK/ran when it runs, and it may not run.
+chmod 755 bin/ncly-wnodry
+env PATH=$WORK/bin:$PATH
+exits 78 ncly wnodry --json
+answer stderr EXTENSION_INVALID
+stderr 'declares user_writes on the command \\"wnodry save\\" without a dry run'
+! exists ran
+
+# The same command is valid once it sets dry_run, and it gets the flag
+cp valid.toml bin/ncly-wnodry.toml
+exec ncly wnodry save --help
+stdout '--dry-run'
+! exists ran
+
+-- bin/ncly-wnodry --
+#!/bin/sh
+echo "${0##*/}" >> "$WORK/ran"
+-- bin/ncly-wnodry.toml --
+format_version = 1
+contract_version = 1
+domain = "wnodry"
+
+[[commands]]
+path = "wnodry"
+summary = "wnodry.summary"
+
+[[commands]]
+path = "wnodry save"
+summary = "wnodry.summary"
+effects = { user_writes = true }
+-- valid.toml --
+format_version = 1
+contract_version = 1
+domain = "wnodry"
+
+[[commands]]
+path = "wnodry"
+summary = "wnodry.summary"
+
+[[commands]]
+path = "wnodry save"
+summary = "wnodry.summary"
+effects = { user_writes = true }
+modes = { dry_run = true }
+-- bin/ncly-wnodry.locales/en.toml --
+["wnodry.summary"]
+description = "Summary of the fixture."
+other = "Save a file"

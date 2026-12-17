@@ -1,6 +1,6 @@
 # Contract, provider, repository, kit, and i18n
 
-This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK package comments. It also holds S52 to S53 of COR-104-T3 and S54 to S55 of COR-104-T6. S66 covers update environments. [Documentation](documentation.md) holds S65 for pinned documentation. [Formal models](models.md) holds S56 to S58 of COR-104-T8.
+This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK package comments. It also holds S52 to S53 of COR-104-T3 and S54 to S55 of COR-104-T6. S66 covers update environments. S71 covers dry runs. [Documentation](documentation.md) holds S65 for pinned documentation. [Formal models](models.md) holds S56 to S58 of COR-104-T8.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -35,6 +35,7 @@ This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK
 | S54 | `## Publication` of `spec.md` declares each mode of each command that may write a user file. A passing check proves each obligation, or a reason covers it | [Publication declaration][publication-contract] | [publication.go][publication], [publication_row.go][publication-row], [publication_report.go][publication-report], [publication test][publication-test], [predicts test][predicts-test], [template recipes test][recipes-test], partial: the reviewer accepts each reason |
 | S55 | A successful dry run changes no file, and predicts the destination and the overwrite choice of its run | [Scenario commands][scenario-commands] | [predicts.go][predicts], [publication test][publication-test], [predicts test][predicts-test], partial: only Linux removes an ability of the destination, with `without` of [S61](publication.md) |
 | S66 | Every update program gets an explicit environment without any caller `GIT_*` setting, including Git that Copier starts | [Update a provider][update-contract] | [update.go][update], [poisoned update test][update-test], [callerenv scope test][callerenv-scope] |
+| S71 | A command that declares `user_writes` offers a dry run | [Global flags][flags] | [Manifest check][dry], [manifest scenario][dry-test] |
 
 [analyzers]: ../contract/analyzers.md
 [update-contract]: ../contract/update-a-provider.md
@@ -93,3 +94,6 @@ This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK
 [publication-test]: ../../../sdk/providertest/publication_test.go
 [predicts-test]: ../../../sdk/providertest/predicts_test.go
 [models]: ../../../sdk/providerrepo/models.go
+[flags]: ../contract/global-flags.md
+[dry]: ../../../sdk/contract/manifest_commands.go
+[dry-test]: ../../../testdata/script/manifest_dry_run.txtar

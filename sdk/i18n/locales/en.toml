@@ -125,6 +125,10 @@ other = "{{.File}} gives the program \"{{.Name}}\" an empty install command for 
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, and {{.Path}} a command path, such as hello run, which sets doctor, a key that stays as is, as do report, live, timeout, effects, and the mode names."
 other = "{{.File}} sets doctor on the command \"{{.Path}}\", which must be the status command of its domain: <domain> status, a report without arguments or flag groups, whose only flags are live, a switch that defaults to false, and timeout, a string, neither required nor with values, with effects that neither write nor bill, live when they use the network, and no mode."
 
+["extension.dry_run"]
+description = "Reason inside extension.invalid. {{.File}} is the manifest's name, and {{.Path}} a command path, such as hello write. user_writes, modes, and dry_run are keys that stay as is."
+other = "{{.File}} declares user_writes on the command \"{{.Path}}\" without a dry run. Set dry_run in its modes."
+
 ["extension.key"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} a service name from its requires.keys, such as deepgram. requires.keys, keychain, and grants stay as is."
 other = "{{.File}} lists \"{{.Name}}\" in requires.keys of the command \"{{.Path}}\", which must name a service once, in lowercase letters and digits that start with a letter, other than keychain and grants."

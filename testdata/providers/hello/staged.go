@@ -17,6 +17,10 @@ import (
 // staged models a handler whose worker writes into private staging. Cleanup
 // takes a little time after Run returns, as removing a real staging tree does.
 func staged(ctx context.Context, call provider.Call) contract.Outcome {
+	// The stage gets a random name, so a dry run can only name its pattern.
+	if call.Flags[contract.DryRunFlag.Name] == "true" {
+		return contract.Outcome{Data: map[string]string{"stage": ".ncly-stage-*"}}
+	}
 	stage, err := os.MkdirTemp(".", ".ncly-stage-")
 	if err != nil {
 		return stageFailure(call)

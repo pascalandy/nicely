@@ -6,6 +6,7 @@ domain = "hello"
 path = "hello staged"
 summary = "hello.staged.summary"
 effects = { user_writes = true }
+modes = { dry_run = true }
 
 [[commands.args]]
 name = "worker"

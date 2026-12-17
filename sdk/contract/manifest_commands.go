@@ -53,6 +53,10 @@ func (m Manifest) check() error {
 		if c.Doctor && !m.IsStatus(c) {
 			return broken("extension.doctor", map[string]any{"Path": path})
 		}
+		// Global flags promise a dry run for each command that writes, so a caller can preview it.
+		if m.Runs(c) && c.Effects != nil && c.Effects.UserWrites && !c.Modes.DryRun {
+			return broken("extension.dry_run", map[string]any{"Path": path})
+		}
 		if err := checkResult(path, &m.Commands[i]); err != nil {
 			return err
 		}
