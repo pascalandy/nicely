@@ -178,15 +178,18 @@ const (
 )
 
 // Registered checks the graph and the job description that agents use for tool discovery.
-// The graph names a tool as requested, so its provider finds the entry. On an error, the file is the one to fix.
-// An empty executable accepts the executable of the entry.
+// On an error, the file is the one to fix. An empty executable accepts the executable of the entry.
 func Registered(repo, tool, executable string) (file string, err error) {
-	var graph struct {
-		Tool map[string]struct{ Kind, Status, Provider, Executable string }
-	}
+	type entry struct{ Kind, Status, Provider, Executable string }
+	var graph struct{ Tool map[string]entry }
 	_, err = toml.DecodeFile(filepath.Join(repo, GraphFile), &graph)
+	// The entry named as the tool decides alone. The graph may name a tool as requested, and then its provider finds it.
+	entries := graph.Tool
+	if own, ok := entries[tool]; ok {
+		entries = map[string]entry{tool: own}
+	}
 	names := []string{tool}
-	for name, entry := range graph.Tool {
+	for name, entry := range entries {
 		same := executable == "" || entry.Executable == "" || entry.Executable == executable
 		if entry.Kind == "cli" && entry.Provider == tool && entry.Status == "distilled" && same {
 			names = append(names, name)

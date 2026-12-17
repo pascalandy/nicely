@@ -117,6 +117,16 @@ flags=[]
 	if got := inspect(); got.Legacy || len(got.Diagnostics) > 0 || got.Expected != 1 || got.Tested != 0 || len(got.Missing) != 1 {
 		t.Fatalf("unfinished: %+v", got)
 	}
+	// Records alone need no registration, and a manifest makes it required.
+	register(finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1))
+	if got := inspect(); len(got.Diagnostics) != 0 {
+		t.Fatalf("records without a manifest: %+v", got)
+	}
+	register(finish.GraphFile, graph)
+	write("manifest.toml", "domain='example'\n")
+	if got := inspect(); len(got.Diagnostics) != 0 {
+		t.Fatalf("registered provider: %+v", got)
+	}
 	for _, tc := range []struct{ file, data string }{
 		{finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1)},
 		{finish.GraphFile, strings.Replace(graph, "provider='example'", "provider='other'", 1)},
@@ -125,6 +135,9 @@ flags=[]
 		register(tc.file, tc.data)
 		if got := inspect(); len(got.Diagnostics) != 1 || got.Diagnostics[0].File != tc.file || got.Expected != 1 {
 			t.Errorf("unregistered in %s: %+v", tc.file, got)
+		}
+		if all, err := checkProviders(parent, "--all"); err != nil || len(all) != 1 || len(all[0].Diagnostics) != 1 {
+			t.Errorf("every provider, unregistered in %s: %+v %v", tc.file, all, err)
 		}
 		register(finish.GraphFile, graph)
 		register(finish.GuideFile, guide)

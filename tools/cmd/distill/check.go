@@ -42,9 +42,11 @@ func checkProviders(parent, tool string) ([]result, error) {
 		if err != nil {
 			return nil, err
 		}
-		known, versioned := false, false
+		known, versioned, built := false, false, false
 		for _, f := range files {
 			switch f.Name() {
+			case "manifest.toml":
+				built = true
 			case "intake.toml", "progress.toml":
 				known = true
 			case "selection.toml", "inventory.toml", "selection.sha256":
@@ -60,7 +62,8 @@ func checkProviders(parent, tool string) ([]result, error) {
 		}
 		r := checkRecord(name, root.FS(), versioned)
 		// Finish checks the registration last, after live proof. A provider that never gets there still needs it.
-		if file, err := finish.Registered(filepath.Dir(parent), name, ""); err != nil {
+		// Records alone need none yet: the graph keeps a candidate until a provider exists.
+		if file, err := finish.Registered(filepath.Dir(parent), name, ""); built && err != nil {
 			r.Diagnostics = append(r.Diagnostics, records.Diagnostic{File: file, Field: "registration", Message: err.Error()})
 		}
 		results = append(results, r)

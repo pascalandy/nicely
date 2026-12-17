@@ -83,6 +83,23 @@ func TestRegistration(t *testing.T) {
 		}
 		write(change.path, original)
 	}
+	// The entry named as the tool decides alone, so another entry of the provider cannot replace it.
+	second := "\n[tool.Other]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'\nexecutable='qpdf'"
+	write("docs/tool-graph/graph.toml", strings.ReplaceAll(files["docs/tool-graph/graph.toml"], "kind='cli'", "kind='cli'\nexecutable='other'")+second)
+	if registrations(repo, "qpdf", "qpdf") == nil {
+		t.Error("accepted another entry in place of the tool's own")
+	}
+	// A tool named as requested is found by its provider. The description names the tool or the provider.
+	write("docs/tool-graph/graph.toml", "[tool.QPDF-Tool]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'")
+	for description, want := range map[string]bool{"Inspect PDFs with qpdf": true, "Inspect PDFs with QPDF-Tool": true, "Inspect PDFs with a tool": false} {
+		write("skills/use-nicely/SKILL.md", "---\nname: use-nicely\ndescription: "+description+"\n---\n")
+		if file, err := Registered(repo, "qpdf", ""); (err == nil) != want || !want && file != GuideFile {
+			t.Errorf("description %q: %v in %q", description, err, file)
+		}
+	}
+	for k, v := range files {
+		write(k, v)
+	}
 	for _, pkg := range []string{"golang.org/x/sys/unix", "os/exec", "net/http", "github.com/pascalandy/nicely/sdk/runner", "github.com/pascalandy/nicely/sdk/wrap"} {
 		write("providers/qpdf/bypass.go", fmt.Sprintf("package qpdf\nimport alias %q\n", pkg))
 		if registrations(repo, "qpdf", "qpdf") == nil {
