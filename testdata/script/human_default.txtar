@@ -18,10 +18,17 @@ install hello
 exec ncly hello pick Ada --mood calm --left --dry-run
 cmp stdout dry-run.txt
 
-# Under --json the answer is the only output
+# Under --json the answer is the only output, and it is the answer that main gives
 exec ncly-hello pick Ada --mood calm --left --dry-run --json
-! stdout 'Dry run'
-stdout '"planned":"picked"'
+cmp stdout dry-run.json
+! stderr .
+exec ncly-hello pick Ada --mood calm --left --json
+cmp stdout done.json
+! stderr .
+
+# The line is a catalog entry: the pseudo-locale marks it as translated
+exec ncly-hello --lang en-XA pick Ada --mood calm --left --dry-run
+stdout '^⟦Dŕý ŕûñ: ñöţĥîñĝ ŵáš çĥáñĝéð\.·+⟧\n\z'
 
 # A command that printed its own text gets nothing more
 exec ncly-hello run
@@ -31,3 +38,7 @@ exec ncly-hello run
 Done.
 -- dry-run.txt --
 Dry run: nothing was changed.
+-- done.json --
+{"ok":true,"contract_version":1,"args":["Ada"],"flags":{"left":"true","mood":"calm"},"lists":{},"picked":"picked"}
+-- dry-run.json --
+{"ok":true,"contract_version":1,"args":["Ada"],"flags":{"dry-run":"true","left":"true","mood":"calm"},"lists":{},"planned":"picked"}
