@@ -26,8 +26,8 @@ answer stderr RUNTIME
 cd ..
 chmod 755 locked
 
-# A dry run names the stage and the files that cleanup leaves. It changes no entry of the folder,
-# not even one that it would remove again
+# A dry run names the stage and the files that cleanup leaves. It changes no entry of the folder
+# and no content of a file, and it creates no entry that it would remove again
 mkdir out
 exec sh before.sh
 exec ncly hello staged worker.sh --dry-run --json
@@ -47,17 +47,32 @@ exec sh check.sh
 
 -- worker.sh --
 exit 0
+-- entries.sh --
+# entries.sh lists each entry of the folder, with the checksum of each file.
+# The installed launcher of the test binary appends each call to external.log.
+for entry in * .[!.]*; do
+  [ -e "$entry" ] || continue
+  [ "$entry" = external.log ] && continue
+  if [ -f "$entry" ]; then
+    cksum "$entry" || exit 94
+  else
+    echo "$entry"
+  fi
+done
 -- before.sh --
-ls -A > out/before
+sh entries.sh > out/before || exit 94
 : > out/marker
+# A coarse clock could give the next change of the folder the time of the marker.
+sleep 1
 -- unchanged.sh --
-ls -A > out/after
-if ! cmp out/before out/after; then
-  echo "the dry run changed the folder" >&2
+sh entries.sh > out/after || exit 94
+if ! diff out/before out/after >&2; then
+  echo "the dry run changed an entry of the folder" >&2
   exit 92
 fi
 # A folder is newer than the marker once an entry of it appeared or left.
-if [ -n "$(find . -maxdepth 0 -newer out/marker)" ]; then
+newer=$(find . -maxdepth 0 -newer out/marker) || exit 94
+if [ -n "$newer" ]; then
   echo "the dry run created an entry and removed it" >&2
   exit 93
 fi
