@@ -14,16 +14,30 @@ exits 1 ncly hello staged missing.sh --json
 answer stderr RUNTIME
 ! exists cleanup.done
 
-# A dry run names the stage and the files that cleanup leaves, and writes none of them
+# Neither mode starts in a folder that accepts no new entry
+mkdir locked
+cp worker.sh locked/worker.sh
+chmod 555 locked
+cd locked
+exits 1 ncly hello staged worker.sh --dry-run --json
+answer stderr RUNTIME
+exits 1 ncly hello staged worker.sh --json
+answer stderr RUNTIME
+cd ..
+chmod 755 locked
+
+# A dry run names the stage and the files that cleanup leaves. It changes no entry of the folder,
+# not even one that it would remove again
+mkdir out
+exec sh before.sh
 exec ncly hello staged worker.sh --dry-run --json
 stdout '"stage":"\.ncly-stage-\*"'
 stdout '"writes":\["cleanup.json","cleanup.done"\]'
-! exists cleanup.json
-! exists cleanup.done
-exec sh check.sh
+exec sh unchanged.sh
+exec sh before.sh
 exec ncly hello staged worker.sh --dry-run
 stdout 'Would create a private folder named \.ncly-stage-\*, then write cleanup.json and cleanup.done\.'
-! exists cleanup.done
+exec sh unchanged.sh
 
 # The run then writes exactly these files
 exec ncly hello staged worker.sh --json
@@ -33,6 +47,20 @@ exec sh check.sh
 
 -- worker.sh --
 exit 0
+-- before.sh --
+ls -A > out/before
+: > out/marker
+-- unchanged.sh --
+ls -A > out/after
+if ! cmp out/before out/after; then
+  echo "the dry run changed the folder" >&2
+  exit 92
+fi
+# A folder is newer than the marker once an entry of it appeared or left.
+if [ -n "$(find . -maxdepth 0 -newer out/marker)" ]; then
+  echo "the dry run created an entry and removed it" >&2
+  exit 93
+fi
 -- check.sh --
 for stage in .ncly-stage-*; do
   if [ -e "$stage" ]; then
