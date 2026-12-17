@@ -35,20 +35,16 @@ func TestLiveQPDF(t *testing.T) {
 	must(t, err)
 	version := versionIn(string(versionOut))
 	jobs := []string{"inspect-page-count", "check", "rewrite-copy"}
-	variants := [][2]string{{"invalid-pdf", "check"}, {"dry-run", "rewrite-copy"}, {"occupied", "rewrite-copy"}}
 	source := "three jobs of qpdf\n"
 	put(t, filepath.Join(input, "source.txt"), source)
 	inv := versions + "[tool]\nrequested='qpdf'\npublic_name='qpdf'\nexecutable='qpdf'\nversion='" + version + "'\n"
 	inv += "[[sources]]\nid='help'\nkind='help'\nlocation='source.txt'\nrevision='" + version + "'\nsha256='" + hash([]byte(source)) + "'\n"
-	inv += "items=['source-inspect-page-count','source-check','source-rewrite-copy','source-invalid-pdf','source-dry-run','source-occupied']\n"
+	inv += "items=['source-inspect-page-count','source-check','source-rewrite-copy']\n"
 	for _, id := range jobs {
 		inv += "[[jobs]]\nid='" + id + "'\nclass='command'\ndepends_on=[]\n"
 		inv += "[[coverage]]\nid='source-" + id + "'\nsource_id='help'\nkind='operation'\nsource='" + id + "'\nflags=[]\ntarget='result'\njob='" + id + "'\n"
 	}
-	// Each variant of a job has its own assertion.
-	for _, v := range variants {
-		inv += "[[coverage]]\nid='source-" + v[0] + "'\nsource_id='help'\nkind='flag'\nsource='" + v[1] + "'\nflags=['--" + v[0] + "']\ntarget='variant'\nname='" + v[0] + "'\nassertion='" + v[0] + "'\njob='" + v[1] + "'\n"
-	}
+	// The inventory approves one ID for each job. The committed plan adds a refusal, a dry run and an occupied output.
 	put(t, filepath.Join(input, "inventory.toml"), inv)
 	sel := versions + "inventory_sha256='" + hash([]byte(inv)) + "'\nrequest='Count, check and rewrite a PDF'\n[[waves]]\nid=1\nchosen='Count, check and rewrite a PDF'\nselected=['inspect-page-count','check','rewrite-copy']\n"
 	put(t, filepath.Join(input, "selection.toml"), sel)
@@ -122,9 +118,9 @@ func TestLiveQPDF(t *testing.T) {
 	// A stored result follows the assertion when its case moves, but never follows a changed binary.
 	b := Binding{Repository: repo, Attempt: "qpdf-proof", Tool: "qpdf", Executable: "qpdf", Version: version, SelectionSHA256: hash([]byte(sel)), Required: map[string][]string{}}
 	all := full.Cases[0].Assertions
-	for _, a := range all {
-		b.Coverage = append(b.Coverage, approved(a.Job, a.ID, a.Job))
-		b.Required[a.Job] = append(b.Required[a.Job], a.ID)
+	for _, job := range jobs {
+		b.Coverage = append(b.Coverage, approved(job, job, job))
+		b.Required[job] = []string{job}
 	}
 	full.Cases[0].ID = "moved"
 	a, r := all[0], report.Receipts[0]
@@ -135,10 +131,10 @@ func TestLiveQPDF(t *testing.T) {
 	}
 	full.Cases[0].Assertions = []Assertion{a}
 	partial, err := Run(t.Context(), w, b, full)
-	if err == nil || !partial.Clean || len(partial.Receipts) != 1 || !partial.Receipts[0].Passed || len(partial.Missing) != 5 || partial.Missing[0] != "check/check" {
+	if err == nil || !partial.Clean || len(partial.Receipts) != 1 || !partial.Receipts[0].Passed || !slices.Equal(partial.Missing, []string{"check/check", "rewrite-copy/rewrite-copy"}) {
 		t.Fatalf("partial: %+v, %v", partial, err)
 	}
-	// A dry run that writes nothing cannot prove a written file.
+	// A dry run that writes nothing cannot prove a written file. An added assertion that fails blocks the proof.
 	wrong := all[4]
 	wrong.Expected.Files = map[string]File{"out.pdf": {Exists: true}}
 	full.Cases[0].Assertions = []Assertion{a, wrong}

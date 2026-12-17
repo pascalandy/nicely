@@ -47,6 +47,14 @@ func TestPreflight(t *testing.T) {
 	must(t, validate(w, b, p))
 	p.Cases[0].Assertions[0].Expected = Outcome{Exit: 2, Code: "FLAC_OUTPUT_EXISTS", Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
 	must(t, validate(w, b, p))
+	// A plan can add an assertion to a selected job, with a valid ID.
+	b, p = setup()
+	p.Cases[0].Assertions = append(p.Cases[0].Assertions, Assertion{Job: "count", ID: "refusal", Args: []string{"check", "two.pdf", "--json"}, Expected: Outcome{Exit: 2, Code: "QPDF_INVALID_PDF"}})
+	must(t, validate(w, b, p))
+	p.Cases[0].Assertions[1].ID = "Not An ID"
+	if validate(w, b, p) == nil {
+		t.Fatal("accepted an invalid assertion ID")
+	}
 	b, p = setup()
 	tests := []string{"excluded", "duplicate", "sibling", "absolute", "flag-path", "envelope", "text", "no-outcome", "refusal-without-code", "success-with-code", "refusal-with-field", "missing", "invalid-hash", "extra-flag", "wrong-job", "no-command", "file-path", "absent-prefix", "same-without-fixture", "bad-prefix"}
 	for _, test := range tests {

@@ -23,7 +23,8 @@ A changed assertion needs a new revision and a new review.
 The [qpdf plan](../../../providers/qpdf/live.json) is a full example.
 
 Each approved assertion ID of each selected job needs one assertion.
-A plan cannot add an ID to the approved scope. The runner ignores an assertion of a job outside the selection.
+A plan can add assertions to a selected job, each with its own ID, to prove a refusal or a dry run.
+An added assertion must pass like the others. The runner ignores an assertion of a job outside the selection.
 
 ## What the runner accepts
 

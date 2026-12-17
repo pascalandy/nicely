@@ -130,8 +130,9 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 		cases[c.ID] = true
 		for _, a := range c.Assertions {
 			key := a.Job + "/" + a.ID
-			if !slices.Contains(b.Required[a.Job], a.ID) || seen[key] {
-				return fmt.Errorf("%s: assertion must be unique and belong to the approved scope", key)
+			// A plan can prove more than the approved IDs of a selected job, such as a refusal or a dry run.
+			if _, selected := b.Required[a.Job]; !selected || !records.IsID(a.ID) || seen[key] {
+				return fmt.Errorf("%s: assertion must be unique and belong to a selected job", key)
 			}
 			seen[key] = true
 			if err := checkAssertion(a, p.Fixtures); err != nil {

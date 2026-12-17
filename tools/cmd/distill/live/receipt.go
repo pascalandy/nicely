@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
@@ -97,7 +96,7 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if build.Attempt != b.Attempt || r.Attempt != b.Attempt || r.Target != targetID(build) {
 		return refuse("attempt or target")
 	}
-	if !reflect.DeepEqual(r.Scope, b.Required) || r.SelectionSHA256 != b.SelectionSHA256 || !slices.Contains(b.Required[a.Job], a.ID) {
+	if !reflect.DeepEqual(r.Scope, b.Required) || r.SelectionSHA256 != b.SelectionSHA256 || len(b.Required[a.Job]) == 0 {
 		return refuse("selection")
 	}
 	if r.Revision != build.Revision || r.BinarySHA256 != build.SHA256 || r.CoreSHA256 != build.CoreSHA256 {

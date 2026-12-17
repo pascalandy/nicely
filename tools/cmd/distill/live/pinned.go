@@ -41,7 +41,7 @@ func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 }
 
 // Scoped keeps the assertions of the selected jobs, so one committed plan serves each selection.
-// An unapproved assertion of a selected job stays, and validation refuses it.
+// An added assertion of a selected job stays: it must pass like the approved ones.
 func Scoped(cases []Case, required map[string][]string) []Case {
 	var kept []Case
 	for _, c := range cases {

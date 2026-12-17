@@ -119,6 +119,14 @@ func compare(b Binding, p Plan, build workspace.Receipt, inputs map[string]strin
 			}
 		}
 	}
+	// An added assertion must pass too: a plan cannot keep a failed proof beside the required ones.
+	for _, c := range p.Cases {
+		for _, a := range c.Assertions {
+			if key := a.Job + "/" + a.ID; !passed[key] && !slices.Contains(r.Missing, key) {
+				r.Missing = append(r.Missing, key)
+			}
+		}
+	}
 	slices.Sort(r.Missing)
 	return r
 }
