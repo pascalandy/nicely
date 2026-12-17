@@ -1,6 +1,12 @@
 package live
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
+)
 
 func TestVersionProbe(t *testing.T) {
 	for manifest, want := range map[string]string{
@@ -32,6 +38,32 @@ func TestVersionProbe(t *testing.T) {
 	} {
 		if got := versionIn(text); got != want {
 			t.Errorf("%q: got %q, want %q", text, got, want)
+		}
+	}
+}
+
+func TestCheckVersion(t *testing.T) {
+	stage := t.TempDir()
+	put(t, filepath.Join(stage, "providers/tool/manifest.toml"), "[programs.tool]\nversion = '1'\n")
+	b := Binding{Tool: "tool", Executable: "tool", Version: "1.2.3"}
+	for name, script := range map[string]string{
+		"same":       "echo 'tool 1.2.3'",
+		"stderr":     "echo 'tool 1.2.3' >&2",
+		"older":      "echo 'tool 1.2'",
+		"prerelease": "echo 'tool 1.2.3-rc1'",
+		"failed":     "echo 'tool 1.2.3'; exit 3",
+		"silent":     "true",
+		"left-file":  "echo 'tool 1.2.3'; : > left",
+		"other-arg":  "[ \"$1\" = --version ] || echo 'tool 1.2.3'",
+	} {
+		w, err := workspace.Create(t.TempDir(), "first")
+		must(t, err)
+		program := filepath.Join(stage, name)
+		put(t, program, "#!/bin/sh\n"+script+"\n")
+		must(t, os.Chmod(program, 0o700))
+		err = checkVersion(t.Context(), w, b, stage, program)
+		if accepted := name == "same" || name == "stderr"; (err == nil) != accepted {
+			t.Errorf("%s: %v", name, err)
 		}
 	}
 }
