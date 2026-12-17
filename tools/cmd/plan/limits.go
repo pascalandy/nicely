@@ -64,6 +64,15 @@ var skipped = []limitRule{
 		return len(parts) == 3 && parts[0] == "providers" &&
 			(parts[2] == "intake.toml" || parts[2] == "progress.toml" || parts[2] == "manifest.toml")
 	},
+	// New inventories and saved sources must retain the complete upstream record.
+	func(c change) bool {
+		parts := strings.Split(c.path, "/")
+		if len(parts) < 3 || parts[0] != "providers" || parts[1] == "" {
+			return false
+		}
+		return len(parts) == 3 && parts[2] == "inventory.toml" && migrationDigests[c.path] == "" ||
+			len(parts) >= 4 && parts[2] == "sources"
+	},
 	// Generators own generated Go files.
 	func(c change) bool {
 		if path.Ext(c.path) != ".go" {

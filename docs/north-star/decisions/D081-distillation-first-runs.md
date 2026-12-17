@@ -29,6 +29,9 @@ The checks apply to the staged bytes or the working tree, according to the comma
 Changing an oversized file requires verification again, even if its size stays the same.
 Keep detailed migration reports outside the repository.
 
+New provider inventories and saved sources also stay whole and are exempt from the size and sentence limits.
+The pinned historical migration inventories and progress records still require their approved hashes.
+
 **Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
 
 **Revised by.** [D082](D082-distill-without-questions.md), whose `Consent` line gives the agreement of the third rule in the prompt.

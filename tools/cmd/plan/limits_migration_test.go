@@ -64,7 +64,7 @@ func TestLimitsMigration(t *testing.T) {
 	assertLimits(t, root, want, "--base", "HEAD")
 	limitsTestGit(t, root, "add", ".")
 	assertLimits(t, root, want)
-	for _, name := range []string{"providers/other/inventory.toml", "providers/qpdf/client/inventory.toml", "providers/qpdf/migration.json", "providers/qpdf/selection.toml", "providers/qpdf/source-progress.toml", "providers/ffmpeg/inventory.toml"} {
+	for _, name := range []string{"providers/qpdf/client/inventory.toml", "providers/qpdf/migration.json", "providers/qpdf/selection.toml", "providers/qpdf/source-progress.toml", "providers/ffmpeg/inventory.toml"} {
 		r := limitsRepository(t, nil)
 		write(t, filepath.Join(r, name), files["providers/qpdf/inventory.toml"])
 		limitsTestGit(t, r, "add", ".")
