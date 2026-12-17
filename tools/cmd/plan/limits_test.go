@@ -66,13 +66,16 @@ func TestLimits(t *testing.T) {
 func TestLimitsSavedSources(t *testing.T) {
 	long := strings.Repeat("word ", 25) + "last.\n"
 	large := strings.Repeat("x", 10001)
-	inventory := "[[sources]]\nlocation = \"sources/manual.md\"\n[[sources]]\nlocation = \"sources/manual/page.md\"\n"
+	inventory := "[[sources]]\nlocation = \"sources/manual.md\"\n[[sources]]\nlocation = \"sources/manual/page.md\"\n" +
+		"[[sources]]\nlocation = \"help.txt\"\n"
 	cases := []struct {
 		name, file string
 		want       []string
 	}{
 		{"declared", "providers/flac/sources/manual.md", nil},
 		{"declared and nested", "providers/flac/sources/manual/page.md", nil},
+		{"declared beside the inventory", "providers/flac/help.txt", nil},
+		{"undeclared beside the inventory", "providers/flac/notes.txt", []string{"providers/flac/notes.txt holds"}},
 		{"undeclared", "providers/flac/sources/notes.md", []string{"providers/flac/sources/notes.md holds", "26 words"}},
 		{"undeclared code", "providers/flac/sources/extra.go", []string{"providers/flac/sources/extra.go holds"}},
 		{"without an inventory", "providers/orphan/sources/manual.md", []string{"providers/orphan/sources/manual.md holds", "26 words"}},
@@ -97,6 +100,14 @@ func TestLimitsSavedSources(t *testing.T) {
 	assertLimits(t, root, []string{"providers/flac/sources/manual.md holds"})
 	limitsTestGit(t, root, "add", ".")
 	assertLimits(t, root, nil)
+	// The check of the working tree reads the inventory of the working tree, whatever is staged.
+	write(t, filepath.Join(root, "providers/flac/inventory.toml"), "sources = []\n")
+	assertLimits(t, root, nil)
+	assertLimits(t, root, []string{"providers/flac/sources/manual.md holds"}, "--base", "HEAD")
+	limitsTestGit(t, root, "add", ".")
+	write(t, filepath.Join(root, "providers/flac/inventory.toml"), inventory)
+	assertLimits(t, root, []string{"providers/flac/sources/manual.md holds"})
+	assertLimits(t, root, nil, "--base", "HEAD")
 }
 
 func limitsRepository(t *testing.T, files map[string]string) string {

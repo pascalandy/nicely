@@ -109,13 +109,13 @@ const sizeFix = `Split each file in its own commit, with no change of behavior, 
 - Markdown: move whole sections to files in a folder named after the file, such as contract/ for contract.md. Keep the opening in the file, and link each moved section. ` + "`just test`" + ` lists the links to fix
 Do not delete comments or text to make room.`
 
-// savedSource exempts a file of a sources folder that the inventory of its provider declares.
-// The inventory pins each declared source by its hash. Any other file there keeps the limits.
+// savedSource exempts a file that the inventory of its provider declares as a saved source.
+// The inventory pins each declared source by its hash. Any other file keeps the limits.
 // The inventory comes from where the checked bytes come from: the working tree, or the index.
 func savedSource(root string, worktree bool) limitRule {
 	return func(c change) bool {
 		parts := strings.Split(c.path, "/")
-		if len(parts) < 4 || parts[0] != "providers" || parts[2] != "sources" {
+		if len(parts) < 3 || parts[0] != "providers" {
 			return false
 		}
 		name := path.Join("providers", parts[1], "inventory.toml")
