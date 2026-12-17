@@ -1,14 +1,10 @@
 package command
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
-	"slices"
-	"strings"
 	"sync"
 	"sync/atomic"
 
@@ -63,38 +59,14 @@ func (o *Output) File() *os.File {
 // the file and may have written to it.
 func (o *Output) Used() bool { return o.used.Load() }
 
-// Done returns the text that a successful command prints for a person when
-// its handler printed none. One line says whether the command ran or only
-// planned. Each plain key of the data follows, in the order of the names.
-// Lists and objects stay in the JSON answer.
-func Done(p *i18n.Printer, dryRun bool, data any) string {
-	key := "answer.done"
+// Done returns the line that a successful command prints for a person when
+// its handler printed none. It says whether the command ran or only planned.
+// The data stays in the JSON answer: its keys are not words for a person.
+func Done(p *i18n.Printer, dryRun bool) string {
 	if dryRun {
-		key = "answer.dry_run"
+		return p.T("answer.dry_run") + "\n"
 	}
-	lines := []string{p.T(key)}
-	raw, err := json.Marshal(data)
-	if err != nil {
-		return lines[0] + "\n"
-	}
-	d := json.NewDecoder(bytes.NewReader(raw))
-	d.UseNumber()
-	var keys map[string]any
-	if d.Decode(&keys) != nil {
-		return lines[0] + "\n"
-	}
-	names := make([]string, 0, len(keys))
-	for name := range keys {
-		names = append(names, name)
-	}
-	slices.Sort(names)
-	for _, name := range names {
-		switch v := keys[name].(type) {
-		case string, bool, json.Number:
-			lines = append(lines, fmt.Sprintf("%s: %v", name, v))
-		}
-	}
-	return strings.Join(lines, "\n") + "\n"
+	return p.T("answer.done") + "\n"
 }
 
 // Err returns the first write error, or nil.

@@ -56,7 +56,7 @@ An undeclared service gets `RUNTIME`, because core never passes its key. `Main` 
 - `report`: in human mode, the handler writes its report to `Stdout`. With `--json`, the SDK prints the findings from the outcome's data on stdout, in an answer without `errors`, as [Output](output.md) says. In both modes, the handler returns its findings in that data, and sets the outcome's `HumanNeeded` when a finding needs a human, which makes the exit code 78 instead of 0, and `ok` false with `--json`. Core's doctor uses the same outcome
 - `text`: the handler writes its text to `Stdout`, whatever `--json` says
 
-In human mode, a command of another kind that succeeds and writes nothing gets a default line, then the plain keys of its data.
+In human mode, a command of another kind that succeeds and writes nothing gets one default line. Its data stays in the JSON answer.
 
 A failure of the command itself prints as an ordinary failure for every kind: the error block, or the answer on stderr with `--json`. On Ctrl-C or SIGTERM, the SDK ends `ctx`, stops the provider's programs as [Programs that ncly runs](programs-that-ncly-runs.md) defines, and sets the outcome's signal. So a handler returns what it has. A handler that has not returned once the 15 seconds of cleanup and the 2 seconds of the drain limit have passed, the time that the SIGKILL of cleanup gives its programs to end, gets no more time: the SDK answers `INTERRUPTED` or `TERMINATED` alone and exits. Under `ncly`, core's own 15 seconds govern, and either path gives the same answer, because both carry the signal's code and no data key. Run directly, `ncly-<slug>` parses global flags and ordinary syntax relative to its provider root.
 Canonical arguments are a subset of that syntax.

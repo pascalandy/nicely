@@ -1,12 +1,12 @@
 # A handler that prints nothing still tells a person what the command did. The Go
-# fixture's hello pick only returns its keys: the SDK prints one line, then each plain key.
-# A list or an object, such as args or flags, stays in the JSON answer.
+# fixture's hello pick only returns its keys: the SDK prints one line. The keys stay in the
+# JSON answer, because their names are not words for a person.
 exec ncly-hello pick Ada --mood calm --left
 cmp stdout done.txt
 ! stderr .
 exists picked
 
-# A dry run says so, and it names what the handler planned
+# A dry run says so
 rm picked
 exec ncly-hello pick Ada --mood calm --left --dry-run
 cmp stdout dry-run.txt
@@ -29,7 +29,5 @@ exec ncly-hello run
 
 -- done.txt --
 Done.
-picked: picked
 -- dry-run.txt --
 Dry run: nothing was changed.
-planned: picked
