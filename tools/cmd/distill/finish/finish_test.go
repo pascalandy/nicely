@@ -79,6 +79,7 @@ func TestPriorWave(t *testing.T) {
 				t.Helper()
 				cmd := exec.Command("git", args...)
 				cmd.Dir = repo
+				cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + repo, "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull}
 				out, err := cmd.CombinedOutput()
 				if err != nil {
 					t.Fatalf("git %v: %s: %v", args, out, err)
@@ -96,7 +97,7 @@ func TestPriorWave(t *testing.T) {
 				}
 				git("add", "providers/qpdf/progress.toml")
 			}
-			git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate", "--allow-empty")
+			git("-c", "core.hooksPath="+os.DevNull, "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate", "--allow-empty")
 			revision := git("rev-parse", "HEAD")
 			err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1"}, live.Plan{Build: workspace.Build{Revision: revision}}, frozen)
 			if err == nil || !strings.Contains(err.Error(), tc.want) {

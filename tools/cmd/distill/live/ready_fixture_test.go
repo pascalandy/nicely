@@ -23,9 +23,10 @@ func readyFixture(t *testing.T, source, dir, progress string) string {
 	}
 	path := filepath.Join(dir, "providers/qpdf/progress.toml")
 	must(t, os.WriteFile(path, []byte(progress), 0o600))
-	for _, args := range [][]string{{"init", "-q"}, {"add", "."}, {"-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate"}} {
+	for _, args := range [][]string{{"init", "-q"}, {"add", "."}, {"-c", "core.hooksPath=" + os.DevNull, "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate"}} {
 		cmd := exec.CommandContext(t.Context(), "git", args...)
 		cmd.Dir = dir
+		cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + dir, "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull}
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("prepare fixture: %s: %v", out, err)
 		}
