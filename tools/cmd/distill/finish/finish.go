@@ -96,6 +96,9 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 	if err := progressCheck(frozen, progress, b.Version); err != nil {
 		return err
 	}
+	if err := candidateProgress(b.Repository, b.Tool, p.Build.Revision, frozen, progress); err != nil {
+		return err
+	}
 	if entries, err := os.ReadDir(w.Target()); err != nil || len(entries) != 0 {
 		return fmt.Errorf("target is dirty or absent. Restore the empty owned target")
 	}

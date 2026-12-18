@@ -47,4 +47,3 @@ Moving an assertion preserves its ID. A different behavior requires a new execut
 Reuse requires the same attempt, scope, assertion semantics, relevant inputs, tool version, and verified artifact fingerprints.
 The receipt for the new revision identifies the earlier receipt and explains why its result still applies.
 Any uncertainty requires a fresh live test. Reuse never transfers a review to a different revision.
-
