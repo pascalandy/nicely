@@ -90,7 +90,7 @@ No event permits a sixth review.
 `just distill finish <tool> --workspace <dir>` returns exit 0 only for `ready`.
 It checks `records/progress.toml`, the candidate progress in the reviewed revision, and the last complete report identified by `live-report.sha256`.
 It reads the candidate selection, fingerprint, inventory, and sources from that revision and validates them as `distill check` does.
-Delivered candidate records and sources must be regular files.
+Delivered candidate records and sources must be regular files, in plain folders: no link and no other repository stands on their path.
 The candidate selection fingerprint must match the workspace selection fingerprint.
 Both records must pass the frozen selection, wave, and selected tool version checks.
 Each selected job must have the same status in both records. A missing or differing candidate row prevents `ready`.

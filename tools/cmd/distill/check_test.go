@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
 
 func TestAllProviderRecords(t *testing.T) {
@@ -177,6 +179,36 @@ flags=[]
 	for _, name := range []string{"../example", "unknown", "."} {
 		if _, err := checkProviders(parent, name); err == nil {
 			t.Fatalf("accepted %q", name)
+		}
+	}
+}
+
+// A file below a link or below another repository is no file of the candidate: git stores none there.
+func TestRegularFilesRefuseForeignFolders(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"plain/deep/file.txt", "other/file.txt", "other/.git/HEAD"} {
+		if err := os.MkdirAll(filepath.Join(dir, filepath.Dir(name)), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("content"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink("plain", filepath.Join(dir, "linked")); err != nil {
+		t.Fatal(err)
+	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = root.Close() }()
+	files := regularFiles{root}
+	if data, err := files.ReadFile("plain/deep/file.txt"); err != nil || string(data) != "content" {
+		t.Fatalf("plain folders: %q, %v", data, err)
+	}
+	for _, name := range []string{"linked/deep/file.txt", "other/file.txt"} {
+		if _, err := files.ReadFile(name); !errors.Is(err, records.ErrRegularFile) {
+			t.Errorf("%s: read a file that git does not store there: %v", name, err)
 		}
 	}
 }

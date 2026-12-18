@@ -15,6 +15,19 @@ type regularFiles struct{ root *os.Root }
 
 func (f regularFiles) Open(name string) (fs.File, error) { return f.root.Open(name) }
 func (f regularFiles) ReadFile(name string) ([]byte, error) {
+	// Git stores no file below a link or below another repository, so each folder on the way is a plain folder.
+	for i, r := range name {
+		if r != '/' {
+			continue
+		}
+		folder, err := f.root.Lstat(name[:i])
+		if err != nil {
+			return nil, err
+		}
+		if _, err := f.root.Lstat(name[:i] + "/.git"); !folder.IsDir() || err == nil {
+			return nil, fmt.Errorf("%s: %w", name, records.ErrRegularFile)
+		}
+	}
 	info, err := f.root.Lstat(name)
 	if err != nil {
 		return nil, err
