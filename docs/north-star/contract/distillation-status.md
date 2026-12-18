@@ -91,7 +91,7 @@ The example omits those fields to keep the 67 selected IDs out of the listing.
 |---|---|
 | `tool`, `wave` | Public name and positive wave ID under consideration |
 | `selected`, `expected` | Distinct selected IDs through this wave, including earlier waves, and their count |
-| `tested` | Number of those IDs with [current evidence](distillation-verdict.md#live-evidence). Additional rows earn no credit |
+| `tested` | Number of those IDs with [current evidence](distillation-verdict/live-evidence.md). Additional rows earn no credit |
 | `missing` | Selected IDs with an absent row, lost wave assignment or missing implementation |
 | `blocked` | Obstacles with the affected job when applicable, the cause, the responsible actor and the required action |
 | `phase` | First unmet [attempt phase](distillation-verdict.md#attempt-phases), subject to the stop and block rules |

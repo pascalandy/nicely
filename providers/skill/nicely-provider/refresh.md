@@ -16,7 +16,7 @@ Use one pull request per provider only with separate permission to publish.
    Leave each new job `missing` outside every wave.
    Keep removed rows and their history until the human decides.
    Never change the selection during a refresh.
-5. Check [live evidence](../../../docs/north-star/contract/distillation-verdict.md#live-evidence) for the candidate on the owned target.
+5. Check [live evidence](../../../docs/north-star/contract/distillation-verdict/live-evidence.md) for the candidate on the owned target.
    Retain historical results for their tested versions.
    A different tool version needs its own passing receipts, even for unchanged operations.
    Repeat the comparison with those receipts.

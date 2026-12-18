@@ -1,7 +1,7 @@
 # Distillation live plan
 
 What can an author prove with `just distill live`, and how?
-The author writes a plan. The runner decides what earns a [receipt](distillation-verdict.md#live-evidence).
+The author writes a plan. The runner decides what earns a [receipt](distillation-verdict/live-evidence.md).
 
 ## Plan
 
