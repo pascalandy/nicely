@@ -62,13 +62,15 @@ var reviewCases = map[string]reviewCase{
 // reviewExempt holds each check that runs a command which this test cannot
 // run on a planted provider, with the reason.
 var reviewExempt = map[string]string{
-	"The provider stays in its folder": "it reads the history of a branch with git",
-	"Describe answers":                 "it runs an installed ncly",
-	"Programs can be installed":        "it runs an installed ncly",
-	"A clean PATH fails with a fix":    "it runs an installed ncly",
-	"The skill teaches when":           "it runs an installed ncly",
-	"The checks stay offline":          "it runs just check of the checkout",
-	"The live tests pass":              "it calls the test target of the tool",
+	"The provider stays in its folder":   "it reads the history of a branch with git",
+	"Describe answers":                   "it runs an installed ncly",
+	"Programs can be installed":          "it runs an installed ncly",
+	"A clean PATH fails with a fix":      "it runs an installed ncly",
+	"The skill teaches when":             "it runs an installed ncly",
+	"The checks stay offline":            "it runs just check of the checkout",
+	"The live tests pass":                "it calls the test target of the tool",
+	"Human output and dry-run readiness": "it runs an installed ncly and a selected upstream program",
+	"Offline tests actually execute":     "it runs the candidate provider's Go tests",
 }
 
 var (
@@ -90,6 +92,14 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if !strings.Contains(string(review), "[client and errors](review/client-errors.md)") {
+		t.Fatal("review.md does not link the client and errors checks")
+	}
+	clientReview, err := os.ReadFile(filepath.Join("nicely-provider", "review", "client-errors.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	review = append(review, clientReview...)
 	planted, err := filepath.Abs(filepath.Join("testdata", "review"))
 	if err != nil {
 		t.Fatal(err)

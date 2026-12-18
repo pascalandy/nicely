@@ -30,24 +30,13 @@ Use the manual [coverage queries](review/jobs.md) only for legacy records.
 - **Own codes carry the prefix.** Run `rg -n '^code\s*=' $P/manifest.toml`. Expect each code to start with the uppercase name of the tool and `_`
 - **The provider stays in its folder.** Run `git diff --stat origin/main...HEAD -- . ":!$P"`. Expect only registration files, such as `scripts/install.sh`, each with a reason
 
-## 2. One client
+## 2 and 3. One client and errors
 
-- **No call outside the client.** Run `rg -n 'net/http|exec\.Command|sdk/(wrap|runner)|fetch\(|HttpClient|ChildProcess|child_process|Command\.make' $P --glob '!<client>'`. Expect no hit
-- **The client is complete.** Read the client. Expect a client generated from the OpenAPI document of `$P/intake.toml`, or one function per `command` and `internal` row that is `implemented` or `tested`
-- **Answers are typed.** Read the decoding of each answer. Expect a typed value, and `RUNTIME` for a missing or malformed field. Run `rg -n 'as unknown as|as any|: any\b' $P`. Expect no hit
-
-## 3. Errors
-
-- **The map lives in the client.** Run `rg -n 'StatusCode|\.status\b|[Ee]xit[Cc]ode|[Ss]tderr' $P --glob '!<client>'`. Expect no hit outside the tests
-- **No match on free text at a call site.** Run `rg -n 'strings\.(Contains|HasPrefix|HasSuffix|EqualFold)\(|regexp\.|\.includes\(|\.match\(|RegExp|startsWith\(' $P`. Expect error matches only in the one table of stderr patterns in the client
-- **No exit passes through.** Read the exit mapping of the client. Expect a last branch that answers `RUNTIME` with exit 1
-- **Each map row has evidence.** Read the error map. Expect each row to cite an intake fact or a live test
-- **Each cited fact holds.** For each intake fact that the client or the error map uses, open its source at its revision. Expect the statement there. An `inference` on the shape of an answer needs a live test first
-- **Each own code is declared and tested.** Run `rg -o '<TOOL>_[A-Z0-9_]+' $P | sort -u`, with the uppercase name of the tool. Expect the same set in the code, in `[[errors]]` or `[[warnings]]` of the manifest, and in the tests
-- **Exit 75 keeps retry safety.** Run `rg -n -i '\b75\b|temporary' $P`. Expect each hit to prove that no paid request started, and that each effect is safe to repeat
+Follow every check in [client and errors](review/client-errors.md).
 
 ## 4. Manifest and commands
 
+- **Human output and dry-run readiness.** Select a call that needs the upstream program. Unset `NCLY_JSON`. Run `ncly <tool> <command>` with valid inputs, then with `--dry-run`, both without `--json`. Expect non-empty stdout text and no JSON envelope. With an empty `PATH`, run the same dry run using the absolute path to `ncly`. Expect `PREREQ_MISSING` and exit 78
 - **Describe answers.** Run `ncly describe <tool> --json`. Expect exit 0
 - **Each command declares itself.** Read each executable `[[commands]]` of `$P/manifest.toml`. Expect its `effects`, its result schema unless the result is `text`, and `requires.keys` for each key that the client reads
 - **A dry run changes nothing.** For each command that writes or bills, run it with `--dry-run --json` on the test target. Expect `pending_checks` in the answer, and the same test target before and after
@@ -72,6 +61,7 @@ See [prerequisites](prerequisites.md).
 
 See [effects](effects.md) and [gaps](gaps.md).
 
+- **Intake constraints bind fixes.** Read every inference and experiment in `$P/intake.toml` before suggesting an upstream flag or rejecting a warning. Test each malformed-input gap named there in both `--dry-run` and real execution
 - **A create never runs twice.** Read each command that creates an entity in a tool with the `create-repeats` gap. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`
 - **A bill or partial work is recorded.** Read each command that bills or can leave reusable partial work. Expect `modes.recorded`, and a `paid` step for each request that may bill
 - **A delete or an overwrite needs a confirmation.** Run `rg -n -i 'delete|remove|overwrite|replace|purge' $P/manifest.toml`. Expect a `force` flag on each such command. Expect a test in non-interactive mode without it that asserts `CONFIRMATION_REQUIRED` and exit 2
@@ -86,6 +76,7 @@ See [effects](effects.md) and [gaps](gaps.md).
 
 ## 8. Live tests
 
+- **Offline tests actually execute.** Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `go test -v -count=1 ./$P/...`. Expect the provider check to run. Expect at least one unskipped test for each own error code and its exit
 - **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Expect each assertion of `$P/live.json` to show its job. Require a passing result per job and a second page for paging. Reject skips
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
