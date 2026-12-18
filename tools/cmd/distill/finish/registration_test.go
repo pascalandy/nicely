@@ -1,0 +1,81 @@
+package finish
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestRegistration(t *testing.T) {
+	repo := t.TempDir()
+	files := map[string]string{"docs/tool-graph/graph.toml": "[tool.qpdf]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'", "skills/use-nicely/SKILL.md": "---\nname: use-nicely\ndescription: Inspect PDFs with qpdf\n---\n", "providers/qpdf/client/main.go": "package client\nimport \"os/exec\"\n", "providers/qpdf/app.go": "package qpdf\nimport \"github.com/pascalandy/nicely/providers/qpdf/client\"\n"}
+	write := func(name, value string) {
+		path := filepath.Join(repo, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(value), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for k, v := range files {
+		write(k, v)
+	}
+	if err := registrations(repo, "qpdf", "qpdf"); err != nil {
+		t.Fatal(err)
+	}
+	for k, v := range files {
+		write(k, "")
+		if registrations(repo, "qpdf", "qpdf") == nil {
+			t.Errorf("accepted missing %s", k)
+		}
+		write(k, v)
+	}
+	for _, change := range []struct{ path, from, to string }{
+		{"docs/tool-graph/graph.toml", "kind='cli'", "kind='library'"},
+		{"docs/tool-graph/graph.toml", "kind='cli'", "kind='cli'\nexecutable='other'"},
+		{"skills/use-nicely/SKILL.md", "Inspect PDFs with qpdf", "qpdf"},
+	} {
+		original := files[change.path]
+		write(change.path, strings.ReplaceAll(original, change.from, change.to))
+		if registrations(repo, "qpdf", "qpdf") == nil {
+			t.Errorf("accepted invalid registration %s", change.to)
+		}
+		write(change.path, original)
+	}
+	// The entry named as the tool decides alone, so another entry of the provider cannot replace it.
+	second := "\n[tool.Other]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'\nexecutable='qpdf'"
+	write("docs/tool-graph/graph.toml", strings.ReplaceAll(files["docs/tool-graph/graph.toml"], "kind='cli'", "kind='cli'\nexecutable='other'")+second)
+	if registrations(repo, "qpdf", "qpdf") == nil {
+		t.Error("accepted another entry in place of the tool's own")
+	}
+	// A tool named as requested is found by its provider, and its executable still counts.
+	write("docs/tool-graph/graph.toml", "[tool.QPDF-Tool]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'\nexecutable='other'")
+	if file, err := Registered(repo, "qpdf", "qpdf"); err == nil || file != GraphFile {
+		t.Errorf("accepted another executable: %v in %q", err, file)
+	}
+	if _, err := Registered(repo, "qpdf", "other"); err != nil {
+		t.Error(err)
+	}
+	// The description names the tool, by its public name or by its name in the graph, with a qpdf job.
+	for description, want := range map[string]bool{
+		"Inspect PDFs with qpdf": true, "Inspect PDFs with QPDF-Tool": true,
+		"Inspect PDFs with a tool": false, "Merge files with qpdf": false,
+	} {
+		write("skills/use-nicely/SKILL.md", "---\nname: use-nicely\ndescription: "+description+"\n---\n")
+		if file, err := Registered(repo, "qpdf", ""); (err == nil) != want || !want && file != GuideFile {
+			t.Errorf("description %q: %v in %q", description, err, file)
+		}
+	}
+	for k, v := range files {
+		write(k, v)
+	}
+	for _, pkg := range []string{"golang.org/x/sys/unix", "os/exec", "net/http", "github.com/pascalandy/nicely/sdk/runner", "github.com/pascalandy/nicely/sdk/wrap"} {
+		write("providers/qpdf/bypass.go", fmt.Sprintf("package qpdf\nimport alias %q\n", pkg))
+		if registrations(repo, "qpdf", "qpdf") == nil {
+			t.Errorf("accepted bypass via %s", pkg)
+		}
+	}
+}
