@@ -1,6 +1,7 @@
 package sandbox
 
 import (
+	"context"
 	"crypto/sha256"
 	"net/http"
 	"net/http/httptest"
@@ -102,6 +103,15 @@ done
 	}
 	if _, err := os.Lstat(filepath.Join(curl.root, "service.sock")); !os.IsNotExist(err) {
 		t.Fatalf("service socket remains after run: %v", err)
+	}
+	// A run that ends before the server takes its listener still removes the socket.
+	stopped, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := curl.Run(stopped, handler, "true"); err == nil {
+		t.Fatal("a cancelled run succeeded")
+	}
+	if _, err := os.Lstat(filepath.Join(curl.root, "service.sock")); !os.IsNotExist(err) {
+		t.Fatalf("service socket remains after a cancelled run: %v", err)
 	}
 	if string(read(t, canary)) != "original" {
 		t.Fatal("regular installation changed")

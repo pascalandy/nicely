@@ -54,6 +54,9 @@ func (t *Trial) Run(ctx context.Context, service http.Handler, program string, a
 		if err != nil {
 			return nil, err
 		}
+		// The server closes only a listener that it already serves, and a short run can end before that.
+		// Closing it here removes the socket while the descriptor path still resolves.
+		defer func() { _ = listener.Close() }()
 		server := &http.Server{Handler: service}
 		defer func() { _ = server.Close() }()
 		go func() { _ = server.Serve(listener) }()
