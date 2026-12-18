@@ -36,7 +36,7 @@ Follow every check in [client and errors](review/client-errors.md).
 
 ## 4. Manifest and commands
 
-- **Human output and dry-run readiness.** Select a command that needs a program and supports `--dry-run`. Without one, record that and skip this check. Unset `NCLY_JSON`. Run `ncly <tool> <command> --dry-run` with valid inputs. Expect non-empty text on stdout and no JSON envelope. With an empty `PATH`, run the same dry run through the absolute path of `ncly`. Expect `PREREQ_MISSING` and exit 78. Then run the same call without `--dry-run`, on the authorized test target. Expect non-empty text on stdout
+- **Human output and dry-run readiness.** Select a command that needs a program and supports `--dry-run`. Without one, record that and skip this check. Unset `NCLY_JSON`. Run `ncly <tool> <command> --dry-run` with valid inputs. Expect non-empty text on stdout and no JSON envelope. With an empty `PATH`, run the same dry run through the absolute path of `ncly`. Expect `PREREQ_MISSING` and exit 78. When a real call is authorized, run the same call without `--dry-run` on its test target, with inputs whose result is not empty. Expect non-empty text on stdout. Without that authorization, record that part as unverified
 - **Describe answers.** Run `ncly describe <tool> --json`. Expect exit 0
 - **Each command declares itself.** Read each executable `[[commands]]` of `$P/manifest.toml`. Expect its `effects`, its result schema unless the result is `text`, and `requires.keys` for each key that the client reads
 - **A dry run changes nothing.** For each command that writes or bills, run it with `--dry-run --json` on the test target. Expect `pending_checks` in the answer, and the same test target before and after
@@ -61,7 +61,7 @@ See [prerequisites](prerequisites.md).
 
 See [effects](effects.md) and [gaps](gaps.md).
 
-- **Intake constraints bind fixes.** Read every inference and experiment in `$P/intake.toml` before suggesting an upstream flag or rejecting a warning. For each malformed input that the intake says a selected job must refuse, run the dry run, then the real call. Expect the same declared error code and its exit from both. Skip a gap of a `blocked` or `out-of-scope` row
+- **Intake constraints bind fixes.** Read every inference and experiment in `$P/intake.toml` before suggesting an upstream flag or rejecting a warning. For each malformed input that the intake says a selected job must refuse, run the real call. Run its dry run first when the command supports one. Expect the same declared error code and its exit from each. Skip a gap of a `blocked` or `out-of-scope` row
 - **A create never runs twice.** Read each command that creates an entity in a tool with the `create-repeats` gap. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`
 - **A bill or partial work is recorded.** Read each command that bills or can leave reusable partial work. Expect `modes.recorded`, and a `paid` step for each request that may bill
 - **A delete or an overwrite needs a confirmation.** Run `rg -n -i 'delete|remove|overwrite|replace|purge' $P/manifest.toml`. Expect a `force` flag on each such command. Expect a test in non-interactive mode without it that asserts `CONFIRMATION_REQUIRED` and exit 2
