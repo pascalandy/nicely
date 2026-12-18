@@ -46,3 +46,20 @@ func TestCommittedPlans(t *testing.T) {
 		}
 	}
 }
+
+func TestPlanIsOneValue(t *testing.T) {
+	const plan = `{"Cases":[{"ID":"a","Assertions":[]}]}`
+	if _, cases, err := decodePlan([]byte(plan + "\n")); err != nil || len(cases) != 1 {
+		t.Fatalf("refused a plan: %v", err)
+	}
+	for _, more := range []string{"garbage", `{"Cases":[]}`, "[]", `"x"`} {
+		if _, _, err := decodePlan([]byte(plan + more)); err == nil {
+			t.Errorf("accepted content after the plan: %s", more)
+		}
+	}
+	for _, bad := range []string{"", "{", `{"Other":1}`} {
+		if _, _, err := decodePlan([]byte(bad)); err == nil {
+			t.Errorf("accepted %q", bad)
+		}
+	}
+}

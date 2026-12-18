@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"regexp"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
@@ -42,6 +43,10 @@ func decodePlan(data []byte) (map[string][]byte, []Case, error) {
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
 	err := decoder.Decode(&pinned)
+	// One JSON value is the whole file: text after it would hide from every reader.
+	if err == nil && decoder.Decode(&struct{}{}) != io.EOF {
+		err = fmt.Errorf("unexpected content after the plan")
+	}
 	return pinned.Fixtures, pinned.Cases, err
 }
 
