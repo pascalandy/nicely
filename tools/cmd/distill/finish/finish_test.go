@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
@@ -46,27 +47,58 @@ func TestPriorWave(t *testing.T) {
 			t.Fatalf("wanted %q, got %v", tc.want, err)
 		}
 	}
-	w, err := workspace.Create(t.TempDir(), "attempt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Mkdir(filepath.Join(w.Dir(), "records"), 0o700); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(w.Dir(), "records/progress.toml"), []byte(progress), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	repo, err := filepath.Abs("../../../..")
-	if err != nil {
-		t.Fatal(err)
-	}
-	head, err := exec.Command("git", "-C", repo, "rev-parse", "HEAD").Output()
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1"}, live.Plan{Build: workspace.Build{Revision: strings.TrimSpace(string(head))}}, frozen)
-	if err == nil || !strings.Contains(err.Error(), "check") || !strings.Contains(err.Error(), "implemented") || !strings.Contains(err.Error(), "tested") {
-		t.Fatalf("expected candidate/workspace status mismatch, got %v", err)
+	for _, tc := range []struct {
+		name, candidate, want string
+	}{
+		{"matching", progress, "missing live proof"},
+		{"status", strings.Replace(progress, "status='tested'", "status='implemented'", 1), "candidate status implemented differs from workspace status tested"},
+		{"missing row", strings.Replace(progress, rows[:strings.Index(rows, "[[jobs]]\nid=\"last\"")], "", 1), "candidate status missing row"},
+		{"missing record", "", "restore the progress record"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			base := testutil.TempDir(t)
+			w, err := workspace.Create(base, "attempt")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Mkdir(filepath.Join(w.Dir(), "records"), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(w.Dir(), "records/progress.toml"), []byte(progress), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			repo := filepath.Join(base, "candidate")
+			if err := os.Mkdir(repo, 0o700); err != nil {
+				t.Fatal(err)
+			}
+			git := func(args ...string) string {
+				t.Helper()
+				cmd := exec.Command("git", args...)
+				cmd.Dir = repo
+				out, err := cmd.CombinedOutput()
+				if err != nil {
+					t.Fatalf("git %v: %s: %v", args, out, err)
+				}
+				return strings.TrimSpace(string(out))
+			}
+			git("init", "-q")
+			if tc.candidate != "" {
+				path := filepath.Join(repo, "providers/qpdf/progress.toml")
+				if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(path, []byte(tc.candidate), 0o600); err != nil {
+					t.Fatal(err)
+				}
+				git("add", "providers/qpdf/progress.toml")
+			}
+			git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate", "--allow-empty")
+			revision := git("rev-parse", "HEAD")
+			err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1"}, live.Plan{Build: workspace.Build{Revision: revision}}, frozen)
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("wanted %q, got %v", tc.want, err)
+			}
+		})
 	}
 }
 
