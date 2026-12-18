@@ -253,6 +253,10 @@ func providerFile(parts []string) (string, bool) {
 	if len(parts) < 3 || parts[0] != "providers" || parts[1] == "skill" {
 		return "", false
 	}
+	// An attributes file changes how git reads other files, so no provider package answers for it.
+	if parts[len(parts)-1] == ".gitattributes" {
+		return "", false
+	}
 	if i := slices.Index(parts, "testdata"); i >= 2 && i < len(parts)-1 {
 		return strings.Join(parts[:i], "/"), true
 	}
