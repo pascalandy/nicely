@@ -3,6 +3,7 @@ package selection
 
 import (
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io/fs"
 	"slices"
@@ -26,6 +27,22 @@ type Frozen struct {
 	order    []string
 	waves    []records.Wave
 }
+
+// FreezePinned reads the candidate's independent decision fingerprint and validates its files.
+func FreezePinned(files fs.FS) (*Frozen, []records.Diagnostic) {
+	pin, err := fs.ReadFile(files, "selection.sha256")
+	if err != nil {
+		message := "cannot read decision fingerprint"
+		if errors.Is(err, fs.ErrNotExist) {
+			message = "missing independent decision fingerprint"
+		}
+		return nil, []records.Diagnostic{{File: "selection.sha256", Field: "selection", Message: message}}
+	}
+	return Freeze(files, strings.TrimSpace(string(pin)))
+}
+
+// Digest returns the independently pinned selection fingerprint.
+func (f *Frozen) Digest() string { return f.digest }
 
 // Freeze reads provider-relative files. The caller supplies the decision digest from outside mutable progress.
 func Freeze(files fs.FS, approvedSHA256 string) (*Frozen, []records.Diagnostic) {

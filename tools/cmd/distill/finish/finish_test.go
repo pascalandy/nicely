@@ -58,6 +58,11 @@ func TestPriorWave(t *testing.T) {
 		{"selection", strings.Replace(progress, pin, strings.Repeat("b", 64), 1), "selection_sha256", []string{"correct"}},
 		{"wrong wave", strings.Replace(progress, "wave=1", "wave=2", 1), "check", []string{"wave", "correct"}},
 		{"old version", strings.Replace(progress, "tool_version='1'", "tool_version='old'", 1), "check", []string{"tool_version", "repeat"}},
+		{"missing selection", progress, "selection.toml", nil},
+		{"missing pin", progress, "selection.sha256", nil},
+		{"different selection", progress, "selection.sha256", nil},
+		{"changed inventory", progress, "inventory", nil},
+		{"changed source", progress, "inventory.toml", []string{"sources[0].sha256"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			base := testutil.TempDir(t)
@@ -87,6 +92,34 @@ func TestPriorWave(t *testing.T) {
 				return strings.TrimSpace(string(out))
 			}
 			git("init", "-q")
+			provider := filepath.Join(repo, "providers/qpdf")
+			if err := os.MkdirAll(provider, 0o700); err != nil {
+				t.Fatal(err)
+			}
+			for name, file := range files {
+				if tc.name == "missing selection" && name == "selection.toml" {
+					continue
+				}
+				data := file.Data
+				if tc.name == "different selection" && name == "selection.toml" {
+					data = append(append([]byte{}, data...), '\n')
+				}
+				if tc.name == "changed inventory" && name == "inventory.toml" || tc.name == "changed source" && name == "check" {
+					data = append(append([]byte{}, data...), '\n')
+				}
+				if err := os.WriteFile(filepath.Join(provider, name), data, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			candidatePin := pin
+			if tc.name == "different selection" {
+				candidatePin = digest(append(append([]byte{}, files["selection.toml"].Data...), '\n'))
+			}
+			if tc.name != "missing pin" {
+				if err := os.WriteFile(filepath.Join(provider, "selection.sha256"), []byte(candidatePin), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
 			if tc.candidate != "" {
 				path := filepath.Join(repo, "providers/qpdf/progress.toml")
 				if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
@@ -95,11 +128,16 @@ func TestPriorWave(t *testing.T) {
 				if err := os.WriteFile(path, []byte(tc.candidate), 0o600); err != nil {
 					t.Fatal(err)
 				}
-				git("add", "providers/qpdf/progress.toml")
 			}
+			git("add", "providers/qpdf")
 			git("-c", "core.hooksPath="+os.DevNull, "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate", "--allow-empty")
 			revision := git("rev-parse", "HEAD")
-			err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1"}, live.Plan{Build: workspace.Build{Revision: revision}}, frozen)
+			if tc.name == "matching" {
+				if err := os.WriteFile(filepath.Join(provider, "selection.toml"), []byte("uncommitted"), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1", SelectionSHA256: pin}, live.Plan{Build: workspace.Build{Revision: revision}}, frozen)
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("wanted %q, got %v", tc.want, err)
 			}

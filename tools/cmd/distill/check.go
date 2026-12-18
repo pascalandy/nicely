@@ -1,12 +1,10 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
@@ -99,14 +97,7 @@ func checkRecord(name string, files fs.FS, versioned bool) result {
 		r.Legacy = true
 		return r
 	}
-	pin, err := fs.ReadFile(files, "selection.sha256")
-	if err != nil {
-		if errors.Is(err, fs.ErrNotExist) {
-			return invalid("selection.sha256", "selection", "missing independent decision fingerprint")
-		}
-		return invalid("selection.sha256", "selection", "cannot read decision fingerprint")
-	}
-	frozen, ds := selection.Freeze(files, strings.TrimSpace(string(pin)))
+	frozen, ds := selection.FreezePinned(files)
 	if len(ds) > 0 {
 		r.Diagnostics = ds
 		return r

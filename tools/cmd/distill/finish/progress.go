@@ -2,6 +2,7 @@ package finish
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"regexp"
@@ -10,6 +11,22 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
 )
+
+type revisionFiles struct{ repo, revision, prefix string }
+
+func (r revisionFiles) Open(name string) (fs.File, error) { return nil, fs.ErrNotExist }
+func (r revisionFiles) ReadFile(name string) ([]byte, error) {
+	if !fs.ValidPath(name) {
+		return nil, fs.ErrInvalid
+	}
+	cmd := exec.Command("git", "--no-replace-objects", "-C", r.repo, "show", r.revision+":"+r.prefix+name)
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull, "GIT_ALLOW_PROTOCOL=", "GIT_NO_LAZY_FETCH=1"}
+	data, err := cmd.Output()
+	if err != nil {
+		return nil, fs.ErrNotExist
+	}
+	return data, nil
+}
 
 func progressCheck(frozen *selection.Frozen, p records.Progress, version string) error {
 	report, ds := frozen.Check(p, 0)
@@ -32,16 +49,25 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 	if !records.IsID(tool) || !regexp.MustCompile(`^[a-f0-9]{40}$`).MatchString(revision) {
 		return fmt.Errorf("restore the reviewed revision and provider identity")
 	}
+	files := revisionFiles{repo: repo, revision: revision, prefix: "providers/" + tool + "/"}
 	path := "providers/" + tool + "/progress.toml"
-	cmd := exec.Command("git", "--no-replace-objects", "-C", repo, "show", revision+":"+path)
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull, "GIT_ALLOW_PROTOCOL=", "GIT_NO_LAZY_FETCH=1"}
-	data, err := cmd.Output()
+	data, err := files.ReadFile("progress.toml")
 	if err != nil {
 		return fmt.Errorf("%s: restore the progress record in the reviewed revision", path)
 	}
 	candidate, ds := records.DecodeProgress(path, data)
 	if len(ds) != 0 {
 		return fmt.Errorf("correct %s: %v", path, ds[0])
+	}
+	candidateFrozen, ds := selection.FreezePinned(files)
+	if len(ds) != 0 {
+		return fmt.Errorf("providers/%s/%s: %s: %s; restore candidate files and review the revision", tool, ds[0].File, ds[0].Field, ds[0].Message)
+	}
+	if candidateFrozen.Digest() != frozen.Digest() {
+		return fmt.Errorf("providers/%s/selection.sha256: candidate differs from workspace; restore the approved selection and review the revision", tool)
+	}
+	if _, ds := candidateFrozen.Check(candidate, 0); len(ds) != 0 {
+		return fmt.Errorf("providers/%s/%s: %s: %s: %s; correct the candidate and review the revision", tool, ds[0].File, ds[0].Field, ds[0].Job, ds[0].Message)
 	}
 	workspaceStates, candidateStates := map[string]string{}, map[string]string{}
 	for _, row := range progress.Jobs {

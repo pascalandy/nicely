@@ -9,7 +9,7 @@ import (
 )
 
 // readyFixture gives the live proof a committed candidate whose selected jobs are tested.
-func readyFixture(t *testing.T, source, dir, progress string) string {
+func readyFixture(t *testing.T, source, dir, input, pin, progress string) string {
 	t.Helper()
 	must(t, os.Mkdir(dir, 0o700))
 	archive := exec.CommandContext(t.Context(), "git", "-C", source, "archive", "HEAD")
@@ -23,6 +23,12 @@ func readyFixture(t *testing.T, source, dir, progress string) string {
 	}
 	path := filepath.Join(dir, "providers/qpdf/progress.toml")
 	must(t, os.WriteFile(path, []byte(progress), 0o600))
+	for _, name := range []string{"selection.toml", "inventory.toml", "source.txt"} {
+		data, err := os.ReadFile(filepath.Join(input, name))
+		must(t, err)
+		must(t, os.WriteFile(filepath.Join(dir, "providers/qpdf", name), data, 0o600))
+	}
+	must(t, os.WriteFile(filepath.Join(dir, "providers/qpdf/selection.sha256"), []byte(pin+"\n"), 0o600))
 	for _, args := range [][]string{{"init", "-q"}, {"add", "."}, {"-c", "core.hooksPath=" + os.DevNull, "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Prepare candidate"}} {
 		cmd := exec.CommandContext(t.Context(), "git", args...)
 		cmd.Dir = dir

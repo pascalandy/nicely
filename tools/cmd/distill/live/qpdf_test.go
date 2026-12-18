@@ -48,7 +48,7 @@ func TestLiveQPDF(t *testing.T) {
 	put(t, filepath.Join(input, "inventory.toml"), inv)
 	sel := versions + "inventory_sha256='" + hash([]byte(inv)) + "'\nrequest='Count, check and rewrite a PDF'\n[[waves]]\nid=1\nchosen='Count, check and rewrite a PDF'\nselected=['inspect-page-count','check','rewrite-copy']\n"
 	put(t, filepath.Join(input, "selection.toml"), sel)
-	repo = readyFixture(t, repo, filepath.Join(base, "candidate"), fixtureProgress(hash([]byte(sel)), version))
+	repo = readyFixture(t, repo, filepath.Join(base, "candidate"), input, hash([]byte(sel)), fixtureProgress(hash([]byte(sel)), version))
 	revision, err := sourceRevision(t.Context(), repo)
 	must(t, err)
 	cli := func(args ...string) ([]byte, error) {
@@ -118,6 +118,11 @@ func TestLiveQPDF(t *testing.T) {
 		t.Logf("%s: exit=%d code=%q fields=%v files=%v qpdf=%s", receipt.Assertion, receipt.Observed.Exit, receipt.Observed.Code, receipt.Observed.Fields, receipt.Observed.Files, receipt.ToolVersion)
 	}
 	checkFinish(t, cli, dir, hash([]byte(sel)), revision, version)
+	out, err = cli("check", "qpdf")
+	if err != nil {
+		t.Fatalf("check candidate: %v: %s", err, out)
+	}
+	t.Logf("candidate check: %s", out)
 	// A stored result follows the assertion when its case moves, but never follows a changed binary.
 	b := Binding{Repository: repo, Attempt: "qpdf-proof", Tool: "qpdf", Executable: "qpdf", Version: version, SelectionSHA256: hash([]byte(sel)), Required: map[string][]string{}}
 	all := full.Cases[0].Assertions
