@@ -28,9 +28,6 @@ func TestLiveQPDF(t *testing.T) {
 	must(t, err)
 	base, err := filepath.EvalSymlinks(testutil.TempDir(t))
 	must(t, err)
-	repo = readyFixture(t, repo, filepath.Join(base, "candidate"))
-	revision, err := sourceRevision(t.Context(), repo)
-	must(t, err)
 	dir := filepath.Join(base, "qpdf-proof")
 	input := filepath.Join(base, "input")
 	versions := "format_version=1\ncontract_version=1\n"
@@ -51,6 +48,9 @@ func TestLiveQPDF(t *testing.T) {
 	put(t, filepath.Join(input, "inventory.toml"), inv)
 	sel := versions + "inventory_sha256='" + hash([]byte(inv)) + "'\nrequest='Count, check and rewrite a PDF'\n[[waves]]\nid=1\nchosen='Count, check and rewrite a PDF'\nselected=['inspect-page-count','check','rewrite-copy']\n"
 	put(t, filepath.Join(input, "selection.toml"), sel)
+	repo = readyFixture(t, repo, filepath.Join(base, "candidate"), fixtureProgress(hash([]byte(sel)), version))
+	revision, err := sourceRevision(t.Context(), repo)
+	must(t, err)
 	cli := func(args ...string) ([]byte, error) {
 		t.Helper()
 		cmd := exec.CommandContext(t.Context(), goPath, append([]string{"run", "./cmd/distill"}, args...)...)

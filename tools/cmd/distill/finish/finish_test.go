@@ -49,11 +49,15 @@ func TestPriorWave(t *testing.T) {
 	}
 	for _, tc := range []struct {
 		name, candidate, want string
+		fields                []string
 	}{
-		{"matching", progress, "missing live proof"},
-		{"status", strings.Replace(progress, "status='tested'", "status='implemented'", 1), "candidate status implemented differs from workspace status tested"},
-		{"missing row", strings.Replace(progress, rows[:strings.Index(rows, "[[jobs]]\nid=\"last\"")], "", 1), "candidate status missing row"},
-		{"missing record", "", "restore the progress record"},
+		{"matching", progress, "missing live proof", nil},
+		{"status", strings.Replace(progress, "status='tested'", "status='implemented'", 1), "candidate status implemented differs from workspace status tested", []string{"check"}},
+		{"missing row", strings.Replace(progress, rows[:strings.Index(rows, "[[jobs]]\nid=\"last\"")], "", 1), "candidate status missing row", []string{"check"}},
+		{"missing record", "", "restore the progress record", nil},
+		{"selection", strings.Replace(progress, pin, strings.Repeat("b", 64), 1), "selection_sha256", []string{"correct"}},
+		{"wrong wave", strings.Replace(progress, "wave=1", "wave=2", 1), "check", []string{"wave", "correct"}},
+		{"old version", strings.Replace(progress, "tool_version='1'", "tool_version='old'", 1), "check", []string{"tool_version", "repeat"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			base := testutil.TempDir(t)
@@ -97,6 +101,11 @@ func TestPriorWave(t *testing.T) {
 			err = Check(w, live.Binding{Repository: repo, Tool: "qpdf", Version: "1"}, live.Plan{Build: workspace.Build{Revision: revision}}, frozen)
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("wanted %q, got %v", tc.want, err)
+			}
+			for _, field := range tc.fields {
+				if !strings.Contains(err.Error(), field) {
+					t.Errorf("missing %q in %v", field, err)
+				}
 			}
 		})
 	}

@@ -10,14 +10,22 @@ import (
 	"testing"
 )
 
+func fixtureProgress(pin, version string) string {
+	progress := fmt.Sprintf("format_version=1\ncontract_version=1\nskill=%q\nselection_sha256=%q\n", strings.Repeat("a", 40), pin)
+	for _, job := range []struct{ id, command string }{
+		{"inspect-page-count", "qpdf inspect page-count"},
+		{"check", "qpdf check"},
+		{"rewrite-copy", "qpdf rewrite"},
+	} {
+		progress += fmt.Sprintf("[[jobs]]\nid=%[1]q\nsource=%[1]q\nclass='command'\ncommand=%[3]q\nowner='fixture'\nstatus='tested'\nwave=1\ntool_version=%[2]q\nevidence='live-report.sha256'\n", job.id, version, job.command)
+	}
+	return progress
+}
+
 // Use the real CLI and receipts. The independent review event is a disposable fixture.
 func checkFinish(t *testing.T, cli func(...string) ([]byte, error), dir, pin, revision, version string) {
 	t.Helper()
-	progress := fmt.Sprintf("format_version=1\ncontract_version=1\nskill=%q\nselection_sha256=%q\n", strings.Repeat("a", 40), pin)
-	for _, id := range []string{"inspect-page-count", "check", "rewrite-copy"} {
-		progress += fmt.Sprintf("[[jobs]]\nid=%[1]q\nsource=%[1]q\nclass='command'\ncommand=%[1]q\nowner='fixture'\nstatus='tested'\nwave=1\ntool_version=%[2]q\nevidence='live-report.sha256'\n", id, version)
-	}
-	put(t, filepath.Join(dir, "records/progress.toml"), progress)
+	put(t, filepath.Join(dir, "records/progress.toml"), fixtureProgress(pin, version))
 	run := func() ([]byte, error) { return cli("finish", "qpdf", "--workspace", dir) }
 	if _, err := run(); err == nil {
 		t.Fatal("missing independent review")

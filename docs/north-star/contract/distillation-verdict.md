@@ -89,7 +89,8 @@ No event permits a sixth review.
 
 `just distill finish <tool> --workspace <dir>` returns exit 0 only for `ready`.
 It checks `records/progress.toml`, the candidate progress in the reviewed revision, and the last complete report identified by `live-report.sha256`.
-Each selected job must have the same status in both progress records. A missing or differing candidate row prevents `ready`.
+Both records must pass the frozen selection, wave, and selected tool version checks.
+Each selected job must have the same status in both records. A missing or differing candidate row prevents `ready`.
 A failed execution clears that reference. Earlier evidence stays available for diagnosis.
 Every selected job through the requested wave must have current passing evidence, including internal jobs and earlier waves.
 The provider must use its client for every tool call.

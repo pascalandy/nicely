@@ -22,13 +22,13 @@ func progressCheck(frozen *selection.Frozen, p records.Progress, version string)
 	ids := frozen.Expected(0)
 	for _, row := range p.Jobs {
 		if slices.Contains(ids, row.ID) && row.ToolVersion != version {
-			return fmt.Errorf("%s: repeat live verification for the selected tool version", row.ID)
+			return fmt.Errorf("%s: tool_version differs from the selected tool version; repeat live verification", row.ID)
 		}
 	}
 	return nil
 }
 
-func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, progress records.Progress) error {
+func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, progress records.Progress, version string) error {
 	if !records.IsID(tool) || !regexp.MustCompile(`^[a-f0-9]{40}$`).MatchString(revision) {
 		return fmt.Errorf("restore the reviewed revision and provider identity")
 	}
@@ -58,6 +58,9 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 		if state != workspaceStates[id] {
 			return fmt.Errorf("%s: candidate status %s differs from workspace status %s; reconcile progress records and review the revision", id, state, workspaceStates[id])
 		}
+	}
+	if err := progressCheck(frozen, candidate, version); err != nil {
+		return fmt.Errorf("correct candidate %s: %w", path, err)
 	}
 	return nil
 }
