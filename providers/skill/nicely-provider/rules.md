@@ -11,7 +11,7 @@ Read the section needed for the current step.
 - A password of a file of the user, such as a PDF, is no key of a service. It passes through a flag that names a file, such as `--password-file`
 - Each retry or poll stops after at most 10 attempts and 60 seconds of backoff. Each test stops after at most 120 seconds
 - When `just limits` or another hook refuses what you wrote, change what you wrote. Never change a check, its limits, or a decision record
-- The manifest of a provider stays one file, because the host reads it whole. `just limits` skips it, as it skips the intake and the progress record
+- The manifest of a provider stays one file, because the host reads it whole. `just limits` skips it, as it skips the intake, the progress record and the live plan
 - Reserve Copier and `nicely-provider-template` for standalone repositories
 - Start with an empty environment. Set absolute scratch paths for HOME, TMPDIR and all XDG directories, including XDG_BIN_HOME and XDG_DATA_HOME
 - Put the owned bin directory first on PATH. Include only verified tools and keep builds offline

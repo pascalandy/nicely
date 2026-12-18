@@ -66,6 +66,11 @@ var skipped = []limitRule{
 		return len(parts) == 3 && parts[0] == "providers" &&
 			(parts[2] == "intake.toml" || parts[2] == "progress.toml" || parts[2] == "manifest.toml")
 	},
+	// The live plan of a provider holds its fixtures in base64. The runner reads it from that one path. See D081.
+	func(c change) bool {
+		parts := strings.Split(c.path, "/")
+		return len(parts) == 3 && parts[0] == "providers" && parts[2] == "live.json"
+	},
 	// A new inventory must retain the complete upstream record.
 	func(c change) bool {
 		parts := strings.Split(c.path, "/")
