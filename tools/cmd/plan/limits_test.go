@@ -44,6 +44,7 @@ func TestLimits(t *testing.T) {
 		{"live plan", "providers/qpdf/live.json", "", large, nil},
 		{"live plan of a nested folder", "providers/qpdf/client/live.json", "", large, []string{"providers/qpdf/client/live.json holds 2501"}},
 		{"live settings outside a provider", "live.json", "", large, []string{"live.json holds 2501"}},
+		{"live plan outside providers", "other/qpdf/live.json", "", large, []string{"other/qpdf/live.json holds 2501"}},
 		{"new inventory", "providers/flac/inventory.toml", "", large, nil},
 		{"other source", "providers/flac/client/sources/manual.md", "", long + large, []string{"more than 2500", "26 words"}},
 		{"manifest of a nested folder", "providers/qpdf/client/manifest.toml", "", large, []string{"providers/qpdf/client/manifest.toml holds 2501"}},

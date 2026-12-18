@@ -37,8 +37,9 @@ The pinned historical migration inventories and progress records still require t
 
 On 2026-12-18, Pascal extended the size exception to the live plan of a provider, `providers/<tool>/live.json`.
 The runner reads its fixtures and cases from that one path, as the [live plan](../contract/distillation-live.md) contract says.
-A binary fixture in base64 made several plans of distillation runs pass the cap.
+A binary fixture in base64 made several plans of distillation runs exceed the cap.
 The size fix of `just limits` then asks for a split, which the runner cannot read.
+Each fixture still stays small, as the contract asks, and the review judges its size.
 
 **Revises.** [D077](D077-grade-the-chosen-wave.md), whose job of an HTTP API was one method and path.
 
