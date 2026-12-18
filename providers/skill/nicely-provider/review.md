@@ -4,6 +4,12 @@ Use a fresh independent reviewer for each round. Follow [review events](../../..
 Review the full request first, then corrections, open findings and affected checks.
 Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
+Execute each required check in your session on the revision under review.
+Report each check that you did not execute, with the reason.
+Approve only when each check ran, or when its own text lets you skip it.
+In a follow-up, rerun checks affected by the change.
+Judge open findings and the correction's effects, including regressions.
+Open a new finding for a defect introduced by the correction or named by a contract, the intake, or a provider promise.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
 `<client>` is the glob for client files, such as `providers/<tool>/client/**`.
@@ -20,6 +26,7 @@ Give each hit's file and line. Reject unexplained hits and open blockers or shou
 ## 0. Coverage
 
 For versioned records, run `just distill check <tool>` and `just distill status <tool> --workspace <dir>`.
+The status command only reads the workspace.
 Compare the inventory with saved sources and the selection with the human decision.
 Check every selected ID against current receipts, including earlier waves and internal jobs.
 Use the manual [coverage queries](review/jobs.md) only for legacy records.
@@ -47,15 +54,7 @@ Follow every check in [client and errors](review/client-errors.md).
 
 ## 5. Prerequisites
 
-See [prerequisites](prerequisites.md).
-
-- **Programs can be installed.** Expect a `[programs.<name>]` table with `version` and `install` for each name of `requires.bins`. Run `ncly doctor <tool> --json`, and expect a check for each program that is not `conditional`
-- **A clean PATH fails with a fix.** For a provider that declares a program that is not `conditional`, run `env -i HOME="$HOME" PATH="$(mktemp -d)" "$(command -v ncly)" doctor <tool> --json`. Expect exit 78. Expect a failed check with `PREREQ_MISSING` and a hint for each program that is not `conditional`. Then run, with the same prefix, one call of the wave that runs such a program. Expect `PREREQ_MISSING` with exit 78, never exit 1. Skip this part when no call of the wave runs one
-- **The install matches the tool graph.** For a tool that `docs/tool-graph/graph.toml` lists, expect each install command of the graph in `[programs.<name>].install`, and the tool `distilled` with the name of the provider
-- **Each install command shows who runs it.** Read each command of `install`. Expect `sudo` as the first word of each command that needs it, and a `brew` command for macOS
-- **Python runs through uv.** Run `rg -n '^\[programs\.(python|pip)' $P/manifest.toml`, then `rg -n '\b(python3?|pip3?)\b' $P --glob '!*.md'`. Expect no hit outside a `uv` call
-- **Each ephemeral runner is pinned.** Run `rg -n '\b(uvx|npx|bunx|pnpm dlx|uv tool run)\b' $P`. Expect an exact version in each hit, such as `ruff@0.14.6`. Expect an offline probe of that package in preparation and in the status command
-- **A login has a probe.** For a tool that keeps its own login, read the status command. Expect a probe that only reads, the network only under `--live`, and no interactive login
+Follow every check in [prerequisites](review/prerequisites.md).
 
 ## 6. Effects and gaps
 
@@ -68,6 +67,9 @@ See [effects](effects.md) and [gaps](gaps.md).
 - **Each recorded command survives a kill.** Run `rg -n 'recorded *= *true' $P/manifest.toml`, then `rg -l -i 'boundary' $P/testdata`. Expect a boundary scenario for each recorded command
 - **A later job is two commands.** For a job that the tool finishes later, expect a recorded `submit` whose record keeps the job ID. Expect a `status` that only reads
 - **Each gap is absorbed, never hidden.** For each gap of the tool that `$P/intake.toml` names, read the client and the tests. Expect its compensation and its test, or a `blocked` row with that `gap`. A prompt that no flag turns off gives an `out-of-scope` row with `interactive` instead. Expect a backlog item, and no workaround, for a gap that needs a capability that Nicely lacks
+
+- **Created files respect the umask.** For each command that creates a file, run `<command>` with valid inputs under a restrictive umask. When it accepts a source, use one with broad permissions. Inspect the created file permissions. Expect no permission bits forbidden by the umask, including when the source has them. When no command creates a file, record that and skip this check
+- **Promises have evidence.** Read provider promises of refusals and checks alongside their tests. For each untested promise, request narrower wording or tests, and name all expected case classes together
 
 ## 7. Keys
 

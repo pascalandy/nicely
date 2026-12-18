@@ -71,6 +71,7 @@ var reviewExempt = map[string]string{
 	"The live tests pass":                "it calls the test target of the tool",
 	"Human output and dry-run readiness": "it runs an installed ncly and a selected upstream program",
 	"Offline tests actually execute":     "it runs the candidate provider's Go tests",
+	"Created files respect the umask":    "it runs each candidate command that creates a file",
 }
 
 var (
@@ -100,6 +101,14 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 		t.Fatal(err)
 	}
 	review = append(review, clientReview...)
+	if !strings.Contains(string(review), "[prerequisites](review/prerequisites.md)") {
+		t.Fatal("review.md does not link the prerequisites checks")
+	}
+	prerequisites, err := os.ReadFile(filepath.Join("nicely-provider", "review", "prerequisites.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	review = append(review, prerequisites...)
 	planted, err := filepath.Abs(filepath.Join("testdata", "review"))
 	if err != nil {
 		t.Fatal(err)
