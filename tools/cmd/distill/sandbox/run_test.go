@@ -105,6 +105,7 @@ done
 		t.Fatalf("service socket remains after run: %v", err)
 	}
 	// A run that ends before the server takes its listener still removes the socket.
+	// The order is not forced: a cancelled context makes the run end first on the usual schedule.
 	stopped, cancel := context.WithCancel(t.Context())
 	cancel()
 	if _, err := curl.Run(stopped, handler, "true"); err == nil {
