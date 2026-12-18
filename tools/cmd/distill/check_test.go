@@ -117,6 +117,34 @@ flags=[]
 	if got := inspect(); got.Legacy || len(got.Diagnostics) > 0 || got.Expected != 1 || got.Tested != 0 || len(got.Missing) != 1 {
 		t.Fatalf("unfinished: %+v", got)
 	}
+	for _, name := range []string{"source.txt", "progress.toml"} {
+		t.Run("symlink "+name, func(t *testing.T) {
+			original, err := os.ReadFile(filepath.Join(path, name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			target := name + ".saved"
+			if err := os.WriteFile(filepath.Join(path, target), original, 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Remove(filepath.Join(path, name)); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink(target, filepath.Join(path, name)); err != nil {
+				t.Fatal(err)
+			}
+			got := inspect()
+			if len(got.Diagnostics) == 0 || !strings.Contains(fmt.Sprint(got.Diagnostics), name) || !strings.Contains(fmt.Sprint(got.Diagnostics), "regular file") {
+				t.Errorf("accepted symlink %s: %+v", name, got)
+			}
+			if err := os.Remove(filepath.Join(path, name)); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(path, name), original, 0o600); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
 	// Records alone need no registration, and a manifest makes it required.
 	register(finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1))
 	if got := inspect(); len(got.Diagnostics) != 0 {

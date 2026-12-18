@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
@@ -19,8 +20,20 @@ func (r revisionFiles) ReadFile(name string) ([]byte, error) {
 	if !fs.ValidPath(name) {
 		return nil, fs.ErrInvalid
 	}
-	cmd := exec.Command("git", "--no-replace-objects", "-C", r.repo, "show", r.revision+":"+r.prefix+name)
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull, "GIT_ALLOW_PROTOCOL=", "GIT_NO_LAZY_FETCH=1"}
+	path := r.prefix + name
+	env := []string{"PATH=" + os.Getenv("PATH"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=" + os.DevNull, "GIT_ALLOW_PROTOCOL=", "GIT_NO_LAZY_FETCH=1"}
+	cmd := exec.Command("git", "--no-replace-objects", "-C", r.repo, "ls-tree", "-z", r.revision, "--", ":(literal)"+path)
+	cmd.Env = env
+	entry, err := cmd.Output()
+	if err != nil || len(entry) == 0 {
+		return nil, fs.ErrNotExist
+	}
+	mode, _, found := strings.Cut(string(entry), " ")
+	if !found || (mode != "100644" && mode != "100755") {
+		return nil, fmt.Errorf("%s: %w", path, records.ErrRegularFile)
+	}
+	cmd = exec.Command("git", "--no-replace-objects", "-C", r.repo, "show", r.revision+":"+path)
+	cmd.Env = env
 	data, err := cmd.Output()
 	if err != nil {
 		return nil, fs.ErrNotExist
@@ -53,7 +66,7 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 	path := "providers/" + tool + "/progress.toml"
 	data, err := files.ReadFile("progress.toml")
 	if err != nil {
-		return fmt.Errorf("%s: restore the progress record in the reviewed revision", path)
+		return fmt.Errorf("%s: %s", path, records.ReadError(err, "restore the progress record in the reviewed revision"))
 	}
 	candidate, ds := records.DecodeProgress(path, data)
 	if len(ds) != 0 {

@@ -36,7 +36,7 @@ func FreezePinned(files fs.FS) (*Frozen, []records.Diagnostic) {
 		if errors.Is(err, fs.ErrNotExist) {
 			message = "missing independent decision fingerprint"
 		}
-		return nil, []records.Diagnostic{{File: "selection.sha256", Field: "selection", Message: message}}
+		return nil, []records.Diagnostic{{File: "selection.sha256", Field: "selection", Message: records.ReadError(err, message)}}
 	}
 	return Freeze(files, strings.TrimSpace(string(pin)))
 }
@@ -48,7 +48,7 @@ func (f *Frozen) Digest() string { return f.digest }
 func Freeze(files fs.FS, approvedSHA256 string) (*Frozen, []records.Diagnostic) {
 	data, err := fs.ReadFile(files, selectionFile)
 	if err != nil {
-		return nil, []records.Diagnostic{{File: selectionFile, Field: "record", Message: "cannot read frozen selection"}}
+		return nil, []records.Diagnostic{{File: selectionFile, Field: "record", Message: records.ReadError(err, "cannot read frozen selection")}}
 	}
 	if fmt.Sprintf("%x", sha256.Sum256(data)) != approvedSHA256 {
 		return nil, []records.Diagnostic{{File: selectionFile, Field: "record", Message: "selection differs from the approved fingerprint"}}
@@ -59,7 +59,7 @@ func Freeze(files fs.FS, approvedSHA256 string) (*Frozen, []records.Diagnostic) 
 	}
 	source, err := fs.ReadFile(files, inventoryFile)
 	if err != nil {
-		return nil, []records.Diagnostic{{File: inventoryFile, Field: "record", Message: "cannot read inventory"}}
+		return nil, []records.Diagnostic{{File: inventoryFile, Field: "record", Message: records.ReadError(err, "cannot read inventory")}}
 	}
 	if fmt.Sprintf("%x", sha256.Sum256(source)) != s.InventorySHA256 {
 		return nil, []records.Diagnostic{{File: selectionFile, Field: "inventory_sha256", Message: "inventory differs from the frozen fingerprint"}}

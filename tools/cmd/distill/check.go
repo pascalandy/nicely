@@ -11,6 +11,20 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
 )
 
+type regularFiles struct{ root *os.Root }
+
+func (f regularFiles) Open(name string) (fs.File, error) { return f.root.Open(name) }
+func (f regularFiles) ReadFile(name string) ([]byte, error) {
+	info, err := f.root.Lstat(name)
+	if err != nil {
+		return nil, err
+	}
+	if !info.Mode().IsRegular() {
+		return nil, fmt.Errorf("%s: %w", name, records.ErrRegularFile)
+	}
+	return f.root.ReadFile(name)
+}
+
 type result struct {
 	Tool        string               `json:"tool"`
 	Legacy      bool                 `json:"legacy"`
@@ -58,7 +72,7 @@ func checkProviders(parent, tool string) ([]result, error) {
 		if err != nil {
 			return nil, err
 		}
-		r := checkRecord(name, root.FS(), versioned)
+		r := checkRecord(name, regularFiles{root}, versioned)
 		// Finish checks the registration last, after live proof. A provider that never gets there still needs it.
 		// Records alone need none yet: the graph keeps a candidate until a provider exists.
 		if file, err := finish.Registered(filepath.Dir(parent), name, ""); built && err != nil {
@@ -83,7 +97,7 @@ func checkRecord(name string, files fs.FS, versioned bool) result {
 	}
 	data, err := fs.ReadFile(files, "progress.toml")
 	if err != nil {
-		return invalid("progress.toml", "record", "cannot read provider progress")
+		return invalid("progress.toml", "record", records.ReadError(err, "cannot read provider progress"))
 	}
 	p, ds := records.DecodeProgress("progress.toml", data)
 	if len(ds) > 0 {

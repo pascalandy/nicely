@@ -63,6 +63,8 @@ func TestPriorWave(t *testing.T) {
 		{"different selection", progress, "selection.sha256", nil},
 		{"changed inventory", progress, "inventory", nil},
 		{"changed source", progress, "inventory.toml", []string{"sources[0].sha256"}},
+		{"source symlink", progress, "check", []string{"regular file"}},
+		{"progress symlink", progress, "progress.toml", []string{"regular file"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			base := testutil.TempDir(t)
@@ -126,6 +128,21 @@ func TestPriorWave(t *testing.T) {
 					t.Fatal(err)
 				}
 				if err := os.WriteFile(path, []byte(tc.candidate), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if tc.name == "source symlink" || tc.name == "progress symlink" {
+				name, target := "check", "check"
+				if tc.name == "progress symlink" {
+					name, target = "progress.toml", "saved-progress"
+					if err := os.WriteFile(filepath.Join(provider, target), []byte(progress), 0o600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if err := os.Remove(filepath.Join(provider, name)); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink(target, filepath.Join(provider, name)); err != nil {
 					t.Fatal(err)
 				}
 			}
