@@ -108,6 +108,15 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The moved section keeps each of its checks. A check that runs no command has no case to miss it.
+	for _, name := range []string{
+		"Programs can be installed", "A clean PATH fails with a fix", "The install matches the tool graph",
+		"Each install command shows who runs it", "Python runs through uv", "Each ephemeral runner is pinned", "A login has a probe",
+	} {
+		if !strings.Contains(string(prerequisites), "- **"+name+".**") {
+			t.Fatalf("review/prerequisites.md lost the check %q", name)
+		}
+	}
 	review = append(review, prerequisites...)
 	planted, err := filepath.Abs(filepath.Join("testdata", "review"))
 	if err != nil {
