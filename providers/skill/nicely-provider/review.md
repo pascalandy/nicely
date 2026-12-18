@@ -70,7 +70,7 @@ See [effects](effects.md) and [gaps](gaps.md).
 - **A later job is two commands.** For a job that the tool finishes later, expect a recorded `submit` whose record keeps the job ID. Expect a `status` that only reads
 - **Each gap is absorbed, never hidden.** For each gap of the tool that `$P/intake.toml` names, read the client and the tests. Expect its compensation and its test, or a `blocked` row with that `gap`. A prompt that no flag turns off gives an `out-of-scope` row with `interactive` instead. Expect a backlog item, and no workaround, for a gap that needs a capability that Nicely lacks
 
-- **Created files respect the umask.** For each command that creates a file, set `umask 077` and run `<command>` with valid inputs. When it accepts a source, give that source mode `0644`. Inspect every file that remains after the run, however the command published it. Expect no permission bit for the group or for others. When no command creates a file, record that and skip this check
+- **Created files respect the umask.** For each command that creates a file, set `umask 077` and run `<command>` with valid inputs. When it accepts a source, give that source mode `0644`. Inspect every output file that remains after the run, however the command published it. Expect no permission bit for the group or for others. When no command creates a file, record that and skip this check
 - **Promises have evidence.** Read each refusal or check that the spec, the skill and the command help of the provider promise. Expect a test for every condition that a promise states. For each promise without one, request narrower wording or tests, and name every missing condition at once
 
 ## 7. Keys
