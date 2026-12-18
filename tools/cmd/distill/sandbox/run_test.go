@@ -13,8 +13,13 @@ import (
 )
 
 func TestAuthorBoundary(t *testing.T) {
+	longTemp := filepath.Join(t.TempDir(), strings.Repeat("x", 90))
+	if err := os.Mkdir(longTemp, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TMPDIR", longTemp)
 	src, pins := fixture(t)
-	parent := t.TempDir()
+	parent := longTemp
 	_, probe := exec.CommandContext(t.Context(), "/usr/bin/bwrap", "--unshare-user", "--unshare-net", "--ro-bind", "/usr/lib", "/usr/lib", "--symlink", "usr/lib", "/lib64", "--ro-bind", "/usr/bin/true", "/true", "/true").CombinedOutput()
 	if runtime.GOOS == "linux" && probe == nil {
 		for _, tool := range []string{"just", "yq"} {
@@ -90,6 +95,13 @@ done
 	out, err := curl.Run(t.Context(), handler, "sh", "-c", script, "probe", host.URL, other.Repo(), src+"/plan/qa.md", other.Repo()+"/request.txt", src+"/.git/config", canary)
 	if err != nil || !strings.Contains(string(out), "local") {
 		t.Fatalf("boundary probe: %v: %s", err, out)
+	}
+	info, err := os.Stat(curl.root)
+	if err != nil || info.Mode().Perm() != 0o700 {
+		t.Fatalf("trial directory is not private: %v, %v", info, err)
+	}
+	if _, err := os.Lstat(filepath.Join(curl.root, "service.sock")); !os.IsNotExist(err) {
+		t.Fatalf("service socket remains after run: %v", err)
 	}
 	if string(read(t, canary)) != "original" {
 		t.Fatal("regular installation changed")

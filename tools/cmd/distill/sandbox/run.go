@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
@@ -43,7 +44,13 @@ func (t *Trial) Run(ctx context.Context, service http.Handler, program string, a
 			return nil, fmt.Errorf("no HTTP service permitted for %s", t.tool)
 		}
 		path := filepath.Join(t.root, "service.sock")
-		listener, err := net.Listen("unix", path)
+		dir, err := os.Open(t.root)
+		if err != nil {
+			return nil, err
+		}
+		defer func() { _ = dir.Close() }()
+		// The descriptor path keeps the Unix socket address short while the socket stays in the private trial.
+		listener, err := net.Listen("unix", fmt.Sprintf("/proc/self/fd/%d/service.sock", dir.Fd()))
 		if err != nil {
 			return nil, err
 		}
