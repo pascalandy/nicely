@@ -51,8 +51,10 @@ Changes to provider progress, inventory, selection or the selection digest run t
 Full checks run the same tests for the complete catalog.
 Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
 Deleted Go paths with surviving package ownership also select documentation readers for link checks.
-A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package and the offline record tests.
-The tool graph and the tool guide select the tools tests and the offline record tests.
+A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package, the catalog rules and the tools tests.
+Test data under a provider selects the Go package of its folder, with the same readers.
+The tool graph and the tool guide select the tools tests, which hold the offline record tests.
+A provider file without that Go package selects full checks.
 Other unknown inputs, embedded assets, skills, template files, configuration, and checker edits select full checks.
 Missing required owners select full checks.
 Discovery errors and modules outside full-tier coverage fail the command.

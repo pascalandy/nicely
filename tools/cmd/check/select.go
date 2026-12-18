@@ -60,8 +60,10 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			continue
 		}
 		// The files that a provider reads, and the two files that register it, have known test owners.
+		// The catalog rules read every provider, and the tools tests read its manifest, plan, links and records.
 		if owner, static := providerFile(parts); static {
-			providers[owner], distill = true, true
+			providers[owner], assertions["sdk/i18n"] = true, true
+			docs, distill = true, true
 			continue
 		}
 		if name == "docs/tool-graph/graph.toml" || name == "skills/use-nicely/SKILL.md" {

@@ -27,17 +27,22 @@ func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 	if err != nil {
 		return fmt.Errorf("%s: commit the live plan of the candidate", file)
 	}
+	if p.Fixtures, p.Cases, err = decodePlan(data); err != nil {
+		return fmt.Errorf("%s: %w", file, err)
+	}
+	return nil
+}
+
+// decodePlan reads the committed half of a plan and refuses any other field.
+func decodePlan(data []byte) (map[string][]byte, []Case, error) {
 	var pinned struct {
 		Fixtures map[string][]byte
 		Cases    []Case
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&pinned); err != nil {
-		return fmt.Errorf("%s: %w", file, err)
-	}
-	p.Fixtures, p.Cases = pinned.Fixtures, pinned.Cases
-	return nil
+	err := decoder.Decode(&pinned)
+	return pinned.Fixtures, pinned.Cases, err
 }
 
 // Scoped keeps the assertions of the selected jobs, so one committed plan serves each selection.

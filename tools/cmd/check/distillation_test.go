@@ -30,6 +30,7 @@ func TestProviderRecords(t *testing.T) {
     if _, ds := records.DecodeProgress(name, data); len(ds) != 0 { t.Fatal(ds) }
 }
 `)
+	put(t, root, "sdk/i18n/rules.go", "package i18n\nconst Value = 1\n")
 	put(t, root, ".gitleaks.toml", "[[rules]]\nid = 'check-probe'\nregex = 'CHECKER_SECRET_SENTINEL_[0-9]+'\n")
 	put(t, root, "scripts/check.sh", "go -C tools test -count=1 ./cmd/... -run '^TestProviderRecords$'\n")
 	const progress = "providers/qpdf/progress.toml"
@@ -84,7 +85,7 @@ owner=`
 	}
 	// A saved source has two owners: the record tests check its fingerprint, and the provider package follows.
 	put(t, root, "providers/qpdf/sources/manual.txt", "changed\n")
-	if p := planned(t, root); p.Tier != "affected" || !hasTarget(p, "tools/cmd/distill") || !hasTarget(p, "providers/qpdf") {
+	if p := planned(t, root); p.Tier != "affected" || !hasTarget(p, "tools/cmd/distill") || !hasTarget(p, "providers/qpdf") || !hasTarget(p, "sdk/i18n") {
 		t.Fatalf("lost the owners of a saved source: %+v", p)
 	}
 	put(t, root, "providers/qpdf/notes.txt", "changed\n")
