@@ -5,7 +5,7 @@ Review the full request first, then corrections, open findings and affected chec
 Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
 In a first review, execute every check that applies, in your session, on the revision under review.
-In a follow-up, execute the checks that the change affects.
+In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each check that the previous round had to execute but did not.
 Report each check that you did not execute, with the reason.
 Approve only when every check that this round requires ran. A part that its check lets you skip or record as unverified does not block.
 Judge open findings and the effects of the correction, including regressions.
@@ -70,7 +70,7 @@ See [effects](effects.md) and [gaps](gaps.md).
 - **A later job is two commands.** For a job that the tool finishes later, expect a recorded `submit` whose record keeps the job ID. Expect a `status` that only reads
 - **Each gap is absorbed, never hidden.** For each gap of the tool that `$P/intake.toml` names, read the client and the tests. Expect its compensation and its test, or a `blocked` row with that `gap`. A prompt that no flag turns off gives an `out-of-scope` row with `interactive` instead. Expect a backlog item, and no workaround, for a gap that needs a capability that Nicely lacks
 
-- **Created files respect the umask.** For each command that creates a file, set `umask 077` and run `<command>` with valid inputs. When it accepts a source, give that source mode `0644`. Inspect every output file that remains after the run, however the command published it. Expect no permission bit for the group or for others. When no command creates a file, record that and skip this check
+- **Created files respect the umask.** For each command that creates a file, set `umask 077` and run `<command>` with valid inputs. When it accepts a source, give that source mode `0644`. Inspect every output file that remains after the run, however the command published it. Expect no permission bit for the group or for others. Read how the command writes each file. Expect each file to lack those bits from its creation, or to stay in a folder of mode `0700`. When no command creates a file, record that and skip this check
 - **Promises have evidence.** Read each refusal or check that the spec, the skill and the command help of the provider promise. Expect a test for every condition that a promise states. For each promise without one, request narrower wording or tests, and name every missing condition at once
 
 ## 7. Keys
