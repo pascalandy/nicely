@@ -11,11 +11,13 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 )
 
 func TestStatusCLI(t *testing.T) {
-	dir, err := filepath.EvalSymlinks(t.TempDir())
+	dir, err := filepath.EvalSymlinks(testutil.TempDir(t))
 	if err != nil {
 		t.Fatal(err)
 	}

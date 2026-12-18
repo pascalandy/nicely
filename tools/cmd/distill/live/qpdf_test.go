@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
@@ -26,7 +28,7 @@ func TestLiveQPDF(t *testing.T) {
 	must(t, err)
 	revision, err := sourceRevision(t.Context(), repo)
 	must(t, err)
-	base, err := filepath.EvalSymlinks(t.TempDir())
+	base, err := filepath.EvalSymlinks(testutil.TempDir(t))
 	must(t, err)
 	dir := filepath.Join(base, "qpdf-proof")
 	input := filepath.Join(base, "input")

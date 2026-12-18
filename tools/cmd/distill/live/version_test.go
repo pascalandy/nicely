@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
@@ -56,7 +58,7 @@ func TestCheckVersion(t *testing.T) {
 		"left-file":  "echo 'tool 1.2.3'; : > left",
 		"other-arg":  "[ \"$1\" = --version ] || echo 'tool 1.2.3'",
 	} {
-		w, err := workspace.Create(t.TempDir(), "first")
+		w, err := workspace.Create(testutil.TempDir(t), "first")
 		must(t, err)
 		program := filepath.Join(stage, name)
 		put(t, program, "#!/bin/sh\n"+script+"\n")

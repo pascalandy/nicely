@@ -8,6 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -16,7 +18,7 @@ import (
 func proof(t *testing.T, request Request) Evidence {
 	t.Helper()
 	const attempt = "first"
-	w, err := workspace.Create(t.TempDir(), attempt)
+	w, err := workspace.Create(testutil.TempDir(t), attempt)
 	if err != nil {
 		t.Fatal(err)
 	}

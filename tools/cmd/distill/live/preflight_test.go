@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/inventory"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -30,7 +32,7 @@ func approved(job, id, source string) inventory.Coverage {
 
 func TestPreflight(t *testing.T) {
 	t.Setenv("NCLY_DISTILL_LIVE", "1")
-	w, err := workspace.Create(t.TempDir(), "first")
+	w, err := workspace.Create(testutil.TempDir(t), "first")
 	must(t, err)
 	setup := func() (Binding, Plan) {
 		b := Binding{Attempt: "first", Tool: "qpdf", Executable: "qpdf", Version: "1", SelectionSHA256: strings.Repeat("a", 64), Coverage: []inventory.Coverage{approved("count", "pages", "page-count")}}

@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
 )
 
 func must(t *testing.T, err error) {
@@ -16,7 +18,7 @@ func must(t *testing.T, err error) {
 }
 
 func TestConcurrentBuildsAndCleanup(t *testing.T) {
-	parent, source, regular := t.TempDir(), t.TempDir(), t.TempDir()
+	parent, source, regular := testutil.TempDir(t), t.TempDir(), t.TempDir()
 	user := filepath.Join(regular, "ncly-example")
 	must(t, os.WriteFile(user, []byte("regular"), 0o700))
 	userCore := filepath.Join(regular, "ncly")
@@ -143,7 +145,7 @@ func TestConcurrentBuildsAndCleanup(t *testing.T) {
 }
 
 func TestOwnershipAndEnvironment(t *testing.T) {
-	parent := t.TempDir()
+	parent := testutil.TempDir(t)
 	t.Setenv("NCLY_CONFIG", "unowned")
 	t.Setenv("TOKEN", "sentinel")
 	w, err := Create(parent, "a")

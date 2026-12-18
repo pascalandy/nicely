@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/inventory"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -52,7 +54,7 @@ func TestFreshEvents(t *testing.T) {
 }
 
 func TestSavedEvidence(t *testing.T) {
-	w, err := workspace.Create(t.TempDir(), "first")
+	w, err := workspace.Create(testutil.TempDir(t), "first")
 	must(t, err)
 	goPath, err := exec.LookPath("go")
 	must(t, err)

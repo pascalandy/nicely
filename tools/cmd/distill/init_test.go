@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/access"
 )
 
@@ -26,7 +28,7 @@ func putInit(t *testing.T, path, data string) {
 
 func initFixture(t *testing.T, tool, exe string) (string, InitOptions) {
 	t.Helper()
-	base, err := filepath.EvalSymlinks(t.TempDir())
+	base, err := filepath.EvalSymlinks(testutil.TempDir(t))
 	if err != nil {
 		t.Fatal(err)
 	}

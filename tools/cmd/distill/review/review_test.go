@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
@@ -18,7 +20,7 @@ func fixture(t *testing.T) (*workspace.Workspace, Binding, Event) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	w, err := workspace.Create(t.TempDir(), "attempt")
+	w, err := workspace.Create(testutil.TempDir(t), "attempt")
 	if err != nil {
 		t.Fatal(err)
 	}
