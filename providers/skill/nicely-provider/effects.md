@@ -13,8 +13,7 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 ## A new local file
 
-The Output rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract.
-A provider has no `spec.md`, so it declares no row of [Publication declaration](../../../docs/north-star/contract/publication.md). Only the operations of that part apply.
+The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/north-star/contract/publication.md) defines the operations below.
 Write the content in a temporary file beside the destination.
 Create it with an exclusive create, under a name that no other process can predict, such as `O_EXCL` inside a new folder from `os.MkdirTemp`.
 Give the file no more permission than the process umask allows. A replacement may keep the mode of the file that it replaces.
@@ -23,6 +22,7 @@ Without `--force`, use `link` or `rename-noreplace`, which fail when the destina
 Never write the destination in place, and never remove a destination by name after a failure.
 Without `--force`, keep a destination that appears during the run, and refuse as for a destination that existed before it.
 When the file system cannot publish this way, fail, and leave the destination as it was.
+A dry run checks that the file system of the destination allows the operation, or lists it as pending, such as `publication.link`.
 
 ## A delete or an overwrite
 
