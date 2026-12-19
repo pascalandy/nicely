@@ -81,8 +81,9 @@ jobs:
       # The Linux Verify integration needs a private D-Bus and Secret Service.
       - name: Install integration check tools
         if: steps.scope.outputs.integration == 'true'
-        # The step takes about a minute. A mirror that stalls fails it here, not at the job limit.
-        timeout-minutes: 15
+        # The step takes about a minute. Four mirrors that each reach both limits of the
+        # loop take about 22 minutes, so a stall past them fails here, not at the job limit.
+        timeout-minutes: 25
         shell: bash
         run: |
           set -Eeuo pipefail
