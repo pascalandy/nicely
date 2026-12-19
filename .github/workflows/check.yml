@@ -84,10 +84,15 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          # Hosted runners failed DNS for Ubuntu's hosts; use the kernel.org mirror.
-          printf '%s\n' 'https://mirrors.edge.kernel.org/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
-          sudo apt-get update
-          sudo apt-get install --yes ruby sqlite3 dbus gnome-keyring ripgrep
+          # Hosted runners failed DNS for Ubuntu's hosts, and one mirror can fail too.
+          # apt tries each mirror of the list in turn.
+          printf '%s\n' \
+            'https://mirrors.edge.kernel.org/ubuntu/' \
+            'https://mirrors.mit.edu/ubuntu/' \
+            'https://mirror.csclub.uwaterloo.ca/ubuntu/' |
+            sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install --yes -o Acquire::Retries=3 ruby sqlite3 dbus gnome-keyring ripgrep
           # Ubuntu's ShellCheck and shfmt lag behind the versions on the maintainers' machines, so pin those
           curl --fail --silent --show-error --location \
             https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz \
