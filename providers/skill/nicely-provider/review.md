@@ -12,6 +12,7 @@ Judge open findings and the effects of the correction, including regressions.
 A blocker prevents safe or correct use. A should is a required correction that does not. Classify by effect, not by round.
 In a follow-up, open a new blocker whenever you find one, even an old one.
 Open a new should only for a defect that the correction introduced, or that a check finds on its first run.
+Report any other old defect outside the findings, as a note that does not block.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
 `<client>` is the glob for client files, such as `providers/<tool>/client/**`.
@@ -27,11 +28,7 @@ Give each hit's file and line. Reject unexplained hits and open blockers or shou
 
 ## 0. Coverage
 
-For versioned records, run `just distill check <tool>` and `just distill status <tool> --workspace <dir>`.
-The status command only reads the workspace.
-Expect the candidate inventory, selection and saved sources to match the workspace byte for byte. The independent match already compared their meaning.
-Check every selected ID against current receipts, including earlier waves and internal jobs.
-Use the manual [coverage queries](review/jobs.md) only for legacy records.
+Follow every check in [coverage](review/jobs.md).
 
 ## 1. Identity and home
 

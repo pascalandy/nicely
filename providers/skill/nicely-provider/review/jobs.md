@@ -7,6 +7,13 @@ The repository's `tools/cmd/distill/records` package validates their TOML types,
 Its diagnostics identify the file, field, and job when available. Valid incomplete rows remain readable.
 The manual queries below apply to legacy records only. They do not establish approval of a versioned selection.
 
+For versioned records, run `just distill check <tool>` and `just distill status <tool> --workspace <dir>`.
+The status command only reads the workspace.
+Expect the candidate inventory, selection and saved sources to match the workspace byte for byte.
+When the coordinator recorded an [independent match](../../../../docs/north-star/contract/distillation-request.md#independent-match) of those bytes, that match already compared their meaning.
+Otherwise, compare the inventory with saved sources and the selection with the human decision.
+Check every selected ID against current receipts, including earlier waves and internal jobs.
+
 The checks need `yq`, which reads TOML. `yq --version` must name `mikefarah/yq`, and a package manager installs it, such as `brew install yq`. Start with:
 
 ```sh
