@@ -81,24 +81,37 @@ jobs:
       # The Linux Verify integration needs a private D-Bus and Secret Service.
       - name: Install integration check tools
         if: steps.scope.outputs.integration == 'true'
+        # The step takes about a minute. A mirror that stalls fails it here, not at the job limit.
+        timeout-minutes: 10
         shell: bash
         run: |
           set -Eeuo pipefail
           # Hosted runners failed DNS for Ubuntu's hosts, and one mirror can fail too.
-          # apt tries each mirror of the list in turn.
-          printf '%s\n' \
-            'https://mirrors.edge.kernel.org/ubuntu/' \
+          # apt's own fallback between the mirrors of one list can hang, so the list
+          # holds one mirror at a time. The Azure mirror of the image is the nearest.
+          apt_options=(-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+          updated=""
+          for mirror in \
+            'http://azure.archive.ubuntu.com/ubuntu/' \
+            'https://mirror.csclub.uwaterloo.ca/ubuntu/' \
             'https://mirrors.mit.edu/ubuntu/' \
-            'https://mirror.csclub.uwaterloo.ca/ubuntu/' |
-            sudo tee /etc/apt/apt-mirrors.txt >/dev/null
-          # An index that failed on every mirror leaves the stale one of the image:
-          # stop before the install asks for packages that no mirror keeps.
-          sudo apt-get update -o Acquire::Retries=3 2>&1 | tee "${RUNNER_TEMP}/apt-update.log"
-          if grep -q 'Failed to fetch mirror+file:' "${RUNNER_TEMP}/apt-update.log"; then
-            echo 'apt-get update: an Ubuntu index failed on every mirror' >&2
+            'https://mirrors.edge.kernel.org/ubuntu/'; do
+            printf '%s\n' "${mirror}" | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+            # A failed index leaves the stale one of the image, whose packages the
+            # mirrors may no longer keep: try the next mirror.
+            if sudo timeout --kill-after=10 120 apt-get update "${apt_options[@]}" 2>&1 |
+              tee "${RUNNER_TEMP}/apt-update.log" &&
+              ! grep -q 'Failed to fetch mirror+file:' "${RUNNER_TEMP}/apt-update.log"; then
+              updated="${mirror}"
+              break
+            fi
+            echo "apt-get update: ${mirror} failed, trying the next mirror" >&2
+          done
+          if [[ -z "${updated}" ]]; then
+            echo 'apt-get update: every Ubuntu mirror failed' >&2
             exit 1
           fi
-          sudo apt-get install --yes -o Acquire::Retries=3 ruby sqlite3 dbus gnome-keyring ripgrep
+          sudo apt-get install --yes "${apt_options[@]}" ruby sqlite3 dbus gnome-keyring ripgrep
           # Ubuntu's ShellCheck and shfmt lag behind the versions on the maintainers' machines, so pin those
           curl --fail --silent --show-error --location \
             https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz \
