@@ -3,7 +3,7 @@
 // status also counts the rules of each index by enforcer.
 // next and status validate the plan before pointing an agent to work.
 //
-// plan next|status|check <repository root>
+// plan next|status|check|audit <repository root>
 // plan limits <repository root> [--base <ref>]
 package main
 
@@ -96,8 +96,11 @@ func run(args []string, out io.Writer) error {
 	if len(args) > 0 && args[0] == "limits" {
 		return runLimits(args[1:])
 	}
+	if len(args) > 0 && args[0] == "audit" {
+		return runAudit(args[1:], out)
+	}
 	if len(args) != 2 || !slices.Contains([]string{"next", "status", "check"}, args[0]) {
-		return errors.New("usage: plan next|status|check <repository root>")
+		return errors.New("usage: plan next|status|check|audit <repository root>")
 	}
 	root := args[1]
 	b, err := loadBacklog(root)
@@ -135,6 +138,11 @@ func run(args []string, out io.Writer) error {
 		}
 		problems = append(problems, broken...)
 		problems = append(problems, checkDecisions(root)...)
+		truthProblems, err := checkDocTruth(root)
+		if err != nil {
+			return err
+		}
+		problems = append(problems, truthProblems...)
 	}
 	switch {
 	case len(problems) > 0:

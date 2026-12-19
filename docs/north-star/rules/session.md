@@ -5,7 +5,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
-| G01 | Read each file of Every session, and `RULES.md`, in each session | [AGENTS.md][agents] | Prose only |
+| G01 | Read each file of Every session, and `RULES.md`, in each session | [AGENTS.md][agents] | [Reachability check][reachability], [truth test][truth-test], partial: startup reading token budget |
 | G02 | Check `plan/01-project.md` for the active wave on the latest `origin/main`, or run `just next` for legacy cards | [AGENTS.md][agents] | Prose only |
 | G03 | Read the links of the card, and take rules only from routed files, never from `docs/archived/` | [AGENTS.md][agents] | Prose only |
 | G04 | Run `lefthook install` once per clone | [AGENTS.md][agents] | Prose only |
@@ -21,7 +21,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G14 | `just check` passes before a card is done | [AGENTS.md][agents] | [check.sh][check], [CI][ci] |
 | G15 | An agent that did not write the change verifies each feature, and the pull request quotes its evidence | [AGENTS.md][agents] | Prose only |
 | G16 | The card is done in its backlog item | [AGENTS.md][agents] | Prose only; the [plan test][plan-test] checks only the format |
-| G17 | `README.md` shows each change that a user sees | [AGENTS.md][agents] | Prose only |
+| G17 | User docs (`README.md`, `docs/providers.md`, `docs/commands.md`) show each change that a user sees | [AGENTS.md][agents] | [Truth check][truth], [truth test][truth-test], partial: first-party providers and bundled skills |
 | G18 | A skill teaches each new command | [AGENTS.md][agents] | Prose only |
 | G19 | Sign off only through `just signoff` or `just signoff-layers`, never through a bare `gh signoff` | [AGENTS.md][agents] | Prose only |
 | G20 | The signoff recipe checks and signs the same committed SHA | [AGENTS.md][agents], [dev-preferences.md][dev] | [Signoff test][signoff-test], [signoff][signoff] |
@@ -49,3 +49,6 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 [signoff]: ../../../sdk/providerrepo/signoff.go
 [gitleaks]: ../../../.gitleaks.toml
 [auth-login]: ../../../testdata/script/auth_login.txtar
+[truth]: ../../../tools/cmd/plan/truth.go
+[reachability]: ../../../tools/cmd/plan/reachability.go
+[truth-test]: ../../../tools/cmd/plan/truth_test.go

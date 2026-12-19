@@ -19,7 +19,7 @@ import (
 var (
 	skippedDirs   = []string{"docs/archived"}
 	skippedNames  = []string{"testdata", "node_modules", "dist"}
-	checkedHidden = []string{".agents"}
+	checkedHidden = []string{".agents", "template/.agents"}
 )
 
 // scriptReadme is the one Markdown file of a testdata folder that checkDocs
@@ -134,10 +134,15 @@ func brokenLink(root, file, target string) string {
 		full = filepath.Join(root, filepath.FromSlash(path.Join(path.Dir(file), name)))
 	}
 	info, err := os.Stat(full)
+	if err != nil && strings.HasPrefix(file, "template/") && name != "" {
+		if jInfo, jErr := os.Stat(full + ".jinja"); jErr == nil {
+			full, info, err = full+".jinja", jInfo, nil
+		}
+	}
 	if err != nil {
 		return fmt.Sprintf("the link %s points to a missing file", target)
 	}
-	if anchor == "" || info.IsDir() || !strings.HasSuffix(full, ".md") {
+	if anchor == "" || info.IsDir() || !strings.HasSuffix(full, ".md") && !strings.HasSuffix(full, ".md.jinja") {
 		return ""
 	}
 	if !slices.Contains(anchors(full), anchor) {
