@@ -91,7 +91,13 @@ jobs:
             'https://mirrors.mit.edu/ubuntu/' \
             'https://mirror.csclub.uwaterloo.ca/ubuntu/' |
             sudo tee /etc/apt/apt-mirrors.txt >/dev/null
-          sudo apt-get update -o Acquire::Retries=3
+          # An index that failed on every mirror leaves the stale one of the image:
+          # stop before the install asks for packages that no mirror keeps.
+          sudo apt-get update -o Acquire::Retries=3 2>&1 | tee "${RUNNER_TEMP}/apt-update.log"
+          if grep -q 'Failed to fetch mirror+file:' "${RUNNER_TEMP}/apt-update.log"; then
+            echo 'apt-get update: an Ubuntu index failed on every mirror' >&2
+            exit 1
+          fi
           sudo apt-get install --yes -o Acquire::Retries=3 ruby sqlite3 dbus gnome-keyring ripgrep
           # Ubuntu's ShellCheck and shfmt lag behind the versions on the maintainers' machines, so pin those
           curl --fail --silent --show-error --location \
