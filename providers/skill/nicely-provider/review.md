@@ -5,13 +5,13 @@ Review the full request first, then corrections, open findings and affected chec
 Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
 In a first review, execute every check that applies, in your session, on the revision under review.
-In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each check that this report names as required but not executed. Without that report, execute every check that applies.
+In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each required check that this report does not list as run. Without that report, execute every check that applies.
 Name each check that you did not execute by its bold title, with the reason, and say whether this round required it. Name them instead of stating that the review is incomplete.
 Approve only when every check that this round requires ran. A part that its check lets you skip or record as unverified does not block.
 Judge open findings and the effects of the correction, including regressions.
 A blocker prevents safe or correct use. A should is a required correction that does not. Classify by effect, not by round.
 In a follow-up, open a new blocker whenever you find one, even an old one.
-Open a new should only for a defect that the correction introduced. A check that the previous report names as not executed can also open one.
+Open a new should only for a defect that the correction introduced. A check that the previous report does not list as run can also open one.
 Report any other old defect outside the findings, as a note that does not block. An unexplained hit stays a finding.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
