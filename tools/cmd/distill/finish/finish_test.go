@@ -47,6 +47,12 @@ func TestPriorWave(t *testing.T) {
 			t.Fatalf("wanted %q, got %v", tc.want, err)
 		}
 	}
+	// The whole message, so that no added instruction can skip a job transition.
+	blocked, _ := records.DecodeProgress("progress.toml", []byte(strings.Replace(progress, "status='tested'", "status='blocked'\nlast_failure='missing access'", 1)))
+	const message = "selected jobs not tested in progress.toml, including earlier waves: [check]; bring each to tested through the job transitions once its live receipt passes"
+	if err := progressCheck(frozen, blocked, "1"); err == nil || err.Error() != message {
+		t.Fatalf("wanted %q, got %v", message, err)
+	}
 	for _, tc := range []struct {
 		name, candidate, want string
 		fields                []string

@@ -13,6 +13,7 @@ Judge open findings and the effects of the correction, including regressions.
 A blocker prevents safe or correct use. A should is a required correction that does not. Classify by effect, not by round.
 In a follow-up, open a new blocker whenever you find one, even an old one.
 Open a new should only for a defect that the correction introduced, or that a check of the previous list finds.
+When the previous report has no such list, any check may open a new should.
 Report any other old defect outside the findings, as a note that does not block. An unexplained hit stays a finding.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
