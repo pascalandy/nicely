@@ -47,7 +47,7 @@ func progressCheck(frozen *selection.Frozen, p records.Progress, version string)
 		return fmt.Errorf("correct progress.toml: %v", ds[0])
 	}
 	if report.Expected == 0 || len(report.Missing) > 0 {
-		return fmt.Errorf("mark each selected job tested in progress.toml after its live receipt passes, including earlier waves: %v", report.Missing)
+		return fmt.Errorf("selected jobs not tested in progress.toml, including earlier waves: %v; bring each to tested through the job transitions once its live receipt passes", report.Missing)
 	}
 	ids := frozen.Expected(0)
 	for _, row := range p.Jobs {

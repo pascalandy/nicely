@@ -34,7 +34,7 @@ func TestPriorWave(t *testing.T) {
 	progress := versions + fmt.Sprintf("skill=%q\nselection_sha256=%q\n", strings.Repeat("a", 40), pin) + rows
 	for _, tc := range []struct{ input, want string }{
 		{progress, ""},
-		{strings.Replace(progress, "status='tested'", "status='blocked'\nlast_failure='missing access'", 1), "check"},
+		{strings.Replace(progress, "status='tested'", "status='blocked'\nlast_failure='missing access'", 1), "earlier waves: [check]; bring each to tested through the job transitions"},
 		{strings.Replace(progress, "tool_version='1'", "tool_version='old'", 1), "check"},
 		{strings.Replace(progress, "wave=1", "wave=2", 1), "check"},
 	} {

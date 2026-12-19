@@ -13,10 +13,14 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 ## A new local file
 
-Write a new file in a folder of mode `0700` beside its destination, under the process umask.
-Publish it with a link that fails when the destination exists, such as `os.Link`, then remove the folder.
-Never create the destination before its content is complete, and never remove a destination by name after a failure.
-When the file system refuses the link, return `RUNTIME` and leave no output.
+[Publication declaration](../../../docs/north-star/contract/publication.md) and [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract.
+Write the content beside the destination, in a new folder of mode `0700` or another temporary file that only this run can name.
+Give that file the mode that a direct create gives, `0666` less the process umask.
+Then publish it with the operation that its row declares, and remove what remains of the temporary file and folder.
+Without `--force`, use `link` or `rename-noreplace`, which fail when the destination exists.
+Never write the destination in place, and never remove a destination by name after a failure.
+When the destination appears during the run, keep it and return `CONFIRMATION_REQUIRED`.
+When the file system cannot publish without a replace, fail and leave no output.
 
 ## A delete or an overwrite
 
