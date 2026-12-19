@@ -1,6 +1,10 @@
 # Installation
 
-How do you install `ncly` on macOS or Linux, with its shell completion and its providers?
+How do you install `ncly` on macOS or Linux, with shell completion and providers?
+
+Releases on Homebrew and GitHub ship `ncly` with its bundled `skill` provider.
+To install the nine external first-party providers in this repository, build from a checkout with `just install`.
+See [First-party providers](providers.md) for the full list of in-repo providers.
 
 ## Install
 
@@ -10,7 +14,8 @@ On macOS:
 brew install pascalandy/tap/ncly
 ```
 
-On Linux, download the archive for your architecture from the [releases page](https://github.com/pascalandy/nicely/releases). Extract it into an empty folder, then put `ncly` and its completions where your shell finds them:
+On Linux, download the archive for your architecture from the [releases page](https://github.com/pascalandy/nicely/releases).
+Extract the archive into an empty folder, then install `ncly` and its shell completions:
 
 ```bash
 install -Dm755 ncly ~/.local/bin/ncly
@@ -19,16 +24,45 @@ install -Dm644 completions/_ncly ~/.local/share/zsh/site-functions/_ncly
 install -Dm644 completions/ncly.fish ~/.config/fish/completions/ncly.fish
 ```
 
+Verify the installation:
+
+```bash
+ncly --version
+ncly doctor
+```
+
 ## Shell completion
 
-Homebrew installs the completions for zsh, bash, and fish. The Linux commands of [Install](#install) target the default folders. Bash also needs the bash-completion package, and with custom XDG folders, use the folders that your shell reads instead. `~/.local/bin` must be on your `PATH`. For zsh, add `fpath=(~/.local/share/zsh/site-functions $fpath)` to `~/.zshrc` before `compinit` runs.
+Homebrew installs completions for zsh, bash, and fish automatically.
+The Linux commands in [Install](#install) write to default shell folders.
+Ensure `~/.local/bin` is on your `PATH`.
+If you use custom XDG folders, copy the completion files into the folders your shell reads.
+For zsh, add `fpath=(~/.local/share/zsh/site-functions $fpath)` to `~/.zshrc` before `compinit` runs.
 
-For a manual setup, `ncly completion <shell> --help` shows the commands. In bash, load the script with `eval "$(ncly completion bash)"`, because the bash 3.2 of macOS reads nothing from `source <(...)`. The bash script needs the bash-completion package, which Homebrew names `bash-completion` for bash 3.2 and `bash-completion@2` for bash 4.2 and later. In zsh, run `eval "$(ncly completion zsh)"` after `compinit`, because the script calls `compdef`. The redirect into `"${fpath[1]}/_ncly"` works only when you can write to that folder. Otherwise, use the `eval` line, or another folder of `fpath` that you can write to.
+For manual setup, run `ncly completion <shell> --help`:
+
+- In bash, run `eval "$(ncly completion bash)"`, because macOS bash 3.2 ignores `source <(...)`. Install `bash-completion` for bash 3.2 or `bash-completion@2` for bash 4.2 and later
+- In zsh, run `eval "$(ncly completion zsh)"` after `compinit`, because the script calls `compdef`
+- In fish, write `ncly completion fish` into `~/.config/fish/completions/ncly.fish`
 
 ## Build from a checkout
 
-From a checkout, with Go and `just`, run `just install`. It builds `ncly` into `~/.local/bin/`, or into `$XDG_BIN_HOME` when that holds an absolute path, as `uv tool install` does. It builds the official providers, such as `agent` and `transcript`, into `~/.local/share/nicely/extensions/`, or into `$XDG_DATA_HOME/nicely/extensions/` when `XDG_DATA_HOME` holds an absolute path. To build only some of them, name them: `just install agent` keeps the installed `ncly`, and `just install ncly agent` builds both. A name is `ncly`, or the folder of an official provider in `providers/`. An unknown name fails before any build and lists the valid names. The `agent` provider uses the login of an installed Codex, which `ncly doctor agent` checks. The `transcript` provider needs `uv` and Python 3.12 or later, which `ncly doctor transcript` checks, with the cookies of Arc when the config selects it.
+From a checkout with Go and `just`, run `just install`.
+It builds `ncly` into `~/.local/bin/`, or `$XDG_BIN_HOME` when that variable holds an absolute path.
+It builds all external providers in `providers/` into `~/.local/share/nicely/extensions/`, or `$XDG_DATA_HOME/nicely/extensions/` when `XDG_DATA_HOME` holds an absolute path.
+
+To build specific targets, pass `ncly` or provider folder names:
+
+```bash
+just install agent
+just install ncly qpdf ffmpeg
+```
+
+An unknown target fails before any build and prints the valid names.
+Run `ncly doctor <provider>` to check each provider's required programs and configuration.
 
 ## Providers outside Nicely
 
-A provider outside Nicely, such as `ncly-video-convert`, installs from its provider repository at a release tag, with Go and `just`. [Release and install](north-star/contract/providers.md#release-and-install) gives the commands, and `ncly skill view nicely-providers` gives them to an agent, with the steps that remove a provider.
+A standalone provider outside this repository, such as `ncly-video-convert`, installs from its own repository at a release tag using Go and `just`.
+Read [Release and install](north-star/contract/providers.md#release-and-install) for exact commands.
+Agents can run `ncly skill view nicely-providers` for install, build, and removal steps.

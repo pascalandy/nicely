@@ -6,7 +6,16 @@ A curated, multilingual CLI toolbox that humans and AI agents operate equally we
 
 ## Install
 
-[Installation](docs/installation.md) installs `ncly` on macOS or Linux, with its shell completion and its providers.
+On macOS:
+
+```bash
+brew install pascalandy/tap/ncly
+```
+
+On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
+Releases ship `ncly` and its bundled `skill` provider.
+From a checkout, `just install` builds `ncly` and all nine external first-party providers.
+See [Install Nicely](docs/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent
 
@@ -16,7 +25,8 @@ Add this line to your agent instructions, such as `AGENTS.md` or `CLAUDE.md`:
 When asked to use nicely, run ncly skill view nicely
 ```
 
-If your agent loads skills, also copy the folder of [the use-nicely skill](skills/use-nicely/SKILL.md) into its skills folder. Your agent then starts Nicely on its own when you ask for a job of a provider, such as converting a video.
+If your agent loads skills, copy [the use-nicely skill](skills/use-nicely/SKILL.md) into its skills folder.
+Your agent then calls `ncly` on its own when you ask for a provider task.
 
 ## Use it
 
@@ -26,86 +36,63 @@ Ask your agent:
 Use nicely to <your task>.
 ```
 
-For example: `Use nicely to transcribe https://www.youtube.com/watch?v=<id>`.
+Or inspect your installed commands directly:
 
-## Skills
-
-The skills that ship with `ncly` teach an agent how to use it:
-
-```console
-$ ncly skill list
-nicely:            Use before running any ncly command.
-nicely-auth:       Use when an ncly command needs a key, or answers AUTH_MISSING, KEYRING_UNAVAILABLE, KEY_NOT_GRANTED, or TERMINAL_REQUIRED.
-nicely-provider:   Use to distill a CLI or an HTTP API into an ncly provider, to extend a provider, or to review one.
-nicely-providers:  Use to install, build, or remove an ncly provider.
-nicely-runs:       Use before a recorded ncly command, or after the answer of one is lost.
+```bash
+ncly --help
+ncly describe --json
+ncly doctor
 ```
 
-An agent reads `nicely` before every call, and each provider ships a skill for its own commands. [Bundled skills](docs/commands.md#bundled-skills) says what each one teaches.
+Every command supports interactive forms in a terminal and structured JSON with `--json --no-input`.
 
-### Add a tool to Nicely
+## What ships today
 
-To propose a tool for Nicely, use the [official provider prompt](docs/official-provider.md).
-In a Nicely checkout, you can also ask your agent to use [`distill-a-provider`](.agents/skills/distill-a-provider/SKILL.md).
-For a new tool, a coordinator can [match the selection to your request](docs/north-star/contract/distillation-request.md) without asking you for a file hash.
-Both entries follow the same eight steps. Without explicit permission, neither installs dependencies, reads production, installs permanently or publishes.
-For a standalone repository, use `ncly skill view nicely-providers` instead.
-Use [`just distill init`](docs/north-star/contract/distillation-attempts.md#start-or-restart-an-attempt) to prepare an isolated workspace for an approved selection.
-Use [`just distill status`](docs/north-star/contract/distillation-status.md#status-response) to find the next action without running the provider.
-Use [`just distill live`](docs/north-star/contract/distillation-live.md) to prove each approved job against the installed tool in that workspace.
-Use [`just distill review`](docs/north-star/contract/distillation-verdict.md#review-events) to check independent approval for the current commit.
-Use [`just distill finish`](docs/north-star/contract/distillation-verdict.md#final-result) to verify all selected jobs without publishing.
+Nicely combines a small Go core with external `ncly-<slug>` providers:
 
-A custom provider is one that you keep for yourself, in `~/.config/nicely/providers/<name>/` beside your config. [COR-642](docs/backlog/COR-642-custom-providers.md) brings it, with its own prompt.
+- Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
+- Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
+- Distilled official CLI providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `handbrake`, `mpv`, `qpdf`, and `subliminal`
+- Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-## Status
-
-Nicely is in early development. [The vision](docs/north-star/vision.md) explains what it is and why, and [the rolling-wave plan](plan/01-project.md) lists active and planned waves.
-
-The current build brings:
-
-- Help, the version, shell completion, and `ncly describe`, which gives the contract of each installed command
-- Providers named `ncly-<slug>`, including independent jobs such as `ncly-video-convert`, and the bundled `skill` provider
-- `ncly doctor`, which checks the machine, and `ncly auth`, which keeps the keys and their grants
-- The `agent` provider, which runs one trusted task through Codex and records it
-- The `transcript` provider, which transcribes one YouTube video with Deepgram, records the run, replays it, and stops cleanly on Ctrl-C
-- `ncly run list` and `ncly run view`, which read the records of the runs
-- The [provider template](docs/commands.md#provider-template), which creates a provider repository with its tests and recipes
-- SDK checks that explain broken manifest rules and missing catalog IDs in English, with their repository file names
-
-[The current build](docs/status.md) describes each command.
-
-## Commands and providers
-
-Start with `ncly --help`. Read the [commands and provider workflow](docs/commands.md), with the provider checks and the cancellation rules.
+The seven distilled CLI providers build with `just install` and pass offline Go tests.
+Their live end-to-end verification runs under active wave [W27B](plan/waves/W27B-provider-distillation.md).
+See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
 
 ## Keys
 
-A provider that calls a private or paid service, such as Deepgram for `ncly transcript`, needs a key.
-Store it once in the keychain of your system, then let the provider receive it:
+Providers that call paid or private services require a key granted by a human.
+Store a key in the system keychain or export `<SERVICE>_API_KEY` through a secret store such as `fnox exec`:
 
-```sh
+```bash
 ncly auth login deepgram
 ncly auth grant deepgram transcript
 ```
 
-The keychain keeps the key encrypted, and `ncly auth status` says where each key comes from without printing it.
-Nicely never writes a key into its config files.
-A key in the variable `<SERVICE>_API_KEY`, such as `DEEPGRAM_API_KEY`, wins over the keychain.
-So a secret store that passes its secrets to a command, such as `fnox exec`, needs no keychain.
-It works over SSH, or on a machine without a desktop session.
-The grant applies to that key too.
+Nicely never writes keys into config files.
+See [Manage keys and grants](docs/keys.md) for SSH setups, revocation, and diagnostics.
+
+## Documentation
+
+Start with the [documentation map](docs/README.md) or jump straight to a guide:
+
+- [Install Nicely](docs/installation.md): Homebrew, Linux archives, completions, and checkout builds
+- [Manage keys and grants](docs/keys.md): OS keychain, environment variables, and per-provider grants
+- [Commands and skills](docs/commands.md): core commands, global flags, bundled skills, and cancellation
+- [First-party providers](docs/providers.md): all ten in-repo providers and live discovery commands
+- [How Nicely works](docs/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
+- [Add an official provider](docs/official-provider.md): propose or distill a new CLI or HTTP API provider
 
 ## Privacy
 
-Nicely sends no telemetry. It contacts a service only when a command you run needs it, such as Deepgram for `ncly transcript`.
+Current builds send no telemetry.
+`ncly` contacts an external service only when a command you run requires it, such as Deepgram for `ncly transcript`.
+Decision [D085](docs/north-star/decisions/D085-logging-and-telemetry.md) plans local structured logging in [W26](plan/waves/W26-local-logging-foundation.md) and opt-out pseudonymous telemetry before v1.0.0 in [W27](plan/waves/W27-outbound-telemetry-worker.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. [AGENTS.md](AGENTS.md) explains how changes are made.
-
-On Linux, `just verify` uses a private D-Bus session and keyring for every step of its scratch run.
-It needs `dbus-run-session` and `gnome-keyring-daemon`; a missing prerequisite stops the run.
+Issues and pull requests are welcome.
+Read [AGENTS.md](AGENTS.md) for repository workflow and checks, [plan/01-project.md](plan/01-project.md) for active waves, and [Add an official provider](docs/official-provider.md) to contribute a provider.
 
 ## License
 

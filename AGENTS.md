@@ -3,7 +3,7 @@
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
-2. Check [plan/01-project.md](plan/01-project.md) for the active wave, or run `just next` for legacy cards.
+2. Check [plan/01-project.md](plan/01-project.md) for the active wave. The legacy queue of `just next` stays empty unless reopened.
 3. Read your brief or card links. Take rules only from files linked here or in your task, never `docs/archived/`.
 
 ## Find what you need
@@ -11,6 +11,7 @@
 | Question | File | Read when | Add to it when |
 |---|---|---|---|
 | What is Nicely, and how do agents use it? | [vision.md](docs/north-star/vision.md) | Every session | Purpose or audience changes |
+| Where are the user guides and references? | [docs/README.md](docs/README.md) | Changing user docs | User guides or references change |
 | Which rules shape every design choice? | [principles.md](docs/north-star/principles.md) | Every session | Pascal changes a principle, with its decision |
 | Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Every session | Layer, part, package, or domain appears |
 | How does Pascal want changes made? | [dev-preferences.md](docs/north-star/dev-preferences.md) | Every session | Pascal states a new preference |
@@ -32,7 +33,7 @@ For epic closure, follow [verification.md](docs/north-star/rules/verification.md
 
 ## Work on a card
 
-Do the active wave task in [plan/01-project.md](plan/01-project.md), or the card `just next` prints. An issue that Pascal assigns outside the plan is your task, and its pull request says so. For work waiting on Pascal, prepare what it asks if nobody has, tell Pascal, and stop once no agent work can start.
+Work the active wave task in [plan/01-project.md](plan/01-project.md), or an issue Pascal assigns outside the plan. For work waiting on Pascal, prepare what it asks if nobody has, tell Pascal, and stop once no agent work can start.
 
 Copy this checklist into the pull request, and tick each step or mark it `n/a` with a reason.
 
@@ -43,17 +44,17 @@ Copy this checklist into the pull request, and tick each step or mark it `n/a` w
 - [ ] 4. Text: each new user-facing string is a catalog entry with a description
 - [ ] 5. Checks: `just check` passes
 - [ ] 6. Verify: an agent that did not write the change runs verify-nicely on each feature that the card affects, and the pull request quotes its evidence
-- [ ] 7. Docs: the card is done in its backlog item, README.md shows any change a user sees, and a skill teaches any command you add: the provider's, or `nicely` for core
+- [ ] 7. Docs: user docs and the task or card reflect every visible change, and a skill teaches any new command
 - [ ] 8. Sign off: `just signoff` passes, or `just signoff-layers` for a stack
 ```
 
 | [Enforcer](docs/north-star/rules/session.md) | Rules |
 |---|---|
 | `just check` in CI, `just signoff` | Card steps 3, 5, and 8, this file's size |
-| `just test` | Commands and flags of card step 1, format of card step 7, counts above lists, waits for done work |
+| `just test` | Spec commands and flags, doc truth, counts, waits, and startup reading budget |
 | `sdk/runner`, `sharedstream`, review test | How a child ends, who reads its streams, review searches |
-| An independent reviewer | Other rules, card steps 2, 4, 6, 7. A card is one pull request. Write the spec first. Fix it first when its source changes. [Code](#code) |
-| Nobody | Session step 1. Run `lefthook install` per clone. Sign off only through a recipe, not `gh signoff`. Stop and report after three failures |
+| An independent reviewer | Other rules, card steps 2, 4, 6, 7. One card per PR. Write and fix specs first. [Code](#code) |
+| Nobody | Session step 1. Run `lefthook install` per clone. Sign off through a recipe, not `gh signoff`. Stop after three failures |
 
 ## Code
 

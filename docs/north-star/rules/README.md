@@ -12,7 +12,7 @@ Each row gives its rule one enforcer, in the cell under **Enforced by**:
 
 `just test` checks both indexes, and `just status` counts their rules by enforcer.
 A card that adds a check moves its rule up, as D068 says.
-[N2][n2] inventoried these 154 rules at `ad40ebbd`.
+[N2][n2] set the initial 154-rule baseline at `ad40ebbd`. `just status` prints the live total.
 
 | File | Rules |
 |---|---|

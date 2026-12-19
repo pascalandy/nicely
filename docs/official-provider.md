@@ -1,8 +1,10 @@
 # Add an official provider
 
-How do you propose a tool that should ship with Nicely, as an official provider?
+How do you propose or distill a tool as an official Nicely provider?
 
-An official provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API. It lives in `providers/<name>/` of this repository, ships with Nicely, and serves every user. [D083](north-star/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
+An official provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API.
+It lives in `providers/<name>/` of this repository, builds with `just install`, and serves every user.
+[D083](north-star/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
 
 ## The prompt
 
@@ -30,7 +32,7 @@ Both entries use the same [request and status](north-star/contract/distillation-
 An ambiguous name or request needs clarification before any write.
 A new attempt stops if the provider already exists.
 Ask explicitly to extend an existing provider or refresh its upstream version.
-Each gets a separate attempt. A restart keeps its selection, grants, evidence and review count.
+Each gets a separate attempt. A restart keeps its selection, grants, evidence, and review count.
 
 ## Grant only what you need
 
@@ -43,9 +45,21 @@ Consent: install dependencies without sudo in the attempt workspace
 
 For a free production read without a sandbox, name the approved service and scope separately.
 Production writes and paid calls without a sandbox stay blocked.
-Permanent installation needs its own destination. Publication needs its own destination and permission to push or open a pull request.
+Permanent installation needs its own destination.
+Publication needs its own destination and permission to push or open a pull request.
+
+## Distillation commands
+
+Both the prompt and [`distill-a-provider`](../.agents/skills/distill-a-provider/SKILL.md) drive the same offline and live recipes in a Nicely checkout:
+
+- [`just distill init`](north-star/contract/distillation-attempts.md#start-or-restart-an-attempt): prepare an isolated workspace for an approved selection
+- [`just distill status`](north-star/contract/distillation-status.md#status-response): inspect the next unfinished check without running the provider
+- `just distill check <tool|--all>`: validate saved distillation records offline
+- [`just distill live`](north-star/contract/distillation-live.md): prove each approved job against the installed tool in that workspace
+- [`just distill review`](north-star/contract/distillation-verdict.md#review-events): check independent approval for the current commit
+- [`just distill finish`](north-star/contract/distillation-verdict.md#final-result): verify all selected jobs and compute the final verdict without publishing
 
 The agent builds in isolation and prepares registrations in the candidate before independent review.
-It reports verified jobs, exclusions, obstacles and any action you must take.
+It reports verified jobs, exclusions, obstacles, and any action you must take.
 A [ready verdict](north-star/contract/distillation-verdict.md#final-result) alone triggers no delivery.
-For a standalone provider in your own repository, use `ncly skill view nicely-providers` and its Copier template.
+For a standalone provider in your own repository, use `ncly skill view nicely-providers` and the Copier template.

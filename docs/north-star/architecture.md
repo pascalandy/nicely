@@ -7,7 +7,7 @@ This file says how Nicely is built: its layers, who owns each part, and where ea
 Nicely is a small core, and everything it does for a user is a provider. This follows the spirit of Pi v1: a minimal host that is easy to extend and to compose.
 
 - **Core** is the host: dispatch, help, completion, `describe`, `doctor`, `auth` with grants, `run`, and `tap`. It knows no domain.
-- **Providers** add commands under their roots, as [Provider identity](contract/provider-identity.md) defines. All of them share one manifest format and one contract, and they run with the rights of the user, because Nicely is not a sandbox. A **bundled** provider is compiled into `ncly`. Only what an agent needs to operate Nicely is bundled: `skill`, with the `nicely` skill and the skills of its topics. An **external** provider is an executable named `ncly-<slug>` beside its manifest. The first-party ones, such as `agent` and `transcript`, live in `providers/` of this repository. Personal tools can use the same provider format.
+- **Providers** add commands under their roots, as [Provider identity](contract/provider-identity.md) defines. All of them share one manifest format and one contract, and they run with the rights of the user, because Nicely is not a sandbox. A **bundled** provider is compiled into `ncly`. Only what an agent needs to operate Nicely is bundled: `skill`, with the `nicely` skill and the skills of its topics. An **external** provider is an executable named `ncly-<slug>` beside its manifest. First-party providers live in `providers/` and are indexed in [First-party providers](../providers.md). Personal tools can use the same provider format.
 
 [D004](decisions/D004-minimal-core.md) defines how default providers ship with Nicely.
 
@@ -101,8 +101,8 @@ Each correction lands at the highest of four verification levels that can preven
 | `transcript` | Transcribes one selected YouTube video | external |
 | `docs` | Would show selected project docs in one local site. See [XT-104](../backlog/XT-104-docs-hub.md) | external |
 
+[First-party providers](../providers.md) lists all ten providers in `providers/` (`skill`, `agent`, `transcript`, and the seven distilled CLI providers) and is checked against `providers/*/manifest.toml`.
 The [tool graph](../tool-graph/README.md) records each tool that Nicely could distill, its status, and how it installs.
 [Command tree](core-spec.md#command-tree) lists the names that core reserves. `transcript` is not the first thing a visitor should try, because it needs a Deepgram key.
-M17 selected neither everyday candidate.
-[M18](../milestones/M18-extension-template.md) shipped the provider template before any particular provider.
+[M18](../milestones/M18-extension-template.md) shipped the provider template before standalone repositories such as `ncly-video-convert` and `ncly-image-shrink`.
 The backlog tracks [Markdown view](../backlog/XT-103-markdown-view.md), [image shrink](../backlog/XT-107-image-shrink.md), and [additional video and image jobs](../backlog/XT-602-video-image-jobs.md).

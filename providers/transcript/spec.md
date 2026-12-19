@@ -6,7 +6,7 @@ It follows the [contract](../../docs/north-star/contract.md).
 [M13](../../docs/milestones/M13-transcript.md) shipped this command.
 [M16](../../docs/milestones/M16-transcript-finish.md) added its doctor checks and fresh-session proof.
 
-The program comes from `authoring/andy/transcript/` in `pascalandy/skills` at `0c9c4a2`, as [The engine](spec/protocol.md#the-engine) says.
+The program comes from `authoring/andy/transcript/` in `pascalandy/skills` at `0c9c4a2`, as [The engine](spec/protocol.md#the-engine) and [Provenance](python/PROVENANCE.md) record.
 Copy only its YouTube transcription path; do not rewrite it in Go; [XT-102](../../docs/backlog/XT-102-transcript.md#transcript-in-go) keeps the Go port as a later idea.
 Other source features remain unexposed.
 Summary awaits a verified tools-off path under [D028](../../docs/north-star/decisions/D028-outside-text.md).
