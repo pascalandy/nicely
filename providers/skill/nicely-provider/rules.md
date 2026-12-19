@@ -26,7 +26,7 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 ## The error map
 
 - Each code has one exit, as `docs/north-star/contract/error-codes.md` defines
-- Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. Declare each own code in `[[errors]]`
+- Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. Declare each own code in `[[errors]]`. Give different codes to refusals that ask for different fixes, such as an invalid input and an occupied output
 - Keep the stderr patterns in one table. Every other exit becomes `RUNTIME` with exit 1
 - A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint
 - A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/north-star/contract/retry-safety.md` holds
