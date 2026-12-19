@@ -5,26 +5,26 @@ Review the full request first, then corrections, open findings and affected chec
 Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
 In a first review, execute every check that applies, in your session, on the revision under review.
-In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each check that this report marks as required but not executed. Without that report, or when it does not say which checks were required, execute every check that applies.
-Report each check that you did not execute, with the reason, and say whether this round required it.
+In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each check that this report names as required but not executed. Without that report, execute every check that applies.
+Name each check that you did not execute by its bold title, with the reason, and say whether this round required it. Name them instead of stating that the review is incomplete.
 Approve only when every check that this round requires ran. A part that its check lets you skip or record as unverified does not block.
 Judge open findings and the effects of the correction, including regressions.
 A blocker prevents safe or correct use. A should is a required correction that does not. Classify by effect, not by round.
 In a follow-up, open a new blocker whenever you find one, even an old one.
-Open a new should only for a defect that the correction introduced, or that a check finds on its first run.
+Open a new should only for a defect that the correction introduced. A check that the previous report names as not executed can also open one.
 Report any other old defect outside the findings, as a note that does not block. An unexplained hit stays a finding.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
 `<client>` is the glob for client files, such as `providers/<tool>/client/**`.
 Read every hit.
 
-Report one row per check, in this form:
+Report one row for each check with a hit or a finding, in this form:
 
 ```text
 | Check | Command | Count | Hits without a reason | Accepted hits, each with a reason |
 ```
 
-Give each hit's file and line. Reject unexplained hits and open blockers or should findings.
+Give each hit's file and line. Name the other checks that ran in one more row, by bold title. Reject unexplained hits and open blockers or should findings.
 
 ## 0. Coverage
 
