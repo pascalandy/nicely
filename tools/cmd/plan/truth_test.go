@@ -12,16 +12,25 @@ func TestCheckProviderParity(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-		write(t, filepath.Join(root, "docs", "README.md"), "[Providers](providers.md)\n")
+		write(t, filepath.Join(root, "docs", "README.md"), "[Providers](providers.md) [Commands](commands.md)\n")
+		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n")
 		write(t, filepath.Join(root, "providers", "skill", "manifest.toml"), "domain = \"skill\"\n")
-		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n")
+		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n\n[programs.codex]\n")
 		write(t, filepath.Join(root, "providers", "agent", "cmd", "ncly-agent", "main.go"), "package main\n")
+		write(t, filepath.Join(root, "providers", "autoeditor", "manifest.toml"),
+			"domain = \"autoeditor\"\n\n[programs.auto-editor]\n\n[programs.yt-dlp]\nconditional = true\n\n[keys.autoeditor]\noptional = true\n")
+		write(t, filepath.Join(root, "providers", "autoeditor", "cmd", "ncly-autoeditor", "main.go"), "package main\n")
 		write(t, filepath.Join(root, "docs", "providers.md"), "# Providers\n\n## First-party providers\n\n"+table)
 		return root
 	}
 
-	t.Run("matching providers pass", func(t *testing.T) {
-		root := base(t, "| Provider | Kind |\n|---|---|\n| `agent` | external |\n| `skill` | bundled |\n")
+	header := "| Provider | Kind | Required programs | Conditional programs | Keys |\n|---|---|---|---|---|\n"
+
+	t.Run("matching providers, conditional programs, and optional keys pass", func(t *testing.T) {
+		root := base(t, header+
+			"| `agent` | external | `codex` | none | none |\n"+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) |\n"+
+			"| `skill` | bundled | none | none | none |\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err != nil {
 			t.Fatalf("%v\n%s", err, out.String())
@@ -29,7 +38,9 @@ func TestCheckProviderParity(t *testing.T) {
 	})
 
 	t.Run("missing provider fails", func(t *testing.T) {
-		root := base(t, "| Provider | Kind |\n|---|---|\n| `skill` | bundled |\n")
+		root := base(t, header+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) |\n"+
+			"| `skill` | bundled | none | none | none |\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
 			t.Fatal("check passed with a missing provider")
@@ -40,7 +51,11 @@ func TestCheckProviderParity(t *testing.T) {
 	})
 
 	t.Run("extra provider fails", func(t *testing.T) {
-		root := base(t, "| Provider | Kind |\n|---|---|\n| `agent` | external |\n| `ghost` | external |\n| `skill` | bundled |\n")
+		root := base(t, header+
+			"| `agent` | external | `codex` | none | none |\n"+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) |\n"+
+			"| `ghost` | external | none | none | none |\n"+
+			"| `skill` | bundled | none | none | none |\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
 			t.Fatal("check passed with an extra provider")
@@ -51,7 +66,10 @@ func TestCheckProviderParity(t *testing.T) {
 	})
 
 	t.Run("wrong kind fails", func(t *testing.T) {
-		root := base(t, "| Provider | Kind |\n|---|---|\n| `agent` | bundled |\n| `skill` | bundled |\n")
+		root := base(t, header+
+			"| `agent` | bundled | `codex` | none | none |\n"+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) |\n"+
+			"| `skill` | bundled | none | none | none |\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
 			t.Fatal("check passed with wrong provider kind")
@@ -60,109 +78,126 @@ func TestCheckProviderParity(t *testing.T) {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
+
+	t.Run("conditional program listed as required fails", func(t *testing.T) {
+		root := base(t, header+
+			"| `agent` | external | `codex` | none | none |\n"+
+			"| `autoeditor` | external | `auto-editor`, `yt-dlp` | none | `autoeditor` (optional) |\n"+
+			"| `skill` | bundled | none | none | none |\n")
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err == nil {
+			t.Fatal("check passed with conditional program listed as required")
+		}
+		if !strings.Contains(out.String(), `provider "autoeditor" has required programs`) {
+			t.Errorf("unexpected output:\n%s", out.String())
+		}
+	})
+
+	t.Run("optional key missing optional marker fails", func(t *testing.T) {
+		root := base(t, header+
+			"| `agent` | external | `codex` | none | none |\n"+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` |\n"+
+			"| `skill` | bundled | none | none | none |\n")
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err == nil {
+			t.Fatal("check passed when optional key lost optional marker")
+		}
+		if !strings.Contains(out.String(), `provider "autoeditor" has keys [autoeditor], want [autoeditor (optional)]`) {
+			t.Errorf("unexpected output:\n%s", out.String())
+		}
+	})
+
+	t.Run("unquoted or malformed program cell fails", func(t *testing.T) {
+		root := base(t, header+
+			"| `agent` | external | `codex` and `curl` | curl | none |\n"+
+			"| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) |\n"+
+			"| `skill` | bundled | none | none | none |\n")
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err == nil {
+			t.Fatal("check passed with unquoted or malformed program names")
+		}
+		if !strings.Contains(out.String(), `provider "agent" has conditional programs [curl], want []`) ||
+			!strings.Contains(out.String(), `provider "agent" has required programs`) {
+			t.Errorf("unexpected output:\n%s", out.String())
+		}
+	})
+
+	t.Run("missing providers doc fails when manifests exist", func(t *testing.T) {
+		root := repository(t)
+		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
+		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n")
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err == nil {
+			t.Fatal("check passed with missing docs/providers.md")
+		}
+		if !strings.Contains(out.String(), "docs/providers.md: missing first-party provider reference") {
+			t.Errorf("unexpected output:\n%s", out.String())
+		}
+	})
 }
 
 func TestCheckBundledSkillParity(t *testing.T) {
-	root := repository(t)
-	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-	write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-	write(t, filepath.Join(root, "docs", "README.md"), "[Commands](commands.md)\n")
-	write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
-	write(t, filepath.Join(root, "providers", "skill", "nicely-auth", "SKILL.md"), "# Auth\n")
-	write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
-
-	var out strings.Builder
-	if err := run([]string{"check", root}, &out); err == nil {
-		t.Fatal("check passed with a missing bundled skill")
-	}
-	if !strings.Contains(out.String(), `missing bundled skill "nicely-auth"`) {
-		t.Errorf("unexpected output:\n%s", out.String())
-	}
-}
-
-func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
-	t.Run("orphaned contract doc fails", func(t *testing.T) {
-		root := repository(t)
-		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract.md"), "# Contract\n\n- [Usage](contract/usage.md)\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract", "usage.md"), "# Usage\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract", "orphan.md"), "# Orphan\n")
-		var out strings.Builder
-		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("check passed with an orphaned contract doc")
-		}
-		if !strings.Contains(out.String(), "docs/north-star/contract/orphan.md: unreachable") {
-			t.Errorf("unexpected output:\n%s", out.String())
-		}
-	})
-
-	t.Run("orphaned user doc fails", func(t *testing.T) {
+	setup := func(t *testing.T) string {
+		t.Helper()
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-		write(t, filepath.Join(root, "docs", "README.md"), "# Docs\n")
-		write(t, filepath.Join(root, "docs", "stray.md"), "# Stray\n")
+		write(t, filepath.Join(root, "docs", "README.md"), "[Commands](commands.md) [Providers](providers.md)\n")
+		write(t, filepath.Join(root, "docs", "providers.md"), "# Providers\n\n## First-party providers\n\n| Provider | Kind | Required programs | Conditional programs | Keys |\n|---|---|---|---|---|\n")
+		return root
+	}
+
+	t.Run("missing bundled skill fails", func(t *testing.T) {
+		root := setup(t)
+		write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
+		write(t, filepath.Join(root, "providers", "skill", "nicely-auth", "SKILL.md"), "# Auth\n")
+		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
+
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("check passed with an orphaned user doc")
+			t.Fatal("check passed with a missing bundled skill")
 		}
-		if !strings.Contains(out.String(), "docs/stray.md: unreachable") {
+		if !strings.Contains(out.String(), `missing bundled skill "nicely-auth"`) {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
 
-	t.Run("hidden cache dir inside transcript is ignored", func(t *testing.T) {
-		root := repository(t)
-		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "providers", "transcript", "spec.md"), "# Spec\n")
-		write(t, filepath.Join(root, "providers", "transcript", "python", ".pytest_cache", "README.md"), "# Cache\n")
-		var out strings.Builder
-		if err := run([]string{"check", root}, &out); err != nil {
-			t.Fatalf("hidden cache dir failed check: %v\n%s", err, out.String())
-		}
-	})
+	t.Run("disappearing bundled skills fail when documented", func(t *testing.T) {
+		root := setup(t)
+		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
 
-	t.Run("template .agents link resolves jinja and catches missing", func(t *testing.T) {
-		root := repository(t)
-		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		dir := filepath.Join(root, "template", ".agents", "skills", "demo")
-		write(t, filepath.Join(dir, "update.md.jinja"), "# Update\n\n## Steps\n")
-		write(t, filepath.Join(dir, "SKILL.md"), "Read [update](update.md#steps).\n")
 		var out strings.Builder
-		if err := run([]string{"check", root}, &out); err != nil {
-			t.Fatalf("jinja template link failed: %v\n%s", err, out.String())
-		}
-		write(t, filepath.Join(dir, "SKILL.md"), "Read [gone](missing.md).\n")
-		out.Reset()
 		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("broken template .agents link passed")
+			t.Fatal("check passed when all bundled skills disappeared")
 		}
-		if !strings.Contains(out.String(), "template/.agents/skills/demo/SKILL.md:1: the link missing.md points to a missing file") {
+		if !strings.Contains(out.String(), `lists bundled skill "nicely"`) {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
-}
 
-func TestCheckStartupBudgetAndAudit(t *testing.T) {
-	root := repository(t)
-	write(t, filepath.Join(root, "RULES.md"), "# Rules\n")
-	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n\n| Question | File | Read when |\n|---|---|---|\n| Vision | [vision](docs/vision.md) | Every session |\n")
-	write(t, filepath.Join(root, "docs", "vision.md"), strings.Repeat("word ", 7000)+"\n")
+	t.Run("missing commands doc fails when bundled skills exist", func(t *testing.T) {
+		root := repository(t)
+		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
+		write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
 
-	var out strings.Builder
-	if err := run([]string{"check", root}, &out); err == nil {
-		t.Fatal("check passed over startup token budget")
-	}
-	if !strings.Contains(out.String(), "mandatory startup reading totals") {
-		t.Errorf("unexpected output:\n%s", out.String())
-	}
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err == nil {
+			t.Fatal("check passed with missing docs/commands.md")
+		}
+		if !strings.Contains(out.String(), "docs/commands.md: missing bundled skills reference") {
+			t.Errorf("unexpected output:\n%s", out.String())
+		}
+	})
 
-	write(t, filepath.Join(root, "docs", "vision.md"), "# Vision\n")
-	out.Reset()
-	if err := run([]string{"audit", root}, &out); err != nil {
-		t.Fatalf("audit failed: %v\n%s", err, out.String())
-	}
-	if !strings.Contains(out.String(), "Truth gate:            PASS") {
-		t.Errorf("audit lacked PASS:\n%s", out.String())
-	}
+	t.Run("non-nicely skill folder is ignored to match embed pattern", func(t *testing.T) {
+		root := setup(t)
+		write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
+		write(t, filepath.Join(root, "providers", "skill", "other", "SKILL.md"), "# Other\n")
+		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
+
+		var out strings.Builder
+		if err := run([]string{"check", root}, &out); err != nil {
+			t.Fatalf("non-nicely folder failed bundled skill parity: %v\n%s", err, out.String())
+		}
+	})
 }

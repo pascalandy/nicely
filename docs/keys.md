@@ -46,7 +46,8 @@ ncly auth grant deepgram transcript
 
 Each grant requires a typed `[y/N]` confirmation in a terminal.
 Grants bind to the exact executable path where `ncly` found the provider.
-Another binary with the same name earlier in `PATH` inherits no grant and asks again with both paths.
+Another binary with the same name earlier in `PATH` inherits no grant and fails with `KEY_NOT_GRANTED` when the invocation needs that key.
+Run `ncly auth grant` in a terminal to replace the grant; that prompt shows both the previous and new paths.
 A Homebrew upgrade behind the same symlink keeps its grant.
 
 Take a grant back at any time:
@@ -66,7 +67,7 @@ ncly doctor
 
 If a command lacks access, it returns one of three structured error codes:
 
-- `KEY_NOT_GRANTED`: the key exists, but no human granted it to that provider path
+- `KEY_NOT_GRANTED`: no human granted that service to that provider path (a command run skips key lookup without a grant)
 - `AUTH_MISSING`: neither the environment variable nor the OS keychain holds the key
 - `KEYRING_UNAVAILABLE`: the OS keychain could not be reached
 

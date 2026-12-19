@@ -2,8 +2,8 @@
 
 What core commands, global flags, bundled skills, and cancellation rules does `ncly` provide?
 
-Run `ncly --help` and `ncly describe --json` for the live command tree and JSON schemas on your machine.
-Run `ncly describe <command> --json` for exact arguments, flags, effects, modes, and config keys of one command.
+Run `ncly --help` or `ncly describe --json` for the concise list of installed commands on your machine.
+Run a runnable leaf command path such as `ncly describe qpdf check --json` for flags, arguments, effects, modes, config keys, and JSON Schema.
 
 ## Core commands
 
@@ -24,7 +24,7 @@ See [core-spec.md](north-star/core-spec.md) for the complete wire and flag speci
 
 Every command accepts the global flags listed by `ncly --help` and defined in [Global flags](north-star/contract/global-flags.md):
 
-- `--json` or `NCLY_JSON=1`: write one JSON answer line to stdout; write errors to stderr
+- `--json` or `NCLY_JSON=1`: write one JSON answer line to stdout and errors to stderr (`--help`, `--version`, and `ncly completion` emit text)
 - `--no-input` or `NCLY_NO_INPUT=1`: disable interactive terminal forms, including inside a pseudo-terminal
 - `--lang <tag>` or `NCLY_LANG`: select the human-text language tag, such as `fr-CA`
 - `--no-color` or `NO_COLOR`: print plain text without terminal styling
@@ -39,7 +39,8 @@ See [Exit codes](north-star/contract/exit-codes.md) and [Error codes](north-star
 
 `ncly` bundles five skills through the `skill` provider.
 Run `ncly skill list` to list bundled skills alongside installed provider skills and folders configured in `[skill] paths`.
-Run `ncly skill view <name>` to read one skill without frontmatter.
+Run `ncly skill view <name>` to read one skill.
+Interactive terminal rendering strips frontmatter, while pipes and `--json` return raw Markdown.
 
 | Skill | When to read it |
 |---|---|

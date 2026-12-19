@@ -69,9 +69,19 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 
 ## Deferred work
 
-- **`XT-102` (`transcript`).** Deferred: Go port if Python blocks releases, and structured summaries once a tools-off path exists ([D028](north-star/decisions/D028-outside-text.md)). Also deferred: Omarchy and other inputs, live Deepgram key check, and recovery of a lost final message.
-- **`XT-105` (`skill`).** Deferred: `ncly skill pack`, `index`, `run`, MCP server, and key checks for skills.
-- **`XT-106` (`agent`).** Deferred: other harnesses (Claude, Pi, Grok, OpenCode), Codex API key, named profiles, untrusted `--input`, and snapshots.
+Each item below keeps its revisit conditions from the retired `docs/backlog/` files:
+
+- **`COR-101` (live Codex re-check).** Rerun the live [M10](milestones/M10-agent-run.md#after-this-milestone) Codex check after a Codex upgrade, as one small paid task Pascal authorizes.
+- **`COR-102` (catalog folders).** Split per-language catalogs into folders such as `locales/en/` when a catalog grows too large to read whole; needs a contract decision.
+- **`COR-104` (unprivileged scratch runs).** Revisit when a review stalls on a recursive delete or mounts a file system again, as in #425.
+- **`COR-104` (runner process lifetime).** Revisit on a new correction of exit, signal, drain, or cleanup (class K04).
+- **`XT-102` (Go port and Omarchy).** Port Python to Go if Python blocks a release or a translation. Run `transcript` on Omarchy (#23) when Pascal needs transcripts there.
+- **`XT-102` (summaries).** Add transcript summaries only for a concrete need with a proven tools-off path ([D028](north-star/decisions/D028-outside-text.md)). Add structured JSON summaries when Pascal wants to search decisions or actions across summaries.
+- **`XT-102` (extras, live check, recovery).** Add inputs or browsers for a real need, and retire the old CLI only at parity. Add `--live` when Deepgram documents `GET /v1/auth/token` bills nothing. Add recovery if a lost final message strands a paid run ([D038](north-star/decisions/D038-python-protocol.md)).
+- **`XT-105` (`skill` pack, index, run).** Revisit `skill pack` when an app cannot read GitHub. Revisit `skill index` when the skills repo moves its tooling into Nicely, and `skill run` when agents struggle with script paths.
+- **`XT-105` (MCP server and skill keys).** Revisit SEP-2640 (#10) when a host Pascal uses supports it and cannot read disk skills. Revisit key checks in `nicely.toml` when a tap slice carries skills with prerequisite manifests.
+- **`XT-106` (`agent`).** Revisit extra adapters (Claude, Pi, Grok, OpenCode), named profiles, untrusted `--input`, or snapshots only for a demonstrated workflow Codex cannot serve. Tools-off consumers must prove the runtime disables tools ([D028](north-star/decisions/D028-outside-text.md)), and a Codex API key maps the granted `openai` key to `CODEX_API_KEY` after reverifying that flag.
+- **`XT-107` (`ncly-image-shrink`).** Later: HEIC input, batches and folders, and other image jobs such as crop or convert as named `image` providers.
 
 ## Shipped legacy items
 

@@ -12,13 +12,13 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 | D06 | Publish the same mockup file again to keep its URL | [dev-preferences.md][dev] | Prose only |
 | D07 | The opening of each document states its one question | [dev-preferences.md][dev] | Prose only |
 | D08 | Keep each meaning in one place, and link to it elsewhere | [dev-preferences.md][dev] | [Claims check][claims], [claims test][claims-test], [count claims model][claims-model], partial: a count above a list, and a sentence that waits for done work. A reviewer judges each other sentence |
-| D09 | A file holds at most 2,500 tokens, and `AGENTS.md` at most 1,250 | [dev-preferences.md][dev] | [Limits][limits], [reachability check][reachability], [truth test][truth-test], partial: a file that grows and the startup reading budget |
+| D09 | A file holds at most 2,500 tokens, and `AGENTS.md` at most 1,250 | [dev-preferences.md][dev] | [Limits][limits], [reachability check][reachability], [reachability test][reachability-test], partial: a file that grows and the startup reading budget |
 | D10 | Use one term for each concept, and update the glossary before a new or replaced term | [dev-preferences.md][dev], [AGENTS.md][agents] | Prose only |
 | D11 | A principle links the decisions behind it | [dev-preferences.md][dev] | Prose only; the [docs check][docs] reads only the links that exist |
 | D12 | Each decision has a file and a row in the index | [dev-preferences.md][dev] | [Decisions check][decisions], [plan test][plan-test] |
 | D13 | Keep each diagram as Mermaid source in the document that it explains | [dev-preferences.md][dev] | Prose only |
 | D14 | Fix an error of the docs in the commit that makes it | [dev-preferences.md][dev] | Prose only |
-| D15 | Links, headings, and code references stay valid | [dev-preferences.md][dev] | [Docs check][docs], [reachability check][reachability], [truth test][truth-test], [plan][plan], [plan test][plan-test] |
+| D15 | Links, headings, and code references stay valid | [dev-preferences.md][dev] | [Docs check][docs], [reachability check][reachability], [reachability test][reachability-test], [plan][plan], [plan test][plan-test] |
 | D16 | Prose holds no em dash and no curly quote | [dev-preferences.md][dev] | [Plan][plan], [plan test][plan-test] |
 | D17 | An instruction has one action and at most 20 words, and a sentence has one topic | [dev-preferences.md][dev] | Prose only |
 | D18 | A new or changed Markdown sentence or full-line Go comment has at most 25 words | [dev-preferences.md][dev] | [Limits][limits-prose], [limits test][limits-prose-test], partial: new text |
@@ -47,4 +47,4 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 [justfile]: ../../../justfile
 [check]: ../../../scripts/check.sh
 [reachability]: ../../../tools/cmd/plan/reachability.go
-[truth-test]: ../../../tools/cmd/plan/truth_test.go
+[reachability-test]: ../../../tools/cmd/plan/reachability_test.go

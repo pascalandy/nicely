@@ -3,25 +3,26 @@
 Which providers live in this repository, what do they require, and how do you inspect their commands?
 
 This page is checked against every `providers/*/manifest.toml` in `just test-docs`.
-Run `ncly describe <provider> --json`, `ncly doctor <provider>`, or `ncly skill view <provider>` for live flags and schemas.
+Run `ncly describe <provider> --json` to list a provider's commands, and a leaf path such as `ncly describe qpdf check --json` for flags and schemas.
+Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>` for an external provider skill, or `ncly skill view nicely` for bundled skills.
 
 ## First-party providers
 
 `skill` compiles into `ncly`.
 `just install` builds all nine external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
-| Provider | Kind | Required programs | Keys | Summary | Verification state |
-|---|---|---|---|---|---|
-| `agent` | external | `codex` | none | Run trusted tasks through Codex | Established ([spec](../providers/agent/spec.md)) |
-| `autoeditor` | external | `auto-editor`, `yt-dlp` | `autoeditor` | Cut silence or motion, export timelines, inspect media, and transcribe with Whisper | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `editly` | external | `editly`, `ffmpeg`, `ffprobe`, `xvfb-run` | none | Compose and render videos or animated GIFs with editly | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `ffmpeg` | external | `ffmpeg` | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `handbrake` | external | `HandBrakeCLI` | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `mpv` | external | `mpv` | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `qpdf` | external | `qpdf` | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `skill` | bundled | none | none | Find, view, and check the skills that teach agents | Established ([spec](../providers/skill/spec.md)) |
-| `subliminal` | external | `subliminal`, `ffprobe`, `mkvmerge` | none | Download subtitles for videos and manage the subliminal cache | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `transcript` | external | `uv`, `python3` | `deepgram` | Transcribe YouTube videos with Deepgram | Established ([spec](../providers/transcript/spec.md)) |
+| Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
+|---|---|---|---|---|---|---|
+| `agent` | external | `codex` | none | none | Run trusted tasks through Codex | Established ([spec](../providers/agent/spec.md)) |
+| `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) | Cut silence or motion, export timelines, inspect media, and transcribe with Whisper | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `editly` | external | `editly`, `ffmpeg`, `ffprobe` | `xvfb-run` | none | Compose and render videos or animated GIFs with editly | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `ffmpeg` | external | `ffmpeg` | none | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `skill` | bundled | none | none | none | Find, view, and check the skills that teach agents | Established ([spec](../providers/skill/spec.md)) |
+| `subliminal` | external | `subliminal` | `ffprobe`, `mkvmerge` | none | Download subtitles for videos and manage the subliminal cache | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `transcript` | external | `uv`, `python3` | none | `deepgram` | Transcribe YouTube videos with Deepgram | Established ([spec](../providers/transcript/spec.md)) |
 
 ## Inspect live commands
 
@@ -30,8 +31,9 @@ Do not rely on static command lists. Query the installed provider directly:
 ```bash
 ncly <provider> --help
 ncly describe <provider> --json
+ncly describe qpdf check --json
 ncly doctor <provider> --json
-ncly skill view <provider>
+ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
 Check offline distillation records for the seven distilled providers with `just distill check --all`.

@@ -46,7 +46,7 @@ func checkDocs(root string, codes map[string]bool, c claims) ([]string, error) {
 				problems = append(problems, fmt.Sprintf("%s:%d: %s", rel, l.line, why))
 			}
 		}
-		if (path.Dir(rel) == milestoneDir && path.Base(rel) != "README.md") || strings.HasPrefix(rel, "plan/") {
+		if (path.Dir(rel) == milestoneDir && path.Base(rel) != "README.md") || strings.HasPrefix(rel, "plan/") || strings.HasSuffix(rel, ".md.jinja") {
 			return
 		}
 		problems = append(problems, checkProse(rel, string(data), codes)...)
@@ -73,7 +73,7 @@ func checkDocs(root string, codes map[string]bool, c claims) ([]string, error) {
 			}
 			return nil
 		}
-		if strings.HasSuffix(rel, ".md") {
+		if strings.HasSuffix(rel, ".md") || (strings.HasPrefix(rel, "template/") && strings.HasSuffix(rel, ".md.jinja")) {
 			checkFile(rel)
 		}
 		return nil

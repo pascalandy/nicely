@@ -3,8 +3,8 @@
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
-2. Check [plan/01-project.md](plan/01-project.md) for the active wave. Deferred ideas live in [docs/ideas.md](docs/ideas.md).
-3. Read your brief or task links. Take rules only from files linked here or in your task.
+2. Read your brief or task links. Take rules only from files linked here or in your task.
+3. When your brief assigns no specific issue or task, check [plan/01-project.md](plan/01-project.md) for the active wave. Deferred ideas live in [docs/ideas.md](docs/ideas.md).
 
 ## Find what you need
 

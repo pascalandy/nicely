@@ -30,7 +30,7 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D022](D022-private-docs.md) | Keep docs private by default |
 | [D023](D023-shared-and-local-config.md) | Configure with a shared TOML file and a local one |
 | [D024](D024-dynamic-completions.md) | Ship completions with dynamic values |
-| [D025](D025-docs-layout.md) | Split the docs by question, and plan by backlog item |
+| [D025](D025-docs-layout.md) | Split the docs by question, and plan by rolling waves |
 | [D026](D026-english.md) | Write the repository in English |
 | [D027](D027-json-answer.md) | Answer in one JSON line with `ok` and `errors` |
 | [D028](D028-outside-text.md) | Keep outside text away from agent tools |
@@ -47,7 +47,7 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D039](D039-yt-dlp-updates.md) | Let yt-dlp update without a release |
 | [D040](D040-wire-contract.md) | Serve extensions through a wire contract and a public Go SDK |
 | [D041](D041-first-party-extensions.md) | Keep first-party extensions in the Nicely repository |
-| [D042](D042-milestones-and-cards.md) | Plan work as backlog items of small cards |
+| [D042](D042-milestones-and-cards.md) | Plan work as small reviewable units |
 | [D043](D043-milestone-versions.md) | Release each shipped backlog item |
 | [D044](D044-additive-extensions.md) | Let extensions add commands, never change core |
 | [D045](D045-step-effects.md) | Derive retry safety from declared step effects |
@@ -70,7 +70,7 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D062](D062-copier-template.md) | Ship the extension template in the Nicely repository, tied to the SDK by one version |
 | [D063](D063-sdk-test-kit.md) | Let the SDK own the test kit of an extension repository |
 | [D064](D064-shared-domains.md) | Let several extensions share a domain |
-| [D065](D065-backlog-items.md) | Plan work by extension and core backlog items |
+| [D065](D065-backlog-items.md) | Release versions and retirement of the legacy backlog folder |
 | [D066](D066-refuse-unreadable-variables.md) | Refuse a variable or a language that ncly cannot read |
 | [D067](D067-share-verification-rules.md) | Share verification rules and keep extension facts |
 | [D068](D068-verification-map.md) | Map each check to an owner and a level |

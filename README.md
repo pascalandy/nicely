@@ -44,7 +44,8 @@ ncly describe --json
 ncly doctor
 ```
 
-Every command supports interactive forms in a terminal and structured JSON with `--json --no-input`.
+Runnable commands support interactive forms in a terminal and structured JSON with `--json --no-input`.
+`--help`, `--version`, and `ncly completion` always emit text.
 
 ## What ships today
 

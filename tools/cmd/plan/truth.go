@@ -13,11 +13,16 @@ import (
 const (
 	providersDoc       = "docs/providers.md"
 	commandsDoc        = "docs/commands.md"
+	userDocsMap        = "docs/README.md"
 	startupTokenBudget = 4000
 )
 
 type providerEntry struct {
-	slug, kind string
+	slug                string
+	kind                string
+	requiredPrograms    []string
+	conditionalPrograms []string
+	keys                []string
 }
 
 // checkDocTruth enforces parity, reachability, and the startup budget.
@@ -38,7 +43,7 @@ func checkDocTruth(root string) ([]string, error) {
 	return problems, nil
 }
 
-// discoverProviders reads every in-repo provider manifest and kind.
+// discoverProviders reads each in-repo provider manifest, kind, programs, and keys.
 func discoverProviders(root string) ([]providerEntry, error) {
 	matches, err := filepath.Glob(filepath.Join(root, "providers", "*", "manifest.toml"))
 	if err != nil {
@@ -51,7 +56,18 @@ func discoverProviders(root string) ([]providerEntry, error) {
 			return nil, err
 		}
 		var mf struct {
-			Domain string `toml:"domain"`
+			Domain   string `toml:"domain"`
+			Programs map[string]struct {
+				Conditional bool `toml:"conditional"`
+			} `toml:"programs"`
+			Keys map[string]struct {
+				Optional bool `toml:"optional"`
+			} `toml:"keys"`
+			Commands []struct {
+				Requires struct {
+					Keys []string `toml:"keys"`
+				} `toml:"requires"`
+			} `toml:"commands"`
 		}
 		if err := toml.Unmarshal(data, &mf); err != nil {
 			return nil, fmt.Errorf("%s: %w", mpath, err)
@@ -69,7 +85,43 @@ func discoverProviders(root string) ([]providerEntry, error) {
 		if len(cmds) > 0 {
 			kind = "external"
 		}
-		entries = append(entries, providerEntry{slug: slug, kind: kind})
+		var reqProgs, condProgs []string
+		for name, p := range mf.Programs {
+			if p.Conditional {
+				condProgs = append(condProgs, name)
+			} else {
+				reqProgs = append(reqProgs, name)
+			}
+		}
+		slices.Sort(reqProgs)
+		slices.Sort(condProgs)
+		keyOpt := map[string]bool{}
+		for name, k := range mf.Keys {
+			keyOpt[name] = k.Optional
+		}
+		for _, cmd := range mf.Commands {
+			for _, name := range cmd.Requires.Keys {
+				if _, ok := keyOpt[name]; !ok {
+					keyOpt[name] = false
+				}
+			}
+		}
+		var keys []string
+		for name, opt := range keyOpt {
+			if opt {
+				keys = append(keys, name+" (optional)")
+			} else {
+				keys = append(keys, name)
+			}
+		}
+		slices.Sort(keys)
+		entries = append(entries, providerEntry{
+			slug:                slug,
+			kind:                kind,
+			requiredPrograms:    reqProgs,
+			conditionalPrograms: condProgs,
+			keys:                keys,
+		})
 	}
 	slices.SortFunc(entries, func(a, b providerEntry) int { return strings.Compare(a.slug, b.slug) })
 	return entries, nil
@@ -77,31 +129,44 @@ func discoverProviders(root string) ([]providerEntry, error) {
 
 // checkProviderParity compares providers/*/manifest.toml with docs/providers.md.
 func checkProviderParity(root string) ([]string, error) {
+	actual, err := discoverProviders(root)
+	if err != nil {
+		return nil, err
+	}
 	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(providersDoc)))
 	if os.IsNotExist(err) {
+		if len(actual) > 0 || fileExists(root, userDocsMap) {
+			return []string{providersDoc + ": missing first-party provider reference"}, nil
+		}
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	actual, err := discoverProviders(root)
-	if err != nil {
-		return nil, err
-	}
-	documented := parseSectionTable(string(data), "First-party providers", "Provider", "Kind")
+	documented := parseProviderTable(string(data))
 	if documented == nil {
-		return []string{providersDoc + ": missing First-party providers table with Provider and Kind columns"}, nil
+		return []string{providersDoc + ": missing First-party providers table with Provider, Kind, Required programs, Conditional programs, and Keys columns"}, nil
 	}
 	var problems []string
-	actualMap := map[string]string{}
+	actualMap := map[string]providerEntry{}
 	for _, e := range actual {
-		actualMap[e.slug] = e.kind
-		kind, ok := documented[e.slug]
-		switch {
-		case !ok:
+		actualMap[e.slug] = e
+		doc, ok := documented[e.slug]
+		if !ok {
 			problems = append(problems, fmt.Sprintf("%s: missing provider %q from providers/%s/manifest.toml", providersDoc, e.slug, e.slug))
-		case kind != e.kind:
-			problems = append(problems, fmt.Sprintf("%s: provider %q has kind %q, want %q", providersDoc, e.slug, kind, e.kind))
+			continue
+		}
+		if doc.kind != e.kind {
+			problems = append(problems, fmt.Sprintf("%s: provider %q has kind %q, want %q", providersDoc, e.slug, doc.kind, e.kind))
+		}
+		if !slices.Equal(doc.requiredPrograms, e.requiredPrograms) {
+			problems = append(problems, fmt.Sprintf("%s: provider %q has required programs %v, want %v", providersDoc, e.slug, doc.requiredPrograms, e.requiredPrograms))
+		}
+		if !slices.Equal(doc.conditionalPrograms, e.conditionalPrograms) {
+			problems = append(problems, fmt.Sprintf("%s: provider %q has conditional programs %v, want %v", providersDoc, e.slug, doc.conditionalPrograms, e.conditionalPrograms))
+		}
+		if !slices.Equal(doc.keys, e.keys) {
+			problems = append(problems, fmt.Sprintf("%s: provider %q has keys %v, want %v", providersDoc, e.slug, doc.keys, e.keys))
 		}
 	}
 	for _, slug := range sortedKeys(documented) {
@@ -112,9 +177,9 @@ func checkProviderParity(root string) ([]string, error) {
 	return problems, nil
 }
 
-// discoverBundledSkills returns the bundled skill folders in providers/skill/.
+// discoverBundledSkills matches providers/skill/bundled.go's embed pattern.
 func discoverBundledSkills(root string) ([]string, error) {
-	matches, err := filepath.Glob(filepath.Join(root, "providers", "skill", "*", "SKILL.md"))
+	matches, err := filepath.Glob(filepath.Join(root, "providers", "skill", "nicely*", "SKILL.md"))
 	if err != nil {
 		return nil, err
 	}
@@ -126,20 +191,23 @@ func discoverBundledSkills(root string) ([]string, error) {
 	return names, nil
 }
 
-// checkBundledSkillParity compares providers/skill/*/SKILL.md with docs/commands.md.
+// checkBundledSkillParity compares providers/skill/nicely*/SKILL.md with docs/commands.md.
 func checkBundledSkillParity(root string) ([]string, error) {
+	actual, err := discoverBundledSkills(root)
+	if err != nil {
+		return nil, err
+	}
 	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(commandsDoc)))
 	if os.IsNotExist(err) {
+		if len(actual) > 0 || fileExists(root, userDocsMap) {
+			return []string{commandsDoc + ": missing bundled skills reference"}, nil
+		}
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	actual, err := discoverBundledSkills(root)
-	if err != nil || len(actual) == 0 {
-		return nil, err
-	}
-	documented := parseSectionTable(string(data), "Bundled skills", "Skill", "")
+	documented := parseSkillTable(string(data))
 	if documented == nil {
 		return []string{commandsDoc + ": missing Bundled skills table with a Skill column"}, nil
 	}
@@ -147,7 +215,7 @@ func checkBundledSkillParity(root string) ([]string, error) {
 	actualSet := map[string]bool{}
 	for _, name := range actual {
 		actualSet[name] = true
-		if _, ok := documented[name]; !ok {
+		if !documented[name] {
 			problems = append(problems, fmt.Sprintf("%s: missing bundled skill %q from providers/skill/%s/SKILL.md", commandsDoc, name, name))
 		}
 	}
@@ -157,58 +225,4 @@ func checkBundledSkillParity(root string) ([]string, error) {
 		}
 	}
 	return problems, nil
-}
-
-// parseSectionTable maps keyCol to valCol inside one Markdown H2 section.
-func parseSectionTable(text, heading, keyCol, valCol string) map[string]string {
-	var header []string
-	var f fence
-	inSection := false
-	var out map[string]string
-	for line := range strings.Lines(text) {
-		if f.in(line) {
-			header = nil
-			continue
-		}
-		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "## ") {
-			inSection = strings.TrimSpace(strings.TrimPrefix(trimmed, "## ")) == heading
-			header = nil
-			continue
-		}
-		if !inSection {
-			continue
-		}
-		cells, isHeader := tableRow(line, &header)
-		if cells == nil || isHeader {
-			continue
-		}
-		ki := slices.Index(header, keyCol)
-		vi := -1
-		if valCol != "" {
-			vi = slices.Index(header, valCol)
-		}
-		if ki < 0 || ki >= len(cells) || (valCol != "" && (vi < 0 || vi >= len(cells))) {
-			continue
-		}
-		if out == nil {
-			out = map[string]string{}
-		}
-		key := cellCodes(cells[ki])[0]
-		val := ""
-		if vi >= 0 {
-			val = cellCodes(cells[vi])[0]
-		}
-		out[key] = val
-	}
-	return out
-}
-
-func sortedKeys(m map[string]string) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	slices.Sort(keys)
-	return keys
 }

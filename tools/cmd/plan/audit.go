@@ -42,11 +42,7 @@ func runAudit(args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	truthProblems, err := checkDocTruth(root)
-	if err != nil {
-		return err
-	}
-	indexes, _, err := ruleIndexes(root)
+	indexes, problems, err := checkAll(root)
 	if err != nil {
 		return err
 	}
@@ -71,19 +67,24 @@ func runAudit(args []string, out io.Writer) error {
 	b.WriteString("\nDoc-truth summary\n")
 	fmt.Fprintf(&b, "  First-party providers: %d (%d distilled; %d/%d jobs tested in progress.toml)\n", len(providers), distilled, tested, expected)
 	fmt.Fprintf(&b, "  Bundled skills:        %d\n", len(skills))
-	if len(truthProblems) == 0 {
-		b.WriteString("  Truth gate:            PASS\n")
+	if len(problems) == 0 {
+		b.WriteString("  Doc checks:            PASS\n")
 	} else {
-		fmt.Fprintf(&b, "  Truth gate:            FAIL (%d problems)\n", len(truthProblems))
-		for _, p := range truthProblems {
+		fmt.Fprintf(&b, "  Doc checks:            FAIL (%d problems)\n", len(problems))
+		for _, p := range problems {
 			b.WriteString("    - " + p + "\n")
 		}
 	}
 	if len(indexes) > 0 {
 		ruleStatus(&b, indexes)
 	}
-	_, err = io.WriteString(out, b.String())
-	return err
+	if _, err := io.WriteString(out, b.String()); err != nil {
+		return err
+	}
+	if len(problems) > 0 {
+		return fmt.Errorf("%d problems in the docs; fix them as each line says", len(problems))
+	}
+	return nil
 }
 
 func inventoryZones(root string) ([]zoneStats, zoneStats, error) {

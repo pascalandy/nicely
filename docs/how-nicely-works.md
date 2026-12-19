@@ -19,7 +19,8 @@ See [Architecture](north-star/architecture.md) for the full layer diagram and pa
 Humans and AI agents call the same command paths and get the same results.
 In a terminal, a missing required argument opens a short keyboard form and prints the equivalent command after `Next time:`.
 In a pipe or with `NCLY_NO_INPUT=1`, the same call exits 2 with `USAGE_INVALID` and a hint showing the full command.
-With `--json` or `NCLY_JSON=1`, every command emits one JSON line on stdout or a structured error on stderr.
+With `--json` or `NCLY_JSON=1`, runnable commands emit one JSON line on stdout or a structured error on stderr.
+`--help`, `--version`, and `ncly completion` always emit text.
 Agents branch on exit codes, stable error codes, and `next` command arrays rather than translated prose.
 
 ## Provider naming and shared domains

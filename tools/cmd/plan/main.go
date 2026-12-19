@@ -76,30 +76,20 @@ func run(args []string, out io.Writer) error {
 		return errors.New("usage: plan status|check|audit <repository root>")
 	}
 	root := args[1]
-	indexes, problems, err := ruleIndexes(root)
+	var (
+		indexes  []ruleIndex
+		problems []string
+		err      error
+	)
+	if args[0] == "check" {
+		indexes, problems, err = checkAll(root)
+	} else {
+		indexes, problems, err = ruleIndexes(root)
+	}
 	if err != nil {
 		return err
 	}
 	var output strings.Builder
-	if args[0] == "check" {
-		codes, err := knownCodes(root)
-		if err != nil {
-			return err
-		}
-		c := newClaims(root)
-		broken, err := checkDocs(root, codes, c)
-		if err != nil {
-			return err
-		}
-		problems = append(problems, broken...)
-		problems = append(problems, checkMilestones(root)...)
-		problems = append(problems, checkDecisions(root)...)
-		truthProblems, err := checkDocTruth(root)
-		if err != nil {
-			return err
-		}
-		problems = append(problems, truthProblems...)
-	}
 	switch {
 	case len(problems) > 0:
 		output.WriteString(strings.Join(problems, "\n") + "\n")
@@ -115,6 +105,32 @@ func run(args []string, out io.Writer) error {
 		return fmt.Errorf("%d problems in the docs; fix them as each line says", len(problems))
 	}
 	return nil
+}
+
+// checkAll runs every documentation, rule-index, milestone, decision, and truth check.
+func checkAll(root string) ([]ruleIndex, []string, error) {
+	indexes, problems, err := ruleIndexes(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	codes, err := knownCodes(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	c := newClaims(root)
+	broken, err := checkDocs(root, codes, c)
+	if err != nil {
+		return nil, nil, err
+	}
+	problems = append(problems, broken...)
+	problems = append(problems, checkMilestones(root)...)
+	problems = append(problems, checkDecisions(root)...)
+	truthProblems, err := checkDocTruth(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	problems = append(problems, truthProblems...)
+	return indexes, problems, nil
 }
 
 // checkMilestones refuses any Markdown file outside the 16 frozen milestones.
