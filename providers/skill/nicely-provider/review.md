@@ -24,7 +24,7 @@ Report one row for each check with a hit or a finding, in this form:
 | Check | Command | Count | Hits without a reason | Accepted hits, each with a reason |
 ```
 
-Give each hit's file and line. Name the other checks that ran in one more row, by bold title. Reject unexplained hits and open blockers or should findings.
+Give each hit's file and line. Name the other checks that ran in one more row, by bold title. In a follow-up, that row also names each check that the previous report lists as run, unless the change affects it. Reject unexplained hits and open blockers or should findings.
 
 ## 0. Coverage
 
