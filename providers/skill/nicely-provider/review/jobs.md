@@ -13,6 +13,10 @@ For versioned records, run these checks:
 - **The records match the workspace.** Expect the candidate inventory, selection and saved sources to match the workspace byte for byte. When the coordinator recorded an [independent match](../../../../docs/north-star/contract/distillation-request.md#independent-match) of those bytes, that match already compared their meaning. Otherwise, compare the inventory with saved sources and the selection with the human decision
 - **Each selected ID has a receipt.** Check every selected ID against current receipts, including earlier waves and internal jobs
 
+Stop here for versioned records. The sections below apply to legacy records only. Skip them, and leave them out of the unfinished list.
+
+## Legacy records
+
 The checks need `yq`, which reads TOML. `yq --version` must name `mikefarah/yq`, and a package manager installs it, such as `brew install yq`. Start with:
 
 ```sh

@@ -11,6 +11,13 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 3. Otherwise, declare the step `non_repeatable`
 4. Declare the step `paid` instead, whenever the request may bill
 
+## A new local file
+
+Write a new file in a folder of mode `0700` beside its destination, under the process umask.
+Publish it with a link that fails when the destination exists, such as `os.Link`, then remove the folder.
+Never create the destination before its content is complete, and never remove a destination by name after a failure.
+When the file system refuses the link, return `RUNTIME` and leave no output.
+
 ## A delete or an overwrite
 
 A command that deletes or overwrites needs `--force` or a typed yes in a terminal, as principle 4 says. This holds on the machine and in the tool.

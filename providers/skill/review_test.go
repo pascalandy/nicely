@@ -118,6 +118,23 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 		}
 	}
 	review = append(review, prerequisites...)
+	if !strings.Contains(string(review), "[live tests](review/live.md)") {
+		t.Fatal("review.md does not link the live test checks")
+	}
+	live, err := os.ReadFile(filepath.Join("nicely-provider", "review", "live.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{
+		"Offline tests actually execute", "Each tested row has its own evidence", "Each failure path asserts a code",
+		"Each assertion can fail", "Each wait is bounded", "The checks stay offline", "The live tests pass",
+		"The test target is clean", "Each blocked row is real",
+	} {
+		if !strings.Contains(string(live), "- **"+name+".**") {
+			t.Fatalf("review/live.md lost the check %q", name)
+		}
+	}
+	review = append(review, live...)
 	planted, err := filepath.Abs(filepath.Join("testdata", "review"))
 	if err != nil {
 		t.Fatal(err)

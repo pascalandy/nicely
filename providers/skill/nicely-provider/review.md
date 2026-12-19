@@ -4,14 +4,15 @@ Use a fresh independent reviewer for each round. Follow [review events](../../..
 Review the full request first, then corrections, open findings and affected checks.
 Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
-In a first review, execute every check that applies, in your session, on the revision under review.
-In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each required check that this report does not list as run. Without that report, execute every check that applies.
-Name each check that you did not execute by its bold title, with the reason, and say whether this round required it. Name them instead of stating that the review is incomplete.
-Approve only when every check that this round requires ran. A part that its check lets you skip or record as unverified does not block.
+In a first review, execute every check that applies, in your session, on the revision under review. A check that does not apply is not required.
+End the report with `Unfinished required checks:`. Under it, name each required check that you did not finish by its bold title and reason, or write `None`.
+Never state that the review is incomplete outside that list.
+In a follow-up, read the report of the previous round. Execute the checks that the change affects, and each check that its list names. Without that list, execute every check that applies.
+Approve only when your list is `None`. A part that its check lets you skip or record as unverified does not block.
 Judge open findings and the effects of the correction, including regressions.
 A blocker prevents safe or correct use. A should is a required correction that does not. Classify by effect, not by round.
 In a follow-up, open a new blocker whenever you find one, even an old one.
-Open a new should only for a defect that the correction introduced. A check that the previous report does not list as run can also open one.
+Open a new should only for a defect that the correction introduced, or that a check of the previous list finds.
 Report any other old defect outside the findings, as a note that does not block. An unexplained hit stays a finding.
 
 Run checks from the candidate root with `P=providers/<tool>`. Check `rg --version` and `jq --version`.
@@ -24,7 +25,7 @@ Report one row for each check with a hit or a finding, in this form:
 | Check | Command | Count | Hits without a reason | Accepted hits, each with a reason |
 ```
 
-Give each hit's file and line. Name the other checks that ran in one more row, by bold title. In a follow-up, that row also names each check that the previous report lists as run, unless the change affects it. Reject unexplained hits and open blockers or should findings.
+Give each hit's file and line. Name the other checks that ran in one more row, by bold title. Reject unexplained hits and open blockers or should findings.
 
 ## 0. Coverage
 
@@ -59,7 +60,7 @@ Follow every check in [prerequisites](review/prerequisites.md).
 
 See [effects](effects.md) and [gaps](gaps.md).
 
-- **Intake constraints bind fixes.** Read every inference and experiment in `$P/intake.toml` before suggesting an upstream flag or rejecting a warning. For each malformed input that the intake says a selected job must refuse, run the real call. Run its dry run first when the command supports one. Expect the same declared error code and its exit from each. Skip a gap of a `blocked` or `out-of-scope` row
+- **Intake constraints bind fixes.** Read every inference and experiment in `$P/intake.toml` before suggesting an upstream flag or rejecting a warning. For each malformed input that the intake says a selected job must refuse, run the real call. Run its dry run first when the command supports one. Expect the same declared error code and its exit from each. For a structured file input, also cut a valid input inside each declared section, and make each declared size disagree with the content. Skip a gap of a `blocked` or `out-of-scope` row
 - **A create never runs twice.** Read each command that creates an entity in a tool with the `create-repeats` gap. Expect `modes.recorded`. Expect a key or a name derived from the run ID, or a step that is `non_repeatable` or `paid`
 - **A bill or partial work is recorded.** Read each command that bills or can leave reusable partial work. Expect `modes.recorded`, and a `paid` step for each request that may bill
 - **A delete or an overwrite needs a confirmation.** Run `rg -n -i 'delete|remove|overwrite|replace|purge' $P/manifest.toml`. Expect a `force` flag on each such command. Expect a test in non-interactive mode without it that asserts `CONFIRMATION_REQUIRED` and exit 2
@@ -77,12 +78,4 @@ See [effects](effects.md) and [gaps](gaps.md).
 
 ## 8. Live tests
 
-- **Offline tests actually execute.** Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `go test -v -count=1 ./$P/...`. Expect the provider check to run. For each own error code, find one test that ran without a skip, and read it. Expect it to assert that code and its exit
-- **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Expect each assertion of `$P/live.json` to show its job. Require a passing result per job and a second page for paging. Reject skips
-- **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
-- **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions
-- **Each wait is bounded.** Run `rg -n -i 'retry|backoff|poll|Schedule\.|for \{|while \(true\)|setInterval' $P`. Expect each wait and each test within the limits of `providers/skill/nicely-provider/rules.md`
-- **The checks stay offline.** Unset both `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `just check`. Expect it to pass without a live test
-- **The live tests pass.** Check each test and its effects first. Block prefix sweeps. Use an empty owned local target. Map frozen jobs to exact authorized test names. Run `NCLY_TEST_TARGET=<target> NCLY_DISTILL_LIVE=1 go test ./providers/<tool>/... -run '^(<approved-ids>)$' -count=1 -v`, under `fnox exec` when the keys live in fnox. Count passes, failures and skips. Reject missing tests. Raw tests earn no credit
-- **The test target is clean.** After the run, list the test target. Expect an empty target and unchanged siblings
-- **Each blocked row is real.** Expect the `last_failure` of each `blocked` row to name the missing access or sandbox, or the exact error after the fix rounds of step 6
+Follow every check in [live tests](review/live.md).
