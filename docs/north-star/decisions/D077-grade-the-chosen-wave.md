@@ -15,7 +15,7 @@ The progress record is `providers/<tool>/progress.toml`, a typed TOML record.
 Each row holds its status, the tested version of the tool, its owner, its evidence, and its last failure.
 [progress.md](../../../providers/skill/nicely-provider/progress.md) defines the record.
 [jobs.md](../../../providers/skill/nicely-provider/review/jobs.md) holds its review checks, which run with `yq` and `jq`.
-[COR-635](../../backlog/COR-635-progress-validator.md) would check the record in `just check`.
+[COR-635](../../ideas.md#core-ideas) would check the record in `just check`.
 
 A refresh compares a new version of the tool with the tested version of each row.
 [refresh.md](../../../providers/skill/nicely-provider/refresh.md) gives its steps and its three verdicts.

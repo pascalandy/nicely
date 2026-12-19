@@ -12,34 +12,28 @@ import (
 	"unicode"
 )
 
-// skippedDirs hold no links for checkDocs: archived history keeps the links
-// of its time. skippedNames are folders of fixtures, dependencies, and
-// builds, wherever they sit. checkDocs also skips each hidden folder but
-// checkedHidden, which holds the skills of this repository's agents. See #237.
+// skippedDirs hold no links for checkDocs. skippedNames are fixture,
+// dependency, and build folders. checkedHidden allows repository agent skills.
 var (
 	skippedDirs   = []string{"docs/archived"}
 	skippedNames  = []string{"testdata", "node_modules", "dist"}
 	checkedHidden = []string{".agents", "template/.agents"}
 )
 
-// scriptReadme is the one Markdown file of a testdata folder that checkDocs
-// reads. It holds the rules of the scenarios, and checkDocs never walks that
-// folder. The other files are fixtures, which can keep broken links on purpose.
+// scriptReadme is the one Markdown file inside a testdata folder that
+// checkDocs validates.
 const scriptReadme = "script/README.md"
 
-// docLink is a link target, or a card ID, with the line that names it.
+// docLink holds a link target and the line where it appears.
 type docLink struct {
 	target string
 	line   int
 }
 
-// checkDocs reads each Markdown file outside the folders that it skips, and
-// the scriptReadme of each testdata folder. It reports each broken link, each
-// card that is not in known, what checkProse finds with codes, and each
-// claim that the repository contradicts. Frozen milestone files and
-// rolling-wave plans under plan/ receive only link checks, as D065 and D085
-// require.
-func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, error) {
+// checkDocs validates links, prose rules, and claims across Markdown files.
+// Frozen milestone files and rolling-wave plans under plan/ receive link
+// checks only, as D065 and D085 specify.
+func checkDocs(root string, codes map[string]bool, c claims) ([]string, error) {
 	var problems []string
 	checkFile := func(rel string) {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
@@ -54,11 +48,6 @@ func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, e
 		}
 		if (path.Dir(rel) == milestoneDir && path.Base(rel) != "README.md") || strings.HasPrefix(rel, "plan/") {
 			return
-		}
-		for _, r := range cardRefs(string(data)) {
-			if !known[r.target] {
-				problems = append(problems, fmt.Sprintf("%s:%d: no item defines the card %s", rel, r.line, r.target))
-			}
 		}
 		problems = append(problems, checkProse(rel, string(data), codes)...)
 		problems = append(problems, c.check(rel, string(data))...)
@@ -84,9 +73,7 @@ func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, e
 			}
 			return nil
 		}
-		// The plan path already checks its item files; its README remains a general doc.
-		owned := path.Dir(rel) == backlogDir && path.Base(rel) != "README.md"
-		if strings.HasSuffix(rel, ".md") && !owned {
+		if strings.HasSuffix(rel, ".md") {
 			checkFile(rel)
 		}
 		return nil
@@ -94,8 +81,7 @@ func checkDocs(root string, known, codes map[string]bool, c claims) ([]string, e
 	return problems, err
 }
 
-// links returns the Markdown links of text outside code: fenced blocks,
-// indented or not, and code spans.
+// links returns the Markdown links of text outside code blocks and spans.
 func links(text string) []docLink {
 	var found []docLink
 	var f fence
@@ -110,20 +96,7 @@ func links(text string) []docLink {
 	return found
 }
 
-// cardRefs returns the card IDs that text names, in code too, since a
-// renumbered card makes a command or an example as stale as a sentence.
-func cardRefs(text string) []docLink {
-	var found []docLink
-	for i, line := range strings.Split(text, "\n") {
-		for _, id := range cardRef.FindAllString(line, -1) {
-			found = append(found, docLink{id, i + 1})
-		}
-	}
-	return found
-}
-
-// brokenLink says why target, a link in file, reaches no file or heading, or
-// returns "" when it does. file is a path from root.
+// brokenLink reports why target in file reaches no file or heading, or "".
 func brokenLink(root, file, target string) string {
 	if strings.Contains(target, "://") || strings.HasPrefix(target, "mailto:") {
 		return ""
@@ -153,7 +126,7 @@ func brokenLink(root, file, target string) string {
 
 var anchorCache = map[string][]string{}
 
-// anchors returns the anchors that GitHub gives the headings of a Markdown file.
+// anchors returns the GitHub heading slugs of a Markdown file.
 func anchors(file string) []string {
 	if a, ok := anchorCache[file]; ok {
 		return a
@@ -166,8 +139,6 @@ func anchors(file string) []string {
 	seen := map[string]int{}
 	var f fence
 	for line := range strings.Lines(string(data)) {
-		// A heading starts its line, so only a fence of the root can hold one,
-		// and a marker indented by four spaces is code there, never a fence.
 		code := f.open != ""
 		if !strings.HasPrefix(line, "    ") {
 			code = f.in(line)

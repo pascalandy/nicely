@@ -7,7 +7,7 @@ A provider is official or custom, and each kind has its own prompt.
 2. A **custom provider** is one that its user builds and keeps. It lives in `~/.config/nicely/providers/<name>/`, which Nicely reads and never versions
 3. Custom means that the user keeps it, not that it is secret. No user needs a repository for it, as with the global justfile of `just` or the source folder of `chezmoi`
 4. `~/.config/nicely/` holds everything that the user owns: `config.toml` with the look and the theme of [D080](D080-looks-and-themes.md), `config.local.toml`, and `providers/`. It honors `XDG_CONFIG_HOME` on macOS and Linux, as [Configuration](../contract/configuration.md) says
-5. [The prompt of an official provider](../../official-provider.md) ends with a pull request to Nicely. The prompt of a custom provider comes with [COR-642](../../backlog/COR-642-custom-providers.md), and opens none
+5. [The prompt of an official provider](../../official-provider.md) ends with a pull request to Nicely. The prompt of a custom provider comes with [COR-642](../../../plan/waves/W801-custom-providers.md), and opens none
 6. Only an official provider changes the tool graph and the `use-nicely` skill, because they serve every user
 
 **Why.** Pascal is both the maintainer and a user of Nicely.

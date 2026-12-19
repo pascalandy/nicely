@@ -18,4 +18,4 @@ This file lists the gaps that a tool can have in the handling of its own state, 
 ## Two rules
 
 1. **A gap without a compensation blocks the row.** Mark the row `blocked`, with the name of the gap in `gap` and the exact error in `last_failure`. Never report it as a success. The one exception is `prompt`, whose row is `out-of-scope` with `interactive`, as the table says
-2. **A gap that needs a missing capability of Nicely goes to the backlog.** Examples are batch continuation, which [COR-621](../../../docs/backlog/COR-621-resume-sdk.md) holds, and a field for the wait that a rate limit asks. File a 6xx item, or comment on the item that exists. Never write a workaround in the provider
+2. **A gap that needs a missing capability of Nicely goes to the backlog.** Examples are batch continuation, which [COR-621](../../../docs/ideas.md#core-ideas) holds, and a field for the wait that a rate limit asks. File a 6xx item, or comment on the item that exists. Never write a workaround in the provider

@@ -4,7 +4,7 @@ Document source immuable issu de la spécification approuvée (Round 4, [D085](.
 
 ## 1. Objectif et portée
 
-Nicely (`ncly`, outil CLI en Go) grandit avec de nombreux providers officiels (Go et futur TypeScript/Effect selon [D072](../docs/north-star/decisions/D072-provider-languages.md)) et des providers personnalisés gérés par l'utilisateur ([D083](../docs/north-star/decisions/D083-official-and-custom-providers.md), [COR-642](../docs/backlog/COR-642-custom-providers.md)), utilisés autant par des agents IA (`NCLY_JSON=1 NCLY_NO_INPUT=1`) que par des humains.
+Nicely (`ncly`, outil CLI en Go) grandit avec de nombreux providers officiels (Go et futur TypeScript/Effect selon [D072](../docs/north-star/decisions/D072-provider-languages.md)) et des providers personnalisés gérés par l'utilisateur ([D083](../docs/north-star/decisions/D083-official-and-custom-providers.md), [COR-642](waves/W801-custom-providers.md)), utilisés autant par des agents IA (`NCLY_JSON=1 NCLY_NO_INPUT=1`) que par des humains.
 
 L'initiative livre deux capacités découplées sans ajouter aucune dépendance Go externe dans `go.mod` :
 
@@ -73,7 +73,7 @@ L'initiative livre deux capacités découplées sans ajouter aucune dépendance 
 ## 5. Contraintes et décisions de gouvernance
 
 - Décision maîtresse : [D085](../docs/north-star/decisions/D085-logging-and-telemetry.md) et contrat initial [Observability](../docs/north-star/contract/observability.md).
-- Corbeille OS ([COR-629](../docs/backlog/COR-629-os-trash.md)) : `D085` classe les fichiers sous `$XDG_STATE_HOME/nicely/{logs,telemetry}` comme état interne Nicely (hors fichiers utilisateur), autorisant leur suppression directe avec `--dry-run` et `--force`/`[y/N]`.
+- Corbeille OS ([COR-629](../docs/ideas.md#core-ideas)) : `D085` classe les fichiers sous `$XDG_STATE_HOME/nicely/{logs,telemetry}` comme état interne Nicely (hors fichiers utilisateur), autorisant leur suppression directe avec `--dry-run` et `--force`/`[y/N]`.
 - Déploiement manuel ([D016](../docs/north-star/decisions/D016-local-ci.md)) : le Worker `infra/telemetry/` se déploie manuellement via `fnox exec`; aucune clé Cloudflare en CI.
 - GoReleaser `verifySource` : les sources TypeScript et `pnpm-lock.yaml` sous `infra/telemetry/` voyagent dans l'archive source (zéro secret, zéro binaire); l'extraction éventuelle vers un dépôt séparé reste possible plus tard.
 - Machine QA dédiée : `mini` (macOS), en complément des tests Linux sur `om1`.
@@ -82,7 +82,7 @@ L'initiative livre deux capacités découplées sans ajouter aucune dépendance 
 ## 6. Hors-portée
 
 - Canal latéral inter-processus pour les codes d'erreur en mode humain avant l'existence d'un SDK TypeScript ([D072](../docs/north-star/decisions/D072-provider-languages.md)).
-- Champs `provider_version`, `install_method`, `is_headless`, `session_id`, compression `gzip`, événement séparé `doctor.finished`, sous-commandes d'édition TOML `ncly telemetry enable|disable` ([COR-610](../docs/backlog/COR-610-config-command.md)), nettoyage de remotes Git, et commande distante `ncly feedback` ([COR-627](../docs/backlog/COR-627-ask-for-help.md)).
+- Champs `provider_version`, `install_method`, `is_headless`, `session_id`, compression `gzip`, événement séparé `doctor.finished`, sous-commandes d'édition TOML `ncly telemetry enable|disable` ([COR-610](../docs/ideas.md#core-ideas)), nettoyage de remotes Git, et commande distante `ncly feedback` ([COR-627](../docs/ideas.md#core-ideas)).
 - Collecte de texte libre `stderr_tail`, `error_messages`, `error_hints` ou `next_commands` sur disque.
 
 ## 7. Matrice de vérification empirique

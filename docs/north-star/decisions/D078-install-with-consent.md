@@ -32,11 +32,11 @@ That graph has no cycle.
 - A check against the latest release runs only under `--live`, as [D011](D011-local-checks.md) keeps local checks by default
 
 This decision does not settle the design of the graph.
-[COR-632](../../backlog/COR-632-provider-graph.md) holds it: how a manifest names a dependency on another provider, the order of installs, and the full rule of current.
+[COR-632](../../ideas.md#core-ideas) holds it: how a manifest names a dependency on another provider, the order of installs, and the full rule of current.
 
 Windows stays out of scope, as [vision.md](../vision.md) says.
 It waits until a first prerequisite slice passes on macOS and Linux.
-[XT-603](../../backlog/XT-603-transcript-uv-python.md) would be that slice.
+[XT-603](../../ideas.md#provider-ideas) would be that slice.
 
 **Why.** The mission test of [D073](D073-providers-in-the-repository.md) is a user who knows no tool.
 On a new machine, that user says "use Nicely to convert a video".

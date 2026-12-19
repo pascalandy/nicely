@@ -133,7 +133,7 @@ func TestRuleIndexRejects(t *testing.T) {
 
 // TestStatusCountsRules requires the count of each index by enforcer.
 func TestStatusCountsRules(t *testing.T) {
-	root := backlogRepository(t, readyItem, "1. COR-101\n")
+	root := repository(t)
 	write(t, filepath.Join(root, "AGENTS.md"), "# Agents\n")
 	write(t, filepath.Join(root, "check.sh"), "exit 0\n")
 	write(t, filepath.Join(root, filepath.FromSlash(coreRules), "session.md"), coreFixture)

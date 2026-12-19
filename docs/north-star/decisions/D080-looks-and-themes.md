@@ -3,14 +3,14 @@
 Decided 2026-12-07 by Pascal.
 A human who runs `ncly` in a terminal gets a crafted look, and the config selects it.
 An agent gets the same plain text and JSON in every look.
-[COR-106](../../backlog/COR-106-looks-themes.md) plans the work.
+[COR-106](../../../plan/waves/W28-looks-and-themes.md) plans the work.
 
 1. The look of `ncly` is configuration. Shipped defaults apply, and the config of the user overrides them, with the precedence of [Configuration](../contract/configuration.md)
 2. Two keys select what a human sees. `look` is how much structure and decoration a screen has. `theme` is which colors it uses
 3. A look has a name. The working set is `quiet`, `rich`, and `fancy`
 4. Pascal chose `terminal`, `charm`, `dracula`, and `catppuccin` as the themes to start with. The themes of T3 Code, an app for coding agents, join them where Nicely can reuse their color values. COR-106-T1 confirms which of them ship first
 5. A human in a terminal gets the look. An agent asks for JSON with `--json` or `NCLY_JSON=1`, and gets no look. JSON stays off by default, so a human needs no flag. Nicely adds nothing for an agent that forgets the variable
-6. The look work comes before Canadian French, so COR-106 comes before [COR-102](../../backlog/COR-102-canadian-french.md) in the queue. [Principle 7](../principles.md) covers several languages, not French alone, and does not change
+6. The look work comes before Canadian French, so COR-106 comes before [COR-102](../../../plan/waves/W29-i18n.md) in the queue. [Principle 7](../principles.md) covers several languages, not French alone, and does not change
 7. Each option of the configuration has clear reference documentation
 
 ## The looks

@@ -171,7 +171,7 @@ ex:resume run:continues ex:record .
 
 ### Facts
 
-- Source: [D018](../decisions/D018-agent-extension.md) for Codex, and [XT-106](../../backlog/XT-106-agent.md) for the parked harnesses
+- Source: [D018](../decisions/D018-agent-extension.md) for Codex, and [XT-106](../../ideas.md#deferred-work) for the parked harnesses
 
 ```turtle
 agent:codex a agent:Harness .
@@ -197,7 +197,7 @@ core:transcriptProvider agent:ships ex:transcriptSkill .
 ### Sources
 
 - Active waves: `plan/01-project.md` (Rolling Wave Planning)
-- Legacy items and cards: `docs/backlog/`, read with `just status` and `just next`
+- Deferred ideas: `docs/ideas.md`, audited with `just docs-audit`
 
 ### Facts
 

@@ -1,9 +1,0 @@
----
-id: COR-603
-core: "Launcher"
-state: "Idea. Revisit when several everyday commands ship and finding one becomes a recurring problem"
----
-
-# COR-603 Launcher
-
-A bare `ncly` in interactive mode opens a fuzzy command palette, and prints help everywhere else.

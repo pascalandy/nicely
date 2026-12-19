@@ -1,6 +1,6 @@
 # D067 Share verification rules and keep extension facts
 
-Decided for [COR-103-T13](../../backlog/COR-103-verification-loop.md#cor-103-t13-rules-and-prose).
+Decided for [COR-103-T13](../../ideas.md#shipped-legacy-items).
 Core's imported SDK and test kit own shared checks.
 Each extension supplies its inputs, fixtures, expected values, and independent checks.
 The template copies only tool calls and forms for the author.

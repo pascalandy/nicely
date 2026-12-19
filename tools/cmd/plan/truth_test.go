@@ -9,7 +9,7 @@ import (
 func TestCheckProviderParity(t *testing.T) {
 	base := func(t *testing.T, table string) string {
 		t.Helper()
-		root := repository(t, nil)
+		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
 		write(t, filepath.Join(root, "docs", "README.md"), "[Providers](providers.md)\n")
@@ -63,7 +63,7 @@ func TestCheckProviderParity(t *testing.T) {
 }
 
 func TestCheckBundledSkillParity(t *testing.T) {
-	root := repository(t, nil)
+	root := repository(t)
 	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 	write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
 	write(t, filepath.Join(root, "docs", "README.md"), "[Commands](commands.md)\n")
@@ -82,7 +82,7 @@ func TestCheckBundledSkillParity(t *testing.T) {
 
 func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	t.Run("orphaned contract doc fails", func(t *testing.T) {
-		root := repository(t, nil)
+		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "docs", "north-star", "contract.md"), "# Contract\n\n- [Usage](contract/usage.md)\n")
 		write(t, filepath.Join(root, "docs", "north-star", "contract", "usage.md"), "# Usage\n")
@@ -97,7 +97,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	})
 
 	t.Run("orphaned user doc fails", func(t *testing.T) {
-		root := repository(t, nil)
+		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
 		write(t, filepath.Join(root, "docs", "README.md"), "# Docs\n")
@@ -112,7 +112,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	})
 
 	t.Run("hidden cache dir inside transcript is ignored", func(t *testing.T) {
-		root := repository(t, nil)
+		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "providers", "transcript", "spec.md"), "# Spec\n")
 		write(t, filepath.Join(root, "providers", "transcript", "python", ".pytest_cache", "README.md"), "# Cache\n")
@@ -123,7 +123,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	})
 
 	t.Run("template .agents link resolves jinja and catches missing", func(t *testing.T) {
-		root := repository(t, nil)
+		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		dir := filepath.Join(root, "template", ".agents", "skills", "demo")
 		write(t, filepath.Join(dir, "update.md.jinja"), "# Update\n\n## Steps\n")
@@ -144,7 +144,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 }
 
 func TestCheckStartupBudgetAndAudit(t *testing.T) {
-	root := repository(t, nil)
+	root := repository(t)
 	write(t, filepath.Join(root, "RULES.md"), "# Rules\n")
 	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n\n| Question | File | Read when |\n|---|---|---|\n| Vision | [vision](docs/vision.md) | Every session |\n")
 	write(t, filepath.Join(root, "docs", "vision.md"), strings.Repeat("word ", 7000)+"\n")

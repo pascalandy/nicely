@@ -1,15 +1,12 @@
-# D042 Plan work as backlog items of small cards
+# D042 Plan work as small reviewable units
 
-Decided 2026-10-09. Revised 2026-10-25 by [D065](D065-backlog-items.md), on 2026-10-30 by Pascal for COR-103, and on 2026-12-10 by [D085](D085-logging-and-telemetry.md).
-A backlog item demonstrates one capability, with the cards that its feature needs.
-A card is one pull request.
-[The backlog README](../../backlog/README.md) owns readiness, ownership, dependencies, and format.
-D065 owns IDs.
-`just next` serves legacy backlog cards only; `just status` reports legacy items and rule indexes.
+Decided 2026-10-09. Revised 2026-10-25 by [D065](D065-backlog-items.md), on 2026-10-30 by Pascal for COR-103, on 2026-12-10 by [D085](D085-logging-and-telemetry.md), and on 2026-12-18 to retire `docs/backlog/` and `just next`.
 
-Active planning and delivery order now live in [the rolling-wave plan](../../../plan/01-project.md).
+Active planning and delivery order live in [the rolling-wave plan](../../../plan/01-project.md).
+Deferred ideas and revisit conditions live in [docs/ideas.md](../../ideas.md).
+`just status` reports rule indexes, and `just docs-audit` prints the full documentation health report.
 [dev-preferences.md](../dev-preferences.md#merge-after-an-independent-review) owns pull-request sizing.
 
-**Why.** The former mix of tasks and acceptance lists let agents finish isolated tasks while leaving progress unclear. Each card now has one owner and proof.
+**Why.** One active planning system removes duplicate queues and keeps every task tied to an owner and proof.
 
-**Rejected.** Unchecked conventions and GitHub as the queue. The plan travels with the code.
+**Rejected.** Keeping two competing queues (`docs/backlog/` and `plan/`) once Rolling Wave Planning took over active delivery.

@@ -24,7 +24,7 @@ Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [
 - Link principles to decisions, with one file and index row per decision
 - Keep diagrams as Mermaid source in the doc they explain
 
-Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, card references, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/providers.md`, bundled skill parity in `docs/commands.md`, active-doc reachability, and the startup reading budget. It also compares two claims with their source: a count above a list, and a sentence that waits for done work. Run `go -C tools run ./cmd/plan audit .` to inspect the full documentation inventory and startup budget.
+Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/providers.md`, bundled skill parity in `docs/commands.md`, active-doc reachability, and the startup reading budget. It also compares two claims with their source: a count above a list, and a sentence that waits for done milestones. Run `just docs-audit` to inspect the full documentation inventory and startup budget.
 
 ## Write clear technical English
 
@@ -54,7 +54,7 @@ Use the `fleet` skill to run macOS checks on the mini. Use the mbp only if the m
 
 Open review-ready pull requests. In `brigade-mode`, the brigade decides when to merge. Otherwise, have an agent that did not write the change review each pull request, and quote its verdict in the pull request. Merge it yourself when `just signoff` passes, no review finding stays open, and you are very confident. Without that confidence, wait until Pascal says "merge" for that pull request. Report each merge to Pascal. Once authorized, ask for no further confirmation. Stop and report only a real blocker.
 
-Stack work on an open pull request when it depends on that pull request. [Make an item ready](../backlog/README.md#make-an-item-ready) owns readiness. Use one pull request by default, and a small stack when each layer brings a distinct review. A simple fix never needs several pull requests.
+Stack work on an open pull request when it depends on that pull request. Use one pull request by default, and a small stack when each layer brings a distinct review. A simple fix never needs several pull requests.
 
 Fix review findings on their pull request's branch. A finding about behavior gets a scenario that fails first. Reply with the fixing commit.
 

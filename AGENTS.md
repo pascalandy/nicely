@@ -3,7 +3,7 @@
 ## Start a session
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
-2. Check [plan/01-project.md](plan/01-project.md) for the active wave. The legacy queue of `just next` stays empty unless reopened.
+2. Check [plan/01-project.md](plan/01-project.md) for the active wave. Deferred ideas live in [docs/ideas.md](docs/ideas.md).
 3. Read your brief or task links. Take rules only from files linked here or in your task.
 
 ## Find what you need
@@ -20,7 +20,7 @@
 | What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Card links a section | Adds or changes a core command |
 | What do a provider's commands do? | `providers/<name>/spec.md` | Card links a section | Adds or changes a provider command |
 | Why does a rule exist? | [decisions/](docs/north-star/decisions/README.md) | A rule blocks your card | A rule is chosen, changed, or replaced |
-| How is the plan made? | [plan/01-project.md](plan/01-project.md), [docs/backlog/](docs/backlog/README.md) | Active wave or backlog | Waves, parked items, or 6xx ideas |
+| How is the plan made? | [plan/01-project.md](plan/01-project.md), [docs/ideas.md](docs/ideas.md) | Active wave or deferred ideas | Waves or deferred ideas change |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
 | How is a card proven on the real `ncly`? | [verify-nicely](.agents/skills/verify-nicely/SKILL.md) | Step 6 of a card | A card changes or adds a feature |
 | How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a release | The release steps change |

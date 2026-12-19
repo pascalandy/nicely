@@ -1,9 +1,0 @@
----
-id: COR-616
-core: "Progress events"
-state: "Idea. Revisit when live progress adds value beyond the saved run record"
----
-
-# COR-616 Progress events
-
-Long commands expose live JSON Lines events and a step list. Run records already keep effect boundaries and support inspection after interruption.

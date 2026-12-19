@@ -267,7 +267,7 @@ The classes and relations of this context live in [distillation.md](02-ontology/
 - Item
   - Id: `plan:Item`
   - Kind: aggregate
-  - Note: [the backlog](../../backlog/README.md) defines its format and statuses
+  - Note: [the backlog](../../ideas.md) defines its format and statuses
 - Milestone
   - Id: `plan:Milestone`
   - Kind: entity

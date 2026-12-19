@@ -12,7 +12,7 @@ That record is the [tool graph](../../tool-graph/README.md), the one file `docs/
 
 The graph records scope and state only: it holds no plan, no rank, and no priority.
 The tool graph is not the dependency graph of providers that [D078](D078-install-with-consent.md) names.
-[COR-632](../../backlog/COR-632-provider-graph.md) holds the design of that graph.
+[COR-632](../../ideas.md#core-ideas) holds the design of that graph.
 An install says how a tool gets onto a system, and D078 decides who runs its command.
 Epic #520 and its 37 collection issues held this record first, and each collection names its issue.
 The issues now follow the graph: `just tool-issues` renders each body from it, and changes GitHub only with `--write`.

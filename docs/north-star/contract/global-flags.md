@@ -15,7 +15,7 @@ Each global flag other than `--help` and `--version` has an environment variable
 `NCLY_DEBUG=1` has no flag. Core adds no debug details today.
 A provider adds details when it needs them.
 Transcript forwards worker diagnostics to stderr with verbose or debug enabled, and debug enables Python debug logs.
-[COR-630](../../backlog/COR-630-core-diagnostics.md) revisits core details when a core command needs them.
+[COR-630](../../ideas.md#core-ideas) revisits core details when a core command needs them.
 Keys never appear in any output.
 
 Every command that writes accepts `--dry-run`. The other flags below apply when the command confirms an action or produces files.

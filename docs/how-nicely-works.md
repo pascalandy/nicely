@@ -42,4 +42,4 @@ Three mechanisms keep providers truthful across builds:
 - **Formal models and analyzers.** `just lint` runs custom `nicelyvet` analyzers such as `sharedstream` and `callerenv`. `just verify-models` checks TLA+ models in `verification/tlc.json` with a SHA-256-verified TLC binary, while `just check` reads their committed record offline. See [Analyzers](north-star/contract/analyzers.md) and [Formal models](north-star/contract/formal-models.md).
 
 Official providers inside `providers/` follow the eight-step distillation flow in [Add an official provider](official-provider.md).
-Active roadmap work lives in the [rolling-wave plan](../plan/01-project.md); deferred items live in the [backlog](backlog/README.md).
+Active roadmap work lives in the [rolling-wave plan](../plan/01-project.md); deferred ideas live in [Deferred ideas](ideas.md).

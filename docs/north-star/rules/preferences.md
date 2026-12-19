@@ -18,7 +18,7 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 | D12 | Each decision has a file and a row in the index | [dev-preferences.md][dev] | [Decisions check][decisions], [plan test][plan-test] |
 | D13 | Keep each diagram as Mermaid source in the document that it explains | [dev-preferences.md][dev] | Prose only |
 | D14 | Fix an error of the docs in the commit that makes it | [dev-preferences.md][dev] | Prose only |
-| D15 | Links, headings, card references, and code references stay valid | [dev-preferences.md][dev] | [Docs check][docs], [reachability check][reachability], [truth test][truth-test], [plan][plan], [plan test][plan-test] |
+| D15 | Links, headings, and code references stay valid | [dev-preferences.md][dev] | [Docs check][docs], [reachability check][reachability], [truth test][truth-test], [plan][plan], [plan test][plan-test] |
 | D16 | Prose holds no em dash and no curly quote | [dev-preferences.md][dev] | [Plan][plan], [plan test][plan-test] |
 | D17 | An instruction has one action and at most 20 words, and a sentence has one topic | [dev-preferences.md][dev] | Prose only |
 | D18 | A new or changed Markdown sentence or full-line Go comment has at most 25 words | [dev-preferences.md][dev] | [Limits][limits-prose], [limits test][limits-prose-test], partial: new text |

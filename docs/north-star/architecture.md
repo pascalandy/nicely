@@ -72,7 +72,7 @@ Each part has one owner: one package and one spec section.
 | 2 | i18n | Catalogs, lookup, plurals, and number, size, and date formats, and the SDK's own catalog | `sdk/i18n/` | [Configuration](contract/configuration.md) |
 | 2 | Interactive parts | The shared styles, forms, and screens | `sdk/tui/` | [dev-preferences.md](dev-preferences.md#decide-the-look-with-a-published-mockup) |
 | 1 | Contract | Answer, answer check, error registry, exit codes, modes, declarations, manifests, and streams | `sdk/contract/` | [contract.md](contract.md) |
-| 0 | Platform | Durable writes, locks, and process tree. [COR-629](../backlog/COR-629-os-trash.md) would add the OS trash | `sdk/platform/` | [Record format](contract/record-format.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
+| 0 | Platform | Durable writes, locks, and process tree. [COR-629](../ideas.md#core-ideas) would add the OS trash | `sdk/platform/` | [Record format](contract/record-format.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
 | 0 | Keychain | Keys in the OS keychain, which reach a provider only through grants, and the time limit of each keychain call | `internal/keychain/` | [Keys](contract/keys.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
 
 A later shared service starts in `sdk/`. Core keeps in `internal/` only what a provider never runs: the host, core's commands and catalog, and the keychain. [The rolling-wave plan](../../plan/01-project.md) records when each implementation arrives.
@@ -95,14 +95,14 @@ Each correction lands at the highest of four verification levels that can preven
 | `doctor` | Checks tools, keys, providers, and components | core |
 | `auth` | Stores keys and grants them to providers | core |
 | `run` | Lists and inspects recorded operations | core |
-| `tap` | Would install providers from a tap. See [COR-622](../backlog/COR-622-taps-offer.md#later) | core |
+| `tap` | Would install providers from a tap. See [COR-622](../ideas.md#core-ideas) | core |
 | `skill` | Lists, views, and checks skills for agents, including the bundled `nicely` skills | bundled |
 | `agent` | Runs one trusted Codex task with model and effort settings | external |
 | `transcript` | Transcribes one selected YouTube video | external |
-| `docs` | Would show selected project docs in one local site. See [XT-104](../backlog/XT-104-docs-hub.md) | external |
+| `docs` | Would show selected project docs in one local site. See [XT-104](../ideas.md#parked-providers) | external |
 
 [First-party providers](../providers.md) lists all ten providers in `providers/` (`skill`, `agent`, `transcript`, and the seven distilled CLI providers) and is checked against `providers/*/manifest.toml`.
 The [tool graph](../tool-graph/README.md) records each tool that Nicely could distill, its status, and how it installs.
 [Command tree](core-spec.md#command-tree) lists the names that core reserves. `transcript` is not the first thing a visitor should try, because it needs a Deepgram key.
 [M18](../milestones/M18-extension-template.md) shipped the provider template before standalone repositories such as `ncly-video-convert` and `ncly-image-shrink`.
-The backlog tracks [Markdown view](../backlog/XT-103-markdown-view.md), [image shrink](../backlog/XT-107-image-shrink.md), and [additional video and image jobs](../backlog/XT-602-video-image-jobs.md).
+The backlog tracks [Markdown view](../ideas.md#parked-providers), [image shrink](../ideas.md#shipped-legacy-items), and [additional video and image jobs](../ideas.md#provider-ideas).

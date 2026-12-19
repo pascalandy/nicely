@@ -17,7 +17,7 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 		leaf, skill   bool
 	}{
 		{name: "pure qpdf leaf", leaf: true},
-		{name: "docs", paths: []string{"docs/backlog/item.md"}},
+		{name: "docs", paths: []string{"docs/ideas.md"}},
 		{name: "plan Markdown", paths: []string{"plan/01-project.md"}},
 		{name: "plan JSON", paths: []string{"plan/waves/graph.json"}},
 		{name: "README", paths: []string{"README.md"}},
@@ -30,7 +30,7 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 		{name: "exit codes", paths: []string{"docs/north-star/contract/exit-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
 		{name: "provider contract", paths: []string{"docs/north-star/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
 		{name: "contract family", paths: []string{"docs/north-star/contract/operations.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "mixed card", leaf: true, paths: []string{"README.md", "docs/backlog/item.md", "plan/01-project.md", "plan/waves/graph.json", "providers/qpdf/spec.md"}},
+		{name: "mixed card", leaf: true, paths: []string{"README.md", "docs/ideas.md", "plan/01-project.md", "plan/waves/graph.json", "providers/qpdf/spec.md"}},
 		{name: "mixed leaf and contract", leaf: true, paths: []string{"docs/north-star/contract/error-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
 		{name: "code demand and fresh assertion merge", skill: true, paths: []string{"docs/north-star/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
 	} {

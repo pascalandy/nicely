@@ -21,7 +21,7 @@ Publier automatiquement le paquet AUR `ncly-bin` à chaque release GoReleaser et
 
 ## Scope
 
-- Trace [D015](../../docs/north-star/decisions/D015-macos-and-linux.md), [D024](../../docs/north-star/decisions/D024-dynamic-completions.md), la fiche stationnée [COR-105](../../docs/backlog/COR-105-aur-package.md) (`COR-105-T1` et `COR-105-T2`), ainsi que `#448` et `#449`
+- Trace [D015](../../docs/north-star/decisions/D015-macos-and-linux.md), [D024](../../docs/north-star/decisions/D024-dynamic-completions.md), la fiche stationnée [COR-105](W30-aur-package.md) (`COR-105-T1` et `COR-105-T2`), ainsi que `#448` et `#449`
 - Tâche humaine préalable du PM : création du compte AUR et approvisionnement de la clé de release selon `#448`
 - Activation de l'envoi AUR dans `.goreleaser.yaml` (retrait de `skip_upload: true`) et validation par `just release-check`
 - Mise à jour de la compétence `.agents/skills/release-nicely/SKILL.md` pour refléter la publication AUR

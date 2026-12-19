@@ -6,7 +6,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
 | G01 | Read each file of Every session, and `RULES.md`, in each session | [AGENTS.md][agents] | [Reachability check][reachability], [truth test][truth-test], partial: startup reading token budget |
-| G02 | Check `plan/01-project.md` for the active wave on the latest `origin/main`, or run `just next` for legacy cards | [AGENTS.md][agents] | Prose only |
+| G02 | Check `plan/01-project.md` for the active wave on the latest `origin/main` | [AGENTS.md][agents] | Prose only |
 | G03 | Read the links of your task, and take rules only from routed files | [AGENTS.md][agents] | Prose only |
 | G04 | Run `lefthook install` once per clone | [AGENTS.md][agents] | Prose only |
 | G05 | Update the file that owns a question when its subject changes | [AGENTS.md][agents] | Prose only |
@@ -20,7 +20,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G13 | The code passes the scenarios of the card | [AGENTS.md][agents] | [Scenarios][script-test] of `just test` |
 | G14 | `just check` passes before a card is done | [AGENTS.md][agents] | [check.sh][check], [CI][ci] |
 | G15 | An agent that did not write the change verifies each feature, and the pull request quotes its evidence | [AGENTS.md][agents] | Prose only |
-| G16 | The card is done in its backlog item | [AGENTS.md][agents] | Prose only; the [plan test][plan-test] checks only the format |
+| G16 | Update the active wave task or issue status when work completes | [AGENTS.md][agents] | Prose only |
 | G17 | User docs (`README.md`, `docs/providers.md`, `docs/commands.md`) show each change that a user sees | [AGENTS.md][agents] | [Truth check][truth], [truth test][truth-test], partial: first-party providers and bundled skills |
 | G18 | A skill teaches each new command | [AGENTS.md][agents] | Prose only |
 | G19 | Sign off only through `just signoff` or `just signoff-layers`, never through a bare `gh signoff` | [AGENTS.md][agents] | Prose only |

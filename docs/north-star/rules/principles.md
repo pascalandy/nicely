@@ -38,8 +38,8 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 | P32 | An agent installs a prerequisite only after the end user agrees, and leaves sudo, a grant, and a login to the human | [principles.md][principles] | [Skill topics scenario][skill-topics], partial: the choice of an agent |
 
 [principles]: ../principles.md
-[trash]: ../../backlog/COR-629-os-trash.md
-[credit]: ../../backlog/COR-631-tool-credit.md
+[trash]: ../../ideas.md#core-ideas
+[credit]: ../../ideas.md#core-ideas
 [spec-test]: ../../../internal/cli/spec_test.go
 [shared-domains]: ../../../testdata/script/provider_shared_domains.txtar
 [command]: ../../../sdk/command/command.go

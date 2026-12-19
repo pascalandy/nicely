@@ -1,6 +1,6 @@
 # skill provider spec
 
-`skill` is the bundled provider: a Go package compiled into `ncly`, with the same manifest and contract as an external provider, as [Providers](../../docs/north-star/contract/providers.md) defines. It is bundled because an agent needs it to operate Nicely. It follows the [contract](../../docs/north-star/contract.md). [M04](../../docs/milestones/M04-skill.md) built it, [M05](../../docs/milestones/M05-doctor.md) added `status`. Taps and `skill link` remain in [COR-622](../../docs/backlog/COR-622-taps-offer.md#later).
+`skill` is the bundled provider: a Go package compiled into `ncly`, with the same manifest and contract as an external provider, as [Providers](../../docs/north-star/contract/providers.md) defines. It is bundled because an agent needs it to operate Nicely. It follows the [contract](../../docs/north-star/contract.md). [M04](../../docs/milestones/M04-skill.md) built it, [M05](../../docs/milestones/M05-doctor.md) added `status`. Taps and `skill link` remain in [COR-622](../../docs/ideas.md#core-ideas).
 
 ## ncly skill
 

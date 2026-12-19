@@ -83,7 +83,7 @@ import "testing"
 
 // Exercise the repository's own checker against the trial tree, including hidden skills.
 func TestTrialLinks(t *testing.T) {
-	problems, err := checkDocs("../../..", nil, nil, claims{})
+	problems, err := checkDocs("../../..", nil, claims{})
 	if err != nil || len(problems) > 0 {
 		t.Fatalf("trial links: %v %v", problems, err)
 	}

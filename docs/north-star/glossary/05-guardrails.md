@@ -115,11 +115,11 @@
 
 ## Planning (plan:)
 
-- G-card-table-agrees: a done card depends only on done cards, and an agent card links what to read and what proves it
+- G-doc-truth-parity: `docs/providers.md`, `docs/commands.md`, active docs, and startup reading match live manifests and budgets
   - Type: shape
   - On violation: block
-  - Enforced by: `checkCard`
-  - Why: `just next` serves the cards in order, so a broken table serves the wrong card
+  - Enforced by: `checkDocTruth`
+  - Why: user docs and agent startup files stay synchronized with repository code and manifests
 - G-decision-has-index-row: a decision file is `D0NN-<slug>.md`, starts with `# D0NN <title>`, and has a row in the index
   - Type: shape
   - On violation: block

@@ -21,7 +21,7 @@ Concevoir et livrer la prise en charge des providers personnalisés stockés loc
 
 ## Scope
 
-- Trace [D083](../../docs/north-star/decisions/D083-official-and-custom-providers.md), l'idée [COR-642](../../docs/backlog/COR-642-custom-providers.md) et la convention de bande de stationnement `W8xx` consignée dans [D003](../decisions.md)
+- Trace [D083](../../docs/north-star/decisions/D083-official-and-custom-providers.md), l'idée [COR-642](W801-custom-providers.md) et la convention de bande de stationnement `W8xx` consignée dans [D003](../decisions.md)
 - Conception de la compilation Go d'un provider personnalisé et de son épinglage de version SDK
 - Intégration de `~/.config/nicely/providers/<name>/` dans la découverte ou l'installation locale et dans les diagnostics `ncly doctor`
 - Adaptation de la compétence `nicely-provider` afin qu'un provider personnalisé ne modifie ni le graphe d'outils ni la compétence `use-nicely`

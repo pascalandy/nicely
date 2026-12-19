@@ -18,7 +18,7 @@ Nicely adds two decoupled observability channels without adding any external Go 
 
 ## State deletion outside COR-629
 
-Nicely-authored internal state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is not a user file under [principles.md](../principles.md) or [COR-629](../../backlog/COR-629-os-trash.md).
+Nicely-authored internal state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is not a user file under [principles.md](../principles.md) or [COR-629](../../ideas.md#core-ideas).
 Therefore `ncly log clear` and `ncly telemetry reset-id` unlink those state files directly.
 Both commands still require `--dry-run` support and either `--force` or `[y/N]` terminal confirmation.
 
@@ -26,7 +26,7 @@ Both commands still require `--dry-run` support and either `--force` or `[y/N]` 
 
 Active planning converged into Rolling Wave Planning under `plan/` starting at `W26`, after frozen history in `docs/milestones/`.
 Waves `W28` to `W32` hold parked and proposed roadmap items, and the `W8xx` band (`W801`) holds deferred ideas.
-[docs/backlog/](../../backlog/README.md) keeps shipped 1xx history, parked items, and 6xx ideas, and GitHub milestones are retired.
+On 2026-12-18, the legacy 62-file `docs/backlog/` folder and `just next` were retired into [docs/ideas.md](../../ideas.md), and GitHub milestones remain retired.
 `tools/cmd/plan/limits.go` skips `plan/`, and `tools/cmd/plan/docs.go` runs link checks only on `plan/`.
 `scripts/check.sh` includes `plan/` Markdown and JSON files in its docs fast path.
 
@@ -35,7 +35,7 @@ Waves `W28` to `W32` hold parked and proposed roadmap items, and the `W8xx` band
 - [D014](D014-public-from-day-one.md), [README.md](../../../README.md), and [vision.md](../vision.md): Nicely adds opt-out pseudonymous product telemetry before v1.0.0, with transparent user controls and public Worker source.
 - [vision.md](../vision.md) and [Programs that ncly runs](../contract/programs-that-ncly-runs.md): core may spawn one bounded, short-lived opportunistic flusher (`ncly-telemetry-flush`, max 4 s). It is never a daemon or scheduler.
 - [Global flags](../contract/global-flags.md): `--dry-run` changes no user file, config, key, grant, or persistent run record. Observability state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is exempt when enabled.
-- [D065](D065-backlog-items.md): converges active planning into `plan/` Rolling Wave Planning and retires GitHub milestones. `docs/backlog/` keeps shipped history, parked items, and 6xx ideas.
+- [D065](D065-backlog-items.md): converges active planning into `plan/` Rolling Wave Planning and retires GitHub milestones. Deferred ideas live in [docs/ideas.md](../../ideas.md).
 
 ## Why
 
@@ -45,5 +45,5 @@ Separating `log` from `telemetry` lets privacy-conscious users debug locally and
 ## Rejected
 
 - Sending telemetry before showing a first-run notice, or enabling telemetry in CI and dev builds.
-- Blocking local logging on [COR-629](../../backlog/COR-629-os-trash.md) or adding external Go dependencies to `go.mod`.
+- Blocking local logging on [COR-629](../../ideas.md#core-ideas) or adding external Go dependencies to `go.mod`.
 - Recording arbitrary provider slugs, command paths, or free-text stderr in outbound telemetry.

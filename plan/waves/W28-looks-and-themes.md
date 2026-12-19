@@ -21,7 +21,7 @@ Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence g
 
 ## Scope
 
-- Trace [D080](../../docs/north-star/decisions/D080-looks-and-themes.md) et la fiche stationnée [COR-106](../../docs/backlog/COR-106-looks-themes.md) (`COR-106-T1` à `COR-106-T5`)
+- Trace [D080](../../docs/north-star/decisions/D080-looks-and-themes.md) et la fiche stationnée [COR-106](W28-looks-and-themes.md) (`COR-106-T1` à `COR-106-T5`)
 - Tâche humaine préalable du PM sur la maquette publiée `nicely-look-themes` pour fixer l'apparence par défaut, le thème par défaut, le sort de `fancy` et la liste initiale de thèmes
 - Clés de configuration `look` et `theme` dans `sdk/config`, exposition dans `ncly describe` et génération automatique de la référence des clés
 - Apparence `rich` dans `sdk/tui` (couleurs et graisse sans bordure) avec garantie d'identité octet pour octet sur flux non stylés

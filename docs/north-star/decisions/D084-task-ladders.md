@@ -23,7 +23,7 @@ Use each level as follows:
 - A grant is the consent to pay for its tool. A flag on each call caps the access of the levels that the call may use. So a person who will not pay stays on the free levels
 - A level that runs out of credit gives a warning, and the command climbs. The agent offers the person a choice: add credit, or stay on the free levels
 
-[COR-643](../../backlog/COR-643-task-ladders.md) holds the design of the manifest key, the flags, and the answers. The first ladder waits until two distilled tools serve one task.
+[COR-643](../../ideas.md#core-ideas) holds the design of the manifest key, the flags, and the answers. The first ladder waits until two distilled tools serve one task.
 
 **Why.** Pascal wants an agent to always offer the best path for a task, and the free path to a person who will not pay.
 His own web search skill climbs four levels, from a free search to a semantic search that needs a key.

@@ -1,9 +1,8 @@
-// Command plan validates the backlog, prints the next queued card, and shows item states.
-// It also checks documentation links, card references, codes, typography, claims, and the rule indexes.
-// status also counts the rules of each index by enforcer.
-// next and status validate the plan before pointing an agent to work.
+// Command plan validates documentation links, codes, typography, claims, decisions,
+// rule indexes, and doc-truth parity.
+// status counts the rules of each index by enforcer.
 //
-// plan next|status|check|audit <repository root>
+// plan status|check|audit <repository root>
 // plan limits <repository root> [--base <ref>]
 package main
 
@@ -12,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -22,6 +22,13 @@ const (
 	decisionDir  = "docs/north-star/decisions"
 )
 
+var frozenMilestones = []string{
+	"M00-foundation.md", "M01-extension-host.md", "M02-sdk.md", "M03-describe.md",
+	"M04-skill.md", "M05-doctor.md", "M06-auth.md", "M07-forms.md", "M08-grants.md",
+	"M09-agent-profiles.md", "M10-agent-run.md", "M13-transcript.md",
+	"M16-transcript-finish.md", "M17-inventory.md", "M18-extension-template.md", "M23-shared-domains.md",
+}
+
 // codeSections are the section titles whose tables define codes, under a Code
 // or a Warning column. A title is "# " in a part of a split doc, and "## " in
 // a whole one.
@@ -29,9 +36,7 @@ var codeSections = []string{"Error codes", "Warning codes", "Codes"}
 
 var sectionTitle = regexp.MustCompile(`^##? (.+)$`)
 
-// exampleCode is the one code that a doc may name without a source. The
-// Error codes section of contract.md gives it as a provider's own code, and
-// no provider declares it.
+// exampleCode is the one code that a doc may name without a source.
 const exampleCode = "FLEET_HOST_DOWN"
 
 // plainForms maps each character that prose avoids to what to write instead.
@@ -43,47 +48,15 @@ var plainForms = map[rune]string{
 	'\u201D': "a straight quote",
 }
 
-// readyRule says how many pull requests make a Planned item Ready.
-const readyRule = "Use one pull request by default, and a small stack when each layer brings a distinct review. A simple fix never needs several pull requests."
-
 var (
-	cardStatuses = []string{"todo", "done"}
-	owners       = []string{"agent", "Pascal"}
-	cardHeader   = []string{"Card", "Title", "Owner", "Depends on", "Status"}
-
 	decisionName = regexp.MustCompile(`^(D\d{3})-[a-z0-9-]+\.md$`)
-	cardID       = regexp.MustCompile(`^(?:XT|COR)-\d{3}-T[1-9]\d*$`)
-	cardRef      = regexp.MustCompile(`\b(?:XT|COR)-\d{3}-T\d+\b`)
 	codeShape    = regexp.MustCompile(`^[A-Z][A-Z0-9_]*$`)
 	codeAfter    = regexp.MustCompile("\\b[Cc]ode `([^`]+)`")
 	envelope     = regexp.MustCompile(`"(?:errors|warnings)"\s*:\s*\\?\[`)
 	jsonCode     = regexp.MustCompile(`"code"\s*:\s*"([^"]*)"`)
-	cardHeading  = regexp.MustCompile(`^### ((?:XT|COR)-\d{3}-T[1-9]\d*) (\S.*)$`)
-	checkbox     = regexp.MustCompile(`^\s*[-*+] \[[ xX]\]`)
 	codeSpan     = regexp.MustCompile("`([^`]+)`")
 	mdLink       = regexp.MustCompile(`\]\(([^)\s]+)\)`)
 )
-
-type item struct {
-	path, id, title, status      string
-	state                        string
-	text                         string
-	hasDemo, hasCards, hasHeader bool
-	demo                         []string
-	open                         []string // nil when the file has no Open questions section
-	cards                        []*card
-	links                        []docLink
-	refs                         []docLink // the card IDs that the file names
-	problems                     []string
-}
-
-type card struct {
-	id, title, owner, status string
-	depends                  []string
-	line                     int
-	hasSection               bool
-	body                     []string
-}
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
@@ -99,27 +72,13 @@ func run(args []string, out io.Writer) error {
 	if len(args) > 0 && args[0] == "audit" {
 		return runAudit(args[1:], out)
 	}
-	if len(args) != 2 || !slices.Contains([]string{"next", "status", "check"}, args[0]) {
-		return errors.New("usage: plan next|status|check|audit <repository root>")
+	if len(args) != 2 || !slices.Contains([]string{"status", "check"}, args[0]) {
+		return errors.New("usage: plan status|check|audit <repository root>")
 	}
 	root := args[1]
-	b, err := loadBacklog(root)
+	indexes, problems, err := ruleIndexes(root)
 	if err != nil {
 		return err
-	}
-	if b == nil {
-		return errors.New("docs/backlog/README.md is required")
-	}
-	items := b.items
-	problems := b.check(root)
-	var indexes []ruleIndex
-	if args[0] != "next" {
-		var found []string
-		indexes, found, err = ruleIndexes(root)
-		if err != nil {
-			return err
-		}
-		problems = append(problems, found...)
 	}
 	var output strings.Builder
 	if args[0] == "check" {
@@ -127,16 +86,13 @@ func run(args []string, out io.Writer) error {
 		if err != nil {
 			return err
 		}
-		c := newClaims(root, items)
-		for _, m := range items {
-			problems = append(problems, checkProse(m.path, m.text, codes)...)
-			problems = append(problems, c.check(m.path, m.text)...)
-		}
-		broken, err := checkDocs(root, cardIDs(items), codes, c)
+		c := newClaims(root)
+		broken, err := checkDocs(root, codes, c)
 		if err != nil {
 			return err
 		}
 		problems = append(problems, broken...)
+		problems = append(problems, checkMilestones(root)...)
 		problems = append(problems, checkDecisions(root)...)
 		truthProblems, err := checkDocTruth(root)
 		if err != nil {
@@ -147,13 +103,10 @@ func run(args []string, out io.Writer) error {
 	switch {
 	case len(problems) > 0:
 		output.WriteString(strings.Join(problems, "\n") + "\n")
-	case args[0] == "next":
-		nextItem(&output, b)
 	case args[0] == "status":
-		itemStatus(&output, b.items)
 		ruleStatus(&output, indexes)
 	default:
-		fmt.Fprintf(&output, "%s keeps the format, and the docs pass every check\n", backlogDir)
+		output.WriteString("the docs pass every check\n")
 	}
 	if _, err := io.WriteString(out, output.String()); err != nil {
 		return err
@@ -164,14 +117,28 @@ func run(args []string, out io.Writer) error {
 	return nil
 }
 
-// checkProse reports, in text, each code outside codes in a context whose
-// role is explicit, and each character of plainForms in prose. The contexts
-// are a cell under a Code column, a code span right after "code", such as
-// "error code `X`", and the "code" of an object in an "errors" or
-// "warnings" array. Prose is the text outside code, where a table cell that
-// holds only an em dash, an empty Depends on, is no prose. Code is a fenced
-// block or a code span on one line, as for links. A value that is no code,
-// such as the exit code `78`, is no reference.
+// checkMilestones refuses any Markdown file outside the 16 frozen milestones.
+func checkMilestones(root string) []string {
+	entries, err := os.ReadDir(filepath.Join(root, milestoneDir))
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return []string{err.Error()}
+	}
+	var problems []string
+	for _, e := range entries {
+		if !e.IsDir() && !strings.HasSuffix(e.Name(), ".md") {
+			continue
+		}
+		if e.Name() != "README.md" && !slices.Contains(frozenMilestones, e.Name()) {
+			problems = append(problems, milestoneDir+"/"+e.Name()+": only the 16 frozen milestone files may remain")
+		}
+	}
+	return problems
+}
+
+// checkProse reports undeclared codes in explicit roles and banned typography.
 func checkProse(file, text string, codes map[string]bool) []string {
 	var problems []string
 	code := func(n int, value string) {
@@ -228,10 +195,7 @@ func checkProse(file, text string, codes map[string]bool) []string {
 	return problems
 }
 
-// envelopeCodes calls code with the line and the value of each "code" inside
-// an "errors" or "warnings" array of chunk, a line or a code block whose first
-// line is first. The array ends at its matching bracket outside a string, or
-// with the chunk.
+// envelopeCodes checks each "code" inside an "errors" or "warnings" array.
 func envelopeCodes(chunk string, first int, code func(int, string)) {
 	for _, loc := range envelope.FindAllStringIndex(chunk, -1) {
 		end, depth, quoted := len(chunk), 0, false
@@ -257,39 +221,6 @@ func envelopeCodes(chunk string, first int, code func(int, string)) {
 			code(first+strings.Count(chunk[:at], "\n"), chunk[at:loc[1]+m[3]])
 		}
 	}
-}
-
-// cardIDs returns the cards that the item tables define.
-func cardIDs(items []*item) map[string]bool {
-	known := map[string]bool{}
-	for _, m := range items {
-		for _, c := range m.cards {
-			known[c.id] = true
-		}
-	}
-	return known
-}
-
-// startable returns the todo cards of m whose dependencies are done, by owner
-// and in table order.
-func startable(m *item) (agent, pascal []*card) {
-	done := func(c *card) bool { return c.status == "done" }
-	for _, c := range m.cards {
-		waiting := slices.ContainsFunc(c.depends, func(d string) bool { return !done(m.card(d)) })
-		if done(c) || waiting {
-			continue
-		}
-		if c.owner == "agent" {
-			agent = append(agent, c)
-		} else {
-			pascal = append(pascal, c)
-		}
-	}
-	return agent, pascal
-}
-
-func body(c *card) string {
-	return strings.TrimSpace(strings.Join(c.body, "\n"))
 }
 
 // table aligns rows in columns two spaces apart, after indent.

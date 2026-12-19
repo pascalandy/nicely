@@ -1,7 +1,7 @@
-# D025 Split the docs by question, and plan by backlog item
+# D025 Split the docs by question, and plan by rolling waves
 
-Decided 2026-10-05, revised 2026-10-09. Give each question and decision its own file under [the documentation rules](../dev-preferences.md#keep-the-docs-a-tower). [AGENTS.md](../../../AGENTS.md#find-what-you-need) maps owners and [item preparation](../../backlog/README.md#make-an-item-ready) links cards to ready specs.
+Decided 2026-10-05, revised 2026-10-09 and 2026-12-18. Give each question and decision its own file under [the documentation rules](../dev-preferences.md#keep-the-docs-a-tower). [AGENTS.md](../../../AGENTS.md#find-what-you-need) maps owners, [plan/01-project.md](../../../plan/01-project.md) holds active waves, and [docs/ideas.md](../../ideas.md) holds deferred ideas.
 
-**Why.** One owner prevents repeated rules. Small files let agents read only what they need. An extension's spec stays with its code.
+**Why.** One owner prevents repeated rules. Small files let agents read only what they need. A provider's spec stays with its code.
 
 **Rejected.** Specs inside milestones, one combined guide, or one file for all decisions. Each repeats rules or loads unrelated context.

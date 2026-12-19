@@ -9,7 +9,7 @@ An installable `ncly` answers `--help`, `--version`, and `completion`. It fixes 
 
 ## Prerequisites
 
-All three were in place before M00-T6. The AUR account moved to [AUR](../backlog/COR-105-aur-package.md) with the AUR publication, so `AUR_SSH_KEY` stays unused until then.
+All three were in place before M00-T6. The AUR account moved to [AUR](../../plan/waves/W30-aur-package.md) with the AUR publication, so `AUR_SSH_KEY` stays unused until then.
 
 - The empty repository `pascalandy/homebrew-tap` exists
 - The `pascalandy/nicely` repository has two secrets for `release.yml`: `HOMEBREW_TAP_SSH_KEY`, the private half of a deploy key with write access to `pascalandy/homebrew-tap`, and `AUR_SSH_KEY`, the private half of the `nicely-release-aur` key
@@ -112,7 +112,7 @@ The contract suite exercises behavior, not the spelling of source code. Each gua
 | Partial results and retry | Direct tests of the actual shared verdict and rendering components retain successful items and reject 75 after non-repeatable writes, paid dispatch, or unknown effects. Reverse error arrival order to prove the verdict stays the same | `agent run` in M10 and transcript in M13 inject failures around real operation boundaries and verify effects, not just fields |
 | Compatibility | Independent consumer cases cover types, nullability, required fields, defined array order, and ignored optional fields | Extensions in M01 and the transcript Python program in M13 test incompatible messages before any new effect |
 | Dry run | Define the shared preparation/result contract and its conformance cases, including the bounded cache exception | Auth in M06 and transcript in M13 compare user files, config, keychain, run records, and external calls before and after dry run |
-| Cancellation and resume | Define the signal verdicts and required partial-result representation | M01 checks process cleanup on an extension. M10 and M13 check persisted evidence and lost stdout; explicit resume waits in [COR-621](../backlog/COR-621-resume-sdk.md#later) |
+| Cancellation and resume | Define the signal verdicts and required partial-result representation | M01 checks process cleanup on an extension. M10 and M13 check persisted evidence and lost stdout; explicit resume waits in [COR-621](../ideas.md#core-ideas) |
 
 No M00 key carries a unit, so the first key with one, such as `duration_ms`, adds its own consumer case. The only M00 enum is `code`, which every milestone and extension extends, so its consumer case waits for the reader rule that [M01](M01-extension-host.md) settles in [Error codes](../north-star/contract/error-codes.md). The scenario commands `snapshot` and `unchanged` are the dry-run conformance check: they compare the content or link target of every file under `$HOME`, except in Nicely's cache and the scenario's temporary folder.
 
