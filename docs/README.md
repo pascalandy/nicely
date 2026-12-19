@@ -38,4 +38,3 @@ Read these folders for provenance only. Never take active rules from them.
 
 - [Backlog](backlog/README.md): shipped 1xx history, parked items, and 6xx ideas
 - [Milestones](milestones/README.md): 16 frozen historical milestone records
-- `docs/archived/`: unedited design logs kept for historical context

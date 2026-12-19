@@ -13,7 +13,7 @@ import (
 const (
 	providersDoc       = "docs/providers.md"
 	commandsDoc        = "docs/commands.md"
-	startupTokenBudget = 8200
+	startupTokenBudget = 4000
 )
 
 type providerEntry struct {

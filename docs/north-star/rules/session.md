@@ -7,7 +7,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 |---|---|---|---|
 | G01 | Read each file of Every session, and `RULES.md`, in each session | [AGENTS.md][agents] | [Reachability check][reachability], [truth test][truth-test], partial: startup reading token budget |
 | G02 | Check `plan/01-project.md` for the active wave on the latest `origin/main`, or run `just next` for legacy cards | [AGENTS.md][agents] | Prose only |
-| G03 | Read the links of the card, and take rules only from routed files, never from `docs/archived/` | [AGENTS.md][agents] | Prose only |
+| G03 | Read the links of your task, and take rules only from routed files | [AGENTS.md][agents] | Prose only |
 | G04 | Run `lefthook install` once per clone | [AGENTS.md][agents] | Prose only |
 | G05 | Update the file that owns a question when its subject changes | [AGENTS.md][agents] | Prose only |
 | G06 | Put a new rule in the file whose question it answers, never in `AGENTS.md` | [AGENTS.md][agents], [dev-preferences.md][dev] | Prose only; [limits][limits] bound only the size of `AGENTS.md` |
@@ -29,7 +29,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G22 | Stop and report when one check fails three times | [AGENTS.md][agents] | Prose only |
 | G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | [Runtime rules][runtime] S50, S69, and S70, partial: how a child ends, a discarded stream, and two writers on one child |
 | G24 | Apply the provider size exception only to an inventory, to the saved sources that it declares, and to the verified historical progress files | [D081](../decisions/D081-distillation-first-runs.md) | [limits][limits] and [migration checks](../../../tools/cmd/plan/limits_migration_test.go) |
-| W01 | Write code, comments, docs, and commit messages in English | [RULES.md][rules] | Prose only |
+| W01 | Write public code, comments, docs, and commit messages in English; `plan/` may use French or English | [RULES.md][rules] | Prose only |
 | W02 | Use placeholders for personal paths and private addresses | [RULES.md][rules] | [Gitleaks rules][gitleaks], partial: known patterns |
 | W03 | Keep keys out of every log | [RULES.md][rules] | [Auth login scenario][auth-login], partial: tested outputs |
 | W04 | Write each commit message as `<emoji> <type>: <scope>: <summary>` | [RULES.md][rules] | Prose only |

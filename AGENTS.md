@@ -4,7 +4,7 @@
 
 1. Read [RULES.md](RULES.md) and each Every session row in [Find what you need](#find-what-you-need).
 2. Check [plan/01-project.md](plan/01-project.md) for the active wave. The legacy queue of `just next` stays empty unless reopened.
-3. Read your brief or card links. Take rules only from files linked here or in your task, never `docs/archived/`.
+3. Read your brief or task links. Take rules only from files linked here or in your task.
 
 ## Find what you need
 
@@ -13,8 +13,8 @@
 | What is Nicely, and how do agents use it? | [vision.md](docs/north-star/vision.md) | Every session | Purpose or audience changes |
 | Where are the user guides and references? | [docs/README.md](docs/README.md) | Changing user docs | User guides or references change |
 | Which rules shape every design choice? | [principles.md](docs/north-star/principles.md) | Every session | Pascal changes a principle, with its decision |
-| Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Every session | Layer, part, package, or domain appears |
-| How does Pascal want changes made? | [dev-preferences.md](docs/north-star/dev-preferences.md) | Every session | Pascal states a new preference |
+| Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Changing code or packages | Layer, part, package, or domain appears |
+| How does Pascal want changes made? | [dev-preferences.md](docs/north-star/dev-preferences.md) | Changing docs, PRs, or releases | Pascal states a new preference |
 | What does a word mean? | [glossary/](docs/north-star/glossary/README.md) | A word is unclear | Before the first use of a new term |
 | Which rules does every command follow? | [contract.md](docs/north-star/contract.md) | Card links a section | Adds a primitive, verb, flag, code, or format |
 | What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Card links a section | Adds or changes a core command |

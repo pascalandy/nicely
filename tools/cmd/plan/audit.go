@@ -103,7 +103,7 @@ func inventoryZones(root string) ([]zoneStats, zoneStats, error) {
 		}
 		rel = filepath.ToSlash(rel)
 		if d.IsDir() {
-			hidden := strings.HasPrefix(d.Name(), ".") && !slices.Contains([]string{".agents", "template/.agents", ".ultimate"}, rel)
+			hidden := strings.HasPrefix(d.Name(), ".") && !slices.Contains([]string{".agents", "template/.agents"}, rel)
 			if rel != "." && (hidden || slices.Contains(skippedNames, d.Name())) {
 				return filepath.SkipDir
 			}
