@@ -13,15 +13,16 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 ## A new local file
 
-[Publication declaration](../../../docs/north-star/contract/publication.md) and [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract.
+The Output rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract.
+A provider has no `spec.md`, so it declares no row of [Publication declaration](../../../docs/north-star/contract/publication.md). Only the operations of that part apply.
 Write the content in a temporary file beside the destination.
 Create it with an exclusive create, under a name that no other process can predict, such as `O_EXCL` inside a new folder from `os.MkdirTemp`.
 Give the file no more permission than the process umask allows. A replacement may keep the mode of the file that it replaces.
-Then publish it with the operation that its row declares, and remove what remains of the temporary file and folder.
-Without `--force`, use `link` or `rename-noreplace`, which fail when the destination exists.
+Then publish it, and remove what remains of the temporary file and folder.
+Without `--force`, use `link` or `rename-noreplace`, which fail when the destination exists. With `--force`, `rename` may replace it.
 Never write the destination in place, and never remove a destination by name after a failure.
 Without `--force`, keep a destination that appears during the run, and refuse as for a destination that existed before it.
-When the file system cannot publish as the row declares, fail, and leave the destination as it was.
+When the file system cannot publish this way, fail, and leave the destination as it was.
 
 ## A delete or an overwrite
 
