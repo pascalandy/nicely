@@ -16,5 +16,5 @@ Follow these checks as part of the [provider review](../review.md).
 - **No exit passes through.** Read the exit mapping of the client. Expect a last branch that answers `RUNTIME` with exit 1
 - **Each map row has evidence.** Read the error map. Expect each row to cite an intake fact or a live test
 - **Each cited fact holds.** For each intake fact that the client or the error map uses, open its source at its revision. Expect the statement there. An `inference` on the shape of an answer needs a live test first
-- **Each own code is declared and tested.** Run `rg -o '<TOOL>_[A-Z0-9_]+' $P | sort -u`, with the uppercase name of the tool. Expect the same set in the code, in `[[errors]]` or `[[warnings]]` of the manifest, and in the tests
+- **Each own code is declared and tested.** Run `rg -o '<TOOL>_[A-Z0-9_]+' $P | sort -u`, with the uppercase name of the tool. Trace named constants to their values and the test cases that assert them. Expect the same set in the code, in `[[errors]]` or `[[warnings]]` of the manifest, and in the tests
 - **Exit 75 keeps retry safety.** Run `rg -n -i '\b75\b|temporary' $P`. Expect each hit to prove that no paid request started, and that each effect is safe to repeat

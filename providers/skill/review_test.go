@@ -126,7 +126,8 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, name := range []string{
-		"Offline tests actually execute", "Each tested row has its own evidence", "Each failure path asserts a code",
+		"Offline tests actually execute", "Results match the promised content", "Each tested row has its own evidence",
+		"Each failure path asserts a code",
 		"Each assertion can fail", "Each wait is bounded", "The checks stay offline", "The live tests pass",
 		"The test target is clean", "Each blocked row is real",
 	} {

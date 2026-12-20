@@ -6,8 +6,10 @@ description: Use to create, resume, extend or refresh an official Nicely provide
 # Distill an official provider
 
 Use the [official prompt](../../../docs/official-provider.md#the-prompt) with the user's exact `Tool` and `Jobs`.
-Read the worktree skill directly. Replace the example.
+Read the [eight steps](../../../providers/skill/nicely-provider/SKILL.md) in this worktree. Replace the example.
 For a clear new request, prepare the proposal before asking for anything. Follow step 3 for the independent match.
+If the coordinator just initialized the attempt, run `just distill status <tool> --workspace <dir>`.
+Confirm the request, selection and grants at step 3. Continue from the next unfinished check without repeating initialization.
 Do not ask the human to calculate a digest. Never supply missing consent or infer permission from a request to build.
-Pass only explicit grants and targets to the same eight steps in `providers/skill/nicely-provider/SKILL.md`.
+Pass only explicit grants and targets. Record the evidence for each step before moving on.
 Keep any explicit mode and attempt ID. Follow the prompt's checkout rules and stop at the same verdict.

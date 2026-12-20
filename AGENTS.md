@@ -11,16 +11,17 @@
 | Question | File | Read when | Add to it when |
 |---|---|---|---|
 | What is Nicely, and how do agents use it? | [vision.md](docs/north-star/vision.md) | Every session | Purpose or audience changes |
-| Where are the user guides and references? | [docs/README.md](docs/README.md) | Changing user docs | User guides or references change |
+| Where are guides and references? | [Docs](docs/README.md) | Changing user docs | Guides or references change |
 | Which rules shape every design choice? | [principles.md](docs/north-star/principles.md) | Every session | Pascal changes a principle, with its decision |
 | Where does each part live, and who owns it? | [architecture.md](docs/north-star/architecture.md) | Changing code or packages | Layer, part, package, or domain appears |
 | How does Pascal want changes made? | [dev-preferences.md](docs/north-star/dev-preferences.md) | Changing docs, PRs, or releases | Pascal states a new preference |
 | What does a word mean? | [glossary/](docs/north-star/glossary/README.md) | A word is unclear | Before the first use of a new term |
 | Which rules does every command follow? | [contract.md](docs/north-star/contract.md) | Card links a section | Adds a primitive, verb, flag, code, or format |
 | What do core's commands do? | [core-spec.md](docs/north-star/core-spec.md) | Card links a section | Adds or changes a core command |
-| What do a provider's commands do? | `providers/<name>/spec.md` | Card links a section | Adds or changes a provider command |
+| What does a provider do? | `providers/<name>/spec.md` | Card links a section | Adds or changes a provider command |
+| How do I add a provider? | [Guide](docs/official-provider.md) | Distilling | Workflow changes |
 | Why does a rule exist? | [decisions/](docs/north-star/decisions/README.md) | A rule blocks your card | A rule is chosen, changed, or replaced |
-| How is the plan made? | [plan/01-project.md](plan/01-project.md), [docs/ideas.md](docs/ideas.md) | Active wave or deferred ideas | Waves or deferred ideas change |
+| How is the plan made? | [Plan](plan/01-project.md), [ideas](docs/ideas.md) | Active wave or deferred ideas | Waves or deferred ideas change |
 | How is a scenario written? | [testdata/script/](testdata/script/README.md) | Step 2 of a card | A card changes how a scenario is written |
 | How is a card proven on the real `ncly`? | [verify-nicely](.agents/skills/verify-nicely/SKILL.md) | Step 6 of a card | A card changes or adds a feature |
 | How is a release made? | [release-nicely](.agents/skills/release-nicely/SKILL.md) | Your merge ships an item or fixes a release | The release steps change |

@@ -48,6 +48,25 @@ Production writes and paid calls without a sandbox stay blocked.
 Permanent installation needs its own destination.
 Publication needs its own destination and permission to push or open a pull request.
 
+## Check the work at each step
+
+Use the [eight steps](../providers/skill/nicely-provider/SKILL.md) in order.
+Keep the command and result for each check in the [author's checklist](../providers/skill/nicely-provider/rules.md#the-checklist).
+
+| Step | Evidence to inspect |
+|---|---|
+| 1. Access | The tool identity, disposable target and explicit grants |
+| 2. Contract | Saved sources for the tool version, supported inputs, results and errors |
+| 3. Selection | The saved [status](north-star/contract/distillation-status.md#status-response) matches the request, approved jobs and grants |
+| 4. Client | A safe probe or its documented limit, plus tests for known and unknown errors |
+| 5. Commands | [Offline tests](../providers/skill/nicely-provider/rules.md#tests) cover each refusal and exit, even with the program absent |
+| 6. Live tests | A passing `just check`, then [receipts](north-star/contract/distillation-live.md) and cleanup for the approved jobs on the pinned revision |
+| 7. Review | An [independent reviewer](../providers/skill/nicely-provider/review.md) approves that same revision |
+| 8. Verdict | `finish` returns `ready` and exit 0 for the complete selection |
+
+If the coordinator already initialized this attempt, check its status at step 3 before coding.
+After a code change, repeat the affected checks and obtain new receipts and approval for the new revision.
+
 ## Distillation commands
 
 Both the prompt and [`distill-a-provider`](../.agents/skills/distill-a-provider/SKILL.md) drive the same offline and live recipes in a Nicely checkout:

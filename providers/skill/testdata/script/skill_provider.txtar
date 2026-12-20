@@ -31,6 +31,14 @@ grep 'Only after successful initialization, copy intake' provider.md
 grep 'A missing digest never blocks this preparation. Never approve your own selection.' provider.md
 grep 'The coordinator runs initialization and returns the saved attempt' provider.md
 grep 'docs/north-star/contract/distillation-request\.md' provider.md
+# The author checks the same evidence that an independent reviewer will inspect.
+grep '^4\. .*RUNTIME' provider.md
+grep '^5\. .*pending_checks' provider.md
+grep 'PREREQ_MISSING.*exit 78' provider.md
+grep 'provider\.Check.*without the wrapped program' provider.md
+grep 'providertest\.Refuses' provider.md
+grep '^6\. .*just check' provider.md
+grep 'tested.*tool_version.*evidence' provider.md
 grep '^6\. .*docs/tool-graph/graph\.toml.*skills/use-nicely/SKILL\.md' provider.md
 grep 'NCLY_TEST_TARGET=<target> NCLY_DISTILL_LIVE=1 .* -run .*<approved-ids>' provider.md
 ! grep ' -run .*\^TestLive' provider.md

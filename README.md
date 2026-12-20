@@ -93,7 +93,11 @@ Decision [D085](docs/north-star/decisions/D085-logging-and-telemetry.md) plans l
 ## Contributing
 
 Issues and pull requests are welcome.
-Read [AGENTS.md](AGENTS.md) for repository workflow and checks, [plan/01-project.md](plan/01-project.md) for active waves, and [Add an official provider](docs/official-provider.md) to contribute a provider.
+Read [AGENTS.md](AGENTS.md) for repository workflow and checks. See the [project plan](plan/01-project.md) for active waves.
+
+To contribute an official provider, start with the [request](docs/official-provider.md#the-prompt).
+Authors follow the [eight steps](providers/skill/nicely-provider/SKILL.md) and [check their work](docs/official-provider.md#check-the-work-at-each-step).
+Reviewers use the [independent review checklist](providers/skill/nicely-provider/review.md).
 
 ## License
 

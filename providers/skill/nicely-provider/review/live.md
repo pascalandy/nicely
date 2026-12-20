@@ -4,7 +4,8 @@ Follow these checks as part of the [provider review](../review.md).
 
 ## 8. Live tests
 
-- **Offline tests actually execute.** Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `go test -v -count=1 ./$P/...`. Run it again with a `PATH` that lacks each required program. Expect the provider check to run, and no test to fail either time. For each own error code, find one test that ran without a skip, and read it. Expect it to assert that code and its exit
+- **Offline tests actually execute.** Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE`. Run `go test -v -count=1 ./$P/...` with and without each required program on `PATH`. Expect `provider.Check` to run and all [offline tests](../rules.md#tests) to pass both times. For each own error code, read the exact case and confirm it passed twice without a skip. For a shared table, trace each row to its expected code and exit. `providertest.Refuses` checks both handler modes. Verify process exits separately in scenarios that claim them
+- **Results match the promised content.** For file conversions, inspect the assertion against a known input. Check the decoded result for lossless output. Reject checks that only confirm file existence or size
 - **Each tested row has its own evidence.** For each `tested` row, verify its assertion ID, receipt and cleanup on this build. Expect each assertion of `$P/live.json` to show its job. Require a passing result per job and a second page for paging. Reject skips
 - **Each failure path asserts a code.** Read each failure test. Expect one code and one exit, never a list of accepted codes
 - **Each assertion can fail.** Run `rg -n 'toBeDefined\(\)|toBeTruthy\(\)|expect\.anything|\|\| true|^\s+return;?$'` on the tests. Expect each hit to check a real value, and no return before the assertions

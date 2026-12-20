@@ -27,15 +27,39 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 
 - Each code has one exit, as `docs/north-star/contract/error-codes.md` defines
 - Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. An invalid input of a wrapped program can also take an own code with exit 2. Declare each own code in `[[errors]]`. Give different codes to refusals that need different fixes, such as an invalid input and an occupied output, unless the contract gives both one code
-- Keep the stderr patterns in one table. Every other exit becomes `RUNTIME` with exit 1
+- Keep the stderr patterns in one table. Cite the saved source for each pattern. Test an unmatched failure as `RUNTIME` with exit 1
 - A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint
 - A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/north-star/contract/retry-safety.md` holds
 - Return a typed error for each code: a Go error type, or an Effect tagged error
 
 ## Tests
 
-- Each assertion can fail: no list of accepted codes, no check that is always true, no early return
-- Before a fix, find where the failure comes from: the client first, then the command, then the test
+Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE` before offline tests.
+Run `go test -v -count=1 ./providers/<tool>/...` with the required programs on `PATH`.
+Repeat with each required program absent from `PATH`. Keep the Go tools available.
+Use fake dependencies for offline calls. Run `provider.Check(Provider)` in an offline Go test.
+For each own code, record a passing test name and the exact code and exit it asserts in both environments.
+Reject a skipped case even if its parent test passes.
+
+For a Go handler that must refuse identically in both modes, use the [test kit](../../../docs/north-star/contract/test-kit.md#direct-handler-tests).
+Prepare a validated `provider.Call` without `dry-run`, a printer and isolated fixtures as in [Subliminal](../../subliminal/subliminal_test.go).
+For a usage error, protect the entire fixture directory with one call.
+
+```go
+want := contract.Verdict{Lead: tc.wantCode, Exit: contract.ExitUsage}
+providertest.Refuses(t, Provider, call, want, dir)
+```
+
+The helper checks the verdict and protected paths in JSON mode. Use the `refuses` scenario for actual process exits and coverage.
+Test each mode separately when the expected results differ.
+
+- For a wrapped program, use `sdk/runner` or `sdk/wrap` to check prerequisites before either mode
+- For each supported format, test a valid input and malformed data. Include truncated data and inconsistent lengths where applicable
+- Check [publication](effects.md#a-new-local-file) with an occupied path, a competing writer and `umask 077`. Verify cleanup after failures
+- Check the result content against a known fixture. For a lossless conversion, decode it and compare the promised values exactly
+- Check localized stdout separately from JSON. Follow the [dry-run rules](../../../docs/north-star/contract/operations.md) for checks that only execution can make
+
+Before a fix, trace the failure through the client, command and test. Check that the assertion fails for the defect.
 
 ## The checklist
 
