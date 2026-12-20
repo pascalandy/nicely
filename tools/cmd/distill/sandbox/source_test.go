@@ -40,9 +40,14 @@ func fixture(t *testing.T) (string, map[string][32]byte) {
 		put(t, filepath.Join(src, name), []byte("withheld"))
 	}
 	put(t, filepath.Join(src, "docs/tool-graph/graph.toml"), []byte("[tool.qpdf]\nkind='cli'\nprovider='qpdf'\n"))
-	for _, name := range []string{agentSkill, providerSkill, "RULES.md"} {
+	for _, name := range []string{agentSkill, providerSkill, "RULES.md", "providers/skill/nicely-provider/rules.md"} {
 		add(name, read(t, "../../../../"+name))
 	}
+	// Keep the rules' local link targets without copying other providers or unrelated guides.
+	add("providers/skill/nicely-provider/effects.md", []byte("## A new local file\n"))
+	add("docs/north-star/contract/distillation-attempts.md", []byte("## Owned workspace and build\n"))
+	add("docs/north-star/contract/test-kit.md", []byte("## Direct handler tests\n"))
+	add("docs/north-star/contract/operations.md", []byte("# Operations\n"))
 	// Keep the real prompt and its local instructions, without grants, remote checkout or publication.
 	intro, body, _ := strings.Cut(string(read(t, "../../../../"+prompt)), "## The prompt")
 	text := intro + "## The prompt\n\nUse the [request](../request.txt) and [rules](../RULES.md). Work offline in this copy only.\n"

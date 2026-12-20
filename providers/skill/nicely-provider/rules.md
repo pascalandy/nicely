@@ -5,6 +5,8 @@ Read the section needed for the current step.
 ## Code
 
 - Write the provider in Go with `sdk/`, or in TypeScript with Effect v4. A TypeScript provider speaks the same wire contract as a Go one. The first one, the `media-library-cleaner` pilot, brings its SDK and its install path, because `scripts/install.sh` builds only Go
+- Keep `sdk/runner` and `sdk/wrap` imports inside `providers/<tool>/client/`. Check required programs there before planning or executing a command
+- `wrap.Run` needs the declaration from `call.Requirement(name)`. Direct handler tests can lack this metadata. In that case, pass the parsed manifest's `Requirements[name]` to `runner.CheckProgram` for the prerequisite check
 - The wire contract is the manifest sidecar, the catalog in `locales/`, the variables such as `NCLY_JSON` and `NCLY_NO_INPUT`, and the answer envelope
 - The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/north-star/contract/providers.md` links each rule
 - Core gives each granted key as `<SERVICE>_API_KEY`. When keys live in a fnox store, run live tests under `fnox exec --only <NAMES> --if-missing error -- <command>`
@@ -42,10 +44,13 @@ For each own code, record a passing test name and the exact code and exit it ass
 Reject a skipped case even if its parent test passes.
 
 For a Go handler that must refuse identically in both modes, use the [test kit](../../../docs/north-star/contract/test-kit.md#direct-handler-tests).
-Prepare a validated `provider.Call` without `dry-run`, a printer and isolated fixtures as in [Subliminal](../../subliminal/subliminal_test.go).
+Use validated arguments and flags without `dry-run`. Supply the provider's printer and isolated fixtures.
 For a usage error, protect the entire fixture directory with one call.
 
 ```go
+call := provider.Call{
+    Path: tc.path, Args: tc.args, Flags: tc.flags, Lists: tc.lists, Printer: printer,
+}
 want := contract.Verdict{Lead: tc.wantCode, Exit: contract.ExitUsage}
 providertest.Refuses(t, Provider, call, want, dir)
 ```
@@ -53,7 +58,7 @@ providertest.Refuses(t, Provider, call, want, dir)
 The helper checks the verdict and protected paths in JSON mode. Use the `refuses` scenario for actual process exits and coverage.
 Test each mode separately when the expected results differ.
 
-- For a wrapped program, use `sdk/runner` or `sdk/wrap` to check prerequisites before either mode
+- Give the command an empty `PATH` and otherwise valid inputs. Expect `PREREQ_MISSING` with exit 78 in both modes for a required program
 - For each supported format, test a valid input and malformed data. Include truncated data and inconsistent lengths where applicable
 - Check [publication](effects.md#a-new-local-file) with an occupied path, a competing writer and `umask 077`. Verify cleanup after failures
 - Check the result content against a known fixture. For a lossless conversion, decode it and compare the promised values exactly
