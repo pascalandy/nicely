@@ -10,6 +10,14 @@ This part says what the SDK's test kit runs and checks in a provider repository,
 func TestExtension(t *testing.T) { providertest.Run(t, Provider) }
 ```
 
+## Direct handler tests
+
+`providertest.Refuses(t, p, call, want, paths...)` checks a handler with empty stdin in JSON mode, first with `--dry-run`, then without it.
+Supply a validated call without `dry-run` and the expected `contract.Verdict`.
+Use isolated fixtures and fake dependencies.
+Both calls must return the expected leading error and exit with no effect or change to protected paths.
+Use `refuses` below for process exits and scenario coverage.
+
 ## What it runs
 
 - The real `ncly-<slug>`, built from `cmd/ncly-<slug>/`, with the sidecars that `Export` writes, installed in scratch folders

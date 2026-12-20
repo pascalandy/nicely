@@ -11,6 +11,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
 func installFakeBin(t *testing.T, name, body string) string {
@@ -143,24 +144,21 @@ func TestDryRunParityRejectsInvalidInputs(t *testing.T) {
 		lists    map[string][]string
 		wantCode contract.Code
 	}{
-		{"bad-lang", map[string]string{"dry-run": "true"}, map[string][]string{"language": {"notalang"}}, client.CodeInvalidLanguage},
-		{"bad-encoding", map[string]string{"dry-run": "true", "encoding": "not-a-real-encoding"}, map[string][]string{"language": {"en"}}, client.CodeInvalidEncoding},
-		{"bad-age", map[string]string{"dry-run": "true", "age": "99z"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
-		{"bad-score", map[string]string{"dry-run": "true", "min-score": "101"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
-		{"bad-workers", map[string]string{"dry-run": "true", "max-workers": "0"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
-		{"bad-format", map[string]string{"dry-run": "true", "subtitle-format": "bogus"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
-		{"bad-cats", map[string]string{"dry-run": "true", "subtitle-categories": "hi,zz"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
-		{"bad-dir", map[string]string{"dry-run": "true", "directory": filepath.Join(dir, "missing")}, map[string][]string{"language": {"en"}}, client.CodeDirectoryNotFound},
-		{"bad-config", map[string]string{"dry-run": "true", "config": badCfg}, map[string][]string{"language": {"en"}}, client.CodeConfigInvalid},
-		{"bad-timeout", map[string]string{"dry-run": "true", "timeout": "0s"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-lang", nil, map[string][]string{"language": {"notalang"}}, client.CodeInvalidLanguage},
+		{"bad-encoding", map[string]string{"encoding": "not-a-real-encoding"}, map[string][]string{"language": {"en"}}, client.CodeInvalidEncoding},
+		{"bad-age", map[string]string{"age": "99z"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-score", map[string]string{"min-score": "101"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-workers", map[string]string{"max-workers": "0"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-format", map[string]string{"subtitle-format": "bogus"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-cats", map[string]string{"subtitle-categories": "hi,zz"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
+		{"bad-dir", map[string]string{"directory": filepath.Join(dir, "missing")}, map[string][]string{"language": {"en"}}, client.CodeDirectoryNotFound},
+		{"bad-config", map[string]string{"config": badCfg}, map[string][]string{"language": {"en"}}, client.CodeConfigInvalid},
+		{"bad-timeout", map[string]string{"timeout": "0s"}, map[string][]string{"language": {"en"}}, contract.UsageInvalid},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			call, _ := makeCall(t, "subliminal download", []string{vid}, tc.flags, tc.lists)
-			_, v := runHandler(t, call)
-			if v.Exit != contract.ExitUsage || v.Lead != tc.wantCode {
-				t.Fatalf("dry-run %s: got exit=%d lead=%s, want exit=2 lead=%s", tc.name, v.Exit, v.Lead, tc.wantCode)
-			}
+			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.wantCode, Exit: contract.ExitUsage}, dir)
 		})
 	}
 }

@@ -1,6 +1,7 @@
 # Contract, provider, repository, kit, and i18n
 
-This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK package comments. It also holds S52 to S53 of COR-104-T3 and S54 to S55 of COR-104-T6. S66 covers update environments. S71 covers dry runs. [Documentation](documentation.md) holds S65 for pinned documentation. [Formal models](models.md) holds S56 to S58 of COR-104-T8.
+The [core rule index](README.md) lists SDK checks by owner.
+See [Documentation](documentation.md) for S65 and [Formal models](models.md) for S56 to S58.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -16,7 +17,7 @@ This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK
 | S10 | The kit checks the links of the manifest, the skill, the spec, the scenarios, and the version | [providertest.go][kit] | [Kit test][kit-test], [links.go][links] |
 | S11 | Build the pinned host and the provider, install them in scratch, then run examples and scenarios | [providertest.go][kit] | [providertest.go][kit], [build.go][kit-build], [kit test][kit-test], [examples test][examples-test] |
 | S12 | Credit coverage only for checked JSON answers or declared text results | [providertest.go][kit] | [scenario.go][kit-scenario], [calls test][calls-test] |
-| S13 | Scenarios use the commands of the kit, which check answers, exits, and protected pairs | [providertest.go][kit] | [Answer schema][answer-schema], [kit test][kit-test], [paired test][paired-test], [protect test][protect-test] |
+| S13 | The kit checks answers, exits, and protected pairs in scenarios and direct handler refusals | [providertest.go][kit] | [Refuses][kit-refuses], [Handler test][kit-refuses-test], [Answer schema][answer-schema], [kit test][kit-test], [paired test][paired-test], [protect test][protect-test] |
 | S14 | Scenarios get scratch HOME and XDG folders, sentinel keys, no keychain bus, and no caller providers | [providertest.go][kit] | [providertest.go][kit], [isolation test][isolation-test], [install test][kit-install-test], partial: absolute paths stay readable |
 | S15 | The kit imports no internal package of core | [providertest.go][kit] | [Lint config][golangci], partial: test files are exempt |
 | S16 | Build the host, the provider, and the fake child from Go source | [providertest.go][kit], [fake/main.go][fake] | [build.go][kit-build], [kit test][kit-test] |
@@ -61,6 +62,8 @@ This part of the [core rule index](README.md) holds S01 to S26, the rules of SDK
 [repo-test]: ../../../sdk/providerrepo/test.go
 [kit]: ../../../sdk/providertest/providertest.go
 [kit-build]: ../../../sdk/providertest/build.go
+[kit-refuses]: ../../../sdk/providertest/refuses.go
+[kit-refuses-test]: ../../../sdk/providertest/refuses_test.go
 [fake]: ../../../sdk/providertest/fake/main.go
 [kit-test]: ../../../sdk/providertest/providertest_test.go
 [links]: ../../../sdk/providertest/links.go
