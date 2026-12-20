@@ -70,16 +70,35 @@ func checkRefusal(ctx context.Context, p provider.Provider, call provider.Call, 
 		c.JSON, c.Mode = true, contract.NonInteractive
 		c.Stdin, c.Stdout, c.Stderr = strings.NewReader(""), io.Discard, io.Discard
 		out := handler(ctx, c)
-		if got := registry.Decide(out); got != want {
-			return fmt.Errorf("%s returned %s exit %d, want %s exit %d", mode, got.Lead, got.Exit, want.Lead, want.Exit)
+		got, err := refusalVerdict(registry, out)
+		if err != nil {
+			return fmt.Errorf("%s: %w", mode, err)
+		}
+		if got != want {
+			return fmt.Errorf("%s returned %q exit %d, want %q exit %d", mode, got.Lead, got.Exit, want.Lead, want.Exit)
+		}
+		if out.Effect != contract.NoEffect {
+			return fmt.Errorf("%s reported an effect (%d)", mode, out.Effect)
 		}
 		after, err := snapshotFiles(paths, false)
 		if err != nil {
 			return err
 		}
-		if !maps.Equal(before, after) || out.Effect != contract.NoEffect {
-			return fmt.Errorf("%s reported an effect or changed protected paths %v", mode, paths)
+		if !maps.Equal(before, after) {
+			return fmt.Errorf("%s changed protected paths %v", mode, paths)
 		}
 	}
 	return nil
+}
+
+// Finish panics on unregistered problems. Report that failure on this case
+// without catching panics from the handler itself.
+func refusalVerdict(r contract.Registry, out contract.Outcome) (v contract.Verdict, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid outcome: %v", failure)
+		}
+	}()
+	answer := r.Finish(out, func(code contract.Code) contract.Problem { return contract.Problem{Code: code} })
+	return answer.Verdict, nil
 }
