@@ -68,3 +68,16 @@ It also reports a reason for an obligation that a check proved, so that no reaso
 On a platform other than Linux, it skips the obligations of the operations, and prints a notice that names the platform.
 `just scenario` skips this report, as it skips coverage.
 [Scenario commands](scenario-commands.md) says what `predicts` checks.
+
+## One local file
+
+For a single output, the client can use [platform.FileOutput](../../../sdk/platform/output.go).
+Pass the selected path unchanged. Only set `Replace` after explicit authorization and the provider's input and alias checks.
+`Check` inspects the destination without writing. It cannot promise that a later link or rename will succeed.
+`Publish` supplies an unused name inside a private sibling directory to the producer.
+The producer must finish all writes before returning. A missing, empty or nonregular result fails.
+The SDK copies the bytes privately and passes a reader over that copy to the provider's verifier.
+The verifier must check the complete result against the request. A signature alone cannot prove valid content.
+On success the SDK links the copy into place without replacement, or renames it for an authorized replacement.
+A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
+A failure before publication leaves the destination untouched. The SDK removes its own staging directory.

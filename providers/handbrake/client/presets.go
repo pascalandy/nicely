@@ -3,9 +3,13 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
-	"os"
+	"io"
+	"io/fs"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type PresetEntry struct {
@@ -114,29 +118,41 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 	if err != nil {
 		return PresetWriteResult{}, err
 	}
-	staged, err := stageOutput(req.Output)
+	resolved, _, err := resolveOutputTarget(req.Output, "output")
 	if err != nil {
 		return PresetWriteResult{}, err
 	}
-	defer staged.cleanup()
-	args = append(args, "--preset-export", req.Name, "--preset-export-file", staged.path)
-	if req.Description != "" {
-		args = append(args, "--preset-export-description", req.Description)
-	}
-	if _, err := c.invoke(ctx, req.Output, modeRead, discardStdout, args...); err != nil {
-		return PresetWriteResult{}, err
-	}
-	// Verify exported JSON because HandBrakeCLI exits 0 silently on export failure (exit-lies).
-	data, err := os.ReadFile(staged.path)
-	if err != nil || len(data) == 0 {
-		return PresetWriteResult{}, &RuntimeError{Reason: "handbrake wrote no preset file"}
-	}
-	if _, err := parsePresetDocument(data); err != nil {
-		return PresetWriteResult{}, err
-	}
-	size, err := staged.publish(req.AllowOverwrite)
+	out := platform.FileOutput{Path: resolved, Replace: req.AllowOverwrite}
+	size, err := out.Publish(func(path string) error {
+		args = append(args, "--preset-export", req.Name, "--preset-export-file", path)
+		if req.Description != "" {
+			args = append(args, "--preset-export-description", req.Description)
+		}
+		_, err := c.invoke(ctx, req.Output, modeRead, discardStdout, args...)
+		return err
+	}, func(r io.Reader) error {
+		data, err := io.ReadAll(r)
+		if err != nil {
+			return err
+		}
+		doc, err := parsePresetDocument(data)
+		if err != nil {
+			return err
+		}
+		if doc.PresetList[0]["PresetName"] != req.Name {
+			return malformed("exported preset name")
+		}
+		return nil
+	})
 	if err != nil {
-		return PresetWriteResult{}, err
+		if errors.Is(err, fs.ErrExist) {
+			return PresetWriteResult{}, &ConfirmationRequiredError{Path: req.Output, Reason: "destination exists"}
+		}
+		var problem interface{ Code() string }
+		if errors.As(err, &problem) {
+			return PresetWriteResult{}, err
+		}
+		return PresetWriteResult{}, &RuntimeError{Reason: "could not save handbrake preset"}
 	}
 	return PresetWriteResult{Output: req.Output, Bytes: size}, nil
 }

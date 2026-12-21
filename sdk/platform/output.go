@@ -1,0 +1,159 @@
+package platform
+
+import (
+	"crypto/rand"
+	"errors"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"golang.org/x/sys/unix"
+)
+
+// FileOutput publishes one nonempty local file. The caller checks protected inputs
+// and sets Replace only after the user authorizes overwriting the destination.
+type FileOutput struct {
+	Path    string
+	Replace bool
+}
+
+// Check inspects the destination without creating files. Publication remains pending.
+func (o FileOutput) Check() error {
+	root, _, err := o.parent()
+	if root != nil {
+		_ = root.Close()
+	}
+	return err
+}
+
+// Split preserves the filesystem meaning of a symlink followed by "..".
+func (o FileOutput) parent() (*os.Root, fs.FileInfo, error) {
+	dir, name := filepath.Split(o.Path)
+	if name == "" || name == "." || name == ".." {
+		return nil, nil, &os.PathError{Op: "publish", Path: o.Path, Err: fs.ErrInvalid}
+	}
+	if dir == "" {
+		dir = "./"
+	}
+	if dir[0] == '-' {
+		dir = "./" + dir
+	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, nil, err
+	}
+	info, err := root.Lstat(name)
+	if errors.Is(err, fs.ErrNotExist) {
+		return root, nil, nil
+	}
+	if err == nil && o.Replace && info.Mode().IsRegular() {
+		return root, info, nil
+	}
+	_ = root.Close()
+	if err == nil {
+		err = &os.PathError{Op: "publish", Path: o.Path, Err: fs.ErrExist}
+	}
+	return nil, nil, err
+}
+
+// Publish gives produce a private, unused file name. It must finish all writes
+// before it returns. Verify must check the complete content, including its format.
+// A competing create returns an error matching fs.ErrExist.
+func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) error) (int64, error) {
+	if produce == nil || verify == nil {
+		return 0, fs.ErrInvalid
+	}
+	root, old, err := o.parent()
+	if err != nil {
+		return 0, err
+	}
+	defer func() { _ = root.Close() }()
+	_, name := filepath.Split(o.Path)
+	dir := ".ncly-" + rand.Text()
+	if err := root.Mkdir(dir, 0o700); err != nil {
+		return 0, err
+	}
+	defer func() { _ = root.RemoveAll(dir) }()
+	stage := dir + "/result" + filepath.Ext(name)
+	if err := produce(root.Name() + stage); err != nil {
+		return 0, err
+	}
+	// A program can replace its output inode or copy the input permissions.
+	// Publish only a separate, verified copy created under our own umask.
+	copyName := dir + "/verified-" + rand.Text()
+	size, err := verifiedCopy(root, stage, copyName, old, verify)
+	if err != nil {
+		return 0, err
+	}
+	if old != nil {
+		current, statErr := root.Lstat(name)
+		if statErr != nil {
+			return 0, statErr
+		}
+		if !os.SameFile(old, current) || old.Mode() != current.Mode() {
+			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: fs.ErrExist}
+		}
+		err = root.Rename(copyName, name)
+	} else {
+		err = root.Link(copyName, name)
+	}
+	if err != nil {
+		return 0, err
+	}
+	return size, nil
+}
+
+func verifiedCopy(root *os.Root, stage, dst string, old fs.FileInfo, verify func(io.Reader) error) (int64, error) {
+	info, err := root.Lstat(stage)
+	if err != nil {
+		return 0, err
+	}
+	if !info.Mode().IsRegular() || info.Size() == 0 {
+		return 0, fs.ErrInvalid
+	}
+	src, err := root.OpenFile(stage, os.O_RDONLY|unix.O_NONBLOCK|unix.O_NOFOLLOW, 0)
+	if err != nil {
+		return 0, err
+	}
+	defer func() { _ = src.Close() }()
+	opened, err := src.Stat()
+	if err != nil || !os.SameFile(info, opened) {
+		return 0, fs.ErrInvalid
+	}
+	f, err := root.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0o666)
+	if err != nil {
+		return 0, err
+	}
+	defer func() {
+		if f != nil {
+			_ = f.Close()
+		}
+	}()
+	n, err := io.CopyN(f, src, info.Size())
+	if err != nil {
+		return 0, err
+	}
+	if err := verify(struct{ io.Reader }{io.NewSectionReader(f, 0, n)}); err != nil {
+		return 0, err
+	}
+	if old != nil {
+		if err := f.Chmod(old.Mode().Perm()); err != nil {
+			return 0, err
+		}
+	}
+	snapshot, err := f.Stat()
+	if err != nil {
+		return 0, err
+	}
+	err = f.Close()
+	f = nil
+	if err != nil {
+		return 0, err
+	}
+	current, err := root.Lstat(dst)
+	if err != nil || !os.SameFile(snapshot, current) || current.Size() != n {
+		return 0, fs.ErrInvalid
+	}
+	return n, nil
+}

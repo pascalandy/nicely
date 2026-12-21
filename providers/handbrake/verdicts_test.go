@@ -114,6 +114,14 @@ func TestFakeBinaryFailureVerdicts(t *testing.T) {
 			wantExit: 1,
 		},
 		{
+			name: "wrong preset name",
+			script: `while [ "$1" != "--preset-export-file" ]; do shift; done
+printf '{"VersionMajor":1,"VersionMinor":0,"VersionMicro":0,"PresetList":[{"PresetName":"Other"}]}' >"$2"`,
+			args:     []string{"preset", "write", "Custom", presetOut},
+			wantCode: "RUNTIME",
+			wantExit: 1,
+		},
+		{
 			name:     "silent preset write no-op",
 			script:   `exit 0`,
 			args:     []string{"preset", "write", "Custom", presetOut},
@@ -266,5 +274,25 @@ printf 'HandBrake has exited.\n' >&2
 	got, err := os.ReadFile(out1)
 	if err != nil || string(got) != "original-destination" {
 		t.Fatalf("forced queue failure overwrote out1: got %q (%v), want original-destination", got, err)
+	}
+}
+
+func TestPresetRejectsLinkedOutput(t *testing.T) {
+	dir := t.TempDir()
+	other := filepath.Join(dir, "other.json")
+	dest := filepath.Join(dir, "preset.json")
+	doc := []byte(`{"VersionMajor":1,"VersionMinor":0,"VersionMicro":0,"PresetList":[{"PresetName":"Custom"}]}`)
+	if err := os.WriteFile(other, doc, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	script := `while [ "$1" != "--preset-export-file" ]; do shift; done
+/bin/rm -f "$2"
+/bin/ln -s "` + other + `" "$2"`
+	assertFakeFailure(t, script, "RUNTIME", 1, "preset", "write", "Custom", dest)
+	if _, err := os.Lstat(dest); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("unexpected destination: %v", err)
+	}
+	if info, err := os.Stat(other); err != nil || info.Mode().Perm() != 0o600 {
+		t.Fatalf("producer changed the linked file: %v %v", info, err)
 	}
 }

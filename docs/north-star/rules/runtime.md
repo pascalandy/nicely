@@ -5,7 +5,7 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
-| S27 | Platform owns the support of process trees, durable state writes, and file locks | [proctree.go][proctree] | [File test][platform-file], [runner test][runner-test], partial: the implemented behavior |
+| S27 | Platform owns process trees, durable writes, verified file publication and locks | [proctree.go][proctree], [output.go][output] | [File test][platform-file], [output test][output-test], [runner test][runner-test], partial: the implemented behavior |
 | S28 | Records keep run IDs, the data of each run, execution locks, transitions, and checked success artifacts | [record.go][record] | [Record test][record-test], [agent run record][agent-record], partial: the implemented records |
 | S29 | Domains choose step meanings, effects, and result checks, and record support chooses no domain action | [record.go][record] | Prose only |
 | S30 | Write cleanup records with a context that is not cancelled, inside the cleanup budget | [record.go][record] | [Transcript cancel scenario][transcript-cancel], partial: one command |
@@ -36,6 +36,8 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 
 [proctree]: ../../../sdk/platform/proctree.go
 [platform-file]: ../../../sdk/platform/file_test.go
+[output]: ../../../sdk/platform/output.go
+[output-test]: ../../../sdk/platform/output_test.go
 [runner-test]: ../../../sdk/runner/runner_test.go
 [record]: ../../../sdk/record/record.go
 [record-test]: ../../../sdk/record/record_test.go
