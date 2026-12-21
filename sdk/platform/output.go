@@ -134,8 +134,12 @@ func verifiedCopy(root *os.Root, stage, dst string, old fs.FileInfo, verify func
 	if err != nil {
 		return 0, err
 	}
-	if err := verify(struct{ io.Reader }{io.NewSectionReader(f, 0, n)}); err != nil {
+	content := io.NewSectionReader(f, 0, n)
+	if err := verify(struct{ io.Reader }{content}); err != nil {
 		return 0, err
+	}
+	if position, err := content.Seek(0, io.SeekCurrent); err != nil || position != n {
+		return 0, io.ErrUnexpectedEOF
 	}
 	if old != nil {
 		if err := f.Chmod(old.Mode().Perm()); err != nil {

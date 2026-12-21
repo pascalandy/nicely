@@ -128,7 +128,12 @@ func TestFileOutputProtectsConcurrentWriter(t *testing.T) {
 	for _, replace := range []bool{false, true} {
 		d := t.TempDir()
 		o := FileOutput{Path: filepath.Join(d, "saved"), Replace: replace}
-		_, err := o.Publish(writeSample, func(io.Reader) error { return os.WriteFile(o.Path, []byte("other"), 0o600) })
+		_, err := o.Publish(writeSample, func(r io.Reader) error {
+			if err := verifySample(r); err != nil {
+				return err
+			}
+			return os.WriteFile(o.Path, []byte("other"), 0o600)
+		})
 		if !errors.Is(err, fs.ErrExist) {
 			t.Fatalf("race: %v", err)
 		}
@@ -199,10 +204,27 @@ func TestFileOutputChangedReplacement(t *testing.T) {
 	if err := writeSample(o.Path); err != nil {
 		t.Fatal(err)
 	}
-	_, err := o.Publish(writeSample, func(io.Reader) error {
+	_, err := o.Publish(writeSample, func(r io.Reader) error {
+		if err := verifySample(r); err != nil {
+			return err
+		}
 		return os.Chmod(o.Path, 0o400)
 	})
 	if !errors.Is(err, fs.ErrExist) {
 		t.Fatalf("changed target: %v", err)
+	}
+}
+
+func TestFileOutputRejectsPartialVerification(t *testing.T) {
+	o := FileOutput{Path: filepath.Join(t.TempDir(), "saved")}
+	_, err := o.Publish(writeSample, func(r io.Reader) error {
+		_, err := io.CopyN(io.Discard, r, 2)
+		return err
+	})
+	if !errors.Is(err, io.ErrUnexpectedEOF) {
+		t.Fatalf("accepted partial verification: %v", err)
+	}
+	if _, err := os.Stat(o.Path); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatalf("unexpected output: %v", err)
 	}
 }
