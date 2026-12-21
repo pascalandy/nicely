@@ -145,7 +145,7 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 		return nil
 	})
 	if err != nil {
-		if errors.Is(err, fs.ErrExist) {
+		if !req.AllowOverwrite && errors.Is(err, fs.ErrExist) {
 			return PresetWriteResult{}, &ConfirmationRequiredError{Path: req.Output, Reason: "destination exists"}
 		}
 		var problem interface{ Code() string }

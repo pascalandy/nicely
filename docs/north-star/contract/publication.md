@@ -77,7 +77,11 @@ Pass the selected path unchanged. Only set `Replace` after explicit authorizatio
 `Publish` supplies an unused name inside a private sibling directory to the producer.
 The producer must finish all writes before returning. A missing, empty or nonregular result fails.
 The SDK copies the bytes privately and passes a reader over that copy to the provider's verifier.
-The verifier must check the complete result against the request. A signature alone cannot prove valid content.
+Allow space for both files during verification. The verifier must consume every byte and check the result against the request.
+Validate any remaining bytes after decoding, including permitted whitespace. A signature alone cannot prove valid content.
 On success the SDK links the copy into place without replacement, or renames it for an authorized replacement.
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
+The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
+With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
+The SDK checks the old file identity and mode before rename. Another writer can still change that path between the check and rename.
 A failure before publication leaves the destination untouched. The SDK removes its own staging directory.

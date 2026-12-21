@@ -134,7 +134,11 @@ func TestFileOutputProtectsConcurrentWriter(t *testing.T) {
 			}
 			return os.WriteFile(o.Path, []byte("other"), 0o600)
 		})
-		if !errors.Is(err, fs.ErrExist) {
+		want := fs.ErrExist
+		if replace {
+			want = ErrOutputChanged
+		}
+		if !errors.Is(err, want) {
 			t.Fatalf("race: %v", err)
 		}
 		if data, err := os.ReadFile(o.Path); err != nil || string(data) != "other" {
@@ -210,7 +214,7 @@ func TestFileOutputChangedReplacement(t *testing.T) {
 		}
 		return os.Chmod(o.Path, 0o400)
 	})
-	if !errors.Is(err, fs.ErrExist) {
+	if !errors.Is(err, ErrOutputChanged) {
 		t.Fatalf("changed target: %v", err)
 	}
 }
@@ -226,5 +230,23 @@ func TestFileOutputRejectsPartialVerification(t *testing.T) {
 	}
 	if _, err := os.Stat(o.Path); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("unexpected output: %v", err)
+	}
+}
+
+func TestFileOutputInvalidDestination(t *testing.T) {
+	d := t.TempDir()
+	if err := os.Symlink("missing", d+"/link"); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{d, d + "/link"} {
+		for _, replace := range []bool{false, true} {
+			out := FileOutput{Path: path, Replace: replace}
+			if err := out.Check(); !errors.Is(err, fs.ErrInvalid) {
+				t.Fatalf("check %s: %v", path, err)
+			}
+			if _, err := out.Publish(writeSample, verifySample); !errors.Is(err, fs.ErrInvalid) {
+				t.Fatalf("publish %s: %v", path, err)
+			}
+		}
 	}
 }

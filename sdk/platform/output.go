@@ -11,6 +11,9 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// ErrOutputChanged reports a conflict after replacement was already authorized.
+var ErrOutputChanged = errors.New("output changed during publication")
+
 // FileOutput publishes one nonempty local file. The caller checks protected inputs
 // and sets Replace only after the user authorizes overwriting the destination.
 type FileOutput struct {
@@ -52,14 +55,20 @@ func (o FileOutput) parent() (*os.Root, fs.FileInfo, error) {
 	}
 	_ = root.Close()
 	if err == nil {
-		err = &os.PathError{Op: "publish", Path: o.Path, Err: fs.ErrExist}
+		cause := fs.ErrExist
+		if !info.Mode().IsRegular() {
+			cause = fs.ErrInvalid
+		}
+		err = &os.PathError{Op: "publish", Path: o.Path, Err: cause}
 	}
 	return nil, nil, err
 }
 
 // Publish gives produce a private, unused file name. It must finish all writes
 // before it returns. Verify must check the complete content, including its format.
-// A competing create returns an error matching fs.ErrExist.
+// Verify must consume every byte and reject unexpected trailing content.
+// A competing create returns fs.ErrExist unless Replace is set. A conflict
+// with an authorized replacement returns ErrOutputChanged.
 func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) error) (int64, error) {
 	if produce == nil || verify == nil {
 		return 0, fs.ErrInvalid
@@ -92,11 +101,14 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 			return 0, statErr
 		}
 		if !os.SameFile(old, current) || old.Mode() != current.Mode() {
-			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: fs.ErrExist}
+			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: ErrOutputChanged}
 		}
 		err = root.Rename(copyName, name)
 	} else {
 		err = root.Link(copyName, name)
+		if o.Replace && errors.Is(err, fs.ErrExist) {
+			return 0, &os.PathError{Op: "publish", Path: o.Path, Err: ErrOutputChanged}
+		}
 	}
 	if err != nil {
 		return 0, err
