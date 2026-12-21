@@ -106,6 +106,9 @@ func writePreset(r *request) execution {
 		Output:      out,
 		Opts:        r.encodeOpts(),
 	}
+	for _, input := range req.Opts.PresetImportFiles {
+		r.reject(client.ValidateDistinctPaths(input, out, "output"))
+	}
 	return func(ctx context.Context, c *client.Client) (report, error) {
 		req.AllowOverwrite = r.allowOverwrite
 		res, err := c.WritePreset(ctx, req)

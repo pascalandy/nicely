@@ -91,3 +91,48 @@ func TestDryRunMatchesDeterministicValidation(t *testing.T) {
 		assertVerdict(t, runTestCall(t, call), contract.UsageInvalid, 2)
 	})
 }
+
+func TestPresetWriteProtectsImports(t *testing.T) {
+	fakeHandBrakePath(t)
+	d := t.TempDir()
+	first, second, alias := d+"/first.json", d+"/second.json", d+"/alias.json"
+	for _, path := range []string{first, second} {
+		if err := os.WriteFile(path, []byte("original"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink(second, alias); err != nil {
+		t.Fatal(err)
+	}
+	for _, out := range []string{second, alias} {
+		for _, dry := range []string{"true", "false"} {
+			call := testCall(t, "preset write", "Proof", out)
+			call.Lists["preset-import-file"] = []string{first, second}
+			call.Flags["force"], call.Flags["dry-run"] = "true", dry
+			assertVerdict(t, runTestCall(t, call), contract.UsageInvalid, 2)
+		}
+	}
+	if got, err := os.ReadFile(second); err != nil || string(got) != "original" {
+		t.Fatalf("import changed: %s, %v", got, err)
+	}
+}
+
+func TestPresetWritePendingPublication(t *testing.T) {
+	fakeHandBrakePath(t)
+	out := filepath.Join(t.TempDir(), "output.json")
+	for _, want := range []string{"publication.link", "publication.rename"} {
+		if want == "publication.rename" {
+			if err := os.WriteFile(out, []byte("original"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		call := testCall(t, "preset write", "Proof", out)
+		call.Flags["force"], call.Flags["dry-run"] = "true", "true"
+		result := runTestCall(t, call)
+		assertVerdict(t, result, "", 0)
+		checks := result.Data.(fields)["pending_checks"].([]pendingCheck)
+		if len(checks) != 2 || checks[1].ID != want || checks[1].Message == "" {
+			t.Errorf("expected %s, got %v", want, checks)
+		}
+	}
+}

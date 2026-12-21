@@ -12,6 +12,7 @@ Use `ncly handbrake scan` before encoding to inspect titles, chapters, audio tra
 Use `ncly handbrake preset list` to discover built-in or imported presets.
 Use `ncly handbrake preset export` to build preset JSON without writing a file.
 Use `ncly handbrake preset write` to save a custom preset JSON file.
+Choose a destination separate from every imported preset, even with `--force`. The dry run lists the pending file system operation.
 
 Use `ncly handbrake encoder presets` and `ncly handbrake encoder tunes` to list encoder speed and tune options.
 Use `ncly handbrake encoder profiles` and `ncly handbrake encoder levels` to check valid codec profiles and levels.

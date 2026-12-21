@@ -250,3 +250,19 @@ func TestFileOutputInvalidDestination(t *testing.T) {
 		}
 	}
 }
+
+func TestFileOutputVanishedReplacement(t *testing.T) {
+	o := FileOutput{Path: filepath.Join(t.TempDir(), "saved"), Replace: true}
+	if err := writeSample(o.Path); err != nil {
+		t.Fatal(err)
+	}
+	_, err := o.Publish(func(path string) error {
+		if err := os.Remove(o.Path); err != nil {
+			return err
+		}
+		return writeSample(path)
+	}, verifySample)
+	if !errors.Is(err, ErrOutputChanged) {
+		t.Fatalf("removed target: %v", err)
+	}
+}

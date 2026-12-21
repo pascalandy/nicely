@@ -97,10 +97,10 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 	}
 	if old != nil {
 		current, statErr := root.Lstat(name)
-		if statErr != nil {
+		if statErr != nil && !errors.Is(statErr, fs.ErrNotExist) {
 			return 0, statErr
 		}
-		if !os.SameFile(old, current) || old.Mode() != current.Mode() {
+		if statErr != nil || !os.SameFile(old, current) || old.Mode() != current.Mode() {
 			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: ErrOutputChanged}
 		}
 		err = root.Rename(copyName, name)

@@ -136,6 +136,13 @@ func (r *request) existingOutput(path string) bool {
 func (r *request) dryRun() contract.Outcome {
 	p := r.call.Printer
 	pending := []pendingCheck{{ID: "handbrake.execute", Message: p.T("handbrake.pending.execute")}}
+	if r.call.Path == "handbrake preset write" {
+		check := pendingCheck{ID: "publication.link", Message: p.T("handbrake.pending.link")}
+		if _, err := os.Stat(r.outputs[0]); err == nil {
+			check = pendingCheck{ID: "publication.rename", Message: p.T("handbrake.pending.rename")}
+		}
+		pending = append(pending, check)
+	}
 	if r.confirmationNeeded() {
 		pending = append(pending, pendingCheck{ID: "handbrake.confirm", Message: p.T("handbrake.pending.confirm")})
 	}

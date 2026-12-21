@@ -882,6 +882,14 @@ other = "y"
 description = "Dry-run pending check for HandBrakeCLI execution."
 other = "HandBrakeCLI will run and write the output file."
 
+["handbrake.pending.link"]
+description = "Dry-run check for publishing a new preset without overwriting another file."
+other = "The file system must allow a hard link to publish the new preset."
+
+["handbrake.pending.rename"]
+description = "Dry-run check for replacing an existing preset."
+other = "The file system must allow a rename to replace the preset."
+
 ["handbrake.pending.confirm"]
 description = "Dry-run pending check for overwrite confirmation."
 other = "Overwriting an existing destination requires --force or confirmation."
