@@ -15,7 +15,7 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/north-star/contract/publication.md) defines the operations below.
 For one nonempty local file in Go, use [platform.FileOutput](../../../sdk/platform/output.go) in the client.
-The example below creates a new file. Supply the provider’s own plan, refusal and success responses.
+The example below creates a new file. Supply the provider's own plan, refusal and success responses.
 
 1. Check the input before either mode. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join` and `Abs` on user paths.
 2. Pass a leading dash safely with the tool's documented option terminator or a `./` prefix for a relative file. Reject unsupported stream operands.
