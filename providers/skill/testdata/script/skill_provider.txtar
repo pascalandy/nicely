@@ -37,6 +37,8 @@ grep '^5\. .*pending_checks' provider.md
 grep 'PREREQ_MISSING.*exit 78' provider.md
 grep 'provider\.Check.*without the wrapped program' provider.md
 grep 'providertest\.Refuses' provider.md
+grep 'platform\.FileOutput' provider.md
+grep 'checklist.*workspace' provider.md
 grep '^6\. .*just check' provider.md
 grep 'tested.*tool_version.*evidence' provider.md
 grep '^6\. .*docs/tool-graph/graph\.toml.*skills/use-nicely/SKILL\.md' provider.md

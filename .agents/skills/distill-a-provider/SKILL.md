@@ -11,5 +11,5 @@ For a clear new request, prepare the proposal before asking for anything. Follow
 If the coordinator just initialized the attempt, run `just distill status <tool> --workspace <dir>`.
 Confirm the request, selection and grants at step 3. Continue from the next unfinished check without repeating initialization.
 Do not ask the human to calculate a digest. Never supply missing consent or infer permission from a request to build.
-Pass only explicit grants and targets. Record the evidence for each step before moving on.
+Pass only explicit grants and targets. Keep working notes and check results in the private workspace. Commit only the requested provider, its records and registrations.
 Keep any explicit mode and attempt ID. Follow the prompt's checkout rules and stop at the same verdict.

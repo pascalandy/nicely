@@ -40,6 +40,7 @@ Unset `NCLY_TEST_TARGET` and `NCLY_DISTILL_LIVE` before offline tests.
 Run `go test -v -count=1 ./providers/<tool>/...` with the required programs on `PATH`.
 Repeat with each required program absent from `PATH`. Keep the Go tools available.
 Use fake dependencies for offline calls. Run `provider.Check(Provider)` in an offline Go test.
+Before writing handlers, list each own code, expected exit and test name in the private checklist.
 For each own code, record a passing test name and the exact code and exit it asserts in both environments.
 Reject a skipped case even if its parent test passes.
 
@@ -60,6 +61,8 @@ Test each mode separately when the expected results differ.
 
 - Give the command an empty `PATH` and otherwise valid inputs. Expect `PREREQ_MISSING` with exit 78 in both modes for a required program
 - For each supported format, test a valid input and malformed data. Include truncated data and inconsistent lengths where applicable
+- Test a symlink followed by `..`, a missing parent followed by `..`, and a filename starting with `-` in both modes
+- Simulate a tool that exits zero with truncated output. Assert failure, no publication and no change to protected files
 - Check [publication](effects.md#a-new-local-file) with an occupied path, a competing writer and `umask 077`. Verify cleanup after failures
 - Check the result content against a known fixture. For a lossless conversion, decode it and compare the promised values exactly
 - Check localized stdout separately from JSON. Follow the [dry-run rules](../../../docs/north-star/contract/operations.md) for checks that only execution can make
@@ -68,6 +71,7 @@ Before a fix, trace the failure through the client, command and test. Check that
 
 ## The checklist
 
+Keep the checklist, test map and notes in the private workspace. Never add them to the provider or the commit.
 Under the title of a step, give each check of its "Done when" its own line. Write the command and its result, or the file that you read and what it shows. Then tick the step:
 
 ```markdown

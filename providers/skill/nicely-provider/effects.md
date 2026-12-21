@@ -14,15 +14,38 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 ## A new local file
 
 The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/north-star/contract/publication.md) defines the operations below.
-Write the content in a temporary file beside the destination.
-Create it with an exclusive create, under a name that no other process can predict, such as `O_EXCL` inside a new folder from `os.MkdirTemp`.
-Give the file no more permission than the process umask allows. A replacement may keep the mode of the file that it replaces.
-Then publish it, and remove what remains of the temporary file and folder.
-Without `--force`, use `link` or `rename-noreplace`, which fail when the destination exists. With `--force`, `rename` may replace it.
-Never write the destination in place, and never remove a destination by name after a failure.
-Without `--force`, keep a destination that appears during the run, and refuse as for a destination that existed before it.
-When the file system cannot publish this way, fail, and leave the destination as it was.
-A dry run checks that the file system of the destination allows the operation, or lists it as pending, such as `publication.link`.
+For one nonempty local file in Go, use [platform.FileOutput](../../../sdk/platform/output.go) in the client.
+See [WritePreset](../../handbrake/client/presets.go) for a working example.
+
+1. Check the input before either mode. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join` and `Abs` on user paths.
+2. Pass a leading dash safely with the tool's documented option terminator or a `./` prefix for a relative file. Reject unsupported stream operands.
+3. Protect inputs and their aliases. Check existing files with `os.SameFile`. Set `Replace` only after authorization.
+4. Call `Check` in both modes. Map an occupied path separately from invalid input. For a dry run, list unverified operations in `pending_checks`.
+5. In execution, give the tool only the private output path. Wait for it to finish. Verify the complete result against the request.
+
+```go
+out := platform.FileOutput{Path: destination}
+if err := out.Check(); err != nil {
+    return refusal(err)
+}
+if dryRun {
+    return plan(destination, "publication.link")
+}
+size, err := out.Publish(produce, verify)
+if err != nil {
+    return refusal(err)
+}
+return saved(destination, size)
+```
+
+Supply `produce(path string) error` and `verify(r io.Reader) error` for the format.
+Decode the whole file. Compare the promised values with the source, including lengths and counts.
+Reject a truncated payload even when the header matches and the tool exits zero.
+Handle `errors.Is(err, fs.ErrExist)` after publication attempts just as in the initial check.
+Never remove the destination after failure.
+
+The SDK stages a separate copy under the process umask and publishes by link for creation or rename for replacement.
+For other implementations, follow the same [publication rules](../../../docs/north-star/contract/publication.md#one-local-file).
 
 ## A delete or an overwrite
 

@@ -51,7 +51,7 @@ Publication needs its own destination and permission to push or open a pull requ
 ## Check the work at each step
 
 Use the [eight steps](../providers/skill/nicely-provider/SKILL.md) in order.
-Keep the command and result for each check in the [author's checklist](../providers/skill/nicely-provider/rules.md#the-checklist).
+Keep notes outside the checkout, in the private workspace. Record each command and result in the [author's checklist](../providers/skill/nicely-provider/rules.md#the-checklist).
 
 | Step | Evidence to inspect |
 |---|---|
