@@ -15,7 +15,7 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/north-star/contract/publication.md) defines the operations below.
 For one nonempty local file in Go, use [platform.FileOutput](../../../sdk/platform/output.go) in the client.
-See [WritePreset](../../handbrake/client/presets.go) for a working example.
+The example below creates a new file. Supply the provider’s own plan, refusal and success responses.
 
 1. Check the input before either mode. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join` and `Abs` on user paths.
 2. Pass a leading dash safely with the tool's documented option terminator or a `./` prefix for a relative file. Reject unsupported stream operands.
@@ -39,9 +39,10 @@ return saved(destination, size)
 ```
 
 Supply `produce(path string) error` and `verify(r io.Reader) error` for the format.
-Decode the whole file. Compare the promised values with the source, including lengths and counts.
+Consume every byte. Decode the whole file and check any trailing bytes against the format. Compare the promised values with the source, including lengths and counts.
 Reject a truncated payload even when the header matches and the tool exits zero.
 Handle `errors.Is(err, fs.ErrExist)` after publication attempts just as in the initial check.
+Distinguish invalid destinations from existing files. On `platform.ErrOutputChanged`, report a conflict without asking for permission again.
 Never remove the destination after failure.
 
 The SDK stages a separate copy under the process umask and publishes by link for creation or rename for replacement.
