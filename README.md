@@ -63,7 +63,7 @@ See [First-party providers](docs/providers.md) for prerequisites, keys, and veri
 ## Keys
 
 Providers that call paid or private services require a key granted by a human.
-Store a key in the system keychain or export `<SERVICE>_API_KEY` through a secret store such as `fnox exec`:
+Store a key in the system keychain or inject `<SERVICE>_API_KEY` through a secret broker such as `fnox exec`:
 
 ```bash
 ncly auth login deepgram

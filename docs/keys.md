@@ -1,6 +1,6 @@
 # Manage keys and grants
 
-How do you store API keys, pass them from a secret manager, and grant them to providers?
+How do you store API keys, inject them from a secret broker, and grant them to providers?
 
 Nicely keeps keys with the human operator.
 Keys live in the OS keychain or in `<SERVICE>_API_KEY` environment variables, never in config files or flags.
@@ -23,7 +23,7 @@ ncly auth login deepgram --stdin < /path/to/key
 
 Remove a stored key with `ncly auth logout <service>`.
 
-## Use environment variables or a secret store
+## Use environment variables or a secret broker
 
 Export `<SERVICE>_API_KEY`, such as `DEEPGRAM_API_KEY`, to override the OS keychain.
 This works over SSH and on headless Linux machines without a desktop keyring.

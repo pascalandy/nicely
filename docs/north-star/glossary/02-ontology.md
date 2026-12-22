@@ -32,6 +32,9 @@
   - Id: `core:Doctor`
   - Kind: entity
   - Sub of: `core:Command`
+- Encryption tool
+  - Id: `core:EncryptionTool`
+  - Kind: entity
 - Execution mode
   - Id: `core:ExecutionMode`
   - Kind: enum
@@ -58,12 +61,24 @@
 - Key
   - Id: `core:Key`
   - Kind: value
+  - Sub of: `core:Secret`
   - Note: [Keys](../contract/keys.md) names its variable
+- Key source
+  - Id: `core:KeySource`
+  - Kind: enum
+  - Values: env `core:EnvSource`, keychain `core:KeychainSource`
+  - Note: [D010](../decisions/D010-keychain-or-environment.md) reads `env` before `keychain`
 - Manifest
   - Id: `core:Manifest`
   - Kind: value
   - Code: `contract.Manifest`
   - Note: [Manifest](../contract/manifest.md) defines its schema
+- Master credential
+  - Id: `core:MasterCredential`
+  - Kind: value
+- Password manager
+  - Id: `core:PasswordManager`
+  - Kind: entity
 - Problem
   - Id: `core:Problem`
   - Kind: value
@@ -80,6 +95,12 @@
 - Resource
   - Id: `core:Resource`
   - Kind: value
+- Secret
+  - Id: `core:Secret`
+  - Kind: value
+- Secret broker
+  - Id: `core:SecretBroker`
+  - Kind: entity
 - Service
   - Id: `core:Service`
   - Kind: value
@@ -90,6 +111,9 @@
   - Note: [Status command](../contract/status-command.md) defines it
 - Tap
   - Id: `core:Tap`
+  - Kind: entity
+- Vault
+  - Id: `core:Vault`
   - Kind: entity
 - Verb
   - Id: `core:Verb`
@@ -131,6 +155,9 @@
 - Doctor runs Status command
   - Id: `core:runs`
   - Cardinality: 0..*
+- Encryption tool seals Vault
+  - Id: `core:seals`
+  - Cardinality: 0..*
 - Grant gives Key
   - Id: `core:gives`
   - Cardinality: 1
@@ -140,8 +167,18 @@
 - Key belongs to Service
   - Id: `core:service`
   - Cardinality: 1
+- Key comes from Key source
+  - Id: `core:keySource`
+  - Cardinality: 0..1
+  - Note: `core:EnvSource` overrides `core:KeychainSource`
 - Manifest declares Command
   - Id: `core:declares`
+  - Cardinality: 1..*
+- Master credential unlocks Vault
+  - Id: `core:unlocks`
+  - Cardinality: 1..*
+- Password manager manages Vault
+  - Id: `core:manages`
   - Cardinality: 1..*
 - Provider distills `distill:Tool`
   - Id: `core:distills`
@@ -156,8 +193,18 @@
 - Provider has Provider name
   - Id: `core:name`
   - Cardinality: 1
+- Secret broker injects Key
+  - Id: `core:injects`
+  - Cardinality: 0..*
+  - Note: passes `<SERVICE>_API_KEY` in the environment
+- Secret broker reads Vault
+  - Id: `core:readsVault`
+  - Cardinality: 1..*
 - Tap carries Provider
   - Id: `core:carries`
+  - Cardinality: 0..*
+- Vault holds Secret
+  - Id: `core:holdsSecret`
   - Cardinality: 0..*
 
 ## Distillation (distill:)

@@ -49,6 +49,25 @@ ex:answer core:exitsWith core:exitOk .
 core:ncly core:hosts ex:jellyfin .
 ```
 
+### Example: a power user injects a key with a secret broker
+
+```turtle
+ex:ageKey a core:MasterCredential .
+ex:age a core:EncryptionTool .
+ex:fnoxVault a core:Vault .
+ex:fnox a core:SecretBroker .
+ex:deepgramKey a core:Key .
+ex:ageKey core:unlocks ex:fnoxVault .
+ex:age core:seals ex:fnoxVault .
+ex:fnoxVault core:holdsSecret ex:deepgramKey .
+ex:fnox core:readsVault ex:fnoxVault .
+ex:fnox core:injects ex:deepgramKey .
+ex:deepgramKey core:keySource core:EnvSource .
+ex:deepgramGrant a core:Grant .
+ex:deepgramGrant core:gives ex:deepgramKey .
+ex:deepgramGrant core:grantee core:transcriptProvider .
+```
+
 ### Counterexample: an ok answer with the retry exit
 
 - Violates: G-answer-agrees-with-exit

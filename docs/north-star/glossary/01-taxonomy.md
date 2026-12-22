@@ -108,7 +108,7 @@
   - Def: a human's permission for one provider at one path to receive one key
 - Key
   - Def: the secret of a service, such as `DEEPGRAM_API_KEY`
-  - Is not: an Alchemy Secret
+  - Is not: an Alchemy Secret; a general secret held outside `ncly auth`
   - Why: the codes `AUTH_MISSING` and `KEY_NOT_GRANTED` name it
 - Optional key
   - Def: a key that a command declares but runs without
@@ -116,7 +116,7 @@
   - Def: the name under which `ncly auth` keeps one key, such as `deepgram`
   - Is not: a tool
 
-<!-- The Publication and Look families, and the provider kinds, live in 01-taxonomy/ -->
+<!-- The Publication, Look, and Secrets families, and the provider kinds, live in 01-taxonomy/ -->
 
 ### Architecture
 
