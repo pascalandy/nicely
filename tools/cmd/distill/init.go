@@ -159,6 +159,9 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if options.SelectionSHA256 == "" {
 		proposal, err := input.ReadFile("selection.toml")
 		if err != nil {
+			if errors.Is(err, fs.ErrNotExist) {
+				return nil, fmt.Errorf("input %s: missing selection.toml; stage inventory.toml, selection.toml, and saved sources (see providers/gzip/selection.toml)", options.Input)
+			}
 			return nil, err
 		}
 		options.SelectionSHA256 = digest(proposal)

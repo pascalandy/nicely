@@ -32,11 +32,13 @@ func TestVersionProbe(t *testing.T) {
 		"flac 1.5.0": "1.5.0",
 		"LAME 64bits version 4.0 (https://lame.sourceforge.io)": "4.0",
 		"speexenc (Speex encoder) version 1.2.1 (compiled Oct)": "1.2.1",
-		"tool (1.2.3)":                            "1.2.3",
-		"tool version 12.4.2-rc1":                 "12.4.2-rc1",
-		"ffmpeg version 6.1.1-3ubuntu5 Copyright": "6.1.1-3ubuntu5",
-		"tool 7 from 2026":                        "",
-		"release 3. next":                         "",
+		"tool (1.2.3)":                                          "1.2.3",
+		"tool version 12.4.2-rc1":                               "12.4.2-rc1",
+		"ffmpeg version 6.1.1-3ubuntu5 Copyright":               "6.1.1-3ubuntu5",
+		"*** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***": "1.6.0",
+		"tool V2.4.1":                                           "2.4.1",
+		"tool 7 from 2026":                                      "",
+		"release 3. next":                                       "",
 	} {
 		if got := versionIn(text); got != want {
 			t.Errorf("%q: got %q, want %q", text, got, want)

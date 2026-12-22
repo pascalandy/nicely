@@ -103,7 +103,7 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 	}
 	pin, err := root.ReadFile(latest)
 	if err != nil || !regexp.MustCompile("^[a-f0-9]{64}$").Match(pin) {
-		return fmt.Errorf("missing live proof. Run distill live and verify cleanup")
+		return fmt.Errorf("missing live proof. Run just distill verify and verify cleanup")
 	}
 	data, err = root.ReadFile("evidence/live/" + string(pin) + ".json")
 	var report live.Report
@@ -128,7 +128,7 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 		}
 	}
 	if len(receipts) != 0 {
-		return fmt.Errorf("restore the full assertion plan and run live again")
+		return fmt.Errorf("restore the full assertion plan and run just distill verify again")
 	}
 	for _, job := range frozen.Expected(0) {
 		if len(b.Required[job]) == 0 {

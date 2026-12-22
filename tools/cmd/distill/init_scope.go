@@ -18,10 +18,27 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
 )
 
+func formatDiagnostics(label string, ds []records.Diagnostic) error {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s (%d issues):\n", label, len(ds))
+	for _, d := range ds {
+		loc := d.File
+		if d.Field != "" {
+			loc += " " + d.Field
+		}
+		if d.Job != "" {
+			loc += " [" + d.Job + "]"
+		}
+		fmt.Fprintf(&b, "  - %s: %s\n", loc, d.Message)
+	}
+	b.WriteString("hint: see docs/north-star/contract/distillation-records.md and providers/gzip/inventory.toml for valid record examples")
+	return errors.New(b.String())
+}
+
 func readScope(files fs.FS, pin string) (inventory.Inventory, records.Selection, *selection.Frozen, error) {
 	frozen, ds := selection.Freeze(files, pin)
 	if len(ds) != 0 {
-		return inventory.Inventory{}, records.Selection{}, nil, fmt.Errorf("scope: %v", ds)
+		return inventory.Inventory{}, records.Selection{}, nil, formatDiagnostics("scope", ds)
 	}
 	data, err := fs.ReadFile(files, "selection.toml")
 	if err != nil {
@@ -97,7 +114,7 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 	}
 	identity, ds := inventory.Resolve(request, catalog)
 	if len(ds) != 0 {
-		return identity, false, fmt.Errorf("tool: %v", ds)
+		return identity, false, formatDiagnostics("tool", ds)
 	}
 	registered := registeredNames[identity.PublicName]
 	entries, err := os.ReadDir(filepath.Join(repo, "providers"))

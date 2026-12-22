@@ -36,8 +36,8 @@ An unknown provider also fails.
 
 For a versioned record, save the frozen selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
 Copy this value from `records/selection.sha256` written by `just distill start`.
-Never derive it from a progress update or an unchecked proposal.
-The pin and selection belong to the scope decision. Review a change to either against that decision.
+The pin freezes the selection snapshot at attempt start; it is a freeze, not a review approval, and never derives from a progress update.
+Review any change to the pin or selection against the original scope decision.
 
 A valid unfinished record passes validation. The report lists missing jobs and counts declared tests.
 Legacy records have no independent selection, so their historical tests earn no credit.

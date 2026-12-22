@@ -51,6 +51,9 @@ Use validated arguments and flags without `dry-run`. Supply the provider's print
 For a usage error, protect the entire fixture directory with one call.
 
 ```go
+sub, _ := fs.Sub(locales, "locales")
+bundle, _ := i18n.Load(i18n.Locales(), sub)
+printer := bundle.Printer("en")
 call := provider.Call{
     Path: tc.path, Args: tc.args, Flags: tc.flags, Lists: tc.lists, Printer: printer,
 }

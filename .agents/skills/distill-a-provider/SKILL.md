@@ -46,8 +46,11 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Stage `intake.toml` and saved sources in a separate input folder outside `providers/`. Follow `docs/north-star/contract/build-records.md`.
    Done when every sourced fact cites a saved source and revision, and gaps or unknowns are recorded.
 
-3. **Scope and attempt start.** Follow `docs/north-star/contract/distillation-records.md`.
-   Map every documented operation, flag, and example to inventory jobs. Never collapse flag-driven CLIs or GraphQL into one row.
+3. **Scope and attempt start.** Follow `docs/north-star/contract/distillation-records.md` and inspect `providers/gzip/intake.toml`, `providers/gzip/inventory.toml`, `providers/gzip/selection.toml`, and `providers/gzip/progress.toml` as a compact working example.
+   Save upstream help/manual snapshots under `sources/` inside the input folder (matching `location = "sources/..."`).
+   Keep `[[sources]].items` unique lowercase kebab-case slugs. Never collapse case-sensitive flags like `-d`/`-D` or `-h`/`-H` to the same slug. Cover every listed item with one `[[coverage]]` row.
+   Assign each job-selecting operation flag (for example `-d`, `-t`, `-l`) to one owning job (`kind = "operation"`, `target = "result"`).
+   Add `kind = "flag"`, `target = "parameter"` rows only for flags the provider exposes and proves in `live.json` (each `parameter` row requires a matching `assertion` ID in `live.json`). Never duplicate another job's operation flags.
    Preserve `Jobs` verbatim (default `all`). Include transitive internal dependencies. Select every eligible job for `all`.
    Stage `inventory.toml` and `selection.toml` in the input folder.
    Run `just distill start <tool> --workspace <dir> --input <folder>` (add `--jobs "<scope>"` when narrower than `all`, or `--grants <file>` for explicit permissions).
@@ -70,11 +73,10 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Check `ncly describe <tool> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
    Done when offline tests pass in both environments and implemented jobs are recorded in `progress.toml`.
 
-6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`) and `skills/use-nicely/SKILL.md`.
+6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`), `skills/use-nicely/SKILL.md`, and `docs/providers.md`.
    Run `just check` offline and `just distill verify --offline <tool>`. Fix any failure before real-tool checks.
    Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/north-star/contract/distillation-live.md`.
-   Write workspace `live.json` with the current commit revision and resolved upstream executable path.
-   Run `just distill verify <tool> --workspace <dir>`. Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.
+   Run `just distill verify <tool> --workspace <dir>` (when workspace `live.json` is omitted, it defaults `Build.Revision` from `HEAD`, `Build.Package` from `./providers/<tool>/cmd/ncly-<tool>`, and `Program` from `PATH`). Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.
    Done when `just distill verify` returns `ready: true`, `just distill status` reports `phase: "ready"`, and `target/` is empty.
 
 7. **Report and optional review.** If the user asks for an independent review, the reviewer follows `.agents/skills/distill-a-provider/review.md` on the verified commit.
