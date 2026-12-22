@@ -56,7 +56,9 @@ ex:ageKey a core:MasterCredential .
 ex:age a core:EncryptionTool .
 ex:fnoxVault a core:Vault .
 ex:fnox a core:SecretBroker .
+ex:deepgramService a core:Service .
 ex:deepgramKey a core:Key .
+ex:deepgramKey core:service ex:deepgramService .
 ex:ageKey core:unlocks ex:fnoxVault .
 ex:age core:seals ex:fnoxVault .
 ex:fnoxVault core:holdsSecret ex:deepgramKey .

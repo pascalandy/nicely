@@ -17,14 +17,16 @@ This part of the [taxonomy](../01-taxonomy.md#core-core) holds the Secrets famil
   - Is not: a key; a secret stored inside a vault
 - Password manager
   - Def: a human-facing tool, such as `1Password CLI` or `bitwarden-cli`, that stores, generates, and retrieves credentials in a vault
-  - Is not: a secret broker; the OS keychain
+  - Is not: the OS keychain
+  - Note: one tool can act as both a password manager and a secret broker, as `1Password CLI` does with `op run`
 - Secret
   - Def: a sensitive value kept confidential by a human, such as a password, token, API key, or two-factor seed
-  - Is not: a key, which names only one service's credential under `ncly auth`
+  - Note: a key is a secret for one service under `ncly auth`
 - Secret broker
   - Def: a tool, such as `fnox`, that resolves secrets from vaults and injects them into a command environment without plaintext files
   - Avoid: secret store; secret manager
-  - Is not: a vault; a password manager; the OS keychain
+  - Is not: a vault; the OS keychain
+  - Note: a password manager can also act as a secret broker when it injects secrets into a command environment
 - Vault
   - Def: an encrypted container that stores secrets at rest, such as an age-encrypted `fnox` config, a `.kdbx` file, or the OS keychain
   - Avoid: password vault, as a catch-all for the whole secret stack

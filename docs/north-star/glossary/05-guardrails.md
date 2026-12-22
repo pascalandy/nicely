@@ -37,12 +37,12 @@
   - Enforced by: documented only
   - Why: D071. An agent that knows the tool finds the provider under the same word
   - Note: the contract keeps `domain` and `name`, and forbids tool names, until the contract change
-- G-vault-secrets-stay-human: no provider distilled from a vault, password manager, or secret broker prints plaintext secrets to an agent
+- G-vault-secrets-stay-human: no provider that accesses a vault, password manager, or secret broker exposes plaintext secrets or master credentials to an agent
   - Type: policy
-  - Scope: `core:Provider`, `core:Vault`, `core:SecretBroker`
+  - Scope: `core:Provider`, `core:Vault`, `core:PasswordManager`, `core:SecretBroker`
   - On violation: block
   - Enforced by: documented only
-  - Why: principle 5 keeps keys and master credentials with the human, so vault providers expose metadata, diagnostics, file encryption, or human-triggered injection only
+  - Why: principle 5 keeps keys and master credentials with the human, so such providers expose metadata, diagnostics, file encryption, or human-triggered injection only
 
 ## Distillation (distill:)
 
