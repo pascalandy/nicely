@@ -53,6 +53,7 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 | `COR-642` | Custom providers | Tracked in [W801](../plan/waves/W801-custom-providers.md) ([D083](north-star/decisions/D083-official-and-custom-providers.md)) |
 | `COR-643` | Task ladders | Two distilled tools serve one task ([D084](north-star/decisions/D084-task-ladders.md)) |
 | `COR-644` | Live balance | A second paid service exposes a free balance endpoint |
+| `COR-645` | Pluggable key sources | Power users need `ncly auth` to read keys directly from a secret broker or password manager |
 
 ## Provider ideas
 

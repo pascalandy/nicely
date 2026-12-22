@@ -2360,12 +2360,27 @@ status = "candidate"
 [collection.security]
 label = "Security"
 have = "a password or a secret"
-asks = "encrypt a file, find a password, make a password, get a two-factor code, scan for a virus, check a leak"
+asks = "encrypt a file, inject secrets into a command, find a password, make a password, get a two-factor code, scan for a virus, check a leak"
 issue = 541
 notes = [
-  "Principle 5 keeps keys with the human. A provider that reads a password vault needs that rule read again first",
-  "bitwarden-cli, 1Password CLI, pass, gopass and keepassxc-cli all manage passwords",
+  "Principle 5 keeps keys with the human. A provider that reads a vault or secret broker needs that rule read again first",
+  "age and gnupg are encryption tools; bitwarden-cli, 1Password CLI, pass, gopass and keepassxc-cli are password managers; fnox is a secret broker",
 ]
+
+[tool.fnox]
+kind = "cli"
+collections = ["security"]
+evidence = "brew 3,724; used"
+status = "candidate"
+access = "open"
+
+[tool.fnox.install.macos]
+with = "brew"
+command = "brew install fnox"
+
+[tool.fnox.install.linux]
+with = "mise"
+command = "mise use -g fnox"
 
 [tool.age]
 kind = "cli"
