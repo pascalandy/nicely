@@ -109,8 +109,8 @@
     }
   },
   "wave_file": "W27B-provider-distillation.md",
-  "status": "ready",
-  "active": true,
+  "status": "done",
+  "active": false,
   "tbd": [],
   "issues": {
     "E09-T01": 634,
@@ -743,7 +743,7 @@
         "providers/skill/review_test.go"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "done",
       "executor": "agent",
       "verify": "`uv run --no-project --python 3.12 just scenario skill/skill_provider skill/skill_list` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -762,7 +762,7 @@
         "docs/demos/README.md"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "dropped",
       "executor": "agent",
       "verify": "`uv run --no-project --python 3.12 just test-docs` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0."
     },
@@ -780,7 +780,7 @@
       ],
       "needs": [],
       "kind": "qa",
-      "state": "todo"
+      "state": "dropped"
     },
     {
       "id": "E13-T01",
@@ -917,7 +917,7 @@
         "docs/qa/distillation/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "dropped",
       "executor": "agent",
       "verify": "On om1, run `go -C tools test -count=1 ./cmd/distill/score/...` and `uv run --no-project --python 3.12 just check-fast`. Both exit 0. Run the live fixture check from E13-T03 before the campaign."
     },
@@ -941,7 +941,7 @@
         }
       ],
       "kind": "qa",
-      "state": "todo"
+      "state": "dropped"
     },
     {
       "id": "W27B-DEMO",
@@ -1073,7 +1073,7 @@
         "docs/demos/**"
       ],
       "kind": "task",
-      "state": "todo",
+      "state": "dropped",
       "executor": "agent",
       "verify": "`uv run --no-project --python 3.12 just check-fast` exits 0."
     }
