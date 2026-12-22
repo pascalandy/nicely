@@ -1,0 +1,73 @@
+format_version = 1
+contract_version = 1
+skill = "d12569af63b3cdec09acf09159aa9a786ec45170"
+selection_sha256 = "42980f26ff295e4d1483ca4786fa967881e78b83c7657e9db8cc8e381a43a6ce"
+
+[[jobs]]
+id = "compress"
+source = "gzip"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "gzip compress"
+status = "tested"
+tool_version = "1.15"
+owner = "gemini-4-neon"
+evidence = "providers/gzip/live.json"
+
+[[jobs]]
+id = "decompress"
+source = "gzip"
+flags = ["-d", "-c"]
+class = "command"
+wave = 1
+command = "gzip decompress"
+status = "tested"
+tool_version = "1.15"
+owner = "gemini-4-neon"
+evidence = "providers/gzip/live.json"
+
+[[jobs]]
+id = "test"
+source = "gzip"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "gzip test"
+status = "tested"
+tool_version = "1.15"
+owner = "gemini-4-neon"
+evidence = "providers/gzip/live.json"
+
+[[jobs]]
+id = "list"
+source = "gzip"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "gzip list"
+status = "tested"
+tool_version = "1.15"
+owner = "gemini-4-neon"
+evidence = "providers/gzip/live.json"
+
+[[jobs]]
+id = "show-help"
+source = "gzip"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+source = "gzip"
+flags = ["--license"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gzip"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

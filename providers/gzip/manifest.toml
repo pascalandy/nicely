@@ -1,0 +1,177 @@
+format_version = 1
+contract_version = 1
+domain = "gzip"
+
+[programs.gzip]
+version = "1.15"
+install = { brew = ["brew", "install", "gzip"], pacman = ["sudo", "pacman", "-S", "gzip"] }
+
+[[errors]]
+code = "GZIP_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "GZIP_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "GZIP_INVALID_ARCHIVE"
+exit = 2
+commands = ["gzip decompress", "gzip test", "gzip list"]
+modes = ["run"]
+
+[[errors]]
+code = "GZIP_OUTPUT_CONFLICT"
+exit = 1
+commands = ["gzip compress", "gzip decompress"]
+modes = ["run"]
+
+[[commands]]
+path = "gzip"
+summary = "gzip.summary"
+examples = [
+  "ncly gzip compress notes.txt notes.txt.gz --dry-run",
+  "ncly gzip decompress notes.txt.gz notes.txt --dry-run",
+  "ncly gzip test notes.txt.gz",
+  "ncly gzip list notes.txt.gz",
+]
+
+[[commands]]
+path = "gzip compress"
+summary = "gzip.command.compress"
+examples = [
+  "ncly gzip compress notes.txt notes.txt.gz --dry-run",
+  "ncly gzip compress notes.txt notes.txt.gz --level 9 --no-name --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gzip"] }
+args = [
+  { name = "input", required = true, summary = "gzip.arg.input" },
+  { name = "output", required = true, summary = "gzip.arg.output" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 6, summary = "gzip.flag.level" },
+  { name = "no-name", summary = "gzip.flag.no_name" },
+  { name = "rsyncable", summary = "gzip.flag.rsyncable" },
+  { name = "force", shorthand = "f", summary = "gzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "level", "no_name", "rsyncable"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+level = { type = "integer", minimum = 1, maximum = 9 }
+no_name = { type = "boolean" }
+rsyncable = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "level", "no_name", "rsyncable", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+level = { type = "integer", minimum = 1, maximum = 9 }
+no_name = { type = "boolean" }
+rsyncable = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gzip decompress"
+summary = "gzip.command.decompress"
+examples = [
+  "ncly gzip decompress notes.txt.gz notes.txt --dry-run",
+  "ncly gzip decompress notes.txt.gz notes.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gzip"] }
+args = [
+  { name = "input", required = true, summary = "gzip.arg.archive" },
+  { name = "output", required = true, summary = "gzip.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "gzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gzip test"
+summary = "gzip.command.test"
+examples = [
+  "ncly gzip test notes.txt.gz",
+  "ncly gzip test notes.txt.gz --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gzip"] }
+args = [
+  { name = "input", required = true, summary = "gzip.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "gzip list"
+summary = "gzip.command.list"
+examples = [
+  "ncly gzip list notes.txt.gz",
+  "ncly gzip list notes.txt.gz --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gzip"] }
+args = [
+  { name = "input", required = true, summary = "gzip.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "compressed_bytes", "uncompressed_bytes", "ratio_percent", "uncompressed_name"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+compressed_bytes = { type = "integer", minimum = 0 }
+uncompressed_bytes = { type = "integer", minimum = 0 }
+ratio_percent = { type = "number" }
+uncompressed_name = { type = "string" }

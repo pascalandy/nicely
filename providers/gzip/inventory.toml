@@ -1,0 +1,161 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gzip"
+executable = "gzip"
+public_name = "gzip"
+version = "1.15"
+
+[[sources]]
+id = "gzip-help"
+kind = "help"
+revision = "1.15"
+location = "sources/gzip-help.txt"
+sha256 = "fa843b954bba8c5295a665c4e5e188846b9f4625641fa89a2d92737abbd45c94"
+items = [
+  "compress",
+  "compress-level",
+  "compress-no-name",
+  "compress-rsyncable",
+  "decompress",
+  "test",
+  "list",
+  "show-help",
+  "show-license",
+  "show-version",
+]
+
+[[jobs]]
+id = "compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decompress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "compress"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["-c"]
+target = "result"
+job = "compress"
+
+[[coverage]]
+id = "compress-level"
+source_id = "gzip-help"
+kind = "flag"
+source = "gzip"
+flags = ["-9"]
+target = "parameter"
+job = "compress"
+name = "level"
+assertion = "compress-level"
+
+[[coverage]]
+id = "compress-no-name"
+source_id = "gzip-help"
+kind = "flag"
+source = "gzip"
+flags = ["-n"]
+target = "parameter"
+job = "compress"
+name = "no-name"
+assertion = "compress-no-name"
+
+[[coverage]]
+id = "compress-rsyncable"
+source_id = "gzip-help"
+kind = "flag"
+source = "gzip"
+flags = ["--rsyncable"]
+target = "parameter"
+job = "compress"
+name = "rsyncable"
+assertion = "compress-rsyncable"
+
+[[coverage]]
+id = "decompress"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["-d", "-c"]
+target = "result"
+job = "decompress"
+
+[[coverage]]
+id = "test"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["-t"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "list"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["-l"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "show-help"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-license"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["--license"]
+target = "exclusion"
+job = "show-license"
+
+[[coverage]]
+id = "show-version"
+source_id = "gzip-help"
+kind = "operation"
+source = "gzip"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

@@ -80,7 +80,7 @@ Start with the [documentation map](docs/README.md) or jump straight to a guide:
 - [Install Nicely](docs/installation.md): Homebrew, Linux archives, completions, and checkout builds
 - [Manage keys and grants](docs/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/providers.md): all ten in-repo providers and live discovery commands
+- [First-party providers](docs/providers.md): all eleven in-repo providers and live discovery commands
 - [How Nicely works](docs/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/official-provider.md): propose or distill a new CLI or HTTP API provider
 

@@ -1,0 +1,65 @@
+# Intake record for GNU gzip 1.15.
+# Facts come from /usr/bin/gzip --version, --help, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: GNU gzip 1.15 ships executable gzip. Arch Linux provides it via sudo pacman -S gzip (core/gzip 1.15-1) and macOS via brew install gzip (plus BSD/Apple gzip ships with macOS)."
+source = "sources/gzip-help.txt and pacman -Si gzip"
+revision = "gzip 1.15"
+read = "gzip --version, gzip --help, and pacman -Si gzip"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: gzip is a single-executable flag-driven CLI. Default mode with -c/--stdout compresses a file to stdout while keeping the source intact; -d/--decompress with -c decompresses to stdout; -t/--test checks archive integrity; -l/--list prints compressed size, uncompressed size, compression ratio, and uncompressed name. Upkeep flags -h/--help, -L/--license, and -V/--version are out-of-scope."
+source = "sources/gzip-help.txt"
+revision = "gzip 1.15"
+read = "full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Compression parameters: -1 through -9 (-1/--fast to -9/--best) tune compression level, -n/--no-name omits original filename and timestamp from the gzip header, and --rsyncable produces rsync-friendly chunks. Single-file safe publication via -c streaming into platform.FileOutput preserves inputs and controls overwrites with --force."
+source = "sources/gzip-help.txt"
+revision = "gzip 1.15"
+read = "option list in --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and error patterns: exit 0 indicates success. Exit 1 reports errors on stderr: 'not in gzip format', 'unexpected end of file', 'invalid compressed data', 'crc error', 'length error', 'unknown suffix', 'encrypted', and 'has more than one entry' indicate invalid archives; 'No such file or directory' indicates a missing input; 'Permission denied' indicates an unreadable path."
+source = "isolated gzip 1.15 experiments"
+revision = "gzip 1.15"
+read = "observed stderr and exit codes for missing, non-gzip, truncated, and corrupted files"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) no-machine-output applies to gzip -l, compensated with LC_ALL=C, typed columnar parsing, and RUNTIME on drift. (2) Single-file publication uses platform.FileOutput with Go compress/gzip lossless verification for compress and non-empty regular verification for decompress. (3) prompt, exit-lies, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "sources/gzip-help.txt and isolated gzip 1.15 experiments"
+revision = "gzip 1.15"
+read = "LC_ALL=C gzip -l output and compress/decompress/test runs"
+
+[[experiments]]
+command = "gzip --version"
+result = "exit 0; stdout first line: gzip 1.15"
+
+[[experiments]]
+command = "LC_ALL=C gzip -l <sample.txt.gz>"
+result = "exit 0; 2-line columnar table: compressed, uncompressed, ratio, uncompressed_name"
+
+[[experiments]]
+command = "gzip -t <sample.txt.gz>"
+result = "exit 0; empty output"
+
+[[experiments]]
+command = "LC_ALL=C gzip -t <bad.gz>"
+result = "exit 1; stderr: gzip: <bad.gz>: not in gzip format"
+
+[[experiments]]
+command = "LC_ALL=C gzip -t <trunc.gz>"
+result = "exit 1; stderr: gzip: <trunc.gz>: unexpected end of file"
+
+[[experiments]]
+command = "LC_ALL=C gzip -t <corrupt.gz>"
+result = "exit 1; stderr: gzip: <corrupt.gz>: invalid compressed data--length error"
+
+[[experiments]]
+command = "LC_ALL=C gzip -t <nope.gz>"
+result = "exit 1; stderr: gzip: <nope.gz>: No such file or directory"

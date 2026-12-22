@@ -1,0 +1,197 @@
+{
+  "Fixtures": {
+    "sample.txt": "aGVsbG8gbmljZWx5IGd6aXAgd29ybGQK",
+    "sample.txt.gz": "H4sIAAAAAAAC/8tIzcnJV8jLTE7NqVRIr8osUCjPL8pJ4QIA44pm2hgAAAA=",
+    "invalid.gz": "bm90IGEgZ3ppcCBhcmNoaXZlCg==",
+    "kept.gz": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Cases": [
+    {
+      "ID": "gzip",
+      "Assertions": [
+        {
+          "Job": "compress",
+          "ID": "compress",
+          "Args": ["compress", "sample.txt", "out.gz", "--json"],
+          "Expected": {
+            "Fields": {
+              "level": 6,
+              "no_name": false,
+              "rsyncable": false
+            },
+            "Files": {
+              "out.gz": {
+                "Exists": true,
+                "Prefix": "1f8b08"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-level",
+          "Args": ["compress", "sample.txt", "out-best.gz", "--level", "9", "--json"],
+          "Expected": {
+            "Fields": {
+              "level": 9
+            },
+            "Files": {
+              "out-best.gz": {
+                "Exists": true,
+                "Prefix": "1f8b08"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-no-name",
+          "Args": ["compress", "sample.txt", "out-noname.gz", "--no-name", "--json"],
+          "Expected": {
+            "Fields": {
+              "no_name": true
+            },
+            "Files": {
+              "out-noname.gz": {
+                "Exists": true,
+                "Prefix": "1f8b080000000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-rsyncable",
+          "Args": ["compress", "sample.txt", "out-rsync.gz", "--rsyncable", "--json"],
+          "Expected": {
+            "Fields": {
+              "rsyncable": true
+            },
+            "Files": {
+              "out-rsync.gz": {
+                "Exists": true,
+                "Prefix": "1f8b08"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-dry-run",
+          "Args": ["compress", "sample.txt", "out.gz", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.gz": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-occupied",
+          "Args": ["compress", "sample.txt", "kept.gz", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gz": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "decompress",
+          "ID": "decompress",
+          "Args": ["decompress", "sample.txt.gz", "plain.txt", "--json"],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 24
+            },
+            "Files": {
+              "plain.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f206e69"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decompress",
+          "ID": "decompress-dry-run",
+          "Args": ["decompress", "sample.txt.gz", "plain.txt", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "plain.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decompress",
+          "ID": "decompress-invalid",
+          "Args": ["decompress", "invalid.gz", "plain.txt", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GZIP_INVALID_ARCHIVE",
+            "Files": {
+              "plain.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test",
+          "Args": ["test", "sample.txt.gz", "--json"],
+          "Expected": {
+            "Fields": {
+              "valid": true
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-invalid",
+          "Args": ["test", "invalid.gz", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GZIP_INVALID_ARCHIVE"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": ["list", "sample.txt.gz", "--json"],
+          "Expected": {
+            "Fields": {
+              "compressed_bytes": 44,
+              "uncompressed_bytes": 24
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-invalid",
+          "Args": ["list", "invalid.gz", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GZIP_INVALID_ARCHIVE"
+          }
+        }
+      ]
+    }
+  ]
+}

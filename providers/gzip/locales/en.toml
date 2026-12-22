@@ -1,0 +1,165 @@
+# English catalog for ncly gzip.
+
+["gzip.summary"]
+description = "One-line summary of the gzip provider"
+other = "Compress, decompress, verify, and inspect local gzip archives"
+
+["gzip.command.compress"]
+description = "Summary of gzip compress"
+other = "Compress one local file into a gzip archive without changing the input"
+
+["gzip.command.decompress"]
+description = "Summary of gzip decompress"
+other = "Decompress one local gzip archive without changing the input"
+
+["gzip.command.test"]
+description = "Summary of gzip test"
+other = "Verify the integrity of a local gzip archive"
+
+["gzip.command.list"]
+description = "Summary of gzip list"
+other = "Show compressed and uncompressed sizes of a local gzip archive"
+
+["gzip.arg.input"]
+description = "Summary of input positional argument"
+other = "Path to the local regular file to read"
+
+["gzip.arg.archive"]
+description = "Summary of archive positional argument"
+other = "Path to the local gzip archive"
+
+["gzip.arg.output"]
+description = "Summary of output positional argument"
+other = "Path for the new or replaced local output file"
+
+["gzip.flag.level"]
+description = "Summary of --level"
+other = "Compression level from 1 (fastest) to 9 (smallest)"
+
+["gzip.flag.no_name"]
+description = "Summary of --no-name"
+other = "Omit original filename and timestamp from the gzip header"
+
+["gzip.flag.rsyncable"]
+description = "Summary of --rsyncable"
+other = "Reset compression periodically for rsync-friendly archives"
+
+["gzip.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["gzip.confirm.overwrite"]
+description = "Interactive confirmation question before replacing output"
+other = "Replace existing file {{.Path}}?"
+
+["gzip.confirm.output"]
+description = "Fact label for destination path"
+other = "Output"
+
+["gzip.confirm.choices"]
+description = "Interactive confirmation choices"
+other = "[y/N]"
+
+["gzip.confirm.yes"]
+description = "Affirmative token for interactive confirmation"
+other = "y"
+
+["gzip.confirm.required"]
+description = "Error when output exists without --force in non-interactive mode"
+other = "Output file {{.Path}} already exists."
+
+["gzip.confirm.declined"]
+description = "Error when interactive user declines replacement"
+other = "Replacement canceled."
+
+["gzip.confirm.hint"]
+description = "Hint for occupied output path"
+other = "Pass --force to replace the file, or choose another output path."
+
+["gzip.pending.link"]
+description = "Pending check message for atomic creation via hard link"
+other = "Publication requires creating the destination without replacing an existing file."
+
+["gzip.pending.rename"]
+description = "Pending check message for authorized replacement via rename"
+other = "Publication requires replacing the authorized destination atomically."
+
+["gzip.text.compress_done"]
+description = "Human output after compressing a file"
+other = "Compressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["gzip.text.compress_dry_run"]
+description = "Human output for compress dry run"
+other = "Planned compression of {{.Input}} to {{.Output}}."
+
+["gzip.text.decompress_done"]
+description = "Human output after decompressing a file"
+other = "Decompressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["gzip.text.decompress_dry_run"]
+description = "Human output for decompress dry run"
+other = "Planned decompression of {{.Input}} to {{.Output}}."
+
+["gzip.text.test_ok"]
+description = "Human output when archive integrity check passes"
+other = "Verified gzip archive {{.Input}}."
+
+["gzip.text.list_ok"]
+description = "Human output for gzip list"
+other = "{{.Input}}: {{.Compressed}} compressed, {{.Uncompressed}} uncompressed ({{.Ratio}}), name {{.Name}}."
+
+["gzip.error.file_not_found"]
+description = "Error when input file does not exist"
+other = "File not found: {{.Path}}."
+
+["gzip.hint.file_not_found"]
+description = "Hint when input file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["gzip.error.permission_denied"]
+description = "Error when file cannot be accessed due to permissions"
+other = "Permission denied for {{.Path}}."
+
+["gzip.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check file and directory permissions before retrying."
+
+["gzip.error.invalid_archive"]
+description = "Error when input is not a valid gzip archive"
+other = "Invalid or corrupted gzip archive: {{.Path}}."
+
+["gzip.hint.invalid_archive"]
+description = "Hint for invalid gzip archive"
+other = "Supply a complete, valid gzip (.gz) file."
+
+["gzip.error.output_conflict"]
+description = "Error when authorized destination changed concurrently during publication"
+other = "Destination {{.Path}} changed during publication."
+
+["gzip.hint.output_conflict"]
+description = "Hint for concurrent destination change"
+other = "Inspect the destination file and retry when no other writer is active."
+
+["gzip.error.usage"]
+description = "Generic usage error message"
+other = "Invalid arguments: {{.Detail}}."
+
+["gzip.hint.level"]
+description = "Hint for out-of-range --level"
+other = "Pass an integer compression level between 1 and 9."
+
+["gzip.hint.input"]
+description = "Hint for invalid input path"
+other = "Pass an existing regular local file path."
+
+["gzip.hint.output"]
+description = "Hint for invalid output path"
+other = "Pass a regular destination path distinct from the input inside an existing directory."
+
+["gzip.error.runtime"]
+description = "Generic runtime error"
+other = "gzip failed to complete the operation."
+
+["gzip.hint.runtime"]
+description = "Generic runtime hint"
+other = "Check the input file, destination directory, and available disk space."

@@ -1760,6 +1760,22 @@ command = "brew install xz"
 with = "pacman"
 command = "sudo pacman -S xz"
 
+[tool.gzip]
+kind = "cli"
+collections = ["archive"]
+evidence = "provider"
+access = "open"
+status = "distilled"
+provider = "gzip"
+
+[tool.gzip.install.macos]
+with = "brew"
+command = "brew install gzip"
+
+[tool.gzip.install.linux]
+with = "pacman"
+command = "sudo pacman -S gzip"
+
 [tool.ouch]
 kind = "cli"
 collections = ["archive"]
