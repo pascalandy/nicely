@@ -27,3 +27,6 @@ func processes() ([]process, error) {
 // whose parent exited before cleanup observed it escapes cleanup there.
 // Tree retains verified (pid, start) identities for observed descendants.
 func BecomeSubreaper() error { return nil }
+
+// PreserveSubreaper returns a no-op restore function on macOS.
+func PreserveSubreaper() func() { return func() {} }

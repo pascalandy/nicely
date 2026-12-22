@@ -44,6 +44,7 @@ Each part is one file, in reading order.
   - [SDK](contract/sdk.md)
     - [Wrapped programs](contract/wrap.md)
     - [Test kit](contract/test-kit.md)
+      - [Direct handler tests](contract/direct-handler-tests.md)
       - [Manifest examples](contract/manifest-examples.md)
       - [Scenario commands](contract/scenario-commands.md)
       - [Spec IDs](contract/spec-ids.md)

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"strconv"
+	"unsafe"
 
 	"golang.org/x/sys/unix"
 )
@@ -49,4 +50,19 @@ func processes() ([]process, error) {
 // descendants, so that cleanup still finds a descendant whose parent exited.
 func BecomeSubreaper() error {
 	return unix.Prctl(unix.PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0)
+}
+
+// PreserveSubreaper records the process's current subreaper flag and returns a
+// function that restores it. In-process tests that invoke runner.Run call it so
+// the test binary does not remain a subreaper for later tests.
+func PreserveSubreaper() func() {
+	var prev int32
+	if err := unix.Prctl(unix.PR_GET_CHILD_SUBREAPER, uintptr(unsafe.Pointer(&prev)), 0, 0, 0); err != nil {
+		return func() {}
+	}
+	return func() {
+		if prev == 0 {
+			_ = unix.Prctl(unix.PR_SET_CHILD_SUBREAPER, 0, 0, 0, 0)
+		}
+	}
 }

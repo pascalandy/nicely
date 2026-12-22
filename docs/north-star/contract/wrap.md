@@ -5,10 +5,11 @@ This part says how `sdk/wrap` runs one program for a handler, such as a worker. 
 A wrapped program runs through the program runner of [Programs that ncly runs](programs-that-ncly-runs.md), in every mode:
 
 - It is a program that the command declares in `requires.bins`, as [Manifest](manifest.md) defines. Any other program fails with `RUNTIME`
-- It gets an empty stdin. The runner keeps its stdout and its stderr up to a size limit each, 1 MB unless the handler sets another. With `DiscardStdout`, the runner keeps none of stdout
+- It gets an empty stdin. The runner keeps stdout and stderr up to 1 MB each unless configured otherwise. `DiscardStdout` drops stdout, and `Stdout` streams it directly to a writer
 - It runs without the terminal, in a new session, as Programs that ncly runs defines. A program that needs the terminal uses a plain SDK handler
 - Its environment comes from `runner.Environ`, plus only the keys that the command declares and that `Call.Key` returns
 - It starts from the caller's folder, so a relative path such as `./input.md` keeps the caller's meaning
+- `wrap.Check` verifies a declared program before planning or dry-run preparation without requesting keys. `Program.Manifest` resolves requirements when direct tests omit runtime metadata
 
 `sdk/wrap` turns each failure of a wrapped program into the result that the contract defines for it:
 

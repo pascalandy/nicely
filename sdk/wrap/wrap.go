@@ -62,6 +62,13 @@ type Program struct {
 	// decoder reads no stdout, such as for an encoder that prints its
 	// progress there. The program still writes to a pipe, as without it.
 	DiscardStdout bool
+	// Stdout streams program output directly to w, such as a staged file,
+	// bypassing OutputLimit and leaving Ended.Stdout empty. When set, it
+	// takes precedence over DiscardStdout.
+	Stdout io.Writer
+	// Manifest holds optional embedded manifest bytes used to resolve
+	// requires.bins when direct tests construct a Call outside provider.Main.
+	Manifest []byte
 	// Input is the item or path that the call works on, such as the file
 	// that the handler checked. When set, the messages of the timeout, of a
 	// signal, and of each other RUNTIME outcome of Run and Ended name it.
@@ -107,19 +114,14 @@ func (e Ended) Malformed() contract.Outcome {
 // Without DiscardStdout, stdout over the limit gives RUNTIME too. A signal
 // gives the outcome of that signal.
 func Run(ctx context.Context, call provider.Call, p Program, decode func(Ended) contract.Outcome) contract.Outcome {
-	printer := call.Printer
+	printer := resolvePrinter(call.Printer)
 	data := map[string]any{"Name": p.Name, "Path": call.Path, "Input": p.Input}
 	fail := func(id string) contract.Outcome { return runtime(printer.T(named(id, p.Input), data), printer) }
-	r, declared := call.Requirement(p.Name)
+	r, declared := resolveRequirement(call, p.Manifest, p.Name)
 	if !declared {
 		return runtime(printer.T("wrap.undeclared", data), printer)
 	}
-	set := map[string]string{}
-	for name, value := range p.Env {
-		if !strings.HasSuffix(name, "_API_KEY") {
-			set[name] = value
-		}
-	}
+	set := sanitizedEnv(p.Env)
 	for _, service := range p.Keys {
 		key, problem := call.Key(service)
 		if problem != nil {
@@ -149,7 +151,10 @@ func Run(ctx context.Context, call provider.Call, p Program, decode func(Ended) 
 	limit := cmp.Or(p.OutputLimit, OutputLimit)
 	stdout, stderr := runner.Capture{Limit: limit}, runner.Capture{Limit: limit}
 	var out io.Writer = &stdout
-	if p.DiscardStdout {
+	switch {
+	case p.Stdout != nil:
+		out = p.Stdout
+	case p.DiscardStdout:
 		out = io.Discard
 	}
 	result, err := runner.Run(work, runner.Program{Path: found.Path, Args: p.Args, Env: env, Stdout: out, Stderr: &stderr})

@@ -72,6 +72,9 @@ On a platform other than Linux, it skips the obligations of the operations, and 
 ## One local file
 
 For a single output, the client can use [platform.FileOutput](../../../sdk/platform/output.go).
+Shared input helpers live in [paths.go](../../../sdk/platform/paths.go).
+`CheckRegularInput` verifies a regular file without blocking on FIFOs.
+`CheckDistinctPaths` rejects path aliases with `ErrSamePath`, and `FileArg` guards leading dashes.
 Pass the selected path unchanged. Only set `Replace` after explicit authorization and the provider's input and alias checks.
 `Check` inspects the destination without writing. It cannot promise that a later link or rename will succeed.
 `Publish` supplies an unused name inside a private sibling directory to the producer.

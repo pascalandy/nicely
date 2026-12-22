@@ -1,7 +1,7 @@
-# Contract, provider, repository, kit, and i18n
+# Contract, provider, repository, and i18n
 
 The [core rule index](README.md) lists SDK checks by owner.
-See [Documentation](documentation.md) for S65 and [Formal models](models.md) for S56 to S58.
+See [Test kit](kit.md) for S09 to S18, [Documentation](documentation.md) for S65, and [Formal models](models.md) for S56 to S58.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -13,16 +13,6 @@ See [Documentation](documentation.md) for S65 and [Formal models](models.md) for
 | S06 | Worker folders go before signal cleanup ends, at least a second before core sends SIGKILL | [provider.go][provider] | [Wrap stop scenario][wrap-stop], partial: the timing follows the budgets |
 | S07 | Repository checks, contract lookup, update, install, and uninstall stay on the shared export program | [install.go][repo-install], [providerrepo main][repo-main] | [program.go][repo-program], [template recipes test][recipes-test], partial: copied recipe calls |
 | S08 | Print test notices after the results of the Go packages, and keep the exit of a failed test | [install.go][repo-install], [test main][repo-test-main] | [test.go][repo-test], [template recipes test][recipes-test] |
-| S09 | A provider repository runs the kit from one Go test | [providertest.go][kit] | [Kit test][kit-test], partial: nothing refuses a deleted call |
-| S10 | The kit checks the links of the manifest, the skill, the spec, the scenarios, and the version | [providertest.go][kit] | [Kit test][kit-test], [links.go][links] |
-| S11 | Build the pinned host and the provider, install them in scratch, then run examples and scenarios | [providertest.go][kit] | [providertest.go][kit], [build.go][kit-build], [kit test][kit-test], [examples test][examples-test] |
-| S12 | Credit coverage only for checked JSON answers or declared text results | [providertest.go][kit] | [scenario.go][kit-scenario], [calls test][calls-test] |
-| S13 | The kit checks answers, exits, and protected pairs in scenarios and direct handler refusals | [providertest.go][kit] | [Refuses][kit-refuses], [Handler test][kit-refuses-test], [Answer schema][answer-schema], [kit test][kit-test], [paired test][paired-test], [protect test][protect-test] |
-| S14 | Scenarios get scratch HOME and XDG folders, sentinel keys, no keychain bus, and no caller providers | [providertest.go][kit] | [providertest.go][kit], [isolation test][isolation-test], [install test][kit-install-test], partial: absolute paths stay readable |
-| S15 | The kit imports no internal package of core | [providertest.go][kit] | [Lint config][golangci], partial: test files are exempt |
-| S16 | Build the host, the provider, and the fake child from Go source | [providertest.go][kit], [fake/main.go][fake] | [build.go][kit-build], [kit test][kit-test] |
-| S17 | Copy each program to its run location, and never hard-link it | [providertest.go][kit] | Prose only |
-| S18 | Each failure of the kit names the file, the missing link, and the fix | [providertest.go][kit] | [Kit test][kit-test], partial: its negative fixtures |
 | S19 | Each catalog entry has a description for translators | [i18n.go][i18n], [AGENTS.md][agents] | [Rules test][i18n-rules], [rules.go][i18n-rules-go] |
 | S20 | Catalog IDs start with their domain | [i18n.go][i18n] | [rules.go][i18n-rules-go], [rules test][i18n-rules], partial: core prefixes |
 | S21 | Never use a message ID again for another meaning | [i18n.go][i18n] | Prose only |
@@ -60,22 +50,7 @@ See [Documentation](documentation.md) for S65 and [Formal models](models.md) for
 [recipes-test]: ../../../scripts/template-recipes-test.sh
 [repo-test-main]: ../../../sdk/providerrepo/test/main.go
 [repo-test]: ../../../sdk/providerrepo/test.go
-[kit]: ../../../sdk/providertest/providertest.go
-[kit-build]: ../../../sdk/providertest/build.go
-[kit-refuses]: ../../../sdk/providertest/refuses.go
-[kit-refuses-test]: ../../../sdk/providertest/refuses_test.go
-[fake]: ../../../sdk/providertest/fake/main.go
-[kit-test]: ../../../sdk/providertest/providertest_test.go
-[links]: ../../../sdk/providertest/links.go
-[examples-test]: ../../../sdk/providertest/examples_test.go
-[kit-scenario]: ../../../sdk/providertest/scenario.go
-[calls-test]: ../../../sdk/providertest/calls_test.go
-[answer-schema]: ../../../sdk/providertest/answer_schema.go
-[paired-test]: ../../../sdk/providertest/paired_test.go
-[protect-test]: ../../../sdk/providertest/protect_test.go
 [isolation-test]: ../../../sdk/providertest/isolation_test.go
-[kit-install-test]: ../../../sdk/providertest/install_test.go
-[golangci]: ../../../.golangci.yml
 [i18n]: ../../../sdk/i18n/i18n.go
 [i18n-rules]: ../../../sdk/i18n/rules_test.go
 [i18n-rules-go]: ../../../sdk/i18n/rules.go

@@ -12,12 +12,8 @@ func TestExtension(t *testing.T) { providertest.Run(t, Provider) }
 
 ## Direct handler tests
 
-`providertest.Refuses(t, p, call, want, paths...)` checks a handler with empty stdin in JSON mode, first with `--dry-run`, then without it.
-Supply a validated call without `dry-run` and the expected `contract.Verdict`.
-Use isolated fixtures and fake dependencies.
-The registry checks every returned error, item error and warning before deciding the verdict.
-Both calls must return the expected leading error and exit with no effect or change to protected paths.
-Use `refuses` below for process exits and scenario coverage.
+[Direct handler tests](direct-handler-tests.md) defines `providertest.Refuses` and `providertest.Cancels`.
+Use `refuses` and `signal` below for process exits and scenario coverage.
 
 ## What it runs
 

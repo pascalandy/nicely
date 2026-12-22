@@ -5,7 +5,7 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
-| S27 | Platform owns process trees, durable writes, verified file publication and locks | [proctree.go][proctree], [output.go][output] | [File test][platform-file], [output test][output-test], [runner test][runner-test], partial: the implemented behavior |
+| S27 | Platform owns process trees, durable writes, verified file publication, input path checks and locks | [proctree.go][proctree], [output.go][output], [paths.go][platform-paths] | [File test][platform-file], [output test][output-test], [paths test][platform-paths-test], [runner test][runner-test], partial: the implemented behavior |
 | S28 | Records keep run IDs, the data of each run, execution locks, transitions, and checked success artifacts | [record.go][record] | [Record test][record-test], [agent run record][agent-record], partial: the implemented records |
 | S29 | Domains choose step meanings, effects, and result checks, and record support chooses no domain action | [record.go][record] | Prose only |
 | S30 | Write cleanup records with a context that is not cancelled, inside the cleanup budget | [record.go][record] | [Transcript cancel scenario][transcript-cancel], partial: one command |
@@ -20,9 +20,9 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 | S39 | Build each interactive screen from `sdk/tui` | [tui.go][tui] | Prose only |
 | S40 | With no specified look, use the shared help and error styles, and print the rest plainly | [tui.go][tui] | Prose only; the [styles scenario][styles] checks the existing styles |
 | S41 | Use `sdk/wrap` for one program, and `sdk/runner` for several | [wrap.go][wrap-go] | Prose only |
-| S42 | A wrapped program uses the prerequisite probe of doctor | [wrap.go][wrap-go] | [Wrap scenario][wrap], [wrap stop scenario][wrap-stop] |
-| S43 | A wrapped program gets empty stdin, no terminal, only named keys, and bounded or discarded output | [wrap.go][wrap-go] | [Wrap scenario][wrap], [session test][session-test] |
-| S44 | Wrap maps the common failures to contract outcomes, and the decoder of the handler maps the rest | [wrap.go][wrap-go] | [Wrap scenario][wrap], partial: domain meanings |
+| S42 | A wrapped program uses the prerequisite probe of doctor | [wrap.go][wrap-go], [check.go][wrap-check] | [Wrap test][wrap-test], [Wrap scenario][wrap], [wrap stop scenario][wrap-stop] |
+| S43 | A wrapped program gets empty stdin, no terminal, only named keys, and bounded, discarded, or streamed output | [wrap.go][wrap-go] | [Wrap test][wrap-test], [Wrap scenario][wrap], [session test][session-test] |
+| S44 | Wrap maps the common failures to contract outcomes, and the decoder of the handler maps the rest | [wrap.go][wrap-go] | [Wrap test][wrap-test], [Wrap scenario][wrap], partial: domain meanings |
 | S45 | Pass the signal context of the handler, and use Program.Timeout for the deadline of the program | [wrap.go][wrap-go] | [Wrap stop scenario][wrap-stop], partial: any context passes |
 | S46 | A probe that uses up the command deadline answers a timeout, not a missing prerequisite | [wrap.go][wrap-go] | [Wrap stop scenario][wrap-stop] |
 | S47 | Set Program.Input, so runtime and signal messages name the item | [wrap.go][wrap-go] | Prose only |
@@ -38,6 +38,8 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 [platform-file]: ../../../sdk/platform/file_test.go
 [output]: ../../../sdk/platform/output.go
 [output-test]: ../../../sdk/platform/output_test.go
+[platform-paths]: ../../../sdk/platform/paths.go
+[platform-paths-test]: ../../../sdk/platform/paths_test.go
 [runner-test]: ../../../sdk/runner/runner_test.go
 [record]: ../../../sdk/record/record.go
 [record-test]: ../../../sdk/record/record_test.go
@@ -57,6 +59,8 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 [tui]: ../../../sdk/tui/tui.go
 [styles]: ../../../testdata/script/styles.txtar
 [wrap-go]: ../../../sdk/wrap/wrap.go
+[wrap-check]: ../../../sdk/wrap/check.go
+[wrap-test]: ../../../sdk/wrap/wrap_test.go
 [wrap]: ../../../testdata/providers/hello/testdata/script/wrap.txtar
 [wrap-stop]: ../../../testdata/providers/hello/testdata/script/wrap_stop.txtar
 [fake]: ../../../sdk/providertest/fake/main.go
