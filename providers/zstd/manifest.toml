@@ -1,0 +1,256 @@
+format_version = 1
+contract_version = 1
+domain = "zstd"
+
+[programs.zstd]
+version = "1.6.0"
+install = { brew = ["brew", "install", "zstd"], pacman = ["sudo", "pacman", "-S", "zstd"] }
+
+[[errors]]
+code = "ZSTD_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "ZSTD_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "ZSTD_INVALID_ARCHIVE"
+exit = 2
+commands = ["zstd decompress", "zstd test", "zstd list"]
+modes = ["run"]
+
+[[errors]]
+code = "ZSTD_EMPTY_OUTPUT"
+exit = 2
+commands = ["zstd decompress"]
+modes = ["run"]
+
+[[errors]]
+code = "ZSTD_INVALID_TRAINING"
+exit = 2
+commands = ["zstd train"]
+modes = ["run"]
+
+[[errors]]
+code = "ZSTD_OUTPUT_CONFLICT"
+exit = 1
+commands = ["zstd compress", "zstd decompress", "zstd train"]
+modes = ["run"]
+
+[[commands]]
+path = "zstd"
+summary = "zstd.summary"
+examples = [
+  "ncly zstd compress notes.txt notes.txt.zst --dry-run",
+  "ncly zstd decompress notes.txt.zst notes.txt --dry-run",
+  "ncly zstd test notes.txt.zst",
+  "ncly zstd list notes.txt.zst",
+  "ncly zstd train custom.dict s1.txt s2.txt --dry-run",
+  "ncly zstd benchmark notes.txt",
+]
+
+[[commands]]
+path = "zstd compress"
+summary = "zstd.command.compress"
+examples = [
+  "ncly zstd compress notes.txt notes.txt.zst --dry-run",
+  "ncly zstd compress notes.txt notes.txt.zst --level 9 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "input", required = true, summary = "zstd.arg.input" },
+  { name = "output", required = true, summary = "zstd.arg.output" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 3, summary = "zstd.flag.level" },
+  { name = "force", shorthand = "f", summary = "zstd.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "level"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+level = { type = "integer", minimum = 1, maximum = 19 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "level", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+level = { type = "integer", minimum = 1, maximum = 19 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zstd decompress"
+summary = "zstd.command.decompress"
+examples = [
+  "ncly zstd decompress notes.txt.zst notes.txt --dry-run",
+  "ncly zstd decompress notes.txt.zst notes.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "input", required = true, summary = "zstd.arg.archive" },
+  { name = "output", required = true, summary = "zstd.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "zstd.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zstd test"
+summary = "zstd.command.test"
+examples = [
+  "ncly zstd test notes.txt.zst",
+  "ncly zstd test notes.txt.zst --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "input", required = true, summary = "zstd.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "zstd list"
+summary = "zstd.command.list"
+examples = [
+  "ncly zstd list notes.txt.zst",
+  "ncly zstd list notes.txt.zst --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "input", required = true, summary = "zstd.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "frames", "compressed_bytes", "uncompressed_bytes", "uncompressed_size_known"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+frames = { type = "integer", minimum = 1 }
+compressed_bytes = { type = "integer", minimum = 0 }
+uncompressed_bytes = { type = "integer", minimum = 0 }
+uncompressed_size_known = { type = "boolean" }
+
+[[commands]]
+path = "zstd train"
+summary = "zstd.command.train"
+examples = [
+  "ncly zstd train custom.dict s1.txt s2.txt --dry-run",
+  "ncly zstd train custom.dict s1.txt s2.txt --maxdict 1024 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "output", required = true, summary = "zstd.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "zstd.arg.samples" },
+]
+flags = [
+  { name = "maxdict", value = "bytes", type = "integer", default = 112640, summary = "zstd.flag.maxdict" },
+  { name = "force", shorthand = "f", summary = "zstd.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "sample_count", "maxdict"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+sample_count = { type = "integer", minimum = 1 }
+maxdict = { type = "integer", minimum = 256 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "sample_count", "maxdict", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+sample_count = { type = "integer", minimum = 1 }
+maxdict = { type = "integer", minimum = 256 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zstd benchmark"
+summary = "zstd.command.benchmark"
+examples = [
+  "ncly zstd benchmark notes.txt",
+  "ncly zstd benchmark notes.txt --level 3 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zstd"] }
+args = [
+  { name = "input", required = true, summary = "zstd.arg.input" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 3, summary = "zstd.flag.level" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "level", "report"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+level = { type = "integer", minimum = 1, maximum = 19 }
+report = { type = "string" }

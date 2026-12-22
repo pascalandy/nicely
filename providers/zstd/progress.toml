@@ -1,0 +1,97 @@
+format_version = 1
+contract_version = 1
+skill = "9158ccccb638e27b897460656fd71be77cd76879"
+selection_sha256 = "af167c89bf11c1afa33e70a9becf180f40f9fd12ab22145dfdec25408115e00a"
+
+[[jobs]]
+id = "compress"
+source = "zstd"
+flags = []
+class = "command"
+wave = 1
+command = "zstd compress"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "decompress"
+source = "zstd"
+flags = ["-d"]
+class = "command"
+wave = 1
+command = "zstd decompress"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "test"
+source = "zstd"
+flags = ["--test"]
+class = "command"
+wave = 1
+command = "zstd test"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "list"
+source = "zstd"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "zstd list"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "train"
+source = "zstd"
+flags = ["--train"]
+class = "command"
+wave = 1
+command = "zstd train"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "benchmark"
+source = "zstd"
+flags = ["-b"]
+class = "command"
+wave = 1
+command = "zstd benchmark"
+status = "tested"
+tool_version = "1.6.0"
+owner = "gpt-6-luna + gemini-4-neon"
+evidence = "providers/zstd/live.json"
+
+[[jobs]]
+id = "show-help-short"
+source = "zstd"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-full"
+source = "zstd"
+flags = ["-H"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "zstd"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

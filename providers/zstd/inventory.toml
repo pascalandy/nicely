@@ -1,0 +1,191 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "zstd"
+executable = "zstd"
+public_name = "zstd"
+version = "1.6.0"
+
+[[sources]]
+id = "zstd-help"
+kind = "help"
+revision = "1.6.0"
+location = "sources/zstd-help.txt"
+sha256 = "7683636a8a23061baec3bde0d49e9deeee1c74a78ca12da1cd5913d816206019"
+items = [
+  "compress",
+  "compress-level",
+  "decompress",
+  "test",
+  "list",
+  "train",
+  "train-maxdict",
+  "benchmark",
+  "benchmark-level",
+  "show-help-short",
+  "show-help-full",
+  "show-version",
+]
+
+[[jobs]]
+id = "compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decompress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "train"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help-short"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-full"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "compress"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = []
+target = "result"
+job = "compress"
+
+[[coverage]]
+id = "compress-level"
+source_id = "zstd-help"
+kind = "flag"
+source = "zstd"
+flags = ["-9"]
+target = "parameter"
+job = "compress"
+name = "level"
+assertion = "compress-level"
+
+[[coverage]]
+id = "decompress"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-d"]
+target = "result"
+job = "decompress"
+
+[[coverage]]
+id = "test"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["--test"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "list"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-l"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "train"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["--train"]
+target = "result"
+job = "train"
+
+[[coverage]]
+id = "train-maxdict"
+source_id = "zstd-help"
+kind = "flag"
+source = "zstd"
+flags = ["--maxdict=512"]
+target = "parameter"
+job = "train"
+name = "maxdict"
+assertion = "train-maxdict"
+
+[[coverage]]
+id = "benchmark"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-b"]
+target = "result"
+job = "benchmark"
+
+[[coverage]]
+id = "benchmark-level"
+source_id = "zstd-help"
+kind = "flag"
+source = "zstd"
+flags = ["-b1"]
+target = "parameter"
+job = "benchmark"
+name = "level"
+assertion = "benchmark-level"
+
+[[coverage]]
+id = "show-help-short"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help-short"
+
+[[coverage]]
+id = "show-help-full"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-H"]
+target = "exclusion"
+job = "show-help-full"
+
+[[coverage]]
+id = "show-version"
+source_id = "zstd-help"
+kind = "operation"
+source = "zstd"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"

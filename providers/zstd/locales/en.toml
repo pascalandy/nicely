@@ -1,0 +1,209 @@
+# English catalog for ncly zstd.
+
+["zstd.summary"]
+description = "One-line summary of the zstd provider"
+other = "Compress, decompress, verify, inspect, train dictionaries, and benchmark local Zstandard data"
+
+["zstd.command.compress"]
+description = "Summary of zstd compress"
+other = "Compress one local file into a Zstandard archive without changing the input"
+
+["zstd.command.decompress"]
+description = "Summary of zstd decompress"
+other = "Decompress one local Zstandard archive without changing the input"
+
+["zstd.command.test"]
+description = "Summary of zstd test"
+other = "Verify the integrity of a local Zstandard archive"
+
+["zstd.command.list"]
+description = "Summary of zstd list"
+other = "Show frame count and exact sizes of a local Zstandard archive"
+
+["zstd.command.train"]
+description = "Summary of zstd train"
+other = "Train a Zstandard dictionary from local sample files"
+
+["zstd.command.benchmark"]
+description = "Summary of zstd benchmark"
+other = "Run a bounded Zstandard compression benchmark on one local file"
+
+["zstd.arg.input"]
+description = "Summary of input positional argument"
+other = "Path to the local regular file to read"
+
+["zstd.arg.archive"]
+description = "Summary of archive positional argument"
+other = "Path to the local Zstandard archive"
+
+["zstd.arg.output"]
+description = "Summary of output positional argument"
+other = "Path for the new or replaced local output file"
+
+["zstd.arg.samples"]
+description = "Summary of training samples positional argument"
+other = "One or more local regular files used as dictionary training samples"
+
+["zstd.flag.level"]
+description = "Summary of --level"
+other = "Compression level from 1 (fastest) to 19 (smallest)"
+
+["zstd.flag.maxdict"]
+description = "Summary of --maxdict"
+other = "Maximum trained dictionary size in bytes (256 to 104857600)"
+
+["zstd.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["zstd.confirm.overwrite"]
+description = "Interactive confirmation question before replacing output"
+other = "Replace existing file {{.Path}}?"
+
+["zstd.confirm.output"]
+description = "Fact label for destination path"
+other = "Output"
+
+["zstd.confirm.choices"]
+description = "Interactive confirmation choices"
+other = "[y/N]"
+
+["zstd.confirm.yes"]
+description = "Affirmative token for interactive confirmation"
+other = "y"
+
+["zstd.confirm.required"]
+description = "Error when output exists without --force in non-interactive mode"
+other = "Output file {{.Path}} already exists."
+
+["zstd.confirm.declined"]
+description = "Error when interactive user declines replacement"
+other = "Replacement canceled."
+
+["zstd.confirm.hint"]
+description = "Hint for occupied output path"
+other = "Pass --force to replace the file, or choose another output path."
+
+["zstd.pending.link"]
+description = "Pending check message for atomic creation via hard link"
+other = "Publication requires creating the destination without replacing an existing file."
+
+["zstd.pending.rename"]
+description = "Pending check message for authorized replacement via rename"
+other = "Publication requires replacing the authorized destination atomically."
+
+["zstd.text.compress_done"]
+description = "Human output after compressing a file"
+other = "Compressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["zstd.text.compress_dry_run"]
+description = "Human output for compress dry run"
+other = "Planned compression of {{.Input}} to {{.Output}}."
+
+["zstd.text.decompress_done"]
+description = "Human output after decompressing a file"
+other = "Decompressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["zstd.text.decompress_dry_run"]
+description = "Human output for decompress dry run"
+other = "Planned decompression of {{.Input}} to {{.Output}}."
+
+["zstd.text.test_ok"]
+description = "Human output when archive integrity check passes"
+other = "Verified Zstandard archive {{.Input}}."
+
+["zstd.text.list_ok"]
+description = "Human output for zstd list with known uncompressed size"
+other = "{{.Input}}: {{.Frames}} frame(s), {{.Compressed}} compressed, {{.Uncompressed}} uncompressed."
+
+["zstd.text.list_unknown"]
+description = "Human output for zstd list when frame omits uncompressed size"
+other = "{{.Input}}: {{.Frames}} frame(s), {{.Compressed}} compressed, uncompressed size unknown."
+
+["zstd.text.train_done"]
+description = "Human output after training a dictionary"
+other = "Trained dictionary {{.Output}} from {{.Samples}} sample(s) ({{.Size}})."
+
+["zstd.text.train_dry_run"]
+description = "Human output for train dry run"
+other = "Planned dictionary training to {{.Output}} from {{.Samples}} sample(s)."
+
+["zstd.text.benchmark_ok"]
+description = "Human output for zstd benchmark"
+other = "Benchmarked {{.Input}} at level {{.Level}}:\n{{.Report}}"
+
+["zstd.error.file_not_found"]
+description = "Error when input file does not exist"
+other = "File not found: {{.Path}}."
+
+["zstd.hint.file_not_found"]
+description = "Hint when input file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["zstd.error.permission_denied"]
+description = "Error when file cannot be accessed due to permissions"
+other = "Permission denied for {{.Path}}."
+
+["zstd.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check file and directory permissions before retrying."
+
+["zstd.error.invalid_archive"]
+description = "Error when input is not a valid Zstandard archive"
+other = "Invalid or corrupted Zstandard archive: {{.Path}}."
+
+["zstd.hint.invalid_archive"]
+description = "Hint for invalid Zstandard archive"
+other = "Supply a complete, valid Zstandard (.zst) file."
+
+["zstd.error.empty_output"]
+description = "Error when a Zstandard archive decompresses to zero bytes"
+other = "Archive {{.Path}} decompresses to an empty file, which ncly zstd cannot publish."
+
+["zstd.hint.empty_output"]
+description = "Hint for empty decompressed output"
+other = "Pass a non-empty archive, or extract zero-byte archives directly with zstd -d -c."
+
+["zstd.error.invalid_training"]
+description = "Error when training samples are rejected by zstd"
+other = "Dictionary training failed: {{.Detail}}."
+
+["zstd.hint.invalid_training"]
+description = "Hint for invalid dictionary training samples"
+other = "Provide at least 7 distinct sample files or adjust --maxdict."
+
+["zstd.error.output_conflict"]
+description = "Error when authorized destination changed concurrently during publication"
+other = "Destination {{.Path}} changed during publication."
+
+["zstd.hint.output_conflict"]
+description = "Hint for concurrent destination change"
+other = "Inspect the destination file and retry when no other writer is active."
+
+["zstd.error.usage"]
+description = "Generic usage error message"
+other = "Invalid arguments: {{.Detail}}."
+
+["zstd.hint.level"]
+description = "Hint for out-of-range --level"
+other = "Pass an integer compression level between 1 and 19."
+
+["zstd.hint.maxdict"]
+description = "Hint for out-of-range --maxdict"
+other = "Pass an integer dictionary size between 256 and 104857600 bytes."
+
+["zstd.hint.input"]
+description = "Hint for invalid input path"
+other = "Pass an existing regular local file path."
+
+["zstd.hint.output"]
+description = "Hint for invalid output path"
+other = "Pass a regular destination path distinct from the input inside an existing directory."
+
+["zstd.error.runtime"]
+description = "Generic runtime error"
+other = "zstd failed to complete the operation."
+
+["zstd.hint.runtime"]
+description = "Generic runtime hint"
+other = "Check the input file, destination directory, and available disk space."

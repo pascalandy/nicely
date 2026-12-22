@@ -1,0 +1,77 @@
+# Intake record for Zstandard CLI 1.6.0.
+# Facts come from /usr/bin/zstd --version, --help, pacman -Si zstd, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: Zstandard CLI 1.6.0 ships executable zstd. Arch Linux provides it via sudo pacman -S zstd (core/zstd 1.6.0-1) and macOS via brew install zstd."
+source = "sources/zstd-help.txt and pacman -Si zstd"
+revision = "zstd 1.6.0"
+read = "zstd --version, zstd --help, and pacman -Si zstd"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: zstd is a single-executable flag-driven CLI. Default mode with -c/--stdout compresses one regular file while keeping the source; -d/--decompress with -c decompresses to stdout; --test verifies archive integrity; -l -v prints exact compressed and decompressed byte counts; --train builds a dictionary from sample files; -q -b# -i1 runs a bounded quiet benchmark. Upkeep flags -h, -H/--help, and -V/--version are out-of-scope."
+source = "sources/zstd-help.txt"
+revision = "zstd 1.6.0"
+read = "full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Compression and training parameters: -1 through -19 set standard compression levels (default 3); --maxdict=# bounds dictionary size in bytes (default 112640). Single-file publication uses platform.FileOutput so sources stay intact and overwrites require --force or interactive confirmation."
+source = "sources/zstd-help.txt"
+revision = "zstd 1.6.0"
+read = "option list in --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and error patterns: exit 0 indicates success. Invalid or truncated archives exit 1 with stderr/stdout diagnostics including 'unsupported format', 'premature end', 'decoding error', 'not compressed by zstd', 'incomplete frame', 'could not read checksum', and 'error while parsing'. Insufficient training samples exit 14 with 'nb of samples too low' or report invalid training sample counts. Missing files report 'no such file or directory' and unreadable paths report 'permission denied'. Unmatched failures map to RUNTIME."
+source = "isolated zstd 1.6.0 experiments"
+revision = "zstd 1.6.0"
+read = "observed stderr, stdout, and exit codes for invalid, truncated, corrupt, empty, and under-sampled inputs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) no-machine-output applies to zstd -l and -b, compensated with LC_ALL=C zstd -l -v exact byte-count parsing (stripping the echoed filename prefix to prevent newline injection, handling omitted Decompressed Size for streamed frames) and LC_ALL=C zstd -q -b# -i1 quiet benchmark output, returning RUNTIME on parse drift. (2) Compress runs a lossless zstd -d -c byte-for-byte round-trip against input before publication; Decompress verifies every frame and exact decoded byte count via LC_ALL=C zstd -v --test (covering both known-size and streamed frames), rejects truncated exit-0 outputs before publication, and maps zero-byte outputs to ZSTD_EMPTY_OUTPUT (exit 2). (3) prompt, exit-lies, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "sources/zstd-help.txt and isolated zstd 1.6.0 experiments"
+revision = "zstd 1.6.0"
+read = "LC_ALL=C zstd -l -v, -q -b, --train, and empty archive runs"
+
+[[experiments]]
+command = "zstd --version"
+result = "exit 0; stdout: *** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***"
+
+[[experiments]]
+command = "LC_ALL=C zstd -l -v -- <sample.txt.zst>"
+result = "exit 0; stdout lists # Zstandard Frames, Compressed Size: ... (N B), and Decompressed Size: ... (M B) when stored in the frame header"
+
+[[experiments]]
+command = "LC_ALL=C zstd -l -v -- <stream.zst>"
+result = "exit 0; stdout lists # Zstandard Frames and Compressed Size, omitting Decompressed Size when streamed without content size"
+
+[[experiments]]
+command = "LC_ALL=C zstd --test -- <bad.zst>"
+result = "exit 1; stderr: zstd: <bad.zst>: unsupported format"
+
+[[experiments]]
+command = "LC_ALL=C zstd --test -- <trunc.zst>"
+result = "exit 1; stderr: <trunc.zst> : Read error (39) : premature end"
+
+[[experiments]]
+command = "LC_ALL=C zstd --test -- <corrupt.zst>"
+result = "exit 1; stderr: <corrupt.zst> : Decoding error (36) : Restored data doesn't match checksum"
+
+[[experiments]]
+command = "LC_ALL=C zstd -l -v -- <bad.zst>"
+result = "exit 1; stdout: File \"<bad.zst>\" not compressed by zstd; stderr: Error: reached end of file with incomplete frame"
+
+[[experiments]]
+command = "LC_ALL=C zstd --train -o <out.dict> -- <s1> <s2>"
+result = "exit 14; stderr: Error 14 : nb of samples too low"
+
+[[experiments]]
+command = "LC_ALL=C zstd -q -f --train --maxdict=512 -o <out.dict> -- <t1..t7>"
+result = "exit 0; writes 437-byte dictionary starting with RFC 8878 magic 37a430ec"
+
+[[experiments]]
+command = "LC_ALL=C zstd -q -b3 -i1 -- <sample.txt>"
+result = "exit 0; stdout prints clean 2-line quiet benchmark report without carriage-return progress"

@@ -1736,7 +1736,8 @@ command = "sudo pacman -S unrar"
 kind = "cli"
 collections = ["archive"]
 evidence = "brew 130,734 (#150)"
-status = "candidate"
+status = "distilled"
+provider = "zstd"
 
 [tool.zstd.install.macos]
 with = "brew"
