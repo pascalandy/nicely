@@ -13,8 +13,6 @@
     {"name": "ReviewPreFix", "model": "verification/review/Review.tla", "config": "verification/review/PreFix.cfg", "violation": "NoUnvettedRun"},
     {"name": "DistillCurrent", "model": "verification/distill/Distill.tla", "config": "verification/distill/Current.cfg"},
     {"name": "DistillLostSelection", "model": "verification/distill/Distill.tla", "config": "verification/distill/LostSelection.cfg", "violation": "FrozenSelection"},
-    {"name": "DistillForeignProof", "model": "verification/distill/Distill.tla", "config": "verification/distill/ForeignProof.cfg", "violation": "OwnEvidence"},
-    {"name": "DistillStaleApproval", "model": "verification/distill/Distill.tla", "config": "verification/distill/StaleApproval.cfg", "violation": "CurrentApproval"},
-    {"name": "DistillSixthRound", "model": "verification/distill/Distill.tla", "config": "verification/distill/SixthRound.cfg", "violation": "ReviewBudget"}
+    {"name": "DistillForeignProof", "model": "verification/distill/Distill.tla", "config": "verification/distill/ForeignProof.cfg", "violation": "OwnEvidence"}
   ]
 }

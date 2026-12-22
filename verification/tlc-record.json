@@ -6,12 +6,10 @@
     "verification/claims/Claims.tla": "d884e341dcee34476c2db02e1a3c48e778038bf6ba067e59703326eaa886d6f6",
     "verification/claims/Current.cfg": "49c81a24521e0d4a2a5cd64cddf214bb2d7a46a9926d6cfaba59bc3562630640",
     "verification/claims/PreFix.cfg": "82704f1ce816608c4ec30a91a12af49c2611bcddea7071d289b00da30af379fb",
-    "verification/distill/Current.cfg": "ac6d4b4dcc84790ae453d74be006896b11d5dba690eafc7aa37c4f53b451b419",
-    "verification/distill/Distill.tla": "ed36d8bf9e2a39e5c817c4c4f104cd370987d9b26c36778e76815dd3368b5151",
+    "verification/distill/Current.cfg": "f2b361d37639143d57c7657bb644e83f8e74d74657e706bc02d9b4f29e236618",
+    "verification/distill/Distill.tla": "f9c652657c0c1dce9fd940832d8828fd41bd9cb51d628ac1a14a541d25a0b359",
     "verification/distill/ForeignProof.cfg": "842e54b1760bd99d9911349909cc05f75da8a6245e35eb62c6c3cee543f547e2",
     "verification/distill/LostSelection.cfg": "bbddc9132d7f45b4820e75a7dc6bda37ae63d7df6134967fa18b370ee7d0d51e",
-    "verification/distill/SixthRound.cfg": "03ecb41ad94605d40162ea8b3536abf457baf4a4c34255d8712ee084cb1f7dd3",
-    "verification/distill/StaleApproval.cfg": "fef20004d0f9bae82c659d4003a615b4dbe9374bc6967800ab3e3fdab384e369",
     "verification/finish/Current.cfg": "e15ef2ed2a3d26f17bb6e2d35fba17a446e9ebc13a8ef2783cc4bcc86090ebf6",
     "verification/finish/Finish.tla": "5cb16ec508abb3f62c75a4145505679e00839034bce55b12d2d3f886a71cda0f",
     "verification/finish/PreFix.cfg": "6121589247a84d55da6e93ab243448964008beabb1c961dbf2fb841a95b92358",
@@ -21,7 +19,7 @@
     "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
     "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
     "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
-    "verification/tlc.json": "7dd739e3e9b189c6c98da5ddea218d20577a2c567469c3b37f104a64d9c89a28"
+    "verification/tlc.json": "fcd5a585109802d011a8700d46dc30e393329c20f7a9ff91805e7acccb38b1fb"
   },
   "results": [
     {
@@ -71,8 +69,8 @@
     {
       "name": "DistillCurrent",
       "exit": 0,
-      "distinct": 279,
-      "depth": 20
+      "distinct": 48,
+      "depth": 10
     },
     {
       "name": "DistillLostSelection",
@@ -83,16 +81,6 @@
       "name": "DistillForeignProof",
       "exit": 12,
       "violation": "OwnEvidence"
-    },
-    {
-      "name": "DistillStaleApproval",
-      "exit": 12,
-      "violation": "CurrentApproval"
-    },
-    {
-      "name": "DistillSixthRound",
-      "exit": 12,
-      "violation": "ReviewBudget"
     }
   ]
 }

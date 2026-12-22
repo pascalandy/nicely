@@ -1,6 +1,6 @@
 # Effects of a command
 
-This file holds rules of step 5 of the `nicely-provider` skill. They apply to a command that creates, deletes, overwrites, bills, or starts a job that the tool finishes later. [Retry safety](../../../docs/north-star/contract/retry-safety.md) and [Record format](../../../docs/north-star/contract/record-format.md) hold the contract.
+This file holds rules of step 5 of the `distill-a-provider` skill. They apply to a command that creates, deletes, overwrites, bills, or starts a job that the tool finishes later. [Retry safety](../../../docs/north-star/contract/retry-safety.md) and [Record format](../../../docs/north-star/contract/record-format.md) hold the contract.
 
 ## A create
 
@@ -17,9 +17,9 @@ The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract
 For one nonempty local file in Go, use [platform.FileOutput](../../../sdk/platform/output.go) in the client.
 The example below creates a new file. Supply the provider's own plan, refusal and success responses.
 
-1. Check the input before either mode. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join` and `Abs` on user paths.
-2. Pass a leading dash safely with the tool's documented option terminator or a `./` prefix for a relative file. Reject unsupported stream operands.
-3. Protect inputs and their aliases. Check existing files with `os.SameFile`. Set `Replace` only after authorization.
+1. Check the input before either mode with `platform.CheckRegularInput`. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join`, and `Abs` on user paths.
+2. Pass a leading dash safely with the tool's option terminator or `platform.FileArg`. Reject unsupported stream operands.
+3. Protect inputs and aliases with `platform.CheckDistinctPaths` (`platform.ErrSamePath`). Set `Replace` only after authorization.
 4. Call `Check` in both modes. Map an occupied path separately from invalid input. For a dry run, list unverified operations in `pending_checks`.
 5. In execution, give the tool only the private output path. Wait for it to finish. Verify the complete result against the request.
 

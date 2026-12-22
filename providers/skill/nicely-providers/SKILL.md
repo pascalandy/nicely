@@ -32,7 +32,7 @@ cd REPO && just install
 
 ## Build a provider
 
-To distill a tool into a provider of the Nicely repository, read `ncly skill view nicely-provider` in a checkout of that repository. A provider repository outside Nicely still starts from the provider template at VERSION. Replace VERSION with the release tag that `ncly --version` prints, such as `v0.24.0`. A development build prints a pseudo-version instead, such as `v0.24.1-0.20261030091907-8355631969d4`. For a pseudo-version, use its commit as VERSION: the 12 characters after its last hyphen, such as `8355631969d4`. The domain names a family of work, such as `video`, and the optional name identifies one job, such as `convert`. Neither names the wrapped tool. For a whole-domain provider, omit `--data name=NAME` and both `-NAME` suffixes.
+To distill a tool into an official provider of the Nicely repository, use `.agents/skills/distill-a-provider/SKILL.md` in a checkout of that repository. A provider repository outside Nicely still starts from the provider template at VERSION. Replace VERSION with the release tag that `ncly --version` prints, such as `v0.24.0`. A development build prints a pseudo-version instead, such as `v0.24.1-0.20261030091907-8355631969d4`. For a pseudo-version, use its commit as VERSION: the 12 characters after its last hyphen, such as `8355631969d4`. The domain names a family of work, such as `video`, and the optional name identifies one job, such as `convert`. Neither names the wrapped tool. For a whole-domain provider, omit `--data name=NAME` and both `-NAME` suffixes.
 
 ```sh
 uv tool run copier@9.19.1 copy --vcs-ref VERSION --defaults --data domain=DOMAIN --data name=NAME --data module=github.com/me/ncly-DOMAIN-NAME gh:pascalandy/nicely ncly-DOMAIN-NAME

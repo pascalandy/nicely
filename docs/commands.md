@@ -37,7 +37,7 @@ See [Exit codes](north-star/contract/exit-codes.md) and [Error codes](north-star
 
 ## Bundled skills
 
-`ncly` bundles five skills through the `skill` provider.
+`ncly` bundles four skills through the `skill` provider.
 Run `ncly skill list` to list bundled skills alongside installed provider skills and folders configured in `[skill] paths`.
 Run `ncly skill view <name>` to read one skill.
 Interactive terminal rendering strips frontmatter, while pipes and `--json` return raw Markdown.
@@ -46,7 +46,6 @@ Interactive terminal rendering strips frontmatter, while pipes and `--json` retu
 |---|---|
 | `nicely` | Before running any `ncly` command |
 | `nicely-auth` | When a command needs a key or returns `AUTH_MISSING`, `KEYRING_UNAVAILABLE`, `KEY_NOT_GRANTED`, or `TERMINAL_REQUIRED` |
-| `nicely-provider` | To distill a CLI or HTTP API into an official provider, extend one, or review one |
 | `nicely-providers` | To install, build, or remove a standalone provider or missing program prerequisites |
 | `nicely-runs` | Before a recorded command or after a lost answer |
 

@@ -134,7 +134,7 @@ func TestInitRecipe(t *testing.T) {
 	home := filepath.Join(filepath.Dir(repo), "user-home")
 	putInit(t, filepath.Join(home, ".config/nicely/sentinel"), "regular installation")
 	before := treeInit(t, filepath.Join(home, ".config", "nicely"))
-	args := []string{"--justfile", filepath.Join(root, "justfile"), "distill", "init", "jq", "--mode", "new", "--attempt", o.ID, "--workspace", o.Workspace, "--input", o.Input, "--selection-sha256", o.SelectionSHA256, "--repo", repo}
+	args := []string{"--justfile", filepath.Join(root, "justfile"), "distill", "start", "jq", "--workspace", o.Workspace, "--input", o.Input, "--jobs", "Inspect and work locally", "--repo", repo}
 	command := exec.Command("just", args...)
 	command.Dir = root
 	moduleCache, err := exec.Command("go", "env", "GOMODCACHE").Output()
@@ -145,10 +145,10 @@ func TestInitRecipe(t *testing.T) {
 	command.Env = append(os.Environ(), "HOME="+home, "XDG_CONFIG_HOME="+filepath.Join(home, ".config"), "XDG_DATA_HOME="+filepath.Join(home, ".data"), "GOMODCACHE="+strings.TrimSpace(string(moduleCache)), "GOPROXY=off", "GOSUMDB=off", "GOTOOLCHAIN=local")
 	output, err := command.CombinedOutput()
 	if err != nil {
-		t.Fatalf("just distill init: %v\n%s", err, output)
+		t.Fatalf("just distill start: %v\n%s", err, output)
 	}
-	t.Logf("just distill init jq: %s", output)
-	args = []string{"--justfile", filepath.Join(root, "justfile"), "distill", "init", "jq", "--mode", "restart", "--attempt", o.ID, "--workspace", o.Workspace}
+	t.Logf("just distill start jq: %s", output)
+	args = []string{"--justfile", filepath.Join(root, "justfile"), "distill", "start", "jq", "--mode", "restart", "--workspace", o.Workspace}
 	command = exec.Command("just", args...)
 	command.Dir = root
 	output, err = command.CombinedOutput()

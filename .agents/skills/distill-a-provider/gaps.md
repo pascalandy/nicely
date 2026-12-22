@@ -1,6 +1,6 @@
 # Gaps of a tool
 
-This file lists the gaps that a tool can have in the handling of its own state, for step 2 of the `nicely-provider` skill. A provider absorbs a gap, and never hides it. The name of each gap is also a value of `gap` in the progress record.
+This file lists the gaps that a tool can have in the handling of its own state, for step 2 of the `distill-a-provider` skill. A provider absorbs a gap, and never hides it. The name of each gap is also a value of `gap` in the progress record.
 
 | Gap | The tool | The provider | The test that proves it | Relies on |
 |---|---|---|---|---|

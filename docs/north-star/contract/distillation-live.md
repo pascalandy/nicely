@@ -1,6 +1,6 @@
 # Distillation live plan
 
-What can an author prove with `just distill live`, and how?
+What can an author prove with `just distill verify`, and how?
 The author writes a plan. The runner decides what earns a [receipt](distillation-verdict/live-evidence.md).
 
 ## Plan
@@ -18,8 +18,7 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.
 
 The runner reads the cases and fixtures from the tested revision, never from the workspace or the working tree.
-The [independent review](distillation-verdict.md#review-events) approves that revision, so it approves each assertion.
-A changed assertion needs a new revision and a new review.
+Any changed assertion requires a new commit and a fresh `just distill verify` run.
 The [qpdf plan](../../../providers/qpdf/live.json) is a full example.
 
 Each approved assertion ID of each selected job needs one assertion.
@@ -75,5 +74,5 @@ Its refusal on an occupied output expects that fixture with `Same` true.
 ## Limits of the proof
 
 The runner proves that the command of the job gave the expected outcome, with the trusted program on its path.
-It does not see whether the provider called that program. The [review](../../../providers/skill/nicely-provider/review.md) checks that the client makes every call.
+It does not see whether the provider called that program. The [review checklist](../../../.agents/skills/distill-a-provider/review.md) checks that the client makes every call.
 It cannot prove that an outcome shows its job. The independent reviewer checks each assertion against its job.

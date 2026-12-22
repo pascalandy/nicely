@@ -1,6 +1,6 @@
 # Access and prerequisites
 
-This file holds the tools of the steps, the access branches, and the test target of step 1 of the `nicely-provider` skill. It also holds the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
+This file holds the tools of the steps, the access branches, and the test target of step 1 of the `distill-a-provider` skill. It also holds the program rules of its step 5. A provider declares what it needs. An agent installs it with the consent of the end user, as [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) decides.
 
 ## The tools of the steps
 

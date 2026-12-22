@@ -1,8 +1,9 @@
 # Distillation verdict
 
-When does an official provider satisfy the original request?
-The verdict combines the [frozen selection](distillation-records.md#selection), live results, cleanup, and an independent review of the current revision.
+When does an official provider satisfy its technical contract?
+The verdict combines the [frozen selection](distillation-records.md#selection), isolated compilation, real-tool assertions, registrations, and cleanup.
 These checks belong to the repository. They leave user run records unchanged.
+Review workflows, model choices, and review rounds stay with the user or harness, outside Nicely.
 
 ## Job transitions
 
@@ -38,68 +39,37 @@ An obstacle on one job leaves independent work available.
 | `inventory` | Map operations, flags, and examples to jobs and freeze the nonempty selection | `scoped` |
 | `scoped` | Start the first selected job whose dependencies are available | `implementing` |
 | `implementing` | Complete the typed client, error map, commands, and provider skill | `verifying` |
-| `verifying` | Verify live results, expected refusals, registrations, and cleanup | `reviewing` |
-| `reviewing` | Obtain independent approval and passing execution checks for the same revision | `ready` |
+| `verifying` | Run `just distill verify` for real-tool proofs, registrations, and cleanup | `ready` |
 | `ready` | Report the verdict without installation or publication | No further action |
 | `blocked` | Name the obstacle, the responsible actor, and the fix when no independent work remains | Recompute after the fix |
-| `stopped` | Report an explicit stop or exhausted budget | A restart respects the same review limit |
+| `stopped` | Report an explicit stop | No further action |
 
 For qpdf, select `inspect-page-count` and check a known PDF.
 A missing fixture blocks the job. When its owner restores the PDF, the job returns to `implemented`.
-A fresh passing assertion moves it to `tested` before review.
+A fresh passing assertion moves it to `tested`.
 
 ## Live evidence
 
 [Live evidence](distillation-verdict/live-evidence.md) defines the required receipts and their reuse.
 
-## Review events
-
-Use `just distill review <tool> --workspace <dir>` to replay the saved reviews.
-Add `--event <file>` to record one JSON [event](../../../tools/cmd/distill/review/review.go) from the trusted coordinator.
-
-[D007](../../../plan/decisions.md#d007-bound-the-review-of-one-distillation-attempt) limits one attempt across restarts.
-Each round records the attempt, round number, revision, reviewer session, scope, execution checks, findings, and verdict.
-The coordinator neither writes nor reviews the provider.
-Each round needs a fresh reviewer who wrote none of the provider and reviewed no earlier round of this attempt.
-Self-review and repeated reviewers are invalid.
-
-Round one covers the full request. Each later round covers open findings, corrections, and their effects.
-An open `blocker`, an open `should`, or an unexplained [review hit](../../../providers/skill/nicely-provider/review.md) prevents approval.
-Any edit after approval, including a wording change, requires another review.
-The first clean approval of the current revision suffices.
-
-The following example traces one attempt. Each letter identifies a different revision.
-
-| Round | Review event | Result |
-|---|---|---|
-| 1 | The reviewer finds a missing refusal test on A | The author adds the test |
-| 2 | The reviewer approves B | A later text edit produces C and invalidates approval |
-| 3 | The reviewer finds an incorrect example on C | The author corrects it on D. Another review needs authorization |
-| 4 | The coordinator authorizes review of the correction on D. The reviewer reports an open `should` | A restart retains four rounds. The author fixes the finding on E |
-| 5 | The coordinator separately authorizes review of E. The reviewer approves E | The review requirement passes on E only |
-
-The normal budget covers rounds one through three. Rounds four and five each require a separate extension.
-Each extension records the coordinator, attempt, next round, and reason before that round starts.
-The reason identifies a documented finding or a correction that needs another check.
-An absent, reused, or author-issued extension cannot open a round.
-A failed fifth review stops the attempt. An edit after a fifth approval exhausts the budget too.
-No event permits a sixth review.
-
 ## Final result
 
-`just distill finish <tool> --workspace <dir>` returns exit 0 only for `ready`.
-It checks `records/progress.toml`, the candidate progress in the reviewed revision, and the last complete report identified by `live-report.sha256`.
-It reads the candidate selection, fingerprint, inventory, and sources from that revision and validates them as `distill check` does.
-Delivered candidate records and sources must be regular files, in plain folders: no link and no other repository stands on their path.
+`just distill verify <tool> --workspace <dir>` returns exit 0 only for `ready`.
+In one command it builds the provider in isolation, executes every assertion against the real upstream tool, checks target cleanup, and validates candidate records.
+Use `just distill verify --offline <tool|--all>` to check provider records and registrations offline without running external tools.
+
+Verification checks `records/progress.toml`, the candidate progress in the tested commit, and the complete report identified by `live-report.sha256`.
+It reads the candidate selection, fingerprint, inventory, and sources from that commit and validates them offline.
+Delivered candidate records and sources must be regular files in plain folders, with no symlink or nested repository on their path.
 The candidate selection fingerprint must match the workspace selection fingerprint.
 Both records must pass the frozen selection, wave, and selected tool version checks.
 Each selected job must have the same status in both records. A missing or differing candidate row prevents `ready`.
-A failed execution clears that reference. Earlier evidence stays available for diagnosis.
+A failed execution clears the report pointer while keeping earlier evidence for diagnosis.
 Every selected job through the requested wave must have current passing evidence, including internal jobs and earlier waves.
-The provider must use its client for every tool call.
-The tool graph and `use-nicely` must include the provider's registrations.
-The target must be clean, and the current revision must pass execution checks and independent review.
+The provider must route every tool call through its `client/` package.
+The tool graph and `use-nicely` must include the provider's registrations, and `target/` must be empty.
 
 Each refusal identifies the unmet condition and the next action.
 Repeated checks of unchanged inputs preserve the verdict and evidence.
 Delivery requires [separate grants](distillation-attempts.md#independent-grants).
+Reviewers chosen by the user may follow the [review checklist](../../../.agents/skills/distill-a-provider/review.md) on the verified commit.

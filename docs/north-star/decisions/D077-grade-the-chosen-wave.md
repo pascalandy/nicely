@@ -13,15 +13,15 @@ Step 8 of the `nicely-provider` skill reports the count of verified jobs, and sa
 
 The progress record is `providers/<tool>/progress.toml`, a typed TOML record.
 Each row holds its status, the tested version of the tool, its owner, its evidence, and its last failure.
-[progress.md](../../../providers/skill/nicely-provider/progress.md) defines the record.
-[jobs.md](../../../providers/skill/nicely-provider/review/jobs.md) holds its review checks, which run with `yq` and `jq`.
+[progress.md](../../../.agents/skills/distill-a-provider/progress.md) defines the record.
+[jobs.md](../../../.agents/skills/distill-a-provider/review/jobs.md) holds its review checks, which run with `yq` and `jq`.
 [COR-635](../../ideas.md#core-ideas) would check the record in `just check`.
 
 A refresh compares a new version of the tool with the tested version of each row.
-[refresh.md](../../../providers/skill/nicely-provider/refresh.md) gives its steps and its three verdicts.
+[refresh.md](../../../.agents/skills/distill-a-provider/refresh.md) gives its steps and its three verdicts.
 
 A tool can have a gap in the handling of its own state, such as an exit 0 on a failure.
-A provider absorbs the gap and never hides it, as [gaps.md](../../../providers/skill/nicely-provider/gaps.md) says.
+A provider absorbs the gap and never hides it, as [gaps.md](../../../.agents/skills/distill-a-provider/gaps.md) says.
 A gap without a compensation blocks its row, except a prompt, whose row is out of scope.
 
 **Why.** The 500 most-used tools include tools with hundreds of jobs.

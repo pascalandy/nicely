@@ -1,15 +1,83 @@
 ---
 name: distill-a-provider
-description: Use to create, resume, extend or refresh an official Nicely provider in this repository.
+description: Use to create, resume, extend, or refresh an official Nicely provider in this repository.
 ---
 
 # Distill an official provider
 
-Use the [official prompt](../../../docs/official-provider.md#the-prompt) with the user's exact `Tool` and `Jobs`.
-Read the [eight steps](../../../providers/skill/nicely-provider/SKILL.md) in this worktree. Replace the example.
-For a clear new request, prepare the proposal before asking for anything. Follow step 3 for the independent match.
-If the coordinator just initialized the attempt, run `just distill status <tool> --workspace <dir>`.
-Confirm the request, selection and grants at step 3. Continue from the next unfinished check without repeating initialization.
-Do not ask the human to calculate a digest. Never supply missing consent or infer permission from a request to build.
-Pass only explicit grants and targets. Keep working notes and check results in the private workspace. Commit only the requested provider, its records and registrations.
-Keep any explicit mode and attempt ID. Follow the prompt's checkout rules and stop at the same verdict.
+Use this skill in a Nicely worktree to turn a CLI or HTTP API into an official provider under `providers/<tool>/`.
+For a standalone provider repository outside Nicely, use `ncly skill view nicely-providers`.
+Read `ncly skill view nicely` before running `ncly` commands. Resolve every path below from the worktree root.
+
+A job is one observable result of a command, an HTTP method and path, a flag-selected operation, or a GraphQL field.
+A wave groups the jobs requested by the human. The default scope is `Jobs: all`.
+Work in a separate worktree on a fresh branch from `origin/main` for a new attempt.
+
+## Request and permissions
+
+- Take `Tool`, `Jobs` (default `all`), and optional `Consent` from the user. Clarify ambiguous tools or scope before writing
+- Without `Consent`, deny all four grants: `dependencies`, `production_read`, `permanent_install`, and `publication`
+- Dependencies allow only workspace installs without `sudo`. Other grants name exact destinations. Never infer one grant from another
+- Support CLIs and HTTP APIs, including GraphQL. Stop and tell the user for other interfaces or rotating OAuth refresh tokens
+- Work independently without copying open pull requests or prior runs. Resume only an explicitly named attempt
+- Ask no question while a step can proceed. Record obstacles, owners, and fixes. Keep keys out of files, flags, and logs
+- Keep notes, checklists, and working artifacts in the private attempt workspace, outside the checkout
+
+## Distillation commands
+
+`just distill` provides three technical verbs:
+
+- `just distill start <tool> --workspace <dir> --input <folder> [--jobs all|<scope>] [--mode new|restart|extend|refresh] [--grants <file>]`
+- `just distill status <tool> [--workspace <dir>]`
+- `just distill verify <tool> --workspace <dir> [--run <filter>]` and `just distill verify --offline <tool|--all>`
+
+Nicely never orchestrates models, review rounds, or pull requests. The user or harness decides when and how to run reviews.
+
+## Steps
+
+1. **Access, target, and identity.** Separate the requested name, public name, and executable (for example `ImageMagick`, `imagemagick`, `magick`).
+   Check tools, access, and disposable targets with `.agents/skills/distill-a-provider/prerequisites.md`.
+   Apply `docs/north-star/contract/distillation-attempts.md` before any effect. Refuse `new` on an existing provider.
+   For a restart, run `just distill start <tool> --mode restart --workspace <dir>` without new input or grants, then run `just distill status`.
+   Done when the identity, disposable target, and explicit grants are clear.
+
+2. **Machine contract and intake.** Inspect CLI help, manuals, structured outputs, and exits, or API schemas and docs.
+   Use only free, side-effect-free experiments. Check `.agents/skills/distill-a-provider/gaps.md`.
+   Stage `intake.toml` and saved sources in a separate input folder outside `providers/`. Follow `docs/north-star/contract/build-records.md`.
+   Done when every sourced fact cites a saved source and revision, and gaps or unknowns are recorded.
+
+3. **Scope and attempt start.** Follow `docs/north-star/contract/distillation-records.md`.
+   Map every documented operation, flag, and example to inventory jobs. Never collapse flag-driven CLIs or GraphQL into one row.
+   Preserve `Jobs` verbatim (default `all`). Include transitive internal dependencies. Select every eligible job for `all`.
+   Stage `inventory.toml` and `selection.toml` in the input folder.
+   Run `just distill start <tool> --workspace <dir> --input <folder>` (add `--jobs "<scope>"` when narrower than `all`, or `--grants <file>` for explicit permissions).
+   Use explicit `--mode extend` or `--mode refresh` for an existing provider. For upstream updates, follow `.agents/skills/distill-a-provider/refresh.md`.
+   Copy `intake.toml`, saved sources, `inventory.toml`, `selection.toml`, and the generated `selection.sha256` into `providers/<tool>/`.
+   Create `providers/<tool>/progress.toml` and workspace `records/progress.toml` per `.agents/skills/distill-a-provider/progress.md`.
+   Done when `just distill status <tool> --workspace <dir>` matches the request, selection, and grants.
+
+4. **Typed client and error map.** Follow `.agents/skills/distill-a-provider/rules.md`.
+   Route every upstream call through `providers/<tool>/client/`. Use `sdk/wrap.Check`, `wrap.Run` (with `Stdout` streaming when needed), and `sdk/platform` path helpers (`CheckRegularInput`, `CheckDistinctPaths`, `FileArg`, `FileOutput`).
+   Cite saved sources for stderr patterns, map unmatched failures to `RUNTIME`, give invalid inputs and occupied outputs distinct codes, and reject malformed responses.
+   Done when each mapping cites evidence and a safe read or documented free probe succeeds.
+
+5. **Manifest, commands, and offline tests.** Build in `providers/<tool>/` with `domain = "<tool>"` and no `name`.
+   Prefix own codes with `<TOOL>_`. Declare effects, result schemas, programs, and required keys.
+   Follow `.agents/skills/distill-a-provider/effects.md` for writes, billing, and async jobs. Provide `--dry-run` with `pending_checks` for writes and billing.
+   Put localized messages in `locales/en.toml`, teach when to use commands in `skill/SKILL.md`, and print localized stdout without `--json`.
+   Verify prerequisites in both modes (`PREREQ_MISSING`, exit 78 when absent).
+   Run offline Go tests (`provider.Check`, `providertest.Refuses`, `providertest.Cancels`) with and without required programs on `PATH`.
+   Check `ncly describe <tool> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
+   Done when offline tests pass in both environments and implemented jobs are recorded in `progress.toml`.
+
+6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`) and `skills/use-nicely/SKILL.md`.
+   Run `just check` offline and `just distill verify --offline <tool>`. Fix any failure before real-tool checks.
+   Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/north-star/contract/distillation-live.md`.
+   Write workspace `live.json` with the current commit revision and resolved upstream executable path.
+   Run `just distill verify <tool> --workspace <dir>`. Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.
+   Done when `just distill verify` returns `ready: true`, `just distill status` reports `phase: "ready"`, and `target/` is empty.
+
+7. **Report and optional review.** If the user asks for an independent review, the reviewer follows `.agents/skills/distill-a-provider/review.md` on the verified commit.
+   Only after `ready: true`, execute explicitly granted delivery actions (`permanent_install`, `publication`) once at their exact destinations.
+   Report counts for `missing`, `implemented`, `tested`, `blocked`, and `out-of-scope` (including zeros), verified job count, exclusions with reasons, blockers, and required human actions.
+   If no action remains, end with `No action is left for you`.

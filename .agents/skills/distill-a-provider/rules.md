@@ -6,7 +6,8 @@ Read the section needed for the current step.
 
 - Write the provider in Go with `sdk/`, or in TypeScript with Effect v4. A TypeScript provider speaks the same wire contract as a Go one. The first one, the `media-library-cleaner` pilot, brings its SDK and its install path, because `scripts/install.sh` builds only Go
 - Keep `sdk/runner` and `sdk/wrap` imports inside `providers/<tool>/client/`. Check required programs there before planning or executing a command
-- `wrap.Run` needs the declaration from `call.Requirement(name)`. Direct handler tests can lack this metadata. In that case, pass the parsed manifest's `Requirements[name]` to `runner.CheckProgram` for the prerequisite check
+- Use `wrap.Check(ctx, call, program)` to verify prerequisites without requesting keys. Pass `Manifest` on `wrap.Program` when direct handler tests omit `call.Requirement(name)`. Set `Stdout` on `wrap.Program` to stream large outputs directly into staging files without hitting the capture limit
+- Use `sdk/platform` input helpers in the client: `CheckRegularInput` (FIFO-safe regular file check), `CheckDistinctPaths` (`ErrSamePath` alias rejection), and `FileArg` (leading-dash protection)
 - The wire contract is the manifest sidecar, the catalog in `locales/`, the variables such as `NCLY_JSON` and `NCLY_NO_INPUT`, and the answer envelope
 - The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/north-star/contract/providers.md` links each rule
 - Core gives each granted key as `<SERVICE>_API_KEY`. When keys live in a fnox store, run live tests under `fnox exec --only <NAMES> --if-missing error -- <command>`
@@ -44,7 +45,8 @@ Before writing handlers, list each own code, expected exit and test name in the 
 For each own code, record a passing test name and the exact code and exit it asserts in both environments.
 Reject a skipped case even if its parent test passes.
 
-For a Go handler that must refuse identically in both modes, use the [test kit](../../../docs/north-star/contract/test-kit.md#direct-handler-tests).
+For a Go handler that must refuse identically in both modes, use [Direct handler tests](../../../docs/north-star/contract/direct-handler-tests.md).
+Use `providertest.Cancels` for portable Linux and macOS `SIGINT`/`SIGTERM` cancellation checks instead of hand-rolling polling loops or FIFOs.
 Use validated arguments and flags without `dry-run`. Supply the provider's printer and isolated fixtures.
 For a usage error, protect the entire fixture directory with one call.
 

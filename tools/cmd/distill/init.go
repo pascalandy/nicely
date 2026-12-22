@@ -20,11 +20,11 @@ import (
 const attemptFile = "attempt.json"
 
 type InitOptions struct {
-	Mode, ID, Workspace, Input, SelectionSHA256, Request string
-	Grants                                               *access.Grants
+	Mode, ID, Workspace, Input, Jobs, SelectionSHA256 string
+	Grants                                            *access.Grants
 }
 
-// AttemptRecord binds immutable intake decisions. Review and evidence files remain separate and survive restarts.
+// AttemptRecord binds immutable intake decisions. Evidence files remain separate and survive restarts.
 type AttemptRecord struct {
 	Version         int           `json:"version"`
 	ID              string        `json:"id"`
@@ -38,7 +38,7 @@ type AttemptRecord struct {
 	Grants          access.Grants `json:"grants"`
 }
 
-// Attempt exposes checked scope and owned paths to live, status, review, and finish callers.
+// Attempt exposes checked scope and owned paths to status and verify callers.
 type Attempt struct {
 	Record    AttemptRecord
 	Workspace *workspace.Workspace
@@ -47,7 +47,7 @@ type Attempt struct {
 	Frozen    *selection.Frozen
 }
 
-// LoadAttempt performs no writes, program execution, installation, network access, or review reset.
+// LoadAttempt performs no writes, program execution, installation, or network access.
 func LoadAttempt(dir, tool string) (*Attempt, error) {
 	var r AttemptRecord
 	if err := readJSONFile(filepath.Join(dir, attemptFile), &r); err != nil {
@@ -71,7 +71,7 @@ func LoadAttempt(dir, tool string) (*Attempt, error) {
 	defer func() { _ = root.Close() }()
 	pin, err := root.ReadFile("selection.sha256")
 	if err != nil || strings.TrimSpace(string(pin)) != r.SelectionSHA256 {
-		return nil, fmt.Errorf("selection.sha256: restore the approved fingerprint")
+		return nil, fmt.Errorf("selection.sha256: restore the frozen fingerprint")
 	}
 	inv, sel, frozen, err := readScope(root.FS(), r.SelectionSHA256)
 	if err != nil {
@@ -107,19 +107,19 @@ func (a *Attempt) CheckAction(request access.Request) error {
 }
 
 func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
-	if !slices.Contains([]string{"new", "restart", "extend", "refresh"}, options.Mode) || !records.IsID(options.ID) || !filepath.IsAbs(options.Workspace) || filepath.Clean(options.Workspace) != options.Workspace || filepath.Base(options.Workspace) != options.ID {
-		return nil, fmt.Errorf("specify an explicit mode, attempt ID, and absolute workspace ending in that ID")
+	if options.ID == "" && options.Workspace != "" {
+		options.ID = filepath.Base(options.Workspace)
 	}
-	if options.Request != "" && (options.Mode != "new" || options.SelectionSHA256 != "") {
-		return nil, fmt.Errorf("--request requires new mode without --selection-sha256")
+	if !slices.Contains([]string{"new", "restart", "extend", "refresh"}, options.Mode) || !records.IsID(options.ID) || !filepath.IsAbs(options.Workspace) || filepath.Clean(options.Workspace) != options.Workspace || filepath.Base(options.Workspace) != options.ID {
+		return nil, fmt.Errorf("specify a valid mode, attempt ID, and absolute workspace ending in that ID")
 	}
 	if options.Mode == "restart" {
 		a, err := LoadAttempt(options.Workspace, tool)
 		if err != nil {
 			return nil, err
 		}
-		if a.Record.ID != options.ID || options.Input != "" || options.Grants != nil || (options.SelectionSHA256 != "" && options.SelectionSHA256 != a.Record.SelectionSHA256) {
-			return nil, fmt.Errorf("restart conflicts with saved bindings; omit new input and grants")
+		if a.Record.ID != options.ID || options.Input != "" || options.Grants != nil || options.Jobs != "" || (options.SelectionSHA256 != "" && options.SelectionSHA256 != a.Record.SelectionSHA256) {
+			return nil, fmt.Errorf("restart conflicts with saved bindings; omit new input, jobs, and grants")
 		}
 		return a, nil
 	}
@@ -148,15 +148,15 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if parent != filepath.Dir(options.Workspace) || strings.ContainsRune(options.Workspace, os.PathListSeparator) {
 		return nil, fmt.Errorf("workspace must have an existing canonical parent")
 	}
-	if options.Input == "" || (options.SelectionSHA256 == "" && options.Request == "") {
-		return nil, fmt.Errorf("supply --input and an independent --selection-sha256 or --request before creation")
+	if options.Input == "" {
+		return nil, fmt.Errorf("supply --input before starting an attempt")
 	}
 	input, err := os.OpenRoot(options.Input)
 	if err != nil {
 		return nil, err
 	}
 	defer func() { _ = input.Close() }()
-	if options.Request != "" {
+	if options.SelectionSHA256 == "" {
 		proposal, err := input.ReadFile("selection.toml")
 		if err != nil {
 			return nil, err
@@ -167,10 +167,8 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if err != nil {
 		return nil, err
 	}
-	if options.Request != "" {
-		if err := matchRequest(repo, options, identity, inv, proposed); err != nil {
-			return nil, err
-		}
+	if options.Jobs != "" && strings.TrimSpace(proposed.Request) != strings.TrimSpace(options.Jobs) {
+		return nil, fmt.Errorf("selection.toml: request %q does not match --jobs %q", proposed.Request, options.Jobs)
 	}
 	requested, _, err := resolveTool(repo, strings.TrimSuffix(inv.Tool.Requested, " ("+identity.Executable+")"))
 	if err != nil || requested.PublicName != identity.PublicName || inv.Tool.PublicName != identity.PublicName || inv.Tool.Executable != identity.Executable {
@@ -207,7 +205,7 @@ func InitAttempt(repo, tool string, options InitOptions) (*Attempt, error) {
 	if data, err := fs.ReadFile(input.FS(), "progress.toml"); err == nil {
 		p, ds := records.DecodeProgress("progress.toml", data)
 		if len(ds) != 0 {
-			return nil, fmt.Errorf("progress.toml: invalid approved input: %v", ds)
+			return nil, fmt.Errorf("progress.toml: invalid input: %v", ds)
 		}
 		if _, ds := frozen.Check(p, 0); len(ds) != 0 {
 			return nil, fmt.Errorf("progress.toml: %v", ds)

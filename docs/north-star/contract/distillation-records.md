@@ -28,14 +28,14 @@ Historical records without versions retain their legacy format until explicitly 
 
 ## Offline validation
 
-Run `just distill check qpdf` for one provider or `just distill check --all` for the catalog.
+Run `just distill verify --offline qpdf` for one provider or `just distill verify --offline --all` for the catalog.
 The checker reads provider directories without installing or executing a provider.
 It prints one JSON object per provider. An invalid record gives field diagnostics and a nonzero exit.
 Once a provider has a manifest, the tool graph and the `use-nicely` description must register it. A diagnostic names the file to fix.
 An unknown provider also fails.
 
-For a versioned record, save the approved selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
-Copy this value from the initiating decision or the [independent match](distillation-request.md#independent-match) recorded by the coordinator.
+For a versioned record, save the frozen selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
+Copy this value from `records/selection.sha256` written by `just distill start`.
 Never derive it from a progress update or an unchecked proposal.
 The pin and selection belong to the scope decision. Review a change to either against that decision.
 
@@ -62,13 +62,13 @@ Each `jobs` table has string `id`, string `class`, and string-array `depends_on`
 `class` is `command` or `internal`. Each dependency names another inventory job.
 Dependencies are acyclic. Internal jobs have their own result and assertions.
 An excluded job additionally has `reason`, and `quote` when the reason requires it.
-The [progress record](../../../providers/skill/nicely-provider/progress.md#keys) defines exclusion reasons.
+The [progress record](../../../.agents/skills/distill-a-provider/progress.md#keys) defines exclusion reasons.
 An exclusion remains in the inventory. Its reason and source links remain reportable.
 
 Each `coverage` table has string `id`, `source_id`, `kind`, `source`, `target`, and `job`.
 It also has string-array `flags`, including `[]` for an unflagged call.
 `kind` is `operation`, `flag`, or `example`. `source_id` names a source table.
-`source` names the source command path or operation, as the [progress record](../../../providers/skill/nicely-provider/progress.md#the-source-of-a-job) defines.
+`source` names the source command path or operation, as the [progress record](../../../.agents/skills/distill-a-provider/progress.md#the-source-of-a-job) defines.
 `id` names an item of the referenced source, independently of its flags.
 Each source operation, documented flag, and example has a coverage row.
 Repeated example flags do not erase an example's identity.
@@ -110,17 +110,17 @@ A new status, cost estimate, source refresh, or agent decision never authorizes 
 
 ## Progress and completion
 
-`selection_sha256` identifies the approved selection. Each `jobs` table follows the [progress keys](../../../providers/skill/nicely-provider/progress.md#keys).
+`selection_sha256` identifies the frozen selection. Each `jobs` table follows the [progress keys](../../../.agents/skills/distill-a-provider/progress.md#keys).
 Versioned progress omits `waves`: the selection owns wave decisions.
 Its optional `wave` is a positive integer referencing the selection.
 `missing` and `out-of-scope` rows may remain outside every wave.
 An absent progress row does not remove an inventory job or a selected ID.
-All five existing [statuses](../../../providers/skill/nicely-provider/progress.md#statuses) remain valid for readable incomplete records.
+All five existing [statuses](../../../.agents/skills/distill-a-provider/progress.md#statuses) remain valid for readable incomplete records.
 
 Fields retain their declared types even when optional.
 Job IDs are unique. `source`, `class`, `status`, and other textual keys are strings.
 `flags` is a string array. `wave` is an integer. Unknown job keys are errors.
-The [gap table](../../../providers/skill/nicely-provider/gaps.md) owns accepted gap names, including `out-of-credit`.
+The [gap table](../../../.agents/skills/distill-a-provider/gaps.md) owns accepted gap names, including `out-of-credit`.
 An uncompensated gap requires `blocked`, `owner`, `wave`, and `last_failure`.
 The `prompt` exception requires `out-of-scope` with reason `interactive`.
 A tested interactive prompt is invalid.

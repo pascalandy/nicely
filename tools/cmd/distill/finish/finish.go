@@ -23,7 +23,6 @@ import (
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
-	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 	"github.com/pascalandy/nicely/tools/cmd/distill/selection"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -144,16 +143,6 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 	if err := registrations(b.Repository, b.Tool, b.Executable); err != nil {
 		return err
 	}
-	result, err := review.Check(w, review.Binding{Attempt: b.Attempt, SelectionSHA256: b.SelectionSHA256, Repository: b.Repository}, nil)
-	if err != nil {
-		return fmt.Errorf("restore independent review: %w", err)
-	}
-	if result.Diagnostic != "" {
-		return errors.New(result.Diagnostic)
-	}
-	if result.ApprovedRevision == "" || result.ApprovedRevision != p.Build.Revision {
-		return fmt.Errorf("obtain independent approval for this build revision")
-	}
 	return nil
 }
 
@@ -194,7 +183,7 @@ func Registered(repo, tool, executable string) (file string, err error) {
 	named := slices.ContainsFunc(names, func(name string) bool {
 		return regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(name) + `\b`).MatchString(skill.Description)
 	})
-	if !named || len(strings.Fields(skill.Description)) < 3 || tool == "qpdf" && !regexp.MustCompile(`(?i)\b(inspect(ing)?|check(ing)?|count(ing)?)\b[^.]*\bPDFs?\b`).MatchString(skill.Description) {
+	if !named || len(strings.Fields(skill.Description)) < 3 {
 		return GuideFile, fmt.Errorf("add the %s jobs to the use-nicely description", tool)
 	}
 	return "", nil

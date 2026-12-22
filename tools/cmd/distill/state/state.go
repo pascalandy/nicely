@@ -28,30 +28,21 @@ func Move(from, event string) (string, error) {
 	return from, fmt.Errorf("cannot apply %q to job in state %q", event, from)
 }
 
-const maxRounds = 5
-
-// CanReview takes the completed round count and the round authorized by a validated extension, or zero.
-func CanReview(rounds, extensionFor int) bool {
-	return rounds >= 0 && rounds < maxRounds && (rounds < 3 || extensionFor == rounds+1)
-}
-
-// Attempt holds validated facts. Selected comes from the frozen decision, including prior waves.
+// Attempt holds validated technical facts. Selected comes from the frozen decision, including prior waves.
 // Evidence maps each currently tested job with complete live proof to the attempt that supplied it.
 type Attempt struct {
-	ID, Revision, ApprovedRevision          string
+	ID, Revision                            string
 	Selected                                []string
 	Evidence                                map[string]string
-	Rounds                                  int
 	Intake, Inventory, Started, Implemented bool
-	Verified                                bool // Client, refusals, registration, execution checks and cleanup passed.
+	Verified                                bool // Client, refusals, registration, execution checks, and cleanup passed.
 	Blocked                                 bool // No independent work remains.
 	Stopped                                 bool
 }
 
 func (a Attempt) Phase() string {
-	approved := a.Rounds > 0 && a.Revision != "" && a.ApprovedRevision == a.Revision
 	switch {
-	case a.Stopped || a.Rounds < 0 || a.Rounds > maxRounds || a.Rounds == maxRounds && !approved:
+	case a.Stopped:
 		return "stopped"
 	case a.Blocked:
 		return "blocked"
@@ -70,9 +61,6 @@ func (a Attempt) Phase() string {
 		if a.Evidence[job] != a.ID {
 			return "verifying"
 		}
-	}
-	if !approved {
-		return "reviewing"
 	}
 	return "ready"
 }

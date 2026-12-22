@@ -33,10 +33,10 @@ Use one pull request per provider only with separate permission to publish.
 
 Use the Go packages under `tools/cmd/distill` for an explicit local qpdf check.
 Write the check in a `package main` test under `tools/cmd/distill` so it can call `LoadAttempt`.
-The ordinary `just distill live` recipe uses the version in the original inventory.
+The ordinary `just distill verify` recipe uses the version in the original inventory.
 It cannot verify a different version.
 
-1. Load the attempt and check scratch access as in `runLive` in `tools/cmd/distill/main.go`.
+1. Load the attempt and check scratch access as in `runVerify` in `tools/cmd/distill/main.go`.
    Prepare the same `live.Plan` with the candidate executable and current checkout revision.
 2. Set `r.Old` to the owned records filesystem and `r.New` to the local candidate filesystem.
    Use the approved selection SHA-256 and the candidate inventory SHA-256 for `r.SelectionSHA256` and `r.InventorySHA256`.

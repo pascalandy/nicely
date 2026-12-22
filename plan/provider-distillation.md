@@ -53,7 +53,7 @@ La première livraison vise les providers Go de CLI. Elle préserve les parcours
 | Variante | Même résultat avec un comportement distinct à vérifier | Inverser les pages |
 | Paramètre | Valeur qui règle ce résultat | Plage de pages |
 | Job interne | Capacité dont dépend un autre job, avec une preuve propre | Lire la page suivante, contrôler le décodage d'un mot de passe |
-| Exclusion | Motif admis par le [registre](../providers/skill/nicely-provider/progress.md#keys) | Une autre orthographe documentée de la même opération |
+| Exclusion | Motif admis par le [registre](../.agents/skills/distill-a-provider/progress.md#keys) | Une autre orthographe documentée de la même opération |
 
 Une option peut demander un scénario de sûreté sans devenir un job. Pour chaque option, exemple et opération des sources, conserver un lien vers le résultat, la variante, le paramètre, l'usage interne ou le motif d'exclusion. Une variante obligatoire sans assertion empêche de vérifier le job. Les combinaisons sans effet distinct ne multiplient pas les jobs.
 
@@ -67,7 +67,7 @@ Pour `Jobs: all`, retenir tous les résultats admissibles. Pour une demande rest
 
 ### Jobs
 
-Les cinq [statuts existants](../providers/skill/nicely-provider/progress.md#statuses) restent le vocabulaire du registre.
+Les cinq [statuts existants](../.agents/skills/distill-a-provider/progress.md#statuses) restent le vocabulaire du registre.
 
 | Départ | Arrivée | Condition et preuve |
 |---|---|---|
@@ -112,10 +112,10 @@ Un reçu relie l'identifiant de tentative, la sélection, la révision testée, 
 - Un test partagé peut prouver plusieurs jobs si chacun a sa propre assertion exécutée. Un nom de fonction, une aide, une simulation ou un test ignoré ne suffisent pas
 - Le diagnostic distingue une preuve absente, un échec, une mauvaise cible et une preuve ancienne. Une assertion déplacée reste identifiable. Une révision modifiée exige une nouvelle revue
 - La reprise peut réutiliser un résultat inchangé si la sélection, les entrées pertinentes et les empreintes concordent. Le reçu de la nouvelle révision identifie le reçu antérieur et la raison de sa réutilisation. En cas de doute, rejouer le test
-- Une actualisation compare les versions sur demande. Une opération nouvelle reste hors vague. Un retrait est signalé sans effacer son historique. Appliquer les verdicts de [refresh.md](../providers/skill/nicely-provider/refresh.md)
+- Une actualisation compare les versions sur demande. Une opération nouvelle reste hors vague. Un retrait est signalé sans effacer son historique. Appliquer les verdicts de [refresh.md](../.agents/skills/distill-a-provider/refresh.md)
 - Une erreur publie son code et sa cause expurgée. Les reçus excluent les clés, les données privées et les chemins propres à la machine
 
-Les règles communes de [review.md](../providers/skill/nicely-provider/review.md) et de [gaps.md](../providers/skill/nicely-provider/gaps.md) doivent concorder. En particulier, `out-of-credit` est un obstacle valide. Un prompt interactif impossible à désactiver conserve le motif d'exclusion `interactive`.
+Les règles communes de [review.md](../.agents/skills/distill-a-provider/review.md) et de [gaps.md](../.agents/skills/distill-a-provider/gaps.md) doivent concorder. En particulier, `out-of-credit` est un obstacle valide. Un prompt interactif impossible à désactiver conserve le motif d'exclusion `interactive`.
 
 ## Agent interface
 
@@ -151,7 +151,7 @@ Le scénario conserve la commande qui utilise cette option. Le lien du job avec 
 
 ## Author journey
 
-Les [huit étapes](../providers/skill/nicely-provider/SKILL.md#steps) restent le parcours de référence. Chaque étape ne demande que les faits nécessaires à son contrôle. Le modèle reçoit les résultats structurés du dépôt et les règles de l'étape courante. Il garde le jugement sur la sémantique du résultat.
+Les [huit étapes](../.agents/skills/distill-a-provider/SKILL.md#steps) restent le parcours de référence. Chaque étape ne demande que les faits nécessaires à son contrôle. Le modèle reçoit les résultats structurés du dépôt et les règles de l'étape courante. Il garde le jugement sur la sémantique du résultat.
 
 1. Identifier l'outil, la cible et les permissions. Vérifier séparément les programmes et données nécessaires à la QA
 2. Établir les faits à partir de l'aide, des manuels et d'expériences sans écriture ni facturation

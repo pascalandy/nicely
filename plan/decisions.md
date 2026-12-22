@@ -56,7 +56,7 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 - Date: 2026-12-12
 - Trigger: Le PM demande une vague dédiée aux contrôles exécutables de distillation
 - Decision: Insérer [W27B](waves/W27B-provider-distillation.md) après W27, au premier rang disponible des vagues proposées. Conserver W26 active et W27 planifiée. Revoir cette priorité au bilan de W26 si W27 attend encore ses prérequis humains
-- Why: Sur `9d7817a0`, retirer `tuning-password-file` de la vague qpdf en mémoire a changé le résultat de 67 sur 67 à 66 sur 66. La [requête de fin](../providers/skill/nicely-provider/review/jobs.md#the-wave) a accepté les deux résultats pour la même demande `Jobs: all`
+- Why: Sur `9d7817a0`, retirer `tuning-password-file` de la vague qpdf en mémoire a changé le résultat de 67 sur 67 à 66 sur 66. La [requête de fin](../.agents/skills/distill-a-provider/review/jobs.md#the-wave) a accepté les deux résultats pour la même demande `Jobs: all`
 - Affects: [Ordre des vagues](01-project.md#waves), [COR-635](../docs/ideas.md#core-ideas) et la partie de [COR-636](../docs/ideas.md#core-ideas) qui compare les versions sur demande. La surveillance périodique reste hors portée
 
 ## D007: Bound the review of one distillation attempt
@@ -65,7 +65,7 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
 - Trigger: Le PM fixe un budget normal de trois revues et réserve deux prolongations à l'agent principal
 - Decision:
   1. Un nouveau réviseur indépendant de l'auteur couvre toute la demande à la première ronde. Chaque ronde suivante confie les constats ouverts, les corrections et leurs effets à un nouveau réviseur indépendant
-  2. Dès la première approbation de la révision courante, la revue peut se terminer. À chaque ronde, un `blocker` ou un `should` ouvert, un [signalement](../providers/skill/nicely-provider/review.md) sans justification ou une modification non revue, même rédactionnelle, interdit `ready`
+  2. Dès la première approbation de la révision courante, la revue peut se terminer. À chaque ronde, un `blocker` ou un `should` ouvert, un [signalement](../.agents/skills/distill-a-provider/review.md) sans justification ou une modification non revue, même rédactionnelle, interdit `ready`
   3. L'agent principal coordonne la tentative sans écrire ni réviser le provider. Après trois rondes, lui seul peut autoriser la quatrième, puis la cinquième, chacune par décision motivée. Il faut un constat documenté à résoudre ou une correction à revérifier. Une reprise conserve le compteur. Aucune sixième ronde
 - Why: L'auteur de la [tentative qpdf](https://github.com/pascalandy/nicely/pull/579) a corrigé six constats après la troisième revue sans nouvelle vérification. La [distillation de FFmpeg](https://github.com/pascalandy/nicely/pull/614) a obtenu un verdict favorable à la cinquième
 - Affects: Le verdict des providers officiels dans [W27B](waves/W27B-provider-distillation.md). Le [banc d'essai](qa.md#provider-distillation) mesure séparément le succès dans le budget normal. La QA indépendante des épopées garde ses propres règles

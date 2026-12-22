@@ -76,35 +76,14 @@ func TestAttempt(t *testing.T) {
 	a.Evidence["tuning-password-file"] = "b"
 	check("verifying")
 	a.Evidence["tuning-password-file"] = "a"
-	check("reviewing")
-	a.Rounds, a.ApprovedRevision = 1, a.Revision
 	check("ready")
 	delete(a.Evidence, "tuning-password-file")
 	check("verifying")
 	a.Evidence["tuning-password-file"] = "a"
-	a.Revision = "edited"
-	check("reviewing")
 	a.Blocked = true
 	check("blocked")
-	a.Blocked, a.Rounds = false, 5
-	check("stopped")
-	a.ApprovedRevision = a.Revision
-	check("ready")
-	a.Rounds = 6
-	check("stopped")
-	a.Rounds, a.Stopped = 1, true
+	a.Blocked, a.Stopped = false, true
 	check("stopped")
 	a.Stopped, a.Selected = false, nil
 	check("inventory")
-}
-
-func TestReviewLimit(t *testing.T) {
-	for count := -1; count <= 6; count++ {
-		for _, extension := range []int{0, 4, 5, 6} {
-			want := count >= 0 && count < 3 || count == 3 && extension == 4 || count == 4 && extension == 5
-			if CanReview(count, extension) != want {
-				t.Errorf("after %d with extension %d, want %t", count, extension, want)
-			}
-		}
-	}
 }

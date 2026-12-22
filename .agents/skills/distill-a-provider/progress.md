@@ -41,7 +41,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 |---|---|---|
 | `format_version`, `contract_version` | Integer versions from [Distillation records](../../../docs/north-star/contract/distillation-records.md#versions-and-files) | Versioned records |
 | `selection_sha256` | Digest of the independently approved selection | Versioned progress |
-| `skill` | The SHA that `git log -1 --format=%H -- providers/skill/nicely-provider` prints when you write the record | The record |
+| `skill` | The SHA that `git log -1 --format=%H -- .agents/skills/distill-a-provider` prints when you write the record | The record |
 | `waves` | Legacy wave decisions. Versioned records keep them in `selection.toml` | Legacy records |
 | `id` | The name of the job, unique, in lowercase words joined by `-` | Each row |
 | `source` | The job as [its source](#the-source-of-a-job) names it | Each row |
@@ -55,7 +55,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `owner` | The session or the person that acts next on the row | `implemented`, `tested`, and `blocked` |
 | `evidence` | The file and the line of the passing assertion | `tested` |
 | `last_failure` | The exact error of the last live test that failed, or the missing access or sandbox. A `tested` row has none | `blocked` |
-| `gap` | The name of the gap of `providers/skill/nicely-provider/gaps.md` that blocks the row | A row that a gap blocks |
+| `gap` | The name of the gap of `.agents/skills/distill-a-provider/gaps.md` that blocks the row | A row that a gap blocks |
 | `reason` | `deprecated`, `duplicate`, `interactive`, `tool-upkeep`, or `excluded-by-human` | `out-of-scope` |
 | `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
 

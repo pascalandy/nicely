@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// The provider review of nicely-provider/review.md is a list of checks that a
+// The provider review of .agents/skills/distill-a-provider/review.md is a list of checks that a
 // reviewer runs as commands, such as rg searches. A search that misses its
 // defect lets the review pass a provider that it must refuse. dbae1100,
 // 5c8f204d, and dca6b5c2 corrected such searches (class K06 of the census).
@@ -89,14 +89,15 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 			t.Fatalf("the review runs %s, which is missing: install it, such as brew install ripgrep", program)
 		}
 	}
-	review, err := os.ReadFile(filepath.Join("nicely-provider", "review.md"))
+	reviewDir := filepath.Join("..", "..", ".agents", "skills", "distill-a-provider")
+	review, err := os.ReadFile(filepath.Join(reviewDir, "review.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(review), "[client and errors](review/client-errors.md)") {
 		t.Fatal("review.md does not link the client and errors checks")
 	}
-	clientReview, err := os.ReadFile(filepath.Join("nicely-provider", "review", "client-errors.md"))
+	clientReview, err := os.ReadFile(filepath.Join(reviewDir, "review", "client-errors.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,7 +105,7 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 	if !strings.Contains(string(review), "[prerequisites](review/prerequisites.md)") {
 		t.Fatal("review.md does not link the prerequisites checks")
 	}
-	prerequisites, err := os.ReadFile(filepath.Join("nicely-provider", "review", "prerequisites.md"))
+	prerequisites, err := os.ReadFile(filepath.Join(reviewDir, "review", "prerequisites.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,7 +122,7 @@ func TestEachReviewCheckFindsItsPlantedDefect(t *testing.T) {
 	if !strings.Contains(string(review), "[live tests](review/live.md)") {
 		t.Fatal("review.md does not link the live test checks")
 	}
-	live, err := os.ReadFile(filepath.Join("nicely-provider", "review", "live.md"))
+	live, err := os.ReadFile(filepath.Join(reviewDir, "review", "live.md"))
 	if err != nil {
 		t.Fatal(err)
 	}

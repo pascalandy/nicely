@@ -12,8 +12,6 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
-
-	"github.com/pascalandy/nicely/tools/cmd/distill/review"
 )
 
 func TestStatusCLI(t *testing.T) {
@@ -80,7 +78,7 @@ owner='writer'
 		t.Fatal("unrelated tool changed status")
 	}
 	workspace := filepath.Join(dir, "trial")
-	run(true, "init", "qpdf", "--mode", "extend", "--attempt", "trial", "--workspace", workspace, "--input", filepath.Join(dir, folder), "--selection-sha256", pin)
+	run(true, "start", "qpdf", "--mode", "extend", "--workspace", workspace, "--input", filepath.Join(dir, folder))
 	snapshot := func() string {
 		h := sha256.New()
 		if err := filepath.WalkDir(workspace, func(path string, d fs.DirEntry, err error) error {
@@ -120,28 +118,6 @@ owner='writer'
 	put("trial/evidence/live/"+digest+".json", data)
 	if run(true, args...) != initial {
 		t.Fatal("duplicate receipt earned credit")
-	}
-	// Replaying an unfinished attempt outside a clean checkout retains open findings and round numbers.
-	owner, err := os.ReadFile(filepath.Join(workspace, ".owner.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	rev := strings.Repeat("a", 40)
-	event := review.Event{Attempt: "trial", SelectionSHA256: pin, Author: "author", Coordinator: "coordinator", Revision: rev, Review: &review.Diff{TestedRevision: rev, Verdict: "reject", Findings: map[string]review.Finding{"check access": {Kind: "should"}}, Checks: map[string]string{"describe": "pass", "doctor": "pass", "dry-run": "pass", "live": "pass", "check": "pass"}}}
-	var log string
-	for i, scope := range []string{"full", "follow-up"} {
-		event.Round, event.Session, event.Review.Scope = i+1, scope, scope
-		line, _ := json.Marshal(event)
-		log += string(line) + "\n"
-	}
-	put("trial/review.jsonl", log)
-	put("trial/review.head", fmt.Sprintf("%x\n", sha256.Sum256(append(owner, log...))))
-	if got := run(true, args...); !strings.Contains(got, `"review_round":2`) || !strings.Contains(got, `"findings":["check access"]`) {
-		t.Fatal(got)
-	}
-	put("trial/review.head", "invalid")
-	if got := run(false, args...); !strings.Contains(got, "review.head") {
-		t.Fatal(got)
 	}
 	put("trial/records/progress.toml", strings.Replace(progress, "owner='human'", "owner=27", 1))
 	diagnostic := run(false, args...)

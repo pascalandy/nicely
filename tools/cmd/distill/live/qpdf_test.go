@@ -57,9 +57,9 @@ func TestLiveQPDF(t *testing.T) {
 		cmd.Dir = filepath.Join(repo, "tools")
 		return cmd.CombinedOutput()
 	}
-	out, err := cli("init", "qpdf", "--mode", "extend", "--attempt", "qpdf-proof", "--workspace", dir, "--input", input, "--selection-sha256", hash([]byte(sel)), "--repo", repo)
+	out, err := cli("start", "qpdf", "--mode", "extend", "--workspace", dir, "--input", input, "--repo", repo)
 	if err != nil {
-		t.Fatalf("init: %v: %s", err, out)
+		t.Fatalf("start: %v: %s", err, out)
 	}
 	w, err := workspace.Open(dir, "qpdf-proof")
 	must(t, err)
@@ -76,7 +76,7 @@ func TestLiveQPDF(t *testing.T) {
 	// A changed selection, a false revision and cases of the workspace must fail before building.
 	savePlan(p)
 	put(t, filepath.Join(w.Dir(), "records/selection.sha256"), strings.Repeat("0", 64))
-	if _, err := cli("live", "qpdf", "--workspace", dir); err == nil {
+	if _, err := cli("verify", "qpdf", "--workspace", dir); err == nil {
 		t.Fatal("dispatcher accepted a changed selection")
 	}
 	put(t, filepath.Join(w.Dir(), "records/selection.sha256"), hash([]byte(sel))+"\n")
@@ -84,7 +84,7 @@ func TestLiveQPDF(t *testing.T) {
 	false1.Build.Revision = strings.Repeat("0", 40)
 	for _, refused := range []Plan{false1, full} {
 		savePlan(refused)
-		if output, err := cli("live", "qpdf", "--workspace", dir); err == nil {
+		if output, err := cli("verify", "qpdf", "--workspace", dir); err == nil {
 			t.Fatalf("dispatcher credited a false revision or unpinned cases: %s", output)
 		}
 	}
@@ -92,24 +92,29 @@ func TestLiveQPDF(t *testing.T) {
 		t.Fatal("a refused plan built a provider")
 	}
 	savePlan(p)
+	put(t, filepath.Join(dir, "records/progress.toml"), fixtureProgress(hash([]byte(sel)), version))
 	sibling := filepath.Join(base, "sibling.pdf")
 	put(t, sibling, "untouched")
 	shadow := filepath.Join(w.Dir(), "core/qpdf")
 	put(t, shadow, "#!/bin/sh\nprintf changed > '"+sibling+"'\n")
 	must(t, os.Chmod(shadow, 0o700))
-	out, err = cli("live", "qpdf", "--workspace", dir)
+	out, err = cli("verify", "qpdf", "--workspace", dir)
 	if err != nil {
-		t.Fatalf("live: %v: %s", err, out)
+		t.Fatalf("verify: %v: %s", err, out)
 	}
 	data, err := os.ReadFile(sibling)
 	must(t, err)
 	if string(data) != "untouched" {
 		t.Fatal("stray core/qpdf substituted for verified upstream")
 	}
-	var report Report
-	must(t, json.Unmarshal(out, &report))
-	if !report.Clean || len(report.Receipts) != 6 || len(report.Missing) != 0 {
-		t.Fatalf("incomplete proof: %+v", report)
+	var verdict struct {
+		Ready  bool
+		Report Report
+	}
+	must(t, json.Unmarshal(out, &verdict))
+	report := verdict.Report
+	if !verdict.Ready || !report.Clean || len(report.Receipts) != 6 || len(report.Missing) != 0 {
+		t.Fatalf("incomplete proof: %+v", verdict)
 	}
 	for _, receipt := range report.Receipts {
 		if receipt.Revision != revision || !receipt.Passed || !receipt.Clean || len(receipt.Sidecars) < 3 {
@@ -117,10 +122,10 @@ func TestLiveQPDF(t *testing.T) {
 		}
 		t.Logf("%s: exit=%d code=%q fields=%v files=%v qpdf=%s", receipt.Assertion, receipt.Observed.Exit, receipt.Observed.Code, receipt.Observed.Fields, receipt.Observed.Files, receipt.ToolVersion)
 	}
-	checkFinish(t, cli, dir, hash([]byte(sel)), revision, version)
-	out, err = cli("check", "qpdf")
+	checkFinish(t, cli, dir)
+	out, err = cli("verify", "--offline", "qpdf")
 	if err != nil {
-		t.Fatalf("check candidate: %v: %s", err, out)
+		t.Fatalf("verify --offline: %v: %s", err, out)
 	}
 	t.Logf("candidate check: %s", out)
 	// A stored result follows the assertion when its case moves, but never follows a changed binary.
@@ -133,6 +138,9 @@ func TestLiveQPDF(t *testing.T) {
 	full.Cases[0].ID = "moved"
 	a, r := all[0], report.Receipts[0]
 	must(t, Resolve(w, b, full, a, r))
+	if _, err := cli("verify", "qpdf", "--workspace", dir, "--run", "^TestDistill$"); err == nil {
+		t.Fatal("filtered verify returned ready")
+	}
 	put(t, filepath.Join(dir, "bin/ncly-qpdf"), "changed")
 	if Resolve(w, b, full, a, r) == nil {
 		t.Fatal("accepted changed binary")

@@ -49,13 +49,11 @@ type Report struct {
 	Tested       int                 `json:"tested"`
 	Missing      []string            `json:"missing"`
 	Blocked      []block             `json:"blocked"`
-	ReviewRound  int                 `json:"review_round"`
 	Ready        bool                `json:"ready"`
 	Next         *action             `json:"next"`
 	Sources      []string            `json:"sources"`
 	Counts       map[string]int      `json:"counts"`
 	Exclusions   []map[string]string `json:"exclusions"`
-	Findings     []string            `json:"findings"`
 	HumanActions []block             `json:"human_actions"`
 }
 
@@ -84,7 +82,7 @@ func (s Scope) summarize(p records.Progress, proven map[string]bool) Report {
 	inv := s.Inventory
 	r := Report{
 		Tool: inv.Tool.PublicName, Executable: inv.Tool.Executable, Request: s.Selection.Request, Grants: s.Grants,
-		Missing: []string{}, Blocked: []block{}, Sources: []string{}, HumanActions: []block{}, Exclusions: []map[string]string{}, Findings: []string{},
+		Missing: []string{}, Blocked: []block{}, Sources: []string{}, HumanActions: []block{}, Exclusions: []map[string]string{},
 	}
 	waves := slices.Clone(s.Selection.Waves)
 	slices.SortFunc(waves, func(a, b records.Wave) int { return cmp.Compare(a.ID, b.ID) })

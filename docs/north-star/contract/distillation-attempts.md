@@ -6,11 +6,11 @@ The [owned-run contract](owned-runs.md) defines the environment profiles that ve
 ## Identity and restart
 
 An attempt has a stable ID, an absolute workspace path, one tool identity, and one frozen job selection.
-The ID binds its disposable target, build, permission record, evidence, and review history to that workspace.
+The ID binds its disposable target, build, permission record, and evidence to that workspace.
 An attempt ID is distinct from a [command run ID](run-ids.md).
 
 A restart opens the saved attempt by its ID and validates its workspace, tool, selection, and target before effects.
-It retains the original ID, grants, evidence, and review counter.
+It retains the original ID, grants, and evidence.
 A different tool, selection, or workspace cannot reuse that identity.
 A conflict stops the restart without a new build, job, or cleanup.
 Missing or unverifiable state blocks resumption instead of adopting files from another attempt.
@@ -24,25 +24,23 @@ A restart never broadens a grant from the caller's environment or an earlier pro
 | Event | Identity | Paths and retained state |
 |---|---|---|
 | Start `attempt-a` for tool `example`, selection `inspect` | New `attempt-a` | New workspace, target, build, and denied grants |
-| Restart `attempt-a` with the same bindings | Original `attempt-a` | Original workspace, target, grants, evidence, and review counter |
+| Restart `attempt-a` with the same bindings | Original `attempt-a` | Original workspace, target, grants, and evidence |
 | Start the same tool and selection in parallel | New `attempt-b` | Separate workspace, target, build, and denied grants |
 | Restart `attempt-a` for another tool or selection | Refused | Original state remains unchanged |
 
 ## Start or restart an attempt
 
 Run the repository recipe from your checkout.
-Prepare the [inventory, selection and saved sources](distillation-records.md#offline-validation) in one input folder.
+Prepare the [inventory, selection, and saved sources](distillation-records.md#offline-validation) in one input folder.
 Set `input` to its absolute path.
-For a clear new request without a pin, follow [Initialize from a request](distillation-request.md).
-For a previously approved selection, set `pin` to its independently retained SHA-256.
+`--jobs` defaults to `all` for new attempts; pass `--jobs "<scope>"` for a narrower selection.
 Set `parent` to an existing directory outside other attempts.
-The final component of the new workspace must equal the attempt ID.
+The final component of the new workspace becomes the default attempt ID.
 
 ```sh
 workspace="$(cd "$parent" && pwd -P)/jq-first"
-just distill init jq --mode new --attempt jq-first --workspace "$workspace" \
-  --input "$input" --selection-sha256 "$pin"
-just distill init jq --mode restart --attempt jq-first --workspace "$workspace"
+just distill start jq --workspace "$workspace" --input "$input"
+just distill start jq --mode restart --workspace "$workspace"
 ```
 
 `new` rejects a registered provider before creating the workspace.

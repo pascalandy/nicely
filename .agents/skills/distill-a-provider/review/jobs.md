@@ -1,6 +1,6 @@
 # Coverage
 
-This file holds section 0 of the [provider review](../review.md). Its checks read `$P/progress.toml`, which `providers/skill/nicely-provider/progress.md` defines.
+This file holds section 0 of the [provider review](../review.md). Its checks read `$P/progress.toml`, which `.agents/skills/distill-a-provider/progress.md` defines.
 
 Versioned records follow [Distillation records](../../../../docs/north-star/contract/distillation-records.md).
 The repository's `tools/cmd/distill/records` package validates their TOML types, status fields, wave identities, and gap names offline.
@@ -9,8 +9,8 @@ The manual queries below apply to legacy records only. They do not establish app
 
 For versioned records, run these checks:
 
-- **The records pass their commands.** Run `just distill check <tool>` and `just distill status <tool> --workspace <dir>`. The status command only reads the workspace
-- **The records match the workspace.** Expect the candidate inventory, selection and saved sources to match the workspace byte for byte. When the coordinator recorded an [independent match](../../../../docs/north-star/contract/distillation-request.md#independent-match) of those bytes, that match already compared their meaning. Otherwise, compare the inventory with saved sources and the selection with the human decision
+- **The records pass their commands.** Run `just distill verify --offline <tool>` and `just distill status <tool> --workspace <dir>`. The status command only reads the workspace
+- **The records match the workspace.** Expect the candidate inventory, selection, and saved sources to match the workspace byte for byte. Compare the inventory with saved sources and the selection with the user request
 - **Each selected ID has a receipt.** Check every selected ID against current receipts, including earlier waves and internal jobs
 
 Stop here for versioned records. The sections below apply to legacy records only. Skip them, and leave them out of the unfinished list.
@@ -37,7 +37,7 @@ A command that prints a line found a hit. A `jq` or `yq` command that fails is a
   ```
 
 - **Each row holds what its status asks.** Run `jq -r '.jobs[] | select((.status == "tested" and ((.evidence // "") == "" or (.tool_version // "") == "" or has("last_failure"))) or (.status == "blocked" and (.last_failure // "") == "") or ((.status | IN("implemented","tested","blocked")) and ((.owner // "") == "" or (has("wave") | not))) or (.status == "out-of-scope" and (.reason | IN("deprecated","duplicate","interactive","tool-upkeep","excluded-by-human") | not)) or (.reason == "excluded-by-human" and (.quote // "") == "") or (.class == "command" and (.status | IN("implemented","tested")) and (.command // "") == "") or (.class == "internal" and (.use // "") == "") or (has("gap") and (if .gap == "prompt" then (.status != "out-of-scope" or .reason != "interactive") else (.status != "blocked" or (.gap | IN("no-machine-output","exit-lies","create-repeats","no-finish-check","late-job","self-update","rate-limit","out-of-credit","partial-batch") | not)) end))) | .id' $T/progress.json`. Expect no output. Then read each `blocked` row. Expect the exact error, or the missing access or sandbox, in `last_failure`
-- **The record follows the current skill.** Compare `jq -r .skill $T/progress.json` with `git log -1 --format=%H -- providers/skill/nicely-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
+- **The record follows the current skill.** Compare `jq -r .skill $T/progress.json` with `git log -1 --format=%H -- .agents/skills/distill-a-provider`. Expect the same SHA. For a newer skill, the author reads it again and adds the rows that it asks for
 
 ## Each job has one row
 

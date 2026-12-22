@@ -96,8 +96,8 @@ Issues and pull requests are welcome.
 Read [AGENTS.md](AGENTS.md) for repository workflow and checks. See the [project plan](plan/01-project.md) for active waves.
 
 To contribute an official provider, start with the [request](docs/official-provider.md#the-prompt).
-Authors follow the [eight steps](providers/skill/nicely-provider/SKILL.md) and [check their work](docs/official-provider.md#check-the-work-at-each-step).
-Reviewers use the [independent review checklist](providers/skill/nicely-provider/review.md).
+Authors follow the [distillation skill](.agents/skills/distill-a-provider/SKILL.md) and [check their work](docs/official-provider.md#check-the-work-at-each-step).
+Reviewers use the [review checklist](.agents/skills/distill-a-provider/review.md).
 
 ## License
 

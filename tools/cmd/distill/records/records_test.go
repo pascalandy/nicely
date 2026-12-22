@@ -127,7 +127,7 @@ func TestSelectionWaveIdentity(t *testing.T) {
 }
 
 func TestGapVocabularyMatchesContract(t *testing.T) {
-	data, err := os.ReadFile("../../../../providers/skill/nicely-provider/gaps.md")
+	data, err := os.ReadFile("../../../../.agents/skills/distill-a-provider/gaps.md")
 	if err != nil {
 		t.Fatal(err)
 	}

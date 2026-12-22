@@ -9,13 +9,10 @@ import (
 	"io"
 	"os"
 	"slices"
-	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/finish"
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
-	"github.com/pascalandy/nicely/tools/cmd/distill/review"
-	"github.com/pascalandy/nicely/tools/cmd/distill/state"
 )
 
 func (s Scope) Write(dir string, out io.Writer) error {
@@ -47,9 +44,7 @@ func (s Scope) Write(dir string, out io.Writer) error {
 	}
 	defer func() { _ = owned.Close() }()
 	r := s.summarize(p, s.proven(owned))
-	if err := s.verdict(owned, &r); err != nil {
-		return err
-	}
+	r.choose(func() error { return finish.Check(s.Workspace, s.Binding, s.Plan, s.Frozen) })
 	return json.NewEncoder(out).Encode(r)
 }
 
@@ -105,79 +100,14 @@ func credit(required map[string][]string, cases []live.Case, passed map[string]b
 	return proven
 }
 
-func (s Scope) verdict(root *os.Root, r *Report) error {
-	if _, err := root.Lstat("review.jsonl"); errors.Is(err, os.ErrNotExist) && r.Next != nil {
-		if _, err := root.Lstat("review.head"); errors.Is(err, os.ErrNotExist) {
-			return nil
-		}
+func (r *Report) choose(verify func() error) {
+	if r.Next != nil {
+		return
 	}
-	b := review.Binding{Attempt: s.Binding.Attempt, SelectionSHA256: s.Binding.SelectionSHA256, Repository: s.Binding.Repository}
-	checks, err := review.Check(s.Workspace, b, nil)
-	// History validation precedes the checkout check. A dirty checkout cannot grant approval but must retain the round count.
-	if err != nil {
-		switch err.Error() {
-		case "review requires a local Git checkout and commit", "dirty or unverifiable checkout. Commit all edits before review":
-		default:
-			return err
-		}
+	if err := verify(); err != nil {
+		r.Phase, r.Next = "verifying", &action{Action: "run-verify"}
+		r.Blocked = append(r.Blocked, block{"", "verification", "agent", "Run just distill verify and correct the reported prerequisite."})
+		return
 	}
-	log, readErr := root.ReadFile("review.jsonl")
-	if readErr != nil && !errors.Is(readErr, os.ErrNotExist) {
-		return fmt.Errorf("restore review.jsonl")
-	}
-	var last review.Event
-	var authorized string
-	for line := range bytes.Lines(log) {
-		var event review.Event
-		if err := json.Unmarshal(line, &event); err != nil {
-			return err
-		}
-		if event.Review != nil {
-			last, authorized = event, ""
-		} else if event.Extension != nil {
-			authorized = event.Revision
-		}
-	}
-	r.ReviewRound = last.Round
-	if err == nil && checks.Rounds != r.ReviewRound {
-		return fmt.Errorf("review history changed, repeat status")
-	}
-	if last.Review != nil {
-		for key, f := range last.Review.Findings {
-			if strings.TrimSpace(f.Resolution) == "" {
-				r.Findings = append(r.Findings, key)
-			}
-		}
-		slices.Sort(r.Findings)
-	}
-	r.choose(last, checks, authorized, err, func() error { return finish.Check(s.Workspace, s.Binding, s.Plan, s.Frozen) })
-	return nil
-}
-
-func (r *Report) choose(last review.Event, checks review.Result, authorized string, err error, verify func() error) {
-	switch {
-	case !state.CanReview(last.Round, last.Round+1) && checks.ApprovedRevision == "":
-		r.Phase, r.Next, r.Sources = "stopped", &action{Action: "stop"}, []string{}
-	case r.Next != nil:
-	case err == nil && checks.ExtensionFor != 0 && authorized != checks.Revision:
-		r.Phase, r.Next = "blocked", &action{Action: "restore-authorized-revision"}
-		r.Blocked = append(r.Blocked, block{"", "stale-extension", "coordinator", "Restore revision " + authorized + " before assigning a reviewer."})
-	case len(r.Findings) > 0 && (err != nil || last.Revision == checks.Revision):
-		r.Phase, r.Next = "reviewing", &action{Action: "resolve-findings"}
-	default:
-		failure := verify()
-		switch {
-		case failure == nil:
-			r.Phase, r.Ready = "ready", true
-		case err != nil || failure.Error() != checks.Diagnostic:
-			r.Phase, r.Next = "verifying", &action{Action: "check-verification"}
-			r.Blocked = append(r.Blocked, block{"", "verification", "agent", "Run distill finish and correct the reported prerequisite."})
-		case !state.CanReview(last.Round, checks.ExtensionFor):
-			r.Phase, r.Next = "blocked", &action{Action: "authorize-review"}
-			r.Blocked = append(r.Blocked, block{"", "review-limit", "coordinator", "Authorize another review round."})
-		default:
-			r.Phase, r.Next = "blocked", &action{Action: "assign-reviewer"}
-			r.Blocked = append(r.Blocked, block{"", "missing-reviewer", "coordinator", "Assign a fresh independent reviewer."})
-		}
-	}
+	r.Phase, r.Ready = "ready", true
 }

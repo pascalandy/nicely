@@ -28,7 +28,7 @@ docs-audit:
 install *names:
     @exec bash scripts/install.sh "$@"
 
-# Check provider records offline with just distill check <tool|--all>
+# Manage provider distillation with just distill start|status|verify
 [group('checks')]
 [positional-arguments]
 distill +args:

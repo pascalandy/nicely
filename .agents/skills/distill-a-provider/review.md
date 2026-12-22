@@ -1,8 +1,8 @@
 # Provider review
 
-Use a fresh independent reviewer for each round. Follow [review events](../../../docs/north-star/contract/distillation-verdict.md#review-events).
-Review the full request first, then corrections, open findings and affected checks.
-Verify the tested revision, approved selection, grants, owned environment and build fingerprints before executing anything.
+Use this checklist when reviewing an official provider candidate. The user or harness chooses the reviewer and review cadence.
+Review the full request first, then corrections, open findings, and affected checks.
+Verify the tested revision, frozen selection, grants, owned environment, and build fingerprints before executing anything.
 Keep all effects inside the authorized scope. Never publish or install permanently during review.
 In a first review, execute every check that applies, in your session, on the revision under review. A check that does not apply is not required.
 End the report with `Unfinished required checks:`. Under it, name each required check that you did not finish by its bold title and reason, or write `None`.

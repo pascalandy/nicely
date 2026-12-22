@@ -91,7 +91,7 @@ func treeInit(t *testing.T, dir string) map[string]string {
 func TestInitUserPath(t *testing.T) {
 	repo, o := initFixture(t, "jq", "jq")
 	out, diagnostic := new(bytes.Buffer), new(bytes.Buffer)
-	args := []string{"init", "jq", "--mode", "new", "--attempt", o.ID, "--workspace", o.Workspace, "--input", o.Input, "--selection-sha256", o.SelectionSHA256, "--repo", repo}
+	args := []string{"start", "jq", "--mode", "new", "--attempt", o.ID, "--workspace", o.Workspace, "--input", o.Input, "--jobs", "Inspect and work locally", "--repo", repo}
 	if code := run(args, out, diagnostic); code != 0 {
 		t.Fatalf("new exit %d: %s", code, diagnostic)
 	}
@@ -118,6 +118,7 @@ func TestInitUserPath(t *testing.T) {
 		func(o *InitOptions) { o.SelectionSHA256 = strings.Repeat("a", 64) },
 		func(o *InitOptions) { o.Grants = &access.Grants{Dependencies: true} },
 		func(o *InitOptions) { o.Input = "/other" },
+		func(o *InitOptions) { o.Jobs = "all" },
 	} {
 		bad := restart
 		modify(&bad)
@@ -137,7 +138,7 @@ func TestInitUserPath(t *testing.T) {
 }
 
 func TestInitCollisionsAndOfflinePreflight(t *testing.T) {
-	for _, scenario := range []string{"provider", "registered", "alias", "mode", "input", "pin", "source", "progress", "workspace", "symlink"} {
+	for _, scenario := range []string{"provider", "registered", "alias", "mode", "input", "pin", "jobs", "source", "progress", "workspace", "symlink"} {
 		t.Run(scenario, func(t *testing.T) {
 			repo, o := initFixture(t, "jq", "jq")
 			tool := "jq"
@@ -160,6 +161,8 @@ func TestInitCollisionsAndOfflinePreflight(t *testing.T) {
 				o.Input = "/absent"
 			case "pin":
 				o.SelectionSHA256 = strings.Repeat("a", 64)
+			case "jobs":
+				o.Jobs = "all"
 			case "source":
 				putInit(t, filepath.Join(o.Input, "source.txt"), "changed")
 			case "progress":
