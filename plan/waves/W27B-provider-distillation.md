@@ -1,8 +1,8 @@
 ---
 id: W27B
 project: NCLY
-status: ready
-active: true
+status: done
+active: false
 label: wave:W27B
 skill_version: "4.6.0"
 executor: agent
@@ -21,11 +21,11 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 ## Exit criteria
 
-- [ ] **SC7 · FR-17** Le contrôle hors ligne valide les sept registres migrés. Il refuse une vague en double, un type invalide et la perte d'un job demandé, même interne. Le cas qpdf de [D006](../decisions.md#d006-insert-w27b-before-expanding-the-provider-catalog) signale le job manquant sur 67
-- [ ] **SC8 · FR-18** Deux tentatives simultanées du même outil vérifient chacune leur binaire et nettoient leur seule cible. Aucun essai ne modifie l'installation courante ou ne dépasse les permissions accordées
-- [ ] **SC9 · FR-19** Le verdict calculé `ready` exige une preuve valide pour chaque job choisi et chaque vague antérieure, une cible propre et une revue indépendante favorable sur la révision courante. Les tests de transitions couvrent le [budget de revue](../decisions.md#d007-bound-the-review-of-one-distillation-attempt). La publication exige un accord distinct
-- [ ] **SC10 · FR-20** Le [prompt](../../docs/official-provider.md#the-prompt) et le [skill](../../.agents/skills/distill-a-provider/SKILL.md) donnent le même périmètre, les mêmes permissions et la même prochaine action à demande identique. Après interruption ou changement de version, les preuves encore valides restent utilisables
-- [ ] **SC11 · NFR-06** Le [banc d'essai sur cinq CLI](../qa.md#provider-distillation) atteint son seuil d'autonomie sans faux succès ni dépassement des permissions. Le rapport distingue les coûts de distillation, de revue, de coordination et de QA
+- [x] **SC7 · FR-17** Le contrôle hors ligne valide les sept registres migrés. Il refuse une vague en double, un type invalide et la perte d'un job demandé, même interne. Le cas qpdf de [D006](../decisions.md#d006-insert-w27b-before-expanding-the-provider-catalog) signale le job manquant sur 67 (QA acceptée : `E09-QA2` `#648`)
+- [x] **SC8 · FR-18** Deux tentatives simultanées du même outil vérifient chacune leur binaire et nettoient leur seule cible. Aucun essai ne modifie l'installation courante ou ne dépasse les permissions accordées (QA acceptée : `E10-QA2` `#651`)
+- [x] **SC9 · FR-19** Le verdict calculé `ready` exige une preuve valide pour chaque job choisi et chaque vague antérieure, une cible propre et une revue indépendante favorable sur la révision courante. Les tests de transitions couvrent le [budget de revue](../decisions.md#d007-bound-the-review-of-one-distillation-attempt). La publication exige un accord distinct (QA acceptée : `E11-QA2` `#660`)
+- [ ] **SC10 · FR-20** *(dispense PM [D011](../decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation))* `E12-T01` à `E12-T07` livrés ; `E12-T08` (`#667`) et `E12-QA2` (`#668`) sont remplacés par l'unification du skill et le passage à `start|status|verify`
+- [ ] **SC11 · NFR-06** *(retiré par [D011](../decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation))* Le banc synthétique de 15 essais Haiku/Terra (`D010`, `E13-T05` `#669`, `E13-QA2` `#670`) est abandonné au profit d'une refonte `sdk/` et d'observations sur de vraies PR dans `nicely-research`
 
 ## Epics
 
@@ -1067,7 +1067,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E12-T07: Align the construction skill, prompt and review checklist → #666
 
-- Kind: feature · Executor: agent · State: todo
+- Kind: feature · Executor: agent · State: done
 - Today: The prompt installs twice. The checklist expects registration before the skill prepares it.
 - After: Both entry points use eight short steps and the same checks. Each step links only its required inputs.
 - Traces: [Design](../provider-distillation.md#agent-interface), [QA](../qa.md#provider-distillation), SC10, FR-20
@@ -1113,7 +1113,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E12-T08: Make the new journey repeatable from a clean checkout → #667
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: dropped (superseded by D011)
 - Today: The verification map covers installation from a template. It lacks the official author journey.
 - After: The updated verify-nicely map covers an isolated first use, refusal, recovery, evidence and cleanup.
 - Traces: [Design](../provider-distillation.md#agent-interface), [QA](../qa.md#provider-distillation), SC10, FR-20
@@ -1147,7 +1147,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E12-QA2: QA: Give a small agent one reliable next action → #668
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: dropped (superseded by D011) · Verdict: —
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: The entry skill, prompt and manual checks can lead to different decisions. A changed tool can leave stale proofs. Both entry points expose the same selection and permissions. The author can resume and update without losing verified work.
 - Traces: [Design](../provider-distillation.md#agent-interface), [QA](../qa.md#provider-distillation), SC10, FR-20
@@ -1370,7 +1370,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E13-T05: Qualify the complete author journey on the five tools → #669
 
-- Kind: chore · Executor: agent · State: todo
+- Kind: chore · Executor: agent · State: dropped (retired by D011)
 - Today: The reference runs exercised the tools only. There is no measured success rate for the completed skill.
 - After: A sanitized report for the pinned candidate records each trial and its independent result. It exposes every limit.
 - Traces: [Design](../provider-distillation.md#qualification), [QA](../qa.md#provider-distillation), SC11, NFR-06
@@ -1424,7 +1424,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### E13-QA2: QA: Measure whether small agents can complete the five CLI jobs → #670
 
-- Kind: qa · Executor: QA agent on the QA machine · State: todo · Verdict: —
+- Kind: qa · Executor: QA agent on the QA machine · State: dropped (retired by D011) · Verdict: —
 - Procedure: Read `$HOME/.claude/skills/rolling-wave-planning/references/qa-task.md` and follow every applicable step.
 - Context: Existing reports mix job and test counts. A shared checkout can reveal the answers or a previous implementation. A reproducible report counts all 15 trials, independent failures, extra reviews and cost by role.
 - Traces: [Design](../provider-distillation.md#qualification), [QA](../qa.md#provider-distillation), SC11, NFR-06
@@ -1470,7 +1470,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 
 #### W27B-DEMO: Demo: provider-distillation → #671
 
-- Kind: demo · Executor: agent · State: todo
+- Kind: demo · Executor: agent · State: dropped (superseded by D011)
 - Procedure: Read `$HOME/.codex/skills/rolling-wave-planning/references/demo-task.md` and follow every step.
 - Today: The qpdf wave can shrink from 67 to 66 jobs and still claim full coverage. Authors inspect the evidence by hand.
 - After:
@@ -1628,4 +1628,10 @@ Le PM a avancé W27B et suspendu W26 ([D008](../decisions.md#d008-prioritize-w27
 
 [D010](../decisions.md#d010-qualify-haiku-with-terra-on-five-tools) confie les revues des 15 essais à Terra. La campagne attend les preuves des cinq exercices et le contrôle du budget. Le pilote jq reste distinct.
 
+[D011](../decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation) clôt W27B sur l'acquis vérifié (`E09`, `E10`, `E11`, `E12-T01`–`T07`, `E13-T01`–`T04`), retire le banc synthétique Haiku/Terra (`#669`, `#670`) et remplace `#667`, `#668`, `#671` par la refonte `sdk/` + `just distill start|status|verify` + skill unifié.
+
 ## Learnings
+
+- Les 7 providers distillés dupliquent 8 079 lignes de plomberie Go (`exec`, prérequis, chemins, publication, erreurs, requêtes) ; la simplification du SDK passe avant toute campagne d'autonomie
+- Les règles de workflow et de revue (`--request`, budget de rondes D007) appartiennent à l'utilisateur ou à la couche d'observation `nicely-research`, pas au CLI de distillation du dépôt
+- L'éclatement du skill entre `providers/skill/nicely-provider/` (sans sous-fichiers embarqués) et `.agents/skills/distill-a-provider/` crée de la friction ; un seul dossier complet suffit

@@ -3,7 +3,7 @@
 ## Summary
 
 - [D003](decisions.md) regroupe les vagues de Nicely dans ce plan. Le [dossier d'affaires](00-business-case.md) couvre `W26` et `W27`. Chaque vague suivante cite ses sources
-- Priorité du PM ([D008](decisions.md#d008-prioritize-w27b-and-pause-w26)) : [W27B](waves/W27B-provider-distillation.md) devient active avant W26 et W27. [Dossier de conception](provider-distillation.md) · [Protocole de QA](qa.md#provider-distillation) · [Reprise de W26](waves/W26-local-logging-foundation.md#changes-since-original-plan)
+- Priorité du PM ([D011](decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation)) : [W27B](waves/W27B-provider-distillation.md) est close sur son acquis (`E09`–`E11`, `E12-T01`–`T07`, `E13-T01`–`T04`) et le banc synthétique Haiku/Terra (`D010`) est retiré. `W26` reste suspendue pendant la refonte `sdk/` + `just distill start|status|verify` + skill unifié. [Dossier de conception](provider-distillation.md) · [Protocole de QA](qa.md#provider-distillation) · [Reprise de W26](waves/W26-local-logging-foundation.md#changes-since-original-plan)
 - Critères de W27B : SC7 conserve la sélection des jobs, SC8 isole chaque tentative, SC9 exige des preuves actuelles, SC10 guide la reprise et SC11 mesure le coût et l'autonomie sur cinq CLI. [Critères de sortie](waves/W27B-provider-distillation.md#exit-criteria)
 - Objectif (`W26`–`W27`) : doter `ncly` d'une journalisation locale structurée (`log`) et d'une télémétrie produit sortante pseudonyme (`telemetry`) via un Worker Cloudflare Alchemy v2 vers PostHog Cloud US, sans ajouter aucune dépendance Go externe ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Parties prenantes : Pascal (PM et mainteneur), utilisateurs humains de `ncly`, agents IA opérant `ncly` en mode JSON ([BC §1](00-business-case.md#1-objectif-et-portée))
@@ -27,13 +27,13 @@ For epic closure, follow [verification.md](../docs/north-star/rules/verification
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E14, D011
+Next IDs: E14, D012
 
 ## Waves
 
 | ID | Name | Goal | Status | File |
 |---|---|---|---|---|
-| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel, puis mesurer l'autonomie de Haiku avec Terra en revue sur cinq CLI | ready (active) | [W27B](waves/W27B-provider-distillation.md) |
+| W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel (acquis livré ; banc synthétique retiré par [D011](decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation)) | done | [W27B](waves/W27B-provider-distillation.md) |
 | W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | planned | [W26](waves/W26-local-logging-foundation.md) |
 | W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | proposed | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |

@@ -57,7 +57,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
 The seven distilled CLI providers build with `just install` and pass offline Go tests.
-Their live end-to-end verification runs under active wave [W27B](plan/waves/W27B-provider-distillation.md).
+Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
 
 ## Keys

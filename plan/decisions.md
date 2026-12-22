@@ -100,3 +100,14 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
   3. Avant toute session, réserver son maximum dans le plafond commun de 3 000 000 de jetons. Arrêter si la consommation ou la borne ne peut être vérifiée. Compter les entrées et sorties de la distillation, des revues, de la coordination et de la QA
 - Why: Les deux lectures qpdf ne permettent de valider aucun des cinq exercices. Des essais prématurés mesureraient cette limite du vérificateur
 - Affects: [Mesure](qa.md#measurement), [qualification](waves/W27B-provider-distillation.md#epics) et QA finale de E13. Les résultats antérieurs restent distincts
+
+## D011: Close W27B and pivot to SDK plumbing and three-verb distillation
+
+- Date: 2026-12-22
+- Trigger: Le reality check et les essais sur `gzip` montrent que la plomberie Go répétée dans chaque provider (`8 079` lignes sur les sept providers) et la fragmentation du skill bloquent l'autonomie bien avant les modèles
+- Decision:
+  1. Clore [W27B](waves/W27B-provider-distillation.md) sur son acquis livré et accepté en QA : épopées `E09` (`#629`), `E10` (`#630`) et `E11` (`#631`), ainsi que `E12-T01` à `E12-T07` (`#666`) et `E13-T01` à `E13-T04` + `E13-QA1`
+  2. Retirer [D010](#d010-qualify-haiku-with-terra-on-five-tools) et le banc synthétique de 15 essais Haiku/Terra (`E13-T05` `#669`, `E13-QA2` `#670`, épopée `E13` `#633`). Remplacer `E12-T08` (`#667`), `E12-QA2` (`#668`), `E12` (`#632`) et `W27B-DEMO` (`#671`) par la refonte suivante
+  3. Enchaîner directement sur trois livrables ciblés avant de réactiver `W26` (`ncly log`) : (a) absorber la plomberie répétée dans `sdk/wrap`, `sdk/platform` et `sdk/providertest`, (b) simplifier `tools/cmd/distill` en trois verbes techniques (`start`, `status`, `verify`, avec `--offline`, `--jobs all` par défaut, sans `--request` ni `review`/D007) et réunir le skill dans `.agents/skills/distill-a-provider/`, (c) basculer `nicely-research` en couche d'observation optionnelle sur des distillations conservées menant à des PR officielles
+- Why: Brûler jusqu'à 3 000 000 de jetons sur 15 essais synthétiques avec l'ancien SDK mesurerait une architecture déjà condamnée. Les règles de workflow et de revue (`--request`, compteur de rondes D007) relèvent de l'utilisateur, pas de Nicely
+- Affects: [Projet](01-project.md#waves), [W27B](waves/W27B-provider-distillation.md), [D007](#d007-bound-the-review-of-one-distillation-attempt), [D010](#d010-qualify-haiku-with-terra-on-five-tools) et `W26` (qui reste suspendue le temps de la refonte)
