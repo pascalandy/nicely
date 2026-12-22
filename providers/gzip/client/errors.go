@@ -3,6 +3,7 @@ package client
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -12,6 +13,7 @@ const (
 	CodeFileNotFound     contract.Code = "GZIP_FILE_NOT_FOUND"
 	CodePermissionDenied contract.Code = "GZIP_PERMISSION_DENIED"
 	CodeInvalidArchive   contract.Code = "GZIP_INVALID_ARCHIVE"
+	CodeEmptyOutput      contract.Code = "GZIP_EMPTY_OUTPUT"
 	CodeOutputConflict   contract.Code = "GZIP_OUTPUT_CONFLICT"
 )
 
@@ -34,6 +36,14 @@ func (e *PermissionDeniedError) Error() string { return fmt.Sprintf("permission 
 type InvalidArchiveError struct{ Path string }
 
 func (e *InvalidArchiveError) Error() string { return fmt.Sprintf("invalid gzip archive: %s", e.Path) }
+
+// EmptyOutputError reports a valid archive whose decompressed output is empty,
+// which platform.FileOutput does not publish.
+type EmptyOutputError struct{ Path string }
+
+func (e *EmptyOutputError) Error() string {
+	return fmt.Sprintf("empty decompressed output: %s", e.Path)
+}
 
 // OverwriteRequiredError reports an occupied output path without authorization.
 type OverwriteRequiredError struct{ Path string }
@@ -81,7 +91,14 @@ var stderrRules = []struct {
 }
 
 func mapStderr(path string, stderr []byte) error {
-	lower := strings.ToLower(string(stderr))
+	msg := string(stderr)
+	if path != "" {
+		msg = strings.ReplaceAll(msg, path, "")
+		if base := filepath.Base(path); base != "" && base != "." {
+			msg = strings.ReplaceAll(msg, base, "")
+		}
+	}
+	lower := strings.ToLower(msg)
 	for _, rule := range stderrRules {
 		if strings.Contains(lower, rule.pattern) {
 			return rule.build(path)

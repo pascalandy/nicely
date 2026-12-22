@@ -2,6 +2,7 @@ package gzip
 
 import (
 	"bytes"
+	"encoding/json"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -182,5 +183,37 @@ func TestOwnCodesAndLocalizedOutput(t *testing.T) {
 		if v := reg.Decide(out); v.Lead != contract.Runtime || v.Exit != contract.ExitRuntime {
 			t.Fatalf("got %+v", v)
 		}
+	})
+
+	t.Run("empty archive list produces valid JSON", func(t *testing.T) {
+		installFakeGzip(t, `if [ "$1" = "--version" ]; then echo "gzip 1.15"; exit 0; fi
+printf "compressed uncompressed ratio uncompressed_name\n30 0 -Inf%% empty.txt\n"`)
+		out := handleList(t.Context(), provider.Call{Path: "gzip list", Args: []string{sample}, JSON: true, Printer: printer})
+		if len(out.Errors) != 0 {
+			t.Fatalf("unexpected errors: %+v", out.Errors)
+		}
+		if _, err := json.Marshal(out.Data); err != nil {
+			t.Fatalf("handleList data failed JSON encoding: %v", err)
+		}
+	})
+
+	t.Run("empty archive decompress maps to GZIP_EMPTY_OUTPUT", func(t *testing.T) {
+		installFakeGzip(t, `if [ "$1" = "--version" ]; then echo "gzip 1.15"; exit 0; fi; exit 0`)
+		out := handleDecompress(t.Context(), provider.Call{
+			Path: "gzip decompress", Args: []string{sample, filepath.Join(dir, "empty.out")}, JSON: true, Printer: printer,
+		})
+		if v := reg.Decide(out); v.Lead != client.CodeEmptyOutput || v.Exit != contract.ExitUsage {
+			t.Fatalf("got %+v", v)
+		}
+	})
+
+	t.Run("Apple gzip rejected in both run and dry-run", func(t *testing.T) {
+		installFakeGzip(t, `if [ "$1" = "--version" ]; then echo "Apple gzip 479.0.0.700.1"; exit 0; fi; exit 0`)
+		call := provider.Call{
+			Path:    "gzip compress",
+			Args:    []string{sample, filepath.Join(dir, "apple.gz")},
+			Printer: printer,
+		}
+		providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
 	})
 }

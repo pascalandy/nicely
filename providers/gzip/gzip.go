@@ -102,6 +102,10 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	if errors.As(err, &invalid) {
 		return fail(call, client.CodeInvalidArchive, "gzip.error.invalid_archive", "gzip.hint.invalid_archive", fields{"Path": display(invalid.Path)})
 	}
+	var empty *client.EmptyOutputError
+	if errors.As(err, &empty) {
+		return fail(call, client.CodeEmptyOutput, "gzip.error.empty_output", "gzip.hint.empty_output", fields{"Path": display(empty.Path)})
+	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
 		return fail(call, contract.ConfirmationRequired, "gzip.confirm.required", "gzip.confirm.hint", fields{"Path": display(overwrite.Path)})

@@ -155,7 +155,7 @@ exit 0
 		t.Fatalf("compress failed: %+v %v", res, err)
 	}
 	listed, err := c.List(t.Context(), provider.Call{Path: "gzip list", JSON: true, Printer: printer}, validGZ)
-	if err != nil || listed.CompressedBytes != 55 || listed.UncompressedBytes != 18 || listed.UncompressedName != "sample.txt" {
+	if err != nil || listed.CompressedBytes != 55 || listed.UncompressedBytes != 18 || listed.UncompressedName != "valid" {
 		t.Fatalf("list failed: %+v %v", listed, err)
 	}
 }

@@ -58,10 +58,11 @@ func isClientError(err error) bool {
 	var notFound *FileNotFoundError
 	var perm *PermissionDeniedError
 	var invalid *InvalidArchiveError
+	var empty *EmptyOutputError
 	var usage *UsageError
 	var runtimeErr *RuntimeError
 	return errors.As(err, &wrapErr) || errors.As(err, &notFound) || errors.As(err, &perm) ||
-		errors.As(err, &invalid) || errors.As(err, &usage) || errors.As(err, &runtimeErr)
+		errors.As(err, &invalid) || errors.As(err, &empty) || errors.As(err, &usage) || errors.As(err, &runtimeErr)
 }
 
 // Compress validates inputs, checks destination rules, and compresses input into output via FileOutput.
@@ -104,7 +105,7 @@ func (c Client) Compress(ctx context.Context, call provider.Call, req CompressRe
 		if isClientError(err) {
 			return CompressResult{}, err
 		}
-		return CompressResult{}, mapOutputError(req.Output, err)
+		return CompressResult{}, mapPublishError(req.Output, err)
 	}
 	result.BytesWritten = written
 	return result, nil
@@ -126,7 +127,17 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, req Decompre
 	args := []string{"-d", "-c", "--", platform.FileArg(req.Input)}
 	written, err := out.Publish(
 		func(stagePath string) error {
-			return c.runStream(ctx, call, req.Input, args, stagePath)
+			if err := c.runStream(ctx, call, req.Input, args, stagePath); err != nil {
+				return err
+			}
+			info, statErr := os.Stat(stagePath)
+			if statErr != nil {
+				return &RuntimeError{Err: statErr}
+			}
+			if info.Size() == 0 {
+				return &EmptyOutputError{Path: req.Input}
+			}
+			return nil
 		},
 		func(r io.Reader) error {
 			n, copyErr := io.Copy(io.Discard, r)
@@ -140,7 +151,7 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, req Decompre
 		if isClientError(err) {
 			return DecompressResult{}, err
 		}
-		return DecompressResult{}, mapOutputError(req.Output, err)
+		return DecompressResult{}, mapPublishError(req.Output, err)
 	}
 	result.BytesWritten = written
 	return result, nil

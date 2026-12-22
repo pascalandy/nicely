@@ -6,13 +6,16 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -48,8 +51,54 @@ func (c Client) program(input string, args []string, stdout io.Writer) wrap.Prog
 }
 
 func (c Client) checkPrereq(ctx context.Context, call provider.Call) error {
-	if _, problem := wrap.Check(ctx, call, c.program("", nil, nil)); problem != nil {
+	found, problem := wrap.Check(ctx, call, c.program("", nil, nil))
+	if problem != nil {
 		return &WrapOutcomeError{Outcome: *problem}
+	}
+	return checkGNUVariant(ctx, call, found.Path)
+}
+
+func checkGNUVariant(ctx context.Context, call provider.Call, binPath string) error {
+	var stdout, stderr runner.Capture
+	stdout.Limit, stderr.Limit = 4096, 4096
+	env := runner.Environ(os.Environ(), map[string]string{"LC_ALL": "C"})
+	res, err := runner.Run(ctx, runner.Program{
+		Path:             binPath,
+		Args:             []string{"--version"},
+		Env:              env,
+		Stdout:           &stdout,
+		Stderr:           &stderr,
+		Limit:            wrap.ProbeLimit,
+		KeepParentReaper: true,
+	})
+	if err != nil {
+		return &RuntimeError{Err: err}
+	}
+	if res.Signal != nil {
+		code := contract.Terminated
+		if res.Signal.String() == "interrupt" {
+			code = contract.Interrupted
+		}
+		return &WrapOutcomeError{Outcome: contract.Outcome{
+			Errors: []contract.Problem{{Code: code, Message: "Interrupted while checking gzip."}},
+		}}
+	}
+	probe := strings.ToLower(string(stdout.Bytes()) + "\n" + string(stderr.Bytes()))
+	if strings.Contains(probe, "apple gzip") {
+		msg := "Apple gzip is not supported because it lacks GNU gzip options such as --rsyncable."
+		hint := "brew install gzip"
+		if call.Printer != nil {
+			msg = call.Printer.T("gzip.error.apple_gzip")
+			hint = call.Printer.T("gzip.hint.apple_gzip")
+		}
+		return &WrapOutcomeError{Outcome: contract.Outcome{
+			Errors: []contract.Problem{{
+				Code:    contract.PrereqMissing,
+				Message: msg,
+				Hint:    hint,
+				Next:    []string{"brew", "install", "gzip"},
+			}},
+		}}
 	}
 	return nil
 }
@@ -90,14 +139,14 @@ func checkWriteTarget(input, output string, force bool) (platform.FileOutput, bo
 	}
 	out := platform.FileOutput{Path: output, Replace: force}
 	if err := out.Check(); err != nil {
-		return platform.FileOutput{}, false, mapOutputError(output, err)
+		return platform.FileOutput{}, false, mapCheckOutputError(output, err)
 	}
 	_, statErr := os.Lstat(output)
 	overwrite := statErr == nil && force
 	return out, overwrite, nil
 }
 
-func mapOutputError(path string, err error) error {
+func mapCheckOutputError(path string, err error) error {
 	switch {
 	case errors.Is(err, fs.ErrExist):
 		return &OverwriteRequiredError{Path: path}
@@ -107,6 +156,19 @@ func mapOutputError(path string, err error) error {
 		return &PermissionDeniedError{Path: path}
 	default:
 		return &UsageError{HintKey: "output", Detail: err.Error()}
+	}
+}
+
+func mapPublishError(path string, err error) error {
+	switch {
+	case errors.Is(err, fs.ErrExist):
+		return &OverwriteRequiredError{Path: path}
+	case errors.Is(err, platform.ErrOutputChanged):
+		return &OutputConflictError{Path: path}
+	case errors.Is(err, fs.ErrPermission):
+		return &PermissionDeniedError{Path: path}
+	default:
+		return &RuntimeError{Err: err}
 	}
 }
 
@@ -186,11 +248,32 @@ func parseListOutput(input string, stdout []byte) (ListResult, error) {
 	if err1 != nil || err2 != nil || !hasPct || err3 != nil || comp < 0 || uncomp < 0 {
 		return ListResult{}, &RuntimeError{Err: fmt.Errorf("invalid numeric columns in gzip -l")}
 	}
+	if uncomp == 0 {
+		ratio = 0
+	} else if math.IsNaN(ratio) || math.IsInf(ratio, 0) {
+		return ListResult{}, &RuntimeError{Err: fmt.Errorf("non-finite ratio in gzip -l")}
+	}
 	return ListResult{
 		Input:             input,
 		CompressedBytes:   comp,
 		UncompressedBytes: uncomp,
 		RatioPercent:      ratio,
-		UncompressedName:  strings.Join(fields[3:], " "),
+		UncompressedName:  deriveUncompressedName(input),
 	}, nil
+}
+
+func deriveUncompressedName(input string) string {
+	base := filepath.Base(input)
+	lower := strings.ToLower(base)
+	for _, ext := range []string{".tgz", ".taz"} {
+		if strings.HasSuffix(lower, ext) && len(base) > len(ext) {
+			return base[:len(base)-len(ext)] + ".tar"
+		}
+	}
+	for _, ext := range []string{".gz", "-gz", ".z", "-z", "_z"} {
+		if strings.HasSuffix(lower, ext) && len(base) > len(ext) {
+			return base[:len(base)-len(ext)]
+		}
+	}
+	return base
 }

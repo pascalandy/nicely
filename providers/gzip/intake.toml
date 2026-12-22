@@ -3,7 +3,7 @@
 
 [[facts]]
 kind = "sourced"
-statement = "Identity and installation: GNU gzip 1.15 ships executable gzip. Arch Linux provides it via sudo pacman -S gzip (core/gzip 1.15-1) and macOS via brew install gzip (plus BSD/Apple gzip ships with macOS)."
+statement = "Identity and installation: GNU gzip 1.15 ships executable gzip. Arch Linux provides it via sudo pacman -S gzip (core/gzip 1.15-1) and macOS via brew install gzip. Stock macOS Apple gzip lacks --rsyncable (exits 0 with empty output) and differs on -l ratios, so the client rejects Apple gzip with PREREQ_MISSING and next brew install gzip."
 source = "sources/gzip-help.txt and pacman -Si gzip"
 revision = "gzip 1.15"
 read = "gzip --version, gzip --help, and pacman -Si gzip"

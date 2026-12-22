@@ -132,6 +132,22 @@ other = "Invalid or corrupted gzip archive: {{.Path}}."
 description = "Hint for invalid gzip archive"
 other = "Supply a complete, valid gzip (.gz) file."
 
+["gzip.error.empty_output"]
+description = "Error when a gzip archive decompresses to zero bytes"
+other = "Archive {{.Path}} decompresses to an empty file, which ncly gzip cannot publish."
+
+["gzip.hint.empty_output"]
+description = "Hint for empty decompressed output"
+other = "Pass a non-empty archive, or extract zero-byte archives directly with gzip -d -c."
+
+["gzip.error.apple_gzip"]
+description = "Error when stock macOS Apple gzip is found instead of GNU gzip"
+other = "Apple gzip is not supported because it lacks GNU gzip options such as --rsyncable."
+
+["gzip.hint.apple_gzip"]
+description = "Hint to install GNU gzip via Homebrew"
+other = "brew install gzip"
+
 ["gzip.error.output_conflict"]
 description = "Error when authorized destination changed concurrently during publication"
 other = "Destination {{.Path}} changed during publication."

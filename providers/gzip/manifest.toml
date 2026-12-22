@@ -21,6 +21,12 @@ commands = ["gzip decompress", "gzip test", "gzip list"]
 modes = ["run"]
 
 [[errors]]
+code = "GZIP_EMPTY_OUTPUT"
+exit = 2
+commands = ["gzip decompress"]
+modes = ["run"]
+
+[[errors]]
 code = "GZIP_OUTPUT_CONFLICT"
 exit = 1
 commands = ["gzip compress", "gzip decompress"]
