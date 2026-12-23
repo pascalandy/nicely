@@ -49,7 +49,7 @@ Runnable commands support interactive forms in a terminal and structured JSON wi
 
 ## Languages
 
-`ncly` and its first-party providers speak nine languages: English, Canadian French, Spanish, Brazilian Portuguese, German, Italian, Turkish, Indonesian, and Russian.
+`ncly` and its first-party providers speak English, Canadian French, Spanish, Brazilian Portuguese, German, Italian, Turkish, Indonesian, Russian, Chinese in both scripts, Japanese, and Korean.
 `ncly` follows the language of your system. To choose another one, pass `--lang`, set `NCLY_LANG`, or set `lang` in the config:
 
 ```bash

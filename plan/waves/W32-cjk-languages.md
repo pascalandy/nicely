@@ -17,11 +17,11 @@ Livrer les quatre langues CJK du jeu de douze langues (`zh-Hans`, `zh-Hant`, `ja
 
 Les identifiants `AC` sont ceux que le PM a approuvés avec [D012](../decisions.md#d012-deliver-the-twelve-languages-before-w26-w27-w28-and-w30). Les règles de `W29` s'appliquent aux quatre langues.
 
-- [ ] **AC-02, AC-05** Core, le SDK et chaque provider officiel présent sur `main` au dernier rebase sont entièrement traduits en `zh-Hans`, `zh-Hant`, `ja` et `ko`. Le contrôle de release exige alors les 12 traductions de D012
-- [ ] **AC-06** `zh_TW` et `zh_HK` donnent le chinois traditionnel, `zh_CN` et `zh_SG` le chinois simplifié
-- [ ] **AC-07, AC-09** Les confirmations acceptent `y` et `yes` sans méthode de saisie, et `--json` reste invariant dans les 13 catalogues et en `en-XA`
-- [ ] **AC-10** Les colonnes de l'aide, de `doctor` et des tableaux ont la même largeur d'affichage en `ja`, `ko` et chinois. Des tests le prouvent sur `om1` et sur le Mini, avec une capture de chacun
-- [ ] **AC-11** Pour chaque langue, un agent qui ne l'a pas traduite donne un verdict écrit sans constat ouvert, contre le glossaire versionné
+- [x] **AC-02, AC-05** Core, le SDK et chaque provider officiel présent sur `main` au dernier rebase sont entièrement traduits en `zh-Hans`, `zh-Hant`, `ja` et `ko`. Le contrôle de release exige alors les 12 traductions de D012
+- [x] **AC-06** `zh_TW` et `zh_HK` donnent le chinois traditionnel, `zh_CN` et `zh_SG` le chinois simplifié
+- [x] **AC-07, AC-09** Les confirmations acceptent `y` et `yes` sans méthode de saisie, et `--json` reste invariant dans les 13 catalogues et en `en-XA`
+- [x] **AC-10** Les colonnes de l'aide, de `doctor` et des tableaux ont la même largeur d'affichage en `ja`, `ko` et chinois. Des tests le prouvent sur `om1` et sur le Mini, avec une capture de chacun
+- [x] **AC-11** Pour chaque langue, un agent qui ne l'a pas traduite donne un verdict écrit sans constat ouvert, contre le glossaire versionné
 - [ ] **AC-12** La PR est prête à fusionner : signoff et CI verts, vérification et revue indépendantes, README et contrat à jour
 
 ## Scope
@@ -43,28 +43,28 @@ Les identifiants `AC` sont ceux que le PM a approuvés avec [D012](../decisions.
 
 #### E16-T01: Translate the four languages
 
-- Kind: feature · Executor: agent · State: todo · Blocked by: E15-T01
+- Kind: feature · Executor: agent · State: done · Blocked by: E15-T01
 - After: Each catalog folder holds a complete file for `zh-Hans`, `zh-Hant`, `ja`, and `ko`. One agent translates one language.
 - Traces: AC-02, AC-05
 - Verify: The release check for the 12 translations.
 
 #### E16-T02: Prove script selection and double-width columns
 
-- Kind: test · Executor: agent · State: todo · Blocked by: E16-T01
+- Kind: test · Executor: agent · State: done · Blocked by: E16-T01
 - After: Tests cover the four Chinese regions and the columns of help, `doctor`, and tables, on Linux and macOS. One capture comes from each machine.
 - Traces: AC-06, AC-07, AC-09, AC-10
 - Verify: The language tests and the capture on `om1` and on the Mini.
 
 #### E16-T03: Review each language independently
 
-- Kind: chore · Executor: agent · State: todo · Blocked by: E16-T01
+- Kind: chore · Executor: agent · State: done · Blocked by: E16-T01
 - After: Each language has a written verdict without an open finding.
 - Traces: AC-11
 - Verify: The four verdicts in the PR.
 
 #### E16-T04: Prove, review, and sign off the pull requests
 
-- Kind: chore · Executor: agent · State: todo · Blocked by: E16-T02, E16-T03
+- Kind: chore · Executor: agent · State: ready
 - After: Each PR of the wave has a green signoff and CI, an independent verification, and an independent review. `README.md` and the contract match the delivered behavior.
 - Traces: AC-12
 - Verify: `just signoff-layers` for the stack, and the evidence quoted in each PR.
