@@ -23,6 +23,7 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 | Rule | Refuses | Use instead | Past mistake |
 |---|---|---|---|
 | `callerenv` | `os.Environ` or `syscall.Environ` in `sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, and their child packages, outside the exact allowed readers below | An [owned run](owned-runs.md) | The parent of 09809608 |
+| `catalogtext` | Hardcoded English prose, raw `err.Error()` values reaching human display sinks, and `i18n.OutsideError` on Nicely's own prose errors | `en.toml` with `Printer.T` or `Printer.N`, or `i18n.OutsideError` for outside errors | Uncataloged `UsageError.Detail` and raw `err.Error()` in providers and SDK |
 | `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` or `io.Discard` | One writer value for both streams | #564, at b01764a0 |
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
@@ -37,6 +38,16 @@ The allowed readers match the exact package and function; a child package never 
 `providertest/fake.run` prints environment names, never values, for its `env` action.
 A provider package is outside these SDK paths.
 A program that starts with no `Env` inherits the environment of the caller too, and the rule cannot see that.
+
+**catalogtext.** Hardcoded English prose and unmarked `err.Error()` calls bypass `en.toml`.
+They stay untranslated when another locale or `en-XA` is active.
+The rule checks `contract.Problem` fields, `sdk/tui` structs and renderers, Cobra descriptions, pflag usage strings, `provider.PrintLine`, human stream writes, and template data.
+It exports analysis facts for struct fields and function returns.
+Prose or raw `err.Error()` written in a `client` package is caught where a provider displays it.
+Passing Nicely's own `errors.New` or `fmt.Errorf` prose into `i18n.OutsideError` is also refused.
+Wrapped-tool output matching, `panic`, unshown internal errors, `ncly` command hints, and `cobra.CompDebug*` logs pass.
+Maintainer tools (`sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, `sdk/analysis`, `tools`) and `_test.go` files are exempt.
+Single lowercase technical words in stream writes or template data stay allowed and are verified with `--lang en-XA`.
 
 **sharedstream.** `os/exec` copies each stream of a child in its own goroutine, unless both fields hold one writer value.
 `sdk/runner` does the same.
