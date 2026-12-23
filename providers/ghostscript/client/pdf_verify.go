@@ -58,15 +58,7 @@ func verifyPDF(data []byte) error {
 		}
 		bodyStop = sxIdx
 	}
-	for key, off := range objs {
-		body, err := readPDFObjectBody(data, bodyStop, key, off)
-		if err != nil {
-			return err
-		}
-		if err := verifyPDFObjectStream(data, bodyStop, objs, key, body); err != nil {
-			return err
-		}
-	}
+	compressed := make(map[int][]byte)
 	for stmNum := range objStms {
 		stmKey := pdfObjKey{num: stmNum, gen: 0}
 		off, ok := objs[stmKey]
@@ -76,6 +68,22 @@ func verifyPDF(data []byte) error {
 		body, err := readPDFObjectBody(data, bodyStop, stmKey, off)
 		if err != nil || !pdfTypeObjStm.Match(body) {
 			return fmt.Errorf("PDF object %d is not a valid ObjStm", stmNum)
+		}
+		stmObjs, err := extractObjStmObjects(body)
+		if err != nil {
+			return err
+		}
+		for k, v := range stmObjs {
+			compressed[k] = v
+		}
+	}
+	for key, off := range objs {
+		body, err := readPDFObjectBody(data, bodyStop, key, off)
+		if err != nil {
+			return err
+		}
+		if err := verifyPDFObjectStream(data, bodyStop, objs, compressed, key, body); err != nil {
+			return err
 		}
 	}
 	return verifyPDFPageTree(data, bodyStop, objs, rootKey)

@@ -14,6 +14,8 @@ var (
 	pdfRefLengthInd = regexp.MustCompile(`/Length\s+(\d+)\s+(\d+)\s+R`)
 	pdfRefLengthDir = regexp.MustCompile(`/Length\s+(\d+)(?:\s|/|>|$)`)
 	pdfFilterFlate  = regexp.MustCompile(`/Filter\s*/FlateDecode(?:\s|/|>|$)`)
+	pdfRefObjStmN   = regexp.MustCompile(`/N\s+(\d+)`)
+	pdfRefObjStmFst = regexp.MustCompile(`/First\s+(\d+)`)
 )
 
 func readPDFObjectBody(data []byte, stop int, key pdfObjKey, off int) ([]byte, error) {
@@ -57,7 +59,78 @@ func findPDFStreamStart(body []byte) (int, int, bool) {
 	}
 }
 
-func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, body []byte) error {
+func extractObjStmObjects(body []byte) (map[int][]byte, error) {
+	dictEnd, payloadStart, hasStream := findPDFStreamStart(body)
+	if !hasStream {
+		return nil, fmt.Errorf("PDF ObjStm missing stream")
+	}
+	afterStream := body[payloadStart:]
+	endStream := bytes.LastIndex(afterStream, []byte("endstream"))
+	if endStream < 0 {
+		return nil, fmt.Errorf("PDF ObjStm missing endstream")
+	}
+	dict := string(body[:dictEnd])
+	raw := afterStream[:endStream]
+	payload := bytes.TrimRight(raw, "\r\n")
+	if m := pdfRefLengthDir.FindStringSubmatch(dict); len(m) == 2 {
+		want, _ := strconv.Atoi(m[1])
+		if !streamLengthMatches(raw, want) {
+			return nil, fmt.Errorf("PDF ObjStm length mismatch")
+		}
+		payload = raw[:want]
+	}
+	if pdfFilterFlate.MatchString(dict) {
+		zr, err := zlib.NewReader(bytes.NewReader(payload))
+		if err != nil {
+			return nil, fmt.Errorf("PDF ObjStm flate invalid: %w", err)
+		}
+		decoded, err := io.ReadAll(zr)
+		_ = zr.Close()
+		if err != nil {
+			return nil, fmt.Errorf("PDF ObjStm flate truncated: %w", err)
+		}
+		payload = decoded
+	}
+	nm := pdfRefObjStmN.FindStringSubmatch(dict)
+	fm := pdfRefObjStmFst.FindStringSubmatch(dict)
+	if len(nm) != 2 || len(fm) != 2 {
+		return nil, fmt.Errorf("PDF ObjStm missing /N or /First")
+	}
+	nObjs, _ := strconv.Atoi(nm[1])
+	first, _ := strconv.Atoi(fm[1])
+	if nObjs < 0 || first < 0 || first > len(payload) {
+		return nil, fmt.Errorf("PDF ObjStm invalid /N or /First")
+	}
+	fields := strings.Fields(string(payload[:first]))
+	if len(fields) < nObjs*2 {
+		return nil, fmt.Errorf("PDF ObjStm header truncated")
+	}
+	nums := make([]int, nObjs)
+	offs := make([]int, nObjs)
+	for i := range nObjs {
+		num, e1 := strconv.Atoi(fields[i*2])
+		off, e2 := strconv.Atoi(fields[i*2+1])
+		if e1 != nil || e2 != nil || off < 0 || first+off > len(payload) {
+			return nil, fmt.Errorf("PDF ObjStm entry %d invalid", i)
+		}
+		nums[i], offs[i] = num, off
+	}
+	out := make(map[int][]byte, nObjs)
+	for i := range nObjs {
+		start := first + offs[i]
+		end := len(payload)
+		if i+1 < nObjs {
+			end = first + offs[i+1]
+		}
+		if end < start {
+			return nil, fmt.Errorf("PDF ObjStm offsets out of order")
+		}
+		out[nums[i]] = payload[start:end]
+	}
+	return out, nil
+}
+
+func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, compressed map[int][]byte, key pdfObjKey, body []byte) error {
 	dictEnd, payloadStart, hasStream := findPDFStreamStart(body)
 	if !hasStream {
 		return nil
@@ -69,17 +142,14 @@ func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, key pd
 	}
 	raw := afterStream[:endStream]
 	dict := string(body[:dictEnd])
-	declaredLen, hasLen, err := resolvePDFLength(data, stop, objs, dict)
+	declaredLen, err := resolvePDFLength(data, stop, objs, compressed, dict)
 	if err != nil {
 		return err
 	}
-	payload := bytes.TrimRight(raw, "\r\n")
-	if hasLen {
-		if !streamLengthMatches(raw, declaredLen) {
-			return fmt.Errorf("PDF object %d stream length %d does not match /Length %d", key.num, len(raw), declaredLen)
-		}
-		payload = raw[:declaredLen]
+	if !streamLengthMatches(raw, declaredLen) {
+		return fmt.Errorf("PDF object %d stream length %d does not match /Length %d", key.num, len(raw), declaredLen)
 	}
+	payload := raw[:declaredLen]
 	if pdfFilterFlate.MatchString(dict) && !strings.Contains(dict, "/DecodeParms") {
 		zr, err := zlib.NewReader(bytes.NewReader(payload))
 		if err != nil {
@@ -94,30 +164,38 @@ func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, key pd
 	return nil
 }
 
-func resolvePDFLength(data []byte, stop int, objs map[pdfObjKey]int, dict string) (int, bool, error) {
+func resolvePDFLength(data []byte, stop int, objs map[pdfObjKey]int, compressed map[int][]byte, dict string) (int, error) {
 	if ind, err := parsePDFRef(pdfRefLengthInd, dict, "/Length"); err == nil {
-		off, ok := objs[ind]
-		if !ok {
-			return 0, false, nil
-		}
-		lenBody, err := readPDFObjectBody(data, stop, ind, off)
-		if err != nil {
-			return 0, false, err
+		var lenBody []byte
+		if off, ok := objs[ind]; ok {
+			b, err := readPDFObjectBody(data, stop, ind, off)
+			if err != nil {
+				return 0, err
+			}
+			lenBody = b
+		} else if ind.gen == 0 {
+			b, ok := compressed[ind.num]
+			if !ok {
+				return 0, fmt.Errorf("PDF indirect /Length %d not found", ind.num)
+			}
+			lenBody = b
+		} else {
+			return 0, fmt.Errorf("PDF indirect /Length %d %d not found", ind.num, ind.gen)
 		}
 		n, err := strconv.Atoi(strings.TrimSpace(string(lenBody)))
 		if err != nil || n < 0 {
-			return 0, false, fmt.Errorf("PDF indirect /Length %d invalid", ind.num)
+			return 0, fmt.Errorf("PDF indirect /Length %d invalid", ind.num)
 		}
-		return n, true, nil
+		return n, nil
 	}
 	if m := pdfRefLengthDir.FindStringSubmatch(dict); len(m) == 2 {
 		n, err := strconv.Atoi(m[1])
 		if err != nil || n < 0 {
-			return 0, false, fmt.Errorf("PDF direct /Length invalid")
+			return 0, fmt.Errorf("PDF direct /Length invalid")
 		}
-		return n, true, nil
+		return n, nil
 	}
-	return 0, false, fmt.Errorf("PDF stream missing /Length")
+	return 0, fmt.Errorf("PDF stream missing /Length")
 }
 
 func streamLengthMatches(raw []byte, want int) bool {

@@ -158,3 +158,60 @@ func TestValidateReportsCleanRunAndWritesNothing(t *testing.T) {
 		t.Fatalf("validate wrote files: %v", entries)
 	}
 }
+
+func TestRewritePreservesOccupiedTargetOnUnresolvedLength(t *testing.T) {
+	dir := t.TempDir()
+	doc := pdfInput(t, dir)
+	occupied := filepath.Join(dir, "keep.pdf")
+	writeFile(t, occupied, []byte("KEEP"))
+	bad := filepath.Join(dir, "bad.pdf")
+	pdf := "%PDF-1.5\n"
+	o1 := len(pdf)
+	pdf += "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"
+	o2 := len(pdf)
+	pdf += "2 0 obj\n<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>\nendobj\n"
+	o3 := len(pdf)
+	pdf += "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents 4 0 R >>\nendobj\n"
+	o4 := len(pdf)
+	pdf += "4 0 obj\n<< /Length 99 0 R >>\nstream\n0123456789\nendstream\nendobj\n"
+	xo := len(pdf)
+	pdf += "xref\n0 5\n0000000000 65535 f \n" +
+		pad10(o1) + " 00000 n \n" + pad10(o2) + " 00000 n \n" + pad10(o3) + " 00000 n \n" + pad10(o4) + " 00000 n \n" +
+		"trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n" + padNum(xo) + "\n%%EOF\n"
+	writeFile(t, bad, []byte(pdf))
+	installFakeGS(t, outputPicker+`/bin/cat "`+bad+`" > "$out"
+exit 0`)
+	got := run(t, provider.Call{
+		Path: "ghostscript rewrite-pdf", Args: []string{doc, occupied},
+		Flags: map[string]string{"force": "true"}, JSON: true, Printer: testPrinter(t),
+	})
+	if v := registry(t).Decide(got); v.Lead != client.CodeOutputInvalid || v.Exit != contract.ExitRuntime {
+		t.Fatalf("verdict = %+v, want OUTPUT_INVALID", v)
+	}
+	kept, err := os.ReadFile(occupied)
+	if err != nil || string(kept) != "KEEP" {
+		t.Fatalf("occupied target altered: %q (%v)", string(kept), err)
+	}
+}
+
+func pad10(n int) string {
+	s := padNum(n)
+	for len(s) < 10 {
+		s = "0" + s
+	}
+	return s
+}
+
+func padNum(n int) string {
+	if n == 0 {
+		return "0"
+	}
+	var b [20]byte
+	i := len(b)
+	for n > 0 {
+		i--
+		b[i] = byte('0' + n%10)
+		n /= 10
+	}
+	return string(b[i:])
+}
