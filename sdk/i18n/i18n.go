@@ -1,7 +1,7 @@
 // Package i18n looks up the text that ncly and its providers show a human
 // in their message catalogs. It formats numbers, sizes, and dates for the
-// active language. Every catalog entry carries a description that tells a
-// translator where the text appears.
+// active language. Every English catalog entry carries a description that
+// tells a translator where the text appears.
 //
 // Send every string that a human reads through a catalog. Name each ID
 // <domain>.<thing>, and never reuse an ID for a new meaning. Give every
@@ -14,6 +14,7 @@
 package i18n
 
 import (
+	"cmp"
 	"embed"
 	"errors"
 	"fmt"
@@ -21,6 +22,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/BurntSushi/toml"
 	goi18n "github.com/nicksnyder/go-i18n/v2/i18n"
@@ -48,16 +50,27 @@ func Locales() fs.FS {
 // where such a call runs, even with the ID in a variable. See #234.
 var PluralGuard bool
 
+type catalogFile struct {
+	fsys fs.FS
+	name string
+}
+
 // Catalogs holds the catalogs of one or more owners, such as the SDK and
 // core, or the SDK and a provider. Each owner has one file per language,
 // named after its tag, such as en.toml or fr-CA.toml. Each owner's en
-// catalog is required, and the pseudo-locale marks it.
+// catalog is required. Other languages and the pseudo-locale load lazily.
+// Catalogs is safe for concurrent use.
 type Catalogs struct {
-	bundle  *goi18n.Bundle
-	tags    []language.Tag // the languages with a catalog, en first
-	matcher language.Matcher
-	en      map[string]bool
-	plural  map[string]bool // the IDs with a one form in any loaded language
+	enBundle *goi18n.Bundle
+	enMsgs   []*goi18n.Message
+	tags     []language.Tag // available languages discovered by filename, en first
+	files    map[language.Tag][]catalogFile
+	en       map[string]bool
+
+	mu      sync.RWMutex
+	bundles map[language.Tag]*goi18n.Bundle
+	loaded  map[language.Tag]bool
+	plural  map[string]bool // IDs with a one form in any loaded language
 }
 
 // CatalogError reports an en catalog that is missing, unreadable, or not a
@@ -72,16 +85,25 @@ func (e *CatalogError) Error() string { return fmt.Sprintf("%s: %v", e.File, e.E
 
 func (e *CatalogError) Unwrap() error { return e.Err }
 
-// Load reads the catalogs at the top of each folder. Only each en catalog
-// must be valid: a translation that cannot be read is skipped, so its
-// entries fall back to en. The owners' IDs never overlap, as the catalog
-// rules require, so the order of the folders does not matter.
+// Load reads en.toml at the top of each folder and indexes other catalog
+// filenames without reading them. A requested translation loads lazily on
+// first Printer call. An unreadable translation is skipped, so its entries
+// fall back to en. The owners' IDs never overlap, so folder order does not
+// matter.
 func Load(folders ...fs.FS) (*Catalogs, error) {
-	b := goi18n.NewBundle(language.English)
-	b.RegisterUnmarshalFunc("toml", toml.Unmarshal)
-	c := &Catalogs{bundle: b, tags: []language.Tag{language.English}, en: map[string]bool{}, plural: map[string]bool{}}
+	enBundle := goi18n.NewBundle(language.English)
+	enBundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)
+	c := &Catalogs{
+		enBundle: enBundle,
+		tags:     []language.Tag{language.English},
+		files:    map[language.Tag][]catalogFile{},
+		en:       map[string]bool{},
+		bundles:  map[language.Tag]*goi18n.Bundle{language.English: enBundle},
+		loaded:   map[language.Tag]bool{language.English: true},
+		plural:   map[string]bool{},
+	}
 	for _, fsys := range folders {
-		en, err := b.LoadMessageFileFS(fsys, "en.toml")
+		en, err := enBundle.LoadMessageFileFS(fsys, "en.toml")
 		if err != nil {
 			e := &CatalogError{File: "en.toml", Err: err}
 			var parse toml.ParseError
@@ -95,111 +117,121 @@ func Load(folders ...fs.FS) (*Catalogs, error) {
 				return nil, &CatalogError{File: "en.toml", Err: err}
 			}
 			c.en[m.ID] = true
-			c.markPlural(m)
-			if err := b.AddMessages(Pseudo, pseudoMessage(m)); err != nil {
-				return nil, &CatalogError{File: "en.toml", Err: err}
+			if m.One != "" {
+				c.plural[m.ID] = true
 			}
+			c.enMsgs = append(c.enMsgs, m)
 		}
-		files, _ := fs.Glob(fsys, "*.toml")
-		for _, file := range files {
-			if file == "en.toml" {
+		names, _ := fs.Glob(fsys, "*.toml")
+		for _, name := range names {
+			tag, ok := parseCatalogFilename(name)
+			if !ok {
 				continue
 			}
-			// A translation that cannot be read is skipped, and so is the
-			// pseudo-locale, which ncly writes itself. An entry that
-			// checkMessage refuses is left out, so it falls back to en.
-			data, err := fs.ReadFile(fsys, file)
-			if err != nil {
-				continue
-			}
-			f, err := goi18n.ParseMessageFileBytes(data, file, map[string]goi18n.UnmarshalFunc{"toml": toml.Unmarshal})
-			if err != nil || f.Tag == Pseudo {
-				continue
-			}
-			valid := slices.DeleteFunc(f.Messages, func(m *goi18n.Message) bool { return checkMessage(m) != nil })
-			if b.AddMessages(f.Tag, valid...) != nil {
-				continue
-			}
-			for _, m := range valid {
-				c.markPlural(m)
-			}
-			if !slices.Contains(c.tags, f.Tag) {
-				c.tags = append(c.tags, f.Tag)
+			c.files[tag] = append(c.files[tag], catalogFile{fsys: fsys, name: name})
+			if !slices.Contains(c.tags, tag) {
+				c.tags = append(c.tags, tag)
 			}
 		}
 	}
-	c.matcher = language.NewMatcher(c.tags)
 	return c, nil
 }
 
-// markPlural records the ID of a message with a one form, for PluralGuard.
-func (c *Catalogs) markPlural(m *goi18n.Message) {
-	if m.One != "" {
-		c.plural[m.ID] = true
+// bundleFor returns an immutable bundle for tag, loading it once if needed.
+// An unreadable or unsupported translation falls back to English.
+func (c *Catalogs) bundleFor(tag language.Tag) (*goi18n.Bundle, language.Tag) {
+	if tag == language.English {
+		return c.enBundle, language.English
 	}
+	c.mu.RLock()
+	if c.loaded[tag] {
+		b := c.bundles[tag]
+		c.mu.RUnlock()
+		if b == nil {
+			return c.enBundle, language.English
+		}
+		return b, tag
+	}
+	c.mu.RUnlock()
+
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.loaded[tag] {
+		if b := c.bundles[tag]; b != nil {
+			return b, tag
+		}
+		return c.enBundle, language.English
+	}
+	b := c.buildBundle(tag)
+	c.bundles[tag] = b
+	c.loaded[tag] = true
+	if b == nil {
+		return c.enBundle, language.English
+	}
+	return b, tag
+}
+
+// buildBundle constructs a dedicated bundle holding en and tag. Callers must
+// hold c.mu.
+func (c *Catalogs) buildBundle(tag language.Tag) *goi18n.Bundle {
+	b := goi18n.NewBundle(language.English)
+	if err := b.AddMessages(language.English, c.enMsgs...); err != nil {
+		return nil
+	}
+	if tag == Pseudo {
+		msgs := make([]*goi18n.Message, len(c.enMsgs))
+		for i, m := range c.enMsgs {
+			msgs[i] = pseudoMessage(m)
+		}
+		if err := b.AddMessages(Pseudo, msgs...); err != nil {
+			return nil
+		}
+		return b
+	}
+	unmarshalers := map[string]goi18n.UnmarshalFunc{"toml": toml.Unmarshal}
+	loadedAny := false
+	for _, src := range c.files[tag] {
+		data, err := fs.ReadFile(src.fsys, src.name)
+		if err != nil {
+			continue
+		}
+		f, err := goi18n.ParseMessageFileBytes(data, src.name, unmarshalers)
+		if err != nil || f.Tag == Pseudo {
+			continue
+		}
+		valid := slices.DeleteFunc(f.Messages, func(m *goi18n.Message) bool { return checkMessage(m) != nil })
+		if err := b.AddMessages(tag, valid...); err != nil {
+			continue
+		}
+		for _, m := range valid {
+			if m.One != "" {
+				c.plural[m.ID] = true
+			}
+		}
+		loadedAny = true
+	}
+	if !loadedAny {
+		return nil
+	}
+	return b
+}
+
+func (c *Catalogs) isPlural(id string) bool {
+	c.mu.RLock()
+	ok := c.plural[id]
+	c.mu.RUnlock()
+	return ok
 }
 
 // Has reports whether the en catalog holds an ID.
 func (c *Catalogs) Has(id string) bool { return c.en[id] }
 
-// Match picks the catalog for a language setting, such as fr-CA, fr, or the
-// POSIX form fr_CA.UTF-8. A setting with no close catalog, including C and
-// POSIX, gets English. The pseudo-locale needs an exact request, so that
-// en-GB never selects it.
-func (c *Catalogs) Match(setting string) language.Tag {
-	tag, err := parseSetting(setting)
-	if err != nil {
-		return language.English
-	}
-	if tag == Pseudo {
-		return Pseudo
-	}
-	_, index, confidence := c.matcher.Match(tag)
-	if confidence == language.No {
-		return language.English
-	}
-	return c.tags[index]
-}
-
 // Printer returns a printer of these catalogs for a language setting.
 func (c *Catalogs) Printer(setting string) *Printer {
-	p := newPrinter(c.bundle, c.Match(setting))
-	p.plural = c.plural
+	b, tag := c.bundleFor(c.Match(setting))
+	p := newPrinter(b, tag)
+	p.isPlural = c.isPlural
 	return p
-}
-
-// Requested returns the language that a setting requests, as a tag, such as
-// fr-CA for fr_CA.UTF-8, whether or not a catalog speaks it. A setting that
-// names no known language, including C and POSIX, requests en.
-func Requested(setting string) string {
-	tag, err := parseSetting(setting)
-	if err != nil || tag == language.Und {
-		return language.English.String()
-	}
-	return tag.String()
-}
-
-// IsLanguage reports whether ncly accepts a language setting, with or
-// without a catalog. It accepts a known tag such as de, its POSIX form such
-// as fr_CA.UTF-8, C, and POSIX. It refuses an unknown language, such as xx-YY.
-func IsLanguage(setting string) bool {
-	if posix := withoutEncoding(setting); posix == "C" || posix == "POSIX" {
-		return true
-	}
-	_, err := parseSetting(setting)
-	return err == nil
-}
-
-// parseSetting reads a language setting as a tag, without the encoding and
-// the modifier of the POSIX form.
-func parseSetting(setting string) (language.Tag, error) {
-	return language.Parse(strings.ReplaceAll(withoutEncoding(setting), "_", "-"))
-}
-
-func withoutEncoding(setting string) string {
-	setting, _, _ = strings.Cut(setting, ".")
-	setting, _, _ = strings.Cut(setting, "@")
-	return setting
 }
 
 // Printer returns catalog text and formats values in one language.
@@ -208,9 +240,8 @@ type Printer struct {
 	numbers   *message.Printer
 	// plain writes a number in the digits that numbers shows, in English
 	// and without grouping, for the plural rules.
-	plain *message.Printer
-	// plural holds the IDs that PluralGuard refuses.
-	plural map[string]bool
+	plain    *message.Printer
+	isPlural func(string) bool
 }
 
 func newPrinter(b *goi18n.Bundle, tag language.Tag) *Printer {
@@ -225,7 +256,7 @@ func newPrinter(b *goi18n.Bundle, tag language.Tag) *Printer {
 // message that the active catalog lacks falls back to en, and a message that
 // en lacks too returns the id itself, so a scenario shows it.
 func (p *Printer) T(id string, data ...map[string]any) string {
-	if PluralGuard && p.plural[id] {
+	if PluralGuard && p.isPlural != nil && p.isPlural(id) {
 		panic(fmt.Sprintf("i18n: %s has plural forms, which Printer.T cannot choose: use Printer.N, Size, or Duration", id))
 	}
 	cfg := &goi18n.LocalizeConfig{MessageID: id}
@@ -257,13 +288,17 @@ func (p *Printer) localize(cfg *goi18n.LocalizeConfig) string {
 }
 
 // checkMessage requires the other form, which the printer uses for every
-// message without a count, and parses each form as the printer will, so
-// that a broken entry fails when the catalog loads, not as an ID in help.
+// message without a count, and parses each form as the printer will. That way
+// a broken entry fails when the catalog loads, not as an ID in help.
 func checkMessage(m *goi18n.Message) error {
 	if m.Other == "" {
 		return fmt.Errorf("%s has no other form", m.ID)
 	}
+	left := cmp.Or(m.LeftDelim, "{{")
 	for _, form := range []string{m.Zero, m.One, m.Two, m.Few, m.Many, m.Other} {
+		if !strings.Contains(form, left) {
+			continue
+		}
 		if _, err := (&template.TextParser{}).Parse(form, m.LeftDelim, m.RightDelim); err != nil {
 			return fmt.Errorf("%s: %w", m.ID, err)
 		}

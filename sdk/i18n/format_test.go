@@ -87,7 +87,7 @@ func TestSizePluralForms(t *testing.T) {
 
 func TestFormats(t *testing.T) {
 	sdk := sdkCatalogs(t)
-	en, fr := sdk.Printer("en"), newPrinter(sdk.bundle, language.MustParse("fr-CA"))
+	en, fr := sdk.Printer("en"), newPrinter(sdk.enBundle, language.MustParse("fr-CA"))
 	day := time.Date(2026, 10, 6, 14, 30, 0, 0, time.UTC)
 	cases := []struct{ got, want string }{
 		{en.Number(1234.5, 1), "1,234.5"},

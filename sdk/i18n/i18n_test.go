@@ -2,7 +2,10 @@ package i18n
 
 import (
 	"fmt"
+	"io/fs"
+	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"testing/fstest"
 
@@ -41,6 +44,159 @@ func TestMatch(t *testing.T) {
 	}
 }
 
+type recordingFS struct {
+	base   fs.FS
+	mu     sync.Mutex
+	reads  []string
+	denied map[string]error
+}
+
+func (r *recordingFS) Open(name string) (fs.File, error) {
+	if err := r.denied[name]; err != nil {
+		r.record(name)
+		return nil, err
+	}
+	if name != "." {
+		r.record(name)
+	}
+	return r.base.Open(name)
+}
+
+func (r *recordingFS) ReadDir(name string) ([]fs.DirEntry, error) {
+	return fs.ReadDir(r.base, name)
+}
+
+func (r *recordingFS) record(name string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.reads = append(r.reads, name)
+}
+
+func (r *recordingFS) readFiles() []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return slices.Clone(r.reads)
+}
+
+// TestLoadReadsOnlyActiveLanguage proves that Load reads en.toml only, and
+// each Printer reads only the language it needs, once.
+func TestLoadReadsOnlyActiveLanguage(t *testing.T) {
+	rec := &recordingFS{
+		base: fstest.MapFS{
+			"en.toml":    {Data: []byte("[\"hi\"]\ndescription = \"d\"\nother = \"Hello\"\n")},
+			"fr-CA.toml": {Data: []byte("[\"hi\"]\nother = \"Bonjour\"\n")},
+			"de.toml":    {Data: []byte("[\"hi\"]\nother = \"Hallo\"\n")},
+			"ja.toml":    {Data: []byte("[\"hi\"]\nother = \"こんにちは\"\n")},
+			"en-XA.toml": {Data: []byte("[\"hi\"]\nother = \"Never shown\"\n")},
+		},
+	}
+	c, err := Load(rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := rec.readFiles(); !slices.Equal(got, []string{"en.toml"}) {
+		t.Fatalf("Load read %v, want only [en.toml]", got)
+	}
+	if got := c.Printer("en").T("hi"); got != "Hello" {
+		t.Fatalf("en: got %q, want Hello", got)
+	}
+	if got := rec.readFiles(); !slices.Equal(got, []string{"en.toml"}) {
+		t.Fatalf("Printer(en) read %v, want only [en.toml]", got)
+	}
+	if got := c.Printer("fr-CA").T("hi"); got != "Bonjour" {
+		t.Fatalf("fr-CA: got %q, want Bonjour", got)
+	}
+	if got := c.Printer("fr-FR").T("hi"); got != "Bonjour" {
+		t.Fatalf("fr-FR: got %q, want Bonjour", got)
+	}
+	if got := rec.readFiles(); !slices.Equal(got, []string{"en.toml", "fr-CA.toml"}) {
+		t.Fatalf("after fr-CA and fr-FR: read %v, want [en.toml fr-CA.toml]", got)
+	}
+	if got := c.Printer("en-XA").T("hi"); !strings.HasPrefix(got, "⟦") || strings.Contains(got, "Never shown") {
+		t.Fatalf("en-XA: got %q, want pseudo text", got)
+	}
+	if got := rec.readFiles(); !slices.Equal(got, []string{"en.toml", "fr-CA.toml"}) {
+		t.Fatalf("en-XA read extra files: %v", got)
+	}
+	for _, unused := range []string{"de.toml", "ja.toml", "en-XA.toml"} {
+		if slices.Contains(rec.readFiles(), unused) {
+			t.Errorf("unused catalog %s was read", unused)
+		}
+	}
+}
+
+// TestUnreadableTranslationFallsBackToEnglish proves that a translation that
+// cannot be read or parsed is skipped and falls back to en.
+func TestUnreadableTranslationFallsBackToEnglish(t *testing.T) {
+	rec := &recordingFS{
+		base: fstest.MapFS{
+			"en.toml":    {Data: []byte("[\"hi\"]\ndescription = \"d\"\nother = \"Hello\"\n")},
+			"fr-CA.toml": {Data: []byte("[\"hi\"]\nother = \"Bonjour\"\n")},
+			"de.toml":    {Data: []byte("not valid toml [[[")},
+		},
+		denied: map[string]error{"fr-CA.toml": fs.ErrPermission},
+	}
+	c, err := Load(rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := c.Printer("fr-CA").T("hi"); got != "Hello" {
+		t.Errorf("unreadable fr-CA: got %q, want Hello", got)
+	}
+	if got := c.Printer("de").T("hi"); got != "Hello" {
+		t.Errorf("invalid de: got %q, want Hello", got)
+	}
+	if !c.Has("hi") || c.Has("missing") {
+		t.Errorf("Has broken after fallback")
+	}
+}
+
+// TestCatalogsConcurrentUse exercises lazy loading and lookup from many
+// goroutines under the race detector.
+func TestCatalogsConcurrentUse(t *testing.T) {
+	rec := &recordingFS{
+		base: fstest.MapFS{
+			"en.toml":    {Data: []byte("[\"hi\"]\ndescription = \"d\"\nother = \"Hello\"\n")},
+			"fr-CA.toml": {Data: []byte("[\"hi\"]\nother = \"Bonjour\"\n")},
+			"de.toml":    {Data: []byte("[\"hi\"]\nother = \"Hallo\"\n")},
+			"ja.toml":    {Data: []byte("[\"hi\"]\nother = \"こんにちは\"\n")},
+			"es.toml":    {Data: []byte("broken [[[")},
+		},
+	}
+	c, err := Load(rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	langs := []struct{ setting, want string }{
+		{"en", "Hello"},
+		{"fr-CA", "Bonjour"},
+		{"de", "Hallo"},
+		{"ja", "こんにちは"},
+		{"es", "Hello"},
+		{"en-XA", "⟦"},
+	}
+	var wg sync.WaitGroup
+	for range 8 {
+		for _, tc := range langs {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				_ = c.Has("hi")
+				_ = c.Match(tc.setting)
+				got := c.Printer(tc.setting).T("hi")
+				if tc.setting == "en-XA" {
+					if !strings.HasPrefix(got, "⟦") {
+						t.Errorf("en-XA: got %q", got)
+					}
+				} else if got != tc.want {
+					t.Errorf("%s: got %q, want %q", tc.setting, got, tc.want)
+				}
+			}()
+		}
+	}
+	wg.Wait()
+}
+
 func TestPluralForms(t *testing.T) {
 	b := goi18n.NewBundle(language.English)
 	files := &goi18n.Message{ID: "files", One: "{{.Count}} file", Other: "{{.Count}} files"}
@@ -67,7 +223,7 @@ func TestPluralForms(t *testing.T) {
 	}
 	for _, c := range cases {
 		got := newPrinter(b, language.MustParse(c.lang)).N("files", c.count)
-		if got := strings.ReplaceAll(got, " ", " "); got != c.want {
+		if got := strings.ReplaceAll(got, "\u00a0", " "); got != c.want {
 			t.Errorf("%s, %d: got %q, want %q", c.lang, c.count, got, c.want)
 		}
 	}
@@ -114,6 +270,7 @@ other = "nuqneH"
 		t.Fatal(err)
 	}
 	en, fr := c.Printer("en"), c.Printer("fr-CA")
+	_ = c.Printer("tlh")
 	if got := en.T("files", map[string]any{"Count": "1"}); got != "1 files" {
 		t.Errorf("guard off: got %q, want %q", got, "1 files")
 	}
