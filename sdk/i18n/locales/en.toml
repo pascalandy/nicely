@@ -434,24 +434,24 @@ description = "Help page: what joins two items of help.effects, with its spaces.
 other = ", "
 
 ["help.usage"]
-description = "Help page: heading above the line that shows how to call the command."
-other = "Usage"
+description = "Help page: uppercase heading above the line that shows how to call the command. Write in capitals where the script has case."
+other = "USAGE"
 
 ["help.commands"]
-description = "Help page: heading above the list of commands."
-other = "Commands"
+description = "Help page: uppercase heading above the list of commands. Write in capitals where the script has case."
+other = "COMMANDS"
 
 ["help.flags"]
-description = "Help page: heading above the flags of this command."
-other = "Flags"
+description = "Help page: uppercase heading above the flags of this command. Write in capitals where the script has case."
+other = "FLAGS"
 
 ["help.global_flags"]
-description = "Help page: heading above the flags that every command accepts, such as --json."
-other = "Global flags"
+description = "Help page: uppercase heading above the flags that every command accepts, such as --json. Write in capitals where the script has case."
+other = "GLOBAL FLAGS"
 
 ["help.examples"]
-description = "Help page: heading above the example command lines."
-other = "Examples"
+description = "Help page: uppercase heading above the example command lines. Write in capitals where the script has case."
+other = "EXAMPLES"
 
 ["error.label"]
 description = "Error block: label that leads an error message. {{.Code}} is a code such as USAGE_INVALID, which stays as is. French puts a space before the colon."

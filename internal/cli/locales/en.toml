@@ -42,8 +42,8 @@ description = "Error of `ncly describe` when no installed command has the path t
 other = "No command \"{{.Path}}\" is installed."
 
 ["help.extensions"]
-description = "Help page: heading above the list of installed providers, each a domain such as transcript."
-other = "Providers"
+description = "Help page: uppercase heading above the list of installed providers, each a domain such as transcript. Write in capitals where the script has case."
+other = "PROVIDERS"
 
 ["extension.invalid"]
 description = "Error when an installed provider cannot run. {{.Domain}} is its domain, such as hello, and stays as is. {{.Reason}} is one of the extension.* sentences, already translated."

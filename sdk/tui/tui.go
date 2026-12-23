@@ -106,7 +106,7 @@ func Help(p HelpPage) string {
 		if len(lines) == 0 {
 			return
 		}
-		b.WriteString("\n" + heading.Styled(strings.ToUpper(title)) + "\n")
+		b.WriteString("\n" + heading.Styled(title) + "\n")
 		for _, line := range lines {
 			b.WriteString("  " + line + "\n")
 		}
