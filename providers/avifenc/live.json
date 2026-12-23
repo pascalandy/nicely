@@ -1,0 +1,551 @@
+{
+  "Fixtures": {
+    "alpha.png": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAaUlEQVR4nOzQQQ3AQBDEsDwGeKGXx60jhYBXX6vdfZ0OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8APAPACbeBHXnXfmCAAAAAElFTkSuQmCC",
+    "clip.y4m": "WVVWNE1QRUcyIFczMiBIMzIgRjMwOjEgSXAgQTE6MSBDNDIwanBlZwpGUkFNRQoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGUkFNRQoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "invalid.bin": "bm90IGFuIGltYWdlCg==",
+    "kept.avif": "a2VlcCB0aGlzIG91dHB1dAo=",
+    "layer-a.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAA+UlEQVR4nOzRMQ3AQAwAsfso/DF3KIgslszAW02PK9u84owAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIE/AHfAAMoQ/xEcSwrAAAAAElFTkSuQmCC",
+    "layer-b.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAA+UlEQVR4nOzRMQ3AQAwAsfso/DF3KIgslszAW02PK9u84owAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIE/AHfAAMoQ/xEcSwrAAAAAElFTkSuQmCC",
+    "old.avif": "b2xkIG91dHB1dAo=",
+    "photo.jpg": "/9j/2wCEAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRQBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAEAAQAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APy8gs/atCCz9quQWftV+Cz9qIyDD4gpwWfTir8Nn7Vcgs/ar8Fn04reMj6fD4gpw2ftV+Cz6cVdhs/ar8Nn7VumfT4fEFKGz9q0IbP2q5BZ9OKvw2ftW6Z9Rh8QeYQWfTir8Fn7Vdhs/ar8Fn04rw4yP5iw+IKcFn7Vfgs/arkFn7Vfgs/at4yPp8PiCnBZ9OKvw2ftV2Cz9qvwWfTit4yPp8PiClDZ+1X4LPpxV2Gz9qvw2ftW6Z9Ph8QeYQ2ftV+Gz9quwWfTir8Nn7V4aZ/MeHxBTgs+nFX4LP2q5DZ+1X4LPpxW8ZH0+HxBTgs/ar8Fn7Vcgs/atCCz9q3jI+nw+IKUFn04rQhs/arkFn7Vfgs+nFbxkfT4fEHmENn7VoQWfTirkNn7Vfhs/avDTP5iw+IKcNn7Vfhs/arkFn04q/DZ+1bpn1GHxBTgs+nFX4LP2q5DZ+1aEFn04reMj6fD4gpQWftWhBZ+1XILP2q/BZ+1bxkfT4fEH//Z",
+    "still.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAA+UlEQVR4nOzRMQ3AQAwAsfso/DF3KIgslszAW02PK9u84owAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIE/AHfAAMoQ/xEcSwrAAAAAElFTkSuQmCC",
+    "truncated.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAA+UlEQVR4nOzRMQ3AQAwAsfso/DF3KIgslszAW02PK9u84owAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAA"
+  },
+  "Cases": [
+    {
+      "ID": "encode",
+      "Assertions": [
+        {
+          "Job": "encode",
+          "ID": "encode",
+          "Args": [
+            "encode",
+            "still.png",
+            "out.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 557
+            },
+            "Files": {
+              "out.avif": {
+                "Exists": true,
+                "Prefix": "00000020667479706176696600000000617669666d6966316d6961664d413141"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-jpeg",
+          "Args": [
+            "encode",
+            "photo.jpg",
+            "photo.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 383
+            },
+            "Files": {
+              "photo.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-force",
+          "Args": [
+            "encode",
+            "still.png",
+            "old.avif",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 557
+            },
+            "Files": {
+              "old.avif": {
+                "Exists": true,
+                "Prefix": "00000020667479706176696600000000617669666d6966316d6961664d413141"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-quality",
+          "Args": [
+            "encode",
+            "still.png",
+            "quality.avif",
+            "--quality",
+            "10",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 396
+            },
+            "Files": {
+              "quality.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-alpha-quality",
+          "Args": [
+            "encode",
+            "alpha.png",
+            "alpha.avif",
+            "--alpha-quality",
+            "50",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 599
+            },
+            "Files": {
+              "alpha.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-speed",
+          "Args": [
+            "encode",
+            "still.png",
+            "speed.avif",
+            "--speed",
+            "10",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 626
+            },
+            "Files": {
+              "speed.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-lossless",
+          "Args": [
+            "encode",
+            "still.png",
+            "lossless.avif",
+            "--lossless",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 2926
+            },
+            "Files": {
+              "lossless.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-depth",
+          "Args": [
+            "encode",
+            "still.png",
+            "depth.avif",
+            "--depth",
+            "10",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 552
+            },
+            "Files": {
+              "depth.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-yuv",
+          "Args": [
+            "encode",
+            "still.png",
+            "yuv.avif",
+            "--yuv",
+            "420",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 544
+            },
+            "Files": {
+              "yuv.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-target-size",
+          "Args": [
+            "encode",
+            "still.png",
+            "target.avif",
+            "--target-size",
+            "2000",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 2148
+            },
+            "Files": {
+              "target.avif": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-sequence",
+          "Args": [
+            "encode",
+            "clip.y4m",
+            "seq.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "seq.avif": {
+                "Exists": true,
+                "Prefix": "0000002c66747970617669730000000061766966617669736d73663169736f38"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dry-run",
+          "Args": [
+            "encode",
+            "still.png",
+            "dry.avif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "dry.avif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-occupied",
+          "Args": [
+            "encode",
+            "still.png",
+            "kept.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.avif": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-invalid",
+          "Args": [
+            "encode",
+            "invalid.bin",
+            "bad.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AVIFENC_INVALID_MEDIA",
+            "Files": {
+              "bad.avif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-truncated",
+          "Args": [
+            "encode",
+            "truncated.png",
+            "trunc.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AVIFENC_INVALID_MEDIA",
+            "Files": {
+              "trunc.avif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-target-conflict",
+          "Args": [
+            "encode",
+            "still.png",
+            "conflict.avif",
+            "--target-size",
+            "2000",
+            "--quality",
+            "50",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "conflict.avif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "encode-grid",
+      "Assertions": [
+        {
+          "Job": "encode-grid",
+          "ID": "encode-grid",
+          "Args": [
+            "grid",
+            "still.png",
+            "grid.avif",
+            "--grid",
+            "2x2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 955
+            },
+            "Files": {
+              "grid.avif": {
+                "Exists": true,
+                "Prefix": "00000020667479706176696600000000617669666d6966316d6961664d413141"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode-grid",
+          "ID": "encode-grid-dry-run",
+          "Args": [
+            "grid",
+            "still.png",
+            "gdry.avif",
+            "--grid",
+            "2x2",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "gdry.avif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode-grid",
+          "ID": "encode-grid-too-many-cells",
+          "Args": [
+            "grid",
+            "still.png",
+            "gbad.avif",
+            "--grid",
+            "4x4",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AVIFENC_INVALID_GRID",
+            "Files": {
+              "gbad.avif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "encode-progressive",
+      "Assertions": [
+        {
+          "Job": "encode-progressive",
+          "ID": "encode-progressive",
+          "Args": [
+            "progressive",
+            "still.png",
+            "prog.avif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 543
+            },
+            "Files": {
+              "prog.avif": {
+                "Exists": true,
+                "Prefix": "00000020667479706176696600000000617669666d6966316d6961664d413141"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode-progressive",
+          "ID": "encode-progressive-dry-run",
+          "Args": [
+            "progressive",
+            "still.png",
+            "pdry.avif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "pdry.avif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "encode-layered",
+      "Assertions": [
+        {
+          "Job": "encode-layered",
+          "ID": "encode-layered",
+          "Args": [
+            "layered",
+            "stack.avif",
+            "--layer",
+            "layer-a.png",
+            "--layer",
+            "layer-b.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 580,
+              "layers": 2
+            },
+            "Files": {
+              "stack.avif": {
+                "Exists": true,
+                "Prefix": "00000020667479706176696600000000617669666d6966316d6961664d413141"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode-layered",
+          "ID": "encode-layered-dry-run",
+          "Args": [
+            "layered",
+            "ldry.avif",
+            "--layer",
+            "layer-a.png",
+            "--layer",
+            "layer-b.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "layers": 2
+            },
+            "Files": {
+              "ldry.avif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode-layered",
+          "ID": "encode-layered-too-few",
+          "Args": [
+            "layered",
+            "lone.avif",
+            "--layer",
+            "layer-a.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "lone.avif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

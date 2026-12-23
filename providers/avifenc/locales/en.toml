@@ -1,0 +1,84 @@
+["avifenc.summary"]
+description = "Summary of AVIF encoding"
+other = "Encode local images to AVIF with avifenc"
+["avifenc.encode"]
+description = "Summary of avifenc encode"
+other = "Encode one local JPEG, PNG, or Y4M image to AVIF"
+["avifenc.grid"]
+description = "Summary of avifenc grid"
+other = "Encode one local image as an AVIF grid"
+["avifenc.progressive"]
+description = "Summary of avifenc progressive"
+other = "Encode one local image as a progressively rendered AVIF"
+["avifenc.layered"]
+description = "Summary of avifenc layered"
+other = "Encode two to four local images as the layers of one AVIF"
+["avifenc.input"]
+description = "Input path"
+other = "Path to a local JPEG, PNG, or Y4M image"
+["avifenc.output"]
+description = "Output path"
+other = "Path for the new AVIF file"
+["avifenc.quality"]
+description = "Color quality"
+other = "Color quality from 0 (lowest) to 100 (lossless)"
+["avifenc.alpha-quality"]
+description = "Alpha quality"
+other = "Alpha quality from 0 (lowest) to 100 (lossless)"
+["avifenc.speed"]
+description = "Encoder speed"
+other = "Encoder speed from 0 (slowest, best) to 10 (fastest)"
+["avifenc.lossless"]
+description = "Encode losslessly"
+other = "Set the defaults for a lossless encode"
+["avifenc.depth"]
+description = "Output bit depth"
+other = "Bit depth per channel: 8, 10, or 12"
+["avifenc.yuv"]
+description = "Chroma format"
+other = "Output format: auto, 444, 422, 420, or 400"
+["avifenc.target-size"]
+description = "Target file size"
+other = "Target file size in bytes, without a quality option"
+["avifenc.force"]
+description = "Replace output"
+other = "Replace an existing regular output file"
+["avifenc.grid.flag"]
+description = "Grid of columns and rows"
+other = "Grid of COLUMNSxROWS, such as 2x2"
+["avifenc.layer"]
+description = "Layer input"
+other = "Path to one layer image, given two to four times"
+["avifenc.error.conflict"]
+description = "Output path is occupied"
+other = "Output already exists or changed: {{.Path}}"
+["avifenc.hint.conflict"]
+description = "Choose another output or use force"
+other = "Choose another output path or pass --force to replace it"
+["avifenc.error.invalid"]
+description = "Invalid AVIF request"
+other = "The input, output, or encoding parameters are invalid"
+["avifenc.hint.invalid"]
+description = "Correct the request"
+other = "Use distinct regular input and output paths and valid avifenc parameter values"
+["avifenc.error.media"]
+description = "Input image is unsupported or malformed"
+other = "avifenc could not read an input image"
+["avifenc.hint.media"]
+description = "Provide a supported image"
+other = "Choose JPEG, PNG, or Y4M images, and confirm that none of them is damaged"
+["avifenc.error.grid"]
+description = "Grid cells are too small"
+other = "The image is too small for the requested grid"
+["avifenc.hint.grid"]
+description = "Use fewer cells or a larger image"
+other = "Choose fewer grid cells, or an image with at least 64 pixels in each cell"
+["avifenc.error.runtime"]
+description = "AVIF encoding failed"
+other = "avifenc could not complete the operation"
+["avifenc.hint.runtime"]
+description = "Inspect the input and try again"
+other = "Check that the input is supported and that the output directory is writable"
+["avifenc.text.done"]
+description = "Successful encoding output"
+other = "Wrote {{.Output}} ({{.Size}})"

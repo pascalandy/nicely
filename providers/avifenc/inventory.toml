@@ -1,0 +1,179 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "avifenc"
+executable = "avifenc"
+public_name = "avifenc"
+version = "1.4.2"
+
+[[sources]]
+id = "avifenc-help"
+kind = "help"
+revision = "1.4.2"
+sha256 = "286fe1520ee22e9104ef3c82b428bdc0c80306edc7dd6cdc0d035fc6a7ffcada"
+location = "sources/avifenc-help.txt"
+items = ["encode", "grid", "progressive", "layered", "quality", "alpha-quality", "speed", "lossless", "depth", "yuv", "target-size", "show-help", "show-version"]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encode-grid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encode-progressive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encode-layered"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "grid"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = ["--grid"]
+target = "result"
+job = "encode-grid"
+
+[[coverage]]
+id = "progressive"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = ["--progressive"]
+target = "result"
+job = "encode-progressive"
+
+[[coverage]]
+id = "layered"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = ["--layered"]
+target = "result"
+job = "encode-layered"
+
+[[coverage]]
+id = "quality"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["-q"]
+target = "parameter"
+job = "encode"
+name = "quality"
+assertion = "encode-quality"
+
+[[coverage]]
+id = "alpha-quality"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["--qalpha"]
+target = "parameter"
+job = "encode"
+name = "alpha-quality"
+assertion = "encode-alpha-quality"
+
+[[coverage]]
+id = "speed"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["-s"]
+target = "parameter"
+job = "encode"
+name = "speed"
+assertion = "encode-speed"
+
+[[coverage]]
+id = "lossless"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["-l"]
+target = "parameter"
+job = "encode"
+name = "lossless"
+assertion = "encode-lossless"
+
+[[coverage]]
+id = "depth"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["-d"]
+target = "parameter"
+job = "encode"
+name = "depth"
+assertion = "encode-depth"
+
+[[coverage]]
+id = "yuv"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["-y"]
+target = "parameter"
+job = "encode"
+name = "yuv"
+assertion = "encode-yuv"
+
+[[coverage]]
+id = "target-size"
+source_id = "avifenc-help"
+kind = "flag"
+source = "avifenc"
+flags = ["--target-size"]
+target = "parameter"
+job = "encode"
+name = "target-size"
+assertion = "encode-target-size"
+
+[[coverage]]
+id = "show-help"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "avifenc-help"
+kind = "operation"
+source = "avifenc"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

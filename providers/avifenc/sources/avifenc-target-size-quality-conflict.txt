@@ -1,0 +1,17 @@
+ERROR: --target-size is used with constrained --qcolor and --qalpha 
+Successfully loaded: rgb128.png
+AVIF to be written: (Lossy)
+ * Resolution     : 128x128
+ * Bit Depth      : 8
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent

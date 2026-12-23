@@ -1,0 +1,5 @@
+Syntax: avifenc [options] -q quality input.[jpg|jpeg|png|y4m] output.avif
+where quality is between 0 (worst quality) and 100 (lossless).
+Typical value is 60-80.
+
+Try -h for an exhaustive list of options.

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "32f12484680f8f222dd541261d271ca6bdbec6327272fbaf9b5c0db51c005bf2"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "encode-grid", "encode-progressive", "encode-layered"]

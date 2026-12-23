@@ -370,8 +370,10 @@ command = "brew install webp"
 [tool.avifenc]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 45,253 (#377, formula `libavif`)"
-status = "candidate"
+evidence = "brew 45,253 (#377, formula `libavif`); provider: `ncly avifenc`"
+status = "distilled"
+provider = "avifenc"
+access = "open"
 
 [tool.avifenc.install.macos]
 with = "brew"

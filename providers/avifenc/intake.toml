@@ -1,0 +1,136 @@
+format_version = 1
+contract_version = 1
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the public tool is the AVIF encoder avifenc, with executable avifenc, from libavif 1.4.2 (Arch package libavif 1.4.2-1). It needs no account and no key. Its options take local files only."
+source = "sources/avifenc-help.txt and sources/avifenc-version.txt"
+revision = "libavif 1.4.2"
+read = "the Syntax line, the Standard options, and the Version line"
+
+[[facts]]
+kind = "sourced"
+statement = "Install: macOS installs with brew install libavif, and Arch Linux with sudo pacman -S libavif. The graph records both commands for the tool avifenc."
+source = "docs/tool-graph/graph.toml"
+revision = "f64731e1b2942c91dea268d0a09d878c5bae8620"
+read = "the tables tool.avifenc.install.macos and tool.avifenc.install.linux"
+
+[[facts]]
+kind = "sourced"
+statement = "The default call encodes one JPEG, PNG, or Y4M input file to one AVIF output file. The input is the first positional argument and the output is the last one."
+source = "sources/avifenc-help.txt"
+revision = "libavif 1.4.2"
+read = "the Syntax line and the input formats jpg, jpeg, png, and y4m"
+
+[[facts]]
+kind = "sourced"
+statement = "Three operation flags select a different result of the same executable: --grid MxN splits one image into an M by N grid, --progressive encodes a layered image for progressive rendering from one input, and --layered encodes one layer per input, from 2 to 4 inputs. -h or --help and -V or --version are upkeep."
+source = "sources/avifenc-help.txt and sources/avifenc-layered-too-few.txt"
+revision = "libavif 1.4.2"
+read = "the options --grid, --progressive, --layered, --help, and --version, and the error for one layer"
+
+[[facts]]
+kind = "sourced"
+statement = "Parameter flags exposed on the encode job: -q or --qcolor takes 0 to 100 where 100 is lossless. --qalpha takes 0 to 100. -s or --speed takes 0 to 10. -l or --lossless is a switch. -d or --depth takes 8, 10, or 12. -y or --yuv takes auto, 444, 422, 420, or 400. --target-size takes a size in bytes."
+source = "sources/avifenc-help.txt"
+revision = "libavif 1.4.2"
+read = "the Basic options, the depth and yuv options under Advanced options, and --target-size"
+
+[[facts]]
+kind = "sourced"
+statement = "Lossless excludes quality: -l with a quality other than 100 fails with exit 1, so the provider refuses both options together. --target-size with -q or --qalpha fails with exit 1, so the provider refuses that pair too. Depth 9 fails with exit 1."
+source = "sources/avifenc-lossless-quality-conflict.txt, sources/avifenc-target-size-quality-conflict.txt, and sources/avifenc-depth-invalid.txt"
+revision = "libavif 1.4.2"
+read = "the one ERROR line of each saved output"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, not exposed: --stdin (a stream input, while Nicely takes regular files), -o or --output (the positional output replaces it), --no-overwrite (the provider publishes through a staged file and never overwrites without force), -j or --jobs (worker threads), -c or --codec and -a or --advanced (encoder choice and codec keys), -r or --range, --cicp, -p or --premultiply, --sharpyuv, --exif, --xmp, --icc, --ignore-exif, --ignore-xmp, --ignore-icc, --ignore-gain-map, --qgain-map, --pasp, --crop, --clap, --irot, --imir, --clli, the sequence options --timescale, --fps, --creation-time, --modification-time, --keyframe, --duration, --repetition-count, and --scaling-mode, --input-format, --tilerowslog2, --tilecolslog2, --autotiling, and the deprecated --min, --max, --minalpha, and --maxalpha."
+source = "sources/avifenc-help.txt"
+revision = "libavif 1.4.2"
+read = "every option of the help that the manifest does not declare"
+
+[[facts]]
+kind = "sourced"
+statement = "The grid option takes one image that avifenc splits into the cells, and the grid error names the cell count when the cells would hold fewer than 64 pixels each. The help also allows several identical images for a grid, which this provider does not expose. The layered option takes its inputs as separate files."
+source = "sources/avifenc-help.txt and sources/avifenc-grid-too-many-cells.txt"
+revision = "libavif 1.4.2"
+read = "the --grid and --layered options, and the grid error that names the cell count"
+
+[[facts]]
+kind = "inference"
+statement = "The grid and progressive jobs take the encoder defaults for quality and speed. The quality and speed options live on the encode job only, which keeps each job to one observable result."
+
+[[facts]]
+kind = "sourced"
+statement = "avifenc overwrites an existing output file without a prompt and exits 0. The provider checks the destination with platform.FileOutput before it runs, so an occupied path gives CONFIRMATION_REQUIRED unless force is set, and avifenc only ever writes the private stage path."
+source = "isolated avifenc 1.4.2 experiments"
+revision = "libavif 1.4.2"
+read = "the occupied-output experiment"
+
+[[facts]]
+kind = "sourced"
+statement = "avifenc exits 1 for each failure tested. An unrecognized input prints 'Unrecognized file format for input file' and 'Couldn't read unknown file' on stderr, and a truncated PNG prints 'libpng error: Read Error' and 'Error reading PNG'. The provider maps these to AVIFENC_INVALID_MEDIA with exit 2. A grid with too many cells prints 'There are too many cells horizontally' and maps to AVIFENC_INVALID_GRID with exit 2. Any other failure maps to RUNTIME."
+source = "sources/avifenc-invalid-input.txt, sources/avifenc-truncated-input.txt, and sources/avifenc-grid-too-many-cells.txt"
+revision = "libavif 1.4.2"
+read = "the ERROR and stderr lines of each saved output"
+
+[[facts]]
+kind = "sourced"
+statement = "avifenc prints text for humans on stdout, such as 'Wrote AVIF'. The provider never parses that text. It reads the size and the first bytes of the staged output file instead, which absorbs the no-machine-output gap."
+source = "isolated avifenc 1.4.2 experiments"
+revision = "libavif 1.4.2"
+read = "the stdout of a successful run"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeated runs with the same input and arguments give identical bytes for the still encode, quality, speed, lossless, depth, yuv, target-size, grid, progressive, and layered outputs. A Y4M sequence differs between runs because its default modification time is the current time, so its assertion checks the Prefix and not the size."
+source = "isolated avifenc 1.4.2 experiments"
+revision = "libavif 1.4.2"
+read = "the repeated-run comparisons"
+
+[[facts]]
+kind = "inference"
+statement = "The provider refuses --target-size combined with --lossless, because lossless fixes the quality and no size target can hold it. avifenc's behaviour for that pair is not tested, so the refusal is a provider policy and not a tool error."
+[[facts]]
+kind = "sourced"
+statement = "Prerequisite: the executable is /usr/bin/avifenc. Its probe --version prints a line that starts with Version: 1.4.2, so version 1.4.2 is the minimum that the live tests pass against."
+source = "sources/avifenc-version.txt"
+revision = "libavif 1.4.2"
+read = "the Version line"
+
+[[experiments]]
+command = "avifenc rgb128.png a.avif, run twice"
+result = "exit 0 both times; 557 bytes; byte-identical outputs"
+
+[[experiments]]
+command = "avifenc -q 10, -q 90, -s 10, -d 10, -y 420, -y 400, --target-size 2000, and --qalpha 50 on the same input"
+result = "exit 0 each; sizes 396, 885, 626, 552, 544, 403, 2148, and 599 bytes"
+
+[[experiments]]
+command = "avifenc -l rgb128.png, and avifenc -l -q 100 rgb128.png"
+result = "exit 0 each; 2926 bytes for the first. A warning about the matrix coefficients goes to stderr"
+
+[[experiments]]
+command = "avifenc --grid 2x2 rgb128.png, --progressive rgb128.png, and --layered with 2 or 4 copies of the input"
+result = "exit 0 each; 955, 543, 580, and 651 bytes. --grid 4x4 and --layered with 1 or 5 inputs exit 1"
+
+[[experiments]]
+command = "avifenc clip.y4m seq.avif, run twice"
+result = "exit 0; 2162 bytes; major brand avis; the two runs differ after the first 32 bytes"
+
+[[experiments]]
+command = "avifenc photo64.jpg, alpha64.png, and an output named out.tmp"
+result = "exit 0 each; 383, 602, and 557 bytes. The output name never changes the format"
+
+[[experiments]]
+command = "avifenc invalid.bin, avifenc truncated.png, and avifenc with no arguments"
+result = "exit 1 for each; the stderr lines are saved as sources"
+
+[[experiments]]
+command = "avifenc on an occupied output path, without force"
+result = "exit 0 and the file is overwritten silently"
+
+[[experiments]]
+command = "avifenc -V and avifenc -h"
+result = "exit 0 each; the version line and the help text are on stdout"

@@ -1,0 +1,1 @@
+Encoding layered AVIF required 2 to 4 inputs, but got 1.

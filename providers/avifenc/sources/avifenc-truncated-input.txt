@@ -1,0 +1,3 @@
+libpng error: Read Error
+Error reading PNG: truncated.png
+ERROR: Couldn't read unknown file truncated.png

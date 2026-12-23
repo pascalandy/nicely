@@ -1,0 +1,58 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "e08f877444136f1979016d83cd5ee570eae6389db06d5017b16c0c7289bac07d"
+
+[[jobs]]
+id = "encode"
+source = "avifenc"
+flags = []
+class = "command"
+wave = 1
+command = "avifenc encode"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "encode-grid"
+source = "avifenc"
+flags = ["--grid"]
+class = "command"
+wave = 1
+command = "avifenc grid"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "encode-progressive"
+source = "avifenc"
+flags = ["--progressive"]
+class = "command"
+wave = 1
+command = "avifenc progressive"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "encode-layered"
+source = "avifenc"
+flags = ["--layered"]
+class = "command"
+wave = 1
+command = "avifenc layered"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "show-help"
+source = "avifenc"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "avifenc"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

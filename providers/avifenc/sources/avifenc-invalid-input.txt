@@ -1,0 +1,2 @@
+Unrecognized file format for input file: invalid.bin
+ERROR: Couldn't read unknown file invalid.bin

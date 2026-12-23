@@ -1,0 +1,133 @@
+format_version = 1
+contract_version = 1
+domain = "avifenc"
+
+[programs.avifenc]
+version = "1.4.2"
+probe = ["--version"]
+install = { brew = ["brew", "install", "libavif"], pacman = ["sudo", "pacman", "-S", "libavif"] }
+
+[[errors]]
+code = "AVIFENC_OUTPUT_CONFLICT"
+exit = 1
+commands = ["avifenc encode", "avifenc grid", "avifenc progressive", "avifenc layered"]
+modes = ["run"]
+
+[[errors]]
+code = "AVIFENC_INVALID_MEDIA"
+exit = 2
+commands = ["avifenc encode", "avifenc grid", "avifenc progressive", "avifenc layered"]
+modes = ["run"]
+
+[[errors]]
+code = "AVIFENC_INVALID_GRID"
+exit = 2
+commands = ["avifenc grid"]
+modes = ["run"]
+
+[[commands]]
+path = "avifenc"
+summary = "avifenc.summary"
+
+[[commands]]
+path = "avifenc encode"
+summary = "avifenc.encode"
+examples = ["ncly avifenc encode photo.png photo.avif --dry-run", "ncly avifenc encode photo.jpg photo.avif --quality 75 --speed 8", "ncly avifenc encode scene.png scene.avif --lossless"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["avifenc"] }
+args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", default = 60, summary = "avifenc.quality" },
+  { name = "alpha-quality", value = "number", type = "integer", default = 60, summary = "avifenc.alpha-quality" },
+  { name = "speed", shorthand = "s", value = "number", type = "integer", default = 6, summary = "avifenc.speed" },
+  { name = "lossless", shorthand = "l", summary = "avifenc.lossless" },
+  { name = "depth", shorthand = "d", value = "bits", type = "integer", values = ["8", "10", "12"], summary = "avifenc.depth" },
+  { name = "yuv", shorthand = "y", value = "format", values = ["auto", "444", "422", "420", "400"], summary = "avifenc.yuv" },
+  { name = "target-size", value = "bytes", type = "integer", summary = "avifenc.target-size" },
+  { name = "force", summary = "avifenc.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "avifenc grid"
+summary = "avifenc.grid"
+examples = ["ncly avifenc grid square.png tiles.avif --grid 2x2 --dry-run", "ncly avifenc grid square.png tiles.avif --grid 2x2"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["avifenc"] }
+args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
+flags = [
+  { name = "grid", shorthand = "g", value = "columns-rows", required = true, summary = "avifenc.grid.flag" },
+  { name = "force", summary = "avifenc.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "grid", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, grid = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "avifenc progressive"
+summary = "avifenc.progressive"
+examples = ["ncly avifenc progressive hero.png hero.avif --dry-run", "ncly avifenc progressive hero.jpg hero.avif"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["avifenc"] }
+args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
+flags = [{ name = "force", summary = "avifenc.force" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "avifenc layered"
+summary = "avifenc.layered"
+examples = ["ncly avifenc layered stack.avif --layer base.png --layer detail.png --dry-run", "ncly avifenc layered stack.avif --layer base.png --layer detail.png"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["avifenc"] }
+args = [{ name = "output", required = true, summary = "avifenc.output" }]
+flags = [
+  { name = "layer", value = "path", variadic = true, summary = "avifenc.layer" },
+  { name = "force", summary = "avifenc.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["output", "layers", "bytes_written"]
+properties = { output = { type = "string" }, layers = { type = "integer", minimum = 2, maximum = 4 }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "layers", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, layers = { type = "integer", minimum = 2, maximum = 4 }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

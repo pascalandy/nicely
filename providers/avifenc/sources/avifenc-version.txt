@@ -1,0 +1,3 @@
+Version: 1.4.2 (dav1d [dec]:1.5.5, aom [enc/dec]:v3.15.3, rav1e [enc]:0.8.1 (UNKNOWN), svt [enc]:v4.3.0)
+libyuv : available (1864)
+
