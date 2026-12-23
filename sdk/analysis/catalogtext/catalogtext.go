@@ -58,13 +58,11 @@ func isExemptPkg(pass *analysis.Pass) bool {
 	if !strings.Contains(firstSeg, ".") {
 		return true
 	}
-	// Skip third-party module dependencies outside Nicely itself.
+	// Skip the dependencies of the module under check, except Nicely itself. Only a
+	// dependency has a version. Its files can lie anywhere, as GOMODCACHE says.
 	isNicely := pkgPath == "github.com/pascalandy/nicely" || strings.HasPrefix(pkgPath, "github.com/pascalandy/nicely/")
-	if !isNicely && len(pass.Files) > 0 {
-		fname := pass.Fset.File(pass.Files[0].Pos()).Name()
-		if strings.Contains(fname, "/pkg/mod/") || strings.Contains(fname, "/vendor/") {
-			return true
-		}
+	if !isNicely && pass.Module != nil && pass.Module.Version != "" {
+		return true
 	}
 	if strings.Contains(pkgPath, "/testdata/") {
 		return false
