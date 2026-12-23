@@ -111,3 +111,22 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
   3. Enchaîner directement sur trois livrables ciblés avant de réactiver `W26` (`ncly log`) : (a) absorber la plomberie répétée dans `sdk/wrap`, `sdk/platform` et `sdk/providertest`, (b) simplifier `tools/cmd/distill` en trois verbes techniques (`start`, `status`, `verify`, avec `--offline`, `--jobs all` par défaut, sans `--request` ni `review`/D007) et réunir le skill dans `.agents/skills/distill-a-provider/`, (c) basculer `nicely-research` en couche d'observation optionnelle sur des distillations conservées menant à des PR officielles
 - Why: Brûler jusqu'à 3 000 000 de jetons sur 15 essais synthétiques avec l'ancien SDK mesurerait une architecture déjà condamnée. Les règles de workflow et de revue (`--request`, compteur de rondes D007) relèvent de l'utilisateur, pas de Nicely
 - Affects: [Projet](01-project.md#waves), [W27B](waves/W27B-provider-distillation.md), [D007](#d007-bound-the-review-of-one-distillation-attempt), [D010](#d010-qualify-haiku-with-terra-on-five-tools) et `W26` (qui reste suspendue le temps de la refonte)
+
+## D012: Deliver the twelve languages before W26, W27, W28 and W30
+
+- Date: 2026-12-23
+- Trigger: Pascal demande de livrer l'internationalisation maintenant et approuve les critères AC-01 à AC-12
+- Decision:
+  1. Placer `W29`, `W31` et `W32`, dans cet ordre, avant `W26`, `W27`, `W28` et `W30`. Cet ordre remplace celui de [D004](#d004-douze-langues-en-trois-vagues-w29-w31-w32), qui plaçait `W31` et `W32` après `W30`, et la priorité à `W26` du point 3 de [D011](#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation). Il remplace aussi l'ordre entre apparences et français du point 6 de [D080](../docs/north-star/decisions/D080-looks-and-themes.md). Le contenu de `W26` et `W27` reste inchangé
+  2. Livrer les trois vagues dans une seule pile de six PR : plan, règles et chargement des catalogues, texte visible, `fr-CA`, sept langues de `W31`, quatre langues de `W32`
+     - Le compte de douze langues prend le chinois pour une seule langue. Avec ses deux écritures, la pile livre 12 traductions : `fr-CA`, les sept de `W31` et les quatre de `W32`. Avec `en`, chaque propriétaire a donc 13 catalogues
+  3. Une traduction fausse bloque chaque PR : clé en trop, champ de gabarit manquant ou inconnu, forme de pluriel absente ou étrangère à la langue, valeur laissée en anglais hors exceptions. L'omission de la forme romane `many` reste admise, comme au point 2 de D004. Une langue absente ou une clé non traduite retombe sur l'anglais. Ces deux cas et une traduction périmée, qui reste affichée, bloquent seulement une release, parce que de nouveaux providers arrivent sur `main` chaque jour
+  4. Garder les descriptions pour traducteurs dans `en.toml` seulement. Chaque traduction porte dans `hash` l'empreinte du texte anglais qu'elle traduit, ce qui révèle une traduction périmée
+  5. Limiter le repli à une même langue et à une même écriture : `fr` et `fr-FR` donnent `fr-CA`, `pt-PT` donne `pt-BR`, `es-MX` donne `es`. `eu`, `gl`, `be`, `kk`, `az` et `ms` donnent l'anglais, même si `golang.org/x/text` les rapproche d'une autre langue
+  6. Garantir `y` et `yes` une seule fois, dans `sdk/tui/confirm.go`, pour toutes les langues
+  7. Écrire les titres en capitales dans chaque catalogue, `en` compris. Aucun code ne change la casse d'un texte traduit
+  8. Exempter de la règle du texte en dur `sdk/providerrepo`, outil de mainteneur, et le journal de débogage de complétion de Cobra. Ce point retire `sdk/providerrepo/` et `internal/cli/values.go` des chaînes à migrer selon `W29`
+  9. Garder le mot « provider » en français jusqu'à nouvel ordre du PM
+  10. Faire relire chaque langue par un agent qui ne l'a pas traduite, contre le glossaire versionné. Ce point remplace l'absence de relecture prévue par D004 pour `W31` et `W32`
+- Why: Pascal veut les douze langues dès maintenant. Les trois vagues partagent les mêmes règles et le même glossaire, donc une seule pile évite de refaire ces bases
+- Affects: [Projet](01-project.md#waves), [W29](waves/W29-i18n.md), [W31](waves/W31-more-languages.md), [W32](waves/W32-cjk-languages.md), [D004](#d004-douze-langues-en-trois-vagues-w29-w31-w32), [D011](#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation), [D080](../docs/north-star/decisions/D080-looks-and-themes.md)

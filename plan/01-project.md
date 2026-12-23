@@ -4,6 +4,7 @@
 
 - [D003](decisions.md) regroupe les vagues de Nicely dans ce plan. Le [dossier d'affaires](00-business-case.md) couvre `W26` et `W27`. Chaque vague suivante cite ses sources
 - Priorité du PM ([D011](decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation)) : [W27B](waves/W27B-provider-distillation.md) est close sur son acquis (`E09`–`E11`, `E12-T01`–`T07`, `E13-T01`–`T04`) et le banc synthétique Haiku/Terra (`D010`) est retiré. `W26` reste suspendue pendant la refonte `sdk/` + `just distill start|status|verify` + skill unifié. [Dossier de conception](provider-distillation.md) · [Protocole de QA](qa.md#provider-distillation) · [Reprise de W26](waves/W26-local-logging-foundation.md#changes-since-original-plan)
+- Priorité courante ([D012](decisions.md#d012-deliver-the-twelve-languages-before-w26-w27-w28-and-w30)) : livrer [W29](waves/W29-i18n.md), puis [W31](waves/W31-more-languages.md), puis [W32](waves/W32-cjk-languages.md) avant `W26`, `W27`, `W28` et `W30`
 - Critères de W27B : SC7 conserve la sélection des jobs, SC8 isole chaque tentative, SC9 exige des preuves actuelles, SC10 guide la reprise et SC11 mesure le coût et l'autonomie sur cinq CLI. [Critères de sortie](waves/W27B-provider-distillation.md#exit-criteria)
 - Objectif (`W26`–`W27`) : doter `ncly` d'une journalisation locale structurée (`log`) et d'une télémétrie produit sortante pseudonyme (`telemetry`) via un Worker Cloudflare Alchemy v2 vers PostHog Cloud US, sans ajouter aucune dépendance Go externe ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Parties prenantes : Pascal (PM et mainteneur), utilisateurs humains de `ncly`, agents IA opérant `ncly` en mode JSON ([BC §1](00-business-case.md#1-objectif-et-portée))
@@ -27,18 +28,18 @@ For epic closure, follow [verification.md](../docs/north-star/rules/verification
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E14, D012
+Next IDs: E17, D013
 
 ## Waves
 
 | ID | Name | Goal | Status | File |
 |---|---|---|---|---|
 | W27B | provider-distillation | Vérifier le périmètre, les preuves et la revue d'un provider officiel (acquis livré ; banc synthétique retiré par [D011](decisions.md#d011-close-w27b-and-pivot-to-sdk-plumbing-and-three-verb-distillation)) | done | [W27B](waves/W27B-provider-distillation.md) |
+| W29 | i18n | Établir la base i18n multilingue et les contrôles CLDR mécaniques, puis livrer `fr-CA` dans core, le SDK et les providers officiels livrés sans altérer le contrat agent | active | [W29](waves/W29-i18n.md) |
+| W31 | more-languages | Livrer les sept langues latines et cyrilliques (`es`, `pt-BR`, `de`, `it`, `tr`, `id`, `ru`) sur la base i18n de `W29` sans altérer le contrat agent | planned | [W31](waves/W31-more-languages.md) |
+| W32 | cjk-languages | Livrer les quatre langues CJK (`zh-Hans`, `zh-Hant`, `ja`, `ko`) sur la base i18n de `W29` avec rendu double largeur vérifié et contrat agent inchangé | planned | [W32](waves/W32-cjk-languages.md) |
 | W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | planned | [W26](waves/W26-local-logging-foundation.md) |
 | W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | proposed | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |
-| W29 | i18n | Établir la base i18n multilingue et les contrôles CLDR mécaniques, puis livrer `fr-CA` dans core, le SDK et les providers officiels livrés sans altérer le contrat agent | proposed | [W29](waves/W29-i18n.md) |
 | W30 | aur-package | Publier le paquet AUR `ncly-bin` à chaque release GoReleaser et vérifier son installation et sa complétion bash sur Omarchy | proposed | [W30](waves/W30-aur-package.md) |
-| W31 | more-languages | Livrer les sept langues latines et cyrilliques (`es`, `pt-BR`, `de`, `it`, `tr`, `id`, `ru`) sur la base i18n de `W29` sans altérer le contrat agent | proposed | [W31](waves/W31-more-languages.md) |
-| W32 | cjk-languages | Livrer les quatre langues CJK (`zh-Hans`, `zh-Hant`, `ja`, `ko`) sur la base i18n de `W29` avec rendu double largeur vérifié et contrat agent inchangé | proposed | [W32](waves/W32-cjk-languages.md) |
 | W801 | custom-providers | Concevoir et livrer les providers personnalisés dans `~/.config/nicely/providers/<name>/` (bande de stationnement `W8xx`) | proposed | [W801](waves/W801-custom-providers.md) |

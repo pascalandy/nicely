@@ -10,7 +10,7 @@ An agent gets the same plain text and JSON in every look.
 3. A look has a name. The working set is `quiet`, `rich`, and `fancy`
 4. Pascal chose `terminal`, `charm`, `dracula`, and `catppuccin` as the themes to start with. The themes of T3 Code, an app for coding agents, join them where Nicely can reuse their color values. COR-106-T1 confirms which of them ship first
 5. A human in a terminal gets the look. An agent asks for JSON with `--json` or `NCLY_JSON=1`, and gets no look. JSON stays off by default, so a human needs no flag. Nicely adds nothing for an agent that forgets the variable
-6. The look work comes before Canadian French, so COR-106 comes before [COR-102](../../../plan/waves/W29-i18n.md) in the queue. [Principle 7](../principles.md) covers several languages, not French alone, and does not change
+6. The look work comes before Canadian French, so COR-106 comes before [COR-102](../../../plan/waves/W29-i18n.md) in the queue. Decision `D012` of [the plan](../../../plan/decisions.md) reversed this order on 2026-12-23. [Principle 7](../principles.md) covers several languages, not French alone, and does not change
 7. Each option of the configuration has clear reference documentation
 
 ## The looks
