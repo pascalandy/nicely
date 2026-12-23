@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tesseract text"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["hocr"]
 class = "command"
 wave = 1
 command = "tesseract hocr"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["tsv"]
 class = "command"
 wave = 1
 command = "tesseract tsv"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["alto"]
 class = "command"
 wave = 1
 command = "tesseract alto"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["pdf"]
 class = "command"
 wave = 1
 command = "tesseract pdf"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--list-langs"]
 class = "command"
 wave = 1
 command = "tesseract languages"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--print-parameters"]
 class = "command"
 wave = 1
 command = "tesseract parameters"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = ["--print-fonts-table"]
 class = "command"
 wave = 1
 command = "tesseract fonts"
-status = "implemented"
+status = "tested"
+tool_version = "5.5.5"
+evidence = "providers/tesseract/live.json"
 owner = "claude-haiku-5-5"
 
 [[jobs]]
