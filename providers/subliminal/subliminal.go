@@ -107,7 +107,7 @@ func (r *request) failure(err error) contract.Outcome {
 		if cfgErr.MsgKey != "" {
 			data := fields{"Path": display(cfgErr.Path)}
 			if cfgErr.Key != "" {
-				data["Key"] = cfgErr.Key
+				data["Key"] = display(cfgErr.Key)
 			}
 			if cfgErr.OutsideErr != nil {
 				data["Detail"] = i18n.OutsideError(cfgErr.OutsideErr)

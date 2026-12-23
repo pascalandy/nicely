@@ -217,7 +217,11 @@ func (r *request) failure(err error) contract.Outcome {
 				data["Field"] = specErr.Field
 			}
 			if specErr.Layer != "" {
-				data["Layer"] = specErr.Layer
+				if specErr.MsgKey == "spec_layer_type_unsupported" {
+					data["Layer"] = display(specErr.Layer)
+				} else {
+					data["Layer"] = i18n.Clip(specErr.Layer)
+				}
 			}
 			if specErr.OutsideErr != nil {
 				data["Detail"] = i18n.OutsideError(specErr.OutsideErr)

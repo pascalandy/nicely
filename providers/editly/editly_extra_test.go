@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/editly/client"
@@ -145,5 +146,27 @@ func TestRuntimeVerboseDetailAndMissingFileFallback(t *testing.T) {
 	assertVerdict(t, out, client.CodeFileNotFound, 2)
 	if bytes.Contains([]byte(out.Errors[0].Message), []byte("sample.png")) {
 		t.Fatalf("unknown missing file wrongly blamed Args[0]: %q", out.Errors[0].Message)
+	}
+}
+
+func TestUnsupportedSpecLayerClipped(t *testing.T) {
+	env := setupOffline(t, stubEditlyOK, true)
+	longLayer := strings.Repeat("x", 120)
+	spec := filepath.Join(env.dir, "long-layer.json5")
+	body := `{ clips: [{ duration: 1, layers: [{ type: '` + longLayer + `' }] }] }`
+	if err := os.WriteFile(spec, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c := testCall(t, "render", spec)
+	c.Flags["output"] = env.out
+	c.Flags["dry-run"] = "true"
+	out := runCall(t, c)
+	assertVerdict(t, out, client.CodeInvalidSpec, 2)
+	msg := out.Errors[0].Message
+	if strings.Contains(msg, longLayer) {
+		t.Fatalf("unsupported layer was not clipped to 80 chars: %q", msg)
+	}
+	if !strings.Contains(msg, strings.Repeat("x", 80)+"…") {
+		t.Fatalf("expected clipped 80-char layer prefix with ellipsis, got %q", msg)
 	}
 }

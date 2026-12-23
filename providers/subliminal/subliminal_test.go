@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/subliminal/client"
@@ -160,5 +161,32 @@ func TestDryRunParityRejectsInvalidInputs(t *testing.T) {
 			call, _ := makeCall(t, "subliminal download", []string{vid}, tc.flags, tc.lists)
 			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.wantCode, Exit: contract.ExitUsage}, dir)
 		})
+	}
+}
+
+func TestConfigInvalidKeyClipped(t *testing.T) {
+	isolateEnv(t)
+	installFakeBin(t, "subliminal", `if [ "$1" = "--version" ]; then echo "subliminal, version 2.8.0"; exit 0; fi`)
+	dir := t.TempDir()
+	vid := filepath.Join(dir, "Show.S01E01.mkv")
+	if err := os.WriteFile(vid, []byte("v"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	longSection := strings.Repeat("k", 120)
+	cfg := filepath.Join(dir, "long-key.toml")
+	if err := os.WriteFile(cfg, []byte("["+longSection+"]\nfoo = 1\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	call, _ := makeCall(t, "subliminal download", []string{vid}, map[string]string{"config": cfg, "dry-run": "true"}, map[string][]string{"language": {"en"}})
+	out, v := runHandler(t, call)
+	if v.Exit != contract.ExitUsage || v.Lead != client.CodeConfigInvalid {
+		t.Fatalf("long config section: exit=%d lead=%s errors=%+v", v.Exit, v.Lead, out.Errors)
+	}
+	msg := out.Errors[0].Message
+	if strings.Contains(msg, longSection) {
+		t.Fatalf("refused config key was not clipped to 80 chars: %q", msg)
+	}
+	if !strings.Contains(msg, strings.Repeat("k", 80)+"…") {
+		t.Fatalf("expected clipped 80-char key prefix with ellipsis, got %q", msg)
 	}
 }
