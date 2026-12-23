@@ -60,7 +60,7 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Done when `just distill status <tool> --workspace <dir>` matches the request, selection, and grants.
 
 4. **Typed client and error map.** Follow `.agents/skills/distill-a-provider/rules.md`.
-   Route every upstream call through `providers/<tool>/client/`. Use `sdk/wrap` helpers (`Check`, `Exec`, `StreamFile`, `ConfirmOverwrite`, `PendingWrite`, `Display`, `PrintLine`, `Fail`) and `sdk/platform` (`CheckRegularInput`, `CheckDistinctPaths`, `FileArg`, `FileOutput`).
+   Route every upstream call through `providers/<tool>/client/`. Use `sdk/wrap` (`Check`, `Exec`, `StreamFile`) inside `client/`, `sdk/provider` (`ConfirmOverwrite`, `PendingWrite`, `Display`, `PrintLine`, `Fail`) in handlers, and `sdk/platform` (`CheckRegularInput`, `CheckDistinctPaths`, `FileArg`, `FileOutput`).
    Cite saved sources for stderr patterns, map unmatched failures to `RUNTIME`, give invalid inputs and occupied outputs distinct codes, and reject malformed responses.
    Done when each mapping cites evidence and a safe read or documented free probe succeeds.
 

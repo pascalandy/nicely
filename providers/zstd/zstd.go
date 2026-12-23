@@ -10,7 +10,6 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 //go:embed manifest.toml
@@ -48,31 +47,31 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	}
 	var notFound *client.FileNotFoundError
 	if errors.As(err, &notFound) {
-		return wrap.Fail(call, client.CodeFileNotFound, "zstd.error.file_not_found", "zstd.hint.file_not_found", fields{"Path": wrap.Display(notFound.Path)})
+		return provider.Fail(call, client.CodeFileNotFound, "zstd.error.file_not_found", "zstd.hint.file_not_found", fields{"Path": provider.Display(notFound.Path)})
 	}
 	var perm *client.PermissionDeniedError
 	if errors.As(err, &perm) {
-		return wrap.Fail(call, client.CodePermissionDenied, "zstd.error.permission_denied", "zstd.hint.permission_denied", fields{"Path": wrap.Display(perm.Path)})
+		return provider.Fail(call, client.CodePermissionDenied, "zstd.error.permission_denied", "zstd.hint.permission_denied", fields{"Path": provider.Display(perm.Path)})
 	}
 	var invalid *client.InvalidArchiveError
 	if errors.As(err, &invalid) {
-		return wrap.Fail(call, client.CodeInvalidArchive, "zstd.error.invalid_archive", "zstd.hint.invalid_archive", fields{"Path": wrap.Display(invalid.Path)})
+		return provider.Fail(call, client.CodeInvalidArchive, "zstd.error.invalid_archive", "zstd.hint.invalid_archive", fields{"Path": provider.Display(invalid.Path)})
 	}
 	var empty *client.EmptyOutputError
 	if errors.As(err, &empty) {
-		return wrap.Fail(call, client.CodeEmptyOutput, "zstd.error.empty_output", "zstd.hint.empty_output", fields{"Path": wrap.Display(empty.Path)})
+		return provider.Fail(call, client.CodeEmptyOutput, "zstd.error.empty_output", "zstd.hint.empty_output", fields{"Path": provider.Display(empty.Path)})
 	}
 	var trainErr *client.InvalidTrainingError
 	if errors.As(err, &trainErr) {
-		return wrap.Fail(call, client.CodeInvalidTraining, "zstd.error.invalid_training", "zstd.hint.invalid_training", fields{"Detail": i18n.Clip(trainErr.Detail)})
+		return provider.Fail(call, client.CodeInvalidTraining, "zstd.error.invalid_training", "zstd.hint.invalid_training", fields{"Detail": i18n.Clip(trainErr.Detail)})
 	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
-		return wrap.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": wrap.Display(overwrite.Path)})
+		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})
 	}
 	var conflict *client.OutputConflictError
 	if errors.As(err, &conflict) {
-		return wrap.Fail(call, client.CodeOutputConflict, "zstd.error.output_conflict", "zstd.hint.output_conflict", fields{"Path": wrap.Display(conflict.Path)})
+		return provider.Fail(call, client.CodeOutputConflict, "zstd.error.output_conflict", "zstd.hint.output_conflict", fields{"Path": provider.Display(conflict.Path)})
 	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
@@ -80,9 +79,9 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "zstd.hint." + usage.HintKey
 		}
-		return wrap.Fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		return provider.Fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
 	}
-	return wrap.Fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
+	return provider.Fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
 }
 
 func parseLevel(call provider.Call) (int, error) {

@@ -188,3 +188,34 @@ func TestReport(t *testing.T) {
 		t.Fatal("duplicate assertion")
 	}
 }
+
+func TestDistilledProviderClients(t *testing.T) {
+	root, err := filepath.Abs(filepath.Join("..", "..", "..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "providers"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	checked := 0
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			continue
+		}
+		dir := filepath.Join(root, "providers", entry.Name())
+		if _, err := os.Stat(filepath.Join(dir, "selection.toml")); err != nil {
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(dir, "client")); err != nil {
+			continue
+		}
+		checked++
+		if err := clientBoundary(dir, entry.Name()); err != nil {
+			t.Errorf("providers/%s: %v", entry.Name(), err)
+		}
+	}
+	if checked == 0 {
+		t.Fatal("found no distilled providers with client packages")
+	}
+}

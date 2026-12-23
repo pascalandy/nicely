@@ -650,11 +650,11 @@ other = "Stopped by Ctrl-C during the work on {{.Input}}. Finished work is kept.
 description = "Error when the SIGTERM signal stopped a command while it ran a program through sdk/wrap. {{.Input}} is the item or path of the call, such as notes.md. Finished files stay on disk."
 other = "Stopped by SIGTERM during the work on {{.Input}}. Finished work is kept."
 
-["wrap.pending_link"]
+["provider.pending_link"]
 description = "Pending dry-run check message for creating a new destination file atomically via hard link."
 other = "Publication requires creating the destination without replacing an existing file."
 
-["wrap.pending_rename"]
+["provider.pending_rename"]
 description = "Pending dry-run check message for replacing an authorized destination file atomically via rename."
 other = "Publication requires replacing the authorized destination atomically."
 
