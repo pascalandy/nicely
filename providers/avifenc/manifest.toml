@@ -49,8 +49,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+required = ["input", "output", "bytes_written", "width", "height", "bit_depth", "frames"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, frames = { type = "integer", minimum = 1 }, lossless_verified = { type = "boolean" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -74,8 +74,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "grid", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, grid = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+required = ["input", "output", "grid", "bytes_written", "width", "height", "bit_depth", "frames"]
+properties = { input = { type = "string" }, output = { type = "string" }, grid = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, frames = { type = "integer", minimum = 1 } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -96,8 +96,8 @@ args = [{ name = "input", required = true, summary = "avifenc.input" }, { name =
 flags = [{ name = "force", summary = "avifenc.force" }]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+required = ["input", "output", "bytes_written", "width", "height", "bit_depth", "frames"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, frames = { type = "integer", minimum = 1 } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -121,8 +121,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["output", "layers", "bytes_written"]
-properties = { output = { type = "string" }, layers = { type = "integer", minimum = 2, maximum = 4 }, bytes_written = { type = "integer", minimum = 1 } }
+required = ["output", "layers", "bytes_written", "width", "height", "bit_depth", "frames"]
+properties = { output = { type = "string" }, layers = { type = "integer", minimum = 2, maximum = 4 }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, frames = { type = "integer", minimum = 1 } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "output", "layers", "pending_checks"]

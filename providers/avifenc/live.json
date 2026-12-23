@@ -26,7 +26,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 557
+              "bytes_written": 557,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "out.avif": {
@@ -47,7 +51,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 383
+              "bytes_written": 383,
+              "width": 64,
+              "height": 64,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "photo.avif": {
@@ -68,7 +76,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 557
+              "bytes_written": 557,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "old.avif": {
@@ -91,7 +103,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 396
+              "bytes_written": 396,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "quality.avif": {
@@ -113,7 +129,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 599
+              "bytes_written": 599,
+              "width": 64,
+              "height": 64,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "alpha.avif": {
@@ -135,7 +155,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 626
+              "bytes_written": 626,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "speed.avif": {
@@ -156,7 +180,12 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 2926
+              "bytes_written": 2926,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1,
+              "lossless_verified": true
             },
             "Files": {
               "lossless.avif": {
@@ -178,7 +207,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 552
+              "bytes_written": 552,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 10,
+              "frames": 1
             },
             "Files": {
               "depth.avif": {
@@ -200,7 +233,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 544
+              "bytes_written": 544,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "yuv.avif": {
@@ -222,7 +259,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 2148
+              "bytes_written": 2148,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "target.avif": {
@@ -246,6 +287,12 @@
                 "Exists": true,
                 "Prefix": "0000002c66747970617669730000000061766966617669736d73663169736f38"
               }
+            },
+            "Fields": {
+              "width": 32,
+              "height": 32,
+              "bit_depth": 8,
+              "frames": 2
             }
           }
         },
@@ -350,6 +397,31 @@
               }
             }
           }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-lossless-alpha",
+          "Args": [
+            "encode",
+            "alpha.png",
+            "alpha-lossless.avif",
+            "--lossless",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 64,
+              "height": 64,
+              "bit_depth": 8,
+              "frames": 1,
+              "lossless_verified": true
+            },
+            "Files": {
+              "alpha-lossless.avif": {
+                "Exists": true
+              }
+            }
+          }
         }
       ]
     },
@@ -369,7 +441,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 955
+              "bytes_written": 955,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 1
             },
             "Files": {
               "grid.avif": {
@@ -439,7 +515,11 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 543
+              "bytes_written": 543,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 2
             },
             "Files": {
               "prog.avif": {
@@ -490,7 +570,11 @@
           "Expected": {
             "Fields": {
               "bytes_written": 580,
-              "layers": 2
+              "layers": 2,
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "frames": 2
             },
             "Files": {
               "stack.avif": {

@@ -131,6 +131,13 @@ func convert(ctx context.Context, call provider.Call, req client.Request) contra
 	}
 	provider.PrintLine(call, call.Printer.T("avifenc.text.done", fields{"Output": provider.Display(res.Output), "Size": call.Printer.Size(res.Bytes)}))
 	data["bytes_written"] = res.Bytes
+	data["width"] = res.Width
+	data["height"] = res.Height
+	data["bit_depth"] = res.BitDepth
+	data["frames"] = res.Frames
+	if res.LosslessVerified {
+		data["lossless_verified"] = true
+	}
 	return contract.Outcome{Data: data}
 }
 

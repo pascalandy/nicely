@@ -12,4 +12,5 @@ avifenc is a local, free command line encoder from libavif. It needs no account 
 - Use `ncly avifenc grid` to split one image into `--grid COLUMNSxROWS` cells in one AVIF
 - Use `ncly avifenc progressive` to write an AVIF that renders progressively from one image
 - Use `ncly avifenc layered` to write one AVIF from two to four `--layer` images
-- Every command keeps its input unchanged and requires `--force` to replace an existing output; use `--dry-run` to check a conversion first
+- Every command stages and decodes its AVIF output with `avifdec` before publication, and verifies lossless 8-bit PNG pixels.
+- Every command keeps inputs unchanged and requires `--force` to overwrite an existing output; use `--dry-run` first.

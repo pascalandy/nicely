@@ -39,10 +39,15 @@ type (
 )
 
 type Result struct {
-	Inputs    []string
-	Output    string
-	Bytes     int64
-	Overwrite bool
+	Inputs           []string
+	Output           string
+	Bytes            int64
+	Width            int
+	Height           int
+	BitDepth         int
+	Frames           int
+	LosslessVerified bool
+	Overwrite        bool
 }
 
 type WrapError struct{ Outcome contract.Outcome }
@@ -239,13 +244,15 @@ func (c Client) Convert(ctx context.Context, call provider.Call, r Request) (Res
 	}
 	_, statErr := os.Lstat(r.Output)
 	overwrite := statErr == nil && r.Force
-	if _, problem := wrap.Check(ctx, call, c.program(r.Inputs[0], nil)); problem != nil {
+	found, problem := wrap.Check(ctx, call, c.program(r.Inputs[0], nil))
+	if problem != nil {
 		return Result{}, &WrapError{Outcome: *problem}
 	}
 	if r.DryRun {
 		return Result{Inputs: r.Inputs, Output: r.Output, Overwrite: overwrite}, nil
 	}
 	args := r.args()
+	var decoded DecodedInfo
 	produce := func(stage string) error {
 		ended, err := c.run(ctx, call, r.Inputs[0], append(append([]string{}, args...), platform.FileArg(stage)))
 		if err != nil {
@@ -263,6 +270,14 @@ func (c Client) Convert(ctx context.Context, call provider.Call, r Request) (Res
 			}
 			return fmt.Errorf("avifenc exited %d: %s", ended.Exit, strings.TrimSpace(stderr))
 		}
+		if err := verifyFileAVIF(stage); err != nil {
+			return err
+		}
+		info, err := verifyDecoded(ctx, found.Path, stage, r)
+		if err != nil {
+			return err
+		}
+		decoded = info
 		return nil
 	}
 	size, err := out.Publish(produce, VerifyAVIF)
@@ -279,5 +294,15 @@ func (c Client) Convert(ctx context.Context, call provider.Call, r Request) (Res
 			return Result{}, err
 		}
 	}
-	return Result{Inputs: r.Inputs, Output: r.Output, Bytes: size, Overwrite: overwrite}, nil
+	return Result{
+		Inputs:           r.Inputs,
+		Output:           r.Output,
+		Bytes:            size,
+		Width:            decoded.Width,
+		Height:           decoded.Height,
+		BitDepth:         decoded.BitDepth,
+		Frames:           decoded.Frames,
+		LosslessVerified: decoded.LosslessVerified,
+		Overwrite:        overwrite,
+	}, nil
 }

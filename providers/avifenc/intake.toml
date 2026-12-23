@@ -77,10 +77,10 @@ read = "the ERROR and stderr lines of each saved output"
 
 [[facts]]
 kind = "sourced"
-statement = "avifenc prints text for humans on stdout, such as 'Wrote AVIF'. The provider never parses that text. It reads the size and the first bytes of the staged output file instead, which absorbs the no-machine-output gap."
-source = "isolated avifenc 1.4.2 experiments"
+statement = "avifenc prints text for humans on stdout, such as 'Wrote AVIF'. The provider never parses that text. Before publication it validates ISO BMFF boxes and decodes every staged frame with sibling avifdec --info (and pixel-compares lossless 8-bit PNG outputs), reporting verified width, height, bit_depth, and frames."
+source = "isolated avifenc 1.4.2 and avifdec 1.4.2 experiments"
 revision = "libavif 1.4.2"
-read = "the stdout of a successful run"
+read = "the stdout of avifenc and avifdec --info across still, grid, progressive, layered, and Y4M runs"
 
 [[facts]]
 kind = "sourced"
