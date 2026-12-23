@@ -1,0 +1,41 @@
+# Tesseract 5.5.5 configs in /usr/share/tessdata/configs
+## ls
+alto
+ambigs.train
+api_config
+bigram
+box.train
+box.train.stderr
+digits
+get.images
+hocr
+inter
+kannada
+linebox
+logfile
+lstmbox
+lstmdebug
+lstm.train
+makebox
+page
+pdf
+quiet
+rebox
+strokewidth
+tsv
+txt
+unlv
+wordstrbox
+## configs/txt
+# This config file should be used with other config files which create renderers.
+# usage example: tesseract eurotext.tif eurotext txt hocr pdf
+tessedit_create_txt 1
+## configs/hocr
+tessedit_create_hocr 1
+hocr_font_info 0
+## configs/tsv
+tessedit_create_tsv 1
+## configs/alto
+tessedit_create_alto 1
+## configs/pdf
+tessedit_create_pdf 1

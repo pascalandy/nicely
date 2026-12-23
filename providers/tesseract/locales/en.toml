@@ -1,0 +1,161 @@
+# English catalog for ncly tesseract.
+
+["tesseract.summary"]
+description = "One-line summary of the tesseract provider"
+other = "Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages"
+
+["tesseract.command.text"]
+description = "Summary of tesseract text"
+other = "Read the text of one local image into a text file without changing the input"
+
+["tesseract.command.hocr"]
+description = "Summary of tesseract hocr"
+other = "Write the hOCR HTML of one local image into a file without changing the input"
+
+["tesseract.command.tsv"]
+description = "Summary of tesseract tsv"
+other = "Write one TSV row per word of one local image into a file without changing the input"
+
+["tesseract.command.alto"]
+description = "Summary of tesseract alto"
+other = "Write the ALTO XML of one local image into a file without changing the input"
+
+["tesseract.command.pdf"]
+description = "Summary of tesseract pdf"
+other = "Write a searchable PDF of one local image into a file without changing the input"
+
+["tesseract.command.languages"]
+description = "Summary of tesseract languages"
+other = "List the OCR languages installed for tesseract"
+
+["tesseract.command.parameters"]
+description = "Summary of tesseract parameters"
+other = "Count the engine parameters that tesseract prints"
+
+["tesseract.command.fonts"]
+description = "Summary of tesseract fonts"
+other = "Count the rows of the font table that tesseract prints"
+
+["tesseract.arg.input"]
+description = "Summary of input positional argument"
+other = "Path to the local image to read"
+
+["tesseract.arg.output"]
+description = "Summary of output positional argument"
+other = "Path of the new file to write"
+
+["tesseract.flag.lang"]
+description = "Summary of lang flag"
+other = "OCR language or languages joined by +, such as eng or eng+osd; installed ones only"
+
+["tesseract.flag.psm"]
+description = "Summary of psm flag"
+other = "Page segmentation mode: 1 or 3 to 13, such as 8 for a single word"
+
+["tesseract.flag.force"]
+description = "Summary of force flag"
+other = "Replace an existing output file"
+
+["tesseract.text.ocr_done"]
+description = "Confirmation that OCR wrote a file"
+other = "Wrote text of {{.Input}} to {{.Output}} ({{.Size}})."
+
+["tesseract.text.ocr_dry_run"]
+description = "Dry-run plan for an OCR command"
+other = "Planned OCR of {{.Input}} to {{.Output}}."
+
+["tesseract.text.languages"]
+description = "Human output of the installed OCR languages"
+other = "{{.Total}} installed languages: {{.List}}"
+
+["tesseract.text.parameters"]
+description = "Human output of the engine parameter count"
+other = "Tesseract prints {{.Total}} parameters."
+
+["tesseract.text.fonts"]
+description = "Human output of the font table row count"
+other = "Tesseract prints {{.Total}} font table rows."
+
+["tesseract.pending.ocr"]
+description = "Pending check: the OCR run verifies the language data and the result"
+other = "The language data and the OCR result are checked when the command runs."
+
+["tesseract.error.file_not_found"]
+description = "Error when the input file does not exist"
+other = "The input file {{.Path}} does not exist."
+
+["tesseract.error.permission_denied"]
+description = "Error when the input file is not readable"
+other = "The input file {{.Path}} is not readable."
+
+["tesseract.error.invalid_image"]
+description = "Error when tesseract cannot read the input as an image"
+other = "Tesseract cannot read {{.Path}} as an image."
+
+["tesseract.error.language_unavailable"]
+description = "Error when a requested OCR language is not installed"
+other = "Tesseract does not have a requested language installed."
+
+["tesseract.error.empty_output"]
+description = "Error when OCR produced no text for the input"
+other = "Tesseract produced no output for {{.Path}}."
+
+["tesseract.error.output_conflict"]
+description = "Error when the replaced output changed during the run"
+other = "The output {{.Path}} changed while it was being written."
+
+["tesseract.error.usage"]
+description = "Error for an invalid argument or flag value"
+other = "Invalid argument: {{.Detail}}."
+
+["tesseract.error.runtime"]
+description = "Error for an unmatched or unexpected tesseract failure"
+other = "Tesseract failed unexpectedly."
+
+["tesseract.hint.file_not_found"]
+description = "Hint for a missing input file"
+other = "Check the path of the input image."
+
+["tesseract.hint.permission_denied"]
+description = "Hint for an unreadable input file"
+other = "Make the input image readable by your user."
+
+["tesseract.hint.invalid_image"]
+description = "Hint for an input that is not an image"
+other = "Pass a PNG, JPEG, TIFF, or other image that Tesseract reads."
+
+["tesseract.hint.language_unavailable"]
+description = "Hint for a language that is not installed"
+other = "Run ncly tesseract languages, then pass an installed language to --ocr-lang."
+
+["tesseract.hint.empty_output"]
+description = "Hint for an input that yields no text"
+other = "Use a clearer image, or try another --psm value."
+
+["tesseract.hint.output_conflict"]
+description = "Hint for an output that changed mid-run"
+other = "Run the command again with a new output path."
+
+["tesseract.hint.input"]
+description = "Hint for an invalid input argument"
+other = "Pass one local image that is a regular file, and not a name ending in .txt."
+
+["tesseract.hint.list_input"]
+description = "Hint for an input whose name ends in .txt"
+other = "Rename the image, because Tesseract reads a .txt file as a list of image paths."
+
+["tesseract.hint.output"]
+description = "Hint for an output path that cannot be written"
+other = "Pass a new file in an existing folder that you can write to."
+
+["tesseract.hint.lang"]
+description = "Hint for an invalid language value"
+other = "Pass one code, or several codes joined by +, such as eng or eng+osd."
+
+["tesseract.hint.psm"]
+description = "Hint for an unsupported page segmentation mode"
+other = "Pass a --psm value from 1 or 3 to 13."
+
+["tesseract.hint.runtime"]
+description = "Hint for an unexpected tesseract failure"
+other = "Run ncly doctor tesseract, then try the command again."

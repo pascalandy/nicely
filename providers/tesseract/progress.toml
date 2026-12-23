@@ -1,0 +1,132 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "7c0350f33bad376ff7f87feb6ce7f43d2ab9e9ade5beac9d49354fee49c7678b"
+
+[[jobs]]
+id = "text"
+source = "tesseract"
+flags = []
+class = "command"
+wave = 1
+command = "tesseract text"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "hocr"
+source = "tesseract"
+flags = ["hocr"]
+class = "command"
+wave = 1
+command = "tesseract hocr"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "tsv"
+source = "tesseract"
+flags = ["tsv"]
+class = "command"
+wave = 1
+command = "tesseract tsv"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "alto"
+source = "tesseract"
+flags = ["alto"]
+class = "command"
+wave = 1
+command = "tesseract alto"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "pdf"
+source = "tesseract"
+flags = ["pdf"]
+class = "command"
+wave = 1
+command = "tesseract pdf"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "languages"
+source = "tesseract"
+flags = ["--list-langs"]
+class = "command"
+wave = 1
+command = "tesseract languages"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "parameters"
+source = "tesseract"
+flags = ["--print-parameters"]
+class = "command"
+wave = 1
+command = "tesseract parameters"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "fonts"
+source = "tesseract"
+flags = ["--print-fonts-table"]
+class = "command"
+wave = 1
+command = "tesseract fonts"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "config-txt"
+source = "tesseract"
+flags = ["txt"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "tesseract"
+flags = ["--help"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-extra"
+source = "tesseract"
+flags = ["--help-extra"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "tesseract"
+flags = ["--version"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-psm"
+source = "tesseract"
+flags = ["--help-psm"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-oem"
+source = "tesseract"
+flags = ["--help-oem"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"

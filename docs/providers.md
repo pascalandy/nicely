@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all fourteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all fifteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `skill` | bundled | none | none | none | Find, view, and check the skills that teach agents | Established ([spec](../providers/skill/spec.md)) |
 | `subliminal` | external | `subliminal` | `ffprobe`, `mkvmerge` | none | Download subtitles for videos and manage the subliminal cache | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |
 | `transcript` | external | `uv`, `python3` | none | `deepgram` | Transcribe YouTube videos with Deepgram | Established ([spec](../providers/transcript/spec.md)) |
 | `xz` | external | `xz` | none | none | Compress, decompress, verify, and inspect local XZ archives | Distilled; verified with `just distill verify` |
 | `zstd` | external | `zstd` | none | none | Compress, decompress, verify, inspect, train dictionaries, and benchmark local Zstandard data | Distilled; verified with `just distill verify` |

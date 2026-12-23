@@ -14,7 +14,7 @@ brew install pascalandy/tap/ncly
 
 On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
 Releases ship `ncly` and its bundled `skill` provider.
-From a checkout, `just install` builds `ncly` and all fourteen external first-party providers.
+From a checkout, `just install` builds `ncly` and all fifteen external first-party providers.
 See [Install Nicely](docs/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent

@@ -1,0 +1,323 @@
+format_version = 1
+contract_version = 1
+domain = "tesseract"
+
+[programs.tesseract]
+version = "5.5.5"
+install = { brew = ["brew", "install", "tesseract"], pacman = ["sudo", "pacman", "-S", "tesseract"] }
+
+[[errors]]
+code = "TESSERACT_FILE_NOT_FOUND"
+exit = 2
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+
+[[errors]]
+code = "TESSERACT_PERMISSION_DENIED"
+exit = 2
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+
+[[errors]]
+code = "TESSERACT_INVALID_IMAGE"
+exit = 2
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+modes = ["run"]
+
+[[errors]]
+code = "TESSERACT_LANGUAGE_UNAVAILABLE"
+exit = 2
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+modes = ["run"]
+
+[[errors]]
+code = "TESSERACT_EMPTY_OUTPUT"
+exit = 2
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+modes = ["run"]
+
+[[errors]]
+code = "TESSERACT_OUTPUT_CONFLICT"
+exit = 1
+commands = ["tesseract text", "tesseract hocr", "tesseract tsv", "tesseract alto", "tesseract pdf"]
+modes = ["run"]
+
+[[commands]]
+path = "tesseract"
+summary = "tesseract.summary"
+examples = [
+  "ncly tesseract text scan.png scan.txt --dry-run",
+  "ncly tesseract pdf scan.png scan.pdf --json",
+  "ncly tesseract languages --json",
+]
+
+[[commands]]
+path = "tesseract text"
+summary = "tesseract.command.text"
+examples = [
+  "ncly tesseract text scan.png scan.txt --dry-run",
+  "ncly tesseract text scan.png scan.txt --ocr-lang eng --psm 6 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tesseract"] }
+args = [
+  { name = "input", required = true, summary = "tesseract.arg.input" },
+  { name = "output", required = true, summary = "tesseract.arg.output" },
+]
+flags = [
+  { name = "ocr-lang", value = "lang", type = "string", default = "eng", summary = "tesseract.flag.lang" },
+  { name = "psm", value = "number", type = "integer", default = 3, summary = "tesseract.flag.psm" },
+  { name = "force", shorthand = "f", summary = "tesseract.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "lang", "psm"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+lang = { type = "string" }
+psm = { type = "integer", minimum = 1, maximum = 13 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "lang", "psm", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+lang = { type = "string" }
+psm = { type = "integer", minimum = 1, maximum = 13 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tesseract hocr"
+summary = "tesseract.command.hocr"
+examples = [
+  "ncly tesseract hocr scan.png scan.hocr --dry-run",
+  "ncly tesseract hocr scan.png scan.hocr --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tesseract"] }
+args = [
+  { name = "input", required = true, summary = "tesseract.arg.input" },
+  { name = "output", required = true, summary = "tesseract.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tesseract.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tesseract tsv"
+summary = "tesseract.command.tsv"
+examples = [
+  "ncly tesseract tsv scan.png scan.tsv --dry-run",
+  "ncly tesseract tsv scan.png scan.tsv --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tesseract"] }
+args = [
+  { name = "input", required = true, summary = "tesseract.arg.input" },
+  { name = "output", required = true, summary = "tesseract.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tesseract.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tesseract alto"
+summary = "tesseract.command.alto"
+examples = [
+  "ncly tesseract alto scan.png scan.alto.xml --dry-run",
+  "ncly tesseract alto scan.png scan.alto.xml --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tesseract"] }
+args = [
+  { name = "input", required = true, summary = "tesseract.arg.input" },
+  { name = "output", required = true, summary = "tesseract.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tesseract.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tesseract pdf"
+summary = "tesseract.command.pdf"
+examples = [
+  "ncly tesseract pdf scan.png scan.pdf --dry-run",
+  "ncly tesseract pdf scan.png scan.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tesseract"] }
+args = [
+  { name = "input", required = true, summary = "tesseract.arg.input" },
+  { name = "output", required = true, summary = "tesseract.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tesseract.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tesseract languages"
+summary = "tesseract.command.languages"
+examples = [
+  "ncly tesseract languages",
+  "ncly tesseract languages --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tesseract"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "languages"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+languages = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tesseract parameters"
+summary = "tesseract.command.parameters"
+examples = [
+  "ncly tesseract parameters",
+  "ncly tesseract parameters --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tesseract"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "tesseract fonts"
+summary = "tesseract.command.fonts"
+examples = [
+  "ncly tesseract fonts",
+  "ncly tesseract fonts --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tesseract"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }

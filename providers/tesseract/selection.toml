@@ -1,0 +1,18 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "627f84cb72cafe017ba1b7d2e1bb2ac16d656db6143f8ee2d6d0b0eb98da4bcf"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = [
+  "text",
+  "hocr",
+  "tsv",
+  "alto",
+  "pdf",
+  "languages",
+  "parameters",
+  "fonts",
+]

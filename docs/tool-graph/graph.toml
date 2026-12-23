@@ -507,7 +507,9 @@ command = "sudo pacman -S zbar"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 271,474 (#78); raycast 68,098 (ScreenOCR)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "tesseract"
 
 [tool.tesseract.install.macos]
 with = "brew"

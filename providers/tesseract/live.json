@@ -1,0 +1,354 @@
+{
+  "Fixtures": {
+    "hello.png": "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",
+    "blank.png": "iVBORw0KGgoAAAANSUhEUgAAAUAAAADIAQAAAACxfwUGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAAB3YoTpAAAAAd0SU1FB+oMFxAWC+RZ30wAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMjNUMTY6MjI6MTErMDA6MDCZ5HmNAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTIzVDE2OjIyOjExKzAwOjAw6LnBMQAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0yM1QxNjoyMjoxMSswMDowML+s4O4AAAAzSURBVGje7cqhAQAADAIg/39aX1hcgEx6FFEURVEURVEURVEURVEURVEURVEURVEUv8cB2rMikszQ88MAAAAASUVORK5CYII=",
+    "invalid.png": "bm90IGFuIGltYWdlCg==",
+    "list.txt": "aGVsbG8ucG5nCg==",
+    "kept.txt": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Cases": [
+    {
+      "ID": "tesseract",
+      "Assertions": [
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            "hello.png",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 12,
+              "psm": 3
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "48454c4c4f20574f524c440a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-psm",
+          "Args": [
+            "text",
+            "hello.png",
+            "single.txt",
+            "--psm",
+            "8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 11,
+              "psm": 8
+            },
+            "Files": {
+              "single.txt": {
+                "Exists": true,
+                "Prefix": "48454c4c4f574f524c440a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-lang",
+          "Args": [
+            "text",
+            "hello.png",
+            "fra.txt",
+            "--ocr-lang",
+            "fra",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_LANGUAGE_UNAVAILABLE",
+            "Files": {
+              "fra.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-language-partial",
+          "Args": [
+            "text",
+            "hello.png",
+            "mixed.txt",
+            "--ocr-lang",
+            "eng+nope",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_LANGUAGE_UNAVAILABLE",
+            "Files": {
+              "mixed.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-blank",
+          "Args": [
+            "text",
+            "blank.png",
+            "blank.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_EMPTY_OUTPUT",
+            "Files": {
+              "blank.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-invalid-image",
+          "Args": [
+            "text",
+            "invalid.png",
+            "bad.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_INVALID_IMAGE",
+            "Files": {
+              "bad.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-missing-input",
+          "Args": [
+            "text",
+            "nope.png",
+            "missing.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_FILE_NOT_FOUND",
+            "Files": {
+              "missing.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-list-name",
+          "Args": [
+            "text",
+            "list.txt",
+            "x.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "x.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-psm-two",
+          "Args": [
+            "text",
+            "hello.png",
+            "psm2.txt",
+            "--psm",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "psm2.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-occupied",
+          "Args": [
+            "text",
+            "hello.png",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-dry-run",
+          "Args": [
+            "text",
+            "hello.png",
+            "planned.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "planned.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "hocr",
+          "ID": "hocr",
+          "Args": [
+            "hocr",
+            "hello.png",
+            "out.hocr",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.hocr": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tsv",
+          "ID": "tsv",
+          "Args": [
+            "tsv",
+            "hello.png",
+            "out.tsv",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.tsv": {
+                "Exists": true,
+                "Prefix": "6c6576656c09706167655f6e756d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "alto",
+          "ID": "alto",
+          "Args": [
+            "alto",
+            "hello.png",
+            "out.alto",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.alto": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf",
+          "Args": [
+            "pdf",
+            "hello.png",
+            "out.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d312e35"
+              }
+            }
+          }
+        },
+        {
+          "Job": "languages",
+          "ID": "languages",
+          "Args": [
+            "languages",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "parameters",
+          "ID": "parameters",
+          "Args": [
+            "parameters",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 636
+            }
+          }
+        },
+        {
+          "Job": "fonts",
+          "ID": "fonts",
+          "Args": [
+            "fonts",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

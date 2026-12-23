@@ -1,0 +1,275 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "tesseract"
+executable = "tesseract"
+public_name = "tesseract"
+version = "5.5.5"
+
+[[sources]]
+id = "tesseract-help"
+kind = "help"
+revision = "5.5.5"
+sha256 = "d37eb102f06c4da41310f0533f678248a025a505a3dbf879439fc03d4f34a1e4"
+location = "sources/tesseract-help.txt"
+items = [
+  "ocr-run",
+  "show-help",
+  "show-help-extra",
+  "show-version",
+  "list-languages",
+]
+
+[[sources]]
+id = "tesseract-help-extra"
+kind = "help"
+revision = "5.5.5"
+sha256 = "bfa881d1d7040554ae0adfcd65189e89787ecc95c39f628e1e49c512c8e20586"
+location = "sources/tesseract-help-extra.txt"
+items = [
+  "show-help-psm",
+  "show-help-oem",
+  "print-parameters",
+  "print-fonts-table",
+  "lang",
+  "psm",
+]
+
+[[sources]]
+id = "tessdata-configs"
+kind = "docs"
+revision = "5.5.5"
+sha256 = "621c753f214331c68a958ca8f7b0d899af7bee1b45079ea37546a2766d66b8a4"
+location = "sources/tessdata-configs.txt"
+items = [
+  "config-txt",
+  "config-hocr",
+  "config-tsv",
+  "config-alto",
+  "config-pdf",
+]
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hocr"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tsv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "alto"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "languages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "parameters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fonts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config-txt"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-extra"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-psm"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-oem"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "ocr-run"
+source_id = "tesseract-help"
+kind = "operation"
+source = "tesseract"
+flags = []
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "show-help"
+source_id = "tesseract-help"
+kind = "flag"
+source = "tesseract"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-help-extra"
+source_id = "tesseract-help"
+kind = "flag"
+source = "tesseract"
+flags = ["--help-extra"]
+target = "exclusion"
+job = "show-help-extra"
+
+[[coverage]]
+id = "show-version"
+source_id = "tesseract-help"
+kind = "flag"
+source = "tesseract"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "list-languages"
+source_id = "tesseract-help"
+kind = "operation"
+source = "tesseract"
+flags = ["--list-langs"]
+target = "result"
+job = "languages"
+
+[[coverage]]
+id = "show-help-psm"
+source_id = "tesseract-help-extra"
+kind = "flag"
+source = "tesseract"
+flags = ["--help-psm"]
+target = "exclusion"
+job = "show-help-psm"
+
+[[coverage]]
+id = "show-help-oem"
+source_id = "tesseract-help-extra"
+kind = "flag"
+source = "tesseract"
+flags = ["--help-oem"]
+target = "exclusion"
+job = "show-help-oem"
+
+[[coverage]]
+id = "print-parameters"
+source_id = "tesseract-help-extra"
+kind = "operation"
+source = "tesseract"
+flags = ["--print-parameters"]
+target = "result"
+job = "parameters"
+
+[[coverage]]
+id = "print-fonts-table"
+source_id = "tesseract-help-extra"
+kind = "operation"
+source = "tesseract"
+flags = ["--print-fonts-table"]
+target = "result"
+job = "fonts"
+
+[[coverage]]
+id = "lang"
+source_id = "tesseract-help-extra"
+kind = "flag"
+source = "tesseract"
+flags = ["-l"]
+target = "parameter"
+job = "text"
+name = "lang"
+assertion = "text-lang"
+
+[[coverage]]
+id = "psm"
+source_id = "tesseract-help-extra"
+kind = "flag"
+source = "tesseract"
+flags = ["--psm"]
+target = "parameter"
+job = "text"
+name = "psm"
+assertion = "text-psm"
+
+[[coverage]]
+id = "config-txt"
+source_id = "tessdata-configs"
+kind = "operation"
+source = "tesseract"
+flags = ["txt"]
+target = "exclusion"
+job = "config-txt"
+
+[[coverage]]
+id = "config-hocr"
+source_id = "tessdata-configs"
+kind = "operation"
+source = "tesseract"
+flags = ["hocr"]
+target = "result"
+job = "hocr"
+
+[[coverage]]
+id = "config-tsv"
+source_id = "tessdata-configs"
+kind = "operation"
+source = "tesseract"
+flags = ["tsv"]
+target = "result"
+job = "tsv"
+
+[[coverage]]
+id = "config-alto"
+source_id = "tessdata-configs"
+kind = "operation"
+source = "tesseract"
+flags = ["alto"]
+target = "result"
+job = "alto"
+
+[[coverage]]
+id = "config-pdf"
+source_id = "tessdata-configs"
+kind = "operation"
+source = "tesseract"
+flags = ["pdf"]
+target = "result"
+job = "pdf"
