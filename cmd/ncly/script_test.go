@@ -26,7 +26,7 @@ import (
 func TestMain(m *testing.M) {
 	// Every command of the test binary refuses a plural message sent through Printer.T.
 	i18n.PluralGuard = true
-	testscript.Main(m, map[string]func(){
+	cmds := map[string]func(){
 		"ncly":       testNcly,
 		"closedpipe": closedPipe,
 		"exitcode":   exitCode,
@@ -56,7 +56,9 @@ func TestMain(m *testing.M) {
 		// ncly-skill is ncly started under the name of its bundled skill
 		// provider, as core starts it.
 		"ncly-skill": testNcly,
-	})
+	}
+	addLanguageTestCommands(cmds)
+	testscript.Main(m, cmds)
 }
 
 func testBundled() {
