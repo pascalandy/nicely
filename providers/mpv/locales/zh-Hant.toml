@@ -1,0 +1,655 @@
+["mpv.summary"]
+hash = "sha256-25d3f08a281bba4620123ebb6c0ad00a1685e3b9e335f1a6c778b73250e58e3c"
+other = "使用 mpv 檢視、播放、編碼與擷取媒體"
+
+["mpv.command.frame"]
+hash = "sha256-051ced1d97f338a55980b0d1e5f1e259517e2080822b8b80c4e55f323b97093f"
+other = "從影片擷取影格圖片"
+
+["mpv.command.audio"]
+hash = "sha256-30a1e46d9a62853da64f573896a0a06be7eb502c4cb75d8bfdc6078b0476dfd6"
+other = "擷取解碼後的音軌"
+
+["mpv.command.stream"]
+hash = "sha256-16c2aa2f6195e2b3ebc88e0cb4d06c5f05563c810212bab258e1cbbc0ba75732"
+other = "傾印或錄製媒體串流"
+
+["mpv.command.inspect"]
+hash = "sha256-bd59cd594ee9057624f1474798f0959e8a2f5494d61d0210748b9aa3215c5a2b"
+other = "檢視媒體中繼資料、軌道與即時 IPC 屬性"
+
+["mpv.command.play"]
+hash = "sha256-68d82b39464ad350322089ea0e6f3a1c00575bcf363172b6bb84959d7de5146e"
+other = "播放媒體檔案、串流 URL 或播放清單"
+
+["mpv.command.encode"]
+hash = "sha256-4a11a67ac5ed4d46b2c74e14dfef555932a7cd7d96e6ac961f509e1b5e259fbd"
+other = "轉碼、裁剪、濾鏡處理或重新標記媒體檔案"
+
+["mpv.command.frame.extract"]
+hash = "sha256-e99068319cefbba9a3723eee191a01b1e12e264bcaa48cbc9577e77c6642a036"
+other = "將視訊影格寫入圖片檔案"
+
+["mpv.command.audio.extract"]
+hash = "sha256-bc51694ff29ccf47349d8c820d48b1c4eb483ac03db3d28ef755a5875a886b6a"
+other = "將解碼後的音訊擷取為 WAV 或原始 PCM"
+
+["mpv.command.stream.dump"]
+hash = "sha256-39249665c2aae4a3709ae9a02e5f9ac4de3deebbd39f2a0e630d625d14e5548e"
+other = "從檔案或 URL 複製原始位元組串流"
+
+["mpv.command.stream.record"]
+hash = "sha256-a2ed2d29616fea29d1e0fda9e09f7be42cf13d8193d0d58630de7ff5963e402b"
+other = "將解多工後的串流封包錄製至媒體檔案"
+
+["mpv.command.stats"]
+hash = "sha256-42ecdcc36cde798ad5865b8781db149badf3bd3cd5ea37b0464149ab13f78f8d"
+other = "將播放計時統計資料寫入檔案"
+
+["mpv.command.list"]
+hash = "sha256-7fdb6db760ee52631301dbbae5693710ce9f6144813eaa92b4c66ed7f2a57bf4"
+other = "列出已編譯的 mpv 編解碼器、格式、濾鏡、輸出、設定檔、通訊協定或屬性"
+
+["mpv.arg.input"]
+hash = "sha256-2f23a0376a0dc0de5b15cce10325adbe2c57223cc3ec0d0d4a7a6861268c419f"
+other = "輸入媒體檔案或 URL"
+
+["mpv.arg.inspect_input"]
+hash = "sha256-72f7659ab4f547de99b23fec65b20585121b03e362d1dfe2ba6518765d0fffe3"
+other = "未設定 --socket 時使用的輸入媒體檔案或 URL"
+
+["mpv.arg.play_input"]
+hash = "sha256-e78a16890e5147f5412bcb2a39c4e947a09ec19b4878dd192c3370c38e7230c8"
+other = "要播放的輸入媒體檔案或 URL"
+
+["mpv.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "輸出結果檔案的路徑"
+
+["mpv.arg.outdir"]
+hash = "sha256-777fc4918b16bc466eb590e88af592454f4982e81d01826c813882e6d92ea8ff"
+other = "用來寫入已擷取影格圖片的目錄"
+
+["mpv.arg.list_kind"]
+hash = "sha256-4f531cc9d60100cfb1c4e8e8bb2df5fc54a4876d4e4606048c7139df5341fc88"
+other = "要向 mpv 查詢的功能清單類型"
+
+["mpv.flag.socket"]
+hash = "sha256-f9202a7786f3a9ed71a0fd4fd7ea5874706883270a2fecb155222ec267f29828"
+other = "連線至現有的 mpv JSON IPC Unix socket，而非開啟輸入檔案"
+
+["mpv.flag.property"]
+hash = "sha256-32c13a3f8bba4abce2ddaa6fa7d838c3b5d8fc20ccb381fecd5e3b68aa1f798c"
+other = "額外查詢的 mpv 屬性名稱；可重複指定多個屬性"
+
+["mpv.flag.headless"]
+hash = "sha256-564c708249e6db26d748e560ba8e2c7756cda52b0a3c02b698c82e02e220e45f"
+other = "不開啟視訊視窗或音訊裝置直接執行"
+
+["mpv.flag.video_output"]
+hash = "sha256-6de8a584ef6e6ce917cadf5b8ebd03742e1a0f9fe32445e24ad7df33f66ea147"
+other = "視訊輸出驅動程式"
+
+["mpv.flag.audio_output"]
+hash = "sha256-40b09553102b80d43b4fef26031e60fa19b2b04d230b34098f237b3392e5a011"
+other = "音訊輸出驅動程式"
+
+["mpv.flag.fullscreen"]
+hash = "sha256-9c738c03978772e248d9e41b67b796c2b6220c43e2966bec1c01060b102e34f1"
+other = "以全螢幕模式開始播放"
+
+["mpv.flag.no_audio"]
+hash = "sha256-1ee49dea04fd77d233c205419f9b5813d3c17c18b9d88fb2ad8a87842f674f0b"
+other = "停用音訊播放或編碼"
+
+["mpv.flag.no_video"]
+hash = "sha256-4d9ec58a93ec6a30630023305ea457995310bd4e0c1cc868f39b33e4357b4717"
+other = "停用視訊播放或編碼"
+
+["mpv.flag.start"]
+hash = "sha256-cb858edd9355bab3eb16cc7223ecd352223ea41fdaff8c2394bb453936b65d18"
+other = "開始位置（秒數、HH:MM:SS、百分比或 #chapter）"
+
+["mpv.flag.end"]
+hash = "sha256-8afc417f923127826733ed9f35ac23c72ac9d59c3d3bab467fb19db0759b198f"
+other = "結束位置（秒數、HH:MM:SS、百分比或 #chapter）"
+
+["mpv.flag.length"]
+hash = "sha256-669dfa7a96b35f349f87f8cfb88d3ef04f28615d6ce4039fe69720aafa3526e3"
+other = "從開始位置起算的播放或編碼時間長度"
+
+["mpv.flag.frames"]
+hash = "sha256-2d942d13f73f5fc408fccc7ce4f432a86dd9cf521d54d731dd5fc1a7424e29e1"
+other = "最多解碼的視訊影格數"
+
+["mpv.flag.speed"]
+hash = "sha256-dacbb9e65905a937a403952048de7903e773224f9350ddab9bc97dc9f49fa4f5"
+other = "播放或編碼速度倍率（0.01 至 100）"
+
+["mpv.flag.vid"]
+hash = "sha256-2d03190ae0a5de16519d2f7efce8db1d0622ad22ed4267ddb64cc2cfd757de75"
+other = "視訊軌道選取器：auto、no 或軌道編號 0..8190"
+
+["mpv.flag.aid"]
+hash = "sha256-8f419329809fae3fcb9217ae7ec75e3210bfb0a5edc0cff699a47c818f96048b"
+other = "音訊軌道選取器：auto、no 或軌道編號 0..8190"
+
+["mpv.flag.sid"]
+hash = "sha256-0369cce198b5fa49054217b03e70b02197a1a341626f2701d4cc38f16a828e4a"
+other = "字幕軌道選取器：auto、no 或軌道編號 0..8190"
+
+["mpv.flag.alang"]
+hash = "sha256-d3a7991e2bb93bb97fd85430a6b458b9461f535b3b37b9fe8d1fe19967fe0a08"
+other = "以逗號分隔的偏好音訊語言代碼"
+
+["mpv.flag.slang"]
+hash = "sha256-d4f556c8344238e25ed9afefda43cdd63accf54c5a6eeab104290446d1ffca2c"
+other = "以逗號分隔的偏好字幕語言代碼"
+
+["mpv.flag.sub_file"]
+hash = "sha256-7261a558f765d35790bb612f30469fa2984113258dc69cc04d507df277ac90c1"
+other = "要載入的外部字幕檔案；可重複以附加多個檔案"
+
+["mpv.flag.playlist"]
+hash = "sha256-1f2bf3bd82b2e7dee5185b8400b698683c52c0004d1d56b6003457d110ab0845"
+other = "要載入的播放清單檔案"
+
+["mpv.flag.playlist_start"]
+hash = "sha256-7ca3f322235852431cc1347e001a8d071187f58f0d1393a28a01a328c8ed781c"
+other = "開始播放的播放清單項目索引（從 0 開始）"
+
+["mpv.flag.load_unsafe_playlists"]
+hash = "sha256-1595de750daa4cabaa884371dc5bb49a806089909ea08a20614a46c3f4be26bd"
+other = "允許在受信任的播放清單中使用非標準或不安全的 URL"
+
+["mpv.flag.vf"]
+hash = "sha256-0cc0894536c90026e14577f4fb1c9d5673596bed9a731537981dbc5fadd2080d"
+other = "視訊濾鏡運算式；可重複以串接濾鏡"
+
+["mpv.flag.af"]
+hash = "sha256-7c429ef8e4f755afa33daa1aac17670c2426a3039e654e51c98016c8c41e239a"
+other = "音訊濾鏡運算式；可重複以串接濾鏡"
+
+["mpv.flag.profile"]
+hash = "sha256-1b03343d28d07a0c264895041cff240a1a855448931edbbdfcd78ed6e4659126"
+other = "內建的 mpv 品質或延遲設定檔"
+
+["mpv.flag.untimed"]
+hash = "sha256-e74d477158b24f9324a286183fdd4338d9a3b3402e46f968752d3c2b1fe0721b"
+other = "連續解碼影格，不在影格之間等待"
+
+["mpv.flag.hwdec"]
+hash = "sha256-7691bab77fa8428360c15d982571641c8fa8b02fda0970d3230304bdcb403feb"
+other = "硬體視訊解碼模式"
+
+["mpv.flag.hwdec_codecs"]
+hash = "sha256-951f549aa1320470c691d3f9fe8598350c57065274c09bed4ac2011a28cb52ef"
+other = "允許硬體解碼的編解碼器名稱（以逗號分隔）"
+
+["mpv.flag.title"]
+hash = "sha256-43259ba08554856c3313d74d91315628e7f1610e9a76cf5ffce5f3e6f53a1996"
+other = "播放視窗標題"
+
+["mpv.flag.ipc_server"]
+hash = "sha256-3b27c6d8c4887ed2d8d1398aa5011b50695d79e6ecfc33d07468c42c7ab39dbe"
+other = "播放期間公開 mpv JSON IPC 的 Unix socket 路徑"
+
+["mpv.flag.demuxer"]
+hash = "sha256-ba5db0ada3eeec2b3be87c9b96c22b49390e3b67d93b5cd90d5aefebda984370"
+other = "強制指定解多工器，例如 rawvideo"
+
+["mpv.flag.rawvideo_width"]
+hash = "sha256-fa7e96825e2e37eaf23608d175e58c23de953541c75a617dc64ac3c5564ee1fa"
+other = "rawvideo 輸入的影格寬度（像素，1 至 8192）"
+
+["mpv.flag.rawvideo_height"]
+hash = "sha256-d0ced67842b8dacbbf16bd0d3ee9e508835cbef7a292150ce38f3ed7fcefe0f5"
+other = "rawvideo 輸入的影格高度（像素，1 至 8192）"
+
+["mpv.flag.rawvideo_format"]
+hash = "sha256-baccf186f5c05964d2448de13fc036e73e4149f2f07a6b3df2764d812a9eaf86"
+other = "rawvideo 輸入的像素格式名稱，例如 yuv420p"
+
+["mpv.flag.rawvideo_fps"]
+hash = "sha256-2ed015e606df486c13523fdd2985e35edf604418e1ee2a21aa563e64692583eb"
+other = "rawvideo 輸入的影格率（0.001 至 1000）"
+
+["mpv.flag.http_header"]
+hash = "sha256-3ab7e14f746a8b49b19d212a08c7e56929fcd307a7ca89c393138f895dcbfb47"
+other = "格式為 Name: value 的自訂 HTTP 標頭；可重複指定多個標頭"
+
+["mpv.flag.msg_level"]
+hash = "sha256-2a97f059b57168034f75c24bb90002f24b40ed67fc96a3de63cdf2ffd0dc0fb7"
+other = "各模組的 mpv 診斷詳細程度規格"
+
+["mpv.flag.encode_format"]
+hash = "sha256-c878efd225b05edcb0dafae59725755671a82b7bdae350ba58beb704dccc3242"
+other = "覆寫檔名自動偵測的輸出容器格式"
+
+["mpv.flag.format_opt"]
+hash = "sha256-92f30473b6074ed2d57718055f67e621af3d73340f3fa19b8a5dbd1860496984"
+other = "格式為 key=value 的多工封裝器選項；可重複指定多個選項"
+
+["mpv.flag.video_codec"]
+hash = "sha256-29591933256b750f9b37f10c16b9922d8b6cb0aed5f8acefbd6573def18af6af"
+other = "輸出視訊編碼器名稱，例如 libx264"
+
+["mpv.flag.video_opt"]
+hash = "sha256-0233d7abd5fd8a6b8218c35a88a233280f4a01ac0102f168e25ea14f7212ae2d"
+other = "格式為 key=value 的視訊編碼器選項；可重複指定多個選項"
+
+["mpv.flag.audio_codec"]
+hash = "sha256-67f3fa82480f81e1573035cbbc1a81eed52bfb0811bb9b3d2ef838e7c92a69a9"
+other = "輸出音訊編碼器名稱，例如 aac"
+
+["mpv.flag.audio_opt"]
+hash = "sha256-6bddc314bb1a75fcd48e87796f999fb76c203bfe75a1bf0fcfb81fb2dfc82d77"
+other = "格式為 key=value 的音訊編碼器選項；可重複指定多個選項"
+
+["mpv.flag.raw_timestamps"]
+hash = "sha256-3253247150c23a4e530c8d9c3c9ea70cee5ed78e25455f77b8d0e5058a3f6d1f"
+other = "直接複製輸入時間戳記，不修正不連續處"
+
+["mpv.flag.copy_metadata"]
+hash = "sha256-0427564bc1ed28648eb7d21406b34e389b84d68f9ec5064f865aa1e8fe2c501b"
+other = "將輸入檔案的中繼資料標籤複製到輸出"
+
+["mpv.flag.set_metadata"]
+hash = "sha256-65d5f94d7c6f8417689eb039396f6d4b379ad7500fc4600489c5a6621feac615"
+other = "格式為 key=value 的中繼資料標籤；可重複設定多個標籤"
+
+["mpv.flag.remove_metadata"]
+hash = "sha256-871fb1fede19ed1e36ee6274d3ff4172dc6b16a48a76d6190489898d7b423afa"
+other = "要從輸出移除的中繼資料標籤名稱；可重複指定多個標籤"
+
+["mpv.flag.image_format"]
+hash = "sha256-c2782f248e6124fa2c8aeb410ffc26079b11d611d5f8291d77f6c52549b7bac2"
+other = "輸出圖片檔案格式"
+
+["mpv.flag.jpeg_quality"]
+hash = "sha256-aaf1cea6c46cec827eb37f55713b9a5ae1a54afd38bc3852dff38ff0dca9ac91"
+other = "JPEG 品質（0 至 100）"
+
+["mpv.flag.jpeg_source_chroma"]
+hash = "sha256-9fd4170645190123422483bac6ab372a09542bdcd7dc23f8e1b3fea332950fef"
+other = "在 JPEG 輸出中保留來源色度次取樣"
+
+["mpv.flag.png_compression"]
+hash = "sha256-666560b60f65da07137836597d46b5e0e7762b29118f9aee1f4b8ab745133321"
+other = "PNG 壓縮層級（0 至 9）"
+
+["mpv.flag.png_filter"]
+hash = "sha256-d86a295f4d6c88d577cdddb3fc56a59b143f2eb531cdffd1600abeba0702e2a6"
+other = "PNG 壓縮前篩選器（0 至 5）"
+
+["mpv.flag.webp_lossless"]
+hash = "sha256-df9592c2ec1a8e187ec97adda3471320bdd2feed93fe19b23483f4e8b816dd9f"
+other = "寫入無損 WebP 圖片"
+
+["mpv.flag.webp_quality"]
+hash = "sha256-0faed05f91b039cee216d8b821f10c9876b38d7d4087912c09ed2245908b2e64"
+other = "WebP 品質（0 至 100）"
+
+["mpv.flag.webp_compression"]
+hash = "sha256-d6291d7fd0ad14a32a6424ef562166e51a798635d8985dab98eef2283fe9a3c8"
+other = "WebP 壓縮強度（0 至 6）"
+
+["mpv.flag.jxl_distance"]
+hash = "sha256-e520b6ea17e8e3e4df62df04abbba45c46901b1b13986ae2d9d8671c223784c1"
+other = "JPEG XL 視覺距離（0 至 15）"
+
+["mpv.flag.jxl_effort"]
+hash = "sha256-471001499933caad5e0fe138496e18623e6805946467da568fa8cecee2294654"
+other = "JPEG XL 編碼強度（1 至 9）"
+
+["mpv.flag.avif_encoder"]
+hash = "sha256-3bd2790a3ca8755d1f4c2a49cfb608983084d02f1eeba59a3ac832d93e835b3c"
+other = "AVIF 編碼器名稱，例如 libaom-av1"
+
+["mpv.flag.avif_pixfmt"]
+hash = "sha256-1651c41c7406eee68974dabe2766109d42acb4a94bcb0b3a7d249668987e28af"
+other = "AVIF 像素格式名稱"
+
+["mpv.flag.high_bit_depth"]
+hash = "sha256-e907f07c312e1b2e71bf320839ccd7f2b8036376a39588fb20dd01631a9d5e17"
+other = "當圖片格式支援時允許高位元深度輸出"
+
+["mpv.flag.tag_colorspace"]
+hash = "sha256-a06bef8e29cef15956a30db1356265e61a2cef4c1ade94508696f30962c743c8"
+other = "為輸出圖片標記色彩空間中繼資料"
+
+["mpv.flag.raw"]
+hash = "sha256-346878a952050b70f464998db0fccf6b4298c57dd744987aad00ad87f513fcb7"
+other = "寫入無標頭的原始 PCM 而非 WAVE 容器"
+
+["mpv.flag.append"]
+hash = "sha256-3a368fdb4b205fc94d06366511c575b0f84a61419df97d2849abbafc537b71da"
+other = "將原始 PCM 取樣附加至現有輸出檔案（需搭配 --raw）"
+
+["mpv.flag.force"]
+hash = "sha256-aec546a0449b87d3275fb72b65ac45359b73d7b783ddae893d1631bab7cc85d0"
+other = "不經提示直接確認覆寫現有檔案或移除中繼資料"
+
+["mpv.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "要覆寫現有的輸出檔案嗎？"
+
+["mpv.confirm.frames"]
+hash = "sha256-d8f69e1fe2923cf20d9683d9263b195ba29d356e4460701adeed754ed49e6bf8"
+other = "要覆寫輸出目錄中現有的影格圖片嗎？"
+
+["mpv.confirm.metadata"]
+hash = "sha256-bb1862e6b73a7667c0a24873e8b876b8a78f67f5a7a6f46294711059890cdc1c"
+other = "要移除選取的中繼資料並寫入輸出檔案嗎？"
+
+["mpv.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "輸出"
+
+["mpv.confirm.existing"]
+hash = "sha256-c349f003875309451dee7220053f1f2a90e73b42f92b07e8a18553b99bf206b6"
+other = "現有檔案"
+
+["mpv.confirm.replace_outputs"]
+hash = "sha256-1d3ddc13f82053bcc5a2ead39d0354e5642274f664bf8f90870b482be2134976"
+other = "現有的輸出檔案將會被取代"
+
+["mpv.confirm.required"]
+hash = "sha256-bfc97d58fb878d12f6874e91f48e9670ba73549302e05abe26f79e791932793b"
+other = "修改或覆寫輸出前需要確認。"
+
+["mpv.confirm.declined"]
+hash = "sha256-7ff2d0318b067e5b1d43b638b184aa54f5e1c67608c773dcaed1c04a1947ac64"
+other = "因拒絕確認，操作已取消。"
+
+["mpv.confirm.hint"]
+hash = "sha256-24de7692663fcb3eb51b1e091d2dff46f6a52b8642a66981f9c04d8b95f00603"
+other = "傳入 --force 以確認覆寫檔案或移除中繼資料。"
+
+["mpv.pending.execute"]
+hash = "sha256-b7ceb49dab1a5cb38c524165793a5aa0db9375c7723ada768df9d37ca5da922d"
+other = "mpv 將解碼並寫入要求的媒體輸出。"
+
+["mpv.pending.confirm"]
+hash = "sha256-38b57b07b9488c000304d655afd8daaa7590e86da395d68ec6c55534c6e612bc"
+other = "寫入前需要確認或傳入 --force。"
+
+["mpv.text.planned"]
+hash = "sha256-95c5b924619d7855ac50e67f9b58708cc0a4d145c8a7069af8b9d513923e5a59"
+other = "預計輸出：{{.Path}}"
+
+["mpv.text.inspect"]
+hash = "sha256-62e1a267fb29bc250526412e3e52e964c5fff5a8a3ae648b1b9f05c0fe624740"
+other = "{{.Filename}}（{{.Format}}，{{.Tracks}} 條軌道）"
+
+["mpv.text.played"]
+hash = "sha256-4be99c014991162c4ce75f635a4d1eca849b80e492b9698b0963ba68f9c2b573"
+other = "播放完成。"
+
+["mpv.text.encoded"]
+hash = "sha256-0548e5be8e45a6352513bddf29f82dfcfa699c72a3980f939b020b69f877bd7d"
+other = "已寫入 {{.Output}}（{{.Bytes}} 位元組）。"
+
+["mpv.text.frames"]
+hash = "sha256-6177b0b6d5bf6fb37be095cda861abe60bacec460b2a551c952da4731213b7c2"
+other = "已將 {{.Count}} 個 {{.Format}} 影格寫入 {{.Dir}}。"
+
+["mpv.text.audio"]
+hash = "sha256-8db22efd9fce1e1ff534207c081c677b9eb3c25aff6f4a6e975e60ebae8b281e"
+other = "已寫入 {{.Output}}（{{.Format}}，{{.Rate}} Hz，{{.Channels}} 聲道，{{.Bytes}} 位元組）。"
+
+["mpv.text.dumped"]
+hash = "sha256-0548e5be8e45a6352513bddf29f82dfcfa699c72a3980f939b020b69f877bd7d"
+other = "已寫入 {{.Output}}（{{.Bytes}} 位元組）。"
+
+["mpv.text.stats"]
+hash = "sha256-0dddcc002477f8dfaca7d96e48790f0a363ea585587e6dec73a234f9bd3572d5"
+other = "已將 {{.Events}} 筆計時事件寫入 {{.Output}}。"
+
+["mpv.text.list"]
+hash = "sha256-eb2585b4a04b519da0c10a9e63098e2002ec192db74282e8b710d0e7b2c3cb68"
+other = "已列出 {{.Count}} 個 {{.Kind}} 項目。"
+
+["mpv.error.prerequisite"]
+hash = "sha256-9648286d2ad09f65bfa34745d177f320621971e78c14ab34c80ff6a3a2cb9d67"
+other = "尚未安裝 mpv，或其版本舊於支援版本。"
+
+["mpv.hint.prerequisite"]
+hash = "sha256-2f716c4ccedbaa00de9af7d398bb1e6fb62bd76dcdf10328641e8a233eee0843"
+other = "安裝 mpv {{.Version}} 或更新版本，並確認其位於 PATH 中。"
+
+["mpv.error.file"]
+hash = "sha256-c18b2b6d7452bb356037bf1d68012451b7247359a676936b88579322fd8957d0"
+other = "找不到 {{.Path}}。"
+
+["mpv.hint.file"]
+hash = "sha256-3a0b4404eab6990c4df394aceed64535660abea3570e4025bc167b53aa14f8a2"
+other = "確認輸入檔案存在並傳入正確路徑。"
+
+["mpv.error.media"]
+hash = "sha256-40db830782e6971e43b6854f40bc2082339324cf304f713eb4cca0a25760cb70"
+other = "mpv 無法開啟或辨識此媒體輸入。"
+
+["mpv.hint.media"]
+hash = "sha256-bf08f46746565c6b6a6bdca025dd3d9e4b8b87894b7ecd468d197d493972dcb6"
+other = "確認檔案為有效的媒體容器，或指定 --demuxer。"
+
+["mpv.error.codec"]
+hash = "sha256-18e758491cbe1394b5cdfe8efa18d9b780655af2500491fa001750c9da8c583d"
+other = "mpv 找不到指定的編碼器。"
+
+["mpv.hint.codec"]
+hash = "sha256-1b80722bba09aca9b5e0ff6eb281d884945caff5a07afe025812be82acceea4a"
+other = "執行 ncly mpv list video-codecs 或 ncly mpv list audio-codecs 以查看受支援的編解碼器。"
+
+["mpv.error.format"]
+hash = "sha256-6ecfbcc55dac49c42aba07af867d4e50001ed322c91d47995da00554fccb8e9e"
+other = "mpv 找不到指定的輸出容器格式。"
+
+["mpv.hint.format"]
+hash = "sha256-f8796f32d6cfc33719ffebbe67587d42a9fa3c4bb16c99dd90e7e37a922eabde"
+other = "執行 ncly mpv list formats 以查看受支援的容器格式。"
+
+["mpv.error.no_video"]
+hash = "sha256-d28770f46e0dc25a879b1de6046068b0cc15eda319c454b2b80a95578028089b"
+other = "輸入媒體未產生任何視訊影格。"
+
+["mpv.hint.no_video"]
+hash = "sha256-60e185c22ebe09acd4074d9e7fc9844282bd01c8933193222aff8b3f3ec3205a"
+other = "對輸入執行 ncly mpv inspect 以確認其中包含視訊串流。"
+
+["mpv.error.no_audio"]
+hash = "sha256-6cf2bc5c3b678b8ed634264b46182a14c5510d148900d4d310dd199193ac204b"
+other = "輸入媒體沒有可播放的音軌。"
+
+["mpv.hint.no_audio"]
+hash = "sha256-72cacc4d03b8e67f3bc2792e0b7b11c77ba0fc1039472ad5ecb5533678b58d3b"
+other = "對輸入執行 ncly mpv inspect 以確認其中包含音訊串流。"
+
+["mpv.error.output"]
+hash = "sha256-65a88ce5ada9eb4c7092eb72b8cf54c2a348b438ca2bbb0c2c9bd848045210cd"
+other = "mpv 無法寫入指定的輸出。"
+
+["mpv.hint.output"]
+hash = "sha256-c578ff581c50e888b875a045173195e71599e3df1d8d8e58caa4b68aadba941b"
+other = "確認目標目錄存在且可寫入。"
+
+["mpv.error.partial"]
+hash = "sha256-8904ffeb2446f8a02258a2e1ccb9c1a9238a505cf5b03d1e04e90bfac8a1d9db"
+other = "部分媒體輸入播放失敗。"
+
+["mpv.hint.partial"]
+hash = "sha256-9fde306a97bc444dc30697a3f0dd420b12ddafa7b9f735173e14d89273e2bbc3"
+other = "逐一檢查檔案或播放清單項目，找出失敗的輸入。"
+
+["mpv.error.ipc"]
+hash = "sha256-e64d147b0c8f88108899f64bb480043fe6718d27aba874040a857a5ff9ddbcc8"
+other = "無法透過 JSON IPC socket 查詢 mpv。"
+
+["mpv.hint.ipc"]
+hash = "sha256-7302132fb9e77601bfe25d3b6124fa9fadb5abcaea5c35ff3187c883334c50ac"
+other = "確認 socket 路徑處於活動狀態，且每個查詢的屬性都存在於 ncly mpv list properties 中。"
+
+["mpv.error.usage"]
+hash = "sha256-d7f72fb9c1f0b7bdb78449e338852de5e2fb8a734d6d751c95dd15a8a6cb967f"
+other = "mpv 指令包含無效的引數或選項。"
+
+["mpv.error.usage_detail"]
+hash = "sha256-817e7e00556e2fe7f9c90bb4a5a12e6e827e74a1977e14a6e2e3082b4313fb45"
+other = "mpv 引數無效：{{.Detail}}"
+
+["mpv.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} 的值無效。"
+
+["mpv.hint.usage"]
+hash = "sha256-28a3a5559fcfe2ca3584e03b1a3511c5f7d1debce9f8f78c2935f497568085da"
+other = "執行 ncly describe {{.Command}} 以查看其引數與選項。"
+
+["mpv.error.runtime"]
+hash = "sha256-ff5b490a9912ff9ec080995ee3b110ce981221f2e731f400472440b2be36ffb2"
+other = "mpv 操作無法完成。"
+
+["mpv.hint.runtime"]
+hash = "sha256-748a9938c91d79371e4af34a9a05e71b28afa642cbba0292613e712fdf25701f"
+other = "重試前請先檢查輸入媒體與目標路徑。"
+
+["mpv.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "為 {{.Field}} 提供值。"
+
+["mpv.hint.integer"]
+hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
+other = "為 {{.Field}} 提供整數。"
+
+["mpv.hint.number"]
+hash = "sha256-4b7c60478ebd557a551588cf6d89d708ca6c2fe9215239175532867eb666688b"
+other = "為 {{.Field}} 提供有效的小數數值。"
+
+["mpv.hint.range"]
+hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
+other = "為 {{.Field}} 提供介於 {{.Min}} 與 {{.Max}} 之間的值。"
+
+["mpv.hint.choices"]
+hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
+other = "為 {{.Field}} 選擇下列值之一：{{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["mpv.hint.nul"]
+hash = "sha256-7757c3a12ed5875faaa50edf6123e78ca756a8931e51209fcaae4dbae65b80d8"
+other = "請使用不含 NUL 位元組的引數與選項。"
+
+["mpv.hint.regular"]
+hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
+other = "為 {{.Field}} 提供可讀取的一般檔案路徑。"
+
+["mpv.hint.output_file"]
+hash = "sha256-d740856a37ea252d98d4cb3d16b8ce9196c068e6e47a678428bb434c5e8d2dbb"
+other = "為 {{.Field}} 提供本機一般檔案路徑。"
+
+["mpv.hint.output_directory"]
+hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
+other = "選擇位於已存在且可存取目錄中的輸出路徑。"
+
+["mpv.hint.output_dir"]
+hash = "sha256-da17fcac562bbfe3d4b6497ece7fba64a97b3abc7e9dec010b308c2ed44df07e"
+other = "選擇非一般檔案且上層目錄已存在的目錄路徑。"
+
+["mpv.hint.distinct_output"]
+hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
+other = "選擇不同於輸入檔案的輸出路徑。"
+
+["mpv.hint.time_spec"]
+hash = "sha256-64dc895e11c1396f52d1a390d5a04c4d862478b7c47640eb2436aaf5733dcc61"
+other = "為 {{.Field}} 使用秒數、HH:MM:SS、N% 或 #chapter。"
+
+["mpv.hint.track_id"]
+hash = "sha256-cb845f213b70f5d41a711d5ec9a327a05081879883122cc672006d6333d00ba7"
+other = "為 {{.Field}} 提供 auto、no 或 0 至 8190 之間的整數。"
+
+["mpv.hint.speed"]
+hash = "sha256-a0d735a92b598c3c3ece205d5f6d17db04f157051986314be41fb1eb43a9abcd"
+other = "為 --speed 提供 0.01 至 100 之間的數值。"
+
+["mpv.hint.rawvideo_fps"]
+hash = "sha256-4cfcf451aba734c6788235856b13ef1edff6bd646bbda5ba226cad54f7a2af93"
+other = "為 --rawvideo-fps 提供 0.001 至 1000 之間的數值。"
+
+["mpv.hint.http_header"]
+hash = "sha256-a37b65001f8e9f074a5d291c3f8a1e4b967b2dcc23edc0a882714fb302d37ae2"
+other = "以 Name: value 格式傳入 --http-header。"
+
+["mpv.hint.key_value"]
+hash = "sha256-1e699ba681af9724afadc57b8051df321675cec10e161e2e3955915e351d6488"
+other = "以 key=value 格式傳入 {{.Field}}。"
+
+["mpv.hint.no_streams"]
+hash = "sha256-0295a1d625618c701feaf381568e525bdddd94c0f3a724d7711e56c434e9debd"
+other = "至少保持音訊或視訊其中一項啟用。"
+
+["mpv.hint.pcm_append"]
+hash = "sha256-6655401683bc2ebee93c2fbf9e64dca110bdb481cc80b9638d11c173726faef1"
+other = "因 WAVE 標頭無法附加，使用 --append 時請搭配 --raw。"
+
+["mpv.hint.inspect_target"]
+hash = "sha256-870d05f05553e961862413261d067d3b7b1e25753d619e9ca410b0962e202b68"
+other = "請在輸入媒體路徑與 --socket 中擇一傳入，不可同時使用。"
+
+["mpv.hint.avoption"]
+hash = "sha256-c119770d83d1b2d9b6e1350bfbdd5a8bae77bfb780a42369f09619e0ce9d251b"
+other = "重新編碼前請先確認受支援的編解碼器與多工封裝器選項。"
+
+["mpv.hint.hwdec"]
+hash = "sha256-3433dc65aa64d42c76f0d995c8288166ed38c7bd990c6b02692d436bd9d46d4f"
+other = "選擇 ncly describe mpv play 列出的受支援 --hwdec 模式。"
+
+["mpv.hint.profile"]
+hash = "sha256-7242c40a5427433ddf832aa9a259c56e6aa5f9b2aceb231107d1ca0d4907b870"
+other = "執行 ncly mpv list profiles 以查看可用的內建設定檔。"
+
+["mpv.flag.stdin"]
+hash = "sha256-7c1d53c5157826fe5bcc97147cd2c3ab35163beb8924851db1d9a5b15fcc9e17"
+other = "從管線標準輸入讀取媒體串流"
+
+["mpv.flag.scope_playlist"]
+hash = "sha256-2cd25e6fc29cc80755695cb65854227ba044e552ac9c1ab3529077c89b8132d5"
+other = "以 mpv 逐檔案作用域大括號包覆播放清單選項"
+
+["mpv.flag.keep_open"]
+hash = "sha256-514833eb62959e468ccce04b83780a8e60b51a0dc0c7889c8d12b17adde00a49"
+other = "播放結束後保持播放器開啟（no、yes 或 always）"
+
+["mpv.flag.sws_allow_zimg"]
+hash = "sha256-c116ea56ceb7929e07b70a6a0823d4df7fa02d0942d65ae0bccad91d0a45451d"
+other = "在視訊濾鏡處理期間允許或停用 zimg 軟體縮放"
+
+["mpv.flag.filter"]
+hash = "sha256-da4930891caf6a4a339a780690fc4106c4ece40a46cbc6de84f3ad27421c75af"
+other = "audio-filter-help 的音訊濾鏡名稱（預設為 rubberband）"
+
+["mpv.confirm.ipc_socket"]
+hash = "sha256-3f803f123f465163ecfc7afb031b4baac4bcc83c40f2f5d9f69231c6f108794a"
+other = "要取代此路徑上現有的 IPC socket 嗎？"
+
+["mpv.hint.ipc_server"]
+hash = "sha256-77c0f1cd340202856dadabbd63e2c479de16afaf114eda329793d6c2e6cc18cf"
+other = "選擇不指向現有一般檔案或目錄的新 Unix socket 路徑。"
+
+["mpv.hint.stdin_input"]
+hash = "sha256-3d4431e02a5434473d1a1dbf0faa4fb8165f82864cf3f0f55abb9a79ba09ed22"
+other = "請透過 stdin 管線傳入媒體位元組，且不要搭配位置輸入引數或 --playlist。"
+
+["mpv.hint.scope_playlist"]
+hash = "sha256-3082afc7f9c6eea18eab086919186c83d3aaca09e1797a212e7333e8be60eee9"
+other = "使用 --scope-playlist 時請一併傳入 --playlist。"
+
+["mpv.hint.filter_name"]
+hash = "sha256-448bbf9fbf3ef649285e4c5689d1180259bed5703a6b42b9c8e8d27c38098d6c"
+other = "為 --filter 使用小寫英文字母、數字、連字號或底線。"
+
+["mpv.hint.filter_only_help"]
+hash = "sha256-4254a60fe51e205192f0beac61b7ff0763551a3ff949fdae50df032669da2dcf"
+other = "僅可在執行 ncly mpv list audio-filter-help 時傳入 --filter。"
+
+["mpv.hint.single_file_muxer"]
+hash = "sha256-682580a74fc42110b02fdf1b867cdc9b963a29dcdc73019f9fe3973d934c4d2f"
+other = "請使用單一檔案容器格式與只寫入暫存輸出檔案的選項。"

@@ -1,0 +1,678 @@
+["extension.file_syntax"]
+hash = "sha256-22c15cce9ae7b1c50dcd3f5657315c3b715fd61913b2bc1473df63cc6b19f62e"
+other = "{{.File}} 在第 {{.Line}} 行有 TOML 語法錯誤。"
+
+["extension.file_invalid"]
+hash = "sha256-421a21f90637a2de470b97758407981fcc17d77db590e13fade79f9508a58cfd"
+other = "{{.File}} 不符合預期的格式。"
+
+["extension.format_version"]
+hash = "sha256-a3920fa188370d9c1a298abf26b64075d5845f4e22856c5a625732d22e614603"
+other = "{{.File}} 的 format_version 為 {{.Value}}，但此版本的 ncly 僅支援讀取 {{.Want}}。"
+
+["extension.contract_version"]
+hash = "sha256-50a1b6521a2a6507f81044b0b03b9d70d406c613b184218136c4a40d07d04da1"
+other = "{{.File}} 的 contract_version 為 {{.Value}}，但此版本的 ncly 僅支援 {{.Want}}。"
+
+["extension.domain"]
+hash = "sha256-da116ce955d82ed701a684a98bc0ef69acaa212682b401c3310d8073db6b3ef8"
+other = "{{.File}} 宣告的領域為「{{.Value}}」，但應為 {{.Want}}。"
+
+["extension.domain_command"]
+hash = "sha256-f5a946bc8f9bb8ec6fa2484711da312c68be6ae485e4c1d0af0468ba215c9eb7"
+other = "{{.File}} 未為提供者根指令 {{.Path}} 宣告任何指令。"
+
+["extension.identity_name"]
+hash = "sha256-f67a25b4fb603a1ccf87a1406862bf873587199bc19012d2041b8b16c728fe0e"
+other = "{{.File}} 宣告了無效的名稱「{{.Value}}」。請以小寫英文字母開頭，並僅使用小寫英文字母與數字。"
+
+["extension.identity_slug"]
+hash = "sha256-e4305d3ac7edbdc4f99ad08db3431f7f71bb62a96bb29de443a05f282c1ec82b"
+other = "{{.File}} 宣告的 slug 為「{{.Value}}」，但應為 {{.Want}}。"
+
+["extension.domain_name"]
+hash = "sha256-3e89a7ee34c79f462a02964003c2c92d629d06ad188f9934b88f388fc60d81bf"
+other = "{{.File}} 宣告了無效的領域「{{.Value}}」。請以小寫英文字母開頭，並僅使用小寫英文字母與數字。"
+
+["extension.path"]
+hash = "sha256-6439ea87ce2f9913f732e40d90439e61e8461d78bd7430f80860fc93414fe68c"
+other = "{{.File}} 宣告了指令「{{.Path}}」，其中的字詞只能包含小寫英文字母、數字與連字號。"
+
+["extension.path_domain"]
+hash = "sha256-eddfc895f2e10bb96b9ac4cb2f2bafb0498b68443937e0c7730b5f0522b304d2"
+other = "{{.File}} 宣告了指令「{{.Path}}」，但該指令並非以 {{.Domain}} 開頭。"
+
+["extension.path_twice"]
+hash = "sha256-cebf962ebe208f667d8a058528d4541e9ac4d470d9a9433147e161ab5624c23d"
+other = "{{.File}} 重複宣告了指令「{{.Path}}」。"
+
+["extension.parent"]
+hash = "sha256-82ed46aa99ab399bcc174ad09575aa027d70bf0bec5e0692b09d66b983599bd7"
+other = "{{.File}} 宣告了指令「{{.Path}}」，但缺少其上層指令「{{.Parent}}」。"
+
+["extension.result"]
+hash = "sha256-5c8a117a85ab7351a486e86a8f25006156f0881dccced527e5610425d3ff29ff"
+other = "{{.File}} 為指令「{{.Path}}」指定了未知的結果類型「{{.Value}}」。"
+
+["extension.name"]
+hash = "sha256-df15a50498deaed31bb97c34bb4863427fdef4832ae6638ff305d29922919f10"
+other = "{{.File}} 為指令「{{.Path}}」指定了名稱「{{.Name}}」，該名稱只能包含小寫英文字母、數字與連字號。"
+
+["extension.shorthand"]
+hash = "sha256-58b888a8d338b0a2b26bca39659563593c74b3369f1f203e23c4156d10bcbd64"
+other = "{{.File}} 為指令「{{.Path}}」指定了簡寫「{{.Name}}」，簡寫必須是單一 ASCII 字母。"
+
+["extension.values_from_switch"]
+hash = "sha256-b50d66142832cb28df49ff020f5c9e89b05f1645b07aaaa64f7e393907fb5711"
+other = "{{.File}} 為指令「{{.Path}}」的開關「{{.Name}}」設定了 values_from，但只有引數或接受值的旗標才能使用 values_from。"
+
+["extension.values_from_empty"]
+hash = "sha256-884ebd26d2be35d98b3c012522f898bd9af2ae72efac75155e7221ad71e42d41"
+other = "{{.File}} 為指令「{{.Path}}」的「{{.Name}}」設定了 values_from，但缺少 command、key 或 field。"
+
+["extension.values_from_command"]
+hash = "sha256-c26d1dc80224e74b42524dc13b705f3c4cc2f7a6bd9ec78909ed9997763093b3"
+other = "{{.File}} 為指令「{{.Path}}」的「{{.Name}}」將 values_from 指向「{{.Command}}」，但該目標必須是此資訊清單中的 list 指令、不接受引數、回傳物件，且宣告的效果不會寫入使用者檔案也不會產生費用。"
+
+["extension.flag_taken"]
+hash = "sha256-502f73ea2b7557d44774fdf90ff39d8ae1a04d52555595d8846ee19385871ed6"
+other = "{{.File}} 為指令「{{.Path}}」指定了旗標 {{.Name}}，但該名稱已被全域旗標、--dry-run、--run-id 或其他自有旗標使用。"
+
+["extension.type"]
+hash = "sha256-667ab8545f8882db75d292755a8ed2c308ad71da494d5f9b2be26b7a2e55534b"
+other = "{{.File}} 為指令「{{.Path}}」的「{{.Name}}」指定了型別「{{.Value}}」，但值的型別必須是 string、boolean、integer 或 number，開關則必須是 boolean。"
+
+["extension.required"]
+hash = "sha256-7e11894aed09e31f42912e358a1d73eb116e513b1eabdc4f5f14d0192acc5215"
+other = "{{.File}} 將指令「{{.Path}}」的「{{.Name}}」設為必填，但開關以及位於選填引數之後的引數均不可為必填。"
+
+["extension.variadic"]
+hash = "sha256-4293f304b00da181bb1195793ad40035d5f093443aabbf708fe0204559397d7d"
+other = "{{.File}} 將指令「{{.Path}}」的「{{.Name}}」設為可接受多個值，但只有最後一個引數或接受值的旗標可以這樣設定。"
+
+["extension.values"]
+hash = "sha256-115bc29556765b6d522c419249bec541ab2ded2a86f8e0e4be3770af4a03d7e5"
+other = "{{.File}} 為指令「{{.Path}}」的「{{.Name}}」設定了不相容的 values：清單為空、有重複項目、包含其型別無法讀取的值，或套用於開關。"
+
+["extension.default"]
+hash = "sha256-1b0a0cd81899c56bb8248ff340419204a7ecd23b988881103923ddda653a81da"
+other = "{{.File}} 為指令「{{.Path}}」的旗標「{{.Name}}」設定了不相容的預設值：型別不符、非有限數值、設於必填或可接受多值的旗標，或開關的預設值不是 false。"
+
+["extension.flag_group"]
+hash = "sha256-f9811666e3a9dfb69cda9812a5ab217d93cbd1c667bc2d49167810d6debf0820"
+other = "{{.File}} 為指令「{{.Path}}」設定了旗標群組 {{.Value}}，但群組必須至少列出兩個該指令自有的不重複旗標，且符合 0 <= min <= max <= 旗標數量，同時 max 至少為 1。"
+
+["extension.bin"]
+hash = "sha256-229c263dd1b6b86fd5acdc4cc76179ce4e3fd33339b25df8df9e181477c5d803"
+other = "{{.File}} 在指令「{{.Path}}」的 requires.bins 中列出了「{{.Name}}」，但每個項目必須對應 programs 中的一個鍵且不可重複。"
+
+["extension.program_version"]
+hash = "sha256-aa89746e076183d2d648580fd34da234e8ac616344af66375fdb10c5b31e0e5b"
+other = "{{.File}} 為程式「{{.Name}}」指定了版本「{{.Value}}」，版本必須是以點號分隔的數字，例如 6.0。"
+
+["extension.program_probe"]
+hash = "sha256-31d9f270170d3ac253ff156ce6099fa0c2826981a38c79241ca93fc3b2492284"
+other = "{{.File}} 為程式「{{.Name}}」設定了空的探測引數，但至少必須包含一個引數。"
+
+["extension.program_install"]
+hash = "sha256-f15bbf95d376e134c0804edc2fddb76bc281c0afbe6c0cf7f9c9f7bc33f135cf"
+other = "{{.File}} 為程式「{{.Name}}」在「{{.Manager}}」指定了空的安裝指令。"
+
+["extension.doctor"]
+hash = "sha256-66bc88cc4faad063fe4ba75ba5fe3e8b199fdff861a8dbcc7aea7292a893d1a1"
+other = "{{.File}} 在指令「{{.Path}}」上設定了 doctor，但該指令必須是所屬領域的狀態指令：<domain> status、結果為 report、不含引數或旗標群組、僅有 live（預設為 false 的開關）與 timeout（字串，非必填且無限定 values）兩個旗標、effects 不會寫入也不會產生費用（使用網路時須宣告 live），且未設定任何模式。"
+
+["extension.dry_run"]
+hash = "sha256-a15d2396fdf0d408b687550782399ff327a3a956d74f1089a63b943bc8b84aa1"
+other = "{{.File}} 在指令「{{.Path}}」上宣告了 user_writes，但未支援試執行。請在 modes 中加入 dry_run。"
+
+["extension.key"]
+hash = "sha256-edb044d50a2e81389a760c170c9249be0646b91e242a420961bfff84dd5eabe6"
+other = "{{.File}} 在指令「{{.Path}}」的 requires.keys 中列出了「{{.Name}}」，但每個服務名稱只能出現一次，須以小寫英文字母開頭、僅包含小寫英文字母與數字，且不可為 keychain 或 grants。"
+
+["extension.config_key"]
+hash = "sha256-34a5608cb17d71930ccc47bbf4e6a513b3a1a821adac87bc2d817773b42e9592"
+other = "{{.File}} 在指令「{{.Path}}」的 config 中列出了「{{.Name}}」，但每個設定鍵必須位於 {{.Domain}} 下且不可重複，並由小寫英文字母、數字、連字號與底線組成，以點號分隔。"
+
+["extension.schema"]
+hash = "sha256-3060acc885eb308a4f5f0cbaf5fb058fbf72ccafd8aa7c6772cc9768f5a081d4"
+other = "{{.File}} 為指令「{{.Path}}」設定的 {{.Name}} 並非物件鍵的 JSON Schema（頂層僅允許 type、properties、required、title 與 description，且僅允許本機 $ref），或是套用於 text 結果，或套用於未支援試執行指令的 dry_run_schema。"
+
+["extension.program"]
+hash = "sha256-aa51719bab79259b108be77f8f90604d72d9102a405292c9bde4dc9e18ebf5e4"
+other = "{{.File}} 在 programs 中宣告了程式「{{.Name}}」，但程式名稱不得包含 /，且必須出現在某個指令的 requires.bins 中。"
+
+["extension.key_table"]
+hash = "sha256-b85c91c2a9a74e45f4f722f74cae9c1ca654f5daaac3c6b35519819ab98b5174"
+other = "{{.File}} 在 keys 中宣告了服務「{{.Name}}」，但該服務必須出現在某個指令的 requires.keys 中。"
+
+["extension.key_optional"]
+hash = "sha256-b71a520eab655de0d351d647aef2b8c279f8febb41f684bec8bf74a4eb6f484c"
+other = "{{.File}} 為服務「{{.Name}}」設定的 optional 不是 true 或 false。"
+
+["extension.code_prefix"]
+hash = "sha256-226175f96d5454c88825ca04eeeb11c6cad7aadaa12765d7b8a17148863288dc"
+other = "{{.File}} 宣告了錯誤代碼 {{.Code}}，但該代碼並非以 {{.Prefix}} 開頭。"
+
+["extension.code_core"]
+hash = "sha256-57f75f2e1da10d6e1c2d1d6083e6145155ec4d5d93fa1703f950ef4d740a1b6a"
+other = "{{.File}} 宣告了錯誤代碼 {{.Code}}，但該代碼屬於 ncly。"
+
+["extension.code_twice"]
+hash = "sha256-4fdd8aa6029152c15d72a87d34d590c56d21bb77ecf9a78cec3c287c05ddde2d"
+other = "{{.File}} 重複宣告了錯誤代碼 {{.Code}}。"
+
+["extension.code_exit"]
+hash = "sha256-7016ec0ea367b37ce4ca91fa9502255da62ecb0c0a1974954f9a1fdf300bd149"
+other = "{{.File}} 將錯誤代碼 {{.Code}} 對應至結束代碼 {{.Value}}，但提供者的代碼僅能對應至 1、2 或 78。"
+
+["extension.declared_code_twice"]
+hash = "sha256-49e97441fcebab45c0658d1f5448f7f4e55edec371039bf38b8de2690fb72b40"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}} 在 errors 與 warnings 中重複宣告。"
+
+["extension.warning_prefix"]
+hash = "sha256-9de65ce464020942e721944c8f2c6ee62096f594f26b9aafe4f19a38f3c0a9cf"
+other = "{{.File}}:{{.Line}}:{{.Column}}：警告代碼 {{.Code}} 只能包含大寫英文字母、數字與底線，且必須以 {{.Prefix}} 開頭。"
+
+["extension.warning_core"]
+hash = "sha256-3a347855a85bab7983e300b8b40dce57c5233ffd4d4428c877ae9f073ce5e19b"
+other = "{{.File}}:{{.Line}}:{{.Column}}：警告代碼 {{.Code}} 屬於 ncly。"
+
+["extension.warning_exit"]
+hash = "sha256-9121e2051457adc52eb25f1c608154087802a75e3ac074386a2395a243e1c195"
+other = "{{.File}}:{{.Line}}:{{.Column}}：警告代碼 {{.Code}} 不得宣告 exit。"
+
+["extension.code_commands_empty"]
+hash = "sha256-5a6cdccffe205e5a11ee5ff7336cc1326242c9d7b3f3019f1a7380d5630d2363"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：commands 必須至少列出一個可執行的指令。"
+
+["extension.code_command"]
+hash = "sha256-03da4f6fc2097e183587bfaee872d5a7f17719e1aab67170eef30beeadd8fb21"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：指令「{{.Path}}」必須是已宣告且可執行的指令。"
+
+["extension.code_command_twice"]
+hash = "sha256-5ae8bce53b571a43be0c7a9a1d1538da352120e170e1d65bf5d6a50e9b50fb83"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：指令「{{.Path}}」重複出現。"
+
+["extension.code_modes_empty"]
+hash = "sha256-d4f36b32f641fefa94fa2571fbd13153124d2ef4d95e64c566fb340025106e7f"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：modes 必須包含 run 或 dry_run。"
+
+["extension.code_mode"]
+hash = "sha256-8ded8f4ad8d8bd233d26d0294fb3faaa8a06ae722e5d3730749267fd26146519"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：模式「{{.Mode}}」必須為 run 或 dry_run。"
+
+["extension.code_mode_twice"]
+hash = "sha256-9eaab5ec89361ef668cff294996d499d130a6c52800ac2381af1c0f5c88df22f"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：模式「{{.Mode}}」重複出現。"
+
+["extension.code_dry_run"]
+hash = "sha256-34e7450d2ba6e46fc5db6bdf1b564bf2fb7387a92f8d85a5889c5c8cb271290a"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：指令「{{.Path}}」未提供 dry_run。請縮小 commands 或 modes 的範圍。"
+
+["extension.code_untested"]
+hash = "sha256-d1e9585902695af93fbb10e62083cc36d67a1d2b49e8502c01d154a81d4c7775"
+other = "{{.File}}:{{.Line}}:{{.Column}}：代碼 {{.Code}}：untested 必須同時提供原因與議題 URL。"
+
+["extension.catalog_id"]
+hash = "sha256-f91045fabcb6a09384e947fe4e9207e1569c615e152e6655326eba699797ce1b"
+other = "{{.File}} 缺少資訊清單所指定的 ID「{{.Value}}」。"
+
+["flag.help"]
+hash = "sha256-885c97d5942dce5c335ff45907f949e57ccd714d52fd4daac5919ed10afe5a26"
+other = "顯示指令的說明"
+
+["flag.json"]
+hash = "sha256-829ac6a5a7add6ad5ddda2e3a8c8cb4a1e367076bf99dcc6b6291278376ce575"
+other = "以單行 JSON 回應"
+
+["flag.lang"]
+hash = "sha256-99bbf403376c33ddd8a6ed8e6325d4b11f8e1322aa8bda05d9d511224fd07b3e"
+other = "顯示文字的語言，例如 fr-CA"
+
+["flag.no_color"]
+hash = "sha256-0bbeb4001fa2e0ef5af42f7f8cb983eea4ca9bd45e316e05c86441d890e8efcc"
+other = "輸出純文字"
+
+["flag.no_input"]
+hash = "sha256-cb1ae47799a145edf6b9b828853fa699e48cbd4a29a29f42eec57572e11d85ab"
+other = "即使在終端機中也不提示輸入"
+
+["flag.verbose"]
+hash = "sha256-6ff4f44af39c12bd8ceec3edba880295b71c7c53f39043d703411e9910b119a7"
+other = "在 stderr 附加步驟詳細資訊"
+
+["flag.version"]
+hash = "sha256-f419c9d22c3202ff1df4db23200fd8cffa48d1b3d18fe77d5822c7ff82f5ac4f"
+other = "顯示版本"
+
+["flag.dry_run"]
+hash = "sha256-4de8ff1c16e6c1e8f7714f35cceac58ed1f5f45c320ad602e92f23b175271d0f"
+other = "顯示預計效果與待執行檢查但不實際執行"
+
+["flag.run_id"]
+hash = "sha256-2a16439e37755cddd0f7d6ea20fe8d897b8283924c2b92500b254b3c96de1e1d"
+other = "指定執行 ID，使重複呼叫可接續該次執行"
+
+["usage.unknown_command"]
+hash = "sha256-1cff1f7edf3ae95779a22a48119b5b947f55bf57c893681f9806229149a5b0af"
+other = "未知的指令「{{.Name}}」。"
+
+["usage.unknown_command_suggestion"]
+hash = "sha256-40b63aad2a3f2ba811b2a5ca7ad5a9826ad46ab6dee9305b11e69f182cbad545"
+other = "未知的指令「{{.Name}}」。您是指「{{.Suggestion}}」嗎？"
+
+["usage.unexpected_argument"]
+hash = "sha256-6ae1bfbf2e702915e47a1f0dfccecb549d8d23e1c0e53e1aa11f6e0da16be8a4"
+other = "未預期的引數「{{.Arg}}」。"
+
+["usage.unknown_flag"]
+hash = "sha256-808cc73f50b4506febd32cedc13dac365516960a76bf50a0425d1e631234de25"
+other = "未知的旗標 {{.Flag}}。"
+
+["usage.flag_needs_value"]
+hash = "sha256-c4d6683b0326954ecdd87b07c107759d45e31f3821bdce8efddfdd9320985535"
+other = "旗標 {{.Flag}} 需要一個值。"
+
+["usage.invalid_flag_value"]
+hash = "sha256-a345960b94225ddcb2e5865b1f0a0f8b00201f66a1415f352beb4b96a2fd6094"
+other = "旗標 {{.Flag}} 不接受「{{.Value}}」。"
+
+["usage.missing_argument"]
+hash = "sha256-9444541b8ad9ad72d432dc4c24d780574cc8290822b87dbb1e479109703eeb1a"
+other = "缺少引數 <{{.Name}}>。"
+
+["usage.missing_flag"]
+hash = "sha256-c420cb2f1d06c628e59374f913acffab2a0820030b609183279a6cca46ed6366"
+other = "缺少旗標 {{.Flag}}。"
+
+["usage.invalid_argument_value"]
+hash = "sha256-f9b87a33a5603b57b0421b5fe4c4f10c88503c3f66e489a3a9059c965c29ad72"
+other = "引數 <{{.Name}}> 不接受「{{.Value}}」。"
+
+["usage.flag_group_exactly"]
+hash = "sha256-5bc8defa419bb56070f4ab9b97e04f6c1b57af73203d90789377fd8f6a57967e"
+other = "請從 {{.Flags}} 中恰好指定 {{.Count}} 個。"
+
+["usage.flag_group_at_least"]
+hash = "sha256-7859aef0b521a6e661efd2b4750411b091b1fc9e77726982680b7fcc16aaffa9"
+other = "請從 {{.Flags}} 中至少指定 {{.Count}} 個。"
+
+["usage.flag_group_at_most"]
+hash = "sha256-10f84dc354e49d074c6a8d394fa6f487d5a9691c96dd3336b304e606bf5ad7b4"
+other = "請從 {{.Flags}} 中最多指定 {{.Count}} 個。"
+
+["usage.invalid_flag_syntax"]
+hash = "sha256-f1bc120ea58c06d6c12aab010dbb3089be02b5e8be0bf5864acbdb61eb62f764"
+other = "引數 {{.Arg}} 不是有效的旗標。"
+
+["usage.invalid"]
+hash = "sha256-9ca2b4a13ea2df3e513a521b6225baa5b0377ecd17d930e37aa4cd6911ddbe4a"
+other = "此指令列無效。"
+
+["usage.invalid_variable"]
+hash = "sha256-bffcec86cf737079a225dd1bde73b435035c66e4bd91c6c85b6b4937711880ec"
+other = "環境變數 {{.Name}} 不接受「{{.Value}}」。"
+
+["usage.invalid_variable_hint"]
+hash = "sha256-340a36e83eb506389145eac4e8d7aa8e70ad5df5d94272c5b9da0647ea02de2c"
+other = "將 {{.Name}} 設為 1 以啟用，或設為 0 以停用。"
+
+["usage.invalid_language"]
+hash = "sha256-724cc615f5a224f1bb93946548a7fd612fee1fd9fd0e26613838ed0fc70a27ea"
+other = "{{.Name}} 的值為「{{.Value}}」，這不是有效的語言標籤。"
+
+["usage.invalid_language_hint"]
+hash = "sha256-f1c695125ee0d7a5fe89cc2055831a82b28e737e8e3c6ff6da747c397af03c04"
+other = "請使用語言標籤，例如 en 或 fr-CA。"
+
+["outcome.interrupted"]
+hash = "sha256-cf5935967def85549be7676520b8b483f51decabb1f293f44c1d019e5536b4f8"
+other = "已由 Ctrl-C 中止。已完成的工作已保留。"
+
+["outcome.terminated"]
+hash = "sha256-211a84e3cfffd04005e2c20faab7ff28feed628a8b9b8245f12ddc3becfc9b77"
+other = "已由 SIGTERM 中止。已完成的工作已保留。"
+
+["outcome.temporary"]
+hash = "sha256-150c22fbfe9398bc71c5df20dc109cbbbe20ef246f73526527fbba5c7705c707"
+other = "部分工作因暫時性原因失敗。"
+
+["outcome.temporary_hint"]
+hash = "sha256-a91495d4fc799623d1feb5177d2c896a768a8810284ed58d8621bf929f96a08b"
+other = "重新執行相同指令。"
+
+["outcome.runtime"]
+hash = "sha256-4b68cbb058d766a92155b4f744bff9d498a83707e45442bad0a5db153aace275"
+other = "部分工作失敗，重新執行可能會重複已完成的工作。"
+
+["outcome.check_hint"]
+hash = "sha256-704e7adef7aa9b90c426b20f7f03b3d9bc762f86fede3857105b6b29db9927b5"
+other = "再次執行前請先檢查結果。"
+
+["output.write_failed"]
+hash = "sha256-2b31ae04eda41c93191b12eaa30853fa07a64ac00f246f00370001709a538430"
+other = "無法寫入輸出。"
+
+["output.write_failed_hint"]
+hash = "sha256-8d8321d4a130142120e8db984744b5946e790e82fce639b8060b1786f45ce13e"
+other = "請檢查接收輸出的檔案或管線，例如其可用空間。"
+
+["duration.milliseconds"]
+hash = "sha256-50c1ab1aaf0d191904fa0e2efd4d1ccd316150675955911434a925c5cc19434b"
+other = "{{.N}} 毫秒"
+
+["duration.seconds"]
+hash = "sha256-ad092d147c714a2c7b9bd782d7530b7536655101f8e4e6d3ff6b01990fbdeadc"
+other = "{{.N}} 秒"
+
+["duration.minutes"]
+hash = "sha256-9f48890f76f2592fd984536740b2dd779c04f80d1721efd49c4fbb3e613934d2"
+other = "{{.N}} 分鐘"
+
+["duration.hours"]
+hash = "sha256-a005a4bcdd47da123d152f06dc20c8cf1b86c1624d5b77955b4411a3a8629506"
+other = "{{.N}} 小時"
+
+["size.bytes"]
+hash = "sha256-70e24f2d7162e1e27f05c05e4c129548fc89be93513719f5d6effd54714a1ea0"
+other = "{{.N}} B"
+
+["size.kilobytes"]
+hash = "sha256-2d4c587fc448da3e820676b4a1a6880c7ec500fcecc51dac69fc7c7d0fa8efaf"
+other = "{{.N}} kB"
+
+["size.megabytes"]
+hash = "sha256-efdb123e3f79223f2a331b542e31ce4fc2383182e666456f31c6985080c11776"
+other = "{{.N}} MB"
+
+["size.gigabytes"]
+hash = "sha256-08d47bbbf77b37705cf09a7aa946bc1d4a4dd239945987a7d3bcafafd7542eed"
+other = "{{.N}} GB"
+
+["size.terabytes"]
+hash = "sha256-d2a37d026de3b6997c6058686f25d55aafcc924386cebfce271a8b81e1efaf99"
+other = "{{.N}} TB"
+
+["help.effects"]
+hash = "sha256-668c86fb0788558099a2f59d364ad72db75e82cc4c7ebffcb2386010f4bf3002"
+other = "影響：{{.Effects}}。"
+
+["help.effects_dry_run"]
+hash = "sha256-2ae9c87d29021e8e0a9bb089ea73596ea4e98142c7fc97b9b46f64c92eb81181"
+other = "影響：{{.Effects}}。可使用 {{.Flag}} 預覽。"
+
+["help.effect_user_writes"]
+hash = "sha256-ea4145554e8a229ea9f38c47865247ac520d15fac2c5f5283dc417091f17ba0d"
+other = "變更檔案"
+
+["help.effect_network"]
+hash = "sha256-8a39972d2cb56b2c0f15e0bca2760900b1118431f44b226ea509b8b242462b65"
+other = "使用網路"
+
+["help.effect_paid"]
+hash = "sha256-851bb744bafd2cb4e74e4fe1736cfc3796b885b4e24b40c0febd83c9cdc460e5"
+other = "可能產生費用"
+
+["help.effect_separator"]
+hash = "sha256-3fd4cbd7eb83d570c3216585c789dad4d698d25adc2c6e7897ff68f47e2ff54b"
+other = "、"
+
+["help.usage"]
+hash = "sha256-e787f1a40efe291b6ab3d9c16725f1ef53e56371dda0a24b8b9f7fbd60690b1d"
+other = "用法"
+
+["help.commands"]
+hash = "sha256-6cc4fc1c020927b5e6203302d61f61c118500c79d37c390236036f884edcfbfd"
+other = "指令"
+
+["help.flags"]
+hash = "sha256-e8376b456e2f9b3d9058ba23eb8a73957277960e06ad54302fd73aa1d85dc4ee"
+other = "旗標"
+
+["help.global_flags"]
+hash = "sha256-1f44f3ca02741ba0eac89aea4761187d83d6172bd95be159675051e229e11053"
+other = "全域旗標"
+
+["help.examples"]
+hash = "sha256-da1adc493663793de76e9b0afd724823b9fe048a49034799711f55a99bd6b684"
+other = "範例"
+
+["error.label"]
+hash = "sha256-0fec8419b5e3fe938ff848b92a9dc69992f67f5f29f4931e04d02c3e2f9f5ca4"
+other = "錯誤[{{.Code}}]："
+
+["warning.label"]
+hash = "sha256-b5f7c770447807874ee9e886ef17375c5c90fd85635d8fff5c99a8895a334003"
+other = "警告[{{.Code}}]："
+
+["error.hint"]
+hash = "sha256-1cdf01b59f43e019512ec65af7699d9d31ae0d110c971b3f531329eca25b6018"
+other = "提示："
+
+["outcome.extension_broken"]
+hash = "sha256-2f4a09e2d0cfa161d946cd57b0307adffa307f7273ba1ad750d6f269a32192a5"
+other = "此提供者與自身的資訊清單不相符。"
+
+["outcome.extension_broken_hint"]
+hash = "sha256-363f379915cbf1f9e089e53968238a0407b938161e955a83e01c630462e17b7e"
+other = "請附上 --verbose 顯示的詳細資訊，回報給此提供者的作者。"
+
+["form.key_enter"]
+hash = "sha256-3f2578923b658200bae31d35dfba5114774ae7c73cb1140e392641467b85d81f"
+description = "Same as English: standard key label on Traditional Chinese keyboards"
+other = "enter"
+
+["form.submit"]
+hash = "sha256-da1bebc82e7163e12e4377c77199ee15eb6f44926e0022391d8f5727c55e62e4"
+other = "送出"
+
+["form.up"]
+hash = "sha256-6ce41e34f2760864e925cfae7a2e6c3325e559f8305d005293d5d12f664f8557"
+other = "上移"
+
+["form.down"]
+hash = "sha256-6865e7c52d4c7f32224e9a89a0b395be9939297f962f462ba0d3cddd5e9317f3"
+other = "下移"
+
+["form.filter"]
+hash = "sha256-df7aaf66f9b646de7cb3228c5b722caba92c0e339efefaaaa2b54946ae73076e"
+other = "篩選"
+
+["form.key_esc"]
+hash = "sha256-bb3730979645b8527dbec59453c61703e9a16ab23cba0c840dfc929ea25808b0"
+description = "Same as English: standard key label on Traditional Chinese keyboards"
+other = "esc"
+
+["form.set_filter"]
+hash = "sha256-ddd0dd8a4062b176b738bb783b62a4982c019a7182e638a54d1700de3e59e1ef"
+other = "套用篩選"
+
+["form.clear_filter"]
+hash = "sha256-628424f2f71411b9e85745addbee071a42ef21044ce960b0aee5d8277a2c7287"
+other = "清除篩選"
+
+["form.complete"]
+hash = "sha256-b674dfffc5694fbcbf00b7ee29ef2f24de463c82635543900a039dde8b118598"
+other = "補全"
+
+["form.number"]
+hash = "sha256-c2e4fe18d6a49a5ed80458e5a2fc786b02801aec70622784810d8309112bd05a"
+other = "請輸入 1 到 {{.Count}} 之間的數字："
+
+["form.group_title"]
+hash = "sha256-92d12d431e423c6921d750b67df8be37c778a5e8404f378985c0ac8283658d74"
+other = "選擇旗標"
+
+["form.next_time"]
+hash = "sha256-b92ec976ad3a84733940cc92e3efe3d510b2778e9ac9a83ba118342eaaf6b4e2"
+other = "下次可直接執行："
+
+["confirm.choices"]
+hash = "sha256-01a9e56b4f42de6c89308601162dc68329da0d9ee214ab6840c922d5b73f5685"
+description = "Same as English: ASCII confirmation prompt avoids IME switching"
+other = "[y/N]"
+
+["confirm.yes"]
+hash = "sha256-c375c03508da0e5fab53214831d26aa2c828f39305edddede15703f0b0514634"
+other = "是"
+
+["confirm.overwrite"]
+hash = "sha256-acc2db9c4a15c7f6324fe1b38459ed7063932b4b09739842beb5c61da508b898"
+other = "要取代現有檔案 {{.Path}} 嗎？"
+
+["confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "輸出"
+
+["confirm.required"]
+hash = "sha256-34df39dcc9b1cf2fb162fa93ac51e72fdbd4879e58e847b03f53ed60081a9a94"
+other = "輸出檔案 {{.Path}} 已存在。"
+
+["confirm.declined"]
+hash = "sha256-61c01c3aeb4ef22ac0af4b74b66789830fc89410feb0844e6c6b39574c4dcf12"
+other = "已取消取代。"
+
+["confirm.hint"]
+hash = "sha256-bac72b1ae64654d8eb70261268cc859233311879f55c5dd638b6b3f99cebbe04"
+other = "傳入 --force 以取代檔案，或選擇其他輸出路徑。"
+
+["key.not_granted"]
+hash = "sha256-6896283d95eee9accd7a7b14165bdda01d9b06f4caf4718e01b5b5347c154a45"
+other = "{{.Service}} 的金鑰尚未授權給 {{.Domain}}。"
+
+["key.missing"]
+hash = "sha256-dcab30932ababf7979203f0fa7d02b3844f4f9b1506c36cc981f33756d9feb48"
+other = "在 {{.Variable}} 與鑰匙圈中皆找不到 {{.Service}} 的金鑰。"
+
+["key.unavailable"]
+hash = "sha256-5243e0c9c65b2564ba1a23b9a202debf78eb57cf6fd01b378cc980afc2776ea3"
+other = "鑰匙圈沒有回應，且 {{.Variable}} 為空。"
+
+["key.unavailable_hint"]
+hash = "sha256-6524d24f2182f6b559eb97f6b2bc6bbe75ba5c041256d46fb1af28d9aeb28f71"
+other = "匯出 {{.Variable}}，或解鎖鑰匙圈。"
+
+["key.undeclared"]
+hash = "sha256-f225e1203c3ab4bb7b04db30900de3ae880f94d7e7d65536bd585290a8cc4a6c"
+other = "指令 {{.Path}} 要求取得 {{.Service}} 的金鑰，但 requires.keys 中未宣告此服務。"
+
+["wrap.undeclared"]
+hash = "sha256-6cb551fad55c7abb9ee0cdf41f69bea5b7971cd76e30960bbb6ff193fb31cc1a"
+other = "指令 {{.Path}} 執行了 {{.Name}}，但 requires.bins 中未宣告此程式。"
+
+["wrap.missing"]
+hash = "sha256-8113ed74a9f17eb74152a49888b7fdec569415c7ca359d6171783f06e436f3fa"
+other = "尚未安裝 {{.Name}}。"
+
+["wrap.too_old"]
+hash = "sha256-d2b88e333227fb13e143ed5abaab6ce0d2c3f3fa62183d63d8e8eb16090d720f"
+other = "{{.Name}} {{.Found}} 舊於所需版本 {{.Version}}。"
+
+["wrap.probe_failed"]
+hash = "sha256-fcf6f7f01890042e4d5b0ddf15aeebdb9126a5bc2925f6316b0ba06af6b71542"
+other = "{{.Probe}} 以結束代碼 {{.Exit}} 結束，無法判斷其版本。"
+
+["wrap.no_version"]
+hash = "sha256-6dec5ff773248b0bedc12d6a5cd1c93d551fc368b66d3a5758aa43ea70404b56"
+other = "{{.Probe}} 未輸出版本資訊。"
+
+["wrap.probe_timeout"]
+hash = "sha256-990d2df261fb0044be13b61e268d5d959733c28a8b0a492c599f0d0ee0ab3312"
+other = "{{.Probe}} 未於時限內輸出版本資訊。"
+
+["wrap.probe_timeout_hint"]
+hash = "sha256-b9e3e0fe20f8a21db96d70bb4961fa9a42f95555d989ca12dd60bb3f17fd13b8"
+other = "確認 {{.Probe}} 能輸出版本並正常結束。"
+
+["wrap.install"]
+hash = "sha256-1121bcad6f65f650249feb66caad1a9a23fc0f13d2503f171382e5be9a77724a"
+other = "安裝 {{.Name}}。"
+
+["wrap.start_failed"]
+hash = "sha256-b324308400fd1f3bcfd8cfa8821fdd9899f0acf359a455306fe8a4dc9a9f0385"
+other = "無法啟動 {{.Name}}。"
+
+["wrap.timeout"]
+hash = "sha256-9d81afceae3dc7b94776d4a977f0b00f14e421bcaca115d4170c56adc42c2702"
+other = "{{.Name}} 未於 {{.Timeout}} 內完成，已強制停止。"
+
+["wrap.output_over"]
+hash = "sha256-39f7697b768323a3c03d961860d4e17c52af542ae9c2c3f396078a6504560fca"
+other = "{{.Name}} 的輸出超過 {{.Limit}} 上限。"
+
+["wrap.failed"]
+hash = "sha256-b3c47ee06323f46ace04ec066fce06f87d4f34b926c5906d7c902ceb5053ce67"
+other = "{{.Name}} 執行失敗，結束代碼為 {{.Exit}}。"
+
+["wrap.malformed"]
+hash = "sha256-2ed3e074dc1dd5925e29e0e0331597a1918909004913dcf1631a180a8a04ef7e"
+other = "{{.Name}} 傳回了此指令無法讀取的輸出。"
+
+["wrap.start_failed_input"]
+hash = "sha256-5e2ca9686256cb0d0071b47e0cb96fcdf896c34245c7be15e2e6cf0f2bcb1b96"
+other = "無法為 {{.Input}} 啟動 {{.Name}}。"
+
+["wrap.timeout_input"]
+hash = "sha256-e5964b5fbb67a4db792d62ffb87b9845c684d4ba011ce1af39ddeddff7b8e8d7"
+other = "{{.Name}} 未於 {{.Timeout}} 內完成對 {{.Input}} 的處理，已強制停止。"
+
+["wrap.output_over_input"]
+hash = "sha256-f95789dfcce9a431a952eac36f8310885807cec6b035711e68dd6322022c046e"
+other = "{{.Name}} 為 {{.Input}} 產生的輸出超過 {{.Limit}} 上限。"
+
+["wrap.failed_input"]
+hash = "sha256-44a324add60769785e599fa6ab913bd0829093975a63f87de5120310d9c577b2"
+other = "{{.Name}} 處理 {{.Input}} 時失敗，結束代碼為 {{.Exit}}。"
+
+["wrap.malformed_input"]
+hash = "sha256-7e7454f9dd5e96c024452b09fbc3c4362287d111c320b98d706057410272d6f3"
+other = "{{.Name}} 為 {{.Input}} 傳回了此指令無法讀取的輸出。"
+
+["wrap.interrupted"]
+hash = "sha256-03e627852b438827af27b2c0841289f2dac94c1c5b71551fff5691e9a6e94388"
+other = "處理 {{.Input}} 時遭 Ctrl-C 中止。已完成的工作已保留。"
+
+["wrap.terminated"]
+hash = "sha256-01dc0494dae031f632340110ad39737aecbe7b0286069a353df2e1b64f0d30fa"
+other = "處理 {{.Input}} 時遭 SIGTERM 中止。已完成的工作已保留。"
+
+["provider.pending_link"]
+hash = "sha256-3747add4b84ab83dbceb71779b78ad9a3ba82b035f9716f1b64ab5ec12f759ae"
+other = "發佈時須建立目標檔案且不取代現有檔案。"
+
+["provider.pending_rename"]
+hash = "sha256-2a18c1b867e4ccb24200e6736b32e2f15aadde06b823d155d3a9517c0ae523af"
+other = "發佈時須以原子方式取代已授權的目標檔案。"
+
+["provider.missing_handler"]
+hash = "sha256-8d87a3200a8af4eb9d3ef5da8d39a6c34ef265f2015999e473b75936fcaf9892"
+other = "指令「{{.Path}}」為可執行指令，但沒有對應的處理函式。"
+
+["provider.orphan_handler"]
+hash = "sha256-c6ddd1219ab682b99bbbfc276589258f70a5b971e6e791a999a19b20bdb5aeca"
+other = "處理函式「{{.Path}}」沒有對應的可執行指令。"
+
+["provider.catalogs_failed"]
+hash = "sha256-3e58303ebca093fb12a70851f44dbb9aa6e80e1274863ff526a0dce1f30b20f7"
+other = "無法載入訊息目錄：{{.Detail}}。"
+
+["worker.missing"]
+hash = "sha256-79c08e6a055a674228dc0382a8d722031764fd7b056d2791ff6e53f1d18a3631"
+other = "此提供者未內嵌名為 {{.Name}} 的工作腳本。"
+
+["worker.extract_failed"]
+hash = "sha256-9e550e9efd9a9ba895d9e98508ebe0d6da8db261150367cdbc57a08438e4ebd2"
+other = "無法將工作腳本 {{.Name}} 寫入暫存資料夾。"
+
+["worker.extract_failed_hint"]
+hash = "sha256-d2d3ce685ef880fc5a800d50b2a2c40da49d70f9577a2f255d6e7bb8adb5d4f1"
+other = "釋放部分磁碟空間，或將 TMPDIR 設為可寫入的資料夾。"
+
+["extensiontest.code_missing"]
+hash = "sha256-62536e773cef0f2d033dd37e4a3b5244532a079928520644b4d3b9298272da96"
+other = "manifest.toml:{{.Position}}：在 {{.Mode}} 模式下執行 `ncly {{.Path}}` 時，從未觀測到 {{.Kind}} {{.Code}}。修正方式：新增一個可在 {{.Mode}} 模式下觀測到 {{.Code}} 的 JSON 測試情境；否則請修正 commands 或 modes，或在 untested 中填入原因與議題 URL。"
+
+["extensiontest.code_untested"]
+hash = "sha256-c396b63e5da90eaf29fd1d31d8310f1f6003d1e8f758e9f156ba666d549e76b5"
+other = "manifest.toml:{{.Position}}：{{.Kind}} {{.Code}} 未經測試（commands={{.Commands}}；modes={{.Modes}}）：{{.Reason}}"

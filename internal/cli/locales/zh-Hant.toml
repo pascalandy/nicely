@@ -1,0 +1,883 @@
+["root.summary"]
+hash = "sha256-66c8c59c4e708b76708b907842ead9ac24db667c57abdbaaa5909d1f0649e325"
+other = "專為人類與 AI 代理精選的 CLI 工具箱。"
+
+["extension.group_summary"]
+hash = "sha256-a2f3d5dee3c75e9751f4aab180afa30da65295588499c806975176126d081909"
+other = "{{.Domain}} 的相關指令"
+
+["help.summary"]
+hash = "sha256-885c97d5942dce5c335ff45907f949e57ccd714d52fd4daac5919ed10afe5a26"
+other = "顯示指令的說明"
+
+["completion.summary"]
+hash = "sha256-3cee48230b439a77d54f805b8d941d2c6f6a4ac433d2998225b5cf9e36db3cbe"
+other = "輸出 Shell 自動補全腳本"
+
+["completion.zsh_summary"]
+hash = "sha256-d47f5a5e86392db79db7e1bfc4abf295206b69cf332d3abe62d61bec8486831f"
+other = "輸出 zsh 的自動補全腳本，於 compinit 之後載入"
+
+["completion.bash_summary"]
+hash = "sha256-de15ce41bd34db4019ab51b7d58cdc074e27d5a6f96e76b24066c5702a238103"
+other = "輸出 bash 的自動補全腳本，需搭配 bash-completion"
+
+["completion.fish_summary"]
+hash = "sha256-62bada601a63b302e2e90693daf12d05ee6e3afe21b79d235d3652822ec0bc5c"
+other = "輸出 fish 的自動補全腳本"
+
+["describe.summary"]
+hash = "sha256-7dddb7639b421ae1fe444650503bcff856fc063ada4635dc8d25c2855b531d4d"
+other = "說明已安裝的指令及其功能"
+
+["describe.command"]
+hash = "sha256-f8f6b4a2d43e2a388197d1ee3073bfffe9703c05b14c4bb86478b39d985a97c2"
+other = "指令或群組的路徑，例如 completion zsh"
+
+["describe.not_found"]
+hash = "sha256-512f24e9d51c8bd4dbb492516bfe5c03307300cd38d3fabffc4afd3b63e6c2c6"
+other = "未安裝名為「{{.Path}}」的指令。"
+
+["help.extensions"]
+hash = "sha256-8760a52b71785380eebdf9ffed23734b9541071ddd420e3cb3cb5af7777a09d2"
+other = "提供者"
+
+["extension.invalid"]
+hash = "sha256-f0a5e3d6103ca2bc6ed65ba9a561fda4396a746cda694d00b95dcfcc6dbe5029"
+other = "提供者 {{.Domain}} 無法執行：{{.Reason}}"
+
+["extension.invalid_hint"]
+hash = "sha256-76a3fb309efc525e71d69d69e1acf8c4841b9e43d62112bb4f830f2ef77518be"
+other = "修正或重新安裝位於 {{.Path}} 的提供者。"
+
+["extension.file_missing"]
+hash = "sha256-31510bfc009e772059334c20793b3f85f5f2a79740e3f76b40971e70b5aec57b"
+other = "缺少 {{.File}}。"
+
+["extension.file_unreadable"]
+hash = "sha256-34afff42fd16fd9931b47a2631dcbe7d419af8028cbcb40f47c256d3e9b46bf4"
+other = "無法讀取 {{.File}}。"
+
+["doctor.summary"]
+hash = "sha256-18bb34d469b091841889df16767e0cd82a248040c463bd27be9d07cc0b949abf"
+other = "檢查本機的設定、工具與提供者"
+
+["doctor.component"]
+hash = "sha256-f057dc52e54575d9690f895f4750cb11b0831f0c8b9e7bec6f9837412d090cab"
+other = "要檢查的元件，例如 core；省略時檢查全部"
+
+["doctor.live"]
+hash = "sha256-e3723d76f0817a8ce383f9693ee009845c78bf41451a9627d62ea56f43b3b1a6"
+other = "新增針對免費端點的網路檢查，絕不會產生費用"
+
+["doctor.status_invalid"]
+hash = "sha256-9b514f8a0692f2a0247a29577d86e7734063ace6314c4d8a7991252fc2154cac"
+other = "{{.Domain}} 的狀態指令傳回了 doctor 無法接受的回應：{{.Reason}}"
+
+["doctor.status_failed"]
+hash = "sha256-2ce7fb5d2cbf9c08f0da2740e789fd6486cf6bfa574df0ef06280b8d5cb77f52"
+other = "{{.Domain}} 的狀態指令執行失敗，結束代碼為 {{.Exit}}。"
+
+["doctor.status_timeout"]
+hash = "sha256-3ebdb52f3e6047adffc653a1d5070967bbe0007766776658caf33d25134c8d20"
+other = "{{.Domain}} 的狀態指令未於 --timeout 內回應。"
+
+["doctor.rule_shape"]
+hash = "sha256-6cdc4e15cb524c3f25f2efcb4dfd1f4fca0c0899db44676c61a3a4a7c5da41db"
+other = "第 {{.Index}} 項檢查並非狀態指令的檢查物件（應包含 pass、warn 或 fail 狀態與訊息，且不得使用 extensions 元件的鍵）。"
+
+["doctor.rule_component"]
+hash = "sha256-168395afbcfb6156a164cc10546b546224b56f7253eb77294e5ac001ec1584b8"
+other = "第 {{.Index}} 項檢查（元件 {{.Component}} 的 {{.ID}}）必須屬於 {{.Domain}}，且其 id 須以 {{.Domain}} 加點號開頭。"
+
+["doctor.rule_code"]
+hash = "sha256-1f0923337fbd8b7b46321ee033fc713eb0bff5b0c0672fba527704d18e7953b6"
+other = "第 {{.Index}} 項檢查 {{.ID}} 的狀態為 {{.Status}} 且代碼為「{{.Code}}」：pass 不得包含代碼或提示，fail 須包含對應結束代碼 78 的代碼，warn 則須包含警告代碼。"
+
+["doctor.rule_hint"]
+hash = "sha256-6b2a70f55e20cf787911f59019feda8e803e4c146dd79694c8f4a4fc7c9f5f5b"
+other = "第 {{.Index}} 項檢查 {{.ID}} 缺少提示，或其 next 不是字串陣列。"
+
+["doctor.rule_checks"]
+hash = "sha256-3d44850503d61a6e3d6c8371f6ec7ca7c3d621ef1d470e1048aaa77b4c96c3a3"
+other = "未包含 checks 陣列。"
+
+["doctor.rule_lead"]
+hash = "sha256-bc46e46a8081834b57193e3d64caca7c87520780bfe1c4ac2a45801c32bf4b11"
+other = "以 {{.Code}} 失敗，但該代碼未對應至其領域的任何結束代碼。"
+
+["doctor.rule_verdict"]
+hash = "sha256-f8ec911ee4debbe9e9a2963ef34c89ba99c5fd4a6c01f906106e3d63d2f4f79b"
+other = "以結束代碼 {{.Exit}} 結束，但報告應於有檢查失敗時以 78 結束，無失敗時則否。"
+
+["doctor.timeout"]
+hash = "sha256-0aa76f24b5e8dc10b948ccbdf194a5aa8f05afed7a4741d592d961040eb7bd03"
+other = "限制檢查時限，例如 45s、2m 或秒數"
+
+["doctor.timeout_invalid"]
+hash = "sha256-5a99d542c6835155e50e4c80120ba07c05761ecda4a277f2b3624ac72bd15af4"
+other = "「{{.Value}}」不是有效的 --timeout 時間長度：請使用 30s、5m、2h 或大於 0 的秒數。"
+
+["doctor.program_found"]
+hash = "sha256-df1293114ff593cc9d3868db5531d439e5d259f0b725696c825f36fabc506aff"
+other = "已在 {{.Path}} 找到 {{.Name}}。"
+
+["doctor.program_version"]
+hash = "sha256-411a1f6431977fd6db571bc28bd9451d4b7dfbbf6886e1ee714ce40bc897cff8"
+other = "已在 {{.Path}} 找到 {{.Name}} {{.Found}}。"
+
+["doctor.program_missing"]
+hash = "sha256-8113ed74a9f17eb74152a49888b7fdec569415c7ca359d6171783f06e436f3fa"
+other = "尚未安裝 {{.Name}}。"
+
+["doctor.program_old"]
+hash = "sha256-d2b88e333227fb13e143ed5abaab6ce0d2c3f3fa62183d63d8e8eb16090d720f"
+other = "{{.Name}} {{.Found}} 舊於所需版本 {{.Version}}。"
+
+["doctor.program_probe_failed"]
+hash = "sha256-fcf6f7f01890042e4d5b0ddf15aeebdb9126a5bc2925f6316b0ba06af6b71542"
+other = "{{.Probe}} 以結束代碼 {{.Exit}} 結束，無法判斷其版本。"
+
+["doctor.program_no_version"]
+hash = "sha256-6dec5ff773248b0bedc12d6a5cd1c93d551fc368b66d3a5758aa43ea70404b56"
+other = "{{.Probe}} 未輸出版本資訊。"
+
+["doctor.program_install"]
+hash = "sha256-1121bcad6f65f650249feb66caad1a9a23fc0f13d2503f171382e5be9a77724a"
+other = "安裝 {{.Name}}。"
+
+["doctor.program_timeout"]
+hash = "sha256-c81bf0cb39efc9584951ef18a27385a0f5cb2ed5ab483c07f3473c71f42fd669"
+other = "{{.Probe}} 未於 --timeout 內完成。"
+
+["doctor.not_started"]
+hash = "sha256-addaf0711273524275c7188fdf1132c09098fe6310e576446e9f44da876f6272"
+other = "doctor 在檢查 {{.Name}} 前已逾時。"
+
+["doctor.not_started_keychain"]
+hash = "sha256-8bea3000c43c9c5aba560e82a30b33f5e896a60b05c7f8032f8a28fefcb08b1e"
+other = "doctor 在檢查鑰匙圈前已逾時。"
+
+["doctor.not_started_grants"]
+hash = "sha256-ba178fa22eb0285e0f069c923905c42b0c6b6423276e2bfa4699fafb68b35b74"
+other = "doctor 在檢查授權檔案前已逾時。"
+
+["doctor.timeout_hint"]
+hash = "sha256-72e7ed010e8a02dd4324f5d4526e6ae9586ced0a4579a429fc4b0ec7f8bf85ef"
+other = "以較長的 --timeout 重新執行 ncly doctor。"
+
+["doctor.no_component"]
+hash = "sha256-ca9d65dfe850340be642a6acbd133c586522e68092b20a9194481b66c37809b1"
+other = "doctor 沒有元件 {{.Component}}。可用的元件包括：{{.Components}}。"
+
+["doctor.status_pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "通過"
+
+["doctor.status_warn"]
+hash = "sha256-f7c473635c93972d3b8673353c14587371fb581a0a6a3a2d9e30373777ad44f1"
+other = "警告"
+
+["doctor.status_fail"]
+hash = "sha256-3f8b995f5e2d5dbf45320adfd08d9f907a0c3965753e25e658536bc2184f51a4"
+other = "失敗"
+
+["doctor.config_valid"]
+hash = "sha256-0123efc504ed92482318f8775772875a0e12035b8802551e4a74e8c6c8e3b11c"
+other = "設定檔皆有效。"
+
+["doctor.config_unreadable"]
+hash = "sha256-34afff42fd16fd9931b47a2631dcbe7d419af8028cbcb40f47c256d3e9b46bf4"
+other = "無法讀取 {{.File}}。"
+
+["doctor.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} 在第 {{.Line}} 行有錯誤。"
+
+["doctor.config_invalid_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "修正 {{.File}}。"
+
+["doctor.unknown_key"]
+hash = "sha256-35bc439da0cd476bfc806f83ea5e2cd5f36564bb52d75b84adbdc9894d190bb1"
+other = "{{.File}} 包含未知的設定鍵 {{.Key}}。"
+
+["doctor.unknown_key_hint"]
+hash = "sha256-ed2b3a4cacc5c10ef441eb7654c73b2f1d2071df109db0e8d569a92ece116d75"
+other = "在 {{.File}} 中移除或重新命名 {{.Key}}。"
+
+["doctor.extension_runs"]
+hash = "sha256-8b722ddc2ff8a4dda57b97f000af0a48244e54a5e92fca04c8b4b0b36166b8d0"
+other = "{{.Domain}} 從 {{.Path}} 執行。"
+
+["doctor.extension_bundled"]
+hash = "sha256-81150f333608c1472bf129becbd9264189d79698b9a9c1a5231a77a4ee9b4524"
+other = "{{.Domain}} 內建於 ncly。"
+
+["doctor.extension_hidden"]
+hash = "sha256-02cf39f9ac19d76765acae40e6abc7d44e6d13509ebe39d38325b63383553734"
+other = "{{.Path}} 不會執行，因為 {{.Winner}} 優先。"
+
+["doctor.extension_hidden_by_core"]
+hash = "sha256-13cda4219d5b9de2ca4989b0a60e6912f72d0b00ebf5f9d54f96745cf05961ec"
+other = "{{.Path}} 不會執行，因為 ncly 保留了名稱 {{.Domain}}。"
+
+["doctor.extension_hidden_by_bundled"]
+hash = "sha256-91da2e1c5615d159304d4f186c502bc9ffd91204eda2f98c4358208b9d82bc1d"
+other = "{{.Path}} 不會執行，因為 ncly 已內建提供者 {{.Domain}}。"
+
+["describe.defaults_used"]
+hash = "sha256-5f131a7f3530feb22f6b30bb22e68311a92077794aa80fef429c34737ee340c3"
+other = "無法讀取 {{.File}}，因此顯示的是預設設定。"
+
+["describe.defaults_used_line"]
+hash = "sha256-40a40d687eb641f7d26f56d5f6f0a08fa1aaee4a14b779700cc3bfca3a078c13"
+other = "{{.File}} 在第 {{.Line}} 行有錯誤，因此顯示的是預設設定。"
+
+["describe.defaults_used_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "修正 {{.File}}。"
+
+["extension.start_failed"]
+hash = "sha256-54315bf2c3c33255c89eb5d4eb30e6f14a38362270dcefadba566fee7b779f1b"
+other = "無法啟動提供者 {{.Domain}}。"
+
+["extension.answer_exit"]
+hash = "sha256-363c0a7643923cb930adaed60104e0a77da8ae3f219dfc41f9c2b2632faee797"
+other = "提供者 {{.Domain}} 以結束代碼 {{.Exit}} 結束，這不是合約允許的結束代碼。"
+
+["extension.answer_two_places"]
+hash = "sha256-826e77923cfe836211e1409784b51b555c2e6ddf00c7ec11c86b285a4093979d"
+other = "提供者 {{.Domain}} 以結束代碼 {{.Exit}} 失敗，卻仍寫入了 stdout。"
+
+["extension.answer_missing"]
+hash = "sha256-2b1ed2719c2730abfac0cb94f3640486dd8a666376258af9a2f986c8bc295ee3"
+other = "提供者 {{.Domain}} 以結束代碼 {{.Exit}} 結束，但未在 {{.Stream}} 輸出回應。"
+
+["extension.answer_lines"]
+hash = "sha256-e3521254ce44744d3dcfd341975f495b1ef19badad396e5c6b5b73d35cde0d1b"
+other = "提供者 {{.Domain}} 在 {{.Stream}} 上的回應不只一行。"
+
+["extension.answer_json"]
+hash = "sha256-091c85c8c33fee99467af7ece480d0671d90dd1c8740ab81eb19ea0a3db3ef28"
+other = "提供者 {{.Domain}} 的回應不是單一 JSON 物件。"
+
+["extension.answer_ok"]
+hash = "sha256-c66d88f0cde7c416828660ad97b760d37d415106ac6471d7f393717a4f6ea159"
+other = "提供者 {{.Domain}} 的回應中沒有與結束代碼 {{.Exit}} 一致的 ok 值。"
+
+["extension.answer_version"]
+hash = "sha256-d5bc6654c563184e423cc90d6d6c42635c583be763b938c083071a9af5c1865d"
+other = "提供者 {{.Domain}} 的回應未包含 contract_version 1。"
+
+["extension.answer_errors_stdout"]
+hash = "sha256-68be0dd2cc8d6d6a921414c72f39342cfad39d08503a885674ba233be6037f99"
+other = "提供者 {{.Domain}} 在 stdout 上的回應包含 errors。"
+
+["extension.answer_errors_missing"]
+hash = "sha256-bb969dbd855ec654e8631fc7d33ac87f677e4837ef76d6d0b71df48f98975b37"
+other = "提供者 {{.Domain}} 以結束代碼 {{.Exit}} 失敗，但其回應未包含 errors。"
+
+["extension.answer_problem"]
+hash = "sha256-c7bd2e8a78c44f10dd2d9f2388bbea4f8e9e06d87a698311fee0df8fca946bc5"
+other = "提供者 {{.Domain}} 的回應中有錯誤或警告缺少 code、message 或 hint 字串。"
+
+["extension.answer_next"]
+hash = "sha256-f2906433ffa532cd5428396072509f79dcb3a93f02b64b070c30b9b2245a3676"
+other = "提供者 {{.Domain}} 的回應中有錯誤或警告的 next 不是非空字串陣列。"
+
+["extension.answer_code"]
+hash = "sha256-0aebe4bf1bd02acfff08e56e491084579f6968aa10b57c4d9a06a7c9fa6df6fb"
+other = "提供者 {{.Domain}} 的回應包含代碼 {{.Code}}，但代碼必須只包含大寫英文字母、數字與底線。"
+
+["extension.answer_results"]
+hash = "sha256-4ebf8d250252878d7530fc092926c057969e9c3060b62b279f36b53109fd83c8"
+other = "提供者 {{.Domain}} 的回應中的 results 不是各自包含布林值 ok 的物件陣列。"
+
+["extension.answer_item_ok"]
+hash = "sha256-3bc9bc63bd503997f359616b853e083f71301672a14e1b83aa39cfe293446fa4"
+other = "提供者 {{.Domain}} 的回應中有項目的 ok 與其 errors 不一致。"
+
+["extension.answer_item_failed"]
+hash = "sha256-44974866b3045cb013c194114270d21276f0d1dc8380e46ae820d1570fa6e2ee"
+other = "提供者 {{.Domain}} 回報成功，但批次中仍有項目失敗。"
+
+["extension.answer_undeclared"]
+hash = "sha256-8d0ecff8c80ad7ff209463e2f315f3247c996a65786a519d892bcee7aa583dd7"
+other = "提供者 {{.Domain}} 回傳了代碼 {{.Code}}，但資訊清單中未宣告此代碼。"
+
+["extension.answer_code_exit"]
+hash = "sha256-b225f0863f3909ae8682672d08223f14debd7896214bb789af95e6080d85a001"
+other = "提供者 {{.Domain}} 以結束代碼 {{.Exit}} 結束，但其回應包含 {{.Code}}，應對應至結束代碼 {{.Want}}。"
+
+["extension.answer_batch"]
+hash = "sha256-2691b0844b58aa77d03c3c6aa742e7343279384a40939c512935dae0b05f0296"
+other = "提供者 {{.Domain}} 在項目失敗後以 {{.Code}} 為主導並以結束代碼 {{.Exit}} 結束，但批次僅能以 1（RUNTIME）、75（TEMPORARY）、130（INTERRUPTED）或 143（TERMINATED）結束。"
+
+["extension.answer_temporary"]
+hash = "sha256-82eecb59cde17270cc6b48de462c725f7eef0930b9dd584e16ae50737c520f03"
+other = "提供者 {{.Domain}} 以結束代碼 75 結束，但其回應包含 {{.Code}}，結束代碼 75 要求所有錯誤皆為 TEMPORARY。"
+
+["auth.summary"]
+hash = "sha256-97a2aa10c848b7a45d49281d74fe4f508e63f9edb63e62624cb0419f1c0f295c"
+other = "管理提供者所需的金鑰"
+
+["auth.status.summary"]
+hash = "sha256-e9e8ec5ebde337f27fe346cb2f9edb61e581699a7e6d180c0db4a7848292732c"
+other = "列出提供者所需的金鑰及其來源"
+
+["auth.keychain_available"]
+hash = "sha256-f734680f64ec88642b6ad22b3a8d6c149293ce30c60c506c5b9ace06f7c9ba9d"
+other = "鑰匙圈正常回應。"
+
+["auth.keychain_unavailable"]
+hash = "sha256-5a7232ce1f2ac0dc9ff8edf065d7f8b6e0d5292719d01dc21e661a7e389204bc"
+other = "鑰匙圈沒有回應，因此金鑰僅來自環境變數。"
+
+["auth.state_available"]
+hash = "sha256-20fce38630c42c516395a65eed760d33ad072224c4d80d1d2f1b74de2e31af14"
+other = "可用"
+
+["auth.state_unavailable"]
+hash = "sha256-6ffb4d6d4361120b882c7a9c6143ae8e502ea40004181b3b3f2c0a32b6ca23a5"
+other = "無法使用"
+
+["auth.source_env"]
+hash = "sha256-b008528741f36ff56b9807f7c1c4e7fbe98c872f81d960cd0c2c26168c09ebbd"
+other = "環境變數"
+
+["auth.keychain_label"]
+hash = "sha256-e2af97c6a6f2594d071d3fe1b1fb158e886b28ed13ca56aec598303f36607e13"
+other = "鑰匙圈"
+
+["auth.source_keychain"]
+hash = "sha256-e2af97c6a6f2594d071d3fe1b1fb158e886b28ed13ca56aec598303f36607e13"
+other = "鑰匙圈"
+
+["auth.source_none"]
+hash = "sha256-e837c0499d8dbc982570b2023d1accfda7287db94e1a31b9c71bcd606d4dee36"
+other = "無"
+
+["auth.fail_label"]
+hash = "sha256-fe3616f7b8af9964165c0cf782bbf9bcd9a2488516d93a64fb4ebb2db238d8e5"
+other = "失敗[{{.Code}}]"
+
+["auth.from_env"]
+hash = "sha256-c97b123ee6fff49e0a13c197880b2a9b9dbcba278b15732da0da9da7622f4182"
+other = "金鑰來自 {{.Variable}}。"
+
+["auth.from_keychain"]
+hash = "sha256-7f4c2271a2d7a2deeec4d95eb394f4b5fac4e52116e44a4378026afa52b27470"
+other = "金鑰來自鑰匙圈。"
+
+["auth.missing"]
+hash = "sha256-dcab30932ababf7979203f0fa7d02b3844f4f9b1506c36cc981f33756d9feb48"
+other = "在 {{.Variable}} 與鑰匙圈中皆找不到 {{.Service}} 的金鑰。"
+
+["auth.keyring_unavailable"]
+hash = "sha256-5243e0c9c65b2564ba1a23b9a202debf78eb57cf6fd01b378cc980afc2776ea3"
+other = "鑰匙圈沒有回應，且 {{.Variable}} 為空。"
+
+["auth.keyring_unavailable_hint"]
+hash = "sha256-6524d24f2182f6b559eb97f6b2bc6bbe75ba5c041256d46fb1af28d9aeb28f71"
+other = "匯出 {{.Variable}}，或解鎖鑰匙圈。"
+
+["auth.login.summary"]
+hash = "sha256-d9b000e75b7ae5b7c759478e51e4b5fa983ebc25514de95a4fd4e897a72531d3"
+other = "將服務金鑰儲存至鑰匙圈"
+
+["auth.service"]
+hash = "sha256-162404b0db43936a57e78fed2d14934abb24d6e57b9c89102170a4eed1a9cadb"
+other = "金鑰所屬服務，例如 deepgram"
+
+["auth.login.stdin"]
+hash = "sha256-8d57a424c52dff68340c756695d0978327a085ab1f235b6d358c2dc3fda0c461"
+other = "從 stdin 讀取金鑰直到結尾"
+
+["auth.force"]
+hash = "sha256-3fa9af7dccdf38f008416922efd185d0dd60744825574186273ea5b1e82dea19"
+other = "不經確認直接取代已儲存的金鑰"
+
+["auth.key_title"]
+hash = "sha256-331e09e3e6141d673e610097b595e3f1bc808ae2b4930f3f915517ceef9cf85e"
+other = "{{.Service}} 金鑰"
+
+["auth.key_description"]
+hash = "sha256-8bf1b9705b119d05bbc119035148797364fba63b940b1cbb009b326b8f57210d"
+other = "金鑰將儲存至鑰匙圈，且不會顯示在畫面上。"
+
+["auth.replace_question"]
+hash = "sha256-c52c633fd28e7a605ad0d3c8bb73e4a4a8c288bf0eedf90d45929782d8b6cda4"
+other = "鑰匙圈中已有 {{.Service}} 的金鑰。要取代嗎？"
+
+["auth.stored"]
+hash = "sha256-a93e087cad207f498b191387ae47d870153cbe4225bb8821ceb241e6e6d556d0"
+other = "已將 {{.Service}} 的金鑰儲存至鑰匙圈。"
+
+["auth.invalid_service"]
+hash = "sha256-f6bd820d42a3cdb2e55cda1c644145b76d081f7e6c6324ffcebad1d11bb85fc7"
+other = "{{.Service}} 不是有效的服務名稱：服務名稱須以小寫英文字母開頭、僅包含小寫英文字母與數字，且不可為 keychain 或 grants。"
+
+["auth.terminal_required"]
+hash = "sha256-39ad564c9c85b07b3a4811af21fb66095f56b3cf9f67f26f3ecdc2126d73d80b"
+other = "ncly auth login 需要在終端機中輸入金鑰，或使用 --stdin 從 stdin 讀取。"
+
+["auth.terminal_required_hint"]
+hash = "sha256-8702040702f2e8181232b5fbba6ed6cfa410d20a231fe596993d36c64f515b37"
+other = "在終端機中執行 `{{.Command}}`。"
+
+["auth.stdin_terminal"]
+hash = "sha256-5dc0f712922acba859be13bfbe52da5570574f3c5fbbd198ddc8fa7f02922550"
+other = "--stdin 會從管線讀取金鑰，但目前 stdin 為終端機，輸入時金鑰會直接顯示。"
+
+["auth.login_unavailable"]
+hash = "sha256-58dce068242280d80bef96070f7c0300809420127b57788f2cc1be54216fadf7"
+other = "鑰匙圈沒有回應，無法儲存 {{.Service}} 的金鑰。"
+
+["auth.login_unavailable_hint"]
+hash = "sha256-902c632043d6d80a4e0000b60d44b58e36136f45ce83e01b48caf8ced4332a14"
+other = "改為匯出 {{.Variable}}，或解鎖鑰匙圈後重試。"
+
+["auth.replace_required"]
+hash = "sha256-73766ff7a3b58733c1228e1d2d1c2b5088b5404131bd950965b26fe4dd56d434"
+other = "鑰匙圈中已有 {{.Service}} 的金鑰，取代前需要確認。"
+
+["auth.replace_declined"]
+hash = "sha256-34b4eff3a5513dd885d7d49039476f0ba5b304479eeb3d06298c718f6255f2f2"
+other = "已保留原本的 {{.Service}} 金鑰。"
+
+["auth.empty_key"]
+hash = "sha256-3b8e192ec7a36f34a34593502de6e4ec6443420d02dfc00522a154ae3cec18c3"
+other = "{{.Service}} 的金鑰為空，未儲存任何資料。"
+
+["auth.empty_key_hint"]
+hash = "sha256-f1bf7e97556293f8f5f358425b0569cfb1a24cce8e827bf947c50043c8cb6c36"
+other = "請將實際金鑰提供給 {{.Command}}。"
+
+["auth.store_unknown"]
+hash = "sha256-8da965581635d5d35f6743fbdc8db52d52c16c896e584b40a52da9b44e9b006d"
+other = "鑰匙圈未確認是否已儲存 {{.Service}} 的金鑰，仍有可能已寫入。"
+
+["auth.write_unknown_hint"]
+hash = "sha256-4b7cef645d8178172542125c0ce6081f397334435539c86fdcb616f8a75dce3e"
+other = "使用 ncly auth status 檢查 {{.Service}} 的金鑰。"
+
+["auth.write_unknown_entry_hint"]
+hash = "sha256-baf0ed76af199c112eb255d7addbb1688de32d65c785873d7f934b7ebb8695a8"
+other = "請在作業系統鑰匙圈中查看服務 {{.Keychain}} 的帳號 {{.Service}}。"
+
+["auth.planned_login"]
+hash = "sha256-21b5adc98cbd0c1520a77927912dc652127b5a6e19bcf3d73cc7a06a7e39daf1"
+other = "將在鑰匙圈中儲存 {{.Service}} 的金鑰。"
+
+["auth.pending_login"]
+hash = "sha256-e208ce651f796bf0ba9142fc8a860a92568ed7a3a5041393604dcc98853ee9c7"
+other = "鑰匙圈是否回應，以及是否已有需要確認才能取代的 {{.Service}} 金鑰。"
+
+["auth.pending"]
+hash = "sha256-4bbad929ab1e9c80013a2d45996f438efac9b22332f54e9f33e6157fa6b719b8"
+other = "待執行  {{.ID}}  {{.Message}}"
+
+["auth.logout.summary"]
+hash = "sha256-db05f01fc1f2a2e1453ab189e117da43af7e0c7477db20c82b9f54bbbfd41aea"
+other = "從鑰匙圈移除服務金鑰"
+
+["auth.logout.force"]
+hash = "sha256-696e5a2decbb8a2462bf73092fff6486937240627df138e2dc35cbae7875ce23"
+other = "不經確認直接移除金鑰"
+
+["auth.logout_unavailable"]
+hash = "sha256-984e053ced9335fcef2a1200d93c33c3a1315c18859e42b702f6178c79437681"
+other = "鑰匙圈沒有回應，無法移除 {{.Service}} 的金鑰。"
+
+["auth.logout_unavailable_hint"]
+hash = "sha256-7a1a2e51e4b7450fe666d4736aff8cc63f1c4f363d60534ef087e8850a782c73"
+other = "解鎖鑰匙圈後重試。"
+
+["auth.logout_none"]
+hash = "sha256-c82937e68860a7dbd068220a0186220108322d98cdc7b75fa0ac8ef56e25d9f2"
+other = "鑰匙圈中沒有 {{.Service}} 的金鑰。"
+
+["auth.logout_env_hint"]
+hash = "sha256-9d5be46d82b7ddba1339ed203c67c7ef849c2f5c826ab8777ca1edf7a9cd0349"
+other = "{{.Service}} 的金鑰來自 {{.Variable}}，ncly auth logout 不會修改環境變數：請在 Shell 中取消設定。"
+
+["auth.remove_required"]
+hash = "sha256-2cc31b34790a6fcdf310e377a88aa08dba650cae5d35ebd2472292292a8c801a"
+other = "從鑰匙圈移除 {{.Service}} 的金鑰需要確認。"
+
+["auth.remove_question"]
+hash = "sha256-ce1dd6b8621ce523350b4a2a82566fe9002d4d3c95220ef6b8ce93270a2494ad"
+other = "要從鑰匙圈移除 {{.Service}} 的金鑰嗎？"
+
+["auth.remove_declined"]
+hash = "sha256-736b4cc00a9696acf30d88ccd30dff82a8c74947517d4e3f1079bfa8bbc19819"
+other = "{{.Service}} 的金鑰已保留在鑰匙圈中。"
+
+["auth.remove_unknown"]
+hash = "sha256-6cc21fd13ecab1cd62654a97fb8f9740e81f49f324d13ffcb8c43b249c928260"
+other = "鑰匙圈未確認是否已移除 {{.Service}} 的金鑰，仍有可能已移除。"
+
+["auth.removed"]
+hash = "sha256-3784b558765726bb3cd045d625b7fcb71a09a4712fa569c624e2491a57f60d36"
+other = "已從鑰匙圈移除 {{.Service}} 的金鑰。"
+
+["auth.planned_logout"]
+hash = "sha256-cf44320d18f0ee0a0a55b7a1a673a4dc5ed4a7b57b8deee5e1c35102ab568a9b"
+other = "將從鑰匙圈移除 {{.Service}} 的金鑰。"
+
+["auth.pending_logout"]
+hash = "sha256-0c90d92bef4b1456af8fbd23699214e009eb0c50172c3255ba4b00df444b7df4"
+other = "鑰匙圈是否回應，以及是否存有可移除的 {{.Service}} 金鑰。"
+
+["auth.grant.summary"]
+hash = "sha256-289e9c65695150c414103221d5bab5140edd15765f10909991791b034c9d6106"
+other = "授權提供者接收服務金鑰"
+
+["auth.revoke.summary"]
+hash = "sha256-104fb6e375e018e86460f1daeea4171d945c5c307bd7d9ad217eaf06ad52e322"
+other = "停止將服務金鑰提供給指定提供者"
+
+["auth.slug"]
+hash = "sha256-7f2d5c6d3fde7f734fda0c839fb8ae950981c18407ca3ffd22c3cb124b3fc642"
+other = "提供者 slug，例如 transcript 或 video-convert"
+
+["auth.revoke.force"]
+hash = "sha256-cbfa153290d4c028b40e2e3a7ed5409610d346ef83769ce075689eb360165325"
+other = "不經確認直接撤銷授權"
+
+["auth.no_domain"]
+hash = "sha256-c9d716679d23e004c04c03dfdd00c41fd7dfb9b23d8ca1aaeabe0e14dd040e12"
+other = "沒有已安裝的提供者使用 slug {{.Domain}}。"
+
+["auth.not_declared"]
+hash = "sha256-2bd9a9177608b4610ebaa80e3c28426c9eaee17360230561cabb881c4c4169d0"
+other = "{{.Domain}} 的指令未宣告需要 {{.Service}} 的金鑰。"
+
+["auth.grant_terminal_required"]
+hash = "sha256-8864eb4d4d9b96be5f534a9bba9d5c2cd4e1669f6887d0626e4be722c4ae6cd5"
+other = "只有人類能在終端機中確認並授權金鑰。"
+
+["auth.grant_question"]
+hash = "sha256-3e6ecbdf6af3aa32c94dd6fdc29b7fb741c854ec21bd99748a607d0a8388a046"
+other = "要將 {{.Service}} 的金鑰授權給 {{.Domain}} 嗎？"
+
+["auth.fact_path"]
+hash = "sha256-742557898ceeee5ebd7067fe4562f81807e817fb7d43132c1250d74b2c1c6d16"
+other = "路徑"
+
+["auth.fact_new_path"]
+hash = "sha256-72e1b902943753c0532907780c9b7dc30a48178c346c965f9b41f78e3df285c2"
+other = "新路徑"
+
+["auth.fact_old_path"]
+hash = "sha256-83c3a16ddd5711725b8a013d235f09def213acede4a89b508c053ea43ec40020"
+other = "舊路徑"
+
+["auth.fact_bundled"]
+hash = "sha256-3782fc9072e9ec3c9e6549c8e343a0ea04b5831a0e22f4fe0d54d4393b3fc9de"
+other = "內建於 ncly"
+
+["auth.grant_declined"]
+hash = "sha256-fe75088f50b7dba602775a40b742aa7acef5a23733bf1e77146582517bd71186"
+other = "{{.Domain}} 不會收到 {{.Service}} 的金鑰。"
+
+["auth.grant_again_hint"]
+hash = "sha256-98000d5284d2cba41a23dcca94adefc73e0dc15ce402a1131d149ebcda222d1c"
+other = "再次執行 `{{.Command}}` 以授權金鑰。"
+
+["auth.granted"]
+hash = "sha256-d731ed126cab23a52cd22fc32f684c8d62259221ce76371bdc2c3c2d85b43c63"
+other = "已將 {{.Service}} 的金鑰授權給 {{.Domain}}。"
+
+["auth.grant_unchanged"]
+hash = "sha256-30723c800cec30f9549fafa037365055d2163904cf742c1e2d66c93206457dd3"
+other = "{{.Domain}} 已獲授權接收 {{.Service}} 的金鑰。"
+
+["auth.planned_grant"]
+hash = "sha256-8f42f8792b9afffc44af6adf4cd93e343b39fa44ef5d2b0d44ea78cd56d1facb"
+other = "將把 {{.Service}} 的金鑰授權給 {{.Domain}}。"
+
+["auth.planned_nothing"]
+hash = "sha256-95ebaf5ee35897118dcc62e907be3999df30068bdb6ee8b32331f654656b32e7"
+other = "不會有任何變更：{{.Domain}} 已獲授權接收 {{.Service}} 的金鑰。"
+
+["auth.pending_grant"]
+hash = "sha256-fe76b3c3eff337dc943b3e75d6014e1c950976fe5bc1e38bfcdc5282ab080238"
+other = "是否有人類在終端機中確認將 {{.Service}} 的金鑰授權給 {{.Domain}}。"
+
+["auth.revoke_question"]
+hash = "sha256-03a081a96b48bf7a1704d2181be85ef66b55e6cc550ad900d60767a01a793695"
+other = "要撤銷 {{.Domain}} 對 {{.Service}} 金鑰的授權嗎？"
+
+["auth.revoke_required"]
+hash = "sha256-6750c91c34e07595fac01a9868e9a8d7604adcc3172d511f0c6a2d1c2f168415"
+other = "撤銷 {{.Domain}} 對 {{.Service}} 金鑰的授權需要確認。"
+
+["auth.revoke_declined"]
+hash = "sha256-3232e032e7070008fea86bfb8a2a87d8b58f037a9dd9f7926f4166a2d161442b"
+other = "{{.Domain}} 仍會繼續收到 {{.Service}} 的金鑰。"
+
+["auth.revoke_none"]
+hash = "sha256-b3a4fe7abd0d648472ea43d573399f9e67492ed09bd1fb08dd662380447e7c41"
+other = "沒有將 {{.Service}} 金鑰授權給 {{.Domain}} 的紀錄。"
+
+["auth.revoked"]
+hash = "sha256-4c6245c4229e458a894cf3d60a9e5cd7e74776283654a5c96b490273f2c38389"
+other = "已撤銷 {{.Domain}} 對 {{.Service}} 金鑰的授權。"
+
+["auth.planned_revoke"]
+hash = "sha256-da45514fa0f016c518cf5a9a7cdac216e806ca79acbe6eb48578bb1ef3d2d27c"
+other = "將撤銷 {{.Domain}} 對 {{.Service}} 金鑰的授權。"
+
+["auth.pending_revoke"]
+hash = "sha256-b3cd16fe2d689ff6962bad9bc6d9c0f368f3af698af33f234ac7363c97a2fa24"
+other = "是否有人類確認撤銷 {{.Domain}} 對 {{.Service}} 金鑰的授權。"
+
+["auth.grants_unreadable"]
+hash = "sha256-88fa150ba364dcda1a78b2aa40a990c654781efa72eeaa890c3a0e6ac7acab2c"
+other = "無法讀取授權檔案 {{.File}}。"
+
+["auth.grants_invalid"]
+hash = "sha256-fa29a3f6a75aa78bc5156ad2054e13b8fe1ef33a64f495495dff03b3c86a4d2c"
+other = "授權檔案 {{.File}} 包含無效的 JSON 或錯誤型別的值。"
+
+["auth.grants_version"]
+hash = "sha256-2ee4746ecdd920e43ee84dc67349dbb67df5e0bea1ee780d7d8523727a48c88f"
+other = "授權檔案 {{.File}} 的 format_version 為 {{.Version}}，此版本的 ncly 無法讀取。"
+
+["auth.grants_hint"]
+hash = "sha256-a5dd67bdae3e3958332a3d2bb8d7ccbb4561191903a4e77fa436ec56697361c6"
+other = "修正 {{.File}}，或將其刪除（這會撤銷所有授權）。"
+
+["auth.grants_no_state"]
+hash = "sha256-d0e79578d6a10efc700312db3f0fb5e014aca3190463c45e2379962bac309f64"
+other = "找不到用來存放授權檔案的狀態資料夾：HOME 不是絕對路徑，且未設定 XDG_STATE_HOME。"
+
+["auth.grants_no_state_hint"]
+hash = "sha256-9080c8488176404d9dca9c748780e99e9438e29a98e38a1b2462fbc3db84ed73"
+other = "將 HOME 或 XDG_STATE_HOME 設為絕對路徑。"
+
+["auth.grants_busy"]
+hash = "sha256-29e35f15e8a5756cc1092a801837082be1e33ae6d8046c85dc33c5b49edbbcff"
+other = "另一個 ncly 正在變更授權，因此未套用任何修改。"
+
+["auth.grants_busy_hint"]
+hash = "sha256-a91495d4fc799623d1feb5177d2c896a768a8810284ed58d8621bf929f96a08b"
+other = "重新執行相同指令。"
+
+["auth.grants_unwritten"]
+hash = "sha256-24697efe10fed184f5ac86c3171f3fa139e3d0b0891e88af0c0ab9a5e6492025"
+other = "無法寫入授權檔案 {{.File}}，該檔案仍可能已包含變更。"
+
+["auth.grants_unwritten_hint"]
+hash = "sha256-ab4bc05a3cb79ec6738c3a6983e450f6d2dd9a26557918cb50b9d1502db96e03"
+other = "重新執行指令前，請先查看 {{.File}}。"
+
+["auth.not_granted"]
+hash = "sha256-6896283d95eee9accd7a7b14165bdda01d9b06f4caf4718e01b5b5347c154a45"
+other = "{{.Service}} 的金鑰尚未授權給 {{.Domain}}。"
+
+["auth.optional_missing"]
+hash = "sha256-708531c3dd33ce6cac016a44cd549f0dbed267b8023763704b86c25840c95cd5"
+other = "沒有 {{.Service}} 的金鑰，但宣告此服務的每個提供者皆可在無金鑰下執行。"
+
+["auth.grant_granted"]
+hash = "sha256-97ecdee14ea4150413f291277df1a4727bb92470cfcaeb7ba6edc655dfe32a9b"
+other = "{{.Domain}}：已授權"
+
+["auth.grant_not_granted"]
+hash = "sha256-6b44771ad71450b5ca0445cc9645affb7f2a173dbc8773d57d8009778a50ae78"
+other = "{{.Domain}}：未授權"
+
+["auth.grant_granted_optional"]
+hash = "sha256-83e392d6df784e4a380edd89fdbbed5b3c770d43dc6329de1a6560b87020a4e6"
+other = "{{.Domain}}：已授權，選填"
+
+["auth.grant_not_granted_optional"]
+hash = "sha256-199ce6e9bbf285b719f27295417ddf187f9efd2674b242fdcb18df0eb4ecc877"
+other = "{{.Domain}}：未授權，選填"
+
+["auth.grants_in_use"]
+hash = "sha256-ebfedb4246b391e104bb58ef04baa778f3b4522c4df192ef5b6b89f46e7630b7"
+other = "所有授權皆正在使用中。"
+
+["auth.grant_unused_service"]
+hash = "sha256-e5f87669b8d7eb7b7268cb786c3f353dc613a1dc4dfeda3405466d6b0ec13b99"
+other = "{{.Domain}} 已不再宣告 {{.Service}} 的金鑰，但仍保有該金鑰的授權。"
+
+["auth.grant_unused_source"]
+hash = "sha256-49f85181b7ddb8d8c10e972e5b6aa48242257cbf12d39b86a419f64888999cbc"
+other = "授權給 {{.Domain}} 的 {{.Service}} 金鑰指向 {{.Path}}，但該處目前已沒有 {{.Domain}} 的提供者。"
+
+["doctor.status_key_timeout"]
+hash = "sha256-ba85c2c12dee32fef2aff2a265cb5c04f8cf0c9915e42100fb9dd0b5aa12f502"
+other = "鑰匙圈未於 --timeout 內回應，因此未啟動 {{.Name}}。"
+
+["doctor.keyring_env_only_hint"]
+hash = "sha256-5455123a4eaf00b2efc25767d0772ee16ab7a1ea91acf01d10cdb6aa7fec4f1e"
+other = "解鎖鑰匙圈，或匯出各金鑰對應的環境變數，例如 DEEPGRAM_API_KEY。"
+
+["doctor.keychain_timeout"]
+hash = "sha256-975f6c881e58f2014e604bd48165c6cf90423874a869d95c66a9ec789043ef95"
+other = "鑰匙圈未於 --timeout 內回應。"
+
+["doctor.key_timeout"]
+hash = "sha256-15cfc76cfd93142a78ff300bb9d0040a5018469370ec303201c2539827dafad5"
+other = "讀取 {{.Service}} 金鑰時，鑰匙圈未於 --timeout 內回應。"
+
+["run.summary"]
+hash = "sha256-053523a6a9c72bcde13917adf596624ad44f581a249e4a32180353131b63e70d"
+other = "檢視執行紀錄"
+
+["run.list.summary"]
+hash = "sha256-3f5b649d57a3a1af2d157b77ab042798f8465fa1c4a3c424d79a203e04a42e24"
+other = "列出狀態資料夾中記錄的執行"
+
+["run.list.path"]
+hash = "sha256-249d6be85979ed951f6d734b0afe8a27f10d41c42aafbceef50da00ac284f913"
+other = "僅保留此指令路徑的執行，例如 'agent run'"
+
+["run.list.key"]
+hash = "sha256-f622d5990e4e0e782b1f4028ea75ddd289f82573a41ca94ed6aa0e7006bb2466"
+other = "僅保留包含此項目鍵（例如 URL）的執行"
+
+["run.list.since"]
+hash = "sha256-67357cb402c5f8442b19fa743abd361436838737d0165ddc395c20f90d120846"
+other = "僅保留於此時間或之後開始的執行，例如 2026-10-07T00:00:00Z"
+
+["run.list.limit"]
+hash = "sha256-f3671eedb781647f0e24aa8aee833e8593524538e6069c5ddf87f7f5185ffe98"
+other = "最多顯示此數量的執行，預設為 20"
+
+["run.list.since_invalid"]
+hash = "sha256-cc89c9af6c204e457a2c3bbd27bb734877676323815b97372c373fd72e71b904"
+other = "{{.Value}} 不是 RFC 3339 時間：請為 --since 提供例如 2026-10-07T00:00:00Z 的時間。"
+
+["run.list.limit_invalid"]
+hash = "sha256-8c17ded70478e9c557d72690e82717de5d2cc9dda3ad2ea4160fba2f33a88485"
+other = "{{.Value}} 不是有效的執行數量：請為 --limit 提供從 1 開始的整數。"
+
+["run.list.folder_unreadable"]
+hash = "sha256-eea5cff7b1c5242853d54d21a8ea7969742de08a50f39cc133139489e55001cb"
+other = "無法讀取 {{.Dir}} 中的紀錄。"
+
+["run.list.folder_unreadable_hint"]
+hash = "sha256-a6e0760294f24cc421dcb76ec16da4aa92fa5ce4faf648b2dc3924a263fe5a48"
+other = "確認可讀取 {{.Dir}}，然後重新列出執行紀錄。"
+
+["run.list.none"]
+hash = "sha256-e9c5c0413b046dd5747d0bc26e5141a6fbe8ce138b2a265cf0bd9bee6dc9da77"
+other = "沒有符合條件的執行。"
+
+["run.list.column_run"]
+hash = "sha256-76d34577d201271d708828417ce8f3d1251047641aa6cfb302a1b8d7ebf07c59"
+other = "執行"
+
+["run.list.column_status"]
+hash = "sha256-1ffc13e02de9c7638e5364a88fec090ad5d2d84a06cc80993fd2bc36e9a1da00"
+other = "狀態"
+
+["run.list.column_started"]
+hash = "sha256-284e14b84bbb8ccc5dbdfd47f9e5c5a7fcf17e30e9bbe0784acf3f8c7c00171f"
+other = "開始時間"
+
+["run.list.column_command"]
+hash = "sha256-4934f4198c348781cdbeb3e5459c9b24f4dac99b3b8aeeeaae3a14d8048743b3"
+other = "指令"
+
+["run.list.column_items"]
+hash = "sha256-7a2af8bd05da44158e1ae5369f513673f64ddcf22d961aff5296793ed393e342"
+other = "項目數"
+
+["run.list.more_keys"]
+hash = "sha256-a9bb4b65c3fa7c0afc1e7fa3920a209f2c78be8d5d65a2cc5fb570f2fc61f57c"
+other = "以及其他 {{.Count}} 項"
+
+["run.list.active_legend"]
+hash = "sha256-a743eee15e5a1bd3d03011239bdade64fa7be5a74df7d007a95858626d4a5d0e"
+other = "目前有行程正持有此執行。"
+
+["run.list.unreadable"]
+hash = "sha256-699f1f155b70dd8ab2a8b3229952085a4bfe81a5bd7708bdb742cb582f5d519c"
+other = "無法讀取 {{.IDs}} 的紀錄：執行 ncly run view <run-id> 可查看原因。"
+
+["run.list.more"]
+hash = "sha256-ba6de7793777bd9da4ce35c808bd245b3937d080ebf50339334aae9c69f82d99"
+other = "還有更多符合條件的執行：請調高 --limit 或縮小篩選條件。"
+
+["run.view.summary"]
+hash = "sha256-4931c7451d80eaba7c76f7e40538b464341acfed055bca9d3fee507d783c522d"
+other = "顯示單次執行的紀錄"
+
+["run.view.run_id"]
+hash = "sha256-67ec70ff200101d511dbce4bcaf1c90d6664424787f3cf35455c8b8a2798c5ec"
+other = "執行的 ID，如呼叫時所指定或 ncly run list 所顯示"
+
+["run.view.id_invalid"]
+hash = "sha256-6d7317d9fc075052afb809936eb7aaabd56c295754cd5536ec75b0f41c47c2f4"
+other = "{{.ID}} 不是有效的執行 ID：執行 ID 須包含 1 至 64 個小寫英文字母、數字與連字號，且以字母或數字開頭。"
+
+["run.view.not_found"]
+hash = "sha256-024ee33e049e9184ac08bd2a5b4ebce6860390ec6920ed36e77b7357dc6e0b2e"
+other = "找不到執行 {{.ID}} 的紀錄。"
+
+["run.view.unreadable"]
+hash = "sha256-3e3a1ba162576f140fd99da47b7ff28709d4e24a9ef353f57393d0ca4e531c46"
+other = "無法讀取紀錄 {{.File}}，或此版本不支援其格式。"
+
+["run.view.lock_unreadable"]
+hash = "sha256-26e74cb602948388d9b81ea77981b8d036df21b907a5f964709926a33d5e3f82"
+other = "無法讀取鎖定檔案 {{.File}}，因此 ncly 無法判斷目前是否有行程正在執行 {{.ID}}。"
+
+["run.view.unreadable_hint"]
+hash = "sha256-ab2113d51cb40fe6bc8d431016c59017052a6fd9ed31a85f6bf2fa22ef79e69d"
+other = "啟動相同工作的新執行前請先檢查此檔案：該次執行可能已產生費用。"
+
+["run.view.status"]
+hash = "sha256-21e6ded634f558baaa2b628ed1cbd199dbbe737941b3690c2ee505d0608e402c"
+other = "狀態"
+
+["run.view.active"]
+hash = "sha256-434eefc38e4fad5e05a9671d83e2518ae22e7ddbb214b9fbe6a7a7ee5982ee28"
+other = "執行中"
+
+["run.view.yes"]
+hash = "sha256-ac6f80348d546e816c74193c66fadb07497b0335b9f4ed502861eaafe8f10913"
+other = "是"
+
+["run.view.no"]
+hash = "sha256-8e68603c35b09b5cada692ac76e79edb2c5a08e5bf91f5d5fa47bec0bf15e87f"
+other = "否"
+
+["run.view.started"]
+hash = "sha256-d098bacc75d3868d5428d9f10614feee0e1ba77f31a366d6564b5e860f21c559"
+other = "開始時間"
+
+["run.view.updated"]
+hash = "sha256-86a446f4941b5062c1cc04841a508fc4b74a95c47a2cf5864e96f52f0f906348"
+other = "更新時間"
+
+["run.view.attempts"]
+hash = "sha256-0b4f0bcd79a0119750d83e18a79d161419add4336fa119fbf881e9c73ae3d20e"
+other = "嘗試次數"
+
+["run.view.ncly"]
+hash = "sha256-a5e3ca1b45aabeb307cf365224419ae0f4a4a108ad4241b46357b3e492b369b5"
+other = "ncly"
+
+["run.view.inputs"]
+hash = "sha256-00f0df62d0ae4089becc519081ad0e067b225f8df88d3266a9c933e2cfe21122"
+other = "輸入"
+
+["run.view.resolved"]
+hash = "sha256-7a1501922cafd09336eb836b20254ea92e654cd3137058ff029962229415435a"
+other = "解析結果"
+
+["run.view.tools"]
+hash = "sha256-fe76abc5a58f775cbb3e5b5448e99a719f8725063cbb128112be0fa0ed20defd"
+other = "工具"
+
+["run.view.items"]
+hash = "sha256-7a2af8bd05da44158e1ae5369f513673f64ddcf22d961aff5296793ed393e342"
+other = "項目"

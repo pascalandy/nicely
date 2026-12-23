@@ -119,3 +119,48 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | sidecar | `附屬檔案` | Sibling subtitle or metadata file |
 | transcript | `逐字稿` | Speech-to-text transcript |
 | page | `頁` | |
+
+## Additional terms
+
+These recurring terms keep vocabulary consistent across core, the SDK, and providers.
+
+| English | `zh-Hant` | Note |
+|---|---|---|
+| agent | `代理` | AI agent; e.g. `AI 代理` |
+| catalog | `訊息目錄` | Translation catalog |
+| handler | `處理函式` | Go command handler |
+| worker | `工作腳本` | Embedded provider script |
+| process | `行程` | OS process; not Mainland `進程` |
+| pipe | `管線` | Shell pipe; not Mainland `管道` |
+| folder | `資料夾` | Distinct from `directory` (`目錄`) |
+| directory | `目錄` | Used when English says `directory` |
+| symlink | `符號連結` | Symbolic link |
+| queue | `佇列` | Not Mainland `隊列` |
+| thread | `執行緒` | CPU or worker thread; not `線程` |
+| memory | `記憶體` | Not Mainland `內存` |
+| protocol | `通訊協定` | Not Mainland `協議` |
+| hardware / software | `硬體` / `軟體` | Not Mainland `硬件` / `軟件` |
+| byte | `位元組` | Prose unit; keep `B` for SI sizes |
+| bit depth | `位元深度` | Image or video bit depth |
+| render | `算繪` | Video or page rendering; not `渲染` |
+| pixel | `像素` | |
+| keyframe | `關鍵影格` | |
+| timeline | `時間軸` | |
+| transition | `轉場` | Video clip transition |
+| mux / remux | `多工封裝` / `重新封裝` | Muxer `多工封裝器`; demuxer `解多工器` |
+| trim / crop | `裁剪` / `裁切` | Time trim vs spatial crop |
+| channel layout | `聲道配置` | Audio channel layout |
+| normalize | `正規化` | Audio or syntax normalization |
+| fullscreen | `全螢幕` | Not Mainland `全屏` |
+| playlist | `播放清單` | |
+| deinterlace | `去交錯` | |
+| passthrough | `直通` | Audio or metadata passthrough |
+| linearize | `線性化` | PDF linearization |
+| cross-reference | `交叉參照` | PDF xref |
+| flatten | `平面化` | PDF annotations or rotation |
+| frontmatter | `frontmatter` | YAML frontmatter in `SKILL.md` |
+| dictionary | `字典` | Zstandard compression dictionary |
+| benchmark | `基準測試` | |
+| credit | `額度` | Service account balance |
+| reasoning effort | `推理強度` | Agent reasoning effort |
+| enter / esc | `enter` / `esc` | Kept with `Same as English:` for key help |
