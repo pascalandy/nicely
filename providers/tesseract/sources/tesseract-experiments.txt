@@ -1,0 +1,333 @@
+$ tesseract --version
+-- exit 0
+-- stdout:
+tesseract 5.5.5
+ leptonica-1.87.0
+  libgif 6.1.3 : libjpeg 8d (libjpeg-turbo 3.2.0) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.3.2 : libwebp 1.6.0 : libopenjp2 2.5.4
+ Found AVX2
+ Found AVX
+ Found FMA
+ Found SSE4.1
+ Found OpenMP 202111
+ Found libarchive 3.8.11 zlib/1.4 liblzma/5.8.4 bz2lib/1.0.8 liblz4
+-- stderr:
+
+
+$ tesseract --list-langs
+-- exit 0
+-- stdout:
+List of available languages in "/usr/share/tessdata/" (2):
+eng
+osd
+
+-- stderr:
+
+
+$ tesseract hello.png stdout
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout txt
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout hocr
+-- exit 0
+-- stdout:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout tsv
+-- exit 0
+-- stdout:
+level	page_num	block_num	par_num	line_num	word_num	left	top	width	height	conf	text
+1	1	0	0	0	0	0	0	640	140	-1	
+2	1	1	0	0	0	29	56	400	40	-1	
+3	1	1	1	0	0	29	56	400	40	-1	
+4	1	1	1	1	0	29	56	400	40	-1	
+5	1	1	1	1	1	29	56	176	40	92.834427	HELLO
+5	1	1	1	1	2	224	56	205	40	92.277420	WORLD
+
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout alto
+-- exit 0
+-- stdout:
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v3#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v3# http://www.loc.gov/alto/v3/alto-3-0.xsd">
+	<Description>
+		<MeasurementUnit>pixel</Measurem
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout --psm 8
+-- exit 0
+-- stdout:
+HELLOWORLD
+
+-- stderr:
+
+
+$ tesseract hello.png stdout --psm 1
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Estimating resolution as 487
+Too few characters. Skipping this page
+OSD: Weak margin (0.00) for 10 blob text block, but using orientation anyway: 0
+
+
+$ tesseract hello.png stdout --psm 13
+-- exit 0
+-- stdout:
+HELLOWORLD
+
+-- stderr:
+
+
+$ tesseract hello.png stdout --psm 2
+-- exit 0
+-- stdout:
+
+-- stderr:
+Estimating resolution as 487
+Orientation: 0
+WritingDirection: 0
+TextlineOrder: 2
+Deskew angle: 0.0000
+
+
+$ tesseract hello.png stdout --psm 0
+-- exit 1
+-- stdout:
+
+-- stderr:
+Estimating resolution as 487
+Too few characters. Skipping this page
+Warning. Invalid resolution 0 dpi. Using 70 instead.
+Too few characters. Skipping this page
+Error during processing.
+
+
+$ tesseract hello.png stdout --psm 99
+-- exit 1
+-- stdout:
+Invalid PSM value, please enter a symbolic PSM value or a number between 0-13
+
+-- stderr:
+
+
+$ tesseract hello.png stdout -l fra
+-- exit 1
+-- stdout:
+
+-- stderr:
+Error opening data file /usr/share/tessdata/fra.traineddata
+Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory.
+Failed loading language 'fra'
+Tesseract couldn't load any languages!
+Could not initialize tesseract.
+
+
+$ tesseract hello.png stdout -l eng+nope
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Error opening data file /usr/share/tessdata/nope.traineddata
+Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory.
+Failed loading language 'nope'
+Estimating resolution as 487
+
+
+$ tesseract hello.png stdout pdf -l fra
+-- exit 0
+-- stdout:
+%PDF-1.5
+%Þ­¾ë
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+3 0 obj
+<<
+  /BaseFont /GlyphLessFont
+  /DescendantFonts [ 4 0 R ]
+  /Encoding /Identity-H
+  /Subtype /Type0
+  /ToUnicode 6 0 R
+  /Type /Font
+>>
+endobj
+4 0 obj
+<<
+  /BaseFont /GlyphLessFont
+  /CIDToGIDMap 5 0 R
+  /CIDSystemInfo
+  <<
+-- stderr:
+read_params_file: Can't open -l
+read_params_file: Can't open fra
+Estimating resolution as 487
+
+
+$ tesseract blank.png stdout
+-- exit 0
+-- stdout:
+
+-- stderr:
+
+
+$ tesseract nope.png stdout
+-- exit 1
+-- stdout:
+
+-- stderr:
+Error, cannot read input file nope.png: No such file or directory
+Error during processing.
+
+
+$ tesseract invalid.png stdout
+-- exit 1
+-- stdout:
+
+-- stderr:
+Error in fopenReadStream: failed to open locally with tail not an image for filename not an image
+Leptonica Error in pixRead: image file not found: not an image
+Image file not an image cannot be read!
+Error during processing.
+
+
+$ tesseract list.txt stdout
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Error in findFileFormatStream: truncated file
+Page 0 : hello.png
+Estimating resolution as 487
+
+
+$ tesseract scan.txt stdout
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Estimating resolution as 487
+
+
+$ tesseract hello.png /nonexistent-dir/out
+-- exit 1
+-- stdout:
+
+-- stderr:
+Error, could not create TXT output file: No such file or directory
+
+
+$ env TESSDATA_PREFIX= tesseract hello.png stdout
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Warning: TESSDATA_PREFIX  does not exist, ignore it
+Estimating resolution as 487
+
+
+$ env TESSDATA_PREFIX=/nonexistent tesseract hello.png stdout
+-- exit 0
+-- stdout:
+HELLO WORLD
+
+-- stderr:
+Warning: TESSDATA_PREFIX /nonexistent does not exist, ignore it
+Estimating resolution as 487
+
+
+$ tesseract --print-parameters
+-- exit 0
+-- stdout:
+Tesseract parameters:
+textord_dotmatrix_gap	3	Max pixel gap for broken pixed pitch
+textord_debug_block	0	Block to do debug on
+textord_pitch_range	2	Max range test on pitch
+textord_words_veto_power	5	Rows required to outvote a veto
+textord_tabfind_show_strokewidths	0	Show stroke widths (ScrollView)
+p
+-- stderr:
+
+
+$ tesseract --print-fonts-table
+-- exit 0
+-- stdout:
+Tesseract fonts table:
+
+-- stderr:
+
+
+$ tesseract --help-psm
+-- exit 0
+-- stdout:
+Page segmentation modes (PSM):
+  0|osd_only                Orientation and script detection (OSD) only.
+  1|auto_osd                Automatic page segmentation with OSD.
+  2|auto_only               Automatic page segmentation, but no OSD, or OCR. (not implemented)
+  3|auto                    Fully a
+-- stderr:
+
+
+$ tesseract --help-oem
+-- exit 0
+-- stdout:
+OCR Engine modes (OEM):
+  0|tesseract_only          Legacy engine only.
+  1|lstm_only               Neural nets LSTM engine only.
+  2|tesseract_lstm_combined Legacy + LSTM engines.
+  3|default                 Default, based on what is available.
+
+-- stderr:
+
+
+$ tesseract --help-extra
+-- exit 0
+-- stdout:
+Usage:
+  tesseract --help | --help-extra | --help-psm | --help-oem | --version
+  tesseract --list-langs [--tessdata-dir PATH]
+  tesseract --print-fonts-table [options...] [configfile...]
+  tesseract --print-parameters [options...] [configfile...]
+  tesseract imagename|imagelist|stdin outputbase|stdo
+-- stderr:
+
+
+$ tesseract hello.png stdout pdf (first 8 bytes)
+0000000   %   P   D   F   -   1   .   5
+

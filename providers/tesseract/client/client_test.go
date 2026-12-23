@@ -2,6 +2,7 @@ package client
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -14,7 +15,14 @@ func TestParseLanguages(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(res.Languages, []string{"eng", "osd"}) {
 		t.Fatalf("got %+v, %v", res, err)
 	}
-	for _, drifted := range []string{"", "wrong header\neng\n", "List of available languages in x:\nfr a\n"} {
+	for _, drifted := range []string{
+		"",
+		"wrong header\neng\n",
+		"List of available languages in x:\neng\n",
+		"List of available languages in x (0):\n",
+		"List of available languages in x (2):\neng\n",
+		"List of available languages in x (1):\nfr a\n",
+	} {
 		if _, err := parseLanguages([]byte(drifted)); err == nil {
 			t.Fatalf("drifted output accepted: %q", drifted)
 		}
@@ -22,18 +30,21 @@ func TestParseLanguages(t *testing.T) {
 }
 
 func TestParseRows(t *testing.T) {
-	n, err := parseRows([]byte("Tesseract parameters:\nname\t1\tdesc\nother\t0\tdesc\n"), "Tesseract parameters:", true)
+	n, err := parseRows([]byte("Tesseract parameters:\nname\t1\tdesc\nother\t0\tdesc\n"), "Tesseract parameters:", true, 1)
 	if err != nil || n != 2 {
 		t.Fatalf("parameters: %d, %v", n, err)
 	}
-	if _, err := parseRows([]byte("Tesseract parameters:\nbare line\n"), "Tesseract parameters:", true); err == nil {
+	if _, err := parseRows([]byte("Tesseract parameters:\n"), "Tesseract parameters:", true, 1); err == nil {
+		t.Fatal("header-only parameters listing was accepted")
+	}
+	if _, err := parseRows([]byte("Tesseract parameters:\nbare line\n"), "Tesseract parameters:", true, 1); err == nil {
 		t.Fatal("a parameter row without a tab was accepted")
 	}
-	n, err = parseRows([]byte("Tesseract fonts table:\n"), "Tesseract fonts table:", false)
+	n, err = parseRows([]byte("Tesseract fonts table:\n"), "Tesseract fonts table:", false, 0)
 	if err != nil || n != 0 {
 		t.Fatalf("fonts: %d, %v", n, err)
 	}
-	if _, err := parseRows([]byte("other header\n"), "Tesseract fonts table:", false); err == nil {
+	if _, err := parseRows([]byte("other header\n"), "Tesseract fonts table:", false, 0); err == nil {
 		t.Fatal("a changed header was accepted")
 	}
 }
@@ -103,38 +114,70 @@ func TestStagedArgProtectsNames(t *testing.T) {
 	}
 }
 
-func TestCheckInputRefusesListName(t *testing.T) {
+func TestCheckInputRefusesImageListsByNameAndMagic(t *testing.T) {
 	dir := t.TempDir()
-	list := filepath.Join(dir, "list.txt")
-	if err := os.WriteFile(list, []byte("scan.png\n"), 0o600); err != nil {
+	listTxt := filepath.Join(dir, "list.txt")
+	listPng := filepath.Join(dir, "list.png")
+	linkPng := filepath.Join(dir, "list-alias.png")
+	realPng := filepath.Join(dir, "real.png")
+	for p, b := range map[string][]byte{
+		listTxt: []byte("real.png\n"),
+		listPng: []byte("real.png\n"),
+		realPng: {0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n', 0, 0},
+	} {
+		if err := os.WriteFile(p, b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink(listPng, linkPng); err != nil {
 		t.Fatal(err)
 	}
 	var usage *UsageError
-	if err := checkInput(list); !errors.As(err, &usage) || usage.HintKey != "list_input" {
-		t.Fatalf("got %v", err)
+	if err := checkInput(listTxt); !errors.As(err, &usage) || usage.HintKey != "list_input" {
+		t.Fatalf("list.txt got %v", err)
+	}
+	for _, disguised := range []string{listPng, linkPng} {
+		var invalid *InvalidImageError
+		if err := checkInput(disguised); !errors.As(err, &invalid) {
+			t.Fatalf("%s expected InvalidImageError, got %v", disguised, err)
+		}
+	}
+	if err := checkInput(realPng); err != nil {
+		t.Fatalf("valid PNG header rejected: %v", err)
 	}
 }
 
-func TestVerifyOutputRejectsTruncation(t *testing.T) {
+func TestVerifyOutputValidatesStructuredFormats(t *testing.T) {
+	validPDFHead := "%PDF-1.5\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Page >>\nendobj\n"
+	validPDF := fmt.Sprintf("%sxref\n0 3\ntrailer\n<< /Size 3 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", validPDFHead, len(validPDFHead))
+	validTSV := tsvHeader + "\n1\t1\t0\t0\t0\t0\t0\t0\t640\t140\t-1\t\n5\t1\t1\t1\t1\t1\t29\t56\t176\t40\t92.8\tHELLO\n"
 	for _, tc := range []struct {
+		name   string
 		format Format
 		data   string
 		ok     bool
 	}{
-		{FormatText, "HELLO WORLD\n", true},
-		{FormatText, "", false},
-		{FormatHOCR, "<?xml version=\"1.0\"?>\n<html></html>\n", true},
-		{FormatHOCR, "<?xml version=\"1.0\"?>\n<html>", false},
-		{FormatALTO, "<?xml version=\"1.0\"?>\n<alto></alto>\n", true},
-		{FormatALTO, "<?xml version=\"1.0\"?>\n<alto>", false},
-		{FormatTSV, "level\tpage_num\n1\t1\n", true},
-		{FormatTSV, "level\tpage_num", false},
-		{FormatPDF, "%PDF-1.5\n%%EOF\n", true},
-		{FormatPDF, "%PDF-1.5\n1 0 obj", false},
+		{"valid text", FormatText, "HELLO WORLD\n", true},
+		{"empty text", FormatText, "", false},
+		{"blank whitespace text", FormatText, " \n\t ", false},
+		{"valid hOCR", FormatHOCR, `<?xml version="1.0"?><html><body><div class="ocr_page">HELLO</div></body></html>`, true},
+		{"malformed hOCR XML", FormatHOCR, `<?xml version="1.0"?><html><broken></html>`, false},
+		{"hOCR missing ocr_page", FormatHOCR, `<?xml version="1.0"?><html><body>no page</body></html>`, false},
+		{"valid ALTO", FormatALTO, `<?xml version="1.0"?><alto><Layout><Page WIDTH="10" HEIGHT="10"/></Layout></alto>`, true},
+		{"malformed ALTO XML", FormatALTO, `<?xml version="1.0"?><alto><broken></alto>`, false},
+		{"ALTO missing Layout", FormatALTO, `<?xml version="1.0"?><alto><Page/></alto>`, false},
+		{"valid TSV", FormatTSV, validTSV, true},
+		{"header-only TSV", FormatTSV, "level\tpage_num\n", false},
+		{"short-column TSV", FormatTSV, tsvHeader + "\n1\t1\n", false},
+		{"valid PDF", FormatPDF, validPDF, true},
+		{"shell PDF", FormatPDF, "%PDF-1.5\n%%EOF\n", false},
+		{"bad startxref PDF", FormatPDF, "%PDF-1.5\n/Type /Catalog /Type /Page\nxref\ntrailer\nstartxref\n99999\n%%EOF\n", false},
 	} {
-		err := verifyOutput(tc.format, strings.NewReader(tc.data))
-		if (err == nil) != tc.ok {
-			t.Fatalf("verifyOutput(%s, %q) = %v", tc.format, tc.data, err)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			err := verifyOutput(tc.format, strings.NewReader(tc.data))
+			if (err == nil) != tc.ok {
+				t.Fatalf("verifyOutput(%s) = %v, want ok=%v", tc.format, err, tc.ok)
+			}
+		})
 	}
 }

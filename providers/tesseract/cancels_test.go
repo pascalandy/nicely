@@ -38,7 +38,7 @@ func TestCancelsBothSignals(t *testing.T) {
 			}
 			t.Setenv("PATH", bin)
 			input := filepath.Join(dir, "input.png")
-			writeFile(t, input, "image bytes")
+			writeFile(t, input, fakePNG)
 			c := client.Client{Manifest: manifest}
 			providertest.Cancels(t, reg, providertest.CancelCase{
 				Marker: marker, Signal: tc.signal, Want: tc.want, Paths: []string{input},

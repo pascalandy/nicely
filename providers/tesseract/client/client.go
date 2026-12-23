@@ -2,7 +2,6 @@
 package client
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -108,7 +107,8 @@ func (c Client) execProgram(ctx context.Context, call provider.Call, args []stri
 	return ended, nil
 }
 
-// checkInput verifies a local regular input. It refuses .txt names, which tesseract reads as image lists.
+// checkInput verifies a local regular image input. It refuses .txt names and checks image magic bytes
+// so Tesseract cannot interpret a text file or symlink as an image list.
 func checkInput(path string) error {
 	if err := platform.CheckRegularInput(path); err != nil {
 		switch {
@@ -122,6 +122,16 @@ func checkInput(path string) error {
 	}
 	if strings.HasSuffix(strings.ToLower(path), ".txt") {
 		return &UsageError{HintKey: "list_input", Detail: "input name ends in .txt"}
+	}
+	if err := checkImageMagic(path); err != nil {
+		switch {
+		case errors.Is(err, fs.ErrPermission):
+			return &PermissionDeniedError{Path: path}
+		case errors.Is(err, fs.ErrNotExist):
+			return &FileNotFoundError{Path: path}
+		default:
+			return err
+		}
 	}
 	return nil
 }
@@ -278,12 +288,12 @@ func (c Client) Languages(ctx context.Context, call provider.Call) (LanguagesRes
 }
 
 // Count returns how many rows of a diagnostic listing tesseract prints, such as --print-parameters.
-func (c Client) Count(ctx context.Context, call provider.Call, option, header string, requireTab bool) (int, error) {
+func (c Client) Count(ctx context.Context, call provider.Call, option, header string, requireTab bool, minRows int) (int, error) {
 	stdout, err := c.listing(ctx, call, option)
 	if err != nil {
 		return 0, err
 	}
-	return parseRows(stdout, header, requireTab)
+	return parseRows(stdout, header, requireTab, minRows)
 }
 
 func (c Client) listing(ctx context.Context, call provider.Call, option string) ([]byte, error) {
@@ -298,28 +308,4 @@ func (c Client) listing(ctx context.Context, call provider.Call, option string) 
 		return nil, &RuntimeError{Err: fmt.Errorf("%s exited %d", option, ended.Exit)}
 	}
 	return ended.Stdout, nil
-}
-
-// verifyOutput reads the whole staged file, so a truncated result never reaches publication.
-func verifyOutput(format Format, r io.Reader) error {
-	data, err := io.ReadAll(r)
-	if err != nil {
-		return &RuntimeError{Err: err}
-	}
-	trimmed := bytes.TrimRight(data, " \r\n\t")
-	ok := len(data) > 0
-	switch format {
-	case FormatHOCR:
-		ok = ok && bytes.HasPrefix(data, []byte("<?xml")) && bytes.HasSuffix(trimmed, []byte("</html>"))
-	case FormatALTO:
-		ok = ok && bytes.HasPrefix(data, []byte("<?xml")) && bytes.HasSuffix(trimmed, []byte("</alto>"))
-	case FormatTSV:
-		ok = ok && bytes.HasPrefix(data, []byte("level\tpage_num")) && bytes.Contains(data, []byte("\n"))
-	case FormatPDF:
-		ok = ok && bytes.HasPrefix(data, []byte("%PDF-")) && bytes.HasSuffix(trimmed, []byte("%%EOF"))
-	}
-	if !ok {
-		return &RuntimeError{Err: fmt.Errorf("truncated %s output", format)}
-	}
-	return nil
 }

@@ -183,7 +183,7 @@ func handleLanguages(ctx context.Context, call provider.Call) contract.Outcome {
 func joinLanguages(langs []string) string { return strings.Join(langs, ", ") }
 
 func handleParameters(ctx context.Context, call provider.Call) contract.Outcome {
-	n, err := newClient().Count(ctx, call, "--print-parameters", "Tesseract parameters:", true)
+	n, err := newClient().Count(ctx, call, "--print-parameters", "Tesseract parameters:", true, 1)
 	if err != nil {
 		return mapError(call, err)
 	}
@@ -192,7 +192,7 @@ func handleParameters(ctx context.Context, call provider.Call) contract.Outcome 
 }
 
 func handleFonts(ctx context.Context, call provider.Call) contract.Outcome {
-	n, err := newClient().Count(ctx, call, "--print-fonts-table", "Tesseract fonts table:", false)
+	n, err := newClient().Count(ctx, call, "--print-fonts-table", "Tesseract fonts table:", false, 0)
 	if err != nil {
 		return mapError(call, err)
 	}

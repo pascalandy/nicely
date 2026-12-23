@@ -1,6 +1,6 @@
 # Intake record for Tesseract 5.5.5 (/usr/bin/tesseract, Arch Linux package tesseract 5.5.5-1).
 # Facts come from the saved help outputs in sources/, the tessdata configs, and isolated experiments
-# recorded in experiments/tesseract-experiments.txt. Nothing here runs a write.
+# recorded in sources/tesseract-experiments.txt. Nothing here runs a write.
 
 [[facts]]
 kind = "sourced"
@@ -19,14 +19,14 @@ read = "the usage lines and the OCR options of --help-extra; the configs hocr, t
 [[facts]]
 kind = "sourced"
 statement = "Diagnostics: --print-parameters prints the line Tesseract parameters: and then one tab-separated row per parameter, 636 rows in this build. --print-fonts-table prints the line Tesseract fonts table: with no rows on this build. Both exit 0. They are exposed as read-only jobs."
-source = "sources/tesseract-help-extra.txt and experiments/tesseract-experiments.txt"
+source = "sources/tesseract-help-extra.txt and sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the option list of --help-extra, and the outputs of both options in the experiment transcript"
 
 [[facts]]
 kind = "sourced"
 statement = "Exposed parameters: -l LANG selects the traineddata and defaults to eng. --psm NUM selects page segmentation, and the provider accepts 1 and 3 to 13 only, because 0 fails with exit 1 on a text image and 2 exits 0 with empty output. Only the text command exposes both, because each source item maps to one job in the inventory."
-source = "sources/tesseract-help-extra.txt and experiments/tesseract-experiments.txt"
+source = "sources/tesseract-help-extra.txt and sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the psm and language options, and the experiments for psm 0, 1, 2, 8, 13, and 99 and for -l fra"
 
@@ -39,50 +39,50 @@ read = "the option list of --help-extra, and the ls of /usr/share/tessdata/confi
 
 [[facts]]
 kind = "sourced"
-statement = "Output semantics: the outputbase stdout sends the result to standard output for every format, including the binary PDF. The provider streams that output into a staged file and publishes it with platform.FileOutput. The txt config prints output byte-identical to the default, so config-txt is a duplicate of text."
-source = "experiments/tesseract-experiments.txt"
+statement = "Output semantics: the outputbase stdout sends the result to standard output for every format, including the binary PDF. The provider streams that output into a staged file, verifies XML (hOCR, ALTO), 12-column TSV, and PDF catalog/page/xref structure before publishing with platform.FileOutput. Plain text rejects empty/whitespace output; mid-stream non-empty text truncation is not independently detectable from stdout alone. The txt config prints output byte-identical to the default, so config-txt is a duplicate of text."
+source = "sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the stdout runs of txt, hocr, tsv, alto, and pdf, and the md5 comparison of txt with the default"
 
 [[facts]]
 kind = "sourced"
-statement = "Exit codes and stderr patterns: a missing input prints Error, cannot read input file ... No such file or directory and exits 1. A non-image input prints Image file ... cannot be read! and exits 1. An unknown language prints Failed loading language 'fra' and exits 1. A language that is only partly available, such as eng+nope, prints the same line and exits 0, so the client reads stderr after the run as well as the exit code. A blank image exits 0 with empty output. A missing output directory exits 1 with could not create output file."
-source = "experiments/tesseract-experiments.txt"
+statement = "Exit codes and stderr patterns: a missing input prints Error, cannot read input file ... No such file or directory and exits 1. A non-image input prints Image file ... cannot be read! and exits 1. An unknown language prints Failed loading language 'fra' and exits 1. A language that is only partly available, such as eng+nope, prints the same line and exits 0, so the client reads stderr after the run as well as the exit code. A blank image exits 0 with empty output on text (mapped to TESSERACT_EMPTY_OUTPUT) and writes a valid empty-page document on hocr, tsv, alto, and pdf. A missing output directory exits 1 with could not create output file."
+source = "sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the stderr and exit of nope.png, invalid.png, -l fra, -l eng+nope, blank.png, and the missing output directory"
 
 [[facts]]
 kind = "sourced"
 statement = "Argument order: options must come before any configfile. In pdf -l fra, the word -l is read as a configfile, so the call exits 0 without applying the option. The client therefore always places -l and --psm before the configfile name."
-source = "sources/tesseract-help-extra.txt and experiments/tesseract-experiments.txt"
+source = "sources/tesseract-help-extra.txt and sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the NOTE line of the OCR options, and the experiment pdf -l fra"
 
 [[facts]]
 kind = "sourced"
-statement = "Input names: a file whose name ends in .txt is read as a list of image paths when its content is text, so list.txt with hello.png inside prints the text of hello.png and exits 0. The client refuses names that end in .txt. A real image named scan.txt still works, but the rule is by name, so the refusal is documented."
-source = "experiments/tesseract-experiments.txt"
+statement = "Input names and image lists: Tesseract interprets any plain-text file (even named list.png or via symlink) as a list of image paths and reads those paths with exit 0. The client refuses *.txt names with USAGE_INVALID and validates Leptonica image magic bytes (PNG, JPEG, GIF, TIFF, WebP, JP2, BMP, PNM) before invoking Tesseract, refusing non-image inputs and text image lists with TESSERACT_INVALID_IMAGE."
+source = "sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the runs of list.txt and scan.txt"
 
 [[facts]]
 kind = "sourced"
 statement = "Environment: TESSDATA_PREFIX changes where tesseract reads its data. An empty or nonexistent value is ignored with a warning on stderr. The SDK removes a variable whose value in Env is empty, so the provider clears TESSDATA_PREFIX, and a user's data path cannot change the output."
-source = "experiments/tesseract-experiments.txt and sdk/runner/environment.go"
+source = "sources/tesseract-experiments.txt and sdk/runner/environment.go"
 revision = "5.5.5"
 read = "the TESSDATA_PREFIX runs, and Environ, which deletes a set name and adds only nonempty values"
 
 [[facts]]
 kind = "sourced"
 statement = "Input safety: the input name stdin reads from standard input, and stdout as a name means the output base. The client passes relative names with a leading dash or the names stdin and stdout through platform.FileArg with ./, and checks each input as a regular file before the call."
-source = "sources/tesseract-help-extra.txt and experiments/tesseract-experiments.txt"
+source = "sources/tesseract-help-extra.txt and sources/tesseract-experiments.txt"
 revision = "5.5.5"
 read = "the usage line for stdin and stdout, and the run of -dash.png with ./"
 
 [[facts]]
 kind = "sourced"
 statement = "Gaps: no-machine-output applies to --list-langs, --print-parameters, and --print-fonts-table, so the client parses them under LC_ALL=C and answers RUNTIME on drift. exit-lies applies to -l eng+nope, which exits 0 with a failure on stderr. prompt, self-update, late-job, create-repeats, rate-limit, out-of-credit, and partial-batch do not apply to a local OCR that writes files and has no prompt, login, or billing."
-source = "experiments/tesseract-experiments.txt and .agents/skills/distill-a-provider/gaps.md"
+source = "sources/tesseract-experiments.txt and .agents/skills/distill-a-provider/gaps.md"
 revision = "5.5.5"
 read = "the experiments of eng+nope and the print outputs, and the gap table"
 

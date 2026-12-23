@@ -57,6 +57,8 @@ func dataOf(t *testing.T, out contract.Outcome) map[string]any {
 	return m
 }
 
+const fakePNG = "\x89PNG\r\n\x1a\nfake"
+
 func writeFile(t *testing.T, path, data string) {
 	t.Helper()
 	if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
@@ -76,7 +78,7 @@ func TestRefusalsBothModes(t *testing.T) {
 	sample := filepath.Join(dir, "sample.png")
 	occupied := filepath.Join(dir, "existing.txt")
 	listName := filepath.Join(dir, "list.txt")
-	writeFile(t, sample, "image bytes")
+	writeFile(t, sample, fakePNG)
 	writeFile(t, occupied, "kept")
 	writeFile(t, listName, sample+"\n")
 	sub := filepath.Join(dir, "subdir")
@@ -115,7 +117,7 @@ func TestMissingPrereqBothModes(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	dir := t.TempDir()
 	sample := filepath.Join(dir, "sample.png")
-	writeFile(t, sample, "image bytes")
+	writeFile(t, sample, fakePNG)
 	call := provider.Call{
 		Path:    "tesseract text",
 		Args:    []string{sample, filepath.Join(dir, "out.txt")},
@@ -128,7 +130,7 @@ func TestOCRPublishesVerifiedOutput(t *testing.T) {
 	installFakeTesseract(t, `echo "HELLO WORLD"`)
 	dir := t.TempDir()
 	sample := filepath.Join(dir, "sample.png")
-	writeFile(t, sample, "image bytes")
+	writeFile(t, sample, fakePNG)
 	dest := filepath.Join(dir, "out.txt")
 	printer := testPrinter(t)
 	out := handleOCR(client.FormatText)(t.Context(), provider.Call{

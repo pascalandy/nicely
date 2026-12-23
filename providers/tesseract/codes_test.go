@@ -19,7 +19,7 @@ func TestOwnCodesAndLocalizedOutput(t *testing.T) {
 	reg := registry(t)
 	dir := t.TempDir()
 	sample := filepath.Join(dir, "sample.png")
-	writeFile(t, sample, "image bytes")
+	writeFile(t, sample, fakePNG)
 	dest := filepath.Join(dir, "out.txt")
 	ocr := func(format client.Format, args []string, flags map[string]string) contract.Outcome {
 		return handleOCR(format)(t.Context(), provider.Call{

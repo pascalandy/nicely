@@ -4,7 +4,11 @@
     "blank.png": "iVBORw0KGgoAAAANSUhEUgAAAUAAAADIAQAAAACxfwUGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAAB3YoTpAAAAAd0SU1FB+oMFxAWC+RZ30wAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMjNUMTY6MjI6MTErMDA6MDCZ5HmNAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTIzVDE2OjIyOjExKzAwOjAw6LnBMQAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0yM1QxNjoyMjoxMSswMDowML+s4O4AAAAzSURBVGje7cqhAQAADAIg/39aX1hcgEx6FFEURVEURVEURVEURVEURVEURVEURVEUv8cB2rMikszQ88MAAAAASUVORK5CYII=",
     "invalid.png": "bm90IGFuIGltYWdlCg==",
     "list.txt": "aGVsbG8ucG5nCg==",
-    "kept.txt": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+    "kept.txt": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
+    "list.png": "aGVsbG8ucG5nCg==",
+    "expected.hocr": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBYSFRNTCAxLjAgVHJhbnNpdGlvbmFsLy9FTiIKICAgICJodHRwOi8vd3d3LnczLm9yZy9UUi94aHRtbDEvRFREL3hodG1sMS10cmFuc2l0aW9uYWwuZHRkIj4KPGh0bWwgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHhtbDpsYW5nPSJlbiIgbGFuZz0iZW4iPgogPGhlYWQ+CiAgPHRpdGxlPjwvdGl0bGU+CiAgPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7Y2hhcnNldD11dGYtOCIvPgogIDxtZXRhIG5hbWU9J29jci1zeXN0ZW0nIGNvbnRlbnQ9J3Rlc3NlcmFjdCA1LjUuNScgLz4KICA8bWV0YSBuYW1lPSdvY3ItY2FwYWJpbGl0aWVzJyBjb250ZW50PSdvY3JfcGFnZSBvY3JfY2FyZWEgb2NyX3BhciBvY3JfbGluZSBvY3J4X3dvcmQgb2NycF9kaXIgb2NycF9sYW5nIG9jcnBfd2NvbmYnLz4KIDwvaGVhZD4KIDxib2R5PgogIDxkaXYgY2xhc3M9J29jcl9wYWdlJyBpZD0ncGFnZV8xJyB0aXRsZT0naW1hZ2UgImhlbGxvLnBuZyI7IGJib3ggMCAwIDY0MCAxNDA7IHBwYWdlbm8gMDsgc2Nhbl9yZXMgNzAgNzAnPgogICA8ZGl2IGNsYXNzPSdvY3JfY2FyZWEnIGlkPSdibG9ja18xXzEnIHRpdGxlPSJiYm94IDI5IDU2IDQyOSA5NiI+CiAgICA8cCBjbGFzcz0nb2NyX3BhcicgaWQ9J3Bhcl8xXzEnIGxhbmc9J2VuZycgdGl0bGU9ImJib3ggMjkgNTYgNDI5IDk2Ij4KICAgICA8c3BhbiBjbGFzcz0nb2NyX2xpbmUnIGlkPSdsaW5lXzFfMScgdGl0bGU9ImJib3ggMjkgNTYgNDI5IDk2OyBiYXNlbGluZSAwIC0xOyB4X3NpemUgNTEuNTsgeF9kZXNjZW5kZXJzIDEyLjg3NTsgeF9hc2NlbmRlcnMgMTIuODc1Ij4KICAgICAgPHNwYW4gY2xhc3M9J29jcnhfd29yZCcgaWQ9J3dvcmRfMV8xJyB0aXRsZT0nYmJveCAyOSA1NiAyMDUgOTY7IHhfd2NvbmYgOTInPkhFTExPPC9zcGFuPgogICAgICA8c3BhbiBjbGFzcz0nb2NyeF93b3JkJyBpZD0nd29yZF8xXzInIHRpdGxlPSdiYm94IDIyNCA1NiA0MjkgOTY7IHhfd2NvbmYgOTInPldPUkxEPC9zcGFuPgogICAgIDwvc3Bhbj4KICAgIDwvcD4KICAgPC9kaXY+CiAgPC9kaXY+CiA8L2JvZHk+CjwvaHRtbD4K",
+    "expected.tsv": "bGV2ZWwJcGFnZV9udW0JYmxvY2tfbnVtCXBhcl9udW0JbGluZV9udW0Jd29yZF9udW0JbGVmdAl0b3AJd2lkdGgJaGVpZ2h0CWNvbmYJdGV4dAoxCTEJMAkwCTAJMAkwCTAJNjQwCTE0MAktMQkKMgkxCTEJMAkwCTAJMjkJNTYJNDAwCTQwCS0xCQozCTEJMQkxCTAJMAkyOQk1Ngk0MDAJNDAJLTEJCjQJMQkxCTEJMQkwCTI5CTU2CTQwMAk0MAktMQkKNQkxCTEJMQkxCTEJMjkJNTYJMTc2CTQwCTkyLjgzNDQyNwlIRUxMTwo1CTEJMQkxCTEJMgkyMjQJNTYJMjA1CTQwCTkyLjI3NzQyMAlXT1JMRAo=",
+    "expected.alto": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGFsdG8geG1sbnM9Imh0dHA6Ly93d3cubG9jLmdvdi9zdGFuZGFyZHMvYWx0by9ucy12MyMiIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL3d3dy5sb2MuZ292L3N0YW5kYXJkcy9hbHRvL25zLXYzIyBodHRwOi8vd3d3LmxvYy5nb3YvYWx0by92My9hbHRvLTMtMC54c2QiPgoJPERlc2NyaXB0aW9uPgoJCTxNZWFzdXJlbWVudFVuaXQ+cGl4ZWw8L01lYXN1cmVtZW50VW5pdD4KCQk8c291cmNlSW1hZ2VJbmZvcm1hdGlvbj4KCQkJPGZpbGVOYW1lPmhlbGxvLnBuZzwvZmlsZU5hbWU+CgkJPC9zb3VyY2VJbWFnZUluZm9ybWF0aW9uPgoJCTxPQ1JQcm9jZXNzaW5nIElEPSJPQ1JfMCI+CgkJCTxvY3JQcm9jZXNzaW5nU3RlcD4KCQkJCTxwcm9jZXNzaW5nU29mdHdhcmU+CgkJCQkJPHNvZnR3YXJlTmFtZT5UZXNzZXJhY3Q8L3NvZnR3YXJlTmFtZT4KCQkJCQk8c29mdHdhcmVWZXJzaW9uPjUuNS41PC9zb2Z0d2FyZVZlcnNpb24+CgkJCQk8L3Byb2Nlc3NpbmdTb2Z0d2FyZT4KCQkJPC9vY3JQcm9jZXNzaW5nU3RlcD4KCQk8L09DUlByb2Nlc3Npbmc+Cgk8L0Rlc2NyaXB0aW9uPgoJPExheW91dD4KCQk8UGFnZSBXSURUSD0iNjQwIiBIRUlHSFQ9IjE0MCIgUEhZU0lDQUxfSU1HX05SPSIwIiBJRD0icGFnZV8wIj4KCQkJPFByaW50U3BhY2UgSFBPUz0iMCIgVlBPUz0iMCIgV0lEVEg9IjY0MCIgSEVJR0hUPSIxNDAiPgoJCQkJPENvbXBvc2VkQmxvY2sgSUQ9ImNibG9ja18wIiBIUE9TPSIyOSIgVlBPUz0iNTYiIFdJRFRIPSI0MDAiIEhFSUdIVD0iNDAiPgoJCQkJCTxUZXh0QmxvY2sgSUQ9ImJsb2NrXzAiIEhQT1M9IjI5IiBWUE9TPSI1NiIgV0lEVEg9IjQwMCIgSEVJR0hUPSI0MCI+CgkJCQkJCTxUZXh0TGluZSBJRD0ibGluZV8wIiBIUE9TPSIyOSIgVlBPUz0iNTYiIFdJRFRIPSI0MDAiIEhFSUdIVD0iNDAiPgoJCQkJCQkJPFN0cmluZyBJRD0ic3RyaW5nXzAiIEhQT1M9IjI5IiBWUE9TPSI1NiIgV0lEVEg9IjE3NiIgSEVJR0hUPSI0MCIgV0M9IjAuOTIiIENPTlRFTlQ9IkhFTExPIi8+PFNQIFdJRFRIPSIxOSIgVlBPUz0iNTYiIEhQT1M9IjIwNSIvPgoJCQkJCQkJPFN0cmluZyBJRD0ic3RyaW5nXzEiIEhQT1M9IjIyNCIgVlBPUz0iNTYiIFdJRFRIPSIyMDUiIEhFSUdIVD0iNDAiIFdDPSIwLjkyIiBDT05URU5UPSJXT1JMRCIvPgoJCQkJCQk8L1RleHRMaW5lPgoJCQkJCTwvVGV4dEJsb2NrPgoJCQkJPC9Db21wb3NlZEJsb2NrPgoJCQk8L1ByaW50U3BhY2U+CgkJPC9QYWdlPgoJPC9MYXlvdXQ+CjwvYWx0bz4K"
   },
   "Cases": [
     {
@@ -176,6 +180,25 @@
         },
         {
           "Job": "text",
+          "ID": "text-list-png",
+          "Args": [
+            "text",
+            "list.png",
+            "fromlist.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TESSERACT_INVALID_IMAGE",
+            "Files": {
+              "fromlist.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
           "ID": "text-psm-two",
           "Args": [
             "text",
@@ -250,7 +273,32 @@
             "Files": {
               "out.hocr": {
                 "Exists": true,
-                "Prefix": "3c3f786d6c"
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554"
+              }
+            },
+            "Fields": {
+              "bytes_written": 1158
+            }
+          }
+        },
+        {
+          "Job": "hocr",
+          "ID": "hocr-exact",
+          "Args": [
+            "hocr",
+            "hello.png",
+            "expected.hocr",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 1158
+            },
+            "Files": {
+              "expected.hocr": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -268,7 +316,32 @@
             "Files": {
               "out.tsv": {
                 "Exists": true,
-                "Prefix": "6c6576656c09706167655f6e756d"
+                "Prefix": "6c6576656c09706167655f6e756d09626c6f636b5f6e756d097061725f6e756d"
+              }
+            },
+            "Fields": {
+              "bytes_written": 281
+            }
+          }
+        },
+        {
+          "Job": "tsv",
+          "ID": "tsv-exact",
+          "Args": [
+            "tsv",
+            "hello.png",
+            "expected.tsv",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 281
+            },
+            "Files": {
+              "expected.tsv": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -286,7 +359,32 @@
             "Files": {
               "out.alto": {
                 "Exists": true,
-                "Prefix": "3c3f786d6c"
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554"
+              }
+            },
+            "Fields": {
+              "bytes_written": 1353
+            }
+          }
+        },
+        {
+          "Job": "alto",
+          "ID": "alto-exact",
+          "Args": [
+            "alto",
+            "hello.png",
+            "expected.alto",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 1353
+            },
+            "Files": {
+              "expected.alto": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -304,7 +402,7 @@
             "Files": {
               "out.pdf": {
                 "Exists": true,
-                "Prefix": "255044462d312e35"
+                "Prefix": "255044462d312e350a25deadbeeb0a312030206f626a0a3c3c0a20202f547970"
               }
             }
           }
