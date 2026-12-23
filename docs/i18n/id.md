@@ -30,7 +30,7 @@ Prefer pronoun-free phrasing in errors and reports, and direct polite imperative
 - **Spaces:** Put no space before `:`, `;`, `!`, or `?` (`Ganti berkas yang ada?`).
 - **Colons:** Attach `:` directly to the preceding word (`galat[{{.Code}}]:`, `petunjuk:`).
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`nilai…`), matching `i18n.Clip`.
-- **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`).
+- **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`). Keep ASCII decimal dots in literal CLI flag examples (`0.01`, `1.0`, `44.1kHz`) because Go flag parsers expect `.`.
 - **Headings:** Write each heading in capitals, as `en.toml` does (`OPSI GLOBAL`, `EKSEKUSI`, `STATUS`, `MASUKAN`).
 
 ## Confirmation
@@ -89,7 +89,7 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | regular file | `berkas biasa` | Not a directory or symlink |
 | stage | `siapkan` | Temporary staging before atomic publish |
 | publish | `terbitkan` | Final atomic move to destination |
-| cache | `singgahan` | Or `cache`; stay consistent |
+| cache | `cache` | Avoid `singgahan`, which readers do not recognize |
 | prerequisite | `prasyarat` | |
 | check | `pemeriksaan` | Verb: `periksa` |
 | doctor report | `laporan doctor` | Keep `doctor` untranslated |
@@ -119,3 +119,41 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | sidecar | `berkas pendamping` | Sibling subtitle or metadata file |
 | transcript | `transkrip` | |
 | page | `halaman` | |
+| file | `berkas` | Distinct from `direktori` |
+| directory, folder | `direktori` | Avoid `folder` |
+| path | `jalur` | Keep `PATH` untranslated as env variable |
+| service | `layanan` | |
+| executable | `berkas eksekusi` | Distinct from `eksekusi` (`run`) |
+| handler | `penangan` | |
+| worker | `pekerja` | |
+| pipe | `pipa` | |
+| shell | `shell` | `completion`: `pelengkapan` |
+| item | `item` | Cognate |
+| status | `status` | Cognate; use `Same as English:` if standalone |
+| model | `model` | Cognate; use `Same as English:` if standalone |
+| pass / warn / fail | `lulus` / `peringatan` / `gagal` | Doctor check results |
+| setting | `pengaturan` | Distinct from `konfigurasi` (`config`) |
+| encode / decode | `enkode` / `dekode` | Verbs: `mengenkode`, `mendekode`; media nouns: `enkoding`, `dekoding`; text encoding: `pengodean` |
+| compress / decompress | `kompres` / `dekompresi` | Verbs: `mengompres`, `mendekompresi`; noun: `kompresi` |
+| byte | `bita` | |
+| pixel | `piksel` | |
+| channel | `kanal` | |
+| header | `header` | Technical term |
+| font | `font` | Avoid `fon` |
+| browser | `peramban` | |
+| cookie | `kuki` | |
+| symlink | `tautan simbolis` | |
+| playlist | `daftar putar` | |
+| timeline | `lini masa` | |
+| queue | `antrean` | KBBI spelling; avoid `antrian` |
+| keyframe | `bingkai kunci` | |
+| filtergraph | `grafik filter` | |
+| driver | `driver` | Hardware or video driver |
+| clip | `klip` | |
+| layer | `lapisan` | |
+| transition | `transisi` | |
+| crop | `pemangkasan` | Verb: `memangkas` |
+| embedded file | `berkas tertanam` | Distinct from `lampiran` (`attachment`) |
+| linearization | `linearisasi` | PDF fast web view |
+| cross-reference | `referensi silang` | PDF xref table |
+| frontmatter | `frontmatter` | Markdown YAML metadata block |

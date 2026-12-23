@@ -1,0 +1,907 @@
+["handbrake.summary"]
+hash = "sha256-63f02d13ca8326223e96690571c43b925a580470ada8567c7e7e72ab4ce77fb6"
+other = "Memindai, mentranskode, dan mengelola prasetel berkas video dengan HandBrakeCLI"
+
+["handbrake.command.preset"]
+hash = "sha256-a7fa4e0cbffb35af23273424ed18aeeba67e8f7cd845a99fd5d54b418d3d253d"
+other = "Menampilkan daftar dan mengekspor prasetel HandBrake"
+
+["handbrake.command.encoder"]
+hash = "sha256-31a229af373ff252b67223bb2fbe35bd9a67d62f837ded993ab4978746267e60"
+other = "Memeriksa opsi yang didukung enkoder video HandBrake"
+
+["handbrake.command.queue"]
+hash = "sha256-92dcbabef26f1fc50461d19367bcc921244e5888dba924828b54547aa4faaae9"
+other = "Menjalankan berkas antrean enkoding HandBrake"
+
+["handbrake.command.scan"]
+hash = "sha256-7c667fd784a958cd9e0e1151fff5d31b7ff39fb744448ca584dee6da4bd4928f"
+other = "Memindai berkas media atau sumber cakram untuk menemukan judul, trek, dan bab"
+
+["handbrake.command.preset.list"]
+hash = "sha256-7e7141dabcdd690636da7ae58f9a42397d3ec4dd3096b3266f7ab8bd39137527"
+other = "Menampilkan daftar prasetel HandBrake bawaan dan impor"
+
+["handbrake.command.preset.export"]
+hash = "sha256-4ac2e0fde8a3080fa5a250c4b96bf8c7e3990f866b396a0f82d9e54cfb63753d"
+other = "Membuat dokumen JSON prasetel HandBrake dari opsi"
+
+["handbrake.command.preset.write"]
+hash = "sha256-3df0c3d107c5a854b14dc4a11287a8fc792cdd3713fcde94ae456960921d939f"
+other = "Menulis dokumen JSON prasetel HandBrake ke berkas"
+
+["handbrake.command.encoder.presets"]
+hash = "sha256-095a54afc899250f0cb9c7611d8885d0464bc956a13eec4bab2ada0e3eea3cff"
+other = "Menampilkan daftar prasetel kecepatan yang didukung enkoder video"
+
+["handbrake.command.encoder.tunes"]
+hash = "sha256-7c608d0fa89126a80e276b37c1fc3546ad9663710286fff5d5b151dacabf0463"
+other = "Menampilkan daftar penyetelan yang didukung enkoder video"
+
+["handbrake.command.encoder.profiles"]
+hash = "sha256-06e2979d2351931153f275ac2dc8686e944556be3cec0bd6335da8932c7ca19e"
+other = "Menampilkan daftar profil kodek yang didukung enkoder video"
+
+["handbrake.command.encoder.levels"]
+hash = "sha256-3d3beb0eeb0c227d9c9f6dbc8fdb4a361976f013881079d3e46b889699bf3e51"
+other = "Menampilkan daftar tingkat kodek yang didukung enkoder video"
+
+["handbrake.command.queue.run"]
+hash = "sha256-a50857fccbdb27e5336f27f174a7e3f0e1d03ed270831775dc3f76704739b8d2"
+other = "Menjalankan semua pekerjaan dalam berkas antrean JSON HandBrake"
+
+["handbrake.command.encode"]
+hash = "sha256-00fced31fad95112a86107299cbf273a69b5a1d6efc0552a397a5e9b7b636f91"
+other = "Mentranskode sumber video ke MP4, MKV, MOV, atau WebM"
+
+["handbrake.arg.input"]
+hash = "sha256-c1f504365845c55c72169b12992ed988a4dee5b08b733ba4226c5c4ec0e1158b"
+other = "Berkas video atau direktori cakram masukan"
+
+["handbrake.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "Jalur untuk berkas hasil"
+
+["handbrake.arg.preset_name"]
+hash = "sha256-10d90f01a63eb74e0f9044353fb5fd32755e98f8967b02115740209d10e3ad21"
+other = "Nama prasetel yang diekspor"
+
+["handbrake.arg.encoder"]
+hash = "sha256-acd62eea3a38f0eead1dfea59420f5484549dd9cf7c283e5a5948dcedf59b47c"
+other = "Pengenal enkoder video HandBrake"
+
+["handbrake.arg.queue_file"]
+hash = "sha256-46eb3f22d69d416d3b198125f38bdeebb024a3efd9bda15b9e06f4367cbc0c6c"
+other = "Berkas antrean JSON HandBrake"
+
+["handbrake.flag.preset"]
+hash = "sha256-27eb7c23a1d861b3b3fffd72f3128e36e0dbfb73affe314ee8dd2e76ebbcd54a"
+other = "Memilih prasetel HandBrake berdasarkan nama peka huruf besar-kecil"
+
+["handbrake.flag.preset_import_file"]
+hash = "sha256-57758b0b372e5b9919dd6d64b61098b7b8e3afb08016e501fa786b802fc93172"
+other = "Mengimpor prasetel dari berkas prasetel JSON; ulangi untuk berkas lainnya"
+
+["handbrake.flag.preset_import_gui"]
+hash = "sha256-fe0b557ac5939384274f0cc6b808a007b425bc1f4235f9893864cb35b574d179"
+other = "Mengimpor prasetel dari berkas konfigurasi GUI HandBrake"
+
+["handbrake.flag.preset_description"]
+hash = "sha256-e57f8ad582eca98fe59ee03da9b61554bdca9ea22dc358cbd09a1c8dabba7050"
+other = "Deskripsi yang disimpan di dalam prasetel yang diekspor"
+
+["handbrake.flag.no_dvdnav"]
+hash = "sha256-8f34971907e52186c2cd037ea76a812a0fb8e5b623a188fb12f7d1256a1ce1f8"
+other = "Menonaktifkan dvdnav saat membaca sumber DVD"
+
+["handbrake.flag.handbrake_verbose"]
+hash = "sha256-c16002e6efb7895dae16d23b613d5035264dfdeaa08821e9ca5b22fbbd0069bf"
+other = "Tingkat pencatatan log HandBrakeCLI dari 0 hingga 2"
+
+["handbrake.flag.scan_title"]
+hash = "sha256-f46a0b8bbaec070c0e37830e4cc6cc6b2ad17b3641202c96aa43ede39b682b71"
+other = "Nomor judul yang dipindai, atau 0 untuk semua judul"
+
+["handbrake.flag.title"]
+hash = "sha256-5afae42269182db067b6b489e0fdc9e62fa282f88abbb6bb2f4f1f509fd7c930"
+other = "Nomor judul sumber yang dienkode"
+
+["handbrake.flag.main_feature"]
+hash = "sha256-b6874af30144ef34297f9f5015c5b2326f7b0e297992a86690d1db8d2197efa9"
+other = "Mendeteksi dan memilih judul utama"
+
+["handbrake.flag.min_duration"]
+hash = "sha256-c092d1e5fb371f03a2da33a5c94326b344ec191c989f180056abf4bf7bbb3ff0"
+other = "Mengabaikan judul yang lebih pendek dari jumlah detik ini"
+
+["handbrake.flag.max_duration"]
+hash = "sha256-6c22bb4a71f0534eb15febf3f103383513a860092cc529373ae82b5eff165955"
+other = "Mengabaikan judul yang lebih panjang dari jumlah detik ini"
+
+["handbrake.flag.keep_duplicate_titles"]
+hash = "sha256-c5edc1bf7c4c51e7a9a9bfa9efeb2afbd64bfce6c3eecb7477d3f7843ef688a2"
+other = "Mempertahankan judul Blu-ray duplikat saat pemindaian"
+
+["handbrake.flag.chapters"]
+hash = "sha256-40dc7601ed13d50c5c13de44fdfa6535dfc41c45d2cf664c6efcb3301f036929"
+other = "Nomor atau rentang bab seperti 1-3"
+
+["handbrake.flag.angle"]
+hash = "sha256-bfae9e4cd6d2744a4251001d3ae36693595ab115a228f3dbeb15c123b7cd8ce7"
+other = "Nomor sudut video untuk sumber DVD atau Blu-ray"
+
+["handbrake.flag.previews"]
+hash = "sha256-f9419e18dcbaf6e3eec182faabfd84ebf67b09b94cc131714748acdeae0f443d"
+other = "Jumlah pratinjau dan penanda disk dalam bentuk count:0 atau count:1"
+
+["handbrake.flag.start_at_preview"]
+hash = "sha256-4fdee882a9065f6a23b2985d0d94e9682cc5382e9e701f358cb8902c29cfa664"
+other = "Memulai enkoding pada indeks pratinjau ini"
+
+["handbrake.flag.start_at"]
+hash = "sha256-50437b662a9efce0d7de3c1d1cfbcb40320bd6c036fc840a8f4d842ec8ea0997"
+other = "Ofset mulai sebagai seconds:N, frames:N, atau pts:N"
+
+["handbrake.flag.stop_at"]
+hash = "sha256-51e552988a04d4af4fe1a1eff77f393150561de91acd66213ac75c5d22beb690"
+other = "Durasi berhenti sebagai seconds:N, frames:N, atau pts:N sesuai satuan --start-at"
+
+["handbrake.flag.format"]
+hash = "sha256-011187d8cabf722ed91b55b2c75432fcee24f88944b6fa18a6ec5a965b53fd58"
+other = "Format wadah keluaran"
+
+["handbrake.flag.markers"]
+hash = "sha256-b4a627c74e5d47a56917e5ad518cf9cc234a6dd35ada7c084b06b57ca8d5d7ae"
+other = "Menyertakan penanda bab dalam keluaran"
+
+["handbrake.flag.no_markers"]
+hash = "sha256-e52567c3911947073d2ce73721c1ba8187534d0b98d0dec871b0dea88939ec94"
+other = "Menonaktifkan penanda bab bawaan prasetel"
+
+["handbrake.flag.optimize"]
+hash = "sha256-ed83ab6b588516d39599b9c72eab56b0454b658f06a465c259fb474b69e136e9"
+other = "Mengoptimalkan keluaran MP4 untuk streaming mulai cepat HTTP"
+
+["handbrake.flag.no_optimize"]
+hash = "sha256-373baba68dbd18db099492783e1221044d7cfa24a3ff3888a2cf114863fe235e"
+other = "Menonaktifkan pengoptimalan mulai cepat MP4 bawaan prasetel"
+
+["handbrake.flag.ipod_atom"]
+hash = "sha256-d827ea4039864ef8e44ac428c86326b3f1c1c2be0f25b9208adb9374fecfa698"
+other = "Menambahkan atom kompatibilitas iPod 5G ke keluaran MP4"
+
+["handbrake.flag.no_ipod_atom"]
+hash = "sha256-84de5308ac12c2bcadce0d82193faa0cb4603eccc795d164c80e50dfbeaf9b48"
+other = "Menonaktifkan atom iPod 5G bawaan prasetel"
+
+["handbrake.flag.align_av"]
+hash = "sha256-c5440e5023b346d5f6f7cd9e67e62495185635bcc3cbed69d35efc3dc4866948"
+other = "Menambahkan pengisi pada awal audio atau video agar aliran sejajar"
+
+["handbrake.flag.keep_metadata"]
+hash = "sha256-4333efcd8223370fefc3e350ffc85606b96fa2ef6ec76bda6d75b751e676d007"
+other = "Mempertahankan metadata sumber dalam keluaran"
+
+["handbrake.flag.no_metadata"]
+hash = "sha256-1ac4fa41f1320ff7f2af4d856855481868a1f6dee2976bab4bacbefc2ece39b2"
+other = "Menonaktifkan penyimpanan metadata bawaan prasetel"
+
+["handbrake.flag.inline_parameter_sets"]
+hash = "sha256-86946de243e63c4065e735a2861afa2f4683e9c19349cc8f2ab13a09d4f9c3e5"
+other = "Menyisipkan kumpulan parameter SPS dan PPS sebelum setiap bingkai IDR"
+
+["handbrake.flag.encoder"]
+hash = "sha256-09dc7ad50a186a3f1182a13a0d2eed7ff9650e842e0cbfce8c99df91b1f4b3af"
+other = "Kodek enkoder video"
+
+["handbrake.flag.encoder_preset"]
+hash = "sha256-5c426dd992356659dd7facf47fd081e03d7df7e5e012b0f5cb1c840c9d5a9827"
+other = "Prasetel kecepatan dan efisiensi enkoder"
+
+["handbrake.flag.encoder_tune"]
+hash = "sha256-b5012acf904a9bd6443989430e0741edba947d5a63204d4b18745e3c5cd41a76"
+other = "Penyetelan konten enkoder"
+
+["handbrake.flag.encoder_profile"]
+hash = "sha256-d8b51e2d1658b791d0da342bc2b720bafe2ba266e3447281da0e333955f09eb8"
+other = "Profil kodek video"
+
+["handbrake.flag.encoder_level"]
+hash = "sha256-268f11c2f4d55ce63bb6baf7603babbf9422de4c0ed382942f3c5fefdf1b5850"
+other = "Tingkat kodek video"
+
+["handbrake.flag.encopts"]
+hash = "sha256-80ba107e5ae13f896bfca750833ebe41a9b59c7e500189b7b7fff56156090630"
+other = "Opsi enkoder lanjutan dalam format key=value:key2=value2"
+
+["handbrake.flag.quality"]
+hash = "sha256-f89da86cb9b220ff3fde877fe465a229171b4a3f182405de921099d14caa2856"
+other = "Nilai RF kualitas video konstan"
+
+["handbrake.flag.vb"]
+hash = "sha256-088da3097dd885fc20e181cd610106c197914a1db30d2977f06bc0ca6d014bd7"
+other = "Target laju bit video rata-rata dalam kbit/s"
+
+["handbrake.flag.multi_pass"]
+hash = "sha256-a342e65b48794726f6a2806cf323d9381312cee3e509eb7bcc9d49f2ef4cbe4e"
+other = "Mengaktifkan enkoding laju bit multi-tahap"
+
+["handbrake.flag.no_multi_pass"]
+hash = "sha256-4309d964c0cdd479c3a43a4e309f309e5198cdcd3ca55dff2e49924d6e5fbf20"
+other = "Menonaktifkan enkoding multi-tahap"
+
+["handbrake.flag.turbo"]
+hash = "sha256-d86210f5e75de5f7573a699b10a347143116963cfb2ec670073d65b333ecbb8f"
+other = "Menggunakan tahap pertama turbo cepat untuk x264 atau x265 multi-tahap"
+
+["handbrake.flag.no_turbo"]
+hash = "sha256-cfcb2ecb9ebd86c6ffcad348b48623cf59190e5144d1b9ad7be88681443659ee"
+other = "Menonaktifkan tahap pertama turbo"
+
+["handbrake.flag.rate"]
+hash = "sha256-bdaff001ae653f820cd9aca987d4fd40c6cfc81cdd43d6f88a1061f345e9dfd7"
+other = "Laju bingkai video antara 1 dan 1000"
+
+["handbrake.flag.rate_mode"]
+hash = "sha256-da46be547ed4f175a2b5ff4b38f8f63bec0296875a21db1f6f4d3fc19cc7ae83"
+other = "Mode kendali laju bingkai: vfr, cfr, atau pfr"
+
+["handbrake.flag.hdr_dynamic_metadata"]
+hash = "sha256-9865b6374be57efb741d3c358cbab6726b0e7380d558e6be17545f2cc7a94fbe"
+other = "Mempertahankan metadata dinamis HDR10+, Dolby Vision, atau all"
+
+["handbrake.flag.no_hdr_dynamic_metadata"]
+hash = "sha256-be057b5a65840840087ed19af2682906f5f84ec607452afe9384ab266a32ec98"
+other = "Menonaktifkan penerusan langsung metadata dinamis HDR"
+
+["handbrake.flag.enable_hw_decoding"]
+hash = "sha256-fc831801f77bf09069993346e014164662521e3e9ccf84f873dc7d69a34ffa71"
+other = "Mengaktifkan dekoding video perangkat keras NVDec atau QSV"
+
+["handbrake.flag.disable_hw_decoding"]
+hash = "sha256-b91d1be7f418331dc3d82f28e0958d5ef303f229b64d478d7616fdf6a9f830b4"
+other = "Memaksa dekoding video perangkat lunak"
+
+["handbrake.flag.audio_lang_list"]
+hash = "sha256-3c84330e43af9662905c45f7bfd4c3f7c4548a22ff317edb9113aa9b2027dddd"
+other = "Daftar bahasa audio ISO 639-2 dipisahkan koma atau any"
+
+["handbrake.flag.all_audio"]
+hash = "sha256-58bad13ada0da5e8bbad5c5ff3551cba84ef3c6e063c65f8cc8ec5f9717e073e"
+other = "Memilih semua trek audio yang cocok dengan daftar bahasa"
+
+["handbrake.flag.first_audio"]
+hash = "sha256-aba8a907721b4113334ea4f5353da9d9311f8819c9b5e569c0bb049281c16fd1"
+other = "Memilih trek audio pertama yang cocok dengan daftar bahasa"
+
+["handbrake.flag.audio"]
+hash = "sha256-ac6f85db5fe550a9058e58819ed608596686150a132b2d41c502a489534f76b5"
+other = "Nomor trek audio dipisahkan koma atau none"
+
+["handbrake.flag.aencoder"]
+hash = "sha256-673d1d15290be56680c8791af683ff74e996835517c4f782bfcfee4cfb4c91df"
+other = "Enkoder audio dipisahkan koma atau nilai penerusan langsung copy:<codec>"
+
+["handbrake.flag.audio_copy_mask"]
+hash = "sha256-0e41c0e9707db370abd337a2b924952e003f4f43cbecc13d974849d6c0e9677a"
+other = "Kodek audio dipisahkan koma yang diizinkan untuk penerusan langsung salinan"
+
+["handbrake.flag.audio_fallback"]
+hash = "sha256-014520aa6f90f3f152aedd4e5c348aaacf61cf4df0646cd728b0070e658a3143"
+other = "Enkoder audio cadangan saat penerusan langsung tidak tersedia"
+
+["handbrake.flag.ab"]
+hash = "sha256-36754fac42dd19eddc20e0fd0be7d291ffd8be2d08decc6e2e913e40f5783bd4"
+other = "Laju bit audio dipisahkan koma dalam kbit/s"
+
+["handbrake.flag.aq"]
+hash = "sha256-1088f04c42f2f624a35a9c5f02cdf79db85d2d2f79de779e650f6d46a12aa35e"
+other = "Nilai kualitas audio dipisahkan koma"
+
+["handbrake.flag.ac"]
+hash = "sha256-4b1eef34cc492d5b907e640922bf4da429bc81a78989fdbd3570af5ca8e2cc05"
+other = "Tingkat kompresi audio dipisahkan koma"
+
+["handbrake.flag.mixdown"]
+hash = "sha256-6598a3ec5f9806d20906b516fc84e153bfef9bc672af3ae00bdadc1e1a6e1f5f"
+other = "Mixdown kanal audio dipisahkan koma"
+
+["handbrake.flag.normalize_mix"]
+hash = "sha256-23854e1c6975df1fc8c212cfcbea3ea872712e9bb167a0f4d0980e73b0b01405"
+other = "Penanda normalisasi campuran 0 atau 1 dipisahkan koma"
+
+["handbrake.flag.arate"]
+hash = "sha256-99396cf885d925397b6b4ec9e03b54311dd4bb6544dd2d2e39a9b4021f7f5559"
+other = "Laju sampel audio dipisahkan koma dalam kHz atau auto"
+
+["handbrake.flag.drc"]
+hash = "sha256-b3d41d20d22c6262e69945dffa52bdf882ba77482cccfc0123c33ec192a6f195"
+other = "Nilai kompresi rentang dinamis dipisahkan koma dari 1.0 hingga 4.0"
+
+["handbrake.flag.gain"]
+hash = "sha256-e50423eecb4d278f56aa502ea16b47abdf350e8e647fe1a274284d56990d5e89"
+other = "Penyesuaian penguatan audio dipisahkan koma dalam dB"
+
+["handbrake.flag.adither"]
+hash = "sha256-7495026f76240090639198b8ae921bcefd88a820e2636af52331c7f2c4fd9f1e"
+other = "Metode dither audio dipisahkan koma"
+
+["handbrake.flag.keep_aname"]
+hash = "sha256-2c5cc30cec9ab9b7b6efda92d65823e82c2c871e5480ce3b61cb866611a7e1aa"
+other = "Mempertahankan nama trek audio sumber"
+
+["handbrake.flag.no_keep_aname"]
+hash = "sha256-4ac89271e420dab9f165a28828ac537c46713ce9a93e90bed01b3ec91f81f5a0"
+other = "Menonaktifkan penerusan nama trek audio sumber"
+
+["handbrake.flag.automatic_naming_behaviour"]
+hash = "sha256-3e05ee48d6c62e9b00aec420152a27b50878be5fad0e3283ec78c88ebdb26104"
+other = "Mode penamaan trek audio otomatis"
+
+["handbrake.flag.aname"]
+hash = "sha256-e343484ee1b260ae62ab58d1d8825ab55b2154543dff64fc534dfa85d03266d0"
+other = "Nama trek audio dipisahkan koma"
+
+["handbrake.flag.width"]
+hash = "sha256-c7561f9899954f1200790af4f198b325cbc4af69679e9509d8b8c0cdd9a1464d"
+other = "Lebar penyimpanan keluaran dalam piksel"
+
+["handbrake.flag.height"]
+hash = "sha256-e295e63e3cf26412254c9e9f6a5ccb1ec08e678a41cd27a5e11e3446266f87a9"
+other = "Tinggi penyimpanan keluaran dalam piksel"
+
+["handbrake.flag.max_width"]
+hash = "sha256-3ebad712c0c0ff9132253e44959d7b6dd1f40139bcb7dbe8dfc65f6f4f093a6d"
+other = "Lebar keluaran maksimum dalam piksel"
+
+["handbrake.flag.max_height"]
+hash = "sha256-f6c9e09bd431d1b5158f6fc925095f36477e6ae967f0ff9fd4002600fde23ac3"
+other = "Tinggi keluaran maksimum dalam piksel"
+
+["handbrake.flag.crop_mode"]
+hash = "sha256-489dafb39c0ee2f0057ed5896cc8dd9b85db357be00427edc64374f5a365263b"
+other = "Mode pemangkasan: auto, conservative, none, atau custom"
+
+["handbrake.flag.crop"]
+hash = "sha256-03a345f49eb6bdb182e6b05c4fb5fe815328e083450545e3e462aa08b7225126"
+other = "Tepi pemangkasan kustom sebagai piksel top:bottom:left:right"
+
+["handbrake.flag.crop_threshold_pixels"]
+hash = "sha256-a2966aa654a5c0746a5d1c07f249cd9b9ec38b2d38690826ced4e5b0b8ed0367"
+other = "Ambang perbedaan piksel untuk pemangkasan cerdas"
+
+["handbrake.flag.crop_threshold_frames"]
+hash = "sha256-e93ac5de588ff599937ee166cf84a01bb39a369862cc31293b48e660179001e1"
+other = "Ambang jumlah bingkai untuk pemangkasan cerdas"
+
+["handbrake.flag.anamorphic"]
+hash = "sha256-45678a3dfdc3afe7572388e7338d401059986ae4786692c21958a12b386349c9"
+other = "Mode aspek piksel anamorfik: none, auto, loose, atau custom"
+
+["handbrake.flag.display_width"]
+hash = "sha256-630c9daf352477d1321119ddca6d6ca356ac5214d0a5c7794fb458b7eac6a4be"
+other = "Lebar tampilan dalam piksel untuk anamorfik kustom"
+
+["handbrake.flag.keep_display_aspect"]
+hash = "sha256-eb0faddc4c1469eadc9f19c41412a2ec0d2e7db98fe4ecfc6b49c0cd41fb7a01"
+other = "Mempertahankan rasio aspek tampilan pada anamorfik kustom"
+
+["handbrake.flag.no_keep_display_aspect"]
+hash = "sha256-0b48c04629cf62791effae0c48a80705c763a3f8a14ff4bd0d5d2df64f24e71d"
+other = "Menonaktifkan keep-display-aspect bawaan prasetel"
+
+["handbrake.flag.pixel_aspect"]
+hash = "sha256-90aa0ce1f17264bb68a03204978e8c9c36b51b2767a2482b7402dfe84d3f5b38"
+other = "Rasio aspek piksel sebagai x:y untuk anamorfik kustom"
+
+["handbrake.flag.itu_par"]
+hash = "sha256-8643be2ae4f724488bdf0c7f679be722272f45bf3a28b46c84c903d41ad6076c"
+other = "Menggunakan nilai aspek piksel ITU yang lebih lebar"
+
+["handbrake.flag.no_itu_par"]
+hash = "sha256-98fa65933b86d01eb4b1cef04f47c0d8798532a45d98493dc54d54a293dbf926"
+other = "Menonaktifkan nilai aspek piksel ITU bawaan prasetel"
+
+["handbrake.flag.modulus"]
+hash = "sha256-505fedf68a3bcb77d6f39da7be80099812768c02d66198519ec1ee304f04b202"
+other = "Modulus penyelarasan dimensi penyimpanan dalam piksel"
+
+["handbrake.flag.color_range"]
+hash = "sha256-9d2687c46ea2126a2e892dad0edda770e215b713877fc9917ebf6d4f451d582a"
+other = "Rentang warna keluaran: auto, limited, atau full"
+
+["handbrake.flag.color_matrix"]
+hash = "sha256-ebc7263756e5fdd210be3bc8036a75b9375891dded1f4862a41700ad1a8c4c8f"
+other = "Penggantian matriks warna keluaran tanpa konversi"
+
+["handbrake.flag.comb_detect"]
+hash = "sha256-0642e298c4fd7f98df912da761b968d99de8f633d79e7c8cec9eec7ee1ce119f"
+other = "Prasetel deteksi comb, string kustom, atau default"
+
+["handbrake.flag.no_comb_detect"]
+hash = "sha256-d53a027715d5e79e55f061ec8371c8bcdba1663f9d76882258ff273a48f6cb06"
+other = "Menonaktifkan filter comb-detect bawaan prasetel"
+
+["handbrake.flag.deinterlace"]
+hash = "sha256-f69a09795cbfc79ea8243bca0d2cbcf042b5ddc41dbe9ddb9f3256b9e6f931af"
+other = "Prasetel deinterlace Yadif, string kustom, atau default"
+
+["handbrake.flag.no_deinterlace"]
+hash = "sha256-deedc627c754aa84f7b364df65cd8c1833763439dd410cd47172d1b0e1d02163"
+other = "Menonaktifkan filter deinterlace bawaan prasetel"
+
+["handbrake.flag.bwdif"]
+hash = "sha256-980f538b0e48882cd359d6b869c76733337542337366ee9bcf84e00ba9afb983"
+other = "Prasetel deinterlace Bwdif, string kustom, atau default"
+
+["handbrake.flag.no_bwdif"]
+hash = "sha256-deb15ec44b9cfb221e9c6132ad0bac1e431f765f6bab0d15fd19734f824efb50"
+other = "Menonaktifkan filter bwdif bawaan prasetel"
+
+["handbrake.flag.decomb"]
+hash = "sha256-adb3ebc0820963e759f87b2d4f31057d02978be99f2d5619cb832ab63020fd2c"
+other = "Prasetel filter decomb, string kustom, atau default"
+
+["handbrake.flag.no_decomb"]
+hash = "sha256-92a30ea42ec1ff5eeb76f73fbd8ae1df045a422b0e5915a62f8663357dd20f4d"
+other = "Menonaktifkan filter decomb bawaan prasetel"
+
+["handbrake.flag.detelecine"]
+hash = "sha256-cc842ea3300730b7ddad2eb15a6d9e346665641698eccad3db68931698b95b37"
+other = "String kustom filter detelecine atau default"
+
+["handbrake.flag.no_detelecine"]
+hash = "sha256-64fd53dc603c96602554c20e0ab1c9634079f032578b144fed3ec8348edfa09c"
+other = "Menonaktifkan filter detelecine bawaan prasetel"
+
+["handbrake.flag.hqdn3d"]
+hash = "sha256-be40288e0617529d19bbb6298575f9802dd58fe53fe7b737303ba239ba8abcad"
+other = "Prasetel pengurang derau HQDN3D, string kustom, atau default"
+
+["handbrake.flag.no_hqdn3d"]
+hash = "sha256-a32cbec5bfa9f4570da5df8f3272af3a702780f7792d69dd442c152b93b5be3b"
+other = "Menonaktifkan filter hqdn3d bawaan prasetel"
+
+["handbrake.flag.nlmeans"]
+hash = "sha256-53e4c207b60e64b3f91a7a950f681526ff3e684a408684eb5b7c2d2aea80dc57"
+other = "Prasetel pengurang derau NLMeans, string kustom, atau default"
+
+["handbrake.flag.no_nlmeans"]
+hash = "sha256-fdceac9e95990fcef5e6d95943844375b8e9a1f6593432eb2060b052909c2957"
+other = "Menonaktifkan filter NLMeans bawaan prasetel"
+
+["handbrake.flag.nlmeans_tune"]
+hash = "sha256-015db11e57a45f927f78088679fa042d88928f50e893ee3c66aa0e95580a5b1a"
+other = "Penyetelan konten untuk prasetel NLMeans"
+
+["handbrake.flag.chroma_smooth"]
+hash = "sha256-dd0e33b7aa68b9f248f7400c36ce1e8dee7d200b06f6fbbf84f949239e09ee87"
+other = "Prasetel penghalus kroma, string kustom, atau default"
+
+["handbrake.flag.no_chroma_smooth"]
+hash = "sha256-526548b2fad6b24812d41f8e1d28ab4af3e801f38504218f70857729402ced88"
+other = "Menonaktifkan filter penghalus kroma bawaan prasetel"
+
+["handbrake.flag.chroma_smooth_tune"]
+hash = "sha256-fd1d4bd39feaebea4c60009ca58711dde1b1df6cc1465f17b0e785b44d12c6a8"
+other = "Penyetelan untuk prasetel penghalus kroma"
+
+["handbrake.flag.unsharp"]
+hash = "sha256-9c15e145c78e3755ca29b4276016652726ca08ac228b51d5373b3427dd0d8286"
+other = "Prasetel penajaman Unsharp, string kustom, atau default"
+
+["handbrake.flag.no_unsharp"]
+hash = "sha256-56549f7d19159e6c0110dff32d467c3891f5f45e2551ff3769785d89c98a8d26"
+other = "Menonaktifkan filter unsharp bawaan prasetel"
+
+["handbrake.flag.unsharp_tune"]
+hash = "sha256-d72376cf7773d5140a465dccc50674b2dd84163f1112c86e33221e950e5df8f6"
+other = "Penyetelan untuk prasetel unsharp"
+
+["handbrake.flag.lapsharp"]
+hash = "sha256-9c6d078207d2bc69f72f4e1b58032f27a146243e7dc771829b1a9d859211fb5c"
+other = "Prasetel penajaman Lapsharp, string kustom, atau default"
+
+["handbrake.flag.no_lapsharp"]
+hash = "sha256-d889ad51dc0286b782aad3577c25072533c9ec69ac1ae96fc962f60b898ddc3a"
+other = "Menonaktifkan filter lapsharp bawaan prasetel"
+
+["handbrake.flag.lapsharp_tune"]
+hash = "sha256-8cff1870addbc121208d0aacb0175cbe17a3f56e0cae8a8d366d78147fb6ee97"
+other = "Penyetelan untuk prasetel lapsharp"
+
+["handbrake.flag.deblock"]
+hash = "sha256-352d31b97791da55f1029d449ca88bc45e100abac2cffba58878fffc14866639"
+other = "Prasetel filter deblock, string kustom, atau default"
+
+["handbrake.flag.no_deblock"]
+hash = "sha256-31358b4d6a299f874bb9bdd06bc763a4b6f92a88bded12a01f68f4bb9dfa7d07"
+other = "Menonaktifkan filter deblock bawaan prasetel"
+
+["handbrake.flag.deblock_tune"]
+hash = "sha256-83cd1918193115885fe8bbf90ac96334ab60ab6f9548c6f091c071236a2b673f"
+other = "Penyetelan untuk prasetel deblock"
+
+["handbrake.flag.rotate"]
+hash = "sha256-4c2f9ea6ae35ee490437f9cf9f2d6cbf7c2d33df16de3ab78de528190af76e16"
+other = "Spesifikasi rotasi dan pembalikan atau default"
+
+["handbrake.flag.pad"]
+hash = "sha256-81f4a8730230f18cb762ece5ab6f8b722e43add9320ed2b8a728d99cc988869c"
+other = "Spesifikasi padding tepi"
+
+["handbrake.flag.colorspace"]
+hash = "sha256-f23c5eedfcb5a23acc112ad3520436d5d006cb1b62cf2ed7082f392f1b432e2d"
+other = "Prasetel konversi ruang warna atau spesifikasi kustom"
+
+["handbrake.flag.grayscale"]
+hash = "sha256-de2b9aec171ee1ab78c053c81df17973ef5d17ecaf79d1b3b5f1a917b51b01a9"
+other = "Mengenkode video dalam skala abu-abu"
+
+["handbrake.flag.no_grayscale"]
+hash = "sha256-6b12b825a3caca356721a88120689ff76773a5523e64739bc310530eb6d4c3fb"
+other = "Menonaktifkan filter skala abu-abu bawaan prasetel"
+
+["handbrake.flag.subtitle_lang_list"]
+hash = "sha256-af97f39fa4fa8f20b2aafb46cffdccd8a44464ae324e970d7af0340ce43e46fa"
+other = "Daftar bahasa takarir ISO 639-2 dipisahkan koma"
+
+["handbrake.flag.all_subtitles"]
+hash = "sha256-5f9d8f3aa8bb3ccef9a15a2a136b6ba0575b889d2c7a0ffb83792f2bf6c874cf"
+other = "Memilih semua trek takarir yang cocok dengan daftar bahasa"
+
+["handbrake.flag.first_subtitle"]
+hash = "sha256-ce669ed4924ffde262bf3061438bfb653807d1d1b3ae4e86a082619832bc79af"
+other = "Memilih trek takarir pertama yang cocok dengan daftar bahasa"
+
+["handbrake.flag.subtitle"]
+hash = "sha256-4800f1e8a3b8f176e7ba77229851fcc225c62f8cd831362ddd88aa84c598caaa"
+other = "Trek takarir dipisahkan koma, scan, atau none"
+
+["handbrake.flag.keep_subname"]
+hash = "sha256-1b180302d65f64abcc126a876159ebedcd3a5040e7260927b234ea0e4fdb084c"
+other = "Mempertahankan nama trek takarir sumber"
+
+["handbrake.flag.no_keep_subname"]
+hash = "sha256-05770f273550f715f5286499c175bd5297c144e37c8bd1bef92a570b3e9ef03e"
+other = "Menonaktifkan penerusan nama trek takarir sumber"
+
+["handbrake.flag.subname"]
+hash = "sha256-a44cdc3579c2c5405faebd9ccc398da8e09b915c8807355c286fa484b257bb50"
+other = "Nama trek takarir dipisahkan koma"
+
+["handbrake.flag.subtitle_forced"]
+hash = "sha256-6f00539397fd4d492aa08d502a23531232ce7bc0cc17a8fda13e8c58bdd6ddfd"
+other = "Indeks trek takarir paksa dipisahkan koma atau default"
+
+["handbrake.flag.subtitle_burned"]
+hash = "sha256-dc0b9c267cb8ed953bd6ad0e51e4534732cc57937a9dbda323cc7aa132eea2a3"
+other = "Indeks trek takarir untuk ditanamkan permanen, native, none, atau default"
+
+["handbrake.flag.subtitle_default"]
+hash = "sha256-77f27ca08fc1c2ebe020d6b12f6732a10b12d187ae68ff7b6e664e50ae05e2a5"
+other = "Indeks trek takarir bawaan, none, atau default"
+
+["handbrake.flag.native_language"]
+hash = "sha256-61e72cc64529951ccc88e58848066e9775aa44c30c04c2fd22d761d0126f5c8d"
+other = "Bahasa asli pilihan dalam ISO 639-2"
+
+["handbrake.flag.native_dub"]
+hash = "sha256-59857b3ce4e24128cfb440ff12761523d2222bce65855061480e316bce2bd1ea"
+other = "Memprioritaskan trek audio berbahasa asli dibanding takarir"
+
+["handbrake.flag.srt_file"]
+hash = "sha256-806fd32eba9247e8b615ce3b10ec00e667ffdaf1d3dd553e87841cd5079c22a8"
+other = "Berkas takarir SRT eksternal; ulangi untuk berkas lainnya"
+
+["handbrake.flag.srt_codeset"]
+hash = "sha256-607cfa9237da1c1b5c64bedc95def579f455cbe5bbc9eaa21e33030e2962744f"
+other = "Kumpulan kode karakter dipisahkan koma untuk berkas SRT"
+
+["handbrake.flag.srt_offset"]
+hash = "sha256-733bf260105b2fce1a02de626d50f3dcb1fd5ca79e4f37a400e31bc74452df92"
+other = "Ofset SRT dipisahkan koma dalam milidetik"
+
+["handbrake.flag.srt_lang"]
+hash = "sha256-9c264fa4015b7a67503fa54260ecbcb95280897b4d989a9205c07d930889723c"
+other = "Bahasa ISO 639-2 dipisahkan koma untuk berkas SRT"
+
+["handbrake.flag.srt_default"]
+hash = "sha256-78a2835eebe8b649e1e8d93c36fa1a983d318aa930eff03cd7fcda327ca67244"
+other = "Indeks trek SRT berbasis 1 untuk ditandai bawaan, atau default"
+
+["handbrake.flag.srt_burn"]
+hash = "sha256-f96143656e2dc1e8dede4ede79c1e7b01e8f3f0e8cc4ba3d35cd0fb85493bcb6"
+other = "Indeks trek SRT berbasis 1 untuk ditanamkan permanen ke video, atau default"
+
+["handbrake.flag.ssa_file"]
+hash = "sha256-dc283f1a2a5f24b8fe150dfbd3c4e11f27c3e022b720f76878948ea2daaaf5da"
+other = "Berkas takarir SSA atau ASS eksternal; ulangi untuk berkas lainnya"
+
+["handbrake.flag.ssa_offset"]
+hash = "sha256-61c08573b05152a310d8cc17c32e3c0cac92bd25d77061ce2213a8700883e4a5"
+other = "Ofset SSA dipisahkan koma dalam milidetik"
+
+["handbrake.flag.ssa_lang"]
+hash = "sha256-0da89238d198c058d28f58008fd6d5b2c3838440204cc3d2d5ff3cc774b69e57"
+other = "Bahasa ISO 639-2 dipisahkan koma untuk berkas SSA"
+
+["handbrake.flag.ssa_default"]
+hash = "sha256-da6f5c592a4b944cfd472201d9d56a5371d07632973ba7ed6b8b77744f288662"
+other = "Indeks trek SSA berbasis 1 untuk ditandai bawaan, atau default"
+
+["handbrake.flag.ssa_burn"]
+hash = "sha256-3f3399b1ef94d3d05264c9466fa864fba14f48308d8defb14652aa44111edbff"
+other = "Indeks trek SSA berbasis 1 untuk ditanamkan permanen ke video, atau default"
+
+["handbrake.flag.enable_qsv_decoding"]
+hash = "sha256-3c34a4abe9b85c37514ffe3a5690ff973dc34a7f3fbbe7033c6f559c77f34144"
+other = "Mengizinkan dekoding video perangkat keras Intel QSV"
+
+["handbrake.flag.disable_qsv_decoding"]
+hash = "sha256-0bdb7d616f5ca6be7830e34f2f920fd1f642dcbf444ef9803ebebde2cff4b6ff"
+other = "Menonaktifkan dekoding video perangkat keras Intel QSV"
+
+["handbrake.flag.qsv_async_depth"]
+hash = "sha256-8f1ff73fab589cfaff47f8d549e0969642bc2bc68149b8856ec24cefda902050"
+other = "Kedalaman alur asinkron Intel QSV"
+
+["handbrake.flag.qsv_adapter"]
+hash = "sha256-860a03b3031dad7d1acf71461a5ad6c1c8493056f852e0e437cf3d2314ae9003"
+other = "Indeks adaptor grafis Intel QSV"
+
+["handbrake.flag.force"]
+hash = "sha256-cc57868359b4989f066b9d39a54160293ef922ce29ca7ef92dfb651b6eca8f59"
+other = "Mengonfirmasi penimpaan berkas keluaran yang sudah ada"
+
+["handbrake.error.prerequisite"]
+hash = "sha256-8ebc96ceb3cae699e6b3b04d2fe3cc31a5a4365507364128e736e09d41345a7c"
+other = "HandBrakeCLI belum terpasang atau tidak ada di PATH."
+
+["handbrake.hint.prerequisite"]
+hash = "sha256-d69619c78a903d162d582d5a50cf864411c80180acd580a3ee75974ce725324c"
+other = "Pasang HandBrakeCLI menggunakan manajer paket Anda."
+
+["handbrake.error.file"]
+hash = "sha256-c18b2b6d7452bb356037bf1d68012451b7247359a676936b88579322fd8957d0"
+other = "Tidak dapat menemukan {{.Path}}."
+
+["handbrake.hint.file"]
+hash = "sha256-590acda5ef3eb12eb3224a59f558eee912f7b7e9594439b5d2d296552638b6f2"
+other = "Pastikan berkas ada dan berikan jalur yang benar."
+
+["handbrake.error.no_title"]
+hash = "sha256-abcdbbbb93b0db22797041ada5f8e05ab908627d1d371d351967bdf86bd59bb4"
+other = "HandBrakeCLI tidak menemukan judul yang valid pada sumber."
+
+["handbrake.hint.no_title"]
+hash = "sha256-cc4616a7b5a627f2fe888507f307b701a3a435756b97a735ae73e7ef22bd2d04"
+other = "Pastikan sumber adalah media yang valid, atau turunkan --min-duration."
+
+["handbrake.error.invalid_preset"]
+hash = "sha256-4aca77ebf9512d17c0535a5cab4837414ec9c508b6d5536bd9d535a21870d2ba"
+other = "Prasetel HandBrake tidak ditemukan."
+
+["handbrake.hint.invalid_preset"]
+hash = "sha256-bc30c17ddeed0af515386235f1d6708ad63db89a3f09de985bf1e5ec9c55fdb0"
+other = "Jalankan ncly handbrake preset list untuk melihat nama prasetel persis yang peka huruf besar-kecil."
+
+["handbrake.error.preset_import"]
+hash = "sha256-c2a568547c011b92584494fa38d57a852903de08b1d92e5e12129f2403236138"
+other = "HandBrakeCLI tidak dapat mengimpor berkas prasetel."
+
+["handbrake.hint.preset_import"]
+hash = "sha256-36a53475a70c2cee508604982d8523bfea984a896c6540232fa53f226c525399"
+other = "Berikan berkas prasetel JSON HandBrake yang valid atau buat satu dengan ncly handbrake preset write."
+
+["handbrake.error.invalid_queue"]
+hash = "sha256-ae36a4aeef9b1e1dab6c14d07741a98994a6a172faf3d497789a0e8ce93aa649"
+other = "Berkas antrean HandBrake kehilangan bidang wajib atau memuat JSON yang tidak valid."
+
+["handbrake.hint.invalid_queue"]
+hash = "sha256-81cd1c7406d8850e083033b6ae6410b4f8deefe1ebdfc72c0d3d8d16cdedebd4"
+other = "Berikan larik JSON berisi objek pekerjaan antrean HandBrake dengan Source.Path dan Destination.File."
+
+["handbrake.error.incompatible"]
+hash = "sha256-de7522c7ee6d8a06d4109f62b0538ff3892751e5f67cc7d0a4786403f9f77655"
+other = "Opsi HandBrake atau pasangan kodek dan wadah yang dipilih tidak kompatibel."
+
+["handbrake.hint.incompatible"]
+hash = "sha256-475ef902de8ebe5d92ed883b346648d1b2dfd72488e12b4fdb6a81b6b74e7cc8"
+other = "Pilih kombinasi wadah, enkoder, dan opsi anamorfik yang kompatibel."
+
+["handbrake.error.hardware"]
+hash = "sha256-c76c2061756cd71257cc0b4940b28136b270046fe01466767f7f7c613361555e"
+other = "Akselerasi perangkat keras tidak tersedia pada host ini."
+
+["handbrake.hint.hardware"]
+hash = "sha256-440c2705c22d1975b30c7b39bcab0c0222493d3f680f6df562a3553239e2c588"
+other = "Gunakan enkoder perangkat lunak seperti x264 atau x265_10bit, atau periksa akses driver GPU host."
+
+["handbrake.error.encode"]
+hash = "sha256-73ad948bc1595f81f81fdfed65124ee54023a7215e4e249b6919c78c0a803c32"
+other = "HandBrakeCLI gagal menyelesaikan enkoding."
+
+["handbrake.hint.encode"]
+hash = "sha256-81881a52cd95f303c82ded646efd37b55fdff8ff52227177e46db8cc75bb0d40"
+other = "Periksa media sumber, nilai prasetel enkoder, dan izin tujuan sebelum mencoba lagi."
+
+["handbrake.error.usage"]
+hash = "sha256-f80da399467911b3856a70f5e19b8bd5c91b212ee3d5f6d545bd386845e98b4d"
+other = "Operasi HandBrake memiliki argumen atau opsi yang tidak valid."
+
+["handbrake.error.usage_detail"]
+hash = "sha256-0c903d83deb4920f8dfbc9ac777148e68b2df6a94dbf9a159b24343aabc9cb51"
+other = "Argumen HandBrake tidak valid: {{.Detail}}"
+
+["handbrake.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "Nilai tidak valid untuk {{.Field}}."
+
+["handbrake.hint.usage"]
+hash = "sha256-7c63d74b2931e66535adfe075b77e7469d9322c22e4ac4032ee2e9dc913a9856"
+other = "Jalankan ncly describe {{.Command}} untuk melihat argumen dan opsi yang valid."
+
+["handbrake.error.runtime"]
+hash = "sha256-edcab29038e54091da1b4d09b382022b59ed498588c8d187c26b584433e9a681"
+other = "Operasi HandBrake tidak dapat diselesaikan."
+
+["handbrake.hint.runtime"]
+hash = "sha256-6d644c5554352be806809ddb765758659ac9711c2359e17b84cebaaab7825f8b"
+other = "Periksa masukan dan tujuan sebelum menjalankan operasi lagi."
+
+["handbrake.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "Berikan nilai untuk {{.Field}}."
+
+["handbrake.hint.integer"]
+hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
+other = "Berikan bilangan bulat untuk {{.Field}}."
+
+["handbrake.hint.number"]
+hash = "sha256-35862a130a2090ce911a61662117fe810ce3db1282be59e9ab80d42c2c68ba8d"
+other = "Berikan angka berhingga untuk {{.Field}}."
+
+["handbrake.hint.positive"]
+hash = "sha256-8d42939444d47df74d2668dae77e46e8164c6bd262eb458a5272375c57c746ce"
+other = "Berikan bilangan bulat 1 atau lebih besar untuk {{.Field}}."
+
+["handbrake.hint.non_negative"]
+hash = "sha256-229daaef5c9a40e08554f2834800b54740dab661905c13911dcdc36f5cb4d45a"
+other = "Berikan bilangan bulat 0 atau lebih besar untuk {{.Field}}."
+
+["handbrake.hint.range"]
+hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
+other = "Berikan nilai dari {{.Min}} hingga {{.Max}} untuk {{.Field}}."
+
+["handbrake.hint.choices"]
+hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
+other = "Pilih salah satu nilai berikut untuk {{.Field}}: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["handbrake.hint.nul"]
+hash = "sha256-7757c3a12ed5875faaa50edf6123e78ca756a8931e51209fcaae4dbae65b80d8"
+other = "Gunakan argumen dan opsi tanpa bita NUL."
+
+["handbrake.hint.input_source"]
+hash = "sha256-a2ac91f9fe155fbed7878901061fa119facef9c737b2b35f11ca04ee28bcfc54"
+other = "Berikan jalur ke berkas media atau direktori cakram yang dapat dibaca untuk {{.Field}}."
+
+["handbrake.hint.regular"]
+hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
+other = "Berikan jalur ke berkas biasa yang dapat dibaca untuk {{.Field}}."
+
+["handbrake.hint.output_file"]
+hash = "sha256-bac81b01fc46cbd5d996410a7992ea45a73ec63ceba0791a49ad5c70db61c7a6"
+other = "Pilih jalur berkas biasa lokal untuk {{.Field}}."
+
+["handbrake.hint.output_directory"]
+hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
+other = "Pilih jalur keluaran di dalam direktori yang sudah ada dan dapat diakses."
+
+["handbrake.hint.same_path"]
+hash = "sha256-77fda14ada00c53cd6367550a4756811660701a7d48f50eeeab53e2c7da19742"
+other = "Pilih jalur keluaran yang berbeda dari jalur masukan."
+
+["handbrake.hint.queue_conflict"]
+hash = "sha256-6de52763fdf1c7be9fbdea12890ca3a1534e74761c8c78a0775c647b4066596a"
+other = "Berikan jalur keluaran berbeda pada setiap pekerjaan antrean yang tidak cocok dengan masukan pekerjaan mana pun."
+
+["handbrake.hint.encoder_tune_none"]
+hash = "sha256-367d8f0b934938e507f3a4864ecc45ebfbad80fd03b10d2a9af6eb3a6f37cd01"
+other = "Hilangkan --encoder-tune untuk penyetelan bawaan, atau pilih penyetelan aktif dari ncly handbrake encoder tunes."
+
+["handbrake.hint.encoder"]
+hash = "sha256-9682bfb5f549ac3b43fbd7a0408184075965540e4a365421992002094001a2ef"
+other = "Gunakan enkoder video yang didukung sebagaimana tercantum di ncly describe handbrake encode."
+
+["handbrake.hint.format"]
+hash = "sha256-cdc0443b6f42b85be3506655ecbcf809446cde6a0ba0c43043ddf0c72410698f"
+other = "Pilih av_mp4, av_mov, av_mkv, atau av_webm untuk --format."
+
+["handbrake.hint.aencoder"]
+hash = "sha256-534564cd271100535c1ba584f192ee0c71f79e40bd28e7f1748bfe614fe634c2"
+other = "Gunakan enkoder audio yang didukung atau nilai copy:<codec>."
+
+["handbrake.hint.chapters"]
+hash = "sha256-a091ecccc47dc2aadae77525378edba54aa41856c41c158e09a59ca2ab2c7f43"
+other = "Berikan --chapters sebagai nomor bab berbasis 1 atau rentang awal-akhir seperti 1-3."
+
+["handbrake.hint.previews"]
+hash = "sha256-5d483c1bf4ad69367754c16cfbb9c61e162afbce11a5c6b852e99c91368dc10e"
+other = "Berikan --previews dalam bentuk count:0 atau count:1, seperti 10:0."
+
+["handbrake.hint.time_offset"]
+hash = "sha256-fd84c3b7ffd43b757d5f07030d014c5a7db86352cd1f7a560a45d8524e855680"
+other = "Gunakan seconds:N, frames:N, atau pts:N dengan bilangan bulat nonnegatif."
+
+["handbrake.hint.time_unit_match"]
+hash = "sha256-23503c5b0cdc7fadc96ef065bb855218108e5b2ca42cdc63383ff6554c8ff46b"
+other = "Gunakan satuan yang sama (seconds, frames, atau pts) untuk --start-at dan --stop-at."
+
+["handbrake.hint.crop"]
+hash = "sha256-4f5ac5c9cda8d533fc816764f090ab7d59ef28f23bae86bbaf3c360c7d144d69"
+other = "Berikan --crop sebagai empat bilangan bulat nonnegatif top:bottom:left:right."
+
+["handbrake.hint.pixel_aspect"]
+hash = "sha256-d8b8518b24358b9330af1cb009288f3c1ed836056215339a7bc1b0e35a9cf78d"
+other = "Berikan --pixel-aspect sebagai bilangan bulat positif x:y, seperti 1:1."
+
+["handbrake.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "Timpa berkas keluaran yang sudah ada?"
+
+["handbrake.confirm.required"]
+hash = "sha256-014988ff802df2e291544dd87449349248bb09b66a73d08c38ec90532a387039"
+other = "Berkas tujuan sudah ada dan memerlukan konfirmasi untuk ditimpa."
+
+["handbrake.confirm.declined"]
+hash = "sha256-9ab36dc318dbcbd4e316335e1b3865900eeb0c3bebfa0e8588c862601220f2ac"
+other = "Operasi dibatalkan sebelum menimpa berkas keluaran."
+
+["handbrake.confirm.hint"]
+hash = "sha256-441fe7e30843bb571f76f67f2be4c1348949da76d35e3ec10cbbff68e3caa59c"
+other = "Berikan --force untuk menimpa berkas keluaran yang sudah ada."
+
+["handbrake.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "Keluaran"
+
+["handbrake.pending.execute"]
+hash = "sha256-48b986f60666857815326331b2dc094c7403258165a001e3b74ff98e75b11c71"
+other = "HandBrakeCLI akan berjalan dan menulis berkas keluaran."
+
+["handbrake.pending.link"]
+hash = "sha256-f00a401a435329f9c4f64d45470fa5f1c93993fd282ec9c672183015e021f34d"
+other = "Sistem berkas harus mengizinkan tautan keras untuk menerbitkan prasetel baru."
+
+["handbrake.pending.rename"]
+hash = "sha256-9aa3530b280ada8cbc94cef7a7729b997b794897db1ca323e66e24fca54fb6d8"
+other = "Sistem berkas harus mengizinkan penggantian nama untuk mengganti prasetel."
+
+["handbrake.pending.confirm"]
+hash = "sha256-743f2af99a8ed1da774f10881ae45c6fdce5086a6a7992208d6f6d2a71c27b2a"
+other = "Menimpa tujuan yang sudah ada memerlukan --force atau konfirmasi."
+
+["handbrake.text.planned"]
+hash = "sha256-95c5b924619d7855ac50e67f9b58708cc0a4d145c8a7069af8b9d513923e5a59"
+other = "Akan menulis keluaran: {{.Path}}."
+
+["handbrake.text.wrote"]
+hash = "sha256-809bd056b3733913c942e5a9cc4abc218c3cef861b4c34ff96fbfb2614dea5af"
+other = "Berhasil menulis {{.Path}} ({{.Bytes}} bita)"
+
+["handbrake.text.scan_title"]
+hash = "sha256-09f11da9ecf4ad67ea2df461582a3e0d60dfc717034e240e010f403ece02843b"
+other = "Judul {{.Index}}: {{.Name}} ({{.Width}}x{{.Height}}, {{.Duration}}s, {{.Codec}})"
+
+["handbrake.text.preset"]
+hash = "sha256-4618998739db001ce9cc6bb8fe82a285aaaacd5efe124c5840cb548c0db2322c"
+other = "{{.Category}}{{.Name}}"
+
+["handbrake.text.exported"]
+hash = "sha256-5b0a513ee61014a3e357cc3d94eb230e3bfe7b5d92aab18615ad7a4753f35ce2"
+other = "Berhasil mengekspor prasetel {{.Name}}"
+
+["handbrake.text.queue_done"]
+hash = "sha256-ac99dda77dc3be4b051264a9331a717011657f84d95fd5fbc2d32ae3b2470cba"
+other = "Antrean {{.Queue}} selesai ({{.Count}} keluaran)"

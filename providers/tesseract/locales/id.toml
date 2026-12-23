@@ -1,0 +1,187 @@
+["tesseract.summary"]
+hash = "sha256-2ce9b60b8a884e400219daf86c4bdfa9dc92c9f653af8d154c76bcf7a8ba9c44"
+other = "Membaca teks dari gambar lokal, menulis keluaran hOCR, TSV, ALTO, atau PDF, dan menampilkan daftar bahasa OCR"
+
+["tesseract.command.text"]
+hash = "sha256-18ea1d5d99eef040c4b3c43a5213b6564ec28e5cb081d22b409f52e9e3d45016"
+other = "Membaca teks dari satu gambar lokal ke berkas teks tanpa mengubah masukan"
+
+["tesseract.command.hocr"]
+hash = "sha256-f69b37b03eb47eca225d960c605686b8b6a9e1fbe260f30f6d6d975bca632390"
+other = "Menulis HTML hOCR dari satu gambar lokal ke berkas tanpa mengubah masukan"
+
+["tesseract.command.tsv"]
+hash = "sha256-1fca5ac2e9678c687338ee098e1202ee8650a844ac6f0250739741f899a531df"
+other = "Menulis satu baris TSV per kata dari satu gambar lokal ke berkas tanpa mengubah masukan"
+
+["tesseract.command.alto"]
+hash = "sha256-8c2fdf890108e90ec378af77869e479c12b37afbe3e424f7274c513b8eed3df7"
+other = "Menulis XML ALTO dari satu gambar lokal ke berkas tanpa mengubah masukan"
+
+["tesseract.command.pdf"]
+hash = "sha256-57466f2ebf3360df40b9177aba0cf5c86baea51614571b05802dca0ffd3b9a44"
+other = "Menulis PDF dengan teks yang dapat dicari dari satu gambar lokal ke berkas tanpa mengubah masukan"
+
+["tesseract.command.languages"]
+hash = "sha256-5d6a684bea00e665ff0a3556b25f93413db8a191f1aaa9609a2fd35c141e017e"
+other = "Menampilkan daftar bahasa OCR yang terpasang untuk tesseract"
+
+["tesseract.command.parameters"]
+hash = "sha256-1651d4a6a3234ae2fde59f7ea6ea9ced1c1a3afd7bbbca75cdd6525c777a777a"
+other = "Menghitung parameter mesin yang dicetak tesseract"
+
+["tesseract.command.fonts"]
+hash = "sha256-43a3d252eca88f77eb8080e954002d35435ff1c1e29c119d839c1dbbbc1547e8"
+other = "Menghitung baris tabel font yang dicetak tesseract"
+
+["tesseract.arg.input"]
+hash = "sha256-e19aab57be6c2c50da4b3a7fc02f721bfe59aaf893365cb0d3d259ade94b4cda"
+other = "Jalur ke gambar lokal yang akan dibaca"
+
+["tesseract.arg.output"]
+hash = "sha256-7022365afd4bebfe942b6525c078b0b2550dee36c22d75c94f1b4692278e8d2f"
+other = "Jalur berkas baru yang akan ditulis"
+
+["tesseract.flag.lang"]
+hash = "sha256-09fb61a09b1307fc9ef378cb13798d067297b33a68ffb404fcad2a0005452490"
+other = "Bahasa OCR atau beberapa bahasa dipisahkan tanda +, seperti eng atau eng+osd; hanya bahasa yang terpasang"
+
+["tesseract.flag.psm"]
+hash = "sha256-a4baeeea5c946e9972112fd9293fea914ab95614e56b11719aa3c40399f2328c"
+other = "Mode segmentasi halaman: 1 atau 3 hingga 13, seperti 8 untuk satu kata"
+
+["tesseract.flag.force"]
+hash = "sha256-3e0524da43dc5327a107a3f14bf8119c8f81aa0d6ed5e837c4cf69da87630050"
+other = "Mengganti berkas keluaran yang sudah ada"
+
+["tesseract.text.ocr_done"]
+hash = "sha256-62263104e3eda939567cc5304f498291610bd137ff88ada747a9f7cb92808699"
+other = "Berhasil menulis teks dari {{.Input}} ke {{.Output}} ({{.Size}})."
+
+["tesseract.text.ocr_dry_run"]
+hash = "sha256-4316c67fa6fd4adf3a511fc4a0ecd78df578c6f0bfd1edfe250a0a4989cd9114"
+other = "Akan menjalankan OCR pada {{.Input}} ke {{.Output}}."
+
+["tesseract.text.languages"]
+hash = "sha256-1c454590773662e32ecc50e9663d707503d4a609cbcb2441b316765877b0f7b8"
+other = "{{.Total}} bahasa terpasang: {{.List}}"
+
+["tesseract.text.parameters"]
+hash = "sha256-eac5d9fd03b5474a2f8e20104f6733fbafe6700911d699509d974e1bc1bfe9e0"
+other = "Tesseract mencetak {{.Total}} parameter."
+
+["tesseract.text.fonts"]
+hash = "sha256-7812fcf012b8f24fd58075cf259b68d58c965e75900392255ba2100c85d567e9"
+other = "Tesseract mencetak {{.Total}} baris tabel font."
+
+["tesseract.pending.ocr"]
+hash = "sha256-bc15f43d1191b2e12af309b0b025a58338a429995b8130819b3e0d367024caad"
+other = "Data bahasa dan hasil OCR diperiksa saat perintah dijalankan."
+
+["tesseract.error.file_not_found"]
+hash = "sha256-7b1ee482d603074548a87c98a3cc185a9da0588faefca4840392ef5fdaf5f146"
+other = "Berkas masukan {{.Path}} tidak ada."
+
+["tesseract.error.permission_denied"]
+hash = "sha256-363581c5275e2b270e4cbb852bb366bee61a98309590c5a9ad2f2c6555c61813"
+other = "Berkas masukan {{.Path}} tidak dapat dibaca."
+
+["tesseract.error.invalid_image"]
+hash = "sha256-b260b088c5e721870b757ab7ecd77ebfc4d6e807e5fda2fac5df177ab1278be3"
+other = "Tesseract tidak dapat membaca {{.Path}} sebagai gambar."
+
+["tesseract.error.language_unavailable"]
+hash = "sha256-e196172ca160183bbdf2f61fb9ffa58bfd76b73f0f3547afcc3aaf106a2882a8"
+other = "Bahasa yang diminta belum terpasang di Tesseract."
+
+["tesseract.error.empty_output"]
+hash = "sha256-9c1cb29c029bc047f673dcbd235ca9ce9b652ce27c33ee9308e58acabc586099"
+other = "Tesseract tidak menghasilkan keluaran untuk {{.Path}}."
+
+["tesseract.error.output_conflict"]
+hash = "sha256-3ec5b0fdb33c9c98ec18184f9c5950116990645edced795d46c8db1f13b42e99"
+other = "Keluaran {{.Path}} berubah saat sedang ditulis."
+
+["tesseract.error.usage"]
+hash = "sha256-4da47a27b8f212d773b85ff1a7382fffd5b511526679d89614a68f86a17a157b"
+other = "Argumen tidak valid: {{.Detail}}."
+
+["tesseract.error.invalid_lang"]
+hash = "sha256-92833794e44b9ce3879f6f8c3ac4cac544dc501b0db799388e3de5278f6a2495"
+other = "Daftar bahasa OCR tidak valid."
+
+["tesseract.error.invalid_psm"]
+hash = "sha256-c04ed544816c6d313c299ebf386602488a73d2935a8e6a5aec897c92b9af0993"
+other = "Mode segmentasi halaman tidak didukung."
+
+["tesseract.error.list_input"]
+hash = "sha256-9534f502c02cdef96adec7217518a9443979a1a8b734b8aa4413dc952b129f56"
+other = "Nama masukan tidak boleh berakhiran .txt."
+
+["tesseract.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "Jalur masukan harus berupa berkas biasa."
+
+["tesseract.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "Jalur masukan dan keluaran merujuk ke berkas yang sama."
+
+["tesseract.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "Direktori induk keluaran tidak ada."
+
+["tesseract.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "Jalur keluaran harus berupa berkas biasa di dalam direktori yang sudah ada."
+
+["tesseract.error.runtime"]
+hash = "sha256-d8e18ead58ba515a0791f0f21504d2a74703413cde1b97a6933b8078534a84d4"
+other = "Tesseract gagal secara tak terduga."
+
+["tesseract.hint.file_not_found"]
+hash = "sha256-1ae1b4602bad9d2ea9395b4a3c8c760f842e55ce46084f10a09af4bc77c36e1b"
+other = "Periksa jalur gambar masukan."
+
+["tesseract.hint.permission_denied"]
+hash = "sha256-5bb79d64f3ee501b5f799d7e864267a2b44374e30095a8cc9019f7713ba6d390"
+other = "Pastikan gambar masukan dapat dibaca oleh pengguna Anda."
+
+["tesseract.hint.invalid_image"]
+hash = "sha256-32a2023074653995c7895dbb7d0f19f503d5e410fb56daad9fca4994525aac7c"
+other = "Berikan gambar PNG, JPEG, TIFF, atau format lain yang dapat dibaca Tesseract."
+
+["tesseract.hint.language_unavailable"]
+hash = "sha256-308ee5a99b2d1a588e34c2e43dd53f9e1f30dd822cae63bbdbdafad669479e85"
+other = "Jalankan ncly tesseract languages, lalu berikan bahasa yang terpasang pada --ocr-lang."
+
+["tesseract.hint.empty_output"]
+hash = "sha256-c948ac960b5cbd4890523dccc682c22780c06c578ef3fb3f4fc457bac2e18aa2"
+other = "Gunakan gambar yang lebih jelas, atau coba nilai --psm lain."
+
+["tesseract.hint.output_conflict"]
+hash = "sha256-aad4451c72d97236c89ee83efe26f295b424b659eb55f8d5325dae53aa812853"
+other = "Jalankan perintah lagi dengan jalur keluaran baru."
+
+["tesseract.hint.input"]
+hash = "sha256-7e1238170d7627c597db9e1b4e5a7a09bce3882cae90132796b8d4e09d334b8a"
+other = "Berikan satu gambar lokal berupa berkas biasa, dan bukan nama berakhiran .txt."
+
+["tesseract.hint.list_input"]
+hash = "sha256-c5e4073926779193d8d8df0d82c75358a79d544ac19271a4dcdfa8bd943dd573"
+other = "Ubah nama gambar, karena Tesseract membaca berkas .txt sebagai daftar jalur gambar."
+
+["tesseract.hint.output"]
+hash = "sha256-686bb54047a5f40c79275d7bb23df5637572817dd9cd2b0f645199ae0af8a520"
+other = "Berikan berkas baru di dalam direktori yang sudah ada dan dapat Anda tulisi."
+
+["tesseract.hint.lang"]
+hash = "sha256-53590f14cda3b11141ea79347bb6555442b3474b8d1c20304c11d2f5c5698304"
+other = "Berikan satu kode, atau beberapa kode dipisahkan tanda +, seperti eng atau eng+osd."
+
+["tesseract.hint.psm"]
+hash = "sha256-ac8c65f4b457bfc9c12dd78a3b856adf7b64264a704b9b37b63691f6c6cb3f7e"
+other = "Berikan nilai --psm berupa 1 atau 3 hingga 13."
+
+["tesseract.hint.runtime"]
+hash = "sha256-e1b0338791ca0fe22e81a4ad6bb129a513649d0a18c67f19a5679b53e6f6cfaf"
+other = "Jalankan ncly doctor tesseract, lalu coba perintah itu lagi."
