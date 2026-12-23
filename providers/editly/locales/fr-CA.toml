@@ -168,7 +168,7 @@ other = "Le programme requis {{.Program}} est manquant ou inférieur à la versi
 
 ["editly.hint.prerequisite"]
 hash = "sha256-450ededc73c6852388a4cb13260c591a9df039ca1a8b2d21961fefab55b8e999"
-other = "Installez {{.Program}} {{.Version}} ou plus récent (par exemple : pnpm add -g editly) et ajoutez-le à PATH."
+other = "Installez le programme {{.Program}} {{.Version}} ou une version plus récente (par exemple : pnpm add -g editly) et ajoutez-le à PATH."
 
 ["editly.hint.xvfb"]
 hash = "sha256-7efec225c872002e0a62a7e213f3d068044d78f475d29c83bf3248bfe338f1c9"
@@ -436,7 +436,7 @@ other = "Retirez customOutputArgs de la spécification; editly utilise des argum
 
 ["editly.hint.spec_keep_tmp"]
 hash = "sha256-39ddb2ffe90cb31403406be2d3d86a136c9e2ef69a24e16ca0cf6331e417365c"
-other = "Retirez keepTmp ou définissez-le à false afin qu'editly nettoie ses fichiers de travail."
+other = "Retirez le champ keepTmp ou définissez-le à false afin qu'editly nettoie ses fichiers de travail."
 
 ["editly.error.runtime"]
 hash = "sha256-3b7c1e0584f4b684bbcf177bbdfed4bdc369190b9e7e5c164dd21ccd31db8985"

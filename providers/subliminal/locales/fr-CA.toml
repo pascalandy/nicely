@@ -260,11 +260,11 @@ other = "Le programme requis {{.Program}} est manquant ou trop ancien."
 
 ["subliminal.hint.prerequisite"]
 hash = "sha256-43b9115fbb812ab7e3f878a3bbf0bf1d6046ad2b21311e68b8e58c3aa1a33b1f"
-other = "Installez {{.Program}} et assurez-vous qu'il est dans PATH."
+other = "Installez le programme {{.Program}} et assurez-vous qu'il est dans PATH."
 
 ["subliminal.hint.prerequisite_version"]
 hash = "sha256-21991f07270b64d3dcbcc86ce00df3186fd27cc55dba4d974c27ddc8e6ebaaf5"
-other = "Installez {{.Program}} (version {{.Version}} ou ultérieure) et assurez-vous qu'il est dans PATH."
+other = "Installez le programme {{.Program}} (version {{.Version}} ou ultérieure) et assurez-vous qu'il est dans PATH."
 
 ["subliminal.error.usage"]
 hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
