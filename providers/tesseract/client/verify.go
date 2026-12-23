@@ -195,22 +195,3 @@ func verifyTSV(data []byte) error {
 	}
 	return nil
 }
-
-func verifyPDF(data []byte) error {
-	trimmed := bytes.TrimRight(data, " \r\n\t")
-	if !bytes.HasPrefix(data, []byte("%PDF-")) || !bytes.HasSuffix(trimmed, []byte("%%EOF")) {
-		return &RuntimeError{Err: fmt.Errorf("truncated PDF output")}
-	}
-	for _, marker := range [][]byte{[]byte("/Type /Catalog"), []byte("/Type /Page"), []byte("trailer"), []byte("startxref")} {
-		if !bytes.Contains(data, marker) {
-			return &RuntimeError{Err: fmt.Errorf("incomplete PDF structure: missing %s", string(marker))}
-		}
-	}
-	idx := bytes.LastIndex(trimmed, []byte("startxref"))
-	after := strings.TrimSpace(string(trimmed[idx+len("startxref") : len(trimmed)-len("%%EOF")]))
-	xrefOff, err := strconv.Atoi(after)
-	if err != nil || xrefOff <= 0 || xrefOff+4 > len(data) || !bytes.HasPrefix(data[xrefOff:], []byte("xref")) {
-		return &RuntimeError{Err: fmt.Errorf("invalid PDF startxref offset")}
-	}
-	return nil
-}
