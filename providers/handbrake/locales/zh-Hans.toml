@@ -1,0 +1,907 @@
+["handbrake.summary"]
+hash = "sha256-63f02d13ca8326223e96690571c43b925a580470ada8567c7e7e72ab4ce77fb6"
+other = "使用 HandBrakeCLI 扫描、转码视频文件并管理预设"
+
+["handbrake.command.preset"]
+hash = "sha256-a7fa4e0cbffb35af23273424ed18aeeba67e8f7cd845a99fd5d54b418d3d253d"
+other = "列出并导出 HandBrake 预设"
+
+["handbrake.command.encoder"]
+hash = "sha256-31a229af373ff252b67223bb2fbe35bd9a67d62f837ded993ab4978746267e60"
+other = "查看 HandBrake 视频编码器支持的选项"
+
+["handbrake.command.queue"]
+hash = "sha256-92dcbabef26f1fc50461d19367bcc921244e5888dba924828b54547aa4faaae9"
+other = "运行 HandBrake 编码队列文件"
+
+["handbrake.command.scan"]
+hash = "sha256-7c667fd784a958cd9e0e1151fff5d31b7ff39fb744448ca584dee6da4bd4928f"
+other = "扫描媒体文件或光盘源中的标题、轨道和章节"
+
+["handbrake.command.preset.list"]
+hash = "sha256-7e7141dabcdd690636da7ae58f9a42397d3ec4dd3096b3266f7ab8bd39137527"
+other = "列出内置及已导入的 HandBrake 预设"
+
+["handbrake.command.preset.export"]
+hash = "sha256-4ac2e0fde8a3080fa5a250c4b96bf8c7e3990f866b396a0f82d9e54cfb63753d"
+other = "根据选项生成 HandBrake 预设 JSON 文档"
+
+["handbrake.command.preset.write"]
+hash = "sha256-3df0c3d107c5a854b14dc4a11287a8fc792cdd3713fcde94ae456960921d939f"
+other = "将 HandBrake 预设 JSON 文档写入文件"
+
+["handbrake.command.encoder.presets"]
+hash = "sha256-095a54afc899250f0cb9c7611d8885d0464bc956a13eec4bab2ada0e3eea3cff"
+other = "列出视频编码器支持的速度预设"
+
+["handbrake.command.encoder.tunes"]
+hash = "sha256-7c608d0fa89126a80e276b37c1fc3546ad9663710286fff5d5b151dacabf0463"
+other = "列出视频编码器支持的微调设置"
+
+["handbrake.command.encoder.profiles"]
+hash = "sha256-06e2979d2351931153f275ac2dc8686e944556be3cec0bd6335da8932c7ca19e"
+other = "列出视频编码器支持的编解码器配置档"
+
+["handbrake.command.encoder.levels"]
+hash = "sha256-3d3beb0eeb0c227d9c9f6dbc8fdb4a361976f013881079d3e46b889699bf3e51"
+other = "列出视频编码器支持的编解码器级别"
+
+["handbrake.command.queue.run"]
+hash = "sha256-a50857fccbdb27e5336f27f174a7e3f0e1d03ed270831775dc3f76704739b8d2"
+other = "执行 HandBrake JSON 队列文件中的所有任务"
+
+["handbrake.command.encode"]
+hash = "sha256-00fced31fad95112a86107299cbf273a69b5a1d6efc0552a397a5e9b7b636f91"
+other = "将视频源转码为 MP4、MKV、MOV 或 WebM"
+
+["handbrake.arg.input"]
+hash = "sha256-c1f504365845c55c72169b12992ed988a4dee5b08b733ba4226c5c4ec0e1158b"
+other = "输入视频文件或光盘文件夹"
+
+["handbrake.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "结果文件的路径"
+
+["handbrake.arg.preset_name"]
+hash = "sha256-10d90f01a63eb74e0f9044353fb5fd32755e98f8967b02115740209d10e3ad21"
+other = "导出预设的名称"
+
+["handbrake.arg.encoder"]
+hash = "sha256-acd62eea3a38f0eead1dfea59420f5484549dd9cf7c283e5a5948dcedf59b47c"
+other = "HandBrake 视频编码器标识符"
+
+["handbrake.arg.queue_file"]
+hash = "sha256-46eb3f22d69d416d3b198125f38bdeebb024a3efd9bda15b9e06f4367cbc0c6c"
+other = "HandBrake JSON 队列文件"
+
+["handbrake.flag.preset"]
+hash = "sha256-27eb7c23a1d861b3b3fffd72f3128e36e0dbfb73affe314ee8dd2e76ebbcd54a"
+other = "按名称选择区分大小写的 HandBrake 预设"
+
+["handbrake.flag.preset_import_file"]
+hash = "sha256-57758b0b372e5b9919dd6d64b61098b7b8e3afb08016e501fa786b802fc93172"
+other = "从 JSON 预设文件导入预设，可重复以指定更多文件"
+
+["handbrake.flag.preset_import_gui"]
+hash = "sha256-fe0b557ac5939384274f0cc6b808a007b425bc1f4235f9893864cb35b574d179"
+other = "从 HandBrake GUI 配置文件导入预设"
+
+["handbrake.flag.preset_description"]
+hash = "sha256-e57f8ad582eca98fe59ee03da9b61554bdca9ea22dc358cbd09a1c8dabba7050"
+other = "存储在导出预设中的描述"
+
+["handbrake.flag.no_dvdnav"]
+hash = "sha256-8f34971907e52186c2cd037ea76a812a0fb8e5b623a188fb12f7d1256a1ce1f8"
+other = "读取 DVD 源时禁用 dvdnav"
+
+["handbrake.flag.handbrake_verbose"]
+hash = "sha256-c16002e6efb7895dae16d23b613d5035264dfdeaa08821e9ca5b22fbbd0069bf"
+other = "HandBrakeCLI 日志级别，从 0 到 2"
+
+["handbrake.flag.scan_title"]
+hash = "sha256-f46a0b8bbaec070c0e37830e4cc6cc6b2ad17b3641202c96aa43ede39b682b71"
+other = "要扫描的标题编号，0 表示扫描全部标题"
+
+["handbrake.flag.title"]
+hash = "sha256-5afae42269182db067b6b489e0fdc9e62fa282f88abbb6bb2f4f1f509fd7c930"
+other = "要编码的源标题编号"
+
+["handbrake.flag.main_feature"]
+hash = "sha256-b6874af30144ef34297f9f5015c5b2326f7b0e297992a86690d1db8d2197efa9"
+other = "检测并选择主正片标题"
+
+["handbrake.flag.min_duration"]
+hash = "sha256-c092d1e5fb371f03a2da33a5c94326b344ec191c989f180056abf4bf7bbb3ff0"
+other = "忽略短于此秒数的标题"
+
+["handbrake.flag.max_duration"]
+hash = "sha256-6c22bb4a71f0534eb15febf3f103383513a860092cc529373ae82b5eff165955"
+other = "忽略长于此秒数的标题"
+
+["handbrake.flag.keep_duplicate_titles"]
+hash = "sha256-c5edc1bf7c4c51e7a9a9bfa9efeb2afbd64bfce6c3eecb7477d3f7843ef688a2"
+other = "扫描时保留重复的蓝光标题"
+
+["handbrake.flag.chapters"]
+hash = "sha256-40dc7601ed13d50c5c13de44fdfa6535dfc41c45d2cf664c6efcb3301f036929"
+other = "章节编号或范围，例如 1-3"
+
+["handbrake.flag.angle"]
+hash = "sha256-bfae9e4cd6d2744a4251001d3ae36693595ab115a228f3dbeb15c123b7cd8ce7"
+other = "DVD 或蓝光源的视频视角编号"
+
+["handbrake.flag.previews"]
+hash = "sha256-f9419e18dcbaf6e3eec182faabfd84ebf67b09b94cc131714748acdeae0f443d"
+other = "格式为 count:0 或 count:1 的预览数量和落盘标志"
+
+["handbrake.flag.start_at_preview"]
+hash = "sha256-4fdee882a9065f6a23b2985d0d94e9682cc5382e9e701f358cb8902c29cfa664"
+other = "从此预览索引开始编码"
+
+["handbrake.flag.start_at"]
+hash = "sha256-50437b662a9efce0d7de3c1d1cfbcb40320bd6c036fc840a8f4d842ec8ea0997"
+other = "格式为 seconds:N、frames:N 或 pts:N 的起始偏移"
+
+["handbrake.flag.stop_at"]
+hash = "sha256-51e552988a04d4af4fe1a1eff77f393150561de91acd66213ac75c5d22beb690"
+other = "与 --start-at 单位一致的停止时长，格式为 seconds:N、frames:N 或 pts:N"
+
+["handbrake.flag.format"]
+hash = "sha256-011187d8cabf722ed91b55b2c75432fcee24f88944b6fa18a6ec5a965b53fd58"
+other = "输出容器格式"
+
+["handbrake.flag.markers"]
+hash = "sha256-b4a627c74e5d47a56917e5ad518cf9cc234a6dd35ada7c084b06b57ca8d5d7ae"
+other = "在输出中包含章节标记"
+
+["handbrake.flag.no_markers"]
+hash = "sha256-e52567c3911947073d2ce73721c1ba8187534d0b98d0dec871b0dea88939ec94"
+other = "禁用预设中的章节标记"
+
+["handbrake.flag.optimize"]
+hash = "sha256-ed83ab6b588516d39599b9c72eab56b0454b658f06a465c259fb474b69e136e9"
+other = "针对 HTTP 快速启动流式播放优化 MP4 输出"
+
+["handbrake.flag.no_optimize"]
+hash = "sha256-373baba68dbd18db099492783e1221044d7cfa24a3ff3888a2cf114863fe235e"
+other = "禁用预设中的 MP4 快速启动优化"
+
+["handbrake.flag.ipod_atom"]
+hash = "sha256-d827ea4039864ef8e44ac428c86326b3f1c1c2be0f25b9208adb9374fecfa698"
+other = "为 MP4 输出添加 iPod 5G 兼容性原子"
+
+["handbrake.flag.no_ipod_atom"]
+hash = "sha256-84de5308ac12c2bcadce0d82193faa0cb4603eccc795d164c80e50dfbeaf9b48"
+other = "禁用预设中的 iPod 5G 原子"
+
+["handbrake.flag.align_av"]
+hash = "sha256-c5440e5023b346d5f6f7cd9e67e62495185635bcc3cbed69d35efc3dc4866948"
+other = "填充音频或视频开头以对齐流"
+
+["handbrake.flag.keep_metadata"]
+hash = "sha256-4333efcd8223370fefc3e350ffc85606b96fa2ef6ec76bda6d75b751e676d007"
+other = "在输出中保留源元数据"
+
+["handbrake.flag.no_metadata"]
+hash = "sha256-1ac4fa41f1320ff7f2af4d856855481868a1f6dee2976bab4bacbefc2ece39b2"
+other = "禁用预设中的元数据保留"
+
+["handbrake.flag.inline_parameter_sets"]
+hash = "sha256-86946de243e63c4065e735a2861afa2f4683e9c19349cc8f2ab13a09d4f9c3e5"
+other = "在每个 IDR 帧前插入 SPS 和 PPS 参数集"
+
+["handbrake.flag.encoder"]
+hash = "sha256-09dc7ad50a186a3f1182a13a0d2eed7ff9650e842e0cbfce8c99df91b1f4b3af"
+other = "视频编码器"
+
+["handbrake.flag.encoder_preset"]
+hash = "sha256-5c426dd992356659dd7facf47fd081e03d7df7e5e012b0f5cb1c840c9d5a9827"
+other = "编码器速度与效率预设"
+
+["handbrake.flag.encoder_tune"]
+hash = "sha256-b5012acf904a9bd6443989430e0741edba947d5a63204d4b18745e3c5cd41a76"
+other = "编码器内容微调设置"
+
+["handbrake.flag.encoder_profile"]
+hash = "sha256-d8b51e2d1658b791d0da342bc2b720bafe2ba266e3447281da0e333955f09eb8"
+other = "视频编解码器配置档"
+
+["handbrake.flag.encoder_level"]
+hash = "sha256-268f11c2f4d55ce63bb6baf7603babbf9422de4c0ed382942f3c5fefdf1b5850"
+other = "视频编解码器级别"
+
+["handbrake.flag.encopts"]
+hash = "sha256-80ba107e5ae13f896bfca750833ebe41a9b59c7e500189b7b7fff56156090630"
+other = "格式为 key=value:key2=value2 的高级编码器选项"
+
+["handbrake.flag.quality"]
+hash = "sha256-f89da86cb9b220ff3fde877fe465a229171b4a3f182405de921099d14caa2856"
+other = "恒定视频质量 RF 值"
+
+["handbrake.flag.vb"]
+hash = "sha256-088da3097dd885fc20e181cd610106c197914a1db30d2977f06bc0ca6d014bd7"
+other = "目标平均视频比特率（kbit/s）"
+
+["handbrake.flag.multi_pass"]
+hash = "sha256-a342e65b48794726f6a2806cf323d9381312cee3e509eb7bcc9d49f2ef4cbe4e"
+other = "启用多遍比特率编码"
+
+["handbrake.flag.no_multi_pass"]
+hash = "sha256-4309d964c0cdd479c3a43a4e309f309e5198cdcd3ca55dff2e49924d6e5fbf20"
+other = "禁用多遍编码"
+
+["handbrake.flag.turbo"]
+hash = "sha256-d86210f5e75de5f7573a699b10a347143116963cfb2ec670073d65b333ecbb8f"
+other = "在 x264 或 x265 多遍编码的第一遍使用快速模式"
+
+["handbrake.flag.no_turbo"]
+hash = "sha256-cfcb2ecb9ebd86c6ffcad348b48623cf59190e5144d1b9ad7be88681443659ee"
+other = "禁用快速第一遍编码"
+
+["handbrake.flag.rate"]
+hash = "sha256-bdaff001ae653f820cd9aca987d4fd40c6cfc81cdd43d6f88a1061f345e9dfd7"
+other = "视频帧率，范围为 1 到 1000"
+
+["handbrake.flag.rate_mode"]
+hash = "sha256-da46be547ed4f175a2b5ff4b38f8f63bec0296875a21db1f6f4d3fc19cc7ae83"
+other = "帧率控制模式：vfr、cfr 或 pfr"
+
+["handbrake.flag.hdr_dynamic_metadata"]
+hash = "sha256-9865b6374be57efb741d3c358cbab6726b0e7380d558e6be17545f2cc7a94fbe"
+other = "保留 HDR10+、Dolby Vision 或全部动态元数据"
+
+["handbrake.flag.no_hdr_dynamic_metadata"]
+hash = "sha256-be057b5a65840840087ed19af2682906f5f84ec607452afe9384ab266a32ec98"
+other = "禁用 HDR 动态元数据直通"
+
+["handbrake.flag.enable_hw_decoding"]
+hash = "sha256-fc831801f77bf09069993346e014164662521e3e9ccf84f873dc7d69a34ffa71"
+other = "启用 NVDec 或 QSV 硬件视频解码"
+
+["handbrake.flag.disable_hw_decoding"]
+hash = "sha256-b91d1be7f418331dc3d82f28e0958d5ef303f229b64d478d7616fdf6a9f830b4"
+other = "强制使用软件视频解码"
+
+["handbrake.flag.audio_lang_list"]
+hash = "sha256-3c84330e43af9662905c45f7bfd4c3f7c4548a22ff317edb9113aa9b2027dddd"
+other = "以逗号分隔的 ISO 639-2 音频语言列表，或 any"
+
+["handbrake.flag.all_audio"]
+hash = "sha256-58bad13ada0da5e8bbad5c5ff3551cba84ef3c6e063c65f8cc8ec5f9717e073e"
+other = "选择所有匹配语言列表的音频轨道"
+
+["handbrake.flag.first_audio"]
+hash = "sha256-aba8a907721b4113334ea4f5353da9d9311f8819c9b5e569c0bb049281c16fd1"
+other = "选择第一条匹配语言列表的音频轨道"
+
+["handbrake.flag.audio"]
+hash = "sha256-ac6f85db5fe550a9058e58819ed608596686150a132b2d41c502a489534f76b5"
+other = "以逗号分隔的音频轨道编号，或 none"
+
+["handbrake.flag.aencoder"]
+hash = "sha256-673d1d15290be56680c8791af683ff74e996835517c4f782bfcfee4cfb4c91df"
+other = "以逗号分隔的音频编码器或 copy:<codec> 直通值"
+
+["handbrake.flag.audio_copy_mask"]
+hash = "sha256-0e41c0e9707db370abd337a2b924952e003f4f43cbecc13d974849d6c0e9677a"
+other = "允许复制直通的音频编解码器（逗号分隔）"
+
+["handbrake.flag.audio_fallback"]
+hash = "sha256-014520aa6f90f3f152aedd4e5c348aaacf61cf4df0646cd728b0070e658a3143"
+other = "直通不可用时的回退音频编码器"
+
+["handbrake.flag.ab"]
+hash = "sha256-36754fac42dd19eddc20e0fd0be7d291ffd8be2d08decc6e2e913e40f5783bd4"
+other = "以逗号分隔的音频比特率（kbit/s）"
+
+["handbrake.flag.aq"]
+hash = "sha256-1088f04c42f2f624a35a9c5f02cdf79db85d2d2f79de779e650f6d46a12aa35e"
+other = "以逗号分隔的音频质量值"
+
+["handbrake.flag.ac"]
+hash = "sha256-4b1eef34cc492d5b907e640922bf4da429bc81a78989fdbd3570af5ca8e2cc05"
+other = "以逗号分隔的音频压缩级别"
+
+["handbrake.flag.mixdown"]
+hash = "sha256-6598a3ec5f9806d20906b516fc84e153bfef9bc672af3ae00bdadc1e1a6e1f5f"
+other = "以逗号分隔的音频声道混缩方式"
+
+["handbrake.flag.normalize_mix"]
+hash = "sha256-23854e1c6975df1fc8c212cfcbea3ea872712e9bb167a0f4d0980e73b0b01405"
+other = "以逗号分隔的 0 或 1 混缩标准化标志"
+
+["handbrake.flag.arate"]
+hash = "sha256-99396cf885d925397b6b4ec9e03b54311dd4bb6544dd2d2e39a9b4021f7f5559"
+other = "以逗号分隔的音频采样率（kHz）或 auto"
+
+["handbrake.flag.drc"]
+hash = "sha256-b3d41d20d22c6262e69945dffa52bdf882ba77482cccfc0123c33ec192a6f195"
+other = "以逗号分隔的动态范围压缩值，范围为 1.0 到 4.0"
+
+["handbrake.flag.gain"]
+hash = "sha256-e50423eecb4d278f56aa502ea16b47abdf350e8e647fe1a274284d56990d5e89"
+other = "以逗号分隔的音频增益调节值（dB）"
+
+["handbrake.flag.adither"]
+hash = "sha256-7495026f76240090639198b8ae921bcefd88a820e2636af52331c7f2c4fd9f1e"
+other = "以逗号分隔的音频抖动方法"
+
+["handbrake.flag.keep_aname"]
+hash = "sha256-2c5cc30cec9ab9b7b6efda92d65823e82c2c871e5480ce3b61cb866611a7e1aa"
+other = "保留源音频轨道名称"
+
+["handbrake.flag.no_keep_aname"]
+hash = "sha256-4ac89271e420dab9f165a28828ac537c46713ce9a93e90bed01b3ec91f81f5a0"
+other = "禁用源音频轨道名称直通"
+
+["handbrake.flag.automatic_naming_behaviour"]
+hash = "sha256-3e05ee48d6c62e9b00aec420152a27b50878be5fad0e3283ec78c88ebdb26104"
+other = "自动音频轨道命名模式"
+
+["handbrake.flag.aname"]
+hash = "sha256-e343484ee1b260ae62ab58d1d8825ab55b2154543dff64fc534dfa85d03266d0"
+other = "以逗号分隔的音频轨道名称"
+
+["handbrake.flag.width"]
+hash = "sha256-c7561f9899954f1200790af4f198b325cbc4af69679e9509d8b8c0cdd9a1464d"
+other = "输出存储宽度（像素）"
+
+["handbrake.flag.height"]
+hash = "sha256-e295e63e3cf26412254c9e9f6a5ccb1ec08e678a41cd27a5e11e3446266f87a9"
+other = "输出存储高度（像素）"
+
+["handbrake.flag.max_width"]
+hash = "sha256-3ebad712c0c0ff9132253e44959d7b6dd1f40139bcb7dbe8dfc65f6f4f093a6d"
+other = "最大输出宽度（像素）"
+
+["handbrake.flag.max_height"]
+hash = "sha256-f6c9e09bd431d1b5158f6fc925095f36477e6ae967f0ff9fd4002600fde23ac3"
+other = "最大输出高度（像素）"
+
+["handbrake.flag.crop_mode"]
+hash = "sha256-489dafb39c0ee2f0057ed5896cc8dd9b85db357be00427edc64374f5a365263b"
+other = "裁剪模式：auto、conservative、none 或 custom"
+
+["handbrake.flag.crop"]
+hash = "sha256-03a345f49eb6bdb182e6b05c4fb5fe815328e083450545e3e462aa08b7225126"
+other = "自定义裁剪边距，格式为 top:bottom:left:right（像素）"
+
+["handbrake.flag.crop_threshold_pixels"]
+hash = "sha256-a2966aa654a5c0746a5d1c07f249cd9b9ec38b2d38690826ced4e5b0b8ed0367"
+other = "智能裁剪的像素差异阈值"
+
+["handbrake.flag.crop_threshold_frames"]
+hash = "sha256-e93ac5de588ff599937ee166cf84a01bb39a369862cc31293b48e660179001e1"
+other = "智能裁剪的帧数阈值"
+
+["handbrake.flag.anamorphic"]
+hash = "sha256-45678a3dfdc3afe7572388e7338d401059986ae4786692c21958a12b386349c9"
+other = "变形像素宽高比模式：none、auto、loose 或 custom"
+
+["handbrake.flag.display_width"]
+hash = "sha256-630c9daf352477d1321119ddca6d6ca356ac5214d0a5c7794fb458b7eac6a4be"
+other = "自定义变形模式下的显示宽度（像素）"
+
+["handbrake.flag.keep_display_aspect"]
+hash = "sha256-eb0faddc4c1469eadc9f19c41412a2ec0d2e7db98fe4ecfc6b49c0cd41fb7a01"
+other = "在自定义变形模式下保持显示宽高比"
+
+["handbrake.flag.no_keep_display_aspect"]
+hash = "sha256-0b48c04629cf62791effae0c48a80705c763a3f8a14ff4bd0d5d2df64f24e71d"
+other = "禁用预设中的保持显示宽高比设置"
+
+["handbrake.flag.pixel_aspect"]
+hash = "sha256-90aa0ce1f17264bb68a03204978e8c9c36b51b2767a2482b7402dfe84d3f5b38"
+other = "自定义变形模式下格式为 x:y 的像素宽高比"
+
+["handbrake.flag.itu_par"]
+hash = "sha256-8643be2ae4f724488bdf0c7f679be722272f45bf3a28b46c84c903d41ad6076c"
+other = "使用较宽的 ITU 像素宽高比值"
+
+["handbrake.flag.no_itu_par"]
+hash = "sha256-98fa65933b86d01eb4b1cef04f47c0d8798532a45d98493dc54d54a293dbf926"
+other = "禁用预设中的 ITU 像素宽高比值"
+
+["handbrake.flag.modulus"]
+hash = "sha256-505fedf68a3bcb77d6f39da7be80099812768c02d66198519ec1ee304f04b202"
+other = "存储尺寸对齐模数（像素）"
+
+["handbrake.flag.color_range"]
+hash = "sha256-9d2687c46ea2126a2e892dad0edda770e215b713877fc9917ebf6d4f451d582a"
+other = "输出色彩范围：auto、limited 或 full"
+
+["handbrake.flag.color_matrix"]
+hash = "sha256-ebc7263756e5fdd210be3bc8036a75b9375891dded1f4862a41700ad1a8c4c8f"
+other = "不经转换直接覆盖输出色彩矩阵"
+
+["handbrake.flag.comb_detect"]
+hash = "sha256-0642e298c4fd7f98df912da761b968d99de8f633d79e7c8cec9eec7ee1ce119f"
+other = "梳状检测预设、自定义字符串或 default"
+
+["handbrake.flag.no_comb_detect"]
+hash = "sha256-d53a027715d5e79e55f061ec8371c8bcdba1663f9d76882258ff273a48f6cb06"
+other = "禁用预设中的梳状检测滤镜"
+
+["handbrake.flag.deinterlace"]
+hash = "sha256-f69a09795cbfc79ea8243bca0d2cbcf042b5ddc41dbe9ddb9f3256b9e6f931af"
+other = "Yadif 去隔行预设、自定义字符串或 default"
+
+["handbrake.flag.no_deinterlace"]
+hash = "sha256-deedc627c754aa84f7b364df65cd8c1833763439dd410cd47172d1b0e1d02163"
+other = "禁用预设中的去隔行滤镜"
+
+["handbrake.flag.bwdif"]
+hash = "sha256-980f538b0e48882cd359d6b869c76733337542337366ee9bcf84e00ba9afb983"
+other = "Bwdif 去隔行预设、自定义字符串或 default"
+
+["handbrake.flag.no_bwdif"]
+hash = "sha256-deb15ec44b9cfb221e9c6132ad0bac1e431f765f6bab0d15fd19734f824efb50"
+other = "禁用预设中的 Bwdif 滤镜"
+
+["handbrake.flag.decomb"]
+hash = "sha256-adb3ebc0820963e759f87b2d4f31057d02978be99f2d5619cb832ab63020fd2c"
+other = "去梳状滤镜预设、自定义字符串或 default"
+
+["handbrake.flag.no_decomb"]
+hash = "sha256-92a30ea42ec1ff5eeb76f73fbd8ae1df045a422b0e5915a62f8663357dd20f4d"
+other = "禁用预设中的去梳状滤镜"
+
+["handbrake.flag.detelecine"]
+hash = "sha256-cc842ea3300730b7ddad2eb15a6d9e346665641698eccad3db68931698b95b37"
+other = "Detelecine 滤镜自定义字符串或 default"
+
+["handbrake.flag.no_detelecine"]
+hash = "sha256-64fd53dc603c96602554c20e0ab1c9634079f032578b144fed3ec8348edfa09c"
+other = "禁用预设中的 Detelecine 滤镜"
+
+["handbrake.flag.hqdn3d"]
+hash = "sha256-be40288e0617529d19bbb6298575f9802dd58fe53fe7b737303ba239ba8abcad"
+other = "HQDN3D 降噪预设、自定义字符串或 default"
+
+["handbrake.flag.no_hqdn3d"]
+hash = "sha256-a32cbec5bfa9f4570da5df8f3272af3a702780f7792d69dd442c152b93b5be3b"
+other = "禁用预设中的 HQDN3D 滤镜"
+
+["handbrake.flag.nlmeans"]
+hash = "sha256-53e4c207b60e64b3f91a7a950f681526ff3e684a408684eb5b7c2d2aea80dc57"
+other = "NLMeans 降噪预设、自定义字符串或 default"
+
+["handbrake.flag.no_nlmeans"]
+hash = "sha256-fdceac9e95990fcef5e6d95943844375b8e9a1f6593432eb2060b052909c2957"
+other = "禁用预设中的 NLMeans 滤镜"
+
+["handbrake.flag.nlmeans_tune"]
+hash = "sha256-015db11e57a45f927f78088679fa042d88928f50e893ee3c66aa0e95580a5b1a"
+other = "NLMeans 预设的内容微调"
+
+["handbrake.flag.chroma_smooth"]
+hash = "sha256-dd0e33b7aa68b9f248f7400c36ce1e8dee7d200b06f6fbbf84f949239e09ee87"
+other = "色度平滑预设、自定义字符串或 default"
+
+["handbrake.flag.no_chroma_smooth"]
+hash = "sha256-526548b2fad6b24812d41f8e1d28ab4af3e801f38504218f70857729402ced88"
+other = "禁用预设中的色度平滑滤镜"
+
+["handbrake.flag.chroma_smooth_tune"]
+hash = "sha256-fd1d4bd39feaebea4c60009ca58711dde1b1df6cc1465f17b0e785b44d12c6a8"
+other = "色度平滑预设的微调设置"
+
+["handbrake.flag.unsharp"]
+hash = "sha256-9c15e145c78e3755ca29b4276016652726ca08ac228b51d5373b3427dd0d8286"
+other = "Unsharp 锐化预设、自定义字符串或 default"
+
+["handbrake.flag.no_unsharp"]
+hash = "sha256-56549f7d19159e6c0110dff32d467c3891f5f45e2551ff3769785d89c98a8d26"
+other = "禁用预设中的 Unsharp 滤镜"
+
+["handbrake.flag.unsharp_tune"]
+hash = "sha256-d72376cf7773d5140a465dccc50674b2dd84163f1112c86e33221e950e5df8f6"
+other = "Unsharp 预设的微调设置"
+
+["handbrake.flag.lapsharp"]
+hash = "sha256-9c6d078207d2bc69f72f4e1b58032f27a146243e7dc771829b1a9d859211fb5c"
+other = "Lapsharp 锐化预设、自定义字符串或 default"
+
+["handbrake.flag.no_lapsharp"]
+hash = "sha256-d889ad51dc0286b782aad3577c25072533c9ec69ac1ae96fc962f60b898ddc3a"
+other = "禁用预设中的 Lapsharp 滤镜"
+
+["handbrake.flag.lapsharp_tune"]
+hash = "sha256-8cff1870addbc121208d0aacb0175cbe17a3f56e0cae8a8d366d78147fb6ee97"
+other = "Lapsharp 预设的微调设置"
+
+["handbrake.flag.deblock"]
+hash = "sha256-352d31b97791da55f1029d449ca88bc45e100abac2cffba58878fffc14866639"
+other = "去块滤镜预设、自定义字符串或 default"
+
+["handbrake.flag.no_deblock"]
+hash = "sha256-31358b4d6a299f874bb9bdd06bc763a4b6f92a88bded12a01f68f4bb9dfa7d07"
+other = "禁用预设中的去块滤镜"
+
+["handbrake.flag.deblock_tune"]
+hash = "sha256-83cd1918193115885fe8bbf90ac96334ab60ab6f9548c6f091c071236a2b673f"
+other = "去块预设的微调设置"
+
+["handbrake.flag.rotate"]
+hash = "sha256-4c2f9ea6ae35ee490437f9cf9f2d6cbf7c2d33df16de3ab78de528190af76e16"
+other = "旋转和翻转规格，或 default"
+
+["handbrake.flag.pad"]
+hash = "sha256-81f4a8730230f18cb762ece5ab6f8b722e43add9320ed2b8a728d99cc988869c"
+other = "边框填充规格"
+
+["handbrake.flag.colorspace"]
+hash = "sha256-f23c5eedfcb5a23acc112ad3520436d5d006cb1b62cf2ed7082f392f1b432e2d"
+other = "色彩空间转换预设或自定义规格"
+
+["handbrake.flag.grayscale"]
+hash = "sha256-de2b9aec171ee1ab78c053c81df17973ef5d17ecaf79d1b3b5f1a917b51b01a9"
+other = "以灰度编码视频"
+
+["handbrake.flag.no_grayscale"]
+hash = "sha256-6b12b825a3caca356721a88120689ff76773a5523e64739bc310530eb6d4c3fb"
+other = "禁用预设中的灰度滤镜"
+
+["handbrake.flag.subtitle_lang_list"]
+hash = "sha256-af97f39fa4fa8f20b2aafb46cffdccd8a44464ae324e970d7af0340ce43e46fa"
+other = "以逗号分隔的 ISO 639-2 字幕语言列表"
+
+["handbrake.flag.all_subtitles"]
+hash = "sha256-5f9d8f3aa8bb3ccef9a15a2a136b6ba0575b889d2c7a0ffb83792f2bf6c874cf"
+other = "选择所有匹配语言列表的字幕轨道"
+
+["handbrake.flag.first_subtitle"]
+hash = "sha256-ce669ed4924ffde262bf3061438bfb653807d1d1b3ae4e86a082619832bc79af"
+other = "选择第一条匹配语言列表的字幕轨道"
+
+["handbrake.flag.subtitle"]
+hash = "sha256-4800f1e8a3b8f176e7ba77229851fcc225c62f8cd831362ddd88aa84c598caaa"
+other = "以逗号分隔的字幕轨道、scan 或 none"
+
+["handbrake.flag.keep_subname"]
+hash = "sha256-1b180302d65f64abcc126a876159ebedcd3a5040e7260927b234ea0e4fdb084c"
+other = "保留源字幕轨道名称"
+
+["handbrake.flag.no_keep_subname"]
+hash = "sha256-05770f273550f715f5286499c175bd5297c144e37c8bd1bef92a570b3e9ef03e"
+other = "禁用源字幕轨道名称直通"
+
+["handbrake.flag.subname"]
+hash = "sha256-a44cdc3579c2c5405faebd9ccc398da8e09b915c8807355c286fa484b257bb50"
+other = "以逗号分隔的字幕轨道名称"
+
+["handbrake.flag.subtitle_forced"]
+hash = "sha256-6f00539397fd4d492aa08d502a23531232ce7bc0cc17a8fda13e8c58bdd6ddfd"
+other = "以逗号分隔的强制字幕轨道索引，或 default"
+
+["handbrake.flag.subtitle_burned"]
+hash = "sha256-dc0b9c267cb8ed953bd6ad0e51e4534732cc57937a9dbda323cc7aa132eea2a3"
+other = "要烧录的字幕轨道索引、native、none 或 default"
+
+["handbrake.flag.subtitle_default"]
+hash = "sha256-77f27ca08fc1c2ebe020d6b12f6732a10b12d187ae68ff7b6e664e50ae05e2a5"
+other = "默认字幕轨道索引、none 或 default"
+
+["handbrake.flag.native_language"]
+hash = "sha256-61e72cc64529951ccc88e58848066e9775aa44c30c04c2fd22d761d0126f5c8d"
+other = "首选母语（ISO 639-2 代码）"
+
+["handbrake.flag.native_dub"]
+hash = "sha256-59857b3ce4e24128cfb440ff12761523d2222bce65855061480e316bce2bd1ea"
+other = "优先选择母语音频轨道而非字幕"
+
+["handbrake.flag.srt_file"]
+hash = "sha256-806fd32eba9247e8b615ce3b10ec00e667ffdaf1d3dd553e87841cd5079c22a8"
+other = "外部 SRT 字幕文件，可重复以指定更多文件"
+
+["handbrake.flag.srt_codeset"]
+hash = "sha256-607cfa9237da1c1b5c64bedc95def579f455cbe5bbc9eaa21e33030e2962744f"
+other = "以逗号分隔的 SRT 文件字符编码集"
+
+["handbrake.flag.srt_offset"]
+hash = "sha256-733bf260105b2fce1a02de626d50f3dcb1fd5ca79e4f37a400e31bc74452df92"
+other = "以逗号分隔的 SRT 时间偏移（毫秒）"
+
+["handbrake.flag.srt_lang"]
+hash = "sha256-9c264fa4015b7a67503fa54260ecbcb95280897b4d989a9205c07d930889723c"
+other = "以逗号分隔的 SRT 文件 ISO 639-2 语言代码"
+
+["handbrake.flag.srt_default"]
+hash = "sha256-78a2835eebe8b649e1e8d93c36fa1a983d318aa930eff03cd7fcda327ca67244"
+other = "要标记为默认的 SRT 轨道索引（从 1 开始），或 default"
+
+["handbrake.flag.srt_burn"]
+hash = "sha256-f96143656e2dc1e8dede4ede79c1e7b01e8f3f0e8cc4ba3d35cd0fb85493bcb6"
+other = "要烧录到视频中的 SRT 轨道索引（从 1 开始），或 default"
+
+["handbrake.flag.ssa_file"]
+hash = "sha256-dc283f1a2a5f24b8fe150dfbd3c4e11f27c3e022b720f76878948ea2daaaf5da"
+other = "外部 SSA 或 ASS 字幕文件，可重复以指定更多文件"
+
+["handbrake.flag.ssa_offset"]
+hash = "sha256-61c08573b05152a310d8cc17c32e3c0cac92bd25d77061ce2213a8700883e4a5"
+other = "以逗号分隔的 SSA 时间偏移（毫秒）"
+
+["handbrake.flag.ssa_lang"]
+hash = "sha256-0da89238d198c058d28f58008fd6d5b2c3838440204cc3d2d5ff3cc774b69e57"
+other = "以逗号分隔的 SSA 文件 ISO 639-2 语言代码"
+
+["handbrake.flag.ssa_default"]
+hash = "sha256-da6f5c592a4b944cfd472201d9d56a5371d07632973ba7ed6b8b77744f288662"
+other = "要标记为默认的 SSA 轨道索引（从 1 开始），或 default"
+
+["handbrake.flag.ssa_burn"]
+hash = "sha256-3f3399b1ef94d3d05264c9466fa864fba14f48308d8defb14652aa44111edbff"
+other = "要烧录到视频中的 SSA 轨道索引（从 1 开始），或 default"
+
+["handbrake.flag.enable_qsv_decoding"]
+hash = "sha256-3c34a4abe9b85c37514ffe3a5690ff973dc34a7f3fbbe7033c6f559c77f34144"
+other = "允许 Intel QSV 硬件视频解码"
+
+["handbrake.flag.disable_qsv_decoding"]
+hash = "sha256-0bdb7d616f5ca6be7830e34f2f920fd1f642dcbf444ef9803ebebde2cff4b6ff"
+other = "禁用 Intel QSV 硬件视频解码"
+
+["handbrake.flag.qsv_async_depth"]
+hash = "sha256-8f1ff73fab589cfaff47f8d549e0969642bc2bc68149b8856ec24cefda902050"
+other = "Intel QSV 异步流水线深度"
+
+["handbrake.flag.qsv_adapter"]
+hash = "sha256-860a03b3031dad7d1acf71461a5ad6c1c8493056f852e0e437cf3d2314ae9003"
+other = "Intel QSV 图形适配器索引"
+
+["handbrake.flag.force"]
+hash = "sha256-cc57868359b4989f066b9d39a54160293ef922ce29ca7ef92dfb651b6eca8f59"
+other = "确认覆盖现有输出文件"
+
+["handbrake.error.prerequisite"]
+hash = "sha256-8ebc96ceb3cae699e6b3b04d2fe3cc31a5a4365507364128e736e09d41345a7c"
+other = "未安装 HandBrakeCLI 或其不在 PATH 中。"
+
+["handbrake.hint.prerequisite"]
+hash = "sha256-d69619c78a903d162d582d5a50cf864411c80180acd580a3ee75974ce725324c"
+other = "请使用包管理器安装 HandBrakeCLI。"
+
+["handbrake.error.file"]
+hash = "sha256-c18b2b6d7452bb356037bf1d68012451b7247359a676936b88579322fd8957d0"
+other = "找不到 {{.Path}}。"
+
+["handbrake.hint.file"]
+hash = "sha256-590acda5ef3eb12eb3224a59f558eee912f7b7e9594439b5d2d296552638b6f2"
+other = "请确认文件存在并传入正确路径。"
+
+["handbrake.error.no_title"]
+hash = "sha256-abcdbbbb93b0db22797041ada5f8e05ab908627d1d371d351967bdf86bd59bb4"
+other = "HandBrakeCLI 在源中未找到有效标题。"
+
+["handbrake.hint.no_title"]
+hash = "sha256-cc4616a7b5a627f2fe888507f307b701a3a435756b97a735ae73e7ef22bd2d04"
+other = "请确认源为有效媒体，或调低 --min-duration。"
+
+["handbrake.error.invalid_preset"]
+hash = "sha256-4aca77ebf9512d17c0535a5cab4837414ec9c508b6d5536bd9d535a21870d2ba"
+other = "未找到该 HandBrake 预设。"
+
+["handbrake.hint.invalid_preset"]
+hash = "sha256-bc30c17ddeed0af515386235f1d6708ad63db89a3f09de985bf1e5ec9c55fdb0"
+other = "运行 ncly handbrake preset list 以查看区分大小写的准确预设名称。"
+
+["handbrake.error.preset_import"]
+hash = "sha256-c2a568547c011b92584494fa38d57a852903de08b1d92e5e12129f2403236138"
+other = "HandBrakeCLI 无法导入该预设文件。"
+
+["handbrake.hint.preset_import"]
+hash = "sha256-36a53475a70c2cee508604982d8523bfea984a896c6540232fa53f226c525399"
+other = "请提供有效的 HandBrake JSON 预设文件，或使用 ncly handbrake preset write 创建。"
+
+["handbrake.error.invalid_queue"]
+hash = "sha256-ae36a4aeef9b1e1dab6c14d07741a98994a6a172faf3d497789a0e8ce93aa649"
+other = "HandBrake 队列文件缺少必需字段或不是有效的 JSON。"
+
+["handbrake.hint.invalid_queue"]
+hash = "sha256-81cd1c7406d8850e083033b6ae6410b4f8deefe1ebdfc72c0d3d8d16cdedebd4"
+other = "请提供包含 Source.Path 和 Destination.File 的 HandBrake 队列任务对象 JSON 数组。"
+
+["handbrake.error.incompatible"]
+hash = "sha256-de7522c7ee6d8a06d4109f62b0538ff3892751e5f67cc7d0a4786403f9f77655"
+other = "所选 HandBrake 选项或编解码器与容器不兼容。"
+
+["handbrake.hint.incompatible"]
+hash = "sha256-475ef902de8ebe5d92ed883b346648d1b2dfd72488e12b4fdb6a81b6b74e7cc8"
+other = "请选择兼容的容器、编码器和变形选项组合。"
+
+["handbrake.error.hardware"]
+hash = "sha256-c76c2061756cd71257cc0b4940b28136b270046fe01466767f7f7c613361555e"
+other = "此主机上的硬件加速不可用。"
+
+["handbrake.hint.hardware"]
+hash = "sha256-440c2705c22d1975b30c7b39bcab0c0222493d3f680f6df562a3553239e2c588"
+other = "请使用软件编码器（例如 x264 或 x265_10bit），或检查主机 GPU 驱动访问权限。"
+
+["handbrake.error.encode"]
+hash = "sha256-73ad948bc1595f81f81fdfed65124ee54023a7215e4e249b6919c78c0a803c32"
+other = "HandBrakeCLI 未能完成编码。"
+
+["handbrake.hint.encode"]
+hash = "sha256-81881a52cd95f303c82ded646efd37b55fdff8ff52227177e46db8cc75bb0d40"
+other = "重试前请检查源媒体、编码器预设值和目标权限。"
+
+["handbrake.error.usage"]
+hash = "sha256-f80da399467911b3856a70f5e19b8bd5c91b212ee3d5f6d545bd386845e98b4d"
+other = "该 HandBrake 操作的参数或选项无效。"
+
+["handbrake.error.usage_detail"]
+hash = "sha256-0c903d83deb4920f8dfbc9ac777148e68b2df6a94dbf9a159b24343aabc9cb51"
+other = "无效的 HandBrake 参数：{{.Detail}}"
+
+["handbrake.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} 的值无效。"
+
+["handbrake.hint.usage"]
+hash = "sha256-7c63d74b2931e66535adfe075b77e7469d9322c22e4ac4032ee2e9dc913a9856"
+other = "运行 ncly describe {{.Command}} 以查看有效参数和选项。"
+
+["handbrake.error.runtime"]
+hash = "sha256-edcab29038e54091da1b4d09b382022b59ed498588c8d187c26b584433e9a681"
+other = "HandBrake 操作未能完成。"
+
+["handbrake.hint.runtime"]
+hash = "sha256-6d644c5554352be806809ddb765758659ac9711c2359e17b84cebaaab7825f8b"
+other = "再次运行该操作前，请先检查输入和目标路径。"
+
+["handbrake.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "请为 {{.Field}} 提供值。"
+
+["handbrake.hint.integer"]
+hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
+other = "请为 {{.Field}} 提供整数。"
+
+["handbrake.hint.number"]
+hash = "sha256-35862a130a2090ce911a61662117fe810ce3db1282be59e9ab80d42c2c68ba8d"
+other = "请为 {{.Field}} 提供有限数值。"
+
+["handbrake.hint.positive"]
+hash = "sha256-8d42939444d47df74d2668dae77e46e8164c6bd262eb458a5272375c57c746ce"
+other = "请为 {{.Field}} 提供不小于 1 的整数。"
+
+["handbrake.hint.non_negative"]
+hash = "sha256-229daaef5c9a40e08554f2834800b54740dab661905c13911dcdc36f5cb4d45a"
+other = "请为 {{.Field}} 提供不小于 0 的整数。"
+
+["handbrake.hint.range"]
+hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
+other = "请为 {{.Field}} 提供 {{.Min}} 到 {{.Max}} 之间的值。"
+
+["handbrake.hint.choices"]
+hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
+other = "请为 {{.Field}} 选择以下值之一：{{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["handbrake.hint.nul"]
+hash = "sha256-7757c3a12ed5875faaa50edf6123e78ca756a8931e51209fcaae4dbae65b80d8"
+other = "请使用不含 NUL 字节的参数和选项。"
+
+["handbrake.hint.input_source"]
+hash = "sha256-a2ac91f9fe155fbed7878901061fa119facef9c737b2b35f11ca04ee28bcfc54"
+other = "请为 {{.Field}} 提供可读媒体文件或光盘文件夹的路径。"
+
+["handbrake.hint.regular"]
+hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
+other = "请为 {{.Field}} 提供可读常规文件的路径。"
+
+["handbrake.hint.output_file"]
+hash = "sha256-bac81b01fc46cbd5d996410a7992ea45a73ec63ceba0791a49ad5c70db61c7a6"
+other = "请为 {{.Field}} 选择本地常规文件路径。"
+
+["handbrake.hint.output_directory"]
+hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
+other = "请在已存在且可访问的目录中选择输出路径。"
+
+["handbrake.hint.same_path"]
+hash = "sha256-77fda14ada00c53cd6367550a4756811660701a7d48f50eeeab53e2c7da19742"
+other = "请选择与输入路径不同的输出路径。"
+
+["handbrake.hint.queue_conflict"]
+hash = "sha256-6de52763fdf1c7be9fbdea12890ca3a1534e74761c8c78a0775c647b4066596a"
+other = "请为每个队列任务指定互不相同且不与任何任务输入重复的输出路径。"
+
+["handbrake.hint.encoder_tune_none"]
+hash = "sha256-367d8f0b934938e507f3a4864ecc45ebfbad80fd03b10d2a9af6eb3a6f37cd01"
+other = "使用默认微调时请省略 --encoder-tune，或从 ncly handbrake encoder tunes 中选择有效微调。"
+
+["handbrake.hint.encoder"]
+hash = "sha256-9682bfb5f549ac3b43fbd7a0408184075965540e4a365421992002094001a2ef"
+other = "请使用 ncly describe handbrake encode 列出的受支持视频编码器。"
+
+["handbrake.hint.format"]
+hash = "sha256-cdc0443b6f42b85be3506655ecbcf809446cde6a0ba0c43043ddf0c72410698f"
+other = "请为 --format 选择 av_mp4、av_mov、av_mkv 或 av_webm。"
+
+["handbrake.hint.aencoder"]
+hash = "sha256-534564cd271100535c1ba584f192ee0c71f79e40bd28e7f1748bfe614fe634c2"
+other = "请使用受支持的音频编码器或 copy:<codec> 值。"
+
+["handbrake.hint.chapters"]
+hash = "sha256-a091ecccc47dc2aadae77525378edba54aa41856c41c158e09a59ca2ab2c7f43"
+other = "请为 --chapters 传入从 1 开始的章节编号或起止范围，例如 1-3。"
+
+["handbrake.hint.previews"]
+hash = "sha256-5d483c1bf4ad69367754c16cfbb9c61e162afbce11a5c6b852e99c91368dc10e"
+other = "请以 count:0 或 count:1 格式传入 --previews，例如 10:0。"
+
+["handbrake.hint.time_offset"]
+hash = "sha256-fd84c3b7ffd43b757d5f07030d014c5a7db86352cd1f7a560a45d8524e855680"
+other = "请使用带非负整数的 seconds:N、frames:N 或 pts:N。"
+
+["handbrake.hint.time_unit_match"]
+hash = "sha256-23503c5b0cdc7fadc96ef065bb855218108e5b2ca42cdc63383ff6554c8ff46b"
+other = "请为 --start-at 和 --stop-at 使用相同的单位（seconds、frames 或 pts）。"
+
+["handbrake.hint.crop"]
+hash = "sha256-4f5ac5c9cda8d533fc816764f090ab7d59ef28f23bae86bbaf3c360c7d144d69"
+other = "请以四个非负整数 top:bottom:left:right 格式传入 --crop。"
+
+["handbrake.hint.pixel_aspect"]
+hash = "sha256-d8b8518b24358b9330af1cb009288f3c1ed836056215339a7bc1b0e35a9cf78d"
+other = "请以正整数 x:y 格式传入 --pixel-aspect，例如 1:1。"
+
+["handbrake.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "是否覆盖现有输出文件？"
+
+["handbrake.confirm.required"]
+hash = "sha256-014988ff802df2e291544dd87449349248bb09b66a73d08c38ec90532a387039"
+other = "目标文件已存在，覆盖前需要确认。"
+
+["handbrake.confirm.declined"]
+hash = "sha256-9ab36dc318dbcbd4e316335e1b3865900eeb0c3bebfa0e8588c862601220f2ac"
+other = "已在覆盖输出文件前取消操作。"
+
+["handbrake.confirm.hint"]
+hash = "sha256-441fe7e30843bb571f76f67f2be4c1348949da76d35e3ec10cbbff68e3caa59c"
+other = "传入 --force 以覆盖现有输出文件。"
+
+["handbrake.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "输出"
+
+["handbrake.pending.execute"]
+hash = "sha256-48b986f60666857815326331b2dc094c7403258165a001e3b74ff98e75b11c71"
+other = "HandBrakeCLI 将运行并写入输出文件。"
+
+["handbrake.pending.link"]
+hash = "sha256-f00a401a435329f9c4f64d45470fa5f1c93993fd282ec9c672183015e021f34d"
+other = "文件系统必须允许创建硬链接，以发布新预设而不覆盖其他文件。"
+
+["handbrake.pending.rename"]
+hash = "sha256-9aa3530b280ada8cbc94cef7a7729b997b794897db1ca323e66e24fca54fb6d8"
+other = "文件系统必须允许重命名，以替换现有预设。"
+
+["handbrake.pending.confirm"]
+hash = "sha256-743f2af99a8ed1da774f10881ae45c6fdce5086a6a7992208d6f6d2a71c27b2a"
+other = "覆盖现有目标文件需要 --force 或确认。"
+
+["handbrake.text.planned"]
+hash = "sha256-95c5b924619d7855ac50e67f9b58708cc0a4d145c8a7069af8b9d513923e5a59"
+other = "计划输出：{{.Path}}"
+
+["handbrake.text.wrote"]
+hash = "sha256-809bd056b3733913c942e5a9cc4abc218c3cef861b4c34ff96fbfb2614dea5af"
+other = "已写入 {{.Path}}（{{.Bytes}} 字节）"
+
+["handbrake.text.scan_title"]
+hash = "sha256-09f11da9ecf4ad67ea2df461582a3e0d60dfc717034e240e010f403ece02843b"
+other = "标题 {{.Index}}：{{.Name}}（{{.Width}}x{{.Height}}，{{.Duration}} 秒，{{.Codec}}）"
+
+["handbrake.text.preset"]
+hash = "sha256-4618998739db001ce9cc6bb8fe82a285aaaacd5efe124c5840cb548c0db2322c"
+other = "{{.Category}}{{.Name}}"
+
+["handbrake.text.exported"]
+hash = "sha256-5b0a513ee61014a3e357cc3d94eb230e3bfe7b5d92aab18615ad7a4753f35ce2"
+other = "已导出预设 {{.Name}}"
+
+["handbrake.text.queue_done"]
+hash = "sha256-ac99dda77dc3be4b051264a9331a717011657f84d95fd5fbc2d32ae3b2470cba"
+other = "已完成队列 {{.Queue}}（{{.Count}} 个输出）"

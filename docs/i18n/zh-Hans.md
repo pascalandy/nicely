@@ -119,3 +119,45 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | sidecar | `附属文件` | Sibling subtitle or metadata file |
 | transcript | `转录文本` | |
 | page | `页` | |
+
+## Additional domain terms
+
+| English | `zh-Hans` | Note |
+|---|---|---|
+| agent | `智能体` | AI agent; distinct from `提供程序` |
+| item | `条目` | Run or batch item; avoids `项目` |
+| symlink | `符号链接` | POSIX symbolic link |
+| frontmatter | `前置元数据` | YAML block in `SKILL.md` |
+| reasoning effort | `推理强度` | `agent` provider `--effort` |
+| subtitle provider | `字幕提供方` | External subtitle service in `subliminal` |
+| metadata refiner | `元数据优化器` | `subliminal` metadata backend |
+| page segmentation mode | `页面分割模式` | `tesseract` `--psm` |
+| dictionary | `字典` | `zstd` dictionary and PDF info dictionary |
+| benchmark | `基准测试` | `zstd` and `ffmpeg` |
+| linearization | `线性化` | `qpdf` progressive PDF layout |
+| cross-reference | `交叉引用` | `qpdf` xref table and streams |
+| annotation | `批注` | PDF annotation in `qpdf` |
+| flatten | `拼合` | PDF annotations, forms, or rotation |
+| stamp | `印章` | PDF overlay or underlay source |
+| muxer / demuxer | `复用器` / `解复用器` | `mpv` and `ffmpeg` |
+| remux | `重封装` | `ffmpeg` stream copy across containers |
+| filtergraph | `滤镜图` | `ffmpeg` media filter chain |
+| bitstream filter | `比特流过滤器` | `ffmpeg` coded-stream filter |
+| codec profile | `配置档` | Video codec profile; distinct from `配置文件` |
+| mpv profile | `配置方案` | Built-in `mpv` `--profile` |
+| tune | `微调` | `handbrake` encoder or filter tune |
+| deinterlace | `去隔行` | `handbrake` video filter |
+| denoise | `降噪` | `handbrake` video filter |
+| anamorphic | `变形` | `handbrake` pixel aspect mode |
+| mixdown | `混缩` | `handbrake` audio channel mixdown |
+| passthrough | `直通` | `handbrake` stream or metadata copy |
+| timeline | `时间线` | `autoeditor` edit timeline |
+| clip | `片段` | `autoeditor`, `editly`, and `ffmpeg` |
+| transition | `转场` | `autoeditor` and `editly` |
+| layer | `图层` | `avifenc` and `editly` |
+| bit depth | `位深` | `avifenc` and `mpv` |
+| chroma subsampling | `色度子采样` | `mpv` and video encoders |
+| colorspace | `色彩空间` | `mpv` and `handbrake` |
+| two-pass / multi-pass | `两遍编码` / `多遍编码` | `ffmpeg` and `handbrake` |
+| disposition | `流属性` | `ffmpeg` stream disposition |
+| time base | `时间基` | `ffmpeg` and `autoeditor` |

@@ -1,0 +1,215 @@
+["ghostscript.summary"]
+hash = "sha256-8e949cf27d0e0894bc674994f469066e32616cebae189f8069f2c1881607f6ee"
+other = "使用 Ghostscript 渲染页面、重写 PDF 或 PostScript 文件、提取文本和验证文档"
+
+["ghostscript.command.render_page"]
+hash = "sha256-2037e349156b4d4696f98b67c4172c2d3c7ebd38334dce76be93c3c6077a252d"
+other = "将本地 PDF 或 PostScript 文件的单页渲染为 PNG 或 JPEG 图像"
+
+["ghostscript.command.rewrite_pdf"]
+hash = "sha256-2c8204ef353a4488641e881683ff3929d1836ebb0fc18cb603ce47dd4830f75a"
+other = "使用 Ghostscript 设置预设将本地 PDF 或 PostScript 文件重写为 PDF"
+
+["ghostscript.command.extract_text"]
+hash = "sha256-bd14c11f2b116ee853d25b88d53891e258d4a17d65271473cbb45ccb1783bb73"
+other = "将本地 PDF 或 PostScript 文件的文本提取到 UTF-8 文本文件"
+
+["ghostscript.command.validate_document"]
+hash = "sha256-5c893c1e53fe87dea11f4b5a876192defd041116e7253e33a906bf42b319242b"
+other = "检查本地 PDF 或 PostScript 文件能否在 Ghostscript 中无错打开和渲染"
+
+["ghostscript.arg.input"]
+hash = "sha256-08a4a1299ad4484b94fb420fe0cc186e340b840d38773bfd72ad788110b1158c"
+other = "要读取的本地 PDF 或 PostScript 文件路径"
+
+["ghostscript.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "新建或替换的本地输出文件路径"
+
+["ghostscript.flag.format"]
+hash = "sha256-4387cd601497ea1992a328ec666a76df564262f9b2f175a5ce647cd13f0330de"
+other = "页面图像格式：png 或 jpeg"
+
+["ghostscript.flag.page"]
+hash = "sha256-d22cae3c0631f0cb9b22429bcd14ff8ffe5fc8d0642cc6d425a0c0664eacd170"
+other = "要渲染的页码，从 1 开始计数"
+
+["ghostscript.flag.resolution"]
+hash = "sha256-974db260ff7b1a7863182814f2e7639226022ac49bc55e26cfaddef2aff0c984"
+other = "分辨率（DPI，即每英寸点数），范围为 1 到 1200"
+
+["ghostscript.flag.settings"]
+hash = "sha256-930e53390468cb49a96a6dc4059155a1a4fa6ec46d4b64c098e0050b30409f8e"
+other = "PDF 预设：default、screen、ebook、printer 或 prepress"
+
+["ghostscript.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "直接替换现有输出文件而不询问"
+
+["ghostscript.text.render_done"]
+hash = "sha256-cc57a8fbbe55f9c414cbb5a34afa1464433cdcde552deb2386edc6d7844cdeb6"
+other = "已将 {{.Input}} 渲染为 {{.Output}}（{{.Size}}）。"
+
+["ghostscript.text.render_dry_run"]
+hash = "sha256-6f15c28b167dadb035e0444244e4664427231d2634073d47074d45afad4471e2"
+other = "将把 {{.Input}} 渲染为 {{.Output}}。"
+
+["ghostscript.text.rewrite_done"]
+hash = "sha256-49aafcbad74cda90a25a60327cc30003ce1736db5a0f6cf901e3dc69384aef27"
+other = "已将 {{.Input}} 重写为 {{.Output}}（{{.Size}}）。"
+
+["ghostscript.text.rewrite_dry_run"]
+hash = "sha256-b928fb7e53854a285b3eb2e8c6ef32118af02c69ebfdd0c9f71ddb85ee3b9eea"
+other = "将把 {{.Input}} 重写为 {{.Output}}。"
+
+["ghostscript.text.extract_done"]
+hash = "sha256-cda1e9e4501b69414389562c68446578c6e6fd4bc3c5557a5ed8a606ef0e010f"
+other = "已从 {{.Input}} 提取文本至 {{.Output}}（{{.Size}}）。"
+
+["ghostscript.text.extract_dry_run"]
+hash = "sha256-3e3492f05ecd7741f964eaa30f0c25a3c0e3dec54febe17ae270b6970590a63a"
+other = "将从 {{.Input}} 提取文本至 {{.Output}}。"
+
+["ghostscript.text.validate_ok"]
+hash = "sha256-b2b27eb38dd2d488090e14bfa3602b7dc16a17355373bae745ff3270b276b039"
+other = "{{.Input}} 可在 Ghostscript 中无错打开和渲染。"
+
+["ghostscript.error.file_not_found"]
+hash = "sha256-d1f7e7d29dec7009196189c4433e823328b5795ce1c847e8ec1b9444e4a733fc"
+other = "输入文件 {{.Path}} 不存在。"
+
+["ghostscript.hint.file_not_found"]
+hash = "sha256-a583dc972afa3a8779597eb3fccee7ca4579727899d653d019c9fcdab1933dd6"
+other = "请检查输入文件的路径。"
+
+["ghostscript.error.permission_denied"]
+hash = "sha256-b35593634e2a9466ea4c23259634d83607e76ba480d54d6a45ac76d9bde67e76"
+other = "无权访问 {{.Path}}。"
+
+["ghostscript.hint.permission_denied"]
+hash = "sha256-cd11e540f34edc17aad692afbfea882920d28c0489f1c41bb7c39c4ce40a58a8"
+other = "请确保输入文件可读且输出文件夹可写。"
+
+["ghostscript.error.input_invalid"]
+hash = "sha256-216ba78064cdd89cd9047f7bc42767b489ebfb3cbd491f9a73b449e95c1c3e69"
+other = "{{.Path}} 不是 Ghostscript 可读取的 PDF 或 PostScript 文档。"
+
+["ghostscript.hint.input_invalid"]
+hash = "sha256-80f098513490831bfa04867511d3830bc4791f7bfd56c7569ab17600dcbdb7f8"
+other = "请使用可在 Ghostscript 中打开的 PDF 或 PostScript 文件。"
+
+["ghostscript.error.page_out_of_range"]
+hash = "sha256-cfa88a79858fec0e374c4751e3acefc2b4075bcc5894cec6c4669531a55bfcd8"
+other = "{{.Path}} 中不存在第 {{.Page}} 页。"
+
+["ghostscript.hint.page_out_of_range"]
+hash = "sha256-3a5617ca8484a4de75cb3c7f45f834d7f49bc36ef30bbfadbb37efda28ddd71e"
+other = "请选择文档中存在的页码。"
+
+["ghostscript.error.output_unwritable"]
+hash = "sha256-2ce1e068ac87810a41fce795d7a1ed780514dd338bff52f2b3b25976bf2b4606"
+other = "Ghostscript 无法写入 {{.Path}}。"
+
+["ghostscript.hint.output_unwritable"]
+hash = "sha256-d646b4f7e44b5e50a30064f718bdcf41a60c3e74b4e96284a9e0863ce510a8cc"
+other = "请在已存在且可写的文件夹中选择输出路径。"
+
+["ghostscript.error.output_invalid"]
+hash = "sha256-a4a945462c546f5968d0d95e43d95ca80b667a3bb8fc65529fafdb4d2d6b0d42"
+other = "Ghostscript 写入的文件未通过格式检查：{{.Path}}。"
+
+["ghostscript.hint.output_invalid"]
+hash = "sha256-3663b31ac19a25b94041b476bed5dc9616e445f205c77971e831bca22f8fb442"
+other = "未发布任何文件。请重新运行该命令，如果问题重复出现请报告该输入文件。"
+
+["ghostscript.error.empty_output"]
+hash = "sha256-01fea070c221e1662d7266a7f1817c89cb2f69ca0ff1c4aaff02ef868854c1fd"
+other = "Ghostscript 未在 {{.Path}} 中找到可写入的文本。"
+
+["ghostscript.hint.empty_output"]
+hash = "sha256-03479cdf0dcb3d9943e902bc4b9aa168a35ed229f91e52e5bab7c1d64aca4580"
+other = "该文档没有可供 Ghostscript 提取的文本，因此未写入任何文件。"
+
+["ghostscript.error.output_conflict"]
+hash = "sha256-a2bc0ac5cfc9e47c1fd44ff17db77b406f127431c898cf9cf488b7163714eaee"
+other = "写入期间输出文件 {{.Path}} 发生更改。"
+
+["ghostscript.hint.output_conflict"]
+hash = "sha256-6a9b546196d13586ec0f8d2ec2773fda3df21bc038720266f6ceb40cec1a58e8"
+other = "使用相同目标路径重新运行该命令。"
+
+["ghostscript.error.usage"]
+hash = "sha256-bcefdeb4df579fb0ec67870fed451a598ae68a6a9ff4b8e618c3acc8b5669a9f"
+other = "无效参数：{{.Detail}}。"
+
+["ghostscript.error.invalid_flag"]
+hash = "sha256-caec8985aff5db25da8309181d2dd9304bf63e42b1e0e0999aa0c29245763061"
+other = "无效的 {{.Flag}} 值。"
+
+["ghostscript.error.unsupported_format"]
+hash = "sha256-b0b11a1f20f5f3ee3c96e620ea3ca9cfb089ad0b4d79f568cf33e2725fa95535"
+other = "不支持的格式：{{.Value}}。"
+
+["ghostscript.error.unknown_settings"]
+hash = "sha256-32986655eee2aa409e83dd248d1e44c0aab3286c742467841896afeb824ade44"
+other = "未知的 PDF 预设：{{.Value}}。"
+
+["ghostscript.error.invalid_page"]
+hash = "sha256-2f5408d226f687440c73770430ea4a55ddef4ae803ce10e17ce37606b5544b54"
+other = "页码必须至少为 1。"
+
+["ghostscript.error.invalid_resolution"]
+hash = "sha256-561ce89af373dccfb5e8fbb1cc47e8cfe6d8b43ff72c6c06f87a4e713a635528"
+other = "分辨率必须为 1 到 1200 DPI。"
+
+["ghostscript.error.output_percent"]
+hash = "sha256-68a8d117c98209ec67281d3aafa6708a4c71172b8c60ae10b547637f096cd6dd"
+other = "Ghostscript 会将输出文件名中的 % 解释为页码模式。"
+
+["ghostscript.error.input_not_regular"]
+hash = "sha256-58fd8cff73ef2941ac0fbe649c28a18ebbb966b4a57cc500caa8d20ef907ddf4"
+other = "输入路径必须是常规文件。"
+
+["ghostscript.error.same_path"]
+hash = "sha256-d66fe5b85c7dfac914bb201e9cfbb25c0a6992d1da4e30f2a76c02eb58e7eb00"
+other = "输入路径与输出路径指向同一个文件。"
+
+["ghostscript.error.output_parent_missing"]
+hash = "sha256-0a6958e957460933278d4f92ab53377065c79777292fbc30a9ee9d3cb3d946ef"
+other = "输出文件的父目录不存在。"
+
+["ghostscript.error.output_path_invalid"]
+hash = "sha256-dff5bf7ba71f12168372c77a5fa0021c79f60cc5683e0560feeba26e04136fa8"
+other = "输出路径必须是位于已存在目录中的常规文件。"
+
+["ghostscript.hint.input"]
+hash = "sha256-667fc9ce334c67a2dcc09fb7afa0e809ca4a2b6f50562458a2ebada12c9fe15a"
+other = "请检查输入路径和参数。"
+
+["ghostscript.hint.output"]
+hash = "sha256-cfb5eab0f4adbfb6e69e6f6428e353d7bfa5ea59bf1a3f459dfbf12c346ec32c"
+other = "请在已存在的文件夹中选择不含 % 符号的输出路径。"
+
+["ghostscript.hint.page"]
+hash = "sha256-2fefbf9d9e853a10de7c85d4aed10c487bf732eeef58063a3d36e7b19b47b90e"
+other = "请使用不小于 1 的整数页码。"
+
+["ghostscript.hint.resolution"]
+hash = "sha256-342ed567e66f319d76e6cf3b38c4c14230c77476e95c9af9126c799fdf14023d"
+other = "请使用 1 到 1200 DPI 之间的分辨率。"
+
+["ghostscript.hint.settings"]
+hash = "sha256-d16197904c1f44bcd3df29290b499f766e1f70cf5b6bbc7e378246bfdf1129ed"
+other = "请使用 default、screen、ebook、printer 或 prepress 之一。"
+
+["ghostscript.hint.format"]
+hash = "sha256-e54b0d808f4fabd5424195cfa5b0137d62b239c11b5c51e3b5025d8aa60a2d6c"
+other = "请使用 png 或 jpeg。"
+
+["ghostscript.error.runtime"]
+hash = "sha256-d04d00f0dda8e7d1e453e90059104b5daf08326baf5038d275bc1797d00d9223"
+other = "Ghostscript 执行失败。"
+
+["ghostscript.hint.runtime"]
+hash = "sha256-d488910ea5bb096f13d921ca0e48bd8e611933343d2f1b79038e0ae2c1659328"
+other = "请检查输入文件和 Ghostscript 版本，然后重试。"

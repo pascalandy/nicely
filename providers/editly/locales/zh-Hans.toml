@@ -1,0 +1,455 @@
+["editly.summary"]
+hash = "sha256-7e594645198c7c16959ecc8415466abde926e3f25d8643f4de2cb62efdc4f528"
+other = "使用 editly 合成并渲染视频或动态 GIF"
+
+["editly.command.compose"]
+hash = "sha256-490e688d47dc0adfa24c2f10706426c912047c6db34499d6c2901d6354a4d605"
+other = "由视频、图像和标题片段构建视频或 GIF"
+
+["editly.command.render"]
+hash = "sha256-d2db5c1a3cf8c58f664f84d73ebe89802f69402cd1aceab67968cdb03aa74edf"
+other = "根据 JSON 或 JSON5 编辑规格渲染视频或 GIF"
+
+["editly.command.status"]
+hash = "sha256-6903c087ff8a2d70f3fe14bb2927c3ef87bf7285c674894d0a87535ee824c8d9"
+other = "检查 editly 所需的 Linux 显示环境和无头 xvfb-run 就绪状态"
+
+["editly.arg.clip"]
+hash = "sha256-28d6a64252bb544b70cc3ada592abb0c5534627adfd4c81a8e7c7be5fa092dd9"
+other = "视频路径、图像路径、title:<text> 画面或远程图像 URL"
+
+["editly.arg.spec"]
+hash = "sha256-8e6daa5a091dd03dbdba68a9c618cf58046c8a140a97b32e2ef590f101c1b3ce"
+other = "JSON 或 JSON5 editly 规格文件路径"
+
+["editly.flag.output"]
+hash = "sha256-ba8da360a27b43940e0fa09e601ddc8bf3a908e9d6a4bc514160d29bb6bab386"
+other = "输出视频或 GIF 路径（默认为 ./editly-out.mp4）"
+
+["editly.flag.render_output"]
+hash = "sha256-b73e53b34ab9e99c7c98489dbd064832a32a0c81ff436438666cad6496620338"
+other = "使用目标视频或 GIF 文件覆盖规格中的 outPath"
+
+["editly.flag.force"]
+hash = "sha256-567a0f9d7cabf8f501649c6bed40ea5e726bcf31187fbee4ca4e96f30b6bd6cf"
+other = "直接覆盖现有输出文件而不询问"
+
+["editly.flag.transition_name"]
+hash = "sha256-878192bd72b227886081a656a069429ceb5236ecb000779ae5d795d77bcbe254"
+other = "片段之间的默认转场着色器名称（例如 fade 或 random）"
+
+["editly.flag.transition_duration"]
+hash = "sha256-c89b765b771e8fbee461b9cff0b65233c3928d7da58143f3cd2e26a141f8666c"
+other = "默认转场重叠时长（秒，必须大于 0）"
+
+["editly.flag.clip_duration"]
+hash = "sha256-8317e967f00f3df59ec35de56a2d99b810e1da12737470346342b98b68037d47"
+other = "图像和标题画面的默认片段时长（秒）"
+
+["editly.flag.width"]
+hash = "sha256-154b690a50e91f0e2a6d6e44a78a2975d89d8f32d1cfbab2e0cccff66f2ead23"
+other = "输出视频宽度（像素）"
+
+["editly.flag.height"]
+hash = "sha256-47baa6e1975e2b0fccebcd86a2eca9482e2b943c014a5fd8bc9aa76fda740a6d"
+other = "输出视频高度（像素）"
+
+["editly.flag.fps"]
+hash = "sha256-d838e40da45c1e48ef774ff6916a8739774a697f5ce19286d2009c7b537e2945"
+other = "输出帧率（帧/秒）"
+
+["editly.flag.font_path"]
+hash = "sha256-ca02c2e55fa652a9425805cb56934dea7c0bfc78cd0d09181c4ef8ccf60f799f"
+other = "文本图层的默认 TrueType 字体文件（.ttf）"
+
+["editly.flag.audio_file_path"]
+hash = "sha256-4b7f98aff67ea09237028f5dba3f0d7a76f5581d1c20e9142b571cf7426c65c9"
+other = "背景音频轨道路径或 URL"
+
+["editly.flag.loop_audio"]
+hash = "sha256-42969e24fb6b878f4ed71c24897af6f07b0e21944372a9611373fac1e28d78dc"
+other = "背景音频轨道短于视频时循环播放"
+
+["editly.flag.keep_source_audio"]
+hash = "sha256-929e76cccd1f68788d7943108749e2d94e9ebddd6fa0ae51ac4edc5713f3d3a7"
+other = "保留输入视频片段中的音频轨道"
+
+["editly.flag.output_volume"]
+hash = "sha256-9e81e6343a703c8119c217e908aa3240c782a4f5d52823daecd09df314ff5a85"
+other = "以倍率或 dB 值调整混音后的输出音量"
+
+["editly.flag.allow_remote_requests"]
+hash = "sha256-314a8072062bc008349897a2b07b750309ebe57f499575ad899705a115f298d1"
+other = "允许在片段和规格中使用 http 和 https 媒体 URL"
+
+["editly.flag.fast"]
+hash = "sha256-64b4196b15f4e93db14de11d6681792a3366329825b0f5c8f91c373c10243ab2"
+other = "快速渲染低分辨率 15fps 预览"
+
+["editly.flag.editly_verbose"]
+hash = "sha256-f7233d056eb498c3be1eb8992dc45660ace01718af9725c92b29c7e4f0d7f5f2"
+other = "在结果中包含详细的 editly 渲染日志"
+
+["editly.flag.timeout"]
+hash = "sha256-86fa8b1f5968b808591200436fc58efb0598d702887013a84c8b6fb93a37a5e9"
+other = "渲染的最长执行时间（例如 30s 或 5m）"
+
+["editly.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "是否覆盖现有输出文件？"
+
+["editly.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "输出"
+
+["editly.confirm.resolved_output"]
+hash = "sha256-ed6fa0a27c3a389a9c2f9485ae51fe1be0653f312c4c20c0a27ab11cf5c7a4df"
+other = "目标"
+
+["editly.confirm.required"]
+hash = "sha256-bb8df4850b6281e1e554245a196bc41c10085265205eabb8a07634b1ef1dc05a"
+other = "输出文件已存在，覆盖前需要确认。"
+
+["editly.confirm.declined"]
+hash = "sha256-cf312d50bf2ab3f09ea79ee6f2a539aac02d73d13180c19e105b56746774e01b"
+other = "已取消覆盖；输出文件保持不变。"
+
+["editly.confirm.hint"]
+hash = "sha256-94ee1317f55887af394227a93a7879ce45cf0217e345bb93164ffc05b5a143a7"
+other = "使用 --force 重新运行以覆盖现有文件，或选择新的 --output 路径。"
+
+["editly.pending.execute"]
+hash = "sha256-d2cdd2bdd95ca1c81a6e72f100a0b0457a082a80163d326e2e305a1dcf682f5f"
+other = "不带 --dry-run 运行时，editly 将渲染输出文件。"
+
+["editly.pending.confirm"]
+hash = "sha256-4e30e048b8afe08ebe523bf76e81e939cab0fad7ca1a8e2fafc2f1133743540f"
+other = "除非传入 --force，否则需要确认覆盖。"
+
+["editly.pending.remote"]
+hash = "sha256-b9070907277dc925c63883681fc2e76b99f71efc887c357257125e433d2f79c4"
+other = "执行期间将通过网络获取远程媒体 URL。"
+
+["editly.text.planned"]
+hash = "sha256-4d9c48da7bbc0e78fff775b43fed5d67628097bd28ebff28ee0ea22bc491c12f"
+other = "计划输出：{{.Path}}（{{.Format}}）"
+
+["editly.text.rendered"]
+hash = "sha256-cb77e93fece01bd044a0838cdb44322be4c6d32aa886457e68d2f3d104fddd7d"
+other = "已渲染 {{.Path}}（{{.Width}}x{{.Height}}，{{.FPS}} fps，{{.Size}} 字节）"
+
+["editly.status.pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "通过"
+
+["editly.status.fail"]
+hash = "sha256-3f8b995f5e2d5dbf45320adfd08d9f907a0c3965753e25e658536bc2184f51a4"
+other = "失败"
+
+["editly.status.display_non_linux"]
+hash = "sha256-fb604450b11a4a33a01a09ef321fff80745c87e8e5cbe754032bbbd2247bad43"
+other = "此平台不需要无头 X 显示包装器。"
+
+["editly.status.display_set"]
+hash = "sha256-66b876abbd9b3ae3b3cbd73186f2c1e6cf2a6e2cc3c3c75455b6d78ed9412ee3"
+other = "已在 DISPLAY 中配置 X 显示。"
+
+["editly.status.xvfb_found"]
+hash = "sha256-aaf91f49d997b26608b4773dc87bf33a0f1323e2f41e7965ab7996231f07f0ef"
+other = "无头显示包装器 xvfb-run 可用。"
+
+["editly.status.xvfb_missing"]
+hash = "sha256-a745029780dff3036e607dabbc0a3fbc3f10327a01ff451d80c6a83ce6976feb"
+other = "未设置 DISPLAY 且 PATH 中缺少 xvfb-run。"
+
+["editly.error.prerequisite"]
+hash = "sha256-74d7c30e1b161c8868bf824cd2fd3746f43e575c3935e5fd211924c1e5229a45"
+other = "必需程序 {{.Program}} 缺失或低于版本 {{.Version}}。"
+
+["editly.hint.prerequisite"]
+hash = "sha256-450ededc73c6852388a4cb13260c591a9df039ca1a8b2d21961fefab55b8e999"
+other = "安装 {{.Program}} {{.Version}} 或更高版本（例如：pnpm add -g editly）并将其加入 PATH。"
+
+["editly.hint.xvfb"]
+hash = "sha256-7efec225c872002e0a62a7e213f3d068044d78f475d29c83bf3248bfe338f1c9"
+other = "设置 DISPLAY 或安装 xvfb-run（例如：sudo pacman -S xorg-server-xvfb 或 sudo apt install -y xvfb）。"
+
+["editly.error.file"]
+hash = "sha256-8e3323035da176623b26b3b594eeace8159fd9719dc45781cf10f92fe3243715"
+other = "输入文件 {{.Path}} 不存在。"
+
+["editly.error.file_unknown"]
+hash = "sha256-362b173e56ff2124a92bb9d9d7158ee2eee698d29915c236fc7e40a810dc4b52"
+other = "editly 引用的某个输入文件不存在。"
+
+["editly.hint.file"]
+hash = "sha256-6ce3a8dff784e6c6b7014074f96b12887871ac0c99868bd3983ecd494945561e"
+other = "重试前请检查路径并确认文件存在。"
+
+["editly.error.spec"]
+hash = "sha256-fe63292d33301242f3c05fde964cf9f38c3249f2dca42884543f2d4adab87ddb"
+other = "Editly 规格无效：{{.Detail}}"
+
+["editly.error.spec_json5_syntax"]
+hash = "sha256-b03c8b712710709764069b171c6cf63789fc39e9a166f971b3013c4846446709"
+other = "Editly 规格包含无效的 JSON5 语法。"
+
+["editly.error.spec_json5_decode"]
+hash = "sha256-b87192c094ef661551eaaa3b8680a76a8062337211b65ff1ae7d838cbb805a1f"
+other = "无法解码 Editly 规格：{{.Detail}}"
+
+["editly.error.spec_json5_trailing"]
+hash = "sha256-19bfecb2c1e0ac05397861988258e832aa6f9a3460ca764821e286905702d914"
+other = "Editly 规格包含多余的尾部标记。"
+
+["editly.error.spec_root_object"]
+hash = "sha256-dc64b9c8337655f9c15781cd3457abd55ac6e1023dac3ba3d0ffaaccbabb8301"
+other = "Editly 规格的根节点必须是 JSON 对象。"
+
+["editly.error.spec_too_large"]
+hash = "sha256-6000d4a954c9b610e9b4f150cae4c066dafdaff66b36feb0e7b84324a0fd604e"
+other = "Editly 规格超过 4 MiB 的大小上限。"
+
+["editly.error.spec_field_string"]
+hash = "sha256-c3945641a08ae5a672ea9bd99e4d40eaaaf4422e3819e51e0ed2fde3843d03cb"
+other = "Editly 规格字段 {{.Field}} 必须是非空字符串。"
+
+["editly.error.spec_field_bool"]
+hash = "sha256-ebc7b206e44f08792df0de4ec2d58f7a59644a9542450467b860b01dd3fa8941"
+other = "Editly 规格字段 {{.Field}} 必须是布尔值。"
+
+["editly.error.spec_field_positive"]
+hash = "sha256-aa982051e5c0e7dc20e2407ee34694b55173bbc45b38434a91052006abf755b9"
+other = "Editly 规格字段 {{.Field}} 必须是正数。"
+
+["editly.error.spec_field_non_negative"]
+hash = "sha256-c8b23fc126db7a85986cfe6e4b28c0d6afe24e1a8eebeffbfa2a2d87072d20a8"
+other = "Editly 规格字段 {{.Field}} 必须是有限的非负数。"
+
+["editly.error.spec_field_volume"]
+hash = "sha256-5a82c354d8fe6fb19c85e12affd1c2a8ae1adbd9ccca7ade78a0ae6be8b286ff"
+other = "Editly 规格字段 {{.Field}} 必须是非负数或分贝音量字符串。"
+
+["editly.error.spec_field_object"]
+hash = "sha256-d0d3ad089079b22d80434b9a0f8581175fa0b08181535864d302be6a09451b2b"
+other = "Editly 规格字段 {{.Field}} 必须是对象。"
+
+["editly.error.spec_field_array"]
+hash = "sha256-98610a21df98a6c9477b98327d3abd22bf50707e108c855fc5f7496f63d739e6"
+other = "Editly 规格字段 {{.Field}} 必须是数组。"
+
+["editly.error.spec_layer_type_entry_object"]
+hash = "sha256-f27dd1e9e61aa45cd157b5eadb0b3ddc385cdd93ac262ec3e127ee2718dc6e91"
+other = "Editly 规格中 defaults.layerType 的条目必须是对象。"
+
+["editly.error.spec_func_unsupported"]
+hash = "sha256-c2eb13b9ed4f745b0a89b6b93967f548c2adb0eba6304dc50467767e1be9861c"
+other = "CLI JSON5 规格不支持自定义 JavaScript func 图层。"
+
+["editly.error.spec_canvas_unsupported"]
+hash = "sha256-e2039a4beb0d2515c8f8cd8f0c60a15877a6d84b46498149120988c47e9d7cdc"
+other = "canvas 和 fabric 图层需要 JavaScript 函数，CLI JSON5 不支持。"
+
+["editly.error.spec_clips_empty"]
+hash = "sha256-513e3e56a7c850fe5359cda1400902d52d1badaf02eba2bfb5896be65b14576a"
+other = "Editly 规格需要非空的 clips 数组。"
+
+["editly.error.spec_clip_layers_empty"]
+hash = "sha256-f17ad532f05980f8466deb987048d26e327faf89c4e8984146652fd2dfbb84d3"
+other = "每个片段至少需要一个图层。"
+
+["editly.error.spec_clip_layers_type"]
+hash = "sha256-eb79f71965df915dffde89dc2b6dcb24fd729459020b6d0ebf24f8adcb2190f2"
+other = "片段的 layers 必须是对象或对象数组。"
+
+["editly.error.spec_layer_type_empty"]
+hash = "sha256-2a080b9cb7e59335c18c4a24eb48f8c063b877c1bd1aa77ba20456e4ede00acb"
+other = "每个图层必须声明非空字符串类型的 type。"
+
+["editly.error.spec_layer_type_unsupported"]
+hash = "sha256-237490c3b4c40d7c7cb3a58f8a2341ebcf237fa3874a8256c39b0637f77d03b0"
+other = "不支持的 editly 图层类型 {{.Layer}}。"
+
+["editly.error.spec_layer_field_required"]
+hash = "sha256-b30ba3cfff603f9b20898713b79bfc37a43b02d9baf3a5f6c2299e9cd21a16d0"
+other = "Editly 的 {{.Layer}} 图层需要非空的 {{.Field}}。"
+
+["editly.error.spec_local_path"]
+hash = "sha256-f86d6325b1cd0308d65ce0f6fc3280121032fa1cbc20e09e7ea6836d6a57f137"
+other = "Editly 规格字段 {{.Field}} 必须是非空的本地文件路径。"
+
+["editly.error.spec_transition_name_invalid"]
+hash = "sha256-c827f394f94486acc6cd27a5e53739d63aa00ef569b0693883f47419ed80044c"
+other = "Editly 规格中的转场名称无效。"
+
+["editly.error.spec_transition_easing"]
+hash = "sha256-122e80cd47270e476c9bc8867f8e11715cc41c53667f8f98f2018d5834e519f4"
+other = "转场缓动函数必须为 null 或 easeOutExpo。"
+
+["editly.error.spec_transition_curve"]
+hash = "sha256-5966e01a65dccecb13a6215fbe69cdf8e454038d44d0c0603fa8187c6c0dc525"
+other = "转场的 {{.Field}} 必须是简单曲线名称。"
+
+["editly.error.spec_cut_order"]
+hash = "sha256-818eda0194c28902b231cb7e6838d8d28f3c14f12486ded6fa5c9ef17448cc17"
+other = "cutFrom 必须小于 cutTo。"
+
+["editly.error.spec_track_loop"]
+hash = "sha256-98c85562bc2401125bb114aa0907ef44b19fc2578844af76f529801f7b536ce7"
+other = "轨道 loop 必须为 false 或大于等于 -1 的整数。"
+
+["editly.hint.spec"]
+hash = "sha256-65af28abc0fc0a4afaaee0b1d033d11ad72180c615cf4cd9f61225402d433bbb"
+other = "修复规格文件中的 JSON5 语法、clips 数组或图层字段。"
+
+["editly.hint.spec_func"]
+hash = "sha256-fe15475157257653f1353a43bd0af0afd4bcb32667b86df86ad24d4d1a0c4323"
+other = "从 JSON5 规格中移除 canvas、fabric 和 func 图层；editly CLI 仅渲染声明式图层。"
+
+["editly.error.clip"]
+hash = "sha256-d63594feaec9ed029fc57f99e1e9f3bfb2d69b0c194896fbb92cd4fac1793a10"
+other = "片段文件已损坏或媒体类型不受支持：{{.Detail}}"
+
+["editly.hint.clip"]
+hash = "sha256-775781bf6f81ad0a333d9a50f7796fd13d882c2309821cdfcc77e659947cd666"
+other = "请传入有效的视频文件、图像文件或 title:<text> 片段。"
+
+["editly.error.transition"]
+hash = "sha256-3061fdebccd389ba98556cc86f10a292c1a9f3d46f16a694fb34554820e6955d"
+other = "转场名称未知或无效。"
+
+["editly.hint.transition"]
+hash = "sha256-4b6fa58c0b0b252645cd9537c3dd6dd3e362dada68d28688d0da7296109a6b7e"
+other = "请选择受支持的 gl-transitions 名称，例如 fade、crosswarp、directional-left、dummy 或 random。"
+
+["editly.error.remote"]
+hash = "sha256-690e5aa44966f78cdd4d6dee883e490655567951f281084fd752ccb861cb27bf"
+other = "使用远程媒体 URL 需要 --allow-remote-requests。"
+
+["editly.hint.remote"]
+hash = "sha256-87700f8f4ce94ed9b669607e37b0b28fb6ca92e55f22f20b209712c627cf98e8"
+other = "传入 --allow-remote-requests 以允许 http 和 https 媒体下载，或改用本地文件。"
+
+["editly.error.display"]
+hash = "sha256-c766a856b19114949c3e2b67674bdfb9988d06db87a647ee4542a14eb1d6a23b"
+other = "editly 无法在当前显示环境中打开 WebGL 上下文。"
+
+["editly.hint.display"]
+hash = "sha256-a2716003996ef6450532278c35443fde040b4bd5b9bcd12a8d5ccedff369cf98"
+other = "请在可用的 X 显示环境中运行、取消设置无效的 DISPLAY 以启用 xvfb-run，或安装 Xvfb 和 Mesa GL 库。"
+
+["editly.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "{{.Command}} 的参数无效。"
+
+["editly.error.usage_detail"]
+hash = "sha256-19856355b8295dd22b331fb25ff0d6cd77921925e1b7aed86ebfd7c77fa1c0eb"
+other = "无效输入：{{.Detail}}"
+
+["editly.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} 的值无效。"
+
+["editly.hint.usage"]
+hash = "sha256-87d9483cf2f3fcf89b0c32d521fcceab4a0f6b56da6bd87dba271c4ecf2dd575"
+other = "运行 `ncly describe {{.Command}}` 以检查接受的参数和标志。"
+
+["editly.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "请为 {{.Field}} 提供值。"
+
+["editly.hint.nul"]
+hash = "sha256-8a0290980002bfe2fa001dfd995198726d927769f4d958c554d490eb3024d3bb"
+other = "从参数和标志值中移除 NUL 字节。"
+
+["editly.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "请为 {{.Field}} 传入整数。"
+
+["editly.hint.number"]
+hash = "sha256-7840d8940cabb2dfdda7c0b4c5ae1857dea39569c39fd01f3023b39ce61a682f"
+other = "请为 {{.Field}} 传入有限数值。"
+
+["editly.hint.positive_integer"]
+hash = "sha256-5c339419c70da89dfaf8062c1d258a89723c78ddd4ffe6adec6ba8e8d7ab5beb"
+other = "请为 {{.Field}} 传入大于 0 的整数。"
+
+["editly.hint.positive_number"]
+hash = "sha256-232dda12976a9a7e5685d376be52595ea312d7b5f0ac16913c74887d462beea2"
+other = "请为 {{.Field}} 传入大于 0 的数值。"
+
+["editly.hint.transition_duration"]
+hash = "sha256-bdd3dffba8a32258ce21baa90571a9d0a1eb4c4fc5e464e453db99def9ddcfd2"
+other = "请为 --transition-duration 传入大于 0 的数值；若要禁用转场，请使用包含 transition: null 的 JSON5 规格。"
+
+["editly.hint.transition_name"]
+hash = "sha256-cff77a42129e8039460b68f4ef2be402f7518a4d9060af0e442fad5feca72e3f"
+other = "请传入不带前导连字符和首尾空白的非空转场名称。"
+
+["editly.hint.output_volume"]
+hash = "sha256-bca140a36b3d060a186cb82bad2b9f7af923bb8776c39b8efe04c30389f3ca66"
+other = "请传入非负数（例如 0.5）或分贝值（例如 -6dB）。"
+
+["editly.hint.timeout"]
+hash = "sha256-da61375aa8d76cdb8001627025a90cb20550645ab8294d9d0fb11dcdbcdb91b7"
+other = "请传入不超过 30m 的正 Go 时长或秒数（例如 90s 或 5m）。"
+
+["editly.hint.regular"]
+hash = "sha256-a1ee74e8683a7f097702787cbd1ec98fe0cc9430a71454e2e8da0ddd3bb7f264"
+other = "请为 {{.Field}} 传入已存在的本地常规文件路径。"
+
+["editly.hint.output_file"]
+hash = "sha256-7608d0c1c2f84119f1df8c927ecb55c9ab74f80e2d706b84efe6e317ff18ff82"
+other = "请为 --output 传入本地常规文件路径，而非目录或 '-'。"
+
+["editly.hint.output_directory"]
+hash = "sha256-82937e9bbeba532e0c2b4ae36b729b6242e91306c82b177b4dc131b3496fa812"
+other = "请确保 --output 的父目录存在且不含损坏的符号链接循环。"
+
+["editly.hint.output_extension"]
+hash = "sha256-d29ffbe3408fb9a9f1ad2b9bbb79545ee0b7b607d3a349f19cb2d438408cfcc8"
+other = "请使用受支持的单文件扩展名：.mp4、.m4v、.mov、.mkv、.gif 或 .avi。"
+
+["editly.hint.distinct_input_output"]
+hash = "sha256-8ab9bde506700692dc7c5a8db0e1129ca2a317ee406dee798212ac319f7162b9"
+other = "请选择与所有输入片段、音频、字体、着色器和规格文件均不同的 --output 路径。"
+
+["editly.hint.use_render"]
+hash = "sha256-8fe71c598d37ba71f042ebddefd3761d1da0cee063f1fbd05f05be5c8503e015"
+other = "运行 `ncly editly render <spec>` 以渲染 JSON 或 JSON5 编辑规格。"
+
+["editly.hint.title_text"]
+hash = "sha256-3785c80751c918c850d2f7cdc71cf906fedf59262dda448153583b49b855cca6"
+other = "请在 title: 后提供非空的单行文本，例如 title:'My video'。"
+
+["editly.hint.remote_image"]
+hash = "sha256-64198dde3f7b8db68b8d56a893f2d9b1777a74c27416d3b63c6934db07247550"
+other = "请使用以小写 .jpg、.jpeg、.png、.webp、.gif 或 .svg 结尾的 http 或 https URL，或从 JSON5 规格渲染。"
+
+["editly.hint.spec_forbidden_bin"]
+hash = "sha256-eea9b17f8cbe12609139560282ff50787b80121cafd21fd7fd4fcf0d7515c26a"
+other = "从规格中移除 ffmpegPath 和 ffprobePath；editly 会使用 PATH 中的 ffmpeg 和 ffprobe。"
+
+["editly.hint.spec_forbidden_args"]
+hash = "sha256-dd13f3be87a38ae24b4854677038692469b9a9cc8ddf271f8c35a9ac4b4ef2b4"
+other = "从规格中移除 customOutputArgs；editly 使用受管理的输出参数。"
+
+["editly.hint.spec_keep_tmp"]
+hash = "sha256-39ddb2ffe90cb31403406be2d3d86a136c9e2ef69a24e16ca0cf6331e417365c"
+other = "移除 keepTmp 或将其设为 false，以便 editly 清理其工作文件。"
+
+["editly.error.runtime"]
+hash = "sha256-3b7c1e0584f4b684bbcf177bbdfed4bdc369190b9e7e5c164dd21ccd31db8985"
+other = "editly 渲染视频时失败。"
+
+["editly.error.runtime_detail"]
+hash = "sha256-57018ff2a48de8c9b15cb8d58dda049931777aa6a52bb2a86eb0dd5d4ccf9e14"
+other = "editly 渲染视频时失败：{{.Detail}}"
+
+["editly.hint.runtime"]
+hash = "sha256-67862c4fb30f17c58f7c6793b1f7b58ae2cdbb8a19525687cf8107cd72cfea67"
+other = "使用 --editly-verbose 重新运行以包含 editly 或 ffmpeg 的错误行。"
+
+["editly.hint.runtime_verbose"]
+hash = "sha256-44f90fe8ebf195eba8d2175b6e75d9ae2443cddbf61c61e15776a5ec17f6c9e1"
+other = "请检查上方的 editly 或 ffmpeg 错误，并核对输入和选项。"
