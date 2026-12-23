@@ -88,6 +88,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | input | `entrada` | File: `arquivo de entrada` |
 | output | `saída` | File: `arquivo de saída` |
 | regular file | `arquivo regular` | Never European `ficheiro` |
+| directory, folder | `diretório` | Never `pasta` |
 | stage | `preparar` | Temporary staging before atomic publish |
 | publish | `publicar` | Final atomic move to destination |
 | cache | `cache` | Masculine; cognate |
@@ -120,3 +121,39 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | sidecar | `arquivo auxiliar` | Sibling subtitle or metadata file |
 | transcript | `transcrição` | |
 | page | `página` | |
+
+## Additional terms
+
+These recurring terms were fixed during translation so `sdk`, `core`, and all providers stay consistent.
+
+| English | `pt-BR` | Note |
+|---|---|---|
+| shorthand | `abreviação` | Single-letter flag alias such as `-g` |
+| handler | `manipulador` | Go command handler in a provider |
+| worker | `worker` | Masculine; embedded helper script |
+| version probe | `sonda de versão` | Program version check command |
+| completion | `autocompletar` | Shell completion scripts |
+| batch | `lote` | Multi-item command execution |
+| pipe | `pipe` | Masculine; standard input or output pipe |
+| status | `estado` | Heading `ESTADO`; keep command `status` untranslated |
+| pass / warn / fail | `ok` / `aviso` / `falha` | Short doctor and status report labels |
+| symlink | `link simbólico` | Never European `ligação simbólica` |
+| frontmatter | `frontmatter` | Masculine; YAML block in `SKILL.md` |
+| dictionary | `dicionário` | Zstandard compression dictionary |
+| benchmark | `benchmark` | Masculine; cognate |
+| cross-reference | `referência cruzada` | PDF xref table |
+| linearization | `linearização` | PDF fast web view layout |
+| stamp | `carimbo` | PDF overlay or underlay source |
+| flatten | `achatar` | PDF annotations or stored rotation |
+| inline image | `imagem inline` | Distinct from `arquivo incorporado` (embedded file) |
+| timeline | `linha do tempo` | Video editing timeline |
+| clip | `clipe` | Video or image clip |
+| layer | `camada` | Video or AVIF image layer |
+| keyframe | `quadro-chave` | Video keyframe |
+| pixel format | `formato de pixel` | Video or image pixel format |
+| filtergraph | `grafo de filtros` | FFmpeg filter pipeline |
+| mux / demux | `multiplexar` / `demuxar` | Keep `muxer` and `demuxer` |
+| passthrough | `passagem direta` | Stream or metadata copy without re-encoding |
+| tune | `ajuste` | Encoder content tune setting |
+| queue | `fila` | HandBrake encode queue |
+| refiner | `refinador` | Subliminal metadata refiner |

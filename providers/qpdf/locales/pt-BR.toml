@@ -1,0 +1,1104 @@
+["qpdf.arg.input"]
+hash = "sha256-a32263ce058171fb0164eb8986e61a4a7c0e5bfb7db4841b67a48a2449acf932"
+other = "Arquivo PDF de entrada"
+
+["qpdf.arg.json_input"]
+hash = "sha256-44e5f442899d7a0793ed710d87e7d3883fc0636b21f834bee4933708ca639a58"
+other = "Arquivo de entrada no formato JSON do qpdf"
+
+["qpdf.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "Caminho para o arquivo resultante"
+
+["qpdf.arg.split_output"]
+hash = "sha256-e93b2d647d25452d829c73f179e88404235b8829c5ea1333325f740fed43c821"
+other = "Nome do arquivo de saída ou padrão com %d para os números de página"
+
+["qpdf.arg.empty_input"]
+hash = "sha256-e5e35632965a1cd597298f201c06e07f374d26b367a96554d4e97dc990c30549"
+other = "PDF de entrada, ou o caminho de saída ao iniciar com um PDF vazio"
+
+["qpdf.arg.rewrite_input"]
+hash = "sha256-e5e35632965a1cd597298f201c06e07f374d26b367a96554d4e97dc990c30549"
+other = "PDF de entrada, ou o caminho de saída ao iniciar com um PDF vazio"
+
+["qpdf.flag.output"]
+hash = "sha256-f1c583293338f02ad8dbbcc8b27739d147dd640dfdc9b7758b7d443a4ae01d93"
+other = "Salvar o anexo neste caminho em vez de informar um argumento de saída"
+
+["qpdf.flag.attachment_id"]
+hash = "sha256-52694049659c588af4da9efdd31d836631a651483dc70e68c450d989ce9a92b3"
+other = "Identificador do arquivo incorporado"
+
+["qpdf.flag.new_attachment_id"]
+hash = "sha256-6489054529641322e3ed2323d139568935b0bc2ca7c096d3596d1eff568fcd66"
+other = "Identificador do arquivo incorporado, que usa o nome do arquivo por padrão"
+
+["qpdf.flag.source"]
+hash = "sha256-59af3c29b96417f12055f085c6fadbd97f37443322d276c352a4ec859a04e82e"
+other = "Arquivo PDF de origem para copiar"
+
+["qpdf.flag.source_password_file"]
+hash = "sha256-ebf2f4648d5fde38b6c0308662a06fe7120eec18b5577c32882bdb2dfb5ce03e"
+other = "Ler a senha do PDF de origem na primeira linha deste arquivo"
+
+["qpdf.flag.password_file"]
+hash = "sha256-204fb26bba273fbf7e3056b3fb93afcece6ac51a24e6a161083e5a5669a41f6f"
+other = "Ler a senha do PDF de entrada na primeira linha deste arquivo"
+
+["qpdf.flag.password_mode"]
+hash = "sha256-7f06555b44d3a795bcbd96f2d09b2b0f07b136e1e223dcc657adbb379d1a78d6"
+other = "Escolher como o qpdf interpreta os bytes da senha de entrada"
+
+["qpdf.flag.password_as_hex"]
+hash = "sha256-b0cba760d1deca3865667f8438da684af5afe01da08d4dea21343027ca92c2d1"
+other = "Interpretar o arquivo de senha de entrada como dados hexadecimais de criptografia"
+
+["qpdf.flag.suppress_password_recovery"]
+hash = "sha256-6d18511a64229de2c6107701b922fbb0f940d970d9645258a677dba61b06e696"
+other = "Ignorar codificações alternativas ao verificar a senha de entrada"
+
+["qpdf.flag.suppress_recovery"]
+hash = "sha256-643a32809adf26f605711af97c2f3ff9ec8f27d89d88f774f6c8b11793029154"
+other = "Desativar a recuperação de PDFs danificados"
+
+["qpdf.flag.ignore_xref_streams"]
+hash = "sha256-dacea40ad038fc9d540a12a3eda22cb0b5fcf6e79aacd726d9cac2b6b2a98f5e"
+other = "Ignorar fluxos de referência cruzada em PDFs híbridos"
+
+["qpdf.flag.allow_weak_crypto"]
+hash = "sha256-f6f3f85e468472b61a7971bf9270b4975b7ef96134be552674d33fe190345ba3"
+other = "Permitir criptografia RC4 legada"
+
+["qpdf.flag.keep_files_open"]
+hash = "sha256-b02ce40abf555c10818b30bd032379a7069a29574975cb2feffbe32769379859"
+other = "Manter abertos os arquivos de origem de páginas ao montar o PDF"
+
+["qpdf.flag.keep_files_open_threshold"]
+hash = "sha256-2c457ff39bfc6ee3910435b42116db3a2ee89369e0bbe502808dec3111ac8ad5"
+other = "Manter abertos os arquivos de origem de páginas até esta quantidade"
+
+["qpdf.flag.no_warn"]
+hash = "sha256-e51121f8d816b76906edc44c042c41a6941cdc0d72499c632b74291222fde6d9"
+other = "Suprimir avisos individuais do qpdf"
+
+["qpdf.flag.warning_exit_0"]
+hash = "sha256-a0dbd67e99df4352d9487c346cf0cf21ca3f7dc3cc8c3ac7ed8b0283fefd9a99"
+other = "Tratar avisos do qpdf como saída sem erro"
+
+["qpdf.flag.progress"]
+hash = "sha256-86248023728d80d2c6620eba86c876f29c624a82201160a9619a5b63d24762ea"
+other = "Ativar o relatório de progresso no qpdf"
+
+["qpdf.flag.qpdf_verbose"]
+hash = "sha256-08d43093ae9123fd562732736148a820fcacc0573d2bc0e350c894cb02dafc86"
+other = "Ativar a saída de diagnóstico do qpdf"
+
+["qpdf.flag.no_default_limits"]
+hash = "sha256-897fdca828fd9dc1692842fd1f5e55e212cf826abe4e5784a7af34c4dd3b609b"
+other = "Desativar os limites padrão do qpdf, exceto o aninhamento do analisador"
+
+["qpdf.flag.max_stream_filters"]
+hash = "sha256-d8a20bcb83d7a44370a620bec14619c400647b2a02d2a87fe717ea2485a5de2c"
+other = "Limitar a quantidade de filtros em um fluxo PDF"
+
+["qpdf.flag.parser_max_container_size"]
+hash = "sha256-0d6c8f1fd4238cbbb587a353f7bf1ad4fd2bfac8d763f5a33f051508d9aa7d5a"
+other = "Limitar a quantidade de entradas em um contêiner PDF"
+
+["qpdf.flag.parser_max_container_size_damaged"]
+hash = "sha256-f79523252c09510cfd99f984a7caffdbf7bc04bee3fb849b693e80c48ca7b4e3"
+other = "Limitar entradas quando o qpdf recupera um contêiner danificado"
+
+["qpdf.flag.parser_max_errors"]
+hash = "sha256-78b4524616f8855d5a5cfdfc17f8f373bdd7309c7fc5a9d249ea356f91b45353"
+other = "Limitar erros do analisador, com zero permitindo qualquer quantidade"
+
+["qpdf.flag.parser_max_nesting"]
+hash = "sha256-1859f8bcb7e3001210589b8d1f756fc6848e9fdf7582de28ea03d571c2f2476f"
+other = "Limitar a profundidade de aninhamento do analisador"
+
+["qpdf.flag.deterministic_id"]
+hash = "sha256-1b7efc35abc28a49bc1f245db8f2feee4f242d7a0a6cbd396023c72a9a3755bb"
+other = "Gerar IDs de documento PDF a partir do conteúdo"
+
+["qpdf.flag.force"]
+hash = "sha256-4baec338976f4cd9d361e5806cfe43ed6ea76adbec5398914ae9c471106194f2"
+other = "Confirmar remoção ou substituição de conteúdo ou arquivos existentes"
+
+["qpdf.flag.section"]
+hash = "sha256-cc9edba24188f5a520bba502789bbc8e81010cf394b92741710d586aece634ee"
+other = "Incluir uma seção JSON pelo nome. Repita para incluir várias seções"
+
+["qpdf.flag.json_object"]
+hash = "sha256-98359fc6d092f1c9a11fe54671ea324259dd4df1c593e7ac6120f0ef7b5a3257"
+other = "Incluir um objeto PDF usando trailer ou obj[,gen]. Repita para incluir vários objetos"
+
+["qpdf.flag.empty"]
+hash = "sha256-0920313a81f3084dfb9fbb65e24fba95ac5941a476f9d1e32a9c95df39bb9f57"
+other = "Iniciar sem um PDF principal e informar a saída como único argumento de caminho"
+
+["qpdf.summary"]
+hash = "sha256-d0ad4e6f0df1dbb75a38f532574eb8427c22395c64c2ef7e9de2fd9142ba8b61"
+other = "Inspecionar e transformar arquivos PDF"
+
+["qpdf.command.inspect"]
+hash = "sha256-3d5d174d0d04cdea231e8e5e168ae6bde4df0990b6c3deecdcd37dd9e241fd69"
+other = "Inspecionar propriedades e objetos de PDF"
+
+["qpdf.command.json"]
+hash = "sha256-6311e44aebcbdc0105078893b358a7c37c16edb77ab99136f6dbe3c83541a9f4"
+other = "Converter entre PDF e JSON do qpdf"
+
+["qpdf.command.page"]
+hash = "sha256-ff7e11781f536167e0bb7cfac403d25d7c3ea193e6a0f77312478417c9399373"
+other = "Montar e transformar páginas de PDF"
+
+["qpdf.command.attachment"]
+hash = "sha256-fc371e41ba342fbe5e2858dc3890146fafd28b04e48410c4b8f7a6ac89def474"
+other = "Trabalhar com arquivos incorporados em PDFs"
+
+["qpdf.command.form"]
+hash = "sha256-2505df789ce59e165840ca64c4b2fe0c110d8d34baf10bfa3326e5f05468acb7"
+other = "Transformar formulários e anotações de PDF"
+
+["qpdf.command.metadata"]
+hash = "sha256-944e6290367a4855d5e962b333215c41c38279a7522fbac6823753d945043f14"
+other = "Trabalhar com metadados de PDF"
+
+["qpdf.command.check"]
+hash = "sha256-dc2b98229975e6ab60176d239a86407556ca090fb68bf9c3c1920382103a0102"
+other = "Verificar erros estruturais e de fluxo em um PDF"
+
+["qpdf.command.inspect.encrypted"]
+hash = "sha256-7a0ac12fab0b20322794721cf514b09e578c6c4f10cce4655f2a6433b53b2c5f"
+other = "Informar se um PDF está criptografado"
+
+["qpdf.command.inspect.password"]
+hash = "sha256-4c1abd0f9d9d7a74e54c1da2d9b49ec018d8fd559e69f57780cfafd7c7a4551a"
+other = "Testar se um PDF precisa de senha ou aceita a senha fornecida"
+
+["qpdf.flag.include_encryption_hex"]
+hash = "sha256-a64c4d82ca8dac3ae7e999f390afdcf92427cf4aeb79dc4250d9bbc3757d013a"
+other = "Incluir o valor hexadecimal de criptografia na resposta"
+
+["qpdf.command.inspect.encryption"]
+hash = "sha256-dda2ed2f9ed1b2469444bec7e5c336825d1fd23cac7de97622cfeccf42ebb270"
+other = "Ler as configurações de criptografia e permissões de um PDF"
+
+["qpdf.flag.details"]
+hash = "sha256-cfddfbd580b70355584119e97fd4a111f981b6715c97bbc605c7efa88ff3f4eb"
+other = "Incluir as tabelas de linearização"
+
+["qpdf.command.inspect.linearization"]
+hash = "sha256-9f00548fff76feb909f3758ef7623c7a03215173db6a816a93eeedaf291e266e"
+other = "Verificar se um PDF pode ser lido progressivamente"
+
+["qpdf.command.inspect.page_count"]
+hash = "sha256-8dab30db78defd782d6b67b2dd960b44a49da6ee8c6f49b347f1e0348ce828b1"
+other = "Contar as páginas de um PDF"
+
+["qpdf.flag.with_images"]
+hash = "sha256-195808cbc6f780584d13b4e84bd79655145a096d91cb229fbcc892fcbe579543"
+other = "Incluir objetos de imagem e suas dimensões"
+
+["qpdf.command.inspect.pages"]
+hash = "sha256-10f1c5f9a4884ede98ccddc9f6b911a99b9c81844a73164c30b29bc91d11cae9"
+other = "Listar objetos de página de um PDF e seus conteúdos"
+
+["qpdf.flag.inspect_object"]
+hash = "sha256-63fbd19b7981d8d7e221f8af786231e27783897729491af2bb347c8d51505995"
+other = "Objeto PDF como trailer ou obj[,gen]"
+
+["qpdf.flag.object_stream_data"]
+hash = "sha256-8e4796ea2119069815dd1d2d480681218f73a82a018e8767dd08c5b3f4aa941d"
+other = "Ler os bytes brutos ou decodificados do fluxo"
+
+["qpdf.command.inspect.object"]
+hash = "sha256-1fbc8a262a9d39324ff7f8c69ff3f880c83a535797a55ddc50984503c813f228"
+other = "Ler um objeto PDF ou seu fluxo"
+
+["qpdf.command.inspect.xref"]
+hash = "sha256-f64512f71a4b5fda92f127900ab23ba530bf94b1525536ea1c3c7033d8dff0cb"
+other = "Listar entradas na tabela de referências cruzadas do PDF"
+
+["qpdf.flag.json_version"]
+hash = "sha256-0805377b912c205737e57b77d8dab1d17b33072a1ff6a8e5e17a05e52a5f54fe"
+other = "Escolher a versão do formato JSON do qpdf"
+
+["qpdf.flag.export_stream_data"]
+hash = "sha256-3c52d82130c87c2392fba0f42117a8b476d7d292590d3d9f9e53ce6bf3ae01fe"
+other = "Omitir fluxos ou incluir seus bytes inline"
+
+["qpdf.command.json.export"]
+hash = "sha256-9b54b46dbb1d20bd3cba5af3676854283287cbc2762a9051545410b4cd4eced0"
+other = "Ler um PDF como JSON do qpdf"
+
+["qpdf.flag.write_stream_data"]
+hash = "sha256-42d4fe5a38c35ff4c3119b5fff33c46ac1d8ae3474b42cfd4dde86fbbd207216"
+other = "Omitir fluxos, incluir seus bytes inline ou salvar arquivos de fluxo separados"
+
+["qpdf.flag.stream_prefix"]
+hash = "sha256-25b7d9e8311cd98539257998a28ceb22563a9a6aca05a299b7aaa47b706dd730"
+other = "Usar este caminho como prefixo para arquivos de fluxo separados"
+
+["qpdf.command.json.write"]
+hash = "sha256-112696581accd185c6e19089743ef91b6761bffab143313f662e548e63a00e0c"
+other = "Salvar um PDF como JSON do qpdf"
+
+["qpdf.command.json.create"]
+hash = "sha256-3aa35d026d4569648d8fdc7f803cf0294d333256e23313a57c191f555507c07d"
+other = "Criar um PDF a partir de JSON do qpdf"
+
+["qpdf.flag.json_file"]
+hash = "sha256-6ddf09b30cab51aa059711c6011b96168a2f01de717f99a939988e13845e63a6"
+other = "Arquivo JSON do qpdf com as atualizações"
+
+["qpdf.command.json.update"]
+hash = "sha256-ed65343b80e511711401447cb1a986ccbbfe784085566629679ec6d3c962b425"
+other = "Aplicar alterações de JSON do qpdf a um PDF"
+
+["qpdf.flag.page_source"]
+hash = "sha256-4a2944b56d7dcc46f44bf491ddba182823b3eca5293ddfd9a0b6695b9a972356"
+other = "Selecionar todas as páginas deste PDF. Repita para mais PDFs"
+
+["qpdf.flag.source_spec"]
+hash = "sha256-bbdf5f85fe61a6a3298d28d9fceabc83c878a7852b7b943516b56e1353275988"
+other = "Selecionar de um objeto JSON com file e campos opcionais range e password_file. Repita para mais origens"
+
+["qpdf.flag.use_flag_syntax"]
+hash = "sha256-9b3b04320bc8b0c3af9190fe52fbffca5116da08d8939b0e644aa2b4dd899195"
+other = "Usar opções nomeadas de arquivo e intervalo do qpdf para origens de páginas"
+
+["qpdf.flag.collate"]
+hash = "sha256-ff987f89b1dd988ac12ec3fe1f8c62b8745c66ec09ce7e43d1e0961f30128aed"
+other = "Intercalar páginas usando um tamanho de grupo ou tamanhos separados por vírgula por origem"
+
+["qpdf.command.page.select"]
+hash = "sha256-cadca860750ac9b78d28e8c5fd2d278fb3014efab79f2b4cf84f932f37f5436c"
+other = "Extrair, reordenar ou montar páginas de PDFs"
+
+["qpdf.flag.pages_per_file"]
+hash = "sha256-e6e3c4749dcbeb04f451e010e71da949a5868264f3309f1059e2989b955ade8d"
+other = "Quantidade de páginas por arquivo de saída"
+
+["qpdf.command.page.split"]
+hash = "sha256-0775ab3c389c893f6a77236336683673bee5a7b9fb3e8be2421cb31facceacd7"
+other = "Gravar arquivos separados para páginas ou grupos de páginas"
+
+["qpdf.flag.rotation_spec"]
+hash = "sha256-11be8d25765b691e33d68afcc5c2aed77db4d2ae92c5d39e4a09d062776ff715"
+other = "Ângulo com intervalo de páginas opcional, como +90:2-4. Repita para mais intervalos"
+
+["qpdf.flag.flatten_rotation"]
+hash = "sha256-d542662916cde83e68ebee34f31af79cbe29e57902ee95beb551f9efcc51abde"
+other = "Aplicar a rotação armazenada diretamente ao conteúdo das páginas"
+
+["qpdf.command.page.rotate"]
+hash = "sha256-1d567d0f1986ca0229d24bcc226b008a9471c6a4cb18c95ae3154df9b76abb1a"
+other = "Girar páginas do PDF ou achatar sua rotação armazenada"
+
+["qpdf.flag.stamp"]
+hash = "sha256-2d7c761452963dd4a7e07d0cbaff921562927aee4a06f918eab398f572544aee"
+other = "PDF contendo as páginas de carimbo"
+
+["qpdf.flag.stamp_password_file"]
+hash = "sha256-c13765f63383d785baf606d2b7b1f3db974f10232acb4c5b0dd3ffab309099c3"
+other = "Ler a senha do PDF de carimbo na primeira linha deste arquivo"
+
+["qpdf.flag.from"]
+hash = "sha256-bad2579ef6508d2ea07078185c5db5e107449efd20aeae6f1ecee7295fe9b6af"
+other = "Intervalo de páginas no PDF de carimbo"
+
+["qpdf.flag.to"]
+hash = "sha256-5d2586afc47320128aba0b23d772c82562f30d65a30f4f35a1a05ad495405ace"
+other = "Intervalo de páginas no PDF de entrada"
+
+["qpdf.flag.repeat"]
+hash = "sha256-2fdbcee15b3ac5c0f8e3598e25360916aaff78e78a467b2b2488fc4e61e4eaf8"
+other = "Páginas de carimbo a repetir após as páginas iniciais de carimbo"
+
+["qpdf.command.page.overlay"]
+hash = "sha256-a793a4733c3ed16874c462d10de6a4ddcac6ce0a53ca8f6376c87789bfa07adc"
+other = "Desenhar páginas de um PDF de carimbo sobre as páginas de entrada"
+
+["qpdf.command.page.underlay"]
+hash = "sha256-e1cbc798b9078bbd58ca4efc498ee58e5d7b2a26e22d14ea330f1071cd357805"
+other = "Desenhar páginas de um PDF de carimbo sob as páginas de entrada"
+
+["qpdf.flag.label_spec"]
+hash = "sha256-1fd8aca545b52abc40258cba2491d94db640be4bbdcffc8cd494160af60cf84d"
+other = "Rótulo de página no formato first-page:type/start/prefix. Repita para mais rótulos"
+
+["qpdf.command.page.set_labels"]
+hash = "sha256-49e06e3e3613c97dbc3d99ce62705b120b814941df4de9e688254334cc276234"
+other = "Definir os rótulos exibidos em visualizadores de PDF"
+
+["qpdf.command.page.remove_labels"]
+hash = "sha256-e9435fc1c0e3c527abba551d5f41253133148d56bfce67f51a4b31f3e735c129"
+other = "Remover rótulos de página personalizados"
+
+["qpdf.flag.bits"]
+hash = "sha256-9956deb23d13cce404b9f5026aae100dcefd5ab0ccb81264f18e933ba98adc90"
+other = "Tamanho da chave de criptografia em bits"
+
+["qpdf.flag.user_password_file"]
+hash = "sha256-f3fbded810f4ee2768bef52d5d9f5717aff130f98666059d4270ad83bb59f2a0"
+other = "Ler a senha de usuário na primeira linha deste arquivo"
+
+["qpdf.flag.owner_password_file"]
+hash = "sha256-ad55849c729c31bfb6a851e65180fb5df08c20e4d63bf83fbd1ca0fc3103778d"
+other = "Ler a senha de proprietário na primeira linha deste arquivo"
+
+["qpdf.flag.use_aes"]
+hash = "sha256-48626572d01769bb6c749b249903cd32d5a80867677729721a64d72152a923a1"
+other = "Usar AES para criptografia de 128 bits"
+
+["qpdf.flag.force_v4"]
+hash = "sha256-d403d90f0652e058b9f9fec861de9d35e20b0452924f366e4d808d76d9a6c70a"
+other = "Usar o manipulador de segurança versão 4 com criptografia de 128 bits"
+
+["qpdf.flag.cleartext_metadata"]
+hash = "sha256-06be0cbc38dcf4b86182e690b1463ede9075de8f75eda939dd9297422c9d6f99"
+other = "Manter os metadados legíveis sem descriptografia"
+
+["qpdf.flag.allow_insecure"]
+hash = "sha256-ea946fe2c729135d4e73b072285f63f50c41ec1c4957eb89e6a8795daaecbc21"
+other = "Permitir senha de usuário não vazia e senha de proprietário vazia com criptografia de 256 bits"
+
+["qpdf.flag.accessibility"]
+hash = "sha256-5eb80b2ff2425777aa728a26c656ba14695aea169a0b9460b34e8a8e343b8a09"
+other = "Permitir acesso por software assistivo"
+
+["qpdf.flag.annotate"]
+hash = "sha256-4a06894a4ee07c7dfec341d93149cacabe4935cb9249f5d0b055cdef8d164e8d"
+other = "Permitir alterações de anotações"
+
+["qpdf.flag.assemble"]
+hash = "sha256-2d3164ea63421c4d00267e0eece4d466de9df42947d931eaeef731c1d48ea2e9"
+other = "Permitir montagem de páginas"
+
+["qpdf.flag.extract"]
+hash = "sha256-d926ced5c5be9692c8c902f758bfc047c0369a199b3f487956968b4164ba611d"
+other = "Permitir extração de conteúdo"
+
+["qpdf.flag.form"]
+hash = "sha256-e6efceb8e5ae411d08290f472850db8149ca55f8f0857618d6e540a19a05ef4b"
+other = "Permitir preenchimento de formulários"
+
+["qpdf.flag.modify"]
+hash = "sha256-4bf18a083e79e2eed42ede00c422cd6db8af393490b9c93d1966bbe5e533dc63"
+other = "Controlar o nível de modificações permitidas"
+
+["qpdf.flag.modify_other"]
+hash = "sha256-210ff383543a62e379d254c02889ddef716ca483dd68ed3d1ca2001951aec521"
+other = "Permitir outras modificações"
+
+["qpdf.flag.print"]
+hash = "sha256-d736f07bc2710b315152c46509a9959977892588150a00c839f0e0ffaa0ff443"
+other = "Controlar permissões de impressão"
+
+["qpdf.command.encrypt"]
+hash = "sha256-bb22c409731f462f0b7e079aebf7526ef9e7d71ff8a51fb83bce44f11648f166"
+other = "Criptografar um PDF e definir suas permissões de acesso"
+
+["qpdf.command.decrypt"]
+hash = "sha256-056db148efd6a46e2440004c4f89da9a03bbffe00ba234f97e93b0724f14cdd7"
+other = "Gravar uma cópia não criptografada de um PDF"
+
+["qpdf.command.remove_restrictions"]
+hash = "sha256-46e130b6e97238e39137180c723afb394c63270f81876b6fe3374fb9bce2cb5e"
+other = "Remover restrições de PDF, como restrições de assinatura digital"
+
+["qpdf.command.copy_encryption"]
+hash = "sha256-6baa455fc578e85fb74d2ea46849343a40d3ec2f63d5d00781d16125ce00bb00"
+other = "Copiar configurações de criptografia de outro PDF"
+
+["qpdf.command.linearize"]
+hash = "sha256-eac9c65105e373962b4e92d9a9df4a3007cd974ea6071e5499416ba44c58166d"
+other = "Organizar um PDF para visualização rápida na web"
+
+["qpdf.command.attachment.list"]
+hash = "sha256-d43c3798d613dbe1f71951f46549ce788d61678c71b656b91de716762546d5fa"
+other = "Listar os arquivos incorporados em um PDF"
+
+["qpdf.command.attachment.export"]
+hash = "sha256-6046baaf71fead2e41f2a65f0597d895be2c6780df6ce64aa1e0ed4711d59ab9"
+other = "Salvar um arquivo incorporado de um PDF"
+
+["qpdf.flag.file"]
+hash = "sha256-9dd4913712ff084f013025b5faef664def6fa9c26ee0f8cda04ce906b062f7dd"
+other = "Arquivo a incorporar"
+
+["qpdf.flag.filename"]
+hash = "sha256-e1ac374e4462789e330b052b5bd693d491d8233ccc9a8b6d018222df5650bc51"
+other = "Nome de arquivo exibido para o arquivo incorporado"
+
+["qpdf.flag.description"]
+hash = "sha256-ab6f0e32832fb1d5440dde8b1f834110a1d3f9d8079796aa577587c83ab11997"
+other = "Descrição do arquivo incorporado"
+
+["qpdf.flag.mimetype"]
+hash = "sha256-3ba0e39be897028495f3f60ecc07adb8ac831c51285a8ccc0c8f612c05bcacd3"
+other = "Tipo de mídia do arquivo incorporado"
+
+["qpdf.flag.creation_date"]
+hash = "sha256-011f0b3d58556bc04504840035affe791c8e53f63614dcba3715b39d615aa5cc"
+other = "Data e hora de criação no formato de data PDF"
+
+["qpdf.flag.mod_date"]
+hash = "sha256-4051edbe8eca7a4f042fb54a6b68c2c88b8170e33d296a99a871211a0331ed28"
+other = "Data e hora de modificação no formato de data PDF"
+
+["qpdf.flag.replace_existing"]
+hash = "sha256-e1398c1e957d87963d06e0e4d5e3cb2549aa726e5e60efffc92cbc366a345b8d"
+other = "Substituir um anexo com o mesmo identificador"
+
+["qpdf.command.attachment.add"]
+hash = "sha256-39ee52efc07521dd7a56ad02cee81d792eabdf5b96d01edb891bcc7c8f06c2e5"
+other = "Incorporar um arquivo em um PDF"
+
+["qpdf.flag.prefix"]
+hash = "sha256-a1ff4242a9ed6cdb581a7b50e644c25a4c1249663d66c1b9d5650055ded9e34e"
+other = "Adicionar este prefixo aos identificadores de anexos copiados"
+
+["qpdf.command.attachment.copy"]
+hash = "sha256-9803baa0d45d0260c54068f58b68c944958bc10c62fac1ae3f6cd6de7bdca090"
+other = "Copiar anexos de outro PDF"
+
+["qpdf.command.attachment.remove"]
+hash = "sha256-fe70875ed5817f21b6bb3beb9b40cc3f87a0b073c9eb8b6c270ee14412cd20b4"
+other = "Remover um anexo de um PDF"
+
+["qpdf.flag.mode"]
+hash = "sha256-7e47d5a3301eb3f2e3e1c6193d2d87979c76632951e8a06f7c7203da98ba6647"
+other = "Escolher anotações all, print ou screen"
+
+["qpdf.command.form.flatten_annotations"]
+hash = "sha256-1e928bf504b33c58a8b6307afb78ebef01cd533abd11df199349679a80bf56c3"
+other = "Achatar anotações e campos de formulário no conteúdo das páginas"
+
+["qpdf.command.form.generate_appearances"]
+hash = "sha256-2d1d8731938b6ac0b27dc99a1e2c77630771de7a6eb6d0b12fe0f9e8472ea272"
+other = "Gerar fluxos de aparência ausentes para campos de formulário"
+
+["qpdf.command.form.remove"]
+hash = "sha256-d8d3b731807102f9ce4d9c21b563adf50ac7bdbeea5e10796d10bea1e8c1c4a2"
+other = "Remover o formulário interativo do PDF"
+
+["qpdf.flag.info"]
+hash = "sha256-6e1010a196b3554b6b2f6b6286a0f6ba0b69cc31eca80b52b0bc94562b78d8e3"
+other = "Remover o dicionário de informações do documento"
+
+["qpdf.flag.xmp"]
+hash = "sha256-3145f13cd57a5d46264239b364a9ed50de64459a6b72e7b114ec900771477256"
+other = "Remover metadados XMP"
+
+["qpdf.flag.structure"]
+hash = "sha256-1926807a34e08bfa29364c9f3ab412e5f5b693a229bb1867f6679745b881cf81"
+other = "Remover a árvore de estrutura"
+
+["qpdf.command.metadata.remove"]
+hash = "sha256-c7895fe79cbb387e7b5cfc2027f38bb052f3c20d678caeccf4c6514fdc312760"
+other = "Remover metadados selecionados de um PDF"
+
+["qpdf.flag.replace_input"]
+hash = "sha256-49a58911e204218da24eb6ac8607196fe89b49fa4dd563fa45628138ff03fcb9"
+other = "Substituir o PDF de entrada no local"
+
+["qpdf.flag.qdf"]
+hash = "sha256-032a2ef9ffdbb0477895750b0d053c6f59490d49d76fa42bbeb85b50f8955324"
+other = "Gravar no formato QDF para facilitar a edição"
+
+["qpdf.flag.normalize_content"]
+hash = "sha256-bd96f094d8479b348b6d20dc2d44825a8768827caf7e29ba5d5210e67b3788df"
+other = "Normalizar a sintaxe dos fluxos de conteúdo do PDF"
+
+["qpdf.flag.newline_before_endstream"]
+hash = "sha256-fc6224581af5bace516100dc6153a58afa6f9900c4f81c1859f46c0bfb47cb5c"
+other = "Inserir uma quebra de linha antes de cada marcador endstream"
+
+["qpdf.flag.coalesce_contents"]
+hash = "sha256-69c7cbc460151a306c5b68248bacbb55d006cf45a4de2068a113311d0d2ad7ed"
+other = "Mesclar os fluxos de conteúdo de cada página"
+
+["qpdf.flag.compress_streams"]
+hash = "sha256-a7306fa65572f4257e73942efed097cf0103277b17e1385fe8d0e6fa73c81e9e"
+other = "Compactar fluxos não compactados"
+
+["qpdf.flag.recompress_flate"]
+hash = "sha256-0aeecf1c70585f602d37e454be8a13a9a91455df755f63d12f0ae05ca30e80b7"
+other = "Recompactar fluxos que já usam Flate"
+
+["qpdf.flag.decode_level"]
+hash = "sha256-ac26e6586a00ae215edee497cb0259ee6c28516de9f8efe2c27176909b6bfb7a"
+other = "Escolher quais filtros de fluxo o qpdf decodifica"
+
+["qpdf.flag.compression_level"]
+hash = "sha256-deb9869e6562302b9d01eeb32082f58b0aad18538e5585614acb327e0fe9e4f7"
+other = "Nível de compressão Flate de 1 a 9"
+
+["qpdf.flag.object_streams"]
+hash = "sha256-9c3850c77fa26dcdc781f30883ab87fd28c15c9c65ca0424027048a945f839f8"
+other = "Preservar, desativar ou gerar fluxos de objetos"
+
+["qpdf.flag.rewrite_stream_data"]
+hash = "sha256-66c7849fcc474fbd7064db579ef33196d983962eab929a21fed17fa10f302a67"
+other = "Compactar, preservar ou descompactar dados de fluxo"
+
+["qpdf.flag.no_original_object_ids"]
+hash = "sha256-fd24d37dd4dc676b793715cd4ab19ce4e657f349f8ae2f900a0fa79f625147ce"
+other = "Omitir comentários sobre IDs de objetos originais em arquivos QDF"
+
+["qpdf.flag.preserve_unreferenced"]
+hash = "sha256-fd9bb08a4e9529da19dac6b1a709c00d8a3c7c740b6eeaadf90da045da01b620"
+other = "Manter objetos não referenciados pelo PDF"
+
+["qpdf.flag.remove_unreferenced_resources"]
+hash = "sha256-a8461e404685f13db58fd5869244251ff1e88253601a843ab2fc0d732d623fc5"
+other = "Remover recursos de página não referenciados"
+
+["qpdf.flag.min_version"]
+hash = "sha256-0d55e70c168c8b44d33960655e9107906faaa8bbf35d5de5b221e00f0b7d4946"
+other = "Definir a versão mínima de PDF para a saída"
+
+["qpdf.flag.force_version"]
+hash = "sha256-17645ddceba2e82bdfe5dcef5b65b2e712f955bf4d852e24cdc43a41e340f175"
+other = "Definir a versão exata de PDF para a saída"
+
+["qpdf.command.rewrite"]
+hash = "sha256-d56fe07b7364824589fe6af513f8f6c701b9e8dcceb46f24ed0e0106e75184c4"
+other = "Gravar um PDF com novas configurações de armazenamento ou compatibilidade"
+
+["qpdf.flag.jpeg_quality"]
+hash = "sha256-aaf1cea6c46cec827eb37f55713b9a5ae1a54afd38bc3852dff38ff0dca9ac91"
+other = "Qualidade JPEG de 0 a 100"
+
+["qpdf.flag.keep_inline_images"]
+hash = "sha256-b6b5c9f60d754d82cd3e4b5586d3922cbfba2e19a46b02ac3bc7b03a9389ae43"
+other = "Manter imagens inline como inline ao otimizar"
+
+["qpdf.flag.oi_min_area"]
+hash = "sha256-931f8b23262d738897fb1c5b3d064830c0b2b24bc00b7d9d4bf38c539cbf02a1"
+other = "Área mínima de imagem em pixels para otimização"
+
+["qpdf.flag.oi_min_height"]
+hash = "sha256-27da2e676cf7b4298ddbdd88d63d78661ab1f1b4139a576270ae815e579f6fe1"
+other = "Altura mínima de imagem em pixels para otimização"
+
+["qpdf.flag.oi_min_width"]
+hash = "sha256-8b1253d96cf4462ea4e535adb1b3557bcbd8cb45e5489484bfceacad394ac687"
+other = "Largura mínima de imagem em pixels para otimização"
+
+["qpdf.flag.externalize_inline_images"]
+hash = "sha256-acdf6081de0faad4a2beef3e07b6fe9dd7ebc6a18226e701503ba3ab555b8834"
+other = "Converter imagens inline em objetos PDF separados"
+
+["qpdf.flag.ii_min_bytes"]
+hash = "sha256-67ae63a6f28dc4b766567eeebfc7cdad565cd7131a31f6d1e8ca8e6c91e20c1c"
+other = "Tamanho mínimo em bytes de uma imagem inline para conversão"
+
+["qpdf.command.optimize_images"]
+hash = "sha256-19db17a6d2a7262f54b382ecd1698c8d8b77f2818203c13e4a18d2176e6ddd47"
+other = "Recompactar imagens do PDF para reduzir o tamanho do arquivo"
+
+["qpdf.error.file"]
+hash = "sha256-c18b2b6d7452bb356037bf1d68012451b7247359a676936b88579322fd8957d0"
+other = "Não foi possível encontrar {{.Path}}."
+
+["qpdf.hint.file"]
+hash = "sha256-82506055a40166cad76754b1bc16d4c5da39ecb6483134db407fbd7075c589f3"
+other = "Verifique se o arquivo de entrada existe e informe o caminho correto."
+
+["qpdf.error.usage"]
+hash = "sha256-5784a2bafc8d4c6b1e22e00f4160ba9b83498225683eb386bdb82c50a27be6e4"
+other = "A operação de PDF tem argumentos ou opções inválidos."
+
+["qpdf.error.usage_detail"]
+hash = "sha256-4175e3c906b50a035febc123ab011b268516dd710cce24f7ae2a3311c9da78ed"
+other = "Argumentos de PDF inválidos: {{.Detail}}"
+
+["qpdf.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "Valor inválido para {{.Field}}."
+
+["qpdf.hint.usage"]
+hash = "sha256-28a3a5559fcfe2ca3584e03b1a3511c5f7d1debce9f8f78c2935f497568085da"
+other = "Execute ncly describe {{.Command}} para ver seus argumentos e opções."
+
+["qpdf.error.password"]
+hash = "sha256-b2fda455e49f3d771289cdd21b17128c682082d8a0ee55bdab4ae66eb269ef3f"
+other = "A senha do PDF está faltando ou está incorreta."
+
+["qpdf.hint.password"]
+hash = "sha256-51e1bf91d3c42bd4b7ef09b848c1a97b3b608c44568f29c2b104842ef184b2c7"
+other = "Forneça a senha correta por meio da opção de arquivo de senha desse PDF."
+
+["qpdf.error.pdf"]
+hash = "sha256-46b364bc1c390b26fed72dd258f8ce91c5d8573ea9383d23edae11b5646171cc"
+other = "O qpdf não conseguiu ler a estrutura do PDF."
+
+["qpdf.hint.pdf"]
+hash = "sha256-9f945502c29e6570ccf9810145dd5a59b00f0a17445eacc17c55f1dbef1c5f81"
+other = "Verifique o arquivo de origem ou forneça uma cópia válida do PDF."
+
+["qpdf.error.attachment"]
+hash = "sha256-0a3534ee110aad61236be7062ea6cc8ffa12bc2daebb1cf9a94778920120479e"
+other = "O PDF não possui nenhum anexo com esse identificador."
+
+["qpdf.hint.attachment"]
+hash = "sha256-49a89576abf90cb6b441abea429865829b8dc4a743b9082a406d516cd6bba896"
+other = "Execute ncly qpdf attachment list no PDF para encontrar seus identificadores de anexos."
+
+["qpdf.error.json"]
+hash = "sha256-1d042828a19601ad747d24ab7919d1a93d670765abf25fdb791b096933131fc5"
+other = "O qpdf não conseguiu ler a entrada JSON."
+
+["qpdf.hint.json"]
+hash = "sha256-6dea9f6885796d9a313d422cacda590cf39aba16049347847f7af50ad71c22fe"
+other = "Use um documento JSON válido do qpdf, como um salvo com ncly qpdf json write."
+
+["qpdf.error.json_schema"]
+hash = "sha256-f6a8d98f1bd1bdad53ecafbb44fd1e9c7fff845653c71f9a0852dc5a998890fd"
+other = "O JSON exportado falhou no teste de esquema do qpdf."
+
+["qpdf.hint.json_schema"]
+hash = "sha256-a5c57b4ead0d9428f481b93674c4870a607c966ca5ca0d534b437bb4e23c8000"
+other = "Execute ncly qpdf check no PDF de entrada e revise as opções de exportação JSON."
+
+["qpdf.error.weak_crypto"]
+hash = "sha256-1b7b1a2ead7fdacd17119574daf709ded1dd094447d4724142a83642c8bdbb00"
+other = "O qpdf recusou o uso de criptografia RC4 legada."
+
+["qpdf.hint.weak_crypto"]
+hash = "sha256-cc388e32d79d09683157791bb1db1b742cfee5de34942dd76574f9873c54e23a"
+other = "Escolha criptografia AES ou adicione --allow-weak-crypto quando um leitor legado exigir RC4."
+
+["qpdf.error.check"]
+hash = "sha256-f4784e38973d31cc6ac96978dfb632e146d3a6f38006aee4b48636a86fa53260"
+other = "O qpdf encontrou erros ao verificar o PDF."
+
+["qpdf.hint.check"]
+hash = "sha256-8d767fb10c3da439f6930404c3483e739965761c456ab710d9891a2390d2f536"
+other = "Obtenha uma cópia válida do PDF e verifique novamente."
+
+["qpdf.error.runtime"]
+hash = "sha256-5560eb9c81925abe518cc48ff7feaf6a2ed3c51e7f80929b93d4dd27fc6f8e95"
+other = "A operação do qpdf não pôde ser concluída."
+
+["qpdf.hint.runtime"]
+hash = "sha256-7ba3aa60f1b606e05684e25c8ca1010fd5a4d2be4ee07c61f35b936871d53051"
+other = "Verifique os arquivos de entrada e quaisquer arquivos de saída antes de executar a operação novamente."
+
+["qpdf.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "Forneça um valor para {{.Field}}."
+
+["qpdf.hint.integer"]
+hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
+other = "Informe um número inteiro para {{.Field}}."
+
+["qpdf.hint.non_negative"]
+hash = "sha256-50b9077ddea984e3a2b65d2030e0935d8122ec2c544022e48b6998a5ad330aeb"
+other = "Informe um número inteiro maior ou igual a zero para {{.Field}}."
+
+["qpdf.hint.positive"]
+hash = "sha256-fc0f4d3b291e27b28c191655402cf08b6b775458da4587b7993fad680e164721"
+other = "Informe um número inteiro maior ou igual a um para {{.Field}}."
+
+["qpdf.hint.range"]
+hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
+other = "Informe para {{.Field}} um valor de {{.Min}} a {{.Max}}."
+
+["qpdf.hint.minimum"]
+hash = "sha256-3ba1b404dbc5309ba018a1a8fd0268bc2a97244ee7183c0e0d4ad4becde815ab"
+other = "Informe para {{.Field}} um valor maior ou igual a {{.Min}}."
+
+["qpdf.hint.choices"]
+hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
+other = "Escolha um destes valores para {{.Field}}: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["qpdf.hint.nul"]
+hash = "sha256-7757c3a12ed5875faaa50edf6123e78ca756a8931e51209fcaae4dbae65b80d8"
+other = "Use argumentos e opções sem bytes NUL."
+
+["qpdf.hint.regular"]
+hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
+other = "Informe para {{.Field}} o caminho de um arquivo regular legível."
+
+["qpdf.hint.output_directory"]
+hash = "sha256-09ba723e65fd5650904cb14ca1e252d1089413f7097450c733941d7627e24194"
+other = "Escolha um caminho de saída que resolva para um arquivo dentro de um diretório existente e acessível."
+
+["qpdf.hint.output_pattern_input"]
+hash = "sha256-6a3a41d9c9756e75dd720eaf25a175437a7816acfbe01b49dc6a88811a130e93"
+other = "Escolha outro nome de arquivo de saída ou prefixo de fluxo para manter o arquivo de entrada intacto."
+
+["qpdf.hint.split_pattern"]
+hash = "sha256-6b7ba17665cc196ce4b51d1f500b913523c90cc72416ef8c87dcb82711131497"
+other = "Coloque %d no nome do arquivo de saída dentro de um diretório existente."
+
+["qpdf.hint.password_file"]
+hash = "sha256-cf68d25544243908f08c8b04b32edf2f1f3e0f2724ec2d32713724f404a083d1"
+other = "Use um arquivo local legível cuja primeira linha contenha a senha."
+
+["qpdf.hint.password_hex"]
+hash = "sha256-57ab47cc791d1af1c2a98a47abaa1dd9f9a5e0f2b2058956749449bf75a64c47"
+other = "Forneça o valor hexadecimal em um arquivo informado por --password-file."
+
+["qpdf.hint.deterministic_encryption"]
+hash = "sha256-a550d64013fc9f9f4c2f583daf54f315ca46f2ed9ed9edd314539b2077e000d0"
+other = "Omita --deterministic-id ao gravar um PDF criptografado."
+
+["qpdf.hint.attachment_exists"]
+hash = "sha256-9dfd82e576f2cc57f32b5cdb1a272fab9b717e88d8917b2d19d95fe2b9a05f7a"
+other = "Passe --replace-existing com --force para substituir o anexo ou escolha outro --attachment-id."
+
+["qpdf.hint.attachment_copy_conflict"]
+hash = "sha256-6516b895dad3f88bb032c6a844183b90e4cb9382954b3b4f7397441e448ab773"
+other = "Passe --prefix para evitar conflito entre identificadores de anexos."
+
+["qpdf.hint.mimetype"]
+hash = "sha256-e9c4a06eb7b112e8d17dffb1341ff6eec0a285e3033a2a7953105a13a06ed497"
+other = "Passe --mimetype no formato tipo/subtipo, como text/plain."
+
+["qpdf.hint.page_label_order"]
+hash = "sha256-130b5ec66378d1cd6b8ddfe0bb94f12bdc96e7474c01ed1a877c20984e7ea1fe"
+other = "Ordene os valores de --spec por números de página inicial estritamente crescentes."
+
+["qpdf.hint.page_label_range"]
+hash = "sha256-2b31787d1f0dcde58b7c70389889db031b2d05a4ecf9441c04d7fbe408147f47"
+other = "Verifique a quantidade de páginas com ncly qpdf inspect page-count e mantenha cada página de --spec dentro do intervalo."
+
+["qpdf.hint.page_range"]
+hash = "sha256-de1e87e70ed97b9c0dfeb54e0c4966759ef090da2a65bc1160cd12ce7e3562a7"
+other = "Verifique o intervalo de páginas com ncly qpdf inspect page-count ou execute ncly describe {{.Command}}."
+
+["qpdf.hint.object"]
+hash = "sha256-3358ac7d1e131b3e7fd34feb13c6ef295072d2f3c6bce990b0cf671907a83ffc"
+other = "Use trailer ou um número de objeto com vírgula e número de geração opcionais."
+
+["qpdf.hint.object_stream"]
+hash = "sha256-8ff7575aca2e751d26aed9e53a17ae066f80e60f7505b0d11e5896ed66f6e7c6"
+other = "Escolha raw ou filtered para --stream-data."
+
+["qpdf.hint.json_version"]
+hash = "sha256-887e02e2e4ed30cbd34f2c0d3ef1b77f330f4b526a67ca7384e37e6036411855"
+other = "Use a versão JSON 2. O comando de exportação JSON também aceita a versão 1."
+
+["qpdf.hint.sections"]
+hash = "sha256-66e0f7d226d89c3e82d7456d5584de0d11b045fa3899ae86bdf8bf37c84d072a"
+other = "Use um dos nomes de seção listados por ncly describe para este comando."
+
+["qpdf.hint.sections_v1"]
+hash = "sha256-847c07ce1cef541a362afc17c7c50433ab8b455fba233174aed22e77d35b2363"
+other = "Use objects e objectinfo apenas com a versão JSON 1."
+
+["qpdf.hint.sections_v2"]
+hash = "sha256-7952753deff5363bdc1d23bc0a6f47c7e80f91df4a3762ae479315a1fb5a08e9"
+other = "Use a seção qpdf apenas com a versão JSON 2."
+
+["qpdf.hint.stream_prefix"]
+hash = "sha256-b4237c48cdc0c94e64a831ec7fa49cd5606191fa084478c1c5565a45af266892"
+other = "Use --stream-data=file ao definir --stream-prefix."
+
+["qpdf.hint.empty"]
+hash = "sha256-819fa9e68b5dba78f576721f13db8c363fbc50a793392763a8084c3e310da414"
+other = "Informe apenas o caminho de saída ao usar --empty."
+
+["qpdf.hint.page_sources"]
+hash = "sha256-3879a41ce6f07850bdb6391b0599450462923d202e10a87db1d4d8c09f567ee8"
+other = "Use uma ou mais opções --source ou uma ou mais opções --source-spec."
+
+["qpdf.hint.source_spec"]
+hash = "sha256-fb483668801aab297bffd1c5c95f66d4fa1595d795746351c8fbd56ae58b9701"
+other = "Informe um objeto JSON com o campo file e os campos opcionais range e password_file."
+
+["qpdf.hint.collate"]
+hash = "sha256-9f5f041ed7cf926a0e1db0395013222edd53c223f45846d065a64ec3965281c4"
+other = "Informe um tamanho de grupo positivo ou uma lista de tamanhos positivos separados por vírgula."
+
+["qpdf.hint.page_range_syntax"]
+hash = "sha256-ab22f6ea2c024452a42e185b4c095c723e441c2eb139986b3ab25b69980aa955"
+other = "Use um intervalo como 1,3-5 ou 1-z:odd."
+
+["qpdf.hint.repeat_range"]
+hash = "sha256-0985ff461e5cd3018da83789fa0e0f5e2d4ceb7ca6ddf4aca25c8a6e2a14f291"
+other = "Informe um intervalo de páginas de origem ou defina --repeat para usar apenas páginas repetidas."
+
+["qpdf.hint.rotate_or_flatten"]
+hash = "sha256-0ceb0beb023926470003026c161ffcc80fcd601b661205afbb5b17de5b885eab"
+other = "Informe um ou mais valores de --spec ou use --flatten-rotation."
+
+["qpdf.hint.rotate_spec"]
+hash = "sha256-0e99d17cf1079ff3618690f0774f2cf5f69879d0c2e2ffe349aea7c8e71eb867"
+other = "Use um ângulo de 0, 90, 180 ou 270 com sinal e intervalo de páginas opcionais."
+
+["qpdf.hint.labels"]
+hash = "sha256-80739f0e8e37b89721b9c7c578f0788b38b37285efab619ae65867a5fea79a75"
+other = "Informe rótulos como first-page:type/start/prefix, começando na página 1. Os campos type, start e prefix são opcionais."
+
+["qpdf.hint.one_output"]
+hash = "sha256-45263687dab5c18380637d07a4d278c4a7aae2c9eb172e6a170d39e7b93c5cdc"
+other = "Use o argumento de saída ou --output."
+
+["qpdf.hint.date"]
+hash = "sha256-089aedd9a9ddd9989eff46d141a2ec088e55245cc581abe6b678787d4c719e31"
+other = "Use uma data PDF como D:20261209120000Z ou D:20261209070000-05'00'."
+
+["qpdf.hint.metadata"]
+hash = "sha256-ccfbc7aa22a94f1aa9f186b057265b70131676741e6c552bfcf7feb4a47f424b"
+other = "Selecione pelo menos uma opção entre --info, --xmp ou --structure."
+
+["qpdf.hint.replace_input"]
+hash = "sha256-e84c2ed10e0764bd0f1edf3bda256af39eba827990732129a800059b3930d57c"
+other = "Informe um único PDF de entrada ao usar --replace-input."
+
+["qpdf.hint.pdf_version"]
+hash = "sha256-6d0ec303bec2a65d217cde4d31d6d289d0272749d0ede48bdc4ccd6b77b236a2"
+other = "Use major.minor ou major.minor.extension, como 1.7 ou 1.7.8."
+
+["qpdf.warning.reported"]
+hash = "sha256-b4539e88f7ff57df960e67fcd017e2c043f5e9cb85f8516f95fc03b6d83027f4"
+other = "O qpdf concluiu com avisos."
+
+["qpdf.warning.detail"]
+hash = "sha256-e2d2da0db8ead9e374a9cc002a9abc73301571c112b4cc24c85f464c344b49ef"
+other = "O qpdf concluiu com avisos.\n{{.Detail}}"
+
+["qpdf.warning.more"]
+hash = "sha256-5a1a90d074e2988b42177b57d74512a503a3e857a2059119a7650b6090c2bf0c"
+one = "… (+{{.Count}} aviso adicional)"
+other = "… (+{{.Count}} avisos adicionais)"
+
+["qpdf.warning.hint"]
+hash = "sha256-7a7629703065f7fcb49cc69861f90f3b26e18cabc608389c8847b22a1b4a2278"
+other = "Execute ncly qpdf check para inspecionar os avisos relatados."
+
+["qpdf.warning.check_hint"]
+hash = "sha256-1895c724fd881cd76e2ad1b0d9074ce9ad354cee2b368bcec0c33fb6dd55bede"
+other = "Inspecione os avisos relatados e regrave o PDF com ncly qpdf rewrite."
+
+["qpdf.confirm.required"]
+hash = "sha256-f891b9116e0c7a0fb198fa5919579384a85f1b32a2d68c87ebc0f962d63696ab"
+other = "Esta operação exige confirmação."
+
+["qpdf.confirm.declined"]
+hash = "sha256-583463878337d9bb6d375790f617704080263a8a618c7d7f9eaa1de2298b83e8"
+other = "A operação foi recusada."
+
+["qpdf.confirm.hint"]
+hash = "sha256-88a7b8edc2ebc81571724aa6b88742ec369f43006644d829c21826720ec37efc"
+other = "Adicione --force se você pretende fazer esta alteração."
+
+["qpdf.confirm.labels"]
+hash = "sha256-74b98aa46b2f3828403df36ba58e40240573df526040982221c37fc1740f21b9"
+other = "Remover os rótulos de página personalizados?"
+
+["qpdf.confirm.restrictions"]
+hash = "sha256-fbe993d904058867f96bc4493057c451800b94f80252b5178361ce2448cf9f87"
+other = "Remover as restrições do PDF?"
+
+["qpdf.confirm.form"]
+hash = "sha256-a286c0ebfa5d8b6ccd2d0566a511322d13dcd104d5546293255829276425336b"
+other = "Remover o formulário interativo do PDF?"
+
+["qpdf.confirm.metadata"]
+hash = "sha256-1ef5ba199c63269d3bd8d7007d3fea81b6ad9bb409953e487fc4d95eb7055800"
+other = "Remover os metadados selecionados?"
+
+["qpdf.confirm.resources"]
+hash = "sha256-19230520840648cadbef208732ab24d712ae6698753f67378f2b7ac599a268db"
+other = "Remover os recursos de página não referenciados?"
+
+["qpdf.confirm.attachment_remove"]
+hash = "sha256-2ecd4e27de443a23d27420dd34b55f276944209e0453e99ea041c80877af3546"
+other = "Remover o arquivo incorporado?"
+
+["qpdf.confirm.attachment_replace"]
+hash = "sha256-c7fd481308f6e60d95cb2bcae25a5fec3c46a7fbb9d7da71ddb4a2ab963ab11f"
+other = "Substituir qualquer arquivo incorporado com o mesmo identificador?"
+
+["qpdf.confirm.overwrite"]
+hash = "sha256-764cad17cb8e150a6c1f420b07ab763f4dae7736fa4f83b658a0a8dcc9695320"
+other = "Substituir os arquivos de saída existentes?"
+
+["qpdf.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "Saída"
+
+["qpdf.confirm.existing"]
+hash = "sha256-d415a1bd9d753a20aae606f9faa7db0a73f5018b1df97c11530d8bd8c170e2c3"
+other = "Saída existente"
+
+["qpdf.confirm.replace_outputs"]
+hash = "sha256-009de9d8e11060c8c85624a7c52e49d8b659357cdc2de81ee467f5d9801508e5"
+other = "Os arquivos existentes serão substituídos."
+
+["qpdf.pending.execute"]
+hash = "sha256-1b6350ea7dde1a11988b8fa587cc3a214fd2fb4f8c9f1e4b13390a705b7c0440"
+other = "O conteúdo do PDF, as senhas e as verificações dependentes do documento são avaliados durante a execução."
+
+["qpdf.pending.confirm"]
+hash = "sha256-5c2d081d05053dfb4423c2dba0acb77de57a0c67c527704821a83c513181c4d8"
+other = "A execução exige confirmação para remoção ou substituição."
+
+["qpdf.pending.backup"]
+hash = "sha256-79c4ac6aaa04fc31c01849b051431a3ce046de66cdb21c074400f55cb0b68bc0"
+other = "Se o qpdf encontrar avisos, salvará o original como <input>.~qpdf-orig ao lado da entrada resolvida e substituirá qualquer backup existente ali."
+
+["qpdf.text.planned"]
+hash = "sha256-4656aff9836d27ece8a62faa631867bd50407f50137f615966a9c9c0c81f0eb3"
+other = "Gravaria {{.Path}}."
+
+["qpdf.text.written"]
+hash = "sha256-8115e268806de2060d5d55d36b306757a2d14fe06492b0071a692f241141352e"
+other = "Gravado {{.Path}}."
+
+["qpdf.text.backup"]
+hash = "sha256-a4cf78d4b2a86b70c28cddaab1755db455cdbfbce64951339a6b2bd2875eaa05"
+other = "Original salvo como {{.Path}}."
+
+["qpdf.text.checked"]
+hash = "sha256-2cadcaadd6717a03f2bae57237601f7255f698eeaf19cd3c414ab9d5a3553fc1"
+other = "Verificada a versão {{.Version}} do PDF."
+
+["qpdf.text.encrypted"]
+hash = "sha256-b3a3b8532f870cd0ad5a4fb206ba101fb5c5b77212fcd6339184b35059bf05ee"
+other = "{{if .Encrypted}}O PDF está criptografado.{{else}}O PDF não está criptografado.{{end}}"
+
+["qpdf.text.password"]
+hash = "sha256-e257e413d97981efd84013089648e8aa3f49d092c792771889363399271adc73"
+other = "{{if .Required}}O PDF precisa de uma senha.{{else if .Valid}}A senha fornecida é válida.{{else}}O PDF não está criptografado.{{end}}"
+
+["qpdf.text.encryption"]
+hash = "sha256-68e1df1e4bc654cd81a8646d7e188a2edc1f06044e72c0691825de69d173ee1a"
+other = "Revisão de criptografia {{.Revision}}, máscara de permissões {{.Permissions}}."
+
+["qpdf.text.encryption_hex"]
+hash = "sha256-b085b1a964cc7c1dbce2b63da85940fa0ed57d5ade37882c2d643df8a7e65b93"
+other = "Valor de criptografia {{.Hex}}"
+
+["qpdf.text.linearization"]
+hash = "sha256-055d999efc7ec0656fb08711fe51376b1775c5f93a7bce086406b686b6fc49da"
+other = "{{if .Linearized}}{{if .Valid}}O PDF tem linearização válida.{{else}}O PDF tem linearização inválida.{{end}}{{else}}O PDF não é linearizado.{{end}}"
+
+["qpdf.text.page_count"]
+hash = "sha256-ad9a3769772f85f8347119ceb1fb0c67fd4f27f5f890b7e83a78ebe02917bbc6"
+one = "{{.Count}} página"
+other = "{{.Count}} páginas"
+
+["qpdf.text.page"]
+hash = "sha256-4590640e1871795aa02bd1ed27eef7165186298cfd9164049e76068d6b857bab"
+other = "A página {{.Number}} usa o objeto {{.Object}} {{.Generation}} (imagens: {{.Images}})."
+
+["qpdf.text.object"]
+hash = "sha256-cffb13cbf224617758e158bbb3f39f92c12a107963df6e9d38f6a2b7f47fbcfe"
+other = "Objeto {{.Object}} ({{.Bytes}} B)"
+
+["qpdf.text.xref"]
+hash = "sha256-4f1dbf368fdb8b58d5be2b26f2d1a9e38ff7606de885f6c01367b7519e596004"
+one = "{{.Count}} entrada de referência cruzada"
+other = "{{.Count}} entradas de referência cruzada"
+
+["qpdf.text.attachments"]
+hash = "sha256-76cf60f7aed992711cf145b74ece9676792ae1c8a188a43147ff40470c5a1ffa"
+one = "{{.Count}} arquivo incorporado"
+other = "{{.Count}} arquivos incorporados"
+
+["qpdf.text.attachment"]
+hash = "sha256-1eaef41dbf36222f16001f8e0e575e02e9b85c8a86b895a86c9aa53265b51568"
+other = "{{.ID}} usa o objeto {{.Object}} {{.Generation}}."
+
+["qpdf.text.split"]
+hash = "sha256-14724a055313b5ec914493e1fa35b1d8f55599aff0e4b51347b307fcc2491e72"
+one = "Gravado {{.Count}} arquivo dividido."
+other = "Gravados {{.Count}} arquivos divididos."
+
+["qpdf.flag.static_id"]
+hash = "sha256-00d43806287568f9b36943e11c054ba19db7cda915c405aa9db53cedfd6b7317"
+other = "Usar um ID de documento PDF fixo para testes"
+
+["qpdf.flag.static_aes_iv"]
+hash = "sha256-9f06f22fa429761e5bb1a55daa306c5fcccbd3c8372dd853e233b6b38163a325"
+other = "Usar um vetor de inicialização AES fixo para testes. Isso enfraquece a criptografia"
+
+["qpdf.flag.pass1_output"]
+hash = "sha256-feff83ad0f48d45ba55d6b12251b934657f0c945091fcf7f68114ff572058970"
+other = "Salvar a primeira passagem inacabada da linearização para depuração"
+
+["qpdf.flag.report_memory_usage"]
+hash = "sha256-22bcaa6604f86b849bc77f9ccfdba53e94c81d80ebed2a679f720edadcbbab74"
+other = "Relatar o pico de uso de memória quando o qpdf puder medi-lo"
+
+["qpdf.flag.test_json_schema"]
+hash = "sha256-a420019d69fef83157bd810508740d928231fd3a89afe7e6359deb298eacd57c"
+other = "Pedir ao qpdf que valide o JSON exportado em relação ao seu esquema"
+
+["qpdf.flag.json_decode_level"]
+hash = "sha256-fa68a0e7c40f6eb41d8c4c3c205423b44f2e6d8550d13158d7914db7c2abb0e6"
+other = "Escolher quais filtros de fluxo o qpdf decodifica na saída JSON"
+
+["qpdf.hint.insecure_owner"]
+hash = "sha256-8968131a9be4b1f33498f7df34fadadecd71ac19cb0dd72876bcfbc0d1ab5f85"
+other = "Forneça um --owner-password-file não vazio ou passe explicitamente --allow-insecure."
+
+["qpdf.hint.distinct_paths"]
+hash = "sha256-7bef83233a04b0fc4f0cc049c79fdb4c4878b22cfa8d56091e185f0ff1a8c0d6"
+other = "Escolha caminhos separados para a entrada e cada saída."
+
+["qpdf.confirm.pass1_output"]
+hash = "sha256-8cc577034f8140d1363f34838c728400501eee145cdcfd8b0e26ca9373a11c5a"
+other = "Saída da primeira passagem"
+
+["qpdf.text.memory_usage"]
+hash = "sha256-19a00ef2f70ead37a85067fb07c30e7127ceb994829599620d198e9dec19d968"
+other = "Pico de uso de memória {{.Value}}."
+
+["qpdf.hint.distinct_input_output"]
+hash = "sha256-89afd5c3f75d89d54919e56d5637ce6ec13c3a9485e770216aaef2da6b66aaec"
+other = "Escolha uma saída separada ou use ncly qpdf rewrite com --replace-input e --force para sobrescrever a entrada."
+
+["qpdf.hint.output_file"]
+hash = "sha256-359ad5186dfdb2b923e7455d6a56329d7d9b3e525ae945dc798fc9ea9686b406"
+other = "Informe o caminho de um arquivo regular local de saída."
+
+["qpdf.hint.argfile_line"]
+hash = "sha256-d90bd2e41899c24e856842eec9409b0d06c237eec03b122796fbc7f46a858989"
+other = "Remova quebras de linha dos argumentos quando o comando ler uma senha."
+
+["qpdf.flag.page_source_range"]
+hash = "sha256-a44e6bf51407a7876c8207bef18db6544a1cc2c01387e310053a5922c9c708ab"
+other = "Selecionar páginas de um único --source"
+
+["qpdf.hint.page_source_range"]
+hash = "sha256-34f4dc62094733b2a2aa81d9c2259ba8cc1915272260eed4f960ce1d5f7979ee"
+other = "Use --range com um único --source. Use --source-spec para definir intervalos em vários arquivos."
+
+["qpdf.error.prerequisite"]
+hash = "sha256-aadb63a8afc02db545fd3946360026ee47788f7939caa769bebd1eb05ba6483c"
+other = "O programa qpdf obrigatório não está disponível."
+
+["qpdf.hint.prerequisite"]
+hash = "sha256-1d0fc55bd265805c0c873f03b2a1cf4ab7028df7ac27a92d0aed5a1dfee331bf"
+other = "Instale o qpdf {{.Version}} ou superior e torne-o disponível em PATH."
+
+["qpdf.text.progress"]
+hash = "sha256-e8d5099424457bec39095cb385173c799af761626293216b31bfcf9dc1d87901"
+other = "qpdf: {{.Output}}: progresso da gravação: {{.Percent}}%"
+
+["qpdf.error.strip_metadata_empty"]
+hash = "sha256-98fb7bdc94f28aab1bc9cd38cb423fadb7508117408838822352a7dcd49e349b"
+other = "Selecione pelo menos um tipo de metadados para remover."
+
+["qpdf.error.argfile_unsupported"]
+hash = "sha256-111331c93807e482d723db08e457aab23a5545df1ddcaa15a72fffa2b601d22a"
+other = "Arquivos de argumentos do qpdf não são suportados."
+
+["qpdf.error.arg_nul"]
+hash = "sha256-979be4f2dcd29a9a3dcfb167ecd00b31d3d2f8e15732312f0b8a9e2f76c2bb83"
+other = "Os argumentos do qpdf não podem conter um byte NUL."
+
+["qpdf.error.argfile_line"]
+hash = "sha256-2cab72097f652d49026000e6d0608e3a555134bb64d92682f94e989971247b7e"
+other = "Os arquivos de argumentos do qpdf exigem uma linha por argumento."
