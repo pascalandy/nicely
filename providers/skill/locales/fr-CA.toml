@@ -52,7 +52,7 @@ other = "Le dossier de compétences {{.Folder}} est manquant ou illisible."
 
 ["skill.source_missing_hint"]
 hash = "sha256-35a532ca2189c964040767dd25fb92a62cdafed6c90745be9310f230da8a53e3"
-other = "Créez {{.Folder}}, ou retirez-le de [skill] paths dans {{.File}}."
+other = "Créez le dossier {{.Folder}}, ou retirez-le de [skill] paths dans {{.File}}."
 
 ["skill.shadowed"]
 hash = "sha256-4f81dfe367f55e1271e89e80cf5ef8a5b920e3542ccefd41841135ecf6a4fa76"

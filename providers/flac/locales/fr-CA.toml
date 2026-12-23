@@ -104,7 +104,7 @@ other = "Arguments invalides : {{.Detail}}."
 
 ["flac.error.invalid_level"]
 hash = "sha256-4205e1addff041ca0f3aabf5ec2524f8865ba8d3ea713df2c80f24b9c2f434e7"
-other = "Valeur --level invalide : doit être un entier entre 0 et 8."
+other = "Valeur invalide pour --level : elle doit être un entier entre 0 et 8."
 
 ["flac.error.input_not_regular"]
 hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"

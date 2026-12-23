@@ -319,7 +319,7 @@ other = "La variable {{.Name}} n'accepte pas « {{.Value}} »."
 
 ["usage.invalid_variable_hint"]
 hash = "sha256-340a36e83eb506389145eac4e8d7aa8e70ad5df5d94272c5b9da0647ea02de2c"
-other = "Définissez {{.Name}} à 1 pour l'activer, ou à 0 pour la désactiver."
+other = "Définissez la variable {{.Name}} à 1 pour l'activer, ou à 0 pour la désactiver."
 
 ["usage.invalid_language"]
 hash = "sha256-724cc615f5a224f1bb93946548a7fd612fee1fd9fd0e26613838ed0fc70a27ea"

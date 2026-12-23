@@ -80,7 +80,7 @@ other = "Garder les fichiers sources de pages ouverts jusqu'à ce nombre de fich
 
 ["qpdf.flag.no_warn"]
 hash = "sha256-e51121f8d816b76906edc44c042c41a6941cdc0d72499c632b74291222fde6d9"
-other = "Supprimer les avertissements individuels de qpdf"
+other = "Masquer les avertissements individuels de qpdf"
 
 ["qpdf.flag.warning_exit_0"]
 hash = "sha256-a0dbd67e99df4352d9487c346cf0cf21ca3f7dc3cc8c3ac7ed8b0283fefd9a99"
@@ -228,7 +228,7 @@ other = "Choisir la version du format JSON qpdf"
 
 ["qpdf.flag.export_stream_data"]
 hash = "sha256-3c52d82130c87c2392fba0f42117a8b476d7d292590d3d9f9e53ce6bf3ae01fe"
-other = "Omettre les flux ou inclure leurs octets en ligne"
+other = "Omettre les flux ou inclure directement leurs octets"
 
 ["qpdf.command.json.export"]
 hash = "sha256-9b54b46dbb1d20bd3cba5af3676854283287cbc2762a9051545410b4cd4eced0"
@@ -236,7 +236,7 @@ other = "Lire un PDF au format JSON qpdf"
 
 ["qpdf.flag.write_stream_data"]
 hash = "sha256-42d4fe5a38c35ff4c3119b5fff33c46ac1d8ae3474b42cfd4dde86fbbd207216"
-other = "Omettre les flux, inclure leurs octets en ligne ou enregistrer des fichiers de flux distincts"
+other = "Omettre les flux, inclure directement leurs octets ou enregistrer des fichiers de flux distincts"
 
 ["qpdf.flag.stream_prefix"]
 hash = "sha256-25b7d9e8311cd98539257998a28ceb22563a9a6aca05a299b7aaa47b706dd730"
@@ -576,7 +576,7 @@ other = "Qualité JPEG de 0 à 100"
 
 ["qpdf.flag.keep_inline_images"]
 hash = "sha256-b6b5c9f60d754d82cd3e4b5586d3922cbfba2e19a46b02ac3bc7b03a9389ae43"
-other = "Garder les images en ligne intégrées lors de l'optimisation"
+other = "Conserver les images intégrées au flux lors de l'optimisation"
 
 ["qpdf.flag.oi_min_area"]
 hash = "sha256-931f8b23262d738897fb1c5b3d064830c0b2b24bc00b7d9d4bf38c539cbf02a1"
@@ -592,11 +592,11 @@ other = "Largeur minimale d'image en pixels pour l'optimisation"
 
 ["qpdf.flag.externalize_inline_images"]
 hash = "sha256-acdf6081de0faad4a2beef3e07b6fe9dd7ebc6a18226e701503ba3ab555b8834"
-other = "Convertir les images en ligne en objets PDF distincts"
+other = "Convertir les images intégrées au flux en objets PDF distincts"
 
 ["qpdf.flag.ii_min_bytes"]
 hash = "sha256-67ae63a6f28dc4b766567eeebfc7cdad565cd7131a31f6d1e8ca8e6c91e20c1c"
-other = "Taille minimale d'image en ligne en octets à convertir"
+other = "Taille minimale en octets d'une image intégrée au flux à convertir"
 
 ["qpdf.command.optimize_images"]
 hash = "sha256-19db17a6d2a7262f54b382ecd1698c8d8b77f2818203c13e4a18d2176e6ddd47"
@@ -696,23 +696,23 @@ other = "Fournissez une valeur pour {{.Field}}."
 
 ["qpdf.hint.integer"]
 hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
-other = "Donnez un nombre entier à {{.Field}}."
+other = "Passez un nombre entier à {{.Field}}."
 
 ["qpdf.hint.non_negative"]
 hash = "sha256-50b9077ddea984e3a2b65d2030e0935d8122ec2c544022e48b6998a5ad330aeb"
-other = "Donnez à {{.Field}} un nombre entier supérieur ou égal à zéro."
+other = "Passez à {{.Field}} un nombre entier supérieur ou égal à zéro."
 
 ["qpdf.hint.positive"]
 hash = "sha256-fc0f4d3b291e27b28c191655402cf08b6b775458da4587b7993fad680e164721"
-other = "Donnez à {{.Field}} un nombre entier supérieur ou égal à un."
+other = "Passez à {{.Field}} un nombre entier supérieur ou égal à un."
 
 ["qpdf.hint.range"]
 hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
-other = "Donnez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
+other = "Passez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
 
 ["qpdf.hint.minimum"]
 hash = "sha256-3ba1b404dbc5309ba018a1a8fd0268bc2a97244ee7183c0e0d4ad4becde815ab"
-other = "Donnez à {{.Field}} une valeur supérieure ou égale à {{.Min}}."
+other = "Passez à {{.Field}} une valeur supérieure ou égale à {{.Min}}."
 
 ["qpdf.hint.choices"]
 hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
@@ -724,11 +724,11 @@ other = "Utilisez des arguments et des options sans octet NUL."
 
 ["qpdf.hint.regular"]
 hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
-other = "Donnez à {{.Field}} le chemin d'un fichier ordinaire lisible."
+other = "Passez à {{.Field}} le chemin d'un fichier ordinaire lisible."
 
 ["qpdf.hint.output_directory"]
 hash = "sha256-09ba723e65fd5650904cb14ca1e252d1089413f7097450c733941d7627e24194"
-other = "Choisissez un chemin de sortie qui désigne un fichier dans un répertoire existant et accessible."
+other = "Choisissez un chemin de sortie qui désigne un fichier dans un dossier existant et accessible."
 
 ["qpdf.hint.output_pattern_input"]
 hash = "sha256-6a3a41d9c9756e75dd720eaf25a175437a7816acfbe01b49dc6a88811a130e93"
@@ -736,7 +736,7 @@ other = "Choisissez un autre nom de fichier de sortie ou un autre préfixe de fl
 
 ["qpdf.hint.split_pattern"]
 hash = "sha256-6b7ba17665cc196ce4b51d1f500b913523c90cc72416ef8c87dcb82711131497"
-other = "Placez %d dans le nom de fichier de sortie à l'intérieur d'un répertoire existant."
+other = "Placez %d dans le nom de fichier de sortie à l'intérieur d'un dossier existant."
 
 ["qpdf.hint.password_file"]
 hash = "sha256-cf68d25544243908f08c8b04b32edf2f1f3e0f2724ec2d32713724f404a083d1"

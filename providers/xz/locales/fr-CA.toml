@@ -64,7 +64,7 @@ other = "Archive XZ {{.Input}} vérifiée."
 
 ["xz.text.list_ok"]
 hash = "sha256-a141730f7a7ec0fc2d6d2e89e2fd02707a7a5ae8fd5ad9887231d717b63b6dbd"
-other = "{{.Input}} : {{.Streams}} flux, {{.Blocks}} bloc(s), compressé {{.Compressed}}, décompressé {{.Uncompressed}} ({{.Check}})."
+other = "{{.Input}} : {{.Streams}} flux, blocs : {{.Blocks}}, compressé {{.Compressed}}, décompressé {{.Uncompressed}} ({{.Check}})."
 
 ["xz.error.file_not_found"]
 hash = "sha256-8514c39e46f4b781ab18024a927dfc71af67d7016160f3cded7c27211804d320"
@@ -112,7 +112,7 @@ other = "Arguments invalides : {{.Detail}}."
 
 ["xz.error.invalid_level"]
 hash = "sha256-79cf98772ab37f46a6c8b9b99dc2a21454ffbf849bd91b13381d0b7f1cefc586"
-other = "Valeur --level invalide : doit être un entier entre 0 et 9."
+other = "Valeur invalide pour --level : elle doit être un entier entre 0 et 9."
 
 ["xz.error.input_not_regular"]
 hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"

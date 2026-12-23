@@ -564,7 +564,7 @@ other = "Impossible d'inspecter un fichier de cache subliminal résiduel."
 
 ["subliminal.error.runtime_cache_non_regular"]
 hash = "sha256-56599a473e2f0bf0aad863e2f75ee4d82d8c4769d91f19ee2487fcdf7190854b"
-other = "Refus de supprimer une entrée non ordinaire du cache subliminal."
+other = "Refus de supprimer une entrée du cache subliminal qui n'est pas un fichier ordinaire."
 
 ["subliminal.error.runtime_cache_remove"]
 hash = "sha256-e2b4d2fea057b5d1fea6cbfb4df72cc7f8b38797a1d5153cdcf319f656be113c"

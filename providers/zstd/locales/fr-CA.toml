@@ -76,19 +76,19 @@ other = "Archive Zstandard {{.Input}} vérifiée."
 
 ["zstd.text.list_ok"]
 hash = "sha256-01e9028e4826f628b9f713ec7c1d4452c9242b09468de9d5a49e5e5a48725fde"
-other = "{{.Input}} : {{.Frames}} trame(s), compressé {{.Compressed}}, décompressé {{.Uncompressed}}."
+other = "{{.Input}} : trames : {{.Frames}}, compressé {{.Compressed}}, décompressé {{.Uncompressed}}."
 
 ["zstd.text.list_unknown"]
 hash = "sha256-0b2623b325dbd20f83c35be35c298da1fc7890e5a8ba84a81f96121662c54b1f"
-other = "{{.Input}} : {{.Frames}} trame(s), compressé {{.Compressed}}, taille décompressée inconnue."
+other = "{{.Input}} : trames : {{.Frames}}, compressé {{.Compressed}}, taille décompressée inconnue."
 
 ["zstd.text.train_done"]
 hash = "sha256-748c048be7722eb23e6ec49451c316b4c7150982bc66465b8a8aa97e61a8f033"
-other = "Dictionnaire {{.Output}} entraîné à partir de {{.Samples}} échantillon(s) ({{.Size}})."
+other = "Dictionnaire {{.Output}} entraîné (échantillons : {{.Samples}}, {{.Size}})."
 
 ["zstd.text.train_dry_run"]
 hash = "sha256-02f178994b11c4777b341c9b33ff1787fe8a2d84b981a2747e3d6ea5ecc6017a"
-other = "Entraînement de dictionnaire prévu vers {{.Output}} à partir de {{.Samples}} échantillon(s)."
+other = "Entraînement de dictionnaire prévu vers {{.Output}} (échantillons : {{.Samples}})."
 
 ["zstd.text.benchmark_ok"]
 hash = "sha256-3fbfbfd16c90c16ffa5b456c471b168f4bd2e259c85e6a00ef79826ada591c76"
@@ -160,11 +160,11 @@ other = "Arguments invalides : {{.Detail}}."
 
 ["zstd.error.invalid_level"]
 hash = "sha256-e9407db9c652c755d990a8e7e46108b012d8fd59aa9fdad34ebfa0d328e9b4d5"
-other = "Valeur --level invalide : doit être un entier entre 1 et 19."
+other = "Valeur invalide pour --level : elle doit être un entier entre 1 et 19."
 
 ["zstd.error.invalid_maxdict"]
 hash = "sha256-fd477d27adde30966cc4fe9e1379bf94ca3135b40e995dd48fbc89e1bc7e1eb8"
-other = "Valeur --maxdict invalide : doit être comprise entre 256 et 104857600 octets."
+other = "Valeur invalide pour --maxdict : elle doit être comprise entre 256 et 104857600 octets."
 
 ["zstd.error.no_samples"]
 hash = "sha256-a697fb645e481a7c563311a11feddd9744d88d35d72d5e6a6d1687adeb923af8"

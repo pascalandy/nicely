@@ -332,7 +332,7 @@ other = "Indication de vocabulaire pour orienter l'orthographe de la transcripti
 
 ["autoeditor.flag.threads"]
 hash = "sha256-e07031fa06d668534eba137753e37f4faa4662ec9e156105a7b79fd71cc53bb7"
-other = "Nombre de fils CPU pour la transcription Whisper"
+other = "Nombre de fils d'exécution CPU pour la transcription Whisper"
 
 ["autoeditor.flag.threshold"]
 hash = "sha256-790d11e8b5898f1eccbadbea72c33158f51396c1d5b69e812030d02ae3bf9959"
@@ -462,11 +462,11 @@ other = "Entrée {{.Input}} -> Sortie {{.Output}} ({{.Percent}} %), clips : {{
 
 ["autoeditor.text.info_media"]
 hash = "sha256-7cae59e60753c0e4cba943c2de371f14e50d1565446df29961eb97b739939148"
-other = "{{.Path}} : {{.Video}} flux vidéo, {{.Audio}} audio, {{.Subtitle}} sous-titres ({{.Duration}} s)"
+other = "{{.Path}} : flux vidéo : {{.Video}}, audio : {{.Audio}}, sous-titres : {{.Subtitle}} ({{.Duration}} s)"
 
 ["autoeditor.text.formats"]
 hash = "sha256-bf64ad0440310608afa56ea28f905f0e20d5d85ad25c178c1e324275647018ec"
-other = "{{.Ext}} ({{.Kind}}) : {{.Video}} vidéo, {{.Audio}} audio, {{.Subtitle}} sous-titres"
+other = "{{.Ext}} ({{.Kind}}) : vidéo : {{.Video}}, audio : {{.Audio}}, sous-titres : {{.Subtitle}}"
 
 ["autoeditor.text.desc"]
 hash = "sha256-ce3671d6f967796510d2fe18e1023fcc8d38d1ec7c2a5655205a353eedd3e945"
@@ -495,7 +495,7 @@ other = "Consultez les détails de l'avertissement et ajustez les options ou les
 
 ["autoeditor.error.prerequisite"]
 hash = "sha256-7cd30238e54e609439a148177b7c5e0c517de7a3cfa8722c321ec2e9f0da4678"
-other = "Le programme requis {{.Program}} est absent ou non pris en charge."
+other = "Le programme requis {{.Program}} est manquant ou non pris en charge."
 
 ["autoeditor.hint.prerequisite"]
 hash = "sha256-8e00cedf892f8aae59047b571fde32c048e7eb363f89791305cff1a1a64880f9"
@@ -615,11 +615,11 @@ other = "Fournissez le chemin d'un fichier exécutable existant."
 
 ["autoeditor.hint.output_file"]
 hash = "sha256-ea7963468232412ed742e63f9f4d3d5b185e977ce0da51983e1fd1ac5151da52"
-other = "Choisissez le chemin d'un fichier ordinaire local en sortie, et non un répertoire ou '-'."
+other = "Choisissez le chemin d'un fichier ordinaire local en sortie, et non un dossier ou '-'."
 
 ["autoeditor.hint.output_directory"]
 hash = "sha256-9736da0d982f9faacf78d27f035a4edee643f07d58ac4ab4f0a09702c277d1d0"
-other = "Créez d'abord le répertoire parent ou choisissez un dossier existant."
+other = "Créez d'abord le dossier parent ou choisissez un dossier existant."
 
 ["autoeditor.hint.output_writable"]
 hash = "sha256-164f553015c03377c9cf03babf16a5d4fc5a2259e0295db5011edd84f8af1127"
@@ -723,7 +723,7 @@ other = "Passez une URL multimédia http:// ou https:// valide."
 
 ["autoeditor.hint.output_format"]
 hash = "sha256-8eca0b83e887f6ba7d45993a645bf91bf0cd05f3c62541dda6cd880d52e171b8"
-other = "Utilisez un modèle de nom de fichier sans séparateur de répertoire, comme download.%(ext)s."
+other = "Utilisez un modèle de nom de fichier sans séparateur de dossier, comme download.%(ext)s."
 
 ["autoeditor.hint.timeout"]
 hash = "sha256-26c85ccf2f1f4d7fecf5566716081124291bf6e83b6f53c228b31af27809ffb4"

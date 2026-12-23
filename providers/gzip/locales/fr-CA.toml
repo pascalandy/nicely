@@ -125,7 +125,7 @@ other = "Arguments invalides : {{.Detail}}."
 
 ["gzip.error.invalid_level"]
 hash = "sha256-93ff40180ad5d326732b7ab0ec7bebd625a615fc81c273640d7b36607c97f179"
-other = "Valeur --level invalide : doit être un entier entre 1 et 9."
+other = "Valeur invalide pour --level : elle doit être un entier entre 1 et 9."
 
 ["gzip.error.input_not_regular"]
 hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"

@@ -24,7 +24,7 @@ other = "Chemin du nouveau fichier audio"
 
 ["lame.quality"]
 hash = "sha256-005113165a857e8f3b7bed35861d1a72919a69814854576dd764e4cbddb78505"
-other = "Qualité à débit binaire variable de 0 (la plus élevée) à 9.999 (la plus petite)"
+other = "Qualité à débit binaire variable de 0 (la plus élevée) à 9.999 (fichier le plus compact)"
 
 ["lame.bitrate"]
 hash = "sha256-965b42de2c30f6342b1ad6213c81196e220c51d94bb6efc85766b17577885407"

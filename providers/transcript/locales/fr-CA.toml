@@ -152,7 +152,7 @@ other = "Le programme de transcription a écrit une ligne qui n'est pas un messa
 
 ["transcript.protocol.version"]
 hash = "sha256-9cbb876d24eace00e15eac1037fb9313c5a415a77b19731ca08565307d21ef76"
-other = "Le programme de transcription parle une autre version de son protocole."
+other = "Le programme de transcription utilise une autre version de son protocole."
 
 ["transcript.protocol.order"]
 hash = "sha256-957d2e06827e0080b12ee17f964628c86e7310c29640db0fe9144c4fdd162bdf"

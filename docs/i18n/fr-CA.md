@@ -140,3 +140,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | shader | `shader` | Editly transition shader |
 | subtitle provider | `fournisseur de sous-titres` | External service, distinct from Nicely `provider` |
 | refiner | `affineur` | Subliminal metadata refiner; verb `affiner` |
+| directory, folder | `dossier` | Avoid `répertoire` |
+| thread | `fil d'exécution` | Never bare `fil` |
+| inline (PDF data) | `intégré au flux` | Never `en ligne`, which means online |
+| unknown count | `trames : 3` | Avoid `trame(s)` |

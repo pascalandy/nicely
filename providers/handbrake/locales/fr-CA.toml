@@ -696,7 +696,7 @@ other = "Fournissez un fichier JSON de préréglages HandBrake valide ou créez-
 
 ["handbrake.error.invalid_queue"]
 hash = "sha256-ae36a4aeef9b1e1dab6c14d07741a98994a6a172faf3d497789a0e8ce93aa649"
-other = "Le fichier de file d'attente HandBrake contient du JSON invalide ou manque de champs obligatoires."
+other = "Le fichier de file d'attente HandBrake contient du JSON invalide ou il lui manque des champs obligatoires."
 
 ["handbrake.hint.invalid_queue"]
 hash = "sha256-81cd1c7406d8850e083033b6ae6410b4f8deefe1ebdfc72c0d3d8d16cdedebd4"
@@ -756,23 +756,23 @@ other = "Fournissez une valeur pour {{.Field}}."
 
 ["handbrake.hint.integer"]
 hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
-other = "Donnez un nombre entier à {{.Field}}."
+other = "Passez un nombre entier à {{.Field}}."
 
 ["handbrake.hint.number"]
 hash = "sha256-35862a130a2090ce911a61662117fe810ce3db1282be59e9ab80d42c2c68ba8d"
-other = "Donnez un nombre fini à {{.Field}}."
+other = "Passez un nombre fini à {{.Field}}."
 
 ["handbrake.hint.positive"]
 hash = "sha256-8d42939444d47df74d2668dae77e46e8164c6bd262eb458a5272375c57c746ce"
-other = "Donnez à {{.Field}} un nombre entier supérieur ou égal à 1."
+other = "Passez à {{.Field}} un nombre entier supérieur ou égal à 1."
 
 ["handbrake.hint.non_negative"]
 hash = "sha256-229daaef5c9a40e08554f2834800b54740dab661905c13911dcdc36f5cb4d45a"
-other = "Donnez à {{.Field}} un nombre entier supérieur ou égal à 0."
+other = "Passez à {{.Field}} un nombre entier supérieur ou égal à 0."
 
 ["handbrake.hint.range"]
 hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
-other = "Donnez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
+other = "Passez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
 
 ["handbrake.hint.choices"]
 hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
@@ -784,11 +784,11 @@ other = "Utilisez des arguments et des options sans octet NUL."
 
 ["handbrake.hint.input_source"]
 hash = "sha256-a2ac91f9fe155fbed7878901061fa119facef9c737b2b35f11ca04ee28bcfc54"
-other = "Donnez à {{.Field}} le chemin d'un fichier multimédia ou d'un dossier de disque lisible."
+other = "Passez à {{.Field}} le chemin d'un fichier multimédia ou d'un dossier de disque lisible."
 
 ["handbrake.hint.regular"]
 hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
-other = "Donnez à {{.Field}} le chemin d'un fichier ordinaire lisible."
+other = "Passez à {{.Field}} le chemin d'un fichier ordinaire lisible."
 
 ["handbrake.hint.output_file"]
 hash = "sha256-bac81b01fc46cbd5d996410a7992ea45a73ec63ceba0791a49ad5c70db61c7a6"
@@ -796,7 +796,7 @@ other = "Choisissez le chemin d'un fichier ordinaire local pour {{.Field}}."
 
 ["handbrake.hint.output_directory"]
 hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
-other = "Choisissez un chemin de sortie dans un répertoire existant et accessible."
+other = "Choisissez un chemin de sortie dans un dossier existant et accessible."
 
 ["handbrake.hint.same_path"]
 hash = "sha256-77fda14ada00c53cd6367550a4756811660701a7d48f50eeeab53e2c7da19742"

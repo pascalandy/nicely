@@ -68,7 +68,7 @@ other = "Chemin du fichier résultant"
 
 ["mpv.arg.outdir"]
 hash = "sha256-777fc4918b16bc466eb590e88af592454f4982e81d01826c813882e6d92ea8ff"
-other = "Répertoire où écrire les images extraites"
+other = "Dossier où écrire les images extraites"
 
 ["mpv.arg.list_kind"]
 hash = "sha256-4f531cc9d60100cfb1c4e8e8bb2df5fc54a4876d4e4606048c7139df5341fc88"
@@ -336,7 +336,7 @@ other = "Écraser le fichier de sortie existant?"
 
 ["mpv.confirm.frames"]
 hash = "sha256-d8f69e1fe2923cf20d9683d9263b195ba29d356e4460701adeed754ed49e6bf8"
-other = "Écraser les images extraites existantes dans le répertoire de sortie?"
+other = "Écraser les images extraites existantes dans le dossier de sortie?"
 
 ["mpv.confirm.metadata"]
 hash = "sha256-bb1862e6b73a7667c0a24873e8b876b8a78f67f5a7a6f46294711059890cdc1c"
@@ -405,7 +405,7 @@ other = "Fichier écrit : {{.Output}} ({{.Bytes}} o)."
 
 ["mpv.text.stats"]
 hash = "sha256-0dddcc002477f8dfaca7d96e48790f0a363ea585587e6dec73a234f9bd3572d5"
-other = "Événements de synchronisation écrits dans {{.Output}} : {{.Events}}."
+other = "Événements temporels écrits dans {{.Output}} : {{.Events}}."
 
 ["mpv.text.list"]
 hash = "sha256-eb2585b4a04b519da0c10a9e63098e2002ec192db74282e8b710d0e7b2c3cb68"
@@ -414,7 +414,7 @@ other = "{{.Count}} entrées répertoriées ({{.Kind}})."
 
 ["mpv.error.prerequisite"]
 hash = "sha256-9648286d2ad09f65bfa34745d177f320621971e78c14ab34c80ff6a3a2cb9d67"
-other = "mpv est absent ou plus ancien que la version prise en charge."
+other = "mpv est manquant ou plus ancien que la version prise en charge."
 
 ["mpv.hint.prerequisite"]
 hash = "sha256-2f716c4ccedbaa00de9af7d398bb1e6fb62bd76dcdf10328641e8a233eee0843"
@@ -474,7 +474,7 @@ other = "mpv n'a pas pu écrire la sortie demandée."
 
 ["mpv.hint.output"]
 hash = "sha256-c578ff581c50e888b875a045173195e71599e3df1d8d8e58caa4b68aadba941b"
-other = "Vérifiez que le répertoire de destination existe et qu'il est accessible en écriture."
+other = "Vérifiez que le dossier de destination existe et qu'il est accessible en écriture."
 
 ["mpv.error.partial"]
 hash = "sha256-8904ffeb2446f8a02258a2e1ccb9c1a9238a505cf5b03d1e04e90bfac8a1d9db"
@@ -522,15 +522,15 @@ other = "Fournissez une valeur pour {{.Field}}."
 
 ["mpv.hint.integer"]
 hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
-other = "Donnez un nombre entier à {{.Field}}."
+other = "Passez un nombre entier à {{.Field}}."
 
 ["mpv.hint.number"]
 hash = "sha256-4b7c60478ebd557a551588cf6d89d708ca6c2fe9215239175532867eb666688b"
-other = "Donnez un nombre décimal valide à {{.Field}}."
+other = "Passez un nombre décimal valide à {{.Field}}."
 
 ["mpv.hint.range"]
 hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
-other = "Donnez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
+other = "Passez à {{.Field}} une valeur de {{.Min}} à {{.Max}}."
 
 ["mpv.hint.choices"]
 hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
@@ -542,19 +542,19 @@ other = "Utilisez des arguments et des options sans octet NUL."
 
 ["mpv.hint.regular"]
 hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
-other = "Donnez à {{.Field}} le chemin d'un fichier ordinaire lisible."
+other = "Passez à {{.Field}} le chemin d'un fichier ordinaire lisible."
 
 ["mpv.hint.output_file"]
 hash = "sha256-d740856a37ea252d98d4cb3d16b8ce9196c068e6e47a678428bb434c5e8d2dbb"
-other = "Donnez à {{.Field}} le chemin d'un fichier ordinaire local."
+other = "Passez à {{.Field}} le chemin d'un fichier ordinaire local."
 
 ["mpv.hint.output_directory"]
 hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
-other = "Choisissez un chemin de sortie dans un répertoire existant et accessible."
+other = "Choisissez un chemin de sortie dans un dossier existant et accessible."
 
 ["mpv.hint.output_dir"]
 hash = "sha256-da17fcac562bbfe3d4b6497ece7fba64a97b3abc7e9dec010b308c2ed44df07e"
-other = "Choisissez un chemin de répertoire qui n'est pas un fichier ordinaire et dont le parent existe."
+other = "Choisissez un chemin de dossier qui n'est pas un fichier ordinaire et dont le parent existe."
 
 ["mpv.hint.distinct_output"]
 hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
@@ -566,7 +566,7 @@ other = "Utilisez des secondes, HH:MM:SS, N% ou #chapter pour {{.Field}}."
 
 ["mpv.hint.track_id"]
 hash = "sha256-cb845f213b70f5d41a711d5ec9a327a05081879883122cc672006d6333d00ba7"
-other = "Donnez à {{.Field}} la valeur auto, no ou un entier de 0 à 8190."
+other = "Passez à {{.Field}} la valeur auto, no ou un entier de 0 à 8190."
 
 ["mpv.hint.speed"]
 hash = "sha256-a0d735a92b598c3c3ece205d5f6d17db04f157051986314be41fb1eb43a9abcd"
@@ -590,7 +590,7 @@ other = "Gardez au moins l'audio ou la vidéo activé."
 
 ["mpv.hint.pcm_append"]
 hash = "sha256-6655401683bc2ebee93c2fbf9e64dca110bdb481cc80b9638d11c173726faef1"
-other = "Passez --raw avec --append, car il est impossible d'ajouter à des en-têtes WAVE."
+other = "Passez --raw avec --append, car les en-têtes WAVE ne permettent pas l'ajout en fin de fichier."
 
 ["mpv.hint.inspect_target"]
 hash = "sha256-870d05f05553e961862413261d067d3b7b1e25753d619e9ca410b0962e202b68"
@@ -634,7 +634,7 @@ other = "Remplacer le socket IPC existant à ce chemin?"
 
 ["mpv.hint.ipc_server"]
 hash = "sha256-77c0f1cd340202856dadabbd63e2c479de16afaf114eda329793d6c2e6cc18cf"
-other = "Choisissez un nouveau chemin de socket Unix qui ne désigne ni un fichier ordinaire ni un répertoire."
+other = "Choisissez un nouveau chemin de socket Unix qui ne désigne ni un fichier ordinaire ni un dossier."
 
 ["mpv.hint.stdin_input"]
 hash = "sha256-3d4431e02a5434473d1a1dbf0faa4fb8165f82864cf3f0f55abb9a79ba09ed22"

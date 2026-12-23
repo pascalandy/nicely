@@ -190,7 +190,7 @@ other = "NCLY_AGENT_DEPTH contient {{.Value}}, qui n'est pas un entier supérieu
 
 ["agent.run.depth_invalid_hint"]
 hash = "sha256-0398981711bd10fbdf7c27a6d490b90a7e09cc46dbaef9185d8146837e72f555"
-other = "Supprimez NCLY_AGENT_DEPTH, ou définissez-la au nombre d'agents au-dessus de cet appel."
+other = "Supprimez la variable NCLY_AGENT_DEPTH, ou définissez-la au nombre d'agents au-dessus de cet appel."
 
 ["agent.config_max_depth"]
 hash = "sha256-f312939a3009d78c54af244a7a89f8b38905987da3c8a394d8f6516c1286cac9"

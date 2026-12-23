@@ -144,7 +144,7 @@ other = "Vérifiez le chemin de l'image d'entrée."
 
 ["tesseract.hint.permission_denied"]
 hash = "sha256-5bb79d64f3ee501b5f799d7e864267a2b44374e30095a8cc9019f7713ba6d390"
-other = "Rendez l'image d'entrée lisible par votre utilisateur."
+other = "Rendez l'image d'entrée lisible par votre compte utilisateur."
 
 ["tesseract.hint.invalid_image"]
 hash = "sha256-32a2023074653995c7895dbb7d0f19f503d5e410fb56daad9fca4994525aac7c"

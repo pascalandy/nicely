@@ -709,7 +709,7 @@ other = "{{.Domain}} ne déclare plus la clé de {{.Service}}, qu'une autorisati
 
 ["auth.grant_unused_source"]
 hash = "sha256-49f85181b7ddb8d8c10e972e5b6aa48242257cbf12d39b86a419f64888999cbc"
-other = "L'autorisation de la clé de {{.Service}} pour {{.Domain}} désigne {{.Path}}, où aucun provider de {{.Domain}} ne se trouve maintenant."
+other = "L'autorisation de la clé de {{.Service}} pour {{.Domain}} désigne {{.Path}}, où aucun provider de {{.Domain}} ne se trouve actuellement."
 
 ["doctor.status_key_timeout"]
 hash = "sha256-ba85c2c12dee32fef2aff2a265cb5c04f8cf0c9915e42100fb9dd0b5aa12f502"
@@ -765,7 +765,7 @@ other = "Impossible de lire les enregistrements dans {{.Dir}}."
 
 ["run.list.folder_unreadable_hint"]
 hash = "sha256-a6e0760294f24cc421dcb76ec16da4aa92fa5ce4faf648b2dc3924a263fe5a48"
-other = "Vérifiez que vous pouvez lire {{.Dir}}, puis relancez la liste des exécutions."
+other = "Vérifiez que vous pouvez lire {{.Dir}}, puis listez de nouveau les exécutions."
 
 ["run.list.none"]
 hash = "sha256-e9c5c0413b046dd5747d0bc26e5141a6fbe8ce138b2a265cf0bd9bee6dc9da77"

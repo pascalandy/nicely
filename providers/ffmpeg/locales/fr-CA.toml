@@ -172,7 +172,7 @@ other = "Extraire un flux de pièce jointe intégré vers un fichier"
 
 ["ffmpeg.command.attachment.extract_all"]
 hash = "sha256-5a4cca506b3cdd66b951dbd90c7d2c460c963fae4880d6e731aa69b541f94a24"
-other = "Extraire tous les flux de pièces jointes intégrés dans un répertoire"
+other = "Extraire tous les flux de pièces jointes intégrés dans un dossier"
 
 ["ffmpeg.command.generate"]
 hash = "sha256-7230bbcb6cd98fb401170f8da4ed31c4507f987cb507b782f319370bfbfe08be"
@@ -196,7 +196,7 @@ other = "Chemin du fichier résultant"
 
 ["ffmpeg.arg.output_dir"]
 hash = "sha256-cf85658b87be312ee2ff80fcacc7000f6abf78b00b7eae1fcbb7133b45719cf3"
-other = "Répertoire existant recevant les pièces jointes extraites"
+other = "Dossier existant recevant les pièces jointes extraites"
 
 ["ffmpeg.arg.frame_output"]
 hash = "sha256-55df571e83b040ad7f4075c255911be39f56ed6f9eca7da2398fbd2f8cc65b73"
@@ -444,7 +444,7 @@ other = "Chemin d'un fichier ffpreset"
 
 ["ffmpeg.flag.preset_dir"]
 hash = "sha256-75de49d7ca264c3e4abb74d7875cf07ea8a17bf6e7648cddde6371dba0e9b41c"
-other = "Répertoire parcouru pour trouver les fichiers ffpreset et avpreset nommés"
+other = "Dossier parcouru pour trouver les fichiers ffpreset et avpreset nommés"
 
 ["ffmpeg.flag.preset"]
 hash = "sha256-8942d949a81918724025d1d1cd02caea181a8d9fec41d5472e137b29fccd76d2"
@@ -812,7 +812,7 @@ other = "Forcer des indicateurs d'instructions CPU précis"
 
 ["ffmpeg.flag.cpu_count"]
 hash = "sha256-1b98e94ded0d870d144f04b7741a42fc20f2f2354d2dfd71978ce862bdff4e6d"
-other = "Remplacer le nombre détecté de fils CPU"
+other = "Remplacer le nombre détecté de fils d'exécution CPU"
 
 ["ffmpeg.flag.time_limit"]
 hash = "sha256-29abecd29b725192ef60c899f8293794b13b005aa99d2088dfa45ce005d071c1"
@@ -836,7 +836,7 @@ other = "Activer ou désactiver les heuristiques de sondage des flux"
 
 ["ffmpeg.flag.filter_threads"]
 hash = "sha256-dd7722e959a5438a257df39b7076d2542d82dccdee4f003c63490628667baff4"
-other = "Nombre de fils pour les graphes de filtres simples"
+other = "Nombre de fils d'exécution pour les graphes de filtres simples"
 
 ["ffmpeg.flag.filter_buffered_frames"]
 hash = "sha256-fc712e28b18075cfc1d074bef543ffcf53c787515266c0b9b1a62c5f73c32a22"
@@ -844,7 +844,7 @@ other = "Nombre maximal d'images en mémoire tampon dans un graphe de filtres"
 
 ["ffmpeg.flag.filter_complex_threads"]
 hash = "sha256-0b3afbb88795bd12fcb0837d87a60de99c9d5d2ec7a4e80a0c3b01d0a7791996"
-other = "Nombre de fils pour les graphes de filtres complexes"
+other = "Nombre de fils d'exécution pour les graphes de filtres complexes"
 
 ["ffmpeg.flag.auto_conversion_filters"]
 hash = "sha256-5e5115b1a06aeb77af962a2b847832fd0bf900c3a4591008636e337a6ff06ab3"
@@ -956,7 +956,7 @@ other = "Format de pixels conservé sur la surface matérielle"
 
 ["ffmpeg.flag.vaapi_device"]
 hash = "sha256-d6bf21707acee993346c5e335cd12c38c35ec3b3d970b88ea4387483544d8285"
-other = "Chemin du périphérique nœud de rendu VAAPI"
+other = "Chemin du nœud de rendu VAAPI"
 
 ["ffmpeg.flag.qsv_device"]
 hash = "sha256-310a82b08926950897b6e5749f1cb4eb67759a1f03b994eb0f9e49dd1674d08a"
@@ -1033,7 +1033,7 @@ other = "Fichier vérifié : {{.Path}}"
 
 ["ffmpeg.error.prerequisite"]
 hash = "sha256-729c01ff19f0869b324d2f99b81db2d021faf47da24aabe01f34df70e215e12d"
-other = "ffmpeg est absent ou plus ancien que la version requise."
+other = "ffmpeg est manquant ou plus ancien que la version requise."
 
 ["ffmpeg.hint.prerequisite"]
 hash = "sha256-0bc57abfa3bb5aba264b626c49252940fd0d6370bac3088bf3d73ec5b7e597f7"
@@ -1113,7 +1113,7 @@ other = "Inspectez le fichier source pour détecter une corruption ou augmentez 
 
 ["ffmpeg.error.device"]
 hash = "sha256-028a5c8ba0f250d184479f0707da54201b731e086a1d2ec547bd27beb2d9aec3"
-other = "Ce pilote de périphérique ne prend pas en charge le listage des points de terminaison."
+other = "Ce pilote de périphérique ne permet pas de lister les points de terminaison."
 
 ["ffmpeg.hint.device"]
 hash = "sha256-89db9df651158deace4501b1e84f37c52950e9a0753bf388a0341c8576a1318a"
@@ -1149,7 +1149,7 @@ other = "Passez le chemin d'un fichier ordinaire local pour {{.Field}}."
 
 ["ffmpeg.hint.output_directory"]
 hash = "sha256-59f67ca4b7cae623c9a2c487385e0611f6cb41634895d273e63b5d2acb6ad8d5"
-other = "Assurez-vous que le répertoire parent existe et que le chemin ne désigne pas un répertoire."
+other = "Assurez-vous que le dossier parent existe et que le chemin ne désigne pas un dossier."
 
 ["ffmpeg.hint.distinct_input_output"]
 hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
