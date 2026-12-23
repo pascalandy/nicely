@@ -1,0 +1,125 @@
+# English catalog for ncly flac.
+
+["flac.summary"]
+description = "One-line summary of the flac provider"
+other = "Encode, decode, verify, and analyze local FLAC audio files"
+
+["flac.command.encode"]
+description = "Summary of flac encode"
+other = "Encode one local WAV, AIFF, or FLAC audio file to FLAC without changing the input"
+
+["flac.command.decode"]
+description = "Summary of flac decode"
+other = "Decode one local FLAC file to WAV without changing the input"
+
+["flac.command.test"]
+description = "Summary of flac test"
+other = "Verify the stream integrity and MD5 signature of a local FLAC file"
+
+["flac.command.analyze"]
+description = "Summary of flac analyze"
+other = "Write a frame-level text analysis report for one local FLAC file"
+
+["flac.arg.audio_input"]
+description = "Summary of input audio argument"
+other = "Path to the local WAV, AIFF, or FLAC regular file to read"
+
+["flac.arg.flac_input"]
+description = "Summary of input FLAC argument"
+other = "Path to the local FLAC regular file"
+
+["flac.arg.output"]
+description = "Summary of output positional argument"
+other = "Path for the new or replaced local output file"
+
+["flac.flag.level"]
+description = "Summary of --level"
+other = "Compression level from 0 (fastest) to 8 (smallest)"
+
+["flac.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["flac.text.encode_done"]
+description = "Human output after encoding a FLAC file"
+other = "Encoded {{.Input}} to {{.Output}} ({{.Size}})."
+
+["flac.text.encode_dry_run"]
+description = "Human output for encode dry run"
+other = "Planned encoding of {{.Input}} to {{.Output}}."
+
+["flac.text.decode_done"]
+description = "Human output after decoding a FLAC file"
+other = "Decoded {{.Input}} to {{.Output}} ({{.Size}})."
+
+["flac.text.decode_dry_run"]
+description = "Human output for decode dry run"
+other = "Planned decoding of {{.Input}} to {{.Output}}."
+
+["flac.text.test_ok"]
+description = "Human output when FLAC verification passes"
+other = "Verified FLAC file {{.Input}}."
+
+["flac.text.analyze_done"]
+description = "Human output after writing a FLAC analysis report"
+other = "Analyzed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["flac.text.analyze_dry_run"]
+description = "Human output for analyze dry run"
+other = "Planned analysis of {{.Input}} to {{.Output}}."
+
+["flac.error.file_not_found"]
+description = "Error when input file does not exist"
+other = "File not found: {{.Path}}."
+
+["flac.hint.file_not_found"]
+description = "Hint when input file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["flac.error.permission_denied"]
+description = "Error when file cannot be accessed due to permissions"
+other = "Permission denied for {{.Path}}."
+
+["flac.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check file and directory permissions before retrying."
+
+["flac.error.invalid_audio"]
+description = "Error when input is not a valid or supported audio file"
+other = "Invalid or corrupted audio file: {{.Path}}."
+
+["flac.hint.invalid_audio"]
+description = "Hint for invalid audio file"
+other = "Supply a complete, valid audio file in the expected format."
+
+["flac.error.output_conflict"]
+description = "Error when authorized destination changed concurrently during publication"
+other = "Destination {{.Path}} changed during publication."
+
+["flac.hint.output_conflict"]
+description = "Hint for concurrent destination change"
+other = "Inspect the destination file and retry when no other writer is active."
+
+["flac.error.usage"]
+description = "Generic usage error message"
+other = "Invalid arguments: {{.Detail}}."
+
+["flac.hint.level"]
+description = "Hint for out-of-range --level"
+other = "Pass an integer compression level between 0 and 8."
+
+["flac.hint.input"]
+description = "Hint for invalid input path"
+other = "Pass an existing regular local file path."
+
+["flac.hint.output"]
+description = "Hint for invalid output path"
+other = "Pass a regular destination path distinct from the input inside an existing directory."
+
+["flac.error.runtime"]
+description = "Generic runtime error"
+other = "flac failed to complete the operation."
+
+["flac.hint.runtime"]
+description = "Generic runtime hint"
+other = "Check the input file, destination directory, and available disk space."

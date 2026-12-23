@@ -785,8 +785,10 @@ command = "sudo pacman -S sox"
 [tool.flac]
 kind = "cli"
 collections = ["audio"]
-evidence = "brew 5,460"
-status = "candidate"
+evidence = "brew 5,460; provider: `ncly flac`"
+status = "distilled"
+provider = "flac"
+access = "open"
 
 [tool.flac.install.macos]
 with = "brew"

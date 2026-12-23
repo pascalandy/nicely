@@ -1,0 +1,255 @@
+{
+  "Fixtures": {
+    "sample.wav": "UklGRqQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYAAAAAAAOgD0Ae4C6APiBNwF1gbQB8oIxAn+CrgLsgysDaYOoA+aEJQRjhKIE4IUvBV2FnAXahhkGV4aWBtSHEwdRh5AH3pANEEuQihDIkQcRRZGEEcKSARJPkn4SvJL7EzmTeBO2k/UUM5RyFLCU/xUtlWwVqpXpFieWZhakluMXIZdg==",
+    "sample.flac": "ZkxhQwAAACIQABAAAAAnAAAnAfQA8AAAAECQWyQ4em34gDCGhZ27infIAwAAEgAAAAAAAAAAAAAAAAAAAAAAQIQAACggAAAAcmVmZXJlbmNlIGxpYkZMQUMgMS41LjAgMjAyNTAyMTEAAAAA//hkCAA/XhQAAAPoEDDw8PDw8PD+gAA//o//0AADw8PDw8PDwDm4",
+    "invalid.bin": "bm90IGF1ZGlvIGRhdGEK",
+    "truncated.flac": "ZkxhQwAAACIQABAAAAAnAAAnAfQA8AAAAECQWyQ4em34gDCGhZ27infIAwAAEgAAAAA=",
+    "corrupt.flac": "ZkxhQwAAACIQABAAAAAnAAAnAfQA8AAAAECQWyQ4em34gDCGhZ27infIAwAAEgAAAAAAAAAAAAAAAAAAAAAAQIQAACggAAAAcmVmZXJlbmNlIGxpYkZMQUMgMS41LjAgMjAyNTAyMTEAAAAA//hkCAA/XhQAAAPoEDDw8PDw8PD+gAA//o//0AADw8PDwzzDwDm4",
+    "kept.out": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Cases": [
+    {
+      "ID": "flac",
+      "Assertions": [
+        {
+          "Job": "encode",
+          "ID": "encode",
+          "Args": ["encode", "sample.wav", "out.flac", "--json"],
+          "Expected": {
+            "Fields": {
+              "level": 5
+            },
+            "Files": {
+              "out.flac": {
+                "Exists": true,
+                "Prefix": "664c6143"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-level",
+          "Args": ["encode", "sample.wav", "out-8.flac", "--level", "8", "--json"],
+          "Expected": {
+            "Fields": {
+              "level": 8
+            },
+            "Files": {
+              "out-8.flac": {
+                "Exists": true,
+                "Prefix": "664c6143"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dry-run",
+          "Args": ["encode", "sample.wav", "out.flac", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.flac": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-occupied",
+          "Args": ["encode", "sample.wav", "kept.out", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.out": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-invalid",
+          "Args": ["encode", "invalid.bin", "bad.flac", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO",
+            "Files": {
+              "bad.flac": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode",
+          "Args": ["decode", "sample.flac", "out.wav", "--json"],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 172
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646a400000057415645666d74201000000001000100401f0000803e0000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode-exact",
+          "Args": ["decode", "sample.flac", "sample.wav", "--force", "--json"],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 172
+            },
+            "Files": {
+              "sample.wav": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode-dry-run",
+          "Args": ["decode", "sample.flac", "out.wav", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode-invalid",
+          "Args": ["decode", "invalid.bin", "out.wav", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO",
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode-truncated",
+          "Args": ["decode", "truncated.flac", "out.wav", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO",
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decode",
+          "ID": "decode-corrupt",
+          "Args": ["decode", "corrupt.flac", "out.wav", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO",
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test",
+          "Args": ["test", "sample.flac", "--json"],
+          "Expected": {
+            "Fields": {
+              "valid": true
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-invalid",
+          "Args": ["test", "invalid.bin", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO"
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-corrupt",
+          "Args": ["test", "corrupt.flac", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO"
+          }
+        },
+        {
+          "Job": "analyze",
+          "ID": "analyze",
+          "Args": ["analyze", "sample.flac", "out.ana", "--json"],
+          "Expected": {
+            "Files": {
+              "out.ana": {
+                "Exists": true,
+                "Prefix": "6672616d653d30"
+              }
+            }
+          }
+        },
+        {
+          "Job": "analyze",
+          "ID": "analyze-dry-run",
+          "Args": ["analyze", "sample.flac", "out.ana", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.ana": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "analyze",
+          "ID": "analyze-invalid",
+          "Args": ["analyze", "invalid.bin", "out.ana", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FLAC_INVALID_AUDIO",
+            "Files": {
+              "out.ana": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all twelve external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all thirteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) | Cut silence or motion, export timelines, inspect media, and transcribe with Whisper | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `editly` | external | `editly`, `ffmpeg`, `ffprobe` | `xvfb-run` | none | Compose and render videos or animated GIFs with editly | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `ffmpeg` | external | `ffmpeg` | none | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
@@ -39,7 +40,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the ten distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the eleven distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](tool-graph/README.md).
 
 ## Standalone providers outside Nicely

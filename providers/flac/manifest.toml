@@ -1,0 +1,190 @@
+format_version = 1
+contract_version = 1
+domain = "flac"
+
+[programs.flac]
+version = "1.5.0"
+install = { brew = ["brew", "install", "flac"], pacman = ["sudo", "pacman", "-S", "flac"] }
+
+[[errors]]
+code = "FLAC_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "FLAC_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "FLAC_INVALID_AUDIO"
+exit = 2
+commands = ["flac encode", "flac decode", "flac test", "flac analyze"]
+modes = ["run"]
+
+[[errors]]
+code = "FLAC_OUTPUT_CONFLICT"
+exit = 1
+commands = ["flac encode", "flac decode", "flac analyze"]
+modes = ["run"]
+
+[[commands]]
+path = "flac"
+summary = "flac.summary"
+examples = [
+  "ncly flac encode track.wav track.flac --dry-run",
+  "ncly flac decode track.flac track.wav --dry-run",
+  "ncly flac test track.flac",
+  "ncly flac analyze track.flac track.ana --dry-run",
+]
+
+[[commands]]
+path = "flac encode"
+summary = "flac.command.encode"
+examples = [
+  "ncly flac encode track.wav track.flac --dry-run",
+  "ncly flac encode track.wav track.flac --level 8 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["flac"] }
+args = [
+  { name = "input", required = true, summary = "flac.arg.audio_input" },
+  { name = "output", required = true, summary = "flac.arg.output" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 5, summary = "flac.flag.level" },
+  { name = "force", shorthand = "f", summary = "flac.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "level"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+level = { type = "integer", minimum = 0, maximum = 8 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "level", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+level = { type = "integer", minimum = 0, maximum = 8 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "flac decode"
+summary = "flac.command.decode"
+examples = [
+  "ncly flac decode track.flac track.wav --dry-run",
+  "ncly flac decode track.flac track.wav --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["flac"] }
+args = [
+  { name = "input", required = true, summary = "flac.arg.flac_input" },
+  { name = "output", required = true, summary = "flac.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "flac.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "flac test"
+summary = "flac.command.test"
+examples = [
+  "ncly flac test track.flac",
+  "ncly flac test track.flac --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["flac"] }
+args = [
+  { name = "input", required = true, summary = "flac.arg.flac_input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "flac analyze"
+summary = "flac.command.analyze"
+examples = [
+  "ncly flac analyze track.flac track.ana --dry-run",
+  "ncly flac analyze track.flac track.ana --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["flac"] }
+args = [
+  { name = "input", required = true, summary = "flac.arg.flac_input" },
+  { name = "output", required = true, summary = "flac.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "flac.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

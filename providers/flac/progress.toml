@@ -1,0 +1,66 @@
+format_version = 1
+contract_version = 1
+skill = "4bd1db257e365e785191221f717d3522064c504f"
+selection_sha256 = "3d7a44c241f4ab2e6e5c74ee92c7c33fb0bf1acb2fb048196112d7d733e7f14d"
+
+[[jobs]]
+id = "encode"
+source = "flac"
+flags = []
+class = "command"
+wave = 1
+command = "flac encode"
+status = "tested"
+tool_version = "1.5.0"
+owner = "gemini-4-neon"
+evidence = "providers/flac/live.json"
+
+[[jobs]]
+id = "decode"
+source = "flac"
+flags = ["-d"]
+class = "command"
+wave = 1
+command = "flac decode"
+status = "tested"
+tool_version = "1.5.0"
+owner = "gemini-4-neon"
+evidence = "providers/flac/live.json"
+
+[[jobs]]
+id = "test"
+source = "flac"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "flac test"
+status = "tested"
+tool_version = "1.5.0"
+owner = "gemini-4-neon"
+evidence = "providers/flac/live.json"
+
+[[jobs]]
+id = "analyze"
+source = "flac"
+flags = ["-a"]
+class = "command"
+wave = 1
+command = "flac analyze"
+status = "tested"
+tool_version = "1.5.0"
+owner = "gemini-4-neon"
+evidence = "providers/flac/live.json"
+
+[[jobs]]
+id = "show-help"
+source = "flac"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "flac"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

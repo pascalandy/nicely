@@ -1,0 +1,61 @@
+# Intake record for FLAC 1.5.0.
+# Facts come from /usr/bin/flac --version, -h, pacman -Si flac, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: FLAC 1.5.0 ships executable flac. Arch Linux provides it via sudo pacman -S flac and macOS via brew install flac."
+source = "sources/flac-help.txt and pacman -Si flac"
+revision = "flac 1.5.0"
+read = "flac --version, flac -h, and pacman -Si flac"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: flac is a single-executable flag-driven CLI. Default mode encodes WAV/AIFF/FLAC audio to FLAC (-0..-8 compression level, default 5); -d/--decode decodes FLAC to WAV; -t/--test verifies stream integrity and embedded MD5; -a/--analyze writes a text frame-analysis report. Upkeep flags -h/--help and -v/--version are out-of-scope."
+source = "sources/flac-help.txt"
+revision = "flac 1.5.0"
+read = "Usage and General options sections"
+
+[[facts]]
+kind = "sourced"
+statement = "Parameters and safety: compression presets -0 through -8 (default 5) tune encode compression effort, and --verify verifies encoded output during encoding. Outputs stage into private 0o600 files via platform.FileOutput with -f -o <stagePath> so inputs remain intact and overwrites require --force or interactive confirmation. man flac defines no option environment variables; LC_ALL=C normalizes diagnostics."
+source = "sources/flac-help.txt and man flac"
+revision = "flac 1.5.0"
+read = "General options and manual check"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and error patterns: exit 0 indicates success. Invalid, truncated, or corrupted FLAC files exit 1 with stderr diagnostics containing 'FLAC__STREAM_DECODER_ERROR_STATUS_', 'ERROR while decoding', 'ERROR during decoding', or 'not a FLAC file'. Invalid or empty encode inputs exit 1 with stderr containing 'for encoding a raw file you must specify', 'unexpected EOF', \"'data' chunk has size of 0\", or 'ERROR:'. Missing files report 'no such file or directory' and unreadable paths report 'permission denied'. Unmatched failures map to RUNTIME."
+source = "isolated flac 1.5.0 experiments"
+revision = "flac 1.5.0"
+read = "observed stderr and exit codes for invalid, truncated, corrupt, and empty inputs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) Encode writes to a seekable staged file with --force --verify -o <stagePath> (preserving STREAMINFO MD5), validates FLAC metadata framing and audio frame sync in pure Go, matches WAV/FLAC input sample count and signed PCM MD5 when applicable, and independently runs flac --silent -t before publication. (2) Decode resolves complete STREAMINFO sample count and MD5 (re-encoding streamed/zero-MD5 inputs to a temporary scratch file when STREAMINFO omits them) and verifies staged WAV RIFF/WAVE framing, fmt parameters, exact PCM length, and signed PCM MD5 across 8-, 16-, 24-, and 32-bit PCM before publication. (3) Analyze validates sequential frame headers, audio format, subframe presence, and total sample count against STREAMINFO before publication. (4) prompt, exit-lies, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "sources/flac-help.txt and isolated flac 1.5.0 experiments"
+revision = "flac 1.5.0"
+read = "encode, decode, test, and analyze staging experiments"
+
+[[experiments]]
+command = "flac --version"
+result = "exit 0; stdout: flac 1.5.0"
+
+[[experiments]]
+command = "LC_ALL=C flac --silent --force --verify -5 -o <stage> -- <sample.wav>"
+result = "exit 0; writes seekable FLAC with STREAMINFO MD5; flac --silent -t exits 0 with no MD5 warning"
+
+[[experiments]]
+command = "LC_ALL=C flac --silent --force -d -o <stage> -- <sample.flac>"
+result = "exit 0; decoded WAV matches input sample.wav byte-for-byte"
+
+[[experiments]]
+command = "LC_ALL=C flac --silent --force -a -o <stage> -- <sample.flac>"
+result = "exit 0; writes frame-level text analysis beginning with frame=0"
+
+[[experiments]]
+command = "LC_ALL=C flac --silent -t -- <invalid.bin|truncated.flac|corrupt.flac>"
+result = "exit 1; stderr reports FLAC__STREAM_DECODER_ERROR_STATUS_LOST_SYNC or BAD_METADATA"
+
+[[experiments]]
+command = "LC_ALL=C flac --silent --force -o <stage> -- <bad.wav|empty.wav|invalid.bin>"
+result = "exit 1; stderr reports unexpected EOF, 'data' chunk has size of 0, or raw-file parameter error"

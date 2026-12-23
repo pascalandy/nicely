@@ -1,0 +1,121 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "flac"
+public_name = "flac"
+executable = "flac"
+version = "1.5.0"
+
+[[sources]]
+id = "flac-help"
+kind = "help"
+revision = "flac 1.5.0"
+sha256 = "059c56d4643cf5b296c81d60d4e52f8471e28a8903a49e63a1dee49234abdc6a"
+location = "sources/flac-help.txt"
+items = [
+  "encode-op",
+  "encode-level",
+  "decode-op",
+  "test-op",
+  "analyze-op",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "analyze"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+reason = "tool-upkeep"
+depends_on = []
+
+[[jobs]]
+id = "show-version"
+class = "command"
+reason = "tool-upkeep"
+depends_on = []
+
+[[coverage]]
+id = "encode-op"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "encode-level"
+source_id = "flac-help"
+kind = "flag"
+source = "flac"
+flags = ["-0", "-1", "-2", "-3", "-4", "-5", "-6", "-7", "-8"]
+target = "parameter"
+job = "encode"
+name = "level"
+assertion = "encode-level"
+
+[[coverage]]
+id = "decode-op"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = ["-d"]
+target = "result"
+job = "decode"
+
+[[coverage]]
+id = "test-op"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = ["-t"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "analyze-op"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = ["-a"]
+target = "result"
+job = "analyze"
+
+[[coverage]]
+id = "show-help"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "flac-help"
+kind = "operation"
+source = "flac"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
