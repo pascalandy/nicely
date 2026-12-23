@@ -59,7 +59,12 @@ func findPDFStreamStart(body []byte) (int, int, bool) {
 	}
 }
 
-func extractObjStmObjects(body []byte) (map[int][]byte, error) {
+type pdfStmEntry struct {
+	num  int
+	body []byte
+}
+
+func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []byte) ([]pdfStmEntry, error) {
 	dictEnd, payloadStart, hasStream := findPDFStreamStart(body)
 	if !hasStream {
 		return nil, fmt.Errorf("PDF ObjStm missing stream")
@@ -71,14 +76,14 @@ func extractObjStmObjects(body []byte) (map[int][]byte, error) {
 	}
 	dict := string(body[:dictEnd])
 	raw := afterStream[:endStream]
-	payload := bytes.TrimRight(raw, "\r\n")
-	if m := pdfRefLengthDir.FindStringSubmatch(dict); len(m) == 2 {
-		want, _ := strconv.Atoi(m[1])
-		if !streamLengthMatches(raw, want) {
-			return nil, fmt.Errorf("PDF ObjStm length mismatch")
-		}
-		payload = raw[:want]
+	wantLen, err := resolvePDFLength(data, stop, objs, nil, dict)
+	if err != nil {
+		return nil, err
 	}
+	if !streamLengthMatches(raw, wantLen) {
+		return nil, fmt.Errorf("PDF ObjStm length mismatch")
+	}
+	payload := raw[:wantLen]
 	if pdfFilterFlate.MatchString(dict) {
 		zr, err := zlib.NewReader(bytes.NewReader(payload))
 		if err != nil {
@@ -96,26 +101,27 @@ func extractObjStmObjects(body []byte) (map[int][]byte, error) {
 	if len(nm) != 2 || len(fm) != 2 {
 		return nil, fmt.Errorf("PDF ObjStm missing /N or /First")
 	}
-	nObjs, _ := strconv.Atoi(nm[1])
-	first, _ := strconv.Atoi(fm[1])
-	if nObjs < 0 || first < 0 || first > len(payload) {
+	nObjs, errN := strconv.Atoi(nm[1])
+	first, errF := strconv.Atoi(fm[1])
+	if errN != nil || errF != nil || nObjs < 0 || first < 0 || first > len(payload) {
 		return nil, fmt.Errorf("PDF ObjStm invalid /N or /First")
 	}
 	fields := strings.Fields(string(payload[:first]))
-	if len(fields) < nObjs*2 {
+	if nObjs > len(fields)/2 {
 		return nil, fmt.Errorf("PDF ObjStm header truncated")
 	}
 	nums := make([]int, nObjs)
 	offs := make([]int, nObjs)
+	maxOff := len(payload) - first
 	for i := range nObjs {
 		num, e1 := strconv.Atoi(fields[i*2])
 		off, e2 := strconv.Atoi(fields[i*2+1])
-		if e1 != nil || e2 != nil || off < 0 || first+off > len(payload) {
+		if e1 != nil || e2 != nil || num <= 0 || off < 0 || off > maxOff {
 			return nil, fmt.Errorf("PDF ObjStm entry %d invalid", i)
 		}
 		nums[i], offs[i] = num, off
 	}
-	out := make(map[int][]byte, nObjs)
+	out := make([]pdfStmEntry, nObjs)
 	for i := range nObjs {
 		start := first + offs[i]
 		end := len(payload)
@@ -125,7 +131,7 @@ func extractObjStmObjects(body []byte) (map[int][]byte, error) {
 		if end < start {
 			return nil, fmt.Errorf("PDF ObjStm offsets out of order")
 		}
-		out[nums[i]] = payload[start:end]
+		out[i] = pdfStmEntry{num: nums[i], body: payload[start:end]}
 	}
 	return out, nil
 }

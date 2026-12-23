@@ -42,7 +42,7 @@ func verifyPDF(data []byte) error {
 	}
 	var (
 		objs     map[pdfObjKey]int
-		objStms  map[int]int
+		objStms  map[int]pdfCompRef
 		rootKey  pdfObjKey
 		bodyStop = xrefOff
 	)
@@ -59,35 +59,32 @@ func verifyPDF(data []byte) error {
 		bodyStop = sxIdx
 	}
 	compressed := make(map[int][]byte)
-	seenStm := make(map[int]bool)
-	for _, stmNum := range objStms {
-		if seenStm[stmNum] {
+	stmEntries := make(map[int][]pdfStmEntry)
+	for _, ref := range objStms {
+		if _, done := stmEntries[ref.stmNum]; done {
 			continue
 		}
-		seenStm[stmNum] = true
-		stmKey := pdfObjKey{num: stmNum, gen: 0}
+		stmKey := pdfObjKey{num: ref.stmNum, gen: 0}
 		off, ok := objs[stmKey]
 		if !ok {
-			return fmt.Errorf("PDF object stream %d missing from xref", stmNum)
+			return fmt.Errorf("PDF object stream %d missing from xref", ref.stmNum)
 		}
 		body, err := readPDFObjectBody(data, bodyStop, stmKey, off)
 		if err != nil || !pdfTypeObjStm.Match(body) {
-			return fmt.Errorf("PDF object %d is not a valid ObjStm", stmNum)
+			return fmt.Errorf("PDF object %d is not a valid ObjStm", ref.stmNum)
 		}
-		stmObjs, err := extractObjStmObjects(body)
+		entries, err := extractObjStmObjects(data, bodyStop, objs, body)
 		if err != nil {
 			return err
 		}
-		for k, v := range stmObjs {
-			if objStms[k] == stmNum {
-				compressed[k] = v
-			}
-		}
+		stmEntries[ref.stmNum] = entries
 	}
-	for objNum := range objStms {
-		if _, ok := compressed[objNum]; !ok {
-			return fmt.Errorf("PDF compressed object %d missing from ObjStm", objNum)
+	for objNum, ref := range objStms {
+		entries := stmEntries[ref.stmNum]
+		if ref.idx < 0 || ref.idx >= len(entries) || entries[ref.idx].num != objNum {
+			return fmt.Errorf("PDF compressed object %d index %d mismatch in ObjStm %d", objNum, ref.idx, ref.stmNum)
 		}
+		compressed[objNum] = entries[ref.idx].body
 	}
 	for key, off := range objs {
 		body, err := readPDFObjectBody(data, bodyStop, key, off)

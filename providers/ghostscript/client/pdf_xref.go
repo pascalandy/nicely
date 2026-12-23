@@ -76,7 +76,9 @@ func parseClassicXref(data []byte, xrefOff, sxIdx int) (map[pdfObjKey]int, pdfOb
 	return objs, rootKey, err
 }
 
-func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[pdfObjKey]int, map[int]int, pdfObjKey, error) {
+type pdfCompRef struct{ stmNum, idx int }
+
+func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[pdfObjKey]int, map[int]pdfCompRef, pdfObjKey, error) {
 	chunk := data[xrefOff:sxIdx]
 	hm := pdfObjHeader.FindSubmatch(chunk)
 	if len(hm) != 3 {
@@ -135,7 +137,7 @@ func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[pdfObjKey]int, map[in
 		return nil, nil, pdfObjKey{}, fmt.Errorf("PDF XRef stream length mismatch")
 	}
 	objs := make(map[pdfObjKey]int)
-	objStms := make(map[int]int)
+	objStms := make(map[int]pdfCompRef)
 	pos := 0
 	for _, rg := range ranges {
 		for j := range rg[1] {
@@ -155,7 +157,10 @@ func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[pdfObjKey]int, map[in
 				}
 				objs[pdfObjKey{num: objNum, gen: f2}] = f1
 			case 2:
-				objStms[objNum] = f1
+				if f1 <= 0 || f2 < 0 {
+					return nil, nil, pdfObjKey{}, fmt.Errorf("PDF XRef compressed entry %d invalid", objNum)
+				}
+				objStms[objNum] = pdfCompRef{stmNum: f1, idx: f2}
 			default:
 				return nil, nil, pdfObjKey{}, fmt.Errorf("PDF XRef entry %d has unknown type %d", objNum, f0)
 			}
