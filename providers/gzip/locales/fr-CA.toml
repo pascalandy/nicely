@@ -1,0 +1,164 @@
+["gzip.summary"]
+hash = "sha256-1e3c732e5e10bde3efdc19a05f4563f52a667ffe28391d9fd594ea029eb6a0ae"
+other = "Compresser, décompresser, vérifier et inspecter des archives gzip locales"
+
+["gzip.command.compress"]
+hash = "sha256-8654d3e64be3a99f49867df7b889f7fc072d676f5fa8552d060fd0783293daf8"
+other = "Compresser un fichier local en archive gzip sans modifier l'entrée"
+
+["gzip.command.decompress"]
+hash = "sha256-e1dca64fdd588e3dbe611a5dca7084c910a0e1ad9eee0d8a5075ea86dd4b861e"
+other = "Décompresser une archive gzip locale sans modifier l'entrée"
+
+["gzip.command.test"]
+hash = "sha256-561708a869144976ae3d487b09d8ba4414c63fe41bd6dbd6851ba80249bf1860"
+other = "Vérifier l'intégrité d'une archive gzip locale"
+
+["gzip.command.list"]
+hash = "sha256-4312113d1dfcce594c9ef8fa53c804ed9e5ca976d200808eb131c449d8d35ce3"
+other = "Afficher les tailles compressée et décompressée d'une archive gzip locale"
+
+["gzip.arg.input"]
+hash = "sha256-3f030bbfbce003d9cfdc36149f632e6eea1313662e785e39647e38a0a95413a4"
+other = "Chemin du fichier ordinaire local à lire"
+
+["gzip.arg.archive"]
+hash = "sha256-7e966c3a3090aaa8a9445b9078feaaf6d2b6fa4dc94472d50892f7b97aff8505"
+other = "Chemin de l'archive gzip locale"
+
+["gzip.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "Chemin du fichier de sortie local nouveau ou remplacé"
+
+["gzip.flag.level"]
+hash = "sha256-78ab9c83f5e9bb659ab84e2ff907375ba87305254e1502465ae3f4c1df917b81"
+other = "Niveau de compression de 1 (le plus rapide) à 9 (le plus compact)"
+
+["gzip.flag.no_name"]
+hash = "sha256-06d87a7e810c559f7f06997c973791662b8330babe4e7760651f1b8eb04d9d15"
+other = "Omettre le nom de fichier d'origine et l'horodatage dans l'en-tête gzip"
+
+["gzip.flag.rsyncable"]
+hash = "sha256-d8622fdd6139d0cc12b5ec29b811d9c21d7aa77ebde6779ddebffab88346e4dc"
+other = "Réinitialiser périodiquement la compression pour des archives compatibles avec rsync"
+
+["gzip.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "Remplacer un fichier de sortie existant sans demander"
+
+["gzip.text.compress_done"]
+hash = "sha256-07dd9e6b69b3877331ab314586cee0d1fb34f6a2b8da89736527d6990010aa2a"
+other = "{{.Input}} compressé vers {{.Output}} ({{.Size}})."
+
+["gzip.text.compress_dry_run"]
+hash = "sha256-566d8c64a8475e921acff467ebb8eead920d9a0b7a55de3e23f19947821284d0"
+other = "Compression prévue de {{.Input}} vers {{.Output}}."
+
+["gzip.text.decompress_done"]
+hash = "sha256-8d0711a93ac1bd31f5e24000a8b2c2cfefa059590c01e5371141beb2282e239f"
+other = "{{.Input}} décompressé vers {{.Output}} ({{.Size}})."
+
+["gzip.text.decompress_dry_run"]
+hash = "sha256-da8dce325318eb6aa691bf103c36dc351a8276cec1b7dd0f55df1af01be9c970"
+other = "Décompression prévue de {{.Input}} vers {{.Output}}."
+
+["gzip.text.test_ok"]
+hash = "sha256-8771254ee991990ad95a182d0122e341be567a9c04db5a6ffcedbb6a494994b7"
+other = "Archive gzip {{.Input}} vérifiée."
+
+["gzip.text.list_ok"]
+hash = "sha256-4c6c0546e567fbd079d521f298dd4fa3ccc65e0d44e6026740d26ab7173a1744"
+other = "{{.Input}} : compressé {{.Compressed}}, décompressé {{.Uncompressed}} ({{.Ratio}}), nom {{.Name}}."
+
+["gzip.error.file_not_found"]
+hash = "sha256-8514c39e46f4b781ab18024a927dfc71af67d7016160f3cded7c27211804d320"
+other = "Fichier introuvable : {{.Path}}."
+
+["gzip.hint.file_not_found"]
+hash = "sha256-aab14fd97ddec47227a9cf5c373ac74db9f6885c2d28dbf46bcb1dcbc3739609"
+other = "Vérifiez le chemin et passez un fichier ordinaire existant."
+
+["gzip.error.permission_denied"]
+hash = "sha256-e0882d5c18ab2307de9f9294fd913eaee065a3b7f6070561a807fb0528f66eb4"
+other = "Permission refusée pour {{.Path}}."
+
+["gzip.hint.permission_denied"]
+hash = "sha256-79e12097c0097fa50d682c4664981626e27631603ee3a7e2c98508ac39970243"
+other = "Vérifiez les permissions du fichier et du dossier avant de réessayer."
+
+["gzip.error.invalid_archive"]
+hash = "sha256-352f2244d55d7679dfb4363bce43768040702ac2d997dae1ff69e2813ce970df"
+other = "Archive gzip invalide ou corrompue : {{.Path}}."
+
+["gzip.hint.invalid_archive"]
+hash = "sha256-4204db3a0829544721d63e49125f683f6f42bbb699b9fc4b5737ba115c7fa462"
+other = "Fournissez un fichier gzip (.gz) complet et valide."
+
+["gzip.error.empty_output"]
+hash = "sha256-0cd05ce31b5b42314bb58ce75079406bba8428dd428b6b9c20918535a4764847"
+other = "L'archive {{.Path}} se décompresse en un fichier vide, que ncly gzip ne peut pas publier."
+
+["gzip.hint.empty_output"]
+hash = "sha256-58505adc6ee048a1e861c16ebd8d7a0ea7169cd5104b0d2e6703bdebe37d4719"
+other = "Passez une archive non vide, ou extrayez les archives de zéro octet directement avec gzip -d -c."
+
+["gzip.error.apple_gzip"]
+hash = "sha256-5e199be38974b2f0c7bec46366be4f1bfbd109f5b644e6084d72b1befb8f4a16"
+other = "La version Apple de gzip n'est pas prise en charge, car il lui manque des options de GNU gzip comme --rsyncable."
+
+["gzip.hint.apple_gzip"]
+hash = "sha256-6e623ac32923b9a0402bb8f31c0713a070a544bf3df47c10111f463d12ee9788"
+description = "Same as English: literal Homebrew install command stays untranslated"
+other = "brew install gzip"
+
+["gzip.error.output_conflict"]
+hash = "sha256-9dafbd3601e65fae396f8579b5cb3caadab7b41b4970553c3de8262f7c5822c9"
+other = "La destination {{.Path}} a changé pendant la publication."
+
+["gzip.hint.output_conflict"]
+hash = "sha256-ae88c67d46b7e54e1db405dfbd433cad5aaabccffe0d021326e794ea6c931da5"
+other = "Inspectez le fichier de destination et réessayez lorsqu'aucun autre processus n'y écrit."
+
+["gzip.error.usage"]
+hash = "sha256-ab969cf8d7b23a35123c3b786feeeb2103412949644cecdfc13f3913216b68ca"
+other = "Arguments invalides : {{.Detail}}."
+
+["gzip.error.invalid_level"]
+hash = "sha256-93ff40180ad5d326732b7ab0ec7bebd625a615fc81c273640d7b36607c97f179"
+other = "Valeur --level invalide : doit être un entier entre 1 et 9."
+
+["gzip.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "Le chemin d'entrée doit être un fichier ordinaire."
+
+["gzip.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "Les chemins d'entrée et de sortie désignent le même fichier."
+
+["gzip.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "Le dossier parent de sortie n'existe pas."
+
+["gzip.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "Le chemin de sortie doit être un fichier ordinaire dans un dossier existant."
+
+["gzip.hint.level"]
+hash = "sha256-befad0b55207395a3a3a9e81d2a43d99b4d64655d2db5e8a1058eb0e74f1302a"
+other = "Passez un niveau de compression entier entre 1 et 9."
+
+["gzip.hint.input"]
+hash = "sha256-36adeca4ebf53f74f3b6ca901af559efdb85a2afc8e4fcf8147fa4e935f6f275"
+other = "Passez le chemin d'un fichier ordinaire local existant."
+
+["gzip.hint.output"]
+hash = "sha256-fc0eab52eace7b97d503ea03d9a066b910481fc8205ea9767adce67fbb0ee99a"
+other = "Passez un chemin de destination ordinaire distinct de l'entrée dans un dossier existant."
+
+["gzip.error.runtime"]
+hash = "sha256-11a6dcd5b00581332082c5d5fbc16eda058bf928efcdf079dc7e204ba25a3181"
+other = "gzip n'a pas pu terminer l'opération."
+
+["gzip.hint.runtime"]
+hash = "sha256-6668904292ee54077e62f64f6ceef480c59d940e535befce66219ffeef988241"
+other = "Vérifiez le fichier d'entrée, le dossier de destination et l'espace disque disponible."

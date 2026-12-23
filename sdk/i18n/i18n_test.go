@@ -30,7 +30,7 @@ func TestMatch(t *testing.T) {
 		"en-GB":       "en",
 		"en-XA":       "en-XA",
 		"en_XA.UTF-8": "en-XA",
-		"fr_CA.UTF-8": "en",
+		"fr_CA.UTF-8": "fr-CA",
 		"xx":          "en",
 		"C":           "en",
 		"C.UTF-8":     "en",

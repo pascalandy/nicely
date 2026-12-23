@@ -1,0 +1,75 @@
+["lame.summary"]
+hash = "sha256-41073ffb5fc64bb75e748ba4dc1e0f6ef9f33b8b8e503c06948ad6fbcca4f882"
+other = "Encoder et décoder de l'audio local avec LAME"
+
+["lame.encode"]
+hash = "sha256-0092a5e3dc41d546fbcdf76ab8cf8597ebcef0636666e576e5634385fcec29de"
+other = "Encoder un fichier audio local en MP3"
+
+["lame.decode"]
+hash = "sha256-4946c522a65803313278e81bd5625f9dcec47158bab7fa84973d25e81ee301fe"
+other = "Décoder un fichier MP3 local en WAV"
+
+["lame.genres"]
+hash = "sha256-f0acae32c3435a472f08a2a4abb5e4d8897f249209cb6c738abe664fab212582"
+other = "Lister les genres ID3 pris en charge par LAME"
+
+["lame.input"]
+hash = "sha256-849793a85dd7d99819f16e8773a2028bd255945859686da8c47b2904c31f7450"
+other = "Chemin d'un fichier audio local"
+
+["lame.output"]
+hash = "sha256-46f19f66cf2e475d618413c74ebc9fc9d3776db7d8fd901c4500143590b0c427"
+other = "Chemin du nouveau fichier audio"
+
+["lame.quality"]
+hash = "sha256-005113165a857e8f3b7bed35861d1a72919a69814854576dd764e4cbddb78505"
+other = "Qualité à débit binaire variable de 0 (la plus élevée) à 9.999 (la plus petite)"
+
+["lame.bitrate"]
+hash = "sha256-965b42de2c30f6342b1ad6213c81196e220c51d94bb6efc85766b17577885407"
+other = "Débit binaire constant en kilobits par seconde"
+
+["lame.force"]
+hash = "sha256-52212a387b51fec8d6fbdd13274b14fb7fc9ff475f30fd288b862d379db15c80"
+other = "Remplacer un fichier ordinaire de sortie existant"
+
+["lame.error.conflict"]
+hash = "sha256-704c692b99b0f5f229190a949a6703db8249d87dee8012445bd3577a7063a242"
+other = "Le fichier de sortie existe déjà ou a changé : {{.Path}}."
+
+["lame.hint.conflict"]
+hash = "sha256-45d06b651f5baffa38630ba59c9bf9897bd95589e2a9ee72572248e6959e22ea"
+other = "Choisissez un autre chemin de sortie ou passez --force pour le remplacer."
+
+["lame.error.invalid"]
+hash = "sha256-82c11886db0db6fbb4a3451c342d5ff4675069465859081aad1a8ad7fd6bcf1b"
+other = "Les paramètres d'entrée, de sortie ou d'encodage sont invalides."
+
+["lame.error.media"]
+hash = "sha256-18c51e21d1559f81885dc9b063baa45581e7dd9d941314c95d0df1a0fb9f5f79"
+other = "LAME n'a pas pu lire le fichier audio d'entrée à {{.Path}}."
+
+["lame.hint.media"]
+hash = "sha256-6747588b1e061efd6c97ee3c4ae8f228398ca0c4462c61a14e2ec85fdba93727"
+other = "Choisissez un fichier audio pris en charge et vérifiez qu'il n'est pas endommagé."
+
+["lame.hint.invalid"]
+hash = "sha256-0867868fc3ee117ce67c3fdfc379cffd5b4c0476aed82a6cea9a001c5bbad57c"
+other = "Utilisez des chemins ordinaires distincts pour l'entrée et la sortie ainsi que des valeurs de paramètres LAME valides."
+
+["lame.error.runtime"]
+hash = "sha256-076de8f537fb14eec68452fc7b5f6c3b767340f5ba0939ea2f13e16853cc10e2"
+other = "LAME n'a pas pu terminer l'opération."
+
+["lame.hint.runtime"]
+hash = "sha256-da6013909efe1a71c9378c5060a7439d06b69cc4f0937a254eaccabc8d71d614"
+other = "Vérifiez que le fichier d'entrée est pris en charge et que le dossier de sortie est accessible en écriture."
+
+["lame.text.done"]
+hash = "sha256-0b4633bd93824c5e9a3790d510cc79af88c5ee00f456117f77dcc7668a0effd3"
+other = "{{.Output}} écrit ({{.Size}})."
+
+["lame.text.genres"]
+hash = "sha256-3031506d7a0c8f46d789cc87ed3e5574c43249acd442d34655882f22da699d0d"
+other = "Liste des genres ID3 pris en charge par LAME"

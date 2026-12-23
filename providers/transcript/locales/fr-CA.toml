@@ -1,0 +1,339 @@
+["transcript.summary"]
+hash = "sha256-c0b83003823b4aca39c866cbecf3dbf8d22d1a856c866b53aeb9c7851b24ca63"
+other = "Transcrire des vidéos avec Deepgram"
+
+["transcript.run.summary"]
+hash = "sha256-19bcf18977044bd635148944f7dd3a0971a7b50b8bcb5691358fe46e986c8d46"
+other = "Transcrire une vidéo depuis une source"
+
+["transcript.run.youtube.summary"]
+hash = "sha256-dfbc03359fb5c0ef61e875ab6f24d9c689f834ee6b1f99e72e04db0920565524"
+other = "Transcrire une vidéo YouTube avec Deepgram"
+
+["transcript.run.youtube.url"]
+hash = "sha256-a0caa26322675ec82252958a01134bd768dd7478ed805cafb6e0ffb8dad00575"
+other = "URL d'une vidéo YouTube"
+
+["transcript.run.youtube.output"]
+hash = "sha256-86eef4638e759d8f61bc29ff641d3e628781276ba43f33403c3e0ca92b0f9faf"
+other = "Dossier recevant le dossier de résultats, à la place de output dans [transcript.youtube]"
+
+["transcript.run.youtube.timeout"]
+hash = "sha256-f770db7b0f4377da67cf3d5946c02a516d8278f55e874b123ff13f6bc4c60268"
+other = "Arrêter l'appel après cette durée, 570s par défaut"
+
+["transcript.run.timeout_invalid"]
+hash = "sha256-f1186998c4e0ba0025cfdaa32dfeb5bc79be08595ba72c701671349372b2946a"
+other = "{{.Value}} n'est pas une durée valide."
+
+["transcript.run.timeout_invalid_hint"]
+hash = "sha256-f73a0c2c372ba07bc6ebe495a804ba45d9fa188ec16b59398358d25a0597ac0f"
+other = "Passez à --timeout une durée supérieure à 0, comme 30s, 5m ou 2h."
+
+["transcript.run.run_id_invalid"]
+hash = "sha256-44a0616b9c4598da0ef1b3921f582ce3bc0472abf44d743e77b641eeb9655255"
+other = "{{.ID}} n'est pas un identifiant d'exécution valide."
+
+["transcript.run.run_id_invalid_hint"]
+hash = "sha256-193d47e929dbd9d17ee1e27c6bf892b199634fa69c7ca4eba38638bac50d4b5f"
+other = "Passez à --run-id de 1 à 64 lettres minuscules, chiffres et traits d'union, en commençant par une lettre ou un chiffre."
+
+["transcript.run.url_invalid"]
+hash = "sha256-5d846a79afc73c84ba545bced1fc32df5f33ed639f23a9bf87d623e27f98cd68"
+other = "{{.URL}} n'est pas l'URL d'une seule vidéo YouTube."
+
+["transcript.run.url_invalid_hint"]
+hash = "sha256-25a2e97c6253b21616aea34b8fbf3a4a25f4e3ae9cfdff4cf2c93d6fe415dad4"
+other = "Passez à --url une seule vidéo, comme https://www.youtube.com/watch?v=VIDEO_ID, https://youtu.be/VIDEO_ID ou https://www.youtube.com/shorts/VIDEO_ID."
+
+["transcript.run.output_invalid"]
+hash = "sha256-231468a46359a8f4186293572f82f31d4cc52dec8cd75d5f84280befa3c73351"
+other = "{{.Dir}} n'est pas un dossier existant."
+
+["transcript.run.output_invalid_hint"]
+hash = "sha256-381b47f6d4b864a51aaebe9857bf9537114e9de5c9e6d0b2d617a009ce55cc20"
+other = "Créez {{.Dir}}, ou passez un dossier existant à --output."
+
+["transcript.config_output_missing"]
+hash = "sha256-7fd86e2d108f46c141814f5376313aaaca24343d6efd66db4925cb3a54a28211"
+other = "output dans [transcript.youtube] indique {{.Dir}}, qui n'est pas un dossier existant."
+
+["transcript.config_invalid"]
+hash = "sha256-34afff42fd16fd9931b47a2631dcbe7d419af8028cbcb40f47c256d3e9b46bf4"
+other = "Impossible de lire {{.File}}."
+
+["transcript.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} contient une erreur à la ligne {{.Line}}."
+
+["transcript.config_value"]
+hash = "sha256-9487a58a12383c5777ee3732485dd5b8da741613eea3b7276a50f8b095579fba"
+other = "{{.Key}} dans les tables [transcript] de {{.File}} n'est pas du texte."
+
+["transcript.config_browser"]
+hash = "sha256-4ace39780a28922a27f8585a1c34fd452e468b75a9fa93377a735a7cd8e7200e"
+other = "browser dans la table [transcript] de {{.File}} vaut {{.Browser}}, et seul arc est pris en charge."
+
+["transcript.config_path"]
+hash = "sha256-09a62fa7e51a1c33bbf01ae144479e3e7cf07c54c7be219b352ccdd08bbc60dc"
+other = "output dans [transcript.youtube] de {{.File}} vaut {{.Path}}, qui n'est ni absolu ni précédé de ~/."
+
+["transcript.config_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "Corrigez {{.File}}."
+
+["transcript.run.manifest"]
+hash = "sha256-7a5fe06e2ea7eefa98f34d206acbd2923b5ee7be73bcca379919c77226c49faa"
+other = "Impossible de lire le manifeste de transcript."
+
+["transcript.program_missing"]
+hash = "sha256-ecd8aea16a3f80fc25a516aac23bbb124e693fd2810efdbf70003630c85f4ee5"
+other = "{{.Program}} n'est pas installé."
+
+["transcript.program_old"]
+hash = "sha256-b47c54dcd6da3b223c2bae8ac488d047e2655851b0aabf9066c7532a5858b65d"
+other = "{{.Program}} {{.Found}} est plus ancien que {{.Version}}."
+
+["transcript.program_probe_failed"]
+hash = "sha256-9ed34297b0e9e3f8d4be503c2dc7e6aec5b25072650bc92a373d6fc18156dbf3"
+other = "{{.Program}} à {{.Path}} n'a renvoyé aucune version."
+
+["transcript.program_hint"]
+hash = "sha256-b19740d8dcde6236caa706577e23a2509f4dd802f376ca61070c35fc2895983b"
+other = "Installez {{.Program}}."
+
+["transcript.run.pending_auth"]
+hash = "sha256-b0e3d67478268f66f0f56336fe9e0cd5c4bab7d18701bc6c79377fcb04e298ca"
+other = "L'authentification est vérifiée uniquement pendant l'exécution."
+
+["transcript.run.planned"]
+hash = "sha256-5910781c2a4880b23d70c09a2f1b4630ef06537420550f2d4627e85b39abb5e0"
+other = "Transcrirait {{.URL}} dans un nouveau dossier sous {{.Output}}."
+
+["transcript.run.pending"]
+hash = "sha256-4bbad929ab1e9c80013a2d45996f438efac9b22332f54e9f33e6157fa6b719b8"
+other = "en attente  {{.ID}}  {{.Message}}"
+
+["transcript.run.extract_failed"]
+hash = "sha256-9133f3e48128b33e03cbdc9a31422203687463b504849c8119a9e60234c10069"
+other = "Impossible d'écrire le programme de transcription dans {{.Dir}}."
+
+["transcript.run.extract_failed_hint"]
+hash = "sha256-9a7bff863468af193f5c34b37c2b4dde826a2f228978613cd8f89e25c5d95ee7"
+other = "Vérifiez que le dossier de cache est accessible en écriture et dispose d'espace libre, puis relancez l'appel."
+
+["transcript.run.start_failed"]
+hash = "sha256-6c1bd835a653ff38f9d2eb22cbf5bdc0e936f3fcc1536cae59647270fda66249"
+other = "Impossible de démarrer le programme de transcription."
+
+["transcript.run.verbose_hint"]
+hash = "sha256-e584aa8f741d7349760b62dd011d555ebd0f525ef111fcdc28c8c5d92a36e407"
+other = "Relancez l'appel avec --verbose pour voir la sortie du programme de transcription."
+
+["transcript.run.not_started"]
+hash = "sha256-19a6cfe006fcf51797523f29eaf731f8cfcb8917b4605a19e024235a7ebd4313"
+other = "Le programme de transcription s'est arrêté avant son plan, avec le code de sortie {{.Exit}}."
+
+["transcript.run.not_started_hint"]
+hash = "sha256-cabdec9f2d2a857e4e983aecdca36159f1bd0bc33271a25cffe98839e8ce2b34"
+other = "Vérifiez le réseau, dont uv a besoin pour préparer le programme, puis relancez l'appel avec --verbose pour voir pourquoi il s'est arrêté."
+
+["transcript.run.timed_out"]
+hash = "sha256-41556dad45c1e927cde4b342941d51ab847a00e4681914c5ab6ec5b5b175791f"
+other = "L'appel a atteint son délai maximal de {{.Limit}}."
+
+["transcript.run.timed_out_hint"]
+hash = "sha256-168816e3e06b467916b784058b408793b607e5e6dd9d91c4ed0db89bb32f6369"
+other = "Passez une durée plus longue à --timeout."
+
+["transcript.protocol.malformed"]
+hash = "sha256-e36e4bd03924c6e3525faffdabc1210b7f9de9a0423daeeacc1edbd6b5745d6b"
+other = "Le programme de transcription a écrit une ligne qui n'est pas un message valide."
+
+["transcript.protocol.version"]
+hash = "sha256-9cbb876d24eace00e15eac1037fb9313c5a415a77b19731ca08565307d21ef76"
+other = "Le programme de transcription parle une autre version de son protocole."
+
+["transcript.protocol.order"]
+hash = "sha256-957d2e06827e0080b12ee17f964628c86e7310c29640db0fe9144c4fdd162bdf"
+other = "Le programme de transcription a envoyé un message hors séquence."
+
+["transcript.protocol.preparation"]
+hash = "sha256-916d7c1684fcfd27cd6ffd8ad2cafbd37974ca10ceec31be39a6f7a94421be52"
+other = "Le programme de transcription a refusé sa requête."
+
+["transcript.protocol.items"]
+hash = "sha256-bdc03cde64a9b87d739b3ce1ce843c55467daa1969396aa3837e3ef66844f7fb"
+other = "Le plan du programme de transcription ne contient pas exactement un élément."
+
+["transcript.protocol.item"]
+hash = "sha256-4f75d3bc9cb92fd3cedfd29f8a7e7bbd1edcac9e4e7c3d8af962260da088375f"
+other = "Le plan du programme de transcription indique une autre URL ou un autre dossier que l'appel."
+
+["transcript.protocol.plan"]
+hash = "sha256-4092723b9532dfb253ff21da98da684cc77cd1517a5f994ab75c8e25d868db32"
+other = "Le programme de transcription s'est terminé sans envoyer son plan."
+
+["transcript.protocol.exit"]
+hash = "sha256-cb2f9ae2598c02b76a4bdcecf68e3b894e91aadcc3be96b342103e210a3d76df"
+other = "Le programme de transcription s'est terminé avec une erreur."
+
+["transcript.run.done"]
+hash = "sha256-e895ec9e8051b3a3ba89c6484337436b6acf509bb0af22ed83bd9c8473553cc8"
+other = "Transcription de {{.URL}} enregistrée dans {{.Dir}}."
+
+["transcript.run.key_unusable"]
+hash = "sha256-d578e9e6d77b5f21a735aa9965e0008a446eb9f26efecee1bb3d0785fc677833"
+other = "La clé de deepgram contient un espace, un saut de ligne ou un autre caractère qu'aucune requête ne peut transmettre."
+
+["transcript.run.busy"]
+hash = "sha256-8582b5f79c353a59a00b9a866aa2f1d5337f322f5853550d087b8c5ba266d28c"
+other = "Un autre processus exécute actuellement {{.ID}}."
+
+["transcript.run.record_unreadable"]
+hash = "sha256-bd54553cd6751b40354eb198450c9158739c421c8e3e7dde03b286e868491628"
+other = "{{.File}} n'est pas un enregistrement utilisable par cette version."
+
+["transcript.run.other_call"]
+hash = "sha256-74903d43e69dee8241f275ae14c4825135e24fb7fd89ed9344b0e9719c9360da"
+other = "L'exécution {{.ID}} correspond à une autre commande, une autre URL ou un autre --output."
+
+["transcript.run.effect_unknown"]
+hash = "sha256-24375c8fbdcbc7343cbfd8364b9d171efd3dcee5fd0a2e55af554b13d832271d"
+other = "L'exécution {{.ID}} a peut-être envoyé son audio à Deepgram; cet appel ne démarre donc rien."
+
+["transcript.run.output_gone"]
+hash = "sha256-f5436e45266e9d5f80b69ca9252e337b2f5ccd1b811843ba3de88809342565c2"
+other = "L'exécution {{.ID}} écrit dans {{.Dir}}, qui n'est pas un dossier existant."
+
+["transcript.run.artifact_changed"]
+hash = "sha256-3f4ba806f43b489473764ea8ca05d21caf2bba2b026f962a70d34b990aea6d77"
+other = "{{.File}} ne correspond plus à ce que l'exécution {{.ID}} a enregistré."
+
+["transcript.run.record_failed"]
+hash = "sha256-68fafd4e4c7d3bd57d3a5edd249236ef4fe777a619f2f268a5483467fb66ad6e"
+other = "Impossible d'enregistrer l'exécution dans {{.Dir}}."
+
+["transcript.run.record_failed_hint"]
+hash = "sha256-249d5958d0c2b7780b91b7b60944916b19fc31161d818cbeee9970e6235764c5"
+other = "Vérifiez que {{.Dir}} est accessible en écriture et dispose d'espace libre, puis relancez l'appel."
+
+["transcript.run.reserve_failed"]
+hash = "sha256-1187ccc1cb19ff1d63bc24e85e071dd51fafac96c54915ae4b1ccb655612f2f8"
+other = "Impossible de créer un dossier de résultats dans {{.Dir}}; aucun audio n'a donc été envoyé."
+
+["transcript.run.reserve_failed_hint"]
+hash = "sha256-b92a7b2747e1aee3381955e9a2042bbcda7ebebb83cccd3c645ba8d506907711"
+other = "Vérifiez que {{.Dir}} est accessible en écriture, ou passez un autre dossier à --output."
+
+["transcript.run.artifacts_invalid"]
+hash = "sha256-a1ce05257ed20c105ea4c12066716beba4626e1d848004a46f4cb8043158257d"
+other = "Les fichiers dans {{.Dir}} ne constituent pas une transcription utilisable; l'exécution n'est donc pas terminée."
+
+["transcript.run.stopped"]
+hash = "sha256-f17aa85dee3ab8ccb88635097981103907078eedb2cad60b31caf519217bc377"
+other = "La transcription s'est arrêtée avant la fin."
+
+["transcript.protocol.intent"]
+hash = "sha256-7953c385b006511d6bf67eec25f7dbf6668eb6db911f4eae86d224ed381b28ec"
+other = "Le programme de transcription a proposé un nom de dossier ou des outils que Go ne peut pas utiliser."
+
+["transcript.protocol.code"]
+hash = "sha256-1be893d0abe774d0d7f188a2f052caaf0bca0ebe931ed582efb252eaf18a4031"
+other = "Le programme de transcription a signalé une étape non définie par son protocole."
+
+["transcript.protocol.step"]
+hash = "sha256-b81dd04b1e15af255fa0d36f7b67a56ca375e865a6a16cdaa8e69320a70d89c0"
+other = "Le programme de transcription s'est terminé sans sa dernière étape."
+
+["transcript.download_temporary"]
+hash = "sha256-2f40fa3351208283c100039c9f4bba52838a5314dd50e19cd526b457a8c6a7c7"
+other = "YouTube n'a pas répondu pour {{.URL}}; aucun audio n'a donc été téléchargé."
+
+["transcript.download_temporary_hint"]
+hash = "sha256-20a2ca9ba4d48859864e2359b24a42ccd096faf04d818eeb04d300310c7a311e"
+other = "Relancez le même appel plus tard."
+
+["transcript.download_failed"]
+hash = "sha256-690c2bbedad849339502c927427e9b43bc976d51a376c646d95fd13d42d5a905"
+other = "yt-dlp n'a pas pu télécharger l'audio de {{.URL}}."
+
+["transcript.download_failed_hint"]
+hash = "sha256-d4e98faa76e778f3b8c6f1e55f11ef22e74bbaa31c49db18160a5df84dbcbec6"
+other = "Vérifiez que la vidéo se lit dans un navigateur. Si YouTube vous demande de vous connecter, définissez browser = \"arc\" dans [transcript]. Relancez l'appel avec --verbose."
+
+["transcript.deepgram_unreachable"]
+hash = "sha256-e0092cd4ada5d761ff181a85394958e614f2a5def82b970be0066c532d319586"
+other = "Deepgram est injoignable ou a refusé temporairement la requête."
+
+["transcript.deepgram_key_rejected"]
+hash = "sha256-a1ed3c068b8b5e52ba516249cd786eff4a6a212269e9db325f54d83fe7027aad"
+other = "Deepgram a refusé la clé."
+
+["transcript.deepgram_credit_exhausted"]
+hash = "sha256-c8f2dc7db3dba7debbee77c9da425ca48c72cf3720d4ff1d36ccfc1725bf1a64"
+other = "Le projet Deepgram ne dispose pas d'assez de crédit pour cette requête."
+
+["transcript.deepgram_credit_exhausted_hint"]
+hash = "sha256-971bb76d8dba3ab18fda9ab5f97a8c95d08b19e1ed57284e4153ef5329ed337d"
+other = "Ajoutez du crédit à votre projet Deepgram sur https://console.deepgram.com."
+
+["transcript.deepgram_failed"]
+hash = "sha256-58423e1ef0d0b54b7840225bd1b46cd67db62a26f0f4f0b4792a71de4c754797"
+other = "Deepgram a refusé l'audio."
+
+["transcript.deepgram_unknown"]
+hash = "sha256-9440631ddfcee52cf11d4de4779d16773222f3fb87a8f6c3c43e330250f583f4"
+other = "Deepgram n'a retourné aucune réponse utilisable après le téléversement, qui a peut-être été facturé."
+
+["transcript.transcript_unusable"]
+hash = "sha256-744983db37eec91c4def7075b44a00403c95fbf4b6f2b4b355b804837524bc18"
+other = "Deepgram a retourné une transcription que le programme ne peut pas lire."
+
+["transcript.write_failed"]
+hash = "sha256-0e8516468baa50655ce9985b529150e9afa6941c0c5239507433c4d900187290"
+other = "Le programme de transcription n'a pas pu écrire ses fichiers."
+
+["transcript.write_failed_hint"]
+hash = "sha256-135876e87d527ce207e1a078acaa284f88aacbb6c4aea4cbf9ef452c92475a34"
+other = "Vérifiez que le dossier temporaire est accessible en écriture, puis relancez l'appel avec --verbose."
+
+["transcript.browser_cookies_skipped"]
+hash = "sha256-ee7401d313bc272177cb62b7d2604d3af2762ad7cbd0ab473a2a95c9a074b666"
+other = "Impossible de lire les témoins d'Arc; le téléchargement a donc tenté un accès anonyme."
+
+["transcript.browser_cookies_skipped_hint"]
+hash = "sha256-3be0d5aab9275b42b81f667f66dca31f50a726569062a97e72b3bf416eeee934"
+other = "Ouvrez Arc une fois, ou supprimez browser de la table [transcript]."
+
+["transcript.run.reuse"]
+hash = "sha256-f59d2cd79098ade0293eaaf5ea5157ab9465ba81a556412d09cad9b6a29833d5"
+other = "Retournerait la transcription enregistrée de {{.URL}} dans {{.Dir}}."
+
+["transcript.status.summary"]
+hash = "sha256-7639b9b965b0e53226fa65b2da533351664205fcda572b8045b4a09dd504f15b"
+other = "Vérifier la configuration de transcript, comme les témoins d'un navigateur"
+
+["transcript.status_pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "réussi"
+
+["transcript.status_warn"]
+hash = "sha256-f7c473635c93972d3b8673353c14587371fb581a0a6a3a2d9e30373777ad44f1"
+other = "avert."
+
+["transcript.cookies_anonymous"]
+hash = "sha256-d7822486b143f572e892882383fc59690027a20c176813e010ffb7bf2b7a6633"
+other = "Aucun navigateur n'est configuré; les téléchargements utilisent donc un accès anonyme."
+
+["transcript.cookies_readable"]
+hash = "sha256-32bd4813fdd42e5b76b40521bea78010799fbc29c0ae336f2c831707226295df"
+other = "Les témoins d'Arc sont lisibles dans {{.File}}."
+
+["transcript.cookies_unreadable"]
+hash = "sha256-ff788f120d036dc8857267d51532347cdb07d4a74680465eb9271ee0212236de"
+other = "Impossible de lire les témoins d'Arc dans {{.Profile}}; les téléchargements tentent donc un accès anonyme."
+
+["transcript.run.verbose_detail"]
+hash = "sha256-4423788e1d6dce98b55fc78f8b46bd5462bc65a7dc19006b698671fd2c43091a"
+other = "Détail de l'exécutant : {{.Detail}}"

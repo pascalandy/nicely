@@ -1,0 +1,1264 @@
+["ffmpeg.summary"]
+hash = "sha256-af9c68b6e9081e6c5f7e6b2ad70cae1fee16052ba2215366b245963dd2e06740"
+other = "Convertir, inspecter, découper, filtrer et empaqueter des médias avec ffmpeg"
+
+["ffmpeg.command.list"]
+hash = "sha256-50a668b028d74044b38c31a28e8a922164f9aef8d459a1f966cc3e1c10aef2bd"
+other = "Inspecter les formats, codecs, filtres et périphériques ffmpeg installés"
+
+["ffmpeg.command.list.formats"]
+hash = "sha256-7dcdd92d9e79e07e235290feaa728eb9a4ccd9a6c351bb641a1e2a7a982fe70e"
+other = "Lister les formats de conteneur, multiplexeurs, démultiplexeurs ou périphériques pris en charge"
+
+["ffmpeg.command.list.codecs"]
+hash = "sha256-5c723679bc80b62439ae26a6373783871c425cd172bd2ab9e1039eaa66395f3d"
+other = "Lister les codecs, encodeurs ou décodeurs pris en charge"
+
+["ffmpeg.command.list.filters"]
+hash = "sha256-67c5d3f9e6634ed55c3510fd668266f5e5483800e0a7b111e1c4557b96f00409"
+other = "Lister les filtres libavfilter compilés"
+
+["ffmpeg.command.list.pixel_formats"]
+hash = "sha256-0b5f91d537ede0cdbab44046e5b10bebc419ceef425215d390988c71e47e56c7"
+other = "Lister les formats de pixels vidéo pris en charge"
+
+["ffmpeg.command.list.sample_formats"]
+hash = "sha256-4e5deae93f39488f3da19964e5ba291f2b511c37911525e68e23b491fb2f90cb"
+other = "Lister les formats d'échantillons audio pris en charge"
+
+["ffmpeg.command.list.channel_layouts"]
+hash = "sha256-19a82b3a35fd8ec92304ddffdacfad25f4b99ec622108fc39816f648c0d3f97c"
+other = "Lister les canaux audio et les agencements de canaux standards"
+
+["ffmpeg.command.list.bitstream_filters"]
+hash = "sha256-118380a9ef0eddc6806b808a8f18af8eeb9630ea2dad24541bc4450c4041da15"
+other = "Lister les filtres de flux binaire disponibles"
+
+["ffmpeg.command.list.protocols"]
+hash = "sha256-79c62cd3204c66ea75946a61c9570d9f6d6bbcd978261bfa764ba071e624f468"
+other = "Lister les protocoles d'entrée et de sortie pris en charge"
+
+["ffmpeg.command.list.dispositions"]
+hash = "sha256-f33b3c89b02e26583522fb004545c13d606b62a968655c3653439e781937bfa6"
+other = "Lister les dispositions de flux prises en charge"
+
+["ffmpeg.command.list.colors"]
+hash = "sha256-2cc88faba09b989602c5e7ad1f47ab9709930f171477c19e568956666b49b35f"
+other = "Lister les noms de couleurs et codes hexadécimaux reconnus"
+
+["ffmpeg.command.list.hwaccels"]
+hash = "sha256-abc62f70a39aa9b8fb1a84ef1d6c4ead1531453c9734659efd1aa681a879b3ea"
+other = "Lister les méthodes d'accélération matérielle disponibles"
+
+["ffmpeg.command.list.sources"]
+hash = "sha256-fee7000d22c99f4b16caa65fef38fec37fc1d3f228aec6b248f9585dcfc0e21c"
+other = "Lister les sources d'entrée détectées automatiquement pour un périphérique"
+
+["ffmpeg.command.list.sinks"]
+hash = "sha256-2a0325e46a3bf3999160cd6a0caec82df9db1a58679aab8cad5ba40a486355ef"
+other = "Lister les destinations de sortie détectées automatiquement pour un périphérique"
+
+["ffmpeg.command.inspect"]
+hash = "sha256-d1fa0e0434e783b2e23de5bc48b00666b9808174703994bd4b2e576a7f45a5ed"
+other = "Lire le format de conteneur, les flux, les métadonnées, les chapitres ou le graphe d'exécution"
+
+["ffmpeg.command.verify"]
+hash = "sha256-08793088be70840dbe2cac13167e17be0776f0f6ba77e41490f3f46d16835bdb"
+other = "Décoder chaque flux pour vérifier l'intégrité du média"
+
+["ffmpeg.command.convert"]
+hash = "sha256-f6e45ba13e0d93dbd95c9204b0d8d320f90f44182cde010a54baa1ce0de1e220"
+other = "Transcoder des médias avec des codecs, débits binaires, cibles ou préréglages explicites"
+
+["ffmpeg.command.remux"]
+hash = "sha256-07331c053c8adcac9cc965565cf1d3a6458ae2afc42fc6bbf3c2d3b2280abb7a"
+other = "Copier des flux dans un autre conteneur avec mappage ou filtres facultatifs"
+
+["ffmpeg.command.trim"]
+hash = "sha256-83f8975bc61d492742395abbc815babef2ae092792060b82cbf73079568674d7"
+other = "Découper une plage temporelle d'un fichier multimédia"
+
+["ffmpeg.command.concat"]
+hash = "sha256-fbe932edccb347fa1bba74faa5c65d75d084384bb24ff1878a55746663b8c1e7"
+other = "Joindre des fichiers multimédias ou répéter en boucle une entrée"
+
+["ffmpeg.command.mux"]
+hash = "sha256-d01f1e9f4b1c3bb5ede7b4b18cf99b9704a2ddb5a5ac10460c085cee1f405dcc"
+other = "Combiner des flux provenant de plusieurs entrées avec mappage explicite"
+
+["ffmpeg.command.filter"]
+hash = "sha256-3a1bbae39a1dbeb5a7b5ba3184589efdd06b319c5c1ff77d37fe2614dd6d3b5b"
+other = "Appliquer un graphe de filtres complexe à une ou plusieurs entrées"
+
+["ffmpeg.command.audio"]
+hash = "sha256-30de00f5fb2f2e21d989da93eb2e6b0a35c225d216a34b73a38e8449b123ef7b"
+other = "Extraire, convertir ou retirer des flux audio"
+
+["ffmpeg.command.audio.extract"]
+hash = "sha256-4c8e376abce5f98b1ee0cf28f24a886fcaaa686ef2cbd60a43b99e0d89490a62"
+other = "Extraire le flux audio d'un fichier multimédia"
+
+["ffmpeg.command.audio.convert"]
+hash = "sha256-624d174f88bb2fa2e048534ac6c306af4d603cf8390d83d4d37ac3a5cfa914b7"
+other = "Transcoder, rééchantillonner, filtrer ou modifier les canaux d'un audio"
+
+["ffmpeg.command.audio.strip"]
+hash = "sha256-43dca47ab043e43832ffd79b453a063b4a8cbee5ecd9976c46160273fa57e3d9"
+other = "Retirer tous les flux audio tout en copiant la vidéo"
+
+["ffmpeg.command.video"]
+hash = "sha256-a37bd8701142ee981edffcb81a35bb847993289672d0ab7e8d10ed746e88bc77"
+other = "Redimensionner une vidéo, exporter des GIF ou des images, ou lancer un encodage en deux passes"
+
+["ffmpeg.command.video.gif"]
+hash = "sha256-3abd1f64049bfabaca8f7e5ba1a7a891a96b10f2b69366502c7e57903d4d1b8e"
+other = "Convertir un clip vidéo en GIF animé à palette optimisée"
+
+["ffmpeg.command.video.frames"]
+hash = "sha256-c84be4346c533ea4e1274331d278ee1c08308fb3420d4c01099988c483c573d6"
+other = "Exporter les images d'une vidéo en fichiers image"
+
+["ffmpeg.command.video.from_images"]
+hash = "sha256-e8dce0db9b07ae045b460d24b5a495521fda7d4be54d48c821a6c091a5c861b5"
+other = "Encoder une séquence d'images numérotées en vidéo"
+
+["ffmpeg.command.video.scale"]
+hash = "sha256-f8fb99de405d6b91759aa95368eefec87dc50905cbc57422a83254db8272b33c"
+other = "Redimensionner, filtrer, rogner ou modifier la fréquence d'images et le rapport d'aspect d'une vidéo"
+
+["ffmpeg.command.video.two_pass"]
+hash = "sha256-b2ac84ee8c95634e2007f22dc3904772bbb99adbe6d81f2c4e7c9742418e9e6c"
+other = "Encoder une vidéo en deux passes pour un débit binaire cible"
+
+["ffmpeg.command.subtitle"]
+hash = "sha256-163e0c2d0f40f2cfeb4be680eb6c1d20a35bebcd082ca91a80b1ebdf65fdd7a8"
+other = "Ajouter, extraire ou retirer des flux de sous-titres"
+
+["ffmpeg.command.subtitle.add"]
+hash = "sha256-08767bdda2f451a3ebe172b520455a4867505a50baf43b3b388131d33e0dedef"
+other = "Multiplexer un fichier de sous-titres externe dans un conteneur multimédia"
+
+["ffmpeg.command.subtitle.extract"]
+hash = "sha256-48aace5d98a6539d734d1450962339e1e91f3f1ce6a6510985e886f48e1736e1"
+other = "Extraire un flux de sous-titres vers un fichier distinct"
+
+["ffmpeg.command.subtitle.strip"]
+hash = "sha256-8dc95dbc487354869e0df30cb6649a0ff3674fb798ec4633b87e0df4128181c7"
+other = "Retirer les flux de sous-titres sans réencodage"
+
+["ffmpeg.command.metadata"]
+hash = "sha256-de2d3ed1798cb3208586b7eaed69b7930b38de3ee092fe827bca6e1186212acb"
+other = "Lire ou mettre à jour les balises de conteneur, les chapitres et les métadonnées d'affichage"
+
+["ffmpeg.command.metadata.read"]
+hash = "sha256-22a9b6ee3795ebb54513963d05d0c5636127cede145aadd09079587c683e21ec"
+other = "Lire les balises de conteneur et les chapitres sous forme structurée"
+
+["ffmpeg.command.metadata.set"]
+hash = "sha256-74515c9fd22a7cb9bca8783bdc39fff13e868d5c7b8dd4ba3c54c3c4a9090906"
+other = "Définir les balises de métadonnées, dispositions, orientation d'affichage, HDR ou code temporel"
+
+["ffmpeg.command.attachment"]
+hash = "sha256-66cb11641e6e9694e588593b13749a477f62a44c5b7dbefb896c2ccdd92c4f90"
+other = "Intégrer ou extraire des pièces jointes d'un conteneur"
+
+["ffmpeg.command.attachment.add"]
+hash = "sha256-7dbaa6c04f0da91a36598e54d7604bf14bd276be0cd123782f377adf4a8446e6"
+other = "Intégrer un fichier comme pièce jointe dans un conteneur"
+
+["ffmpeg.command.attachment.extract"]
+hash = "sha256-07d0b0cd540475a1826069c816a7a6a4a4841091125242e72a6aed3072765e55"
+other = "Extraire un flux de pièce jointe intégré vers un fichier"
+
+["ffmpeg.command.attachment.extract_all"]
+hash = "sha256-5a4cca506b3cdd66b951dbd90c7d2c460c963fae4880d6e731aa69b541f94a24"
+other = "Extraire tous les flux de pièces jointes intégrés dans un répertoire"
+
+["ffmpeg.command.generate"]
+hash = "sha256-7230bbcb6cd98fb401170f8da4ed31c4507f987cb507b782f319370bfbfe08be"
+other = "Générer un média vidéo ou audio synthétique avec lavfi"
+
+["ffmpeg.command.capture"]
+hash = "sha256-ec60038e8ba725d6faf86c7baf3d4f05466031ed12749feb151d2c4bb3bdaaba"
+other = "Enregistrer un clip borné depuis un périphérique audio, vidéo ou écran local"
+
+["ffmpeg.command.sdp"]
+hash = "sha256-f959f483dd0b408ec9131a9c76538683b3e84c812ff4b7488bae355478a7d8a0"
+other = "Exporter un fichier de description de session RTP pour un flux multimédia"
+
+["ffmpeg.arg.input"]
+hash = "sha256-9f905d3ae18fb616103108dc61b009facecd95e6e479ae153561b717828a345f"
+other = "Fichier multimédia d'entrée"
+
+["ffmpeg.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "Chemin du fichier résultant"
+
+["ffmpeg.arg.output_dir"]
+hash = "sha256-cf85658b87be312ee2ff80fcacc7000f6abf78b00b7eae1fcbb7133b45719cf3"
+other = "Répertoire existant recevant les pièces jointes extraites"
+
+["ffmpeg.arg.frame_output"]
+hash = "sha256-55df571e83b040ad7f4075c255911be39f56ed6f9eca7da2398fbd2f8cc65b73"
+other = "Chemin d'image de sortie ou motif printf, comme frame-%03d.png"
+
+["ffmpeg.arg.frame_input"]
+hash = "sha256-ae8935293162249212932be4b481c611c9b89a67cc5fe6743a7a0fe797c2417a"
+other = "Motif d'images d'entrée, comme frame-%03d.png"
+
+["ffmpeg.arg.device"]
+hash = "sha256-854aa71a237dd2d7c6654d7b009749252bbb68d8d541a15b34ce14ae90349dec"
+other = "Nom du périphérique, comme pulse ou alsa"
+
+["ffmpeg.flag.force"]
+hash = "sha256-804a7c19ca91a68e599b1d0cfe0eed56843ab8b5e0e815f79117ac75481da707"
+other = "Confirmer sans demander l'écrasement de fichiers existants ou le retrait de flux"
+
+["ffmpeg.flag.format_kind"]
+hash = "sha256-db0d8a8a1bb8ccf656da9f00d05dde5ddff99195172fd56368a87b77631cae67"
+other = "Sous-ensemble de formats à lister"
+
+["ffmpeg.flag.codec_kind"]
+hash = "sha256-73d055b8c29cd295c8254c0ca6a40e6ae862e590794e9f3ce58a9ef86f08b7dc"
+other = "Sous-ensemble de codecs à lister"
+
+["ffmpeg.flag.input_format"]
+hash = "sha256-a8cef7ac112ab0bf9e27e42044ceb8dcacdd183ebd0594e69318973770cb3c64"
+other = "Forcer le format de conteneur ou de périphérique d'entrée"
+
+["ffmpeg.flag.format"]
+hash = "sha256-5c58cd533cfe352ab051d2936a1037128e5c5bbd798f861f353a4bec0209885c"
+other = "Forcer le format de conteneur de sortie"
+
+["ffmpeg.flag.graph"]
+hash = "sha256-fabaf10c2e9425d87ec8d2b938ab4fd9d409f640cbdd2ca481f4567a253b36f6"
+other = "Inclure le graphe de filtres d'exécution JSON dans la sortie d'inspection"
+
+["ffmpeg.flag.dump_packets"]
+hash = "sha256-21e8e9da1737aa86ae6a91b21e3cd132c42126957608c84045911d335ac21346"
+other = "Afficher les paquets d'entrée bruts pendant l'inspection"
+
+["ffmpeg.flag.dump_hex"]
+hash = "sha256-70f8b1ffaeda4c9843333c43628bfa96573ec93ac933fa078ca14aefb73a4f01"
+other = "Inclure les lignes de charge utile hexadécimales lors de l'affichage des paquets"
+
+["ffmpeg.flag.debug_timestamps"]
+hash = "sha256-4d997d04f8a1b48b3b591d88ef35c029b319c9dc206ca3c15ed2d355d23facaf"
+other = "Recueillir les lignes de débogage d'horodatage pendant l'inspection"
+
+["ffmpeg.flag.strict_error"]
+hash = "sha256-abf50db0a0e12413ae172b6dd32e2b9961a1df9b966b08fb25bb9e9e6626af3e"
+other = "Arrêter et échouer dès la première erreur de décodage"
+
+["ffmpeg.flag.max_error_rate"]
+hash = "sha256-1a7041021af67b7d5154680b815349a54a7d532a620599c7eb8a2e76fdb6653e"
+other = "Taux maximal d'erreurs de décodage de 0.0 à 1.0 avant d'échouer"
+
+["ffmpeg.flag.abort_on"]
+hash = "sha256-ddc9595e08271fdd04a4b83772630922813097db0c89b2b75699ff7cb3b28b9a"
+other = "Conditions d'abandon, comme empty_output"
+
+["ffmpeg.flag.extra_input"]
+hash = "sha256-cafa6db2688eeda91e974763f374430ddb9097985ee6a686a351614554ec2ffc"
+other = "Fichier d'entrée supplémentaire, comme un flux de sous-titres"
+
+["ffmpeg.flag.input_file"]
+hash = "sha256-a360bc0b174dbbce19d3aa6778fba7f52da613c5fc4097713b06c9d19cced62d"
+other = "Chemin du fichier multimédia d'entrée"
+
+["ffmpeg.flag.video_codec"]
+hash = "sha256-0b91e74f924a8dc4e8c3dc758104cb9996cac21897cd14058f19a912253bf98d"
+other = "Nom de l'encodeur vidéo ou copy"
+
+["ffmpeg.flag.audio_codec"]
+hash = "sha256-136294983cdcaa52ae8cd017da5c2d90663f753fae4346947cf2259783f488d9"
+other = "Nom de l'encodeur audio ou copy"
+
+["ffmpeg.flag.subtitle_codec"]
+hash = "sha256-191a6f5cae0eb0ec5f4ce5f81b95256f416da8138a120d591da653dfe85009f7"
+other = "Nom de l'encodeur de sous-titres ou copy"
+
+["ffmpeg.flag.video_bitrate"]
+hash = "sha256-ed633b55359f43cb61ddbd05a50bce234d50095b26e98eb39417d1c42f968f64"
+other = "Débit binaire vidéo cible, comme 1500k"
+
+["ffmpeg.flag.audio_bitrate"]
+hash = "sha256-b893d203576d096351f28ffddb33577d375db1d88ff83e7e12cac4060335ce4f"
+other = "Débit binaire audio cible, comme 192k"
+
+["ffmpeg.flag.min_rate"]
+hash = "sha256-8617c3a00374fec28ed2d5e71547120c2578e3f0ef17e2fcd3c363eadab1732d"
+other = "Tolérance minimale de débit binaire vidéo, comme 400k"
+
+["ffmpeg.flag.max_rate"]
+hash = "sha256-38553278cc069c9abb195d6e0f418d38d9596a5108697564125c619f02ace778"
+other = "Tolérance maximale de débit binaire vidéo, comme 4000k"
+
+["ffmpeg.flag.buf_size"]
+hash = "sha256-02f9070d6b292860e7d1edbb718a349c599ed6732bcb0ae9fde9d855a2f7267d"
+other = "Taille de la mémoire tampon de contrôle du débit, comme 1835k"
+
+["ffmpeg.flag.gop_size"]
+hash = "sha256-b1d6a97ec9d347ad9f258de89b7838d3303d6e151e99ab775d9d39cb52743feb"
+other = "Taille du groupe d'images (GOP) en images"
+
+["ffmpeg.flag.b_frames"]
+hash = "sha256-6cdab7061aa66075d53e8133c46e0a00f423fda804c1874d6e69802f05ac9920"
+other = "Nombre maximal d'images B consécutives"
+
+["ffmpeg.flag.lmax"]
+hash = "sha256-e4016f24c3f95f9337db2fc0bd528ef8df64843a2f6eb4991e4d6350a9e8a523"
+other = "Multiplicateur de Lagrange maximal pour le contrôle du débit"
+
+["ffmpeg.flag.id3v2_version"]
+hash = "sha256-f18688fdcfd78c0a9968d69f76389fdfb68efdbfd9bbdfa94a61e5f4bbae4927"
+other = "Version de balise ID3v2 pour la sortie MP3 (0, 3 ou 4)"
+
+["ffmpeg.flag.quality"]
+hash = "sha256-e958192c84030a00dff5582a4289463ef2c0302e9064daf880ba6cd6f7ea738c"
+other = "Valeur d'échelle de qualité propre au codec"
+
+["ffmpeg.flag.profile"]
+hash = "sha256-43d10d3c4d67708a282f54b8c412c4ad85415c2a5237076e44293a724210a5d7"
+other = "Nom du profil d'encodeur, comme high ou main"
+
+["ffmpeg.flag.pixel_format"]
+hash = "sha256-3456903c819be77e4632f5c2839ab87e8fe9f9ca06889ba33b6a4bf717fe307d"
+other = "Format de pixels de sortie, comme yuv420p"
+
+["ffmpeg.flag.bits_per_raw_sample"]
+hash = "sha256-4b34c749683371d0acc44fb4659a410a42a4c7a60951085f83c0c3b9288bdc8a"
+other = "Nombre de bits par échantillon brut"
+
+["ffmpeg.flag.target"]
+hash = "sha256-5a27d89c70f2b3bb0d2fe4147bdce4c149971fe11d7f26733048f9e41adee9f4"
+other = "Préréglage cible standard pour disque ou bande"
+
+["ffmpeg.flag.limit_size"]
+hash = "sha256-6640ba9754980855823d8acd9bfee05387742abb3af8f589a00db61366075afe"
+other = "Taille maximale du fichier de sortie en octets"
+
+["ffmpeg.flag.bitexact"]
+hash = "sha256-ceab7fd13fd5c89e97aaf6816e7679413ccc15d6f4c527e30c81ee295a0bf67a"
+other = "Activer l'encodage et le multiplexage exacts au bit près pour une sortie déterministe"
+
+["ffmpeg.flag.video_filter"]
+hash = "sha256-a4de4b87a3b80232e57b880df482eee8fee38cf6e5b10c1b2a72009e7053f10f"
+other = "Expression de graphe de filtres vidéo"
+
+["ffmpeg.flag.audio_filter"]
+hash = "sha256-89c7ad3db2964278f6beab746f2ac0f7d6285116084a0d79e86c96c2c3afe8dc"
+other = "Expression de graphe de filtres audio"
+
+["ffmpeg.flag.filter_graph"]
+hash = "sha256-4d5175e1b17104dda42d0cdce352bba026281cb102dd72a9fa3f3ccc1f413a0f"
+other = "Expression de graphe de filtres complexe"
+
+["ffmpeg.flag.start"]
+hash = "sha256-ab4e13404cc52c6526e9a5c657c1f5d6247f4fa57e081d5a68496a03f3e38c84"
+other = "Horodatage ou décalage de départ en secondes"
+
+["ffmpeg.flag.start_eof"]
+hash = "sha256-4aa91ca0f0923b191b615349e69284da3c1a97a1c330638db2fe43694ffa568d"
+other = "Décalage de départ négatif par rapport à la fin du fichier"
+
+["ffmpeg.flag.end"]
+hash = "sha256-283e4861e0e3b0dac2f9d3d6b70d5d2b651d597bc7be44da4aec37bd62b111fa"
+other = "Horodatage de fin pour le découpage"
+
+["ffmpeg.flag.duration"]
+hash = "sha256-ae0d06cf1e1b25b2d146058528a822db5bd91edca0874e04cff4633864ec3419"
+other = "Durée maximale de sortie en secondes ou au format HH:MM:SS"
+
+["ffmpeg.flag.accurate_seek"]
+hash = "sha256-f96d3cd863613c9dbb010e81d47879f2f4aae1fa5a9235ed1637b60383956536"
+other = "Activer ou désactiver le positionnement précis avec décalage de départ"
+
+["ffmpeg.flag.seek_timestamp"]
+hash = "sha256-049f100ce7fb8b5d52e681114167be0d8b1dcd70f46167f4526eecc39282ab2e"
+other = "Contrôler le positionnement par horodatage (0 ou 1)"
+
+["ffmpeg.flag.stream_copy"]
+hash = "sha256-b4644f2e1992def60ff0eea9fb0f716d9f89cf54f76aa14ab7fa184b89c89453"
+other = "Copier les flux sans réencodage"
+
+["ffmpeg.flag.force_key_frames"]
+hash = "sha256-cb5e0fa15c0ddfaf98f33d9be5ec866f0afdfff4d390f82746f9b1d8e999e2d7"
+other = "Horodatages séparés par des virgules ou expression pour les images clés"
+
+["ffmpeg.flag.rc_override"]
+hash = "sha256-5af358fe835bfb016b9071538f5a8e95d2b458179140e8b10862657fa4a5bc40"
+other = "Spécification de remplacement du contrôle du débit"
+
+["ffmpeg.flag.intra_matrix"]
+hash = "sha256-882e7c2e368788fcdce086fbb3bbdef3d20ca94c5f73a914b109e166ddf8789a"
+other = "Coefficients personnalisés de la matrice de quantification intra"
+
+["ffmpeg.flag.inter_matrix"]
+hash = "sha256-84ed182332774da67bf86891deb27037f0a51739b16456b301b8566e847e7a3b"
+other = "Coefficients personnalisés de la matrice de quantification inter"
+
+["ffmpeg.flag.chroma_intra_matrix"]
+hash = "sha256-148e48489d5878112ff51aaa3eb067d6a6fbe0a7113a4954564f8474b2060c6d"
+other = "Coefficients personnalisés de la matrice de quantification intra de chrominance"
+
+["ffmpeg.flag.reinit_opts"]
+hash = "sha256-c23180bc5be43586425f0750c8e175329d9853e62ef77d1523d0625a74329780"
+other = "Options horodatées de reconfiguration de l'encodeur"
+
+["ffmpeg.flag.vstats_file"]
+hash = "sha256-f0d333ece0bf7179f85f66d6d1709e6dbec44b2d08aa2788ee65e171d2fa4bec"
+other = "Écrire les statistiques de codage vidéo dans ce fichier"
+
+["ffmpeg.flag.vstats_version"]
+hash = "sha256-755c64243b7ecc585db0770cc8e5fb09f21f90365f94071c7426b0927eab03c2"
+other = "Version de format du fichier vstats"
+
+["ffmpeg.flag.stats_enc_pre"]
+hash = "sha256-a857737e3c2d6c65a03c5e2fff2e784719204135d238dc47a4dffdcd6bebfddd"
+other = "Écrire les statistiques d'image avant encodage dans ce fichier"
+
+["ffmpeg.flag.stats_enc_pre_fmt"]
+hash = "sha256-53c1b8c83b4ecb6d614be9a603926d24961b17345ab8db12c7d12ad916c42ad6"
+other = "Chaîne de format pour les statistiques avant encodage"
+
+["ffmpeg.flag.stats_enc_post"]
+hash = "sha256-b215fc111f74df5324823133537f12f145a9c98cbc66b8fbf0a30eb202b74e7f"
+other = "Écrire les statistiques de paquet après encodage dans ce fichier"
+
+["ffmpeg.flag.stats_enc_post_fmt"]
+hash = "sha256-020459b80212683466769700580c23defcdaf539575f79691a1e1bf84632e5bb"
+other = "Chaîne de format pour les statistiques après encodage"
+
+["ffmpeg.flag.stats_mux_pre"]
+hash = "sha256-cedbfe1edecc4fa7007ee9cb5e43399a5467213b6a941f98e0c224f94f578bdd"
+other = "Écrire les statistiques de paquet avant multiplexage dans ce fichier"
+
+["ffmpeg.flag.stats_mux_pre_fmt"]
+hash = "sha256-2fdbb12ddc71b54f06abf6cbb59b84aab12789b7bc37c626163b78930b70d0bb"
+other = "Chaîne de format pour les statistiques avant multiplexage"
+
+["ffmpeg.flag.preset_file"]
+hash = "sha256-8129c3ed668bfc3559cb8a2d226b70a2a4b3979391087a7492edf2a9ba0fbd25"
+other = "Chemin d'un fichier ffpreset"
+
+["ffmpeg.flag.preset_dir"]
+hash = "sha256-75de49d7ca264c3e4abb74d7875cf07ea8a17bf6e7648cddde6371dba0e9b41c"
+other = "Répertoire parcouru pour trouver les fichiers ffpreset et avpreset nommés"
+
+["ffmpeg.flag.preset"]
+hash = "sha256-8942d949a81918724025d1d1cd02caea181a8d9fec41d5472e137b29fccd76d2"
+other = "Préréglage avpreset nommé pour le flux vidéo"
+
+["ffmpeg.flag.video_preset"]
+hash = "sha256-2e97c332789ea850fde83cbf9af68c4461199a15428fe244e72d12de26a42c55"
+other = "Préréglage ffpreset vidéo nommé"
+
+["ffmpeg.flag.audio_preset"]
+hash = "sha256-8ec7b72f2a5629124d1f5f9c0222caac1023b12dfd3968f146022ef86d0a1266"
+other = "Préréglage ffpreset audio nommé"
+
+["ffmpeg.flag.subtitle_preset"]
+hash = "sha256-8a7140769b28cb52a4ec4188b9e8d0573b405a72243d4c2accd1ce23106c56e8"
+other = "Préréglage ffpreset de sous-titres nommé"
+
+["ffmpeg.flag.map"]
+hash = "sha256-3568145eef94ddf8105111a6fc00431d2714cfa050ba17eaf12ea9860c0002a8"
+other = "Spécificateur de mappage de flux d'entrée, comme 0:v:0"
+
+["ffmpeg.flag.bsf"]
+hash = "sha256-f8cc530837abf6c30aea622c9c9a86391972cfcafcd58f0aed77f940173d2aba"
+other = "Filtres de flux binaire séparés par des virgules pour les flux de sortie"
+
+["ffmpeg.flag.video_bsf"]
+hash = "sha256-1da8932cf50d3c59877ec8c6415d3210472f96ef5cd1af99e82711aba967b539"
+other = "Filtres de flux binaire pour les flux vidéo"
+
+["ffmpeg.flag.audio_bsf"]
+hash = "sha256-efc41a54f5ffba61c31d3dc6c1b46cb2351033e1c0b3395a304474965e992df1"
+other = "Filtres de flux binaire pour les flux audio"
+
+["ffmpeg.flag.tag"]
+hash = "sha256-7e1faef386526eca3e77c8dff4be0bb042bd48e1d34b098449b1c93af809668b"
+other = "Forcer la balise FourCC du codec"
+
+["ffmpeg.flag.video_tag"]
+hash = "sha256-ee482152a3bebfe7fc1af5587ea2ec047830a62dd271bded7c835bed989df9ff"
+other = "Forcer la balise FourCC du codec vidéo"
+
+["ffmpeg.flag.strip_video"]
+hash = "sha256-0ae9b16995ebc0bc70182396d80582b8ec84cad2ccca6d71b84a0312f7689a37"
+other = "Retirer les flux vidéo de la sortie"
+
+["ffmpeg.flag.strip_audio"]
+hash = "sha256-f7a61fdc276a8c6420cada5bf62a85053b01ff46cfa24a6c1d4c2b2db1e62362"
+other = "Retirer les flux audio de la sortie"
+
+["ffmpeg.flag.strip_subtitles"]
+hash = "sha256-e45cb2bccf852239351e67825b0add0777078deea094cf0b298c92b3fed1cfc5"
+other = "Retirer les flux de sous-titres de la sortie"
+
+["ffmpeg.flag.strip_data"]
+hash = "sha256-7380a4b13a1c020a631e94029ac4972918ad9e3113d4317b3728e5e75430b3b6"
+other = "Retirer les flux de données de la sortie"
+
+["ffmpeg.flag.stream_loop"]
+hash = "sha256-de7eccd32fd387fa83da7eb5a48de9e89256bf8aaae3b2e248bedc14b7669bc9"
+other = "Répéter une même entrée ce nombre de fois supplémentaires"
+
+["ffmpeg.flag.isync"]
+hash = "sha256-6fb80ba80c1cb1e844464dc6d9b80a07fe83dca79333e42262c657d7ef2fec29"
+other = "Indice d'entrée utilisé comme référence de synchronisation"
+
+["ffmpeg.flag.its_offset"]
+hash = "sha256-74483ff2c355c4db91b556d6a7901a34b245f200c701a33429466264b2096afd"
+other = "Décalage d'horodatage d'entrée"
+
+["ffmpeg.flag.its_scale"]
+hash = "sha256-542e6f2a9cc2302297035279b05423f6e00bae106631d176e8e818ede3929861"
+other = "Facteur d'échelle d'horodatage d'entrée"
+
+["ffmpeg.flag.audio_pad"]
+hash = "sha256-d1a432503e134e3a0d90479f3a612cd263981ac4f525fbbfc38003bef822821e"
+other = "Compléter le flux audio par du silence"
+
+["ffmpeg.flag.shortest"]
+hash = "sha256-b901095cd2eb3316cf5666ce77bb0bf0ce6bde8eff53cde58bef2a5c50bbf110"
+other = "Terminer l'encodage à la fin du flux d'entrée le plus court"
+
+["ffmpeg.flag.shortest_buf_duration"]
+hash = "sha256-eb2b6508bc5fb53a3f4f3688b867aca263e3bad2c9d13bdf7f01a5e579d8f455"
+other = "Durée maximale de mise en mémoire tampon en secondes pour le mode shortest"
+
+["ffmpeg.flag.program"]
+hash = "sha256-e95468dac761708702be9619ae629ef535055b21655b6ff5d3bf78faa9b24b3e"
+other = "Définition de programme, comme title=Main:st=0:st=1"
+
+["ffmpeg.flag.stream_group"]
+hash = "sha256-7b196a9771a105a7f2b530b79a9dab4fe3a6af1479a8d5c4e7e894e2a5cd6b9e"
+other = "Définition de groupe de flux"
+
+["ffmpeg.flag.stream_id"]
+hash = "sha256-06418d98cb2feb746eb1e2f791babe5a33212baa4b209523e58e0871bdf8ddc1"
+other = "Mappage d'identifiant de flux de sortie, comme 0:100"
+
+["ffmpeg.flag.sample_rate"]
+hash = "sha256-77615f38acf4e7176c43ae132a21dca5b725537ed7f478761d5f43aca8c5f7fd"
+other = "Fréquence d'échantillonnage audio en Hz"
+
+["ffmpeg.flag.channels"]
+hash = "sha256-5b205515d76e7017ccbd4abc2a8dba5602ec67ba85e76d774390e669fbaa053b"
+other = "Nombre de canaux audio"
+
+["ffmpeg.flag.sample_format"]
+hash = "sha256-b0c043b1fcd07ed9bcbefb995536381866b6f87c90de031f2ec7dbd07a3b1f75"
+other = "Format d'échantillons audio, comme s16 ou fltp"
+
+["ffmpeg.flag.channel_layout"]
+hash = "sha256-518616d3b60302cf336abb9f9ce709d0449941bc92f1f6c5111a86b4a9f09faa"
+other = "Agencement des canaux audio, comme mono ou stereo"
+
+["ffmpeg.flag.guess_layout_max"]
+hash = "sha256-b293c4fd13216ae9a999ffa6f88b9b50466ea099006cb90c9f36efe25a657855"
+other = "Nombre maximal de canaux pour deviner un agencement d'entrée inconnu"
+
+["ffmpeg.flag.fps"]
+hash = "sha256-7d8557eb75cc5d6ad53030faec9b319de56ef351d205e8b5fbc2096a661b3e50"
+other = "Images par seconde du GIF de sortie"
+
+["ffmpeg.flag.width"]
+hash = "sha256-1de3fcc0e4b05e5042429477b74242ceb128861cb874b4f0413e1ced6b79df2c"
+other = "Largeur du GIF de sortie en pixels"
+
+["ffmpeg.flag.rate"]
+hash = "sha256-4b207b427348c05d048de95a5091347eec67de5b3983f73ec24272a69413e7bc"
+other = "Fréquence d'images en Hz ou en fraction"
+
+["ffmpeg.flag.frames"]
+hash = "sha256-2e3c871151a9256201737ac2df53d8420ab437bc855a4fbd9ad7b7e78b3e6649"
+other = "Nombre maximal d'images vidéo à produire"
+
+["ffmpeg.flag.scale"]
+hash = "sha256-83428236f2c014a27f1cce5033241ddadaa41a5fb2a6972da77ddbbf7b2cd697"
+other = "Dimensions d'image au format width:height"
+
+["ffmpeg.flag.size"]
+hash = "sha256-1adad97e03d4d3e5132e4ab25c61aadf78e46539e593f6d66600e1a1192b6069"
+other = "Taille d'image de sortie, comme 1280x720"
+
+["ffmpeg.flag.sws_flags"]
+hash = "sha256-792052c4370ed3d9d1c2ef3a5ec4a377725700e3bc1605bb357e54c4b90de4b6"
+other = "Options libswscale par défaut, comme lanczos ou bicubic"
+
+["ffmpeg.flag.framerate"]
+hash = "sha256-deb999d8bdcfb4cc09ed630cbfda296f3aeaf240f6341dd7b634d53ee12ca30d"
+other = "Fréquence d'images de la séquence d'images d'entrée"
+
+["ffmpeg.flag.pattern_type"]
+hash = "sha256-70c0fc553f5bc4c23ef2f7cea7fd06aa548ed014fbefd522df84413a16c80eda"
+other = "Mode de motif de séquence d'images, comme sequence ou glob"
+
+["ffmpeg.flag.subtitle_bsf"]
+hash = "sha256-514d872748d5b41634dfe8a865d3e25efdb2ecfea93448281e30a733403ecaf1"
+other = "Filtres de flux binaire pour les flux de sous-titres"
+
+["ffmpeg.flag.stream_codec"]
+hash = "sha256-ee39e17b9b54cbf49d3718bfd107646ec2e4db20c58fac57b0cef789a630664d"
+other = "Attribution de codec par flux au format stream=codec"
+
+["ffmpeg.flag.stream_bitrate"]
+hash = "sha256-a5be5f0a9ff3e56ba61281e23688c312a6b1d2ac102bc34ed8b56c827b9fde07"
+other = "Attribution de débit binaire par flux au format stream=bitrate"
+
+["ffmpeg.flag.stream_channels"]
+hash = "sha256-4c12378aace1c64ff0c6ec927f39a2278e3bf6e07b8a6eab4a5d311543880a4d"
+other = "Nombre de canaux audio par flux au format stream=count"
+
+["ffmpeg.flag.loopback_codec"]
+hash = "sha256-4cb649d23f6e8e72cdef82058d172e58f1d63901b8ed1740bc5147e75898b40b"
+other = "Encodeur vidéo envoyé à un décodeur en boucle locale pour comparer des graphes de filtres"
+
+["ffmpeg.flag.loopback_stream"]
+hash = "sha256-a1f89f64101f19dd3c6fe6ba8d9082d2bf7718dc78ca47e547c958878f233628"
+other = "Spécificateur de flux d'entrée encodé pour le décodage en boucle locale"
+
+["ffmpeg.flag.loopback_target"]
+hash = "sha256-994c9d22bce3721fe26c21c24c2d7506cc6433c1de0066f96db7baa1d125aa36"
+other = "Indice de flux de sortie décodé par -dec, comme 0:0"
+
+["ffmpeg.flag.fps_max"]
+hash = "sha256-d489ad3a921a60cffe99f0775659f357b7becb6ff8a4b9527f14ed0f64c6e423"
+other = "Fréquence d'images maximale en sortie"
+
+["ffmpeg.flag.fps_mode"]
+hash = "sha256-1c8798b0f9d85450b163c567e576556fc034005cb431dc48d104b4a5b23678d5"
+other = "Mode de synchronisation de la fréquence d'images vidéo"
+
+["ffmpeg.flag.force_fps"]
+hash = "sha256-8445122a3c3aedcc69a7d94a0fb6e36b22b40a547a58f4a51606b59772a2af5a"
+other = "Forcer la fréquence d'images choisie sans sélection de meilleure correspondance"
+
+["ffmpeg.flag.aspect"]
+hash = "sha256-11e4ac864ec0d74b80515dcdaff5be25ac18b51b6467dfd09d3aef55d33c25bf"
+other = "Rapport d'aspect d'affichage, comme 16:9 ou 4:3"
+
+["ffmpeg.flag.autorotate"]
+hash = "sha256-76a0e75c6b1f0aae8e21ecc83977160c7003818bc2aa7184aa9ebb26c675d313"
+other = "Activer ou désactiver les filtres de rotation automatique"
+
+["ffmpeg.flag.autoscale"]
+hash = "sha256-31b32b8501fe4937bc231b99ad0996211bf1ea591c93a5daba941a4c0390c87e"
+other = "Activer ou désactiver l'insertion automatique du filtre de mise à l'échelle"
+
+["ffmpeg.flag.apply_cropping"]
+hash = "sha256-fb51bb87560602995c7506746fb5ae3138c3c37ade8c83d86ca0140f39945753"
+other = "Politique de rognage, comme all, none ou container"
+
+["ffmpeg.flag.pass_log_file"]
+hash = "sha256-5a9c98499a633b19c4b708da318f5a2d0d3c4aa6c824fe804c3dafd70f1730b7"
+other = "Préfixe de nom de fichier pour les journaux d'analyse en deux passes"
+
+["ffmpeg.flag.subtitle"]
+hash = "sha256-9ca1e70a80def871c12a4520f8cb85894993c8ade642531302dde92ce4bbd8ed"
+other = "Fichier de sous-titres externe à multiplexer"
+
+["ffmpeg.flag.fix_sub_duration"]
+hash = "sha256-b09195614eb92c24a9a8462b1ae5f3f4cb61935307cd5083fca24df8c326b850"
+other = "Corriger la durée des paquets de sous-titres"
+
+["ffmpeg.flag.fix_sub_duration_heartbeat"]
+hash = "sha256-f3b2dac43b116d7c6f19264b2f64c40b91de26e6e73652e391bc5a267f4411e1"
+other = "Utiliser le flux vidéo comme signal de cadence pour corriger la durée des sous-titres"
+
+["ffmpeg.flag.canvas_size"]
+hash = "sha256-12c405d7fc663165832a3c6bc14953d8105a77b9bef034fe75234582d8df0c3e"
+other = "Dimensions du canevas de sous-titres, comme 1920x1080"
+
+["ffmpeg.flag.language"]
+hash = "sha256-48704436e064c932ab3cd54a3d88c252d5d5fa76928b56b1474a808cbad5a54f"
+other = "Balise de métadonnées de langue de sous-titres à trois lettres"
+
+["ffmpeg.flag.stream"]
+hash = "sha256-a02e51c5b76def3493ce7b8a9dc1bbfe3bd80bd640198a939861b8dd3e83ce5a"
+other = "Spécificateur de flux, comme 0:s:0 ou t:0"
+
+["ffmpeg.flag.metadata_tag"]
+hash = "sha256-3a69dfefe6cef0db14280c0415e034802e9eab35712868b94ed8dde2cdcd07f8"
+other = "Attribution de métadonnées au format key=value"
+
+["ffmpeg.flag.stream_tag"]
+hash = "sha256-012d3a9394aedc365aa968532caafb04ac1d38e7ca0be34cbeb119475cf2fa86"
+other = "Attribution de métadonnées par flux au format stream=key=value"
+
+["ffmpeg.flag.keep_metadata"]
+hash = "sha256-6947f5cccc7972ac79e96eed60e2684930a38a30441a1708535f731574b33f20"
+other = "Clé de métadonnées à préserver lors du réencodage"
+
+["ffmpeg.flag.keep_stream_metadata"]
+hash = "sha256-9162215d5b11ebad8285e654aa494fbe36240dd75ae3f01402679d54c1c1609c"
+other = "Clé de métadonnées par flux à préserver au format stream=key"
+
+["ffmpeg.flag.map_metadata"]
+hash = "sha256-b9df5d79a3170540db9ca49db16c5c8fa3bac2dc36cff94a92796b0f0c594fab"
+other = "Spécificateur de mappage des métadonnées"
+
+["ffmpeg.flag.map_chapters"]
+hash = "sha256-8c9ab6fa2b57ab49e8fd597804f79f97c391ca900bc4c57c208b628d5dd9e492"
+other = "Indice d'entrée dont les chapitres sont copiés"
+
+["ffmpeg.flag.disposition"]
+hash = "sha256-a6ff8282e134a05b4b66cfe2b088fd2b2e193c666ff9dff58669971896516998"
+other = "Disposition de flux au format stream=value"
+
+["ffmpeg.flag.timestamp"]
+hash = "sha256-1192b38af5f3feb67b40ac1a02c8ae37db451af417b6c0108f925f6a8ffe77be"
+other = "Horodatage d'enregistrement ou now"
+
+["ffmpeg.flag.display_rotation"]
+hash = "sha256-18c4bcbfafa227342d59f713d52d17bc58ec5e647b0c5cf41836496b01568a0e"
+other = "Rotation antihoraire à l'affichage en degrés"
+
+["ffmpeg.flag.display_hflip"]
+hash = "sha256-77f3e73f2542776aa66638940fd56c625d1a52df5120cf868fb6501a22b942fb"
+other = "Définir les métadonnées de retournement horizontal à l'affichage"
+
+["ffmpeg.flag.display_vflip"]
+hash = "sha256-0224e70c3be458554c5a40c7941d863f6673d79cc49ab923669359ad11b0a65a"
+other = "Définir les métadonnées de retournement vertical à l'affichage"
+
+["ffmpeg.flag.stereo3d"]
+hash = "sha256-ba7712eadd267074ba1d34114042d3ba4ac0a6641335a3a444fa84f82ac0f794"
+other = "Métadonnées d'agencement 3D stéréoscopique"
+
+["ffmpeg.flag.mastering_display"]
+hash = "sha256-273ab2e02846a73f2312931721b080395742a8303e169d9af36146ec24bc330c"
+other = "Métadonnées SMPTE2084 de volume colorimétrique de l'écran de matriçage"
+
+["ffmpeg.flag.content_light"]
+hash = "sha256-6c21565b7ec3f027b4a549ceea82ec260a1e9b0ef9960b98c690b68387e87083"
+other = "Métadonnées SMPTE2084 MaxCLL et MaxFALL"
+
+["ffmpeg.flag.timecode"]
+hash = "sha256-89b06276b4c8892b27b577d636364d9a379b0b42f2a29937a5a88df9f8a2956a"
+other = "Valeur initiale du code temporel, comme 01:02:03:04"
+
+["ffmpeg.flag.attach_file"]
+hash = "sha256-577e6bdfee489ffc386d5ab95f5e97245b0956ba59ab54a08b5c8af53aad719a"
+other = "Fichier à intégrer comme pièce jointe"
+
+["ffmpeg.flag.mime_type"]
+hash = "sha256-246e18379589ce757e041d269c568198103bf714d62c89d6ffd17f33ae648b74"
+other = "Métadonnées de type MIME pour la pièce jointe intégrée"
+
+["ffmpeg.flag.video_source"]
+hash = "sha256-bd39592521cd6d8914348263d2dc94d5e02cbddc75c68d087aeb48f324058d4a"
+other = "Expression de source vidéo lavfi, comme testsrc=duration=1"
+
+["ffmpeg.flag.audio_source"]
+hash = "sha256-bc7bbe1b6537becd1bfc193c0ff4b49724e0c0be46899a4edab8431ca9fb066d"
+other = "Expression de source audio lavfi, comme sine=frequency=440:duration=1"
+
+["ffmpeg.flag.capture_source"]
+hash = "sha256-6996bdae874045a3c5cc72232c7bb5d572ef0548bccecb983134e99a67723881"
+other = "Identifiant de périphérique de capture, comme default, hw:1 ou :0"
+
+["ffmpeg.flag.video_size"]
+hash = "sha256-94c5e5ab272ab73beafe24268569bf025a44a9b41dd244eb8b7f62d73a675d98"
+other = "Dimensions d'image de capture, comme 640x480 ou cif"
+
+["ffmpeg.flag.report_file"]
+hash = "sha256-0afc5e319a8385f39e79f607690955b5999de0c13bcc88b2696979b353d94db3"
+other = "Écrire un rapport diagnostique complet de ffmpeg à ce chemin"
+
+["ffmpeg.flag.log_level"]
+hash = "sha256-ced3af4c6eee36eb7d8eec32cddb6bdccb909e65c13a50ec8a52d9598a2a4bc7"
+other = "Définir le niveau de verbosité des journaux de ffmpeg"
+
+["ffmpeg.flag.log_repeat"]
+hash = "sha256-11a62e676ae70e03302f6555335f8658acc8d930ea095c5648a239b438f609a4"
+other = "Préfixer repeat+ à loglevel de ffmpeg pour conserver les lignes répétées"
+
+["ffmpeg.flag.log_level_prefix"]
+hash = "sha256-cbfa10af5df554443a2c1c63c043086684dc56ea9971948fd9a38a8687da0f26"
+other = "Préfixer level+ à loglevel de ffmpeg pour afficher les étiquettes de gravité"
+
+["ffmpeg.flag.stats"]
+hash = "sha256-5feede16dfbd1f4faea223a8384e859f2e655675430c2f26b4700b2d4e7d57ed"
+other = "Activer les statistiques périodiques d'encodage"
+
+["ffmpeg.flag.stats_period"]
+hash = "sha256-e5fdd7fb3a6b60b98c58abcd0d3f7749c5a8a3dec2188f813d6c956389739485"
+other = "Intervalle de mise à jour en secondes pour les statistiques et la progression"
+
+["ffmpeg.flag.progress"]
+hash = "sha256-0f94122b18d73a0c0e9dfe71680a56e0441de061fe6df3654ac8cf661a1af7f4"
+other = "Retourner la progression d'encodage analysée dans un format lisible par machine"
+
+["ffmpeg.flag.benchmark"]
+hash = "sha256-8d20ef91dcf016b897fba57165878b864ae157fc09dc615998166545b3469710"
+other = "Inclure les mesures CPU, le temps écoulé et le pic de mémoire"
+
+["ffmpeg.flag.benchmark_all"]
+hash = "sha256-392f13ce2c3698e0d3cf4c896ac4c4d077a08a39ed68f730688a804effa80a49"
+other = "Inclure les temps de test de performance par tâche"
+
+["ffmpeg.flag.max_alloc"]
+hash = "sha256-ce1d4665e617e3f824a79905be521f02733262568dc9fe555fec3af6d6171aa3"
+other = "Nombre maximal d'octets pour une seule allocation mémoire"
+
+["ffmpeg.flag.cpu_flags"]
+hash = "sha256-0ecd939520f3a939f89169205a06d0daa35266bfe8cd78d2951463976fef1d85"
+other = "Forcer des indicateurs d'instructions CPU précis"
+
+["ffmpeg.flag.cpu_count"]
+hash = "sha256-1b98e94ded0d870d144f04b7741a42fc20f2f2354d2dfd71978ce862bdff4e6d"
+other = "Remplacer le nombre détecté de fils CPU"
+
+["ffmpeg.flag.time_limit"]
+hash = "sha256-29abecd29b725192ef60c899f8293794b13b005aa99d2088dfa45ce005d071c1"
+other = "Temps CPU utilisateur maximal en secondes"
+
+["ffmpeg.flag.ignore_unknown"]
+hash = "sha256-5a13705d38771b7016274ceedb0601b6df3730991fd4028b84acff70cc65fab4"
+other = "Ignorer les flux de type inconnu"
+
+["ffmpeg.flag.copy_unknown"]
+hash = "sha256-229a53f3aa63670a9fb8784a5bd60707e52acd9a8d499824c559ca792f286726"
+other = "Autoriser la copie des flux de type inconnu"
+
+["ffmpeg.flag.recast_media"]
+hash = "sha256-2bdc7e2e2ef32e38971985bdc8d7aba58feb86deac602070b8bd9b3dcee55acb"
+other = "Autoriser à forcer un décodeur d'un autre type de média"
+
+["ffmpeg.flag.find_stream_info"]
+hash = "sha256-106635a678592be5b116c64f95ed19a1f1dc3651b39bde261b55ee6a7506d29e"
+other = "Activer ou désactiver les heuristiques de sondage des flux"
+
+["ffmpeg.flag.filter_threads"]
+hash = "sha256-dd7722e959a5438a257df39b7076d2542d82dccdee4f003c63490628667baff4"
+other = "Nombre de fils pour les graphes de filtres simples"
+
+["ffmpeg.flag.filter_buffered_frames"]
+hash = "sha256-fc712e28b18075cfc1d074bef543ffcf53c787515266c0b9b1a62c5f73c32a22"
+other = "Nombre maximal d'images en mémoire tampon dans un graphe de filtres"
+
+["ffmpeg.flag.filter_complex_threads"]
+hash = "sha256-0b3afbb88795bd12fcb0837d87a60de99c9d5d2ec7a4e80a0c3b01d0a7791996"
+other = "Nombre de fils pour les graphes de filtres complexes"
+
+["ffmpeg.flag.auto_conversion_filters"]
+hash = "sha256-5e5115b1a06aeb77af962a2b847832fd0bf900c3a4591008636e337a6ff06ab3"
+other = "Activer ou désactiver les filtres automatiques de conversion de format"
+
+["ffmpeg.flag.reinit_filter"]
+hash = "sha256-f22dd4c6a7f230923f4839355698493c15981694be6aa25b45eb07bbb9bcbc32"
+other = "Réinitialiser le graphe de filtres lorsque les paramètres d'entrée changent"
+
+["ffmpeg.flag.drop_changed"]
+hash = "sha256-f545f3704a17fa3b369e42441fa0eaee2ddf07f6087349c99a1907de12844631"
+other = "Rejeter les images lorsque les paramètres d'entrée changent"
+
+["ffmpeg.flag.discard"]
+hash = "sha256-032df34fb23c8da9d68024cb774bfa1048b697508035c3988e9eef3377130677"
+other = "Politique de rejet des paquets d'entrée"
+
+["ffmpeg.flag.copy_ts"]
+hash = "sha256-4e4a2c1db30dbefa4f97ce836976315016075c2b405cc573cf97e44ea9973dce"
+other = "Préserver les horodatages d'entrée"
+
+["ffmpeg.flag.start_at_zero"]
+hash = "sha256-9ac40c6d29268919169d8258ee9e63b8f4a02ae4bfaef6d56d8fea484640210d"
+other = "Décaler les horodatages copiés pour commencer à zéro"
+
+["ffmpeg.flag.copy_tb"]
+hash = "sha256-d213936100f99e1364582e36642bae10cac3ed09f3c5cfc9a56b5eb2224bc1a1"
+other = "Mode de base de temps du flux d'entrée lors de la copie (-1, 0 ou 1)"
+
+["ffmpeg.flag.dts_delta_threshold"]
+hash = "sha256-083d858ac4bb7b5bd9714228948eaa76c67d1f55628d2f3daa5f8b0040284351"
+other = "Seuil de delta de discontinuité d'horodatage"
+
+["ffmpeg.flag.dts_error_threshold"]
+hash = "sha256-9b629e10dfe54f99c0a6db28fd9a60440f1d21385cf85493ae5099c0ad269f67"
+other = "Seuil d'erreur de discontinuité d'horodatage"
+
+["ffmpeg.flag.frame_drop_threshold"]
+hash = "sha256-8c5a8083270706f85c8efa52e10c7a44b94ac80ceaeca3e1bc0faed3a1d19270"
+other = "Seuil de rejet d'images"
+
+["ffmpeg.flag.copy_inkf"]
+hash = "sha256-6353016f490e00e21adcf1d9d6f1e67584311f5aa54aff44a74426f921832e33"
+other = "Copier les images non clés initiales avant la première image clé"
+
+["ffmpeg.flag.copy_prior_ss"]
+hash = "sha256-3b57526e9e9a723a54a2132854828240cc696463e1928867876477cd1ea8bd57"
+other = "Copier ou rejeter les images précédant l'heure de départ"
+
+["ffmpeg.flag.time_base"]
+hash = "sha256-f195ab0f5946923dac5d20f650a0491fd5b3ec4a34d76267caed129b6223a680"
+other = "Indication de base de temps du flux de sortie"
+
+["ffmpeg.flag.enc_time_base"]
+hash = "sha256-599f7cf7a7e47752c789ed7e2ab6b9171a3e903884e6ba3e9e42084cfa0e8864"
+other = "Paramètre de base de temps de l'encodeur"
+
+["ffmpeg.flag.thread_queue_size"]
+hash = "sha256-417a6617380264a34949a9e27d52425683c443b06b5af2cae4755660662580ac"
+other = "Nombre maximal de paquets en file d'attente par flux sur le multiplexeur"
+
+["ffmpeg.flag.mux_delay"]
+hash = "sha256-ef782a68cf3a7e6fb643e814f7807770b68a3936ea349fab9d4ef859131b9e63"
+other = "Délai maximal de démultiplexage-décodage en secondes"
+
+["ffmpeg.flag.mux_preload"]
+hash = "sha256-0a593fce74c48b8d2a3a496afd948815389c44166d83525544b33796b3b8784d"
+other = "Délai initial de démultiplexage-décodage en secondes"
+
+["ffmpeg.flag.max_muxing_queue_size"]
+hash = "sha256-65d067361e63fa3d0e3c68502f22d4ac3c427bc0e525b822540f8e0f815da180"
+other = "Nombre maximal de paquets en mémoire tampon pendant l'initialisation du multiplexeur"
+
+["ffmpeg.flag.muxing_queue_data_threshold"]
+hash = "sha256-9f8d2a6c54f1c3dc1c6fe08c9c1109d240db14bd62215a95dd9f72ff45e62c04"
+other = "Seuil en octets pour appliquer la taille maximale de file de multiplexage"
+
+["ffmpeg.flag.read_rate"]
+hash = "sha256-aa2e256e18c412669690d2f20cac9845247ae9c9803664710f4de8eb4b9516ba"
+other = "Limiter la vitesse de lecture de l'entrée par rapport au débit natif"
+
+["ffmpeg.flag.read_rate_initial_burst"]
+hash = "sha256-4c8f101d442b8b506e13396e9b866bc4e1ee467bfdec76bc250b4bdf14c5f791"
+other = "Secondes initiales de lecture d'entrée avant application de la régulation"
+
+["ffmpeg.flag.read_rate_catchup"]
+hash = "sha256-a03a89503cfba2a09709749515439d3b2a5b5f7d61e81c49beef426fb33759be"
+other = "Vitesse de rattrapage temporaire lorsque l'entrée accuse un retard"
+
+["ffmpeg.flag.init_hw_device"]
+hash = "sha256-10803e8fbf118e320e00d8666c7fb06ae0352986165c56f6230953751458533f"
+other = "Initialiser un périphérique d'accélération matérielle"
+
+["ffmpeg.flag.filter_hw_device"]
+hash = "sha256-12c1926667452a0b52d65498e0528a5acd945b35a21dfb0ba80e97a7e099f8a4"
+other = "Sélectionner le périphérique matériel initialisé pour les filtres"
+
+["ffmpeg.flag.hwaccel"]
+hash = "sha256-aa815f6d02e4f5b005f59f3b92ab978b755844ad2c4f19542cb86804f1a9f862"
+other = "Méthode de décodage avec accélération matérielle"
+
+["ffmpeg.flag.hwaccel_device"]
+hash = "sha256-447dff30fb0339afc9203de681eb3844959b90563ef16343a6990952cb2a2faa"
+other = "Chemin ou indice du périphérique pour le décodage matériel"
+
+["ffmpeg.flag.hwaccel_output_format"]
+hash = "sha256-b03d60f7e535151dc4edbe74c9a3544bf2c06c36f8b3661a20455d2258768a9a"
+other = "Format de pixels conservé sur la surface matérielle"
+
+["ffmpeg.flag.vaapi_device"]
+hash = "sha256-d6bf21707acee993346c5e335cd12c38c35ec3b3d970b88ea4387483544d8285"
+other = "Chemin du périphérique nœud de rendu VAAPI"
+
+["ffmpeg.flag.qsv_device"]
+hash = "sha256-310a82b08926950897b6e5749f1cb4eb67759a1f03b994eb0f9e49dd1674d08a"
+other = "Chemin du périphérique matériel QSV"
+
+["ffmpeg.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "Écraser le fichier de sortie existant?"
+
+["ffmpeg.confirm.strip"]
+hash = "sha256-5e6be23de4ca0ff5f8b7016c21b8778543690b67163404d240017962cf9742b3"
+other = "Retirer les flux sélectionnés de la sortie?"
+
+["ffmpeg.confirm.strip_audio"]
+hash = "sha256-339ca5f10adf7f358c2358376098ad4037e79cd8446f56e3fd3a1c8e3937a29e"
+other = "Supprimer tous les flux audio de la sortie?"
+
+["ffmpeg.confirm.strip_subtitles"]
+hash = "sha256-67fb25c41eb2a5627499fafe2d94a493ff7a8e5375d4ff3f33762427ddebf889"
+other = "Supprimer tous les flux de sous-titres de la sortie?"
+
+["ffmpeg.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "Sortie"
+
+["ffmpeg.confirm.existing"]
+hash = "sha256-c349f003875309451dee7220053f1f2a90e73b42f92b07e8a18553b99bf206b6"
+other = "Existant"
+
+["ffmpeg.confirm.replace_outputs"]
+hash = "sha256-1d3ddc13f82053bcc5a2ead39d0354e5642274f664bf8f90870b482be2134976"
+other = "Les fichiers de sortie existants seront remplacés"
+
+["ffmpeg.confirm.required"]
+hash = "sha256-6a59a68aa805b960e47f7a6a5ef50f67fba596e21fad577d6f6d605c64bfeff5"
+other = "Une confirmation est requise avant d'écraser des fichiers ou de retirer des flux."
+
+["ffmpeg.confirm.declined"]
+hash = "sha256-dd3c35fb70b7ce55ef9a656a9e7fa88e7159a038616f5fcf7b78ea71500fd414"
+other = "Opération annulée."
+
+["ffmpeg.confirm.hint"]
+hash = "sha256-bada7e384abe36b0639e0ef6e62b1ed37271281f15512add7834bd64ab2e94fa"
+other = "Passez --force pour confirmer en mode non interactif."
+
+["ffmpeg.pending.execute"]
+hash = "sha256-6abc2e88022d14787fa242be1558b0a496deec754a807be5af477dee76276f96"
+other = "ffmpeg traitera les entrées et écrira la sortie à l'exécution."
+
+["ffmpeg.pending.confirm"]
+hash = "sha256-7c79569b139b02dee6a12590d8e529d861d16557987e581a02806374e92dc5d1"
+other = "Une confirmation est requise à moins que --force soit passé."
+
+["ffmpeg.text.wrote"]
+hash = "sha256-5f533aad9c1e15dc778461a12883a0a5b782d059f369843d4680058bb0736b2d"
+other = "Fichier écrit : {{.Path}}"
+
+["ffmpeg.text.planned"]
+hash = "sha256-ccdcadb3f15a7c8143b9c48a27a950fba79434c6523cbb7ecbec18b0b75c9577"
+other = "Sortie prévue : {{.Path}}"
+
+["ffmpeg.text.count"]
+hash = "sha256-b68ffbd116fa51573ce63212e9380ddfbbbf2341e66214b7c6cabf7d4bb71a2d"
+one = "{{.Count}} élément"
+other = "{{.Count}} éléments"
+
+["ffmpeg.text.inspected"]
+hash = "sha256-5302a7c1ad8f1bc28b27efaf8b96c60f4a114714adebe82f9b8283de7a38b629"
+other = "Format {{.Format}} ({{.Streams}} flux)"
+
+["ffmpeg.text.verified"]
+hash = "sha256-16e11d5c005fac83dbfa5ea7dceaff8251c7b839de9b34ed7b985dacd18d286d"
+other = "Fichier vérifié : {{.Path}}"
+
+["ffmpeg.error.prerequisite"]
+hash = "sha256-729c01ff19f0869b324d2f99b81db2d021faf47da24aabe01f34df70e215e12d"
+other = "ffmpeg est absent ou plus ancien que la version requise."
+
+["ffmpeg.hint.prerequisite"]
+hash = "sha256-0bc57abfa3bb5aba264b626c49252940fd0d6370bac3088bf3d73ec5b7e597f7"
+other = "Installez ffmpeg {{.Version}} ou une version plus récente et vérifiez qu'il se trouve dans PATH."
+
+["ffmpeg.error.file"]
+hash = "sha256-26c0e169410aa50c756fd8bab79001ea60c2fa32e345db1b7c31259835fd8d40"
+other = "Fichier multimédia introuvable : {{.Path}}"
+
+["ffmpeg.hint.file"]
+hash = "sha256-59909bb6f09c3380d98bd2e2c92bf006879b4295a18d323a9c6cff9aec5246ba"
+other = "Vérifiez le chemin du fichier et assurez-vous que le fichier existe."
+
+["ffmpeg.error.invalid_media"]
+hash = "sha256-1a1cf99882077a65bc5ceb5961806cb25e879d0acb630bac009d96063aeb5288"
+other = "Le fichier d'entrée est corrompu ou n'est pas un format multimédia reconnu."
+
+["ffmpeg.hint.invalid_media"]
+hash = "sha256-cf00adb7455ab6347f7c9d3034e520290ba4f8ceb48a4e64f3cac911915a17c6"
+other = "Vérifiez que le fichier est intact ou passez --input-format pour les flux bruts."
+
+["ffmpeg.error.codec"]
+hash = "sha256-fc9e749bec265e44f4b36651ca89b2573262acc085491340744dcdf54bf0b719"
+other = "Le codec demandé n'est pas pris en charge par cette version compilée de ffmpeg."
+
+["ffmpeg.hint.codec"]
+hash = "sha256-c947f21a2100a18e4fbd84b727c11979bad350fb78f5651d595bd93799f5d6e2"
+other = "Exécutez ncly ffmpeg list codecs --kind encoders pour voir les codecs pris en charge."
+
+["ffmpeg.error.format"]
+hash = "sha256-ea23412e7dce8d0ade0a03720d32e5e0114f21042cafb3ae841db8786d29450d"
+other = "Le format de conteneur ou l'extension de fichier demandé n'est pas reconnu."
+
+["ffmpeg.hint.format"]
+hash = "sha256-20e2e898642b96f5e8cef328258cf14edd9c6b956ee5e19b9db147af788e3eeb"
+other = "Exécutez ncly ffmpeg list formats ou passez --format explicitement."
+
+["ffmpeg.error.filter"]
+hash = "sha256-9726c5d699e2d11cbd6f15846b98b5f4e27b892db874db9f933c927aa14a6326"
+other = "Le nom de filtre ou l'expression de graphe de filtres est invalide."
+
+["ffmpeg.hint.filter"]
+hash = "sha256-45810952143d61b9e4de7018287bcafa133065d8f322f1135fdc2f804c01b26a"
+other = "Exécutez ncly ffmpeg list filters et vérifiez la syntaxe du graphe de filtres."
+
+["ffmpeg.error.stream"]
+hash = "sha256-94945712b7d9825c8e64180f07b176b6123ac6636d67ce05dfb886c00d1e4de6"
+other = "Le flux demandé ou la pièce jointe demandée est introuvable dans l'entrée."
+
+["ffmpeg.hint.stream"]
+hash = "sha256-1156143e89001c946a64e5afe018cd1d80c2374ad6624c39cb7a96dbcabb9197"
+other = "Exécutez ncly ffmpeg inspect pour vérifier les indices de flux disponibles."
+
+["ffmpeg.error.mux"]
+hash = "sha256-fd1fc6e5ef00e180792d96fe155db0fcef2eb1ef2258afccc1f9d151e12c26ba"
+other = "Le codec ou les paramètres de flux sélectionnés sont incompatibles avec le conteneur de sortie."
+
+["ffmpeg.hint.mux"]
+hash = "sha256-44500b095e8ddecd384a35046e2f736303336dc2f3f6c526cbc21a1391878358"
+other = "Choisissez un codec ou un format de conteneur compatible."
+
+["ffmpeg.error.hwaccel"]
+hash = "sha256-087690918e80025f51d8ff1caf4df4e72bb664bbd01cc7829849241262fc0546"
+other = "Le périphérique d'accélération matérielle demandé n'est pas disponible sur cet hôte."
+
+["ffmpeg.hint.hwaccel"]
+hash = "sha256-5b6f1f82841c547bd83e43cb441de65f5bd82d760a1c2ff4b21cb45dc4f09fe6"
+other = "Exécutez ncly ffmpeg list hwaccels ou omettez les options d'accélération matérielle."
+
+["ffmpeg.error.error_rate"]
+hash = "sha256-9bcd03ed0fb9dc327772342264fc3d783eac317d472c8fc43a14d78d07b0e358"
+other = "Les erreurs de décodage de flux ont dépassé le seuil autorisé."
+
+["ffmpeg.hint.error_rate"]
+hash = "sha256-0c2a9883c13096e5e45bf1851bce07046d441ae478cea16ca70b0a7c0e728dc6"
+other = "Inspectez le fichier source pour détecter une corruption ou augmentez --max-error-rate."
+
+["ffmpeg.error.device"]
+hash = "sha256-028a5c8ba0f250d184479f0707da54201b731e086a1d2ec547bd27beb2d9aec3"
+other = "Ce pilote de périphérique ne prend pas en charge le listage des points de terminaison."
+
+["ffmpeg.hint.device"]
+hash = "sha256-89db9df651158deace4501b1e84f37c52950e9a0753bf388a0341c8576a1318a"
+other = "Exécutez ncly ffmpeg list formats --kind devices pour choisir un périphérique pris en charge."
+
+["ffmpeg.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "Arguments invalides pour {{.Command}}."
+
+["ffmpeg.error.usage_detail"]
+hash = "sha256-cf25ddc270c369e59036a98da93724b27d4d4c61f67f9ad9103933da80aac401"
+other = "Arguments ffmpeg invalides : {{.Detail}}"
+
+["ffmpeg.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "Valeur invalide pour {{.Field}}."
+
+["ffmpeg.hint.usage"]
+hash = "sha256-94001f418cecd2835e46e2dc2fcd65b8bb5a061596cf7875c2960d8814e47228"
+other = "Exécutez ncly describe {{.Command}} --json pour voir les options valides."
+
+["ffmpeg.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "Fournissez une valeur pour {{.Field}}."
+
+["ffmpeg.hint.regular"]
+hash = "sha256-9c88b3a592a38278a0adc8e5a7e2a54a341fe91dd89f82449b5a8cfffbb76081"
+other = "Passez le chemin d'un fichier ordinaire existant pour {{.Field}}."
+
+["ffmpeg.hint.output_file"]
+hash = "sha256-b7d076b189fb413c2295e9435f81da27122dab51cfe0dbb95075916324e13657"
+other = "Passez le chemin d'un fichier ordinaire local pour {{.Field}}."
+
+["ffmpeg.hint.output_directory"]
+hash = "sha256-59f67ca4b7cae623c9a2c487385e0611f6cb41634895d273e63b5d2acb6ad8d5"
+other = "Assurez-vous que le répertoire parent existe et que le chemin ne désigne pas un répertoire."
+
+["ffmpeg.hint.distinct_input_output"]
+hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
+other = "Choisissez un chemin de sortie différent du fichier d'entrée."
+
+["ffmpeg.hint.distinct_paths"]
+hash = "sha256-8c0f82ea8c3bd3f264c053ed90d523a791315ba4c9c912557986a4b01a8f609d"
+other = "Choisissez des chemins distincts pour les fichiers d'entrée et de sortie."
+
+["ffmpeg.hint.output_pattern_input"]
+hash = "sha256-c3725c47c1acf6c2f34ef1278ac355504c60c30c9990778902aa7c8afbfab4e2"
+other = "Choisissez un motif de sortie d'images qui ne correspond pas au fichier d'entrée."
+
+["ffmpeg.hint.nul"]
+hash = "sha256-1bddcd7be8be3b12c062531738c0098a4a5e863d92693150856663d63bf91460"
+other = "Supprimez les octets NUL des arguments de la commande."
+
+["ffmpeg.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "Passez un nombre entier pour {{.Field}}."
+
+["ffmpeg.hint.number"]
+hash = "sha256-46a92e77ad200748b389c5fc128f35b1558dfc1f3df2b9e98113759465609038"
+other = "Passez une valeur numérique pour {{.Field}}."
+
+["ffmpeg.hint.positive"]
+hash = "sha256-c0b7865c4aa4340ff54c7b93651342008f1e517af1599e4ccd1f3bc3fae3821c"
+other = "Passez une valeur supérieure à zéro pour {{.Field}}."
+
+["ffmpeg.hint.non_negative"]
+hash = "sha256-9a583e62098a2a8434917860825ec71705345e9b363122211fcb7f289bc5f311"
+other = "Passez zéro ou une valeur positive pour {{.Field}}."
+
+["ffmpeg.hint.choice"]
+hash = "sha256-662f8e52550fbbcdd699b40497acbd710d7eb377df3ec907aef6bcab6c986cdb"
+other = "Choisissez l'une de ces valeurs pour {{.Field}} : {{.Values}}"
+
+["ffmpeg.hint.copy_tb"]
+hash = "sha256-5ad57dbb085c30925206a324c678cdfd3e59b297e3160672324862728c073954"
+other = "Utilisez -1, 0 ou 1 pour --copy-tb."
+
+["ffmpeg.hint.vstats_version"]
+hash = "sha256-7bc7db0e1f4dcfbd8b59d93aeb1894f534229ba8200d51760b56ab1ae794dd9e"
+other = "Utilisez 1 ou 2 pour --vstats-version."
+
+["ffmpeg.hint.error_rate_range"]
+hash = "sha256-6235ad66b574c8f3d02b005c693e024567362340114d59619b992aa0ec7f248a"
+other = "Passez un nombre entre 0.0 et 1.0 pour --max-error-rate."
+
+["ffmpeg.hint.stream_loop"]
+hash = "sha256-38ba449bbc2f2fd9a4b2aee766486486d36e97d88c959fee8ce6fa3902074044"
+other = "Passez exactement une option --input avec --stream-loop."
+
+["ffmpeg.hint.disposition"]
+hash = "sha256-e29ce35017fa3cc34568c4aad9d73366cb119432a4b72f691474cc7c1e442ded"
+other = "Formatez --disposition en stream=value, comme a:0=default."
+
+["ffmpeg.hint.generate_source"]
+hash = "sha256-16d392209a66242430e8036731d253a290298d464ee1ff5eded89b474af586ef"
+other = "Définissez --video-source, --audio-source ou les deux."
+
+["ffmpeg.hint.duration"]
+hash = "sha256-21d860c9eb62ceff32f9b2aadb463e9b623fdff00ddea96c622f9c29fca7e207"
+other = "Utilisez des secondes ou HH:MM:SS pour les horodatages et les durées."
+
+["ffmpeg.hint.pixel_format"]
+hash = "sha256-08cc4f6130ae75cf8d98c5395f79f918efba477ac0cb2f7575e66cded55abaf9"
+other = "Exécutez ncly ffmpeg list pixel-formats pour voir les noms valides."
+
+["ffmpeg.hint.sample_format"]
+hash = "sha256-58556bea6408c0379376228ab481f4bc7cd5a8462b057278d5b2f0049d0fb515"
+other = "Exécutez ncly ffmpeg list sample-formats pour voir les noms valides."
+
+["ffmpeg.hint.channel_layout"]
+hash = "sha256-8600fc7c6ac8e283aef3ef3ebaa134bf97d7d219f9d4b69f4882802abf9e062a"
+other = "Exécutez ncly ffmpeg list channel-layouts pour voir les agencements valides."
+
+["ffmpeg.hint.rate_or_fps_max"]
+hash = "sha256-a03c9f4e1a9154ac91c26a3be6a66f7a9a5be8df270e054e2a1d8635f4a63503"
+other = "Passez soit --rate, soit --fps-max, mais pas les deux."
+
+["ffmpeg.hint.time_base"]
+hash = "sha256-de2cf5f3eb52afda0b8be015d474a7572f8cef364c078464a741acacab1e06aa"
+other = "Utilisez 0, demux, filter ou un ratio positif pour --enc-time-base."
+
+["ffmpeg.hint.frame_size"]
+hash = "sha256-5a6c29f70e930786b2a45dcf4f6c84766359bb4954923c5678c1d1a5412e70ed"
+other = "Passez une taille d'image valide comme 1280x720 ou ntsc pour --size."
+
+["ffmpeg.hint.stream_spec"]
+hash = "sha256-a4830cd4727246d19dafae322e43e9e41e1bf4f949954ad343168e2bbf64aa52"
+other = "Formatez {{.Field}} en stream=value, comme a:0=aac."
+
+["ffmpeg.hint.single_file_format"]
+hash = "sha256-78d3e004146b3d86ad4cd9c92f28eceb1f6841623acce2bc495391727375592b"
+other = "Utilisez un format de conteneur à fichier unique, ou utilisez ncly ffmpeg video frames pour les séquences d'images."
+
+["ffmpeg.hint.filter_side_effect"]
+hash = "sha256-58f73f93c07ab0f2373c5bf6372280d8d00ce47688e78df8a8e9d3e7dc796087"
+other = "Retirez les filtres ou options qui écrivent des fichiers afin que chaque fichier de sortie reste déclaré et préparé."
+
+["ffmpeg.hint.frame_pattern"]
+hash = "sha256-bb3bacfb0460b32fdeb09c4ce928cd8bef7306a9e1b9da0f9bfe0de222bf756c"
+other = "Utilisez au plus un espace réservé %d ou %0Nd dans le nom de fichier et échappez les signes de pourcentage littéraux avec %%."
+
+["ffmpeg.error.runtime"]
+hash = "sha256-2b15364526eb477851a4783adaa4c9719a38eb44a788f591352a63f488afb10f"
+other = "ffmpeg n'a pas pu terminer l'opération."
+
+["ffmpeg.hint.runtime"]
+hash = "sha256-2500942212a5d061509749a21b77d73c4dad15c592fed40846c08da7970d57df"
+other = "Inspectez les entrées et les options, puis exécutez ncly ffmpeg inspect sur le fichier source."

@@ -1,0 +1,211 @@
+["zstd.summary"]
+hash = "sha256-812d883383f157bdb13833469ef0ab00daca735b8c0eab58d648c329a0d6a0a1"
+other = "Compresser, décompresser, vérifier, inspecter, entraîner des dictionnaires et évaluer les performances de données Zstandard locales"
+
+["zstd.command.compress"]
+hash = "sha256-bc27ae3263f5bbdc62d600bca6171e8c13f9c09768b4bc1007a5f81865a4f77c"
+other = "Compresser un fichier local en archive Zstandard sans modifier l'entrée"
+
+["zstd.command.decompress"]
+hash = "sha256-ec7282ed1ecdffb46bd08ec3c2d3bcfb0a04fb6a3c03876cc457184eb3437427"
+other = "Décompresser une archive Zstandard locale sans modifier l'entrée"
+
+["zstd.command.test"]
+hash = "sha256-a498181019f4d28ce95a2316f8db4d1099378626d5102369094554aa510ffaf7"
+other = "Vérifier l'intégrité d'une archive Zstandard locale"
+
+["zstd.command.list"]
+hash = "sha256-954af0a21c69a6fc7cc91235b030b33be514cb3931cb7da60bd555e90c2a30b7"
+other = "Afficher le nombre de trames et les tailles exactes d'une archive Zstandard locale"
+
+["zstd.command.train"]
+hash = "sha256-ec43831e6a845fa74a6f101ca8011ae27ca1d13da49c083cae8f660438455c9e"
+other = "Entraîner un dictionnaire Zstandard à partir d'échantillons locaux"
+
+["zstd.command.benchmark"]
+hash = "sha256-349c49d2acdb5b0284380a18b0276e3c20ebf0e542bc70fd28a241c2b450adcb"
+other = "Exécuter un test de performance de compression Zstandard borné sur un fichier local"
+
+["zstd.arg.input"]
+hash = "sha256-3f030bbfbce003d9cfdc36149f632e6eea1313662e785e39647e38a0a95413a4"
+other = "Chemin du fichier ordinaire local à lire"
+
+["zstd.arg.archive"]
+hash = "sha256-217baa0a7e0e2c3f5c7f366e8d243e7c538337ece4394bd6d53f462345a3217e"
+other = "Chemin de l'archive Zstandard locale"
+
+["zstd.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "Chemin du fichier de sortie local nouveau ou remplacé"
+
+["zstd.arg.samples"]
+hash = "sha256-84c5aa522fe1e89f72460341e6527dbba144d3e7878d38d83adb4f4e9c57edf5"
+other = "Un ou plusieurs fichiers ordinaires locaux servant d'échantillons d'entraînement du dictionnaire"
+
+["zstd.flag.level"]
+hash = "sha256-67455e0739dada1fae7134499317c4aac2f5e260c3a879de6012d887816cf9f3"
+other = "Niveau de compression de 1 (le plus rapide) à 19 (le plus compact)"
+
+["zstd.flag.maxdict"]
+hash = "sha256-1604b4c57d4244d8af0305c769d539a51f60a07eb837c7cb1c91009e5144fc8c"
+other = "Taille maximale du dictionnaire entraîné en octets (256 à 104857600)"
+
+["zstd.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "Remplacer un fichier de sortie existant sans demander"
+
+["zstd.text.compress_done"]
+hash = "sha256-07dd9e6b69b3877331ab314586cee0d1fb34f6a2b8da89736527d6990010aa2a"
+other = "{{.Input}} compressé vers {{.Output}} ({{.Size}})."
+
+["zstd.text.compress_dry_run"]
+hash = "sha256-566d8c64a8475e921acff467ebb8eead920d9a0b7a55de3e23f19947821284d0"
+other = "Compression prévue de {{.Input}} vers {{.Output}}."
+
+["zstd.text.decompress_done"]
+hash = "sha256-8d0711a93ac1bd31f5e24000a8b2c2cfefa059590c01e5371141beb2282e239f"
+other = "{{.Input}} décompressé vers {{.Output}} ({{.Size}})."
+
+["zstd.text.decompress_dry_run"]
+hash = "sha256-da8dce325318eb6aa691bf103c36dc351a8276cec1b7dd0f55df1af01be9c970"
+other = "Décompression prévue de {{.Input}} vers {{.Output}}."
+
+["zstd.text.test_ok"]
+hash = "sha256-189c871c621eec1eade38ca06cfababb938b5d0d9868990230b2c74f57fd6f38"
+other = "Archive Zstandard {{.Input}} vérifiée."
+
+["zstd.text.list_ok"]
+hash = "sha256-01e9028e4826f628b9f713ec7c1d4452c9242b09468de9d5a49e5e5a48725fde"
+other = "{{.Input}} : {{.Frames}} trame(s), compressé {{.Compressed}}, décompressé {{.Uncompressed}}."
+
+["zstd.text.list_unknown"]
+hash = "sha256-0b2623b325dbd20f83c35be35c298da1fc7890e5a8ba84a81f96121662c54b1f"
+other = "{{.Input}} : {{.Frames}} trame(s), compressé {{.Compressed}}, taille décompressée inconnue."
+
+["zstd.text.train_done"]
+hash = "sha256-748c048be7722eb23e6ec49451c316b4c7150982bc66465b8a8aa97e61a8f033"
+other = "Dictionnaire {{.Output}} entraîné à partir de {{.Samples}} échantillon(s) ({{.Size}})."
+
+["zstd.text.train_dry_run"]
+hash = "sha256-02f178994b11c4777b341c9b33ff1787fe8a2d84b981a2747e3d6ea5ecc6017a"
+other = "Entraînement de dictionnaire prévu vers {{.Output}} à partir de {{.Samples}} échantillon(s)."
+
+["zstd.text.benchmark_ok"]
+hash = "sha256-3fbfbfd16c90c16ffa5b456c471b168f4bd2e259c85e6a00ef79826ada591c76"
+other = "Test de performance de {{.Input}} au niveau {{.Level}} :\n{{.Report}}"
+
+["zstd.error.file_not_found"]
+hash = "sha256-8514c39e46f4b781ab18024a927dfc71af67d7016160f3cded7c27211804d320"
+other = "Fichier introuvable : {{.Path}}."
+
+["zstd.hint.file_not_found"]
+hash = "sha256-aab14fd97ddec47227a9cf5c373ac74db9f6885c2d28dbf46bcb1dcbc3739609"
+other = "Vérifiez le chemin et passez un fichier ordinaire existant."
+
+["zstd.error.permission_denied"]
+hash = "sha256-e0882d5c18ab2307de9f9294fd913eaee065a3b7f6070561a807fb0528f66eb4"
+other = "Permission refusée pour {{.Path}}."
+
+["zstd.hint.permission_denied"]
+hash = "sha256-79e12097c0097fa50d682c4664981626e27631603ee3a7e2c98508ac39970243"
+other = "Vérifiez les permissions du fichier et du dossier avant de réessayer."
+
+["zstd.error.invalid_archive"]
+hash = "sha256-fbad8a46c7c01070ce1cceb112b493ccbf56ee9cd75913903897ae5a0c0b66b6"
+other = "Archive Zstandard invalide ou corrompue : {{.Path}}."
+
+["zstd.hint.invalid_archive"]
+hash = "sha256-60cf546621b6e0d3eb2200b40708cda142b2966822bade9302e379368b8f3417"
+other = "Fournissez un fichier Zstandard (.zst) complet et valide."
+
+["zstd.error.empty_output"]
+hash = "sha256-fe2af26e2bfe1ae7ad8347f1314b94e340d54c26c68978b5e6188517c95b8473"
+other = "L'archive {{.Path}} se décompresse en un fichier vide, que ncly zstd ne peut pas publier."
+
+["zstd.hint.empty_output"]
+hash = "sha256-32c0b0f22d82325a4071923d859f6e67d20c9d19d363763ca2fc20b3183551a7"
+other = "Passez une archive non vide, ou extrayez les archives de zéro octet directement avec zstd -d -c."
+
+["zstd.error.training_too_few_samples"]
+hash = "sha256-6fe26858658710c326d648fceab19715b10e9238820abd5f804f9341345a358b"
+other = "Échec de l'entraînement du dictionnaire : pas assez d'échantillons d'entraînement."
+
+["zstd.error.training_unusable_samples"]
+hash = "sha256-df3104dafe8ab40934c3a18f243253c0dfc028fb77a4e16e37d68f44321bdd99"
+other = "Échec de l'entraînement du dictionnaire : pas assez d'échantillons d'entraînement utilisables."
+
+["zstd.error.training_failed"]
+hash = "sha256-03930caae8cd2f46ce85d6e31ba2200a88aca14efcb268913936e16ef4e3fcd4"
+other = "Échec de l'entraînement du dictionnaire : zstd n'a pas pu entraîner un dictionnaire à partir des échantillons fournis."
+
+["zstd.error.training_total_too_small"]
+hash = "sha256-8537c60e4a5eb02181e5e3c7287e8853be194bc1e0960986d6cd74c624a7754e"
+other = "Échec de l'entraînement du dictionnaire : la taille totale des échantillons est trop petite."
+
+["zstd.hint.invalid_training"]
+hash = "sha256-137861adfbf47016086aabfffeefcd15d9f93701d7544f62fe89cc045e7a41c6"
+other = "Fournissez au moins 7 fichiers d'échantillons distincts ou ajustez --maxdict."
+
+["zstd.error.output_conflict"]
+hash = "sha256-9dafbd3601e65fae396f8579b5cb3caadab7b41b4970553c3de8262f7c5822c9"
+other = "La destination {{.Path}} a changé pendant la publication."
+
+["zstd.hint.output_conflict"]
+hash = "sha256-ae88c67d46b7e54e1db405dfbd433cad5aaabccffe0d021326e794ea6c931da5"
+other = "Inspectez le fichier de destination et réessayez lorsqu'aucun autre processus n'y écrit."
+
+["zstd.error.usage"]
+hash = "sha256-ab969cf8d7b23a35123c3b786feeeb2103412949644cecdfc13f3913216b68ca"
+other = "Arguments invalides : {{.Detail}}."
+
+["zstd.error.invalid_level"]
+hash = "sha256-e9407db9c652c755d990a8e7e46108b012d8fd59aa9fdad34ebfa0d328e9b4d5"
+other = "Valeur --level invalide : doit être un entier entre 1 et 19."
+
+["zstd.error.invalid_maxdict"]
+hash = "sha256-fd477d27adde30966cc4fe9e1379bf94ca3135b40e995dd48fbc89e1bc7e1eb8"
+other = "Valeur --maxdict invalide : doit être comprise entre 256 et 104857600 octets."
+
+["zstd.error.no_samples"]
+hash = "sha256-a697fb645e481a7c563311a11feddd9744d88d35d72d5e6a6d1687adeb923af8"
+other = "Au moins un échantillon d'entraînement est requis."
+
+["zstd.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "Le chemin d'entrée doit être un fichier ordinaire."
+
+["zstd.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "Les chemins d'entrée et de sortie désignent le même fichier."
+
+["zstd.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "Le dossier parent de sortie n'existe pas."
+
+["zstd.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "Le chemin de sortie doit être un fichier ordinaire dans un dossier existant."
+
+["zstd.hint.level"]
+hash = "sha256-c34be7c1ee9bdd4ed4e380a24330efbbc905d9f1d120d3890df251fd21c6a5b2"
+other = "Passez un niveau de compression entier entre 1 et 19."
+
+["zstd.hint.maxdict"]
+hash = "sha256-b843bda945ae7be690d6b676a55ac135dd9c3fb5ac64cfc9b6193f1bb01a3e64"
+other = "Passez une taille de dictionnaire entière entre 256 et 104857600 octets."
+
+["zstd.hint.input"]
+hash = "sha256-36adeca4ebf53f74f3b6ca901af559efdb85a2afc8e4fcf8147fa4e935f6f275"
+other = "Passez le chemin d'un fichier ordinaire local existant."
+
+["zstd.hint.output"]
+hash = "sha256-fc0eab52eace7b97d503ea03d9a066b910481fc8205ea9767adce67fbb0ee99a"
+other = "Passez un chemin de destination ordinaire distinct de l'entrée dans un dossier existant."
+
+["zstd.error.runtime"]
+hash = "sha256-154eda65e28b4099db33bb7a8fae18e35849376e857092b3b7b437972a280b4a"
+other = "zstd n'a pas pu terminer l'opération."
+
+["zstd.hint.runtime"]
+hash = "sha256-6668904292ee54077e62f64f6ceef480c59d940e535befce66219ffeef988241"
+other = "Vérifiez le fichier d'entrée, le dossier de destination et l'espace disque disponible."

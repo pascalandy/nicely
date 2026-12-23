@@ -1,0 +1,139 @@
+["skill.summary"]
+hash = "sha256-b733c699a891b2d0d43397dac1bc040d94b5124fa1efa585e129c6a0e1a74ffc"
+other = "Trouver les compétences qui guident les agents"
+
+["skill.list.summary"]
+hash = "sha256-f621359d252dad18b077e2a3091e2fffc7ceaf08b858090fb02da85c66f6f478"
+other = "Lister les compétences de toutes les sources"
+
+["skill.view.summary"]
+hash = "sha256-1d122f6874fdea70e1c0d2a2ff8503518d8d5eee373ca2925d4b045a80e90869"
+other = "Afficher les instructions d'une compétence"
+
+["skill.view.name"]
+hash = "sha256-28bad940d4cc83f2cefd10ba19b2cc75cc6c185f87503bc4f94696aacda1d2b7"
+other = "Nom de la compétence, tel qu'affiché par ncly skill list"
+
+["skill.not_found"]
+hash = "sha256-b9e3c58301870ec7649c965f1d5efc6c66821ad02948382c718a2787ca3cc2ee"
+other = "Aucune compétence ne s'appelle {{.Name}}."
+
+["skill.config_invalid"]
+hash = "sha256-b63469a75e484adf295c435a1a85bd56f9d976e63d14cbf2d4e833c6c146c6dd"
+other = "{{.File}} n'est pas un fichier de configuration valide."
+
+["skill.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} contient une erreur à la ligne {{.Line}}."
+
+["skill.paths_invalid"]
+hash = "sha256-24071cc363b22b59862794e886e87d88ffca548620fde1b00700a5d974bcb01b"
+other = "{{.File}} attribue à [skill] paths une valeur qui n'est pas une liste de dossiers."
+
+["skill.path_relative"]
+hash = "sha256-8c2cec1a92258c4d9fe400b9cd10a8ea22e545eb1edd5fcecccceee532536220"
+other = "{{.File}} mentionne {{.Folder}} dans [skill] paths, un dossier qui n'est ni absolu ni précédé de ~/."
+
+["skill.config_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "Corrigez {{.File}}."
+
+["skill.no_source"]
+hash = "sha256-5c2f2ad71d49ba99ba83cac0ae01bdf65659401b83dd24e3e905cea2ab2d537e"
+other = "Aucun dossier de compétences n'est configuré."
+
+["skill.no_source_hint"]
+hash = "sha256-9c8a0d8a9787a2b431f836d8c910770c358e1a406eac7f9424fcccd7d4e444b7"
+other = "Ajoutez les dossiers de vos compétences à [skill] paths dans {{.File}}."
+
+["skill.source_missing"]
+hash = "sha256-96f5664cde8cfe136e8061df4d600727d39cf2d06dc4af2f3cd421978ab2db87"
+other = "Le dossier de compétences {{.Folder}} est manquant ou illisible."
+
+["skill.source_missing_hint"]
+hash = "sha256-35a532ca2189c964040767dd25fb92a62cdafed6c90745be9310f230da8a53e3"
+other = "Créez {{.Folder}}, ou retirez-le de [skill] paths dans {{.File}}."
+
+["skill.shadowed"]
+hash = "sha256-4f81dfe367f55e1271e89e80cf5ef8a5b920e3542ccefd41841135ecf6a4fa76"
+other = "La compétence {{.Name}} dans {{.Path}} est masquée par celle dans {{.Winner}}."
+
+["skill.shadowed_hint"]
+hash = "sha256-e083852a7f01a6dc8edad00e59b530c40b3e37eb909a9ba93478ed58cc50d757"
+other = "Renommez la compétence dans {{.File}}, ou supprimez {{.Path}}."
+
+["skill.bundled_shadowed"]
+hash = "sha256-d2d3414f57ec1a150447fe016a01740731dba1f3bc0c7623c6d883fc08682cd2"
+other = "La compétence {{.Name}} intégrée à ncly est masquée par celle dans {{.Winner}}."
+
+["skill.bundled_shadowed_hint"]
+hash = "sha256-a43943548d2864fddfb01d719b87215c019a2b97faa5a0a2ea48dbfe1d17cd5b"
+other = "Renommez la compétence dans {{.File}} pour lire celle qui est intégrée à ncly."
+
+["skill.shadowed_by_bundled"]
+hash = "sha256-e7bc85777c03afab56a3f0eea1c4597e549d81c69727e7b7253580323beada74"
+other = "La compétence {{.Name}} dans {{.Path}} est masquée par celle qui est intégrée à ncly."
+
+["skill.invalid_unreadable"]
+hash = "sha256-088298f9df7606efc25acee2b2b3bb832c2681d0629eb71d86995a3b66c793bd"
+other = "Impossible de lire {{.File}}; ce n'est donc pas une compétence."
+
+["skill.invalid_frontmatter"]
+hash = "sha256-4cdd5be82192954d880524b85eaffd959055e4e92e6f3edcdac319ce2912c8cd"
+other = "{{.File}} n'a pas d'en-tête YAML valide; ce n'est donc pas une compétence."
+
+["skill.invalid_missing"]
+hash = "sha256-de3535cfc8f897aceb9769eaae23fecba647f5c688563d8bc26b59c367196760"
+other = "{{.File}} ne contient pas {{.Key}} dans son en-tête YAML; ce n'est donc pas une compétence."
+
+["skill.invalid_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "Corrigez {{.File}}."
+
+["skill.describe_failed"]
+hash = "sha256-f283cbb17e9fce9759cb08ccaec190067b617fa1b61c9f76848b24c4e79af3a0"
+other = "ncly describe --json a échoué; les compétences des providers installés sont donc inconnues."
+
+["skill.status.summary"]
+hash = "sha256-f8a7f64b5508bc80747c5017456b9a3e925427c2420702efd923821f60586749"
+other = "Vérifier les dossiers, les noms et les fichiers des compétences"
+
+["skill.status_pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "réussi"
+
+["skill.status_warn"]
+hash = "sha256-f7c473635c93972d3b8673353c14587371fb581a0a6a3a2d9e30373777ad44f1"
+other = "avert."
+
+["skill.sources_pass"]
+hash = "sha256-18e571d232b5cb534cc8e6ed23353c597e4efadbd9e6156c04b1e74edf4d8c30"
+other = "Chaque dossier de [skill] paths est lisible."
+
+["skill.names_pass"]
+hash = "sha256-098d21cd5cf64f42e935bc47ed50164bf6fcb1ae5b1144f0905aaeb516eeadd9"
+other = "Chaque compétence porte le nom de son dossier ou de son provider."
+
+["skill.files_pass"]
+hash = "sha256-3b081027a887755b00e5400c7a4dc6944d1d5b41ec35b2a6072640a97474eea4"
+other = "Chaque fichier SKILL.md est valide."
+
+["skill.name_mismatch"]
+hash = "sha256-381aa50bcf399a7bb657ea22975b556579902fa31471dacf3802fe2fd4db29fe"
+other = "La compétence dans {{.Path}} s'appelle {{.Name}}, et non {{.Folder}}."
+
+["skill.name_mismatch_hint"]
+hash = "sha256-6cfe3672ec8801e9e8934e3ac37f42ca6073716974fdf7e532cae043ed480712"
+other = "Renommez le dossier {{.Path}} en {{.Name}}, ou le nom dans {{.File}} en {{.Folder}}."
+
+["skill.domain_mismatch"]
+hash = "sha256-b7f61160b3f33d0eb7c0bb225b133205c8781ac1c2e7a3df58715e57601c7472"
+other = "La compétence du provider {{.Domain}} dans {{.Path}} s'appelle {{.Name}}, et non {{.Domain}}."
+
+["skill.domain_mismatch_hint"]
+hash = "sha256-23e960dabed03ccfd2154ea9171d108172b5c7de8ea40d1420c5c9c14de02168"
+other = "Renommez la compétence dans {{.File}} en {{.Domain}}."
+
+["skill.folder"]
+hash = "sha256-bfd9d2538e65fb976905e17822cf46e0039c5c3e84a5cb74e261e035b7d30a33"
+other = "dossier"

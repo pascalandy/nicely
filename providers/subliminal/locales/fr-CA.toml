@@ -1,0 +1,595 @@
+["subliminal.summary"]
+hash = "sha256-368e4c8c32b04333fa5b8531555f7c09302592f9c51adf87824155f9c4cf7b6c"
+other = "Télécharger des sous-titres pour des vidéos et gérer le cache subliminal"
+
+["subliminal.command.cache"]
+hash = "sha256-40119145c647ae396dfc8ba80e681ffd57bb4fe4bcdd873ea0287c27b50fb8f8"
+other = "Gérer le cache local de subliminal"
+
+["subliminal.command.cache.clear"]
+hash = "sha256-24e5d5fb49ba21d2039f99f818b244bb39cee53473f1db8c2924a5bd9669ff7f"
+other = "Effacer les fichiers de base de données du cache subliminal"
+
+["subliminal.command.download"]
+hash = "sha256-bb2757694e56dddb6c36c9dc02ed308d4376ec2ec8ba6c33c9ab7c8fd18bf8b4"
+other = "Télécharger les meilleurs sous-titres correspondants pour des fichiers vidéo, dossiers ou noms"
+
+["subliminal.arg.paths"]
+hash = "sha256-be19a5dba2723954455e3a79d301c7c3e8c2127966f5ebb148855d8082b738f2"
+other = "Fichiers vidéo, dossiers contenant des vidéos ou noms de vidéos"
+
+["subliminal.flag.language"]
+hash = "sha256-349be530064eb2378e736c0e6783518ede958f0ab78658e6810185adad83b6f0"
+other = "Langue des sous-titres en code IETF, comme en ou pt-BR (répétable)"
+
+["subliminal.flag.provider"]
+hash = "sha256-380a1f56b29fda7a3cee8f2964f7bae04e9de8f40a3d950525f6f197a6fedf65"
+other = "Fournisseur de sous-titres à interroger (répétable)"
+
+["subliminal.flag.extend_provider"]
+hash = "sha256-9b0ba1de5fa9163c808b51455e647992d9acf7dc562b6da2c6a527038d409734"
+other = "Fournisseur de sous-titres à ajouter à la liste par défaut (répétable)"
+
+["subliminal.flag.ignore_provider"]
+hash = "sha256-4ca575deb56674f16cd278e50c5512e8f3a2571574e9da971fa1cb739415fdbd"
+other = "Fournisseur de sous-titres à exclure (répétable)"
+
+["subliminal.flag.refiner"]
+hash = "sha256-52d88ba4790e0664fa7a829c48a59816011dccdba9ce50e01bfc779739b75ee9"
+other = "Affineur de métadonnées à exécuter (répétable)"
+
+["subliminal.flag.extend_refiner"]
+hash = "sha256-c50db3af1694839e210996f7b245d03fb10d2ed8cd8f1d40efed99584925b572"
+other = "Affineur de métadonnées à ajouter à la liste par défaut (répétable)"
+
+["subliminal.flag.ignore_refiner"]
+hash = "sha256-04fec4460a2aef87204a96ca791d985e5e1ff43c94bb039ca2391791914f1f28"
+other = "Affineur de métadonnées à exclure (répétable)"
+
+["subliminal.flag.ignore_subtitles"]
+hash = "sha256-7ba67acca49e3aed3be76404eab910c581d7599077b6b52df45eaa1c1d30ffb5"
+other = "Identifiant de sous-titre à ignorer (répétable)"
+
+["subliminal.flag.age"]
+hash = "sha256-fd8afe5a2d7c17b15e5edaa0d8789e043fcfa69b5a06b2261714845f9cc51148"
+other = "Traiter uniquement les vidéos plus récentes que cette durée, comme 12h ou 1w2d"
+
+["subliminal.flag.no_use_ctime"]
+hash = "sha256-b374b76c084905fb743074de0c38fa0937edb2b2bacad0fca59aac3eb9b8aa5c"
+other = "Calculer l'âge des vidéos à partir de la date de modification uniquement"
+
+["subliminal.flag.directory"]
+hash = "sha256-3a5f20fb0308f4c451bf236cfa0f8a5b93020d79b52bd0d158b784e18d45c030"
+other = "Dossier existant où enregistrer les sous-titres"
+
+["subliminal.flag.encoding"]
+hash = "sha256-fa5ddb00d69515919936fab3a6edc95f8d38a16c8290547f944e467ce12cd54e"
+other = "Encodage du texte de sortie, ou chaîne vide pour conserver l'encodage d'origine"
+
+["subliminal.flag.subtitle_format"]
+hash = "sha256-f4b5a478785d97216b96713cc60bbe3efb090a9e874ed21b659d71e4e363b463"
+other = "Convertir les sous-titres enregistrés dans ce format"
+
+["subliminal.flag.single"]
+hash = "sha256-271381ba2fef5cdd08773ec17d2a77ff3147148b7533e7dbd575f57dc0853409"
+other = "Enregistrer un seul sous-titre sans code de langue dans le nom de fichier"
+
+["subliminal.flag.force_external_subtitles"]
+hash = "sha256-2376db22e0223320ab730ba9efab8774c5fdf4cd8ae04c1df6cca547bf99628f"
+other = "Télécharger même lorsqu'un fichier de sous-titres externe existe déjà"
+
+["subliminal.flag.force_embedded_subtitles"]
+hash = "sha256-a763f9e998161d639b5bd311d04546b7a01bb7116b36826bd3b173c0819d69d3"
+other = "Télécharger même lorsqu'une piste de sous-titres intégrée existe déjà"
+
+["subliminal.flag.force"]
+hash = "sha256-42f8d6bfb0846ec9fc0bd5e5803cb099a64376c438e80c4f806f9d9c248691e8"
+other = "Confirmer les écrasements ou suppressions et forcer le téléchargement des sous-titres existants"
+
+["subliminal.flag.skip_wrong_fps"]
+hash = "sha256-788e1fcadd17f067764c15b777624370020519ef94e8c3e78b6285a76a39b9e5"
+other = "Ignorer les sous-titres dont la fréquence d'images (FPS) ne correspond pas à la vidéo"
+
+["subliminal.flag.subtitle_categories"]
+hash = "sha256-3ce43fc5420537601db158fde0f1f9706ab0be332ca759afe80843646e1d35bf"
+other = "Catégories ordonnées séparées par des virgules parmi hi, fo et n"
+
+["subliminal.flag.min_score"]
+hash = "sha256-0fa28ef9797a8bb34ec341e0962fcc1ba4934f6e8e60c4938edbdb19dd8365bb"
+other = "Score minimal de correspondance de 0 à 100"
+
+["subliminal.flag.category_suffix"]
+hash = "sha256-0f73842ef2c8b40b601e637d590006214017bc8b18e9f44404944352140d8057"
+other = "Ajouter un suffixe de catégorie ([hi] ou [fo]) aux noms de fichiers enregistrés"
+
+["subliminal.flag.language_format"]
+hash = "sha256-b48dee85e8f018fe579c1a55ce9eab58d53a91d8940c9d73e22a980f6b93b484"
+other = "Format du code de langue dans les noms de fichiers de sous-titres enregistrés"
+
+["subliminal.flag.max_workers"]
+hash = "sha256-0a049099594a6b1c09fbfd29c98859c44563fa3615ef352de3fb71556f0af950"
+other = "Nombre maximal de fils d'exécution pour les fournisseurs, de 1 à 50"
+
+["subliminal.flag.no_archives"]
+hash = "sha256-b653b6e0351bae1b2ebdd5e8aea96dbc1ef1522843a1b566b3ebe163fa15f3d5"
+other = "Ne pas analyser les archives pour y chercher des vidéos"
+
+["subliminal.flag.use_absolute_path"]
+hash = "sha256-c27e24fd0bda2681a6adfb9368433ae12d22f142a78ea25c2ebd14ae59e1b3fd"
+other = "Déterminer s'il faut résoudre les chemins en chemins absolus lors de la détection des métadonnées"
+
+["subliminal.flag.name"]
+hash = "sha256-b902b0fad8da830e85cae0ce53ce4f54cde691aa57b909b87e6c701d0c669ce5"
+other = "Nom de remplacement ou substitution sed s/pattern/replacement/flags pour la détection"
+
+["subliminal.flag.config"]
+hash = "sha256-61399fb9dd37ebfdab06ef84fcad6c71e7636be3acc2f662e50ba72f7afebcd4"
+other = "Chemin d'un fichier de configuration TOML subliminal"
+
+["subliminal.flag.cache_dir"]
+hash = "sha256-f54a30639ee0f8e1db4384a16b36a333e0c7d52e1b299e4ff2286407997d2e3c"
+other = "Dossier contenant les fichiers de cache subliminal"
+
+["subliminal.flag.logfile"]
+hash = "sha256-5b1e08fef75f48a5cc8d7251e64bfb1ad94defdc0e3fc40ca67c690327b355c4"
+other = "Chemin de fichier où subliminal ajoute sa sortie de journalisation"
+
+["subliminal.flag.logfile_level"]
+hash = "sha256-bbb85e5052ceca35a581df8702baf06c4469b45dfcb0abb4588028f0a071b593"
+other = "Niveau de journalisation écrit dans le fichier journal"
+
+["subliminal.flag.metadata_provider"]
+hash = "sha256-c885e0b8a5305a95aeb2ea877e06005d08d90f38d1202286afbc10cd0a2f9a81"
+other = "Moteur utilisé par l'affineur de métadonnées"
+
+["subliminal.flag.addic7ed_allow_searches"]
+hash = "sha256-dfa4db8c8c4fda19135e406708ada5f88b4e2ddd14ff1c480d4600fc6e6fd3bc"
+other = "Autoriser le point de terminaison de recherche plus lent d'Addic7ed"
+
+["subliminal.flag.bsplayer_search_url"]
+hash = "sha256-31b27acf026f7a07aae45357889da7bb7448584d1e5d6f6338a942b1ed470dee"
+other = "Remplacer l'URL du point de terminaison SOAP de BSPlayer"
+
+["subliminal.flag.opensubtitlescom_max_result_pages"]
+hash = "sha256-2120b44b038821335c8381af4bd6f0a26264e36ee6be84add09cef4708359213"
+other = "Nombre maximal de pages de résultats de recherche OpenSubtitles.com (0 pour illimité)"
+
+["subliminal.flag.omdb_force"]
+hash = "sha256-892c1915db2704b782e25ffd4b26e8e212e54feee11b99f94d49ad3862ebe37c"
+other = "Affiner via OMDb même lorsqu'un identifiant IMDb est déjà connu"
+
+["subliminal.flag.tmdb_force"]
+hash = "sha256-2f50a565f69424716c8d4d15949bcd839b57d9fb6800070db1cc658e351d9f34"
+other = "Affiner via TMDB même lorsqu'un identifiant TMDB est déjà connu"
+
+["subliminal.flag.tvdb_force"]
+hash = "sha256-0c2d30d1376b4bbb16c38fde40960779690e21fd3fa75dc733078690504bc5d4"
+other = "Affiner via TVDB même lorsque des identifiants TVDB sont déjà connus"
+
+["subliminal.flag.timeout"]
+hash = "sha256-55544a0f155d1a75e350e6bad53b49a779373dc38c3c6c93da5a2bb1e6668994"
+other = "Durée maximale pour l'appel subliminal, comme 120s ou 5m (120s par défaut)"
+
+["subliminal.confirm.cache_clear"]
+hash = "sha256-df9972e8221a229b0d52d368b235959c57e704dca80d61d8fd49103a6dfec373"
+other = "Effacer les fichiers du cache subliminal?"
+
+["subliminal.confirm.overwrite"]
+hash = "sha256-513cd1e82637db2f3eed87e6f92be746b29036a9d0ee0d296b780f6f23ca5a03"
+other = "Écraser les fichiers de sous-titres existants?"
+
+["subliminal.confirm.cache_dir"]
+hash = "sha256-fed7b9d5b0a5edb19982f5be35c8a0b2dbe4eec218c72f343f6e4c3864d7487c"
+other = "Dossier de cache"
+
+["subliminal.confirm.files"]
+hash = "sha256-801436db6e5262755d5b46fcebda3bd02ebb0758278bbd1a606aee881e486fad"
+other = "Fichiers"
+
+["subliminal.confirm.required"]
+hash = "sha256-c70c5dd65bc1fbe707cd42796b4957bb25044513c118ca72512eaa63ae203bac"
+other = "Une confirmation est requise avant de modifier ou de supprimer des fichiers existants."
+
+["subliminal.confirm.declined"]
+hash = "sha256-29929461fd9eaaa44eae4c9769db1ed527898551fb36478cdf014e2a79967052"
+other = "Action annulée."
+
+["subliminal.confirm.hint"]
+hash = "sha256-82d41a759401752048c3b2ea81a9f5b9494e92ab288ed015b043734067ecaca9"
+other = "Passez --force pour confirmer, ou exécutez de façon interactive dans un terminal."
+
+["subliminal.pending.execute"]
+hash = "sha256-5fed3182f85f59b574d715740acd76b2c6c08503189914e5863ce49d20093025"
+other = "Subliminal interrogera les fournisseurs et écrira tout fichier de sous-titres correspondant pendant l'exécution."
+
+["subliminal.pending.cache_clear"]
+hash = "sha256-0949d14e2ce2588b7508bbc6415b566eef96815c53068341b1088ca5ab16fd1b"
+other = "Les fichiers de cache existants seront supprimés pendant l'exécution."
+
+["subliminal.pending.confirm"]
+hash = "sha256-6329ad47ab58551b83c4302ce4af80a477fc7acf102552bdb2576f1af77110ff"
+other = "Une confirmation via --force ou une invite dans un terminal est requise avant de modifier des fichiers existants."
+
+["subliminal.text.cache_cleared"]
+hash = "sha256-ea51d84f9ef157e1e274bc81fbd779bccaad6284ddf3c6cef9d16e8957ecb3c2"
+one = "{{.Count}} fichier de cache supprimé dans {{.Dir}}."
+other = "{{.Count}} fichiers de cache supprimés dans {{.Dir}}."
+
+["subliminal.text.cache_already_clean"]
+hash = "sha256-e735da015673265d02cd7834cda3ccf5eb119d03bac8afd7047374501c6355cc"
+other = "Aucun fichier de cache subliminal trouvé dans {{.Dir}}."
+
+["subliminal.text.cache_dry_run"]
+hash = "sha256-3de67412b41918a462798c3c3a1bc46c48bcc66fc384b44d6f90a2ca04ba45d7"
+one = "Nettoyage du cache prévu pour {{.Dir}} ({{.Count}} fichier existant)."
+other = "Nettoyage du cache prévu pour {{.Dir}} ({{.Count}} fichiers existants)."
+
+["subliminal.text.download_dry_run"]
+hash = "sha256-1426893a512935b8e16a90f7d3e1cdc9c6c10b3311e4a70e9131a7a963989b05"
+one = "Téléchargement de sous-titres prévu pour {{.Count}} chemin d'entrée."
+other = "Téléchargement de sous-titres prévu pour {{.Count}} chemins d'entrée."
+
+["subliminal.text.download_summary"]
+hash = "sha256-1e1dff27243697c06bb40861d7c5620d8dcb2abcea3eb343d36d0e1bf3e6ce19"
+one = "{{.Count}} sous-titre téléchargé (collectés : {{.Collected}}, ignorés : {{.Ignored}}, erreurs : {{.Errors}})."
+other = "{{.Count}} sous-titres téléchargés (collectés : {{.Collected}}, ignorés : {{.Ignored}}, erreurs : {{.Errors}})."
+
+["subliminal.text.download_saved"]
+hash = "sha256-4b15bc8dd53ec6039a288c93ec272c79a858970c0751cfa6a223d70cc0a21b63"
+other = "{{.Path}} enregistré."
+
+["subliminal.warning.provider"]
+hash = "sha256-995a2df837a1aab0fe14533a94899f5e1a153f90677683b79e4eba0e8cda25fd"
+other = "Certains fournisseurs de sous-titres ont échoué : {{.Providers}}."
+
+["subliminal.warning.provider_hint"]
+hash = "sha256-f6480e913e4d8dfcd6958ac18bb5c2f2356bd7bced5220851bb6e353d48bebb7"
+other = "Réessayez plus tard ou sélectionnez des fournisseurs fonctionnels avec --provider."
+
+["subliminal.warning.config"]
+hash = "sha256-83c4061d76504ca8afd9dd99f9e4724617aadf2826c5971687c69af50a89f580"
+other = "Subliminal a signalé des entrées de configuration inutilisées : {{.Detail}}"
+
+["subliminal.warning.config_hint"]
+hash = "sha256-0f53a4e2b083974376ec35ffccb18913d82e384d17d618d54c7897e02441dcd0"
+other = "Supprimez ou corrigez les entrées inutilisées dans votre fichier de configuration TOML subliminal."
+
+["subliminal.error.prerequisite"]
+hash = "sha256-99a10d56cdf94cb61d5005d86492f6cb407241368006fcab72276171240fbc48"
+other = "Le programme requis {{.Program}} est manquant ou trop ancien."
+
+["subliminal.hint.prerequisite"]
+hash = "sha256-43b9115fbb812ab7e3f878a3bbf0bf1d6046ad2b21311e68b8e58c3aa1a33b1f"
+other = "Installez {{.Program}} et assurez-vous qu'il est dans PATH."
+
+["subliminal.hint.prerequisite_version"]
+hash = "sha256-21991f07270b64d3dcbcc86ce00df3186fd27cc55dba4d974c27ddc8e6ebaaf5"
+other = "Installez {{.Program}} (version {{.Version}} ou ultérieure) et assurez-vous qu'il est dans PATH."
+
+["subliminal.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "Arguments invalides pour {{.Command}}."
+
+["subliminal.error.usage_detail"]
+hash = "sha256-5671387cb4e0471f36456ab58af2508e6bc4a063d29d26a0e8473704294e2e50"
+other = "Arguments invalides pour {{.Command}} : {{.Detail}}"
+
+["subliminal.error.field"]
+hash = "sha256-88455a94eca2fc92e9ea9ae37dbd0c305f409a7e3307b1636e0e2dec099ba4de"
+other = "Valeur invalide pour --{{.Field}}."
+
+["subliminal.hint.usage"]
+hash = "sha256-e75fbdc7f67ac4773e0909f2a42604509c3df39d7f22198d2065f562ae6c21e9"
+other = "Exécutez ncly describe {{.Command}} pour voir les options et valeurs acceptées."
+
+["subliminal.hint.nul"]
+hash = "sha256-8a0290980002bfe2fa001dfd995198726d927769f4d958c554d490eb3024d3bb"
+other = "Supprimez les octets NUL des arguments et des valeurs d'options."
+
+["subliminal.hint.integer"]
+hash = "sha256-024acdfdca07a1ec41f10c0c2fbdb9cd2a721224d5c55770a0e5e5f2266edf1a"
+other = "Passez une valeur entière valide."
+
+["subliminal.hint.language"]
+hash = "sha256-7c4a196dc58bdd2d2eda64676bd25779f9d2fa6471161998ddcdf740f0879b14"
+other = "Passez un code de langue IETF comme en, fr ou pt-BR."
+
+["subliminal.hint.provider"]
+hash = "sha256-5c8bb1320b3531eed042419eb4623a75fd14e1d6870eb722076cd644a0f5fdda"
+other = "Choisissez un fournisseur pris en charge dans ncly describe subliminal download."
+
+["subliminal.hint.refiner"]
+hash = "sha256-542c0ce106524c550bdff1b075d5031347395bafe3069774c451f84b76bfb6c2"
+other = "Choisissez un affineur pris en charge dans ncly describe subliminal download."
+
+["subliminal.hint.age"]
+hash = "sha256-c99902bf5a21b4b70f6a942c611d8d3abca180a7c34eff207f76848d48ef47c3"
+other = "Utilisez les unités ordonnées w, d et h, comme 12h ou 1w2d."
+
+["subliminal.hint.min_score"]
+hash = "sha256-83f56f482f48ee3cc7b0265d40865e07096abd60a5930dd273f398d526034783"
+other = "Passez un entier de 0 à 100."
+
+["subliminal.hint.max_workers"]
+hash = "sha256-35230ead81127a30fc18a668226619343a5901ade1d9fccf428f4247e4b695f2"
+other = "Passez un entier de 1 à 50."
+
+["subliminal.hint.categories"]
+hash = "sha256-a66583a8ec6dfd0c68758bfb72b3983ee27a956b80bb654aa409595df2482633"
+other = "Utilisez une liste de valeurs uniques séparées par des virgules parmi hi, fo et n."
+
+["subliminal.hint.subtitle_format"]
+hash = "sha256-d0bd845fb2a86ce35b1e8dd219357038a490f3d4700d2b5f876ec122d9e2d906"
+other = "Choisissez une des valeurs suivantes : srt, ass, ssa, microdvd, mpl2, tmp ou vtt."
+
+["subliminal.hint.language_format"]
+hash = "sha256-03568f28be85ec8499a2431bcd3e56d23e90a2f1bf8f786c83dd61099a5d7fab"
+other = "Choisissez une des valeurs suivantes : alpha2, alpha3, alpha3b, alpha3t ou name."
+
+["subliminal.hint.use_absolute_path"]
+hash = "sha256-28543126abb874324c8fcd6bef2202ed8554b4e036d1de5d2c98a413c0e018e3"
+other = "Choisissez une des valeurs suivantes : fallback, always ou never."
+
+["subliminal.hint.name"]
+hash = "sha256-d4636ca39f2a379deb0c1a51fdfe0a2f11eb40611b3754c339a09462898115ff"
+other = "Passez un nom fixe ou une ou plusieurs substitutions s/pattern/replacement/[gi]."
+
+["subliminal.hint.logfile"]
+hash = "sha256-21b78ba290597bada76a9def7ead526ea72f2c1a3efe76be9ff4d6585ef27c31"
+other = "Passez le chemin d'un fichier ordinaire dans un dossier existant."
+
+["subliminal.hint.logfile_alias"]
+hash = "sha256-a0509ca6500a04c3f26a727650ff5898179b297f36e01f93f67406a3f6b0a389"
+other = "Choisissez un chemin de fichier journal distinct des entrées vidéo et des fichiers de configuration."
+
+["subliminal.hint.logfile_level"]
+hash = "sha256-5e00cbdaa84115b14ff861dc1aac51c489d05f14c0aecb0d4edae3d3026d3cf8"
+other = "Choisissez une des valeurs suivantes : DEBUG, INFO, WARNING, ERROR ou CRITICAL."
+
+["subliminal.hint.metadata_provider"]
+hash = "sha256-d90666f8ecfd39884ec9b1811f6ba393c01edae27d79b736ac525aaba5969b62"
+other = "Choisissez une des valeurs suivantes : mediainfo, ffmpeg, mkvmerge ou enzyme."
+
+["subliminal.hint.url"]
+hash = "sha256-8cc3daf20408b2f0da1e054b6c2098dd535739fdefefeb81a7440afea11c4bf7"
+other = "Passez une URL http:// ou https://."
+
+["subliminal.hint.non_negative"]
+hash = "sha256-6f53f4e66d6b60aa94bf6030d14eece2ce671e96b9dc02dbb1f0031e2e068ed8"
+other = "Passez un entier supérieur ou égal à 0."
+
+["subliminal.hint.timeout"]
+hash = "sha256-262c97bbc041de18d4c097a05ea45b4a1ea0dc0b2ca10abd847a5402f5717a32"
+other = "Passez une durée positive jusqu'à 1h, comme 90s ou 5m."
+
+["subliminal.hint.cache_dir"]
+hash = "sha256-d8f123359574f031e72f3a81eb6044c79d462d17f1f8bcbbf08ff51bfab39783"
+other = "Passez le chemin d'un dossier accessible en écriture dont le dossier parent existe."
+
+["subliminal.hint.cache_symlink"]
+hash = "sha256-dd758e4a0c283259905ca168edc3e867fd79a78c025e8cd0223287fa48889778"
+other = "Supprimez les entrées subliminal.dbm en lien symbolique du dossier de cache avant d'exécuter."
+
+["subliminal.hint.paths"]
+hash = "sha256-d4628a6eb2985432a5f63cf6284459eec8f8783cc4caf8120546edc52e7b11c2"
+other = "Passez un ou plusieurs fichiers vidéo, dossiers existants ou noms de vidéos."
+
+["subliminal.hint.broken_symlink"]
+hash = "sha256-b9a25fa4eb503733c4ff5623c76b79834b8a5f37f6be1594fe91cd6507cfa189"
+other = "Corrigez ou supprimez le lien symbolique brisé avant d'exécuter subliminal."
+
+["subliminal.hint.input_type"]
+hash = "sha256-2647a0571cc1813f7a1bff7016d9658a5876a72e6f43f88d7d636e7c019164d8"
+other = "Passez uniquement des fichiers ordinaires ou des dossiers."
+
+["subliminal.hint.symlink_alias"]
+hash = "sha256-55a7884d7ddc91ca990ea723bebe53163ba585d064fc3e684256b20a0ab85be7"
+other = "Supprimez dans le dossier de sous-titres les liens symboliques qui pointent vers des fichiers d'entrée ou de configuration."
+
+["subliminal.error.invalid_language"]
+hash = "sha256-57477936bd0ae48a7cb592ae9674721fbbbda82f09c37f3db9f0f8c1ce85f615"
+other = "Langue de sous-titres invalide : {{.Detail}}"
+
+["subliminal.hint.invalid_language"]
+hash = "sha256-84f7b9e9bc282e296abe8af588cddc42e0044227a62929b3bf77fcd48614f3fb"
+other = "Passez un code de langue IETF valide comme en, fr, es ou pt-BR."
+
+["subliminal.error.invalid_encoding"]
+hash = "sha256-4e81ec82b6a48fc73f52f3c55b4a39dd9cb0db58f05821c319deaa0d9fb15808"
+other = "Encodage de sous-titres inconnu : {{.Detail}}"
+
+["subliminal.hint.invalid_encoding"]
+hash = "sha256-9ea3a2dee7bcfe40852eb961251392bb2f7050eb0e056ea88bed3d0bb4007098"
+other = "Passez un nom de codec Python valide comme utf-8 ou latin-1, ou une chaîne vide pour conserver l'encodage d'origine."
+
+["subliminal.error.config_invalid"]
+hash = "sha256-7029d83186f602f0a31f259a125cbcae6e95399e31c0de3de97a0d897e18d55c"
+other = "Le fichier de configuration subliminal est invalide : {{.Detail}}"
+
+["subliminal.error.config_home_dir"]
+hash = "sha256-9e4ceddbaf116e9e3ef919588ccec770aec471cd7660ac09f9a79d71766f9aec"
+other = "Impossible de résoudre le dossier personnel pour la configuration subliminal {{.Path}} : {{.Detail}}"
+
+["subliminal.error.config_not_found"]
+hash = "sha256-fee91ed287a4aebf1dd74ac70215b9bb12800c1257f8cc96b2123d5dc6c3fe9f"
+other = "Le fichier de configuration subliminal {{.Path}} n'existe pas."
+
+["subliminal.error.config_permission"]
+hash = "sha256-3f2e850540281fb2d00e52d3cd165801efcade39717bb25c2d8d936208109c62"
+other = "Permission refusée lors de la lecture du fichier de configuration subliminal {{.Path}}."
+
+["subliminal.error.config_read_failed"]
+hash = "sha256-5d7119fff2ad1680b6a2633d63f6ff9dc7f50288a24cba0ba1f4e12ce61def09"
+other = "Impossible de lire le fichier de configuration subliminal {{.Path}} : {{.Detail}}"
+
+["subliminal.error.config_not_regular"]
+hash = "sha256-41b93f850f4457fdba68e9eb53ff571ca68114d5a5aabc3edb09d6f5304425cd"
+other = "Le chemin de configuration subliminal {{.Path}} doit être un fichier ordinaire."
+
+["subliminal.error.config_toml_invalid"]
+hash = "sha256-676173fd04bba9ca517df43c6af62641da440f591d41bf88c14d11acea11b22b"
+other = "Le fichier de configuration subliminal {{.Path}} contient du TOML invalide : {{.Detail}}"
+
+["subliminal.error.config_section_table"]
+hash = "sha256-3221d912e49a6ce5365f97a8556c9dd6ae06b7a575ca9c4c42ea1c526c2659ca"
+other = "Configuration subliminal {{.Path}} : la section {{.Key}} doit être une table."
+
+["subliminal.error.config_section_unsupported"]
+hash = "sha256-5dfd18b392279f08ea77cb0030772fc5fd6b6cb0f8112098078ecf5b9a4ada90"
+other = "Configuration subliminal {{.Path}} : section non prise en charge {{.Key}}."
+
+["subliminal.error.config_key_unsupported"]
+hash = "sha256-8eb0a8ac46db68b8184fac3104916f4cd8b747b2f4543356253e7a2cbf6f50c6"
+other = "Configuration subliminal {{.Path}} : clé non prise en charge {{.Key}}."
+
+["subliminal.error.config_key_string"]
+hash = "sha256-f6bd830c85ae9014a517af7c83d291ea7d43ef8a906873e30a8f067db6695206"
+other = "Configuration subliminal {{.Path}} : {{.Key}} doit être une chaîne."
+
+["subliminal.error.config_key_bool"]
+hash = "sha256-f1a17c2ae744257c16d648616f2a2b15e1d0bff1b32a5f78b131892caa1a7031"
+other = "Configuration subliminal {{.Path}} : {{.Key}} doit être un booléen."
+
+["subliminal.error.config_key_int"]
+hash = "sha256-2a8a19e3fbddf0c4456ca45db6f1767cc9c225f66ba1682ea5793ee32c3e39ac"
+other = "Configuration subliminal {{.Path}} : {{.Key}} doit être un entier."
+
+["subliminal.error.config_key_string_list"]
+hash = "sha256-9c1a3db17de59d3aa69c779982490c684c2b69f291c741e57677a5cffd96d346"
+other = "Configuration subliminal {{.Path}} : {{.Key}} doit être une chaîne ou un tableau de chaînes."
+
+["subliminal.error.config_key_string_entries"]
+hash = "sha256-a5b3e3e426aa512c1a4e03374aed30e1fd10958cedc5f44abd1e83dea62d7291"
+other = "Configuration subliminal {{.Path}} : les entrées de {{.Key}} doivent être des chaînes."
+
+["subliminal.error.config_key_invalid"]
+hash = "sha256-1584269603ba48eaefc0aa98c3b1895b91183a42b94e0782d89c6209d74a8eb4"
+other = "Configuration subliminal {{.Path}} : valeur invalide pour {{.Key}}."
+
+["subliminal.error.config_min_score_range"]
+hash = "sha256-3d93d5090f35c0f12732a7f1a8b4b019da8bf7d7840016264efca3750bb86742"
+other = "Configuration subliminal {{.Path}} : download.min_score doit être compris entre 0 et 100."
+
+["subliminal.error.config_max_workers_range"]
+hash = "sha256-ca9e1cba5ec9a6598ae0f3179c0b9b165bcf1b34938fc67bdbaeb28d3281dfb9"
+other = "Configuration subliminal {{.Path}} : download.max_workers doit être compris entre 1 et 50."
+
+["subliminal.error.config_verbose_non_negative"]
+hash = "sha256-8a007c07fcf873541c04fc099d3b59bddcb270dced67b79aca5604210965fe17"
+other = "Configuration subliminal {{.Path}} : download.verbose doit être supérieur ou égal à 0."
+
+["subliminal.hint.config_invalid"]
+hash = "sha256-4f2d7d2b9dcd8186e97f246c55bd303feeb097474fe0299ef879c4e1ce6df794"
+other = "Corrigez la syntaxe TOML, les noms de sections et les clés dans le fichier de configuration."
+
+["subliminal.error.directory_not_found"]
+hash = "sha256-124b8e16816593792dd83438b8c67db53455406673f5496c35a2b0610eb3c168"
+other = "Le dossier de sortie des sous-titres n'existe pas : {{.Detail}}"
+
+["subliminal.hint.directory_not_found"]
+hash = "sha256-500fb321165e8fa5ad32b713c6fefb74d23bffb3c618adf53614ae09b048d90c"
+other = "Créez d'abord le dossier ou passez un dossier existant avec --directory."
+
+["subliminal.error.video_error"]
+hash = "sha256-a914b5c81b78524e9d39e329517b647b03c963fe6e1bbd423a971794bf434495"
+other = "Subliminal n'a pas pu traiter {{.Path}}."
+
+["subliminal.hint.video_error"]
+hash = "sha256-84eb3c18d0ae00afd372ee7f02ad7f5f2dea884238d223f0518bdeae91de59b8"
+other = "Utilisez un fichier vidéo pris en charge ou indiquez un titre plus clair avec --name."
+
+["subliminal.error.provider_failed"]
+hash = "sha256-372b27b5e8d8a874b74a8581f180b178cf109d93508770344b447d4f37e5d5e6"
+other = "Les fournisseurs de sous-titres ont échoué sans retourner de sous-titres : {{.Providers}}."
+
+["subliminal.hint.provider_failed"]
+hash = "sha256-65a474e2bcb6bc244279b5d15c3b53e1d1db1003bbba6f9adae3e63862947436"
+other = "Vérifiez l'accès réseau et les identifiants dans --config, ou essayez un autre fournisseur avec --provider."
+
+["subliminal.error.batch_failed"]
+hash = "sha256-10a1ad6b802843aa50a2c35f29ba0dd617dd19069c3b07504e95d3e834a8aebc"
+other = "Un ou plusieurs chemins vidéo ont échoué pendant le téléchargement des sous-titres."
+
+["subliminal.hint.batch_failed"]
+hash = "sha256-08a611f207e1931e4f5be71110d7afdc15ffd8c0b36ad1da79513a1462989fde"
+other = "Inspectez chaque entrée en échec dans results et corrigez son chemin ou le remplacement --name."
+
+["subliminal.error.runtime"]
+hash = "sha256-f3579301d495592e6bb90b5a987f84fa9766a8ab1eba968dcb030f12957889be"
+other = "Subliminal n'a pas pu terminer l'opération."
+
+["subliminal.error.runtime_detail"]
+hash = "sha256-7037f75df4867d88a2006f1eb93c90c75eee7d310e8189b9db14918662836452"
+other = "Subliminal a échoué : {{.Detail}}"
+
+["subliminal.error.runtime_exit"]
+hash = "sha256-f84ff919799ad6247feb55d99e3476c2b11cd29250fe0d4b97b845ec93330ad7"
+other = "Subliminal s'est terminé avec le code {{.Exit}}."
+
+["subliminal.error.runtime_preflight_cache"]
+hash = "sha256-1d12f95a10dc73152db789535f969a7c724f41c4a8b6a1597b129187b58ea7c0"
+other = "Impossible de créer un dossier de cache temporaire pour la validation préalable."
+
+["subliminal.error.runtime_start"]
+hash = "sha256-2bfdaad20ccec66a5f57e81b6d9d6cf6130aa5804d04ff06552cb0d04bac356e"
+other = "Impossible de démarrer subliminal."
+
+["subliminal.error.runtime_timeout"]
+hash = "sha256-87a2d4a6ad9992a4a71e19776d7da0ce73e6dd97c683f629a76887bf219fac96"
+other = "Le délai maximal de Subliminal a été dépassé."
+
+["subliminal.error.runtime_stdout_limit"]
+hash = "sha256-1e7a14bd7a18dc802647c4a495590f409b8b935c72adb659474eec3e3767e0c0"
+other = "La sortie stdout de Subliminal a dépassé la limite configurée."
+
+["subliminal.error.runtime_default_cache_dir"]
+hash = "sha256-60c9836efd8dde020972ab27eba4f44e2c4346f8bfa7710d63ec7e8f31e702c8"
+other = "Impossible de déterminer le dossier de cache subliminal par défaut."
+
+["subliminal.error.runtime_cache_remains"]
+hash = "sha256-5c2b89af91ee1ae2af7951cbb845075100d306b8e5a752b05e04256174d01ea3"
+other = "Des fichiers de cache subliminal subsistent après le nettoyage."
+
+["subliminal.error.runtime_cache_inspect"]
+hash = "sha256-a689558922d68f474db3414174a3fe48eb6547c013e81103273b0f14b4835cc9"
+other = "Impossible d'inspecter un fichier de cache subliminal."
+
+["subliminal.error.runtime_cache_read_after"]
+hash = "sha256-47af26593689097c62b675685f919433b480819aaa93137f661c1cec264306e8"
+other = "Impossible de lire le dossier de cache subliminal après le nettoyage."
+
+["subliminal.error.runtime_cache_leftover_inspect"]
+hash = "sha256-3a806e27ac377fa05580beb6e55d5494eb2781bf14957415f21fd305b26c55f6"
+other = "Impossible d'inspecter un fichier de cache subliminal résiduel."
+
+["subliminal.error.runtime_cache_non_regular"]
+hash = "sha256-56599a473e2f0bf0aad863e2f75ee4d82d8c4769d91f19ee2487fcdf7190854b"
+other = "Refus de supprimer une entrée non ordinaire du cache subliminal."
+
+["subliminal.error.runtime_cache_remove"]
+hash = "sha256-e2b4d2fea057b5d1fea6cbfb4df72cc7f8b38797a1d5153cdcf319f656be113c"
+other = "Impossible de supprimer un fichier de cache subliminal résiduel."
+
+["subliminal.error.runtime_cache_output"]
+hash = "sha256-54a258429e9dbefa31e402979e6e3d0014a8904a27a6ca5e1d3515729b60ab00"
+other = "Subliminal a retourné une sortie inattendue lors du nettoyage du cache."
+
+["subliminal.error.runtime_collection_summary"]
+hash = "sha256-b6cfb2470d397301ac691cfa165d736d203adb7cf70d47dbcafd8da4ac4df7b8"
+other = "La sortie de Subliminal ne contenait pas le résumé de collecte."
+
+["subliminal.error.runtime_subtitle_before_video"]
+hash = "sha256-40eea6a46f20ef5540977b78fd1812a189efbdaf92a48ca38d8d520e10ceb3be"
+other = "Subliminal a affiché une ligne de sous-titre avant son en-tête vidéo."
+
+["subliminal.error.runtime_unexpected_download"]
+hash = "sha256-855b554cadb6cc9ca6e738ba5b21f892df2aee534f4c00143d04bfa24f5399e0"
+other = "Subliminal a retourné une sortie de téléchargement inattendue : {{.Detail}}"
+
+["subliminal.error.runtime_no_saved_subtitle"]
+hash = "sha256-2803f8bf8692ff13c53163c69c1137ee5cb6366e0f78007a36330268270c43e2"
+other = "Subliminal a signalé des téléchargements, mais n'a enregistré aucun fichier de sous-titres."
+
+["subliminal.hint.runtime"]
+hash = "sha256-63a1354d3225ceceeb9bb79aa64037b43c390ad1c58788b31d804b52694b995e"
+other = "Vérifiez les entrées, l'accès réseau et le fichier de configuration, ou passez --logfile à download pour capturer les journaux de subliminal."

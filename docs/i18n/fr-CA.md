@@ -120,3 +120,23 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | sidecar | `fichier compagnon` | Sibling subtitle or metadata file |
 | transcript | `transcription` | Avoid `transcript`, a school record in fr-CA |
 | page | `page` | Feminine; cognate |
+| shorthand | `forme courte` | Short option such as `-g` |
+| handler | `gestionnaire` | Go handler for a command |
+| worker | `exécutant` | Embedded provider script |
+| pass | `réussi` | Doctor and status check label |
+| warn | `avert.` | Compact status check label |
+| fail | `échec` | Status check and auth status label |
+| pending | `en attente` | Dry-run pending check label |
+| frontmatter | `en-tête YAML` | YAML header of `SKILL.md` |
+| cookie | `témoin` | Browser cookie, OQLF term |
+| batch | `lot` | Group of items in one call |
+| symlink | `lien symbolique` | Symbolic link |
+| logfile | `fichier journal` | Distinct from `record` (`enregistrement`) |
+| dictionary | `dictionnaire` | Zstandard dictionary; verb `entraîner` |
+| benchmark | `test de performance` | Zstandard benchmark |
+| dots per inch | `points par pouce` | DPI in Ghostscript |
+| layer | `couche` | AVIF and Editly layers |
+| clip | `clip` | Editly video, image, or title clip |
+| shader | `shader` | Editly transition shader |
+| subtitle provider | `fournisseur de sous-titres` | External service, distinct from Nicely `provider` |
+| refiner | `affineur` | Subliminal metadata refiner; verb `affiner` |
