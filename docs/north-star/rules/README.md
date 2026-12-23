@@ -48,6 +48,7 @@ At 7f3ae60e, `ledger_history.go` enforced rules that no row named until b3dc8b48
 | [providerrepo/scenario.go](../../../sdk/providerrepo/scenario.go) | Runs one scenario for `just scenario` |
 | [providerrepo/spec.go](../../../sdk/providerrepo/spec.go) | Reads spec lines and accepted limits for the kit and finish |
 | [providerrepo/update.go](../../../sdk/providerrepo/update.go) | Runs `just update` |
+| [providertest/confirmations.go](../../../sdk/providertest/confirmations.go) | Gives the confirmation tests of core and the providers each local answer to type |
 | [providertest/install.go](../../../sdk/providertest/install.go) | Installs the built provider into the scratch folders of the kit |
 
 [n2]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/analysis/N2-prose-triage.md
