@@ -60,7 +60,7 @@ Required CLDR forms: `one`, `other`. Turkish has no `many` form.
 | provider | `sağlayıcı` | |
 | domain | `alan` | Keep technical sense distinct from DNS |
 | slug | `slug` | Nicely machine identifier |
-| manifest | `bildirim` | Or `manifest` |
+| manifest | `manifest` | Not `bildirim`, which reads as a notification; write `manifest dosyası` before a suffix |
 | bundled | `yerleşik` | As in `ncly ile yerleşik` |
 | skill | `beceri` | Keep `ncly skill` untranslated |
 | usage | `kullanım` | Heading: `KULLANIM` |
@@ -120,3 +120,46 @@ Required CLDR forms: `one`, `other`. Turkish has no `many` form.
 | sidecar | `eşlikçi dosya` | Sibling subtitle or metadata file |
 | transcript | `döküm` | Speech-to-text transcript |
 | page | `sayfa` | |
+
+## Additional terms
+
+These recurring decisions keep core, the SDK, and providers consistent.
+Place `%` before percentages (`%50`).
+
+| English | `tr` | Note |
+|---|---|---|
+| folder, directory | `dizin` | Distinct from numeric `indis` |
+| index | `indis` | Numeric index; distinct from `dizin` |
+| terminal | `terminal` | Standard Turkish CLI term |
+| pipe | `pipe bağlantısı` | Shell pipe; `boru hattı` is a pipeline |
+| handler | `işleyici` | Go command handler |
+| worker | `yardımcı betik` | Embedded helper script |
+| probe | `sürüm sorgusu` | Short: `sorgu` |
+| shorthand | `kısa biçim` | Single-letter CLI flag |
+| flag group | `seçenek grubu` | Mutually related CLI flags |
+| bit flag | `bayrak` | Numeric or CPU bit flag; keep `seçenek` for CLI flags |
+| component | `bileşen` | Doctor component |
+| pass / warn / fail / pending | `geçti` / `uyarı` / `başarısız` / `bekliyor` | Status labels |
+| frontmatter | `ön bilgi` | YAML frontmatter block |
+| media | `medya` | Distinct from `ortam` for environment |
+| segment | `kesit` | Distinct from `bölüm` for chapter |
+| trim | `kesmek` | Time cut; distinct from `kırpmak` for spatial crop |
+| crop | `kırpmak` | Spatial image or video crop |
+| scale | `ölçeklemek` | Resize video or image |
+| mux / muxer / demuxer | `çoklamak` / `çoklayıcı` / `ayırıcı` | Stream packaging |
+| disposition | `akış niteliği` | FFmpeg stream disposition |
+| timeline | `zaman çizelgesi` | Video edit timeline |
+| specification (spec) | `tanım` | Declarative edit spec |
+| layer | `katman` | Image or video composition layer |
+| transition | `geçiş` | Clip transition |
+| shader | `gölgelendirici` | Transition shader |
+| tune | `ince ayar` | Encoder content tune |
+| passthrough | `doğrudan aktarım` | Codec or metadata passthrough |
+| playlist | `oynatma listesi` | Media playlist |
+| refiner | `iyileştirici` | Subtitle metadata refiner |
+| linearization | `doğrusallaştırma` | Fast web PDF layout |
+| cross-reference | `çapraz başvuru` | PDF xref table |
+| annotation | `ek açıklama` | PDF annotation |
+| flatten | `düzleştirmek` | Flatten annotations or rotation |
+| dictionary | `sözlük` | Zstandard compression dictionary |
+| benchmark | `kıyaslama` | Performance benchmark |

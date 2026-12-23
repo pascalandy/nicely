@@ -1,0 +1,75 @@
+["lame.summary"]
+hash = "sha256-41073ffb5fc64bb75e748ba4dc1e0f6ef9f33b8b8e503c06948ad6fbcca4f882"
+other = "LAME ile yerel ses dosyalarını kodlar ve kodunu çözer"
+
+["lame.encode"]
+hash = "sha256-0092a5e3dc41d546fbcdf76ab8cf8597ebcef0636666e576e5634385fcec29de"
+other = "Yerel bir ses dosyasını MP3 biçimine kodlar"
+
+["lame.decode"]
+hash = "sha256-4946c522a65803313278e81bd5625f9dcec47158bab7fa84973d25e81ee301fe"
+other = "Yerel bir MP3 dosyasının kodunu WAV biçimine çözer"
+
+["lame.genres"]
+hash = "sha256-f0acae32c3435a472f08a2a4abb5e4d8897f249209cb6c738abe664fab212582"
+other = "LAME tarafından desteklenen ID3 müzik türlerini listeler"
+
+["lame.input"]
+hash = "sha256-849793a85dd7d99819f16e8773a2028bd255945859686da8c47b2904c31f7450"
+other = "Yerel bir ses dosyasının yolu"
+
+["lame.output"]
+hash = "sha256-46f19f66cf2e475d618413c74ebc9fc9d3776db7d8fd901c4500143590b0c427"
+other = "Yeni ses dosyasının yolu"
+
+["lame.quality"]
+hash = "sha256-005113165a857e8f3b7bed35861d1a72919a69814854576dd764e4cbddb78505"
+other = "0 (en yüksek) ile 9.999 (en küçük) arasında değişken bit hızı kalitesi"
+
+["lame.bitrate"]
+hash = "sha256-965b42de2c30f6342b1ad6213c81196e220c51d94bb6efc85766b17577885407"
+other = "Saniye başına kilobit cinsinden sabit bit hızı"
+
+["lame.force"]
+hash = "sha256-52212a387b51fec8d6fbdd13274b14fb7fc9ff475f30fd288b862d379db15c80"
+other = "Mevcut bir normal çıktı dosyasını değiştirir"
+
+["lame.error.conflict"]
+hash = "sha256-704c692b99b0f5f229190a949a6703db8249d87dee8012445bd3577a7063a242"
+other = "Çıktı zaten var veya değişti: {{.Path}}."
+
+["lame.hint.conflict"]
+hash = "sha256-45d06b651f5baffa38630ba59c9bf9897bd95589e2a9ee72572248e6959e22ea"
+other = "Başka bir çıktı yolu seçin veya değiştirmek için --force geçirin."
+
+["lame.error.invalid"]
+hash = "sha256-82c11886db0db6fbb4a3451c342d5ff4675069465859081aad1a8ad7fd6bcf1b"
+other = "Girdi, çıktı veya kodlama parametreleri geçersiz."
+
+["lame.error.media"]
+hash = "sha256-18c51e21d1559f81885dc9b063baa45581e7dd9d941314c95d0df1a0fb9f5f79"
+other = "LAME {{.Path}} konumundaki girdi medyasını okuyamadı."
+
+["lame.hint.media"]
+hash = "sha256-6747588b1e061efd6c97ee3c4ae8f228398ca0c4462c61a14e2ec85fdba93727"
+other = "Desteklenen bir ses dosyası seçin ve hasarlı olmadığını doğrulayın."
+
+["lame.hint.invalid"]
+hash = "sha256-0867868fc3ee117ce67c3fdfc379cffd5b4c0476aed82a6cea9a001c5bbad57c"
+other = "Ayrı normal girdi ve çıktı yolları ile geçerli LAME parametre değerleri kullanın."
+
+["lame.error.runtime"]
+hash = "sha256-076de8f537fb14eec68452fc7b5f6c3b767340f5ba0939ea2f13e16853cc10e2"
+other = "LAME işlemi tamamlayamadı."
+
+["lame.hint.runtime"]
+hash = "sha256-da6013909efe1a71c9378c5060a7439d06b69cc4f0937a254eaccabc8d71d614"
+other = "Girdinin desteklendiğini ve çıktı dizininin yazılabilir olduğunu denetleyin."
+
+["lame.text.done"]
+hash = "sha256-0b4633bd93824c5e9a3790d510cc79af88c5ee00f456117f77dcc7668a0effd3"
+other = "{{.Output}} yazıldı ({{.Size}})."
+
+["lame.text.genres"]
+hash = "sha256-3031506d7a0c8f46d789cc87ed3e5574c43249acd442d34655882f22da699d0d"
+other = "LAME destekli ID3 müzik türü listesi"
