@@ -208,3 +208,64 @@ func TestParseGenreListInvariants(t *testing.T) {
 		})
 	}
 }
+
+func TestParseMP3XingNonLAMEGapless(t *testing.T) {
+	// MPEG-1 Layer III 44100 Hz mono 128 kbps -> frameSize = 417 bytes, sideInfo = 17 bytes.
+	const frameSize = 417
+	const audioFrames = 40
+	const delay = 576
+	const pad = 1404
+	totalSize := (audioFrames + 1) * frameSize
+	data := make([]byte, totalSize)
+	for i := range audioFrames + 1 {
+		off := i * frameSize
+		data[off] = 0xff
+		data[off+1] = 0xfb // MPEG-1 (ver=3), Layer III (layer=1), no CRC
+		data[off+2] = 0x90 // 128 kbps (idx=9), 44100 Hz (idx=0), no pad
+		data[off+3] = 0xc0 // mono (mode=3)
+	}
+	xp := 4 + 17
+	copy(data[xp:xp+4], "Info")
+	binary.BigEndian.PutUint32(data[xp+4:xp+8], 0x0f) // frames + bytes + TOC + vbr scale
+	binary.BigEndian.PutUint32(data[xp+8:xp+12], audioFrames)
+	binary.BigEndian.PutUint32(data[xp+12:xp+16], uint32(totalSize))
+	ext := xp + 8 + 4 + 4 + 100 + 4
+	copy(data[ext:ext+9], "Lavc63.24")
+	data[ext+21] = byte(delay >> 4)
+	data[ext+22] = byte(((delay & 0xf) << 4) | (pad >> 8))
+	data[ext+23] = byte(pad & 0xff)
+
+	dir := t.TempDir()
+	mp3Path := filepath.Join(dir, "ffmpeg.mp3")
+	if err := os.WriteFile(mp3Path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	info, err := ParseMP3File(mp3Path)
+	if err != nil {
+		t.Fatalf("ParseMP3File failed: %v", err)
+	}
+	if !info.HasGapless || info.ExactDecodedSamples != 44100 {
+		t.Fatalf("expected HasGapless=true ExactDecodedSamples=44100, got %+v", info)
+	}
+	// VerifyDecodedWAV accepts 44100-sample WAV and rejects truncated 40000-sample WAV.
+	okWAV := makeWAV(44100)
+	binary.LittleEndian.PutUint32(okWAV[24:28], 44100)
+	binary.LittleEndian.PutUint32(okWAV[28:32], 88200)
+	okPath := filepath.Join(dir, "ok.wav")
+	if err := os.WriteFile(okPath, okWAV, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := VerifyDecodedWAV(okPath, info); err != nil {
+		t.Fatalf("VerifyDecodedWAV rejected valid Lavc decode: %v", err)
+	}
+	shortWAV := makeWAV(40000)
+	binary.LittleEndian.PutUint32(shortWAV[24:28], 44100)
+	binary.LittleEndian.PutUint32(shortWAV[28:32], 88200)
+	shortPath := filepath.Join(dir, "short.wav")
+	if err := os.WriteFile(shortPath, shortWAV, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := VerifyDecodedWAV(shortPath, info); err == nil {
+		t.Fatal("VerifyDecodedWAV accepted truncated Lavc decode")
+	}
+}

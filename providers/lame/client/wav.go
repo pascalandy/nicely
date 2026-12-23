@@ -154,9 +154,9 @@ func VerifyDecodedWAV(stagePath string, inMP3 MP3Info) error {
 	if wav.SampleRate != inMP3.SampleRate || wav.Channels != inMP3.Channels {
 		return fmt.Errorf("decoded WAV format does not match input MP3")
 	}
-	if inMP3.HasLameGapless {
+	if inMP3.HasGapless {
 		if wav.TotalSamples != inMP3.ExactDecodedSamples {
-			return fmt.Errorf("decoded WAV samples %d do not match LAME gapless count %d", wav.TotalSamples, inMP3.ExactDecodedSamples)
+			return fmt.Errorf("decoded WAV samples %d do not match gapless count %d", wav.TotalSamples, inMP3.ExactDecodedSamples)
 		}
 		return nil
 	}

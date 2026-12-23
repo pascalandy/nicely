@@ -1,20 +1,22 @@
 package client
 
 import (
-	"bytes"
 	"encoding/binary"
 	"fmt"
 	"os"
 )
 
-// MP3Info holds verified MPEG Layer III frame and optional Xing/LAME metadata.
+const lameDecoderDelay = 529
+
+// MP3Info holds verified MPEG Layer III frame and optional Xing/Info gapless metadata.
 type MP3Info struct {
 	SampleRate          int
 	Channels            int
 	SamplesPerFrame     int
 	AudioFrames         int
 	HasXing             bool
-	HasLameGapless      bool
+	HasGapless          bool
+	ExactEncodedSamples uint64
 	ExactDecodedSamples uint64
 }
 
@@ -121,10 +123,16 @@ func ParseMP3File(path string) (MP3Info, error) {
 				if flags&2 != 0 && p+4 <= off+frameSize {
 					xingBytes = int(binary.BigEndian.Uint32(data[p : p+4]))
 					hasXingByt = true
+					p += 4
 				}
-				frame := data[off : off+frameSize]
-				if idx := bytes.Index(frame, []byte("LAME")); idx >= 0 && idx+24 <= len(frame) {
-					d0, d1, d2 := int(frame[idx+21]), int(frame[idx+22]), int(frame[idx+23])
+				if flags&4 != 0 && p+100 <= off+frameSize {
+					p += 100
+				}
+				if flags&8 != 0 && p+4 <= off+frameSize {
+					p += 4
+				}
+				if p+24 <= off+frameSize && data[p] >= 0x20 && data[p] <= 0x7e {
+					d0, d1, d2 := int(data[p+21]), int(data[p+22]), int(data[p+23])
 					delay = (d0 << 4) | (d1 >> 4)
 					pad = ((d1 & 0x0f) << 8) | d2
 					hasGapless = true
@@ -157,9 +165,14 @@ func ParseMP3File(path string) (MP3Info, error) {
 		HasXing:         hasXing,
 	}
 	totalSamples := uint64(audioFrames) * uint64(firstSPF)
-	if hasGapless && uint64(delay+pad) < totalSamples {
-		out.HasLameGapless = true
-		out.ExactDecodedSamples = totalSamples - uint64(delay+pad)
+	if hasGapless {
+		decSkip := uint64(delay + max(pad, lameDecoderDelay))
+		encSkip := uint64(delay + pad)
+		if decSkip < totalSamples && encSkip < totalSamples {
+			out.HasGapless = true
+			out.ExactEncodedSamples = totalSamples - encSkip
+			out.ExactDecodedSamples = totalSamples - decSkip
+		}
 	}
 	return out, nil
 }
@@ -179,13 +192,13 @@ func VerifyEncodedMP3(stagePath string, inputWAV *WAVInfo) error {
 		if resampled {
 			expected = (inputWAV.TotalSamples*uint64(mp3.SampleRate) + uint64(inputWAV.SampleRate)/2) / uint64(inputWAV.SampleRate)
 		}
-		if mp3.HasLameGapless {
-			diff := mp3.ExactDecodedSamples - expected
-			if expected > mp3.ExactDecodedSamples {
-				diff = expected - mp3.ExactDecodedSamples
+		if mp3.HasGapless {
+			diff := mp3.ExactEncodedSamples - expected
+			if expected > mp3.ExactEncodedSamples {
+				diff = expected - mp3.ExactEncodedSamples
 			}
 			if (!resampled && diff != 0) || (resampled && diff > 64) {
-				return fmt.Errorf("encoded MP3 samples %d do not match input WAV %d", mp3.ExactDecodedSamples, expected)
+				return fmt.Errorf("encoded MP3 samples %d do not match input WAV %d", mp3.ExactEncodedSamples, expected)
 			}
 		} else if uint64(mp3.AudioFrames)*uint64(mp3.SamplesPerFrame) < expected {
 			return fmt.Errorf("encoded MP3 frame capacity is shorter than input WAV")
