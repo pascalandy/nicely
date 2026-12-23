@@ -16,5 +16,6 @@ func TestCatalogText(t *testing.T) {
 	analysistest.Run(t, root, Analyzer,
 		"./sdk/analysis/catalogtext/testdata/cases/client",
 		"./sdk/analysis/catalogtext/testdata/cases/provider",
+		"./sdk/analysis/catalogtext/testdata/cases/display",
 	)
 }

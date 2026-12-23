@@ -15,6 +15,7 @@ type fieldArgKey struct {
 // collectHumanStreams seeds human output streams and propagates them through
 // local aliases, struct fields, caller arguments, and callback fields.
 func (st *state) collectHumanStreams() {
+	st.seedDisplayWriters()
 	fieldArgs := map[fieldArgKey]bool{}
 	for range 8 {
 		changed := false
@@ -71,6 +72,28 @@ func (st *state) collectHumanStreams() {
 	}
 }
 
+// displayPkgs hold only code that writes to a human. Their callers live in
+// other packages, so no call inside them proves that a writer is a stream.
+var displayPkgs = map[string]bool{
+	commandPkg: true,
+	tuiPkg:     true,
+	"github.com/pascalandy/nicely/sdk/analysis/catalogtext/testdata/cases/display": true,
+}
+
+// seedDisplayWriters marks each io.Writer parameter of a display package.
+func (st *state) seedDisplayWriters() {
+	if !displayPkgs[st.pass.Pkg.Path()] {
+		return
+	}
+	for _, params := range st.funcParams {
+		for _, p := range params {
+			if types.TypeString(p.Type(), nil) == "io.Writer" {
+				st.humanVars[p] = true
+			}
+		}
+	}
+}
+
 func (st *state) propagateCompositeStreams(lit *ast.CompositeLit, fieldArgs map[fieldArgKey]bool) bool {
 	typ := st.pass.TypesInfo.TypeOf(lit)
 	if typ == nil {
@@ -120,6 +143,20 @@ func (st *state) propagateCallStreams(call *ast.CallExpr, fieldArgs map[fieldArg
 		if obj := identOf(st.pass, call.Args[0]); obj != nil && !st.humanVars[obj] {
 			st.humanVars[obj] = true
 			changed = true
+		}
+	}
+	// The writer that tui.Output styles is a human stream too, as a field
+	// that a later method writes to.
+	if isPkgFunc(fn, tuiPkg, "Output") && len(call.Args) == 2 {
+		if obj := identOf(st.pass, call.Args[0]); obj != nil && !st.humanVars[obj] {
+			st.humanVars[obj] = true
+			changed = true
+		}
+		if sel, ok := ast.Unparen(call.Args[0]).(*ast.SelectorExpr); ok {
+			if fid, ok := st.selectorFieldID(sel); ok && !st.humanFields[fid] {
+				st.humanFields[fid] = true
+				changed = true
+			}
 		}
 	}
 	if fn != nil {
