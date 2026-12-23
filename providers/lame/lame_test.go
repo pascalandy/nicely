@@ -53,6 +53,15 @@ func wavFixture() []byte {
 	return b
 }
 
+func installFakeLAME(t *testing.T, script string) {
+	t.Helper()
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, "lame"), []byte("#!/bin/sh\n"+script), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+}
+
 func TestRefusesAndMissingPrerequisite(t *testing.T) {
 	dir := t.TempDir()
 	missing := provider.Call{Path: "lame encode", Args: []string{filepath.Join(dir, "missing.wav"), filepath.Join(dir, "out.mp3")}, Printer: printer(t)}
@@ -67,6 +76,47 @@ func TestRefusesAndMissingPrerequisite(t *testing.T) {
 	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
 }
 
+func TestDeclaredOwnCodesOffline(t *testing.T) {
+	m, err := contract.ParseManifest(Provider.Manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	reg := m.Registry()
+	p := printer(t)
+	dir := t.TempDir()
+	bad := filepath.Join(dir, "bad.bin")
+	if err := os.WriteFile(bad, []byte("not audio data"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	installFakeLAME(t, `if [ "$1" = "--version" ]; then echo "LAME 64bits version 4.0"; exit 0; fi
+echo "Can't init infile '$2'" >&2; exit 255`)
+
+	t.Run("LAME_INVALID_MEDIA on encode", func(t *testing.T) {
+		out := encode(t.Context(), provider.Call{
+			Path: "lame encode", Args: []string{bad, filepath.Join(dir, "out.mp3")}, JSON: true, Printer: p,
+		})
+		if v := reg.Decide(out); v.Lead != "LAME_INVALID_MEDIA" || v.Exit != contract.ExitUsage {
+			t.Fatalf("got %+v", v)
+		}
+	})
+
+	t.Run("LAME_INVALID_MEDIA on decode", func(t *testing.T) {
+		out := decode(t.Context(), provider.Call{
+			Path: "lame decode", Args: []string{bad, filepath.Join(dir, "out.wav")}, JSON: true, Printer: p,
+		})
+		if v := reg.Decide(out); v.Lead != "LAME_INVALID_MEDIA" || v.Exit != contract.ExitUsage {
+			t.Fatalf("got %+v", v)
+		}
+	})
+
+	t.Run("LAME_OUTPUT_CONFLICT maps to exit 1", func(t *testing.T) {
+		out := failure(provider.Call{Printer: p}, &client.ConflictError{Path: filepath.Join(dir, "out.mp3")})
+		if v := reg.Decide(out); v.Lead != "LAME_OUTPUT_CONFLICT" || v.Exit != contract.ExitRuntime {
+			t.Fatalf("got %+v", v)
+		}
+	})
+}
+
 func TestCancels(t *testing.T) {
 	dir := t.TempDir()
 	in := filepath.Join(dir, "sample.wav")
@@ -74,14 +124,8 @@ func TestCancels(t *testing.T) {
 		t.Fatal(err)
 	}
 	marker := filepath.Join(dir, "started")
-	bin := t.TempDir()
-	fake := filepath.Join(bin, "lame")
-	script := "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'LAME 64bits version 4.0'; exit 0; fi\n: > '" + marker + "'\nexec /bin/sleep 10\n"
-	if err := os.WriteFile(fake, []byte(script), 0o700); err != nil {
-		t.Fatal(err)
-	}
-	t.Setenv("PATH", bin)
-	manifest, err := contract.ParseManifest(Provider.Manifest, "")
+	installFakeLAME(t, "if [ \"$1\" = \"--version\" ]; then echo 'LAME 64bits version 4.0'; exit 0; fi\n: > '"+marker+"'\nexec /bin/sleep 10\n")
+	m, err := contract.ParseManifest(Provider.Manifest, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,7 +136,7 @@ func TestCancels(t *testing.T) {
 	}{{"interrupt", syscall.SIGINT, contract.Verdict{Lead: contract.Interrupted, Exit: contract.ExitInterrupted}}, {"terminate", syscall.SIGTERM, contract.Verdict{Lead: contract.Terminated, Exit: contract.ExitTerminated}}} {
 		t.Run(tc.name, func(t *testing.T) {
 			_ = os.Remove(marker)
-			providertest.Cancels(t, manifest.Registry(), providertest.CancelCase{Marker: marker, Signal: tc.signal, Want: tc.want, Paths: []string{in}}, func(ctx context.Context) contract.Outcome {
+			providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: tc.signal, Want: tc.want, Paths: []string{in}}, func(ctx context.Context) contract.Outcome {
 				call := provider.Call{Path: "lame encode", JSON: true, Printer: printer(t)}
 				_, err := (client.Client{Manifest: Provider.Manifest}).Convert(ctx, call, client.Request{Input: in, Output: filepath.Join(dir, "out-"+tc.name+".mp3")})
 				var wrapped *client.WrapError

@@ -32,6 +32,10 @@ func failure(call provider.Call, err error) contract.Outcome {
 	if errors.As(err, &wrapped) {
 		return wrapped.Outcome
 	}
+	var overwrite *client.OverwriteRequiredError
+	if errors.As(err, &overwrite) {
+		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})
+	}
 	var conflict *client.ConflictError
 	if errors.As(err, &conflict) {
 		return provider.Fail(call, "LAME_OUTPUT_CONFLICT", "lame.error.conflict", "lame.hint.conflict", fields{"Path": provider.Display(conflict.Path)})
@@ -42,7 +46,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	}
 	var invalid *client.InvalidError
 	if errors.As(err, &invalid) {
-		return provider.Fail(call, "USAGE_INVALID", "lame.error.invalid", "lame.hint.invalid", nil)
+		return provider.Fail(call, contract.UsageInvalid, "lame.error.invalid", "lame.hint.invalid", nil)
 	}
 	return provider.Fail(call, contract.Runtime, "lame.error.runtime", "lame.hint.runtime", nil)
 }
@@ -64,20 +68,24 @@ func convert(ctx context.Context, call provider.Call, decoding bool) contract.Ou
 		output = call.Args[1]
 	}
 	quality, bitrate := call.Flags["quality"], call.Flags["bitrate"]
-	res, err := (client.Client{Manifest: manifest}).Convert(ctx, call, client.Request{Input: input, Output: output, Decode: decoding, Quality: quality, Bitrate: bitrate, DryRun: call.Flags["dry-run"] == "true", Force: call.Flags["force"] == "true"})
-	var occupied *client.ConflictError
-	if errors.As(err, &occupied) && call.Flags["dry-run"] != "true" && call.Flags["force"] != "true" {
+	dryRun := call.Flags["dry-run"] == "true"
+	force := call.Flags["force"] == "true"
+	req := client.Request{Input: input, Output: output, Decode: decoding, Quality: quality, Bitrate: bitrate, DryRun: dryRun, Force: force}
+	res, err := (client.Client{Manifest: manifest}).Convert(ctx, call, req)
+	var occupied *client.OverwriteRequiredError
+	if errors.As(err, &occupied) && !dryRun && !force {
 		confirmed, denied := provider.ConfirmOverwrite(ctx, call, output)
 		if !confirmed {
 			return denied
 		}
-		res, err = (client.Client{Manifest: manifest}).Convert(ctx, call, client.Request{Input: input, Output: output, Decode: decoding, Quality: quality, Bitrate: bitrate, Force: true})
+		req.Force = true
+		res, err = (client.Client{Manifest: manifest}).Convert(ctx, call, req)
 	}
 	if err != nil {
 		return failure(call, err)
 	}
-	if call.Flags["dry-run"] == "true" {
-		return contract.Outcome{Data: fields{"dry_run": true, "input": res.Input, "output": res.Output, "pending_checks": provider.PendingWrite(call.Printer, false)}}
+	if dryRun {
+		return contract.Outcome{Data: fields{"dry_run": true, "input": res.Input, "output": res.Output, "pending_checks": provider.PendingWrite(call.Printer, res.Overwrite)}}
 	}
 	provider.PrintLine(call, call.Printer.T("lame.text.done", fields{"Output": provider.Display(res.Output), "Size": call.Printer.Size(res.Bytes)}))
 	return contract.Outcome{Data: fields{"input": res.Input, "output": res.Output, "bytes_written": res.Bytes}}

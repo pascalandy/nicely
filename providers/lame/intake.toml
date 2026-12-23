@@ -21,7 +21,7 @@ read = "VBR, CBR, decode, and genre-list options"
 
 [[facts]]
 kind = "sourced"
-statement = "LAME exits 0 after successful encoding or decoding; it writes progress and diagnostics to stderr. Invalid inputs and malformed outputs are rejected. Output conflicts are prevented by the provider's private staging and platform publication."
+statement = "LAME exits 0 after successful encoding or decoding; it writes progress and diagnostics to stderr. Inherited LAMEOPT is stripped via Program.Env so shell defaults such as --scale 0 cannot silently alter audio. Inputs are validated in pure Go before conversion (WAV RIFF/data length, AIFF FORM length, and complete MPEG Layer III frame boundaries) so truncated WAV or MP3 files are rejected with LAME_INVALID_MEDIA instead of partially converted. Outputs stage to seekable files via platform.FileOutput and are verified for complete MP3 frames, Xing/Info/LAME sample counts, and matching decoded WAV sample counts before publication."
 source = "isolated LAME 4.0 experiments"
 revision = "LAME 4.0"
 read = "successful encode/decode, invalid input, and occupied output probes"

@@ -13,7 +13,7 @@ command = "lame encode"
 status = "tested"
 owner = "gpt-6-luna"
 tool_version = "4.0"
-evidence = "providers/lame/live.json:14"
+evidence = "providers/lame/live.json:17"
 
 [[jobs]]
 id = "decode"
@@ -25,7 +25,7 @@ command = "lame decode"
 status = "tested"
 owner = "gpt-6-luna"
 tool_version = "4.0"
-evidence = "providers/lame/live.json:137"
+evidence = "providers/lame/live.json:190"
 
 [[jobs]]
 id = "genre-list"
@@ -37,7 +37,7 @@ command = "lame genre list"
 status = "tested"
 owner = "gpt-6-luna"
 tool_version = "4.0"
-evidence = "providers/lame/live.json:181"
+evidence = "providers/lame/live.json:297"
 
 [[jobs]]
 id = "show-help"
