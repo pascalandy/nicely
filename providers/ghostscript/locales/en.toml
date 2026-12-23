@@ -1,0 +1,177 @@
+# English catalog for ncly ghostscript.
+
+["ghostscript.summary"]
+description = "One-line summary of the ghostscript provider"
+other = "Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript"
+
+["ghostscript.command.render_page"]
+description = "Summary of ghostscript render-page"
+other = "Render one page of a local PDF or PostScript file to a PNG or JPEG image"
+
+["ghostscript.command.rewrite_pdf"]
+description = "Summary of ghostscript rewrite-pdf"
+other = "Write a local PDF or PostScript file as a PDF with a Ghostscript settings preset"
+
+["ghostscript.command.extract_text"]
+description = "Summary of ghostscript extract-text"
+other = "Extract the text of a local PDF or PostScript file to a UTF-8 text file"
+
+["ghostscript.command.validate_document"]
+description = "Summary of ghostscript validate-document"
+other = "Check that a local PDF or PostScript file opens and renders without a Ghostscript error"
+
+["ghostscript.arg.input"]
+description = "Summary of input positional argument"
+other = "Path to the local PDF or PostScript file to read"
+
+["ghostscript.arg.output"]
+description = "Summary of output positional argument"
+other = "Path for the new or replaced local output file"
+
+["ghostscript.flag.format"]
+description = "Summary of --format"
+other = "Image format of the page: png or jpeg"
+
+["ghostscript.flag.page"]
+description = "Summary of --page"
+other = "Page number to render, counted from 1"
+
+["ghostscript.flag.resolution"]
+description = "Summary of --resolution"
+other = "Resolution in dots per inch, from 1 to 1200"
+
+["ghostscript.flag.settings"]
+description = "Summary of --settings"
+other = "PDF preset: default, screen, ebook, printer, or prepress"
+
+["ghostscript.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["ghostscript.text.render_done"]
+description = "Human output after rendering a page"
+other = "Rendered {{.Input}} to {{.Output}} ({{.Size}})."
+
+["ghostscript.text.render_dry_run"]
+description = "Human output for render-page dry run"
+other = "Planned rendering of {{.Input}} to {{.Output}}."
+
+["ghostscript.text.rewrite_done"]
+description = "Human output after rewriting a PDF"
+other = "Rewrote {{.Input}} to {{.Output}} ({{.Size}})."
+
+["ghostscript.text.rewrite_dry_run"]
+description = "Human output for rewrite-pdf dry run"
+other = "Planned rewrite of {{.Input}} to {{.Output}}."
+
+["ghostscript.text.extract_done"]
+description = "Human output after extracting text"
+other = "Extracted text from {{.Input}} to {{.Output}} ({{.Size}})."
+
+["ghostscript.text.extract_dry_run"]
+description = "Human output for extract-text dry run"
+other = "Planned text extraction from {{.Input}} to {{.Output}}."
+
+["ghostscript.text.validate_ok"]
+description = "Human output when a document validates"
+other = "{{.Input}} opens and renders without a Ghostscript error."
+
+["ghostscript.error.file_not_found"]
+description = "Error when the input file is missing"
+other = "Input file {{.Path}} does not exist"
+
+["ghostscript.hint.file_not_found"]
+description = "Hint when the input file is missing"
+other = "Check the path of the input file"
+
+["ghostscript.error.permission_denied"]
+description = "Error when a path cannot be read or written"
+other = "Permission denied for {{.Path}}"
+
+["ghostscript.hint.permission_denied"]
+description = "Hint when a path cannot be read or written"
+other = "Make the input readable and the output folder writable"
+
+["ghostscript.error.input_invalid"]
+description = "Error when the input is not a PDF or PostScript document Ghostscript can read"
+other = "{{.Path}} is not a PDF or PostScript document that Ghostscript can read"
+
+["ghostscript.hint.input_invalid"]
+description = "Hint when the input is not a readable PDF or PostScript document"
+other = "Use a PDF or PostScript file that opens in Ghostscript"
+
+["ghostscript.error.page_out_of_range"]
+description = "Error when the requested page is past the last page"
+other = "Page {{.Page}} does not exist in {{.Path}}"
+
+["ghostscript.hint.page_out_of_range"]
+description = "Hint when the requested page is past the last page"
+other = "Choose a page number that the document has"
+
+["ghostscript.error.output_unwritable"]
+description = "Error when Ghostscript cannot open the output for writing"
+other = "Ghostscript cannot write {{.Path}}"
+
+["ghostscript.hint.output_unwritable"]
+description = "Hint when Ghostscript cannot open the output for writing"
+other = "Choose an output path in a folder that exists and is writable"
+
+["ghostscript.error.output_invalid"]
+description = "Error when the file Ghostscript wrote fails its format check"
+other = "Ghostscript wrote a file that fails its format check: {{.Path}}"
+
+["ghostscript.hint.output_invalid"]
+description = "Hint when the output fails its format check"
+other = "Nothing was published. Run the command again, and report the input if it repeats"
+
+["ghostscript.error.empty_output"]
+description = "Error when extract-text finds no text"
+other = "Ghostscript found no text to write for {{.Path}}"
+
+["ghostscript.hint.empty_output"]
+description = "Hint when extract-text finds no text"
+other = "The document has no text that Ghostscript can extract, so nothing was written"
+
+["ghostscript.error.output_conflict"]
+description = "Error when the destination changed during an authorized replacement"
+other = "The output {{.Path}} changed during the write"
+
+["ghostscript.hint.output_conflict"]
+description = "Hint when the destination changed during an authorized replacement"
+other = "Run the command again with the same destination"
+
+["ghostscript.error.usage"]
+description = "Error for an invalid argument, flag, or path"
+other = "Invalid argument: {{.Detail}}"
+
+["ghostscript.hint.input"]
+description = "Hint for an invalid input argument"
+other = "Check the input path and the arguments"
+
+["ghostscript.hint.output"]
+description = "Hint for an invalid output path"
+other = "Choose an output path without a % sign, in a folder that exists"
+
+["ghostscript.hint.page"]
+description = "Hint for an invalid page number"
+other = "Use a whole page number of at least 1"
+
+["ghostscript.hint.resolution"]
+description = "Hint for an invalid resolution"
+other = "Use a resolution from 1 to 1200 dots per inch"
+
+["ghostscript.hint.settings"]
+description = "Hint for an unknown PDF preset"
+other = "Use one of default, screen, ebook, printer, or prepress"
+
+["ghostscript.hint.format"]
+description = "Hint for an unknown image format"
+other = "Use png or jpeg"
+
+["ghostscript.error.runtime"]
+description = "Error when Ghostscript fails in a way the provider does not map"
+other = "Ghostscript failed"
+
+["ghostscript.hint.runtime"]
+description = "Hint when Ghostscript fails in a way the provider does not map"
+other = "Check the input and the Ghostscript version, then try again"

@@ -1,0 +1,224 @@
+format_version = 1
+contract_version = 1
+domain = "ghostscript"
+
+[programs.gs]
+version = "10.08.0"
+install = { brew = ["brew", "install", "ghostscript"], pacman = ["sudo", "pacman", "-S", "ghostscript"] }
+
+[[errors]]
+code = "GHOSTSCRIPT_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "GHOSTSCRIPT_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "GHOSTSCRIPT_INPUT_INVALID"
+exit = 2
+commands = ["ghostscript render-page", "ghostscript rewrite-pdf", "ghostscript extract-text", "ghostscript validate-document"]
+
+[[errors]]
+code = "GHOSTSCRIPT_PAGE_OUT_OF_RANGE"
+exit = 2
+commands = ["ghostscript render-page"]
+modes = ["run"]
+
+[[errors]]
+code = "GHOSTSCRIPT_OUTPUT_UNWRITABLE"
+exit = 2
+commands = ["ghostscript render-page", "ghostscript rewrite-pdf", "ghostscript extract-text"]
+modes = ["run"]
+
+[[errors]]
+code = "GHOSTSCRIPT_OUTPUT_INVALID"
+exit = 1
+commands = ["ghostscript render-page", "ghostscript rewrite-pdf", "ghostscript extract-text"]
+modes = ["run"]
+
+[[errors]]
+code = "GHOSTSCRIPT_EMPTY_OUTPUT"
+exit = 2
+commands = ["ghostscript extract-text"]
+modes = ["run"]
+
+[[errors]]
+code = "GHOSTSCRIPT_OUTPUT_CONFLICT"
+exit = 1
+commands = ["ghostscript render-page", "ghostscript rewrite-pdf", "ghostscript extract-text"]
+modes = ["run"]
+
+[[commands]]
+path = "ghostscript"
+summary = "ghostscript.summary"
+examples = [
+  "ncly ghostscript render-page notes.pdf page-1.png --dry-run",
+  "ncly ghostscript rewrite-pdf notes.pdf notes-ebook.pdf --settings ebook --dry-run",
+  "ncly ghostscript extract-text notes.pdf notes.txt",
+  "ncly ghostscript validate-document notes.pdf",
+]
+
+[[commands]]
+path = "ghostscript render-page"
+summary = "ghostscript.command.render_page"
+examples = [
+  "ncly ghostscript render-page notes.pdf page-1.png --dry-run",
+  "ncly ghostscript render-page notes.pdf page-2.jpg --format jpeg --page 2 --resolution 150 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gs"] }
+args = [
+  { name = "input", required = true, summary = "ghostscript.arg.input" },
+  { name = "output", required = true, summary = "ghostscript.arg.output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["png", "jpeg"], default = "png", summary = "ghostscript.flag.format" },
+  { name = "page", value = "number", type = "integer", default = 1, summary = "ghostscript.flag.page" },
+  { name = "resolution", value = "dpi", type = "integer", default = 150, summary = "ghostscript.flag.resolution" },
+  { name = "force", shorthand = "f", summary = "ghostscript.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "format", "page", "resolution", "width", "height", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+format = { enum = ["png", "jpeg"] }
+page = { type = "integer", minimum = 1 }
+resolution = { type = "integer", minimum = 1, maximum = 1200 }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "format", "page", "resolution", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+format = { enum = ["png", "jpeg"] }
+page = { type = "integer", minimum = 1 }
+resolution = { type = "integer", minimum = 1, maximum = 1200 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ghostscript rewrite-pdf"
+summary = "ghostscript.command.rewrite_pdf"
+examples = [
+  "ncly ghostscript rewrite-pdf notes.pdf notes-ebook.pdf --settings ebook --dry-run",
+  "ncly ghostscript rewrite-pdf draft.ps draft.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gs"] }
+args = [
+  { name = "input", required = true, summary = "ghostscript.arg.input" },
+  { name = "output", required = true, summary = "ghostscript.arg.output" },
+]
+flags = [
+  { name = "settings", value = "preset", values = ["default", "screen", "ebook", "printer", "prepress"], default = "default", summary = "ghostscript.flag.settings" },
+  { name = "force", shorthand = "f", summary = "ghostscript.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "settings", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+settings = { enum = ["default", "screen", "ebook", "printer", "prepress"] }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "settings", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+settings = { enum = ["default", "screen", "ebook", "printer", "prepress"] }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ghostscript extract-text"
+summary = "ghostscript.command.extract_text"
+examples = [
+  "ncly ghostscript extract-text notes.pdf notes.txt --dry-run",
+  "ncly ghostscript extract-text notes.pdf notes.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gs"] }
+args = [
+  { name = "input", required = true, summary = "ghostscript.arg.input" },
+  { name = "output", required = true, summary = "ghostscript.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "ghostscript.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ghostscript validate-document"
+summary = "ghostscript.command.validate_document"
+examples = [
+  "ncly ghostscript validate-document notes.pdf",
+  "ncly ghostscript validate-document notes.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gs"] }
+args = [
+  { name = "input", required = true, summary = "ghostscript.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { const = true }

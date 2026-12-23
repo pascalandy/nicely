@@ -1,0 +1,174 @@
+# Intake record for Ghostscript (gs) 10.08.0, the executable of the tool ghostscript.
+# Facts come from saved sources under sources/ and from isolated runs recorded in sources/gs-experiments.txt.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the tool ghostscript ships the executable gs. The installed gs is version 10.08.0 from the Arch package ghostscript 10.08.0-1, which owns /usr/bin/gs. gs --version prints 10.08.0 on its first line and exits 0."
+source = "sources/gs-experiments.txt (E0 and E1)"
+revision = "10.08.0"
+read = "pacman -Qo /usr/bin/gs and gs --version outputs"
+
+[[facts]]
+kind = "sourced"
+statement = "Interface: gs has no subcommands. It is one flag-driven executable whose usage is gs [switches] [file ...]. -sDEVICE=<name> selects the output device, -sOutputFile=<file> names the output, -r<res> sets the resolution, and -h prints the help. Every job of this provider is therefore a flag-selected job, as the skill defines."
+source = "sources/gs-help.txt"
+revision = "10.08.0"
+read = "full output of gs -h"
+
+[[facts]]
+kind = "sourced"
+statement = "Devices used by the jobs: png16m (PNG, RGB), jpeg, pdfwrite (PDF), txtwrite (text), and nullpage (no output). Each appears in the device list of gs -h."
+source = "sources/gs-help.txt"
+revision = "10.08.0"
+read = "the Available devices list of gs -h"
+
+[[facts]]
+kind = "sourced"
+statement = "Input formats are PostScript and PDF. gs decides the format from the content, not from the name: a non-PDF file named .pdf fails as PostScript with /stackunderflow and exit 1."
+source = "sources/gs-help.txt and sources/gs-experiments.txt (E4)"
+revision = "10.08.0"
+read = "Input formats line of gs -h, and the stdout of E4"
+
+[[facts]]
+kind = "sourced"
+statement = "Page selection: -dFirstPage=N and -dLastPage=N select pages of a PDF or PostScript file. A FirstPage beyond the last page prints 'Requested FirstPage is greater than the number of pages in the file: N' on stdout, exits 0, and writes no output file."
+source = "sources/gs-guide.txt (lines 2255-2268) and sources/gs-experiments.txt (E7)"
+revision = "10.08.0"
+read = "the FirstPage and LastPage entries of the user guide, and the stdout of E7"
+
+[[facts]]
+kind = "sourced"
+statement = "Resolution: -r<res> scales the output in pixels per inch. On a 100 pt page, -r72 gives a 100 by 100 PNG and -r144 gives 200 by 200 (IHDR width and height)."
+source = "sources/gs-help.txt and sources/gs-experiments.txt (E14, E15)"
+revision = "10.08.0"
+read = "the -r entry of gs -h and the IHDR bytes of E14 and E15"
+
+[[facts]]
+kind = "sourced"
+statement = "PDF presets: -dPDFSETTINGS accepts /screen, /ebook, /printer, /prepress, and /default. Other names such as /minimal exit 255 with 'Unrecoverable error: undefined in get'."
+source = "sources/gs-guide.txt (lines 15130-15147) and sources/gs-experiments.txt (E9, E10)"
+revision = "10.08.0"
+read = "the -dPDFSETTINGS section of the user guide, and the exit codes of E9 and E10"
+
+[[facts]]
+kind = "sourced"
+statement = "Text output: the txtwrite output of the sample page is 21 bytes: four spaces that place the text at its x offset, then 'hello nicely gs', then CR LF (0d 0a). The line endings are CRLF, not LF."
+source = "sources/gs-experiments.txt (E12)"
+revision = "10.08.0"
+read = "the output bytes of E12 (provider check with od on the output)"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and stream: gs prints its Error: lines on stdout, not stderr. It exits 1 on a missing input (/undefinedfilename) and on a PostScript access violation (/invalidfileaccess). It exits 0 on a corrupt cross-reference ('**** Error: Couldn't initialise file.'), on a failed output directory ('**** Could not open the file' on stderr), and on a FirstPage past the end. Each of those leaves the output absent or incomplete, so the exit code alone cannot decide success."
+source = "sources/gs-experiments.txt (E3, E6, E7, E8, E17)"
+revision = "10.08.0"
+read = "the exit codes and the stdout and stderr of each run"
+
+[[facts]]
+kind = "sourced"
+statement = "A truncated PDF is rendered without any message and with exit 0. gs repairs that damage silently, so a valid answer from validate-document cannot prove an undamaged input."
+source = "sources/gs-experiments.txt (E5)"
+revision = "10.08.0"
+read = "the exit code and the empty stdout and stderr of E5"
+
+[[facts]]
+kind = "sourced"
+statement = "Prompt: without -dBATCH, a run with no file or with empty stdin prints 'GS>' and waits for input. -dBATCH together with -dNOPAUSE stops the interpreter after the last file, which the user guide also states for the interactive interpreter."
+source = "sources/gs-guide.txt (lines 1859-1870) and sources/gs-experiments.txt (E11, E18)"
+revision = "10.08.0"
+read = "the -dBATCH and -dNOPAUSE entries of the user guide, and the stdout of E11"
+
+[[facts]]
+kind = "sourced"
+statement = "Security: -dSAFER blocks a PostScript file read with /invalidfileaccess (exit 1). Every run of this provider passes -dSAFER, so an input file cannot read files outside its own content."
+source = "sources/gs-experiments.txt (E17)"
+revision = "10.08.0"
+read = "the stdout and stderr of E17"
+
+[[facts]]
+kind = "sourced"
+statement = "Inherited options: the environment variables GS_OPTIONS and GS_DEVICE add options to every run, as if they were typed on the command line. A run must clear them so that the user's shell cannot change the output or lift -dSAFER."
+source = "sources/gs-guide.txt (lines 4486-4496)"
+revision = "10.08.0"
+read = "the GS_OPTIONS section of the user guide"
+
+[[facts]]
+kind = "sourced"
+statement = "Unknown switches: --list-devices is not a switch of gs 10.08.0. It prints 'Unknown switch' and exits 1, so no job exposes it."
+source = "sources/gs-experiments.txt (E13)"
+revision = "10.08.0"
+read = "the stdout and exit code of E13"
+
+[[facts]]
+kind = "sourced"
+statement = "Version probe: --version prints 10.08.0 on its first line and exits 0. The live probe accepts it, because the first word that starts with a number is 10.08.0."
+source = "sources/gs-experiments.txt (E1)"
+revision = "10.08.0"
+read = "the first stdout line of E1"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps, by the table of gaps: no-machine-output applies, because the errors are text on stdout. It is compensated by matching the Error: lines of observed patterns, and by typed reads of the output file. exit-lies applies (E6, E7, E8), so the provider reads the output after the effect and does not trust exit 0. prompt applies and is compensated with -dBATCH and -dNOPAUSE. self-update, create-repeats, no-finish-check, late-job, rate-limit, out-of-credit, and partial-batch do not apply: gs runs locally in one synchronous call and bills nothing."
+source = "sources/gs-experiments.txt and .agents/skills/distill-a-provider/gaps.md"
+revision = "10.08.0"
+read = "the transcript of E1 to E18, and the gap table of gaps.md"
+
+[[facts]]
+kind = "inference"
+statement = "The provider accepts resolutions from 1 to 1200 pixels per inch and page numbers from 1 upward. These bounds are the provider's own choice to keep a request within memory and the manifest's ranges. gs itself accepts other values."
+
+[[facts]]
+kind = "inference"
+statement = "The output of each job is one file, because platform.FileOutput publishes one file. Pages therefore render one page at a time into a single image. A multi-page output pattern (%d in -sOutputFile) is not exposed."
+
+[[facts]]
+kind = "inference"
+statement = "validate-document reports only what gs reports for the job. A valid answer does not prove the input is undamaged, because gs repairs some damage silently (see the fact about E5)."
+
+[[experiments]]
+command = "gs --version"
+result = "exit 0; first stdout line 10.08.0"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile=sample.pdf sample.ps"
+result = "exit 0; a 1-page PDF of 2899 bytes with the %PDF-1.7 header"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -r72 -dFirstPage=2 -dLastPage=2 -sOutputFile=p2.png two-pages.pdf"
+result = "exit 0; a 200 by 200 PNG, the size of page 2"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -dFirstPage=5 -dLastPage=5 -sOutputFile=p5.png two-pages.pdf"
+result = "exit 0; stdout 'Requested FirstPage is greater than the number of pages in the file: 2'; no p5.png"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -sOutputFile=x.png nope.pdf"
+result = "exit 1; stdout 'Error: /undefinedfilename'; stderr 'Unrecoverable error, exit code 1'"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -r72 -sOutputFile=c.png corrupt.pdf"
+result = "exit 0; stdout '**** Error: Couldn't initialise file.'; no c.png"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -sOutputFile=/nonexistent-dir/x.png sample.pdf"
+result = "exit 0; stdout '**** Error: Page drawing error occurred.'; stderr '**** Could not open the file'"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -dPDFSETTINGS=/minimal -sDEVICE=pdfwrite -sOutputFile=m.pdf sample.pdf"
+result = "exit 255; stdout 'Unrecoverable error: undefined in get'"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -sDEVICE=nullpage sample.pdf (empty stdin, no -dBATCH)"
+result = "exit 0; stdout 'GS>'"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=txtwrite -sOutputFile=t.txt sample.pdf"
+result = "exit 0; 21 bytes: 4 spaces, 'hello nicely gs', CR LF (E12 hex dump)"
+
+[[experiments]]
+command = "gs --list-devices"
+result = "exit 1; 'Unknown switch --list-devices'"
+
+[[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=nullpage readfile.ps (reads /etc/hostname)"
+result = "exit 1; stdout 'Error: /invalidfileaccess'"

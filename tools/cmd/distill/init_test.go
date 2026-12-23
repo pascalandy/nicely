@@ -203,7 +203,7 @@ func TestInitModesAliasesAndParallelAttempts(t *testing.T) {
 			}
 		}
 	}
-	for _, item := range []struct{ request, name, exe string }{{"jq", "jq", "jq"}, {"rg", "rg", "rg"}, {"ripgrep-all", "ripgrep-all", "rga"}, {"curl", "curl", "curl"}, {"magick", "imagemagick", "magick"}, {"ImageMagick", "imagemagick", "magick"}, {"qpdf", "qpdf", "qpdf"}} {
+	for _, item := range []struct{ request, name, exe string }{{"jq", "jq", "jq"}, {"rg", "rg", "rg"}, {"ripgrep-all", "ripgrep-all", "rga"}, {"curl", "curl", "curl"}, {"magick", "imagemagick", "magick"}, {"ImageMagick", "imagemagick", "magick"}, {"qpdf", "qpdf", "qpdf"}, {"ghostscript", "ghostscript", "gs"}, {"gs", "ghostscript", "gs"}} {
 		identity, _, err := resolveTool(actualRepo, item.request)
 		if err != nil || identity.PublicName != item.name || identity.Executable != item.exe {
 			t.Fatalf("alias %s: %+v %v", item.request, identity, err)

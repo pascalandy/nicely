@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "b3d3d9a30673d5861cdf0b24f76aae4be092fb68b63e684d05a4c11155bc09ab"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["render-page", "rewrite-pdf", "extract-text", "validate-document"]

@@ -630,7 +630,9 @@ command = "sudo pacman -S qpdf"
 kind = "cli"
 collections = ["pdf"]
 evidence = "brew 180,708 (#111); menu: compress is the third iLovePDF tool"
-status = "candidate"
+status = "distilled"
+provider = "ghostscript"
+access = "open"
 
 [tool.ghostscript.install.macos]
 with = "brew"

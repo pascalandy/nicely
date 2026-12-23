@@ -1,0 +1,181 @@
+{
+  "Fixtures": {
+    "sample.pdf": "JVBERi0xLjcKJcfsj6IKJSVJbnZvY2F0aW9uOiBncyAtcSAtZE5PUEFVU0UgLWRCQVRDSCAtZFNBRkVSIC1zREVWSUNFPXBkZndyaXRlIC1zT3V0cHV0RmlsZT0/ID8KNSAwIG9iago8PC9MZW5ndGggNiAwIFIvRmlsdGVyIC9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nCtUMNAzVDAAQSidnMtloJDOVchlCBZVgFLJuQpOIVz6QeYKRiYKIWlcEMWGCuZGCuYGBgohuVwaGak5OfkKeZnJqTmVCunFmiFZXK4hXIFACAAujBarZW5kc3RyZWFtCmVuZG9iago0IDAgb2JqCjw8L1R5cGUvUGFnZS9NZWRpYUJveCBbMCAwIDU5NSA4NDJdCi9Sb3RhdGUgMC9QYXJlbnQgMyAwIFIKL1Jlc291cmNlczw8L1Byb2NTZXRbL1BERiAvVGV4dF0KL0ZvbnQgOSAwIFIKPj4KL0NvbnRlbnRzIDUgMCBSCj4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbCjQgMCBSCl0gL0NvdW50IDEKPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMyAwIFIKL01ldGFkYXRhIDExIDAgUgo+PgplbmRvYmoKMTAgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCAyMjM+PnN0cmVhbQp4nF2QMQ7CMAxF95wiN2gKgoBUeYGFAYSACwTXQRlIo1AGbo9tCgPDs/RaO05+s9ltdzmNtjnWAc802phyX+kxPCuSvdItZdPObJ9wnEwr3kMxzWYfyuVVyHIDxY8fwp2aU+v0S/uZwaGnRwlINeQbmc456GIEQ7n/+9VOE9c4tc64VXCOq+mWc1Cc48q6AIV1IepBYfWiK1BYV6JrUFjXoggKK4oSKKwkGkFh5Yt2nnd63etlr+djvB7FVZ7xva+8SKL5JmHxWSvlUfPTfCSXlOkXcRmKTFnGvAFagXPeCmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwvVHlwZS9NZXRhZGF0YQovU3VidHlwZS9YTUwvTGVuZ3RoIDE0NTc+PnN0cmVhbQo8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pgo8P2Fkb2JlLXhhcC1maWx0ZXJzIGVzYz0iQ1JMRiI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJyB4OnhtcHRrPSdYTVAgdG9vbGtpdCAyLjkuMS0xMywgZnJhbWV3b3JrIDEuNic+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIycgeG1sbnM6aVg9J2h0dHA6Ly9ucy5hZG9iZS5jb20vaVgvMS4wLyc+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnBkZj0naHR0cDovL25zLmFkb2JlLmNvbS9wZGYvMS4zLycgcGRmOlByb2R1Y2VyPSdHUEwgR2hvc3RzY3JpcHQgMTAuMDguMCcvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nPjx4bXA6TW9kaWZ5RGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TW9kaWZ5RGF0ZT4KPHhtcDpDcmVhdGVEYXRlPjIwMjYtMTItMjNUMTI6MDk6MDItMDU6MDA8L3htcDpDcmVhdGVEYXRlPgo8eG1wOk1ldGFkYXRhRGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TWV0YWRhdGFEYXRlPgo8eG1wOkNyZWF0b3JUb29sPidVbmtub3duQXBwbGljYXRpb24nPC94bXA6Q3JlYXRvclRvb2w+PC9yZGY6RGVzY3JpcHRpb24+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJyB4bXBNTTpEb2N1bWVudElEPSd1dWlkOjE5ZDJlNzI5LTM3MTAtMTFmZC0wMDAwLWJmM2VmNGRkMzA3NycvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXBNTT0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLycgeG1wTU06UmVuZGl0aW9uQ2xhc3M9J2RlZmF1bHQnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8nIHhtcE1NOlZlcnNpb25JRD0nMScvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpkYz0naHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8nIGRjOmZvcm1hdD0nYXBwbGljYXRpb24vcGRmJz48ZGM6dGl0bGU+PHJkZjpBbHQ+PHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz4nVW50aXRsZWQnPC9yZGY6bGk+PC9yZGY6QWx0PjwvZGM6dGl0bGU+PC9yZGY6RGVzY3JpcHRpb24+CjwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0ndyc/PgplbmRzdHJlYW0KZW5kb2JqCjggMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlCi9UeXBlL09ialN0bQovTiA0Ci9GaXJzdCAxOC9MZW5ndGggMTY2Pj5zdHJlYW0KeJx9jEEOgjAURPc9xd+BC+lviVAM6UKJuNCEIB6gwk8kMZRAMfH20rh3+WbeTAIIGcSQgkhBgopBKZbnvE5Zula11p4OZqaTHRw/0+tNrm8Nb+x96FvbEQj0Im8+I3EvMX5bHs6Tj8TvoZpst7Q0hWV1gfJpZze3Uz+6dR2hinDD+HEi43o7FMZRWOwlykRIGQuJGcot7gLEYNWutvtraP0FIlo5KgplbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9UeXBlIC9YUmVmCi9TaXplIDEzCi9Sb290IDEgMCBSIC9JbmZvIDIgMCBSCi9JRCBbPDg5QTk0MTlDMzgyMzMwMzAwOEJCRjRGQUY5MzFBRkU4Pjw4OUE5NDE5QzM4MjMzMDMwMDhCQkY0RkFGOTMxQUZFOD5dCi9JbmRleCBbMCAxMyBdCi9XIFsxIDIgMl0KL0ZpbHRlciAvRmxhdGVEZWNvZGUvTGVuZ3RoIDU2Cj4+CnN0cmVhbQp4nCXJyQkAIBQD0cn34FKJCPZkP/ZlWe6Xx5AAa0kDjICTOoh5aX97mGL+JZk/ryuHVGEDCScFhAplbmRzdHJlYW0KZW5kb2JqCnN0YXJ0eHJlZgoyNjA1CiUlRU9GCg==",
+    "two-pages.pdf": "JVBERi0xLjcKJcfsj6IKJSVJbnZvY2F0aW9uOiBncyAtcSAtZE5PUEFVU0UgLWRCQVRDSCAtZFNBRkVSIC1zREVWSUNFPXBkZndyaXRlIC1zT3V0cHV0RmlsZT0/ID8KNSAwIG9iago8PC9MZW5ndGggNiAwIFIvRmlsdGVyIC9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nCtUMNAzVDAAQSidnMtloJDOVchlCBZVgFLJuQpOIVz6QeYKhkYKIWlcEMWGIGlTA4WQXC6N/LxUzZAsLtcQrkAgBAAPehH+ZW5kc3RyZWFtCmVuZG9iagoxMSAwIG9iago8PC9MZW5ndGggMTIgMCBSL0ZpbHRlciAvRmxhdGVEZWNvZGU+PgpzdHJlYW0KeJwrVDDQM1QwAEEonZzLZaCQzlXIZQgWVYBSybkKTiFc+kHmCoZGCiFpXBDFhiBpQwMDhZBcLo2S8nzNkCwu1xCuQCAEACF0EkJlbmRzdHJlYW0KZW5kb2JqCjQgMCBvYmoKPDwvVHlwZS9QYWdlL01lZGlhQm94IFswIDAgMTAwIDEwMF0KL1JvdGF0ZSAwL1BhcmVudCAzIDAgUgovUmVzb3VyY2VzPDwvUHJvY1NldFsvUERGIC9UZXh0XQovRm9udCA5IDAgUgo+PgovQ29udGVudHMgNSAwIFIKPj4KZW5kb2JqCjEwIDAgb2JqCjw8L1R5cGUvUGFnZS9NZWRpYUJveCBbMCAwIDIwMCAyMDBdCi9Sb3RhdGUgMC9QYXJlbnQgMyAwIFIKL1Jlc291cmNlczw8L1Byb2NTZXRbL1BERiAvVGV4dF0KL0ZvbnQgMTMgMCBSCj4+Ci9Db250ZW50cyAxMSAwIFIKPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFsKNCAwIFIKMTAgMCBSCl0gL0NvdW50IDIKPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMyAwIFIKL01ldGFkYXRhIDE1IDAgUgo+PgplbmRvYmoKMTQgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCAxODg+PnN0cmVhbQp4nF2QPQ7DIAyFd07BDUKqpFkilnTp0KpqewECJmIIIEKG3r7GSTp0eJY+459nquF6uXqXefVIQb8gc+u8SbCENWngI0zOs/rEjdN5J4p6VpFVw03F9ycCxwKwG9/VDNWzbihTbz06GFii0pCUn4D1QsjeWsnAm7+ndmsY7V55biVJCIyIIEmIUNBKEiJO67tGkoTAiNhJEmJHu46pZW3xf9jlek0JfKYj6Yhi3nn4/UMMsXRxFPsC0dJgmAplbmRzdHJlYW0KZW5kb2JqCjE1IDAgb2JqCjw8L1R5cGUvTWV0YWRhdGEKL1N1YnR5cGUvWE1ML0xlbmd0aCAxNDU3Pj5zdHJlYW0KPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPD9hZG9iZS14YXAtZmlsdGVycyBlc2M9IkNSTEYiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLycgeDp4bXB0az0nWE1QIHRvb2xraXQgMi45LjEtMTMsIGZyYW1ld29yayAxLjYnPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnIHhtbG5zOmlYPSdodHRwOi8vbnMuYWRvYmUuY29tL2lYLzEuMC8nPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpwZGY9J2h0dHA6Ly9ucy5hZG9iZS5jb20vcGRmLzEuMy8nIHBkZjpQcm9kdWNlcj0nR1BMIEdob3N0c2NyaXB0IDEwLjA4LjAnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvJz48eG1wOk1vZGlmeURhdGU+MjAyNi0xMi0yM1QxMjowOTowMi0wNTowMDwveG1wOk1vZGlmeURhdGU+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6Q3JlYXRlRGF0ZT4KPHhtcDpNZXRhZGF0YURhdGU+MjAyNi0xMi0yM1QxMjowOTowMi0wNTowMDwveG1wOk1ldGFkYXRhRGF0ZT4KPHhtcDpDcmVhdG9yVG9vbD4nVW5rbm93bkFwcGxpY2F0aW9uJzwveG1wOkNyZWF0b3JUb29sPjwvcmRmOkRlc2NyaXB0aW9uPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXBNTT0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLycgeG1wTU06RG9jdW1lbnRJRD0ndXVpZDoxOWQyZTcyOS0zNzEwLTExZmQtMDAwMC01OTY5ZjdkNWM4OTgnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8nIHhtcE1NOlJlbmRpdGlvbkNsYXNzPSdkZWZhdWx0Jy8+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJyB4bXBNTTpWZXJzaW9uSUQ9JzEnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyBkYzpmb3JtYXQ9J2FwcGxpY2F0aW9uL3BkZic+PGRjOnRpdGxlPjxyZGY6QWx0PjxyZGY6bGkgeG1sOmxhbmc9J3gtZGVmYXVsdCc+J1VudGl0bGVkJzwvcmRmOmxpPjwvcmRmOkFsdD48L2RjOnRpdGxlPjwvcmRmOkRlc2NyaXB0aW9uPgo8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCjw/eHBhY2tldCBlbmQ9J3cnPz4KZW5kc3RyZWFtCmVuZG9iago4IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZQovVHlwZS9PYmpTdG0KL04gNgovRmlyc3QgMzEvTGVuZ3RoIDE3OT4+c3RyZWFtCnicfY6xDoIwFEX3fsXbwEH62iIVQxiUiIMmBPEDsDSxiaEEiol/b4mbg9s9Nyc3NwGEFAQwDkwCE8ARJIgYPKOPgmQZrSWR3qvznMj4p/C0byd9tL2jJ/18aWdUSxt7642ynQYWLyJt3oOmi0Todb67hZaKfReq0Xaz0mNYVmcoH3ZykxrN4PyHCLcRrgg9jLp1xvZF63RY7DjyhHEuGMcU+Ro3AWLgtYvt/hp5/gHkBz6MCmVuZHN0cmVhbQplbmRvYmoKMTYgMCBvYmoKPDwKL1R5cGUgL1hSZWYKL1NpemUgMTcKL1Jvb3QgMSAwIFIgL0luZm8gMiAwIFIKL0lEIFs8NjgzREFGMDkxQzhCOTk2RkM0RkREMUY0NUQyQkU0RDA+PDY4M0RBRjA5MUM4Qjk5NkZDNEZERDFGNDVEMkJFNEQwPl0KL0luZGV4IFswIDE3IF0KL1cgWzEgMiAyXQovRmlsdGVyIC9GbGF0ZURlY29kZS9MZW5ndGggNjgKPj4Kc3RyZWFtCnicY2Bg+P+fkekBAwMTAwcDKyPTPAYGRsZGIMGQABEDEyyMXPIQFiMjEx9I9j2EywQimBmZFYFiLCCC25CBAQB89wZlCmVuZHN0cmVhbQplbmRvYmoKc3RhcnR4cmVmCjI4NjUKJSVFT0YK",
+    "sample.ps": "JSFQUwovSGVsdmV0aWNhIGZpbmRmb250IDI0IHNjYWxlZm9udCBzZXRmb250CjcyIDcwMCBtb3ZldG8gKGhlbGxvIG5pY2VseSBncykgc2hvdwpzaG93cGFnZQo=",
+    "corrupt.pdf": "JVBERi0xLjcKJcfsj6IKJSVJbnZvY2F0aW9uOiBncyAtcSAtZE5PUEFVU0UgLWRCQVRDSCAtZFNBRkVSIC1zREVWSUNFPXBkZndyaXRlIC1zT3V0cHV0RmlsZT0/ID8KNSAwIG9iago8PC9MZW5ndGggNiAwIFIvRmlsdGVyIC9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nCtUMNAzVDAAQSidnMtloJDOVchlCBZVgFLJuQpOIVz6QeYKRiYKIWlcEMWGCuZGCuYGBgohuVwaGak5OfkKeZnJqTmVCunFmiFZXK4hXIFACAAujBarZW5kc3RyZWFtCmVuZG9iago0IDAgb2JqCjw8L1R5cGUvUGFnZS9NZWRpYUJveCBbMCAwIDU5NSA4NDJdCi9Sb3RhdGUgMC9QYXJlbnQgMyAwIFIKL1Jlc291cmNlczw8L1Byb2NTZXRbL1BERiAvVGV4dF0KL0ZvbnQgOSAwIFIKPj4KL0NvbnRlbnRzIDUgMCBSCj4+CmVuZG9iagozIDAgb1hYWFhYWFhYeXBlIC9QYWdlcyAvS2lkcyBbCjQgMCBSCl0gL0NvdW50IDEKPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMyAwIFIKL01ldGFkYXRhIDExIDAgUgo+PgplbmRvYmoKMTAgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCAyMjM+PnN0cmVhbQp4nF2QMQ7CMAxF95wiN2gKgoBUeYGFAYSACwTXQRlIo1AGbo9tCgPDs/RaO05+s9ltdzmNtjnWAc802phyX+kxPCuSvdItZdPObJ9wnEwr3kMxzWYfyuVVyHIDxY8fwp2aU+v0S/uZwaGnRwlINeQbmc456GIEQ7n/+9VOE9c4tc64VXCOq+mWc1Cc48q6AIV1IepBYfWiK1BYV6JrUFjXoggKK4oSKKwkGkFh5Yt2nnd63etlr+djvB7FVZ7xva+8SKL5JmHxWSvlUfPTfCSXlOkXcRmKTFnGvAFagXPeCmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwvVHlwZS9NZXRhZGF0YQovU3VidHlwZS9YTUwvTGVuZ3RoIDE0NTc+PnN0cmVhbQo8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pgo8P2Fkb2JlLXhhcC1maWx0ZXJzIGVzYz0iQ1JMRiI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJyB4OnhtcHRrPSdYTVAgdG9vbGtpdCAyLjkuMS0xMywgZnJhbWV3b3JrIDEuNic+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIycgeG1sbnM6aVg9J2h0dHA6Ly9ucy5hZG9iZS5jb20vaVgvMS4wLyc+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnBkZj0naHR0cDovL25zLmFkb2JlLmNvbS9wZGYvMS4zLycgcGRmOlByb2R1Y2VyPSdHUEwgR2hvc3RzY3JpcHQgMTAuMDguMCcvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nPjx4bXA6TW9kaWZ5RGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TW9kaWZ5RGF0ZT4KPHhtcDpDcmVhdGVEYXRlPjIwMjYtMTItMjNUMTI6MDk6MDItMDU6MDA8L3htcDpDcmVhdGVEYXRlPgo8eG1wOk1ldGFkYXRhRGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TWV0YWRhdGFEYXRlPgo8eG1wOkNyZWF0b3JUb29sPidVbmtub3duQXBwbGljYXRpb24nPC94bXA6Q3JlYXRvclRvb2w+PC9yZGY6RGVzY3JpcHRpb24+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJyB4bXBNTTpEb2N1bWVudElEPSd1dWlkOjE5ZDJlNzI5LTM3MTAtMTFmZC0wMDAwLWJmM2VmNGRkMzA3NycvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXBNTT0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLycgeG1wTU06UmVuZGl0aW9uQ2xhc3M9J2RlZmF1bHQnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8nIHhtcE1NOlZlcnNpb25JRD0nMScvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpkYz0naHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8nIGRjOmZvcm1hdD0nYXBwbGljYXRpb24vcGRmJz48ZGM6dGl0bGU+PHJkZjpBbHQ+PHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz4nVW50aXRsZWQnPC9yZGY6bGk+PC9yZGY6QWx0PjwvZGM6dGl0bGU+PC9yZGY6RGVzY3JpcHRpb24+CjwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0ndyc/PgplbmRzdHJlYW0KZW5kb2JqCjggMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlCi9UeXBlL09ialN0bQovTiA0Ci9GaXJzdCAxOC9MZW5ndGggMTY2Pj5zdHJlYW0KeJx9jEEOgjAURPc9xd+BC+lviVAM6UKJuNCEIB6gwk8kMZRAMfH20rh3+WbeTAIIGcSQgkhBgopBKZbnvE5Zula11p4OZqaTHRw/0+tNrm8Nb+x96FvbEQj0Im8+I3EvMX5bHs6Tj8TvoZpst7Q0hWV1gfJpZze3Uz+6dR2hinDD+HEi43o7FMZRWOwlykRIGQuJGcot7gLEYNWutvtraP0FIlo5KgplbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9UeXBlIC9YUmVmCi9TaXplIDEzCi9Sb290IDEgMCBSIC9JbmZvIDIgMCBSCi9JRCBbPDg5QTk0MTlDMzgyMzMwMzAwOEJCRjRGQUY5MzFBRkU4Pjw4OUE5NDE5QzM4MjMzMDMwMDhCQkY0RkFGOTMxQUZFOD5dCi9JbmRleCBbMCAxMyBdCi9XIFsxIDIgMl0KL0ZpbHRlciAvRmxhdGVEZWNvZGUvTGVuZ3RoIDU2Cj4+CnN0cmVhbQp4nCXJyQkAIBQD0cn34FKJCPZkP/ZlWe6Xx5AAa0kDjICTOoh5aX97mGL+JZk/ryuHVGEDCScFhAplbmRzdHJlYW0KZW5kb2JqCnN0YXJ0eHJlZgoyNjA1CiUlRU9GCg==",
+    "not-a-document.txt": "bm90IGEgcGRmCg==",
+    "kept.png": "a2VwdA=="
+  },
+  "Cases": [
+    {
+      "ID": "ghostscript",
+      "Assertions": [
+        {
+          "Job": "render-page",
+          "ID": "render-page",
+          "Args": ["render-page", "sample.pdf", "page.png", "--json"],
+          "Expected": {
+            "Fields": {"page": 1, "resolution": 150},
+            "Files": {"page.png": {"Exists": true, "Prefix": "89504e470d0a1a0a"}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-jpeg",
+          "Args": ["render-page", "sample.pdf", "page.jpg", "--format", "jpeg", "--json"],
+          "Expected": {
+            "Fields": {"page": 1},
+            "Files": {"page.jpg": {"Exists": true, "Prefix": "ffd8ff"}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-resolution",
+          "Args": ["render-page", "two-pages.pdf", "res.png", "--resolution", "144", "--json"],
+          "Expected": {
+            "Fields": {"resolution": 144, "width": 200, "height": 200},
+            "Files": {"res.png": {"Exists": true, "Prefix": "89504e470d0a1a0a"}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-selection",
+          "Args": ["render-page", "two-pages.pdf", "page2.png", "--page", "2", "--resolution", "72", "--json"],
+          "Expected": {
+            "Fields": {"page": 2, "width": 200, "height": 200},
+            "Files": {"page2.png": {"Exists": true}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-dry-run",
+          "Args": ["render-page", "sample.pdf", "dry.png", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {"dry_run": true, "overwrite": false},
+            "Files": {"dry.png": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-occupied",
+          "Args": ["render-page", "sample.pdf", "kept.png", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {"kept.png": {"Exists": true, "Same": true}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-past-the-end",
+          "Args": ["render-page", "two-pages.pdf", "page9.png", "--page", "9", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GHOSTSCRIPT_PAGE_OUT_OF_RANGE",
+            "Files": {"page9.png": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-not-a-document",
+          "Args": ["render-page", "not-a-document.txt", "nd.png", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GHOSTSCRIPT_INPUT_INVALID",
+            "Files": {"nd.png": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-corrupt-xref",
+          "Args": ["render-page", "corrupt.pdf", "corrupt.png", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GHOSTSCRIPT_INPUT_INVALID",
+            "Files": {"corrupt.png": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "rewrite-pdf",
+          "ID": "rewrite-pdf",
+          "Args": ["rewrite-pdf", "sample.ps", "rewritten.pdf", "--json"],
+          "Expected": {
+            "Files": {"rewritten.pdf": {"Exists": true, "Prefix": "255044462d"}}
+          }
+        },
+        {
+          "Job": "rewrite-pdf",
+          "ID": "rewrite-pdf-settings",
+          "Args": ["rewrite-pdf", "sample.pdf", "ebook.pdf", "--settings", "ebook", "--json"],
+          "Expected": {
+            "Files": {"ebook.pdf": {"Exists": true, "Prefix": "255044462d"}}
+          }
+        },
+        {
+          "Job": "rewrite-pdf",
+          "ID": "rewrite-pdf-dry-run",
+          "Args": ["rewrite-pdf", "sample.pdf", "dry.pdf", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {"dry_run": true, "overwrite": false},
+            "Files": {"dry.pdf": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "rewrite-pdf",
+          "ID": "rewrite-pdf-invalid-settings",
+          "Args": ["rewrite-pdf", "sample.pdf", "bad.pdf", "--settings", "minimal", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {"bad.pdf": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "extract-text",
+          "ID": "extract-text",
+          "Args": ["extract-text", "sample.pdf", "text.txt", "--json"],
+          "Expected": {
+            "Files": {"text.txt": {"Exists": true, "Prefix": "2020202068656c6c6f206e6963656c792067730d0a"}}
+          }
+        },
+        {
+          "Job": "extract-text",
+          "ID": "extract-text-dry-run",
+          "Args": ["extract-text", "sample.pdf", "dry.txt", "--dry-run", "--json"],
+          "Expected": {
+            "Fields": {"dry_run": true, "overwrite": false},
+            "Files": {"dry.txt": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "extract-text",
+          "ID": "extract-text-not-a-document",
+          "Args": ["extract-text", "not-a-document.txt", "nd.txt", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GHOSTSCRIPT_INPUT_INVALID",
+            "Files": {"nd.txt": {"Exists": false}}
+          }
+        },
+        {
+          "Job": "validate-document",
+          "ID": "validate-document",
+          "Args": ["validate-document", "sample.pdf", "--json"],
+          "Expected": {
+            "Fields": {"valid": true}
+          }
+        },
+        {
+          "Job": "validate-document",
+          "ID": "validate-document-corrupt",
+          "Args": ["validate-document", "corrupt.pdf", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GHOSTSCRIPT_INPUT_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

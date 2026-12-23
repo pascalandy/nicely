@@ -98,6 +98,8 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 			exe = "rga"
 		case "ripgrep":
 			exe = "rg"
+		case "ghostscript":
+			exe = "gs"
 		}
 		public := name
 		if t.Provider != "" {

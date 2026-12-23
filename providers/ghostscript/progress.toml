@@ -1,0 +1,65 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "978172703022f16b47c85a4cc7c2d662bb0b6762a44587ae55affd506a4e481f"
+
+[[jobs]]
+id = "render-page"
+source = "gs"
+flags = ["-sDEVICE=png16m"]
+class = "command"
+wave = 1
+command = "ghostscript render-page"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "rewrite-pdf"
+source = "gs"
+flags = ["-sDEVICE=pdfwrite"]
+class = "command"
+wave = 1
+command = "ghostscript rewrite-pdf"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "extract-text"
+source = "gs"
+flags = ["-sDEVICE=txtwrite"]
+class = "command"
+wave = 1
+command = "ghostscript extract-text"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "validate-document"
+source = "gs"
+flags = ["-sDEVICE=nullpage"]
+class = "command"
+wave = 1
+command = "ghostscript validate-document"
+status = "implemented"
+owner = "claude-haiku-5-5"
+
+[[jobs]]
+id = "show-help"
+source = "gs"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gs"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-session"
+source = "gs"
+flags = []
+status = "out-of-scope"
+reason = "interactive"

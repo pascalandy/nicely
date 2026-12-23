@@ -1,0 +1,83 @@
+# Excerpts of the Ghostscript user guide installed at /usr/share/doc/ghostscript/Ghostscript.pdf
+# Extracted with pdftotext -layout. Line numbers below refer to that text, not to the PDF.
+
+## Lines 1859-1870 (-dBATCH, -dNOPAUSE and the interactive interpreter)
+ Ghostscript is capable of interpreting PostScript, encapsulated PostScript (EPS), DOS EPS (EPSF), and Adobe
+ Portable Document Format (PDF). The interpreter reads and executes the files in sequence, using the method de-
+ scribed under “File searching” to find them.
+ The interpreter runs in interactive mode by default. After processing the files given on the command line (if any)
+ it reads further lines of PostScript language commands from the primary input stream, normally the keyboard,
+ interpreting each line separately. To quit the interpreter, type “quit”. The -dBATCH -dNOPAUSE options in the
+ examples above disable the interactive prompting. The interpreter also quits gracefully if it encounters end-of-file
+ or control-C.
+ The interpreter recognizes many options. An option may appear anywhere in the command line, and applies to all
+ files named after it on the line. Many of them include “=” followed by a parameter. The most important are described
+ in detail here. Please see the reference sections on Command line options and Devices for a more complete listing.
+
+
+## Lines 2015-2030 (-sOutputFile page pattern)
+
+%[flags][width][.precision][l]type
+
+ where:     flags       is one of:       #+-
+            type        is one of:       diuoxX
+
+For more information, please refer to documentation on the C printf format specifications. Some examples are:
+
+-sOutputFile=ABC-%d.png
+   produces 'ABC-1.png', ... , 'ABC-10.png', ..
+-sOutputFile=ABC-%03d.pgm
+   produces 'ABC-001.pgm', ... , 'ABC-010.pgm', ...
+-sOutputFile=ABC_p%04d.tiff
+   produces 'ABC_p0001.tiff', ... , 'ABC_p0510.tiff', ... , 'ABC_p5238.tiff'
+
+Note, however that the one page per file feature may not supported by all devices. Also, since some devices write output
+
+## Lines 2255-2268 (-dFirstPage and -dLastPage)
+These command line options are no longer specific to PDF, but have some specific differences with PDF files:
+
+-dFirstPage=pagenumber
+Begin on the designated page of the document. Pages of all documents in PDF collections are numbered sequentionally.
+
+-dLastPage=pagenumber
+Stop after the designated page of the document. Pages of all documents in PDF collections are numbered sequentionally.
+
+
+ ò Note
+
+ The PDF and XPS interpreters allow the use of a -dLastPage less than -dFirstPage. In this case the pages will
+ be processed backwards from LastPage to FirstPage.
+
+
+## Lines 4486-4496 (GS_OPTIONS environment variable)
+       Provides a search path for initialization files and fonts.
+
+6.11.5 GS_OPTIONS
+       Defines a list of command-line arguments to be processed before the ones actually specified on the
+       command line. For example, setting GS_DEVICE to XYZ is equivalent to setting GS_OPTIONS to
+       -sDEVICE=XYZ. The contents of GS_OPTIONS are not limited to switches; they may include actual file
+       names or even “@file” arguments.
+
+6.11.6 TEMP, TMPDIR
+       Defines a directory name for temporary files. If both TEMP and TMPDIR are defined, TMPDIR takes prece-
+       dence.
+
+## Lines 15130-15147 (-dPDFSETTINGS presets)
+
+14.5.2 Controls and features specific to PostScript and PDF input
+-dPDFSETTINGS=configuration
+     Presets the “distiller parameters” to one of the following predefined settings:
+    • /screen selects low-resolution output similar to the Acrobat Distiller (up to version X) “Screen Optimized”
+      setting.
+    • /ebook selects medium-resolution output similar to the Acrobat Distiller (up to version X) “eBook” setting.
+    • /printer selects output similar to the Acrobat Distiller “Print Optimized” (up to version X) setting.
+    • /prepress selects output similar to Acrobat Distiller “Prepress Optimized” (up to version X) setting.
+    • /default selects output intended to be useful across a wide variety of uses, possibly at the expense of a larger
+      output file.
+
+
+ ò Note
+
+ Adobe has recently changed the names of the presets it uses in Adobe Acrobat Distiller, in order to avoid confusion
+ with earlier versions we do not plan to change the names of the PDFSETTINGS parameters. The precise value for
+ each control is listed in the table above.

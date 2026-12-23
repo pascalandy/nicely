@@ -1,0 +1,190 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ghostscript"
+executable = "gs"
+public_name = "ghostscript"
+version = "10.08.0"
+
+[[sources]]
+id = "gs-help"
+kind = "help"
+revision = "10.08.0"
+sha256 = "41a4cc60a904fabb526ad70625e08a4a721d23e7b7ecd39d6b3145c974d36b83"
+location = "sources/gs-help.txt"
+items = [
+  "render-page",
+  "render-page-jpeg",
+  "render-page-resolution",
+  "rewrite-pdf",
+  "extract-text",
+  "validate-document",
+  "show-help",
+  "show-version",
+  "interactive-session",
+]
+
+[[sources]]
+id = "gs-guide"
+kind = "docs"
+revision = "10.08.0"
+sha256 = "7928539bcf8f45cc902db64f178defa95ed74a0471a9fdb4bfa5cd12e281448a"
+location = "sources/gs-guide.txt"
+items = [
+  "render-page-selection",
+  "rewrite-pdf-settings",
+]
+
+[[sources]]
+id = "gs-experiments"
+kind = "docs"
+revision = "10.08.0"
+sha256 = "dc1bbfebb8aced2f4a6764cb168dc6ee9befecc83090c3c3ca9c9c33bef93faf"
+location = "sources/gs-experiments.txt"
+items = []
+
+[[jobs]]
+id = "render-page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rewrite-pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate-document"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-session"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "render-page"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["-sDEVICE=png16m"]
+target = "result"
+job = "render-page"
+
+[[coverage]]
+id = "render-page-jpeg"
+source_id = "gs-help"
+kind = "flag"
+source = "gs"
+flags = ["-sDEVICE=jpeg"]
+target = "variant"
+job = "render-page"
+name = "jpeg"
+assertion = "render-page-jpeg"
+
+[[coverage]]
+id = "render-page-resolution"
+source_id = "gs-help"
+kind = "flag"
+source = "gs"
+flags = ["-r144"]
+target = "parameter"
+job = "render-page"
+name = "resolution"
+assertion = "render-page-resolution"
+
+[[coverage]]
+id = "render-page-selection"
+source_id = "gs-guide"
+kind = "flag"
+source = "gs"
+flags = ["-dFirstPage=2"]
+target = "parameter"
+job = "render-page"
+name = "page"
+assertion = "render-page-selection"
+
+[[coverage]]
+id = "rewrite-pdf"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["-sDEVICE=pdfwrite"]
+target = "result"
+job = "rewrite-pdf"
+
+[[coverage]]
+id = "rewrite-pdf-settings"
+source_id = "gs-guide"
+kind = "flag"
+source = "gs"
+flags = ["-dPDFSETTINGS=/ebook"]
+target = "parameter"
+job = "rewrite-pdf"
+name = "settings"
+assertion = "rewrite-pdf-settings"
+
+[[coverage]]
+id = "extract-text"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["-sDEVICE=txtwrite"]
+target = "result"
+job = "extract-text"
+
+[[coverage]]
+id = "validate-document"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["-sDEVICE=nullpage"]
+target = "result"
+job = "validate-document"
+
+[[coverage]]
+id = "show-help"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "interactive-session"
+source_id = "gs-help"
+kind = "operation"
+source = "gs"
+flags = []
+target = "exclusion"
+job = "interactive-session"
