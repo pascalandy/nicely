@@ -35,6 +35,7 @@ Each feature file starts with an H1 title and one paragraph about what the user 
 ## Features
 
 - [shared-domains.md](shared-domains.md) covers named roots, shared discovery, help, describe, completion, skills, config ownership, doctor, and grants
+- [language.md](language.md) covers language selection, precedence, fallback, Chinese scripts, JSON invariance, aligned tables, and localized terminal confirmations
 - [hello.md](hello.md) covers the installed external Go fixture provider: discovery, help, answers, errors, reports, describe, its skill, doctor, and bounded handler cleanup of private staging
 - [auth.md](auth.md) covers `ncly auth` against the real keychain with a test service and a fake key. It checks status, grants, login, logout, grant, revoke, masked terminal input, doctor, and fake-key cleanup
 - [terminal.md](terminal.md) covers `ncly` on a real terminal inside tmux, whose server does not answer: the version and the root help answer at once
