@@ -17,11 +17,11 @@ Livrer les sept langues à écriture latine ou cyrillique du jeu de douze langue
 
 Les identifiants `AC` sont ceux que le PM a approuvés avec [D012](../decisions.md#d012-deliver-the-twelve-languages-before-w26-w27-w28-and-w30). Les règles de `W29` s'appliquent aux sept langues.
 
-- [ ] **AC-05** Core, le SDK et chaque provider officiel présent sur `main` au dernier rebase sont entièrement traduits en `es`, `pt-BR`, `de`, `it`, `tr`, `id` et `ru`
-- [ ] **AC-06, AC-07, AC-09** La sélection de la langue, les confirmations et l'invariance de `--json` tiennent pour chacune des sept langues
-- [ ] **AC-08** Un message nommé affiche trois formes distinctes en russe pour 1, 2 et 5
-- [ ] **AC-10** Les colonnes de l'aide, de `doctor` et des tableaux ont la même largeur d'affichage en `de` et `ru`, et les titres turcs montrent le bon `İ`. Des tests le prouvent sur `om1` et sur le Mini, avec une capture de chacun
-- [ ] **AC-11** Pour chaque langue, un agent qui ne l'a pas traduite donne un verdict écrit sans constat ouvert, contre le glossaire versionné
+- [x] **AC-05** Core, le SDK et chaque provider officiel présent sur `main` au dernier rebase sont entièrement traduits en `es`, `pt-BR`, `de`, `it`, `tr`, `id` et `ru`
+- [x] **AC-06, AC-07, AC-09** La sélection de la langue, les confirmations et l'invariance de `--json` tiennent pour chacune des sept langues
+- [x] **AC-08** Un message nommé affiche trois formes distinctes en russe pour 1, 2 et 5
+- [x] **AC-10** Les colonnes de l'aide, de `doctor` et des tableaux ont la même largeur d'affichage en `de` et `ru`, et les titres turcs montrent le bon `İ`. Des tests le prouvent sur `om1` et sur le Mini, avec une capture de chacun
+- [x] **AC-11** Pour chaque langue, un agent qui ne l'a pas traduite donne un verdict écrit sans constat ouvert, contre le glossaire versionné
 - [ ] **AC-12** La PR est prête à fusionner : signoff et CI verts, vérification et revue indépendantes, README et contrat à jour
 
 ## Scope
@@ -43,28 +43,28 @@ Les identifiants `AC` sont ceux que le PM a approuvés avec [D012](../decisions.
 
 #### E15-T01: Translate the seven languages
 
-- Kind: feature · Executor: agent · State: todo · Blocked by: E14-T05
+- Kind: feature · Executor: agent · State: done · Blocked by: E14-T05
 - After: Each catalog folder holds a complete file for `es`, `pt-BR`, `de`, `it`, `tr`, `id`, and `ru`. One agent translates one language.
 - Traces: AC-05, AC-08
 - Verify: The release check for the seven languages.
 
 #### E15-T02: Prove plurals, headings, and column widths
 
-- Kind: test · Executor: agent · State: todo · Blocked by: E15-T01
+- Kind: test · Executor: agent · State: done · Blocked by: E15-T01
 - After: Tests cover the Russian forms, the Turkish `İ`, and the columns in German and Russian, on Linux and macOS. One capture comes from each machine.
 - Traces: AC-06, AC-07, AC-08, AC-09, AC-10
 - Verify: The language tests and the capture on `om1` and on the Mini.
 
 #### E15-T03: Review each language independently
 
-- Kind: chore · Executor: agent · State: todo · Blocked by: E15-T01
+- Kind: chore · Executor: agent · State: done · Blocked by: E15-T01
 - After: Each language has a written verdict without an open finding.
 - Traces: AC-11
 - Verify: The seven verdicts in the PR.
 
 #### E15-T04: Prove, review, and sign off the pull requests
 
-- Kind: chore · Executor: agent · State: todo · Blocked by: E15-T02, E15-T03
+- Kind: chore · Executor: agent · State: ready
 - After: Each PR of the wave has a green signoff and CI, an independent verification, and an independent review. `README.md` and the contract match the delivered behavior.
 - Traces: AC-12
 - Verify: `just signoff-layers` for the stack, and the evidence quoted in each PR.
