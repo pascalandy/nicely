@@ -1,0 +1,735 @@
+["autoeditor.summary"]
+hash = "sha256-beae4f0cc62ea846584d92e7cdc993ac23c82b728e7c5b7f008a6946332dd8b4"
+other = "동영상 또는 오디오의 무음 및 움직임 편집, 타임라인 내보내기, 미디어 검사 및 Whisper 전사"
+
+["autoeditor.command.info"]
+hash = "sha256-aaa2c2ed6e2c51b6a1a1614422993c97f5cb37b20781554eb16b914e70792074"
+other = "미디어 속성과 컨테이너 코덱 지원 검사"
+
+["autoeditor.command.info.media"]
+hash = "sha256-4dfc8650596c340ebd3bb547fc97d81b0665eca1f22399ec45bd9779f9428354"
+other = "비디오, 오디오, 자막 및 컨테이너 메타데이터 검사"
+
+["autoeditor.command.info.encoders"]
+hash = "sha256-4ae5d5dca752bc963af7f6ae9c7ac3083f2e6b15ff3e646e55d95a1e814bf7bf"
+other = "컨테이너 확장자에서 사용 가능한 인코더 나열"
+
+["autoeditor.command.info.decoders"]
+hash = "sha256-e78f80e5075c9c332171d380033d2c151862d148e623e9e5470744ccc0290e45"
+other = "컨테이너 확장자에서 사용 가능한 디코더 나열"
+
+["autoeditor.command.info.codecs"]
+hash = "sha256-08cf26a06be1f132acfcda2aa30f2147254da880e5f21e8d14f153b524111516"
+other = "컨테이너 확장자에서 사용 가능한 코덱 나열"
+
+["autoeditor.command.desc"]
+hash = "sha256-2eaa5174a2c5073def7bb3f30d18da2b22f976f78e5a914c6899bafad9ddda05"
+other = "미디어 파일 설명 메타데이터 표시"
+
+["autoeditor.command.levels"]
+hash = "sha256-a552562ba829bced575b3273c6a0c794282ab5dc79e0089ae868684acaf5f557"
+other = "프레임별 음량 또는 움직임 감지 수준 추출"
+
+["autoeditor.command.subdump"]
+hash = "sha256-8a199a30ce8769f0e719058626351d8c97eae713e246f7a8f410afa232e1dfaa"
+other = "내장 텍스트 자막을 구조화된 큐로 출력"
+
+["autoeditor.command.cache"]
+hash = "sha256-cc7ac707c60e82e1309e4d22542bd2eaf3a082954c82ff69e33b9043dd95a474"
+other = "auto-editor 분석 캐시 검사 또는 비우기"
+
+["autoeditor.command.cache.list"]
+hash = "sha256-4e04b37f09123001a0f71b51af8889c0911aebe6aadeb6a8c1f5abcd359a60b4"
+other = "캐시된 auto-editor 분석 항목과 전체 크기 나열"
+
+["autoeditor.command.cache.clear"]
+hash = "sha256-3f6c3d5d24b8a63a8a79923cecf09c8ee5ede50b943ab022646557901b2dbd71"
+other = "캐시된 모든 auto-editor 분석 항목 삭제"
+
+["autoeditor.command.whisper"]
+hash = "sha256-a8929a8890e6dcabefd3963ca025c3f00b21eb50676c07d9ea914e7a429d5f25"
+other = "로컬 ggml Whisper 모델로 오디오 전사"
+
+["autoeditor.command.whisper.transcribe"]
+hash = "sha256-0a633d9ee7a0c2086d47f7868fd6eb6f52179acbdbd4d417fdfc68bdede7c0a8"
+other = "로컬 ggml 모델로 미디어를 전사하여 stdout에 출력"
+
+["autoeditor.command.whisper.write"]
+hash = "sha256-058beb0206799753fde48c3a0402072e54cc168a5682288489db0b36d3ed442a"
+other = "로컬 ggml 모델로 미디어를 전사하여 파일로 저장"
+
+["autoeditor.command.preview"]
+hash = "sha256-e24855956d07b0fe97f1c254b0f16dd92278cbba3a70d0ceace748fb34e1700b"
+other = "출력을 렌더링하지 않고 편집 컷 통계 계산"
+
+["autoeditor.command.edit"]
+hash = "sha256-d689a3d49215324082acecc1dd0143c432dd26c524c4dc7646e46a854e61a0b4"
+other = "무음 또는 움직임 구간을 편집하고 편집된 미디어 렌더링"
+
+["autoeditor.command.export"]
+hash = "sha256-84850c9fb02eea041080189c9cc6c90ba4bcb43445c7efac4da7dfbb0b397c9b"
+other = "NLE 프로젝트 또는 JSON 타임라인 파일 내보내기"
+
+["autoeditor.command.clip_sequence"]
+hash = "sha256-e66b2297faefd9fcb0e8d9b8a7d8d944d78982180399ae9640375b58cd24cae9"
+other = "유지된 각 구간을 번호가 붙은 미디어 파일로 내보내기"
+
+["autoeditor.command.edit_url"]
+hash = "sha256-e0d6490fc4eca4c7f59f7559883150546d526443e8f76c796deb0b78a0dfb00e"
+other = "yt-dlp로 HTTP URL에서 미디어를 다운로드하고 편집 렌더링"
+
+["autoeditor.arg.input"]
+hash = "sha256-40d90f4e56b218526c89afbf30c643261afa40b313c80338591b9525365d846c"
+other = "입력 미디어 또는 타임라인 파일"
+
+["autoeditor.arg.ext"]
+hash = "sha256-4cc92e28dd894e74302bbfb91557dad316b9bdb04e8f78b271d34e290db7aa46"
+other = "컨테이너 파일 확장자 (예: mp4 또는 mkv)"
+
+["autoeditor.arg.model"]
+hash = "sha256-d4576b1fca4668f5b3db140465c5007d03f7e3a651b7d45e71a5abb73d23423b"
+other = "로컬 ggml Whisper 모델 파일 경로"
+
+["autoeditor.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "결과 파일 경로"
+
+["autoeditor.arg.url"]
+hash = "sha256-4508f13aaf3164c6f55485dc16d953d9ca6987a4a9667b23fbb0e90a3ac9d0b3"
+other = "다운로드하여 편집할 미디어의 HTTP 또는 HTTPS URL"
+
+["autoeditor.flag.output"]
+hash = "sha256-deda6735861c175edad36b7ae8be2e95a65967c9122d8755a9e64e10a5f2e755"
+other = "렌더링하거나 내보낼 파일 경로"
+
+["autoeditor.flag.clip_sequence_output"]
+hash = "sha256-185304140b48f73ec0b8c33d753bb2a88e302240ca141a45957e008244e1cc6e"
+other = "번호가 붙은 클립 파일의 기본 출력 파일 경로"
+
+["autoeditor.flag.edit"]
+hash = "sha256-9a32575a47199ff9a6a8f5f257bc9595fd2b471d0c71f851a6a166d511c59f6a"
+other = "활성 구간을 선택하는 표현식 (예: audio:0.04 또는 motion:0.02)"
+
+["autoeditor.flag.edit_level"]
+hash = "sha256-d2b3a27a0d08bdc8a291c44bee28605e93bce85ab9ee909a30bdbe6b3928b255"
+other = "2 이상의 정수 LEVEL에 대한 단계별 편집 표현식 LEVEL:METHOD (예: 2:audio:-12dB)"
+
+["autoeditor.flag.levels_edit"]
+hash = "sha256-cc182202fc307aa9b084e3e0fe2b2814a498ec801628fac56ac9bb47cfb954cf"
+other = "분석할 감지 방식 (예: audio 또는 motion)"
+
+["autoeditor.flag.when_normal"]
+hash = "sha256-2465500f6d4f199e1d68c07e4e601d541af6571da09b7de6179d76dac4dbd3ca"
+other = "활성 구간에 적용할 동작"
+
+["autoeditor.flag.when_silent"]
+hash = "sha256-bc68c20ddd9483896bac2fd84457fc758f4cfc652bf62cb8b6a17107e644524c"
+other = "비활성 구간에 적용할 동작"
+
+["autoeditor.flag.when_level"]
+hash = "sha256-b34075b4d26654d1a456ee0b9135098355fa5bac15971402aa9733d0be476556"
+other = "2 이상의 정수 LEVEL에 대한 단계별 동작 LEVEL:ACTION (예: 2:speed:1.5)"
+
+["autoeditor.flag.margin"]
+hash = "sha256-da2a4f68b4cfc9c0588cc729625559e82b58987e2f766a0d27a5a290b7a244a5"
+other = "활성 구간 앞뒤에 유지할 여백 (예: 0.2s 또는 0.1s,0.3s)"
+
+["autoeditor.flag.intro_margin"]
+hash = "sha256-b9fd3422b48ade37df21003e307f596d53427d78c80370e31278738455fa5151"
+other = "첫 번째 활성 구간 앞에 유지할 여백"
+
+["autoeditor.flag.outro_margin"]
+hash = "sha256-334f2f44e2783be33dcaeb06add79c816b39f111f0c639d3a6f7b328339622a7"
+other = "마지막 활성 구간 뒤에 유지할 여백"
+
+["autoeditor.flag.smooth"]
+hash = "sha256-eabbfd6eca5e04dcbc9e20768118eb13fa0e5412b5567df9dd4e0dc0572a2330"
+other = "최소 컷 길이와 최소 클립 길이 (예: 0.2s,0.1s)"
+
+["autoeditor.flag.transition"]
+hash = "sha256-93fd105113a6a8778b460e67530e3fdc622435e409adb4c3555ac65aa97eb76f"
+other = "KIND:DURATION[:MIN-CUT] 형식의 전환 사양"
+
+["autoeditor.flag.cut_out"]
+hash = "sha256-e7b51f805b5160b09af3713fa5eaccebed16505f6d3741b24d095f126f57f683"
+other = "강제로 자를 시간 범위 START,STOP"
+
+["autoeditor.flag.add_in"]
+hash = "sha256-c03afb492f22271d3de03115571efa929a135182fb966b60a421ecfa6429945c"
+other = "변경 없이 유지할 시간 범위 START,STOP"
+
+["autoeditor.flag.set_speed"]
+hash = "sha256-10a32e3d9d829c005523d882e369136d80a9efcc48ca00a0f9f76496a1f9e09d"
+other = "시간 범위에 대한 배속 재정의 SPEED,START,STOP"
+
+["autoeditor.flag.set_action"]
+hash = "sha256-0252b747acfeedac4c0b08c4c7119ce19b0e2d28644db309df9736b48553fc4b"
+other = "시간 범위에 대한 동작 재정의 ACTION,START,END"
+
+["autoeditor.flag.marker"]
+hash = "sha256-6a6a64d766fa337a96c8b9bd844209e13cbb62de65dc9734700cdad1b78c28d1"
+other = "타임라인 마커 TIME[..END][,NAME[,COLOR[,NOTE]]]"
+
+["autoeditor.flag.frame_rate"]
+hash = "sha256-4a9af26511448b24b72afd10ff728285d49b7986fb0e23470bbc1bdcf7864760"
+other = "숫자 또는 분수 형식의 타임라인 프레임 속도"
+
+["autoeditor.flag.sample_rate"]
+hash = "sha256-ac56b9548cf531365a725e12d65b33c9412b6160daa99c10291dd11b0a80ae9e"
+other = "헤르츠 단위의 타임라인 오디오 샘플링 속도"
+
+["autoeditor.flag.resolution"]
+hash = "sha256-595a05fe64aeb1c30a1c74f077e085d497349cb4c5a92512a9fb0bb6d8a095ae"
+other = "WIDTH,HEIGHT 형식의 타임라인 해상도"
+
+["autoeditor.flag.background"]
+hash = "sha256-d2d35b4f7efa902bbe21e0d7e1ffac58cf4863076c3f905867ee56b15ba34fa1"
+other = "RGB 이름, 16진수 또는 yuv#YYUUVV 형식의 배경색"
+
+["autoeditor.flag.no_video"]
+hash = "sha256-57de452f17ddb6d1182c8bb4c4a039be6ad8b10f66506db990aec35a9b16b99a"
+other = "출력 컨테이너에서 비디오 스트림 제외"
+
+["autoeditor.flag.no_audio"]
+hash = "sha256-e9a2b10a1b4bfaab9f66a3b11e1c914b8113fc102dbbdf71eb8288ed117a3e08"
+other = "출력 컨테이너에서 오디오 스트림 제외"
+
+["autoeditor.flag.no_subtitles"]
+hash = "sha256-622a07a2b78a45c0a266111642b7e581f71cf55240bea4bd6cde2a4fe7862c2b"
+other = "출력 컨테이너에서 내장 자막 스트림 제외"
+
+["autoeditor.flag.no_data"]
+hash = "sha256-5651e02366ac38e71069be8087461a846d9188195c6fa79a7f4a8832b1c7d522"
+other = "출력 컨테이너에서 데이터 스트림 제외"
+
+["autoeditor.flag.faststart"]
+hash = "sha256-53d9583621e95c46911d5a0ac99e136864f8aaf9bfff51b04371edc7d8baee77"
+other = "MP4/MOV faststart 아톰 배치 활성화"
+
+["autoeditor.flag.no_faststart"]
+hash = "sha256-ab5c5cc71f01cf2bad6741323856577ffbeab932bc16243639f27520e448a643"
+other = "MP4/MOV faststart 아톰 배치 비활성화"
+
+["autoeditor.flag.fragmented"]
+hash = "sha256-da0d1cccb652a75f6fc08cc5312eff3737e807df56d2556494edbf5f56dec332"
+other = "분할된 MP4/MOV 출력 작성"
+
+["autoeditor.flag.no_fragmented"]
+hash = "sha256-843699ae82c484f0a5c4d2477afa4e9b7b40980adccdd47ae5808083c56a9385"
+other = "분할된 MP4/MOV 출력 비활성화"
+
+["autoeditor.flag.chapters"]
+hash = "sha256-e75db196a150b4786c7fe696e9860e75bbd9b06b935618d7015c1f92b8c4b910"
+other = "이름이 있는 마커를 미디어 챕터로 기록"
+
+["autoeditor.flag.no_chapters"]
+hash = "sha256-f4c0f2000751074bab13481c51c969eeea4b93c04254e38509ff2675a89412fa"
+other = "이름이 있는 마커를 미디어 챕터로 기록하지 않음"
+
+["autoeditor.flag.video_codec"]
+hash = "sha256-39c66d06f4c22c2b5975972da9acbe9315f0989ad6b385b361e1155ae60c57b3"
+other = "렌더링된 미디어용 비디오 인코더 이름"
+
+["autoeditor.flag.video_bitrate"]
+hash = "sha256-8ae6cf6ea39e1a63af6e80b1e82834d5daefc18090ef94844c6cafbb45f84006"
+other = "목표 비디오 비트레이트 (예: 2M 또는 500k)"
+
+["autoeditor.flag.crf"]
+hash = "sha256-179c601562cad3d3f8f0e10e7a809054107ea5e561359af910e965fefe1c9396"
+other = "CRF 품질 값 (0~63)"
+
+["autoeditor.flag.gop"]
+hash = "sha256-418d071d6342d8de2ab99f97430946a23ef1782dae5977659f5eb8ab2c398305"
+other = "비디오 키프레임 간 최대 프레임 수"
+
+["autoeditor.flag.video_profile"]
+hash = "sha256-b2a0345e4e443d8f9971d9eda3f5aa78cfeacb552f798c5a7e962b9692b5eb61"
+other = "비디오 인코더 프로필 (예: high, main 또는 baseline)"
+
+["autoeditor.flag.preset"]
+hash = "sha256-efbd060a52c2f8a5975d98c1d1ea7b5725ece0af45776dd6c6293cc2acf6b969"
+other = "비디오 인코더 속도 프리셋 (예: ultrafast 또는 medium)"
+
+["autoeditor.flag.pix_fmt"]
+hash = "sha256-3456903c819be77e4632f5c2839ab87e8fe9f9ca06889ba33b6a4bf717fe307d"
+other = "출력 픽셀 형식 (예: yuv420p)"
+
+["autoeditor.flag.scale"]
+hash = "sha256-8abdbe9e4d55c7dd815977a9f963375ac2e8dc43a8a6ebf10f2f6b2d24cba2c8"
+other = "양수 해상도 크기 배율"
+
+["autoeditor.flag.font"]
+hash = "sha256-ff15b5eeb22f8668a89f29d03b67f55c15fd900c971c59c3cee9e61b1cfb2fcc"
+other = "텍스트 또는 자막 삽입 동작용 글꼴 파일 (.ttf, .otf 또는 .ttc)"
+
+["autoeditor.flag.no_seek"]
+hash = "sha256-cd7eaa22b6d23cc6d8b4b3b89bf5965301f7b32ae87a9bcdb06d77ff2e53de4c"
+other = "비디오 디코딩 중 파일 탐색 비활성화"
+
+["autoeditor.flag.no_partial_lossless"]
+hash = "sha256-1ff44dd4a2f5d2bef9cd9bc172ee256513f37d45c1ad548558acf159ad5eb178"
+other = "변경되지 않은 GOP를 복사하지 않고 전체 비디오 재인코딩"
+
+["autoeditor.flag.audio_codec"]
+hash = "sha256-37b3c95c77d51d201a735b26fe785a7be466c947afb752eaa5f53902b91fd299"
+other = "렌더링된 미디어용 오디오 인코더 이름"
+
+["autoeditor.flag.audio_layout"]
+hash = "sha256-3f3b2ed8c925bf97cfdfaeeaa181e50fefab342929e6f1b24073328d7d821940"
+other = "출력 오디오 채널 레이아웃 (예: mono 또는 stereo)"
+
+["autoeditor.flag.audio_bitrate"]
+hash = "sha256-e96d2bd9c3c1ceb56b4abf47ae4b29baf25cd99e8582d5e20ed3a18f17b58c9d"
+other = "목표 오디오 비트레이트 (예: 128k)"
+
+["autoeditor.flag.mix_audio_streams"]
+hash = "sha256-55e5904f2d827ae92639bf330142cc7e9aaba339fdd6dc32ec7943fab159bc24"
+other = "모든 오디오 스트림을 단일 스트림으로 믹싱"
+
+["autoeditor.flag.audio_normalize"]
+hash = "sha256-509e11acd169053faf982317e3b70209895227110a116b3b37e42ce99dd5c3e4"
+other = "선택적 매개변수가 포함된 오디오 정규화 모드: ebu 또는 peak"
+
+["autoeditor.flag.export_format"]
+hash = "sha256-dcc9b07407ce1cc891aa9721d02218d867626d31b8ff38ac2944ff24c9d553c1"
+other = "대상 NLE 프로젝트 또는 타임라인 형식"
+
+["autoeditor.flag.export_attr"]
+hash = "sha256-2564a5953eb172f2533eac72466cf69e5fa8294deec748016138b641d68ceee8"
+other = "key=value 형식의 내보내기 속성 (예: name=Main)"
+
+["autoeditor.flag.timebase"]
+hash = "sha256-9695fcc86e029bdc979a20df69a434b52188e59e5ac24abab0cacf6524212db2"
+other = "분석에 사용할 타임베이스 또는 청크 속도"
+
+["autoeditor.flag.display"]
+hash = "sha256-cfa8b17b02bf4d596e0ed9b6f70fa2824f9ddb24e20c2a72e23001fe6250cff9"
+other = "출력 수준 표시 형식: float 또는 d16"
+
+["autoeditor.flag.whisper_format"]
+hash = "sha256-eccf8f0183513be2d06937681f1972213602e8be7f89e625fcdfd16ce915fb4b"
+other = "전사본 출력 형식: text, srt 또는 json"
+
+["autoeditor.flag.language"]
+hash = "sha256-183b68b0a8d5f8ac3809a37eda810f0b7a63890103b37b30521c06c52ac961c8"
+other = "음성 언어 코드 또는 이름 (예: en 또는 english)"
+
+["autoeditor.flag.split_words"]
+hash = "sha256-5fc9686792eeb0baee16d115461853d9b3a44e18aa5277c10881c069df430b7a"
+other = "전체 구간 대신 단어별로 큐 1개씩 출력"
+
+["autoeditor.flag.translate"]
+hash = "sha256-c9153a05de983df154457fa3258bf8ed8b5898841ec8f7ba7458137c28fedbc1"
+other = "음성을 영어로 번역"
+
+["autoeditor.flag.queue"]
+hash = "sha256-884261a8b7b06695048bd7b128902d2f73a0079c297eaa573f133a4643e903cf"
+other = "단일 전사 구간의 최대 길이 (초)"
+
+["autoeditor.flag.prompt"]
+hash = "sha256-a0ac7a5ecc9acd781e07986b1d299589217a4d5a114283c211a2520c224aed41"
+other = "전사 철자를 유도하는 어휘 힌트"
+
+["autoeditor.flag.threads"]
+hash = "sha256-e07031fa06d668534eba137753e37f4faa4662ec9e156105a7b79fd71cc53bb7"
+other = "Whisper 전사용 CPU 스레드 수"
+
+["autoeditor.flag.threshold"]
+hash = "sha256-790d11e8b5898f1eccbadbea72c33158f51396c1d5b69e812030d02ae3bf9959"
+other = "무음 임계값 (0~1)"
+
+["autoeditor.flag.yt_dlp_location"]
+hash = "sha256-51f17dc9b42a57b4ba0dde380a78d35555dd603fe0d1ce7c475be4172a3ac524"
+other = "사용자 지정 yt-dlp 실행 파일 경로"
+
+["autoeditor.flag.output_format"]
+hash = "sha256-c3b174eb2d89d70e97409a915c5d799040f7b437cf6f734f0d725484a331136e"
+other = "스테이징된 yt-dlp 다운로드용 파일 이름 템플릿"
+
+["autoeditor.flag.timeout"]
+hash = "sha256-cf882e07d1dddb0b38ba51c62e144bbc342f7d9f950ce8d0874c310717be8ffe"
+other = "auto-editor 최대 실행 시간 (예: 5m 또는 30s)"
+
+["autoeditor.flag.progress"]
+hash = "sha256-aac7eba7a59789da6a3ef779a57dcda455adcfecd941f1619579486290d4902f"
+other = "auto-editor 진행률 표시줄 스타일"
+
+["autoeditor.flag.debug"]
+hash = "sha256-2193e71b6fd79dfbbe27ba9a3ad357a0ba576c72f8938d484852394349586512"
+other = "auto-editor 디버깅 메시지 활성화"
+
+["autoeditor.flag.quiet"]
+hash = "sha256-a1ed7372dd342a335ac3a02b51da5a8531c569bd2a7208d79b94e77b3fa1a75d"
+other = "auto-editor의 진단 출력 축소"
+
+["autoeditor.flag.no_cache"]
+hash = "sha256-583c898c6727ed2fdb0f60901021fe17bb254e800e1fa927b29a8b837b4c2f5b"
+other = "auto-editor 캐시 파일 읽기 및 쓰기 비활성화"
+
+["autoeditor.flag.force"]
+hash = "sha256-f61b4eb6e6f365b9106e05560660d21f98dc13b575f89aed9332a48077e1893a"
+other = "확인 없이 기존 파일 덮어쓰기 또는 캐시 비우기"
+
+["autoeditor.confirm.overwrite"]
+hash = "sha256-8be4dabe8d1fb6fbf2751969066ef9daa1827fbdb968e67f2f53a35e7f5a8870"
+other = "기존 출력 파일을 덮어쓰시겠습니까?"
+
+["autoeditor.confirm.clip_sequence"]
+hash = "sha256-9d25e202ecb9ca7c3f5c649311b4e42274bc00b7d557bc74e38d58c6b7b9f17b"
+other = "기존 클립을 덮어쓰고 이전 시퀀스의 남은 상위 번호 클립을 삭제하시겠습니까?"
+
+["autoeditor.confirm.delete_clips"]
+hash = "sha256-520654761b2bddb4d11ac9cb71957a98ecffaa2835284ae3fb305748c7672abd"
+other = "기존 클립 (추가 클립 삭제됨)"
+
+["autoeditor.confirm.cache_clear"]
+hash = "sha256-bfcbf3160358dded1f17c78e8dca504615382cb384a9ba2d23a6446e205cb433"
+other = "캐시된 모든 auto-editor 항목을 삭제하시겠습니까?"
+
+["autoeditor.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "출력"
+
+["autoeditor.confirm.sidecars"]
+hash = "sha256-ffad91bc337c7bbe6bfe2630b04789151b5198daea062724b640dcbb810bdbf2"
+other = "사이드카 파일"
+
+["autoeditor.confirm.required"]
+hash = "sha256-f716ac5ee67854b0b8eb84ada8fc00cb27019c2026864520df143c31efce42d8"
+other = "기존 상태를 수정하거나 교체하기 전에 확인이 필요합니다."
+
+["autoeditor.confirm.declined"]
+hash = "sha256-c4f039ad37ef738b8c39360ad772d33c1a34e6e932922d9280af2b7701f44967"
+other = "사용자가 작업을 취소했습니다."
+
+["autoeditor.confirm.hint"]
+hash = "sha256-82d41a759401752048c3b2ea81a9f5b9494e92ab288ed015b043734067ecaca9"
+other = "확인하려면 --force 플래그를 전달하거나 터미널에서 대화형으로 실행하십시오."
+
+["autoeditor.pending.execute"]
+hash = "sha256-c9cb871ecd047a8a34e8c477513bf8b31ad046b4f399b7c8131838d5e34d6a84"
+other = "선택한 입력과 옵션으로 auto-editor를 실행합니다."
+
+["autoeditor.pending.confirm"]
+hash = "sha256-e89424aede5a777d82f92ca8f8c0792eca4a5cedf95953f67c1bfecd7d1f33c8"
+other = "기존 파일 덮어쓰기 또는 캐시 항목 삭제를 확인합니다."
+
+["autoeditor.pending.sidecars"]
+hash = "sha256-2230e848f557bbd134d0588327cf7f1537cb8b20fcddbdabf970af9d8041c376"
+other = "출력 파일 옆에 타이밍이 조정된 자막 사이드카 파일을 함께 작성합니다."
+
+["autoeditor.pending.stale_clips"]
+hash = "sha256-8f82239fab70dcafdeb3ca5b51e7a40198f7b4fe53b4b444d28ebcb2cb11a0e4"
+other = "기존 번호 클립을 덮어쓰고 이전 시퀀스의 남은 상위 번호 클립을 삭제합니다."
+
+["autoeditor.pending.download"]
+hash = "sha256-88ea1b022370ded0bbcfda0289b911ca917e3db29f76d0531207fb42bee7a1a4"
+other = "편집 전에 yt-dlp를 통해 미디어 URL을 다운로드합니다."
+
+["autoeditor.text.planned"]
+hash = "sha256-95c5b924619d7855ac50e67f9b58708cc0a4d145c8a7069af8b9d513923e5a59"
+other = "{{.Path}} 경로에 출력할 예정입니다."
+
+["autoeditor.text.planned_cache_clear"]
+hash = "sha256-d04da46dd3209445ba7bd55ca859cb8761a03e09f04eb9953a93b571bae8230a"
+other = "캐시된 모든 auto-editor 항목을 삭제할 예정입니다."
+
+["autoeditor.text.wrote"]
+hash = "sha256-5f533aad9c1e15dc778461a12883a0a5b782d059f369843d4680058bb0736b2d"
+other = "{{.Path}} 파일을 작성했습니다."
+
+["autoeditor.text.wrote_clips"]
+hash = "sha256-91aff34a14a6a2e39976286f504e3ed21e407318dba816057e3e73a14a073140"
+other = "클립 파일 {{.Count}}개를 작성했습니다."
+
+["autoeditor.text.cache_cleared"]
+hash = "sha256-f13408de758d4a966df1ae88cd6587fd29ebe548c25720e2029f99f1d9ddca9d"
+other = "auto-editor 캐시를 비웠습니다."
+
+["autoeditor.text.cache_empty"]
+hash = "sha256-e8fa046b5d4c4fac2045823208f6ff0fba0963039e7d4567c6cbafb9fb1c7435"
+other = "캐시가 비어 있습니다."
+
+["autoeditor.text.cache_total"]
+hash = "sha256-e5f6d90068ab08b661be7759ce2c0163e3d61629fdd878fdbd631351127a7646"
+other = "항목 {{.Count}}건, 총 {{.Total}}"
+
+["autoeditor.text.preview"]
+hash = "sha256-4f6fa47f4e73d41531e55369b35af02cb619c422c53b60840161f690af3a707c"
+other = "입력 {{.Input}} -> 출력 {{.Output}} ({{.Percent}}%), 클립 {{.Clips}}개, 컷 {{.Cuts}}회"
+
+["autoeditor.text.info_media"]
+hash = "sha256-7cae59e60753c0e4cba943c2de371f14e50d1565446df29961eb97b739939148"
+other = "{{.Path}}: 비디오 {{.Video}}개, 오디오 {{.Audio}}개, 자막 {{.Subtitle}}개 스트림 ({{.Duration}}초)"
+
+["autoeditor.text.formats"]
+hash = "sha256-bf64ad0440310608afa56ea28f905f0e20d5d85ad25c178c1e324275647018ec"
+other = "{{.Ext}} {{.Kind}}: 비디오 {{.Video}}개, 오디오 {{.Audio}}개, 자막 {{.Subtitle}}개"
+
+["autoeditor.text.desc"]
+hash = "sha256-ce3671d6f967796510d2fe18e1023fcc8d38d1ec7c2a5655205a353eedd3e945"
+other = "{{.Path}}: {{.Description}}"
+
+["autoeditor.text.no_desc"]
+hash = "sha256-dd7f56726461a19c9ebaa2d8fc6b9c1a9de54bdc0f8f932894927a30279b0137"
+other = "(설명 없음)"
+
+["autoeditor.text.levels"]
+hash = "sha256-6b07494c6d308fe1276c057c2dc28d6e9e73d812f9c7955b3e6729b3b9b7b29e"
+other = "{{.Input}}: 프레임 {{.Count}}개 ({{.Method}}, {{.Display}})"
+
+["autoeditor.text.subdump"]
+hash = "sha256-571648ab971e76ca4f16de2a96c3824a19437bde905479feb919581e830757c6"
+other = "{{.Path}}: 자막 트랙 {{.Tracks}}개"
+
+["autoeditor.warning.autoeditor"]
+hash = "sha256-8a69057f90b29bbbca0afa349c127e0f016e40df233b7381ee79e6560dac27e5"
+other = "auto-editor가 경고를 보고했습니다: {{.Detail}}"
+
+["autoeditor.warning.hint"]
+hash = "sha256-d324106382f08477aabdf4511e3d0417d7cdac04d545ae6c81b4972f178b48e1"
+other = "경고 세부 정보를 검토하고 필요하면 플래그나 라이선스 설정을 조정하십시오."
+
+["autoeditor.error.prerequisite"]
+hash = "sha256-7cd30238e54e609439a148177b7c5e0c517de7a3cfa8722c321ec2e9f0da4678"
+other = "필수 {{.Program}} 프로그램이 없거나 지원되지 않습니다."
+
+["autoeditor.hint.prerequisite"]
+hash = "sha256-8e00cedf892f8aae59047b571fde32c048e7eb363f89791305cff1a1a64880f9"
+other = "`brew install auto-editor` 또는 `uv tool install auto-editor` 명령으로 {{.Program}} 프로그램({{.Version}} 이상)을 설치하십시오."
+
+["autoeditor.error.file"]
+hash = "sha256-1451ca14c7c82ee6db945cce547bda9122a7a9373e0c9d4568df99edc8892c4e"
+other = "파일을 찾을 수 없습니다: {{.Path}}."
+
+["autoeditor.hint.file"]
+hash = "sha256-d007ac0d8962d732d5a06037237c1bc2b62a7d322600d1f5c3f6642b2463a20c"
+other = "파일 경로를 확인한 뒤 다시 시도하십시오."
+
+["autoeditor.error.invalid_media"]
+hash = "sha256-2c532fdedad99463aa3ffd7ab08a8313f77b8fc9a7e9b182e370431758ff4a01"
+other = "잘못되었거나 읽을 수 없는 미디어 파일입니다: {{.Path}}."
+
+["autoeditor.hint.invalid_media"]
+hash = "sha256-6a76b8ea2c0739f0b840267d10fb9ccf47bbbb3997e196f7e58022332e163c22"
+other = "auto-editor가 지원하는 유효한 미디어 또는 타임라인 파일을 제공하십시오."
+
+["autoeditor.error.empty_timeline"]
+hash = "sha256-f8c011c263a2c48e6a069204eda09834b5fe82f7acbf996568b7e5a5843ecca5"
+other = "편집 표현식이 전체 타임라인을 제거했습니다."
+
+["autoeditor.hint.empty_timeline"]
+hash = "sha256-8b2bffcf2e490408adecfcab99464cab4ef549faad3c2a27755700b8f6260bb5"
+other = "--edit 임계값을 낮추거나 --margin을 조정하거나 --add-in으로 유지할 범위를 추가하십시오."
+
+["autoeditor.error.whisper_model"]
+hash = "sha256-359f32f46284c93fa9b4b0ce2867d7af7346cb41d4ce896df01fb23f5fff0d83"
+other = "Whisper 모델 파일을 불러올 수 없습니다."
+
+["autoeditor.hint.whisper_model"]
+hash = "sha256-4e3ee5fc4bd8f79a1b268a0225e0557ee69570f470d5c1ab4e901aa69ae40f39"
+other = "ggml-tiny.en.bin 같은 유효한 로컬 ggml Whisper 모델 파일 경로를 전달하십시오."
+
+["autoeditor.error.download"]
+hash = "sha256-bfd49e4fee64af15be8a8af330903037988c54d3dc9e9743eb3d08879e2295dc"
+other = "URL에서 미디어를 다운로드하지 못했습니다."
+
+["autoeditor.hint.download"]
+hash = "sha256-f7ea58780fb0e87c7e65abfe6e9122e6e4ad2a5888affbf193c5f9d219c03a75"
+other = "URL과 yt-dlp 다운로드 가능 여부를 확인하거나, yt-dlp로 먼저 다운로드한 뒤 ncly autoeditor edit 명령을 실행하십시오."
+
+["autoeditor.error.auth_rejected"]
+hash = "sha256-c08a8ced4e3f0b15ee7044935aa5c6cdfe9c5ea64b2d1a2a528ba5990c38eb5d"
+other = "auto-editor가 라이선스 키를 거부했습니다."
+
+["autoeditor.hint.auth_rejected"]
+hash = "sha256-f2db4e525878131064b0eed6c747ba4685a4051d6ba3fb3330e60b3a0b2e6029"
+other = "`ncly auth login autoeditor` 명령으로 저장된 키를 갱신하거나 라이선스 키 없이 실행하도록 권한을 취소하십시오."
+
+["autoeditor.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "{{.Command}} 명령의 인수가 올바르지 않습니다."
+
+["autoeditor.error.usage_detail"]
+hash = "sha256-5671387cb4e0471f36456ab58af2508e6bc4a063d29d26a0e8473704294e2e50"
+other = "{{.Command}} 명령의 인수가 올바르지 않습니다: {{.Detail}}"
+
+["autoeditor.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} 항목의 값이 올바르지 않습니다."
+
+["autoeditor.hint.usage"]
+hash = "sha256-1169a19b72e6d3df86726035f823e30dc5644064d47f46bea2b9b0143cbc2932"
+other = "허용되는 인수와 플래그를 확인하려면 `ncly describe {{.Command}}` 명령을 실행하십시오."
+
+["autoeditor.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "{{.Field}} 항목의 값을 입력하십시오."
+
+["autoeditor.hint.nul"]
+hash = "sha256-48924d0e2005c8ae5ec0b394107a61576a2cdd58755c02519fbe040efa2fe417"
+other = "인수와 플래그에서 NUL 문자를 제거하십시오."
+
+["autoeditor.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "{{.Field}} 항목에 정수를 전달하십시오."
+
+["autoeditor.hint.number"]
+hash = "sha256-db2cb9229d7c6de521d1845d5d14e1943fff908e5e1c8c680d0b7f913b4f0106"
+other = "{{.Field}} 항목에 유한한 숫자를 전달하십시오."
+
+["autoeditor.hint.non_negative"]
+hash = "sha256-3394dd4e329e9d7f90095bf96c680d1dd7c9ecc9d99ff1040eaa72f5284fb537"
+other = "{{.Field}} 항목에 0 이상의 정수를 전달하십시오."
+
+["autoeditor.hint.positive"]
+hash = "sha256-1369cd25f9d2177743a571ce63737d2c94af62b88b9c1c0d53ecb213b870cb1e"
+other = "{{.Field}} 항목에 0보다 큰 양수를 전달하십시오."
+
+["autoeditor.hint.positive_int"]
+hash = "sha256-7598eb178e529c6fec2b1ebc1af3598a3764333deace67dea9de02b56c46aed8"
+other = "{{.Field}} 항목에 1 이상의 정수를 전달하십시오."
+
+["autoeditor.hint.crf"]
+hash = "sha256-054ac4e5cfab0321d888506ebb04c39faa4e2a3b945295fdcfe92cabf86db2bb"
+other = "--crf 플래그에 0부터 63 사이의 정수를 전달하십시오."
+
+["autoeditor.hint.threshold"]
+hash = "sha256-54b73dc4b3500c5af4bd46b855ddf1473254f88bde245177bd8b85e91d1f815b"
+other = "--threshold 플래그에 0부터 1 사이의 숫자를 전달하십시오."
+
+["autoeditor.hint.choices"]
+hash = "sha256-64471baf883c0fdb64513857ce67d6169be0fd1ad9a6062ee69dcf62de105de8"
+other = "{{.Field}} 항목에 문서화된 값 중 하나를 선택하십시오."
+
+["autoeditor.hint.regular"]
+hash = "sha256-8484a5ed4015eb6b519a21ec93a7f4b861d1315fc2821f1790540ee7ea40ce68"
+other = "존재하는 일반 파일 경로를 제공하십시오."
+
+["autoeditor.hint.executable"]
+hash = "sha256-26ab1ba9e374d8b47307f675bc39c8e77d2dc199a74488ad148ce22a8d35a433"
+other = "존재하는 실행 파일 경로를 제공하십시오."
+
+["autoeditor.hint.output_file"]
+hash = "sha256-ea7963468232412ed742e63f9f4d3d5b185e977ce0da51983e1fd1ac5151da52"
+other = "디렉터리나 '-'가 아닌 로컬 일반 출력 파일 경로를 선택하십시오."
+
+["autoeditor.hint.output_directory"]
+hash = "sha256-9736da0d982f9faacf78d27f035a4edee643f07d58ac4ab4f0a09702c277d1d0"
+other = "상위 디렉터리를 먼저 만들거나 존재하는 폴더를 선택하십시오."
+
+["autoeditor.hint.output_writable"]
+hash = "sha256-164f553015c03377c9cf03babf16a5d4fc5a2259e0295db5011edd84f8af1127"
+other = "쓰기 가능한 폴더를 선택하거나 폴더 권한을 변경하십시오."
+
+["autoeditor.hint.distinct_input_output"]
+hash = "sha256-2210ac227a917bbe015dc889e61d9332795539f02af08a95338f15a6ff70456e"
+other = "모든 입력 파일 및 자막 사이드카 파일과 다른 출력 경로를 선택하십시오."
+
+["autoeditor.hint.distinct_paths"]
+hash = "sha256-9067179e827c5d49f145c0f36ef842459984d686ddcc11101dcfdbb6d3ba7b74"
+other = "서로 다른 파일 경로를 선택하십시오."
+
+["autoeditor.hint.extension"]
+hash = "sha256-1c856d2c437599c1b70f9ba0d06f2116a373ae9ba3aa82c9288f30005f0ca068"
+other = "mp4, mkv, mov, wav 같은 지원되는 컨테이너 확장자를 사용하십시오."
+
+["autoeditor.hint.media_extension"]
+hash = "sha256-cfece6c2d40e63f2db71b518547ab8d7416dafbc0b7bd5882663424f6a919fce"
+other = ".mp4, .mkv 같은 미디어 확장자를 사용하거나 타임라인 파일에는 `ncly autoeditor export` 명령을 실행하십시오."
+
+["autoeditor.hint.export_extension"]
+hash = "sha256-c225764e7594e560083c2f3c177615aa86ee49dd6af16e171f3284dc3e26e37e"
+other = "{{.Format}} 내보내기에는 {{.Ext}} 확장자를 사용하십시오."
+
+["autoeditor.hint.sample_rate"]
+hash = "sha256-bbcb10edc8ac6e6b92eacc6b0da55c1142a9ae559a9048da1bf3f6665139af78"
+other = "100부터 768000 Hz 사이의 샘플링 속도를 전달하십시오 (예: 44100, 48000Hz 또는 44.1kHz)."
+
+["autoeditor.hint.frame_rate"]
+hash = "sha256-e58b0a650b51415f6aacabf88d4a02094938ff3f3c9c612950f6660c8714f9c2"
+other = "양수, 분수 또는 지정 속도 이름(ntsc, film, pal, ntsc_film)을 전달하십시오."
+
+["autoeditor.hint.level_spec"]
+hash = "sha256-564c9fe3a73a1d46876a7cabb8eed45d04413dadc04d082f249bb095704990ac"
+other = "2 이상의 정수 LEVEL과 함께 LEVEL:VALUE 형식으로 전달하십시오 (예: 2:audio:-12dB 또는 2:speed:1.5)."
+
+["autoeditor.hint.option_prefix"]
+hash = "sha256-6a7600ba19c5f60134610969ebc4d51b9972e674e5e45ca3bab6426debd47f83"
+other = "'--'로 시작하지 않는 값을 전달하십시오."
+
+["autoeditor.hint.export_format"]
+hash = "sha256-c3d2594651d7a763e9436a8bcde62347b2abfee28c8b09c8cb69eb359bc02f63"
+other = "premiere, resolve, final-cut-pro, shotcut, kdenlive, edl, v1, v2, v3 중 하나를 선택하십시오."
+
+["autoeditor.hint.export_attr"]
+hash = "sha256-a75c47b4c9d70f8c9d51c2dcc6452612e1b69ce47e05903ab986f4ac7a0e3a6b"
+other = "각 내보내기 속성은 쉼표 없는 key=value 형식으로 전달하십시오 (예: name=Main)."
+
+["autoeditor.hint.edit_expr"]
+hash = "sha256-fe9d71cf993f93696a4a2d7942432780f19b4121dca9fa1fe973505fae56c245"
+other = "audio:0.04 또는 motion:0.02 같은 auto-editor 편집 표현식을 사용하십시오."
+
+["autoeditor.hint.display"]
+hash = "sha256-308d2ad12084965ca0e5264153f47ee2c3930d9335eacf3d20b0ce97f1f4676e"
+other = "--display 플래그에 float 또는 d16을 선택하십시오."
+
+["autoeditor.hint.whisper_format"]
+hash = "sha256-75845b414d6e8e386b13b22d5582496101a03c89c62c3435df457dae5ebe6210"
+other = "--format 플래그에 text, srt 또는 json을 선택하십시오."
+
+["autoeditor.hint.audio_normalize"]
+hash = "sha256-5c3f51458dd0a352799b0c8b179335ae11857fb28c6b329d5a547b8b18c9f341"
+other = "ebu 또는 peak를 사용하고 필요하면 뒤에 :key=value 매개변수를 붙이십시오."
+
+["autoeditor.hint.codec"]
+hash = "sha256-dac662fe50f09c3c8b4475e353fb05bc74d60477aa55d762a3c5357ccf857f95"
+other = "지원되는 인코더를 나열하려면 `ncly autoeditor info encoders <ext>` 명령을 실행하십시오."
+
+["autoeditor.hint.progress"]
+hash = "sha256-3cc9f8073f14094d4f36ff8397292e8ad2d9846adfacc2c64527e3d8b44c2d55"
+other = "--progress 플래그에 modern, classic, ascii, machine, none 중 하나를 선택하십시오."
+
+["autoeditor.hint.resolution"]
+hash = "sha256-968bb6b6c505facf672c05eb8607a120ed1cb88603c0907bd1aeb27446ee8e22"
+other = "1920,1080처럼 WIDTH,HEIGHT 형식의 양의 정수를 전달하십시오."
+
+["autoeditor.hint.transition"]
+hash = "sha256-a357bc7d6602f98a93aca49ed7ed1838a1a2f7670a90beb7d235572d0784068f"
+other = "dissolve:0.2s:1s처럼 KIND:DURATION 또는 KIND:DURATION:MIN-CUT 형식으로 전달하십시오."
+
+["autoeditor.hint.range_spec"]
+hash = "sha256-685cb155e0ac2b566f05f348feadbf391281619ed40845899c1dc403a1dcd0e7"
+other = "0,5s 또는 2,0,5s처럼 쉼표로 구분된 범위 필드를 전달하십시오."
+
+["autoeditor.hint.set_action"]
+hash = "sha256-1b7d6efd60cd2157b6bf656034ef72888d45ec7dccc4d15129610da72d2ce102"
+other = "nil,0,5s처럼 ACTION,START,END 형식으로 전달하십시오."
+
+["autoeditor.hint.marker"]
+hash = "sha256-8c8bb022633103bc33d900b1df192604f773fdd312ed81304a83007845613159"
+other = "유효한 색상(blue, red, orange, yellow, green, cyan, purple, pink, white)을 사용하여 TIME[..END][,NAME[,COLOR[,NOTE]]] 형식으로 전달하십시오."
+
+["autoeditor.hint.mutually_exclusive"]
+hash = "sha256-b47e34f24572b1740c3e2cc0f214d9985a3ee6d59fc23517ef0f16f933293781"
+other = "충돌하는 스위치 중 하나만 전달하십시오."
+
+["autoeditor.hint.url"]
+hash = "sha256-299fedc4d59d32550155b39f55df5d5dbb284df0379fa135c78dfe2d1eee9ea6"
+other = "유효한 http:// 또는 https:// 미디어 URL을 전달하십시오."
+
+["autoeditor.hint.output_format"]
+hash = "sha256-8eca0b83e887f6ba7d45993a645bf91bf0cd05f3c62541dda6cd880d52e171b8"
+other = "download.%(ext)s처럼 디렉터리 구분 기호가 없는 파일 이름 템플릿을 사용하십시오."
+
+["autoeditor.hint.timeout"]
+hash = "sha256-26c85ccf2f1f4d7fecf5566716081124291bf6e83b6f53c228b31af27809ffb4"
+other = "30s, 5m 또는 초 단위 숫자처럼 최대 24h 이하의 양수 시간을 전달하십시오."
+
+["autoeditor.error.runtime"]
+hash = "sha256-ff260cbef1876a739caa074e01366a8b77b6387b6c191010663eea3508539fdf"
+other = "auto-editor가 예기치 않게 실패했습니다."
+
+["autoeditor.hint.runtime"]
+hash = "sha256-75f576020ad3f07549fc9c0a54a71c6a422496b93cb8d1db1c1c277b422ab1ad"
+other = "입력과 플래그를 확인하거나 환경을 검증하려면 `ncly doctor autoeditor` 명령을 실행하십시오."

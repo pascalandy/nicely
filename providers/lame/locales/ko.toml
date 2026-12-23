@@ -1,0 +1,75 @@
+["lame.summary"]
+hash = "sha256-41073ffb5fc64bb75e748ba4dc1e0f6ef9f33b8b8e503c06948ad6fbcca4f882"
+other = "LAME으로 로컬 오디오 인코딩 및 디코딩"
+
+["lame.encode"]
+hash = "sha256-0092a5e3dc41d546fbcdf76ab8cf8597ebcef0636666e576e5634385fcec29de"
+other = "로컬 오디오 파일을 MP3로 인코딩"
+
+["lame.decode"]
+hash = "sha256-4946c522a65803313278e81bd5625f9dcec47158bab7fa84973d25e81ee301fe"
+other = "로컬 MP3 파일을 WAV로 디코딩"
+
+["lame.genres"]
+hash = "sha256-f0acae32c3435a472f08a2a4abb5e4d8897f249209cb6c738abe664fab212582"
+other = "LAME이 지원하는 ID3 장르 나열"
+
+["lame.input"]
+hash = "sha256-849793a85dd7d99819f16e8773a2028bd255945859686da8c47b2904c31f7450"
+other = "로컬 오디오 파일 경로"
+
+["lame.output"]
+hash = "sha256-46f19f66cf2e475d618413c74ebc9fc9d3776db7d8fd901c4500143590b0c427"
+other = "새 오디오 파일 경로"
+
+["lame.quality"]
+hash = "sha256-005113165a857e8f3b7bed35861d1a72919a69814854576dd764e4cbddb78505"
+other = "가변 비트레이트 품질: 0(최고 품질)부터 9.999(가장 작음)"
+
+["lame.bitrate"]
+hash = "sha256-965b42de2c30f6342b1ad6213c81196e220c51d94bb6efc85766b17577885407"
+other = "kbps 단위의 고정 비트레이트"
+
+["lame.force"]
+hash = "sha256-52212a387b51fec8d6fbdd13274b14fb7fc9ff475f30fd288b862d379db15c80"
+other = "기존 일반 출력 파일 교체"
+
+["lame.error.conflict"]
+hash = "sha256-704c692b99b0f5f229190a949a6703db8249d87dee8012445bd3577a7063a242"
+other = "출력 파일이 이미 존재하거나 변경되었습니다: {{.Path}}."
+
+["lame.hint.conflict"]
+hash = "sha256-45d06b651f5baffa38630ba59c9bf9897bd95589e2a9ee72572248e6959e22ea"
+other = "다른 출력 경로를 선택하거나 --force 플래그를 전달하여 교체하십시오."
+
+["lame.error.invalid"]
+hash = "sha256-82c11886db0db6fbb4a3451c342d5ff4675069465859081aad1a8ad7fd6bcf1b"
+other = "입력, 출력 또는 인코딩 매개변수가 올바르지 않습니다."
+
+["lame.error.media"]
+hash = "sha256-18c51e21d1559f81885dc9b063baa45581e7dd9d941314c95d0df1a0fb9f5f79"
+other = "LAME이 {{.Path}} 경로의 입력 미디어를 읽을 수 없습니다."
+
+["lame.hint.media"]
+hash = "sha256-6747588b1e061efd6c97ee3c4ae8f228398ca0c4462c61a14e2ec85fdba93727"
+other = "지원되는 오디오 파일을 선택하고 손상되지 않았는지 확인하십시오."
+
+["lame.hint.invalid"]
+hash = "sha256-0867868fc3ee117ce67c3fdfc379cffd5b4c0476aed82a6cea9a001c5bbad57c"
+other = "서로 다른 일반 입력 및 출력 경로와 유효한 LAME 매개변수 값을 사용하십시오."
+
+["lame.error.runtime"]
+hash = "sha256-076de8f537fb14eec68452fc7b5f6c3b767340f5ba0939ea2f13e16853cc10e2"
+other = "LAME이 작업을 완료할 수 없습니다."
+
+["lame.hint.runtime"]
+hash = "sha256-da6013909efe1a71c9378c5060a7439d06b69cc4f0937a254eaccabc8d71d614"
+other = "입력이 지원되는 형식인지와 출력 디렉터리에 쓰기 권한이 있는지 확인하십시오."
+
+["lame.text.done"]
+hash = "sha256-0b4633bd93824c5e9a3790d510cc79af88c5ee00f456117f77dcc7668a0effd3"
+other = "{{.Output}} 파일을 작성했습니다 ({{.Size}})."
+
+["lame.text.genres"]
+hash = "sha256-3031506d7a0c8f46d789cc87ed3e5574c43249acd442d34655882f22da699d0d"
+other = "LAME 지원 ID3 장르 목록"

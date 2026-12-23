@@ -1,0 +1,1263 @@
+["ffmpeg.summary"]
+hash = "sha256-af9c68b6e9081e6c5f7e6b2ad70cae1fee16052ba2215366b245963dd2e06740"
+other = "ffmpeg로 미디어 변환, 검사, 자르기, 필터링 및 패키징"
+
+["ffmpeg.command.list"]
+hash = "sha256-50a668b028d74044b38c31a28e8a922164f9aef8d459a1f966cc3e1c10aef2bd"
+other = "설치된 ffmpeg 형식, 코덱, 필터 및 장치 검사"
+
+["ffmpeg.command.list.formats"]
+hash = "sha256-7dcdd92d9e79e07e235290feaa728eb9a4ccd9a6c351bb641a1e2a7a982fe70e"
+other = "지원되는 컨테이너 형식, 먹서, 디먹서 또는 장치 나열"
+
+["ffmpeg.command.list.codecs"]
+hash = "sha256-5c723679bc80b62439ae26a6373783871c425cd172bd2ab9e1039eaa66395f3d"
+other = "지원되는 코덱, 인코더 또는 디코더 나열"
+
+["ffmpeg.command.list.filters"]
+hash = "sha256-67c5d3f9e6634ed55c3510fd668266f5e5483800e0a7b111e1c4557b96f00409"
+other = "컴파일된 libavfilter 필터 나열"
+
+["ffmpeg.command.list.pixel_formats"]
+hash = "sha256-0b5f91d537ede0cdbab44046e5b10bebc419ceef425215d390988c71e47e56c7"
+other = "지원되는 비디오 픽셀 형식 나열"
+
+["ffmpeg.command.list.sample_formats"]
+hash = "sha256-4e5deae93f39488f3da19964e5ba291f2b511c37911525e68e23b491fb2f90cb"
+other = "지원되는 오디오 샘플 형식 나열"
+
+["ffmpeg.command.list.channel_layouts"]
+hash = "sha256-19a82b3a35fd8ec92304ddffdacfad25f4b99ec622108fc39816f648c0d3f97c"
+other = "오디오 채널 및 표준 채널 레이아웃 나열"
+
+["ffmpeg.command.list.bitstream_filters"]
+hash = "sha256-118380a9ef0eddc6806b808a8f18af8eeb9630ea2dad24541bc4450c4041da15"
+other = "사용 가능한 비트스트림 필터 나열"
+
+["ffmpeg.command.list.protocols"]
+hash = "sha256-79c62cd3204c66ea75946a61c9570d9f6d6bbcd978261bfa764ba071e624f468"
+other = "지원되는 입력 및 출력 프로토콜 나열"
+
+["ffmpeg.command.list.dispositions"]
+hash = "sha256-f33b3c89b02e26583522fb004545c13d606b62a968655c3653439e781937bfa6"
+other = "지원되는 스트림 속성 나열"
+
+["ffmpeg.command.list.colors"]
+hash = "sha256-2cc88faba09b989602c5e7ad1f47ab9709930f171477c19e568956666b49b35f"
+other = "인식되는 색상 이름 및 16진수 코드 나열"
+
+["ffmpeg.command.list.hwaccels"]
+hash = "sha256-abc62f70a39aa9b8fb1a84ef1d6c4ead1531453c9734659efd1aa681a879b3ea"
+other = "사용 가능한 하드웨어 가속 방식 나열"
+
+["ffmpeg.command.list.sources"]
+hash = "sha256-fee7000d22c99f4b16caa65fef38fec37fc1d3f228aec6b248f9585dcfc0e21c"
+other = "장치에서 자동 감지된 입력 소스 나열"
+
+["ffmpeg.command.list.sinks"]
+hash = "sha256-2a0325e46a3bf3999160cd6a0caec82df9db1a58679aab8cad5ba40a486355ef"
+other = "장치에서 자동 감지된 출력 싱크 나열"
+
+["ffmpeg.command.inspect"]
+hash = "sha256-d1fa0e0434e783b2e23de5bc48b00666b9808174703994bd4b2e576a7f45a5ed"
+other = "컨테이너 형식, 스트림, 메타데이터, 챕터 또는 실행 그래프 읽기"
+
+["ffmpeg.command.verify"]
+hash = "sha256-08793088be70840dbe2cac13167e17be0776f0f6ba77e41490f3f46d16835bdb"
+other = "미디어 무결성 검사를 위해 모든 스트림 디코딩"
+
+["ffmpeg.command.convert"]
+hash = "sha256-f6e45ba13e0d93dbd95c9204b0d8d320f90f44182cde010a54baa1ce0de1e220"
+other = "명시적 코덱, 비트레이트, 대상 또는 프리셋으로 미디어 트랜스코딩"
+
+["ffmpeg.command.remux"]
+hash = "sha256-07331c053c8adcac9cc965565cf1d3a6458ae2afc42fc6bbf3c2d3b2280abb7a"
+other = "선택적 매핑 또는 필터와 함께 스트림을 다른 컨테이너로 복사"
+
+["ffmpeg.command.trim"]
+hash = "sha256-83f8975bc61d492742395abbc815babef2ae092792060b82cbf73079568674d7"
+other = "미디어 파일에서 시간 범위 잘라내기"
+
+["ffmpeg.command.concat"]
+hash = "sha256-fbe932edccb347fa1bba74faa5c65d75d084384bb24ff1878a55746663b8c1e7"
+other = "미디어 파일 이어 붙이기 또는 단일 입력 반복"
+
+["ffmpeg.command.mux"]
+hash = "sha256-d01f1e9f4b1c3bb5ede7b4b18cf99b9704a2ddb5a5ac10460c085cee1f405dcc"
+other = "명시적 매핑으로 여러 입력의 스트림 결합"
+
+["ffmpeg.command.filter"]
+hash = "sha256-3a1bbae39a1dbeb5a7b5ba3184589efdd06b319c5c1ff77d37fe2614dd6d3b5b"
+other = "하나 이상의 입력에 복합 필터그래프 적용"
+
+["ffmpeg.command.audio"]
+hash = "sha256-30de00f5fb2f2e21d989da93eb2e6b0a35c225d216a34b73a38e8449b123ef7b"
+other = "오디오 스트림 추출, 변환 또는 제거"
+
+["ffmpeg.command.audio.extract"]
+hash = "sha256-4c8e376abce5f98b1ee0cf28f24a886fcaaa686ef2cbd60a43b99e0d89490a62"
+other = "미디어 파일에서 오디오 스트림 추출"
+
+["ffmpeg.command.audio.convert"]
+hash = "sha256-624d174f88bb2fa2e048534ac6c306af4d603cf8390d83d4d37ac3a5cfa914b7"
+other = "오디오 트랜스코딩, 리샘플링, 필터링 또는 채널 변경"
+
+["ffmpeg.command.audio.strip"]
+hash = "sha256-43dca47ab043e43832ffd79b453a063b4a8cbee5ecd9976c46160273fa57e3d9"
+other = "비디오를 복사하면서 모든 오디오 스트림 제거"
+
+["ffmpeg.command.video"]
+hash = "sha256-a37bd8701142ee981edffcb81a35bb847993289672d0ab7e8d10ed746e88bc77"
+other = "비디오 크기 조정, GIF/프레임 내보내기 또는 2패스 인코딩 실행"
+
+["ffmpeg.command.video.gif"]
+hash = "sha256-3abd1f64049bfabaca8f7e5ba1a7a891a96b10f2b69366502c7e57903d4d1b8e"
+other = "동영상 클립을 팔레트 최적화된 애니메이션 GIF로 변환"
+
+["ffmpeg.command.video.frames"]
+hash = "sha256-c84be4346c533ea4e1274331d278ee1c08308fb3420d4c01099988c483c573d6"
+other = "비디오 프레임을 이미지 파일로 내보내기"
+
+["ffmpeg.command.video.from_images"]
+hash = "sha256-e8dce0db9b07ae045b460d24b5a495521fda7d4be54d48c821a6c091a5c861b5"
+other = "번호가 붙은 이미지 시퀀스를 동영상으로 인코딩"
+
+["ffmpeg.command.video.scale"]
+hash = "sha256-f8fb99de405d6b91759aa95368eefec87dc50905cbc57422a83254db8272b33c"
+other = "비디오 크기 조정, 필터링, 자르기 또는 프레임 속도 및 화면 비율 변경"
+
+["ffmpeg.command.video.two_pass"]
+hash = "sha256-b2ac84ee8c95634e2007f22dc3904772bbb99adbe6d81f2c4e7c9742418e9e6c"
+other = "목표 비트레이트에 맞춰 2패스로 비디오 인코딩"
+
+["ffmpeg.command.subtitle"]
+hash = "sha256-163e0c2d0f40f2cfeb4be680eb6c1d20a35bebcd082ca91a80b1ebdf65fdd7a8"
+other = "자막 스트림 추가, 추출 또는 제거"
+
+["ffmpeg.command.subtitle.add"]
+hash = "sha256-08767bdda2f451a3ebe172b520455a4867505a50baf43b3b388131d33e0dedef"
+other = "외부 자막 파일을 미디어 컨테이너에 먹싱"
+
+["ffmpeg.command.subtitle.extract"]
+hash = "sha256-48aace5d98a6539d734d1450962339e1e91f3f1ce6a6510985e886f48e1736e1"
+other = "자막 스트림을 별도 파일로 추출"
+
+["ffmpeg.command.subtitle.strip"]
+hash = "sha256-8dc95dbc487354869e0df30cb6649a0ff3674fb798ec4633b87e0df4128181c7"
+other = "재인코딩 없이 자막 스트림 제거"
+
+["ffmpeg.command.metadata"]
+hash = "sha256-de2d3ed1798cb3208586b7eaed69b7930b38de3ee092fe827bca6e1186212acb"
+other = "컨테이너 태그, 챕터 및 표시 메타데이터 읽기 또는 수정"
+
+["ffmpeg.command.metadata.read"]
+hash = "sha256-22a9b6ee3795ebb54513963d05d0c5636127cede145aadd09079587c683e21ec"
+other = "컨테이너 태그와 챕터를 구조화된 형식으로 읽기"
+
+["ffmpeg.command.metadata.set"]
+hash = "sha256-74515c9fd22a7cb9bca8783bdc39fff13e868d5c7b8dd4ba3c54c3c4a9090906"
+other = "메타데이터 태그, 스트림 속성, 표시 방향, HDR 또는 타임코드 설정"
+
+["ffmpeg.command.attachment"]
+hash = "sha256-66cb11641e6e9694e588593b13749a477f62a44c5b7dbefb896c2ccdd92c4f90"
+other = "컨테이너 첨부 파일 내장 또는 추출"
+
+["ffmpeg.command.attachment.add"]
+hash = "sha256-7dbaa6c04f0da91a36598e54d7604bf14bd276be0cd123782f377adf4a8446e6"
+other = "컨테이너에 파일을 첨부 파일로 내장"
+
+["ffmpeg.command.attachment.extract"]
+hash = "sha256-07d0b0cd540475a1826069c816a7a6a4a4841091125242e72a6aed3072765e55"
+other = "내장된 첨부 파일 스트림을 파일로 추출"
+
+["ffmpeg.command.attachment.extract_all"]
+hash = "sha256-5a4cca506b3cdd66b951dbd90c7d2c460c963fae4880d6e731aa69b541f94a24"
+other = "내장된 모든 첨부 파일 스트림을 디렉터리로 추출"
+
+["ffmpeg.command.generate"]
+hash = "sha256-7230bbcb6cd98fb401170f8da4ed31c4507f987cb507b782f319370bfbfe08be"
+other = "lavfi로 합성 비디오 또는 오디오 미디어 생성"
+
+["ffmpeg.command.capture"]
+hash = "sha256-ec60038e8ba725d6faf86c7baf3d4f05466031ed12749feb151d2c4bb3bdaaba"
+other = "로컬 오디오, 비디오 또는 화면 장치에서 제한된 클립 녹화"
+
+["ffmpeg.command.sdp"]
+hash = "sha256-f959f483dd0b408ec9131a9c76538683b3e84c812ff4b7488bae355478a7d8a0"
+other = "미디어 스트림용 RTP 세션 설명 파일 내보내기"
+
+["ffmpeg.arg.input"]
+hash = "sha256-9f905d3ae18fb616103108dc61b009facecd95e6e479ae153561b717828a345f"
+other = "입력 미디어 파일"
+
+["ffmpeg.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "결과 파일 경로"
+
+["ffmpeg.arg.output_dir"]
+hash = "sha256-cf85658b87be312ee2ff80fcacc7000f6abf78b00b7eae1fcbb7133b45719cf3"
+other = "추출된 첨부 파일을 저장할 기존 디렉터리"
+
+["ffmpeg.arg.frame_output"]
+hash = "sha256-55df571e83b040ad7f4075c255911be39f56ed6f9eca7da2398fbd2f8cc65b73"
+other = "출력 이미지 경로 또는 printf 패턴 (예: frame-%03d.png)"
+
+["ffmpeg.arg.frame_input"]
+hash = "sha256-ae8935293162249212932be4b481c611c9b89a67cc5fe6743a7a0fe797c2417a"
+other = "입력 이미지 패턴 (예: frame-%03d.png)"
+
+["ffmpeg.arg.device"]
+hash = "sha256-854aa71a237dd2d7c6654d7b009749252bbb68d8d541a15b34ce14ae90349dec"
+other = "장치 이름 (예: pulse 또는 alsa)"
+
+["ffmpeg.flag.force"]
+hash = "sha256-804a7c19ca91a68e599b1d0cfe0eed56843ab8b5e0e815f79117ac75481da707"
+other = "확인 없이 기존 파일 덮어쓰기 또는 스트림 제거"
+
+["ffmpeg.flag.format_kind"]
+hash = "sha256-db0d8a8a1bb8ccf656da9f00d05dde5ddff99195172fd56368a87b77631cae67"
+other = "나열할 형식 하위 집합"
+
+["ffmpeg.flag.codec_kind"]
+hash = "sha256-73d055b8c29cd295c8254c0ca6a40e6ae862e590794e9f3ce58a9ef86f08b7dc"
+other = "나열할 코덱 하위 집합"
+
+["ffmpeg.flag.input_format"]
+hash = "sha256-a8cef7ac112ab0bf9e27e42044ceb8dcacdd183ebd0594e69318973770cb3c64"
+other = "입력 컨테이너 또는 장치 형식 강제 지정"
+
+["ffmpeg.flag.format"]
+hash = "sha256-5c58cd533cfe352ab051d2936a1037128e5c5bbd798f861f353a4bec0209885c"
+other = "출력 컨테이너 형식 강제 지정"
+
+["ffmpeg.flag.graph"]
+hash = "sha256-fabaf10c2e9425d87ec8d2b938ab4fd9d409f640cbdd2ca481f4567a253b36f6"
+other = "검사 출력에 JSON 실행 필터그래프 포함"
+
+["ffmpeg.flag.dump_packets"]
+hash = "sha256-21e8e9da1737aa86ae6a91b21e3cd132c42126957608c84045911d335ac21346"
+other = "검사 중 입력 패킷 덤프"
+
+["ffmpeg.flag.dump_hex"]
+hash = "sha256-70f8b1ffaeda4c9843333c43628bfa96573ec93ac933fa078ca14aefb73a4f01"
+other = "패킷 덤프 시 16진수 페이로드 줄 포함"
+
+["ffmpeg.flag.debug_timestamps"]
+hash = "sha256-4d997d04f8a1b48b3b591d88ef35c029b319c9dc206ca3c15ed2d355d23facaf"
+other = "검사 중 타임스탬프 디버깅 줄 수집"
+
+["ffmpeg.flag.strict_error"]
+hash = "sha256-abf50db0a0e12413ae172b6dd32e2b9961a1df9b966b08fb25bb9e9e6626af3e"
+other = "첫 번째 디코딩 오류 발생 시 즉시 중지하고 실패 처리"
+
+["ffmpeg.flag.max_error_rate"]
+hash = "sha256-1a7041021af67b7d5154680b815349a54a7d532a620599c7eb8a2e76fdb6653e"
+other = "실패 처리 전 최대 디코딩 오류 비율 (0.0~1.0)"
+
+["ffmpeg.flag.abort_on"]
+hash = "sha256-ddc9595e08271fdd04a4b83772630922813097db0c89b2b75699ff7cb3b28b9a"
+other = "중단 조건 (예: empty_output)"
+
+["ffmpeg.flag.extra_input"]
+hash = "sha256-cafa6db2688eeda91e974763f374430ddb9097985ee6a686a351614554ec2ffc"
+other = "추가 입력 파일 (예: 자막 스트림)"
+
+["ffmpeg.flag.input_file"]
+hash = "sha256-a360bc0b174dbbce19d3aa6778fba7f52da613c5fc4097713b06c9d19cced62d"
+other = "입력 미디어 파일 경로"
+
+["ffmpeg.flag.video_codec"]
+hash = "sha256-0b91e74f924a8dc4e8c3dc758104cb9996cac21897cd14058f19a912253bf98d"
+other = "비디오 인코더 이름 또는 copy"
+
+["ffmpeg.flag.audio_codec"]
+hash = "sha256-136294983cdcaa52ae8cd017da5c2d90663f753fae4346947cf2259783f488d9"
+other = "오디오 인코더 이름 또는 copy"
+
+["ffmpeg.flag.subtitle_codec"]
+hash = "sha256-191a6f5cae0eb0ec5f4ce5f81b95256f416da8138a120d591da653dfe85009f7"
+other = "자막 인코더 이름 또는 copy"
+
+["ffmpeg.flag.video_bitrate"]
+hash = "sha256-ed633b55359f43cb61ddbd05a50bce234d50095b26e98eb39417d1c42f968f64"
+other = "목표 비디오 비트레이트 (예: 1500k)"
+
+["ffmpeg.flag.audio_bitrate"]
+hash = "sha256-b893d203576d096351f28ffddb33577d375db1d88ff83e7e12cac4060335ce4f"
+other = "목표 오디오 비트레이트 (예: 192k)"
+
+["ffmpeg.flag.min_rate"]
+hash = "sha256-8617c3a00374fec28ed2d5e71547120c2578e3f0ef17e2fcd3c363eadab1732d"
+other = "최소 비디오 비트레이트 허용치 (예: 400k)"
+
+["ffmpeg.flag.max_rate"]
+hash = "sha256-38553278cc069c9abb195d6e0f418d38d9596a5108697564125c619f02ace778"
+other = "최대 비디오 비트레이트 허용치 (예: 4000k)"
+
+["ffmpeg.flag.buf_size"]
+hash = "sha256-02f9070d6b292860e7d1edbb718a349c599ed6732bcb0ae9fde9d855a2f7267d"
+other = "비트레이트 제어 버퍼 크기 (예: 1835k)"
+
+["ffmpeg.flag.gop_size"]
+hash = "sha256-b1d6a97ec9d347ad9f258de89b7838d3303d6e151e99ab775d9d39cb52743feb"
+other = "프레임 단위의 GOP 크기"
+
+["ffmpeg.flag.b_frames"]
+hash = "sha256-6cdab7061aa66075d53e8133c46e0a00f423fda804c1874d6e69802f05ac9920"
+other = "연속 B-프레임의 최대 수"
+
+["ffmpeg.flag.lmax"]
+hash = "sha256-e4016f24c3f95f9337db2fc0bd528ef8df64843a2f6eb4991e4d6350a9e8a523"
+other = "비트레이트 제어용 최대 라그랑주 승수"
+
+["ffmpeg.flag.id3v2_version"]
+hash = "sha256-f18688fdcfd78c0a9968d69f76389fdfb68efdbfd9bbdfa94a61e5f4bbae4927"
+other = "MP3 출력용 ID3v2 태그 버전 (0, 3 또는 4)"
+
+["ffmpeg.flag.quality"]
+hash = "sha256-e958192c84030a00dff5582a4289463ef2c0302e9064daf880ba6cd6f7ea738c"
+other = "코덱별 품질 척도 값"
+
+["ffmpeg.flag.profile"]
+hash = "sha256-43d10d3c4d67708a282f54b8c412c4ad85415c2a5237076e44293a724210a5d7"
+other = "인코더 프로필 이름 (예: high 또는 main)"
+
+["ffmpeg.flag.pixel_format"]
+hash = "sha256-3456903c819be77e4632f5c2839ab87e8fe9f9ca06889ba33b6a4bf717fe307d"
+other = "출력 픽셀 형식 (예: yuv420p)"
+
+["ffmpeg.flag.bits_per_raw_sample"]
+hash = "sha256-4b34c749683371d0acc44fb4659a410a42a4c7a60951085f83c0c3b9288bdc8a"
+other = "원시 샘플당 비트 수"
+
+["ffmpeg.flag.target"]
+hash = "sha256-5a27d89c70f2b3bb0d2fe4147bdce4c149971fe11d7f26733048f9e41adee9f4"
+other = "표준 디스크 또는 테이프 대상 프리셋"
+
+["ffmpeg.flag.limit_size"]
+hash = "sha256-6640ba9754980855823d8acd9bfee05387742abb3af8f589a00db61366075afe"
+other = "바이트 단위의 최대 출력 파일 크기"
+
+["ffmpeg.flag.bitexact"]
+hash = "sha256-ceab7fd13fd5c89e97aaf6816e7679413ccc15d6f4c527e30c81ee295a0bf67a"
+other = "결정적 출력을 위해 bitexact 인코딩 및 먹싱 활성화"
+
+["ffmpeg.flag.video_filter"]
+hash = "sha256-a4de4b87a3b80232e57b880df482eee8fee38cf6e5b10c1b2a72009e7053f10f"
+other = "비디오 필터그래프 표현식"
+
+["ffmpeg.flag.audio_filter"]
+hash = "sha256-89c7ad3db2964278f6beab746f2ac0f7d6285116084a0d79e86c96c2c3afe8dc"
+other = "오디오 필터그래프 표현식"
+
+["ffmpeg.flag.filter_graph"]
+hash = "sha256-4d5175e1b17104dda42d0cdce352bba026281cb102dd72a9fa3f3ccc1f413a0f"
+other = "복합 필터그래프 표현식"
+
+["ffmpeg.flag.start"]
+hash = "sha256-ab4e13404cc52c6526e9a5c657c1f5d6247f4fa57e081d5a68496a03f3e38c84"
+other = "초 단위의 시작 타임스탬프 또는 오프셋"
+
+["ffmpeg.flag.start_eof"]
+hash = "sha256-4aa91ca0f0923b191b615349e69284da3c1a97a1c330638db2fe43694ffa568d"
+other = "파일 끝 기준 음수 시작 오프셋"
+
+["ffmpeg.flag.end"]
+hash = "sha256-283e4861e0e3b0dac2f9d3d6b70d5d2b651d597bc7be44da4aec37bd62b111fa"
+other = "자르기 종료 타임스탬프"
+
+["ffmpeg.flag.duration"]
+hash = "sha256-ae0d06cf1e1b25b2d146058528a822db5bd91edca0874e04cff4633864ec3419"
+other = "초 또는 HH:MM:SS 형식의 최대 출력 길이"
+
+["ffmpeg.flag.accurate_seek"]
+hash = "sha256-f96d3cd863613c9dbb010e81d47879f2f4aae1fa5a9235ed1637b60383956536"
+other = "시작 오프셋에서 정확한 탐색 활성화 또는 비활성화"
+
+["ffmpeg.flag.seek_timestamp"]
+hash = "sha256-049f100ce7fb8b5d52e681114167be0d8b1dcd70f46167f4526eecc39282ab2e"
+other = "타임스탬프 기준 탐색 제어 (0 또는 1)"
+
+["ffmpeg.flag.stream_copy"]
+hash = "sha256-b4644f2e1992def60ff0eea9fb0f716d9f89cf54f76aa14ab7fa184b89c89453"
+other = "재인코딩 없이 스트림 복사"
+
+["ffmpeg.flag.force_key_frames"]
+hash = "sha256-cb5e0fa15c0ddfaf98f33d9be5ec866f0afdfff4d390f82746f9b1d8e999e2d7"
+other = "키프레임용 쉼표 구분 타임스탬프 또는 표현식"
+
+["ffmpeg.flag.rc_override"]
+hash = "sha256-5af358fe835bfb016b9071538f5a8e95d2b458179140e8b10862657fa4a5bc40"
+other = "비트레이트 제어 재정의 사양"
+
+["ffmpeg.flag.intra_matrix"]
+hash = "sha256-882e7c2e368788fcdce086fbb3bbdef3d20ca94c5f73a914b109e166ddf8789a"
+other = "사용자 지정 인트라 양자화 행렬 계수"
+
+["ffmpeg.flag.inter_matrix"]
+hash = "sha256-84ed182332774da67bf86891deb27037f0a51739b16456b301b8566e847e7a3b"
+other = "사용자 지정 인터 양자화 행렬 계수"
+
+["ffmpeg.flag.chroma_intra_matrix"]
+hash = "sha256-148e48489d5878112ff51aaa3eb067d6a6fbe0a7113a4954564f8474b2060c6d"
+other = "사용자 지정 크로마 인트라 양자화 행렬 계수"
+
+["ffmpeg.flag.reinit_opts"]
+hash = "sha256-c23180bc5be43586425f0750c8e175329d9853e62ef77d1523d0625a74329780"
+other = "타임스탬프 기반 인코더 재구성 옵션"
+
+["ffmpeg.flag.vstats_file"]
+hash = "sha256-f0d333ece0bf7179f85f66d6d1709e6dbec44b2d08aa2788ee65e171d2fa4bec"
+other = "비디오 코딩 통계를 기록할 파일"
+
+["ffmpeg.flag.vstats_version"]
+hash = "sha256-755c64243b7ecc585db0770cc8e5fb09f21f90365f94071c7426b0927eab03c2"
+other = "vstats 파일 형식 버전"
+
+["ffmpeg.flag.stats_enc_pre"]
+hash = "sha256-a857737e3c2d6c65a03c5e2fff2e784719204135d238dc47a4dffdcd6bebfddd"
+other = "인코딩 전 프레임 통계를 기록할 파일"
+
+["ffmpeg.flag.stats_enc_pre_fmt"]
+hash = "sha256-53c1b8c83b4ecb6d614be9a603926d24961b17345ab8db12c7d12ad916c42ad6"
+other = "인코딩 전 통계용 형식 문자열"
+
+["ffmpeg.flag.stats_enc_post"]
+hash = "sha256-b215fc111f74df5324823133537f12f145a9c98cbc66b8fbf0a30eb202b74e7f"
+other = "인코딩 후 패킷 통계를 기록할 파일"
+
+["ffmpeg.flag.stats_enc_post_fmt"]
+hash = "sha256-020459b80212683466769700580c23defcdaf539575f79691a1e1bf84632e5bb"
+other = "인코딩 후 통계용 형식 문자열"
+
+["ffmpeg.flag.stats_mux_pre"]
+hash = "sha256-cedbfe1edecc4fa7007ee9cb5e43399a5467213b6a941f98e0c224f94f578bdd"
+other = "먹싱 전 패킷 통계를 기록할 파일"
+
+["ffmpeg.flag.stats_mux_pre_fmt"]
+hash = "sha256-2fdbb12ddc71b54f06abf6cbb59b84aab12789b7bc37c626163b78930b70d0bb"
+other = "먹싱 전 통계용 형식 문자열"
+
+["ffmpeg.flag.preset_file"]
+hash = "sha256-8129c3ed668bfc3559cb8a2d226b70a2a4b3979391087a7492edf2a9ba0fbd25"
+other = "ffpreset 파일 경로"
+
+["ffmpeg.flag.preset_dir"]
+hash = "sha256-75de49d7ca264c3e4abb74d7875cf07ea8a17bf6e7648cddde6371dba0e9b41c"
+other = "이름으로 지정된 ffpreset 및 avpreset 파일을 검색할 디렉터리"
+
+["ffmpeg.flag.preset"]
+hash = "sha256-8942d949a81918724025d1d1cd02caea181a8d9fec41d5472e137b29fccd76d2"
+other = "비디오 스트림용 지정 avpreset"
+
+["ffmpeg.flag.video_preset"]
+hash = "sha256-2e97c332789ea850fde83cbf9af68c4461199a15428fe244e72d12de26a42c55"
+other = "지정 비디오 ffpreset"
+
+["ffmpeg.flag.audio_preset"]
+hash = "sha256-8ec7b72f2a5629124d1f5f9c0222caac1023b12dfd3968f146022ef86d0a1266"
+other = "지정 오디오 ffpreset"
+
+["ffmpeg.flag.subtitle_preset"]
+hash = "sha256-8a7140769b28cb52a4ec4188b9e8d0573b405a72243d4c2accd1ce23106c56e8"
+other = "지정 자막 ffpreset"
+
+["ffmpeg.flag.map"]
+hash = "sha256-3568145eef94ddf8105111a6fc00431d2714cfa050ba17eaf12ea9860c0002a8"
+other = "입력 스트림 매핑 지정자 (예: 0:v:0)"
+
+["ffmpeg.flag.bsf"]
+hash = "sha256-f8cc530837abf6c30aea622c9c9a86391972cfcafcd58f0aed77f940173d2aba"
+other = "출력 스트림용 쉼표 구분 비트스트림 필터"
+
+["ffmpeg.flag.video_bsf"]
+hash = "sha256-1da8932cf50d3c59877ec8c6415d3210472f96ef5cd1af99e82711aba967b539"
+other = "비디오 스트림용 비트스트림 필터"
+
+["ffmpeg.flag.audio_bsf"]
+hash = "sha256-efc41a54f5ffba61c31d3dc6c1b46cb2351033e1c0b3395a304474965e992df1"
+other = "오디오 스트림용 비트스트림 필터"
+
+["ffmpeg.flag.tag"]
+hash = "sha256-7e1faef386526eca3e77c8dff4be0bb042bd48e1d34b098449b1c93af809668b"
+other = "코덱 FourCC 태그 강제 지정"
+
+["ffmpeg.flag.video_tag"]
+hash = "sha256-ee482152a3bebfe7fc1af5587ea2ec047830a62dd271bded7c835bed989df9ff"
+other = "비디오 코덱 FourCC 태그 강제 지정"
+
+["ffmpeg.flag.strip_video"]
+hash = "sha256-0ae9b16995ebc0bc70182396d80582b8ec84cad2ccca6d71b84a0312f7689a37"
+other = "출력에서 비디오 스트림 제외"
+
+["ffmpeg.flag.strip_audio"]
+hash = "sha256-f7a61fdc276a8c6420cada5bf62a85053b01ff46cfa24a6c1d4c2b2db1e62362"
+other = "출력에서 오디오 스트림 제외"
+
+["ffmpeg.flag.strip_subtitles"]
+hash = "sha256-e45cb2bccf852239351e67825b0add0777078deea094cf0b298c92b3fed1cfc5"
+other = "출력에서 자막 스트림 제외"
+
+["ffmpeg.flag.strip_data"]
+hash = "sha256-7380a4b13a1c020a631e94029ac4972918ad9e3113d4317b3728e5e75430b3b6"
+other = "출력에서 데이터 스트림 제외"
+
+["ffmpeg.flag.stream_loop"]
+hash = "sha256-de7eccd32fd387fa83da7eb5a48de9e89256bf8aaae3b2e248bedc14b7669bc9"
+other = "단일 입력을 추가로 반복할 횟수"
+
+["ffmpeg.flag.isync"]
+hash = "sha256-6fb80ba80c1cb1e844464dc6d9b80a07fe83dca79333e42262c657d7ef2fec29"
+other = "동기화 기준으로 사용할 입력 인덱스"
+
+["ffmpeg.flag.its_offset"]
+hash = "sha256-74483ff2c355c4db91b556d6a7901a34b245f200c701a33429466264b2096afd"
+other = "입력 타임스탬프 오프셋"
+
+["ffmpeg.flag.its_scale"]
+hash = "sha256-542e6f2a9cc2302297035279b05423f6e00bae106631d176e8e818ede3929861"
+other = "입력 타임스탬프 배율"
+
+["ffmpeg.flag.audio_pad"]
+hash = "sha256-d1a432503e134e3a0d90479f3a612cd263981ac4f525fbbfc38003bef822821e"
+other = "오디오 스트림에 무음 채우기"
+
+["ffmpeg.flag.shortest"]
+hash = "sha256-b901095cd2eb3316cf5666ce77bb0bf0ce6bde8eff53cde58bef2a5c50bbf110"
+other = "가장 짧은 입력 스트림이 끝나면 인코딩 종료"
+
+["ffmpeg.flag.shortest_buf_duration"]
+hash = "sha256-eb2b6508bc5fb53a3f4f3688b867aca263e3bad2c9d13bdf7f01a5e579d8f455"
+other = "shortest 모드의 초 단위 최대 버퍼링 시간"
+
+["ffmpeg.flag.program"]
+hash = "sha256-e95468dac761708702be9619ae629ef535055b21655b6ff5d3bf78faa9b24b3e"
+other = "프로그램 정의 (예: title=Main:st=0:st=1)"
+
+["ffmpeg.flag.stream_group"]
+hash = "sha256-7b196a9771a105a7f2b530b79a9dab4fe3a6af1479a8d5c4e7e894e2a5cd6b9e"
+other = "스트림 그룹 정의"
+
+["ffmpeg.flag.stream_id"]
+hash = "sha256-06418d98cb2feb746eb1e2f791babe5a33212baa4b209523e58e0871bdf8ddc1"
+other = "출력 스트림 ID 매핑 (예: 0:100)"
+
+["ffmpeg.flag.sample_rate"]
+hash = "sha256-77615f38acf4e7176c43ae132a21dca5b725537ed7f478761d5f43aca8c5f7fd"
+other = "Hz 단위의 오디오 샘플링 속도"
+
+["ffmpeg.flag.channels"]
+hash = "sha256-5b205515d76e7017ccbd4abc2a8dba5602ec67ba85e76d774390e669fbaa053b"
+other = "오디오 채널 수"
+
+["ffmpeg.flag.sample_format"]
+hash = "sha256-b0c043b1fcd07ed9bcbefb995536381866b6f87c90de031f2ec7dbd07a3b1f75"
+other = "오디오 샘플 형식 (예: s16 또는 fltp)"
+
+["ffmpeg.flag.channel_layout"]
+hash = "sha256-518616d3b60302cf336abb9f9ce709d0449941bc92f1f6c5111a86b4a9f09faa"
+other = "오디오 채널 레이아웃 (예: mono 또는 stereo)"
+
+["ffmpeg.flag.guess_layout_max"]
+hash = "sha256-b293c4fd13216ae9a999ffa6f88b9b50466ea099006cb90c9f36efe25a657855"
+other = "알 수 없는 입력 레이아웃 추정 시 최대 채널 수"
+
+["ffmpeg.flag.fps"]
+hash = "sha256-7d8557eb75cc5d6ad53030faec9b319de56ef351d205e8b5fbc2096a661b3e50"
+other = "출력 GIF 초당 프레임 수"
+
+["ffmpeg.flag.width"]
+hash = "sha256-1de3fcc0e4b05e5042429477b74242ceb128861cb874b4f0413e1ced6b79df2c"
+other = "픽셀 단위의 출력 GIF 너비"
+
+["ffmpeg.flag.rate"]
+hash = "sha256-4b207b427348c05d048de95a5091347eec67de5b3983f73ec24272a69413e7bc"
+other = "Hz 또는 분수 형식의 프레임 속도"
+
+["ffmpeg.flag.frames"]
+hash = "sha256-2e3c871151a9256201737ac2df53d8420ab437bc855a4fbd9ad7b7e78b3e6649"
+other = "출력할 최대 비디오 프레임 수"
+
+["ffmpeg.flag.scale"]
+hash = "sha256-83428236f2c014a27f1cce5033241ddadaa41a5fb2a6972da77ddbbf7b2cd697"
+other = "width:height 형식의 프레임 크기"
+
+["ffmpeg.flag.size"]
+hash = "sha256-1adad97e03d4d3e5132e4ab25c61aadf78e46539e593f6d66600e1a1192b6069"
+other = "출력 프레임 크기 (예: 1280x720)"
+
+["ffmpeg.flag.sws_flags"]
+hash = "sha256-792052c4370ed3d9d1c2ef3a5ec4a377725700e3bc1605bb357e54c4b90de4b6"
+other = "기본 libswscale 플래그 (예: lanczos 또는 bicubic)"
+
+["ffmpeg.flag.framerate"]
+hash = "sha256-deb999d8bdcfb4cc09ed630cbfda296f3aeaf240f6341dd7b634d53ee12ca30d"
+other = "입력 이미지 시퀀스 프레임 속도"
+
+["ffmpeg.flag.pattern_type"]
+hash = "sha256-70c0fc553f5bc4c23ef2f7cea7fd06aa548ed014fbefd522df84413a16c80eda"
+other = "이미지 시퀀스 패턴 모드 (예: sequence 또는 glob)"
+
+["ffmpeg.flag.subtitle_bsf"]
+hash = "sha256-514d872748d5b41634dfe8a865d3e25efdb2ecfea93448281e30a733403ecaf1"
+other = "자막 스트림용 비트스트림 필터"
+
+["ffmpeg.flag.stream_codec"]
+hash = "sha256-ee39e17b9b54cbf49d3718bfd107646ec2e4db20c58fac57b0cef789a630664d"
+other = "stream=codec 형식의 스트림별 코덱 지정"
+
+["ffmpeg.flag.stream_bitrate"]
+hash = "sha256-a5be5f0a9ff3e56ba61281e23688c312a6b1d2ac102bc34ed8b56c827b9fde07"
+other = "stream=bitrate 형식의 스트림별 비트레이트 지정"
+
+["ffmpeg.flag.stream_channels"]
+hash = "sha256-4c12378aace1c64ff0c6ec927f39a2278e3bf6e07b8a6eab4a5d311543880a4d"
+other = "stream=count 형식의 스트림별 오디오 채널 수 지정"
+
+["ffmpeg.flag.loopback_codec"]
+hash = "sha256-4cb649d23f6e8e72cdef82058d172e58f1d63901b8ed1740bc5147e75898b40b"
+other = "필터그래프 비교를 위해 루프백 디코더로 전달할 비디오 인코더"
+
+["ffmpeg.flag.loopback_stream"]
+hash = "sha256-a1f89f64101f19dd3c6fe6ba8d9082d2bf7718dc78ca47e547c958878f233628"
+other = "루프백 디코딩용으로 인코딩할 입력 스트림 지정자"
+
+["ffmpeg.flag.loopback_target"]
+hash = "sha256-994c9d22bce3721fe26c21c24c2d7506cc6433c1de0066f96db7baa1d125aa36"
+other = "-dec로 디코딩할 출력 스트림 인덱스 (예: 0:0)"
+
+["ffmpeg.flag.fps_max"]
+hash = "sha256-d489ad3a921a60cffe99f0775659f357b7becb6ff8a4b9527f14ed0f64c6e423"
+other = "최대 출력 프레임 속도"
+
+["ffmpeg.flag.fps_mode"]
+hash = "sha256-1c8798b0f9d85450b163c567e576556fc034005cb431dc48d104b4a5b23678d5"
+other = "비디오 프레임 속도 동기화 모드"
+
+["ffmpeg.flag.force_fps"]
+hash = "sha256-8445122a3c3aedcc69a7d94a0fb6e36b22b40a547a58f4a51606b59772a2af5a"
+other = "최적 일치 선택 없이 지정한 프레임 속도 강제 적용"
+
+["ffmpeg.flag.aspect"]
+hash = "sha256-11e4ac864ec0d74b80515dcdaff5be25ac18b51b6467dfd09d3aef55d33c25bf"
+other = "표시 화면 비율 (예: 16:9 또는 4:3)"
+
+["ffmpeg.flag.autorotate"]
+hash = "sha256-76a0e75c6b1f0aae8e21ecc83977160c7003818bc2aa7184aa9ebb26c675d313"
+other = "자동 회전 필터 활성화 또는 비활성화"
+
+["ffmpeg.flag.autoscale"]
+hash = "sha256-31b32b8501fe4937bc231b99ad0996211bf1ea591c93a5daba941a4c0390c87e"
+other = "자동 크기 조정 필터 삽입 활성화 또는 비활성화"
+
+["ffmpeg.flag.apply_cropping"]
+hash = "sha256-fb51bb87560602995c7506746fb5ae3138c3c37ade8c83d86ca0140f39945753"
+other = "자르기 정책 (예: all, none 또는 container)"
+
+["ffmpeg.flag.pass_log_file"]
+hash = "sha256-5a9c98499a633b19c4b708da318f5a2d0d3c4aa6c824fe804c3dafd70f1730b7"
+other = "2패스 분석 로그용 파일 이름 접두사"
+
+["ffmpeg.flag.subtitle"]
+hash = "sha256-9ca1e70a80def871c12a4520f8cb85894993c8ade642531302dde92ce4bbd8ed"
+other = "먹싱할 외부 자막 파일"
+
+["ffmpeg.flag.fix_sub_duration"]
+hash = "sha256-b09195614eb92c24a9a8462b1ae5f3f4cb61935307cd5083fca24df8c326b850"
+other = "자막 패킷 길이 보정"
+
+["ffmpeg.flag.fix_sub_duration_heartbeat"]
+hash = "sha256-f3b2dac43b116d7c6f19264b2f64c40b91de26e6e73652e391bc5a267f4411e1"
+other = "자막 길이 보정에 비디오 스트림을 기준 신호로 사용"
+
+["ffmpeg.flag.canvas_size"]
+hash = "sha256-12c405d7fc663165832a3c6bc14953d8105a77b9bef034fe75234582d8df0c3e"
+other = "자막 캔버스 크기 (예: 1920x1080)"
+
+["ffmpeg.flag.language"]
+hash = "sha256-48704436e064c932ab3cd54a3d88c252d5d5fa76928b56b1474a808cbad5a54f"
+other = "3자리 자막 언어 메타데이터 태그"
+
+["ffmpeg.flag.stream"]
+hash = "sha256-a02e51c5b76def3493ce7b8a9dc1bbfe3bd80bd640198a939861b8dd3e83ce5a"
+other = "스트림 지정자 (예: 0:s:0 또는 t:0)"
+
+["ffmpeg.flag.metadata_tag"]
+hash = "sha256-3a69dfefe6cef0db14280c0415e034802e9eab35712868b94ed8dde2cdcd07f8"
+other = "key=value 형식의 메타데이터 지정"
+
+["ffmpeg.flag.stream_tag"]
+hash = "sha256-012d3a9394aedc365aa968532caafb04ac1d38e7ca0be34cbeb119475cf2fa86"
+other = "stream=key=value 형식의 스트림별 메타데이터 지정"
+
+["ffmpeg.flag.keep_metadata"]
+hash = "sha256-6947f5cccc7972ac79e96eed60e2684930a38a30441a1708535f731574b33f20"
+other = "재인코딩 시 유지할 메타데이터 키"
+
+["ffmpeg.flag.keep_stream_metadata"]
+hash = "sha256-9162215d5b11ebad8285e654aa494fbe36240dd75ae3f01402679d54c1c1609c"
+other = "stream=key 형식의 유지할 스트림별 메타데이터 키"
+
+["ffmpeg.flag.map_metadata"]
+hash = "sha256-b9df5d79a3170540db9ca49db16c5c8fa3bac2dc36cff94a92796b0f0c594fab"
+other = "메타데이터 매핑 지정자"
+
+["ffmpeg.flag.map_chapters"]
+hash = "sha256-8c9ab6fa2b57ab49e8fd597804f79f97c391ca900bc4c57c208b628d5dd9e492"
+other = "챕터를 복사할 입력 인덱스"
+
+["ffmpeg.flag.disposition"]
+hash = "sha256-a6ff8282e134a05b4b66cfe2b088fd2b2e193c666ff9dff58669971896516998"
+other = "stream=value 형식의 스트림 속성"
+
+["ffmpeg.flag.timestamp"]
+hash = "sha256-1192b38af5f3feb67b40ac1a02c8ae37db451af417b6c0108f925f6a8ffe77be"
+other = "녹화 타임스탬프 또는 now"
+
+["ffmpeg.flag.display_rotation"]
+hash = "sha256-18c4bcbfafa227342d59f713d52d17bc58ec5e647b0c5cf41836496b01568a0e"
+other = "반시계 방향 표시 회전 각도"
+
+["ffmpeg.flag.display_hflip"]
+hash = "sha256-77f3e73f2542776aa66638940fd56c625d1a52df5120cf868fb6501a22b942fb"
+other = "가로 표시 뒤집기 메타데이터 설정"
+
+["ffmpeg.flag.display_vflip"]
+hash = "sha256-0224e70c3be458554c5a40c7941d863f6673d79cc49ab923669359ad11b0a65a"
+other = "세로 표시 뒤집기 메타데이터 설정"
+
+["ffmpeg.flag.stereo3d"]
+hash = "sha256-ba7712eadd267074ba1d34114042d3ba4ac0a6641335a3a444fa84f82ac0f794"
+other = "입체 3D 레이아웃 메타데이터"
+
+["ffmpeg.flag.mastering_display"]
+hash = "sha256-273ab2e02846a73f2312931721b080395742a8303e169d9af36146ec24bc330c"
+other = "SMPTE2084 마스터링 디스플레이 색 영역 메타데이터"
+
+["ffmpeg.flag.content_light"]
+hash = "sha256-6c21565b7ec3f027b4a549ceea82ec260a1e9b0ef9960b98c690b68387e87083"
+other = "SMPTE2084 MaxCLL 및 MaxFALL 메타데이터"
+
+["ffmpeg.flag.timecode"]
+hash = "sha256-89b06276b4c8892b27b577d636364d9a379b0b42f2a29937a5a88df9f8a2956a"
+other = "초기 타임코드 값 (예: 01:02:03:04)"
+
+["ffmpeg.flag.attach_file"]
+hash = "sha256-577e6bdfee489ffc386d5ab95f5e97245b0956ba59ab54a08b5c8af53aad719a"
+other = "첨부 파일로 내장할 파일"
+
+["ffmpeg.flag.mime_type"]
+hash = "sha256-246e18379589ce757e041d269c568198103bf714d62c89d6ffd17f33ae648b74"
+other = "내장 첨부 파일의 MIME 유형 메타데이터"
+
+["ffmpeg.flag.video_source"]
+hash = "sha256-bd39592521cd6d8914348263d2dc94d5e02cbddc75c68d087aeb48f324058d4a"
+other = "lavfi 비디오 소스 표현식 (예: testsrc=duration=1)"
+
+["ffmpeg.flag.audio_source"]
+hash = "sha256-bc7bbe1b6537becd1bfc193c0ff4b49724e0c0be46899a4edab8431ca9fb066d"
+other = "lavfi 오디오 소스 표현식 (예: sine=frequency=440:duration=1)"
+
+["ffmpeg.flag.capture_source"]
+hash = "sha256-6996bdae874045a3c5cc72232c7bb5d572ef0548bccecb983134e99a67723881"
+other = "캡처 장치 식별자 (예: default, hw:1 또는 :0)"
+
+["ffmpeg.flag.video_size"]
+hash = "sha256-94c5e5ab272ab73beafe24268569bf025a44a9b41dd244eb8b7f62d73a675d98"
+other = "캡처 프레임 크기 (예: 640x480 또는 cif)"
+
+["ffmpeg.flag.report_file"]
+hash = "sha256-0afc5e319a8385f39e79f607690955b5999de0c13bcc88b2696979b353d94db3"
+other = "전체 ffmpeg 진단 보고서를 저장할 경로"
+
+["ffmpeg.flag.log_level"]
+hash = "sha256-ced3af4c6eee36eb7d8eec32cddb6bdccb909e65c13a50ec8a52d9598a2a4bc7"
+other = "ffmpeg 로그 상세 수준 설정"
+
+["ffmpeg.flag.log_repeat"]
+hash = "sha256-11a62e676ae70e03302f6555335f8658acc8d930ea095c5648a239b438f609a4"
+other = "반복 줄을 유지하도록 ffmpeg loglevel 앞에 repeat+ 추가"
+
+["ffmpeg.flag.log_level_prefix"]
+hash = "sha256-cbfa10af5df554443a2c1c63c043086684dc56ea9971948fd9a38a8687da0f26"
+other = "심각도 태그를 출력하도록 ffmpeg loglevel 앞에 level+ 추가"
+
+["ffmpeg.flag.stats"]
+hash = "sha256-5feede16dfbd1f4faea223a8384e859f2e655675430c2f26b4700b2d4e7d57ed"
+other = "주기적 인코딩 통계 활성화"
+
+["ffmpeg.flag.stats_period"]
+hash = "sha256-e5fdd7fb3a6b60b98c58abcd0d3f7749c5a8a3dec2188f813d6c956389739485"
+other = "통계 및 진행률 갱신 간격 (초)"
+
+["ffmpeg.flag.progress"]
+hash = "sha256-0f94122b18d73a0c0e9dfe71680a56e0441de061fe6df3654ac8cf661a1af7f4"
+other = "파싱된 기계 판독 가능 인코딩 진행률 반환"
+
+["ffmpeg.flag.benchmark"]
+hash = "sha256-8d20ef91dcf016b897fba57165878b864ae157fc09dc615998166545b3469710"
+other = "CPU, 경과 시간 및 최대 메모리 지표 포함"
+
+["ffmpeg.flag.benchmark_all"]
+hash = "sha256-392f13ce2c3698e0d3cf4c896ac4c4d077a08a39ed68f730688a804effa80a49"
+other = "작업별 벤치마크 시간 측정 포함"
+
+["ffmpeg.flag.max_alloc"]
+hash = "sha256-ce1d4665e617e3f824a79905be521f02733262568dc9fe555fec3af6d6171aa3"
+other = "단일 메모리 할당의 최대 바이트 수"
+
+["ffmpeg.flag.cpu_flags"]
+hash = "sha256-0ecd939520f3a939f89169205a06d0daa35266bfe8cd78d2951463976fef1d85"
+other = "특정 CPU 명령어 플래그 강제 지정"
+
+["ffmpeg.flag.cpu_count"]
+hash = "sha256-1b98e94ded0d870d144f04b7741a42fc20f2f2354d2dfd71978ce862bdff4e6d"
+other = "감지된 CPU 스레드 수 재정의"
+
+["ffmpeg.flag.time_limit"]
+hash = "sha256-29abecd29b725192ef60c899f8293794b13b005aa99d2088dfa45ce005d071c1"
+other = "초 단위의 최대 CPU 사용자 시간"
+
+["ffmpeg.flag.ignore_unknown"]
+hash = "sha256-5a13705d38771b7016274ceedb0601b6df3730991fd4028b84acff70cc65fab4"
+other = "알 수 없는 유형의 스트림 무시"
+
+["ffmpeg.flag.copy_unknown"]
+hash = "sha256-229a53f3aa63670a9fb8784a5bd60707e52acd9a8d499824c559ca792f286726"
+other = "알 수 없는 유형의 스트림 복사 허용"
+
+["ffmpeg.flag.recast_media"]
+hash = "sha256-2bdc7e2e2ef32e38971985bdc8d7aba58feb86deac602070b8bd9b3dcee55acb"
+other = "다른 미디어 유형의 디코더 강제 지정 허용"
+
+["ffmpeg.flag.find_stream_info"]
+hash = "sha256-106635a678592be5b116c64f95ed19a1f1dc3651b39bde261b55ee6a7506d29e"
+other = "스트림 탐색 휴리스틱 활성화 또는 비활성화"
+
+["ffmpeg.flag.filter_threads"]
+hash = "sha256-dd7722e959a5438a257df39b7076d2542d82dccdee4f003c63490628667baff4"
+other = "단순 필터그래프용 스레드 수"
+
+["ffmpeg.flag.filter_buffered_frames"]
+hash = "sha256-fc712e28b18075cfc1d074bef543ffcf53c787515266c0b9b1a62c5f73c32a22"
+other = "필터그래프의 최대 버퍼링 프레임 수"
+
+["ffmpeg.flag.filter_complex_threads"]
+hash = "sha256-0b3afbb88795bd12fcb0837d87a60de99c9d5d2ec7a4e80a0c3b01d0a7791996"
+other = "복합 필터그래프용 스레드 수"
+
+["ffmpeg.flag.auto_conversion_filters"]
+hash = "sha256-5e5115b1a06aeb77af962a2b847832fd0bf900c3a4591008636e337a6ff06ab3"
+other = "자동 형식 변환 필터 활성화 또는 비활성화"
+
+["ffmpeg.flag.reinit_filter"]
+hash = "sha256-f22dd4c6a7f230923f4839355698493c15981694be6aa25b45eb07bbb9bcbc32"
+other = "입력 매개변수 변경 시 필터그래프 재초기화"
+
+["ffmpeg.flag.drop_changed"]
+hash = "sha256-f545f3704a17fa3b369e42441fa0eaee2ddf07f6087349c99a1907de12844631"
+other = "입력 매개변수 변경 시 프레임 건너뛰기"
+
+["ffmpeg.flag.discard"]
+hash = "sha256-032df34fb23c8da9d68024cb774bfa1048b697508035c3988e9eef3377130677"
+other = "입력 패킷 폐기 정책"
+
+["ffmpeg.flag.copy_ts"]
+hash = "sha256-4e4a2c1db30dbefa4f97ce836976315016075c2b405cc573cf97e44ea9973dce"
+other = "입력 타임스탬프 유지"
+
+["ffmpeg.flag.start_at_zero"]
+hash = "sha256-9ac40c6d29268919169d8258ee9e63b8f4a02ae4bfaef6d56d8fea484640210d"
+other = "복사된 타임스탬프를 0부터 시작하도록 이동"
+
+["ffmpeg.flag.copy_tb"]
+hash = "sha256-d213936100f99e1364582e36642bae10cac3ed09f3c5cfc9a56b5eb2224bc1a1"
+other = "복사 시 입력 스트림 타임베이스 모드 (-1, 0 또는 1)"
+
+["ffmpeg.flag.dts_delta_threshold"]
+hash = "sha256-083d858ac4bb7b5bd9714228948eaa76c67d1f55628d2f3daa5f8b0040284351"
+other = "타임스탬프 불연속성 델타 임계값"
+
+["ffmpeg.flag.dts_error_threshold"]
+hash = "sha256-9b629e10dfe54f99c0a6db28fd9a60440f1d21385cf85493ae5099c0ad269f67"
+other = "타임스탬프 불연속성 오류 임계값"
+
+["ffmpeg.flag.frame_drop_threshold"]
+hash = "sha256-8c5a8083270706f85c8efa52e10c7a44b94ac80ceaeca3e1bc0faed3a1d19270"
+other = "프레임 드롭 임계값"
+
+["ffmpeg.flag.copy_inkf"]
+hash = "sha256-6353016f490e00e21adcf1d9d6f1e67584311f5aa54aff44a74426f921832e33"
+other = "첫 번째 키프레임 이전의 초기 비키프레임 복사"
+
+["ffmpeg.flag.copy_prior_ss"]
+hash = "sha256-3b57526e9e9a723a54a2132854828240cc696463e1928867876477cd1ea8bd57"
+other = "시작 시각 이전 프레임 복사 또는 폐기"
+
+["ffmpeg.flag.time_base"]
+hash = "sha256-f195ab0f5946923dac5d20f650a0491fd5b3ec4a34d76267caed129b6223a680"
+other = "출력 스트림 타임베이스 힌트"
+
+["ffmpeg.flag.enc_time_base"]
+hash = "sha256-599f7cf7a7e47752c789ed7e2ab6b9171a3e903884e6ba3e9e42084cfa0e8864"
+other = "인코더 타임베이스 설정"
+
+["ffmpeg.flag.thread_queue_size"]
+hash = "sha256-417a6617380264a34949a9e27d52425683c443b06b5af2cae4755660662580ac"
+other = "먹서에서 스트림당 대기열에 넣을 최대 패킷 수"
+
+["ffmpeg.flag.mux_delay"]
+hash = "sha256-ef782a68cf3a7e6fb643e814f7807770b68a3936ea349fab9d4ef859131b9e63"
+other = "초 단위의 최대 디먹스-디코딩 지연"
+
+["ffmpeg.flag.mux_preload"]
+hash = "sha256-0a593fce74c48b8d2a3a496afd948815389c44166d83525544b33796b3b8784d"
+other = "초 단위의 초기 디먹스-디코딩 지연"
+
+["ffmpeg.flag.max_muxing_queue_size"]
+hash = "sha256-65d067361e63fa3d0e3c68502f22d4ac3c427bc0e525b822540f8e0f815da180"
+other = "먹서 초기화 중 버퍼링할 최대 패킷 수"
+
+["ffmpeg.flag.muxing_queue_data_threshold"]
+hash = "sha256-9f8d2a6c54f1c3dc1c6fe08c9c1109d240db14bd62215a95dd9f72ff45e62c04"
+other = "최대 먹싱 대기열 크기를 적용하는 바이트 임계값"
+
+["ffmpeg.flag.read_rate"]
+hash = "sha256-aa2e256e18c412669690d2f20cac9845247ae9c9803664710f4de8eb4b9516ba"
+other = "원본 속도 대비 입력 읽기 속도 제한"
+
+["ffmpeg.flag.read_rate_initial_burst"]
+hash = "sha256-4c8f101d442b8b506e13396e9b866bc4e1ee467bfdec76bc250b4bdf14c5f791"
+other = "속도 조절 적용 전 초기 입력 읽기 시간 (초)"
+
+["ffmpeg.flag.read_rate_catchup"]
+hash = "sha256-a03a89503cfba2a09709749515439d3b2a5b5f7d61e81c49beef426fb33759be"
+other = "입력이 지연될 때의 임시 따라잡기 속도"
+
+["ffmpeg.flag.init_hw_device"]
+hash = "sha256-10803e8fbf118e320e00d8666c7fb06ae0352986165c56f6230953751458533f"
+other = "하드웨어 가속 장치 초기화"
+
+["ffmpeg.flag.filter_hw_device"]
+hash = "sha256-12c1926667452a0b52d65498e0528a5acd945b35a21dfb0ba80e97a7e099f8a4"
+other = "필터에 사용할 초기화된 하드웨어 장치 선택"
+
+["ffmpeg.flag.hwaccel"]
+hash = "sha256-aa815f6d02e4f5b005f59f3b92ab978b755844ad2c4f19542cb86804f1a9f862"
+other = "하드웨어 가속 디코딩 방식"
+
+["ffmpeg.flag.hwaccel_device"]
+hash = "sha256-447dff30fb0339afc9203de681eb3844959b90563ef16343a6990952cb2a2faa"
+other = "하드웨어 디코딩용 장치 경로 또는 인덱스"
+
+["ffmpeg.flag.hwaccel_output_format"]
+hash = "sha256-b03d60f7e535151dc4edbe74c9a3544bf2c06c36f8b3661a20455d2258768a9a"
+other = "하드웨어 표면에 유지할 픽셀 형식"
+
+["ffmpeg.flag.vaapi_device"]
+hash = "sha256-d6bf21707acee993346c5e335cd12c38c35ec3b3d970b88ea4387483544d8285"
+other = "VAAPI 렌더 노드 장치 경로"
+
+["ffmpeg.flag.qsv_device"]
+hash = "sha256-310a82b08926950897b6e5749f1cb4eb67759a1f03b994eb0f9e49dd1674d08a"
+other = "QSV 하드웨어 장치 경로"
+
+["ffmpeg.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "기존 출력 파일을 덮어쓰시겠습니까?"
+
+["ffmpeg.confirm.strip"]
+hash = "sha256-5e6be23de4ca0ff5f8b7016c21b8778543690b67163404d240017962cf9742b3"
+other = "출력에서 선택한 스트림을 제외하시겠습니까?"
+
+["ffmpeg.confirm.strip_audio"]
+hash = "sha256-339ca5f10adf7f358c2358376098ad4037e79cd8446f56e3fd3a1c8e3937a29e"
+other = "출력에서 모든 오디오 스트림을 제거하시겠습니까?"
+
+["ffmpeg.confirm.strip_subtitles"]
+hash = "sha256-67fb25c41eb2a5627499fafe2d94a493ff7a8e5375d4ff3f33762427ddebf889"
+other = "출력에서 모든 자막 스트림을 제거하시겠습니까?"
+
+["ffmpeg.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "출력"
+
+["ffmpeg.confirm.existing"]
+hash = "sha256-c349f003875309451dee7220053f1f2a90e73b42f92b07e8a18553b99bf206b6"
+other = "기존 파일"
+
+["ffmpeg.confirm.replace_outputs"]
+hash = "sha256-1d3ddc13f82053bcc5a2ead39d0354e5642274f664bf8f90870b482be2134976"
+other = "기존 출력 파일이 교체됩니다"
+
+["ffmpeg.confirm.required"]
+hash = "sha256-6a59a68aa805b960e47f7a6a5ef50f67fba596e21fad577d6f6d605c64bfeff5"
+other = "파일 덮어쓰기 또는 스트림 제거 전에 확인이 필요합니다."
+
+["ffmpeg.confirm.declined"]
+hash = "sha256-dd3c35fb70b7ce55ef9a656a9e7fa88e7159a038616f5fcf7b78ea71500fd414"
+other = "작업이 취소되었습니다."
+
+["ffmpeg.confirm.hint"]
+hash = "sha256-bada7e384abe36b0639e0ef6e62b1ed37271281f15512add7834bd64ab2e94fa"
+other = "비대화형 모드에서 확인하려면 --force 플래그를 전달하십시오."
+
+["ffmpeg.pending.execute"]
+hash = "sha256-6abc2e88022d14787fa242be1558b0a496deec754a807be5af477dee76276f96"
+other = "실행 중에 ffmpeg가 입력을 처리하고 출력을 작성합니다."
+
+["ffmpeg.pending.confirm"]
+hash = "sha256-7c79569b139b02dee6a12590d8e529d861d16557987e581a02806374e92dc5d1"
+other = "--force 플래그를 전달하지 않으면 확인이 필요합니다."
+
+["ffmpeg.text.wrote"]
+hash = "sha256-5f533aad9c1e15dc778461a12883a0a5b782d059f369843d4680058bb0736b2d"
+other = "{{.Path}} 파일을 작성했습니다."
+
+["ffmpeg.text.planned"]
+hash = "sha256-ccdcadb3f15a7c8143b9c48a27a950fba79434c6523cbb7ecbec18b0b75c9577"
+other = "{{.Path}} 경로에 출력할 예정입니다."
+
+["ffmpeg.text.count"]
+hash = "sha256-b68ffbd116fa51573ce63212e9380ddfbbbf2341e66214b7c6cabf7d4bb71a2d"
+other = "항목 {{.Count}}건"
+
+["ffmpeg.text.inspected"]
+hash = "sha256-5302a7c1ad8f1bc28b27efaf8b96c60f4a114714adebe82f9b8283de7a38b629"
+other = "형식 {{.Format}} (스트림 {{.Streams}}개)"
+
+["ffmpeg.text.verified"]
+hash = "sha256-16e11d5c005fac83dbfa5ea7dceaff8251c7b839de9b34ed7b985dacd18d286d"
+other = "{{.Path}} 파일을 검증했습니다."
+
+["ffmpeg.error.prerequisite"]
+hash = "sha256-729c01ff19f0869b324d2f99b81db2d021faf47da24aabe01f34df70e215e12d"
+other = "ffmpeg가 설치되어 있지 않거나 필요한 버전보다 오래되었습니다."
+
+["ffmpeg.hint.prerequisite"]
+hash = "sha256-0bc57abfa3bb5aba264b626c49252940fd0d6370bac3088bf3d73ec5b7e597f7"
+other = "ffmpeg {{.Version}} 이상을 설치하고 PATH에 포함되어 있는지 확인하십시오."
+
+["ffmpeg.error.file"]
+hash = "sha256-26c0e169410aa50c756fd8bab79001ea60c2fa32e345db1b7c31259835fd8d40"
+other = "미디어 파일을 찾을 수 없습니다: {{.Path}}."
+
+["ffmpeg.hint.file"]
+hash = "sha256-59909bb6f09c3380d98bd2e2c92bf006879b4295a18d323a9c6cff9aec5246ba"
+other = "파일 경로를 확인하고 파일이 존재하는지 확인하십시오."
+
+["ffmpeg.error.invalid_media"]
+hash = "sha256-1a1cf99882077a65bc5ceb5961806cb25e879d0acb630bac009d96063aeb5288"
+other = "입력 파일이 손상되었거나 인식되는 미디어 형식이 아닙니다."
+
+["ffmpeg.hint.invalid_media"]
+hash = "sha256-cf00adb7455ab6347f7c9d3034e520290ba4f8ceb48a4e64f3cac911915a17c6"
+other = "파일이 손상되지 않았는지 확인하거나 원시 스트림에는 --input-format 플래그를 전달하십시오."
+
+["ffmpeg.error.codec"]
+hash = "sha256-fc9e749bec265e44f4b36651ca89b2573262acc085491340744dcdf54bf0b719"
+other = "요청한 코덱이 이 ffmpeg 빌드에서 지원되지 않습니다."
+
+["ffmpeg.hint.codec"]
+hash = "sha256-c947f21a2100a18e4fbd84b727c11979bad350fb78f5651d595bd93799f5d6e2"
+other = "지원되는 코덱을 보려면 ncly ffmpeg list codecs --kind encoders 명령을 실행하십시오."
+
+["ffmpeg.error.format"]
+hash = "sha256-ea23412e7dce8d0ade0a03720d32e5e0114f21042cafb3ae841db8786d29450d"
+other = "요청한 컨테이너 형식 또는 파일 확장자가 인식되지 않습니다."
+
+["ffmpeg.hint.format"]
+hash = "sha256-20e2e898642b96f5e8cef328258cf14edd9c6b956ee5e19b9db147af788e3eeb"
+other = "ncly ffmpeg list formats 명령을 실행하거나 --format 플래그를 명시적으로 전달하십시오."
+
+["ffmpeg.error.filter"]
+hash = "sha256-9726c5d699e2d11cbd6f15846b98b5f4e27b892db874db9f933c927aa14a6326"
+other = "필터 이름 또는 필터그래프 표현식이 올바르지 않습니다."
+
+["ffmpeg.hint.filter"]
+hash = "sha256-45810952143d61b9e4de7018287bcafa133065d8f322f1135fdc2f804c01b26a"
+other = "ncly ffmpeg list filters 명령을 실행하고 필터그래프 구문을 확인하십시오."
+
+["ffmpeg.error.stream"]
+hash = "sha256-94945712b7d9825c8e64180f07b176b6123ac6636d67ce05dfb886c00d1e4de6"
+other = "입력에서 요청한 스트림 또는 첨부 파일을 찾을 수 없습니다."
+
+["ffmpeg.hint.stream"]
+hash = "sha256-1156143e89001c946a64e5afe018cd1d80c2374ad6624c39cb7a96dbcabb9197"
+other = "사용 가능한 스트림 인덱스를 확인하려면 ncly ffmpeg inspect 명령을 실행하십시오."
+
+["ffmpeg.error.mux"]
+hash = "sha256-fd1fc6e5ef00e180792d96fe155db0fcef2eb1ef2258afccc1f9d151e12c26ba"
+other = "선택한 코덱 또는 스트림 매개변수가 출력 컨테이너와 호환되지 않습니다."
+
+["ffmpeg.hint.mux"]
+hash = "sha256-44500b095e8ddecd384a35046e2f736303336dc2f3f6c526cbc21a1391878358"
+other = "호환되는 코덱 또는 컨테이너 형식을 선택하십시오."
+
+["ffmpeg.error.hwaccel"]
+hash = "sha256-087690918e80025f51d8ff1caf4df4e72bb664bbd01cc7829849241262fc0546"
+other = "요청한 하드웨어 가속 장치를 이 호스트에서 사용할 수 없습니다."
+
+["ffmpeg.hint.hwaccel"]
+hash = "sha256-5b6f1f82841c547bd83e43cb441de65f5bd82d760a1c2ff4b21cb45dc4f09fe6"
+other = "ncly ffmpeg list hwaccels 명령을 실행하거나 하드웨어 가속 플래그를 생략하십시오."
+
+["ffmpeg.error.error_rate"]
+hash = "sha256-9bcd03ed0fb9dc327772342264fc3d783eac317d472c8fc43a14d78d07b0e358"
+other = "스트림 디코딩 오류가 허용 임계값을 초과했습니다."
+
+["ffmpeg.hint.error_rate"]
+hash = "sha256-0c2a9883c13096e5e45bf1851bce07046d441ae478cea16ca70b0a7c0e728dc6"
+other = "원본 파일의 손상 여부를 확인하거나 --max-error-rate 값을 높이십시오."
+
+["ffmpeg.error.device"]
+hash = "sha256-028a5c8ba0f250d184479f0707da54201b731e086a1d2ec547bd27beb2d9aec3"
+other = "이 장치 드라이버는 엔드포인트 나열을 지원하지 않습니다."
+
+["ffmpeg.hint.device"]
+hash = "sha256-89db9df651158deace4501b1e84f37c52950e9a0753bf388a0341c8576a1318a"
+other = "지원되는 장치를 선택하려면 ncly ffmpeg list formats --kind devices 명령을 실행하십시오."
+
+["ffmpeg.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "{{.Command}} 명령의 인수가 올바르지 않습니다."
+
+["ffmpeg.error.usage_detail"]
+hash = "sha256-cf25ddc270c369e59036a98da93724b27d4d4c61f67f9ad9103933da80aac401"
+other = "잘못된 ffmpeg 인수입니다: {{.Detail}}"
+
+["ffmpeg.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} 항목의 값이 올바르지 않습니다."
+
+["ffmpeg.hint.usage"]
+hash = "sha256-94001f418cecd2835e46e2dc2fcd65b8bb5a061596cf7875c2960d8814e47228"
+other = "유효한 플래그를 확인하려면 ncly describe {{.Command}} --json 명령을 실행하십시오."
+
+["ffmpeg.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "{{.Field}} 항목의 값을 입력하십시오."
+
+["ffmpeg.hint.regular"]
+hash = "sha256-9c88b3a592a38278a0adc8e5a7e2a54a341fe91dd89f82449b5a8cfffbb76081"
+other = "{{.Field}} 항목에 존재하는 일반 파일 경로를 전달하십시오."
+
+["ffmpeg.hint.output_file"]
+hash = "sha256-b7d076b189fb413c2295e9435f81da27122dab51cfe0dbb95075916324e13657"
+other = "{{.Field}} 항목에 로컬 일반 파일 경로를 전달하십시오."
+
+["ffmpeg.hint.output_directory"]
+hash = "sha256-59f67ca4b7cae623c9a2c487385e0611f6cb41634895d273e63b5d2acb6ad8d5"
+other = "상위 디렉터리가 존재하며 경로가 디렉터리가 아닌지 확인하십시오."
+
+["ffmpeg.hint.distinct_input_output"]
+hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
+other = "입력 파일과 다른 출력 경로를 선택하십시오."
+
+["ffmpeg.hint.distinct_paths"]
+hash = "sha256-8c0f82ea8c3bd3f264c053ed90d523a791315ba4c9c912557986a4b01a8f609d"
+other = "입력 파일과 출력 파일에 서로 다른 경로를 선택하십시오."
+
+["ffmpeg.hint.output_pattern_input"]
+hash = "sha256-c3725c47c1acf6c2f34ef1278ac355504c60c30c9990778902aa7c8afbfab4e2"
+other = "입력 파일과 일치하지 않는 프레임 출력 패턴을 선택하십시오."
+
+["ffmpeg.hint.nul"]
+hash = "sha256-1bddcd7be8be3b12c062531738c0098a4a5e863d92693150856663d63bf91460"
+other = "명령 인수에서 NUL 바이트를 제거하십시오."
+
+["ffmpeg.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "{{.Field}} 항목에 정수를 전달하십시오."
+
+["ffmpeg.hint.number"]
+hash = "sha256-46a92e77ad200748b389c5fc128f35b1558dfc1f3df2b9e98113759465609038"
+other = "{{.Field}} 항목에 숫자 값을 전달하십시오."
+
+["ffmpeg.hint.positive"]
+hash = "sha256-c0b7865c4aa4340ff54c7b93651342008f1e517af1599e4ccd1f3bc3fae3821c"
+other = "{{.Field}} 항목에 0보다 큰 값을 전달하십시오."
+
+["ffmpeg.hint.non_negative"]
+hash = "sha256-9a583e62098a2a8434917860825ec71705345e9b363122211fcb7f289bc5f311"
+other = "{{.Field}} 항목에 0 이상의 값을 전달하십시오."
+
+["ffmpeg.hint.choice"]
+hash = "sha256-662f8e52550fbbcdd699b40497acbd710d7eb377df3ec907aef6bcab6c986cdb"
+other = "{{.Field}} 항목에는 다음 값 중 하나를 선택하십시오: {{.Values}}"
+
+["ffmpeg.hint.copy_tb"]
+hash = "sha256-5ad57dbb085c30925206a324c678cdfd3e59b297e3160672324862728c073954"
+other = "--copy-tb 플래그에는 -1, 0 또는 1을 사용하십시오."
+
+["ffmpeg.hint.vstats_version"]
+hash = "sha256-7bc7db0e1f4dcfbd8b59d93aeb1894f534229ba8200d51760b56ab1ae794dd9e"
+other = "--vstats-version 플래그에는 1 또는 2를 사용하십시오."
+
+["ffmpeg.hint.error_rate_range"]
+hash = "sha256-6235ad66b574c8f3d02b005c693e024567362340114d59619b992aa0ec7f248a"
+other = "--max-error-rate 플래그에는 0.0부터 1.0 사이의 숫자를 전달하십시오."
+
+["ffmpeg.hint.stream_loop"]
+hash = "sha256-38ba449bbc2f2fd9a4b2aee766486486d36e97d88c959fee8ce6fa3902074044"
+other = "--stream-loop 플래그를 사용할 때는 --input 플래그를 정확히 1개 전달하십시오."
+
+["ffmpeg.hint.disposition"]
+hash = "sha256-e29ce35017fa3cc34568c4aad9d73366cb119432a4b72f691474cc7c1e442ded"
+other = "--disposition 플래그는 a:0=default처럼 stream=value 형식으로 지정하십시오."
+
+["ffmpeg.hint.generate_source"]
+hash = "sha256-16d392209a66242430e8036731d253a290298d464ee1ff5eded89b474af586ef"
+other = "--video-source, --audio-source 또는 둘 다 설정하십시오."
+
+["ffmpeg.hint.duration"]
+hash = "sha256-21d860c9eb62ceff32f9b2aadb463e9b623fdff00ddea96c622f9c29fca7e207"
+other = "타임스탬프와 길이에는 초 또는 HH:MM:SS 형식을 사용하십시오."
+
+["ffmpeg.hint.pixel_format"]
+hash = "sha256-08cc4f6130ae75cf8d98c5395f79f918efba477ac0cb2f7575e66cded55abaf9"
+other = "유효한 이름을 보려면 ncly ffmpeg list pixel-formats 명령을 실행하십시오."
+
+["ffmpeg.hint.sample_format"]
+hash = "sha256-58556bea6408c0379376228ab481f4bc7cd5a8462b057278d5b2f0049d0fb515"
+other = "유효한 이름을 보려면 ncly ffmpeg list sample-formats 명령을 실행하십시오."
+
+["ffmpeg.hint.channel_layout"]
+hash = "sha256-8600fc7c6ac8e283aef3ef3ebaa134bf97d7d219f9d4b69f4882802abf9e062a"
+other = "유효한 레이아웃을 보려면 ncly ffmpeg list channel-layouts 명령을 실행하십시오."
+
+["ffmpeg.hint.rate_or_fps_max"]
+hash = "sha256-a03c9f4e1a9154ac91c26a3be6a66f7a9a5be8df270e054e2a1d8635f4a63503"
+other = "--rate와 --fps-max 중 하나만 전달하십시오."
+
+["ffmpeg.hint.time_base"]
+hash = "sha256-de2cf5f3eb52afda0b8be015d474a7572f8cef364c078464a741acacab1e06aa"
+other = "--enc-time-base 플래그에는 0, demux, filter 또는 양의 비율을 사용하십시오."
+
+["ffmpeg.hint.frame_size"]
+hash = "sha256-5a6c29f70e930786b2a45dcf4f6c84766359bb4954923c5678c1d1a5412e70ed"
+other = "--size 플래그에는 1280x720 또는 ntsc 같은 유효한 프레임 크기를 전달하십시오."
+
+["ffmpeg.hint.stream_spec"]
+hash = "sha256-a4830cd4727246d19dafae322e43e9e41e1bf4f949954ad343168e2bbf64aa52"
+other = "{{.Field}} 항목은 a:0=aac처럼 stream=value 형식으로 지정하십시오."
+
+["ffmpeg.hint.single_file_format"]
+hash = "sha256-78d3e004146b3d86ad4cd9c92f28eceb1f6841623acce2bc495391727375592b"
+other = "단일 파일 컨테이너 형식을 사용하거나 이미지 시퀀스에는 ncly ffmpeg video frames 명령을 사용하십시오."
+
+["ffmpeg.hint.filter_side_effect"]
+hash = "sha256-58f73f93c07ab0f2373c5bf6372280d8d00ce47688e78df8a8e9d3e7dc796087"
+other = "모든 출력 파일이 선언되고 스테이징된 상태를 유지하도록 파일을 생성하는 필터나 옵션을 제거하십시오."
+
+["ffmpeg.hint.frame_pattern"]
+hash = "sha256-bb3bacfb0460b32fdeb09c4ce928cd8bef7306a9e1b9da0f9bfe0de222bf756c"
+other = "파일 이름에 %d 또는 %0Nd 자리 표시자를 최대 1개 사용하고 리터럴 백분율 기호는 %%로 이스케이프하십시오."
+
+["ffmpeg.error.runtime"]
+hash = "sha256-2b15364526eb477851a4783adaa4c9719a38eb44a788f591352a63f488afb10f"
+other = "ffmpeg가 작업을 완료하지 못했습니다."
+
+["ffmpeg.hint.runtime"]
+hash = "sha256-2500942212a5d061509749a21b77d73c4dad15c592fed40846c08da7970d57df"
+other = "입력과 옵션을 확인한 뒤 원본 파일에 ncly ffmpeg inspect 명령을 실행하십시오."

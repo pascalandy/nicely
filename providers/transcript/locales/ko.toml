@@ -1,0 +1,339 @@
+["transcript.summary"]
+hash = "sha256-c0b83003823b4aca39c866cbecf3dbf8d22d1a856c866b53aeb9c7851b24ca63"
+other = "Deepgram으로 동영상 전사"
+
+["transcript.run.summary"]
+hash = "sha256-19bcf18977044bd635148944f7dd3a0971a7b50b8bcb5691358fe46e986c8d46"
+other = "출처에서 단일 동영상 전사"
+
+["transcript.run.youtube.summary"]
+hash = "sha256-dfbc03359fb5c0ef61e875ab6f24d9c689f834ee6b1f99e72e04db0920565524"
+other = "Deepgram으로 YouTube 동영상 1개 전사"
+
+["transcript.run.youtube.url"]
+hash = "sha256-a0caa26322675ec82252958a01134bd768dd7478ed805cafb6e0ffb8dad00575"
+other = "단일 YouTube 동영상의 URL"
+
+["transcript.run.youtube.output"]
+hash = "sha256-86eef4638e759d8f61bc29ff641d3e628781276ba43f33403c3e0ca92b0f9faf"
+other = "[transcript.youtube]의 output 설정 대신 결과 폴더를 저장할 폴더"
+
+["transcript.run.youtube.timeout"]
+hash = "sha256-f770db7b0f4377da67cf3d5946c02a516d8278f55e874b123ff13f6bc4c60268"
+other = "지정 시간 후 호출 중지 (기본값: 570s)"
+
+["transcript.run.timeout_invalid"]
+hash = "sha256-f1186998c4e0ba0025cfdaa32dfeb5bc79be08595ba72c701671349372b2946a"
+other = "{{.Value}} 값은 유효한 시간 형식이 아닙니다."
+
+["transcript.run.timeout_invalid_hint"]
+hash = "sha256-f73a0c2c372ba07bc6ebe495a804ba45d9fa188ec16b59398358d25a0597ac0f"
+other = "--timeout 플래그에 30s, 5m, 2h처럼 0보다 큰 시간을 지정하십시오."
+
+["transcript.run.run_id_invalid"]
+hash = "sha256-44a0616b9c4598da0ef1b3921f582ce3bc0472abf44d743e77b641eeb9655255"
+other = "{{.ID}} 값은 올바른 실행 ID가 아닙니다."
+
+["transcript.run.run_id_invalid_hint"]
+hash = "sha256-193d47e929dbd9d17ee1e27c6bf892b199634fa69c7ca4eba38638bac50d4b5f"
+other = "--run-id 플래그에 영문 소문자 또는 숫자로 시작하는 1~64자의 영문 소문자, 숫자, 하이픈을 지정하십시오."
+
+["transcript.run.url_invalid"]
+hash = "sha256-5d846a79afc73c84ba545bced1fc32df5f33ed639f23a9bf87d623e27f98cd68"
+other = "{{.URL}} 주소는 단일 YouTube 동영상의 URL이 아닙니다."
+
+["transcript.run.url_invalid_hint"]
+hash = "sha256-25a2e97c6253b21616aea34b8fbf3a4a25f4e3ae9cfdff4cf2c93d6fe415dad4"
+other = "--url 플래그에 https://www.youtube.com/watch?v=VIDEO_ID, https://youtu.be/VIDEO_ID 또는 https://www.youtube.com/shorts/VIDEO_ID 형식의 단일 동영상 주소를 지정하십시오."
+
+["transcript.run.output_invalid"]
+hash = "sha256-231468a46359a8f4186293572f82f31d4cc52dec8cd75d5f84280befa3c73351"
+other = "{{.Dir}} 경로는 존재하는 폴더가 아닙니다."
+
+["transcript.run.output_invalid_hint"]
+hash = "sha256-381b47f6d4b864a51aaebe9857bf9537114e9de5c9e6d0b2d617a009ce55cc20"
+other = "{{.Dir}} 폴더를 만들거나 --output 플래그에 존재하는 폴더를 지정하십시오."
+
+["transcript.config_output_missing"]
+hash = "sha256-7fd86e2d108f46c141814f5376313aaaca24343d6efd66db4925cb3a54a28211"
+other = "[transcript.youtube]의 output이 존재하는 폴더가 아닌 {{.Dir}} 경로를 가리킵니다."
+
+["transcript.config_invalid"]
+hash = "sha256-34afff42fd16fd9931b47a2631dcbe7d419af8028cbcb40f47c256d3e9b46bf4"
+other = "{{.File}} 파일을 읽을 수 없습니다."
+
+["transcript.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} 파일의 {{.Line}}번째 줄에 오류가 있습니다."
+
+["transcript.config_value"]
+hash = "sha256-9487a58a12383c5777ee3732485dd5b8da741613eea3b7276a50f8b095579fba"
+other = "{{.File}} 파일의 [transcript] 테이블에 있는 {{.Key}} 값이 텍스트가 아닙니다."
+
+["transcript.config_browser"]
+hash = "sha256-4ace39780a28922a27f8585a1c34fd452e468b75a9fa93377a735a7cd8e7200e"
+other = "{{.File}} 파일의 [transcript] 테이블에서 browser 설정은 {{.Browser}} 값이며, 현재는 arc만 지원됩니다."
+
+["transcript.config_path"]
+hash = "sha256-09a62fa7e51a1c33bbf01ae144479e3e7cf07c54c7be219b352ccdd08bbc60dc"
+other = "{{.File}} 파일의 [transcript.youtube]에서 output 설정은 {{.Path}} 값이며, 절대 경로나 ~/로 시작하는 경로가 아닙니다."
+
+["transcript.config_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "{{.File}} 파일을 수정하십시오."
+
+["transcript.run.manifest"]
+hash = "sha256-7a5fe06e2ea7eefa98f34d206acbd2923b5ee7be73bcca379919c77226c49faa"
+other = "transcript 매니페스트를 읽을 수 없습니다."
+
+["transcript.program_missing"]
+hash = "sha256-ecd8aea16a3f80fc25a516aac23bbb124e693fd2810efdbf70003630c85f4ee5"
+other = "{{.Program}} 프로그램이 설치되어 있지 않습니다."
+
+["transcript.program_old"]
+hash = "sha256-b47c54dcd6da3b223c2bae8ac488d047e2655851b0aabf9066c7532a5858b65d"
+other = "{{.Program}} {{.Found}} 버전이 최소 요구 버전 {{.Version}}보다 오래되었습니다."
+
+["transcript.program_probe_failed"]
+hash = "sha256-9ed34297b0e9e3f8d4be503c2dc7e6aec5b25072650bc92a373d6fc18156dbf3"
+other = "{{.Path}} 경로의 {{.Program}} 프로그램이 버전을 출력하지 않았습니다."
+
+["transcript.program_hint"]
+hash = "sha256-b19740d8dcde6236caa706577e23a2509f4dd802f376ca61070c35fc2895983b"
+other = "{{.Program}} 프로그램을 설치하십시오."
+
+["transcript.run.pending_auth"]
+hash = "sha256-b0e3d67478268f66f0f56336fe9e0cd5c4bab7d18701bc6c79377fcb04e298ca"
+other = "인증은 실제 실행 중에만 검사됩니다."
+
+["transcript.run.planned"]
+hash = "sha256-5910781c2a4880b23d70c09a2f1b4630ef06537420550f2d4627e85b39abb5e0"
+other = "{{.URL}} 동영상을 전사하여 {{.Output}} 폴더 아래 새 폴더에 저장할 예정입니다."
+
+["transcript.run.pending"]
+hash = "sha256-4bbad929ab1e9c80013a2d45996f438efac9b22332f54e9f33e6157fa6b719b8"
+other = "보류 중  {{.ID}}  {{.Message}}"
+
+["transcript.run.extract_failed"]
+hash = "sha256-9133f3e48128b33e03cbdc9a31422203687463b504849c8119a9e60234c10069"
+other = "{{.Dir}} 폴더에 전사 프로그램을 기록할 수 없습니다."
+
+["transcript.run.extract_failed_hint"]
+hash = "sha256-9a7bff863468af193f5c34b37c2b4dde826a2f228978613cd8f89e25c5d95ee7"
+other = "캐시 폴더의 쓰기 권한과 여유 공간을 확인한 뒤 다시 호출하십시오."
+
+["transcript.run.start_failed"]
+hash = "sha256-6c1bd835a653ff38f9d2eb22cbf5bdc0e936f3fcc1536cae59647270fda66249"
+other = "전사 프로그램을 시작할 수 없습니다."
+
+["transcript.run.verbose_hint"]
+hash = "sha256-e584aa8f741d7349760b62dd011d555ebd0f525ef111fcdc28c8c5d92a36e407"
+other = "전사 프로그램의 출력을 보려면 --verbose 플래그와 함께 다시 호출하십시오."
+
+["transcript.run.not_started"]
+hash = "sha256-19a6cfe006fcf51797523f29eaf731f8cfcb8917b4605a19e024235a7ebd4313"
+other = "전사 프로그램이 계획을 보내기 전에 종료 코드 {{.Exit}} 값으로 중지되었습니다."
+
+["transcript.run.not_started_hint"]
+hash = "sha256-cabdec9f2d2a857e4e983aecdca36159f1bd0bc33271a25cffe98839e8ce2b34"
+other = "uv가 프로그램을 준비하는 데 필요한 네트워크를 확인한 뒤 --verbose 플래그와 함께 다시 호출하여 중지 원인을 확인하십시오."
+
+["transcript.run.timed_out"]
+hash = "sha256-41556dad45c1e927cde4b342941d51ab847a00e4681914c5ab6ec5b5b175791f"
+other = "호출이 {{.Limit}} 시간 제한에 도달했습니다."
+
+["transcript.run.timed_out_hint"]
+hash = "sha256-168816e3e06b467916b784058b408793b607e5e6dd9d91c4ed0db89bb32f6369"
+other = "--timeout 플래그에 더 긴 시간을 지정하십시오."
+
+["transcript.protocol.malformed"]
+hash = "sha256-e36e4bd03924c6e3525faffdabc1210b7f9de9a0423daeeacc1edbd6b5745d6b"
+other = "전사 프로그램이 프로토콜 메시지가 아닌 줄을 출력했습니다."
+
+["transcript.protocol.version"]
+hash = "sha256-9cbb876d24eace00e15eac1037fb9313c5a415a77b19731ca08565307d21ef76"
+other = "전사 프로그램이 다른 버전의 프로토콜을 사용합니다."
+
+["transcript.protocol.order"]
+hash = "sha256-957d2e06827e0080b12ee17f964628c86e7310c29640db0fe9144c4fdd162bdf"
+other = "전사 프로그램이 순서에 맞지 않는 메시지를 보냈습니다."
+
+["transcript.protocol.preparation"]
+hash = "sha256-916d7c1684fcfd27cd6ffd8ad2cafbd37974ca10ceec31be39a6f7a94421be52"
+other = "전사 프로그램이 요청을 거부했습니다."
+
+["transcript.protocol.items"]
+hash = "sha256-bdc03cde64a9b87d739b3ce1ce843c55467daa1969396aa3837e3ef66844f7fb"
+other = "전사 프로그램의 계획에 항목이 정확히 1개 들어 있지 않습니다."
+
+["transcript.protocol.item"]
+hash = "sha256-4f75d3bc9cb92fd3cedfd29f8a7e7bbd1edcac9e4e7c3d8af962260da088375f"
+other = "전사 프로그램의 계획에 호출과 다른 URL 또는 폴더가 지정되어 있습니다."
+
+["transcript.protocol.plan"]
+hash = "sha256-4092723b9532dfb253ff21da98da684cc77cd1517a5f994ab75c8e25d868db32"
+other = "전사 프로그램이 계획을 보내지 않고 종료되었습니다."
+
+["transcript.protocol.exit"]
+hash = "sha256-cb2f9ae2598c02b76a4bdcecf68e3b894e91aadcc3be96b342103e210a3d76df"
+other = "전사 프로그램이 오류와 함께 종료되었습니다."
+
+["transcript.run.done"]
+hash = "sha256-e895ec9e8051b3a3ba89c6484337436b6acf509bb0af22ed83bd9c8473553cc8"
+other = "{{.URL}} 동영상을 전사하여 {{.Dir}} 폴더에 저장했습니다."
+
+["transcript.run.key_unusable"]
+hash = "sha256-d578e9e6d77b5f21a735aa9965e0008a446eb9f26efecee1bb3d0785fc677833"
+other = "deepgram 키에 공백, 줄바꿈 등 요청에 포함할 수 없는 문자가 들어 있습니다."
+
+["transcript.run.busy"]
+hash = "sha256-8582b5f79c353a59a00b9a866aa2f1d5337f322f5853550d087b8c5ba266d28c"
+other = "다른 프로세스가 현재 {{.ID}} 실행을 수행 중입니다."
+
+["transcript.run.record_unreadable"]
+hash = "sha256-bd54553cd6751b40354eb198450c9158739c421c8e3e7dde03b286e868491628"
+other = "{{.File}} 파일은 이 빌드에서 사용할 수 있는 기록이 아닙니다."
+
+["transcript.run.other_call"]
+hash = "sha256-74903d43e69dee8241f275ae14c4825135e24fb7fd89ed9344b0e9719c9360da"
+other = "{{.ID}} 실행에는 다른 명령, URL 또는 --output 값이 기록되어 있습니다."
+
+["transcript.run.effect_unknown"]
+hash = "sha256-24375c8fbdcbc7343cbfd8364b9d171efd3dcee5fd0a2e55af554b13d832271d"
+other = "{{.ID}} 실행이 오디오를 Deepgram에 전송했을 수 있으므로 이 호출은 아무것도 시작하지 않습니다."
+
+["transcript.run.output_gone"]
+hash = "sha256-f5436e45266e9d5f80b69ca9252e337b2f5ccd1b811843ba3de88809342565c2"
+other = "{{.ID}} 실행이 쓰려는 {{.Dir}} 폴더가 존재하지 않습니다."
+
+["transcript.run.artifact_changed"]
+hash = "sha256-3f4ba806f43b489473764ea8ca05d21caf2bba2b026f962a70d34b990aea6d77"
+other = "{{.File}} 파일이 {{.ID}} 실행에 기록된 내용과 더 이상 일치하지 않습니다."
+
+["transcript.run.record_failed"]
+hash = "sha256-68fafd4e4c7d3bd57d3a5edd249236ef4fe777a619f2f268a5483467fb66ad6e"
+other = "{{.Dir}} 폴더에 실행 기록을 저장할 수 없습니다."
+
+["transcript.run.record_failed_hint"]
+hash = "sha256-249d5958d0c2b7780b91b7b60944916b19fc31161d818cbeee9970e6235764c5"
+other = "{{.Dir}} 폴더의 쓰기 권한과 여유 공간을 확인한 뒤 다시 호출하십시오."
+
+["transcript.run.reserve_failed"]
+hash = "sha256-1187ccc1cb19ff1d63bc24e85e071dd51fafac96c54915ae4b1ccb655612f2f8"
+other = "{{.Dir}} 폴더에 결과 폴더를 만들 수 없어 오디오를 전송하지 않았습니다."
+
+["transcript.run.reserve_failed_hint"]
+hash = "sha256-b92a7b2747e1aee3381955e9a2042bbcda7ebebb83cccd3c645ba8d506907711"
+other = "{{.Dir}} 폴더의 쓰기 권한을 확인하거나 --output 플래그에 다른 폴더를 지정하십시오."
+
+["transcript.run.artifacts_invalid"]
+hash = "sha256-a1ce05257ed20c105ea4c12066716beba4626e1d848004a46f4cb8043158257d"
+other = "{{.Dir}} 폴더의 파일이 사용할 수 있는 전사본이 아니므로 실행이 완료되지 않았습니다."
+
+["transcript.run.stopped"]
+hash = "sha256-f17aa85dee3ab8ccb88635097981103907078eedb2cad60b31caf519217bc377"
+other = "전사가 끝나기 전에 중지되었습니다."
+
+["transcript.protocol.intent"]
+hash = "sha256-7953c385b006511d6bf67eec25f7dbf6668eb6db911f4eae86d224ed381b28ec"
+other = "전사 프로그램이 Go에서 사용할 수 없는 폴더 이름이나 도구를 제안했습니다."
+
+["transcript.protocol.code"]
+hash = "sha256-1be893d0abe774d0d7f188a2f052caaf0bca0ebe931ed582efb252eaf18a4031"
+other = "전사 프로그램이 프로토콜에 정의되지 않은 단계를 보고했습니다."
+
+["transcript.protocol.step"]
+hash = "sha256-b81dd04b1e15af255fa0d36f7b67a56ca375e865a6a16cdaa8e69320a70d89c0"
+other = "전사 프로그램이 마지막 단계 없이 종료되었습니다."
+
+["transcript.download_temporary"]
+hash = "sha256-2f40fa3351208283c100039c9f4bba52838a5314dd50e19cd526b457a8c6a7c7"
+other = "{{.URL}} 주소에 대해 YouTube가 응답하지 않아 오디오를 다운로드하지 않았습니다."
+
+["transcript.download_temporary_hint"]
+hash = "sha256-20a2ca9ba4d48859864e2359b24a42ccd096faf04d818eeb04d300310c7a311e"
+other = "잠시 후 동일한 호출을 다시 실행하십시오."
+
+["transcript.download_failed"]
+hash = "sha256-690c2bbedad849339502c927427e9b43bc976d51a376c646d95fd13d42d5a905"
+other = "yt-dlp가 {{.URL}} 동영상의 오디오를 다운로드할 수 없습니다."
+
+["transcript.download_failed_hint"]
+hash = "sha256-d4e98faa76e778f3b8c6f1e55f11ef22e74bbaa31c49db18160a5df84dbcbec6"
+other = "브라우저에서 동영상이 재생되는지 확인하십시오. YouTube가 로그인을 요구하면 [transcript]에 browser = \"arc\"를 설정하십시오. --verbose 플래그와 함께 다시 호출하십시오."
+
+["transcript.deepgram_unreachable"]
+hash = "sha256-e0092cd4ada5d761ff181a85394958e614f2a5def82b970be0066c532d319586"
+other = "Deepgram에 연결할 수 없거나 현재 요청이 거부되었습니다."
+
+["transcript.deepgram_key_rejected"]
+hash = "sha256-a1ed3c068b8b5e52ba516249cd786eff4a6a212269e9db325f54d83fe7027aad"
+other = "Deepgram이 키를 거부했습니다."
+
+["transcript.deepgram_credit_exhausted"]
+hash = "sha256-c8f2dc7db3dba7debbee77c9da425ca48c72cf3720d4ff1d36ccfc1725bf1a64"
+other = "Deepgram 프로젝트에 이 요청을 처리할 크레딧이 부족합니다."
+
+["transcript.deepgram_credit_exhausted_hint"]
+hash = "sha256-971bb76d8dba3ab18fda9ab5f97a8c95d08b19e1ed57284e4153ef5329ed337d"
+other = "https://console.deepgram.com 페이지에서 Deepgram 프로젝트에 크레딧을 추가하십시오."
+
+["transcript.deepgram_failed"]
+hash = "sha256-58423e1ef0d0b54b7840225bd1b46cd67db62a26f0f4f0b4792a71de4c754797"
+other = "Deepgram이 오디오를 거부했습니다."
+
+["transcript.deepgram_unknown"]
+hash = "sha256-9440631ddfcee52cf11d4de4779d16773222f3fb87a8f6c3c43e330250f583f4"
+other = "업로드 후 Deepgram이 사용할 수 있는 응답을 반환하지 않았으므로 비용이 청구되었을 수 있습니다."
+
+["transcript.transcript_unusable"]
+hash = "sha256-744983db37eec91c4def7075b44a00403c95fbf4b6f2b4b355b804837524bc18"
+other = "Deepgram이 프로그램에서 읽을 수 없는 전사본을 반환했습니다."
+
+["transcript.write_failed"]
+hash = "sha256-0e8516468baa50655ce9985b529150e9afa6941c0c5239507433c4d900187290"
+other = "전사 프로그램이 파일을 쓸 수 없습니다."
+
+["transcript.write_failed_hint"]
+hash = "sha256-135876e87d527ce207e1a078acaa284f88aacbb6c4aea4cbf9ef452c92475a34"
+other = "임시 폴더의 쓰기 권한을 확인한 뒤 --verbose 플래그와 함께 다시 호출하십시오."
+
+["transcript.browser_cookies_skipped"]
+hash = "sha256-ee7401d313bc272177cb62b7d2604d3af2762ad7cbd0ab473a2a95c9a074b666"
+other = "Arc 쿠키를 읽을 수 없어 익명 접근으로 다운로드를 시도했습니다."
+
+["transcript.browser_cookies_skipped_hint"]
+hash = "sha256-3be0d5aab9275b42b81f667f66dca31f50a726569062a97e72b3bf416eeee934"
+other = "Arc를 한 번 실행하거나 [transcript] 테이블에서 browser 설정을 제거하십시오."
+
+["transcript.run.reuse"]
+hash = "sha256-f59d2cd79098ade0293eaaf5ea5157ab9465ba81a556412d09cad9b6a29833d5"
+other = "{{.Dir}} 폴더에 저장된 {{.URL}} 동영상의 전사본을 반환할 예정입니다."
+
+["transcript.status.summary"]
+hash = "sha256-7639b9b965b0e53226fa65b2da533351664205fcda572b8045b4a09dd504f15b"
+other = "브라우저 쿠키 등 transcript 설정 검사"
+
+["transcript.status_pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "통과"
+
+["transcript.status_warn"]
+hash = "sha256-f7c473635c93972d3b8673353c14587371fb581a0a6a3a2d9e30373777ad44f1"
+other = "경고"
+
+["transcript.cookies_anonymous"]
+hash = "sha256-d7822486b143f572e892882383fc59690027a20c176813e010ffb7bf2b7a6633"
+other = "브라우저가 설정되지 않아 다운로드 시 익명 접근을 사용합니다."
+
+["transcript.cookies_readable"]
+hash = "sha256-32bd4813fdd42e5b76b40521bea78010799fbc29c0ae336f2c831707226295df"
+other = "{{.File}} 파일에서 Arc 쿠키를 읽을 수 있습니다."
+
+["transcript.cookies_unreadable"]
+hash = "sha256-ff788f120d036dc8857267d51532347cdb07d4a74680465eb9271ee0212236de"
+other = "{{.Profile}} 프로필에서 Arc 쿠키를 읽을 수 없어 다운로드 시 익명 접근을 시도합니다."
+
+["transcript.run.verbose_detail"]
+hash = "sha256-4423788e1d6dce98b55fc78f8b46bd5462bc65a7dc19006b698671fd2c43091a"
+other = "워커 세부 정보: {{.Detail}}"

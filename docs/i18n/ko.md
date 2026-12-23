@@ -120,3 +120,42 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | sidecar | `사이드카 파일` | Sibling subtitle or metadata file |
 | transcript | `전사본` | Speech-to-text transcript |
 | page | `페이지` | |
+
+## Additional terms
+
+These recurring terms were decided during the `sdk`, `core`, and provider translations to keep every catalog consistent.
+
+| English | `ko` | Note |
+|---|---|---|
+| folder | `폴더` | Used when English writes `folder` |
+| directory | `디렉터리` | Used when English writes `directory` |
+| executable | `실행 파일` | |
+| handler | `핸들러` | |
+| worker | `워커` | Embedded provider script or thread |
+| catalog | `카탈로그` | |
+| completion | `자동 완성` | Shell or form completion |
+| shorthand | `단축 플래그` | Single-letter flag |
+| component | `구성 요소` | Doctor check component |
+| endpoint | `엔드포인트` | |
+| item | `항목` | Batch item or list entry |
+| batch | `일괄 작업` | Multi-item invocation |
+| pipe | `파이프` | |
+| terminal | `터미널` | |
+| shell | `셸` | |
+| schema | `스키마` | |
+| service | `서비스` | External auth service |
+| language tag | `언어 태그` | |
+| pass / fail | `통과` / `실패` | Doctor and status check labels |
+| pending | `보류 중` | Dry-run pending check label |
+| granted / not granted | `부여됨` / `미부여` | Auth grant status labels |
+| muxer / demuxer | `먹서` / `디먹서` | |
+| filtergraph | `필터그래프` | |
+| pixel format | `픽셀 형식` | |
+| timeline | `타임라인` | |
+| specification | `사양` | Editly JSON5 spec |
+| queue | `대기열` | HandBrake queue |
+| linearization | `선형화` | QPDF web optimization |
+| frontmatter | `프런트매터` | Skill YAML block |
+| boolean / integer | `불리언` / `정수` | |
+| symlink | `심볼릭 링크` | |
+| `enter` / `esc` | `enter` / `esc` | Kept with `Same as English` to match `ctrl+e` |

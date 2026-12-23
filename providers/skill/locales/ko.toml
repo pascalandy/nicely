@@ -1,0 +1,139 @@
+["skill.summary"]
+hash = "sha256-b733c699a891b2d0d43397dac1bc040d94b5124fa1efa585e129c6a0e1a74ffc"
+other = "에이전트를 가르치는 스킬 찾기"
+
+["skill.list.summary"]
+hash = "sha256-f621359d252dad18b077e2a3091e2fffc7ceaf08b858090fb02da85c66f6f478"
+other = "모든 출처의 스킬 나열"
+
+["skill.view.summary"]
+hash = "sha256-1d122f6874fdea70e1c0d2a2ff8503518d8d5eee373ca2925d4b045a80e90869"
+other = "단일 스킬의 지침 표시"
+
+["skill.view.name"]
+hash = "sha256-28bad940d4cc83f2cefd10ba19b2cc75cc6c185f87503bc4f94696aacda1d2b7"
+other = "ncly skill list가 표시하는 스킬 이름"
+
+["skill.not_found"]
+hash = "sha256-b9e3c58301870ec7649c965f1d5efc6c66821ad02948382c718a2787ca3cc2ee"
+other = "{{.Name}} 이름의 스킬이 없습니다."
+
+["skill.config_invalid"]
+hash = "sha256-b63469a75e484adf295c435a1a85bd56f9d976e63d14cbf2d4e833c6c146c6dd"
+other = "{{.File}} 파일은 유효한 설정 파일이 아닙니다."
+
+["skill.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} 파일의 {{.Line}}번째 줄에 오류가 있습니다."
+
+["skill.paths_invalid"]
+hash = "sha256-24071cc363b22b59862794e886e87d88ffca548620fde1b00700a5d974bcb01b"
+other = "{{.File}} 파일의 [skill] paths 값이 폴더 목록이 아닙니다."
+
+["skill.path_relative"]
+hash = "sha256-8c2cec1a92258c4d9fe400b9cd10a8ea22e545eb1edd5fcecccceee532536220"
+other = "{{.File}} 파일의 [skill] paths에 절대 경로나 ~/로 시작하지 않는 {{.Folder}} 폴더가 포함되어 있습니다."
+
+["skill.config_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "{{.File}} 파일을 수정하십시오."
+
+["skill.no_source"]
+hash = "sha256-5c2f2ad71d49ba99ba83cac0ae01bdf65659401b83dd24e3e905cea2ab2d537e"
+other = "설정된 스킬 폴더가 없습니다."
+
+["skill.no_source_hint"]
+hash = "sha256-9c8a0d8a9787a2b431f836d8c910770c358e1a406eac7f9424fcccd7d4e444b7"
+other = "{{.File}} 파일의 [skill] paths에 스킬 폴더를 추가하십시오."
+
+["skill.source_missing"]
+hash = "sha256-96f5664cde8cfe136e8061df4d600727d39cf2d06dc4af2f3cd421978ab2db87"
+other = "{{.Folder}} 스킬 폴더가 없거나 읽을 수 없습니다."
+
+["skill.source_missing_hint"]
+hash = "sha256-35a532ca2189c964040767dd25fb92a62cdafed6c90745be9310f230da8a53e3"
+other = "{{.Folder}} 폴더를 만들거나 {{.File}} 파일의 [skill] paths에서 제거하십시오."
+
+["skill.shadowed"]
+hash = "sha256-4f81dfe367f55e1271e89e80cf5ef8a5b920e3542ccefd41841135ecf6a4fa76"
+other = "{{.Path}} 폴더의 {{.Name}} 스킬이 {{.Winner}} 폴더의 스킬에 가려졌습니다."
+
+["skill.shadowed_hint"]
+hash = "sha256-e083852a7f01a6dc8edad00e59b530c40b3e37eb909a9ba93478ed58cc50d757"
+other = "{{.File}} 파일의 스킬 이름을 변경하거나 {{.Path}} 폴더를 제거하십시오."
+
+["skill.bundled_shadowed"]
+hash = "sha256-d2d3414f57ec1a150447fe016a01740731dba1f3bc0c7623c6d883fc08682cd2"
+other = "ncly에 내장된 {{.Name}} 스킬이 {{.Winner}} 폴더의 스킬에 가려졌습니다."
+
+["skill.bundled_shadowed_hint"]
+hash = "sha256-a43943548d2864fddfb01d719b87215c019a2b97faa5a0a2ea48dbfe1d17cd5b"
+other = "ncly에 내장된 스킬을 읽으려면 {{.File}} 파일의 스킬 이름을 변경하십시오."
+
+["skill.shadowed_by_bundled"]
+hash = "sha256-e7bc85777c03afab56a3f0eea1c4597e549d81c69727e7b7253580323beada74"
+other = "{{.Path}} 폴더의 {{.Name}} 스킬이 ncly에 내장된 스킬에 가려졌습니다."
+
+["skill.invalid_unreadable"]
+hash = "sha256-088298f9df7606efc25acee2b2b3bb832c2681d0629eb71d86995a3b66c793bd"
+other = "{{.File}} 파일을 읽을 수 없어 스킬로 인식되지 않습니다."
+
+["skill.invalid_frontmatter"]
+hash = "sha256-4cdd5be82192954d880524b85eaffd959055e4e92e6f3edcdac319ce2912c8cd"
+other = "{{.File}} 파일에 유효한 프런트매터가 없어 스킬로 인식되지 않습니다."
+
+["skill.invalid_missing"]
+hash = "sha256-de3535cfc8f897aceb9769eaae23fecba647f5c688563d8bc26b59c367196760"
+other = "{{.File}} 파일의 프런트매터에 {{.Key}} 키가 없어 스킬로 인식되지 않습니다."
+
+["skill.invalid_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "{{.File}} 파일을 수정하십시오."
+
+["skill.describe_failed"]
+hash = "sha256-f283cbb17e9fce9759cb08ccaec190067b617fa1b61c9f76848b24c4e79af3a0"
+other = "ncly describe --json 명령이 실패하여 설치된 프로바이더의 스킬을 알 수 없습니다."
+
+["skill.status.summary"]
+hash = "sha256-f8a7f64b5508bc80747c5017456b9a3e925427c2420702efd923821f60586749"
+other = "스킬 폴더, 이름 및 파일 검사"
+
+["skill.status_pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "통과"
+
+["skill.status_warn"]
+hash = "sha256-f7c473635c93972d3b8673353c14587371fb581a0a6a3a2d9e30373777ad44f1"
+other = "경고"
+
+["skill.sources_pass"]
+hash = "sha256-18e571d232b5cb534cc8e6ed23353c597e4efadbd9e6156c04b1e74edf4d8c30"
+other = "[skill] paths의 모든 폴더를 읽을 수 있습니다."
+
+["skill.names_pass"]
+hash = "sha256-098d21cd5cf64f42e935bc47ed50164bf6fcb1ae5b1144f0905aaeb516eeadd9"
+other = "모든 스킬이 폴더 이름 또는 프로바이더 이름과 일치합니다."
+
+["skill.files_pass"]
+hash = "sha256-3b081027a887755b00e5400c7a4dc6944d1d5b41ec35b2a6072640a97474eea4"
+other = "모든 SKILL.md 파일이 유효합니다."
+
+["skill.name_mismatch"]
+hash = "sha256-381aa50bcf399a7bb657ea22975b556579902fa31471dacf3802fe2fd4db29fe"
+other = "{{.Path}} 폴더의 스킬 이름이 {{.Folder}} 대신 {{.Name}} 이름으로 되어 있습니다."
+
+["skill.name_mismatch_hint"]
+hash = "sha256-6cfe3672ec8801e9e8934e3ac37f42ca6073716974fdf7e532cae043ed480712"
+other = "{{.Path}} 폴더 이름을 {{.Name}} 이름으로 변경하거나 {{.File}} 파일의 스킬 이름을 {{.Folder}} 이름으로 변경하십시오."
+
+["skill.domain_mismatch"]
+hash = "sha256-b7f61160b3f33d0eb7c0bb225b133205c8781ac1c2e7a3df58715e57601c7472"
+other = "{{.Path}} 폴더의 {{.Domain}} 프로바이더 스킬 이름이 {{.Domain}} 대신 {{.Name}} 이름으로 되어 있습니다."
+
+["skill.domain_mismatch_hint"]
+hash = "sha256-23e960dabed03ccfd2154ea9171d108172b5c7de8ea40d1420c5c9c14de02168"
+other = "{{.File}} 파일의 스킬 이름을 {{.Domain}} 이름으로 변경하십시오."
+
+["skill.folder"]
+hash = "sha256-bfd9d2538e65fb976905e17822cf46e0039c5c3e84a5cb74e261e035b7d30a33"
+other = "폴더"

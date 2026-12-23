@@ -1,0 +1,215 @@
+["ghostscript.summary"]
+hash = "sha256-8e949cf27d0e0894bc674994f469066e32616cebae189f8069f2c1881607f6ee"
+other = "Ghostscript로 페이지 렌더링, PDF 또는 PostScript 다시 쓰기, 텍스트 추출 및 문서 검증"
+
+["ghostscript.command.render_page"]
+hash = "sha256-2037e349156b4d4696f98b67c4172c2d3c7ebd38334dce76be93c3c6077a252d"
+other = "로컬 PDF 또는 PostScript 파일의 한 페이지를 PNG 또는 JPEG 이미지로 렌더링"
+
+["ghostscript.command.rewrite_pdf"]
+hash = "sha256-2c8204ef353a4488641e881683ff3929d1836ebb0fc18cb603ce47dd4830f75a"
+other = "Ghostscript 설정 프리셋으로 로컬 PDF 또는 PostScript 파일을 PDF로 다시 쓰기"
+
+["ghostscript.command.extract_text"]
+hash = "sha256-bd14c11f2b116ee853d25b88d53891e258d4a17d65271473cbb45ccb1783bb73"
+other = "로컬 PDF 또는 PostScript 파일의 텍스트를 UTF-8 텍스트 파일로 추출"
+
+["ghostscript.command.validate_document"]
+hash = "sha256-5c893c1e53fe87dea11f4b5a876192defd041116e7253e33a906bf42b319242b"
+other = "로컬 PDF 또는 PostScript 파일이 Ghostscript 오류 없이 열리고 렌더링되는지 확인"
+
+["ghostscript.arg.input"]
+hash = "sha256-08a4a1299ad4484b94fb420fe0cc186e340b840d38773bfd72ad788110b1158c"
+other = "읽을 로컬 PDF 또는 PostScript 파일 경로"
+
+["ghostscript.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "새로 생성하거나 교체할 로컬 출력 파일 경로"
+
+["ghostscript.flag.format"]
+hash = "sha256-4387cd601497ea1992a328ec666a76df564262f9b2f175a5ce647cd13f0330de"
+other = "페이지 이미지 형식: png 또는 jpeg"
+
+["ghostscript.flag.page"]
+hash = "sha256-d22cae3c0631f0cb9b22429bcd14ff8ffe5fc8d0642cc6d425a0c0664eacd170"
+other = "1부터 시작하는 렌더링할 페이지 번호"
+
+["ghostscript.flag.resolution"]
+hash = "sha256-974db260ff7b1a7863182814f2e7639226022ac49bc55e26cfaddef2aff0c984"
+other = "DPI 단위 해상도 (1~1200)"
+
+["ghostscript.flag.settings"]
+hash = "sha256-930e53390468cb49a96a6dc4059155a1a4fa6ec46d4b64c098e0050b30409f8e"
+other = "PDF 프리셋: default, screen, ebook, printer 또는 prepress"
+
+["ghostscript.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "확인 없이 기존 출력 파일 교체"
+
+["ghostscript.text.render_done"]
+hash = "sha256-cc57a8fbbe55f9c414cbb5a34afa1464433cdcde552deb2386edc6d7844cdeb6"
+other = "{{.Input}} 파일을 {{.Output}} 파일로 렌더링했습니다 ({{.Size}})."
+
+["ghostscript.text.render_dry_run"]
+hash = "sha256-6f15c28b167dadb035e0444244e4664427231d2634073d47074d45afad4471e2"
+other = "{{.Input}} 파일을 {{.Output}} 파일로 렌더링할 예정입니다."
+
+["ghostscript.text.rewrite_done"]
+hash = "sha256-49aafcbad74cda90a25a60327cc30003ce1736db5a0f6cf901e3dc69384aef27"
+other = "{{.Input}} 파일을 {{.Output}} 파일로 다시 썼습니다 ({{.Size}})."
+
+["ghostscript.text.rewrite_dry_run"]
+hash = "sha256-b928fb7e53854a285b3eb2e8c6ef32118af02c69ebfdd0c9f71ddb85ee3b9eea"
+other = "{{.Input}} 파일을 {{.Output}} 파일로 다시 쓸 예정입니다."
+
+["ghostscript.text.extract_done"]
+hash = "sha256-cda1e9e4501b69414389562c68446578c6e6fd4bc3c5557a5ed8a606ef0e010f"
+other = "{{.Input}} 파일에서 텍스트를 추출하여 {{.Output}} 파일에 저장했습니다 ({{.Size}})."
+
+["ghostscript.text.extract_dry_run"]
+hash = "sha256-3e3492f05ecd7741f964eaa30f0c25a3c0e3dec54febe17ae270b6970590a63a"
+other = "{{.Input}} 파일에서 텍스트를 추출하여 {{.Output}} 파일에 저장할 예정입니다."
+
+["ghostscript.text.validate_ok"]
+hash = "sha256-b2b27eb38dd2d488090e14bfa3602b7dc16a17355373bae745ff3270b276b039"
+other = "{{.Input}} 파일이 Ghostscript 오류 없이 열리고 렌더링됩니다."
+
+["ghostscript.error.file_not_found"]
+hash = "sha256-d1f7e7d29dec7009196189c4433e823328b5795ce1c847e8ec1b9444e4a733fc"
+other = "{{.Path}} 입력 파일이 존재하지 않습니다."
+
+["ghostscript.hint.file_not_found"]
+hash = "sha256-a583dc972afa3a8779597eb3fccee7ca4579727899d653d019c9fcdab1933dd6"
+other = "입력 파일 경로를 확인하십시오."
+
+["ghostscript.error.permission_denied"]
+hash = "sha256-b35593634e2a9466ea4c23259634d83607e76ba480d54d6a45ac76d9bde67e76"
+other = "{{.Path}} 경로에 대한 권한이 거부되었습니다."
+
+["ghostscript.hint.permission_denied"]
+hash = "sha256-cd11e540f34edc17aad692afbfea882920d28c0489f1c41bb7c39c4ce40a58a8"
+other = "입력 파일의 읽기 권한과 출력 폴더의 쓰기 권한을 확보하십시오."
+
+["ghostscript.error.input_invalid"]
+hash = "sha256-216ba78064cdd89cd9047f7bc42767b489ebfb3cbd491f9a73b449e95c1c3e69"
+other = "{{.Path}} 파일은 Ghostscript가 읽을 수 있는 PDF 또는 PostScript 문서가 아닙니다."
+
+["ghostscript.hint.input_invalid"]
+hash = "sha256-80f098513490831bfa04867511d3830bc4791f7bfd56c7569ab17600dcbdb7f8"
+other = "Ghostscript에서 열리는 PDF 또는 PostScript 파일을 사용하십시오."
+
+["ghostscript.error.page_out_of_range"]
+hash = "sha256-cfa88a79858fec0e374c4751e3acefc2b4075bcc5894cec6c4669531a55bfcd8"
+other = "{{.Path}} 문서에 {{.Page}}페이지가 존재하지 않습니다."
+
+["ghostscript.hint.page_out_of_range"]
+hash = "sha256-3a5617ca8484a4de75cb3c7f45f834d7f49bc36ef30bbfadbb37efda28ddd71e"
+other = "문서에 존재하는 페이지 번호를 선택하십시오."
+
+["ghostscript.error.output_unwritable"]
+hash = "sha256-2ce1e068ac87810a41fce795d7a1ed780514dd338bff52f2b3b25976bf2b4606"
+other = "Ghostscript가 {{.Path}} 파일에 쓸 수 없습니다."
+
+["ghostscript.hint.output_unwritable"]
+hash = "sha256-d646b4f7e44b5e50a30064f718bdcf41a60c3e74b4e96284a9e0863ce510a8cc"
+other = "존재하고 쓰기 가능한 폴더의 출력 경로를 선택하십시오."
+
+["ghostscript.error.output_invalid"]
+hash = "sha256-a4a945462c546f5968d0d95e43d95ca80b667a3bb8fc65529fafdb4d2d6b0d42"
+other = "Ghostscript가 작성한 파일이 형식 검사에 실패했습니다: {{.Path}}."
+
+["ghostscript.hint.output_invalid"]
+hash = "sha256-3663b31ac19a25b94041b476bed5dc9616e445f205c77971e831bca22f8fb442"
+other = "아무것도 게시되지 않았습니다. 명령을 다시 실행하고 문제가 반복되면 해당 입력을 보고하십시오."
+
+["ghostscript.error.empty_output"]
+hash = "sha256-01fea070c221e1662d7266a7f1817c89cb2f69ca0ff1c4aaff02ef868854c1fd"
+other = "Ghostscript가 {{.Path}} 파일에서 기록할 텍스트를 찾지 못했습니다."
+
+["ghostscript.hint.empty_output"]
+hash = "sha256-03479cdf0dcb3d9943e902bc4b9aa168a35ed229f91e52e5bab7c1d64aca4580"
+other = "문서에 Ghostscript가 추출할 수 있는 텍스트가 없어 아무것도 기록하지 않았습니다."
+
+["ghostscript.error.output_conflict"]
+hash = "sha256-a2bc0ac5cfc9e47c1fd44ff17db77b406f127431c898cf9cf488b7163714eaee"
+other = "쓰는 동안 {{.Path}} 출력 파일이 변경되었습니다."
+
+["ghostscript.hint.output_conflict"]
+hash = "sha256-6a9b546196d13586ec0f8d2ec2773fda3df21bc038720266f6ceb40cec1a58e8"
+other = "동일한 대상 경로로 명령을 다시 실행하십시오."
+
+["ghostscript.error.usage"]
+hash = "sha256-bcefdeb4df579fb0ec67870fed451a598ae68a6a9ff4b8e618c3acc8b5669a9f"
+other = "잘못된 인수입니다: {{.Detail}}."
+
+["ghostscript.error.invalid_flag"]
+hash = "sha256-caec8985aff5db25da8309181d2dd9304bf63e42b1e0e0999aa0c29245763061"
+other = "{{.Flag}} 플래그 값이 올바르지 않습니다."
+
+["ghostscript.error.unsupported_format"]
+hash = "sha256-b0b11a1f20f5f3ee3c96e620ea3ca9cfb089ad0b4d79f568cf33e2725fa95535"
+other = "지원되지 않는 형식입니다: {{.Value}}."
+
+["ghostscript.error.unknown_settings"]
+hash = "sha256-32986655eee2aa409e83dd248d1e44c0aab3286c742467841896afeb824ade44"
+other = "알 수 없는 PDF 프리셋입니다: {{.Value}}."
+
+["ghostscript.error.invalid_page"]
+hash = "sha256-2f5408d226f687440c73770430ea4a55ddef4ae803ce10e17ce37606b5544b54"
+other = "페이지는 1 이상이어야 합니다."
+
+["ghostscript.error.invalid_resolution"]
+hash = "sha256-561ce89af373dccfb5e8fbb1cc47e8cfe6d8b43ff72c6c06f87a4e713a635528"
+other = "해상도는 1부터 1200 DPI 사이여야 합니다."
+
+["ghostscript.error.output_percent"]
+hash = "sha256-68a8d117c98209ec67281d3aafa6708a4c71172b8c60ae10b547637f096cd6dd"
+other = "Ghostscript는 출력 파일 이름의 % 기호를 페이지 패턴으로 해석합니다."
+
+["ghostscript.error.input_not_regular"]
+hash = "sha256-58fd8cff73ef2941ac0fbe649c28a18ebbb966b4a57cc500caa8d20ef907ddf4"
+other = "입력 경로는 일반 파일이어야 합니다."
+
+["ghostscript.error.same_path"]
+hash = "sha256-d66fe5b85c7dfac914bb201e9cfbb25c0a6992d1da4e30f2a76c02eb58e7eb00"
+other = "입력 경로와 출력 경로가 동일한 파일을 가리킵니다."
+
+["ghostscript.error.output_parent_missing"]
+hash = "sha256-0a6958e957460933278d4f92ab53377065c79777292fbc30a9ee9d3cb3d946ef"
+other = "출력 파일의 상위 디렉터리가 존재하지 않습니다."
+
+["ghostscript.error.output_path_invalid"]
+hash = "sha256-dff5bf7ba71f12168372c77a5fa0021c79f60cc5683e0560feeba26e04136fa8"
+other = "출력 경로는 존재하는 디렉터리 내부의 일반 파일이어야 합니다."
+
+["ghostscript.hint.input"]
+hash = "sha256-667fc9ce334c67a2dcc09fb7afa0e809ca4a2b6f50562458a2ebada12c9fe15a"
+other = "입력 경로와 인수를 확인하십시오."
+
+["ghostscript.hint.output"]
+hash = "sha256-cfb5eab0f4adbfb6e69e6f6428e353d7bfa5ea59bf1a3f459dfbf12c346ec32c"
+other = "존재하는 폴더 안에서 % 기호가 없는 출력 경로를 선택하십시오."
+
+["ghostscript.hint.page"]
+hash = "sha256-2fefbf9d9e853a10de7c85d4aed10c487bf732eeef58063a3d36e7b19b47b90e"
+other = "1 이상의 정수 페이지 번호를 사용하십시오."
+
+["ghostscript.hint.resolution"]
+hash = "sha256-342ed567e66f319d76e6cf3b38c4c14230c77476e95c9af9126c799fdf14023d"
+other = "1부터 1200 DPI 사이의 해상도를 사용하십시오."
+
+["ghostscript.hint.settings"]
+hash = "sha256-d16197904c1f44bcd3df29290b499f766e1f70cf5b6bbc7e378246bfdf1129ed"
+other = "default, screen, ebook, printer, prepress 중 하나를 사용하십시오."
+
+["ghostscript.hint.format"]
+hash = "sha256-e54b0d808f4fabd5424195cfa5b0137d62b239c11b5c51e3b5025d8aa60a2d6c"
+other = "png 또는 jpeg를 사용하십시오."
+
+["ghostscript.error.runtime"]
+hash = "sha256-d04d00f0dda8e7d1e453e90059104b5daf08326baf5038d275bc1797d00d9223"
+other = "Ghostscript 실행에 실패했습니다."
+
+["ghostscript.hint.runtime"]
+hash = "sha256-d488910ea5bb096f13d921ca0e48bd8e611933343d2f1b79038e0ae2c1659328"
+other = "입력 파일과 Ghostscript 버전을 확인한 뒤 다시 시도하십시오."
