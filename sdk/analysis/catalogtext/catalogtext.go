@@ -44,6 +44,7 @@ type state struct {
 	funcFldParams map[*types.Func]map[fieldID]uint64
 	funcSinks     map[*types.Func]map[int]SinkKind
 	humanVars     map[types.Object]bool
+	humanFields   map[fieldID]bool
 	funcParams    map[*types.Func][]*types.Var
 	importedF     map[*types.TypeName]*FieldsFact
 	importedFn    map[*types.Func]*FuncFact
@@ -99,12 +100,14 @@ func run(pass *analysis.Pass) (any, error) {
 		funcFldParams: map[*types.Func]map[fieldID]uint64{},
 		funcSinks:     map[*types.Func]map[int]SinkKind{},
 		humanVars:     map[types.Object]bool{},
+		humanFields:   map[fieldID]bool{},
 		funcParams:    map[*types.Func][]*types.Var{},
 		importedF:     map[*types.TypeName]*FieldsFact{},
 		importedFn:    map[*types.Func]*FuncFact{},
 		reported:      map[token.Pos]bool{},
 	}
 	st.collectDecls()
+	st.collectHumanStreams()
 	st.collectParamFlows()
 	st.propagateTaint()
 	st.exportFieldFacts()
@@ -114,7 +117,7 @@ func run(pass *analysis.Pass) (any, error) {
 	return nil, nil
 }
 
-// collectDecls records local function parameters and human-stream writer variables.
+// collectDecls records local function parameters.
 func (st *state) collectDecls() {
 	for _, file := range st.files {
 		for _, decl := range file.Decls {
@@ -126,80 +129,13 @@ func (st *state) collectDecls() {
 				if sig, ok := obj.Type().(*types.Signature); ok {
 					params := make([]*types.Var, sig.Params().Len())
 					for i := range sig.Params().Len() {
-						p := sig.Params().At(i)
-						params[i] = p
-						if isWriterParam(p.Type()) {
-							st.humanVars[p] = true
-						}
+						params[i] = sig.Params().At(i)
 					}
 					st.funcParams[obj] = params
 				}
 			}
 		}
-		// Mark io.Writer parameters of function literals.
-		ast.Inspect(file, func(n ast.Node) bool {
-			lit, ok := n.(*ast.FuncLit)
-			if !ok || lit.Type.Params == nil {
-				return true
-			}
-			for _, field := range lit.Type.Params.List {
-				for _, name := range field.Names {
-					if obj := st.pass.TypesInfo.Defs[name]; obj != nil && isWriterParam(obj.Type()) {
-						st.humanVars[obj] = true
-					}
-				}
-			}
-			return true
-		})
 	}
-	// Propagate local writer aliases such as `out := tui.Output(w, noColor)`.
-	for range 4 {
-		changed := false
-		for _, file := range st.files {
-			ast.Inspect(file, func(n ast.Node) bool {
-				as, ok := n.(*ast.AssignStmt)
-				if !ok || len(as.Lhs) != len(as.Rhs) {
-					return true
-				}
-				for i, lhs := range as.Lhs {
-					id, ok := ast.Unparen(lhs).(*ast.Ident)
-					if !ok {
-						continue
-					}
-					obj := st.pass.TypesInfo.ObjectOf(id)
-					if obj == nil || st.humanVars[obj] {
-						continue
-					}
-					if isHumanStream(st.pass, as.Rhs[i], st.humanVars) {
-						st.humanVars[obj] = true
-						changed = true
-					}
-				}
-				return true
-			})
-		}
-		if !changed {
-			break
-		}
-	}
-}
-
-func isWriterParam(t types.Type) bool {
-	if t == nil {
-		return false
-	}
-	if tn := namedTypeObj(t); tn != nil && tn.Pkg() != nil {
-		if tn.Pkg().Path() == "io" && tn.Name() == "Writer" {
-			return true
-		}
-		if tn.Pkg().Path() == "os" && tn.Name() == "File" {
-			return true
-		}
-		if tn.Pkg().Path() == commandPkg && tn.Name() == "Output" {
-			return true
-		}
-	}
-	return false
 }
 
 func (st *state) posString(pos token.Pos) string {

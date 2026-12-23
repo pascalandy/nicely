@@ -15,25 +15,13 @@ func (st *state) checkSinks() {
 				if isOutsideErrorCall(fnObj) {
 					continue
 				}
-				var sinkParamObjs map[types.Object]bool
-				if sinks := st.funcSinks[fnObj]; len(sinks) > 0 {
-					sinkParamObjs = map[types.Object]bool{}
-					params := st.funcParams[fnObj]
-					for idx := range sinks {
-						if idx < len(params) {
-							sinkParamObjs[params[idx]] = true
-						}
-					}
-				}
-				st.checkNode(fn, sinkParamObjs)
-				continue
 			}
-			st.checkNode(decl, nil)
+			st.checkNode(decl)
 		}
 	}
 }
 
-func (st *state) checkNode(root ast.Node, sinkParamObjs map[types.Object]bool) {
+func (st *state) checkNode(root ast.Node) {
 	ast.Inspect(root, func(n ast.Node) bool {
 		switch node := n.(type) {
 		case *ast.CompositeLit:
@@ -46,12 +34,12 @@ func (st *state) checkNode(root ast.Node, sinkParamObjs map[types.Object]bool) {
 				if kv, ok := elt.(*ast.KeyValueExpr); ok {
 					if key, ok := kv.Key.(*ast.Ident); ok {
 						if kind := fieldSinkKind(typ, key.Name); kind != SinkNone {
-							st.checkExprAtSink(kv.Value, kind, sinkParamObjs)
+							st.checkExprAtSink(kv.Value, kind)
 						}
 					}
 				} else if stct != nil && i < stct.NumFields() {
 					if kind := fieldSinkKind(typ, stct.Field(i).Name()); kind != SinkNone {
-						st.checkExprAtSink(elt, kind, sinkParamObjs)
+						st.checkExprAtSink(elt, kind)
 					}
 				}
 			}
@@ -60,19 +48,19 @@ func (st *state) checkNode(root ast.Node, sinkParamObjs map[types.Object]bool) {
 				for i, lhs := range node.Lhs {
 					if sel, ok := ast.Unparen(lhs).(*ast.SelectorExpr); ok {
 						if kind := fieldSinkKind(st.pass.TypesInfo.TypeOf(sel.X), sel.Sel.Name); kind != SinkNone {
-							st.checkExprAtSink(node.Rhs[i], kind, sinkParamObjs)
+							st.checkExprAtSink(node.Rhs[i], kind)
 						}
 					}
 				}
 			}
 		case *ast.CallExpr:
-			st.checkCallSink(node, sinkParamObjs)
+			st.checkCallSink(node)
 		}
 		return true
 	})
 }
 
-func (st *state) checkCallSink(call *ast.CallExpr, sinkParamObjs map[types.Object]bool) {
+func (st *state) checkCallSink(call *ast.CallExpr) {
 	fn := calledFunc(st.pass, call)
 	if isCobraCompDebug(fn) {
 		return
@@ -86,99 +74,97 @@ func (st *state) checkCallSink(call *ast.CallExpr, sinkParamObjs map[types.Objec
 	}
 	if idx, ok := isPrinterCall(fn); ok {
 		for i := idx; i < len(call.Args); i++ {
-			st.checkExprAtSink(call.Args[i], SinkTemplateData, sinkParamObjs)
+			st.checkExprAtSink(call.Args[i], SinkTemplateData)
 		}
 		return
 	}
 	if isPkgFunc(fn, tuiPkg, "Checks") && len(call.Args) == 2 {
-		st.checkExprAtSink(call.Args[1], SinkHumanText, sinkParamObjs)
+		st.checkExprAtSink(call.Args[1], SinkHumanText)
 		return
 	}
 	if isPkgFunc(fn, tuiPkg, "Problems") && len(call.Args) == 4 {
-		st.checkExprAtSink(call.Args[3], SinkHumanText, sinkParamObjs)
+		st.checkExprAtSink(call.Args[3], SinkHumanText)
 		return
 	}
 	if isPkgFunc(fn, providerPkg, "PrintLine") && len(call.Args) == 2 {
-		st.checkExprAtSink(call.Args[1], SinkHumanText, sinkParamObjs)
+		st.checkExprAtSink(call.Args[1], SinkHumanText)
 		return
 	}
 	if idx, ok := isPflagUsageCall(fn); ok && idx < len(call.Args) {
-		st.checkExprAtSink(call.Args[idx], SinkHumanText, sinkParamObjs)
+		st.checkExprAtSink(call.Args[idx], SinkHumanText)
 		return
 	}
 	if isPkgFunc(fn, "fmt", "Print") || isPkgFunc(fn, "fmt", "Println") {
 		for _, arg := range call.Args {
-			st.checkWriteArg(arg, sinkParamObjs)
+			st.checkWriteArg(arg)
 		}
 		return
 	}
 	if isPkgFunc(fn, "fmt", "Printf") && len(call.Args) >= 1 {
-		st.checkFmtWrite(call.Args[0], call.Args[1:], sinkParamObjs)
+		st.checkFmtWrite(call.Args[0], call.Args[1:])
 		return
 	}
 	if (isPkgFunc(fn, "fmt", "Fprint") || isPkgFunc(fn, "fmt", "Fprintln")) && len(call.Args) >= 2 {
-		if isHumanStream(st.pass, call.Args[0], st.humanVars) {
+		if st.isHumanStream(call.Args[0]) {
 			for _, arg := range call.Args[1:] {
-				st.checkWriteArg(arg, sinkParamObjs)
+				st.checkWriteArg(arg)
 			}
 		}
 		return
 	}
 	if isPkgFunc(fn, "fmt", "Fprintf") && len(call.Args) >= 2 {
-		if isHumanStream(st.pass, call.Args[0], st.humanVars) {
-			st.checkFmtWrite(call.Args[1], call.Args[2:], sinkParamObjs)
+		if st.isHumanStream(call.Args[0]) {
+			st.checkFmtWrite(call.Args[1], call.Args[2:])
 		}
 		return
 	}
 	if isPkgFunc(fn, "io", "WriteString") && len(call.Args) == 2 {
-		if isHumanStream(st.pass, call.Args[0], st.humanVars) {
-			st.checkExprAtSink(call.Args[1], SinkHumanWrite, sinkParamObjs)
+		if st.isHumanStream(call.Args[0]) {
+			st.checkExprAtSink(call.Args[1], SinkHumanWrite)
 		}
 		return
 	}
 	if sel, ok := ast.Unparen(call.Fun).(*ast.SelectorExpr); ok && sel.Sel.Name == "Write" && len(call.Args) == 1 {
-		if isHumanStream(st.pass, sel.X, st.humanVars) {
-			st.checkExprAtSink(call.Args[0], SinkHumanWrite, sinkParamObjs)
+		if st.isHumanStream(sel.X) {
+			st.checkExprAtSink(call.Args[0], SinkHumanWrite)
 		}
 		return
 	}
 	for idx, kind := range st.sinkParamsOf(fn) {
-		if idx < len(call.Args) {
-			st.checkExprAtSink(call.Args[idx], kind, sinkParamObjs)
+		if isVariadicParam(fn, idx) {
+			for i := idx; i < len(call.Args); i++ {
+				st.checkExprAtSink(call.Args[i], kind)
+			}
+		} else if idx < len(call.Args) {
+			st.checkExprAtSink(call.Args[idx], kind)
 		}
 	}
 }
 
-func (st *state) checkWriteArg(arg ast.Expr, sinkParamObjs map[types.Object]bool) {
-	if obj := paramTarget(st.pass, arg); obj != nil && sinkParamObjs[obj] {
-		return
-	}
+func (st *state) checkWriteArg(arg ast.Expr) {
 	if isErrorType(st.pass.TypesInfo.TypeOf(arg)) {
 		st.report(arg.Pos(), "human stream write formats raw error directly; translate it via en.toml or wrap an outside error with i18n.OutsideError")
 		return
 	}
-	st.checkExprAtSink(arg, SinkHumanWrite, sinkParamObjs)
+	st.checkExprAtSink(arg, SinkHumanWrite)
 }
 
-func (st *state) checkFmtWrite(format ast.Expr, args []ast.Expr, sinkParamObjs map[types.Object]bool) {
+func (st *state) checkFmtWrite(format ast.Expr, args []ast.Expr) {
 	if tv, ok := st.pass.TypesInfo.Types[format]; ok && tv.Value != nil && tv.Value.Kind() == constant.String {
 		s := constant.StringVal(tv.Value)
 		if isFmtProse(s) {
 			st.report(format.Pos(), "hardcoded English prose %q written to human stream; move it to en.toml and render with Printer.T or Printer.N", s)
 		}
 	} else {
-		st.checkExprAtSink(format, SinkHumanWrite, sinkParamObjs)
+		st.checkExprAtSink(format, SinkHumanWrite)
 	}
 	for _, arg := range args {
-		st.checkWriteArg(arg, sinkParamObjs)
+		st.checkWriteArg(arg)
 	}
 }
 
-func (st *state) checkExprAtSink(expr ast.Expr, kind SinkKind, sinkParamObjs map[types.Object]bool) {
+func (st *state) checkExprAtSink(expr ast.Expr, kind SinkKind) {
 	if expr == nil {
-		return
-	}
-	if obj := paramTarget(st.pass, expr); obj != nil && sinkParamObjs[obj] {
 		return
 	}
 	if kind == SinkTemplateData {

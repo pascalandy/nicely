@@ -143,50 +143,13 @@ func isPflagUsageCall(fn *types.Func) (int, bool) {
 	return params.Len() - 1, true
 }
 
-// isHumanStream reports whether expr writes to a human-facing output stream.
-func isHumanStream(pass *analysis.Pass, expr ast.Expr, humanVars map[types.Object]bool) bool {
-	switch e := ast.Unparen(expr).(type) {
-	case *ast.Ident:
-		obj := pass.TypesInfo.ObjectOf(e)
-		if obj == nil {
-			return false
-		}
-		if humanVars[obj] {
-			return true
-		}
-		if tn := namedTypeObj(obj.Type()); tn != nil && tn.Pkg() != nil && tn.Pkg().Path() == commandPkg && tn.Name() == "Output" {
-			return true
-		}
-		return false
-	case *ast.SelectorExpr:
-		obj := pass.TypesInfo.ObjectOf(e.Sel)
-		if obj != nil && obj.Pkg() != nil && obj.Pkg().Path() == "os" && (obj.Name() == "Stdout" || obj.Name() == "Stderr") {
-			return true
-		}
-		if tn := namedTypeObj(pass.TypesInfo.TypeOf(e.X)); tn != nil && tn.Pkg() != nil && tn.Pkg().Path() == providerPkg && tn.Name() == "Call" {
-			return e.Sel.Name == "Stdout" || e.Sel.Name == "Stderr"
-		}
-		if tn := namedTypeObj(pass.TypesInfo.TypeOf(e)); tn != nil && tn.Pkg() != nil && tn.Pkg().Path() == commandPkg && tn.Name() == "Output" {
-			return true
-		}
-		if obj != nil && humanVars[obj] {
-			return true
-		}
-		return false
-	case *ast.CallExpr:
-		fn := calledFunc(pass, e)
-		if isPkgFunc(fn, tuiPkg, "Output") || isPkgFunc(fn, commandPkg, "NewOutput") {
-			return true
-		}
-		if isMethodOn(fn, cobraPkg, "Command", "OutOrStdout") || isMethodOn(fn, cobraPkg, "Command", "ErrOrStderr") {
-			return true
-		}
-		if len(e.Args) == 1 && pass.TypesInfo.Types[e.Fun].IsType() {
-			return isHumanStream(pass, e.Args[0], humanVars)
-		}
+// isVariadicParam reports whether idx is the variadic parameter of fn.
+func isVariadicParam(fn *types.Func, idx int) bool {
+	if fn == nil {
 		return false
 	}
-	return false
+	sig, ok := fn.Type().(*types.Signature)
+	return ok && sig.Variadic() && idx == sig.Params().Len()-1
 }
 
 // isStringPassThrough reports whether fn transforms a string while keeping its content.

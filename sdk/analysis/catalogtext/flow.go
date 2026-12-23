@@ -81,8 +81,16 @@ func (st *state) walkTaintBody(body *ast.BlockStmt, currentFn *types.Func) bool 
 		case *ast.RangeStmt:
 			if node.Value != nil {
 				if id, ok := ast.Unparen(node.Value).(*ast.Ident); ok {
-					if obj := st.pass.TypesInfo.ObjectOf(id); obj != nil && st.mergeVar(obj, st.evalExpr(node.X)) {
-						changed = true
+					if obj := st.pass.TypesInfo.ObjectOf(id); obj != nil {
+						rt := st.evalExpr(node.X)
+						if typ := st.pass.TypesInfo.TypeOf(node.X); typ != nil {
+							if _, isMap := typ.Underlying().(*types.Map); isMap {
+								rt = mapElemTaint(rt)
+							}
+						}
+						if st.mergeVar(obj, rt) {
+							changed = true
+						}
 					}
 				}
 			}
@@ -117,14 +125,14 @@ func (st *state) handleAssignTaint(as *ast.AssignStmt) bool {
 	if len(as.Lhs) != len(as.Rhs) {
 		if len(as.Rhs) == 1 {
 			t := st.evalExpr(as.Rhs[0])
-			for _, lhs := range as.Lhs {
+			for i, lhs := range as.Lhs {
 				if id, ok := ast.Unparen(lhs).(*ast.Ident); ok {
 					if obj := st.pass.TypesInfo.ObjectOf(id); obj != nil {
 						if isErrorType(obj.Type()) && t.HasOwnErr {
 							if st.mergeVar(obj, Taint{HasOwnErr: true, OwnErrSample: t.OwnErrSample, OwnErrWhere: t.OwnErrWhere}) {
 								changed = true
 							}
-						} else if !isErrorType(obj.Type()) && t.hasVisibleTaint() {
+						} else if !isErrorType(obj.Type()) && (t.hasVisibleTaint() || (i == 0 && t.HasLetters)) {
 							if st.mergeVar(obj, t) {
 								changed = true
 							}
@@ -246,6 +254,12 @@ func (st *state) recordCompositeTaints(expr ast.Expr) bool {
 	case *types.Slice:
 		for _, elt := range lit.Elts {
 			if st.recordCompositeTaints(elt) {
+				changed = true
+			}
+		}
+	case *types.Map:
+		for _, elt := range lit.Elts {
+			if kv, ok := elt.(*ast.KeyValueExpr); ok && st.recordCompositeTaints(kv.Value) {
 				changed = true
 			}
 		}

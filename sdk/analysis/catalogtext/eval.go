@@ -51,7 +51,13 @@ func (st *state) evalExpr(expr ast.Expr) Taint {
 		}
 		return Taint{}
 	case *ast.IndexExpr:
-		return st.evalExpr(e.X)
+		t := st.evalExpr(e.X)
+		if typ := st.pass.TypesInfo.TypeOf(e.X); typ != nil {
+			if _, isMap := typ.Underlying().(*types.Map); isMap {
+				return mapElemTaint(t)
+			}
+		}
+		return t
 	case *ast.SliceExpr:
 		return st.evalExpr(e.X)
 	case *ast.CompositeLit:
@@ -89,9 +95,8 @@ func (st *state) evalAdd(e *ast.BinaryExpr) Taint {
 			} else if i > 0 && hasLetters(s) && !isFlagFragment(strings.TrimSpace(s)) {
 				allCmd = false
 			}
-		} else if i == 0 {
-			// Dynamic prefix such as c.CommandPath() + " --help".
-			allCmd = true
+		} else if (pt.HasLetters || pt.HasProse) && !pt.IsCommand {
+			allCmd = false
 		}
 	}
 	out.IsCommand = allCmd
@@ -115,6 +120,9 @@ func (st *state) evalCompositeLit(lit *ast.CompositeLit) Taint {
 		for _, elt := range lit.Elts {
 			if kv, ok := elt.(*ast.KeyValueExpr); ok {
 				vt := st.evalExpr(kv.Value)
+				if vt.HasLetters && !out.HasMapLetters {
+					out.HasMapLetters, out.MapLetters = true, vt.LetterSample
+				}
 				if vt.HasProse && !out.HasMapProse {
 					out.HasMapProse, out.MapProse, out.MapProseAt = true, vt.ProseSample, vt.ProseWhere
 				}

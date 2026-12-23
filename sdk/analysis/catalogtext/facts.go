@@ -12,22 +12,24 @@ import (
 // Taint summarizes whether a value carries hardcoded English text, raw err.Error(),
 // or a locally constructed error.
 type Taint struct {
-	HasLetters   bool
-	LetterSample string
-	HasProse     bool
-	ProseSample  string
-	ProseWhere   string
-	HasRawErr    bool
-	RawErrWhere  string
-	HasOwnErr    bool
-	OwnErrSample string
-	OwnErrWhere  string
-	IsCommand    bool
-	HasMapProse  bool
-	MapProse     string
-	MapProseAt   string
-	HasMapRawErr bool
-	MapRawErrAt  string
+	HasLetters    bool
+	LetterSample  string
+	HasProse      bool
+	ProseSample   string
+	ProseWhere    string
+	HasRawErr     bool
+	RawErrWhere   string
+	HasOwnErr     bool
+	OwnErrSample  string
+	OwnErrWhere   string
+	IsCommand     bool
+	HasMapLetters bool
+	MapLetters    string
+	HasMapProse   bool
+	MapProse      string
+	MapProseAt    string
+	HasMapRawErr  bool
+	MapRawErrAt   string
 }
 
 func (t *Taint) merge(o Taint) bool {
@@ -57,6 +59,9 @@ func (t *Taint) merge(o Taint) bool {
 	}
 	if o.HasOwnErr && !t.HasOwnErr {
 		t.HasOwnErr, t.OwnErrSample, t.OwnErrWhere, changed = true, o.OwnErrSample, o.OwnErrWhere, true
+	}
+	if o.HasMapLetters && !t.HasMapLetters {
+		t.HasMapLetters, t.MapLetters, changed = true, o.MapLetters, true
 	}
 	if o.HasMapProse && !t.HasMapProse {
 		t.HasMapProse, t.MapProse, t.MapProseAt, changed = true, o.MapProse, o.MapProseAt, true
@@ -272,8 +277,13 @@ func (st *state) exportFuncFacts() {
 			HasOwnErr:    ret.HasOwnErr,
 			OwnErrSample: ret.OwnErrSample,
 			OwnErrWhere:  ret.OwnErrWhere,
+			HasMapProse:  ret.HasMapProse,
+			MapProse:     ret.MapProse,
+			MapProseAt:   ret.MapProseAt,
+			HasMapRawErr: ret.HasMapRawErr,
+			MapRawErrAt:  ret.MapRawErrAt,
 		}
-		if len(sinks) == 0 && retBits == 0 && !keepRet.HasProse && !keepRet.HasRawErr && !keepRet.HasOwnErr {
+		if len(sinks) == 0 && retBits == 0 && !keepRet.HasProse && !keepRet.HasRawErr && !keepRet.HasOwnErr && !keepRet.HasMapProse && !keepRet.HasMapRawErr {
 			continue
 		}
 		idxs := make([]int, 0, len(sinks))
@@ -300,6 +310,9 @@ func (st *state) mergeVar(obj types.Object, t Taint) bool {
 
 func (st *state) mergeMapValue(obj types.Object, t Taint) bool {
 	var mt Taint
+	if t.HasLetters {
+		mt.HasMapLetters, mt.MapLetters = true, t.LetterSample
+	}
 	if t.HasProse {
 		mt.HasMapProse, mt.MapProse, mt.MapProseAt = true, t.ProseSample, t.ProseWhere
 	}
@@ -307,6 +320,20 @@ func (st *state) mergeMapValue(obj types.Object, t Taint) bool {
 		mt.HasMapRawErr, mt.MapRawErrAt = true, t.RawErrWhere
 	}
 	return st.mergeVar(obj, mt)
+}
+
+func mapElemTaint(t Taint) Taint {
+	var out Taint
+	if t.HasMapLetters {
+		out.HasLetters, out.LetterSample = true, t.MapLetters
+	}
+	if t.HasMapProse {
+		out.HasProse, out.ProseSample, out.ProseWhere = true, t.MapProse, t.MapProseAt
+	}
+	if t.HasMapRawErr {
+		out.HasRawErr, out.RawErrWhere = true, t.MapRawErrAt
+	}
+	return out
 }
 
 func (st *state) mergeField(fid fieldID, t Taint) bool {
