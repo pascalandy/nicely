@@ -162,8 +162,24 @@ func makeValidMinimalPDF() string {
 	return b.String()
 }
 
+func makeEmptyPagesKidPDF() string {
+	var b strings.Builder
+	b.WriteString("%PDF-1.5\n")
+	off1 := b.Len()
+	b.WriteString("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+	off2 := b.Len()
+	b.WriteString("2 0 obj\n<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>\nendobj\n")
+	off3 := b.Len()
+	b.WriteString("3 0 obj\n<< /Type /Pages /Kids [] /Count 0 >>\nendobj\n")
+	xrefOff := b.Len()
+	fmt.Fprintf(&b, "xref\n0 4\n0000000000 65535 f \n%010d 00000 n \n%010d 00000 n \n%010d 00000 n \n", off1, off2, off3)
+	fmt.Fprintf(&b, "trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xrefOff)
+	return b.String()
+}
+
 func TestVerifyOutputValidatesStructuredFormats(t *testing.T) {
 	validPDF := makeValidMinimalPDF()
+	emptyPagesKidPDF := makeEmptyPagesKidPDF()
 	brokenXrefHead := "%PDF-1.5\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Page >>\nendobj\n"
 	brokenXrefPDF := fmt.Sprintf("%sxref\n0 3\ntrailer\n<< /Size 3 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", brokenXrefHead, len(brokenXrefHead))
 	validTSV := tsvHeader + "\n1\t1\t0\t0\t0\t0\t0\t0\t640\t140\t-1\t\n5\t1\t1\t1\t1\t1\t29\t56\t176\t40\t92.8\tHELLO\n"
@@ -188,6 +204,7 @@ func TestVerifyOutputValidatesStructuredFormats(t *testing.T) {
 		{"valid PDF", FormatPDF, validPDF, true},
 		{"shell PDF", FormatPDF, "%PDF-1.5\n%%EOF\n", false},
 		{"incomplete xref PDF", FormatPDF, brokenXrefPDF, false},
+		{"empty /Pages kid PDF", FormatPDF, emptyPagesKidPDF, false},
 		{"bad startxref PDF", FormatPDF, "%PDF-1.5\n/Type /Catalog /Type /Page\nxref\ntrailer\nstartxref\n99999\n%%EOF\n", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

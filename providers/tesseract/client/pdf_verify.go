@@ -9,6 +9,10 @@ import (
 )
 
 var (
+	pdfTypeCatalog = regexp.MustCompile(`/Type\s*/Catalog(?:\s|/|<|>|\[|\]|$)`)
+	pdfTypePages   = regexp.MustCompile(`/Type\s*/Pages(?:\s|/|<|>|\[|\]|$)`)
+	pdfTypePage    = regexp.MustCompile(`/Type\s*/Page(?:\s|/|<|>|\[|\]|$)`)
+	pdfMediaBox    = regexp.MustCompile(`/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]`)
 	pdfRefSize     = regexp.MustCompile(`/Size\s+(\d+)`)
 	pdfRefRoot     = regexp.MustCompile(`/Root\s+(\d+)\s+(\d+)\s+R`)
 	pdfRefPages    = regexp.MustCompile(`/Pages\s+(\d+)\s+(\d+)\s+R`)
@@ -152,6 +156,18 @@ func parsePDFRef(re *regexp.Regexp, src, label string) (pdfObjKey, error) {
 	return pdfObjKey{num: num, gen: gen}, nil
 }
 
+func hasValidMediaBox(objStr string) bool {
+	m := pdfMediaBox.FindStringSubmatch(objStr)
+	if len(m) != 5 {
+		return false
+	}
+	x0, e0 := strconv.ParseFloat(m[1], 64)
+	y0, e1 := strconv.ParseFloat(m[2], 64)
+	x1, e2 := strconv.ParseFloat(m[3], 64)
+	y1, e3 := strconv.ParseFloat(m[4], 64)
+	return e0 == nil && e1 == nil && e2 == nil && e3 == nil && x1 > x0 && y1 > y0
+}
+
 func verifyPDFPageTree(data []byte, xrefOff int, objs map[pdfObjKey]int, rootKey pdfObjKey) error {
 	rootOff, ok := objs[rootKey]
 	if !ok {
@@ -162,62 +178,82 @@ func verifyPDFPageTree(data []byte, xrefOff int, objs map[pdfObjKey]int, rootKey
 		return &RuntimeError{Err: err}
 	}
 	rootStr := string(rootBody)
-	if !strings.Contains(rootStr, "/Type /Catalog") {
+	if !pdfTypeCatalog.MatchString(rootStr) {
 		return &RuntimeError{Err: fmt.Errorf("PDF /Root missing /Type /Catalog")}
 	}
 	pagesKey, err := parsePDFRef(pdfRefPages, rootStr, "/Pages")
 	if err != nil {
 		return &RuntimeError{Err: err}
 	}
-	pagesOff, ok := objs[pagesKey]
-	if !ok {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages object not in xref")}
-	}
-	pagesBody, err := readPDFObjectBody(data, xrefOff, pagesKey, pagesOff)
+	visited := make(map[pdfObjKey]bool)
+	leafCount, err := walkPDFPages(data, xrefOff, objs, pagesKey, false, visited)
 	if err != nil {
 		return &RuntimeError{Err: err}
 	}
-	pagesStr := string(pagesBody)
-	if !strings.Contains(pagesStr, "/Type /Pages") {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages missing /Type /Pages")}
-	}
-	cntMatch := pdfRefCount.FindStringSubmatch(pagesStr)
-	if len(cntMatch) != 2 {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages missing /Count")}
-	}
-	pageCount, err := strconv.Atoi(cntMatch[1])
-	if err != nil || pageCount < 1 {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages has zero pages")}
-	}
-	kidsMatch := pdfRefKids.FindStringSubmatch(pagesStr)
-	if len(kidsMatch) != 2 {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages missing /Kids")}
-	}
-	kidRefs := pdfRefAny.FindAllStringSubmatch(kidsMatch[1], -1)
-	if len(kidRefs) < 1 {
-		return &RuntimeError{Err: fmt.Errorf("PDF /Pages /Kids is empty")}
-	}
-	for _, ref := range kidRefs {
-		num, _ := strconv.Atoi(ref[1])
-		gen, _ := strconv.Atoi(ref[2])
-		pageKey := pdfObjKey{num: num, gen: gen}
-		pageOff, exists := objs[pageKey]
-		if !exists {
-			return &RuntimeError{Err: fmt.Errorf("PDF page object %d not in xref", num)}
-		}
-		pageBody, err := readPDFObjectBody(data, xrefOff, pageKey, pageOff)
-		if err != nil {
-			return &RuntimeError{Err: err}
-		}
-		pageStr := string(pageBody)
-		if !strings.Contains(pageStr, "/Type /Page") {
-			return &RuntimeError{Err: fmt.Errorf("PDF kid %d missing /Type /Page", num)}
-		}
-		if cKey, err := parsePDFRef(pdfRefContents, pageStr, "/Contents"); err == nil {
-			if _, ok := objs[cKey]; !ok {
-				return &RuntimeError{Err: fmt.Errorf("PDF page /Contents object missing from xref")}
-			}
-		}
+	if leafCount < 1 {
+		return &RuntimeError{Err: fmt.Errorf("PDF page tree has no leaf pages")}
 	}
 	return nil
+}
+
+func walkPDFPages(data []byte, xrefOff int, objs map[pdfObjKey]int, key pdfObjKey, inheritedBox bool, visited map[pdfObjKey]bool) (int, error) {
+	if visited[key] {
+		return 0, fmt.Errorf("cycle in PDF page tree at object %d", key.num)
+	}
+	visited[key] = true
+	off, ok := objs[key]
+	if !ok {
+		return 0, fmt.Errorf("PDF page-tree object %d not in xref", key.num)
+	}
+	body, err := readPDFObjectBody(data, xrefOff, key, off)
+	if err != nil {
+		return 0, err
+	}
+	s := string(body)
+	hasBox := inheritedBox || hasValidMediaBox(s)
+	switch {
+	case pdfTypePages.MatchString(s):
+		cntMatch := pdfRefCount.FindStringSubmatch(s)
+		if len(cntMatch) != 2 {
+			return 0, fmt.Errorf("PDF /Pages %d missing /Count", key.num)
+		}
+		declared, err := strconv.Atoi(cntMatch[1])
+		if err != nil || declared < 1 {
+			return 0, fmt.Errorf("PDF /Pages %d has invalid /Count", key.num)
+		}
+		kidsMatch := pdfRefKids.FindStringSubmatch(s)
+		if len(kidsMatch) != 2 {
+			return 0, fmt.Errorf("PDF /Pages %d missing /Kids", key.num)
+		}
+		kidRefs := pdfRefAny.FindAllStringSubmatch(kidsMatch[1], -1)
+		if len(kidRefs) < 1 {
+			return 0, fmt.Errorf("PDF /Pages %d has empty /Kids", key.num)
+		}
+		total := 0
+		for _, ref := range kidRefs {
+			num, _ := strconv.Atoi(ref[1])
+			gen, _ := strconv.Atoi(ref[2])
+			n, err := walkPDFPages(data, xrefOff, objs, pdfObjKey{num: num, gen: gen}, hasBox, visited)
+			if err != nil {
+				return 0, err
+			}
+			total += n
+		}
+		if total != declared {
+			return 0, fmt.Errorf("PDF /Pages %d /Count %d does not match %d leaf pages", key.num, declared, total)
+		}
+		return total, nil
+	case pdfTypePage.MatchString(s):
+		if !hasBox {
+			return 0, fmt.Errorf("PDF /Page %d missing valid /MediaBox", key.num)
+		}
+		if cKey, err := parsePDFRef(pdfRefContents, s, "/Contents"); err == nil {
+			if _, ok := objs[cKey]; !ok {
+				return 0, fmt.Errorf("PDF /Page %d /Contents object missing from xref", key.num)
+			}
+		}
+		return 1, nil
+	default:
+		return 0, fmt.Errorf("PDF page-tree object %d is neither /Pages nor /Page", key.num)
+	}
 }
