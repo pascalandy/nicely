@@ -35,6 +35,7 @@ func TestProviderFilesStayAffected(t *testing.T) {
 		"providers/leaf/intake.toml":               leaf,
 		"providers/leaf/live.json":                 leaf,
 		"providers/leaf/locales/en.toml":           leaf,
+		"providers/leaf/locales/fr-CA.toml":        leaf,
 		"providers/leaf/skill/SKILL.md":            leaf,
 		"providers/leaf/sources/help.txt":          leaf,
 		"providers/leaf/sources/manual.md":         leaf,

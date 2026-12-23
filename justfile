@@ -34,6 +34,12 @@ install *names:
 distill +args:
     @exec go -C tools run ./cmd/distill "$@"
 
+# Check or update translation catalogs: release, todo, apply, or exceptions
+[group('checks')]
+[positional-arguments]
+catalogs +args:
+    @exec go -C tools run ./cmd/catalogs --root "{{ justfile_directory() }}" --cwd "{{ invocation_directory() }}" "$@"
+
 # Check affected packages, with full fallback for unknown inputs; --plan explains the selection
 [group('checks')]
 [positional-arguments]

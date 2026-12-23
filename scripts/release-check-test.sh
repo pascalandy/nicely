@@ -28,7 +28,7 @@ fct_main() {
 	mkdir -p "${test_root}/repo" "${test_root}/bin"
 	cat >"${test_root}/bin/just" <<'SCRIPT'
 #!/usr/bin/env bash
-printf 'just\n' >>"${NCLY_TEST_CALLS}"
+printf 'just %s\n' "$*" >>"${NCLY_TEST_CALLS}"
 exit 1
 SCRIPT
 	cp "${test_root}/bin/just" "${test_root}/bin/go"
@@ -47,12 +47,18 @@ SCRIPT
 	rm untracked.txt
 	printf 'working change\n' >source.txt
 	fct_fails_with 1 bash "${script}" v0.0.1
-	[[ $(cat "${test_root}/calls") == just ]]
+	[[ $(cat "${test_root}/calls") == "just catalogs release" ]]
 	scratch="$(sed -n 's/^Release rehearsal files retained at //p' "${test_root}/stderr")"
 	cmp source.txt "${scratch}/tree/source.txt"
 	[[ $(git show HEAD:source.txt) == original && -z $(git tag --list) ]]
 	rm -rf "${scratch}"
-	printf '#!/usr/bin/env bash\nexit 0\n' >"${test_root}/bin/just"
+	: >"${test_root}/calls"
+	cat >"${test_root}/bin/just" <<'SCRIPT'
+#!/usr/bin/env bash
+printf 'just %s\n' "$*" >>"${NCLY_TEST_CALLS}"
+exit 0
+SCRIPT
+	chmod 755 "${test_root}/bin/just"
 	cat >"${test_root}/bin/go" <<'SCRIPT'
 #!/usr/bin/env bash
 set -Eeuo pipefail
@@ -87,6 +93,7 @@ fi
 exit 77
 SCRIPT
 	fct_fails_with 77 bash "${script}" v0.0.1
+	[[ $(cat "${test_root}/calls") == $'just catalogs release\njust check-full' ]]
 	scratch="$(sed -n 's/^Release rehearsal files retained at //p' "${test_root}/stderr")"
 	[[ "$(cat "${test_root}/stdout")" == "${scratch}/tree" ]]
 	[[ $(git show HEAD:source.txt) == original && -z $(git tag --list) ]]
