@@ -59,7 +59,11 @@ func verifyPDF(data []byte) error {
 		bodyStop = sxIdx
 	}
 	for key, off := range objs {
-		if _, err := readPDFObjectBody(data, bodyStop, key, off); err != nil {
+		body, err := readPDFObjectBody(data, bodyStop, key, off)
+		if err != nil {
+			return err
+		}
+		if err := verifyPDFObjectStream(data, bodyStop, objs, key, body); err != nil {
 			return err
 		}
 	}
@@ -87,27 +91,6 @@ func checkPDFSize(dict string, totalEntries int) error {
 		return fmt.Errorf("PDF trailer /Size does not match xref count")
 	}
 	return nil
-}
-
-func readPDFObjectBody(data []byte, stop int, key pdfObjKey, off int) ([]byte, error) {
-	prefix := fmt.Sprintf("%d %d obj", key.num, key.gen)
-	chunk := data[off:stop]
-	if !bytes.HasPrefix(chunk, []byte(prefix)) {
-		return nil, fmt.Errorf("PDF object %d %d missing header", key.num, key.gen)
-	}
-	afterHdr := chunk[len(prefix):]
-	if len(afterHdr) == 0 || (afterHdr[0] != '\n' && afterHdr[0] != '\r' && afterHdr[0] != ' ' && afterHdr[0] != '\t' && afterHdr[0] != '<') {
-		return nil, fmt.Errorf("PDF object %d %d malformed delimiter", key.num, key.gen)
-	}
-	endIdx := bytes.Index(afterHdr, []byte("endobj"))
-	if endIdx < 0 {
-		return nil, fmt.Errorf("PDF object %d %d missing endobj", key.num, key.gen)
-	}
-	body := afterHdr[:endIdx]
-	if sIdx := bytes.Index(body, []byte("stream\n")); sIdx >= 0 && !bytes.Contains(body[sIdx+7:], []byte("endstream")) {
-		return nil, fmt.Errorf("PDF object %d %d truncated stream", key.num, key.gen)
-	}
-	return body, nil
 }
 
 func parsePDFRef(re *regexp.Regexp, src, label string) (pdfObjKey, error) {
