@@ -144,7 +144,7 @@ other = "Argument invalide : {{.Detail}}."
 
 ["ghostscript.error.invalid_flag"]
 hash = "sha256-caec8985aff5db25da8309181d2dd9304bf63e42b1e0e0999aa0c29245763061"
-other = "Valeur {{.Flag}} invalide."
+other = "Valeur invalide pour {{.Flag}}."
 
 ["ghostscript.error.unsupported_format"]
 hash = "sha256-b0b11a1f20f5f3ee3c96e620ea3ca9cfb089ad0b4d79f568cf33e2725fa95535"

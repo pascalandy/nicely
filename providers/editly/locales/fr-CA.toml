@@ -336,7 +336,7 @@ other = "editly n'a pas pu ouvrir de contexte WebGL sur l'affichage actuel."
 
 ["editly.hint.display"]
 hash = "sha256-a2716003996ef6450532278c35443fde040b4bd5b9bcd12a8d5ccedff369cf98"
-other = "Exécutez dans un affichage X fonctionnel, supprimez un DISPLAY invalide pour utiliser xvfb-run, ou installez Xvfb et les bibliothèques Mesa GL."
+other = "Exécutez dans un affichage X fonctionnel, supprimez une variable DISPLAY invalide pour utiliser xvfb-run, ou installez Xvfb et les bibliothèques Mesa GL."
 
 ["editly.error.usage"]
 hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"

@@ -649,7 +649,7 @@ other = "Le fichier d'autorisations {{.File}} indique format_version {{.Version}
 
 ["auth.grants_hint"]
 hash = "sha256-a5dd67bdae3e3958332a3d2bb8d7ccbb4561191903a4e77fa436ec56697361c6"
-other = "Corrigez {{.File}}, ou supprimez-le, ce qui révoque toutes les autorisations."
+other = "Corrigez le fichier {{.File}}, ou supprimez-le, ce qui révoque toutes les autorisations."
 
 ["auth.grants_no_state"]
 hash = "sha256-d0e79578d6a10efc700312db3f0fb5e014aca3190463c45e2379962bac309f64"

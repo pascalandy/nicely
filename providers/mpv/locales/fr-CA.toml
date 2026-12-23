@@ -570,11 +570,11 @@ other = "Passez à {{.Field}} la valeur auto, no ou un entier de 0 à 8190."
 
 ["mpv.hint.speed"]
 hash = "sha256-a0d735a92b598c3c3ece205d5f6d17db04f157051986314be41fb1eb43a9abcd"
-other = "Donnez à --speed un nombre de 0.01 à 100."
+other = "Passez à --speed un nombre de 0.01 à 100."
 
 ["mpv.hint.rawvideo_fps"]
 hash = "sha256-4cfcf451aba734c6788235856b13ef1edff6bd646bbda5ba226cad54f7a2af93"
-other = "Donnez à --rawvideo-fps un nombre de 0.001 à 1000."
+other = "Passez à --rawvideo-fps un nombre de 0.001 à 1000."
 
 ["mpv.hint.http_header"]
 hash = "sha256-a37b65001f8e9f074a5d291c3f8a1e4b967b2dcc23edc0a882714fb302d37ae2"

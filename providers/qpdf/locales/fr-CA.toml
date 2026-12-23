@@ -1062,7 +1062,7 @@ other = "Choisissez une sortie distincte, ou utilisez ncly qpdf rewrite avec --r
 
 ["qpdf.hint.output_file"]
 hash = "sha256-359ad5186dfdb2b923e7455d6a56329d7d9b3e525ae945dc798fc9ea9686b406"
-other = "Donnez le chemin d'un fichier ordinaire local en sortie."
+other = "Indiquez le chemin d'un fichier ordinaire local en sortie."
 
 ["qpdf.hint.argfile_line"]
 hash = "sha256-d90bd2e41899c24e856842eec9409b0d06c237eec03b122796fbc7f46a858989"
