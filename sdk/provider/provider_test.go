@@ -180,12 +180,12 @@ func TestCheckRejectsWhatMainWouldRefuse(t *testing.T) {
 		{"an entry without a description", func(e *Provider) {
 			e.Locales = fstest.MapFS{"locales/en.toml": {Data: []byte(strings.Replace(validCatalog, `description = "Summary of demo run."`, "", 1))}}
 		}, "demo.run.summary has no description"},
-		{"a translation that lacks an ID of en", func(e *Provider) {
+		{"a translation with an extra ID", func(e *Provider) {
 			e.Locales = fstest.MapFS{
 				"locales/en.toml":    {Data: []byte(validCatalog)},
-				"locales/fr-CA.toml": {Data: []byte("[\"demo.summary\"]\ndescription = \"d\"\nother = \"Démo\"\n")},
+				"locales/fr-CA.toml": {Data: []byte("[\"demo.summary\"]\nother = \"Démo\"\n\n[\"demo.extra\"]\nother = \"En trop\"\n")},
 			}
-		}, "fr-CA.toml lacks demo.run.summary"},
+		}, "fr-CA.toml holds demo.extra, which en.toml lacks"},
 		{"a skill named after another domain", func(e *Provider) {
 			e.Skill = fstest.MapFS{"skill/SKILL.md": {Data: []byte(strings.Replace(validSkill, "name: demo", "name: other", 1))}}
 		}, `named "other", not after the slug "demo"`},

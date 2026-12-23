@@ -1,139 +1,215 @@
 package i18n
 
 import (
+	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
 	"slices"
 	"strings"
-	"text/template"
-	"text/template/parse"
 
 	"github.com/BurntSushi/toml"
-	goi18n "github.com/nicksnyder/go-i18n/v2/i18n"
+	"golang.org/x/text/language"
 )
 
-// CheckCatalogs applies the catalog rules of SDK in contract.md to the
-// catalogs at the top of fsys: every entry has a description, an entry
-// whose other form reads a number field has a one form, and every language
-// holds exactly the IDs of en. A non-empty domain, a provider's, also
+// CheckCatalogs applies the catalog rules of SDK and Text of a provider in
+// contract.md to the catalogs at the top of fsys. A non-empty domain also
 // requires every ID to start with the domain and a dot.
 func CheckCatalogs(fsys fs.FS, domain string) error {
-	en, err := readCatalog(fsys, "en.toml")
-	if err != nil {
-		return err
+	findings := checkCatalogs(fsys, domain)
+	if len(findings) == 0 {
+		return nil
+	}
+	return errors.New(strings.Join(findings, "\n"))
+}
+
+var allowedEnglishKeys = map[string]bool{
+	"description": true,
+	"leftdelim":   true,
+	"rightdelim":  true,
+	"zero":        true,
+	"one":         true,
+	"two":         true,
+	"few":         true,
+	"many":        true,
+	"other":       true,
+}
+
+var allowedTranslationKeys = map[string]bool{
+	"description": true,
+	"hash":        true,
+	"leftdelim":   true,
+	"rightdelim":  true,
+	"zero":        true,
+	"one":         true,
+	"two":         true,
+	"few":         true,
+	"many":        true,
+	"other":       true,
+}
+
+func checkCatalogs(fsys fs.FS, domain string) []string {
+	enParsed, findings := checkEnglishCatalog(fsys, domain)
+	if enParsed == nil {
+		return findings
 	}
 	files, err := fs.Glob(fsys, "*.toml")
 	if err != nil {
-		return err
+		return append(findings, err.Error())
 	}
+	slices.Sort(files)
 	for _, file := range files {
-		catalog, err := readCatalog(fsys, file)
-		if err != nil {
-			return err
+		if file == "en.toml" {
+			continue
 		}
-		for _, id := range slices.Sorted(maps.Keys(catalog)) {
-			if description, _ := catalog[id]["description"].(string); strings.TrimSpace(description) == "" {
-				return fmt.Errorf("%s: %s has no description", file, id)
-			}
-			if domain != "" && !strings.HasPrefix(id, domain+".") {
-				return fmt.Errorf("%s: %s does not start with %q", file, id, domain+".")
-			}
-			if _, found := en[id]; !found {
-				return fmt.Errorf("%s holds %s, which en.toml lacks", file, id)
-			}
-			if err := checkOneForm(catalog[id]); err != nil {
-				return fmt.Errorf("%s: %s %w", file, id, err)
-			}
-		}
-		for _, id := range slices.Sorted(maps.Keys(en)) {
-			if _, found := catalog[id]; !found {
-				return fmt.Errorf("%s lacks %s, which en.toml holds", file, id)
-			}
-		}
+		findings = append(findings, checkTranslationCatalog(fsys, file, enParsed)...)
 	}
-	return nil
+	return findings
 }
 
-// numberFields holds the names of the fields that carry a number: Count,
-// which Printer.N fills, and N, which Printer.Size and Printer.Duration fill.
-var numberFields = []string{"Count", "N"}
-
-// checkOneForm requires a one form of an entry whose other form reads a
-// field of numberFields. When English writes both forms the same, as for a
-// unit symbol, neither a scenario nor the pseudo-locale sees a missing one,
-// and a language whose forms differ would show the other form for 1.
-func checkOneForm(entry map[string]any) error {
-	m, err := goi18n.NewMessage(entry)
+func checkEnglishCatalog(fsys fs.FS, domain string) (map[string]parsedEntry, []string) {
+	catalog, err := readCatalog(fsys, "en.toml")
 	if err != nil {
-		return fmt.Errorf("is not a message: %w", err)
+		return nil, []string{err.Error()}
 	}
-	// The printer parses each form as text/template does here, under the
-	// name "", so a form that defines its own templates parses the same.
-	other, err := template.New("").Delims(m.LeftDelim, m.RightDelim).Parse(m.Other)
-	if err != nil {
-		return fmt.Errorf("has an other form that does not parse: %w", err)
-	}
-	if strings.TrimSpace(m.One) != "" {
-		return nil
-	}
-	// Templates holds the form and each template that it defines.
-	for _, t := range other.Templates() {
-		if field := numberField(t.Root); field != "" {
-			return fmt.Errorf("reads .%s in its other form, but has no one form", field)
+	var findings []string
+	parsed := map[string]parsedEntry{}
+	enSpec := PluralForms(language.English)
+	for _, id := range slices.Sorted(maps.Keys(catalog)) {
+		entry := catalog[id]
+		if description, _ := entry["description"].(string); strings.TrimSpace(description) == "" {
+			findings = append(findings, fmt.Sprintf("en.toml: %s has no description", id))
 		}
-	}
-	return nil
-}
-
-// numberField returns the first field of numberFields that node names, in
-// any branch, or "" when it names none. It matches a field by its name
-// wherever it appears, such as {{ .Count }}, {{$.N}}, {{($).Count}}, or
-// {{$root.Count}}, so no way of reaching the data hides it.
-func numberField(node parse.Node) string {
-	var names []string
-	var nodes []parse.Node
-	switch n := node.(type) {
-	case *parse.FieldNode:
-		names = n.Ident
-	case *parse.VariableNode:
-		names = n.Ident[1:]
-	case *parse.ChainNode:
-		names, nodes = n.Field, []parse.Node{n.Node}
-	case *parse.ListNode:
-		if n != nil {
-			nodes = n.Nodes
+		if domain != "" && !strings.HasPrefix(id, domain+".") {
+			findings = append(findings, fmt.Sprintf("en.toml: %s does not start with %q", id, domain+"."))
 		}
-	case *parse.ActionNode:
-		nodes = []parse.Node{n.Pipe}
-	case *parse.PipeNode:
-		if n != nil {
-			for _, c := range n.Cmds {
-				nodes = append(nodes, c)
+		for key := range entry {
+			if !allowedEnglishKeys[key] {
+				findings = append(findings, fmt.Sprintf("en.toml: %s has unknown key %q", id, key))
 			}
 		}
-	case *parse.CommandNode:
-		nodes = n.Args
-	case *parse.IfNode:
-		nodes = []parse.Node{n.Pipe, n.List, n.ElseList}
-	case *parse.RangeNode:
-		nodes = []parse.Node{n.Pipe, n.List, n.ElseList}
-	case *parse.WithNode:
-		nodes = []parse.Node{n.Pipe, n.List, n.ElseList}
-	case *parse.TemplateNode:
-		nodes = []parse.Node{n.Pipe}
+		pe, errs := parseEntry("en.toml", id, entry)
+		if len(errs) > 0 {
+			findings = append(findings, errs...)
+			continue
+		}
+		if strings.TrimSpace(pe.msg.One) == "" {
+			for _, field := range numberFields {
+				if pe.formFields["other"][field] {
+					findings = append(findings, fmt.Sprintf("en.toml: %s reads .%s in its other form, but has no one form", id, field))
+					break
+				}
+			}
+		}
+		findings = append(findings, checkPerFormFields("en.toml", id, pe.union, pe.formFields, enSpec)...)
+		parsed[id] = pe
 	}
-	for _, name := range names {
-		if slices.Contains(numberFields, name) {
-			return name
+	return parsed, findings
+}
+
+func checkTranslationCatalog(fsys fs.FS, file string, en map[string]parsedEntry) []string {
+	stem := strings.TrimSuffix(file, ".toml")
+	tag, ok := ParseCanonicalTag(stem)
+	if !ok {
+		return []string{fmt.Sprintf("%s: not a valid canonical language tag", file)}
+	}
+	catalog, err := readCatalog(fsys, file)
+	if err != nil {
+		return []string{err.Error()}
+	}
+	spec := PluralForms(tag)
+	var findings []string
+	for _, id := range slices.Sorted(maps.Keys(catalog)) {
+		enEntry, found := en[id]
+		if !found {
+			findings = append(findings, fmt.Sprintf("%s holds %s, which en.toml lacks", file, id))
+			continue
+		}
+		entry := catalog[id]
+		for key := range entry {
+			if !allowedTranslationKeys[key] {
+				findings = append(findings, fmt.Sprintf("%s: %s has unknown key %q", file, id, key))
+			}
+		}
+		hasSameAsEnglish := false
+		if rawDesc, hasDesc := entry["description"]; hasDesc {
+			desc, _ := rawDesc.(string)
+			if _, valid := ParseSameAsEnglish(desc); valid {
+				hasSameAsEnglish = true
+			} else {
+				findings = append(findings, fmt.Sprintf("%s: %s has a description; descriptions live only in en.toml unless %q", file, id, SameAsEnglishPrefix+"<reason>"))
+			}
+		}
+		pe, errs := parseEntry(file, id, entry)
+		if len(errs) > 0 {
+			findings = append(findings, errs...)
+			continue
+		}
+		findings = append(findings, checkPluralForms(file, id, entry, pe, enEntry.hasPlural, spec)...)
+		findings = append(findings, checkTemplateFields(file, id, enEntry.union, pe, spec)...)
+		findings = append(findings, checkLeftInEnglish(file, id, enEntry.forms, pe, hasSameAsEnglish)...)
+	}
+	return findings
+}
+
+func checkPluralForms(file, id string, raw map[string]any, pe parsedEntry, enHasPlural bool, spec PluralSpec) []string {
+	var findings []string
+	required := []string{"other"}
+	var optional []string
+	if enHasPlural {
+		required = spec.Required
+		optional = spec.Optional
+	}
+	for _, form := range required {
+		if strings.TrimSpace(pe.forms.get(form)) == "" {
+			findings = append(findings, fmt.Sprintf("%s: %s lacks required plural form %q", file, id, form))
 		}
 	}
-	for _, n := range nodes {
-		if field := numberField(n); field != "" {
-			return field
+	for _, form := range allPluralForms {
+		if _, present := raw[form]; !present {
+			continue
+		}
+		if slices.Contains(required, form) {
+			continue
+		}
+		if slices.Contains(optional, form) {
+			if strings.TrimSpace(pe.forms.get(form)) == "" {
+				findings = append(findings, fmt.Sprintf("%s: %s has empty plural form %q", file, id, form))
+			}
+			continue
+		}
+		findings = append(findings, fmt.Sprintf("%s: %s has foreign plural form %q", file, id, form))
+	}
+	return findings
+}
+
+func checkLeftInEnglish(file, id string, enForms Forms, pe parsedEntry, hasSameAsEnglish bool) []string {
+	var findings []string
+	anyEqual := false
+	for _, form := range allPluralForms {
+		val := pe.forms.get(form)
+		if val == "" {
+			continue
+		}
+		ref := enForms.get(form)
+		if ref == "" {
+			ref = enForms.Other
+		}
+		if val != ref {
+			continue
+		}
+		anyEqual = true
+		if hasSameAsEnglish {
+			continue
+		}
+		if translatable, _ := hasTranslatableText(val, pe.msg.LeftDelim, pe.msg.RightDelim); translatable {
+			findings = append(findings, fmt.Sprintf("%s: %s (%s) is left in English", file, id, form))
 		}
 	}
-	return ""
+	if hasSameAsEnglish && !anyEqual {
+		findings = append(findings, fmt.Sprintf("%s: %s has %q description but differs from English", file, id, SameAsEnglishPrefix+"..."))
+	}
+	return findings
 }
 
 func readCatalog(fsys fs.FS, file string) (map[string]map[string]any, error) {

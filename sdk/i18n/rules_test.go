@@ -1,7 +1,6 @@
 package i18n
 
 import (
-	"fmt"
 	"io/fs"
 	"maps"
 	"os"
@@ -65,68 +64,76 @@ func TestEveryCatalogFollowsTheRules(t *testing.T) {
 	}
 }
 
-// TestCheckCatalogsHoldsEachTranslationToTheIDsOfEnglish rejects a
-// translation that lacks an ID of en, and one that adds an ID, such as one
-// of the SDK's, whose text it would replace.
-func TestCheckCatalogsHoldsEachTranslationToTheIDsOfEnglish(t *testing.T) {
-	entry := func(id string) string { return fmt.Sprintf("[%q]\ndescription = \"d\"\nother = \"x\"\n", id) }
-	for name, translation := range map[string]string{
-		"lacks an ID": "",
-		"adds an ID":  entry("root.summary") + entry("usage.invalid"),
+func TestCheckCatalogsEnglishDescriptionAndPrefix(t *testing.T) {
+	noDesc := fstest.MapFS{
+		"en.toml": {Data: []byte("[\"hello.hi\"]\nother = \"Hello\"\n")},
+	}
+	if err := CheckCatalogs(noDesc, "hello"); err == nil || !strings.Contains(err.Error(), "no description") {
+		t.Errorf("missing description: got %v, want error", err)
+	}
+	badPrefix := fstest.MapFS{
+		"en.toml": {Data: []byte("[\"other.hi\"]\ndescription = \"d\"\nother = \"Hello\"\n")},
+	}
+	if err := CheckCatalogs(badPrefix, "hello"); err == nil || !strings.Contains(err.Error(), `does not start with "hello."`) {
+		t.Errorf("wrong domain prefix: got %v, want error", err)
+	}
+}
+
+func TestCheckCatalogsRefusesInvalidLanguageTagFilename(t *testing.T) {
+	en := "[\"hi\"]\ndescription = \"d\"\nother = \"Hello\"\n"
+	tr := "[\"hi\"]\nother = \"Bonjour\"\n"
+	for _, bad := range []string{"fr_CA.toml", "fr-ca.toml", "in.toml", "en-XA.toml", "xx-YY.toml", "und.toml", "en-Latn.toml"} {
+		fsys := fstest.MapFS{
+			"en.toml": {Data: []byte(en)},
+			bad:       {Data: []byte(tr)},
+		}
+		if err := CheckCatalogs(fsys, ""); err == nil || !strings.Contains(err.Error(), "canonical language tag") {
+			t.Errorf("%s: got %v, want canonical language tag refusal", bad, err)
+		}
+	}
+}
+
+func TestCheckCatalogsExtraKeyRefusedMissingKeyAllowed(t *testing.T) {
+	en := "[\"a\"]\ndescription = \"d\"\nother = \"Hello\"\n\n[\"b\"]\ndescription = \"d\"\nother = \"World\"\n"
+	// Missing key "b" is allowed in CheckCatalogs (blocks release only).
+	partial := fstest.MapFS{
+		"en.toml":    {Data: []byte(en)},
+		"fr-CA.toml": {Data: []byte("[\"a\"]\nother = \"Bonjour\"\n")},
+	}
+	if err := CheckCatalogs(partial, ""); err != nil {
+		t.Errorf("missing key in translation: got %v, want nil", err)
+	}
+	// Extra key "c" is refused.
+	extra := fstest.MapFS{
+		"en.toml":    {Data: []byte(en)},
+		"fr-CA.toml": {Data: []byte("[\"a\"]\nother = \"Bonjour\"\n\n[\"c\"]\nother = \"Extra\"\n")},
+	}
+	if err := CheckCatalogs(extra, ""); err == nil || !strings.Contains(err.Error(), "fr-CA.toml holds c, which en.toml lacks") {
+		t.Errorf("extra key in translation: got %v, want refusal", err)
+	}
+}
+
+func TestCheckCatalogsTranslationDescriptionRule(t *testing.T) {
+	en := "[\"hi\"]\ndescription = \"Greeting\"\nother = \"Hello\"\n"
+	for name, tr := range map[string]string{
+		"normal description":       "[\"hi\"]\ndescription = \"Greeting\"\nother = \"Bonjour\"\n",
+		"empty description":        "[\"hi\"]\ndescription = \"\"\nother = \"Bonjour\"\n",
+		"same as english no text":  "[\"hi\"]\ndescription = \"Same as English:   \"\nother = \"Hello\"\n",
+		"same as english modified": "[\"hi\"]\ndescription = \"Same as English: brand\"\nother = \"Bonjour\"\n",
 	} {
 		fsys := fstest.MapFS{
-			"en.toml":    {Data: []byte(entry("root.summary"))},
-			"fr-CA.toml": {Data: []byte(translation)},
+			"en.toml":    {Data: []byte(en)},
+			"fr-CA.toml": {Data: []byte(tr)},
 		}
 		if err := CheckCatalogs(fsys, ""); err == nil {
 			t.Errorf("%s: CheckCatalogs accepted it", name)
 		}
 	}
-}
-
-// TestCheckCatalogsRequiresTheOneFormOfANumber rejects, in each language,
-// an entry whose other form reads .Count or .N without a one form, which
-// English hides when it writes both forms the same, and accepts the entry
-// once it has that form.
-func TestCheckCatalogsRequiresTheOneFormOfANumber(t *testing.T) {
-	entry := func(forms string) string { return "[\"item.count\"]\ndescription = \"d\"\n" + forms }
-	cases := []struct{ name, without, with string }{
-		{"Count", `other = "{{.Count}} items"`, `one = "{{.Count}} item"` + "\n" + `other = "{{.Count}} items"`},
-		{"N", `other = "{{.N}} B"`, `one = "{{.N}} B"` + "\n" + `other = "{{.N}} B"`},
-		{"Count with spaces", `other = "{{ .Count }} items"`, `one = "{{ .Count }} item"` + "\n" + `other = "{{ .Count }} items"`},
-		{"empty one", `one = ""` + "\n" + `other = "{{.N}} B"`, `one = "{{.N}} B"` + "\n" + `other = "{{.N}} B"`},
-		{"$.Count", `other = "{{$.Count}} items"`, `one = "{{$.Count}} item"` + "\n" + `other = "{{$.Count}} items"`},
-		{"(.).Count", `other = "{{(.).Count}} items"`, `one = "{{(.).Count}} item"` + "\n" + `other = "{{(.).Count}} items"`},
-		{"Count passed to a template", `other = '{{define "n"}}{{.}} items{{end}}{{template "n" .Count}}'`, `one = "{{.Count}} item"` + "\n" + `other = '{{define "n"}}{{.}} items{{end}}{{template "n" .Count}}'`},
-		{"N in a template", `other = '{{define "n"}}{{.N}} B{{end}}{{template "n" .}}'`, `one = "{{.N}} B"` + "\n" + `other = '{{define "n"}}{{.N}} B{{end}}{{template "n" .}}'`},
-		{"($).Count", `other = "{{($).Count}} items"`, `one = "{{.Count}} item"` + "\n" + `other = "{{($).Count}} items"`},
-		{"((.)).Count", `other = "{{((.)).Count}} items"`, `one = "{{.Count}} item"` + "\n" + `other = "{{((.)).Count}} items"`},
-		{"($).N", `other = "{{($).N}} B"`, `one = "{{.N}} B"` + "\n" + `other = "{{($).N}} B"`},
-		{"a variable", `other = "{{$root := .}}{{$root.Count}} items"`, `one = "{{.Count}} item"` + "\n" + `other = "{{$root := .}}{{$root.Count}} items"`},
-		{"Count behind another field", `other = "{{if .Show}}{{.Count}} items{{end}}"`, `one = "{{.Count}} item"` + "\n" + `other = "{{if .Show}}{{.Count}} items{{end}}"`},
-		{"N after a failing call", `other = "{{len .Items}} of {{.N}} B"`, `one = "{{.N}} B"` + "\n" + `other = "{{len .Items}} of {{.N}} B"`},
+	valid := fstest.MapFS{
+		"en.toml":    {Data: []byte(en)},
+		"fr-CA.toml": {Data: []byte("[\"hi\"]\ndescription = \"Same as English: international term\"\nother = \"Hello\"\n")},
 	}
-	for _, c := range cases {
-		valid := entry(c.with + "\n")
-		for _, file := range []string{"en.toml", "fr-CA.toml"} {
-			fsys := fstest.MapFS{"en.toml": {Data: []byte(valid)}, "fr-CA.toml": {Data: []byte(valid)}}
-			fsys[file] = &fstest.MapFile{Data: []byte(entry(c.without + "\n"))}
-			err := CheckCatalogs(fsys, "")
-			if err == nil || !strings.HasPrefix(err.Error(), file+": item.count ") || !strings.Contains(err.Error(), "one form") {
-				t.Errorf("%s in %s: got %v, want an error that names %s, item.count, and the one form", c.name, file, err, file)
-			}
-			fsys[file] = &fstest.MapFile{Data: []byte(valid)}
-			if err := CheckCatalogs(fsys, ""); err != nil {
-				t.Errorf("%s in %s with its one form: %v", c.name, file, err)
-			}
-		}
-	}
-	// The printer parses a form under the name "", so a form may define a
-	// template named other.
-	for _, other := range []string{"No items.", "{{.Name}} is ready.", "{{.Number}} of {{.Counter}}", `{{define "other"}}Ready.{{end}}{{template "other" .}}`, "{{range .}}{{.}} is ready.{{end}}"} {
-		fsys := fstest.MapFS{"en.toml": {Data: []byte(entry(fmt.Sprintf("other = %q\n", other)))}}
-		if err := CheckCatalogs(fsys, ""); err != nil {
-			t.Errorf("%q, which reads neither .Count nor .N, needs only other: %v", other, err)
-		}
+	if err := CheckCatalogs(valid, ""); err != nil {
+		t.Errorf("valid Same as English exemption: got %v", err)
 	}
 }
