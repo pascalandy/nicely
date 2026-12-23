@@ -1,0 +1,591 @@
+["subliminal.summary"]
+hash = "sha256-368e4c8c32b04333fa5b8531555f7c09302592f9c51adf87824155f9c4cf7b6c"
+other = "動画の字幕をダウンロードし、subliminal キャッシュを管理する"
+
+["subliminal.command.cache"]
+hash = "sha256-40119145c647ae396dfc8ba80e681ffd57bb4fe4bcdd873ea0287c27b50fb8f8"
+other = "ローカルの subliminal キャッシュを管理する"
+
+["subliminal.command.cache.clear"]
+hash = "sha256-24e5d5fb49ba21d2039f99f818b244bb39cee53473f1db8c2924a5bd9669ff7f"
+other = "キャッシュされた subliminal データベースファイルをクリアする"
+
+["subliminal.command.download"]
+hash = "sha256-bb2757694e56dddb6c36c9dc02ed308d4376ec2ec8ba6c33c9ab7c8fd18bf8b4"
+other = "動画ファイル、ディレクトリ、または動画名に最も一致する字幕をダウンロードする"
+
+["subliminal.arg.paths"]
+hash = "sha256-be19a5dba2723954455e3a79d301c7c3e8c2127966f5ebb148855d8082b738f2"
+other = "動画ファイル、動画を含むディレクトリ、または動画名"
+
+["subliminal.flag.language"]
+hash = "sha256-349be530064eb2378e736c0e6783518ede958f0ab78658e6810185adad83b6f0"
+other = "IETF コードによる字幕言語 (例: en、pt-BR。複数指定可)"
+
+["subliminal.flag.provider"]
+hash = "sha256-380a1f56b29fda7a3cee8f2964f7bae04e9de8f40a3d950525f6f197a6fedf65"
+other = "照会する字幕プロバイダー (複数指定可)"
+
+["subliminal.flag.extend_provider"]
+hash = "sha256-9b0ba1de5fa9163c808b51455e647992d9acf7dc562b6da2c6a527038d409734"
+other = "デフォルト一覧に追加する字幕プロバイダー (複数指定可)"
+
+["subliminal.flag.ignore_provider"]
+hash = "sha256-4ca575deb56674f16cd278e50c5512e8f3a2571574e9da971fa1cb739415fdbd"
+other = "除外する字幕プロバイダー (複数指定可)"
+
+["subliminal.flag.refiner"]
+hash = "sha256-52d88ba4790e0664fa7a829c48a59816011dccdba9ce50e01bfc779739b75ee9"
+other = "実行するメタデータ補完ツール (複数指定可)"
+
+["subliminal.flag.extend_refiner"]
+hash = "sha256-c50db3af1694839e210996f7b245d03fb10d2ed8cd8f1d40efed99584925b572"
+other = "デフォルト一覧に追加するメタデータ補完ツール (複数指定可)"
+
+["subliminal.flag.ignore_refiner"]
+hash = "sha256-04fec4460a2aef87204a96ca791d985e5e1ff43c94bb039ca2391791914f1f28"
+other = "除外するメタデータ補完ツール (複数指定可)"
+
+["subliminal.flag.ignore_subtitles"]
+hash = "sha256-7ba67acca49e3aed3be76404eab910c581d7599077b6b52df45eaa1c1d30ffb5"
+other = "スキップする字幕 ID (複数指定可)"
+
+["subliminal.flag.age"]
+hash = "sha256-fd8afe5a2d7c17b15e5edaa0d8789e043fcfa69b5a06b2261714845f9cc51148"
+other = "AGE より新しい動画のみを処理する (例: 12h、1w2d)"
+
+["subliminal.flag.no_use_ctime"]
+hash = "sha256-b374b76c084905fb743074de0c38fa0937edb2b2bacad0fca59aac3eb9b8aa5c"
+other = "変更日時のみから動画の経過時間を計算する"
+
+["subliminal.flag.directory"]
+hash = "sha256-3a5f20fb0308f4c451bf236cfa0f8a5b93020d79b52bd0d158b784e18d45c030"
+other = "字幕を保存する既存のディレクトリ"
+
+["subliminal.flag.encoding"]
+hash = "sha256-fa5ddb00d69515919936fab3a6edc95f8d38a16c8290547f944e467ce12cd54e"
+other = "出力テキストの文字エンコーディング (空文字列で元のまま保持)"
+
+["subliminal.flag.subtitle_format"]
+hash = "sha256-f4b5a478785d97216b96713cc60bbe3efb090a9e874ed21b659d71e4e363b463"
+other = "保存する字幕を変換する形式"
+
+["subliminal.flag.single"]
+hash = "sha256-271381ba2fef5cdd08773ec17d2a77ff3147148b7533e7dbd575f57dc0853409"
+other = "ファイル名に言語コードを付けずに字幕を 1 件保存する"
+
+["subliminal.flag.force_external_subtitles"]
+hash = "sha256-2376db22e0223320ab730ba9efab8774c5fdf4cd8ae04c1df6cca547bf99628f"
+other = "外部字幕ファイルがすでに存在してもダウンロードする"
+
+["subliminal.flag.force_embedded_subtitles"]
+hash = "sha256-a763f9e998161d639b5bd311d04546b7a01bb7116b36826bd3b173c0819d69d3"
+other = "埋め込み字幕トラックがすでに存在してもダウンロードする"
+
+["subliminal.flag.force"]
+hash = "sha256-42f8d6bfb0846ec9fc0bd5e5803cb099a64376c438e80c4f806f9d9c248691e8"
+other = "上書きや削除を確認なしで許可し、既存字幕のダウンロードを強制する"
+
+["subliminal.flag.skip_wrong_fps"]
+hash = "sha256-788e1fcadd17f067764c15b777624370020519ef94e8c3e78b6285a76a39b9e5"
+other = "動画と FPS が一致しない字幕をスキップする"
+
+["subliminal.flag.subtitle_categories"]
+hash = "sha256-3ce43fc5420537601db158fde0f1f9706ab0be332ca759afe80843646e1d35bf"
+other = "hi、fo、n から選ぶカンマ区切りの優先カテゴリ一覧"
+
+["subliminal.flag.min_score"]
+hash = "sha256-0fa28ef9797a8bb34ec341e0962fcc1ba4934f6e8e60c4938edbdb19dd8365bb"
+other = "最小一致スコア (0〜100)"
+
+["subliminal.flag.category_suffix"]
+hash = "sha256-0f73842ef2c8b40b601e637d590006214017bc8b18e9f44404944352140d8057"
+other = "保存ファイル名にカテゴリ接尾辞 ([hi] または [fo]) を追加する"
+
+["subliminal.flag.language_format"]
+hash = "sha256-b48dee85e8f018fe579c1a55ce9eab58d53a91d8940c9d73e22a980f6b93b484"
+other = "保存する字幕ファイル名内の言語コード形式"
+
+["subliminal.flag.max_workers"]
+hash = "sha256-0a049099594a6b1c09fbfd29c98859c44563fa3615ef352de3fb71556f0af950"
+other = "プロバイダーの最大ワーカースレッド数 (1〜50)"
+
+["subliminal.flag.no_archives"]
+hash = "sha256-b653b6e0351bae1b2ebdd5e8aea96dbc1ef1522843a1b566b3ebe163fa15f3d5"
+other = "アーカイブ内の動画をスキャンしない"
+
+["subliminal.flag.use_absolute_path"]
+hash = "sha256-c27e24fd0bda2681a6adfb9368433ae12d22f142a78ea25c2ebd14ae59e1b3fd"
+other = "メタデータ推測時にパスを絶対パスへ解決するかどうか"
+
+["subliminal.flag.name"]
+hash = "sha256-b902b0fad8da830e85cae0ce53ce4f54cde691aa57b909b87e6c701d0c669ce5"
+other = "推測用の名前上書き、または sed 置換 s/pattern/replacement/flags"
+
+["subliminal.flag.config"]
+hash = "sha256-61399fb9dd37ebfdab06ef84fcad6c71e7636be3acc2f662e50ba72f7afebcd4"
+other = "subliminal の TOML 設定ファイルのパス"
+
+["subliminal.flag.cache_dir"]
+hash = "sha256-f54a30639ee0f8e1db4384a16b36a333e0c7d52e1b299e4ff2286407997d2e3c"
+other = "subliminal キャッシュファイルを格納するディレクトリ"
+
+["subliminal.flag.logfile"]
+hash = "sha256-5b1e08fef75f48a5cc8d7251e64bfb1ad94defdc0e3fc40ca67c690327b355c4"
+other = "subliminal がログ出力を追記するファイルパス"
+
+["subliminal.flag.logfile_level"]
+hash = "sha256-bbb85e5052ceca35a581df8702baf06c4469b45dfcb0abb4588028f0a071b593"
+other = "ログファイルに書き込むログレベル"
+
+["subliminal.flag.metadata_provider"]
+hash = "sha256-c885e0b8a5305a95aeb2ea877e06005d08d90f38d1202286afbc10cd0a2f9a81"
+other = "メタデータ補完ツールが使用するバックエンド"
+
+["subliminal.flag.addic7ed_allow_searches"]
+hash = "sha256-dfa4db8c8c4fda19135e406708ada5f88b4e2ddd14ff1c480d4600fc6e6fd3bc"
+other = "低速な Addic7ed 検索エンドポイントを許可する"
+
+["subliminal.flag.bsplayer_search_url"]
+hash = "sha256-31b27acf026f7a07aae45357889da7bb7448584d1e5d6f6338a942b1ed470dee"
+other = "BSPlayer SOAP エンドポイント URL を上書きする"
+
+["subliminal.flag.opensubtitlescom_max_result_pages"]
+hash = "sha256-2120b44b038821335c8381af4bd6f0a26264e36ee6be84add09cef4708359213"
+other = "OpenSubtitles.com の最大検索結果ページ数 (0 で無制限)"
+
+["subliminal.flag.omdb_force"]
+hash = "sha256-892c1915db2704b782e25ffd4b26e8e212e54feee11b99f94d49ad3862ebe37c"
+other = "IMDb ID が判明していても OMDb で補完する"
+
+["subliminal.flag.tmdb_force"]
+hash = "sha256-2f50a565f69424716c8d4d15949bcd839b57d9fb6800070db1cc658e351d9f34"
+other = "TMDB ID が判明していても TMDB で補完する"
+
+["subliminal.flag.tvdb_force"]
+hash = "sha256-0c2d30d1376b4bbb16c38fde40960779690e21fd3fa75dc733078690504bc5d4"
+other = "TVDB ID が判明していても TVDB で補完する"
+
+["subliminal.flag.timeout"]
+hash = "sha256-55544a0f155d1a75e350e6bad53b49a779373dc38c3c6c93da5a2bb1e6668994"
+other = "subliminal 呼び出しの最大時間 (例: 120s、5m。デフォルト: 120s)"
+
+["subliminal.confirm.cache_clear"]
+hash = "sha256-df9972e8221a229b0d52d368b235959c57e704dca80d61d8fd49103a6dfec373"
+other = "subliminal キャッシュファイルをクリアしますか？"
+
+["subliminal.confirm.overwrite"]
+hash = "sha256-513cd1e82637db2f3eed87e6f92be746b29036a9d0ee0d296b780f6f23ca5a03"
+other = "既存の字幕ファイルを上書きしますか？"
+
+["subliminal.confirm.cache_dir"]
+hash = "sha256-fed7b9d5b0a5edb19982f5be35c8a0b2dbe4eec218c72f343f6e4c3864d7487c"
+other = "キャッシュディレクトリ"
+
+["subliminal.confirm.files"]
+hash = "sha256-801436db6e5262755d5b46fcebda3bd02ebb0758278bbd1a606aee881e486fad"
+other = "ファイル"
+
+["subliminal.confirm.required"]
+hash = "sha256-c70c5dd65bc1fbe707cd42796b4957bb25044513c118ca72512eaa63ae203bac"
+other = "既存のファイルを変更または削除する前に確認が必要です。"
+
+["subliminal.confirm.declined"]
+hash = "sha256-29929461fd9eaaa44eae4c9769db1ed527898551fb36478cdf014e2a79967052"
+other = "操作をキャンセルしました。"
+
+["subliminal.confirm.hint"]
+hash = "sha256-82d41a759401752048c3b2ea81a9f5b9494e92ab288ed015b043734067ecaca9"
+other = "確認するには --force を指定するか、ターミナルで対話実行してください。"
+
+["subliminal.pending.execute"]
+hash = "sha256-5fed3182f85f59b574d715740acd76b2c6c08503189914e5863ce49d20093025"
+other = "実行時に subliminal がプロバイダーへ照会し、一致した字幕ファイルを書き込みます。"
+
+["subliminal.pending.cache_clear"]
+hash = "sha256-0949d14e2ce2588b7508bbc6415b566eef96815c53068341b1088ca5ab16fd1b"
+other = "実行時に既存のキャッシュファイルが削除されます。"
+
+["subliminal.pending.confirm"]
+hash = "sha256-6329ad47ab58551b83c4302ce4af80a477fc7acf102552bdb2576f1af77110ff"
+other = "既存のファイルを変更する前に --force またはターミナルでの確認が必要です。"
+
+["subliminal.text.cache_cleared"]
+hash = "sha256-ea51d84f9ef157e1e274bc81fbd779bccaad6284ddf3c6cef9d16e8957ecb3c2"
+other = "{{.Dir}} のキャッシュファイルを {{.Count}}個削除しました。"
+
+["subliminal.text.cache_already_clean"]
+hash = "sha256-e735da015673265d02cd7834cda3ccf5eb119d03bac8afd7047374501c6355cc"
+other = "{{.Dir}} に subliminal キャッシュファイルは見つかりませんでした。"
+
+["subliminal.text.cache_dry_run"]
+hash = "sha256-3de67412b41918a462798c3c3a1bc46c48bcc66fc384b44d6f90a2ca04ba45d7"
+other = "{{.Dir}} のキャッシュをクリアする予定です (既存ファイル {{.Count}}個)。"
+
+["subliminal.text.download_dry_run"]
+hash = "sha256-1426893a512935b8e16a90f7d3e1cdc9c6c10b3311e4a70e9131a7a963989b05"
+other = "{{.Count}}件の入力パスに対して字幕をダウンロードする予定です。"
+
+["subliminal.text.download_summary"]
+hash = "sha256-1e1dff27243697c06bb40861d7c5620d8dcb2abcea3eb343d36d0e1bf3e6ce19"
+other = "字幕を {{.Count}}件ダウンロードしました (収集 {{.Collected}}、無視 {{.Ignored}}、エラー {{.Errors}})。"
+
+["subliminal.text.download_saved"]
+hash = "sha256-4b15bc8dd53ec6039a288c93ec272c79a858970c0751cfa6a223d70cc0a21b63"
+other = "{{.Path}} を保存しました。"
+
+["subliminal.warning.provider"]
+hash = "sha256-995a2df837a1aab0fe14533a94899f5e1a153f90677683b79e4eba0e8cda25fd"
+other = "一部の字幕プロバイダーが失敗しました: {{.Providers}}。"
+
+["subliminal.warning.provider_hint"]
+hash = "sha256-f6480e913e4d8dfcd6958ac18bb5c2f2356bd7bced5220851bb6e353d48bebb7"
+other = "しばらくしてから再試行するか、--provider で正常なプロバイダーを選択してください。"
+
+["subliminal.warning.config"]
+hash = "sha256-83c4061d76504ca8afd9dd99f9e4724617aadf2826c5971687c69af50a89f580"
+other = "Subliminal が未使用の設定項目を報告しました: {{.Detail}}"
+
+["subliminal.warning.config_hint"]
+hash = "sha256-0f53a4e2b083974376ec35ffccb18913d82e384d17d618d54c7897e02441dcd0"
+other = "subliminal の TOML 設定ファイルから未使用の項目を削除するか修正してください。"
+
+["subliminal.error.prerequisite"]
+hash = "sha256-99a10d56cdf94cb61d5005d86492f6cb407241368006fcab72276171240fbc48"
+other = "必要なプログラム {{.Program}} が見つからないか、バージョンが古すぎます。"
+
+["subliminal.hint.prerequisite"]
+hash = "sha256-43b9115fbb812ab7e3f878a3bbf0bf1d6046ad2b21311e68b8e58c3aa1a33b1f"
+other = "{{.Program}} をインストールし、PATH に通っていることを確認してください。"
+
+["subliminal.hint.prerequisite_version"]
+hash = "sha256-21991f07270b64d3dcbcc86ce00df3186fd27cc55dba4d974c27ddc8e6ebaaf5"
+other = "{{.Program}} (バージョン {{.Version}} 以降) をインストールし、PATH に通っていることを確認してください。"
+
+["subliminal.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "{{.Command}} の引数が無効です。"
+
+["subliminal.error.usage_detail"]
+hash = "sha256-5671387cb4e0471f36456ab58af2508e6bc4a063d29d26a0e8473704294e2e50"
+other = "{{.Command}} の引数が無効です: {{.Detail}}"
+
+["subliminal.error.field"]
+hash = "sha256-88455a94eca2fc92e9ea9ae37dbd0c305f409a7e3307b1636e0e2dec099ba4de"
+other = "--{{.Field}} の値が無効です。"
+
+["subliminal.hint.usage"]
+hash = "sha256-e75fbdc7f67ac4773e0909f2a42604509c3df39d7f22198d2065f562ae6c21e9"
+other = "指定可能なフラグと値を確認するには ncly describe {{.Command}} を実行してください。"
+
+["subliminal.hint.nul"]
+hash = "sha256-8a0290980002bfe2fa001dfd995198726d927769f4d958c554d490eb3024d3bb"
+other = "引数とフラグ値から NUL バイトを取り除いてください。"
+
+["subliminal.hint.integer"]
+hash = "sha256-024acdfdca07a1ec41f10c0c2fbdb9cd2a721224d5c55770a0e5e5f2266edf1a"
+other = "有効な整数値を指定してください。"
+
+["subliminal.hint.language"]
+hash = "sha256-7c4a196dc58bdd2d2eda64676bd25779f9d2fa6471161998ddcdf740f0879b14"
+other = "en、fr、pt-BR のような IETF 言語コードを指定してください。"
+
+["subliminal.hint.provider"]
+hash = "sha256-5c8bb1320b3531eed042419eb4623a75fd14e1d6870eb722076cd644a0f5fdda"
+other = "ncly describe subliminal download に記載された対応プロバイダーを選択してください。"
+
+["subliminal.hint.refiner"]
+hash = "sha256-542c0ce106524c550bdff1b075d5031347395bafe3069774c451f84b76bfb6c2"
+other = "ncly describe subliminal download に記載された対応メタデータ補完ツールを選択してください。"
+
+["subliminal.hint.age"]
+hash = "sha256-c99902bf5a21b4b70f6a942c611d8d3abca180a7c34eff207f76848d48ef47c3"
+other = "12h や 1w2d のように w、d、h の順で単位を指定してください。"
+
+["subliminal.hint.min_score"]
+hash = "sha256-83f56f482f48ee3cc7b0265d40865e07096abd60a5930dd273f398d526034783"
+other = "0 から 100 の整数を指定してください。"
+
+["subliminal.hint.max_workers"]
+hash = "sha256-35230ead81127a30fc18a668226619343a5901ade1d9fccf428f4247e4b695f2"
+other = "1 から 50 の整数を指定してください。"
+
+["subliminal.hint.categories"]
+hash = "sha256-a66583a8ec6dfd0c68758bfb72b3983ee27a956b80bb654aa409595df2482633"
+other = "hi、fo、n から重複なく選んだカンマ区切りリストを指定してください。"
+
+["subliminal.hint.subtitle_format"]
+hash = "sha256-d0bd845fb2a86ce35b1e8dd219357038a490f3d4700d2b5f876ec122d9e2d906"
+other = "srt、ass、ssa、microdvd、mpl2、tmp、vtt のいずれかを選択してください。"
+
+["subliminal.hint.language_format"]
+hash = "sha256-03568f28be85ec8499a2431bcd3e56d23e90a2f1bf8f786c83dd61099a5d7fab"
+other = "alpha2、alpha3、alpha3b、alpha3t、name のいずれかを選択してください。"
+
+["subliminal.hint.use_absolute_path"]
+hash = "sha256-28543126abb874324c8fcd6bef2202ed8554b4e036d1de5d2c98a413c0e018e3"
+other = "fallback、always、never のいずれかを選択してください。"
+
+["subliminal.hint.name"]
+hash = "sha256-d4636ca39f2a379deb0c1a51fdfe0a2f11eb40611b3754c339a09462898115ff"
+other = "固定の名前を 1 つ、または 1 つ以上の s/pattern/replacement/[gi] 置換を指定してください。"
+
+["subliminal.hint.logfile"]
+hash = "sha256-21b78ba290597bada76a9def7ead526ea72f2c1a3efe76be9ff4d6585ef27c31"
+other = "存在するディレクトリ内の通常ファイルパスを指定してください。"
+
+["subliminal.hint.logfile_alias"]
+hash = "sha256-a0509ca6500a04c3f26a727650ff5898179b297f36e01f93f67406a3f6b0a389"
+other = "入力動画や設定ファイルとは異なるログファイルパスを選択してください。"
+
+["subliminal.hint.logfile_level"]
+hash = "sha256-5e00cbdaa84115b14ff861dc1aac51c489d05f14c0aecb0d4edae3d3026d3cf8"
+other = "DEBUG、INFO、WARNING、ERROR、CRITICAL のいずれかを選択してください。"
+
+["subliminal.hint.metadata_provider"]
+hash = "sha256-d90666f8ecfd39884ec9b1811f6ba393c01edae27d79b736ac525aaba5969b62"
+other = "mediainfo、ffmpeg、mkvmerge、enzyme のいずれかを選択してください。"
+
+["subliminal.hint.url"]
+hash = "sha256-8cc3daf20408b2f0da1e054b6c2098dd535739fdefefeb81a7440afea11c4bf7"
+other = "http:// または https:// の URL を指定してください。"
+
+["subliminal.hint.non_negative"]
+hash = "sha256-6f53f4e66d6b60aa94bf6030d14eece2ce671e96b9dc02dbb1f0031e2e068ed8"
+other = "0 以上の整数を指定してください。"
+
+["subliminal.hint.timeout"]
+hash = "sha256-262c97bbc041de18d4c097a05ea45b4a1ea0dc0b2ca10abd847a5402f5717a32"
+other = "90s や 5m のように 1h 以下の正の時間を指定してください。"
+
+["subliminal.hint.cache_dir"]
+hash = "sha256-d8f123359574f031e72f3a81eb6044c79d462d17f1f8bcbbf08ff51bfab39783"
+other = "親ディレクトリが存在する書き込み可能なディレクトリパスを指定してください。"
+
+["subliminal.hint.cache_symlink"]
+hash = "sha256-dd758e4a0c283259905ca168edc3e867fd79a78c025e8cd0223287fa48889778"
+other = "実行前にキャッシュディレクトリからシンボリックリンクの subliminal.dbm エントリを削除してください。"
+
+["subliminal.hint.paths"]
+hash = "sha256-d4628a6eb2985432a5f63cf6284459eec8f8783cc4caf8120546edc52e7b11c2"
+other = "1 件以上の動画ファイル、存在するディレクトリ、または動画名を指定してください。"
+
+["subliminal.hint.broken_symlink"]
+hash = "sha256-b9a25fa4eb503733c4ff5623c76b79834b8a5f37f6be1594fe91cd6507cfa189"
+other = "subliminal を実行する前に壊れたシンボリックリンクを修正または削除してください。"
+
+["subliminal.hint.input_type"]
+hash = "sha256-2647a0571cc1813f7a1bff7016d9658a5876a72e6f43f88d7d636e7c019164d8"
+other = "通常ファイルまたはディレクトリのみを指定してください。"
+
+["subliminal.hint.symlink_alias"]
+hash = "sha256-55a7884d7ddc91ca990ea723bebe53163ba585d064fc3e684256b20a0ab85be7"
+other = "入力ファイルや設定ファイルを指している字幕ディレクトリ内のシンボリックリンクを削除してください。"
+
+["subliminal.error.invalid_language"]
+hash = "sha256-57477936bd0ae48a7cb592ae9674721fbbbda82f09c37f3db9f0f8c1ce85f615"
+other = "無効な字幕言語です: {{.Detail}}"
+
+["subliminal.hint.invalid_language"]
+hash = "sha256-84f7b9e9bc282e296abe8af588cddc42e0044227a62929b3bf77fcd48614f3fb"
+other = "en、fr、es、pt-BR のような有効な IETF 言語コードを指定してください。"
+
+["subliminal.error.invalid_encoding"]
+hash = "sha256-4e81ec82b6a48fc73f52f3c55b4a39dd9cb0db58f05821c319deaa0d9fb15808"
+other = "不明な字幕エンコーディングです: {{.Detail}}"
+
+["subliminal.hint.invalid_encoding"]
+hash = "sha256-9ea3a2dee7bcfe40852eb961251392bb2f7050eb0e056ea88bed3d0bb4007098"
+other = "utf-8 や latin-1 のような有効な Python コーデック名を指定するか、元のまま保持する場合は空文字列を指定してください。"
+
+["subliminal.error.config_invalid"]
+hash = "sha256-7029d83186f602f0a31f259a125cbcae6e95399e31c0de3de97a0d897e18d55c"
+other = "Subliminal の設定ファイルが無効です: {{.Detail}}"
+
+["subliminal.error.config_home_dir"]
+hash = "sha256-9e4ceddbaf116e9e3ef919588ccec770aec471cd7660ac09f9a79d71766f9aec"
+other = "Subliminal 設定 {{.Path}} のホームディレクトリを解決できませんでした: {{.Detail}}"
+
+["subliminal.error.config_not_found"]
+hash = "sha256-fee91ed287a4aebf1dd74ac70215b9bb12800c1257f8cc96b2123d5dc6c3fe9f"
+other = "Subliminal 設定ファイル {{.Path}} が存在しません。"
+
+["subliminal.error.config_permission"]
+hash = "sha256-3f2e850540281fb2d00e52d3cd165801efcade39717bb25c2d8d936208109c62"
+other = "Subliminal 設定ファイル {{.Path}} の読み取り権限がありません。"
+
+["subliminal.error.config_read_failed"]
+hash = "sha256-5d7119fff2ad1680b6a2633d63f6ff9dc7f50288a24cba0ba1f4e12ce61def09"
+other = "Subliminal 設定ファイル {{.Path}} を読み取れませんでした: {{.Detail}}"
+
+["subliminal.error.config_not_regular"]
+hash = "sha256-41b93f850f4457fdba68e9eb53ff571ca68114d5a5aabc3edb09d6f5304425cd"
+other = "Subliminal 設定パス {{.Path}} は通常ファイルである必要があります。"
+
+["subliminal.error.config_toml_invalid"]
+hash = "sha256-676173fd04bba9ca517df43c6af62641da440f591d41bf88c14d11acea11b22b"
+other = "Subliminal 設定ファイル {{.Path}} に無効な TOML が含まれています: {{.Detail}}"
+
+["subliminal.error.config_section_table"]
+hash = "sha256-3221d912e49a6ce5365f97a8556c9dd6ae06b7a575ca9c4c42ea1c526c2659ca"
+other = "Subliminal 設定 {{.Path}}: セクション {{.Key}} はテーブルである必要があります。"
+
+["subliminal.error.config_section_unsupported"]
+hash = "sha256-5dfd18b392279f08ea77cb0030772fc5fd6b6cb0f8112098078ecf5b9a4ada90"
+other = "Subliminal 設定 {{.Path}}: 未対応のセクション {{.Key}} です。"
+
+["subliminal.error.config_key_unsupported"]
+hash = "sha256-8eb0a8ac46db68b8184fac3104916f4cd8b747b2f4543356253e7a2cbf6f50c6"
+other = "Subliminal 設定 {{.Path}}: 未対応のキー {{.Key}} です。"
+
+["subliminal.error.config_key_string"]
+hash = "sha256-f6bd830c85ae9014a517af7c83d291ea7d43ef8a906873e30a8f067db6695206"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} は文字列である必要があります。"
+
+["subliminal.error.config_key_bool"]
+hash = "sha256-f1a17c2ae744257c16d648616f2a2b15e1d0bff1b32a5f78b131892caa1a7031"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} は真偽値である必要があります。"
+
+["subliminal.error.config_key_int"]
+hash = "sha256-2a8a19e3fbddf0c4456ca45db6f1767cc9c225f66ba1682ea5793ee32c3e39ac"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} は整数である必要があります。"
+
+["subliminal.error.config_key_string_list"]
+hash = "sha256-9c1a3db17de59d3aa69c779982490c684c2b69f291c741e57677a5cffd96d346"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} は文字列または文字列配列である必要があります。"
+
+["subliminal.error.config_key_string_entries"]
+hash = "sha256-a5b3e3e426aa512c1a4e03374aed30e1fd10958cedc5f44abd1e83dea62d7291"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} の各要素は文字列である必要があります。"
+
+["subliminal.error.config_key_invalid"]
+hash = "sha256-1584269603ba48eaefc0aa98c3b1895b91183a42b94e0782d89c6209d74a8eb4"
+other = "Subliminal 設定 {{.Path}}: {{.Key}} の値が無効です。"
+
+["subliminal.error.config_min_score_range"]
+hash = "sha256-3d93d5090f35c0f12732a7f1a8b4b019da8bf7d7840016264efca3750bb86742"
+other = "Subliminal 設定 {{.Path}}: download.min_score は 0 から 100 の範囲である必要があります。"
+
+["subliminal.error.config_max_workers_range"]
+hash = "sha256-ca9e1cba5ec9a6598ae0f3179c0b9b165bcf1b34938fc67bdbaeb28d3281dfb9"
+other = "Subliminal 設定 {{.Path}}: download.max_workers は 1 から 50 の範囲である必要があります。"
+
+["subliminal.error.config_verbose_non_negative"]
+hash = "sha256-8a007c07fcf873541c04fc099d3b59bddcb270dced67b79aca5604210965fe17"
+other = "Subliminal 設定 {{.Path}}: download.verbose は 0 以上である必要があります。"
+
+["subliminal.hint.config_invalid"]
+hash = "sha256-4f2d7d2b9dcd8186e97f246c55bd303feeb097474fe0299ef879c4e1ce6df794"
+other = "設定ファイルの TOML 構文、セクション名、およびキーを修正してください。"
+
+["subliminal.error.directory_not_found"]
+hash = "sha256-124b8e16816593792dd83438b8c67db53455406673f5496c35a2b0610eb3c168"
+other = "字幕の出力ディレクトリが存在しません: {{.Detail}}"
+
+["subliminal.hint.directory_not_found"]
+hash = "sha256-500fb321165e8fa5ad32b713c6fefb74d23bffb3c618adf53614ae09b048d90c"
+other = "先にディレクトリを作成するか、--directory で存在するディレクトリを指定してください。"
+
+["subliminal.error.video_error"]
+hash = "sha256-a914b5c81b78524e9d39e329517b647b03c963fe6e1bbd423a971794bf434495"
+other = "Subliminal が {{.Path}} を処理できませんでした。"
+
+["subliminal.hint.video_error"]
+hash = "sha256-84eb3c18d0ae00afd372ee7f02ad7f5f2dea884238d223f0518bdeae91de59b8"
+other = "対応している動画ファイルを使用するか、--name でより明確なタイトルを指定してください。"
+
+["subliminal.error.provider_failed"]
+hash = "sha256-372b27b5e8d8a874b74a8581f180b178cf109d93508770344b447d4f37e5d5e6"
+other = "字幕プロバイダーが失敗し、字幕を取得できませんでした: {{.Providers}}。"
+
+["subliminal.hint.provider_failed"]
+hash = "sha256-65a474e2bcb6bc244279b5d15c3b53e1d1db1003bbba6f9adae3e63862947436"
+other = "ネットワーク接続や --config 内の認証情報を確認するか、--provider で別のプロバイダーを試してください。"
+
+["subliminal.error.batch_failed"]
+hash = "sha256-10a1ad6b802843aa50a2c35f29ba0dd617dd19069c3b07504e95d3e834a8aebc"
+other = "字幕のダウンロード中に 1 件以上の動画パスが失敗しました。"
+
+["subliminal.hint.batch_failed"]
+hash = "sha256-08a611f207e1931e4f5be71110d7afdc15ffd8c0b36ad1da79513a1462989fde"
+other = "results 内の失敗した各項目を確認し、パスまたは --name の上書き設定を修正してください。"
+
+["subliminal.error.runtime"]
+hash = "sha256-f3579301d495592e6bb90b5a987f84fa9766a8ab1eba968dcb030f12957889be"
+other = "Subliminal の処理を完了できませんでした。"
+
+["subliminal.error.runtime_detail"]
+hash = "sha256-7037f75df4867d88a2006f1eb93c90c75eee7d310e8189b9db14918662836452"
+other = "Subliminal が失敗しました: {{.Detail}}"
+
+["subliminal.error.runtime_exit"]
+hash = "sha256-f84ff919799ad6247feb55d99e3476c2b11cd29250fe0d4b97b845ec93330ad7"
+other = "Subliminal が終了コード {{.Exit}} で終了しました。"
+
+["subliminal.error.runtime_preflight_cache"]
+hash = "sha256-1d12f95a10dc73152db789535f969a7c724f41c4a8b6a1597b129187b58ea7c0"
+other = "事前検証用の一時キャッシュディレクトリを作成できませんでした。"
+
+["subliminal.error.runtime_start"]
+hash = "sha256-2bfdaad20ccec66a5f57e81b6d9d6cf6130aa5804d04ff06552cb0d04bac356e"
+other = "subliminal を起動できませんでした。"
+
+["subliminal.error.runtime_timeout"]
+hash = "sha256-87a2d4a6ad9992a4a71e19776d7da0ce73e6dd97c683f629a76887bf219fac96"
+other = "Subliminal がタイムアウトしました。"
+
+["subliminal.error.runtime_stdout_limit"]
+hash = "sha256-1e7a14bd7a18dc802647c4a495590f409b8b935c72adb659474eec3e3767e0c0"
+other = "Subliminal の stdout が上限サイズを超えました。"
+
+["subliminal.error.runtime_default_cache_dir"]
+hash = "sha256-60c9836efd8dde020972ab27eba4f44e2c4346f8bfa7710d63ec7e8f31e702c8"
+other = "デフォルトの subliminal キャッシュディレクトリを特定できません。"
+
+["subliminal.error.runtime_cache_remains"]
+hash = "sha256-5c2b89af91ee1ae2af7951cbb845075100d306b8e5a752b05e04256174d01ea3"
+other = "クリア後も subliminal キャッシュファイルが残っています。"
+
+["subliminal.error.runtime_cache_inspect"]
+hash = "sha256-a689558922d68f474db3414174a3fe48eb6547c013e81103273b0f14b4835cc9"
+other = "subliminal キャッシュファイルを調査できません。"
+
+["subliminal.error.runtime_cache_read_after"]
+hash = "sha256-47af26593689097c62b675685f919433b480819aaa93137f661c1cec264306e8"
+other = "クリア後の subliminal キャッシュディレクトリを読み取れません。"
+
+["subliminal.error.runtime_cache_leftover_inspect"]
+hash = "sha256-3a806e27ac377fa05580beb6e55d5494eb2781bf14957415f21fd305b26c55f6"
+other = "残存する subliminal キャッシュファイルを調査できません。"
+
+["subliminal.error.runtime_cache_non_regular"]
+hash = "sha256-56599a473e2f0bf0aad863e2f75ee4d82d8c4769d91f19ee2487fcdf7190854b"
+other = "通常ファイルでない subliminal キャッシュエントリの削除を拒否しました。"
+
+["subliminal.error.runtime_cache_remove"]
+hash = "sha256-e2b4d2fea057b5d1fea6cbfb4df72cc7f8b38797a1d5153cdcf319f656be113c"
+other = "残存する subliminal キャッシュファイルを削除できませんでした。"
+
+["subliminal.error.runtime_cache_output"]
+hash = "sha256-54a258429e9dbefa31e402979e6e3d0014a8904a27a6ca5e1d3515729b60ab00"
+other = "Subliminal がキャッシュクリアで予期しない出力を返しました。"
+
+["subliminal.error.runtime_collection_summary"]
+hash = "sha256-b6cfb2470d397301ac691cfa165d736d203adb7cf70d47dbcafd8da4ac4df7b8"
+other = "Subliminal の出力に収集サマリーが含まれていませんでした。"
+
+["subliminal.error.runtime_subtitle_before_video"]
+hash = "sha256-40eea6a46f20ef5540977b78fd1812a189efbdaf92a48ca38d8d520e10ceb3be"
+other = "Subliminal が動画ヘッダーより前に字幕行を出力しました。"
+
+["subliminal.error.runtime_unexpected_download"]
+hash = "sha256-855b554cadb6cc9ca6e738ba5b21f892df2aee534f4c00143d04bfa24f5399e0"
+other = "Subliminal がダウンロードで予期しない出力を返しました: {{.Detail}}"
+
+["subliminal.error.runtime_no_saved_subtitle"]
+hash = "sha256-2803f8bf8692ff13c53163c69c1137ee5cb6366e0f78007a36330268270c43e2"
+other = "Subliminal はダウンロード完了を報告しましたが、字幕ファイルがディスクに保存されませんでした。"
+
+["subliminal.hint.runtime"]
+hash = "sha256-63a1354d3225ceceeb9bb79aa64037b43c390ad1c58788b31d804b52694b995e"
+other = "入力、ネットワーク接続、設定ファイルを確認するか、download 時に --logfile を指定して subliminal のログを記録してください。"

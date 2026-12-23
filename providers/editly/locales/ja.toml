@@ -1,0 +1,455 @@
+["editly.summary"]
+hash = "sha256-7e594645198c7c16959ecc8415466abde926e3f25d8643f4de2cb62efdc4f528"
+other = "editly で動画やアニメーション GIF を合成およびレンダリングする"
+
+["editly.command.compose"]
+hash = "sha256-490e688d47dc0adfa24c2f10706426c912047c6db34499d6c2901d6354a4d605"
+other = "動画、画像、タイトルクリップから動画または GIF を作成する"
+
+["editly.command.render"]
+hash = "sha256-d2db5c1a3cf8c58f664f84d73ebe89802f69402cd1aceab67968cdb03aa74edf"
+other = "JSON または JSON5 の編集仕様から動画または GIF をレンダリングする"
+
+["editly.command.status"]
+hash = "sha256-6903c087ff8a2d70f3fe14bb2927c3ef87bf7285c674894d0a87535ee824c8d9"
+other = "editly 用の Linux ディスプレイとヘッドレス xvfb-run の準備状態をチェックする"
+
+["editly.arg.clip"]
+hash = "sha256-28d6a64252bb544b70cc3ada592abb0c5534627adfd4c81a8e7c7be5fa092dd9"
+other = "動画パス、画像パス、title:<text> 画面、またはリモート画像 URL"
+
+["editly.arg.spec"]
+hash = "sha256-8e6daa5a091dd03dbdba68a9c618cf58046c8a140a97b32e2ef590f101c1b3ce"
+other = "JSON または JSON5 の editly 仕様ファイルのパス"
+
+["editly.flag.output"]
+hash = "sha256-ba8da360a27b43940e0fa09e601ddc8bf3a908e9d6a4bc514160d29bb6bab386"
+other = "出力動画または GIF のパス (デフォルト: ./editly-out.mp4)"
+
+["editly.flag.render_output"]
+hash = "sha256-b73e53b34ab9e99c7c98489dbd064832a32a0c81ff436438666cad6496620338"
+other = "仕様の outPath を対象の動画または GIF ファイルで上書きする"
+
+["editly.flag.force"]
+hash = "sha256-567a0f9d7cabf8f501649c6bed40ea5e726bcf31187fbee4ca4e96f30b6bd6cf"
+other = "確認なしで既存の出力ファイルを上書きする"
+
+["editly.flag.transition_name"]
+hash = "sha256-878192bd72b227886081a656a069429ceb5236ecb000779ae5d795d77bcbe254"
+other = "クリップ間のデフォルトのトランジションシェーダー名 (例: fade、random)"
+
+["editly.flag.transition_duration"]
+hash = "sha256-c89b765b771e8fbee461b9cff0b65233c3928d7da58143f3cd2e26a141f8666c"
+other = "デフォルトのトランジション重なり時間 (秒、0 より大きい値)"
+
+["editly.flag.clip_duration"]
+hash = "sha256-8317e967f00f3df59ec35de56a2d99b810e1da12737470346342b98b68037d47"
+other = "画像およびタイトル画面のデフォルトクリップ長 (秒)"
+
+["editly.flag.width"]
+hash = "sha256-154b690a50e91f0e2a6d6e44a78a2975d89d8f32d1cfbab2e0cccff66f2ead23"
+other = "出力動画の幅 (ピクセル)"
+
+["editly.flag.height"]
+hash = "sha256-47baa6e1975e2b0fccebcd86a2eca9482e2b943c014a5fd8bc9aa76fda740a6d"
+other = "出力動画の高さ (ピクセル)"
+
+["editly.flag.fps"]
+hash = "sha256-d838e40da45c1e48ef774ff6916a8739774a697f5ce19286d2009c7b537e2945"
+other = "出力フレームレート (fps)"
+
+["editly.flag.font_path"]
+hash = "sha256-ca02c2e55fa652a9425805cb56934dea7c0bfc78cd0d09181c4ef8ccf60f799f"
+other = "テキストレイヤー用のデフォルト TrueType フォントファイル (.ttf)"
+
+["editly.flag.audio_file_path"]
+hash = "sha256-4b7f98aff67ea09237028f5dba3f0d7a76f5581d1c20e9142b571cf7426c65c9"
+other = "BGM 音声トラックのパスまたは URL"
+
+["editly.flag.loop_audio"]
+hash = "sha256-42969e24fb6b878f4ed71c24897af6f07b0e21944372a9611373fac1e28d78dc"
+other = "BGM 音声トラックが動画より短い場合にループ再生する"
+
+["editly.flag.keep_source_audio"]
+hash = "sha256-929e76cccd1f68788d7943108749e2d94e9ebddd6fa0ae51ac4edc5713f3d3a7"
+other = "入力動画クリップの音声トラックを保持する"
+
+["editly.flag.output_volume"]
+hash = "sha256-9e81e6343a703c8119c217e908aa3240c782a4f5d52823daecd09df314ff5a85"
+other = "ミックス後の音声出力音量を倍率または dB 値で調整する"
+
+["editly.flag.allow_remote_requests"]
+hash = "sha256-314a8072062bc008349897a2b07b750309ebe57f499575ad899705a115f298d1"
+other = "クリップと仕様内で http および https のメディア URL を許可する"
+
+["editly.flag.fast"]
+hash = "sha256-64b4196b15f4e93db14de11d6681792a3366329825b0f5c8f91c373c10243ab2"
+other = "高速な低解像度 15fps プレビューをレンダリングする"
+
+["editly.flag.editly_verbose"]
+hash = "sha256-f7233d056eb498c3be1eb8992dc45660ace01718af9725c92b29c7e4f0d7f5f2"
+other = "詳細な editly レンダリングログを結果に含める"
+
+["editly.flag.timeout"]
+hash = "sha256-86fa8b1f5968b808591200436fc58efb0598d702887013a84c8b6fb93a37a5e9"
+other = "レンダリングの最大実行時間 (例: 30s、5m)"
+
+["editly.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "既存の出力ファイルを上書きしますか？"
+
+["editly.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "出力"
+
+["editly.confirm.resolved_output"]
+hash = "sha256-ed6fa0a27c3a389a9c2f9485ae51fe1be0653f312c4c20c0a27ab11cf5c7a4df"
+other = "リンク先"
+
+["editly.confirm.required"]
+hash = "sha256-bb8df4850b6281e1e554245a196bc41c10085265205eabb8a07634b1ef1dc05a"
+other = "出力ファイルがすでに存在するため、上書きするには確認が必要です。"
+
+["editly.confirm.declined"]
+hash = "sha256-cf312d50bf2ab3f09ea79ee6f2a539aac02d73d13180c19e105b56746774e01b"
+other = "上書きがキャンセルされたため、出力ファイルは変更されませんでした。"
+
+["editly.confirm.hint"]
+hash = "sha256-94ee1317f55887af394227a93a7879ce45cf0217e345bb93164ffc05b5a143a7"
+other = "既存のファイルを上書きするには --force を付けて再実行するか、別の --output パスを選択してください。"
+
+["editly.pending.execute"]
+hash = "sha256-d2cdd2bdd95ca1c81a6e72f100a0b0457a082a80163d326e2e305a1dcf682f5f"
+other = "--dry-run なしで実行すると editly が出力ファイルをレンダリングします。"
+
+["editly.pending.confirm"]
+hash = "sha256-4e30e048b8afe08ebe523bf76e81e939cab0fad7ca1a8e2fafc2f1133743540f"
+other = "--force を指定しない場合は上書き確認が必要になります。"
+
+["editly.pending.remote"]
+hash = "sha256-b9070907277dc925c63883681fc2e76b99f71efc887c357257125e433d2f79c4"
+other = "実行時にリモートメディア URL をネットワーク経由で取得します。"
+
+["editly.text.planned"]
+hash = "sha256-4d9c48da7bbc0e78fff775b43fed5d67628097bd28ebff28ee0ea22bc491c12f"
+other = "{{.Path}} ({{.Format}}) を出力する予定です。"
+
+["editly.text.rendered"]
+hash = "sha256-cb77e93fece01bd044a0838cdb44322be4c6d32aa886457e68d2f3d104fddd7d"
+other = "{{.Path}} をレンダリングしました ({{.Width}}x{{.Height}}、{{.FPS}} fps、{{.Size}}バイト)。"
+
+["editly.status.pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "正常"
+
+["editly.status.fail"]
+hash = "sha256-3f8b995f5e2d5dbf45320adfd08d9f907a0c3965753e25e658536bc2184f51a4"
+other = "失敗"
+
+["editly.status.display_non_linux"]
+hash = "sha256-fb604450b11a4a33a01a09ef321fff80745c87e8e5cbe754032bbbd2247bad43"
+other = "このプラットフォームではヘッドレス X ディスプレイラッパーは不要です。"
+
+["editly.status.display_set"]
+hash = "sha256-66b876abbd9b3ae3b3cbd73186f2c1e6cf2a6e2cc3c3c75455b6d78ed9412ee3"
+other = "DISPLAY に X ディスプレイが設定されています。"
+
+["editly.status.xvfb_found"]
+hash = "sha256-aaf91f49d997b26608b4773dc87bf33a0f1323e2f41e7965ab7996231f07f0ef"
+other = "ヘッドレスディスプレイラッパー xvfb-run が利用可能です。"
+
+["editly.status.xvfb_missing"]
+hash = "sha256-a745029780dff3036e607dabbc0a3fbc3f10327a01ff451d80c6a83ce6976feb"
+other = "DISPLAY が未設定で、PATH に xvfb-run が見つかりません。"
+
+["editly.error.prerequisite"]
+hash = "sha256-74d7c30e1b161c8868bf824cd2fd3746f43e575c3935e5fd211924c1e5229a45"
+other = "必要なプログラム {{.Program}} が見つからないか、バージョン {{.Version}} 未満です。"
+
+["editly.hint.prerequisite"]
+hash = "sha256-450ededc73c6852388a4cb13260c591a9df039ca1a8b2d21961fefab55b8e999"
+other = "{{.Program}} {{.Version}} 以降をインストールし (例: pnpm add -g editly)、PATH に追加してください。"
+
+["editly.hint.xvfb"]
+hash = "sha256-7efec225c872002e0a62a7e213f3d068044d78f475d29c83bf3248bfe338f1c9"
+other = "DISPLAY を設定するか、xvfb-run をインストールしてください (例: sudo pacman -S xorg-server-xvfb または sudo apt install -y xvfb)。"
+
+["editly.error.file"]
+hash = "sha256-8e3323035da176623b26b3b594eeace8159fd9719dc45781cf10f92fe3243715"
+other = "入力ファイル {{.Path}} が存在しません。"
+
+["editly.error.file_unknown"]
+hash = "sha256-362b173e56ff2124a92bb9d9d7158ee2eee698d29915c236fc7e40a810dc4b52"
+other = "editly が参照している入力ファイルが存在しません。"
+
+["editly.hint.file"]
+hash = "sha256-6ce3a8dff784e6c6b7014074f96b12887871ac0c99868bd3983ecd494945561e"
+other = "パスを確認し、ファイルが存在することを確かめてから再試行してください。"
+
+["editly.error.spec"]
+hash = "sha256-fe63292d33301242f3c05fde964cf9f38c3249f2dca42884543f2d4adab87ddb"
+other = "editly の仕様が無効です: {{.Detail}}"
+
+["editly.error.spec_json5_syntax"]
+hash = "sha256-b03c8b712710709764069b171c6cf63789fc39e9a166f971b3013c4846446709"
+other = "editly の仕様に無効な JSON5 構文があります。"
+
+["editly.error.spec_json5_decode"]
+hash = "sha256-b87192c094ef661551eaaa3b8680a76a8062337211b65ff1ae7d838cbb805a1f"
+other = "editly の仕様をデコードできませんでした: {{.Detail}}"
+
+["editly.error.spec_json5_trailing"]
+hash = "sha256-19bfecb2c1e0ac05397861988258e832aa6f9a3460ca764821e286905702d914"
+other = "editly の仕様に予期しない末尾トークンが含まれています。"
+
+["editly.error.spec_root_object"]
+hash = "sha256-dc64b9c8337655f9c15781cd3457abd55ac6e1023dac3ba3d0ffaaccbabb8301"
+other = "editly の仕様のルートは JSON オブジェクトである必要があります。"
+
+["editly.error.spec_too_large"]
+hash = "sha256-6000d4a954c9b610e9b4f150cae4c066dafdaff66b36feb0e7b84324a0fd604e"
+other = "editly の仕様が最大サイズ 4 MiB を超えています。"
+
+["editly.error.spec_field_string"]
+hash = "sha256-c3945641a08ae5a672ea9bd99e4d40eaaaf4422e3819e51e0ed2fde3843d03cb"
+other = "editly の仕様のフィールド {{.Field}} は空でない文字列である必要があります。"
+
+["editly.error.spec_field_bool"]
+hash = "sha256-ebc7b206e44f08792df0de4ec2d58f7a59644a9542450467b860b01dd3fa8941"
+other = "editly の仕様のフィールド {{.Field}} は真偽値である必要があります。"
+
+["editly.error.spec_field_positive"]
+hash = "sha256-aa982051e5c0e7dc20e2407ee34694b55173bbc45b38434a91052006abf755b9"
+other = "editly の仕様のフィールド {{.Field}} は正の数値である必要があります。"
+
+["editly.error.spec_field_non_negative"]
+hash = "sha256-c8b23fc126db7a85986cfe6e4b28c0d6afe24e1a8eebeffbfa2a2d87072d20a8"
+other = "editly の仕様のフィールド {{.Field}} は有限の 0 以上の数値である必要があります。"
+
+["editly.error.spec_field_volume"]
+hash = "sha256-5a82c354d8fe6fb19c85e12affd1c2a8ae1adbd9ccca7ade78a0ae6be8b286ff"
+other = "editly の仕様のフィールド {{.Field}} は 0 以上の数値またはデシベル音量文字列である必要があります。"
+
+["editly.error.spec_field_object"]
+hash = "sha256-d0d3ad089079b22d80434b9a0f8581175fa0b08181535864d302be6a09451b2b"
+other = "editly の仕様のフィールド {{.Field}} はオブジェクトである必要があります。"
+
+["editly.error.spec_field_array"]
+hash = "sha256-98610a21df98a6c9477b98327d3abd22bf50707e108c855fc5f7496f63d739e6"
+other = "editly の仕様のフィールド {{.Field}} は配列である必要があります。"
+
+["editly.error.spec_layer_type_entry_object"]
+hash = "sha256-f27dd1e9e61aa45cd157b5eadb0b3ddc385cdd93ac262ec3e127ee2718dc6e91"
+other = "editly の仕様の defaults.layerType の各エントリはオブジェクトである必要があります。"
+
+["editly.error.spec_func_unsupported"]
+hash = "sha256-c2eb13b9ed4f745b0a89b6b93967f548c2adb0eba6304dc50467767e1be9861c"
+other = "CLI の JSON5 仕様ではカスタム JavaScript func レイヤーに対応していません。"
+
+["editly.error.spec_canvas_unsupported"]
+hash = "sha256-e2039a4beb0d2515c8f8cd8f0c60a15877a6d84b46498149120988c47e9d7cdc"
+other = "canvas および fabric レイヤーには CLI の JSON5 で未対応の JavaScript 関数が必要です。"
+
+["editly.error.spec_clips_empty"]
+hash = "sha256-513e3e56a7c850fe5359cda1400902d52d1badaf02eba2bfb5896be65b14576a"
+other = "editly の仕様には空でない clips 配列が必要です。"
+
+["editly.error.spec_clip_layers_empty"]
+hash = "sha256-f17ad532f05980f8466deb987048d26e327faf89c4e8984146652fd2dfbb84d3"
+other = "各クリップには 1 つ以上のレイヤーが必要です。"
+
+["editly.error.spec_clip_layers_type"]
+hash = "sha256-eb79f71965df915dffde89dc2b6dcb24fd729459020b6d0ebf24f8adcb2190f2"
+other = "クリップの layers はオブジェクトまたはオブジェクト配列である必要があります。"
+
+["editly.error.spec_layer_type_empty"]
+hash = "sha256-2a080b9cb7e59335c18c4a24eb48f8c063b877c1bd1aa77ba20456e4ede00acb"
+other = "すべてのレイヤーで空でない文字列の type を宣言する必要があります。"
+
+["editly.error.spec_layer_type_unsupported"]
+hash = "sha256-237490c3b4c40d7c7cb3a58f8a2341ebcf237fa3874a8256c39b0637f77d03b0"
+other = "未対応の editly レイヤー種別 {{.Layer}} です。"
+
+["editly.error.spec_layer_field_required"]
+hash = "sha256-b30ba3cfff603f9b20898713b79bfc37a43b02d9baf3a5f6c2299e9cd21a16d0"
+other = "editly の {{.Layer}} レイヤーには空でない {{.Field}} が必要です。"
+
+["editly.error.spec_local_path"]
+hash = "sha256-f86d6325b1cd0308d65ce0f6fc3280121032fa1cbc20e09e7ea6836d6a57f137"
+other = "editly の仕様のフィールド {{.Field}} は空でないローカルファイルパスである必要があります。"
+
+["editly.error.spec_transition_name_invalid"]
+hash = "sha256-c827f394f94486acc6cd27a5e53739d63aa00ef569b0693883f47419ed80044c"
+other = "editly の仕様のトランジション名が無効です。"
+
+["editly.error.spec_transition_easing"]
+hash = "sha256-122e80cd47270e476c9bc8867f8e11715cc41c53667f8f98f2018d5834e519f4"
+other = "トランジションのイージングは null または easeOutExpo である必要があります。"
+
+["editly.error.spec_transition_curve"]
+hash = "sha256-5966e01a65dccecb13a6215fbe69cdf8e454038d44d0c0603fa8187c6c0dc525"
+other = "トランジションの {{.Field}} には単純なカーブ名を指定する必要があります。"
+
+["editly.error.spec_cut_order"]
+hash = "sha256-818eda0194c28902b231cb7e6838d8d28f3c14f12486ded6fa5c9ef17448cc17"
+other = "cutFrom は cutTo より小さい値である必要があります。"
+
+["editly.error.spec_track_loop"]
+hash = "sha256-98c85562bc2401125bb114aa0907ef44b19fc2578844af76f529801f7b536ce7"
+other = "トラックの loop は false または -1 以上の整数である必要があります。"
+
+["editly.hint.spec"]
+hash = "sha256-65af28abc0fc0a4afaaee0b1d033d11ad72180c615cf4cd9f61225402d433bbb"
+other = "仕様ファイルの JSON5 構文、clips 配列、またはレイヤーフィールドを修正してください。"
+
+["editly.hint.spec_func"]
+hash = "sha256-fe15475157257653f1353a43bd0af0afd4bcb32667b86df86ad24d4d1a0c4323"
+other = "JSON5 仕様から canvas、fabric、func レイヤーを削除してください。editly CLI は宣言的レイヤーのみをレンダリングします。"
+
+["editly.error.clip"]
+hash = "sha256-d63594feaec9ed029fc57f99e1e9f3bfb2d69b0c194896fbb92cd4fac1793a10"
+other = "クリップファイルが破損しているか、未対応のメディア形式です: {{.Detail}}"
+
+["editly.hint.clip"]
+hash = "sha256-775781bf6f81ad0a333d9a50f7796fd13d882c2309821cdfcc77e659947cd666"
+other = "有効な動画ファイル、画像ファイル、または title:<text> クリップを指定してください。"
+
+["editly.error.transition"]
+hash = "sha256-3061fdebccd389ba98556cc86f10a292c1a9f3d46f16a694fb34554820e6955d"
+other = "トランジション名が不明または無効です。"
+
+["editly.hint.transition"]
+hash = "sha256-4b6fa58c0b0b252645cd9537c3dd6dd3e362dada68d28688d0da7296109a6b7e"
+other = "fade、crosswarp、directional-left、dummy、random などの対応している gl-transitions 名を選択してください。"
+
+["editly.error.remote"]
+hash = "sha256-690e5aa44966f78cdd4d6dee883e490655567951f281084fd752ccb861cb27bf"
+other = "リモートメディア URL を使用するには --allow-remote-requests が必要です。"
+
+["editly.hint.remote"]
+hash = "sha256-87700f8f4ce94ed9b669607e37b0b28fb6ca92e55f22f20b209712c627cf98e8"
+other = "http および https のメディアダウンロードを許可するには --allow-remote-requests を指定するか、ローカルファイルを使用してください。"
+
+["editly.error.display"]
+hash = "sha256-c766a856b19114949c3e2b67674bdfb9988d06db87a647ee4542a14eb1d6a23b"
+other = "editly が現在のディスプレイで WebGL コンテキストを開けませんでした。"
+
+["editly.hint.display"]
+hash = "sha256-a2716003996ef6450532278c35443fde040b4bd5b9bcd12a8d5ccedff369cf98"
+other = "正常に動作する X ディスプレイ内で実行するか、xvfb-run が使われるよう無効な DISPLAY を解除するか、Xvfb と Mesa GL ライブラリをインストールしてください。"
+
+["editly.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "{{.Command}} の引数が無効です。"
+
+["editly.error.usage_detail"]
+hash = "sha256-19856355b8295dd22b331fb25ff0d6cd77921925e1b7aed86ebfd7c77fa1c0eb"
+other = "入力が無効です: {{.Detail}}"
+
+["editly.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} の値が無効です。"
+
+["editly.hint.usage"]
+hash = "sha256-87d9483cf2f3fcf89b0c32d521fcceab4a0f6b56da6bd87dba271c4ecf2dd575"
+other = "指定可能な引数とフラグを確認するには `ncly describe {{.Command}}` を実行してください。"
+
+["editly.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "{{.Field}} に値を指定してください。"
+
+["editly.hint.nul"]
+hash = "sha256-8a0290980002bfe2fa001dfd995198726d927769f4d958c554d490eb3024d3bb"
+other = "引数とフラグ値から NUL バイトを取り除いてください。"
+
+["editly.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "{{.Field}} には整数を指定してください。"
+
+["editly.hint.number"]
+hash = "sha256-7840d8940cabb2dfdda7c0b4c5ae1857dea39569c39fd01f3023b39ce61a682f"
+other = "{{.Field}} には有限の数値を指定してください。"
+
+["editly.hint.positive_integer"]
+hash = "sha256-5c339419c70da89dfaf8062c1d258a89723c78ddd4ffe6adec6ba8e8d7ab5beb"
+other = "{{.Field}} には 0 より大きい整数を指定してください。"
+
+["editly.hint.positive_number"]
+hash = "sha256-232dda12976a9a7e5685d376be52595ea312d7b5f0ac16913c74887d462beea2"
+other = "{{.Field}} には 0 より大きい数値を指定してください。"
+
+["editly.hint.transition_duration"]
+hash = "sha256-bdd3dffba8a32258ce21baa90571a9d0a1eb4c4fc5e464e453db99def9ddcfd2"
+other = "--transition-duration には 0 より大きい数値を指定してください。トランジションを無効にするには JSON5 仕様で transition: null を設定してください。"
+
+["editly.hint.transition_name"]
+hash = "sha256-cff77a42129e8039460b68f4ef2be402f7518a4d9060af0e442fad5feca72e3f"
+other = "先頭にハイフンがなく前後に空白を含まない空でないトランジション名を指定してください。"
+
+["editly.hint.output_volume"]
+hash = "sha256-bca140a36b3d060a186cb82bad2b9f7af923bb8776c39b8efe04c30389f3ca66"
+other = "0 以上の数値 (例: 0.5) またはデシベル値 (例: -6dB) を指定してください。"
+
+["editly.hint.timeout"]
+hash = "sha256-da61375aa8d76cdb8001627025a90cb20550645ab8294d9d0fb11dcdbcdb91b7"
+other = "30m 以下の正の Go 時間指定または秒数を指定してください (例: 90s、5m)。"
+
+["editly.hint.regular"]
+hash = "sha256-a1ee74e8683a7f097702787cbd1ec98fe0cc9430a71454e2e8da0ddd3bb7f264"
+other = "{{.Field}} には存在するローカル通常ファイルのパスを指定してください。"
+
+["editly.hint.output_file"]
+hash = "sha256-7608d0c1c2f84119f1df8c927ecb55c9ab74f80e2d706b84efe6e317ff18ff82"
+other = "--output にはディレクトリや '-' ではなく、ローカル通常ファイルのパスを指定してください。"
+
+["editly.hint.output_directory"]
+hash = "sha256-82937e9bbeba532e0c2b4ae36b729b6242e91306c82b177b4dc131b3496fa812"
+other = "--output の親ディレクトリが存在し、壊れたシンボリックリンクのループがないことを確認してください。"
+
+["editly.hint.output_extension"]
+hash = "sha256-d29ffbe3408fb9a9f1ad2b9bbb79545ee0b7b607d3a349f19cb2d438408cfcc8"
+other = "対応している単一ファイル拡張子 (.mp4、.m4v、.mov、.mkv、.gif、または .avi) を使用してください。"
+
+["editly.hint.distinct_input_output"]
+hash = "sha256-8ab9bde506700692dc7c5a8db0e1129ca2a317ee406dee798212ac319f7162b9"
+other = "すべての入力クリップ、音声、フォント、シェーダー、仕様ファイルとは異なる --output パスを指定してください。"
+
+["editly.hint.use_render"]
+hash = "sha256-8fe71c598d37ba71f042ebddefd3761d1da0cee063f1fbd05f05be5c8503e015"
+other = "JSON または JSON5 の編集仕様をレンダリングするには `ncly editly render <spec>` を実行してください。"
+
+["editly.hint.title_text"]
+hash = "sha256-3785c80751c918c850d2f7cdc71cf906fedf59262dda448153583b49b855cca6"
+other = "title:'My video' のように、title: の後に空でない 1 行のテキストを指定してください。"
+
+["editly.hint.remote_image"]
+hash = "sha256-64198dde3f7b8db68b8d56a893f2d9b1777a74c27416d3b63c6934db07247550"
+other = "小文字の .jpg、.jpeg、.png、.webp、.gif、または .svg で終わる http または https URL を使用するか、JSON5 仕様からレンダリングしてください。"
+
+["editly.hint.spec_forbidden_bin"]
+hash = "sha256-eea9b17f8cbe12609139560282ff50787b80121cafd21fd7fd4fcf0d7515c26a"
+other = "仕様から ffmpegPath と ffprobePath を削除してください。editly は PATH 上の ffmpeg と ffprobe を使用します。"
+
+["editly.hint.spec_forbidden_args"]
+hash = "sha256-dd13f3be87a38ae24b4854677038692469b9a9cc8ddf271f8c35a9ac4b4ef2b4"
+other = "仕様から customOutputArgs を削除してください。editly は管理された出力引数を使用します。"
+
+["editly.hint.spec_keep_tmp"]
+hash = "sha256-39ddb2ffe90cb31403406be2d3d86a136c9e2ef69a24e16ca0cf6331e417365c"
+other = "editly が作業ファイルをクリーンアップできるよう、keepTmp を削除するか false に設定してください。"
+
+["editly.error.runtime"]
+hash = "sha256-3b7c1e0584f4b684bbcf177bbdfed4bdc369190b9e7e5c164dd21ccd31db8985"
+other = "動画のレンダリング中に editly が失敗しました。"
+
+["editly.error.runtime_detail"]
+hash = "sha256-57018ff2a48de8c9b15cb8d58dda049931777aa6a52bb2a86eb0dd5d4ccf9e14"
+other = "動画のレンダリング中に editly が失敗しました: {{.Detail}}"
+
+["editly.hint.runtime"]
+hash = "sha256-67862c4fb30f17c58f7c6793b1f7b58ae2cdbb8a19525687cf8107cd72cfea67"
+other = "editly または ffmpeg のエラー行を含めるには --editly-verbose を付けて再実行してください。"
+
+["editly.hint.runtime_verbose"]
+hash = "sha256-44f90fe8ebf195eba8d2175b6e75d9ae2443cddbf61c61e15776a5ec17f6c9e1"
+other = "上記の editly または ffmpeg のエラーを確認し、入力とオプションを見直してください。"

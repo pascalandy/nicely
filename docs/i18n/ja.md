@@ -119,3 +119,35 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | sidecar | `サイドカーファイル` | Sibling subtitle or metadata file |
 | transcript | `文字起こし` | Speech-to-text transcript |
 | page | `ページ` | |
+
+## Additional terms
+
+These recurring terms were fixed during translation so core, SDK, and providers stay consistent.
+
+| English | `ja` | Note |
+|---|---|---|
+| pass | `正常` | Report status label; matches width of `警告` and `失敗` |
+| fail | `失敗` | Report status label |
+| pending | `保留` | Dry-run pending check label |
+| worker | `ワーカー` | Embedded script or background process |
+| folder | `フォルダー` | Keep long vowel `ー` consistent; distinct from `directory` |
+| directory | `ディレクトリ` | Used when English writes `directory` |
+| frontmatter | `フロントマター` | YAML metadata block in `SKILL.md` |
+| reasoning effort | `推論レベル` | Agent reasoning effort setting |
+| document | `文書` | PDF, PostScript, or JSON document |
+| decompress | `展開` | Verb: `展開する` |
+| encode | `エンコード` | Verb: `エンコードする` |
+| decode | `デコード` | Verb: `デコードする` |
+| mux | `多重化` | Verb: `多重化する`; `muxer` = `マクサー`, `demuxer` = `デマクサー` |
+| filtergraph | `フィルターグラフ` | |
+| bitstream filter | `ビットストリームフィルター` | |
+| pixel format | `ピクセルフォーマット` | |
+| sample format | `サンプルフォーマット` | |
+| channel layout | `チャンネルレイアウト` | |
+| keyframe | `キーフレーム` | |
+| passthrough | `パススルー` | |
+| deinterlace | `インターレース解除` | |
+| hardware acceleration | `ハードウェアアクセラレーション` | |
+| linearization | `リニアライズ` | PDF progressive web viewing |
+| cross-reference | `相互参照` | PDF xref table or stream |
+| refiner | `メタデータ補完ツール` | Subliminal metadata refiner |

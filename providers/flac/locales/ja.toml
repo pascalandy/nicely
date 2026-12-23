@@ -1,0 +1,143 @@
+["flac.summary"]
+hash = "sha256-910725fd2efcfa5624f7e68a4a3db0da3a8ec711e8bb5b282384747325cd1480"
+other = "ローカルの FLAC 音声ファイルをエンコード、デコード、検証、解析する"
+
+["flac.command.encode"]
+hash = "sha256-0b3435a79cf6476c411f145ab051988064f88856d636f7e79fbbc04bba9f7e3f"
+other = "入力を変更せずにローカルの WAV、AIFF、または FLAC 音声ファイル 1 件を FLAC にエンコードする"
+
+["flac.command.decode"]
+hash = "sha256-2a87a8586e7082234c6dd0d8cfee6e42df13ef67712e6d4d5f5816a591f2f793"
+other = "入力を変更せずにローカルの FLAC ファイル 1 件を WAV にデコードする"
+
+["flac.command.test"]
+hash = "sha256-5d359eeaf43f4b41920214e43a98bd7be5cc47e20ad6db023e2f4cbd1aabecc9"
+other = "ローカルの FLAC ファイルのストリーム整合性と MD5 署名を検証する"
+
+["flac.command.analyze"]
+hash = "sha256-d89cd35da9f062d3e319630e68b41ad2143c0867d5e5f1713fa6a3a4387ca1db"
+other = "ローカルの FLAC ファイル 1 件のフレーム単位のテキスト解析レポートを出力する"
+
+["flac.arg.audio_input"]
+hash = "sha256-c0f67498b97796d85901bf11e6daaa2e12ad273f7dd0ba04e18f13b42744f302"
+other = "読み取るローカルの WAV、AIFF、または FLAC 通常ファイルのパス"
+
+["flac.arg.flac_input"]
+hash = "sha256-d719b534bdf10806a4f588cd036dac1519017da36d25823ad0d7065b89abdfc8"
+other = "ローカルの FLAC 通常ファイルのパス"
+
+["flac.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "新規作成または置き換えるローカル出力ファイルのパス"
+
+["flac.flag.level"]
+hash = "sha256-8b97d9902c0d6318cab5ec7423bdced2af443589d9c1ee40430fb76649e19090"
+other = "圧縮レベル (0: 最速〜8: 最小)"
+
+["flac.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "確認なしで既存の出力ファイルを置き換える"
+
+["flac.text.encode_done"]
+hash = "sha256-7e0c43d255a199863a4af6ab38a8b89f6e79462b5b7cf8a9e42c7bbed6e2fbb1"
+other = "{{.Input}} を {{.Output}} にエンコードしました ({{.Size}})。"
+
+["flac.text.encode_dry_run"]
+hash = "sha256-6a706f9251807321de705111faf3ea34a551999993d8caf2cd62e1a8be468a24"
+other = "{{.Input}} を {{.Output}} にエンコードする予定です。"
+
+["flac.text.decode_done"]
+hash = "sha256-e9a0bfc7501a6ed18b1ac3eb7a5de524e7dd9c97d121bbadcf486b0401830053"
+other = "{{.Input}} を {{.Output}} にデコードしました ({{.Size}})。"
+
+["flac.text.decode_dry_run"]
+hash = "sha256-a984dd7f00b4c1bcb17c13cf865c62d528858b46a7e6580e55145cd8a613a5d3"
+other = "{{.Input}} を {{.Output}} にデコードする予定です。"
+
+["flac.text.test_ok"]
+hash = "sha256-a587a0b2d185ba8e061af1c7befa4671b0cb8c7f018687c05a4cd32367e26e9e"
+other = "FLAC ファイル {{.Input}} を検証しました。"
+
+["flac.text.analyze_done"]
+hash = "sha256-cf8df3c004aabb7c184c8ca2a2d8eced29372e10c63eabcc17b5102ce3c8d956"
+other = "{{.Input}} を解析して {{.Output}} に出力しました ({{.Size}})。"
+
+["flac.text.analyze_dry_run"]
+hash = "sha256-e9b8fbe2c259c0f3eb6c043f7efb042b5f9f10f9bf81a08b507b56d315f486fa"
+other = "{{.Input}} を解析して {{.Output}} に出力する予定です。"
+
+["flac.error.file_not_found"]
+hash = "sha256-8514c39e46f4b781ab18024a927dfc71af67d7016160f3cded7c27211804d320"
+other = "ファイルが見つかりません: {{.Path}}。"
+
+["flac.hint.file_not_found"]
+hash = "sha256-aab14fd97ddec47227a9cf5c373ac74db9f6885c2d28dbf46bcb1dcbc3739609"
+other = "パスを確認し、存在する通常ファイルを指定してください。"
+
+["flac.error.permission_denied"]
+hash = "sha256-e0882d5c18ab2307de9f9294fd913eaee065a3b7f6070561a807fb0528f66eb4"
+other = "{{.Path}} へのアクセス権がありません。"
+
+["flac.hint.permission_denied"]
+hash = "sha256-79e12097c0097fa50d682c4664981626e27631603ee3a7e2c98508ac39970243"
+other = "ファイルとディレクトリの権限を確認してから再試行してください。"
+
+["flac.error.invalid_audio"]
+hash = "sha256-9d999ddf2073a58f7a739b033c5e17d278bc9b54668eeb498105762136ebc144"
+other = "無効または破損した音声ファイルです: {{.Path}}。"
+
+["flac.hint.invalid_audio"]
+hash = "sha256-df45c80914b452abb921e76835a3afbaf473339dc5ecd5ae249f7d5ddbfcccc6"
+other = "想定される形式の完全で有効な音声ファイルを指定してください。"
+
+["flac.error.output_conflict"]
+hash = "sha256-9dafbd3601e65fae396f8579b5cb3caadab7b41b4970553c3de8262f7c5822c9"
+other = "公開処理中に保存先 {{.Path}} が変更されました。"
+
+["flac.hint.output_conflict"]
+hash = "sha256-ae88c67d46b7e54e1db405dfbd433cad5aaabccffe0d021326e794ea6c931da5"
+other = "保存先ファイルを確認し、他の書き込み処理がないときに再試行してください。"
+
+["flac.error.usage"]
+hash = "sha256-ab969cf8d7b23a35123c3b786feeeb2103412949644cecdfc13f3913216b68ca"
+other = "引数が無効です: {{.Detail}}。"
+
+["flac.error.invalid_level"]
+hash = "sha256-4205e1addff041ca0f3aabf5ec2524f8865ba8d3ea713df2c80f24b9c2f434e7"
+other = "--level の値が無効です。0 から 8 の整数を指定してください。"
+
+["flac.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "入力パスは通常ファイルである必要があります。"
+
+["flac.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "入力パスと出力パスが同じファイルを指しています。"
+
+["flac.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "出力先の親ディレクトリが存在しません。"
+
+["flac.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "出力パスは存在するディレクトリ内の通常ファイルである必要があります。"
+
+["flac.hint.level"]
+hash = "sha256-4b11c9510bd079fef5a9f2ba01c1b98c0a09af60f058541cedca3226145d208f"
+other = "0 から 8 の整数の圧縮レベルを指定してください。"
+
+["flac.hint.input"]
+hash = "sha256-36adeca4ebf53f74f3b6ca901af559efdb85a2afc8e4fcf8147fa4e935f6f275"
+other = "存在するローカル通常ファイルのパスを指定してください。"
+
+["flac.hint.output"]
+hash = "sha256-fc0eab52eace7b97d503ea03d9a066b910481fc8205ea9767adce67fbb0ee99a"
+other = "存在するディレクトリ内で、入力とは別の通常ファイルの保存先パスを指定してください。"
+
+["flac.error.runtime"]
+hash = "sha256-2e78117422b239d351f09db99945675a8807690a233665067dfb47846b10cd6f"
+other = "flac の処理を完了できませんでした。"
+
+["flac.hint.runtime"]
+hash = "sha256-6668904292ee54077e62f64f6ceef480c59d940e535befce66219ffeef988241"
+other = "入力ファイル、保存先ディレクトリ、およびディスクの空き容量を確認してください。"

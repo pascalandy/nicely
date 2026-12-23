@@ -1,0 +1,284 @@
+["agent.summary"]
+hash = "sha256-0a63e153031bd67c59882cee8863c97f29bd189521fa947f34b259db86de6db1"
+other = "Codex を通じて信頼済みのタスクを実行する"
+
+["agent.run.summary"]
+hash = "sha256-98b44268405782323588353b68773c045acf7cdb51e17d6ea3e7dfff08e01a50"
+other = "Codex を通じて信頼済みのタスクを 1 件実行する"
+
+["agent.run.task"]
+hash = "sha256-9e1c32057ba055ac91ac5dcaad85747c29db8a36cc15ee04a86a3f07646ea5a9"
+other = "Codex に渡すタスクのテキスト"
+
+["agent.run.task_file"]
+hash = "sha256-d2d344aac1b81b5c0565f5280e0130008d365b8dbea7b3219f9910fe2cf0f674"
+other = "タスクをファイルから読み取る"
+
+["agent.run.tools"]
+hash = "sha256-80645ccce30b40ccdd1ada6a32f5367a3afda8b0bc179b927684e7563c53cda7"
+other = "Codex のツール使用を許可する (このコマンドでは必須)"
+
+["agent.run.model"]
+hash = "sha256-695fdba557268ffdcab6e0f97b480f6d53b68f8bdb2ea07c82b41027473791c8"
+other = "[agent] の model の代わりに使用する Codex のモデル"
+
+["agent.run.effort"]
+hash = "sha256-d1d118a5b9b92d7a0bb4770d4d095d028a484c40781b1f6e3319987915b787e4"
+other = "[agent] の effort の代わりに使用する推論レベル"
+
+["agent.run.cwd"]
+hash = "sha256-1b9994dbb3cf61f418fdaf5d648f646fd0f5f1559a8e14adfaab5dc51ded0f5e"
+other = "Codex の作業フォルダー (デフォルト: 現在のフォルダー)"
+
+["agent.run.timeout"]
+hash = "sha256-bf89a52f2d04a9f1f5ca6d19f43836c24beb3328aeff1015dd0851080b421858"
+other = "呼び出しと Codex を停止する制限時間 (デフォルト: 5m)"
+
+["agent.run.planned"]
+hash = "sha256-58a9ed1a6cc3d3d9bd5f489ad193999a38acc6a51a20d831ed818b5139a5fd18"
+other = "次のコマンドで Codex {{.Version}} を実行し、入力としてタスクを渡す予定です:"
+
+["agent.run.planned_model"]
+hash = "sha256-62ea620073c5bf19713d26940b09a0fc3b7532631a6ef4cc905a0f75b5cb23fa"
+other = "モデル: {{.Model}}"
+
+["agent.run.planned_effort"]
+hash = "sha256-bd5cc0a75397ca3dbce71da6004b5117ca41a795c4e24adbc1e26467094a9a85"
+other = "推論レベル: {{.Effort}}"
+
+["agent.run.planned_cwd"]
+hash = "sha256-01f0aea9b2cd4b68626323bb543123f6a1c875cf7f35403103d29f63a468ee40"
+other = "フォルダー: {{.Dir}}"
+
+["agent.run.planned_environment"]
+hash = "sha256-1225c81b84e1a085c2baadc668ad0a8076498a2257ea2cfffd83315a0af97af4"
+other = "環境変数: {{.Variable}}={{.Value}}"
+
+["agent.run.pending"]
+hash = "sha256-4bbad929ab1e9c80013a2d45996f438efac9b22332f54e9f33e6157fa6b719b8"
+other = "保留  {{.ID}}  {{.Message}}"
+
+["agent.run.pending_login"]
+hash = "sha256-1e8ed4934440cd8d5c048a3b2f90b9aae956eadf312090c5702d19c8a8cc595d"
+other = "Codex はタスク実行時にのみログイン状態を確認します。"
+
+["agent.run.task_missing"]
+hash = "sha256-cc8e7f44143f70fe0667256edbff2cd965caa972233ad44ba47619bdf13538c2"
+other = "タスクが指定されていません。"
+
+["agent.run.task_twice"]
+hash = "sha256-7c86ea59d8a744e9f5c6d2019046d6600e894245a4b9c8aaac8d90682f1d7a9d"
+other = "タスクは引数または --task-file のどちらか一方のみ指定してください。"
+
+["agent.run.task_empty"]
+hash = "sha256-f5596c7eb6665cf36145b05ce2abe1a21ba9d7079435aca54d3a77d6fc287c78"
+other = "タスクが空です。"
+
+["agent.run.task_hint"]
+hash = "sha256-ebdb66c58b47a7dc4709e9620c7db240bc8571846fcbc7a3fbf9b002d3e29efc"
+description = "Same as English: literal command syntax"
+other = "ncly agent run (<task> | --task-file <file>) --tools"
+
+["agent.run.task_unreadable"]
+hash = "sha256-e77378fc7e565c7532c689788dc5417b76827505ef12843b34c096ff042ae07b"
+other = "タスクファイル {{.File}} を読み取れません。"
+
+["agent.run.task_not_file"]
+hash = "sha256-d1acb9b5c0826428bf919de796a8406e74b80bdfab46df28cd53b37f3f08cb12"
+other = "{{.File}} は通常ファイルではないため、タスクを読み取れません。"
+
+["agent.run.task_is_input"]
+hash = "sha256-ea272208ebb37c779943abed4cc63cdf33ba26be98347d5a3ad2e1c8417914e4"
+other = "{{.File}} は ncly の入力であるため、このコマンドでは読み取れません。"
+
+["agent.run.task_is_input_hint"]
+hash = "sha256-dfd7c7e19c0650cfe7d8be2b6273b24503b8dd0fcfbb165aebac91a4b60a9642"
+other = "--task-file にはタスクファイルのパスを指定し、同じファイルを ncly の入力にもリダイレクトしないでください。"
+
+["agent.run.task_unreadable_hint"]
+hash = "sha256-7c064d11ca071f9cb607ce8298e9f9acc2e891dfe38fc94b4d53feaa509c02e1"
+other = "--task-file には読み取り可能なファイルを指定してください。"
+
+["agent.run.model_missing"]
+hash = "sha256-3bac662a13cb9056a04868000f361b0f05f47d2dfd1f653c032e42d6bcc81d2f"
+other = "Codex のモデルが設定されていません。"
+
+["agent.run.model_missing_hint"]
+hash = "sha256-a023e44265b4bf640b9d88f7c2f76f5bb48786d458a5c9c45064e276d1698134"
+other = "--model <id> を指定するか、{{.File}} の [agent] テーブルに model を設定してください。"
+
+["agent.run.cwd_invalid"]
+hash = "sha256-552fcdaec0e289307a51ca4c63debbf426a0340ab2d5372af328f0e06bcc85df"
+other = "{{.Dir}} はフォルダーではありません。"
+
+["agent.run.cwd_invalid_hint"]
+hash = "sha256-e59fad51aae2b711c91544328144d2028ec71e0c6286b18a12907f4531d0b77d"
+other = "--cwd には存在するフォルダーを指定してください。"
+
+["agent.run.tools_required"]
+hash = "sha256-3c1f3075b14e30dd87a411e62b93b3068cdf64dc602b95fd817106b8fd087873"
+other = "Codex はツールを無効にした状態でタスクを実行できません。"
+
+["agent.run.tools_required_hint"]
+hash = "sha256-c56343630c2aec6ae61bb3ce9006b0868170fb21c95ea4f279d43b5a8e68ad0e"
+other = "Codex にツール使用を許可する場合は --tools を指定してください。"
+
+["agent.run.manifest"]
+hash = "sha256-8c82bfc22b2bb1756cd68afd1f747f2dbb0ed8114a463a7ebff1afeaebc1acf0"
+other = "agent プロバイダーが自身のマニフェストを読み取れません。"
+
+["agent.config_invalid"]
+hash = "sha256-b63469a75e484adf295c435a1a85bd56f9d976e63d14cbf2d4e833c6c146c6dd"
+other = "{{.File}} は有効な設定ファイルではありません。"
+
+["agent.config_invalid_line"]
+hash = "sha256-c456e7756a8a90c4d6b109606209606929ef2fb406b4f3e62e3ab5fbfc277443"
+other = "{{.File}} の {{.Line}}行目にエラーがあります。"
+
+["agent.config_value"]
+hash = "sha256-bdd2b21d389a8270fef1e06512ca3130907901d62022771fe0104d7257ec6f16"
+other = "{{.File}} の [agent] テーブルの {{.Key}} が文字列ではありません。"
+
+["agent.config_effort"]
+hash = "sha256-afb5cd87ca495514e528ff0d3b97ce8d71c2733274d97d14a4d847d042f298e8"
+other = "{{.File}} の [agent] テーブルの effort は {{.Effort}} ですが、有効な値は {{.Efforts}} のいずれかです。"
+
+["agent.config_hint"]
+hash = "sha256-77e3ffd90bf99e3c4726a80772b6bfc46b030551bb7766e78c6ce2722c1d2db0"
+other = "{{.File}} を修正してください。"
+
+["agent.codex_missing"]
+hash = "sha256-beaafbaee1387f4bea4eebeeeaf5917a95dff5559d02b51282305ad14d2d0227"
+other = "codex がインストールされていません。"
+
+["agent.codex_old"]
+hash = "sha256-f7a67143ba8b8bb46ea8975a7715bfcbff6e6f5018996176e1596c15f2162df8"
+other = "codex {{.Found}} は必要なバージョン {{.Version}} より古いです。"
+
+["agent.codex_probe_failed"]
+hash = "sha256-fcf6f7f01890042e4d5b0ddf15aeebdb9126a5bc2925f6316b0ba06af6b71542"
+other = "{{.Probe}} が終了コード {{.Exit}} で終了したため、バージョンを判別できません。"
+
+["agent.codex_no_version"]
+hash = "sha256-6dec5ff773248b0bedc12d6a5cd1c93d551fc368b66d3a5758aa43ea70404b56"
+other = "{{.Probe}} がバージョンを出力しませんでした。"
+
+["agent.codex_timed_out"]
+hash = "sha256-3077e6d4addf4ff9c96fc690c040cdcac57cc111114394bad81eb3df77bd6476"
+other = "{{.Probe}} が時間内に応答しなかったため、バージョンを判別できません。"
+
+["agent.codex_timed_out_hint"]
+hash = "sha256-0132a6e05e4b770f5dd4824a60a70c59ee762e556263678f11ee7462ad7b0b98"
+other = "{{.Probe}} が応答することを確認してから、もう一度実行してください。"
+
+["agent.codex_hint"]
+hash = "sha256-d9ef6dff3c4fd41ee83ea039f8d3da2cf7e006556f3a6768d940fb9566904b87"
+other = "codex をインストールしてください。"
+
+["agent.run.depth_limit"]
+hash = "sha256-c51fd2a5a7f3e86b7b29941c1a09b6aa1847c2e480737fbbad0fcf62d1481ec8"
+other = "この呼び出しはすでに {{.Count}}個のエージェント内で実行されており、[agent] の max_depth の上限は {{.Max}} です。"
+
+["agent.run.depth_limit_hint"]
+hash = "sha256-122981d52ca06a63cee02b7c453e812f819a471cf8fd4368d192c059fcafda90"
+other = "エージェント外のシェルからタスクを実行するか、{{.File}} の [agent] テーブルの max_depth を増やすよう人間に依頼してください。"
+
+["agent.run.depth_invalid"]
+hash = "sha256-befda7c5b38c0c0ff94fa433c8f0a977693efb166ceb485c66aa033597a19b91"
+other = "NCLY_AGENT_DEPTH の値 {{.Value}} は 0 以上の整数ではありません。"
+
+["agent.run.depth_invalid_hint"]
+hash = "sha256-0398981711bd10fbdf7c27a6d490b90a7e09cc46dbaef9185d8146837e72f555"
+other = "NCLY_AGENT_DEPTH を解除するか、この呼び出しより上位のエージェント数を設定してください。"
+
+["agent.config_max_depth"]
+hash = "sha256-f312939a3009d78c54af244a7a89f8b38905987da3c8a394d8f6516c1286cac9"
+other = "{{.File}} の [agent] テーブルの max_depth が 1 以上の整数ではありません。"
+
+["agent.run.run_id_invalid"]
+hash = "sha256-44a0616b9c4598da0ef1b3921f582ce3bc0472abf44d743e77b641eeb9655255"
+other = "{{.ID}} は有効な実行 ID ではありません。"
+
+["agent.run.run_id_invalid_hint"]
+hash = "sha256-193d47e929dbd9d17ee1e27c6bf892b199634fa69c7ca4eba38638bac50d4b5f"
+other = "--run-id には英小文字または数字で始まり、1〜64 文字の英小文字、数字、ハイフンのみで構成される値を指定してください。"
+
+["agent.run.busy"]
+hash = "sha256-15040470366960090337c3bde6a6d7d01c3e907d4422f1729c741b4c2bfc0160"
+other = "別のプロセスが {{.ID}} を実行中のため、何も開始しませんでした。"
+
+["agent.run.record_unreadable"]
+hash = "sha256-4bbb59ffa8ac6b1312a4b2105ed8e003f4ae1303bd0a203a872c272f162bf14c"
+other = "記録 {{.File}} を読み取れないため、タスクを開始しませんでした。"
+
+["agent.run.record_failed"]
+hash = "sha256-df3e231879d71c9826a525d760d09e17635a6201d504bf11915a93ebb2f5e8de"
+other = "{{.Dir}} に実行の記録を保存できないため、Codex タスクを開始しませんでした。"
+
+["agent.run.record_failed_hint"]
+hash = "sha256-1fb5e1d7e400887c718532613cf3a5412859c7cc0aeca971efd152f0bc019013"
+other = "{{.Dir}} に書き込めることを確認してから、もう一度実行してください。"
+
+["agent.run.timeout_invalid"]
+hash = "sha256-122710227714a90fc3842632769ac97039d1ddba7bbe84521ac78b6907ccc7c3"
+other = "{{.Value}} は有効なタイムアウト値ではありません。"
+
+["agent.run.timeout_invalid_hint"]
+hash = "sha256-3276f714c70504aeba3f1feb96ac19f2e65cc816434b96bba589e24bf988aa06"
+other = "--timeout には 30s、5m、2h のような 0 より大きい時間指定、または秒数を指定してください。"
+
+["agent.run.timed_out_early"]
+hash = "sha256-0f016f000a775579e805ced8665f161f28987dfdcc86ab6adff3b719a602523f"
+other = "Codex の開始前に制限時間 {{.Limit}} に達したため、タスクは実行されませんでした。"
+
+["agent.run.timed_out_early_hint"]
+hash = "sha256-eb38c18611d5651303e93a0fa53ca38ce918bee0b9575e1f55bac37d28d24ccc"
+other = "--timeout により長い時間を指定して、もう一度実行してください。"
+
+["agent.run.stopped_early"]
+hash = "sha256-eacdd94d67e35f53fd648d689678ed46d612af100c60516597989e0573b47148"
+other = "Codex の開始前にシグナルで実行 {{.ID}} が停止したため、タスクは実行されませんでした。"
+
+["agent.run.start_failed"]
+hash = "sha256-d62ae375a3e0b0340e408c1b0139b786855d54186fb580a21448056cdb132bb6"
+other = "{{.ID}} で Codex を起動できなかったため、タスクは実行されませんでした。"
+
+["agent.run.stopped"]
+hash = "sha256-f4069c420504aae1b1c366c7430c9b6094537fb90cdde9fea4392cbdf37fe793"
+other = "実行 {{.ID}} の処理中にシグナルで Codex が停止したため、結果は不明です。"
+
+["agent.run.stopped_after"]
+hash = "sha256-29b8b3fdb5881327b30279c3e2367d3e7bb5b40ced284b694f69e8326cf49451"
+other = "実行 {{.ID}} が Codex の応答を保存した後にシグナルで呼び出しが停止しましたが、実行は完了しています。"
+
+["agent.run.timed_out"]
+hash = "sha256-1a6ad84570d6a50425d3991b8af291a884f721fcf0d39797d63cf709dc078806"
+other = "{{.ID}} で Codex が {{.Limit}} 以内に完了しなかったため、結果は不明です。"
+
+["agent.run.codex_failed"]
+hash = "sha256-08c26c0a122d862a7835a4d6e6c65ffa20e5218af3adf40f0c8d28e363b14e84"
+other = "{{.ID}} のタスク実行中に Codex が失敗したため、結果は不明です。"
+
+["agent.run.answer_missing"]
+hash = "sha256-c18fb88540a89bdf5bd03fcb987f6b553a788f4bb611fa60bab47b8556df2d5d"
+other = "{{.ID}} で Codex が応答を出力しなかったため、結果は不明です。"
+
+["agent.run.publish_failed"]
+hash = "sha256-338b0c720ea3e169e40bdb481f737ad305e5cc89fae439f29d4f6310dce5c5cf"
+other = "{{.ID}} の Codex の応答を保存できなかったため、実行結果は不明のままです。"
+
+["agent.run.answer_changed"]
+hash = "sha256-4d85e4e4b1a8108cad7e7d400ea6bcf253df7776b2bc13c231df259aab9de203"
+other = "実行時に保存された後、{{.File}} が変更されています。"
+
+["agent.run.other_call"]
+hash = "sha256-79e30c6021c0a39dddcd8ca1c48b1f817cae3c21aad9e40411d4711d0e0074ac"
+other = "実行 {{.ID}} には別のタスク、フォルダー、またはフラグの呼び出しが記録されているため、タスクを開始しませんでした。"
+
+["agent.run.effect_unknown"]
+hash = "sha256-d49fb46d7e41dedbb665de3260badc35423a71ced6f8a65f7f3633b905bc69f2"
+other = "実行 {{.ID}} は応答を保存しないまま課金対象の Codex タスクを開始した可能性があるため、タスクを開始しませんでした。"
+
+["agent.run.planned_reuse"]
+hash = "sha256-47cc0313e9392b3b8a7ae4d70c02ca58751d03b17b8ff8c8d4303a665784f815"
+other = "保存済みの実行 {{.ID}} の結果から応答し、Codex は起動しない予定です。"

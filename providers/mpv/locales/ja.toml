@@ -1,0 +1,655 @@
+["mpv.summary"]
+hash = "sha256-25d3f08a281bba4620123ebb6c0ad00a1685e3b9e335f1a6c778b73250e58e3c"
+other = "mpv でメディアを調査、再生、エンコード、抽出する"
+
+["mpv.command.frame"]
+hash = "sha256-051ced1d97f338a55980b0d1e5f1e259517e2080822b8b80c4e55f323b97093f"
+other = "動画から画像フレームを抽出する"
+
+["mpv.command.audio"]
+hash = "sha256-30a1e46d9a62853da64f573896a0a06be7eb502c4cb75d8bfdc6078b0476dfd6"
+other = "デコード済み音声トラックを抽出する"
+
+["mpv.command.stream"]
+hash = "sha256-16c2aa2f6195e2b3ebc88e0cb4d06c5f05563c810212bab258e1cbbc0ba75732"
+other = "メディアストリームをダンプまたは記録する"
+
+["mpv.command.inspect"]
+hash = "sha256-bd59cd594ee9057624f1474798f0959e8a2f5494d61d0210748b9aa3215c5a2b"
+other = "メディアのメタデータ、トラック、およびライブ IPC プロパティを調査する"
+
+["mpv.command.play"]
+hash = "sha256-68d82b39464ad350322089ea0e6f3a1c00575bcf363172b6bb84959d7de5146e"
+other = "メディアファイル、ストリーム URL、またはプレイリストを再生する"
+
+["mpv.command.encode"]
+hash = "sha256-4a11a67ac5ed4d46b2c74e14dfef555932a7cd7d96e6ac961f509e1b5e259fbd"
+other = "メディアファイルをトランスコード、トリミング、フィルター適用、または再タグ付けする"
+
+["mpv.command.frame.extract"]
+hash = "sha256-e99068319cefbba9a3723eee191a01b1e12e264bcaa48cbc9577e77c6642a036"
+other = "映像フレームを画像ファイルに書き出す"
+
+["mpv.command.audio.extract"]
+hash = "sha256-bc51694ff29ccf47349d8c820d48b1c4eb483ac03db3d28ef755a5875a886b6a"
+other = "デコード済み音声を WAV または生 PCM として抽出する"
+
+["mpv.command.stream.dump"]
+hash = "sha256-39249665c2aae4a3709ae9a02e5f9ac4de3deebbd39f2a0e630d625d14e5548e"
+other = "ファイルまたは URL から生バイトストリームをコピーする"
+
+["mpv.command.stream.record"]
+hash = "sha256-a2ed2d29616fea29d1e0fda9e09f7be42cf13d8193d0d58630de7ff5963e402b"
+other = "デマックス済みストリームパケットをメディアファイルに記録する"
+
+["mpv.command.stats"]
+hash = "sha256-42ecdcc36cde798ad5865b8781db149badf3bd3cd5ea37b0464149ab13f78f8d"
+other = "再生タイミングの統計情報をファイルに書き出す"
+
+["mpv.command.list"]
+hash = "sha256-7fdb6db760ee52631301dbbae5693710ce9f6144813eaa92b4c66ed7f2a57bf4"
+other = "mpv に組み込まれたコーデック、形式、フィルター、出力、プロファイル、プロトコル、またはプロパティを一覧表示する"
+
+["mpv.arg.input"]
+hash = "sha256-2f23a0376a0dc0de5b15cce10325adbe2c57223cc3ec0d0d4a7a6861268c419f"
+other = "入力メディアファイルまたは URL"
+
+["mpv.arg.inspect_input"]
+hash = "sha256-72f7659ab4f547de99b23fec65b20585121b03e362d1dfe2ba6518765d0fffe3"
+other = "--socket 未指定時の入力メディアファイルまたは URL"
+
+["mpv.arg.play_input"]
+hash = "sha256-e78a16890e5147f5412bcb2a39c4e947a09ec19b4878dd192c3370c38e7230c8"
+other = "再生する入力メディアファイルまたは URL"
+
+["mpv.arg.output"]
+hash = "sha256-0b63ab367aa2ece4f8827e2cf881415bc471e60a96db85f3c09ee2bcf82dcaa7"
+other = "出力ファイルのパス"
+
+["mpv.arg.outdir"]
+hash = "sha256-777fc4918b16bc466eb590e88af592454f4982e81d01826c813882e6d92ea8ff"
+other = "抽出したフレーム画像を書き出すディレクトリ"
+
+["mpv.arg.list_kind"]
+hash = "sha256-4f531cc9d60100cfb1c4e8e8bb2df5fc54a4876d4e4606048c7139df5341fc88"
+other = "mpv から照会する機能一覧の種別"
+
+["mpv.flag.socket"]
+hash = "sha256-f9202a7786f3a9ed71a0fd4fd7ea5874706883270a2fecb155222ec267f29828"
+other = "入力ファイルを開く代わりに既存の mpv JSON IPC Unix ソケットに接続する"
+
+["mpv.flag.property"]
+hash = "sha256-32c13a3f8bba4abce2ddaa6fa7d838c3b5d8fc20ccb381fecd5e3b68aa1f798c"
+other = "追加で照会する mpv プロパティ名 (複数指定可)"
+
+["mpv.flag.headless"]
+hash = "sha256-564c708249e6db26d748e560ba8e2c7756cda52b0a3c02b698c82e02e220e45f"
+other = "映像ウィンドウや音声デバイスを開かずに実行する"
+
+["mpv.flag.video_output"]
+hash = "sha256-6de8a584ef6e6ce917cadf5b8ebd03742e1a0f9fe32445e24ad7df33f66ea147"
+other = "映像出力ドライバー"
+
+["mpv.flag.audio_output"]
+hash = "sha256-40b09553102b80d43b4fef26031e60fa19b2b04d230b34098f237b3392e5a011"
+other = "音声出力ドライバー"
+
+["mpv.flag.fullscreen"]
+hash = "sha256-9c738c03978772e248d9e41b67b796c2b6220c43e2966bec1c01060b102e34f1"
+other = "フルスクリーンモードで再生を開始する"
+
+["mpv.flag.no_audio"]
+hash = "sha256-1ee49dea04fd77d233c205419f9b5813d3c17c18b9d88fb2ad8a87842f674f0b"
+other = "音声の再生またはエンコードを無効にする"
+
+["mpv.flag.no_video"]
+hash = "sha256-4d9ec58a93ec6a30630023305ea457995310bd4e0c1cc868f39b33e4357b4717"
+other = "映像の再生またはエンコードを無効にする"
+
+["mpv.flag.start"]
+hash = "sha256-cb858edd9355bab3eb16cc7223ecd352223ea41fdaff8c2394bb453936b65d18"
+other = "開始位置 (秒、HH:MM:SS、パーセント、または #chapter)"
+
+["mpv.flag.end"]
+hash = "sha256-8afc417f923127826733ed9f35ac23c72ac9d59c3d3bab467fb19db0759b198f"
+other = "終了位置 (秒、HH:MM:SS、パーセント、または #chapter)"
+
+["mpv.flag.length"]
+hash = "sha256-669dfa7a96b35f349f87f8cfb88d3ef04f28615d6ce4039fe69720aafa3526e3"
+other = "開始位置から再生またはエンコードする長さ"
+
+["mpv.flag.frames"]
+hash = "sha256-2d942d13f73f5fc408fccc7ce4f432a86dd9cf521d54d731dd5fc1a7424e29e1"
+other = "デコードする映像フレームの最大数"
+
+["mpv.flag.speed"]
+hash = "sha256-dacbb9e65905a937a403952048de7903e773224f9350ddab9bc97dc9f49fa4f5"
+other = "再生またはエンコード速度の倍率 (0.01〜100)"
+
+["mpv.flag.vid"]
+hash = "sha256-2d03190ae0a5de16519d2f7efce8db1d0622ad22ed4267ddb64cc2cfd757de75"
+other = "映像トラック選択 (auto、no、またはトラック番号 0..8190)"
+
+["mpv.flag.aid"]
+hash = "sha256-8f419329809fae3fcb9217ae7ec75e3210bfb0a5edc0cff699a47c818f96048b"
+other = "音声トラック選択 (auto、no、またはトラック番号 0..8190)"
+
+["mpv.flag.sid"]
+hash = "sha256-0369cce198b5fa49054217b03e70b02197a1a341626f2701d4cc38f16a828e4a"
+other = "字幕トラック選択 (auto、no、またはトラック番号 0..8190)"
+
+["mpv.flag.alang"]
+hash = "sha256-d3a7991e2bb93bb97fd85430a6b458b9461f535b3b37b9fe8d1fe19967fe0a08"
+other = "優先する音声言語コード (カンマ区切り)"
+
+["mpv.flag.slang"]
+hash = "sha256-d4f556c8344238e25ed9afefda43cdd63accf54c5a6eeab104290446d1ffca2c"
+other = "優先する字幕言語コード (カンマ区切り)"
+
+["mpv.flag.sub_file"]
+hash = "sha256-7261a558f765d35790bb612f30469fa2984113258dc69cc04d507df277ac90c1"
+other = "読み込む外部字幕ファイル (複数指定可)"
+
+["mpv.flag.playlist"]
+hash = "sha256-1f2bf3bd82b2e7dee5185b8400b698683c52c0004d1d56b6003457d110ab0845"
+other = "読み込むプレイリストファイル"
+
+["mpv.flag.playlist_start"]
+hash = "sha256-7ca3f322235852431cc1347e001a8d071187f58f0d1393a28a01a328c8ed781c"
+other = "再生を開始するプレイリストエントリの 0 始まりインデックス"
+
+["mpv.flag.load_unsafe_playlists"]
+hash = "sha256-1595de750daa4cabaa884371dc5bb49a806089909ea08a20614a46c3f4be26bd"
+other = "信頼済みプレイリスト内の非標準または安全でない URL を許可する"
+
+["mpv.flag.vf"]
+hash = "sha256-0cc0894536c90026e14577f4fb1c9d5673596bed9a731537981dbc5fadd2080d"
+other = "映像フィルター式 (複数指定で連結可)"
+
+["mpv.flag.af"]
+hash = "sha256-7c429ef8e4f755afa33daa1aac17670c2426a3039e654e51c98016c8c41e239a"
+other = "音声フィルター式 (複数指定で連結可)"
+
+["mpv.flag.profile"]
+hash = "sha256-1b03343d28d07a0c264895041cff240a1a855448931edbbdfcd78ed6e4659126"
+other = "mpv 組み込みの品質または低遅延プロファイル"
+
+["mpv.flag.untimed"]
+hash = "sha256-e74d477158b24f9324a286183fdd4338d9a3b3402e46f968752d3c2b1fe0721b"
+other = "フレーム間の待機なしでデコードする"
+
+["mpv.flag.hwdec"]
+hash = "sha256-7691bab77fa8428360c15d982571641c8fa8b02fda0970d3230304bdcb403feb"
+other = "ハードウェア映像デコードモード"
+
+["mpv.flag.hwdec_codecs"]
+hash = "sha256-951f549aa1320470c691d3f9fe8598350c57065274c09bed4ac2011a28cb52ef"
+other = "ハードウェアデコードを許可するコーデック名 (カンマ区切り)"
+
+["mpv.flag.title"]
+hash = "sha256-43259ba08554856c3313d74d91315628e7f1610e9a76cf5ffce5f3e6f53a1996"
+other = "再生時のウィンドウタイトル"
+
+["mpv.flag.ipc_server"]
+hash = "sha256-3b27c6d8c4887ed2d8d1398aa5011b50695d79e6ecfc33d07468c42c7ab39dbe"
+other = "再生中に mpv JSON IPC を公開する Unix ソケットパス"
+
+["mpv.flag.demuxer"]
+hash = "sha256-ba5db0ada3eeec2b3be87c9b96c22b49390e3b67d93b5cd90d5aefebda984370"
+other = "使用するデマクサーを強制指定する (例: rawvideo)"
+
+["mpv.flag.rawvideo_width"]
+hash = "sha256-fa7e96825e2e37eaf23608d175e58c23de953541c75a617dc64ac3c5564ee1fa"
+other = "rawvideo 入力のフレーム幅 (ピクセル、1〜8192)"
+
+["mpv.flag.rawvideo_height"]
+hash = "sha256-d0ced67842b8dacbbf16bd0d3ee9e508835cbef7a292150ce38f3ed7fcefe0f5"
+other = "rawvideo 入力のフレーム高さ (ピクセル、1〜8192)"
+
+["mpv.flag.rawvideo_format"]
+hash = "sha256-baccf186f5c05964d2448de13fc036e73e4149f2f07a6b3df2764d812a9eaf86"
+other = "rawvideo 入力のピクセルフォーマット名 (例: yuv420p)"
+
+["mpv.flag.rawvideo_fps"]
+hash = "sha256-2ed015e606df486c13523fdd2985e35edf604418e1ee2a21aa563e64692583eb"
+other = "rawvideo 入力のフレームレート (0.001〜1000)"
+
+["mpv.flag.http_header"]
+hash = "sha256-3ab7e14f746a8b49b19d212a08c7e56929fcd307a7ca89c393138f895dcbfb47"
+other = "Name: value 形式のカスタム HTTP ヘッダー (複数指定可)"
+
+["mpv.flag.msg_level"]
+hash = "sha256-2a97f059b57168034f75c24bb90002f24b40ed67fc96a3de63cdf2ffd0dc0fb7"
+other = "モジュールごとの mpv 診断出力レベル指定"
+
+["mpv.flag.encode_format"]
+hash = "sha256-c878efd225b05edcb0dafae59725755671a82b7bdae350ba58beb704dccc3242"
+other = "ファイル名からの自動判別を上書きする出力コンテナ形式"
+
+["mpv.flag.format_opt"]
+hash = "sha256-92f30473b6074ed2d57718055f67e621af3d73340f3fa19b8a5dbd1860496984"
+other = "key=value 形式のマクサーオプション (複数指定可)"
+
+["mpv.flag.video_codec"]
+hash = "sha256-29591933256b750f9b37f10c16b9922d8b6cb0aed5f8acefbd6573def18af6af"
+other = "出力映像エンコーダー名 (例: libx264)"
+
+["mpv.flag.video_opt"]
+hash = "sha256-0233d7abd5fd8a6b8218c35a88a233280f4a01ac0102f168e25ea14f7212ae2d"
+other = "key=value 形式の映像エンコーダーオプション (複数指定可)"
+
+["mpv.flag.audio_codec"]
+hash = "sha256-67f3fa82480f81e1573035cbbc1a81eed52bfb0811bb9b3d2ef838e7c92a69a9"
+other = "出力音声エンコーダー名 (例: aac)"
+
+["mpv.flag.audio_opt"]
+hash = "sha256-6bddc314bb1a75fcd48e87796f999fb76c203bfe75a1bf0fcfb81fb2dfc82d77"
+other = "key=value 形式の音声エンコーダーオプション (複数指定可)"
+
+["mpv.flag.raw_timestamps"]
+hash = "sha256-3253247150c23a4e530c8d9c3c9ea70cee5ed78e25455f77b8d0e5058a3f6d1f"
+other = "不連続補正を行わずに入力タイムスタンプをそのままコピーする"
+
+["mpv.flag.copy_metadata"]
+hash = "sha256-0427564bc1ed28648eb7d21406b34e389b84d68f9ec5064f865aa1e8fe2c501b"
+other = "入力ファイルから出力へメタデータタグをコピーする"
+
+["mpv.flag.set_metadata"]
+hash = "sha256-65d5f94d7c6f8417689eb039396f6d4b379ad7500fc4600489c5a6621feac615"
+other = "key=value 形式のメタデータタグ (複数指定可)"
+
+["mpv.flag.remove_metadata"]
+hash = "sha256-871fb1fede19ed1e36ee6274d3ff4172dc6b16a48a76d6190489898d7b423afa"
+other = "出力から削除するメタデータタグ名 (複数指定可)"
+
+["mpv.flag.image_format"]
+hash = "sha256-c2782f248e6124fa2c8aeb410ffc26079b11d611d5f8291d77f6c52549b7bac2"
+other = "出力画像ファイル形式"
+
+["mpv.flag.jpeg_quality"]
+hash = "sha256-aaf1cea6c46cec827eb37f55713b9a5ae1a54afd38bc3852dff38ff0dca9ac91"
+other = "JPEG 品質 (0〜100)"
+
+["mpv.flag.jpeg_source_chroma"]
+hash = "sha256-9fd4170645190123422483bac6ab372a09542bdcd7dc23f8e1b3fea332950fef"
+other = "JPEG 出力でソースの色差サブサンプリングを維持する"
+
+["mpv.flag.png_compression"]
+hash = "sha256-666560b60f65da07137836597d46b5e0e7762b29118f9aee1f4b8ab745133321"
+other = "PNG 圧縮レベル (0〜9)"
+
+["mpv.flag.png_filter"]
+hash = "sha256-d86a295f4d6c88d577cdddb3fc56a59b143f2eb531cdffd1600abeba0702e2a6"
+other = "PNG 圧縮前フィルター (0〜5)"
+
+["mpv.flag.webp_lossless"]
+hash = "sha256-df9592c2ec1a8e187ec97adda3471320bdd2feed93fe19b23483f4e8b816dd9f"
+other = "可逆 WebP 画像を書き出す"
+
+["mpv.flag.webp_quality"]
+hash = "sha256-0faed05f91b039cee216d8b821f10c9876b38d7d4087912c09ed2245908b2e64"
+other = "WebP 品質 (0〜100)"
+
+["mpv.flag.webp_compression"]
+hash = "sha256-d6291d7fd0ad14a32a6424ef562166e51a798635d8985dab98eef2283fe9a3c8"
+other = "WebP 圧縮負荷 (0〜6)"
+
+["mpv.flag.jxl_distance"]
+hash = "sha256-e520b6ea17e8e3e4df62df04abbba45c46901b1b13986ae2d9d8671c223784c1"
+other = "JPEG XL の視覚的距離 (0〜15)"
+
+["mpv.flag.jxl_effort"]
+hash = "sha256-471001499933caad5e0fe138496e18623e6805946467da568fa8cecee2294654"
+other = "JPEG XL のエンコード負荷 (1〜9)"
+
+["mpv.flag.avif_encoder"]
+hash = "sha256-3bd2790a3ca8755d1f4c2a49cfb608983084d02f1eeba59a3ac832d93e835b3c"
+other = "AVIF エンコーダー名 (例: libaom-av1)"
+
+["mpv.flag.avif_pixfmt"]
+hash = "sha256-1651c41c7406eee68974dabe2766109d42acb4a94bcb0b3a7d249668987e28af"
+other = "AVIF ピクセルフォーマット名"
+
+["mpv.flag.high_bit_depth"]
+hash = "sha256-e907f07c312e1b2e71bf320839ccd7f2b8036376a39588fb20dd01631a9d5e17"
+other = "画像形式が対応している場合に高ビット深度出力を許可する"
+
+["mpv.flag.tag_colorspace"]
+hash = "sha256-a06bef8e29cef15956a30db1356265e61a2cef4c1ade94508696f30962c743c8"
+other = "出力画像に色空間メタデータを付与する"
+
+["mpv.flag.raw"]
+hash = "sha256-346878a952050b70f464998db0fccf6b4298c57dd744987aad00ad87f513fcb7"
+other = "WAVE コンテナではなくヘッダーなしの生 PCM を書き出す"
+
+["mpv.flag.append"]
+hash = "sha256-3a368fdb4b205fc94d06366511c575b0f84a61419df97d2849abbafc537b71da"
+other = "既存の出力ファイルに生 PCM サンプルを追記する (--raw が必要)"
+
+["mpv.flag.force"]
+hash = "sha256-aec546a0449b87d3275fb72b65ac45359b73d7b783ddae893d1631bab7cc85d0"
+other = "確認なしで既存ファイルの上書きまたはメタデータの削除を許可する"
+
+["mpv.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "既存の出力ファイルを上書きしますか？"
+
+["mpv.confirm.frames"]
+hash = "sha256-d8f69e1fe2923cf20d9683d9263b195ba29d356e4460701adeed754ed49e6bf8"
+other = "出力ディレクトリ内の既存のフレーム画像を上書きしますか？"
+
+["mpv.confirm.metadata"]
+hash = "sha256-bb1862e6b73a7667c0a24873e8b876b8a78f67f5a7a6f46294711059890cdc1c"
+other = "選択したメタデータを削除して出力を書き込みますか？"
+
+["mpv.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "出力"
+
+["mpv.confirm.existing"]
+hash = "sha256-c349f003875309451dee7220053f1f2a90e73b42f92b07e8a18553b99bf206b6"
+other = "既存"
+
+["mpv.confirm.replace_outputs"]
+hash = "sha256-1d3ddc13f82053bcc5a2ead39d0354e5642274f664bf8f90870b482be2134976"
+other = "既存の出力ファイルが置き換えられます。"
+
+["mpv.confirm.required"]
+hash = "sha256-bfc97d58fb878d12f6874e91f48e9670ba73549302e05abe26f79e791932793b"
+other = "出力を変更または上書きする前に確認が必要です。"
+
+["mpv.confirm.declined"]
+hash = "sha256-7ff2d0318b067e5b1d43b638b184aa54f5e1c67608c773dcaed1c04a1947ac64"
+other = "確認が拒否されたため操作をキャンセルしました。"
+
+["mpv.confirm.hint"]
+hash = "sha256-24de7692663fcb3eb51b1e091d2dff46f6a52b8642a66981f9c04d8b95f00603"
+other = "ファイルの上書きやメタデータの削除を許可するには --force を指定してください。"
+
+["mpv.pending.execute"]
+hash = "sha256-b7ceb49dab1a5cb38c524165793a5aa0db9375c7723ada768df9d37ca5da922d"
+other = "mpv が要求されたメディア出力をデコードして書き込みます。"
+
+["mpv.pending.confirm"]
+hash = "sha256-38b57b07b9488c000304d655afd8daaa7590e86da395d68ec6c55534c6e612bc"
+other = "書き込み前に確認または --force が必要です。"
+
+["mpv.text.planned"]
+hash = "sha256-95c5b924619d7855ac50e67f9b58708cc0a4d145c8a7069af8b9d513923e5a59"
+other = "{{.Path}} に出力する予定です。"
+
+["mpv.text.inspect"]
+hash = "sha256-62e1a267fb29bc250526412e3e52e964c5fff5a8a3ae648b1b9f05c0fe624740"
+other = "{{.Filename}} ({{.Format}}、{{.Tracks}}トラック)"
+
+["mpv.text.played"]
+hash = "sha256-4be99c014991162c4ce75f635a4d1eca849b80e492b9698b0963ba68f9c2b573"
+other = "再生が完了しました。"
+
+["mpv.text.encoded"]
+hash = "sha256-0548e5be8e45a6352513bddf29f82dfcfa699c72a3980f939b020b69f877bd7d"
+other = "{{.Output}} を書き込みました ({{.Bytes}}バイト)。"
+
+["mpv.text.frames"]
+hash = "sha256-6177b0b6d5bf6fb37be095cda861abe60bacec460b2a551c952da4731213b7c2"
+other = "{{.Count}}フレームの {{.Format}} 画像を {{.Dir}} に書き込みました。"
+
+["mpv.text.audio"]
+hash = "sha256-8db22efd9fce1e1ff534207c081c677b9eb3c25aff6f4a6e975e60ebae8b281e"
+other = "{{.Output}} を書き込みました ({{.Format}}、{{.Rate}} Hz、{{.Channels}} ch、{{.Bytes}}バイト)。"
+
+["mpv.text.dumped"]
+hash = "sha256-0548e5be8e45a6352513bddf29f82dfcfa699c72a3980f939b020b69f877bd7d"
+other = "{{.Output}} を書き込みました ({{.Bytes}}バイト)。"
+
+["mpv.text.stats"]
+hash = "sha256-0dddcc002477f8dfaca7d96e48790f0a363ea585587e6dec73a234f9bd3572d5"
+other = "{{.Events}}件のタイミングイベントを {{.Output}} に書き込みました。"
+
+["mpv.text.list"]
+hash = "sha256-eb2585b4a04b519da0c10a9e63098e2002ec192db74282e8b710d0e7b2c3cb68"
+other = "{{.Kind}} のエントリを {{.Count}}件一覧表示しました。"
+
+["mpv.error.prerequisite"]
+hash = "sha256-9648286d2ad09f65bfa34745d177f320621971e78c14ab34c80ff6a3a2cb9d67"
+other = "mpv がインストールされていないか、対応バージョンより古いです。"
+
+["mpv.hint.prerequisite"]
+hash = "sha256-2f716c4ccedbaa00de9af7d398bb1e6fb62bd76dcdf10328641e8a233eee0843"
+other = "mpv {{.Version}} 以降をインストールし、PATH に通してください。"
+
+["mpv.error.file"]
+hash = "sha256-c18b2b6d7452bb356037bf1d68012451b7247359a676936b88579322fd8957d0"
+other = "{{.Path}} が見つかりません。"
+
+["mpv.hint.file"]
+hash = "sha256-3a0b4404eab6990c4df394aceed64535660abea3570e4025bc167b53aa14f8a2"
+other = "入力ファイルが存在することを確認し、正しいパスを指定してください。"
+
+["mpv.error.media"]
+hash = "sha256-40db830782e6971e43b6854f40bc2082339324cf304f713eb4cca0a25760cb70"
+other = "mpv がメディア入力を開けないか、認識できませんでした。"
+
+["mpv.hint.media"]
+hash = "sha256-bf08f46746565c6b6a6bdca025dd3d9e4b8b87894b7ecd468d197d493972dcb6"
+other = "ファイルが有効なメディアコンテナであることを確認するか、--demuxer を指定してください。"
+
+["mpv.error.codec"]
+hash = "sha256-18e758491cbe1394b5cdfe8efa18d9b780655af2500491fa001750c9da8c583d"
+other = "指定されたエンコーダーコーデックが mpv で見つかりませんでした。"
+
+["mpv.hint.codec"]
+hash = "sha256-1b80722bba09aca9b5e0ff6eb281d884945caff5a07afe025812be82acceea4a"
+other = "対応コーデックを確認するには ncly mpv list video-codecs または ncly mpv list audio-codecs を実行してください。"
+
+["mpv.error.format"]
+hash = "sha256-6ecfbcc55dac49c42aba07af867d4e50001ed322c91d47995da00554fccb8e9e"
+other = "指定された出力コンテナ形式が mpv で見つかりませんでした。"
+
+["mpv.hint.format"]
+hash = "sha256-f8796f32d6cfc33719ffebbe67587d42a9fa3c4bb16c99dd90e7e37a922eabde"
+other = "対応コンテナ形式を確認するには ncly mpv list formats を実行してください。"
+
+["mpv.error.no_video"]
+hash = "sha256-d28770f46e0dc25a879b1de6046068b0cc15eda319c454b2b80a95578028089b"
+other = "入力メディアから映像フレームが得られませんでした。"
+
+["mpv.hint.no_video"]
+hash = "sha256-60e185c22ebe09acd4074d9e7fc9844282bd01c8933193222aff8b3f3ec3205a"
+other = "入力に対して ncly mpv inspect を実行し、映像ストリームが含まれていることを確認してください。"
+
+["mpv.error.no_audio"]
+hash = "sha256-6cf2bc5c3b678b8ed634264b46182a14c5510d148900d4d310dd199193ac204b"
+other = "入力メディアに再生可能な音声トラックがありません。"
+
+["mpv.hint.no_audio"]
+hash = "sha256-72cacc4d03b8e67f3bc2792e0b7b11c77ba0fc1039472ad5ecb5533678b58d3b"
+other = "入力に対して ncly mpv inspect を実行し、音声ストリームが含まれていることを確認してください。"
+
+["mpv.error.output"]
+hash = "sha256-65a88ce5ada9eb4c7092eb72b8cf54c2a348b438ca2bbb0c2c9bd848045210cd"
+other = "mpv が要求された出力を書き込めませんでした。"
+
+["mpv.hint.output"]
+hash = "sha256-c578ff581c50e888b875a045173195e71599e3df1d8d8e58caa4b68aadba941b"
+other = "保存先ディレクトリが存在し、書き込み可能であることを確認してください。"
+
+["mpv.error.partial"]
+hash = "sha256-8904ffeb2446f8a02258a2e1ccb9c1a9238a505cf5b03d1e04e90bfac8a1d9db"
+other = "一部のメディア入力の再生に失敗しました。"
+
+["mpv.hint.partial"]
+hash = "sha256-9fde306a97bc444dc30697a3f0dd420b12ddafa7b9f735173e14d89273e2bbc3"
+other = "各ファイルまたはプレイリストエントリを確認し、失敗した入力を特定してください。"
+
+["mpv.error.ipc"]
+hash = "sha256-e64d147b0c8f88108899f64bb480043fe6718d27aba874040a857a5ff9ddbcc8"
+other = "JSON IPC ソケット経由で mpv に照会できませんでした。"
+
+["mpv.hint.ipc"]
+hash = "sha256-7302132fb9e77601bfe25d3b6124fa9fadb5abcaea5c35ff3187c883334c50ac"
+other = "ソケットパスが有効であることと、要求した各プロパティが ncly mpv list properties に存在することを確認してください。"
+
+["mpv.error.usage"]
+hash = "sha256-d7f72fb9c1f0b7bdb78449e338852de5e2fb8a734d6d751c95dd15a8a6cb967f"
+other = "mpv コマンドの引数またはオプションが無効です。"
+
+["mpv.error.usage_detail"]
+hash = "sha256-817e7e00556e2fe7f9c90bb4a5a12e6e827e74a1977e14a6e2e3082b4313fb45"
+other = "mpv の引数が無効です: {{.Detail}}"
+
+["mpv.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "{{.Field}} の値が無効です。"
+
+["mpv.hint.usage"]
+hash = "sha256-28a3a5559fcfe2ca3584e03b1a3511c5f7d1debce9f8f78c2935f497568085da"
+other = "引数とオプションを確認するには ncly describe {{.Command}} を実行してください。"
+
+["mpv.error.runtime"]
+hash = "sha256-ff5b490a9912ff9ec080995ee3b110ce981221f2e731f400472440b2be36ffb2"
+other = "mpv の処理を完了できませんでした。"
+
+["mpv.hint.runtime"]
+hash = "sha256-748a9938c91d79371e4af34a9a05e71b28afa642cbba0292613e712fdf25701f"
+other = "入力メディアと保存先パスを確認してからもう一度試してください。"
+
+["mpv.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "{{.Field}} に値を指定してください。"
+
+["mpv.hint.integer"]
+hash = "sha256-5a4ae636533a44fcce5b4ca9ed6352cb057a1743fedb79c765ae57f7b9808e2c"
+other = "{{.Field}} には整数を指定してください。"
+
+["mpv.hint.number"]
+hash = "sha256-4b7c60478ebd557a551588cf6d89d708ca6c2fe9215239175532867eb666688b"
+other = "{{.Field}} には有効な小数を指定してください。"
+
+["mpv.hint.range"]
+hash = "sha256-af69b50e9fcd0a70d46a618442673f31834f3ed80333a9f852a9f1910e70e85a"
+other = "{{.Field}} には {{.Min}} から {{.Max}} の範囲の値を指定してください。"
+
+["mpv.hint.choices"]
+hash = "sha256-e5302b36935e4937bdc163f8feea0550239bfca593043bf349e20fd684b7b769"
+other = "{{.Field}} には次のいずれかの値を指定してください: {{range $i, $c := .Choices}}{{if $i}} {{end}}{{$c}}{{end}}"
+
+["mpv.hint.nul"]
+hash = "sha256-7757c3a12ed5875faaa50edf6123e78ca756a8931e51209fcaae4dbae65b80d8"
+other = "NUL バイトを含まない引数とオプションを指定してください。"
+
+["mpv.hint.regular"]
+hash = "sha256-ba841c624994f72597d2256e5f99592248faf0796c7be40966a423ce93773217"
+other = "{{.Field}} には読み取り可能な通常ファイルのパスを指定してください。"
+
+["mpv.hint.output_file"]
+hash = "sha256-d740856a37ea252d98d4cb3d16b8ce9196c068e6e47a678428bb434c5e8d2dbb"
+other = "{{.Field}} にはローカル通常ファイルのパスを指定してください。"
+
+["mpv.hint.output_directory"]
+hash = "sha256-35ebb1e0eb7df747b85e664eda781ff7987e84fdc5e13e8be18d9d55f4687c18"
+other = "存在しアクセス可能なディレクトリ内の出力パスを指定してください。"
+
+["mpv.hint.output_dir"]
+hash = "sha256-da17fcac562bbfe3d4b6497ece7fba64a97b3abc7e9dec010b308c2ed44df07e"
+other = "通常ファイルではなく、親ディレクトリが存在するディレクトリパスを指定してください。"
+
+["mpv.hint.distinct_output"]
+hash = "sha256-9c0958d2550870057de0614056cb816d5f1f1892603cf880b6102e3d9a89e50f"
+other = "入力ファイルとは別の出力パスを指定してください。"
+
+["mpv.hint.time_spec"]
+hash = "sha256-64dc895e11c1396f52d1a390d5a04c4d862478b7c47640eb2436aaf5733dcc61"
+other = "{{.Field}} には秒数、HH:MM:SS、N%、または #chapter を指定してください。"
+
+["mpv.hint.track_id"]
+hash = "sha256-cb845f213b70f5d41a711d5ec9a327a05081879883122cc672006d6333d00ba7"
+other = "{{.Field}} には auto、no、または 0 から 8190 の整数を指定してください。"
+
+["mpv.hint.speed"]
+hash = "sha256-a0d735a92b598c3c3ece205d5f6d17db04f157051986314be41fb1eb43a9abcd"
+other = "--speed には 0.01 から 100 の数値を指定してください。"
+
+["mpv.hint.rawvideo_fps"]
+hash = "sha256-4cfcf451aba734c6788235856b13ef1edff6bd646bbda5ba226cad54f7a2af93"
+other = "--rawvideo-fps には 0.001 から 1000 の数値を指定してください。"
+
+["mpv.hint.http_header"]
+hash = "sha256-a37b65001f8e9f074a5d291c3f8a1e4b967b2dcc23edc0a882714fb302d37ae2"
+other = "--http-header は Name: value 形式で指定してください。"
+
+["mpv.hint.key_value"]
+hash = "sha256-1e699ba681af9724afadc57b8051df321675cec10e161e2e3955915e351d6488"
+other = "{{.Field}} は key=value 形式で指定してください。"
+
+["mpv.hint.no_streams"]
+hash = "sha256-0295a1d625618c701feaf381568e525bdddd94c0f3a724d7711e56c434e9debd"
+other = "音声と映像のうち少なくとも一方を有効にしてください。"
+
+["mpv.hint.pcm_append"]
+hash = "sha256-6655401683bc2ebee93c2fbf9e64dca110bdb481cc80b9638d11c173726faef1"
+other = "WAVE ヘッダーは追記できないため、--append と一緒に --raw を指定してください。"
+
+["mpv.hint.inspect_target"]
+hash = "sha256-870d05f05553e961862413261d067d3b7b1e25753d619e9ca410b0962e202b68"
+other = "入力メディアパスか --socket のどちらか一方のみを指定してください。"
+
+["mpv.hint.avoption"]
+hash = "sha256-c119770d83d1b2d9b6e1350bfbdd5a8bae77bfb780a42369f09619e0ce9d251b"
+other = "エンコードを再実行する前に、対応しているコーデックおよびマクサーのオプションを確認してください。"
+
+["mpv.hint.hwdec"]
+hash = "sha256-3433dc65aa64d42c76f0d995c8288166ed38c7bd990c6b02692d436bd9d46d4f"
+other = "ncly describe mpv play に記載されている対応 --hwdec モードを選択してください。"
+
+["mpv.hint.profile"]
+hash = "sha256-7242c40a5427433ddf832aa9a259c56e6aa5f9b2aceb231107d1ca0d4907b870"
+other = "利用可能な組み込みプロファイルを確認するには ncly mpv list profiles を実行してください。"
+
+["mpv.flag.stdin"]
+hash = "sha256-7c1d53c5157826fe5bcc97147cd2c3ab35163beb8924851db1d9a5b15fcc9e17"
+other = "パイプされた標準入力から入力メディアストリームを読み取る"
+
+["mpv.flag.scope_playlist"]
+hash = "sha256-2cd25e6fc29cc80755695cb65854227ba044e552ac9c1ab3529077c89b8132d5"
+other = "プレイリストオプションを mpv のファイル単位スコープ用波括弧で囲む"
+
+["mpv.flag.keep_open"]
+hash = "sha256-514833eb62959e468ccce04b83780a8e60b51a0dc0c7889c8d12b17adde00a49"
+other = "再生終了後もプレーヤーを開いたままにする (no、yes、または always)"
+
+["mpv.flag.sws_allow_zimg"]
+hash = "sha256-c116ea56ceb7929e07b70a6a0823d4df7fa02d0942d65ae0bccad91d0a45451d"
+other = "映像フィルター処理中の zimg ソフトウェアスケーリングを許可または無効にする"
+
+["mpv.flag.filter"]
+hash = "sha256-da4930891caf6a4a339a780690fc4106c4ece40a46cbc6de84f3ad27421c75af"
+other = "audio-filter-help 用の音声フィルター名 (デフォルト: rubberband)"
+
+["mpv.confirm.ipc_socket"]
+hash = "sha256-3f803f123f465163ecfc7afb031b4baac4bcc83c40f2f5d9f69231c6f108794a"
+other = "このパスの既存の IPC ソケットを置き換えますか？"
+
+["mpv.hint.ipc_server"]
+hash = "sha256-77c0f1cd340202856dadabbd63e2c479de16afaf114eda329793d6c2e6cc18cf"
+other = "通常ファイルでもディレクトリでもない新しい Unix ソケットパスを指定してください。"
+
+["mpv.hint.stdin_input"]
+hash = "sha256-3d4431e02a5434473d1a1dbf0faa4fb8165f82864cf3f0f55abb9a79ba09ed22"
+other = "位置引数や --playlist を付けずに、stdin にメディアバイトをパイプしてください。"
+
+["mpv.hint.scope_playlist"]
+hash = "sha256-3082afc7f9c6eea18eab086919186c83d3aaca09e1797a212e7333e8be60eee9"
+other = "--scope-playlist は --playlist と併用してください。"
+
+["mpv.hint.filter_name"]
+hash = "sha256-448bbf9fbf3ef649285e4c5689d1180259bed5703a6b42b9c8e8d27c38098d6c"
+other = "--filter には英小文字、数字、ハイフン、アンダースコアのみを使用してください。"
+
+["mpv.hint.filter_only_help"]
+hash = "sha256-4254a60fe51e205192f0beac61b7ff0763551a3ff949fdae50df032669da2dcf"
+other = "--filter は ncly mpv list audio-filter-help でのみ指定してください。"
+
+["mpv.hint.single_file_muxer"]
+hash = "sha256-682580a74fc42110b02fdf1b867cdc9b963a29dcdc73019f9fe3973d934c4d2f"
+other = "単一ファイルのコンテナ形式と、ステージング先の出力ファイルのみを書き込むオプションを使用してください。"

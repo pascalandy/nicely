@@ -1,0 +1,187 @@
+["tesseract.summary"]
+hash = "sha256-2ce9b60b8a884e400219daf86c4bdfa9dc92c9f653af8d154c76bcf7a8ba9c44"
+other = "ローカル画像からテキストを読み取り、hOCR、TSV、ALTO、または PDF を出力し、OCR 言語を一覧表示する"
+
+["tesseract.command.text"]
+hash = "sha256-18ea1d5d99eef040c4b3c43a5213b6564ec28e5cb081d22b409f52e9e3d45016"
+other = "入力を変更せずにローカル画像 1 件のテキストを読み取ってテキストファイルに書き出す"
+
+["tesseract.command.hocr"]
+hash = "sha256-f69b37b03eb47eca225d960c605686b8b6a9e1fbe260f30f6d6d975bca632390"
+other = "入力を変更せずにローカル画像 1 件の hOCR HTML をファイルに書き出す"
+
+["tesseract.command.tsv"]
+hash = "sha256-1fca5ac2e9678c687338ee098e1202ee8650a844ac6f0250739741f899a531df"
+other = "入力を変更せずにローカル画像 1 件の単語ごとの TSV 行をファイルに書き出す"
+
+["tesseract.command.alto"]
+hash = "sha256-8c2fdf890108e90ec378af77869e479c12b37afbe3e424f7274c513b8eed3df7"
+other = "入力を変更せずにローカル画像 1 件の ALTO XML をファイルに書き出す"
+
+["tesseract.command.pdf"]
+hash = "sha256-57466f2ebf3360df40b9177aba0cf5c86baea51614571b05802dca0ffd3b9a44"
+other = "入力を変更せずにローカル画像 1 件の検索可能な PDF をファイルに書き出す"
+
+["tesseract.command.languages"]
+hash = "sha256-5d6a684bea00e665ff0a3556b25f93413db8a191f1aaa9609a2fd35c141e017e"
+other = "tesseract にインストール済みの OCR 言語を一覧表示する"
+
+["tesseract.command.parameters"]
+hash = "sha256-1651d4a6a3234ae2fde59f7ea6ea9ced1c1a3afd7bbbca75cdd6525c777a777a"
+other = "tesseract が出力するエンジンパラメーターの数を集計する"
+
+["tesseract.command.fonts"]
+hash = "sha256-43a3d252eca88f77eb8080e954002d35435ff1c1e29c119d839c1dbbbc1547e8"
+other = "tesseract が出力するフォントテーブルの行数を集計する"
+
+["tesseract.arg.input"]
+hash = "sha256-e19aab57be6c2c50da4b3a7fc02f721bfe59aaf893365cb0d3d259ade94b4cda"
+other = "読み取るローカル画像のパス"
+
+["tesseract.arg.output"]
+hash = "sha256-7022365afd4bebfe942b6525c078b0b2550dee36c22d75c94f1b4692278e8d2f"
+other = "新しく書き出すファイルのパス"
+
+["tesseract.flag.lang"]
+hash = "sha256-09fb61a09b1307fc9ef378cb13798d067297b33a68ffb404fcad2a0005452490"
+other = "OCR 言語、または + で結合した複数言語 (例: eng、eng+osd。インストール済みのみ)"
+
+["tesseract.flag.psm"]
+hash = "sha256-a4baeeea5c946e9972112fd9293fea914ab95614e56b11719aa3c40399f2328c"
+other = "ページセグメンテーションモード (1 または 3〜13。例: 単一単語は 8)"
+
+["tesseract.flag.force"]
+hash = "sha256-3e0524da43dc5327a107a3f14bf8119c8f81aa0d6ed5e837c4cf69da87630050"
+other = "既存の出力ファイルを置き換える"
+
+["tesseract.text.ocr_done"]
+hash = "sha256-62263104e3eda939567cc5304f498291610bd137ff88ada747a9f7cb92808699"
+other = "{{.Input}} のテキストを {{.Output}} に書き込みました ({{.Size}})。"
+
+["tesseract.text.ocr_dry_run"]
+hash = "sha256-4316c67fa6fd4adf3a511fc4a0ecd78df578c6f0bfd1edfe250a0a4989cd9114"
+other = "{{.Input}} を OCR 処理して {{.Output}} に出力する予定です。"
+
+["tesseract.text.languages"]
+hash = "sha256-1c454590773662e32ecc50e9663d707503d4a609cbcb2441b316765877b0f7b8"
+other = "インストール済み言語 ({{.Total}}件): {{.List}}"
+
+["tesseract.text.parameters"]
+hash = "sha256-eac5d9fd03b5474a2f8e20104f6733fbafe6700911d699509d974e1bc1bfe9e0"
+other = "Tesseract は {{.Total}}個のパラメーターを出力しました。"
+
+["tesseract.text.fonts"]
+hash = "sha256-7812fcf012b8f24fd58075cf259b68d58c965e75900392255ba2100c85d567e9"
+other = "Tesseract はフォントテーブルを {{.Total}}行出力しました。"
+
+["tesseract.pending.ocr"]
+hash = "sha256-bc15f43d1191b2e12af309b0b025a58338a429995b8130819b3e0d367024caad"
+other = "言語データと OCR 結果はコマンド実行時にチェックされます。"
+
+["tesseract.error.file_not_found"]
+hash = "sha256-7b1ee482d603074548a87c98a3cc185a9da0588faefca4840392ef5fdaf5f146"
+other = "入力ファイル {{.Path}} が存在しません。"
+
+["tesseract.error.permission_denied"]
+hash = "sha256-363581c5275e2b270e4cbb852bb366bee61a98309590c5a9ad2f2c6555c61813"
+other = "入力ファイル {{.Path}} を読み取れません。"
+
+["tesseract.error.invalid_image"]
+hash = "sha256-b260b088c5e721870b757ab7ecd77ebfc4d6e807e5fda2fac5df177ab1278be3"
+other = "Tesseract が {{.Path}} を画像として読み取れません。"
+
+["tesseract.error.language_unavailable"]
+hash = "sha256-e196172ca160183bbdf2f61fb9ffa58bfd76b73f0f3547afcc3aaf106a2882a8"
+other = "指定された OCR 言語が Tesseract にインストールされていません。"
+
+["tesseract.error.empty_output"]
+hash = "sha256-9c1cb29c029bc047f673dcbd235ca9ce9b652ce27c33ee9308e58acabc586099"
+other = "Tesseract は {{.Path}} から出力を生成できませんでした。"
+
+["tesseract.error.output_conflict"]
+hash = "sha256-3ec5b0fdb33c9c98ec18184f9c5950116990645edced795d46c8db1f13b42e99"
+other = "書き込み中に出力ファイル {{.Path}} が変更されました。"
+
+["tesseract.error.usage"]
+hash = "sha256-4da47a27b8f212d773b85ff1a7382fffd5b511526679d89614a68f86a17a157b"
+other = "引数が無効です: {{.Detail}}。"
+
+["tesseract.error.invalid_lang"]
+hash = "sha256-92833794e44b9ce3879f6f8c3ac4cac544dc501b0db799388e3de5278f6a2495"
+other = "OCR 言語リストが無効です。"
+
+["tesseract.error.invalid_psm"]
+hash = "sha256-c04ed544816c6d313c299ebf386602488a73d2935a8e6a5aec897c92b9af0993"
+other = "未対応のページセグメンテーションモードです。"
+
+["tesseract.error.list_input"]
+hash = "sha256-9534f502c02cdef96adec7217518a9443979a1a8b734b8aa4413dc952b129f56"
+other = "入力ファイル名の末尾を .txt にすることはできません。"
+
+["tesseract.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "入力パスは通常ファイルである必要があります。"
+
+["tesseract.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "入力パスと出力パスが同じファイルを指しています。"
+
+["tesseract.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "出力先の親ディレクトリが存在しません。"
+
+["tesseract.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "出力パスは存在するディレクトリ内の通常ファイルである必要があります。"
+
+["tesseract.error.runtime"]
+hash = "sha256-d8e18ead58ba515a0791f0f21504d2a74703413cde1b97a6933b8078534a84d4"
+other = "Tesseract で予期しないエラーが発生しました。"
+
+["tesseract.hint.file_not_found"]
+hash = "sha256-1ae1b4602bad9d2ea9395b4a3c8c760f842e55ce46084f10a09af4bc77c36e1b"
+other = "入力画像のパスを確認してください。"
+
+["tesseract.hint.permission_denied"]
+hash = "sha256-5bb79d64f3ee501b5f799d7e864267a2b44374e30095a8cc9019f7713ba6d390"
+other = "現在のユーザーで入力画像を読み取れるようにしてください。"
+
+["tesseract.hint.invalid_image"]
+hash = "sha256-32a2023074653995c7895dbb7d0f19f503d5e410fb56daad9fca4994525aac7c"
+other = "PNG、JPEG、TIFF など、Tesseract が読み取れる画像を渡してください。"
+
+["tesseract.hint.language_unavailable"]
+hash = "sha256-308ee5a99b2d1a588e34c2e43dd53f9e1f30dd822cae63bbdbdafad669479e85"
+other = "ncly tesseract languages を実行して、インストール済みの言語を --ocr-lang に指定してください。"
+
+["tesseract.hint.empty_output"]
+hash = "sha256-c948ac960b5cbd4890523dccc682c22780c06c578ef3fb3f4fc457bac2e18aa2"
+other = "より鮮明な画像を使用するか、別の --psm 値を試してください。"
+
+["tesseract.hint.output_conflict"]
+hash = "sha256-aad4451c72d97236c89ee83efe26f295b424b659eb55f8d5325dae53aa812853"
+other = "別の出力パスを指定してコマンドをもう一度実行してください。"
+
+["tesseract.hint.input"]
+hash = "sha256-7e1238170d7627c597db9e1b4e5a7a09bce3882cae90132796b8d4e09d334b8a"
+other = "末尾が .txt でない通常ファイルのローカル画像を 1 件指定してください。"
+
+["tesseract.hint.list_input"]
+hash = "sha256-c5e4073926779193d8d8df0d82c75358a79d544ac19271a4dcdfa8bd943dd573"
+other = "Tesseract は .txt ファイルを画像パスのリストとして読み取るため、画像ファイル名を変更してください。"
+
+["tesseract.hint.output"]
+hash = "sha256-686bb54047a5f40c79275d7bb23df5637572817dd9cd2b0f645199ae0af8a520"
+other = "存在し書き込み可能なフォルダー内の新しいファイルパスを指定してください。"
+
+["tesseract.hint.lang"]
+hash = "sha256-53590f14cda3b11141ea79347bb6555442b3474b8d1c20304c11d2f5c5698304"
+other = "eng や eng+osd のように、1 つの言語コードまたは + で結合した複数コードを指定してください。"
+
+["tesseract.hint.psm"]
+hash = "sha256-ac8c65f4b457bfc9c12dd78a3b856adf7b64264a704b9b37b63691f6c6cb3f7e"
+other = "--psm には 1、または 3 から 13 の値を指定してください。"
+
+["tesseract.hint.runtime"]
+hash = "sha256-e1b0338791ca0fe22e81a4ad6bb129a513649d0a18c67f19a5679b53e6f6cfaf"
+other = "ncly doctor tesseract を実行してから、コマンドをもう一度試してください。"
