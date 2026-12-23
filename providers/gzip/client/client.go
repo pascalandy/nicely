@@ -75,13 +75,7 @@ func checkGNUVariant(ctx context.Context, call provider.Call, binPath string) er
 		return &RuntimeError{Err: err}
 	}
 	if res.Signal != nil {
-		code := contract.Terminated
-		if res.Signal.String() == "interrupt" {
-			code = contract.Interrupted
-		}
-		return &WrapOutcomeError{Outcome: contract.Outcome{
-			Errors: []contract.Problem{{Code: code, Message: "Interrupted while checking gzip."}},
-		}}
+		return &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(res.Signal)}}
 	}
 	probe := strings.ToLower(string(stdout.Bytes()) + "\n" + string(stderr.Bytes()))
 	if strings.Contains(probe, "apple gzip") {
@@ -104,14 +98,9 @@ func checkGNUVariant(ctx context.Context, call provider.Call, binPath string) er
 }
 
 func (c Client) execProgram(ctx context.Context, call provider.Call, input string, args []string, stdout io.Writer) (wrap.Ended, error) {
-	var ended wrap.Ended
-	var ran bool
-	outcome := wrap.Run(ctx, call, c.program(input, args, stdout), func(e wrap.Ended) contract.Outcome {
-		ended, ran = e, true
-		return contract.Outcome{}
-	})
-	if !ran {
-		return wrap.Ended{}, &WrapOutcomeError{Outcome: outcome}
+	ended, problem := wrap.Exec(ctx, call, c.program(input, args, stdout))
+	if problem != nil {
+		return wrap.Ended{}, &WrapOutcomeError{Outcome: *problem}
 	}
 	return ended, nil
 }
@@ -173,20 +162,15 @@ func mapPublishError(path string, err error) error {
 }
 
 func (c Client) runStream(ctx context.Context, call provider.Call, input string, args []string, stagePath string) error {
-	f, err := os.OpenFile(stagePath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
+	res, problem, err := wrap.StreamFile(ctx, call, c.program(input, args, nil), stagePath)
+	if problem != nil {
+		return &WrapOutcomeError{Outcome: *problem}
+	}
 	if err != nil {
 		return &RuntimeError{Err: err}
 	}
-	res, err := c.execProgram(ctx, call, input, args, f)
-	closeErr := f.Close()
-	if err != nil {
-		return err
-	}
 	if res.Exit != 0 {
 		return mapStderr(input, res.Stderr)
-	}
-	if closeErr != nil {
-		return &RuntimeError{Err: closeErr}
 	}
 	return nil
 }

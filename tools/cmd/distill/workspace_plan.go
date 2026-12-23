@@ -38,11 +38,10 @@ func loadWorkspace(tool, dir string, optionalPlan bool) (*Attempt, live.Binding,
 	err = readJSONFile(filepath.Join(a.Workspace.Dir(), "live.json"), &p)
 	settings = err == nil
 	if errors.Is(err, os.ErrNotExist) {
-		if optionalPlan {
+		p, err = defaultLivePlan(b)
+		settings = err == nil
+		if optionalPlan && err != nil {
 			err = nil
-		} else {
-			p, err = defaultLivePlan(b)
-			settings = err == nil
 		}
 	}
 	if err != nil {

@@ -57,7 +57,7 @@ func BecomeSubreaper() error {
 // the test binary does not remain a subreaper for later tests.
 func PreserveSubreaper() func() {
 	var prev int32
-	if err := unix.Prctl(unix.PR_GET_CHILD_SUBREAPER, uintptr(unsafe.Pointer(&prev)), 0, 0, 0); err != nil {
+	if _, _, errno := unix.Syscall6(unix.SYS_PRCTL, unix.PR_GET_CHILD_SUBREAPER, uintptr(unsafe.Pointer(&prev)), 0, 0, 0, 0); errno != 0 {
 		return func() {}
 	}
 	return func() {

@@ -6,14 +6,13 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/gzip/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/tui"
+	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 //go:embed manifest.toml
@@ -40,50 +39,7 @@ var Provider = provider.Provider{
 
 type fields = map[string]any
 
-type pendingCheck struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
 func newClient() client.Client { return client.Client{Manifest: manifest} }
-
-func display(value string) string { return strconv.QuoteToGraphic(i18n.Clip(value)) }
-
-func printLine(call provider.Call, line string) {
-	if !call.JSON && call.Stdout != nil {
-		_, _ = fmt.Fprintln(call.Stdout, line)
-	}
-}
-
-func fail(call provider.Call, code contract.Code, msgKey, hintKey string, data fields) contract.Outcome {
-	return contract.Outcome{
-		Errors: []contract.Problem{{
-			Code:    code,
-			Message: call.Printer.T(msgKey, data),
-			Hint:    call.Printer.T(hintKey, data),
-		}},
-	}
-}
-
-func confirmOverwrite(ctx context.Context, call provider.Call, path string) (bool, contract.Outcome) {
-	if call.Mode != contract.Interactive {
-		return false, fail(call, contract.ConfirmationRequired, "gzip.confirm.required", "gzip.confirm.hint", fields{"Path": display(path)})
-	}
-	p := call.Printer
-	yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
-		Question: p.T("gzip.confirm.overwrite", fields{"Path": display(path)}),
-		Facts:    []tui.Fact{{Label: p.T("gzip.confirm.output"), Value: display(path)}},
-		Choices:  p.T("gzip.confirm.choices"),
-		Yes:      p.T("gzip.confirm.yes"),
-	})
-	if err != nil {
-		return false, fail(call, contract.Runtime, "gzip.error.runtime", "gzip.hint.runtime", nil)
-	}
-	if !yes {
-		return false, fail(call, contract.ConfirmationRequired, "gzip.confirm.declined", "gzip.confirm.hint", fields{"Path": display(path)})
-	}
-	return true, contract.Outcome{}
-}
 
 func mapError(call provider.Call, err error) contract.Outcome {
 	var wrapped *client.WrapOutcomeError
@@ -92,27 +48,27 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	}
 	var notFound *client.FileNotFoundError
 	if errors.As(err, &notFound) {
-		return fail(call, client.CodeFileNotFound, "gzip.error.file_not_found", "gzip.hint.file_not_found", fields{"Path": display(notFound.Path)})
+		return wrap.Fail(call, client.CodeFileNotFound, "gzip.error.file_not_found", "gzip.hint.file_not_found", fields{"Path": wrap.Display(notFound.Path)})
 	}
 	var perm *client.PermissionDeniedError
 	if errors.As(err, &perm) {
-		return fail(call, client.CodePermissionDenied, "gzip.error.permission_denied", "gzip.hint.permission_denied", fields{"Path": display(perm.Path)})
+		return wrap.Fail(call, client.CodePermissionDenied, "gzip.error.permission_denied", "gzip.hint.permission_denied", fields{"Path": wrap.Display(perm.Path)})
 	}
 	var invalid *client.InvalidArchiveError
 	if errors.As(err, &invalid) {
-		return fail(call, client.CodeInvalidArchive, "gzip.error.invalid_archive", "gzip.hint.invalid_archive", fields{"Path": display(invalid.Path)})
+		return wrap.Fail(call, client.CodeInvalidArchive, "gzip.error.invalid_archive", "gzip.hint.invalid_archive", fields{"Path": wrap.Display(invalid.Path)})
 	}
 	var empty *client.EmptyOutputError
 	if errors.As(err, &empty) {
-		return fail(call, client.CodeEmptyOutput, "gzip.error.empty_output", "gzip.hint.empty_output", fields{"Path": display(empty.Path)})
+		return wrap.Fail(call, client.CodeEmptyOutput, "gzip.error.empty_output", "gzip.hint.empty_output", fields{"Path": wrap.Display(empty.Path)})
 	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
-		return fail(call, contract.ConfirmationRequired, "gzip.confirm.required", "gzip.confirm.hint", fields{"Path": display(overwrite.Path)})
+		return wrap.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": wrap.Display(overwrite.Path)})
 	}
 	var conflict *client.OutputConflictError
 	if errors.As(err, &conflict) {
-		return fail(call, client.CodeOutputConflict, "gzip.error.output_conflict", "gzip.hint.output_conflict", fields{"Path": display(conflict.Path)})
+		return wrap.Fail(call, client.CodeOutputConflict, "gzip.error.output_conflict", "gzip.hint.output_conflict", fields{"Path": wrap.Display(conflict.Path)})
 	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
@@ -120,16 +76,9 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "gzip.hint." + usage.HintKey
 		}
-		return fail(call, contract.UsageInvalid, "gzip.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		return wrap.Fail(call, contract.UsageInvalid, "gzip.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
 	}
-	return fail(call, contract.Runtime, "gzip.error.runtime", "gzip.hint.runtime", nil)
-}
-
-func pendingForWrite(call provider.Call, overwrite bool) []pendingCheck {
-	if overwrite {
-		return []pendingCheck{{ID: "publication.rename", Message: call.Printer.T("gzip.pending.rename")}}
-	}
-	return []pendingCheck{{ID: "publication.link", Message: call.Printer.T("gzip.pending.link")}}
+	return wrap.Fail(call, contract.Runtime, "gzip.error.runtime", "gzip.hint.runtime", nil)
 }
 
 func parseLevel(call provider.Call) (int, error) {
@@ -170,7 +119,7 @@ func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
 	res, err := c.Compress(ctx, call, req)
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) && !dryRun && !req.Force {
-		confirmed, denied := confirmOverwrite(ctx, call, req.Output)
+		confirmed, denied := wrap.ConfirmOverwrite(ctx, call, req.Output)
 		if !confirmed {
 			return denied
 		}
@@ -181,7 +130,7 @@ func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, err)
 	}
 	if dryRun {
-		printLine(call, call.Printer.T("gzip.text.compress_dry_run", fields{"Input": display(res.Input), "Output": display(res.Output)}))
+		wrap.PrintLine(call, call.Printer.T("gzip.text.compress_dry_run", fields{"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output)}))
 		return contract.Outcome{
 			Data: fields{
 				"dry_run":        true,
@@ -191,13 +140,13 @@ func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
 				"level":          res.Level,
 				"no_name":        res.NoName,
 				"rsyncable":      res.Rsyncable,
-				"pending_checks": pendingForWrite(call, res.Overwrite),
+				"pending_checks": wrap.PendingWrite(call.Printer, res.Overwrite),
 			},
 		}
 	}
-	printLine(call, call.Printer.T("gzip.text.compress_done", fields{
-		"Input":  display(res.Input),
-		"Output": display(res.Output),
+	wrap.PrintLine(call, call.Printer.T("gzip.text.compress_done", fields{
+		"Input":  wrap.Display(res.Input),
+		"Output": wrap.Display(res.Output),
 		"Size":   call.Printer.Size(res.BytesWritten),
 	}))
 	return contract.Outcome{
@@ -224,7 +173,7 @@ func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome 
 	res, err := c.Decompress(ctx, call, req)
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) && !dryRun && !req.Force {
-		confirmed, denied := confirmOverwrite(ctx, call, req.Output)
+		confirmed, denied := wrap.ConfirmOverwrite(ctx, call, req.Output)
 		if !confirmed {
 			return denied
 		}
@@ -235,20 +184,20 @@ func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome 
 		return mapError(call, err)
 	}
 	if dryRun {
-		printLine(call, call.Printer.T("gzip.text.decompress_dry_run", fields{"Input": display(res.Input), "Output": display(res.Output)}))
+		wrap.PrintLine(call, call.Printer.T("gzip.text.decompress_dry_run", fields{"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output)}))
 		return contract.Outcome{
 			Data: fields{
 				"dry_run":        true,
 				"input":          res.Input,
 				"output":         res.Output,
 				"overwrite":      res.Overwrite,
-				"pending_checks": pendingForWrite(call, res.Overwrite),
+				"pending_checks": wrap.PendingWrite(call.Printer, res.Overwrite),
 			},
 		}
 	}
-	printLine(call, call.Printer.T("gzip.text.decompress_done", fields{
-		"Input":  display(res.Input),
-		"Output": display(res.Output),
+	wrap.PrintLine(call, call.Printer.T("gzip.text.decompress_done", fields{
+		"Input":  wrap.Display(res.Input),
+		"Output": wrap.Display(res.Output),
 		"Size":   call.Printer.Size(res.BytesWritten),
 	}))
 	return contract.Outcome{
@@ -265,7 +214,7 @@ func handleTest(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return mapError(call, err)
 	}
-	printLine(call, call.Printer.T("gzip.text.test_ok", fields{"Input": display(res.Input)}))
+	wrap.PrintLine(call, call.Printer.T("gzip.text.test_ok", fields{"Input": wrap.Display(res.Input)}))
 	return contract.Outcome{Data: fields{"input": res.Input, "valid": res.Valid}}
 }
 
@@ -274,12 +223,12 @@ func handleList(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return mapError(call, err)
 	}
-	printLine(call, call.Printer.T("gzip.text.list_ok", fields{
-		"Input":        display(res.Input),
+	wrap.PrintLine(call, call.Printer.T("gzip.text.list_ok", fields{
+		"Input":        wrap.Display(res.Input),
 		"Compressed":   call.Printer.Size(res.CompressedBytes),
 		"Uncompressed": call.Printer.Size(res.UncompressedBytes),
 		"Ratio":        fmt.Sprintf("%.1f%%", res.RatioPercent),
-		"Name":         display(res.UncompressedName),
+		"Name":         wrap.Display(res.UncompressedName),
 	}))
 	return contract.Outcome{
 		Data: fields{

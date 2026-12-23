@@ -2,18 +2,15 @@
 package zstd
 
 import (
-	"context"
 	"embed"
 	"errors"
-	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/zstd/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/tui"
+	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 //go:embed manifest.toml
@@ -42,50 +39,7 @@ var Provider = provider.Provider{
 
 type fields = map[string]any
 
-type pendingCheck struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
 func newClient() client.Client { return client.Client{Manifest: manifest} }
-
-func display(value string) string { return strconv.QuoteToGraphic(i18n.Clip(value)) }
-
-func printLine(call provider.Call, line string) {
-	if !call.JSON && call.Stdout != nil {
-		_, _ = fmt.Fprintln(call.Stdout, line)
-	}
-}
-
-func fail(call provider.Call, code contract.Code, msgKey, hintKey string, data fields) contract.Outcome {
-	return contract.Outcome{
-		Errors: []contract.Problem{{
-			Code:    code,
-			Message: call.Printer.T(msgKey, data),
-			Hint:    call.Printer.T(hintKey, data),
-		}},
-	}
-}
-
-func confirmOverwrite(ctx context.Context, call provider.Call, path string) (bool, contract.Outcome) {
-	if call.Mode != contract.Interactive {
-		return false, fail(call, contract.ConfirmationRequired, "zstd.confirm.required", "zstd.confirm.hint", fields{"Path": display(path)})
-	}
-	p := call.Printer
-	yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
-		Question: p.T("zstd.confirm.overwrite", fields{"Path": display(path)}),
-		Facts:    []tui.Fact{{Label: p.T("zstd.confirm.output"), Value: display(path)}},
-		Choices:  p.T("zstd.confirm.choices"),
-		Yes:      p.T("zstd.confirm.yes"),
-	})
-	if err != nil {
-		return false, fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
-	}
-	if !yes {
-		return false, fail(call, contract.ConfirmationRequired, "zstd.confirm.declined", "zstd.confirm.hint", fields{"Path": display(path)})
-	}
-	return true, contract.Outcome{}
-}
 
 func mapError(call provider.Call, err error) contract.Outcome {
 	var wrapped *client.WrapOutcomeError
@@ -94,31 +48,31 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	}
 	var notFound *client.FileNotFoundError
 	if errors.As(err, &notFound) {
-		return fail(call, client.CodeFileNotFound, "zstd.error.file_not_found", "zstd.hint.file_not_found", fields{"Path": display(notFound.Path)})
+		return wrap.Fail(call, client.CodeFileNotFound, "zstd.error.file_not_found", "zstd.hint.file_not_found", fields{"Path": wrap.Display(notFound.Path)})
 	}
 	var perm *client.PermissionDeniedError
 	if errors.As(err, &perm) {
-		return fail(call, client.CodePermissionDenied, "zstd.error.permission_denied", "zstd.hint.permission_denied", fields{"Path": display(perm.Path)})
+		return wrap.Fail(call, client.CodePermissionDenied, "zstd.error.permission_denied", "zstd.hint.permission_denied", fields{"Path": wrap.Display(perm.Path)})
 	}
 	var invalid *client.InvalidArchiveError
 	if errors.As(err, &invalid) {
-		return fail(call, client.CodeInvalidArchive, "zstd.error.invalid_archive", "zstd.hint.invalid_archive", fields{"Path": display(invalid.Path)})
+		return wrap.Fail(call, client.CodeInvalidArchive, "zstd.error.invalid_archive", "zstd.hint.invalid_archive", fields{"Path": wrap.Display(invalid.Path)})
 	}
 	var empty *client.EmptyOutputError
 	if errors.As(err, &empty) {
-		return fail(call, client.CodeEmptyOutput, "zstd.error.empty_output", "zstd.hint.empty_output", fields{"Path": display(empty.Path)})
+		return wrap.Fail(call, client.CodeEmptyOutput, "zstd.error.empty_output", "zstd.hint.empty_output", fields{"Path": wrap.Display(empty.Path)})
 	}
 	var trainErr *client.InvalidTrainingError
 	if errors.As(err, &trainErr) {
-		return fail(call, client.CodeInvalidTraining, "zstd.error.invalid_training", "zstd.hint.invalid_training", fields{"Detail": i18n.Clip(trainErr.Detail)})
+		return wrap.Fail(call, client.CodeInvalidTraining, "zstd.error.invalid_training", "zstd.hint.invalid_training", fields{"Detail": i18n.Clip(trainErr.Detail)})
 	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
-		return fail(call, contract.ConfirmationRequired, "zstd.confirm.required", "zstd.confirm.hint", fields{"Path": display(overwrite.Path)})
+		return wrap.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": wrap.Display(overwrite.Path)})
 	}
 	var conflict *client.OutputConflictError
 	if errors.As(err, &conflict) {
-		return fail(call, client.CodeOutputConflict, "zstd.error.output_conflict", "zstd.hint.output_conflict", fields{"Path": display(conflict.Path)})
+		return wrap.Fail(call, client.CodeOutputConflict, "zstd.error.output_conflict", "zstd.hint.output_conflict", fields{"Path": wrap.Display(conflict.Path)})
 	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
@@ -126,16 +80,9 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "zstd.hint." + usage.HintKey
 		}
-		return fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		return wrap.Fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
 	}
-	return fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
-}
-
-func pendingForWrite(call provider.Call, overwrite bool) []pendingCheck {
-	if overwrite {
-		return []pendingCheck{{ID: "publication.rename", Message: call.Printer.T("zstd.pending.rename")}}
-	}
-	return []pendingCheck{{ID: "publication.link", Message: call.Printer.T("zstd.pending.link")}}
+	return wrap.Fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
 }
 
 func parseLevel(call provider.Call) (int, error) {

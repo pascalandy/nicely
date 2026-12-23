@@ -7,6 +7,7 @@ import (
 	"github.com/pascalandy/nicely/providers/zstd/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
@@ -23,7 +24,7 @@ func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
 	res, err := c.Compress(ctx, call, req)
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) && !dryRun && !req.Force {
-		confirmed, denied := confirmOverwrite(ctx, call, req.Output)
+		confirmed, denied := wrap.ConfirmOverwrite(ctx, call, req.Output)
 		if !confirmed {
 			return denied
 		}
@@ -34,15 +35,15 @@ func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, err)
 	}
 	if dryRun {
-		printLine(call, call.Printer.T("zstd.text.compress_dry_run", fields{"Input": display(res.Input), "Output": display(res.Output)}))
+		wrap.PrintLine(call, call.Printer.T("zstd.text.compress_dry_run", fields{"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output)}))
 		return contract.Outcome{Data: fields{
 			"dry_run": true, "input": res.Input, "output": res.Output,
 			"overwrite": res.Overwrite, "level": res.Level,
-			"pending_checks": pendingForWrite(call, res.Overwrite),
+			"pending_checks": wrap.PendingWrite(call.Printer, res.Overwrite),
 		}}
 	}
-	printLine(call, call.Printer.T("zstd.text.compress_done", fields{
-		"Input": display(res.Input), "Output": display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
+	wrap.PrintLine(call, call.Printer.T("zstd.text.compress_done", fields{
+		"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
 	}))
 	return contract.Outcome{Data: fields{
 		"input": res.Input, "output": res.Output, "bytes_written": res.BytesWritten, "level": res.Level,
@@ -59,7 +60,7 @@ func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome 
 	res, err := c.Decompress(ctx, call, req)
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) && !dryRun && !req.Force {
-		confirmed, denied := confirmOverwrite(ctx, call, req.Output)
+		confirmed, denied := wrap.ConfirmOverwrite(ctx, call, req.Output)
 		if !confirmed {
 			return denied
 		}
@@ -70,14 +71,14 @@ func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome 
 		return mapError(call, err)
 	}
 	if dryRun {
-		printLine(call, call.Printer.T("zstd.text.decompress_dry_run", fields{"Input": display(res.Input), "Output": display(res.Output)}))
+		wrap.PrintLine(call, call.Printer.T("zstd.text.decompress_dry_run", fields{"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output)}))
 		return contract.Outcome{Data: fields{
 			"dry_run": true, "input": res.Input, "output": res.Output,
-			"overwrite": res.Overwrite, "pending_checks": pendingForWrite(call, res.Overwrite),
+			"overwrite": res.Overwrite, "pending_checks": wrap.PendingWrite(call.Printer, res.Overwrite),
 		}}
 	}
-	printLine(call, call.Printer.T("zstd.text.decompress_done", fields{
-		"Input": display(res.Input), "Output": display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
+	wrap.PrintLine(call, call.Printer.T("zstd.text.decompress_done", fields{
+		"Input": wrap.Display(res.Input), "Output": wrap.Display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
 	}))
 	return contract.Outcome{Data: fields{
 		"input": res.Input, "output": res.Output, "bytes_written": res.BytesWritten,
@@ -89,7 +90,7 @@ func handleTest(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return mapError(call, err)
 	}
-	printLine(call, call.Printer.T("zstd.text.test_ok", fields{"Input": display(res.Input)}))
+	wrap.PrintLine(call, call.Printer.T("zstd.text.test_ok", fields{"Input": wrap.Display(res.Input)}))
 	return contract.Outcome{Data: fields{"input": res.Input, "valid": res.Valid}}
 }
 
@@ -99,13 +100,13 @@ func handleList(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, err)
 	}
 	if res.UncompressedSizeKnown {
-		printLine(call, call.Printer.T("zstd.text.list_ok", fields{
-			"Input": display(res.Input), "Frames": res.Frames,
+		wrap.PrintLine(call, call.Printer.T("zstd.text.list_ok", fields{
+			"Input": wrap.Display(res.Input), "Frames": res.Frames,
 			"Compressed": call.Printer.Size(res.CompressedBytes), "Uncompressed": call.Printer.Size(res.UncompressedBytes),
 		}))
 	} else {
-		printLine(call, call.Printer.T("zstd.text.list_unknown", fields{
-			"Input": display(res.Input), "Frames": res.Frames, "Compressed": call.Printer.Size(res.CompressedBytes),
+		wrap.PrintLine(call, call.Printer.T("zstd.text.list_unknown", fields{
+			"Input": wrap.Display(res.Input), "Frames": res.Frames, "Compressed": call.Printer.Size(res.CompressedBytes),
 		}))
 	}
 	return contract.Outcome{Data: fields{
@@ -133,7 +134,7 @@ func handleTrain(ctx context.Context, call provider.Call) contract.Outcome {
 	res, err := c.Train(ctx, call, req)
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) && !dryRun && !req.Force {
-		confirmed, denied := confirmOverwrite(ctx, call, req.Output)
+		confirmed, denied := wrap.ConfirmOverwrite(ctx, call, req.Output)
 		if !confirmed {
 			return denied
 		}
@@ -144,15 +145,15 @@ func handleTrain(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, err)
 	}
 	if dryRun {
-		printLine(call, call.Printer.T("zstd.text.train_dry_run", fields{"Output": display(res.Output), "Samples": res.SampleCount}))
+		wrap.PrintLine(call, call.Printer.T("zstd.text.train_dry_run", fields{"Output": wrap.Display(res.Output), "Samples": res.SampleCount}))
 		return contract.Outcome{Data: fields{
 			"dry_run": true, "output": res.Output, "overwrite": res.Overwrite,
 			"sample_count": res.SampleCount, "maxdict": res.MaxDict,
-			"pending_checks": pendingForWrite(call, res.Overwrite),
+			"pending_checks": wrap.PendingWrite(call.Printer, res.Overwrite),
 		}}
 	}
-	printLine(call, call.Printer.T("zstd.text.train_done", fields{
-		"Output": display(res.Output), "Samples": res.SampleCount, "Size": call.Printer.Size(res.BytesWritten),
+	wrap.PrintLine(call, call.Printer.T("zstd.text.train_done", fields{
+		"Output": wrap.Display(res.Output), "Samples": res.SampleCount, "Size": call.Printer.Size(res.BytesWritten),
 	}))
 	return contract.Outcome{Data: fields{
 		"output": res.Output, "bytes_written": res.BytesWritten,
@@ -169,8 +170,8 @@ func handleBenchmark(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return mapError(call, err)
 	}
-	printLine(call, call.Printer.T("zstd.text.benchmark_ok", fields{
-		"Input": display(res.Input), "Level": res.Level, "Report": res.Report,
+	wrap.PrintLine(call, call.Printer.T("zstd.text.benchmark_ok", fields{
+		"Input": wrap.Display(res.Input), "Level": res.Level, "Report": res.Report,
 	}))
 	return contract.Outcome{Data: fields{
 		"input": res.Input, "level": res.Level, "report": res.Report,

@@ -3,7 +3,6 @@ package client
 
 import (
 	"fmt"
-	"path/filepath"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -93,9 +92,8 @@ var stderrRules = []struct {
 func mapStderr(path string, stderr []byte) error {
 	msg := string(stderr)
 	if path != "" {
-		msg = strings.ReplaceAll(msg, path, "")
-		if base := filepath.Base(path); base != "" && base != "." {
-			msg = strings.ReplaceAll(msg, base, "")
+		for _, token := range []string{"gzip: " + path + ": ", path + ": ", path} {
+			msg = strings.ReplaceAll(msg, token, "")
 		}
 	}
 	lower := strings.ToLower(msg)

@@ -56,42 +56,6 @@ other = "Maximum trained dictionary size in bytes (256 to 104857600)"
 description = "Summary of --force"
 other = "Replace an existing output file without prompting"
 
-["zstd.confirm.overwrite"]
-description = "Interactive confirmation question before replacing output"
-other = "Replace existing file {{.Path}}?"
-
-["zstd.confirm.output"]
-description = "Fact label for destination path"
-other = "Output"
-
-["zstd.confirm.choices"]
-description = "Interactive confirmation choices"
-other = "[y/N]"
-
-["zstd.confirm.yes"]
-description = "Affirmative token for interactive confirmation"
-other = "y"
-
-["zstd.confirm.required"]
-description = "Error when output exists without --force in non-interactive mode"
-other = "Output file {{.Path}} already exists."
-
-["zstd.confirm.declined"]
-description = "Error when interactive user declines replacement"
-other = "Replacement canceled."
-
-["zstd.confirm.hint"]
-description = "Hint for occupied output path"
-other = "Pass --force to replace the file, or choose another output path."
-
-["zstd.pending.link"]
-description = "Pending check message for atomic creation via hard link"
-other = "Publication requires creating the destination without replacing an existing file."
-
-["zstd.pending.rename"]
-description = "Pending check message for authorized replacement via rename"
-other = "Publication requires replacing the authorized destination atomically."
-
 ["zstd.text.compress_done"]
 description = "Human output after compressing a file"
 other = "Compressed {{.Input}} to {{.Output}} ({{.Size}})."

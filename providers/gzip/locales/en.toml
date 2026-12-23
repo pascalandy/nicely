@@ -48,42 +48,6 @@ other = "Reset compression periodically for rsync-friendly archives"
 description = "Summary of --force"
 other = "Replace an existing output file without prompting"
 
-["gzip.confirm.overwrite"]
-description = "Interactive confirmation question before replacing output"
-other = "Replace existing file {{.Path}}?"
-
-["gzip.confirm.output"]
-description = "Fact label for destination path"
-other = "Output"
-
-["gzip.confirm.choices"]
-description = "Interactive confirmation choices"
-other = "[y/N]"
-
-["gzip.confirm.yes"]
-description = "Affirmative token for interactive confirmation"
-other = "y"
-
-["gzip.confirm.required"]
-description = "Error when output exists without --force in non-interactive mode"
-other = "Output file {{.Path}} already exists."
-
-["gzip.confirm.declined"]
-description = "Error when interactive user declines replacement"
-other = "Replacement canceled."
-
-["gzip.confirm.hint"]
-description = "Hint for occupied output path"
-other = "Pass --force to replace the file, or choose another output path."
-
-["gzip.pending.link"]
-description = "Pending check message for atomic creation via hard link"
-other = "Publication requires creating the destination without replacing an existing file."
-
-["gzip.pending.rename"]
-description = "Pending check message for authorized replacement via rename"
-other = "Publication requires replacing the authorized destination atomically."
-
 ["gzip.text.compress_done"]
 description = "Human output after compressing a file"
 other = "Compressed {{.Input}} to {{.Output}} ({{.Size}})."

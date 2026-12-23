@@ -9,7 +9,6 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
@@ -62,14 +61,9 @@ func (c Client) checkPrereq(ctx context.Context, call provider.Call) error {
 }
 
 func (c Client) execProgram(ctx context.Context, call provider.Call, input string, args []string, stdout io.Writer) (wrap.Ended, error) {
-	var ended wrap.Ended
-	var ran bool
-	outcome := wrap.Run(ctx, call, c.program(input, args, stdout), func(e wrap.Ended) contract.Outcome {
-		ended, ran = e, true
-		return contract.Outcome{}
-	})
-	if !ran {
-		return wrap.Ended{}, &WrapOutcomeError{Outcome: outcome}
+	ended, problem := wrap.Exec(ctx, call, c.program(input, args, stdout))
+	if problem != nil {
+		return wrap.Ended{}, &WrapOutcomeError{Outcome: *problem}
 	}
 	return ended, nil
 }
@@ -131,23 +125,18 @@ func mapPublishError(path string, err error) error {
 }
 
 func (c Client) runStream(ctx context.Context, call provider.Call, input string, args []string, stagePath string, archiveErrors bool) error {
-	f, err := os.OpenFile(stagePath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
+	res, problem, err := wrap.StreamFile(ctx, call, c.program(input, args, nil), stagePath)
+	if problem != nil {
+		return &WrapOutcomeError{Outcome: *problem}
+	}
 	if err != nil {
 		return &RuntimeError{Err: err}
-	}
-	res, err := c.execProgram(ctx, call, input, args, f)
-	closeErr := f.Close()
-	if err != nil {
-		return err
 	}
 	if res.Exit != 0 {
 		if archiveErrors {
 			return mapArchiveOutput(input, res.Stderr, res.Stdout)
 		}
 		return mapGenericStderr(input, res.Stderr)
-	}
-	if closeErr != nil {
-		return &RuntimeError{Err: closeErr}
 	}
 	return nil
 }

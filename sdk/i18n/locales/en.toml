@@ -530,6 +530,26 @@ other = "[y/N]"
 description = "The answers that confirm a confirmation, separated by commas, in lowercase. Any other answer means no. Include the letter that confirm.choices shows for yes."
 other = "y, yes"
 
+["confirm.overwrite"]
+description = "Interactive confirmation question before replacing an existing output file. {{.Path}} is the quoted destination path."
+other = "Replace existing file {{.Path}}?"
+
+["confirm.output"]
+description = "Fact label for the destination path inside an overwrite confirmation."
+other = "Output"
+
+["confirm.required"]
+description = "Error when an output file already exists without --force in non-interactive mode. {{.Path}} is the quoted destination path."
+other = "Output file {{.Path}} already exists."
+
+["confirm.declined"]
+description = "Error when the user declines replacing an existing file at an interactive prompt."
+other = "Replacement canceled."
+
+["confirm.hint"]
+description = "Hint under confirm.required and confirm.declined. --force is a flag and stays as is."
+other = "Pass --force to replace the file, or choose another output path."
+
 ["key.not_granted"]
 description = "Message of KEY_NOT_GRANTED that a provider answers: the command needs the key of a service, and no human granted that key to the provider. {{.Service}} is the service, such as deepgram, and {{.Domain}} the provider's domain, such as transcript."
 other = "The key of {{.Service}} is not granted to {{.Domain}}."
@@ -629,6 +649,14 @@ other = "Stopped by Ctrl-C during the work on {{.Input}}. Finished work is kept.
 ["wrap.terminated"]
 description = "Error when the SIGTERM signal stopped a command while it ran a program through sdk/wrap. {{.Input}} is the item or path of the call, such as notes.md. Finished files stay on disk."
 other = "Stopped by SIGTERM during the work on {{.Input}}. Finished work is kept."
+
+["wrap.pending_link"]
+description = "Pending dry-run check message for creating a new destination file atomically via hard link."
+other = "Publication requires creating the destination without replacing an existing file."
+
+["wrap.pending_rename"]
+description = "Pending dry-run check message for replacing an authorized destination file atomically via rename."
+other = "Publication requires replacing the authorized destination atomically."
 
 ["worker.missing"]
 description = "Message of RUNTIME when a provider's code asks for a worker, an embedded script, that the provider does not embed. Only its developer can fix it. {{.Name}} is the worker, such as count.sh."
