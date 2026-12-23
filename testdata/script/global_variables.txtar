@@ -81,14 +81,14 @@ stderr 'The variable NCLY_NO_INPUT does not accept "yes"\.'
 env NCLY_NO_INPUT=
 
 # A known language without a catalog, C, POSIX, and the POSIX form fall back to English silently
-exec ncly --lang de describe completion zsh --json
+exec ncly --lang nl describe completion zsh --json
 stdout '"summary":"Print the completion script for zsh'
 ! stderr .
 exec ncly --lang C.UTF-8 describe completion zsh --json
 answer stdout ok
 exec ncly --lang POSIX describe completion zsh --json
 answer stdout ok
-exec ncly --lang de_DE.UTF-8 describe completion zsh --json
+exec ncly --lang nl_NL.UTF-8 describe completion zsh --json
 answer stdout ok
 
 # ncly never checks lang in the config or the locale variables

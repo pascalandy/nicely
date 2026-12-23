@@ -37,12 +37,12 @@ stdout '"config":\[\{"key":"lang","value":"en","source":"'${CFG@R}'/config\.toml
 ! stdout 'shop.other'
 
 # With an invalid config file, discovery uses the defaults, keeps going, and warns with
-# CONFIG_DEFAULTS_USED, which names the file and its line
+# CONFIG_DEFAULTS_USED, which names the file and its line in the language of LANG
 cp broken.toml $CFG/config.local.toml
 exec ncly describe shop buy --json
 answer stdout ok
 stdout '\{"key":"lang","value":"fr_CA.UTF-8","source":"LANG"\},\{"key":"shop.stores","value":null,"source":"default"\}'
-stdout '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED","message":"'${CFG@R}'/config\.local\.toml has an error on line 2, so the configuration shown is the default one\.","hint":"Fix '${CFG@R}'/config\.local\.toml\."\}\]\}$'
+stdout '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED","message":"'${CFG@R}'/config\.local\.toml contient une erreur à la ligne 2; la configuration affichée est donc la configuration par défaut\.","hint":"Corrigez '${CFG@R}'/config\.local\.toml\."\}\]\}$'
 ! stderr .
 exec ncly describe --json
 stdout '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED"'
@@ -51,7 +51,7 @@ answer stderr NOT_FOUND
 stderr '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED"'
 exec ncly describe shop buy
 stdout '^shop buy  Buy an item$'
-stderr '^warning\[CONFIG_DEFAULTS_USED\]: '
+stderr '^avertissement\[CONFIG_DEFAULTS_USED\].: '
 exec ncly --lang en-XA describe shop buy
 pseudo stderr
 
@@ -61,7 +61,7 @@ cp notfinite.toml $CFG/config.local.toml
 exec ncly describe shop buy --json
 answer stdout ok
 stdout '\{"key":"shop.limits","value":null,"source":"default"\}'
-stdout '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED","message":"'${CFG@R}'/config\.local\.toml cannot be read, so the configuration shown is the default one\."'
+stdout '"warnings":\[\{"code":"CONFIG_DEFAULTS_USED","message":"Impossible de lire '${CFG@R}'/config\.local\.toml; la configuration affichée est donc la configuration par défaut\."'
 
 # An empty table, as a header or inline, is the value {} of its file, and adds no key
 # over the keys that a lower file sets beneath it

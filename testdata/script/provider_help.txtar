@@ -56,12 +56,12 @@ exec ncly missing --help
 stdout '^PROVIDERS$'
 stdout '^  hello: +Greet people$'
 
-# A partial fr-CA catalog shows its French text and the English text of the entries that
+# Core speaks French. A provider's partial fr-CA catalog shows its French text and the English text of the entries that
 # it lacks or whose template breaks, never an ID. A pseudo-locale file on disk changes nothing
 exec ncly --lang fr-CA --help
 stdout '^  bonjour: +Dire bonjour en français$'
 stdout '^  hello: +Greet people$'
-stdout 'Print shell completion scripts'
+stdout 'Afficher les scripts de complétion de shell'
 exec ncly --lang fr_CA.UTF-8 bonjour --help
 stdout '^Dire bonjour en français$'
 stdout '^  dire: +Say it out loud$'
