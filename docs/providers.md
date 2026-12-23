@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all thirteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all fourteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `ffmpeg` | external | `ffmpeg` | none | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
+| `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |

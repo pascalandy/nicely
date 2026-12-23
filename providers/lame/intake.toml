@@ -1,0 +1,50 @@
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the public tool is LAME, executable lame, with no account or key required. The tested Linux binary is LAME 64bits version 4.0. Arch Linux installs it with sudo pacman -S lame and macOS with brew install lame."
+source = "sources/lame-version.txt and docs/tool-graph/graph.toml"
+revision = "LAME 4.0"
+read = "lame --version and the lame install entries"
+
+[[facts]]
+kind = "sourced"
+statement = "LAME encodes an input audio file to MP3 by default and decodes MP3 to WAV with --decode. Both write one output path. --genre-list is a read-only operation that prints supported ID3 genres. --help, --longhelp, and --license are upkeep operations."
+source = "sources/lame-longhelp.txt"
+revision = "LAME 4.0"
+read = "usage, operational options, and ID3 tag options"
+
+[[facts]]
+kind = "sourced"
+statement = "The bounded provider exposes encode quality via -V, encode constant bitrate via -b, and decode via --decode. Other tuning, metadata, raw PCM, gapless, and filter options remain unexposed. LAME has no JSON output; commands report verified output paths and sizes, while genre-list parses the locale-independent genre listing."
+source = "sources/lame-longhelp.txt"
+revision = "LAME 4.0"
+read = "VBR, CBR, decode, and genre-list options"
+
+[[facts]]
+kind = "sourced"
+statement = "LAME exits 0 after successful encoding or decoding; it writes progress and diagnostics to stderr. Invalid inputs and malformed outputs are rejected. Output conflicts are prevented by the provider's private staging and platform publication."
+source = "isolated LAME 4.0 experiments"
+revision = "LAME 4.0"
+read = "successful encode/decode, invalid input, and occupied output probes"
+
+[[facts]]
+kind = "sourced"
+statement = "LAME 4.0 exits 255 and prints `Can't init infile '<path>'` to stderr for an unrecognized input file. The client maps this observed pattern to LAME_INVALID_MEDIA; other unrecognized failures map to RUNTIME."
+source = "sources/lame-invalid-input.txt"
+revision = "LAME 4.0"
+read = "invalid regular input experiment"
+
+[[experiments]]
+command = "lame --version"
+result = "exit 0; first line LAME 64bits version 4.0"
+
+[[experiments]]
+command = "lame --longhelp"
+result = "exit 0; usage, encode/decode, genre-list, parameter, ID3, upkeep options"
+
+[[experiments]]
+command = "lame --genre-list"
+result = "exit 0; 148 locale-independent ID/name rows on stderr and empty stdout"
+
+[[experiments]]
+command = "lame --quiet <regular non-audio file> -"
+result = "exit 255; stderr `Can't init infile '<path>'`; maps to LAME_INVALID_MEDIA"

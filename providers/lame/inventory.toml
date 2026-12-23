@@ -1,0 +1,125 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "lame"
+executable = "lame"
+public_name = "lame"
+version = "4.0"
+
+[[sources]]
+id = "lame-longhelp"
+kind = "help"
+revision = "4.0"
+location = "sources/lame-longhelp.txt"
+sha256 = "19febcdd567d3afaeb0d92dbc54ea58251f7256f08928ed1087689c5663044a2"
+items = ["encode", "encode-quality", "encode-bitrate", "decode", "genre-list", "show-help", "show-longhelp", "show-license"]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "genre-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-longhelp"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "encode-quality"
+source_id = "lame-longhelp"
+kind = "flag"
+source = "lame"
+flags = ["-V"]
+target = "parameter"
+job = "encode"
+name = "quality"
+assertion = "encode-quality"
+
+[[coverage]]
+id = "encode-bitrate"
+source_id = "lame-longhelp"
+kind = "flag"
+source = "lame"
+flags = ["-b"]
+target = "parameter"
+job = "encode"
+name = "bitrate"
+assertion = "encode-bitrate"
+
+[[coverage]]
+id = "decode"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = ["--decode"]
+target = "result"
+job = "decode"
+
+[[coverage]]
+id = "genre-list"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = ["--genre-list"]
+target = "result"
+job = "genre-list"
+
+[[coverage]]
+id = "show-help"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-longhelp"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = ["--longhelp"]
+target = "exclusion"
+job = "show-longhelp"
+
+[[coverage]]
+id = "show-license"
+source_id = "lame-longhelp"
+kind = "operation"
+source = "lame"
+flags = ["--license"]
+target = "exclusion"
+job = "show-license"

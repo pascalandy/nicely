@@ -1,0 +1,55 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "0a44e336ac0872f4d7b8a8f76422e829d7a632ff9abec1031858840b3d5d58eb"
+
+[[jobs]]
+id = "encode"
+source = "lame"
+flags = []
+class = "command"
+wave = 1
+command = "lame encode"
+status = "implemented"
+owner = "gpt-6-luna"
+
+[[jobs]]
+id = "decode"
+source = "lame"
+flags = ["--decode"]
+class = "command"
+wave = 1
+command = "lame decode"
+status = "implemented"
+owner = "gpt-6-luna"
+
+[[jobs]]
+id = "genre-list"
+source = "lame"
+flags = ["--genre-list"]
+class = "command"
+wave = 1
+command = "lame genre list"
+status = "implemented"
+owner = "gpt-6-luna"
+
+[[jobs]]
+id = "show-help"
+source = "lame"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-longhelp"
+source = "lame"
+flags = ["--longhelp"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+source = "lame"
+flags = ["--license"]
+status = "out-of-scope"
+reason = "tool-upkeep"

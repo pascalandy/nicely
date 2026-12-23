@@ -1,0 +1,57 @@
+["lame.summary"]
+description = "Summary of LAME audio conversion"
+other = "Encode and decode local audio with LAME"
+["lame.encode"]
+description = "Summary of LAME encode"
+other = "Encode a local audio file to MP3"
+["lame.decode"]
+description = "Summary of LAME decode"
+other = "Decode a local MP3 file to WAV"
+["lame.genres"]
+description = "Summary of the ID3 genre list"
+other = "List ID3 genres supported by LAME"
+["lame.input"]
+description = "Input path"
+other = "Path to a local audio file"
+["lame.output"]
+description = "Output path"
+other = "Path for the new audio file"
+["lame.quality"]
+description = "VBR quality value"
+other = "Variable bitrate quality from 0 (highest) to 9.999 (smallest)"
+["lame.bitrate"]
+description = "CBR bitrate"
+other = "Constant bitrate in kilobits per second"
+["lame.force"]
+description = "Replace output"
+other = "Replace an existing regular output file"
+["lame.error.conflict"]
+description = "Output path is occupied"
+other = "Output already exists or changed: {{.Path}}"
+["lame.hint.conflict"]
+description = "Choose another output or use force"
+other = "Choose another output path or pass --force to replace it"
+["lame.error.invalid"]
+description = "Invalid audio conversion request"
+other = "The input, output, or encoding parameters are invalid"
+["lame.error.media"]
+description = "Input media is unsupported or malformed"
+other = "LAME could not read the input media at {{.Path}}"
+["lame.hint.media"]
+description = "Provide a supported audio file"
+other = "Choose a supported audio file and confirm that it is not damaged"
+["lame.hint.invalid"]
+description = "Correct the request"
+other = "Use distinct regular input and output paths and valid LAME parameter values"
+["lame.error.runtime"]
+description = "LAME conversion failed"
+other = "LAME could not complete the operation"
+["lame.hint.runtime"]
+description = "Inspect the input and try again"
+other = "Check that the input is supported and that the output directory is writable"
+["lame.text.done"]
+description = "Successful conversion output"
+other = "Wrote {{.Output}} ({{.Size}})"
+["lame.text.genres"]
+description = "Genre list output"
+other = "LAME supported ID3 genre list"

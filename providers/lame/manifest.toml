@@ -1,0 +1,87 @@
+format_version = 1
+contract_version = 1
+domain = "lame"
+
+[programs.lame]
+version = "4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "lame"], pacman = ["sudo", "pacman", "-S", "lame"] }
+
+[[errors]]
+code = "LAME_OUTPUT_CONFLICT"
+exit = 1
+commands = ["lame encode", "lame decode"]
+modes = ["run"]
+
+[[errors]]
+code = "LAME_INVALID_MEDIA"
+exit = 2
+commands = ["lame encode", "lame decode"]
+modes = ["run"]
+
+[[commands]]
+path = "lame"
+summary = "lame.summary"
+
+[[commands]]
+path = "lame encode"
+summary = "lame.encode"
+examples = ["ncly lame encode input.wav output.mp3 --dry-run", "ncly lame encode input.wav output.mp3 --quality 2"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["lame"] }
+args = [{ name = "input", required = true, summary = "lame.input" }, { name = "output", required = true, summary = "lame.output" }]
+flags = [
+  { name = "quality", shorthand = "V", value = "number", type = "number", default = 4, summary = "lame.quality" },
+  { name = "bitrate", shorthand = "b", value = "number", type = "integer", summary = "lame.bitrate" },
+  { name = "force", summary = "lame.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "lame decode"
+summary = "lame.decode"
+examples = ["ncly lame decode input.mp3 output.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["lame"] }
+args = [{ name = "input", required = true, summary = "lame.input" }, { name = "output", required = true, summary = "lame.output" }]
+flags = [{ name = "force", summary = "lame.force" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "lame genre"
+summary = "lame.genres"
+
+[[commands]]
+path = "lame genre list"
+summary = "lame.genres"
+examples = ["ncly lame genre list"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["lame"] }
+[commands.result.schema]
+type = "object"
+required = ["count", "genres"]
+properties = { count = { type = "integer", minimum = 0 }, genres = { type = "array", items = { type = "object", required = ["id", "name"], properties = { id = { type = "integer" }, name = { type = "string" } } } } }

@@ -801,8 +801,10 @@ command = "sudo pacman -S flac"
 [tool.lame]
 kind = "cli"
 collections = ["audio"]
-evidence = "brew 7,681"
-status = "candidate"
+evidence = "brew 7,681; provider: `ncly lame`"
+status = "distilled"
+provider = "lame"
+access = "open"
 
 [tool.lame.install.macos]
 with = "brew"
