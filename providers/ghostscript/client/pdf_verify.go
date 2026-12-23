@@ -42,7 +42,7 @@ func verifyPDF(data []byte) error {
 	}
 	var (
 		objs     map[pdfObjKey]int
-		objStms  map[int]bool
+		objStms  map[int]int
 		rootKey  pdfObjKey
 		bodyStop = xrefOff
 	)
@@ -59,7 +59,12 @@ func verifyPDF(data []byte) error {
 		bodyStop = sxIdx
 	}
 	compressed := make(map[int][]byte)
-	for stmNum := range objStms {
+	seenStm := make(map[int]bool)
+	for _, stmNum := range objStms {
+		if seenStm[stmNum] {
+			continue
+		}
+		seenStm[stmNum] = true
 		stmKey := pdfObjKey{num: stmNum, gen: 0}
 		off, ok := objs[stmKey]
 		if !ok {
@@ -74,7 +79,14 @@ func verifyPDF(data []byte) error {
 			return err
 		}
 		for k, v := range stmObjs {
-			compressed[k] = v
+			if objStms[k] == stmNum {
+				compressed[k] = v
+			}
+		}
+	}
+	for objNum := range objStms {
+		if _, ok := compressed[objNum]; !ok {
+			return fmt.Errorf("PDF compressed object %d missing from ObjStm", objNum)
 		}
 	}
 	for key, off := range objs {
