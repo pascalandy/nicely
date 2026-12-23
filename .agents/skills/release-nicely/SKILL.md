@@ -42,6 +42,7 @@ Copy this checklist and tick each step:
    Notes live in the GitHub release, with this ignored file as their publication input.
    No changelog commit changes the checked SHA.
 8. Run `just release-check vX.Y.Z` in the same checkout.
+   It starts with `just catalogs release`, which refuses absent, incomplete, or stale translations across core, SDK, and first-party providers.
    Then run `bash .agents/skills/release-nicely/scripts/runner-rehearsal.sh vX.Y.Z` there, on Linux x86_64 with podman.
    It runs the steps of release.yml through the check in ubuntu:24.04, with the runner's tools, and publishes nothing.
    It caught the failures of v0.18.0 and v0.18.1, which passed on the host.

@@ -80,10 +80,7 @@ The same value serves both transports, so they cannot drift, as [D051](../decisi
 
 The SDK accepts core codes, declared errors, and warnings with the prefix of [Provider identity](provider-identity.md).
 The verdict and answer follow [Output](output.md). The SDK's catalog holds the text that the SDK renders: help pages, global flags, usage errors, error labels, outcome summaries, and size units. It also holds the error of a provider that does not match its own manifest. A provider's printer reads IDs with the slug prefix from its catalogs.
-It reads other IDs from the SDK, so a provider never overrides SDK text. Core's printer takes an ID from core's catalog when that catalog holds it, and from the SDK's otherwise. Every catalog entry has a description.
-Every language holds exactly the IDs of `en`.
-Provider IDs use the slug prefix of [Provider identity](provider-identity.md).
-Core's IDs differ from the SDK's. In each language, an entry whose `other` form reads a field named `Count` or `N`, which holds a number, also has a `one` form that is not empty. `Check` applies them to a provider. In the Nicely repository, one parity test also applies them to every catalog folder: core's, the SDK's, and each provider's.
+It reads other IDs from the SDK, so a provider never overrides SDK text. Core's printer takes an ID from core's catalog when that catalog holds it, and from the SDK's otherwise. Provider IDs use the slug prefix of [Provider identity](provider-identity.md). Core's IDs differ from the SDK's. [Text of a provider](text-of-a-provider.md) defines the catalog rules for `en.toml` and each translation. `Check` applies them to a provider. In the Nicely repository, one parity test also applies them to every catalog folder: core's, the SDK's, and each provider's.
 
 ## Rules that the types cannot express
 
