@@ -88,6 +88,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | input | `entrada` | File: `archivo de entrada` |
 | output | `salida` | File: `archivo de salida` |
 | regular file | `archivo regular` | Avoid regional `fichero` |
+| directory, folder | `directorio` | Never `carpeta`; the parent is `directorio padre` |
 | stage | `preparar` | Temporary staging before atomic publish |
 | publish | `publicar` | Final atomic write to destination |
 | cache | `caché` | |
@@ -120,3 +121,48 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | sidecar | `archivo complementario` | Sibling subtitle or metadata file |
 | transcript | `transcripción` | |
 | page | `página` | |
+
+## Additional terms
+
+These decisions keep recurring terms consistent across core, the SDK, and providers.
+Use `video` without accent, `agregar` for adding items, `anexar` for appending, `intro` for Enter, and `esc` for Escape.
+
+| English | `es` | Note |
+|---|---|---|
+| array | `lista` | Avoid regional `arreglo` |
+| batch | `lote` | |
+| bitstream | `flujo de bits` | |
+| channel layout | `disposición de canales` | |
+| completion | `completado` | Shell completion scripts |
+| crop | `recorte` | Verb: `recortar` |
+| cross-reference | `referencia cruzada` | |
+| deinterlace | `desentrelazar` | |
+| demuxer | `demultiplexor` | |
+| embedded file | `archivo incrustado` | |
+| endpoint | `punto de conexión` | |
+| filtergraph | `grafo de filtros` | |
+| flatten | `acoplar` | PDF annotations, forms, and rotation |
+| frontmatter | `frontmatter` | Kept in `SKILL.md` checks |
+| handler | `controlador` | Command handler or device driver |
+| hardware acceleration | `aceleración por hardware` | |
+| headless | `sin interfaz gráfica` | Avoid literal `sin cabeza` |
+| keyframe | `fotograma clave` | |
+| linearize | `linealizar` | |
+| mixdown | `mezcla de canales` | |
+| mux | `multiplexar` | `muxer`: `multiplexor`; `remux`: `remultiplexar` |
+| passthrough | `paso directo` | |
+| pipe | `tubería` | |
+| pixel format | `formato de píxeles` | |
+| queue | `cola` | |
+| refiner | `refinador` | Metadata refiner |
+| sample format | `formato de muestras` | |
+| shell | `shell` | Masculine (`el shell`) |
+| shorthand | `abreviatura` | Single-letter flag shorthand |
+| status labels | `bien`, `aviso`, `fallo` | Short labels for `pass`, `warn`, `fail` |
+| symlink | `enlace simbólico` | |
+| timecode | `código de tiempo` | |
+| timeline | `línea de tiempo` | |
+| timestamp | `marca de tiempo` | |
+| tune | `ajuste de afinación` | Short: `ajuste` |
+| worker | `script auxiliar` | Embedded provider helper script |
+| wrapper | `lanzador` | Avoid `contenedor` (reserved for `container`) |
