@@ -7,6 +7,7 @@ Read the section needed for the current step.
 - Write the provider in Go with `sdk/`, or in TypeScript with Effect v4. A TypeScript provider speaks the same wire contract as a Go one. The first one, the `media-library-cleaner` pilot, brings its SDK and its install path, because `scripts/install.sh` builds only Go
 - Keep `sdk/runner` and `sdk/wrap` imports inside `providers/<tool>/client/`. Check required programs there before planning or executing a command
 - Use `wrap.Check(ctx, call, program)` to verify prerequisites without requesting keys. Pass `Manifest` on `wrap.Program` when direct handler tests omit `call.Requirement(name)`. Set `Stdout` on `wrap.Program` to stream large outputs directly into staging files without hitting the capture limit
+- Check the tool's manual for inherited option environment variables (such as `XZ_OPT` or `XZ_DEFAULTS`). Clear them via `Program.Env` so user shell defaults cannot bypass checks or alter output
 - Use `sdk/platform` input helpers in the client: `CheckRegularInput` (FIFO-safe regular file check), `CheckDistinctPaths` (`ErrSamePath` alias rejection), and `FileArg` (leading-dash protection)
 - The wire contract is the manifest sidecar, the catalog in `locales/`, the variables such as `NCLY_JSON` and `NCLY_NO_INPUT`, and the answer envelope
 - The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/north-star/contract/providers.md` links each rule

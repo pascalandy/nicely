@@ -19,7 +19,7 @@ Work in a separate worktree on a fresh branch from `origin/main` for a new attem
 - Without `Consent`, deny all four grants: `dependencies`, `production_read`, `permanent_install`, and `publication`
 - Dependencies allow only workspace installs without `sudo`. Other grants name exact destinations. Never infer one grant from another
 - Support CLIs and HTTP APIs, including GraphQL. Stop and tell the user for other interfaces or rotating OAuth refresh tokens
-- Work independently without copying open pull requests or prior runs. Resume only an explicitly named attempt
+- Work independently without copying open pull requests or prior runs. Reading merged providers on `main` (such as `providers/xz`) as a structural pattern is allowed. Resume only an explicitly named attempt
 - Ask no question while a step can proceed. Record obstacles, owners, and fixes. Keep keys out of files, flags, and logs
 - Keep notes, checklists, and working artifacts in the private attempt workspace, outside the checkout
 
