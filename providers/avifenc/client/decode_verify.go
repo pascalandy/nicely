@@ -6,9 +6,9 @@ import (
 	"errors"
 	"fmt"
 	"image"
+	"image/color"
 	"image/png"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -34,21 +34,19 @@ var (
 	pngSignature        = []byte("\x89PNG\r\n\x1a\n")
 )
 
-func resolveAVIFDec(encPath string) (string, error) {
-	if encPath != "" {
-		resolved := encPath
-		if realPath, err := filepath.EvalSymlinks(encPath); err == nil {
-			resolved = realPath
-		}
-		sibling := filepath.Join(filepath.Dir(resolved), "avifdec")
-		if isExecutableFile(sibling) {
-			return sibling, nil
-		}
+func siblingAVIFDecDir(encPath string) string {
+	if encPath == "" {
+		return ""
 	}
-	if path, err := exec.LookPath("avifdec"); err == nil && isExecutableFile(path) {
-		return path, nil
+	resolved := encPath
+	if realPath, err := filepath.EvalSymlinks(encPath); err == nil {
+		resolved = realPath
 	}
-	return "", errors.New("avifdec is required to verify staged AVIF output")
+	dir := filepath.Dir(resolved)
+	if isExecutableFile(filepath.Join(dir, "avifdec")) {
+		return dir
+	}
+	return ""
 }
 
 func isExecutableFile(path string) bool {
@@ -56,10 +54,9 @@ func isExecutableFile(path string) bool {
 	return err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0o111 != 0
 }
 
-func verifyDecoded(ctx context.Context, encPath, stage string, r Request) (DecodedInfo, error) {
-	decPath, err := resolveAVIFDec(encPath)
-	if err != nil {
-		return DecodedInfo{}, err
+func verifyDecoded(ctx context.Context, decPath, stage string, r Request) (DecodedInfo, error) {
+	if decPath == "" {
+		return DecodedInfo{}, errors.New("avifdec path is empty")
 	}
 	args := []string{"--info"}
 	if r.Mode == Progressive || r.Mode == Layered {
@@ -251,6 +248,7 @@ func read8BitPNG(path string) (image.Image, bool, error) {
 	return img, true, nil
 }
 
+// pixelsEqual compares unassociated 8-bit RGBA channels, including RGB under alpha zero.
 func pixelsEqual(a, b image.Image) bool {
 	ba, bb := a.Bounds(), b.Bounds()
 	if ba.Dx() != bb.Dx() || ba.Dy() != bb.Dy() {
@@ -258,9 +256,9 @@ func pixelsEqual(a, b image.Image) bool {
 	}
 	for y := 0; y < ba.Dy(); y++ {
 		for x := 0; x < ba.Dx(); x++ {
-			r1, g1, b1, a1 := a.At(ba.Min.X+x, ba.Min.Y+y).RGBA()
-			r2, g2, b2, a2 := b.At(bb.Min.X+x, bb.Min.Y+y).RGBA()
-			if r1 != r2 || g1 != g2 || b1 != b2 || a1 != a2 {
+			ca := color.NRGBAModel.Convert(a.At(ba.Min.X+x, ba.Min.Y+y)).(color.NRGBA)
+			cb := color.NRGBAModel.Convert(b.At(bb.Min.X+x, bb.Min.Y+y)).(color.NRGBA)
+			if ca != cb {
 				return false
 			}
 		}

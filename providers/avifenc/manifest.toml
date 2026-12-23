@@ -7,6 +7,11 @@ version = "1.4.2"
 probe = ["--version"]
 install = { brew = ["brew", "install", "libavif"], pacman = ["sudo", "pacman", "-S", "libavif"] }
 
+[programs.avifdec]
+version = "1.4.2"
+probe = ["--version"]
+install = { brew = ["brew", "install", "libavif"], pacman = ["sudo", "pacman", "-S", "libavif"] }
+
 [[errors]]
 code = "AVIFENC_OUTPUT_CONFLICT"
 exit = 1
@@ -35,7 +40,7 @@ summary = "avifenc.encode"
 examples = ["ncly avifenc encode photo.png photo.avif --dry-run", "ncly avifenc encode photo.jpg photo.avif --quality 75 --speed 8", "ncly avifenc encode scene.png scene.avif --lossless"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["avifenc"] }
+requires = { bins = ["avifenc", "avifdec"] }
 args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
 flags = [
   { name = "quality", shorthand = "q", value = "number", type = "integer", default = 60, summary = "avifenc.quality" },
@@ -66,7 +71,7 @@ summary = "avifenc.grid"
 examples = ["ncly avifenc grid square.png tiles.avif --grid 2x2 --dry-run", "ncly avifenc grid square.png tiles.avif --grid 2x2"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["avifenc"] }
+requires = { bins = ["avifenc", "avifdec"] }
 args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
 flags = [
   { name = "grid", shorthand = "g", value = "columns-rows", required = true, summary = "avifenc.grid.flag" },
@@ -91,7 +96,7 @@ summary = "avifenc.progressive"
 examples = ["ncly avifenc progressive hero.png hero.avif --dry-run", "ncly avifenc progressive hero.jpg hero.avif"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["avifenc"] }
+requires = { bins = ["avifenc", "avifdec"] }
 args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
 flags = [{ name = "force", summary = "avifenc.force" }]
 [commands.result.schema]
@@ -113,7 +118,7 @@ summary = "avifenc.layered"
 examples = ["ncly avifenc layered stack.avif --layer base.png --layer detail.png --dry-run", "ncly avifenc layered stack.avif --layer base.png --layer detail.png"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["avifenc"] }
+requires = { bins = ["avifenc", "avifdec"] }
 args = [{ name = "output", required = true, summary = "avifenc.output" }]
 flags = [
   { name = "layer", value = "path", variadic = true, summary = "avifenc.layer" },

@@ -120,9 +120,16 @@ func TestReadInputDimensionsAndPixelsEqual(t *testing.T) {
 	imgB := image.NewNRGBA(image.Rect(0, 0, 8, 6))
 	imgA.SetNRGBA(2, 3, color.NRGBA{R: 10, G: 20, B: 30, A: 200})
 	imgB.SetNRGBA(2, 3, color.NRGBA{R: 10, G: 20, B: 30, A: 200})
+	imgA.SetNRGBA(0, 0, color.NRGBA{R: 123, G: 45, B: 67, A: 0})
+	imgB.SetNRGBA(0, 0, color.NRGBA{R: 123, G: 45, B: 67, A: 0})
 	if !pixelsEqual(imgA, imgB) {
 		t.Fatal("identical images reported unequal")
 	}
+	imgB.SetNRGBA(0, 0, color.NRGBA{R: 124, G: 45, B: 67, A: 0})
+	if pixelsEqual(imgA, imgB) {
+		t.Fatal("altered transparent pixel reported equal")
+	}
+	imgB.SetNRGBA(0, 0, color.NRGBA{R: 123, G: 45, B: 67, A: 0})
 	imgB.SetNRGBA(2, 3, color.NRGBA{R: 11, G: 20, B: 30, A: 200})
 	if pixelsEqual(imgA, imgB) {
 		t.Fatal("altered image reported equal")
@@ -151,7 +158,7 @@ func TestReadInputDimensionsAndPixelsEqual(t *testing.T) {
 	}
 }
 
-func TestResolveAVIFDecPrefersSibling(t *testing.T) {
+func TestSiblingAVIFDecDirFollowsSymlink(t *testing.T) {
 	dir := t.TempDir()
 	realDir := filepath.Join(dir, "real")
 	linkDir := filepath.Join(dir, "link")
@@ -172,9 +179,7 @@ func TestResolveAVIFDecPrefersSibling(t *testing.T) {
 	if err := os.Symlink(enc, link); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("PATH", linkDir)
-	got, err := resolveAVIFDec(link)
-	if err != nil || got != dec {
-		t.Fatalf("got %q (%v), want %q", got, err, dec)
+	if got := siblingAVIFDecDir(link); got != realDir {
+		t.Fatalf("got %q, want %q", got, realDir)
 	}
 }

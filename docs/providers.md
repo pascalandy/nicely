@@ -15,7 +15,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 |---|---|---|---|---|---|---|
 | `agent` | external | `codex` | none | none | Run trusted tasks through Codex | Established ([spec](../providers/agent/spec.md)) |
 | `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) | Cut silence or motion, export timelines, inspect media, and transcribe with Whisper | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `avifenc` | external | `avifenc` | none | none | Encode local JPEG, PNG, and Y4M images to AVIF as a still, grid, progressive, or layered image | Distilled; verified with `just distill verify` |
+| `avifenc` | external | `avifenc`, `avifdec` | none | none | Encode local JPEG, PNG, and Y4M images to AVIF as a still, grid, progressive, or layered image | Distilled; verified with `just distill verify` |
 | `editly` | external | `editly`, `ffmpeg`, `ffprobe` | `xvfb-run` | none | Compose and render videos or animated GIFs with editly | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `ffmpeg` | external | `ffmpeg` | none | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |

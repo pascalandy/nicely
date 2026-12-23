@@ -114,8 +114,9 @@ func TestDeclaredOwnCodesOffline(t *testing.T) {
 	writeTestPNG(t, sample, 8, 8, color.NRGBA{R: 10, G: 20, B: 30, A: 255})
 
 	t.Run("AVIFENC_INVALID_MEDIA end-to-end", func(t *testing.T) {
-		installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
+		bin := installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
 echo "Couldn't read unknown file $2" >&2; exit 1`)
+		installFakeBin(t, bin, "avifdec", `echo "Version: 1.4.2"`)
 		out := encode(t.Context(), provider.Call{
 			Path: "avifenc encode", Args: []string{sample, filepath.Join(dir, "bad.avif")}, JSON: true, Printer: p,
 		})
@@ -125,8 +126,9 @@ echo "Couldn't read unknown file $2" >&2; exit 1`)
 	})
 
 	t.Run("AVIFENC_INVALID_GRID end-to-end", func(t *testing.T) {
-		installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
+		bin := installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
 echo "ERROR: There are too many cells horizontally" >&2; exit 1`)
+		installFakeBin(t, bin, "avifdec", `echo "Version: 1.4.2"`)
 		out := grid(t.Context(), provider.Call{
 			Path: "avifenc grid", Args: []string{sample, filepath.Join(dir, "grid.avif")}, Flags: map[string]string{"grid": "4x4"}, JSON: true, Printer: p,
 		})
@@ -147,7 +149,8 @@ for a in "$@"; do out="$a"; done
 /bin/cp '`+payload+`' "$out"
 printf 'raced' > '`+target+`'
 exit 0`)
-		installFakeBin(t, bin, "avifdec", `printf ' * Resolution : 8x8\n * Bit Depth : 8\n * Decoded frame [0] [8x8]\n'`)
+		installFakeBin(t, bin, "avifdec", `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
+printf ' * Resolution : 8x8\n * Bit Depth : 8\n * Decoded frame [0] [8x8]\n'`)
 		out := encode(t.Context(), provider.Call{
 			Path: "avifenc encode", Args: []string{sample, target}, Flags: map[string]string{"force": "true"}, JSON: true, Printer: p,
 		})
@@ -162,7 +165,8 @@ func TestCancels(t *testing.T) {
 	in := filepath.Join(dir, "sample.png")
 	writeTestPNG(t, in, 8, 8, color.NRGBA{R: 1, G: 2, B: 3, A: 255})
 	marker := filepath.Join(dir, "started")
-	installFakeAVIFENC(t, "if [ \"$1\" = \"--version\" ]; then echo 'Version: 1.4.2'; exit 0; fi\n: > '"+marker+"'\nexec /bin/sleep 10\n")
+	bin := installFakeAVIFENC(t, "if [ \"$1\" = \"--version\" ]; then echo 'Version: 1.4.2'; exit 0; fi\n: > '"+marker+"'\nexec /bin/sleep 10\n")
+	installFakeBin(t, bin, "avifdec", `echo "Version: 1.4.2"`)
 	m, err := contract.ParseManifest(Provider.Manifest, "")
 	if err != nil {
 		t.Fatal(err)
