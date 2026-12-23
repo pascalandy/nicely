@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/i18n"
 )
 
 func TestPendingWriteAndDisplay(t *testing.T) {
@@ -60,6 +62,50 @@ func TestConfirmOverwrite(t *testing.T) {
 		}, "/tmp/out.bin")
 		if ok || len(res.Errors) != 1 || res.Errors[0].Code != contract.ConfirmationRequired {
 			t.Fatalf("got ok=%v res=%+v", ok, res)
+		}
+	})
+
+	t.Run("non-English catalog accepts local and English answers", func(t *testing.T) {
+		overlay := fstest.MapFS{
+			"en.toml": {Data: []byte("")},
+			"fr-CA.toml": {Data: []byte(`
+["confirm.choices"]
+description = "Test French confirmation choices."
+other = "[o/N]"
+
+["confirm.yes"]
+description = "Test French confirmation answers."
+other = "o, oui"
+`)},
+		}
+		cats, err := i18n.Load(i18n.Locales(), overlay)
+		if err != nil {
+			t.Fatal(err)
+		}
+		p := cats.Printer("fr-CA")
+		for _, tc := range []struct {
+			name   string
+			input  string
+			wantOK bool
+		}{
+			{"local o", "o\n", true},
+			{"local OUI", "OUI\n", true},
+			{"english y", "y\n", true},
+			{"english yes", "yes\n", true},
+			{"refuse non", "non\n", false},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				var out bytes.Buffer
+				ok, res := ConfirmOverwrite(t.Context(), Call{
+					Mode: contract.Interactive, Printer: p, Stdin: strings.NewReader(tc.input), Stdout: &out,
+				}, "/tmp/out.bin")
+				if ok != tc.wantOK {
+					t.Fatalf("input %q: got ok=%v res=%+v, want ok=%v", tc.input, ok, res, tc.wantOK)
+				}
+				if !strings.Contains(out.String(), "[o/N]") {
+					t.Fatalf("prompt %q does not show [o/N]", out.String())
+				}
+			})
 		}
 	})
 }

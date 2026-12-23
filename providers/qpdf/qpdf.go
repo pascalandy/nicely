@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
@@ -163,7 +162,6 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 		return contract.ConfirmationRequired, "qpdf.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
 	facts := []tui.Fact{{Label: p.T("qpdf.confirm.output"), Value: display(r.output)}}
 	if r.pass1 != "" {
 		facts = append(facts, tui.Fact{Label: p.T("qpdf.confirm.pass1_output"), Value: display(r.pass1)})
@@ -171,12 +169,7 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 	if r.conflict && r.change != "qpdf.confirm.overwrite" {
 		facts = append(facts, tui.Fact{Label: p.T("qpdf.confirm.existing"), Value: p.T("qpdf.confirm.replace_outputs")})
 	}
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T(r.change),
-		Facts:    facts,
-		Choices:  p.T("qpdf.confirm.choices"),
-		Yes:      p.T("qpdf.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T(r.change), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "qpdf.error.runtime"

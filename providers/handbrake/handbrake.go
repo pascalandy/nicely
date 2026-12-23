@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/handbrake/client"
@@ -109,17 +108,11 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 		return contract.ConfirmationRequired, "handbrake.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
 	var facts []tui.Fact
 	for _, out := range r.outputs {
 		facts = append(facts, tui.Fact{Label: p.T("handbrake.confirm.output"), Value: display(out)})
 	}
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T("handbrake.confirm.overwrite"),
-		Facts:    facts,
-		Choices:  p.T("handbrake.confirm.choices"),
-		Yes:      p.T("handbrake.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T("handbrake.confirm.overwrite"), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "handbrake.error.runtime"

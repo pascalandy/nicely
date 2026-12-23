@@ -870,14 +870,6 @@ other = "Pass --force to overwrite existing output files."
 description = "Fact label for the destination path in a confirmation prompt."
 other = "Output"
 
-["handbrake.confirm.choices"]
-description = "Confirmation choices suffix."
-other = "[y/N]"
-
-["handbrake.confirm.yes"]
-description = "Accepted affirmative answer for confirmation."
-other = "y"
-
 ["handbrake.pending.execute"]
 description = "Dry-run pending check for HandBrakeCLI execution."
 other = "HandBrakeCLI will run and write the output file."

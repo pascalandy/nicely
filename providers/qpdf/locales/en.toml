@@ -939,14 +939,6 @@ other = "Existing output"
 description = "Value of the overwrite notice in a confirmation."
 other = "Existing files will be replaced."
 
-["qpdf.confirm.choices"]
-description = "The yes and no choices for a confirmation, with no as the default."
-other = "[y/N]"
-
-["qpdf.confirm.yes"]
-description = "Comma-separated input words that confirm the operation."
-other = "y, yes"
-
 ["qpdf.pending.execute"]
 description = "Dry-run check that requires opening and processing PDF or JSON data with qpdf."
 other = "PDF content, passwords, and document-dependent checks are evaluated during execution."

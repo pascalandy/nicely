@@ -410,7 +410,7 @@ description = "Line under the title of the masked field of `ncly auth login`, wh
 other = "It goes to the keychain and never shows."
 
 ["auth.replace_question"]
-description = "Question of the confirmation of `ncly auth login` in a terminal, when the OS keychain already holds a key for the service. [y/N] follows it, and only an answer among the words of confirm.yes replaces the key. {{.Service}} is the service."
+description = "Question of the confirmation of `ncly auth login` in a terminal, when the OS keychain already holds a key for the service. confirm.choices (such as [y/N] in English) follows it, and only an accepted yes answer replaces the key. {{.Service}} is the service."
 other = "The keychain already holds a key for {{.Service}}. Replace it?"
 
 ["auth.stored"]
@@ -510,7 +510,7 @@ description = "Message of CONFIRMATION_REQUIRED in ncly auth logout without a te
 other = "Removing the key of {{.Service}} from the keychain needs a confirmation."
 
 ["auth.remove_question"]
-description = "Question of the confirmation of `ncly auth logout` in a terminal. [y/N] follows it, and only an answer among the words of confirm.yes removes the key. {{.Service}} is the service."
+description = "Question of the confirmation of `ncly auth logout` in a terminal. confirm.choices (such as [y/N] in English) follows it, and only an accepted yes answer removes the key. {{.Service}} is the service."
 other = "Remove the key of {{.Service}} from the keychain?"
 
 ["auth.remove_declined"]
@@ -562,7 +562,7 @@ description = "Message of TERMINAL_REQUIRED in ncly auth grant: only a human at 
 other = "Only a human at a terminal can grant a key, by confirming it there."
 
 ["auth.grant_question"]
-description = "Question of the confirmation of `ncly auth grant` in a terminal. The path of the provider follows it as a fact, then [y/N], and only an answer among the words of confirm.yes grants the key. {{.Service}} is the service, and {{.Domain}} the domain of the provider."
+description = "Question of the confirmation of `ncly auth grant` in a terminal. The path of the provider follows it as a fact, then confirm.choices (such as [y/N] in English), and only an accepted yes answer grants the key. {{.Service}} is the service, and {{.Domain}} the domain of the provider."
 other = "Grant the key of {{.Service}} to {{.Domain}}?"
 
 ["auth.fact_path"]
@@ -610,7 +610,7 @@ description = "ncly auth grant --dry-run: the message of the pending check auth.
 other = "Whether a human at a terminal confirms the grant of the key of {{.Service}} to {{.Domain}}."
 
 ["auth.revoke_question"]
-description = "Question of the confirmation of `ncly auth revoke` in a terminal. The path of the grant follows it as a fact, then [y/N], and only an answer among the words of confirm.yes removes the grant. {{.Service}} is the service, and {{.Domain}} the domain."
+description = "Question of the confirmation of `ncly auth revoke` in a terminal. The path of the grant follows it as a fact, then confirm.choices (such as [y/N] in English), and only an accepted yes answer removes the grant. {{.Service}} is the service, and {{.Domain}} the domain."
 other = "Revoke the key of {{.Service}} from {{.Domain}}?"
 
 ["auth.revoke_required"]

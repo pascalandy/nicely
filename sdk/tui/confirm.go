@@ -4,12 +4,14 @@ import (
 	"bufio"
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"slices"
 	"strings"
 
 	"github.com/charmbracelet/x/ansi"
+	"golang.org/x/text/cases"
+	"golang.org/x/text/language"
+	"golang.org/x/text/unicode/norm"
 )
 
 // The styles of a confirmation, as Modes in contract.md describes it.
@@ -26,10 +28,10 @@ type Confirmation struct {
 	// Facts are what the answer rests on, each on a labeled line under the
 	// question. An example is the path of a provider that a grant names.
 	Facts []Fact
-	// Choices shows the answers and the default, such as [y/N].
+	// Choices shows the local answers and the default, such as [y/N] or [o/N].
 	Choices string
-	// Yes holds the answers that confirm, separated by commas, such as
-	// "y, yes".
+	// Yes holds local answers that confirm, separated by commas, such as
+	// "o, oui". Confirm always accepts "y" and "yes" as well.
 	Yes string
 }
 
@@ -38,11 +40,9 @@ type Fact struct {
 	Label, Value string
 }
 
-// Confirm asks c on out, then reads the answer from in, a terminal whose
-// echo leaves the question and the answer on screen. It reports whether the
-// answer is one of the words of c.Yes. Any other answer, an empty one, and
-// the end of input mean no. The end of ctx, such as by Ctrl-C, returns its
-// error.
+// Confirm asks c on out and reads one line from in. It accepts any word in
+// c.Yes and always accepts "y" and "yes", without case. Any other answer,
+// an empty line, or EOF means no. Context cancellation returns its error.
 func Confirm(ctx context.Context, in io.Reader, out io.Writer, noColor bool, c Confirmation) (bool, error) {
 	yes := yesWords(c.Yes)
 	if _, err := io.WriteString(Output(out, noColor), prompt(c)); err != nil {
@@ -57,13 +57,12 @@ func Confirm(ctx context.Context, in io.Reader, out io.Writer, noColor bool, c C
 		}
 		return false, err
 	}
-	return slices.Contains(yes, strings.ToLower(strings.TrimSpace(line))), nil
+	return matchesYes(line, yes), nil
 }
 
-// prompt lays out c as Modes in contract.md describes: ? and the question,
-// then [y/N] at the end of its line. Facts go under the question, indented
-// by two spaces, with their values aligned, and [y/N] then takes a line of
-// its own, indented as they are.
+// prompt lays out c as Modes in contract.md describes. Without facts, Choices
+// follows the question on the same line. With facts, labels align under the
+// question, and Choices takes an indented line below them.
 func prompt(c Confirmation) string {
 	head := questionMark.Styled("?") + " " + question.Styled(c.Question)
 	if len(c.Facts) == 0 {
@@ -82,18 +81,49 @@ func prompt(c Confirmation) string {
 	return b.String()
 }
 
-// yesWords splits the comma-separated words that confirm.
-func yesWords(list string) []string {
-	var words []string
+// yesWord holds both default and Turkish lowercased NFC forms of one answer.
+type yesWord struct {
+	lower   string
+	turkish string
+}
+
+// normalizeAnswer trims whitespace, normalizes to NFC, and computes lowercase
+// forms for standard Unicode and Turkish casing.
+func normalizeAnswer(s string) yesWord {
+	nfc := norm.NFC.String(strings.TrimSpace(s))
+	return yesWord{
+		lower:   norm.NFC.String(strings.ToLower(nfc)),
+		turkish: norm.NFC.String(cases.Lower(language.Turkish).String(nfc)),
+	}
+}
+
+// yesWords returns the accepted confirmation words, always including "y" and
+// "yes" beside any comma-separated local words in list.
+func yesWords(list string) []yesWord {
+	words := []yesWord{normalizeAnswer("y"), normalizeAnswer("yes")}
 	for word := range strings.SplitSeq(list, ",") {
-		if word = strings.ToLower(strings.TrimSpace(word)); word != "" {
-			words = append(words, word)
+		if word = strings.TrimSpace(word); word != "" {
+			normalized := normalizeAnswer(word)
+			if !slices.Contains(words, normalized) {
+				words = append(words, normalized)
+			}
 		}
 	}
-	if len(words) == 0 {
-		panic(fmt.Sprintf("tui: no word confirms in %q", list))
-	}
 	return words
+}
+
+// matchesYes reports whether line matches any accepted confirmation word.
+func matchesYes(line string, words []yesWord) bool {
+	if strings.TrimSpace(line) == "" {
+		return false
+	}
+	answer := normalizeAnswer(line)
+	for _, w := range words {
+		if answer.lower == w.lower || answer.turkish == w.turkish {
+			return true
+		}
+	}
+	return false
 }
 
 // readLine reads one line from in without its line ending, or returns the

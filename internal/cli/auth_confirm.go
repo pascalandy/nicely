@@ -11,11 +11,10 @@ import (
 	"github.com/pascalandy/nicely/sdk/tui"
 )
 
-// confirmation is the confirmation that a change to a stored key or a
-// grant needs: CONFIRMATION_REQUIRED with required and the hint without a
-// terminal, and the [y/N] prompt of sdk/tui in one, on out, where any
-// answer but yes changes nothing, with declined. next holds the hint's
-// words when the hint's command runs as is.
+// confirmation handles key and grant confirmations. Without a terminal it
+// returns CONFIRMATION_REQUIRED. In a terminal it shows the translated prompt
+// of sdk/tui on out and returns declined on any answer but yes. next holds the
+// hint's words when the hint command runs as is.
 type confirmation struct {
 	question, required, declined, hint string
 	next                               []string
@@ -26,11 +25,16 @@ type confirmation struct {
 // ask returns nil once the human said yes, and the answer of the command
 // otherwise.
 func (c confirmation) ask(ctx context.Context, p *i18n.Printer, g command.Globals, human bool, out io.Writer) error {
+	return c.askReader(ctx, os.Stdin, p, g, human, out)
+}
+
+// askReader runs ask against in, so tests can supply answers without a tty.
+func (c confirmation) askReader(ctx context.Context, in io.Reader, p *i18n.Printer, g command.Globals, human bool, out io.Writer) error {
 	problem := contract.Problem{Code: contract.ConfirmationRequired, Message: c.required, Hint: c.hint, Next: c.next}
 	if !human {
 		return command.Fail(problem)
 	}
-	yes, err := tui.Confirm(ctx, os.Stdin, out, g.NoColor, tui.Confirmation{Question: c.question, Facts: c.facts, Choices: p.T("confirm.choices"), Yes: p.T("confirm.yes")})
+	yes, err := tui.Confirm(ctx, in, out, g.NoColor, tui.Confirmation{Question: c.question, Facts: c.facts, Choices: p.T("confirm.choices"), Yes: p.T("confirm.yes")})
 	switch {
 	case ctx.Err() != nil:
 		return stopped(ctx)

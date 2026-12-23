@@ -396,14 +396,6 @@ other = "Output"
 description = "Label for sidecar files in a confirmation prompt."
 other = "Sidecars"
 
-["autoeditor.confirm.choices"]
-description = "Choice hint for confirmation prompts."
-other = "[y/N]"
-
-["autoeditor.confirm.yes"]
-description = "Accepted affirmative reply word."
-other = "yes"
-
 ["autoeditor.confirm.required"]
 description = "Error when confirmation is needed in non-interactive mode."
 other = "Confirmation is required before modifying or replacing existing state."

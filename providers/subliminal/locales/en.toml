@@ -188,14 +188,6 @@ other = "Cache directory"
 description = "Confirmation fact label for affected files"
 other = "Files"
 
-["subliminal.confirm.choices"]
-description = "Confirmation choices prompt"
-other = "[y/N]"
-
-["subliminal.confirm.yes"]
-description = "Affirmative answer token for confirmation"
-other = "y"
-
 ["subliminal.confirm.required"]
 description = "Error when destructive action lacks --force in non-interactive mode"
 other = "Confirmation is required before modifying or deleting existing files."

@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/ffmpeg/client"
@@ -172,17 +171,11 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 		return contract.ConfirmationRequired, "ffmpeg.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
 	facts := []tui.Fact{{Label: p.T("ffmpeg.confirm.output"), Value: display(r.output)}}
 	if r.conflict && r.change != "ffmpeg.confirm.overwrite" {
 		facts = append(facts, tui.Fact{Label: p.T("ffmpeg.confirm.existing"), Value: p.T("ffmpeg.confirm.replace_outputs")})
 	}
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T(r.change),
-		Facts:    facts,
-		Choices:  p.T("ffmpeg.confirm.choices"),
-		Yes:      p.T("ffmpeg.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T(r.change), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "ffmpeg.error.runtime"

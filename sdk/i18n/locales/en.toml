@@ -523,11 +523,11 @@ description = "Line after a command that the form for missing values completed, 
 other = "Next time:"
 
 ["confirm.choices"]
-description = "End of a confirmation in a terminal, after its question: the answers, with the default, No, in uppercase. Use the letters of confirm.yes for yes."
+description = "End of a confirmation in a terminal, after its question: the local yes and default no letters, with the default in uppercase, such as [o/N] in French. Use the yes letter of confirm.yes."
 other = "[y/N]"
 
 ["confirm.yes"]
-description = "The answers that confirm a confirmation, separated by commas, in lowercase. Any other answer means no. Include the letter that confirm.choices shows for yes."
+description = "Local answers that confirm a confirmation, separated by commas, in lowercase. Code always accepts y and yes too. Include the yes letter that confirm.choices shows."
 other = "y, yes"
 
 ["confirm.overwrite"]

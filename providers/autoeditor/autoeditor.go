@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -119,7 +118,6 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 		return contract.ConfirmationRequired, "autoeditor.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
 	var facts []tui.Fact
 	if r.output != "" {
 		facts = append(facts, tui.Fact{Label: p.T("autoeditor.confirm.output"), Value: display(r.output)})
@@ -136,12 +134,7 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 			Value: display(strings.Join(r.sidecarTargets, ", ")),
 		})
 	}
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T(r.change),
-		Facts:    facts,
-		Choices:  p.T("autoeditor.confirm.choices"),
-		Yes:      p.T("autoeditor.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T(r.change), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "autoeditor.error.runtime"

@@ -358,14 +358,6 @@ other = "Existing"
 description = "Fact value indicating existing output files will be replaced."
 other = "Existing output files will be replaced"
 
-["mpv.confirm.choices"]
-description = "Keyboard choice legend for a confirmation prompt."
-other = "[y/N]"
-
-["mpv.confirm.yes"]
-description = "Accepted affirmative reply for a confirmation prompt."
-other = "y"
-
 ["mpv.confirm.required"]
 description = "Error when confirmation is required in non-interactive mode."
 other = "Confirmation is required before modifying or overwriting output."

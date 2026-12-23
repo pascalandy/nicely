@@ -38,7 +38,7 @@ func testPrinter(t *testing.T) *i18n.Printer {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cats, err := i18n.Load(sub)
+	cats, err := i18n.Load(i18n.Locales(), sub)
 	if err != nil {
 		t.Fatal(err)
 	}

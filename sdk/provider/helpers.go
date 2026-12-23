@@ -68,6 +68,17 @@ func PendingWrite(printer *i18n.Printer, overwrite bool) []PendingCheck {
 	return []PendingCheck{{ID: "publication.link", Message: p.T("provider.pending_link")}}
 }
 
+// Confirm asks one interactive confirmation with the SDK choices and yes words.
+func Confirm(ctx context.Context, call Call, question string, facts []tui.Fact) (bool, error) {
+	p := resolveHelperPrinter(call.Printer)
+	return tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
+		Question: question,
+		Facts:    facts,
+		Choices:  p.T("confirm.choices"),
+		Yes:      p.T("confirm.yes"),
+	})
+}
+
 // ConfirmOverwrite prompts interactively before replacing an existing destination path,
 // or returns CONFIRMATION_REQUIRED in non-interactive mode.
 func ConfirmOverwrite(ctx context.Context, call Call, path string) (bool, contract.Outcome) {
@@ -80,12 +91,7 @@ func ConfirmOverwrite(ctx context.Context, call Call, path string) (bool, contra
 			Hint:    p.T("confirm.hint"),
 		}}}
 	}
-	yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
-		Question: p.T("confirm.overwrite", map[string]any{"Path": quoted}),
-		Facts:    []tui.Fact{{Label: p.T("confirm.output"), Value: quoted}},
-		Choices:  p.T("confirm.choices"),
-		Yes:      p.T("confirm.yes"),
-	})
+	yes, err := Confirm(ctx, call, p.T("confirm.overwrite", map[string]any{"Path": quoted}), []tui.Fact{{Label: p.T("confirm.output"), Value: quoted}})
 	if err != nil {
 		return false, contract.Outcome{Errors: []contract.Problem{{
 			Code:    contract.Runtime,

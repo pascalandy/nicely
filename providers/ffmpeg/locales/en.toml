@@ -1000,14 +1000,6 @@ other = "Existing"
 description = "Fact value when existing outputs will be replaced."
 other = "Existing output files will be replaced"
 
-["ffmpeg.confirm.choices"]
-description = "Yes/No choices label."
-other = "[y/N]"
-
-["ffmpeg.confirm.yes"]
-description = "Accepted yes answer."
-other = "y"
-
 ["ffmpeg.confirm.required"]
 description = "Error when confirmation is needed in non-interactive mode."
 other = "Confirmation is required before overwriting or stripping streams."

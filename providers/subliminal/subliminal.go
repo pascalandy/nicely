@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -71,13 +70,7 @@ func (r *request) confirm(ctx context.Context, questionKey string, facts []tui.F
 		return contract.ConfirmationRequired, "subliminal.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T(questionKey),
-		Facts:    facts,
-		Choices:  p.T("subliminal.confirm.choices"),
-		Yes:      p.T("subliminal.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T(questionKey), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "subliminal.error.runtime"

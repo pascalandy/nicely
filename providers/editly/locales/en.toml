@@ -108,14 +108,6 @@ other = "Output"
 description = "Confirmation fact label for resolved symlink target."
 other = "Target"
 
-["editly.confirm.choices"]
-description = "Choices text for confirmation prompt."
-other = "[y/N]"
-
-["editly.confirm.yes"]
-description = "Accepted yes word for confirmation prompt."
-other = "y"
-
 ["editly.confirm.required"]
 description = "Error message when overwrite confirmation is needed in non-interactive mode."
 other = "Output file already exists and requires confirmation to overwrite."

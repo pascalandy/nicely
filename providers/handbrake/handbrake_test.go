@@ -35,7 +35,7 @@ func testCall(t *testing.T, path string, args ...string) provider.Call {
 	if err != nil {
 		t.Fatal(err)
 	}
-	l, err := i18n.Load(catalogs)
+	l, err := i18n.Load(i18n.Locales(), catalogs)
 	if err != nil {
 		t.Fatal(err)
 	}

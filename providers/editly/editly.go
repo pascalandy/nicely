@@ -6,7 +6,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"os"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/editly/client"
@@ -163,17 +162,11 @@ func (r *request) confirm(ctx context.Context) (contract.Code, string) {
 		return contract.ConfirmationRequired, "editly.confirm.required"
 	}
 	p := r.call.Printer
-	noColor := os.Getenv("NO_COLOR") != ""
 	facts := []tui.Fact{{Label: p.T("editly.confirm.output"), Value: display(r.target.Raw)}}
 	if r.target.Resolved != "" && r.target.Resolved != r.target.Raw {
 		facts = append(facts, tui.Fact{Label: p.T("editly.confirm.resolved_output"), Value: display(r.target.Resolved)})
 	}
-	yes, err := tui.Confirm(ctx, r.call.Stdin, r.call.Stdout, noColor, tui.Confirmation{
-		Question: p.T("editly.confirm.overwrite"),
-		Facts:    facts,
-		Choices:  p.T("editly.confirm.choices"),
-		Yes:      p.T("editly.confirm.yes"),
-	})
+	yes, err := provider.Confirm(ctx, r.call, p.T("editly.confirm.overwrite"), facts)
 	switch {
 	case err != nil:
 		return contract.Runtime, "editly.error.runtime"
