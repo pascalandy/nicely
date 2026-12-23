@@ -166,6 +166,10 @@ command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=txtwrite -sOutputFile=t.txt 
 result = "exit 0; 21 bytes: 4 spaces, 'hello nicely gs', CR LF (E12 hex dump)"
 
 [[experiments]]
+command = "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -r150 -dFirstPage=1 -dLastPage=1 -sOutputFile=out.png corrupt.pdf"
+result = "exit 0; stdout '**** Error: Couldn't initialise file.' AND 'Requested FirstPage is greater than the number of pages in the file: 0' (both lines); no out.png. The damage rule must win over the page rule"
+
+[[experiments]]
 command = "gs --list-devices"
 result = "exit 1; 'Unknown switch --list-devices'"
 

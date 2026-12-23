@@ -121,13 +121,16 @@ type gsRule struct {
 }
 
 // gsRules lists the diagnostics in the order they are checked. gs prints them on stdout, and some with exit 0.
+// A damaged file also reports zero pages with -dFirstPage (intake.toml, corrupt.pdf experiment).
+// So the damage rules come before the page rule.
+// The damage is the cause, and the page count is only its effect.
 var gsRules = []gsRule{
-	{"Requested FirstPage is greater than the number of pages", func(p string, page int) error { return &PageOutOfRangeError{Path: p, Page: page} }},
 	{"Couldn't initialise file", func(p string, _ int) error { return &InputInvalidError{Path: p} }},
 	{"Error: /stackunderflow", func(p string, _ int) error { return &InputInvalidError{Path: p} }},
 	{"Error: /syntaxerror", func(p string, _ int) error { return &InputInvalidError{Path: p} }},
 	{"Error: /invalidfileaccess", func(p string, _ int) error { return &InputInvalidError{Path: p} }},
 	{"Error: /undefinedfilename", func(p string, _ int) error { return &FileNotFoundError{Path: p} }},
+	{"Requested FirstPage is greater than the number of pages", func(p string, page int) error { return &PageOutOfRangeError{Path: p, Page: page} }},
 	{"Could not open the file", func(p string, _ int) error { return &OutputUnwritableError{Path: p} }},
 }
 

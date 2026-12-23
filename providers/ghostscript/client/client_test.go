@@ -26,6 +26,7 @@ func TestMapOutputPatterns(t *testing.T) {
 	}{
 		{"clean run", "", "", nil},
 		{"past the last page (E7)", "\nRequested FirstPage is greater than the number of pages in the file: 2\n   No pages will be processed.\n", "", &PageOutOfRangeError{}},
+		{"damaged file with page arguments reports zero pages too", "   **** Error: Couldn't initialise file.\n               Output may be incorrect.\n\nRequested FirstPage is greater than the number of pages in the file: 0\n   No pages will be processed (FirstPage > LastPage).\n", "", &InputInvalidError{}},
 		{"corrupt cross-reference (E6)", "   **** Error: Couldn't initialise file.\n               Output may be incorrect.\n", "", &InputInvalidError{}},
 		{"non-PDF content named .pdf (E4)", "Error: /stackunderflow in --not--\n", "", &InputInvalidError{}},
 		{"PostScript syntax error", "Error: /syntaxerror in --token--\n", "", &InputInvalidError{}},
