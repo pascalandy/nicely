@@ -46,7 +46,7 @@ func PrepareCacheClear(req CacheClearRequest) (CachePlan, error) {
 	if dir == "" {
 		dir, err = DefaultCacheDir()
 		if err != nil {
-			return CachePlan{}, &RuntimeError{Reason: "cannot determine default cache directory"}
+			return CachePlan{}, &RuntimeError{MsgKey: "runtime_default_cache_dir", Reason: "cannot determine default cache directory"}
 		}
 	}
 	resolved, err := ValidateCacheDir(dir)
@@ -99,7 +99,7 @@ func (c *Client) ClearCache(ctx context.Context, req CacheClearRequest) (CacheCl
 	}
 	remaining, err := listCacheFiles(plan.CacheDir)
 	if err != nil || len(remaining) > 0 {
-		return CacheClearResult{}, &RuntimeError{Reason: "subliminal cache files remain after clear"}
+		return CacheClearResult{}, &RuntimeError{MsgKey: "runtime_cache_remains", Reason: "subliminal cache files remain after clear"}
 	}
 	removed := plan.ExistingFiles
 	if removed == nil {
@@ -130,7 +130,7 @@ func listCacheFiles(dir string) ([]string, error) {
 		full := dir + string(os.PathSeparator) + entry.Name()
 		info, lErr := os.Lstat(full)
 		if lErr != nil {
-			return nil, &RuntimeError{Reason: "cannot inspect cache file"}
+			return nil, &RuntimeError{MsgKey: "runtime_cache_inspect", Reason: "cannot inspect cache file"}
 		}
 		if info.Mode()&os.ModeSymlink != 0 {
 			return nil, &UsageError{Name: "cache-dir", HintKey: "cache_symlink", Reason: "cache file must not be a symlink"}
@@ -148,7 +148,7 @@ func removeRemainingCacheFiles(dir string) error {
 		return nil
 	}
 	if err != nil {
-		return &RuntimeError{Reason: "cannot read cache directory after clear"}
+		return &RuntimeError{MsgKey: "runtime_cache_read_after", Reason: "cannot read cache directory after clear"}
 	}
 	for _, entry := range entries {
 		if !isCacheFileName(entry.Name()) {
@@ -157,13 +157,13 @@ func removeRemainingCacheFiles(dir string) error {
 		full := dir + string(os.PathSeparator) + entry.Name()
 		info, lErr := os.Lstat(full)
 		if lErr != nil {
-			return &RuntimeError{Reason: "cannot inspect leftover cache file"}
+			return &RuntimeError{MsgKey: "runtime_cache_leftover_inspect", Reason: "cannot inspect leftover cache file"}
 		}
 		if info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-			return &RuntimeError{Reason: "refusing to remove non-regular cache entry"}
+			return &RuntimeError{MsgKey: "runtime_cache_non_regular", Reason: "refusing to remove non-regular cache entry"}
 		}
 		if err := os.Remove(full); err != nil && !errors.Is(err, os.ErrNotExist) {
-			return &RuntimeError{Reason: "could not remove leftover cache file"}
+			return &RuntimeError{MsgKey: "runtime_cache_remove", Reason: "could not remove leftover cache file"}
 		}
 	}
 	return nil

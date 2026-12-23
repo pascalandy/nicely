@@ -34,7 +34,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 		}
 		expanded, err := expandHomePath(s)
 		if err != nil {
-			return &ConfigInvalidError{Path: path, Reason: err.Error()}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_home_dir", OutsideErr: err, Reason: err.Error()}
 		}
 		cfg.Directory = expanded
 	case "force":
@@ -58,7 +58,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateAge(s); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.age"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.age", Reason: "invalid download.age"}
 		}
 	case "subtitle_format":
 		s, err := cfgString(path, "download.subtitle_format", val)
@@ -66,7 +66,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateEnum("subtitle-format", s, "subtitle_format", validSubtitleFormats); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.subtitle_format"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.subtitle_format", Reason: "invalid download.subtitle_format"}
 		}
 	case "language_format":
 		s, err := cfgString(path, "download.language_format", val)
@@ -74,7 +74,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateEnum("language-format", s, "language_format", validLanguageFormats); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.language_format"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.language_format", Reason: "invalid download.language_format"}
 		}
 	case "use_absolute_path":
 		s, err := cfgString(path, "download.use_absolute_path", val)
@@ -82,7 +82,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateEnum("use-absolute-path", s, "use_absolute_path", validAbsoluteModes); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.use_absolute_path"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.use_absolute_path", Reason: "invalid download.use_absolute_path"}
 		}
 	case "subtitle_categories":
 		s, err := cfgString(path, "download.subtitle_categories", val)
@@ -90,7 +90,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateCategories(s); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.subtitle_categories"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.subtitle_categories", Reason: "invalid download.subtitle_categories"}
 		}
 	case "min_score":
 		n, err := cfgInt(path, "download.min_score", val)
@@ -98,7 +98,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if n < 0 || n > 100 {
-			return &ConfigInvalidError{Path: path, Reason: "download.min_score must be between 0 and 100"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_min_score_range", Reason: "download.min_score must be between 0 and 100"}
 		}
 	case "max_workers":
 		n, err := cfgInt(path, "download.max_workers", val)
@@ -106,7 +106,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if n < 1 || n > 50 {
-			return &ConfigInvalidError{Path: path, Reason: "download.max_workers must be between 1 and 50"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_max_workers_range", Reason: "download.max_workers must be between 1 and 50"}
 		}
 	case "verbose":
 		n, err := cfgInt(path, "download.verbose", val)
@@ -114,7 +114,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if n < 0 {
-			return &ConfigInvalidError{Path: path, Reason: "download.verbose must be non-negative"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_verbose_non_negative", Reason: "download.verbose must be non-negative"}
 		}
 	case "language":
 		list, err := cfgStringSlice(path, "download.language", val)
@@ -123,7 +123,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 		}
 		if len(list) > 0 {
 			if err := ValidateLanguages(list); err != nil {
-				return &ConfigInvalidError{Path: path, Reason: "invalid download.language"}
+				return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.language", Reason: "invalid download.language"}
 			}
 		}
 	case "provider", "extend_provider", "ignore_provider":
@@ -133,7 +133,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 		}
 		for _, p := range list {
 			if !slices.Contains(validProviders, p) {
-				return &ConfigInvalidError{Path: path, Reason: "invalid download." + key}
+				return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download." + key, Reason: "invalid download." + key}
 			}
 		}
 	case "refiner", "extend_refiner", "ignore_refiner":
@@ -143,7 +143,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 		}
 		for _, r := range list {
 			if !slices.Contains(validRefiners, r) {
-				return &ConfigInvalidError{Path: path, Reason: "invalid download." + key}
+				return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download." + key, Reason: "invalid download." + key}
 			}
 		}
 	case "name":
@@ -152,7 +152,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateNames(list); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.name"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.name", Reason: "invalid download.name"}
 		}
 	case "encoding":
 		s, err := cfgString(path, "download.encoding", val)
@@ -160,7 +160,7 @@ func applyDownloadConfigKey(path, key string, val any, cfg *LoadedConfig) error 
 			return err
 		}
 		if err := ValidateEncoding(s); err != nil {
-			return &ConfigInvalidError{Path: path, Reason: "invalid download.encoding"}
+			return &ConfigInvalidError{Path: path, MsgKey: "config_key_invalid", Key: "download.encoding", Reason: "invalid download.encoding"}
 		}
 	case "ignore_subtitles", "path":
 		_, err := cfgStringSlice(path, "download."+key, val)

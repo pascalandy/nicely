@@ -190,8 +190,8 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "mpv.error.usage", "mpv.hint.usage"
 		if usage.Name != "" {
 			message = "mpv.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "mpv.error.usage_detail"
 		}
 		if usage.HintKey != "" {

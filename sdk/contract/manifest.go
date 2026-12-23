@@ -219,7 +219,7 @@ func syntaxError(err error) *RuleError {
 	if errors.As(err, &parse) {
 		return broken("extension.file_syntax", map[string]any{"Line": parse.Position.Line})
 	}
-	return broken("extension.file_invalid", map[string]any{"Value": err.Error()})
+	return broken("extension.file_invalid", nil)
 }
 
 // IsService reports whether name is a service name, as Keys in contract.md

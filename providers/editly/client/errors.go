@@ -48,7 +48,7 @@ var stderrPatterns = []struct {
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Invalid file for clip ") },
 		func(s string) error {
-			return &InvalidClipError{Path: strings.TrimPrefix(s, "Invalid file for clip "), Reason: s}
+			return &InvalidClipError{Path: strings.TrimPrefix(s, "Invalid file for clip "), Reason: s, Outside: s}
 		},
 	},
 	// intake.toml experiment: editly --fast --out o.mp4 sample.gz (cli.js:99).
@@ -56,7 +56,7 @@ var stderrPatterns = []struct {
 		func(s string) bool {
 			return strings.HasPrefix(s, "Caught error Error: Unrecognized clip or file type ")
 		},
-		func(s string) error { return &InvalidClipError{Reason: s} },
+		func(s string) error { return &InvalidClipError{Reason: s, Outside: s} },
 	},
 	// intake.toml experiments: missing clip, missing JSON5, and missing font ENOENT.
 	{
@@ -78,33 +78,33 @@ var stderrPatterns = []struct {
 	// intake.toml experiment: editly --json bad.json5.
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Caught error SyntaxError: JSON5: ") },
-		func(s string) error { return &InvalidSpecError{Reason: s} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s} },
 	},
 	// intake.toml experiment: editly --json canvas.json5 --out out_canvas.mp4 (parseConfig.js:60).
 	{
 		func(s string) bool {
 			return s == `Caught error AssertionError [ERR_ASSERTION]: "func" must be a function`
 		},
-		func(s string) error { return &InvalidSpecError{Reason: s, HintKey: "spec_func"} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s, HintKey: "spec_func"} },
 	},
 	// intake.toml experiment: editly --json badlayer.json5 --out out_badlayer.mp4 (parseConfig.js:109).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Caught error Error: Invalid layer type ") },
-		func(s string) error { return &InvalidSpecError{Reason: s} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s} },
 	},
 	// intake.toml experiment: editly --json noclips.json5 (index.js:60).
 	{
 		func(s string) bool {
 			return s == "Caught error TypeError: Cannot read properties of undefined (reading 'length')"
 		},
-		func(s string) error { return &InvalidSpecError{Reason: s} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s} },
 	},
 	// intake.toml experiment: editly --json emptyclips.json5 --out o.mp4 (index.js:60).
 	{
 		func(s string) bool {
 			return s == "Caught error AssertionError [ERR_ASSERTION]: Please provide at least 1 clip"
 		},
-		func(s string) error { return &InvalidSpecError{Reason: s} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s} },
 	},
 	// intake.toml experiments: badclipobj, badlayerobj, notype, notext, badtrobj, badcut, badstart, nodur.
 	{
@@ -118,7 +118,7 @@ var stderrPatterns = []struct {
 				strings.HasPrefix(s, `Caught error AssertionError [ERR_ASSERTION]: Invalid start `) ||
 				strings.HasPrefix(s, `Caught error AssertionError [ERR_ASSERTION]: Duration parameter is required for videoless clip `)
 		},
-		func(s string) error { return &InvalidSpecError{Reason: s} },
+		func(s string) error { return &InvalidSpecError{Reason: s, Outside: s} },
 	},
 }
 

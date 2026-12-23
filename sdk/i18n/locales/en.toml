@@ -658,6 +658,18 @@ other = "Publication requires creating the destination without replacing an exis
 description = "Pending dry-run check message for replacing an authorized destination file atomically via rename."
 other = "Publication requires replacing the authorized destination atomically."
 
+["provider.missing_handler"]
+description = "Verbose diagnostic when a Go provider declares a command that runs without registering a handler. {{.Path}} is the command path."
+other = "The command \"{{.Path}}\" runs but has no handler."
+
+["provider.orphan_handler"]
+description = "Verbose diagnostic when a Go provider registers a handler for a path that does not run. {{.Path}} is the handler path."
+other = "The handler \"{{.Path}}\" has no command that runs."
+
+["provider.catalogs_failed"]
+description = "Verbose diagnostic when a Go provider cannot load its embedded catalogs. {{.Detail}} is the quoted underlying error."
+other = "Catalogs could not be loaded: {{.Detail}}."
+
 ["worker.missing"]
 description = "Message of RUNTIME when a provider's code asks for a worker, an embedded script, that the provider does not embed. Only its developer can fix it. {{.Name}} is the worker, such as count.sh."
 other = "This provider embeds no worker named {{.Name}}."

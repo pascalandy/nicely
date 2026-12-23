@@ -223,8 +223,8 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "autoeditor.error.usage", "autoeditor.hint.usage"
 		if usage.Name != "" {
 			message = "autoeditor.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "autoeditor.error.usage_detail"
 		}
 		if usage.HintKey != "" {

@@ -218,11 +218,24 @@ func (r *request) failure(err error) contract.Outcome {
 		if specErr.HintKey != "" {
 			hint = "editly.hint." + specErr.HintKey
 		}
-		return r.problem(client.CodeInvalidSpec, "editly.error.spec", hint, fields{"Detail": i18n.Clip(specErr.Reason)})
+		if specErr.MsgKey != "" {
+			data := fields{}
+			if specErr.Field != "" {
+				data["Field"] = specErr.Field
+			}
+			if specErr.Layer != "" {
+				data["Layer"] = specErr.Layer
+			}
+			if specErr.OutsideErr != nil {
+				data["Detail"] = i18n.OutsideError(specErr.OutsideErr)
+			}
+			return r.problem(client.CodeInvalidSpec, "editly.error."+specErr.MsgKey, hint, data)
+		}
+		return r.problem(client.CodeInvalidSpec, "editly.error.spec", hint, fields{"Detail": i18n.Clip(specErr.Outside)})
 	}
 	var clipErr *client.InvalidClipError
 	if errors.As(err, &clipErr) {
-		return r.problem(client.CodeInvalidClip, "editly.error.clip", "editly.hint.clip", fields{"Detail": i18n.Clip(clipErr.Reason)})
+		return r.problem(client.CodeInvalidClip, "editly.error.clip", "editly.hint.clip", fields{"Detail": i18n.Clip(clipErr.Outside)})
 	}
 	var trErr *client.InvalidTransitionError
 	if errors.As(err, &trErr) {
@@ -245,8 +258,8 @@ func (r *request) failure(err error) contract.Outcome {
 		msg, hint := "editly.error.usage", "editly.hint.usage"
 		if usage.Name != "" {
 			msg = "editly.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			msg = "editly.error.usage_detail"
 		}
 		if usage.HintKey != "" {

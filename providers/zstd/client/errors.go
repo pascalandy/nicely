@@ -46,7 +46,10 @@ func (e *EmptyOutputError) Error() string {
 }
 
 // InvalidTrainingError reports sample sets rejected by zstd --train.
-type InvalidTrainingError struct{ Detail string }
+type InvalidTrainingError struct {
+	MsgKey string
+	Detail string
+}
 
 func (e *InvalidTrainingError) Error() string { return e.Detail }
 
@@ -63,7 +66,9 @@ func (e *OutputConflictError) Error() string { return fmt.Sprintf("output confli
 // UsageError reports an invalid argument or path before running zstd.
 type UsageError struct {
 	HintKey string
+	MsgKey  string
 	Detail  string
+	Outside error
 }
 
 func (e *UsageError) Error() string { return e.Detail }
@@ -100,12 +105,13 @@ var archiveStderrRules = []struct {
 // trainStderrRules maps observed zstd --train failure diagnostics (intake.toml).
 var trainStderrRules = []struct {
 	pattern string
+	msgKey  string
 	detail  string
 }{
-	{"nb of samples too low", "not enough training samples"},
-	{"training samples is", "not enough usable training samples"},
-	{"failed to train", "zstd could not train a dictionary from the provided samples"},
-	{"total size of samples is too small", "total sample size is too small"},
+	{"nb of samples too low", "training_too_few_samples", "not enough training samples"},
+	{"training samples is", "training_unusable_samples", "not enough usable training samples"},
+	{"failed to train", "training_failed", "zstd could not train a dictionary from the provided samples"},
+	{"total size of samples is too small", "training_total_too_small", "total sample size is too small"},
 }
 
 func stripPathPrefix(msg, path string) string {
@@ -142,7 +148,7 @@ func mapTrainOutput(path string, stderr, stdout []byte) error {
 	lower := strings.ToLower(combined)
 	for _, rule := range trainStderrRules {
 		if strings.Contains(lower, rule.pattern) {
-			return &InvalidTrainingError{Detail: rule.detail}
+			return &InvalidTrainingError{MsgKey: rule.msgKey, Detail: rule.detail}
 		}
 	}
 	if strings.Contains(lower, "no such file or directory") {

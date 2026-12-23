@@ -69,13 +69,27 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	if errors.As(err, &conflict) {
 		return provider.Fail(call, client.CodeOutputConflict, "gzip.error.output_conflict", "gzip.hint.output_conflict", fields{"Path": provider.Display(conflict.Path)})
 	}
+	var apple *client.AppleGzipError
+	if errors.As(err, &apple) {
+		return contract.Outcome{
+			Errors: []contract.Problem{{
+				Code:    contract.PrereqMissing,
+				Message: call.Printer.T("gzip.error.apple_gzip"),
+				Hint:    call.Printer.T("gzip.hint.apple_gzip"),
+				Next:    []string{"brew", "install", "gzip"},
+			}},
+		}
+	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
 		hint := "gzip.hint.input"
 		if usage.HintKey != "" {
 			hint = "gzip.hint." + usage.HintKey
 		}
-		return provider.Fail(call, contract.UsageInvalid, "gzip.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		if usage.MsgKey != "" {
+			return provider.Fail(call, contract.UsageInvalid, "gzip.error."+usage.MsgKey, hint, nil)
+		}
+		return provider.Fail(call, contract.UsageInvalid, "gzip.error.usage", hint, fields{"Detail": i18n.OutsideError(usage.Outside)})
 	}
 	return provider.Fail(call, contract.Runtime, "gzip.error.runtime", "gzip.hint.runtime", nil)
 }
@@ -87,7 +101,7 @@ func parseLevel(call provider.Call) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil || n < 1 || n > 9 {
-		return 0, &client.UsageError{HintKey: "level", Detail: "invalid --level value"}
+		return 0, &client.UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "invalid --level value"}
 	}
 	return n, nil
 }

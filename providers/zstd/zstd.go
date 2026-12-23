@@ -63,7 +63,11 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	}
 	var trainErr *client.InvalidTrainingError
 	if errors.As(err, &trainErr) {
-		return provider.Fail(call, client.CodeInvalidTraining, "zstd.error.invalid_training", "zstd.hint.invalid_training", fields{"Detail": i18n.Clip(trainErr.Detail)})
+		msgKey := "zstd.error.training_failed"
+		if trainErr.MsgKey != "" {
+			msgKey = "zstd.error." + trainErr.MsgKey
+		}
+		return provider.Fail(call, client.CodeInvalidTraining, msgKey, "zstd.hint.invalid_training", nil)
 	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
@@ -79,7 +83,10 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "zstd.hint." + usage.HintKey
 		}
-		return provider.Fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		if usage.MsgKey != "" {
+			return provider.Fail(call, contract.UsageInvalid, "zstd.error."+usage.MsgKey, hint, nil)
+		}
+		return provider.Fail(call, contract.UsageInvalid, "zstd.error.usage", hint, fields{"Detail": i18n.OutsideError(usage.Outside)})
 	}
 	return provider.Fail(call, contract.Runtime, "zstd.error.runtime", "zstd.hint.runtime", nil)
 }
@@ -91,7 +98,7 @@ func parseLevel(call provider.Call) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil || n < 1 || n > 19 {
-		return 0, &client.UsageError{HintKey: "level", Detail: "invalid --level value"}
+		return 0, &client.UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "invalid --level value"}
 	}
 	return n, nil
 }
@@ -103,7 +110,7 @@ func parseMaxDict(call provider.Call) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil || n < client.MinMaxDict || n > client.MaxMaxDict {
-		return 0, &client.UsageError{HintKey: "maxdict", Detail: "invalid --maxdict value"}
+		return 0, &client.UsageError{HintKey: "maxdict", MsgKey: "invalid_maxdict", Detail: "invalid --maxdict value"}
 	}
 	return n, nil
 }

@@ -54,13 +54,13 @@ var diagnosticPatterns = []diagnosticRule{
 			return (strings.HasPrefix(s, "[vo/lavc] AVOption '") || strings.HasPrefix(s, "[ao/lavc] AVOption '")) &&
 				strings.HasSuffix(s, "' not found.")
 		},
-		makeError: func(s string) error { return &UsageError{Reason: s, HintKey: "avoption"} },
+		makeError: func(s string) error { return &UsageError{Reason: s, Outside: s, HintKey: "avoption"} },
 		onExit0:   true,
 	},
 	// intake.toml: unknown AVOption experiment (--ofopts=badopt=1; exit-lies on exit 0).
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "[encode] Could not set AVOption ") },
-		makeError: func(s string) error { return &UsageError{Reason: s, HintKey: "avoption"} },
+		makeError: func(s string) error { return &UsageError{Reason: s, Outside: s, HintKey: "avoption"} },
 		onExit0:   true,
 	},
 	// intake.toml: stream-record experiment (--stream-record=nodir/rec2.mkv; exit-lies on exit 0).
@@ -134,17 +134,17 @@ var diagnosticPatterns = []diagnosticRule{
 	// intake.toml: option-parsing experiment (--frames=-5).
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "Invalid value for option ") },
-		makeError: func(s string) error { return &UsageError{Reason: s} },
+		makeError: func(s string) error { return &UsageError{Reason: s, Outside: s} },
 	},
 	// intake.toml: option-parsing, bad-filter, and rawvideo experiments (--start=notatime, --vf=nosuchfilter, --demuxer-rawvideo-mp-format=420p).
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "Option ") && strings.Contains(s, ": ") },
-		makeError: func(s string) error { return &UsageError{Reason: s} },
+		makeError: func(s string) error { return &UsageError{Reason: s, Outside: s} },
 	},
 	// intake.toml: unknown-option and option-parsing experiments (--not-a-real-option, --speed=notanumber).
 	{
 		match:     func(s string) bool { return strings.HasPrefix(s, "Error parsing option ") },
-		makeError: func(s string) error { return &UsageError{Reason: s} },
+		makeError: func(s string) error { return &UsageError{Reason: s, Outside: s} },
 	},
 	// intake.toml: unreadable-file and missing-file experiments (unreadable.mp4, missing.mp4) -- fallback open failure after specific patterns.
 	{

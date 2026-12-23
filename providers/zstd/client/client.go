@@ -75,8 +75,10 @@ func checkInput(path string) error {
 			return &FileNotFoundError{Path: path}
 		case errors.Is(err, fs.ErrPermission):
 			return &PermissionDeniedError{Path: path}
+		case errors.Is(err, fs.ErrInvalid):
+			return &UsageError{HintKey: "input", MsgKey: "input_not_regular", Detail: err.Error()}
 		default:
-			return &UsageError{HintKey: "input", Detail: err.Error()}
+			return &UsageError{HintKey: "input", Detail: err.Error(), Outside: err}
 		}
 	}
 	return nil
@@ -87,7 +89,7 @@ func checkWriteTarget(input, output string, force bool) (platform.FileOutput, bo
 		return platform.FileOutput{}, false, err
 	}
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
-		return platform.FileOutput{}, false, &UsageError{HintKey: "output", Detail: err.Error()}
+		return platform.FileOutput{}, false, &UsageError{HintKey: "output", MsgKey: "same_path", Detail: err.Error()}
 	}
 	out := platform.FileOutput{Path: output, Replace: force}
 	if err := out.Check(); err != nil {
@@ -106,8 +108,12 @@ func mapCheckOutputError(path string, err error) error {
 		return &OutputConflictError{Path: path}
 	case errors.Is(err, fs.ErrPermission):
 		return &PermissionDeniedError{Path: path}
+	case errors.Is(err, fs.ErrNotExist):
+		return &UsageError{HintKey: "output", MsgKey: "output_parent_missing", Detail: err.Error()}
+	case errors.Is(err, fs.ErrInvalid):
+		return &UsageError{HintKey: "output", MsgKey: "output_invalid", Detail: err.Error()}
 	default:
-		return &UsageError{HintKey: "output", Detail: err.Error()}
+		return &UsageError{HintKey: "output", Detail: err.Error(), Outside: err}
 	}
 }
 
@@ -194,7 +200,7 @@ func (c Client) Benchmark(ctx context.Context, call provider.Call, input string,
 		return BenchmarkResult{}, err
 	}
 	if level < 1 || level > 19 {
-		return BenchmarkResult{}, &UsageError{HintKey: "level", Detail: "level out of range"}
+		return BenchmarkResult{}, &UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "level out of range"}
 	}
 	if err := checkInput(input); err != nil {
 		return BenchmarkResult{}, err

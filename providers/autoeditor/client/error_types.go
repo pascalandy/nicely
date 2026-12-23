@@ -57,6 +57,7 @@ func (e *AuthRejectedError) Detail() string { return e.Reason }
 type UsageError struct {
 	Name     string
 	Reason   string
+	Outside  string
 	HintKey  string
 	HintData map[string]any
 }

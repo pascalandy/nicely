@@ -157,6 +157,14 @@ other = "{{.Probe}} did not finish within --timeout."
 description = "Report of `ncly doctor`: message of a check that doctor never started, because the time of --timeout had ended. {{.Name}} is what the check examines, such as ffmpeg."
 other = "Doctor ran out of time before it checked {{.Name}}."
 
+["doctor.not_started_keychain"]
+description = "Report of `ncly doctor`: message of auth.keychain when doctor ran out of time before checking the OS keychain."
+other = "Doctor ran out of time before it checked keychain."
+
+["doctor.not_started_grants"]
+description = "Report of `ncly doctor`: message of auth.grants when doctor ran out of time before checking the grants file."
+other = "Doctor ran out of time before it checked grants."
+
 ["doctor.timeout_hint"]
 description = "Report of `ncly doctor`: hint of a check that failed because the time of --timeout ended. ncly doctor and --timeout stay as is."
 other = "Run ncly doctor again with a longer --timeout."
@@ -340,6 +348,10 @@ other = "unavailable"
 ["auth.source_env"]
 description = "ncly auth status, human text: the column after a service, when its key comes from its environment variable, such as DEEPGRAM_API_KEY."
 other = "env"
+
+["auth.keychain_label"]
+description = "ncly auth status, human text: label on the first line before the availability state of the OS keychain."
+other = "keychain"
 
 ["auth.source_keychain"]
 description = "ncly auth status, human text: the column after a service, when its key comes from the OS keychain."

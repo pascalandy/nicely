@@ -79,20 +79,7 @@ func checkGNUVariant(ctx context.Context, call provider.Call, binPath string) er
 	}
 	probe := strings.ToLower(string(stdout.Bytes()) + "\n" + string(stderr.Bytes()))
 	if strings.Contains(probe, "apple gzip") {
-		msg := "Apple gzip is not supported because it lacks GNU gzip options such as --rsyncable."
-		hint := "brew install gzip"
-		if call.Printer != nil {
-			msg = call.Printer.T("gzip.error.apple_gzip")
-			hint = call.Printer.T("gzip.hint.apple_gzip")
-		}
-		return &WrapOutcomeError{Outcome: contract.Outcome{
-			Errors: []contract.Problem{{
-				Code:    contract.PrereqMissing,
-				Message: msg,
-				Hint:    hint,
-				Next:    []string{"brew", "install", "gzip"},
-			}},
-		}}
+		return &AppleGzipError{}
 	}
 	return nil
 }
@@ -112,8 +99,10 @@ func checkInput(path string) error {
 			return &FileNotFoundError{Path: path}
 		case errors.Is(err, fs.ErrPermission):
 			return &PermissionDeniedError{Path: path}
+		case errors.Is(err, fs.ErrInvalid):
+			return &UsageError{HintKey: "input", MsgKey: "input_not_regular", Detail: err.Error()}
 		default:
-			return &UsageError{HintKey: "input", Detail: err.Error()}
+			return &UsageError{HintKey: "input", Detail: err.Error(), Outside: err}
 		}
 	}
 	return nil
@@ -124,7 +113,7 @@ func checkWriteTarget(input, output string, force bool) (platform.FileOutput, bo
 		return platform.FileOutput{}, false, err
 	}
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
-		return platform.FileOutput{}, false, &UsageError{HintKey: "output", Detail: err.Error()}
+		return platform.FileOutput{}, false, &UsageError{HintKey: "output", MsgKey: "same_path", Detail: err.Error()}
 	}
 	out := platform.FileOutput{Path: output, Replace: force}
 	if err := out.Check(); err != nil {
@@ -143,8 +132,12 @@ func mapCheckOutputError(path string, err error) error {
 		return &OutputConflictError{Path: path}
 	case errors.Is(err, fs.ErrPermission):
 		return &PermissionDeniedError{Path: path}
+	case errors.Is(err, fs.ErrNotExist):
+		return &UsageError{HintKey: "output", MsgKey: "output_parent_missing", Detail: err.Error()}
+	case errors.Is(err, fs.ErrInvalid):
+		return &UsageError{HintKey: "output", MsgKey: "output_invalid", Detail: err.Error()}
 	default:
-		return &UsageError{HintKey: "output", Detail: err.Error()}
+		return &UsageError{HintKey: "output", Detail: err.Error(), Outside: err}
 	}
 }
 

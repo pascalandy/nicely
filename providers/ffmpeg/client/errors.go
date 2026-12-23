@@ -82,7 +82,7 @@ var stderrPatterns = []stderrRule{
 	// intake.toml: exp:bad-timestamp.
 	{func(s string) bool {
 		return strings.HasPrefix(s, "Invalid duration for option ")
-	}, func(s string) error { return &UsageError{HintKey: "duration", Reason: s} }, false},
+	}, func(s string) error { return &UsageError{HintKey: "duration", Reason: s, Outside: s} }, false},
 	// intake.toml: exp:bad-frame-size.
 	{func(s string) bool {
 		return strings.HasPrefix(s, "[") && strings.Contains(s, "] Invalid frame size: ")
@@ -104,7 +104,7 @@ var stderrPatterns = []stderrRule{
 		return strings.HasPrefix(s, "Unrecognized option '") ||
 			strings.HasPrefix(s, "Failed to set value '") ||
 			(strings.HasPrefix(s, "Option ") && strings.Contains(s, " cannot be applied to "))
-	}, func(s string) error { return &UsageError{Reason: s} }, false},
+	}, func(s string) error { return &UsageError{Reason: s, Outside: s} }, false},
 	// intake.toml: exp:sources-lavfi.
 	{func(s string) bool {
 		return strings.HasPrefix(s, "Cannot list sources:") ||

@@ -56,7 +56,7 @@ func subliminalEnv() map[string]string {
 func (c *Client) PreflightDownload(ctx context.Context, req DownloadRequest, plan DownloadPlan) error {
 	tmp, err := os.MkdirTemp("", "ncly-subliminal-preflight-*")
 	if err != nil {
-		return &RuntimeError{Reason: "could not create preflight cache directory"}
+		return &RuntimeError{MsgKey: "runtime_preflight_cache", Reason: "could not create preflight cache directory"}
 	}
 	defer func() { _ = os.RemoveAll(tmp) }()
 	args := buildPreflightArgs(req, plan, tmp)
@@ -118,13 +118,13 @@ func runDirect(ctx context.Context, p wrap.Program) (rawResult, error) {
 	})
 	switch {
 	case err != nil:
-		return rawResult{}, &RuntimeError{Reason: "could not start subliminal"}
+		return rawResult{}, &RuntimeError{MsgKey: "runtime_start", Reason: "could not start subliminal"}
 	case result.Signal != nil:
 		return rawResult{}, &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(result.Signal)}}
 	case result.TimedOut:
-		return rawResult{}, &RuntimeError{Reason: "subliminal timed out"}
+		return rawResult{}, &RuntimeError{MsgKey: "runtime_timeout", Reason: "subliminal timed out"}
 	case stdout.Over():
-		return rawResult{}, &RuntimeError{Reason: "subliminal stdout exceeded the output limit"}
+		return rawResult{}, &RuntimeError{MsgKey: "runtime_stdout_limit", Reason: "subliminal stdout exceeded the output limit"}
 	}
 	return rawResult{exit: result.Exit, stdout: stdout.Bytes(), stderr: stderr.Bytes()}, nil
 }

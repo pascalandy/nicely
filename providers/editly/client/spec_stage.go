@@ -57,7 +57,7 @@ func inspectMixVolume(obj map[string]any) error {
 		return nil
 	}
 	if _, ok := nonNegativeNumber(val); !ok {
-		return &InvalidSpecError{Reason: "mixVolume must be a finite non-negative number"}
+		return &InvalidSpecError{MsgKey: "spec_field_non_negative", Field: "mixVolume", Reason: "mixVolume must be a finite non-negative number"}
 	}
 	return nil
 }
@@ -69,17 +69,17 @@ func inspectTrackLoop(obj map[string]any) error {
 	}
 	if b, ok := val.(bool); ok {
 		if b {
-			return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
+			return &InvalidSpecError{MsgKey: "spec_track_loop", Reason: "loop must be false or an integer >= -1"}
 		}
 		return nil
 	}
 	num, ok := val.(json.Number)
 	if !ok {
-		return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
+		return &InvalidSpecError{MsgKey: "spec_track_loop", Reason: "loop must be false or an integer >= -1"}
 	}
 	n, err := strconv.ParseInt(num.String(), 10, 64)
 	if err != nil || n < -1 {
-		return &InvalidSpecError{Reason: "loop must be false or an integer >= -1"}
+		return &InvalidSpecError{MsgKey: "spec_track_loop", Reason: "loop must be false or an integer >= -1"}
 	}
 	return nil
 }

@@ -9,10 +9,10 @@ import (
 func passwordArguments(args []string) (inline, sensitive bool, err error) {
 	for _, arg := range args {
 		if _, file := strings.CutPrefix(arg, "@"); file {
-			return false, false, &UsageError{Reason: "qpdf argument files are unsupported"}
+			return false, false, &UsageError{MsgKey: "argfile_unsupported", Reason: "qpdf argument files are unsupported"}
 		}
 		if strings.IndexByte(arg, 0) >= 0 {
-			return false, false, &UsageError{HintKey: "nul", Reason: "qpdf arguments cannot contain a NUL byte"}
+			return false, false, &UsageError{MsgKey: "arg_nul", HintKey: "nul", Reason: "qpdf arguments cannot contain a NUL byte"}
 		}
 		name, _, value := strings.Cut(arg, "=")
 		switch name {
@@ -29,7 +29,7 @@ func passwordArguments(args []string) (inline, sensitive bool, err error) {
 func writeArgumentFile(args []string) (string, error) {
 	for _, arg := range args {
 		if strings.ContainsAny(arg, "\r\n\x00") {
-			return "", &UsageError{HintKey: "argfile_line", Reason: "qpdf argument files require one line per argument"}
+			return "", &UsageError{MsgKey: "argfile_line", HintKey: "argfile_line", Reason: "qpdf argument files require one line per argument"}
 		}
 	}
 	f, err := os.CreateTemp("", "ncly-qpdf-args-*")

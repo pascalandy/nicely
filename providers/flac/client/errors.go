@@ -50,7 +50,9 @@ func (e *OutputConflictError) Error() string { return fmt.Sprintf("output confli
 // UsageError reports an invalid argument or path before running flac.
 type UsageError struct {
 	HintKey string
+	MsgKey  string
 	Detail  string
+	Outside error
 }
 
 func (e *UsageError) Error() string { return e.Detail }

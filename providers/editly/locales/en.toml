@@ -197,8 +197,116 @@ description = "Hint for a missing input file."
 other = "Check the path and verify that the file exists before retrying."
 
 ["editly.error.spec"]
-description = "Error message when an editly JSON5 spec is invalid."
+description = "Error message when editly rejects a JSON5 spec with a stderr diagnostic. {{.Detail}} is the clipped stderr line."
 other = "Editly specification is invalid: {{.Detail}}"
+
+["editly.error.spec_json5_syntax"]
+description = "Error message when a JSON5 editly specification has invalid JSON5 syntax."
+other = "Editly specification has invalid JSON5 syntax."
+
+["editly.error.spec_json5_decode"]
+description = "Error message when decoding normalized JSON5 fails. {{.Detail}} is the clipped JSON decoder error."
+other = "Editly specification could not be decoded: {{.Detail}}"
+
+["editly.error.spec_json5_trailing"]
+description = "Error message when a JSON5 editly specification contains unexpected trailing tokens."
+other = "Editly specification contains unexpected trailing tokens."
+
+["editly.error.spec_root_object"]
+description = "Error message when the top-level value of an editly specification is not a JSON object."
+other = "Editly specification root must be a JSON object."
+
+["editly.error.spec_too_large"]
+description = "Error message when an editly specification file exceeds 4 MiB."
+other = "Editly specification exceeds the maximum size of 4 MiB."
+
+["editly.error.spec_field_string"]
+description = "Error message when a string field in an editly specification is missing or not a non-empty string. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a non-empty string."
+
+["editly.error.spec_field_bool"]
+description = "Error message when a boolean field in an editly specification is not a boolean. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a boolean."
+
+["editly.error.spec_field_positive"]
+description = "Error message when a positive numeric field in an editly specification is not a positive number. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a positive number."
+
+["editly.error.spec_field_non_negative"]
+description = "Error message when a non-negative numeric field in an editly specification is invalid. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a finite non-negative number."
+
+["editly.error.spec_field_volume"]
+description = "Error message when a volume field in an editly specification is neither a non-negative number nor a decibel string. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a non-negative number or decibel volume string."
+
+["editly.error.spec_field_object"]
+description = "Error message when an object field in an editly specification is not a JSON object. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be an object."
+
+["editly.error.spec_field_array"]
+description = "Error message when an array field in an editly specification is not a JSON array. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be an array."
+
+["editly.error.spec_layer_type_entry_object"]
+description = "Error message when an entry inside defaults.layerType is not a JSON object."
+other = "Editly specification defaults.layerType entries must be objects."
+
+["editly.error.spec_func_unsupported"]
+description = "Error message when a JSON5 spec includes a custom JavaScript func layer."
+other = "Custom JavaScript func layers are not supported via CLI JSON5 specs."
+
+["editly.error.spec_canvas_unsupported"]
+description = "Error message when a JSON5 spec uses canvas or fabric layers."
+other = "Canvas and fabric layers require JavaScript functions unsupported via CLI JSON5."
+
+["editly.error.spec_clips_empty"]
+description = "Error message when an editly specification omits clips or provides an empty clips array."
+other = "Editly specification requires a non-empty clips array."
+
+["editly.error.spec_clip_layers_empty"]
+description = "Error message when a clip in an editly specification has no layers."
+other = "Each clip requires one or more layers."
+
+["editly.error.spec_clip_layers_type"]
+description = "Error message when clip.layers is neither an object nor an array of objects."
+other = "Clip layers must be an object or an array of objects."
+
+["editly.error.spec_layer_type_empty"]
+description = "Error message when a layer in an editly specification has no type string."
+other = "Every layer must declare a non-empty string type."
+
+["editly.error.spec_layer_type_unsupported"]
+description = "Error message when a layer declares an unsupported editly layer type. {{.Layer}} is the layer type name."
+other = "Unsupported editly layer type {{.Layer}}."
+
+["editly.error.spec_layer_field_required"]
+description = "Error message when a layer is missing a required string field. {{.Layer}} is the layer type and {{.Field}} is the field name."
+other = "Editly {{.Layer}} layer requires a non-empty {{.Field}}."
+
+["editly.error.spec_local_path"]
+description = "Error message when a path field in an editly specification must be a non-empty local file path. {{.Field}} is the JSON field path."
+other = "Editly specification field {{.Field}} must be a non-empty local file path."
+
+["editly.error.spec_transition_name_invalid"]
+description = "Error message when a transition name in an editly specification is invalid."
+other = "Transition name in editly specification is invalid."
+
+["editly.error.spec_transition_easing"]
+description = "Error message when transition.easing is neither null nor easeOutExpo."
+other = "Transition easing must be null or easeOutExpo."
+
+["editly.error.spec_transition_curve"]
+description = "Error message when an audio transition curve name is invalid. {{.Field}} is audioOutCurve or audioInCurve."
+other = "Transition {{.Field}} must be a simple curve name."
+
+["editly.error.spec_cut_order"]
+description = "Error message when cutFrom is not strictly lower than cutTo."
+other = "cutFrom must be lower than cutTo."
+
+["editly.error.spec_track_loop"]
+description = "Error message when an audio track loop value is neither false nor an integer >= -1."
+other = "Track loop must be false or an integer greater than or equal to -1."
 
 ["editly.hint.spec"]
 description = "Hint for an invalid editly JSON5 spec."

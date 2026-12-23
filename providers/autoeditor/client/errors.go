@@ -121,7 +121,7 @@ func invalidMediaErr(line string) error {
 
 func usageWith(name, hintKey string) func(string) error {
 	return func(line string) error {
-		return &UsageError{Name: name, Reason: line, HintKey: hintKey}
+		return &UsageError{Name: name, Reason: line, Outside: line, HintKey: hintKey}
 	}
 }
 

@@ -97,7 +97,7 @@ func (r *request) failure(err error) contract.Outcome {
 	if errors.As(err, &langErr) {
 		detail := langErr.Language
 		if detail == "" {
-			detail = langErr.Reason
+			detail = langErr.Outside
 		}
 		return r.fail(client.CodeInvalidLanguage, "subliminal.error.invalid_language", "subliminal.hint.invalid_language", fields{"Detail": display(detail)})
 	}
@@ -105,23 +105,29 @@ func (r *request) failure(err error) contract.Outcome {
 	if errors.As(err, &encErr) {
 		detail := encErr.Encoding
 		if detail == "" {
-			detail = encErr.Reason
+			detail = encErr.Outside
 		}
 		return r.fail(client.CodeInvalidEncoding, "subliminal.error.invalid_encoding", "subliminal.hint.invalid_encoding", fields{"Detail": display(detail)})
 	}
 	var cfgErr *client.ConfigInvalidError
 	if errors.As(err, &cfgErr) {
-		detail := cfgErr.Reason
-		if cfgErr.Path != "" {
-			detail = cfgErr.Path + ": " + cfgErr.Reason
+		if cfgErr.MsgKey != "" {
+			data := fields{"Path": display(cfgErr.Path)}
+			if cfgErr.Key != "" {
+				data["Key"] = cfgErr.Key
+			}
+			if cfgErr.OutsideErr != nil {
+				data["Detail"] = i18n.OutsideError(cfgErr.OutsideErr)
+			}
+			return r.fail(client.CodeConfigInvalid, "subliminal.error."+cfgErr.MsgKey, "subliminal.hint.config_invalid", data)
 		}
-		return r.fail(client.CodeConfigInvalid, "subliminal.error.config_invalid", "subliminal.hint.config_invalid", fields{"Detail": i18n.Clip(detail)})
+		return r.fail(client.CodeConfigInvalid, "subliminal.error.config_invalid", "subliminal.hint.config_invalid", fields{"Detail": i18n.Clip(cfgErr.Outside)})
 	}
 	var dirErr *client.DirectoryNotFoundError
 	if errors.As(err, &dirErr) {
 		detail := dirErr.Path
 		if detail == "" {
-			detail = dirErr.Reason
+			detail = dirErr.Outside
 		}
 		return r.fail(client.CodeDirectoryNotFound, "subliminal.error.directory_not_found", "subliminal.hint.directory_not_found", fields{"Detail": display(detail)})
 	}
@@ -144,8 +150,8 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "subliminal.error.usage", "subliminal.hint.usage"
 		if usage.Name != "" {
 			message = "subliminal.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "subliminal.error.usage_detail"
 		}
 		if usage.HintKey != "" {
@@ -154,8 +160,20 @@ func (r *request) failure(err error) contract.Outcome {
 		return r.fail(contract.UsageInvalid, message, hint, data)
 	}
 	var rtErr *client.RuntimeError
-	if errors.As(err, &rtErr) && rtErr.Reason != "" {
-		return r.fail(contract.Runtime, "subliminal.error.runtime_detail", "subliminal.hint.runtime", fields{"Detail": i18n.Clip(rtErr.Reason)})
+	if errors.As(err, &rtErr) {
+		if rtErr.MsgKey != "" {
+			data := fields{}
+			if rtErr.ExitCode != 0 {
+				data["Exit"] = rtErr.ExitCode
+			}
+			if rtErr.Outside != "" {
+				data["Detail"] = i18n.Clip(rtErr.Outside)
+			}
+			return r.fail(contract.Runtime, "subliminal.error."+rtErr.MsgKey, "subliminal.hint.runtime", data)
+		}
+		if rtErr.Outside != "" {
+			return r.fail(contract.Runtime, "subliminal.error.runtime_detail", "subliminal.hint.runtime", fields{"Detail": i18n.Clip(rtErr.Outside)})
+		}
 	}
 	return r.fail(contract.Runtime, "subliminal.error.runtime", "subliminal.hint.runtime", nil)
 }

@@ -57,7 +57,17 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "ghostscript.hint." + usage.HintKey
 		}
-		return provider.Fail(call, contract.UsageInvalid, "ghostscript.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		if usage.MsgKey != "" {
+			data := fields{}
+			if usage.Flag != "" {
+				data["Flag"] = "--" + usage.Flag
+			}
+			if usage.Value != "" {
+				data["Value"] = provider.Display(usage.Value)
+			}
+			return provider.Fail(call, contract.UsageInvalid, "ghostscript.error."+usage.MsgKey, hint, data)
+		}
+		return provider.Fail(call, contract.UsageInvalid, "ghostscript.error.usage", hint, fields{"Detail": i18n.OutsideError(usage.Outside)})
 	}
 	return provider.Fail(call, contract.Runtime, "ghostscript.error.runtime", "ghostscript.hint.runtime", nil)
 }

@@ -211,7 +211,7 @@ func resolveEffectiveCacheDir(explicit, fromCfg string) (string, error) {
 	if raw == "" {
 		def, err := DefaultCacheDir()
 		if err != nil {
-			return "", &RuntimeError{Reason: "cannot determine default cache directory"}
+			return "", &RuntimeError{MsgKey: "runtime_default_cache_dir", Reason: "cannot determine default cache directory"}
 		}
 		raw = def
 	}

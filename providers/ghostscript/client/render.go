@@ -66,7 +66,7 @@ func (c Client) Render(ctx context.Context, call provider.Call, req RenderReques
 		return RenderResult{}, err
 	}
 	if req.Format != FormatPNG && req.Format != FormatJPEG {
-		return RenderResult{}, &UsageError{HintKey: "format", Detail: "unsupported format: " + string(req.Format)}
+		return RenderResult{}, &UsageError{HintKey: "format", MsgKey: "unsupported_format", Value: string(req.Format), Detail: "unsupported format: " + string(req.Format)}
 	}
 	out, overwrite, err := checkWriteTarget(req.Input, req.Output, req.Force)
 	if err != nil {

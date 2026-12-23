@@ -15,17 +15,17 @@ import (
 func ParseJSON5(src []byte) (any, error) {
 	normalized, err := normalizeJSON5(src)
 	if err != nil {
-		return nil, &InvalidSpecError{Reason: err.Error()}
+		return nil, &InvalidSpecError{MsgKey: "spec_json5_syntax", Reason: err.Error()}
 	}
 	dec := json.NewDecoder(bytes.NewReader(normalized))
 	dec.UseNumber()
 	var value any
 	if err := dec.Decode(&value); err != nil {
-		return nil, &InvalidSpecError{Reason: "invalid JSON5 spec: " + err.Error()}
+		return nil, &InvalidSpecError{MsgKey: "spec_json5_decode", OutsideErr: err, Reason: "invalid JSON5 spec: " + err.Error()}
 	}
 	var trailing any
 	if err := dec.Decode(&trailing); err == nil {
-		return nil, &InvalidSpecError{Reason: "unexpected trailing tokens in JSON5 spec"}
+		return nil, &InvalidSpecError{MsgKey: "spec_json5_trailing", Reason: "unexpected trailing tokens in JSON5 spec"}
 	}
 	return value, nil
 }

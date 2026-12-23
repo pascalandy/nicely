@@ -151,5 +151,5 @@ func (r *request) writeReport(result client.WriteResult) report {
 		data["backup_output"] = result.BackupOutput
 		lines = append(lines, r.text("qpdf.text.backup", fields{"Path": display(result.BackupOutput)})...)
 	}
-	return r.writeOutcome(report{data: data, lines: lines, warnings: result.Warnings}, result.Progress)
+	return r.writeOutcome(report{data: data, lines: lines, warnings: result.Warnings}, result.Progress, result.ProgressUpdates)
 }

@@ -70,7 +70,10 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		if usage.HintKey != "" {
 			hint = "flac.hint." + usage.HintKey
 		}
-		return provider.Fail(call, contract.UsageInvalid, "flac.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+		if usage.MsgKey != "" {
+			return provider.Fail(call, contract.UsageInvalid, "flac.error."+usage.MsgKey, hint, nil)
+		}
+		return provider.Fail(call, contract.UsageInvalid, "flac.error.usage", hint, fields{"Detail": i18n.OutsideError(usage.Outside)})
 	}
 	return provider.Fail(call, contract.Runtime, "flac.error.runtime", "flac.hint.runtime", nil)
 }
@@ -82,7 +85,7 @@ func parseLevel(call provider.Call) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil || n < 0 || n > 8 {
-		return 0, &client.UsageError{HintKey: "level", Detail: "invalid --level value"}
+		return 0, &client.UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "invalid --level value"}
 	}
 	return n, nil
 }

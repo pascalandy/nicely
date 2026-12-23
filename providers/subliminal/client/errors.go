@@ -24,25 +24,25 @@ var stderrPatterns = []struct {
 					strings.HasSuffix(s, "is not a valid script") ||
 					strings.Contains(s, "Wrong IETF format.")))
 		},
-		func(s string) error { return &InvalidLanguageError{Reason: s} },
+		func(s string) error { return &InvalidLanguageError{Reason: s, Outside: s} },
 	},
 	// intake.toml: invalid-encoding experiment (exit 1 Python traceback).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "LookupError: unknown encoding:") },
 		func(s string) error {
 			enc := strings.TrimSpace(strings.TrimPrefix(s, "LookupError: unknown encoding:"))
-			return &InvalidEncodingError{Encoding: enc, Reason: s}
+			return &InvalidEncodingError{Encoding: enc, Reason: s, Outside: s}
 		},
 	},
 	// intake.toml: missing-save-dir experiment (exit 1 FileNotFoundError).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "FileNotFoundError:") },
-		func(s string) error { return &DirectoryNotFoundError{Reason: s} },
+		func(s string) error { return &DirectoryNotFoundError{Reason: s, Outside: s} },
 	},
 	// intake.toml: invalid-config-key and invalid-config-dir experiments (exit 2).
 	{
 		func(s string) bool { return strings.HasPrefix(s, "Error: Invalid value for '-c' / '--config':") },
-		func(s string) error { return &ConfigInvalidError{Reason: s} },
+		func(s string) error { return &ConfigInvalidError{Reason: s, Outside: s} },
 	},
 	// intake.toml: invalid-cache-dir-file and ro-cache-clear experiments (exit 2).
 	{
@@ -95,7 +95,7 @@ var stderrPatterns = []struct {
 				strings.HasPrefix(s, "Error: No such option") ||
 				strings.HasPrefix(s, "Error: Invalid value for ")
 		},
-		func(s string) error { return &UsageError{Reason: s} },
+		func(s string) error { return &UsageError{Reason: s, Outside: s} },
 	},
 }
 
@@ -108,9 +108,9 @@ func mapExit(raw rawResult) ([]string, error) {
 		return warnings, err
 	}
 	if lines := nonEmptyLines(string(raw.stderr)); len(lines) > 0 {
-		return warnings, &RuntimeError{Reason: lines[len(lines)-1]}
+		return warnings, &RuntimeError{Reason: lines[len(lines)-1], Outside: lines[len(lines)-1]}
 	}
-	return warnings, &RuntimeError{Reason: fmt.Sprintf("subliminal exited with status %d", raw.exit)}
+	return warnings, &RuntimeError{MsgKey: "runtime_exit", ExitCode: raw.exit, Reason: fmt.Sprintf("subliminal exited with status %d", raw.exit)}
 }
 
 func matchStderrError(stderr string) error {

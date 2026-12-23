@@ -28,7 +28,7 @@ func (a *attempt) terminal(ctx context.Context, m message) contract.Outcome {
 	}
 	a.codes = m.Warnings
 	if m.Detail != "" && os.Getenv("NCLY_VERBOSE") == "1" {
-		_, _ = fmt.Fprintln(a.call.Stderr, m.Detail)
+		_, _ = fmt.Fprintln(a.call.Stderr, a.p.T("transcript.run.verbose_detail", map[string]any{"Detail": i18n.Clip(m.Detail)}))
 	}
 	if problem := a.s.finish(ctx, a.p, a.j); problem != nil || ctx.Err() != nil {
 		if ctx.Err() != nil {

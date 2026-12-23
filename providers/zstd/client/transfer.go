@@ -170,7 +170,7 @@ func (c Client) Compress(ctx context.Context, call provider.Call, req CompressRe
 		return CompressResult{}, err
 	}
 	if req.Level < 1 || req.Level > 19 {
-		return CompressResult{}, &UsageError{HintKey: "level", Detail: "level out of range"}
+		return CompressResult{}, &UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "level out of range"}
 	}
 	out, overwrite, err := checkWriteTarget(req.Input, req.Output, req.Force)
 	if err != nil {
@@ -264,21 +264,21 @@ func (c Client) Train(ctx context.Context, call provider.Call, req TrainRequest)
 		return TrainResult{}, err
 	}
 	if len(req.Inputs) == 0 {
-		return TrainResult{}, &UsageError{HintKey: "input", Detail: "at least one training sample is required"}
+		return TrainResult{}, &UsageError{HintKey: "input", MsgKey: "no_samples", Detail: "at least one training sample is required"}
 	}
 	maxDict := req.MaxDict
 	if maxDict == 0 {
 		maxDict = DefaultMaxDict
 	}
 	if maxDict < MinMaxDict || maxDict > MaxMaxDict {
-		return TrainResult{}, &UsageError{HintKey: "maxdict", Detail: "maxdict out of range"}
+		return TrainResult{}, &UsageError{HintKey: "maxdict", MsgKey: "invalid_maxdict", Detail: "maxdict out of range"}
 	}
 	for _, sample := range req.Inputs {
 		if err := checkInput(sample); err != nil {
 			return TrainResult{}, err
 		}
 		if err := platform.CheckDistinctPaths(sample, req.Output); err != nil {
-			return TrainResult{}, &UsageError{HintKey: "output", Detail: err.Error()}
+			return TrainResult{}, &UsageError{HintKey: "output", MsgKey: "same_path", Detail: err.Error()}
 		}
 	}
 	out := platform.FileOutput{Path: req.Output, Replace: req.Force}

@@ -93,8 +93,10 @@ func checkInput(path string) error {
 			return &FileNotFoundError{Path: path}
 		case errors.Is(err, fs.ErrPermission):
 			return &PermissionDeniedError{Path: path}
+		case errors.Is(err, fs.ErrInvalid):
+			return &UsageError{HintKey: "input", MsgKey: "input_not_regular", Detail: err.Error()}
 		default:
-			return &UsageError{HintKey: "input", Detail: err.Error()}
+			return &UsageError{HintKey: "input", Detail: err.Error(), Outside: err}
 		}
 	}
 	return checkDocumentHead(path)
@@ -129,10 +131,10 @@ func checkWriteTarget(input, output string, force bool) (platform.FileOutput, bo
 		return platform.FileOutput{}, false, err
 	}
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
-		return platform.FileOutput{}, false, &UsageError{HintKey: "output", Detail: err.Error()}
+		return platform.FileOutput{}, false, &UsageError{HintKey: "output", MsgKey: "same_path", Detail: err.Error()}
 	}
 	if strings.Contains(output, "%") {
-		return platform.FileOutput{}, false, &UsageError{HintKey: "output", Detail: "Ghostscript reads % in an output name as a page pattern"}
+		return platform.FileOutput{}, false, &UsageError{HintKey: "output", MsgKey: "output_percent", Detail: "Ghostscript reads % in an output name as a page pattern"}
 	}
 	out := platform.FileOutput{Path: output, Replace: force}
 	if err := out.Check(); err != nil {
@@ -151,8 +153,12 @@ func mapCheckOutputError(path string, err error) error {
 		return &OutputConflictError{Path: path}
 	case errors.Is(err, fs.ErrPermission):
 		return &PermissionDeniedError{Path: path}
+	case errors.Is(err, fs.ErrNotExist):
+		return &UsageError{HintKey: "output", MsgKey: "output_parent_missing", Detail: err.Error()}
+	case errors.Is(err, fs.ErrInvalid):
+		return &UsageError{HintKey: "output", MsgKey: "output_path_invalid", Detail: err.Error()}
 	default:
-		return &UsageError{HintKey: "output", Detail: err.Error()}
+		return &UsageError{HintKey: "output", Detail: err.Error(), Outside: err}
 	}
 }
 
@@ -194,10 +200,10 @@ func checkStaged(stagePath, output string, empty error) error {
 // checkRenderRange keeps a page and a resolution within the bounds that the manifest documents.
 func checkRenderRange(page, resolution int) error {
 	if page < 1 {
-		return &UsageError{HintKey: "page", Detail: "page must be at least 1"}
+		return &UsageError{HintKey: "page", MsgKey: "invalid_page", Detail: "page must be at least 1"}
 	}
 	if resolution < 1 || resolution > MaxResolution {
-		return &UsageError{HintKey: "resolution", Detail: "resolution must be from 1 to 1200 dots per inch"}
+		return &UsageError{HintKey: "resolution", MsgKey: "invalid_resolution", Detail: "resolution must be from 1 to 1200 dots per inch"}
 	}
 	return nil
 }
@@ -209,5 +215,5 @@ func checkSettings(settings string) error {
 			return nil
 		}
 	}
-	return &UsageError{HintKey: "settings", Detail: "unknown PDF preset: " + settings}
+	return &UsageError{HintKey: "settings", MsgKey: "unknown_settings", Value: settings, Detail: "unknown PDF preset: " + settings}
 }

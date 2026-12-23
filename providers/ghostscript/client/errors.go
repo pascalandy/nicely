@@ -97,7 +97,11 @@ func (e *OutputConflictError) isClientError() {}
 // UsageError reports an invalid argument or path before Ghostscript runs.
 type UsageError struct {
 	HintKey string
+	MsgKey  string
+	Flag    string
+	Value   string
 	Detail  string
+	Outside error
 }
 
 func (e *UsageError) Error() string  { return e.Detail }

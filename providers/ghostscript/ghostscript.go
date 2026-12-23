@@ -50,7 +50,7 @@ func intFlag(call provider.Call, name string, def int) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil {
-		return 0, &client.UsageError{HintKey: name, Detail: "invalid --" + name + " value"}
+		return 0, &client.UsageError{HintKey: name, MsgKey: "invalid_flag", Flag: name, Detail: "invalid --" + name + " value"}
 	}
 	return n, nil
 }
@@ -62,7 +62,7 @@ func parseFormat(call provider.Call) (client.RenderFormat, error) {
 	case "jpeg":
 		return client.FormatJPEG, nil
 	default:
-		return "", &client.UsageError{HintKey: "format", Detail: "unsupported --format value: " + raw}
+		return "", &client.UsageError{HintKey: "format", MsgKey: "unsupported_format", Value: raw, Detail: "unsupported --format value: " + raw}
 	}
 }
 

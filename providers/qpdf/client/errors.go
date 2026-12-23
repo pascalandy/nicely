@@ -145,7 +145,7 @@ func insecureOwnerPassword(detail string) error {
 }
 
 func stderrUsage(detail string) error {
-	return &UsageError{Reason: detail}
+	return &UsageError{Reason: detail, Outside: detail}
 }
 
 func stderrRange(detail string) error {
@@ -153,7 +153,7 @@ func stderrRange(detail string) error {
 	if separator := strings.LastIndex(detail, ": "); separator >= 0 {
 		detail = detail[separator+2:]
 	}
-	return &UsageError{Reason: detail, HintKey: "page_range"}
+	return &UsageError{Reason: detail, Outside: detail, HintKey: "page_range"}
 }
 
 func matchTerminalError(mode exitMode, raw rawResult, stderr string) error {

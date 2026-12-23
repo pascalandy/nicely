@@ -31,9 +31,10 @@ type PageSplitReq struct {
 }
 
 type SplitResult struct {
-	Files    []string
-	Warnings []string
-	Progress []string
+	Files           []string
+	Warnings        []string
+	Progress        []string
+	ProgressUpdates []ProgressUpdate
 }
 
 type PageRotateReq struct {
@@ -138,7 +139,8 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	if err != nil {
 		return SplitResult{}, err
 	}
-	return SplitResult{Files: files, Warnings: warnings, Progress: writeProgress(req.Common, req.Output, raw.stdout)}, nil
+	progress, updates := writeProgress(req.Common, req.Output, raw.stdout)
+	return SplitResult{Files: files, Warnings: warnings, Progress: progress, ProgressUpdates: updates}, nil
 }
 
 func splitFiles(text, output string) ([]string, error) {

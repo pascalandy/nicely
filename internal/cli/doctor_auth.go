@@ -41,7 +41,7 @@ func (pr *prober) auth(providers []*provider, k *keychain.Keychain) []check {
 	checks := []check{{}}
 	answered := false
 	if pr.spent || time.Until(pr.deadline) <= 0 {
-		checks[0] = notStarted("auth.keychain", "keychain")
+		checks[0] = timedOut("auth.keychain", pr.p.T("doctor.not_started_keychain"))
 	} else {
 		_, err := k.Available(ctx)
 		switch {
@@ -56,7 +56,7 @@ func (pr *prober) auth(providers []*provider, k *keychain.Keychain) []check {
 	var grants []grant
 	readable := false
 	if pr.spent || time.Until(pr.deadline) <= 0 {
-		checks = append(checks, notStarted("auth.grants", "grants"))
+		checks = append(checks, timedOut("auth.grants", pr.p.T("doctor.not_started_grants")))
 	} else {
 		var found []check
 		found, grants, readable = grantChecks(pr.p, providers)

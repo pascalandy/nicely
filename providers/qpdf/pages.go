@@ -83,7 +83,7 @@ func splitPages(r *request) execution {
 			lines = append(lines, display(file))
 		}
 		data := fields{"files": result.Files}
-		return r.writeOutcome(report{data, lines, result.Warnings}, result.Progress), err
+		return r.writeOutcome(report{data, lines, result.Warnings}, result.Progress, result.ProgressUpdates), err
 	}
 }
 

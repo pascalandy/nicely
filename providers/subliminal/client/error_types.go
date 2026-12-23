@@ -16,6 +16,7 @@ const (
 type InvalidLanguageError struct {
 	Language string
 	Reason   string
+	Outside  string
 }
 
 func (e *InvalidLanguageError) Error() string  { return e.Reason }
@@ -25,6 +26,7 @@ func (e *InvalidLanguageError) Detail() string { return e.Reason }
 type InvalidEncodingError struct {
 	Encoding string
 	Reason   string
+	Outside  string
 }
 
 func (e *InvalidEncodingError) Error() string  { return e.Reason }
@@ -32,8 +34,12 @@ func (e *InvalidEncodingError) Code() string   { return CodeInvalidEncoding }
 func (e *InvalidEncodingError) Detail() string { return e.Reason }
 
 type ConfigInvalidError struct {
-	Path   string
-	Reason string
+	Path       string
+	MsgKey     string
+	Key        string
+	Reason     string
+	Outside    string
+	OutsideErr error
 }
 
 func (e *ConfigInvalidError) Error() string  { return e.Reason }
@@ -41,8 +47,9 @@ func (e *ConfigInvalidError) Code() string   { return CodeConfigInvalid }
 func (e *ConfigInvalidError) Detail() string { return e.Reason }
 
 type DirectoryNotFoundError struct {
-	Path   string
-	Reason string
+	Path    string
+	Reason  string
+	Outside string
 }
 
 func (e *DirectoryNotFoundError) Error() string  { return e.Reason }
@@ -70,6 +77,7 @@ func (e *ProviderFailedError) Detail() string { return e.Reason }
 type UsageError struct {
 	Name     string
 	Reason   string
+	Outside  string
 	HintKey  string
 	HintData map[string]any
 }
@@ -79,7 +87,12 @@ func (e *UsageError) Code() string   { return string(contract.UsageInvalid) }
 func (e *UsageError) Detail() string { return e.Reason }
 func (e *UsageError) Field() string  { return e.Name }
 
-type RuntimeError struct{ Reason string }
+type RuntimeError struct {
+	MsgKey   string
+	ExitCode int
+	Reason   string
+	Outside  string
+}
 
 func (e *RuntimeError) Error() string  { return e.Reason }
 func (e *RuntimeError) Code() string   { return string(contract.Runtime) }

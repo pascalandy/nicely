@@ -77,7 +77,7 @@ func buildDownloadResult(
 	totalDownloaded := 0
 	for _, item := range items {
 		if item.Downloaded > 0 && len(item.SavedFiles) == 0 {
-			return DownloadResult{}, &RuntimeError{Reason: "subliminal reported downloads but saved no subtitle file"}
+			return DownloadResult{}, &RuntimeError{MsgKey: "runtime_no_saved_subtitle", Reason: "subliminal reported downloads but saved no subtitle file"}
 		}
 		totalDownloaded += item.Downloaded
 	}

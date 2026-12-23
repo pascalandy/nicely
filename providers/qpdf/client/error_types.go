@@ -60,7 +60,9 @@ func (e *CheckFailedError) Detail() string { return e.Reason }
 
 type UsageError struct {
 	Name     string
+	MsgKey   string
 	Reason   string
+	Outside  string
 	HintKey  string
 	HintData map[string]any
 }

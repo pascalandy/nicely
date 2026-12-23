@@ -41,7 +41,7 @@ type ParsedDownload struct {
 func ParseCacheClearOutput(stdout []byte) error {
 	lines := nonEmptyLines(string(stdout))
 	if len(lines) != 1 || lines[0] != "Subliminal's cache cleared." {
-		return &RuntimeError{Reason: "subliminal returned unexpected cache clear output"}
+		return &RuntimeError{MsgKey: "runtime_cache_output", Reason: "subliminal returned unexpected cache clear output"}
 	}
 	return nil
 }
@@ -60,7 +60,7 @@ func ParseDownloadOutput(stdout []byte) (ParsedDownload, error) {
 		}
 	}
 	if !parsed.SawSummary {
-		return ParsedDownload{}, &RuntimeError{Reason: "subliminal output lacked collection summary"}
+		return ParsedDownload{}, &RuntimeError{MsgKey: "runtime_collection_summary", Reason: "subliminal output lacked collection summary"}
 	}
 	return parsed, nil
 }
@@ -84,7 +84,7 @@ func parseDownloadLine(parsed *ParsedDownload, line, trimmed string) error {
 	}
 	if match, ok := parseSubtitleMatchLine(line); ok {
 		if len(parsed.Downloads) == 0 {
-			return &RuntimeError{Reason: "subliminal printed a subtitle line before its video header"}
+			return &RuntimeError{MsgKey: "runtime_subtitle_before_video", Reason: "subliminal printed a subtitle line before its video header"}
 		}
 		last := &parsed.Downloads[len(parsed.Downloads)-1]
 		last.Subtitles = append(last.Subtitles, match)
@@ -126,7 +126,7 @@ func parseDownloadLine(parsed *ParsedDownload, line, trimmed string) error {
 		})
 		return nil
 	}
-	return &RuntimeError{Reason: "subliminal returned unexpected download output: " + trimmed}
+	return &RuntimeError{MsgKey: "runtime_unexpected_download", Outside: trimmed, Reason: "subliminal returned unexpected download output: " + trimmed}
 }
 
 func parseSummaryLine(line string) (collected, ignored, errs int, ok bool) {

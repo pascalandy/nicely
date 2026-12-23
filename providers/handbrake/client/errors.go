@@ -73,7 +73,7 @@ var stderrPatterns = []stderrRule{
 }
 
 func stderrUsage(detail string) error {
-	return &UsageError{Reason: detail}
+	return &UsageError{Reason: detail, Outside: detail}
 }
 
 func textLines(raw []byte) []string {

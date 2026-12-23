@@ -71,10 +71,10 @@ type LanguagesResult struct {
 // ValidateOptions checks the language and page segmentation values before any call.
 func ValidateOptions(lang string, psm int) error {
 	if len(lang) > 64 || !langPattern.MatchString(lang) {
-		return &UsageError{HintKey: "lang", Detail: "invalid language list"}
+		return &UsageError{HintKey: "lang", MsgKey: "invalid_lang", Detail: "invalid language list"}
 	}
 	if !supportedPSM(psm) {
-		return &UsageError{HintKey: "psm", Detail: "unsupported page segmentation mode"}
+		return &UsageError{HintKey: "psm", MsgKey: "invalid_psm", Detail: "unsupported page segmentation mode"}
 	}
 	return nil
 }
@@ -116,12 +116,14 @@ func checkInput(path string) error {
 			return &FileNotFoundError{Path: path}
 		case errors.Is(err, fs.ErrPermission):
 			return &PermissionDeniedError{Path: path}
+		case errors.Is(err, fs.ErrInvalid):
+			return &UsageError{HintKey: "input", MsgKey: "input_not_regular", Detail: err.Error()}
 		default:
-			return &UsageError{HintKey: "input", Detail: err.Error()}
+			return &UsageError{HintKey: "input", Detail: err.Error(), Outside: err}
 		}
 	}
 	if strings.HasSuffix(strings.ToLower(path), ".txt") {
-		return &UsageError{HintKey: "list_input", Detail: "input name ends in .txt"}
+		return &UsageError{HintKey: "list_input", MsgKey: "list_input", Detail: "input name ends in .txt"}
 	}
 	if err := checkImageMagic(path); err != nil {
 		switch {
@@ -141,7 +143,7 @@ func checkWriteTarget(input, output string, force bool) (platform.FileOutput, bo
 		return platform.FileOutput{}, false, err
 	}
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
-		return platform.FileOutput{}, false, &UsageError{HintKey: "output", Detail: err.Error()}
+		return platform.FileOutput{}, false, &UsageError{HintKey: "output", MsgKey: "same_path", Detail: err.Error()}
 	}
 	out := platform.FileOutput{Path: output, Replace: force}
 	if err := out.Check(); err != nil {
@@ -160,8 +162,12 @@ func mapCheckOutputError(path string, err error) error {
 		return &OutputConflictError{Path: path}
 	case errors.Is(err, fs.ErrPermission):
 		return &PermissionDeniedError{Path: path}
+	case errors.Is(err, fs.ErrNotExist):
+		return &UsageError{HintKey: "output", MsgKey: "output_parent_missing", Detail: err.Error()}
+	case errors.Is(err, fs.ErrInvalid):
+		return &UsageError{HintKey: "output", MsgKey: "output_invalid", Detail: err.Error()}
 	default:
-		return &UsageError{HintKey: "output", Detail: err.Error()}
+		return &UsageError{HintKey: "output", Detail: err.Error(), Outside: err}
 	}
 }
 

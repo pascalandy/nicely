@@ -1094,3 +1094,23 @@ other = "The required qpdf program is unavailable."
 ["qpdf.hint.prerequisite"]
 description = "Install hint when no package manager is available. Version is the minimum qpdf version."
 other = "Install qpdf {{.Version}} or later and make it available on PATH."
+
+["qpdf.text.progress"]
+description = "Human progress line emitted when --progress is enabled. {{.Output}} is the output path and {{.Percent}} is a percentage from 0 to 100."
+other = "qpdf: {{.Output}}: write progress: {{.Percent}}%"
+
+["qpdf.error.strip_metadata_empty"]
+description = "Usage error when remove-metadata is called without selecting any metadata kind to remove."
+other = "Select at least one kind of metadata to remove."
+
+["qpdf.error.argfile_unsupported"]
+description = "Usage error when an argument starts with @, which qpdf treats as an argument file."
+other = "qpdf argument files are unsupported."
+
+["qpdf.error.arg_nul"]
+description = "Usage error when an argument contains a NUL byte."
+other = "qpdf arguments cannot contain a NUL byte."
+
+["qpdf.error.argfile_line"]
+description = "Usage error when a password-protected qpdf call passes an argument containing line breaks."
+other = "qpdf argument files require one line per argument."

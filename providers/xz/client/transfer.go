@@ -140,7 +140,7 @@ func (c Client) Compress(ctx context.Context, call provider.Call, req CompressRe
 		return CompressResult{}, err
 	}
 	if req.Level < 0 || req.Level > 9 {
-		return CompressResult{}, &UsageError{HintKey: "level", Detail: "level out of range"}
+		return CompressResult{}, &UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "level out of range"}
 	}
 	out, overwrite, err := checkWriteTarget(req.Input, req.Output, req.Force)
 	if err != nil {

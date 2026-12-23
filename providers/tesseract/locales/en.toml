@@ -105,8 +105,36 @@ description = "Error when the replaced output changed during the run"
 other = "The output {{.Path}} changed while it was being written."
 
 ["tesseract.error.usage"]
-description = "Error for an invalid argument or flag value"
+description = "Generic usage error message quoting an unexpected OS error. {{.Detail}} is the clipped OS error message."
 other = "Invalid argument: {{.Detail}}."
+
+["tesseract.error.invalid_lang"]
+description = "Usage error when --ocr-lang is not a valid language code list."
+other = "Invalid OCR language list."
+
+["tesseract.error.invalid_psm"]
+description = "Usage error when --psm is not a supported page segmentation mode."
+other = "Unsupported page segmentation mode."
+
+["tesseract.error.list_input"]
+description = "Usage error when the input filename ends in .txt, which Tesseract treats as an image list."
+other = "Input name cannot end in .txt."
+
+["tesseract.error.input_not_regular"]
+description = "Usage error when the input path is empty or not a regular file."
+other = "Input path must be a regular file."
+
+["tesseract.error.same_path"]
+description = "Usage error when the input and output paths refer to the same file."
+other = "Input and output paths refer to the same file."
+
+["tesseract.error.output_parent_missing"]
+description = "Usage error when the output file's parent directory does not exist."
+other = "Output parent directory does not exist."
+
+["tesseract.error.output_invalid"]
+description = "Usage error when the output path is not a valid regular file path."
+other = "Output path must be a regular file inside an existing directory."
 
 ["tesseract.error.runtime"]
 description = "Error for an unmatched or unexpected tesseract failure"

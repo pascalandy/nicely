@@ -22,8 +22,13 @@ func (e *FileNotFoundError) Code() string   { return CodeFileNotFound }
 func (e *FileNotFoundError) Detail() string { return e.Reason }
 
 type InvalidSpecError struct {
-	Reason  string
-	HintKey string
+	Reason     string
+	MsgKey     string
+	Field      string
+	Layer      string
+	Outside    string
+	OutsideErr error
+	HintKey    string
 }
 
 func (e *InvalidSpecError) Error() string  { return e.Reason }
@@ -31,8 +36,9 @@ func (e *InvalidSpecError) Code() string   { return CodeInvalidSpec }
 func (e *InvalidSpecError) Detail() string { return e.Reason }
 
 type InvalidClipError struct {
-	Path   string
-	Reason string
+	Path    string
+	Reason  string
+	Outside string
 }
 
 func (e *InvalidClipError) Error() string  { return e.Reason }
@@ -66,6 +72,7 @@ func (e *DisplayUnavailableError) Detail() string { return e.Reason }
 type UsageError struct {
 	Name     string
 	Reason   string
+	Outside  string
 	HintKey  string
 	HintData map[string]any
 }

@@ -413,8 +413,80 @@ description = "Hint when subtitle encoding is unknown"
 other = "Pass a valid Python codec name such as utf-8 or latin-1, or empty string to keep the original."
 
 ["subliminal.error.config_invalid"]
-description = "Error when a subliminal TOML config file is invalid"
+description = "Error when subliminal rejects a TOML config file on stderr. {{.Detail}} is the clipped stderr diagnostic."
 other = "Subliminal configuration file is invalid: {{.Detail}}"
+
+["subliminal.error.config_home_dir"]
+description = "Error when expanding ~ in a subliminal config path fails. {{.Path}} is the quoted path and {{.Detail}} is the clipped OS error."
+other = "Could not resolve home directory for subliminal configuration {{.Path}}: {{.Detail}}"
+
+["subliminal.error.config_not_found"]
+description = "Error when the subliminal config file does not exist. {{.Path}} is the quoted file path."
+other = "Subliminal configuration file {{.Path}} does not exist."
+
+["subliminal.error.config_permission"]
+description = "Error when permission is denied reading the subliminal config file. {{.Path}} is the quoted file path."
+other = "Permission denied reading subliminal configuration file {{.Path}}."
+
+["subliminal.error.config_read_failed"]
+description = "Error when reading the subliminal config file fails with an unexpected OS error. {{.Path}} is the quoted path and {{.Detail}} is the clipped OS error."
+other = "Could not read subliminal configuration file {{.Path}}: {{.Detail}}"
+
+["subliminal.error.config_not_regular"]
+description = "Error when the subliminal config path is not a regular file. {{.Path}} is the quoted file path."
+other = "Subliminal configuration path {{.Path}} must be a regular file."
+
+["subliminal.error.config_toml_invalid"]
+description = "Error when the subliminal config file contains invalid TOML. {{.Path}} is the quoted path and {{.Detail}} is the clipped parser error."
+other = "Subliminal configuration file {{.Path}} has invalid TOML: {{.Detail}}"
+
+["subliminal.error.config_section_table"]
+description = "Error when a top-level or nested subliminal config section is not a TOML table. {{.Path}} is the quoted path and {{.Key}} is the section name."
+other = "Subliminal configuration {{.Path}}: section {{.Key}} must be a table."
+
+["subliminal.error.config_section_unsupported"]
+description = "Error when a subliminal config file declares an unsupported top-level section. {{.Path}} is the quoted path and {{.Key}} is the section name."
+other = "Subliminal configuration {{.Path}}: unsupported section {{.Key}}."
+
+["subliminal.error.config_key_unsupported"]
+description = "Error when a subliminal config section contains an unsupported key. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: unsupported key {{.Key}}."
+
+["subliminal.error.config_key_string"]
+description = "Error when a string key in a subliminal config file has a non-string value. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: {{.Key}} must be a string."
+
+["subliminal.error.config_key_bool"]
+description = "Error when a boolean key in a subliminal config file has a non-boolean value. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: {{.Key}} must be a boolean."
+
+["subliminal.error.config_key_int"]
+description = "Error when an integer key in a subliminal config file has a non-integer value. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: {{.Key}} must be an integer."
+
+["subliminal.error.config_key_string_list"]
+description = "Error when a string-or-array key in a subliminal config file has the wrong type. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: {{.Key}} must be a string or array of strings."
+
+["subliminal.error.config_key_string_entries"]
+description = "Error when an array key in a subliminal config file contains a non-string element. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: {{.Key}} entries must be strings."
+
+["subliminal.error.config_key_invalid"]
+description = "Error when a subliminal config key holds an unsupported value. {{.Path}} is the quoted path and {{.Key}} is section.key."
+other = "Subliminal configuration {{.Path}}: invalid value for {{.Key}}."
+
+["subliminal.error.config_min_score_range"]
+description = "Error when download.min_score in a subliminal config file is outside 0 to 100. {{.Path}} is the quoted path."
+other = "Subliminal configuration {{.Path}}: download.min_score must be between 0 and 100."
+
+["subliminal.error.config_max_workers_range"]
+description = "Error when download.max_workers in a subliminal config file is outside 1 to 50. {{.Path}} is the quoted path."
+other = "Subliminal configuration {{.Path}}: download.max_workers must be between 1 and 50."
+
+["subliminal.error.config_verbose_non_negative"]
+description = "Error when download.verbose in a subliminal config file is negative. {{.Path}} is the quoted path."
+other = "Subliminal configuration {{.Path}}: download.verbose must be non-negative."
 
 ["subliminal.hint.config_invalid"]
 description = "Hint when a subliminal TOML config file is invalid"
@@ -457,8 +529,76 @@ description = "Generic runtime error"
 other = "Subliminal failed to complete the operation."
 
 ["subliminal.error.runtime_detail"]
-description = "Runtime error with clipped diagnostic detail"
+description = "Runtime error quoting a clipped subliminal stderr line. {{.Detail}} is the clipped diagnostic."
 other = "Subliminal failed: {{.Detail}}"
+
+["subliminal.error.runtime_exit"]
+description = "Runtime error when subliminal exits non-zero without a stderr message. {{.Exit}} is the exit code."
+other = "Subliminal exited with status {{.Exit}}."
+
+["subliminal.error.runtime_preflight_cache"]
+description = "Runtime error when creating a temporary cache directory for preflight validation fails."
+other = "Could not create a temporary preflight cache directory."
+
+["subliminal.error.runtime_start"]
+description = "Runtime error when starting the subliminal binary fails."
+other = "Could not start subliminal."
+
+["subliminal.error.runtime_timeout"]
+description = "Runtime error when subliminal exceeds the command timeout."
+other = "Subliminal timed out."
+
+["subliminal.error.runtime_stdout_limit"]
+description = "Runtime error when subliminal writes more stdout than the configured output limit."
+other = "Subliminal stdout exceeded the output limit."
+
+["subliminal.error.runtime_default_cache_dir"]
+description = "Runtime error when the default subliminal cache directory cannot be determined."
+other = "Cannot determine the default subliminal cache directory."
+
+["subliminal.error.runtime_cache_remains"]
+description = "Runtime error when cache files still remain after clearing the subliminal cache."
+other = "Subliminal cache files remain after clear."
+
+["subliminal.error.runtime_cache_inspect"]
+description = "Runtime error when inspecting a subliminal cache file fails."
+other = "Cannot inspect a subliminal cache file."
+
+["subliminal.error.runtime_cache_read_after"]
+description = "Runtime error when reading the subliminal cache directory after clear fails."
+other = "Cannot read the subliminal cache directory after clear."
+
+["subliminal.error.runtime_cache_leftover_inspect"]
+description = "Runtime error when inspecting a leftover subliminal cache file fails."
+other = "Cannot inspect a leftover subliminal cache file."
+
+["subliminal.error.runtime_cache_non_regular"]
+description = "Runtime error when refusing to delete a directory or symlink inside the subliminal cache."
+other = "Refusing to remove a non-regular subliminal cache entry."
+
+["subliminal.error.runtime_cache_remove"]
+description = "Runtime error when deleting a leftover subliminal cache file fails."
+other = "Could not remove a leftover subliminal cache file."
+
+["subliminal.error.runtime_cache_output"]
+description = "Runtime error when subliminal cache --clear-subliminal produces unexpected output."
+other = "Subliminal returned unexpected cache clear output."
+
+["subliminal.error.runtime_collection_summary"]
+description = "Runtime error when subliminal download output does not include the collection summary line."
+other = "Subliminal output lacked the collection summary."
+
+["subliminal.error.runtime_subtitle_before_video"]
+description = "Runtime error when subliminal download output prints a subtitle entry before its video header."
+other = "Subliminal printed a subtitle line before its video header."
+
+["subliminal.error.runtime_unexpected_download"]
+description = "Runtime error when subliminal download output contains an unrecognized line. {{.Detail}} is the clipped stdout line."
+other = "Subliminal returned unexpected download output: {{.Detail}}"
+
+["subliminal.error.runtime_no_saved_subtitle"]
+description = "Runtime error when subliminal reports downloaded subtitles but no subtitle file was saved on disk."
+other = "Subliminal reported downloads but saved no subtitle file."
 
 ["subliminal.hint.runtime"]
 description = "Generic runtime hint"

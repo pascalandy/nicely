@@ -335,3 +335,7 @@ other = "The cookies of Arc can be read in {{.File}}."
 ["transcript.cookies_unreadable"]
 description = "Warning TRANSCRIPT_BROWSER_COOKIES_SKIPPED of `ncly transcript status`: the config sets browser = \"arc\", and no cookie file of Arc's default profile can be opened. Arc is the name of a browser. {{.Profile}} is the absolute path of that profile."
 other = "The cookies of Arc cannot be read in {{.Profile}}, so downloads try anonymous access."
+
+["transcript.run.verbose_detail"]
+description = "Verbose stderr detail reported by the Python transcription worker when --verbose is active. {{.Detail}} is the clipped detail text from the worker."
+other = "Worker detail: {{.Detail}}"

@@ -59,7 +59,9 @@ func (e *OutputConflictError) Error() string { return fmt.Sprintf("output confli
 // UsageError reports an invalid argument or flag value before tesseract runs.
 type UsageError struct {
 	HintKey string
+	MsgKey  string
 	Detail  string
+	Outside error
 }
 
 func (e *UsageError) Error() string { return e.Detail }

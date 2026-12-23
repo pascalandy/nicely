@@ -77,7 +77,7 @@ func (c *Client) RemoveMetadata(ctx context.Context, req RemoveMetadataReq) (Wri
 	args = flag(args, "remove-metadata", req.RemoveMetadata)
 	args = flag(args, "remove-structure", req.RemoveStructure)
 	if len(args) == 0 {
-		return WriteResult{}, &UsageError{Reason: "select at least one kind of metadata to remove"}
+		return WriteResult{}, &UsageError{MsgKey: "strip_metadata_empty", Reason: "select at least one kind of metadata to remove"}
 	}
 	return c.write(ctx, SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}, args...)
 }

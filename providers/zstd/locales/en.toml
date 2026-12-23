@@ -128,9 +128,21 @@ other = "Archive {{.Path}} decompresses to an empty file, which ncly zstd cannot
 description = "Hint for empty decompressed output"
 other = "Pass a non-empty archive, or extract zero-byte archives directly with zstd -d -c."
 
-["zstd.error.invalid_training"]
-description = "Error when training samples are rejected by zstd"
-other = "Dictionary training failed: {{.Detail}}."
+["zstd.error.training_too_few_samples"]
+description = "Error when zstd --train receives too few sample files."
+other = "Dictionary training failed: not enough training samples."
+
+["zstd.error.training_unusable_samples"]
+description = "Error when zstd --train rejects the provided training samples as unusable."
+other = "Dictionary training failed: not enough usable training samples."
+
+["zstd.error.training_failed"]
+description = "Error when zstd --train cannot train a dictionary from the provided samples."
+other = "Dictionary training failed: zstd could not train a dictionary from the provided samples."
+
+["zstd.error.training_total_too_small"]
+description = "Error when the combined size of training samples is too small for zstd --train."
+other = "Dictionary training failed: total sample size is too small."
 
 ["zstd.hint.invalid_training"]
 description = "Hint for invalid dictionary training samples"
@@ -145,8 +157,36 @@ description = "Hint for concurrent destination change"
 other = "Inspect the destination file and retry when no other writer is active."
 
 ["zstd.error.usage"]
-description = "Generic usage error message"
+description = "Generic usage error message quoting an unexpected OS error. {{.Detail}} is the clipped OS error message."
 other = "Invalid arguments: {{.Detail}}."
+
+["zstd.error.invalid_level"]
+description = "Usage error when --level is not an integer between 1 and 19."
+other = "Invalid --level value: must be an integer between 1 and 19."
+
+["zstd.error.invalid_maxdict"]
+description = "Usage error when --maxdict is not an integer within the supported range."
+other = "Invalid --maxdict value: must be between 256 and 104857600 bytes."
+
+["zstd.error.no_samples"]
+description = "Usage error when zstd train is called without any training sample paths."
+other = "At least one training sample is required."
+
+["zstd.error.input_not_regular"]
+description = "Usage error when the input path is empty or not a regular file."
+other = "Input path must be a regular file."
+
+["zstd.error.same_path"]
+description = "Usage error when an input path and the output path refer to the same file."
+other = "Input and output paths refer to the same file."
+
+["zstd.error.output_parent_missing"]
+description = "Usage error when the output file's parent directory does not exist."
+other = "Output parent directory does not exist."
+
+["zstd.error.output_invalid"]
+description = "Usage error when the output path is not a valid regular file path."
+other = "Output path must be a regular file inside an existing directory."
 
 ["zstd.hint.level"]
 description = "Hint for out-of-range --level"

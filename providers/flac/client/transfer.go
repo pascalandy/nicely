@@ -117,7 +117,7 @@ func (c Client) Encode(ctx context.Context, call provider.Call, req EncodeReques
 		return EncodeResult{}, err
 	}
 	if req.Level < 0 || req.Level > 8 {
-		return EncodeResult{}, &UsageError{HintKey: "level", Detail: "level out of range"}
+		return EncodeResult{}, &UsageError{HintKey: "level", MsgKey: "invalid_level", Detail: "level out of range"}
 	}
 	out, overwrite, err := checkWriteTarget(req.Input, req.Output, req.Force)
 	if err != nil {

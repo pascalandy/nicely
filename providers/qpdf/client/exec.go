@@ -147,11 +147,12 @@ type SimpleWriteReq struct {
 }
 
 type WriteResult struct {
-	Output       string
-	Pass1Output  string
-	BackupOutput string
-	Warnings     []string
-	Progress     []string
+	Output          string
+	Pass1Output     string
+	BackupOutput    string
+	Warnings        []string
+	Progress        []string
+	ProgressUpdates []ProgressUpdate
 }
 
 func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string) (WriteResult, error) {
@@ -257,7 +258,8 @@ func (c *Client) runWrite(ctx context.Context, req SimpleWriteReq, rules exitRul
 	if err != nil {
 		return WriteResult{}, err
 	}
-	return WriteResult{Output: output, Warnings: warnings, Progress: writeProgress(req.Common, output, raw.stdout)}, nil
+	progress, updates := writeProgress(req.Common, output, raw.stdout)
+	return WriteResult{Output: output, Warnings: warnings, Progress: progress, ProgressUpdates: updates}, nil
 }
 
 func missing(name string) *UsageError {

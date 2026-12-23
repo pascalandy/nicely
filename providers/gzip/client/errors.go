@@ -54,10 +54,17 @@ type OutputConflictError struct{ Path string }
 
 func (e *OutputConflictError) Error() string { return fmt.Sprintf("output conflict: %s", e.Path) }
 
+// AppleGzipError reports that the discovered gzip binary is stock macOS Apple gzip.
+type AppleGzipError struct{}
+
+func (e *AppleGzipError) Error() string { return "apple gzip is not supported" }
+
 // UsageError reports an invalid argument or path before running gzip.
 type UsageError struct {
 	HintKey string
+	MsgKey  string
 	Detail  string
+	Outside error
 }
 
 func (e *UsageError) Error() string { return e.Detail }

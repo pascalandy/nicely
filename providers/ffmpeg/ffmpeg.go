@@ -246,8 +246,8 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "ffmpeg.error.usage", "ffmpeg.hint.usage"
 		if usage.Name != "" {
 			message = "ffmpeg.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "ffmpeg.error.usage_detail"
 		}
 		if usage.HintKey != "" {

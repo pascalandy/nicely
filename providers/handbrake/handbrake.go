@@ -174,8 +174,8 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "handbrake.error.usage", "handbrake.hint.usage"
 		if usage.Name != "" {
 			message = "handbrake.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "handbrake.error.usage_detail"
 		}
 		if usage.HintKey != "" {

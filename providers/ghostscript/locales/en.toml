@@ -141,8 +141,48 @@ description = "Hint when the destination changed during an authorized replacemen
 other = "Run the command again with the same destination"
 
 ["ghostscript.error.usage"]
-description = "Error for an invalid argument, flag, or path"
+description = "Generic usage error quoting an unexpected OS error. {{.Detail}} is the clipped OS error message."
 other = "Invalid argument: {{.Detail}}"
+
+["ghostscript.error.invalid_flag"]
+description = "Usage error when a numeric flag such as --page or --resolution cannot be parsed as an integer. {{.Flag}} is the flag name."
+other = "Invalid {{.Flag}} value"
+
+["ghostscript.error.unsupported_format"]
+description = "Usage error when --format receives an unsupported image format. {{.Value}} is the quoted user value."
+other = "Unsupported format: {{.Value}}"
+
+["ghostscript.error.unknown_settings"]
+description = "Usage error when --settings receives an unknown Ghostscript PDF preset. {{.Value}} is the quoted user value."
+other = "Unknown PDF preset: {{.Value}}"
+
+["ghostscript.error.invalid_page"]
+description = "Usage error when --page is less than 1."
+other = "Page must be at least 1"
+
+["ghostscript.error.invalid_resolution"]
+description = "Usage error when --resolution is outside the supported 1 to 1200 DPI range."
+other = "Resolution must be from 1 to 1200 dots per inch"
+
+["ghostscript.error.output_percent"]
+description = "Usage error when the output filename contains a percent sign, which Ghostscript interprets as a page pattern."
+other = "Ghostscript reads % in an output name as a page pattern"
+
+["ghostscript.error.input_not_regular"]
+description = "Usage error when the input path is empty or not a regular file."
+other = "Input path must be a regular file"
+
+["ghostscript.error.same_path"]
+description = "Usage error when the input and output paths refer to the same file."
+other = "Input and output paths refer to the same file"
+
+["ghostscript.error.output_parent_missing"]
+description = "Usage error when the output file's parent directory does not exist."
+other = "Output parent directory does not exist"
+
+["ghostscript.error.output_path_invalid"]
+description = "Usage error when the output path is not a valid regular file path."
+other = "Output path must be a regular file inside an existing directory"
 
 ["ghostscript.hint.input"]
 description = "Hint for an invalid input argument"

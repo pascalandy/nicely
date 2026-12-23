@@ -109,8 +109,28 @@ description = "Hint for concurrent destination change"
 other = "Inspect the destination file and retry when no other writer is active."
 
 ["xz.error.usage"]
-description = "Generic usage error message"
+description = "Generic usage error message quoting an unexpected OS error. {{.Detail}} is the clipped OS error message."
 other = "Invalid arguments: {{.Detail}}."
+
+["xz.error.invalid_level"]
+description = "Usage error when --level is not an integer between 0 and 9."
+other = "Invalid --level value: must be an integer between 0 and 9."
+
+["xz.error.input_not_regular"]
+description = "Usage error when the input path is empty or not a regular file."
+other = "Input path must be a regular file."
+
+["xz.error.same_path"]
+description = "Usage error when the input and output paths refer to the same file."
+other = "Input and output paths refer to the same file."
+
+["xz.error.output_parent_missing"]
+description = "Usage error when the output file's parent directory does not exist."
+other = "Output parent directory does not exist."
+
+["xz.error.output_invalid"]
+description = "Usage error when the output path is not a valid regular file path."
+other = "Output path must be a regular file inside an existing directory."
 
 ["xz.hint.level"]
 description = "Hint for out-of-range --level"

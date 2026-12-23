@@ -7,11 +7,9 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"slices"
 	"syscall"
 	"testing"
 
-	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -163,13 +161,9 @@ exit 0
 	_, err := c.Compress(t.Context(), provider.Call{Path: "gzip compress", JSON: true}, CompressRequest{
 		Input: in, Output: filepath.Join(dir, "notes.txt.gz"), Level: 6, DryRun: true,
 	})
-	var wrapped *WrapOutcomeError
-	if !errors.As(err, &wrapped) || len(wrapped.Outcome.Errors) != 1 {
-		t.Fatalf("expected WrapOutcomeError, got %T (%v)", err, err)
-	}
-	prob := wrapped.Outcome.Errors[0]
-	if prob.Code != contract.PrereqMissing || !slices.Equal(prob.Next, []string{"brew", "install", "gzip"}) {
-		t.Fatalf("unexpected Apple gzip problem: %+v", prob)
+	var apple *AppleGzipError
+	if !errors.As(err, &apple) {
+		t.Fatalf("expected AppleGzipError, got %T (%v)", err, err)
 	}
 }
 

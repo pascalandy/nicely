@@ -135,11 +135,13 @@ func writing[T any](r *request, method writeMethod[T], req T) execution {
 	}
 }
 
-func (r *request) writeOutcome(result report, progress []string) report {
+func (r *request) writeOutcome(result report, progress []string, updates []client.ProgressUpdate) report {
 	if len(progress) > 0 {
 		result.data["progress"] = progress
-		if !r.call.JSON {
-			result.lines = append(result.lines, progress...)
+	}
+	if !r.call.JSON {
+		for _, u := range updates {
+			result.lines = append(result.lines, r.call.Printer.T("qpdf.text.progress", fields{"Output": u.Output, "Percent": u.Percent}))
 		}
 	}
 	return result
@@ -237,8 +239,10 @@ func (r *request) failure(err error) contract.Outcome {
 		message, hint := "qpdf.error.usage", "qpdf.hint.usage"
 		if usage.Name != "" {
 			message = "qpdf.error.field"
-		} else if usage.Reason != "" {
-			data["Detail"] = i18n.Clip(usage.Reason)
+		} else if usage.MsgKey != "" {
+			message = "qpdf.error." + usage.MsgKey
+		} else if usage.Outside != "" {
+			data["Detail"] = i18n.Clip(usage.Outside)
 			message = "qpdf.error.usage_detail"
 		}
 		if usage.HintKey != "" {
