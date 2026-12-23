@@ -60,7 +60,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | provider | `fornitore` | |
 | domain | `dominio` | |
 | slug | `slug` | Masculine; Nicely machine identifier |
-| manifest | `manifesto` | Or `manifest` |
+| manifest | `manifesto` | Always `manifesto` across catalogs |
 | bundled | `integrato` | As in `integrato in ncly` |
 | skill | `skill` | Distinct from `capacità` (capabilities) |
 | usage | `utilizzo` | Heading: `UTILIZZO` |
@@ -83,7 +83,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | run ID | `ID esecuzione` | |
 | record | `registrazione` | Distinct from log (`registro`) |
 | lock | `blocco` | |
-| timeout | `timeout` | Masculine; or `tempo limite` |
+| timeout | `timeout` | Masculine; always `timeout` across catalogs |
 | exit code | `codice di uscita` | |
 | input | `input` | Cognate; file: `file di input` |
 | output | `output` | Cognate; file: `file di output` |
@@ -120,3 +120,37 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | sidecar | `file associato` | Sibling subtitle or metadata file |
 | transcript | `trascrizione` | |
 | page | `pagina` | |
+
+### Additional decided terms
+
+| English | `it` | Note |
+|---|---|---|
+| handler | `gestore` | Go command handler |
+| worker | `worker` | Masculine; embedded script |
+| probe | `sonda` | Version probe command |
+| shorthand | `forma breve` | Single-letter flag such as `-v` |
+| flag group | `gruppo di opzioni` | Mutually constrained set of flags |
+| batch | `lotto` | Multi-item operation |
+| item | `elemento` | Entry in a batch or run |
+| state folder | `cartella di stato` | XDG state directory |
+| shell | `shell` | Feminine; command interpreter |
+| pipe | `pipe` | Feminine; standard stream pipe |
+| completion | `completamento` | Shell completion script |
+| pass / warn / fail | `superato` / `avviso` / `fallito` | Doctor and status check labels |
+| pending | `in sospeso` | Dry-run pending check label |
+| enter | `invio` | Enter key in interactive forms |
+| esc | `esc` | Kept via `Same as English:` on Italian keyboards |
+| submit | `conferma` | Form key help paired with `invio` |
+| reasoning effort | `livello di ragionamento` | Agent reasoning effort setting |
+| refiner | `raffinatore` | Subliminal metadata refiner |
+| muxer / demuxer | `muxer` / `demuxer` | Masculine; media stream packaging tools |
+| filtergraph | `grafo di filtri` | FFmpeg filter chain or graph |
+| bitstream filter | `filtro bitstream` | FFmpeg bitstream filter |
+| time base | `base temporale` | Media timeline or stream time base |
+| disposition | `disposizione` | FFmpeg stream disposition |
+| tune | `regolazione` | HandBrake encoder or filter content tune |
+| flatten | `consolidare` | Flatten PDF annotations, fields, or rotation |
+| linearization | `linearizzazione` | Fast web view PDF structure |
+| cross-reference | `riferimento incrociato` | PDF xref table entry |
+| symlink | `collegamento simbolico` | Symbolic link path |
+| hard link | `collegamento fisico` | Atomic publication hard link |
