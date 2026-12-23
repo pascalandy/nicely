@@ -55,7 +55,8 @@ Each `sources` table has string `id`, `kind`, `revision`, `sha256`, and `locatio
 `kind` is `help`, `manual`, `openapi`, `graphql`, or `docs`.
 `location` identifies the saved source. `sha256` hashes its bytes. `revision` names the upstream version or revision.
 The source is available offline. Its digest describes the source, never the current progress.
-`items` lists the independently extracted identifiers of every operation, flag, and example in that source.
+`items` lists the extracted identifiers of every source operation, excluded operation, exposed parameter flag, and tracked example in that source.
+Unexposed low-level tuning flags stay out of `items` and are recorded as bounded scope in `intake.toml`.
 Item IDs are unique across sources and remain present when a coverage link disappears.
 
 Each `jobs` table has string `id`, string `class`, and string-array `depends_on`.
@@ -70,7 +71,7 @@ It also has string-array `flags`, including `[]` for an unflagged call.
 `kind` is `operation`, `flag`, or `example`. `source_id` names a source table.
 `source` names the source command path or operation, as the [progress record](../../../.agents/skills/distill-a-provider/progress.md#the-source-of-a-job) defines.
 `id` names an item of the referenced source, independently of its flags.
-Each source operation, documented flag, and example has a coverage row.
+Each item listed in a source has a coverage row.
 Repeated example flags do not erase an example's identity.
 
 `target` is `result`, `variant`, `parameter`, `internal`, or `exclusion`.

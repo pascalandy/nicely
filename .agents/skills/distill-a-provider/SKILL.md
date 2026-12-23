@@ -48,6 +48,7 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
 
 3. **Scope and attempt start.** Follow `docs/north-star/contract/distillation-records.md` and inspect `providers/gzip/intake.toml`, `providers/gzip/inventory.toml`, `providers/gzip/selection.toml`, and `providers/gzip/progress.toml` as a compact working example.
    Save upstream help/manual snapshots under `sources/` inside the input folder (matching `location = "sources/..."`).
+   List every user-facing operation, excluded upkeep operation, and exposed parameter flag in `[[sources]].items`. Leave unexposed tuning flags out of `items` and record that bounded scope in `intake.toml`.
    Keep `[[sources]].items` unique lowercase kebab-case slugs. Never collapse case-sensitive flags like `-d`/`-D` or `-h`/`-H` to the same slug. Cover every listed item with one `[[coverage]]` row.
    Assign each job-selecting operation flag (for example `-d`, `-t`, `-l`) to one owning job (`kind = "operation"`, `target = "result"`).
    Add `kind = "flag"`, `target = "parameter"` rows only for flags the provider exposes and proves in `live.json` (each `parameter` row requires a matching `assertion` ID in `live.json`). Never duplicate another job's operation flags.
