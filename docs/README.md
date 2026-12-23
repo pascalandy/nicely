@@ -13,6 +13,7 @@ Each user and contributor guide keeps one Diataxis mode.
 | How-to | [Add an official provider](official-provider.md) | How to propose or distill an official provider with `distill-a-provider` and `just distill` |
 | Reference | [Commands and skills](commands.md) | Core commands, global flags, bundled skills, and cancellation limits |
 | Reference | [First-party providers](providers.md) | Every provider in `providers/`, its required programs and keys, and its verification status |
+| Reference | [Translation glossary](i18n/README.md) | How Nicely text is translated, shared catalog rules, and per-language style guides |
 | Reference | [Deferred ideas](ideas.md) | Deferred `6xx` ideas, parked providers, and revisit conditions outside active waves |
 | Explanation | [How Nicely works](how-nicely-works.md) | Why Nicely pairs a minimal core with external providers, shared contracts, and layered checks |
 

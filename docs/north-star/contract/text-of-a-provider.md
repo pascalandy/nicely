@@ -19,3 +19,5 @@ Core renders a provider's help and completion descriptions from its manifest and
 ## Release freshness
 
 Each translation entry stores the SHA-256 `hash` of its English plural forms, ignoring `description`. `CheckCatalogs` ignores missing or stale hashes so development stays unblocked. `just catalogs release`, wired at the start of `scripts/release-check.sh`, refuses any absent language, missing entry, or stale hash across core, the SDK, and first-party providers.
+
+For shared translation rules, per-language style guides, and the catalog workflow, see [Translation glossary](../../i18n/README.md).
