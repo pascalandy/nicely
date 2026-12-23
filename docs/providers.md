@@ -18,7 +18,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `editly` | external | `editly`, `ffmpeg`, `ffprobe` | `xvfb-run` | none | Compose and render videos or animated GIFs with editly | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `ffmpeg` | external | `ffmpeg` | none | none | Convert, inspect, trim, filter, and package media with ffmpeg | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
-| `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; live proof pending |
+| `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |

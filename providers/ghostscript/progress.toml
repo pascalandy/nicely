@@ -10,8 +10,10 @@ flags = ["-sDEVICE=png16m"]
 class = "command"
 wave = 1
 command = "ghostscript render-page"
-status = "implemented"
+status = "tested"
+tool_version = "10.08.0"
 owner = "claude-haiku-5-5"
+evidence = "providers/ghostscript/live.json:16"
 
 [[jobs]]
 id = "rewrite-pdf"
@@ -20,8 +22,10 @@ flags = ["-sDEVICE=pdfwrite"]
 class = "command"
 wave = 1
 command = "ghostscript rewrite-pdf"
-status = "implemented"
+status = "tested"
+tool_version = "10.08.0"
 owner = "claude-haiku-5-5"
+evidence = "providers/ghostscript/live.json:101"
 
 [[jobs]]
 id = "extract-text"
@@ -30,8 +34,10 @@ flags = ["-sDEVICE=txtwrite"]
 class = "command"
 wave = 1
 command = "ghostscript extract-text"
-status = "implemented"
+status = "tested"
+tool_version = "10.08.0"
 owner = "claude-haiku-5-5"
+evidence = "providers/ghostscript/live.json:136"
 
 [[jobs]]
 id = "validate-document"
@@ -40,8 +46,10 @@ flags = ["-sDEVICE=nullpage"]
 class = "command"
 wave = 1
 command = "ghostscript validate-document"
-status = "implemented"
+status = "tested"
+tool_version = "10.08.0"
 owner = "claude-haiku-5-5"
+evidence = "providers/ghostscript/live.json:163"
 
 [[jobs]]
 id = "show-help"
