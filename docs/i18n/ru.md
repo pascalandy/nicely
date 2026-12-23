@@ -124,3 +124,24 @@ Required CLDR forms: `one`, `few`, `many`, `other`. Every plural entry in `ru.to
 | sidecar | `сопутствующий файл` | Sibling subtitle or metadata file |
 | transcript | `расшифровка` | Speech-to-text transcript |
 | page | `страница` | |
+| effects | `воздействие` | Side effects listed in `--help` |
+| pass / warn / fail | `успех` / `внимание` / `сбой` | Status labels in `doctor` |
+| pending | `ожидает` | Dry-run status label |
+| worker | `встроенный скрипт` | Embedded helper script |
+| reasoning effort | `уровень рассуждения` | Agent reasoning level |
+| muxer / demuxer | `мультиплексор` / `демультиплексор` | Container stream muxing |
+| bitstream filter | `фильтр битового потока` | FFmpeg `bsf` |
+| filtergraph | `граф фильтров` | FFmpeg filter pipeline |
+| pixel format | `формат пикселей` | Video pixel format |
+| channel layout | `схема аудиоканалов` | Audio channel layout |
+| disposition | `назначение потока` | Stream role (default, forced) |
+| timeline | `таймлайн` | Editing timeline |
+| clip | `клип` | Media segment |
+| title | `раздел` | Disc title; distinct from `глава` |
+| passthrough | `сквозное копирование` | Stream copy without re-encoding |
+| refiner | `уточнитель метаданных` | Metadata refiner |
+| linearization | `линеаризация` | Fast web view PDF layout |
+| cross-reference | `перекрёстная ссылка` | PDF xref table |
+| annotation | `аннотация` | PDF annotation |
+| dictionary | `словарь` | Zstd dictionary |
+| render | `рендерить` | Produce output media |

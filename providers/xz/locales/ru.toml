@@ -1,0 +1,151 @@
+["xz.summary"]
+hash = "sha256-1e9a0fee3338e85e4548b17653478b312a221a15ac0f7533bbb65168d7ea23d3"
+other = "Сжимать, распаковывать, проверять и просматривать локальные архивы XZ"
+
+["xz.command.compress"]
+hash = "sha256-2475c2bca02d2681305414c60f6798d6d1775d985e09b90fcbedcd297b16fdc1"
+other = "Сжать один локальный файл в архив XZ без изменения исходного файла"
+
+["xz.command.decompress"]
+hash = "sha256-c15939684dfaccc8a327fd5281c621c4ccc88493a5d46160c3cc6783ecba68a7"
+other = "Распаковать один локальный архив XZ без изменения исходного файла"
+
+["xz.command.test"]
+hash = "sha256-1def72704d028851e99f462a7de59301a8825e95450b7cd237d34a4ea09ec7bc"
+other = "Проверить целостность локального архива XZ"
+
+["xz.command.list"]
+hash = "sha256-caac51f5c4aaf8fa29cb4bc455446de31c77445ee95647af2dacbbefdbade6fa"
+other = "Показать число потоков, блоков и точные размеры в байтах локального архива XZ"
+
+["xz.arg.input"]
+hash = "sha256-3f030bbfbce003d9cfdc36149f632e6eea1313662e785e39647e38a0a95413a4"
+other = "Путь к локальному обычному файлу для чтения"
+
+["xz.arg.archive"]
+hash = "sha256-ca78f5126fb26f9b3b8dc6181ed1c2e2db7bc3d310940af1d56a25fe3bbfb342"
+other = "Путь к локальному архиву XZ"
+
+["xz.arg.output"]
+hash = "sha256-18e2df7794e10c16e9a702af8125f1d0f8b5768e27c1a4e7231f87c061d88434"
+other = "Путь для нового или заменяемого локального выходного файла"
+
+["xz.flag.level"]
+hash = "sha256-ea6f7648349da5bfb7d724ed1b39adc94a142c4113da3fe4b9f1e828297a9340"
+other = "Пресет сжатия от 0 (самый быстрый) до 9 (наименьший размер)"
+
+["xz.flag.extreme"]
+hash = "sha256-190618e4ac3fd55cc6a93bdbe7634dd272099a02be6a6be305b0c41a1aaf627f"
+other = "Затратить больше времени процессора для лучшей степени сжатия"
+
+["xz.flag.force"]
+hash = "sha256-c4d3ba426595777242a87a694f8374f86a518b5c5dabf81fd868a298892db695"
+other = "Заменить существующий выходной файл без подтверждения"
+
+["xz.text.compress_done"]
+hash = "sha256-07dd9e6b69b3877331ab314586cee0d1fb34f6a2b8da89736527d6990010aa2a"
+other = "Файл {{.Input}} сжат в {{.Output}} ({{.Size}})."
+
+["xz.text.compress_dry_run"]
+hash = "sha256-566d8c64a8475e921acff467ebb8eead920d9a0b7a55de3e23f19947821284d0"
+other = "Планируется сжатие {{.Input}} в {{.Output}}."
+
+["xz.text.decompress_done"]
+hash = "sha256-8d0711a93ac1bd31f5e24000a8b2c2cfefa059590c01e5371141beb2282e239f"
+other = "Файл {{.Input}} распакован в {{.Output}} ({{.Size}})."
+
+["xz.text.decompress_dry_run"]
+hash = "sha256-da8dce325318eb6aa691bf103c36dc351a8276cec1b7dd0f55df1af01be9c970"
+other = "Планируется распаковка {{.Input}} в {{.Output}}."
+
+["xz.text.test_ok"]
+hash = "sha256-8b71bac7450b084018674cdf39bca27e8c8adae9595c4670dafe6efb6d94a233"
+other = "Архив XZ {{.Input}} проверен."
+
+["xz.text.list_ok"]
+hash = "sha256-a141730f7a7ec0fc2d6d2e89e2fd02707a7a5ae8fd5ad9887231d717b63b6dbd"
+other = "{{.Input}}: потоков {{.Streams}}, блоков {{.Blocks}}, сжатый размер {{.Compressed}}, исходный размер {{.Uncompressed}} ({{.Check}})."
+
+["xz.error.file_not_found"]
+hash = "sha256-8514c39e46f4b781ab18024a927dfc71af67d7016160f3cded7c27211804d320"
+other = "Файл не найден: {{.Path}}."
+
+["xz.hint.file_not_found"]
+hash = "sha256-aab14fd97ddec47227a9cf5c373ac74db9f6885c2d28dbf46bcb1dcbc3739609"
+other = "Проверьте путь и передайте существующий обычный файл."
+
+["xz.error.permission_denied"]
+hash = "sha256-e0882d5c18ab2307de9f9294fd913eaee065a3b7f6070561a807fb0528f66eb4"
+other = "Отказано в доступе к {{.Path}}."
+
+["xz.hint.permission_denied"]
+hash = "sha256-79e12097c0097fa50d682c4664981626e27631603ee3a7e2c98508ac39970243"
+other = "Проверьте права доступа к файлу и папке перед повторной попыткой."
+
+["xz.error.invalid_archive"]
+hash = "sha256-d5a707f565342d22e472153f61186f734d2f8fcd1d69199c1c846aa1299b5cce"
+other = "Некорректный или повреждённый архив XZ: {{.Path}}."
+
+["xz.hint.invalid_archive"]
+hash = "sha256-8d1844eada9f6333e79b571dc633e9deb4118c502d380e10cd6fec0763c86398"
+other = "Укажите полный корректный файл XZ (.xz)."
+
+["xz.error.empty_output"]
+hash = "sha256-0978c23b1f90e77de9902be6adf10872404bc52f6406055052b33e9e5e8c6eb5"
+other = "Архив {{.Path}} распаковывается в пустой файл, который ncly xz не может опубликовать."
+
+["xz.hint.empty_output"]
+hash = "sha256-309b45f1d5f1a82e82f092bc6e757fdcb10677dda81b8a206c8f92011d3ef930"
+other = "Передайте непустой архив или извлеките архив нулевого размера напрямую с помощью xz -d -c."
+
+["xz.error.output_conflict"]
+hash = "sha256-9dafbd3601e65fae396f8579b5cb3caadab7b41b4970553c3de8262f7c5822c9"
+other = "Целевой файл {{.Path}} изменился во время публикации."
+
+["xz.hint.output_conflict"]
+hash = "sha256-ae88c67d46b7e54e1db405dfbd433cad5aaabccffe0d021326e794ea6c931da5"
+other = "Проверьте целевой файл и повторите попытку, когда в него не пишет другой процесс."
+
+["xz.error.usage"]
+hash = "sha256-ab969cf8d7b23a35123c3b786feeeb2103412949644cecdfc13f3913216b68ca"
+other = "Недопустимые аргументы: {{.Detail}}."
+
+["xz.error.invalid_level"]
+hash = "sha256-79cf98772ab37f46a6c8b9b99dc2a21454ffbf849bd91b13381d0b7f1cefc586"
+other = "Недопустимое значение --level: требуется целое число от 0 до 9."
+
+["xz.error.input_not_regular"]
+hash = "sha256-3ad403e89e34b04840fc0d705ed59612984cdae96ec5b7107fcba0d978f27cdc"
+other = "Входной путь должен указывать на обычный файл."
+
+["xz.error.same_path"]
+hash = "sha256-928e6527480d682ef05d3953b69445e4072ebeae8929ca33cc4e55a7f1f67c71"
+other = "Входной и выходной пути указывают на один и тот же файл."
+
+["xz.error.output_parent_missing"]
+hash = "sha256-52b73909d54e5288a48e3ccd72ee9ff820c108609dc468a498f71790ad24a61e"
+other = "Родительская папка выходного файла не существует."
+
+["xz.error.output_invalid"]
+hash = "sha256-2d7d983cf8771dcb6a83c73575b83a369248460ec7c844644de71d0a4360ac98"
+other = "Выходной путь должен указывать на обычный файл в существующей папке."
+
+["xz.hint.level"]
+hash = "sha256-39d55e274bb6de425eb4467926893738933619ccfde9dae30b7ce77461b3ec5b"
+other = "Передайте целое число от 0 до 9 для пресета сжатия."
+
+["xz.hint.input"]
+hash = "sha256-36adeca4ebf53f74f3b6ca901af559efdb85a2afc8e4fcf8147fa4e935f6f275"
+other = "Укажите путь к существующему локальному обычному файлу."
+
+["xz.hint.output"]
+hash = "sha256-fc0eab52eace7b97d503ea03d9a066b910481fc8205ea9767adce67fbb0ee99a"
+other = "Укажите путь к обычному выходному файлу в существующей папке, отличный от входного."
+
+["xz.error.runtime"]
+hash = "sha256-13579daf789494bd1d5128bc24101e334b7357b7554f0ddda771426bed5d1cda"
+other = "Программе xz не удалось завершить операцию."
+
+["xz.hint.runtime"]
+hash = "sha256-6668904292ee54077e62f64f6ceef480c59d940e535befce66219ffeef988241"
+other = "Проверьте входной файл, целевую папку и наличие свободного места на диске."
