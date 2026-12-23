@@ -47,6 +47,18 @@ ncly doctor
 Runnable commands support interactive forms in a terminal and structured JSON with `--json --no-input`.
 `--help`, `--version`, and `ncly completion` always emit text.
 
+## Languages
+
+`ncly` and its first-party providers speak English and Canadian French.
+`ncly` follows the language of your system. To choose another one, pass `--lang`, set `NCLY_LANG`, or set `lang` in the config:
+
+```bash
+ncly --lang fr-CA --help
+```
+
+With `--json`, codes, keys, and values stay the same in every language. Only the text for humans changes.
+[Configuration](docs/north-star/contract/configuration.md) gives the order of these settings, and the [translation glossary](docs/i18n/README.md) holds the rules of each language.
+
 ## What ships today
 
 Nicely combines a small Go core with external `ncly-<slug>` providers:
