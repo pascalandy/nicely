@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "avifenc encode"
-status = "implemented"
+status = "tested"
 owner = "claude-haiku-5-5"
+tool_version = "1.4.2"
+evidence = "providers/avifenc/live.json:20"
 
 [[jobs]]
 id = "encode-grid"
@@ -20,8 +22,10 @@ flags = ["--grid"]
 class = "command"
 wave = 1
 command = "avifenc grid"
-status = "implemented"
+status = "tested"
 owner = "claude-haiku-5-5"
+tool_version = "1.4.2"
+evidence = "providers/avifenc/live.json:361"
 
 [[jobs]]
 id = "encode-progressive"
@@ -30,8 +34,10 @@ flags = ["--progressive"]
 class = "command"
 wave = 1
 command = "avifenc progressive"
-status = "implemented"
+status = "tested"
 owner = "claude-haiku-5-5"
+tool_version = "1.4.2"
+evidence = "providers/avifenc/live.json:433"
 
 [[jobs]]
 id = "encode-layered"
@@ -40,8 +46,10 @@ flags = ["--layered"]
 class = "command"
 wave = 1
 command = "avifenc layered"
-status = "implemented"
+status = "tested"
 owner = "claude-haiku-5-5"
+tool_version = "1.4.2"
+evidence = "providers/avifenc/live.json:480"
 
 [[jobs]]
 id = "show-help"
