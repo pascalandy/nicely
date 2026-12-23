@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/config"
@@ -116,12 +117,16 @@ func (h host) selected() []*provider {
 // all reads every selected provider for inventory listings.
 func (h host) all() []*provider { return loadSelected(h.selected()) }
 
+// loadSelected reads the manifests and the English catalogs of the installed
+// providers at once. This saves more time than a second language adds.
 func loadSelected(selected []*provider) []*provider {
+	var wg sync.WaitGroup
 	for i, e := range selected {
 		if !e.bundled {
-			selected[i] = loadProvider(e.slug, e.path)
+			wg.Go(func() { selected[i] = loadProvider(e.slug, e.path) })
 		}
 	}
+	wg.Wait()
 	return selected
 }
 
