@@ -4,12 +4,12 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"os"
 	"slices"
 	"strings"
 
+	"github.com/charmbracelet/x/ansi"
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -179,11 +179,11 @@ func notFound(p *i18n.Printer, path string) contract.Problem {
 func writeEntries(w io.Writer, entries []entry) error {
 	width := 0
 	for _, e := range entries {
-		width = max(width, len(e.Path))
+		width = max(width, ansi.StringWidth(e.Path))
 	}
 	var b strings.Builder
 	for _, e := range entries {
-		fmt.Fprintf(&b, "%-*s  %s\n", width, e.Path, e.Summary)
+		b.WriteString(e.Path + strings.Repeat(" ", width-ansi.StringWidth(e.Path)+2) + e.Summary + "\n")
 	}
 	_, err := io.WriteString(w, b.String())
 	return err
