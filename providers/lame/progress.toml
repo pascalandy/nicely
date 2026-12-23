@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "lame encode"
-status = "implemented"
+status = "tested"
 owner = "gpt-6-luna"
+tool_version = "4.0"
+evidence = "providers/lame/live.json:14"
 
 [[jobs]]
 id = "decode"
@@ -20,8 +22,10 @@ flags = ["--decode"]
 class = "command"
 wave = 1
 command = "lame decode"
-status = "implemented"
+status = "tested"
 owner = "gpt-6-luna"
+tool_version = "4.0"
+evidence = "providers/lame/live.json:137"
 
 [[jobs]]
 id = "genre-list"
@@ -30,8 +34,10 @@ flags = ["--genre-list"]
 class = "command"
 wave = 1
 command = "lame genre list"
-status = "implemented"
+status = "tested"
 owner = "gpt-6-luna"
+tool_version = "4.0"
+evidence = "providers/lame/live.json:181"
 
 [[jobs]]
 id = "show-help"
