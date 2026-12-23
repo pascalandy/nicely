@@ -15,6 +15,8 @@ import (
 func TestRunStartsWithoutInheritedOptionsAndWithSafeArguments(t *testing.T) {
 	t.Setenv("GS_OPTIONS", "-dNOSAFER")
 	t.Setenv("GS_DEVICE", "display")
+	t.Setenv("GS_LIB", "/nonexistent/lib")
+	t.Setenv("GS_FONTPATH", "/nonexistent/fonts")
 	dir := t.TempDir()
 	doc := pdfInput(t, dir)
 	logs := t.TempDir()
@@ -29,7 +31,7 @@ exit 0`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"GS_OPTIONS=", "GS_DEVICE="} {
+	for _, name := range []string{"GS_OPTIONS=", "GS_DEVICE=", "GS_LIB=", "GS_FONTPATH="} {
 		if strings.Contains(string(env), "\n"+name) || strings.HasPrefix(string(env), name) {
 			t.Fatalf("%s was inherited by gs", name)
 		}

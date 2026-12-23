@@ -14,7 +14,7 @@ brew install pascalandy/tap/ncly
 
 On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
 Releases ship `ncly` and its bundled `skill` provider.
-From a checkout, `just install` builds `ncly` and all fifteen external first-party providers.
+From a checkout, `just install` builds `ncly` and all sixteen external first-party providers.
 See [Install Nicely](docs/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent
@@ -53,10 +53,10 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
-- Distilled official CLI providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `flac`, `gzip`, `handbrake`, `lame`, `mpv`, `qpdf`, `subliminal`, `xz`, and `zstd`
+- Distilled official CLI providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `flac`, `ghostscript`, `gzip`, `handbrake`, `lame`, `mpv`, `qpdf`, `subliminal`, `tesseract`, `xz`, and `zstd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The twelve distilled CLI providers build with `just install` and pass offline Go tests.
+The fourteen distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
 

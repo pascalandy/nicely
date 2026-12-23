@@ -86,6 +86,20 @@ exit 0`,
 			want: contract.Verdict{Lead: client.CodeOutputInvalid, Exit: contract.ExitRuntime},
 		},
 		{
+			name: "PDF with zero startxref gives OUTPUT_INVALID",
+			body: outputPicker + `printf '%%PDF-1.4\nstartxref\n0\n%%%%EOF\n' > "$out"
+exit 0`,
+			call: provider.Call{Path: "ghostscript rewrite-pdf", Args: []string{doc, filepath.Join(dir, "z.pdf")}, JSON: true, Printer: printer},
+			want: contract.Verdict{Lead: client.CodeOutputInvalid, Exit: contract.ExitRuntime},
+		},
+		{
+			name: "partial text without CRLF gives OUTPUT_INVALID",
+			body: outputPicker + `printf 'par' > "$out"
+exit 0`,
+			call: provider.Call{Path: "ghostscript extract-text", Args: []string{doc, filepath.Join(dir, "par.txt")}, JSON: true, Printer: printer},
+			want: contract.Verdict{Lead: client.CodeOutputInvalid, Exit: contract.ExitRuntime},
+		},
+		{
 			name: "text run with no text gives EMPTY_OUTPUT",
 			body: `exit 0`,
 			call: provider.Call{Path: "ghostscript extract-text", Args: []string{doc, filepath.Join(dir, "e.txt")}, JSON: true, Printer: printer},
@@ -98,7 +112,7 @@ exit 0`,
 			if v := reg.Decide(got); v.Lead != tc.want.Lead || v.Exit != tc.want.Exit {
 				t.Fatalf("verdict = %+v, want %+v (outcome %+v)", v, tc.want, got.Errors)
 			}
-			for _, name := range []string{"p.png", "c.png", "u.png", "d.png", "r.pdf", "n.png", "t.png", "t.pdf", "e.txt"} {
+			for _, name := range []string{"p.png", "c.png", "u.png", "d.png", "r.pdf", "n.png", "t.png", "t.pdf", "z.pdf", "par.txt", "e.txt"} {
 				if _, err := os.Stat(filepath.Join(dir, name)); err == nil {
 					t.Fatalf("%s was published after a refusal", name)
 				}

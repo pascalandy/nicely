@@ -10,7 +10,6 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -89,7 +88,7 @@ func (c Client) Render(ctx context.Context, call provider.Call, req RenderReques
 	var width, height int
 	written, err := out.Publish(
 		func(stagePath string) error {
-			args := slices.Concat(base, []string{"-sOutputFile=" + stagePath, platform.FileArg(req.Input)})
+			args := slices.Concat(base, []string{"-sOutputFile=" + stagePath, gsFileArg(req.Input)})
 			if err := c.runGS(ctx, call, req.Input, req.Page, args); err != nil {
 				return err
 			}

@@ -5,7 +5,10 @@
     "sample.ps": "JSFQUwovSGVsdmV0aWNhIGZpbmRmb250IDI0IHNjYWxlZm9udCBzZXRmb250CjcyIDcwMCBtb3ZldG8gKGhlbGxvIG5pY2VseSBncykgc2hvdwpzaG93cGFnZQo=",
     "corrupt.pdf": "JVBERi0xLjcKJcfsj6IKJSVJbnZvY2F0aW9uOiBncyAtcSAtZE5PUEFVU0UgLWRCQVRDSCAtZFNBRkVSIC1zREVWSUNFPXBkZndyaXRlIC1zT3V0cHV0RmlsZT0/ID8KNSAwIG9iago8PC9MZW5ndGggNiAwIFIvRmlsdGVyIC9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nCtUMNAzVDAAQSidnMtloJDOVchlCBZVgFLJuQpOIVz6QeYKRiYKIWlcEMWGCuZGCuYGBgohuVwaGak5OfkKeZnJqTmVCunFmiFZXK4hXIFACAAujBarZW5kc3RyZWFtCmVuZG9iago0IDAgb2JqCjw8L1R5cGUvUGFnZS9NZWRpYUJveCBbMCAwIDU5NSA4NDJdCi9Sb3RhdGUgMC9QYXJlbnQgMyAwIFIKL1Jlc291cmNlczw8L1Byb2NTZXRbL1BERiAvVGV4dF0KL0ZvbnQgOSAwIFIKPj4KL0NvbnRlbnRzIDUgMCBSCj4+CmVuZG9iagozIDAgb1hYWFhYWFhYeXBlIC9QYWdlcyAvS2lkcyBbCjQgMCBSCl0gL0NvdW50IDEKPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMyAwIFIKL01ldGFkYXRhIDExIDAgUgo+PgplbmRvYmoKMTAgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCAyMjM+PnN0cmVhbQp4nF2QMQ7CMAxF95wiN2gKgoBUeYGFAYSACwTXQRlIo1AGbo9tCgPDs/RaO05+s9ltdzmNtjnWAc802phyX+kxPCuSvdItZdPObJ9wnEwr3kMxzWYfyuVVyHIDxY8fwp2aU+v0S/uZwaGnRwlINeQbmc456GIEQ7n/+9VOE9c4tc64VXCOq+mWc1Cc48q6AIV1IepBYfWiK1BYV6JrUFjXoggKK4oSKKwkGkFh5Yt2nnd63etlr+djvB7FVZ7xva+8SKL5JmHxWSvlUfPTfCSXlOkXcRmKTFnGvAFagXPeCmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwvVHlwZS9NZXRhZGF0YQovU3VidHlwZS9YTUwvTGVuZ3RoIDE0NTc+PnN0cmVhbQo8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pgo8P2Fkb2JlLXhhcC1maWx0ZXJzIGVzYz0iQ1JMRiI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJyB4OnhtcHRrPSdYTVAgdG9vbGtpdCAyLjkuMS0xMywgZnJhbWV3b3JrIDEuNic+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIycgeG1sbnM6aVg9J2h0dHA6Ly9ucy5hZG9iZS5jb20vaVgvMS4wLyc+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnBkZj0naHR0cDovL25zLmFkb2JlLmNvbS9wZGYvMS4zLycgcGRmOlByb2R1Y2VyPSdHUEwgR2hvc3RzY3JpcHQgMTAuMDguMCcvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nPjx4bXA6TW9kaWZ5RGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TW9kaWZ5RGF0ZT4KPHhtcDpDcmVhdGVEYXRlPjIwMjYtMTItMjNUMTI6MDk6MDItMDU6MDA8L3htcDpDcmVhdGVEYXRlPgo8eG1wOk1ldGFkYXRhRGF0ZT4yMDI2LTEyLTIzVDEyOjA5OjAyLTA1OjAwPC94bXA6TWV0YWRhdGFEYXRlPgo8eG1wOkNyZWF0b3JUb29sPidVbmtub3duQXBwbGljYXRpb24nPC94bXA6Q3JlYXRvclRvb2w+PC9yZGY6RGVzY3JpcHRpb24+CjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJyB4bXBNTTpEb2N1bWVudElEPSd1dWlkOjE5ZDJlNzI5LTM3MTAtMTFmZC0wMDAwLWJmM2VmNGRkMzA3NycvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXBNTT0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLycgeG1wTU06UmVuZGl0aW9uQ2xhc3M9J2RlZmF1bHQnLz4KPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8nIHhtcE1NOlZlcnNpb25JRD0nMScvPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpkYz0naHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8nIGRjOmZvcm1hdD0nYXBwbGljYXRpb24vcGRmJz48ZGM6dGl0bGU+PHJkZjpBbHQ+PHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz4nVW50aXRsZWQnPC9yZGY6bGk+PC9yZGY6QWx0PjwvZGM6dGl0bGU+PC9yZGY6RGVzY3JpcHRpb24+CjwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0ndyc/PgplbmRzdHJlYW0KZW5kb2JqCjggMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlCi9UeXBlL09ialN0bQovTiA0Ci9GaXJzdCAxOC9MZW5ndGggMTY2Pj5zdHJlYW0KeJx9jEEOgjAURPc9xd+BC+lviVAM6UKJuNCEIB6gwk8kMZRAMfH20rh3+WbeTAIIGcSQgkhBgopBKZbnvE5Zula11p4OZqaTHRw/0+tNrm8Nb+x96FvbEQj0Im8+I3EvMX5bHs6Tj8TvoZpst7Q0hWV1gfJpZze3Uz+6dR2hinDD+HEi43o7FMZRWOwlykRIGQuJGcot7gLEYNWutvtraP0FIlo5KgplbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9UeXBlIC9YUmVmCi9TaXplIDEzCi9Sb290IDEgMCBSIC9JbmZvIDIgMCBSCi9JRCBbPDg5QTk0MTlDMzgyMzMwMzAwOEJCRjRGQUY5MzFBRkU4Pjw4OUE5NDE5QzM4MjMzMDMwMDhCQkY0RkFGOTMxQUZFOD5dCi9JbmRleCBbMCAxMyBdCi9XIFsxIDIgMl0KL0ZpbHRlciAvRmxhdGVEZWNvZGUvTGVuZ3RoIDU2Cj4+CnN0cmVhbQp4nCXJyQkAIBQD0cn34FKJCPZkP/ZlWe6Xx5AAa0kDjICTOoh5aX97mGL+JZk/ryuHVGEDCScFhAplbmRzdHJlYW0KZW5kb2JqCnN0YXJ0eHJlZgoyNjA1CiUlRU9GCg==",
     "not-a-document.txt": "bm90IGEgcGRmCg==",
-    "kept.png": "a2VwdA=="
+    "kept.png": "a2VwdA==",
+    "expected-page2.png": "iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAIAAAAiOjnJAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAACB0RVh0U29mdHdhcmUAR1BMIEdob3N0c2NyaXB0IDEwLjA4LjC5z2HJAAACYklEQVR4nO3YwU6EQBQAQfD///l5IBKyGnCJrcladSIwBw6dNwPrzCzw097++gV4TcIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEsIiISwSwiIhLBLCIiEsEtdhrev6C+/BizGxSKwzc/b4MK62ldud/fp487iMf+5iYm2VzMzMnO+J88HWyXJvK3yoZ59bsLt/xjr2ZErx4LmwvhxOxhWffSus44H9ZM1GZyyXX4Vwj/9YJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgkhEVCWCSERUJYJIRFQlgk3gGyfT2CIBCWlwAAAABJRU5ErkJggg==",
+    "expected-page1.jpg": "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",
+    "expected-text.txt": "ICAgIGhlbGxvIG5pY2VseSBncw0K"
   },
   "Cases": [
     {
@@ -14,162 +17,449 @@
         {
           "Job": "render-page",
           "ID": "render-page",
-          "Args": ["render-page", "sample.pdf", "page.png", "--json"],
+          "Args": [
+            "render-page",
+            "sample.pdf",
+            "page.png",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"page": 1, "resolution": 150},
-            "Files": {"page.png": {"Exists": true, "Prefix": "89504e470d0a1a0a"}}
+            "Fields": {
+              "page": 1,
+              "resolution": 150
+            },
+            "Files": {
+              "page.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-jpeg",
-          "Args": ["render-page", "sample.pdf", "page.jpg", "--format", "jpeg", "--json"],
+          "Args": [
+            "render-page",
+            "sample.pdf",
+            "page.jpg",
+            "--format",
+            "jpeg",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"page": 1},
-            "Files": {"page.jpg": {"Exists": true, "Prefix": "ffd8ff"}}
+            "Fields": {
+              "page": 1
+            },
+            "Files": {
+              "page.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-jpeg-exact",
+          "Args": [
+            "render-page",
+            "two-pages.pdf",
+            "expected-page1.jpg",
+            "--format",
+            "jpeg",
+            "--page",
+            "1",
+            "--resolution",
+            "72",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "page": 1,
+              "width": 100,
+              "height": 100,
+              "bytes_written": 3639
+            },
+            "Files": {
+              "expected-page1.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-resolution",
-          "Args": ["render-page", "two-pages.pdf", "res.png", "--resolution", "144", "--json"],
+          "Args": [
+            "render-page",
+            "two-pages.pdf",
+            "res.png",
+            "--resolution",
+            "144",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"resolution": 144, "width": 200, "height": 200},
-            "Files": {"res.png": {"Exists": true, "Prefix": "89504e470d0a1a0a"}}
+            "Fields": {
+              "resolution": 144,
+              "width": 200,
+              "height": 200
+            },
+            "Files": {
+              "res.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-selection",
-          "Args": ["render-page", "two-pages.pdf", "page2.png", "--page", "2", "--resolution", "72", "--json"],
+          "Args": [
+            "render-page",
+            "two-pages.pdf",
+            "page2.png",
+            "--page",
+            "2",
+            "--resolution",
+            "72",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"page": 2, "width": 200, "height": 200},
-            "Files": {"page2.png": {"Exists": true}}
+            "Fields": {
+              "page": 2,
+              "width": 200,
+              "height": 200,
+              "bytes_written": 745
+            },
+            "Files": {
+              "page2.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d49484452000000c8000000c80802000000223a39"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render-page",
+          "ID": "render-page-selection-exact",
+          "Args": [
+            "render-page",
+            "two-pages.pdf",
+            "expected-page2.png",
+            "--page",
+            "2",
+            "--resolution",
+            "72",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "page": 2,
+              "width": 200,
+              "height": 200,
+              "bytes_written": 745
+            },
+            "Files": {
+              "expected-page2.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-dry-run",
-          "Args": ["render-page", "sample.pdf", "dry.png", "--dry-run", "--json"],
+          "Args": [
+            "render-page",
+            "sample.pdf",
+            "dry.png",
+            "--dry-run",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"dry_run": true, "overwrite": false},
-            "Files": {"dry.png": {"Exists": false}}
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "dry.png": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-occupied",
-          "Args": ["render-page", "sample.pdf", "kept.png", "--json"],
+          "Args": [
+            "render-page",
+            "sample.pdf",
+            "kept.png",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
-            "Files": {"kept.png": {"Exists": true, "Same": true}}
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-past-the-end",
-          "Args": ["render-page", "two-pages.pdf", "page9.png", "--page", "9", "--json"],
+          "Args": [
+            "render-page",
+            "two-pages.pdf",
+            "page9.png",
+            "--page",
+            "9",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "GHOSTSCRIPT_PAGE_OUT_OF_RANGE",
-            "Files": {"page9.png": {"Exists": false}}
+            "Files": {
+              "page9.png": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-not-a-document",
-          "Args": ["render-page", "not-a-document.txt", "nd.png", "--json"],
+          "Args": [
+            "render-page",
+            "not-a-document.txt",
+            "nd.png",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "GHOSTSCRIPT_INPUT_INVALID",
-            "Files": {"nd.png": {"Exists": false}}
+            "Files": {
+              "nd.png": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "render-page",
           "ID": "render-page-corrupt-xref",
-          "Args": ["render-page", "corrupt.pdf", "corrupt.png", "--json"],
+          "Args": [
+            "render-page",
+            "corrupt.pdf",
+            "corrupt.png",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "GHOSTSCRIPT_INPUT_INVALID",
-            "Files": {"corrupt.png": {"Exists": false}}
+            "Files": {
+              "corrupt.png": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "rewrite-pdf",
           "ID": "rewrite-pdf",
-          "Args": ["rewrite-pdf", "sample.ps", "rewritten.pdf", "--json"],
+          "Args": [
+            "rewrite-pdf",
+            "sample.ps",
+            "rewritten.pdf",
+            "--json"
+          ],
           "Expected": {
-            "Files": {"rewritten.pdf": {"Exists": true, "Prefix": "255044462d"}}
+            "Files": {
+              "rewritten.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d312e370a25c7ec8fa20a2525496e766f636174696f6e3a20"
+              }
+            }
           }
         },
         {
           "Job": "rewrite-pdf",
           "ID": "rewrite-pdf-settings",
-          "Args": ["rewrite-pdf", "sample.pdf", "ebook.pdf", "--settings", "ebook", "--json"],
+          "Args": [
+            "rewrite-pdf",
+            "sample.pdf",
+            "ebook.pdf",
+            "--settings",
+            "ebook",
+            "--json"
+          ],
           "Expected": {
-            "Files": {"ebook.pdf": {"Exists": true, "Prefix": "255044462d"}}
+            "Files": {
+              "ebook.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d312e350a25c7ec8fa20a2525496e766f636174696f6e3a20"
+              }
+            }
           }
         },
         {
           "Job": "rewrite-pdf",
           "ID": "rewrite-pdf-dry-run",
-          "Args": ["rewrite-pdf", "sample.pdf", "dry.pdf", "--dry-run", "--json"],
+          "Args": [
+            "rewrite-pdf",
+            "sample.pdf",
+            "dry.pdf",
+            "--dry-run",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"dry_run": true, "overwrite": false},
-            "Files": {"dry.pdf": {"Exists": false}}
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "dry.pdf": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "rewrite-pdf",
           "ID": "rewrite-pdf-invalid-settings",
-          "Args": ["rewrite-pdf", "sample.pdf", "bad.pdf", "--settings", "minimal", "--json"],
+          "Args": [
+            "rewrite-pdf",
+            "sample.pdf",
+            "bad.pdf",
+            "--settings",
+            "minimal",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID",
-            "Files": {"bad.pdf": {"Exists": false}}
+            "Files": {
+              "bad.pdf": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "extract-text",
           "ID": "extract-text",
-          "Args": ["extract-text", "sample.pdf", "text.txt", "--json"],
+          "Args": [
+            "extract-text",
+            "sample.pdf",
+            "text.txt",
+            "--json"
+          ],
           "Expected": {
-            "Files": {"text.txt": {"Exists": true, "Prefix": "2020202068656c6c6f206e6963656c792067730d0a"}}
+            "Files": {
+              "text.txt": {
+                "Exists": true,
+                "Prefix": "2020202068656c6c6f206e6963656c792067730d0a"
+              }
+            },
+            "Fields": {
+              "bytes_written": 21
+            }
+          }
+        },
+        {
+          "Job": "extract-text",
+          "ID": "extract-text-exact",
+          "Args": [
+            "extract-text",
+            "sample.pdf",
+            "expected-text.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 21
+            },
+            "Files": {
+              "expected-text.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
           "Job": "extract-text",
           "ID": "extract-text-dry-run",
-          "Args": ["extract-text", "sample.pdf", "dry.txt", "--dry-run", "--json"],
+          "Args": [
+            "extract-text",
+            "sample.pdf",
+            "dry.txt",
+            "--dry-run",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"dry_run": true, "overwrite": false},
-            "Files": {"dry.txt": {"Exists": false}}
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "dry.txt": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "extract-text",
           "ID": "extract-text-not-a-document",
-          "Args": ["extract-text", "not-a-document.txt", "nd.txt", "--json"],
+          "Args": [
+            "extract-text",
+            "not-a-document.txt",
+            "nd.txt",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "GHOSTSCRIPT_INPUT_INVALID",
-            "Files": {"nd.txt": {"Exists": false}}
+            "Files": {
+              "nd.txt": {
+                "Exists": false
+              }
+            }
           }
         },
         {
           "Job": "validate-document",
           "ID": "validate-document",
-          "Args": ["validate-document", "sample.pdf", "--json"],
+          "Args": [
+            "validate-document",
+            "sample.pdf",
+            "--json"
+          ],
           "Expected": {
-            "Fields": {"valid": true}
+            "Fields": {
+              "valid": true
+            }
           }
         },
         {
           "Job": "validate-document",
           "ID": "validate-document-corrupt",
-          "Args": ["validate-document", "corrupt.pdf", "--json"],
+          "Args": [
+            "validate-document",
+            "corrupt.pdf",
+            "--json"
+          ],
           "Expected": {
             "Exit": 2,
             "Code": "GHOSTSCRIPT_INPUT_INVALID"

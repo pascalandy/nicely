@@ -87,7 +87,7 @@ read = "the stdout and stderr of E17"
 
 [[facts]]
 kind = "sourced"
-statement = "Inherited options: the environment variables GS_OPTIONS and GS_DEVICE add options to every run, as if they were typed on the command line. A run must clear them so that the user's shell cannot change the output or lift -dSAFER."
+statement = "Inherited options: GS_OPTIONS, GS_DEVICE, GS_LIB, and GS_FONTPATH can alter switches, devices, resource lookup, or font lookup on every run. The provider clears all four in Program.Env so ambient shell configuration cannot alter output or lift -dSAFER."
 source = "sources/gs-guide.txt (lines 4486-4496)"
 revision = "10.08.0"
 read = "the GS_OPTIONS section of the user guide"

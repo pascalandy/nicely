@@ -36,17 +36,30 @@ var PDFSettings = []string{"default", "screen", "ebook", "printer", "prepress"}
 // baseArgs are the switches of every run: quiet, no pause or prompt, and PostScript safety mode.
 var baseArgs = []string{"-q", "-dNOPAUSE", "-dBATCH", "-dSAFER"}
 
-// program describes one gs run. An empty value removes GS_OPTIONS and GS_DEVICE, which gs would read as
-// options, and LC_ALL=C keeps its diagnostics in English for the patterns of errors.go.
+// program describes one gs run. Empty values remove Ghostscript env vars so shell settings cannot alter output.
 func (c Client) program(input string, args []string) wrap.Program {
 	return wrap.Program{
-		Name:     "gs",
-		Args:     args,
-		Env:      map[string]string{"LC_ALL": "C", "GS_OPTIONS": "", "GS_DEVICE": ""},
+		Name: "gs",
+		Args: args,
+		Env: map[string]string{
+			"LC_ALL":      "C",
+			"GS_OPTIONS":  "",
+			"GS_DEVICE":   "",
+			"GS_LIB":      "",
+			"GS_FONTPATH": "",
+		},
 		Manifest: c.Manifest,
 		Input:    input,
 		Timeout:  runTimeout,
 	}
+}
+
+// gsFileArg shields relative paths starting with '-' or '@' from Ghostscript switch and response-file parsing.
+func gsFileArg(path string) string {
+	if strings.HasPrefix(path, "@") {
+		return "./" + path
+	}
+	return platform.FileArg(path)
 }
 
 func (c Client) checkPrereq(ctx context.Context, call provider.Call) error {

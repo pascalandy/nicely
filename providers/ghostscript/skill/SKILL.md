@@ -10,7 +10,7 @@ The account is not needed: it is a local program with no access and no billing.
 
 Every command reads one local PDF or PostScript file, checks that its content is one of those formats, and never changes the input.
 Every command that writes refuses to replace an existing output without `--force` or an interactive confirmation.
-It publishes nothing unless the whole output passes its format check.
+Images and PDFs publish only after passing full format and structure checks. `extract-text` checks non-empty UTF-8 with CRLF line endings; truncation at a line boundary cannot be detected independently of Ghostscript.
 Run a writing command with `--dry-run` first.
 
 - Use `ncly ghostscript render-page` to turn one page into a PNG (default) or JPEG image, with `--page` and `--resolution`

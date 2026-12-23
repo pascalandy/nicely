@@ -87,19 +87,75 @@ func TestVerifyImageAcceptsCompleteFilesAndRefusesDamagedOnes(t *testing.T) {
 	}
 }
 
+func makeMinimalValidPDF() []byte {
+	var b strings.Builder
+	b.WriteString("%PDF-1.5\n")
+	off1 := b.Len()
+	b.WriteString("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+	off2 := b.Len()
+	b.WriteString("2 0 obj\n<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>\nendobj\n")
+	off3 := b.Len()
+	b.WriteString("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] >>\nendobj\n")
+	xrefOff := b.Len()
+	fmt.Fprintf(&b, "xref\n0 4\n0000000000 65535 f \n%010d 00000 n \n%010d 00000 n \n%010d 00000 n \n", off1, off2, off3)
+	fmt.Fprintf(&b, "trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xrefOff)
+	return []byte(b.String())
+}
+
+func makeEmptyPagesKidPDF() []byte {
+	var b strings.Builder
+	b.WriteString("%PDF-1.5\n")
+	off1 := b.Len()
+	b.WriteString("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+	off2 := b.Len()
+	b.WriteString("2 0 obj\n<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>\nendobj\n")
+	off3 := b.Len()
+	b.WriteString("3 0 obj\n<< /Type /Pages /Kids [] /Count 0 >>\nendobj\n")
+	xrefOff := b.Len()
+	fmt.Fprintf(&b, "xref\n0 4\n0000000000 65535 f \n%010d 00000 n \n%010d 00000 n \n%010d 00000 n \n", off1, off2, off3)
+	fmt.Fprintf(&b, "trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xrefOff)
+	return []byte(b.String())
+}
+
 func TestVerifyPDF(t *testing.T) {
-	complete := []byte("%PDF-1.4\n1 0 obj\n<<>>\nendobj\nxref\n0 1\nstartxref\n9\n%%EOF\n")
+	complete := makeMinimalValidPDF()
 	if err := verifyPDF(complete); err != nil {
 		t.Fatalf("complete PDF: %v", err)
 	}
-	if err := verifyPDF(complete[:len(complete)-7]); err == nil {
-		t.Fatal("PDF without its trailer passed")
+	for _, tc := range []struct {
+		name string
+		data []byte
+	}{
+		{"missing trailer", complete[:len(complete)-7]},
+		{"no xref", []byte("%PDF-1.4\n%%EOF\n")},
+		{"zero startxref", []byte("%PDF-1.4\nstartxref\n0\n%%EOF\n")},
+		{"empty /Pages kid", makeEmptyPagesKidPDF()},
+		{"non-PDF", []byte("not a pdf")},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := verifyPDF(tc.data); err == nil {
+				t.Fatalf("%s passed verifyPDF", tc.name)
+			}
+		})
 	}
-	if err := verifyPDF([]byte("%PDF-1.4\n%%EOF\n")); err == nil {
-		t.Fatal("PDF without a cross-reference passed")
+}
+
+func TestGSFileArgAndEnvHygiene(t *testing.T) {
+	for in, want := range map[string]string{
+		"@sample.pdf": "./@sample.pdf",
+		"-dash.pdf":   "./-dash.pdf",
+		"sample.pdf":  "sample.pdf",
+		"/abs/@a.pdf": "/abs/@a.pdf",
+	} {
+		if got := gsFileArg(in); got != want {
+			t.Fatalf("gsFileArg(%q) = %q, want %q", in, got, want)
+		}
 	}
-	if err := verifyPDF([]byte("not a pdf")); err == nil {
-		t.Fatal("non-PDF passed")
+	prog := (Client{}).program("in.pdf", nil)
+	for _, k := range []string{"GS_OPTIONS", "GS_DEVICE", "GS_LIB", "GS_FONTPATH"} {
+		if v, ok := prog.Env[k]; !ok || v != "" {
+			t.Fatalf("Program.Env[%q] = %q (ok=%v), want empty deletion", k, v, ok)
+		}
 	}
 }
 

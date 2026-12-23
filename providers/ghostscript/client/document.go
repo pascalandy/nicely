@@ -3,12 +3,10 @@ package client
 import (
 	"bytes"
 	"context"
-	"fmt"
 	"io"
 	"slices"
 	"unicode/utf8"
 
-	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -73,7 +71,7 @@ func (c Client) Rewrite(ctx context.Context, call provider.Call, req RewriteRequ
 	base := slices.Concat(baseArgs, []string{"-sDEVICE=pdfwrite", "-dPDFSETTINGS=/" + req.Settings})
 	written, err := out.Publish(
 		func(stagePath string) error {
-			args := slices.Concat(base, []string{"-sOutputFile=" + stagePath, platform.FileArg(req.Input)})
+			args := slices.Concat(base, []string{"-sOutputFile=" + stagePath, gsFileArg(req.Input)})
 			if err := c.runGS(ctx, call, req.Input, 0, args); err != nil {
 				return err
 			}
@@ -116,7 +114,7 @@ func (c Client) ExtractText(ctx context.Context, call provider.Call, req Extract
 	args := slices.Concat(baseArgs, []string{"-sDEVICE=txtwrite"})
 	written, err := out.Publish(
 		func(stagePath string) error {
-			argv := slices.Concat(args, []string{"-sOutputFile=" + stagePath, platform.FileArg(req.Input)})
+			argv := slices.Concat(args, []string{"-sOutputFile=" + stagePath, gsFileArg(req.Input)})
 			if err := c.runGS(ctx, call, req.Input, 0, argv); err != nil {
 				return err
 			}
@@ -132,6 +130,12 @@ func (c Client) ExtractText(ctx context.Context, call provider.Call, req Extract
 			}
 			if !utf8.Valid(data) {
 				return &OutputInvalidError{Path: req.Output, Detail: "text is not valid UTF-8"}
+			}
+			if len(bytes.TrimSpace(data)) == 0 {
+				return &EmptyOutputError{Path: req.Output}
+			}
+			if !bytes.HasSuffix(data, []byte("\r\n")) {
+				return &OutputInvalidError{Path: req.Output, Detail: "text lacks CRLF line termination"}
 			}
 			return nil
 		},
@@ -154,23 +158,9 @@ func (c Client) Validate(ctx context.Context, call provider.Call, input string) 
 	if err := checkInput(input); err != nil {
 		return ValidateResult{}, err
 	}
-	args := slices.Concat(baseArgs, []string{"-sDEVICE=nullpage", platform.FileArg(input)})
+	args := slices.Concat(baseArgs, []string{"-sDEVICE=nullpage", gsFileArg(input)})
 	if err := c.runGS(ctx, call, input, 0, args); err != nil {
 		return ValidateResult{}, err
 	}
 	return ValidateResult{Input: input, Valid: true}, nil
-}
-
-// verifyPDF checks the parts that a complete PDF file has: its header, a cross-reference, and its %%EOF trailer.
-func verifyPDF(data []byte) error {
-	if !bytes.HasPrefix(data, []byte("%PDF-")) {
-		return fmt.Errorf("PDF lacks its header")
-	}
-	if !bytes.Contains(data, []byte("startxref")) {
-		return fmt.Errorf("PDF lacks its cross-reference offset")
-	}
-	if !bytes.HasSuffix(bytes.TrimRight(data, "\r\n \t"), []byte("%%EOF")) {
-		return fmt.Errorf("PDF lacks its %%%%EOF trailer")
-	}
-	return nil
 }
