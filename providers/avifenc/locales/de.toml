@@ -1,0 +1,111 @@
+["avifenc.summary"]
+hash = "sha256-23b17e2bb65acc2be1989a5fbcf4462066f55b6913e4a1f0c917138758d2fc71"
+other = "Lokale Bilder mit avifenc in AVIF kodieren"
+
+["avifenc.encode"]
+hash = "sha256-29cacad8c51bb086958d911c520c48fc8ac30e02b575567aa476275a8609a453"
+other = "Ein lokales JPEG-, PNG- oder Y4M-Bild in AVIF kodieren"
+
+["avifenc.grid"]
+hash = "sha256-b22f1b7d4abb7c5c9fd73f0f5d03ba4aab4ab80dd1c9614565d0b62249c43754"
+other = "Ein lokales Bild als AVIF-Raster kodieren"
+
+["avifenc.progressive"]
+hash = "sha256-8be5614d7d0a70829145addd35aa563483380b54debbcb442f25d37e0fa0289e"
+other = "Ein lokales Bild als progressiv dargestelltes AVIF kodieren"
+
+["avifenc.layered"]
+hash = "sha256-9e850f85a2043da4b11ab117bf7897e623f41d8c7b3b03f6d913c6e7edd94782"
+other = "Zwei bis vier lokale Bilder als Ebenen eines AVIF kodieren"
+
+["avifenc.input"]
+hash = "sha256-f7db8f3b39375855f91cc20b06f9858fd950d53f588017d5e9ba38ef0262efe2"
+other = "Pfad zu einem lokalen JPEG-, PNG- oder Y4M-Bild"
+
+["avifenc.output"]
+hash = "sha256-ff055110da27606c142c05cb3a8229eafd88624e582434a9b6f24e241417dc49"
+other = "Pfad für die neue AVIF-Datei"
+
+["avifenc.quality"]
+hash = "sha256-f223683bfb2849bd242cf143bcd5ec1d7c29cd6a71ce3f40aad49c0a1bd7837a"
+other = "Farbqualität von 0 (am niedrigsten) bis 100 (verlustfrei)"
+
+["avifenc.alpha-quality"]
+hash = "sha256-53d61e7dfc6916da649b0f96d38b61986577210fa0b30461a244e30a119d419f"
+other = "Alpha-Qualität von 0 (am niedrigsten) bis 100 (verlustfrei)"
+
+["avifenc.speed"]
+hash = "sha256-baf6bfbbdae9ced56d61b6288a59342335c781a3f76538d7649da1c81d655c60"
+other = "Encoder-Geschwindigkeit von 0 (am langsamsten, am besten) bis 10 (am schnellsten)"
+
+["avifenc.lossless"]
+hash = "sha256-19a88ddffcc3b2e7d94f461a74931777d2400eda14448408e04cb7cd7de552e3"
+other = "Standardwerte für verlustfreie Kodierung setzen"
+
+["avifenc.depth"]
+hash = "sha256-1a70798f3c4a39f30205f4916da66d70e2a8cd40deb04eb2cc73e2f63711cc3d"
+other = "Bittiefe pro Kanal: 8, 10 oder 12"
+
+["avifenc.yuv"]
+hash = "sha256-723eeaf0afa7ea4068db5f965e2f9d0907a23e4ca11493697b4bf1a5b66a625b"
+other = "Ausgabeformat: auto, 444, 422, 420 oder 400"
+
+["avifenc.target-size"]
+hash = "sha256-577e875ba24835b5ea612e5821534f5e788c3348dd3bafe7d76b2c719b8770b9"
+other = "Zieldateigröße in Bytes, ohne Qualitätsoption"
+
+["avifenc.force"]
+hash = "sha256-52212a387b51fec8d6fbdd13274b14fb7fc9ff475f30fd288b862d379db15c80"
+other = "Vorhandene reguläre Ausgabedatei ersetzen"
+
+["avifenc.grid.flag"]
+hash = "sha256-084df7a21760af58971314bfae7ccda03af9aeee69d9332de2b0a4d3ee3d6146"
+other = "Raster im Format COLUMNSxROWS, z. B. 2x2"
+
+["avifenc.layer"]
+hash = "sha256-a80a4fbc40622ef773cf46f14db31810a578bf2971a618193aa3d2ab152d39e5"
+other = "Pfad zu einem Ebenenbild, zwei- bis viermal anzugeben"
+
+["avifenc.error.conflict"]
+hash = "sha256-704c692b99b0f5f229190a949a6703db8249d87dee8012445bd3577a7063a242"
+other = "Die Ausgabe existiert bereits oder wurde geändert: {{.Path}}."
+
+["avifenc.hint.conflict"]
+hash = "sha256-45d06b651f5baffa38630ba59c9bf9897bd95589e2a9ee72572248e6959e22ea"
+other = "Wählen Sie einen anderen Ausgabepfad oder übergeben Sie --force zum Ersetzen."
+
+["avifenc.error.invalid"]
+hash = "sha256-82c11886db0db6fbb4a3451c342d5ff4675069465859081aad1a8ad7fd6bcf1b"
+other = "Eingabe-, Ausgabe- oder Kodierungsparameter sind ungültig."
+
+["avifenc.hint.invalid"]
+hash = "sha256-02bc467cca1f919cb571940bcdbbc157e49ce5aa4011bba8d2fa10e0fb25f0df"
+other = "Verwenden Sie unterschiedliche reguläre Eingabe- und Ausgabepfade sowie gültige avifenc-Parameterwerte."
+
+["avifenc.error.media"]
+hash = "sha256-fc1cfd3d6b8f7d944ac2567ff10c8eaeab652d6b22c8307827935800fca8ec13"
+other = "avifenc konnte ein Eingabebild nicht lesen."
+
+["avifenc.hint.media"]
+hash = "sha256-bbca6b3c093004b613f4e431c5f6d4754f1cef753fda06320b0caa98cd277355"
+other = "Wählen Sie JPEG-, PNG- oder Y4M-Bilder und prüfen Sie, dass keines davon beschädigt ist."
+
+["avifenc.error.grid"]
+hash = "sha256-92fd2ee4fddc59502383f257f6120d0397bf1bc3263b3cf1936701aab5bcf213"
+other = "Das Bild ist für das angeforderte Raster zu klein."
+
+["avifenc.hint.grid"]
+hash = "sha256-9664ed12a73956f8e4692af7b97eeab928bf4cd552affeb186fb723610575fc9"
+other = "Wählen Sie weniger Rasterzellen oder ein Bild mit mindestens 64 Pixeln pro Zelle."
+
+["avifenc.error.runtime"]
+hash = "sha256-59001d17e43866a66987db750e40cfdcb5ea06ce8a09e925622cb6d4e598e8f7"
+other = "avifenc konnte den Vorgang nicht abschließen."
+
+["avifenc.hint.runtime"]
+hash = "sha256-da6013909efe1a71c9378c5060a7439d06b69cc4f0937a254eaccabc8d71d614"
+other = "Prüfen Sie, ob die Eingabe unterstützt wird und der Ausgabeordner beschreibbar ist."
+
+["avifenc.text.done"]
+hash = "sha256-0b4633bd93824c5e9a3790d510cc79af88c5ee00f456117f77dcc7668a0effd3"
+other = "{{.Output}} geschrieben ({{.Size}})."

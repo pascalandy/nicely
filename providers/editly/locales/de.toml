@@ -1,0 +1,455 @@
+["editly.summary"]
+hash = "sha256-7e594645198c7c16959ecc8415466abde926e3f25d8643f4de2cb62efdc4f528"
+other = "Videos oder animierte GIFs mit editly zusammenstellen und rendern"
+
+["editly.command.compose"]
+hash = "sha256-490e688d47dc0adfa24c2f10706426c912047c6db34499d6c2901d6354a4d605"
+other = "Ein Video oder GIF aus Video-, Bild- und Titel-Clips erstellen"
+
+["editly.command.render"]
+hash = "sha256-d2db5c1a3cf8c58f664f84d73ebe89802f69402cd1aceab67968cdb03aa74edf"
+other = "Ein Video oder GIF aus einer JSON- oder JSON5-Bearbeitungsspezifikation rendern"
+
+["editly.command.status"]
+hash = "sha256-6903c087ff8a2d70f3fe14bb2927c3ef87bf7285c674894d0a87535ee824c8d9"
+other = "Linux-Display und Headless-Bereitschaft von xvfb-run für editly prüfen"
+
+["editly.arg.clip"]
+hash = "sha256-28d6a64252bb544b70cc3ada592abb0c5534627adfd4c81a8e7c7be5fa092dd9"
+other = "Videopfad, Bildpfad, title:<text>-Einblendung oder entfernte Bild-URL"
+
+["editly.arg.spec"]
+hash = "sha256-8e6daa5a091dd03dbdba68a9c618cf58046c8a140a97b32e2ef590f101c1b3ce"
+other = "Pfad zu einer JSON- oder JSON5-Spezifikationsdatei für editly"
+
+["editly.flag.output"]
+hash = "sha256-ba8da360a27b43940e0fa09e601ddc8bf3a908e9d6a4bc514160d29bb6bab386"
+other = "Pfad für Ausgabe-Video oder GIF (standardmäßig ./editly-out.mp4)"
+
+["editly.flag.render_output"]
+hash = "sha256-b73e53b34ab9e99c7c98489dbd064832a32a0c81ff436438666cad6496620338"
+other = "outPath der Spezifikation durch eine Ziel-Video- oder GIF-Datei überschreiben"
+
+["editly.flag.force"]
+hash = "sha256-567a0f9d7cabf8f501649c6bed40ea5e726bcf31187fbee4ca4e96f30b6bd6cf"
+other = "Vorhandene Ausgabedatei ohne Rückfrage überschreiben"
+
+["editly.flag.transition_name"]
+hash = "sha256-878192bd72b227886081a656a069429ceb5236ecb000779ae5d795d77bcbe254"
+other = "Standard-Übergangsshader zwischen Clips (z. B. fade oder random)"
+
+["editly.flag.transition_duration"]
+hash = "sha256-c89b765b771e8fbee461b9cff0b65233c3928d7da58143f3cd2e26a141f8666c"
+other = "Standard-Überblendungsdauer in Sekunden (muss größer als 0 sein)"
+
+["editly.flag.clip_duration"]
+hash = "sha256-8317e967f00f3df59ec35de56a2d99b810e1da12737470346342b98b68037d47"
+other = "Standard-Clipdauer in Sekunden für Bilder und Titeleinblendungen"
+
+["editly.flag.width"]
+hash = "sha256-154b690a50e91f0e2a6d6e44a78a2975d89d8f32d1cfbab2e0cccff66f2ead23"
+other = "Ausgabe-Videobreite in Pixeln"
+
+["editly.flag.height"]
+hash = "sha256-47baa6e1975e2b0fccebcd86a2eca9482e2b943c014a5fd8bc9aa76fda740a6d"
+other = "Ausgabe-Videohöhe in Pixeln"
+
+["editly.flag.fps"]
+hash = "sha256-d838e40da45c1e48ef774ff6916a8739774a697f5ce19286d2009c7b537e2945"
+other = "Ausgabe-Bildrate in Bildern pro Sekunde"
+
+["editly.flag.font_path"]
+hash = "sha256-ca02c2e55fa652a9425805cb56934dea7c0bfc78cd0d09181c4ef8ccf60f799f"
+other = "Standard-TrueType-Schriftartdatei (.ttf) für Textebenen"
+
+["editly.flag.audio_file_path"]
+hash = "sha256-4b7f98aff67ea09237028f5dba3f0d7a76f5581d1c20e9142b571cf7426c65c9"
+other = "Pfad oder URL der Hintergrund-Audiospur"
+
+["editly.flag.loop_audio"]
+hash = "sha256-42969e24fb6b878f4ed71c24897af6f07b0e21944372a9611373fac1e28d78dc"
+other = "Hintergrund-Audiospur wiederholen, wenn sie kürzer als das Video ist"
+
+["editly.flag.keep_source_audio"]
+hash = "sha256-929e76cccd1f68788d7943108749e2d94e9ebddd6fa0ae51ac4edc5713f3d3a7"
+other = "Audiospuren der Eingabe-Videoclips beibehalten"
+
+["editly.flag.output_volume"]
+hash = "sha256-9e81e6343a703c8119c217e908aa3240c782a4f5d52823daecd09df314ff5a85"
+other = "Gemischte Ausgabelautstärke als Multiplikator oder dB-Wert anpassen"
+
+["editly.flag.allow_remote_requests"]
+hash = "sha256-314a8072062bc008349897a2b07b750309ebe57f499575ad899705a115f298d1"
+other = "http- und https-Medien-URLs in Clips und Spezifikationen erlauben"
+
+["editly.flag.fast"]
+hash = "sha256-64b4196b15f4e93db14de11d6681792a3366329825b0f5c8f91c373c10243ab2"
+other = "Schnelle Vorschau mit niedriger Auflösung und 15 fps rendern"
+
+["editly.flag.editly_verbose"]
+hash = "sha256-f7233d056eb498c3be1eb8992dc45660ace01718af9725c92b29c7e4f0d7f5f2"
+other = "Ausführliche editly-Renderprotokolle in das Ergebnis einschließen"
+
+["editly.flag.timeout"]
+hash = "sha256-86fa8b1f5968b808591200436fc58efb0598d702887013a84c8b6fb93a37a5e9"
+other = "Maximale Ausführungszeit für das Rendern (z. B. 30s oder 5m)"
+
+["editly.confirm.overwrite"]
+hash = "sha256-ad865a0ff67531038ad50729de375cdb4259b37e4ed97b59d4d970a83c9d50dc"
+other = "Vorhandene Ausgabedatei überschreiben?"
+
+["editly.confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "Ausgabe"
+
+["editly.confirm.resolved_output"]
+hash = "sha256-ed6fa0a27c3a389a9c2f9485ae51fe1be0653f312c4c20c0a27ab11cf5c7a4df"
+other = "Ziel"
+
+["editly.confirm.required"]
+hash = "sha256-bb8df4850b6281e1e554245a196bc41c10085265205eabb8a07634b1ef1dc05a"
+other = "Die Ausgabedatei existiert bereits und erfordert zum Überschreiben eine Bestätigung."
+
+["editly.confirm.declined"]
+hash = "sha256-cf312d50bf2ab3f09ea79ee6f2a539aac02d73d13180c19e105b56746774e01b"
+other = "Überschreiben abgelehnt; die Ausgabedatei blieb unverändert."
+
+["editly.confirm.hint"]
+hash = "sha256-94ee1317f55887af394227a93a7879ce45cf0217e345bb93164ffc05b5a143a7"
+other = "Führen Sie den Befehl erneut mit --force aus, um die vorhandene Datei zu überschreiben, oder wählen Sie einen neuen --output-Pfad."
+
+["editly.pending.execute"]
+hash = "sha256-d2cdd2bdd95ca1c81a6e72f100a0b0457a082a80163d326e2e305a1dcf682f5f"
+other = "editly rendert die Ausgabedatei, wenn der Befehl ohne --dry-run ausgeführt wird."
+
+["editly.pending.confirm"]
+hash = "sha256-4e30e048b8afe08ebe523bf76e81e939cab0fad7ca1a8e2fafc2f1133743540f"
+other = "Eine Bestätigung zum Überschreiben ist erforderlich, sofern --force nicht übergeben wird."
+
+["editly.pending.remote"]
+hash = "sha256-b9070907277dc925c63883681fc2e76b99f71efc887c357257125e433d2f79c4"
+other = "Entfernte Medien-URLs werden während der Ausführung über das Netzwerk abgerufen."
+
+["editly.text.planned"]
+hash = "sha256-4d9c48da7bbc0e78fff775b43fed5d67628097bd28ebff28ee0ea22bc491c12f"
+other = "Geplante Ausgabe: {{.Path}} ({{.Format}})."
+
+["editly.text.rendered"]
+hash = "sha256-cb77e93fece01bd044a0838cdb44322be4c6d32aa886457e68d2f3d104fddd7d"
+other = "{{.Path}} gerendert ({{.Width}}x{{.Height}}, {{.FPS}} fps, {{.Size}} Bytes)."
+
+["editly.status.pass"]
+hash = "sha256-119207e43f46f0d610a81a93994813ce8cad7343fe8b5f66777788673707d6a1"
+other = "OK"
+
+["editly.status.fail"]
+hash = "sha256-3f8b995f5e2d5dbf45320adfd08d9f907a0c3965753e25e658536bc2184f51a4"
+other = "Fehler"
+
+["editly.status.display_non_linux"]
+hash = "sha256-fb604450b11a4a33a01a09ef321fff80745c87e8e5cbe754032bbbd2247bad43"
+other = "Ein Headless-X-Display-Wrapper wird auf dieser Plattform nicht benötigt."
+
+["editly.status.display_set"]
+hash = "sha256-66b876abbd9b3ae3b3cbd73186f2c1e6cf2a6e2cc3c3c75455b6d78ed9412ee3"
+other = "X-Display ist über DISPLAY konfiguriert."
+
+["editly.status.xvfb_found"]
+hash = "sha256-aaf91f49d997b26608b4773dc87bf33a0f1323e2f41e7965ab7996231f07f0ef"
+other = "Headless-Display-Wrapper xvfb-run ist verfügbar."
+
+["editly.status.xvfb_missing"]
+hash = "sha256-a745029780dff3036e607dabbc0a3fbc3f10327a01ff451d80c6a83ce6976feb"
+other = "DISPLAY ist nicht gesetzt und xvfb-run fehlt in PATH."
+
+["editly.error.prerequisite"]
+hash = "sha256-74d7c30e1b161c8868bf824cd2fd3746f43e575c3935e5fd211924c1e5229a45"
+other = "Das erforderliche Programm {{.Program}} fehlt oder ist älter als Version {{.Version}}."
+
+["editly.hint.prerequisite"]
+hash = "sha256-450ededc73c6852388a4cb13260c591a9df039ca1a8b2d21961fefab55b8e999"
+other = "Installieren Sie das Programm {{.Program}} {{.Version}} oder neuer (z. B.: pnpm add -g editly) und fügen Sie es zu PATH hinzu."
+
+["editly.hint.xvfb"]
+hash = "sha256-7efec225c872002e0a62a7e213f3d068044d78f475d29c83bf3248bfe338f1c9"
+other = "Setzen Sie DISPLAY oder installieren Sie xvfb-run (z. B.: sudo pacman -S xorg-server-xvfb oder sudo apt install -y xvfb)."
+
+["editly.error.file"]
+hash = "sha256-8e3323035da176623b26b3b594eeace8159fd9719dc45781cf10f92fe3243715"
+other = "Die Eingabedatei {{.Path}} existiert nicht."
+
+["editly.error.file_unknown"]
+hash = "sha256-362b173e56ff2124a92bb9d9d7158ee2eee698d29915c236fc7e40a810dc4b52"
+other = "Eine von editly referenzierte Eingabedatei existiert nicht."
+
+["editly.hint.file"]
+hash = "sha256-6ce3a8dff784e6c6b7014074f96b12887871ac0c99868bd3983ecd494945561e"
+other = "Prüfen Sie den Pfad und stellen Sie sicher, dass die Datei existiert, bevor Sie es erneut versuchen."
+
+["editly.error.spec"]
+hash = "sha256-fe63292d33301242f3c05fde964cf9f38c3249f2dca42884543f2d4adab87ddb"
+other = "Die editly-Spezifikation ist ungültig: {{.Detail}}"
+
+["editly.error.spec_json5_syntax"]
+hash = "sha256-b03c8b712710709764069b171c6cf63789fc39e9a166f971b3013c4846446709"
+other = "Die editly-Spezifikation enthält ungültige JSON5-Syntax."
+
+["editly.error.spec_json5_decode"]
+hash = "sha256-b87192c094ef661551eaaa3b8680a76a8062337211b65ff1ae7d838cbb805a1f"
+other = "Die editly-Spezifikation konnte nicht dekodiert werden: {{.Detail}}"
+
+["editly.error.spec_json5_trailing"]
+hash = "sha256-19bfecb2c1e0ac05397861988258e832aa6f9a3460ca764821e286905702d914"
+other = "Die editly-Spezifikation enthält unerwartete nachgestellte Token."
+
+["editly.error.spec_root_object"]
+hash = "sha256-dc64b9c8337655f9c15781cd3457abd55ac6e1023dac3ba3d0ffaaccbabb8301"
+other = "Das Wurzelelement einer editly-Spezifikation muss ein JSON-Objekt sein."
+
+["editly.error.spec_too_large"]
+hash = "sha256-6000d4a954c9b610e9b4f150cae4c066dafdaff66b36feb0e7b84324a0fd604e"
+other = "Die editly-Spezifikation überschreitet die maximale Größe von 4 MiB."
+
+["editly.error.spec_field_string"]
+hash = "sha256-c3945641a08ae5a672ea9bd99e4d40eaaaf4422e3819e51e0ed2fde3843d03cb"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss eine nicht leere Zeichenkette sein."
+
+["editly.error.spec_field_bool"]
+hash = "sha256-ebc7b206e44f08792df0de4ec2d58f7a59644a9542450467b860b01dd3fa8941"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss ein boolescher Wert sein."
+
+["editly.error.spec_field_positive"]
+hash = "sha256-aa982051e5c0e7dc20e2407ee34694b55173bbc45b38434a91052006abf755b9"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss eine positive Zahl sein."
+
+["editly.error.spec_field_non_negative"]
+hash = "sha256-c8b23fc126db7a85986cfe6e4b28c0d6afe24e1a8eebeffbfa2a2d87072d20a8"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss eine endliche nicht negative Zahl sein."
+
+["editly.error.spec_field_volume"]
+hash = "sha256-5a82c354d8fe6fb19c85e12affd1c2a8ae1adbd9ccca7ade78a0ae6be8b286ff"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss eine nicht negative Zahl oder eine Lautstärkeangabe in Dezibel sein."
+
+["editly.error.spec_field_object"]
+hash = "sha256-d0d3ad089079b22d80434b9a0f8581175fa0b08181535864d302be6a09451b2b"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss ein Objekt sein."
+
+["editly.error.spec_field_array"]
+hash = "sha256-98610a21df98a6c9477b98327d3abd22bf50707e108c855fc5f7496f63d739e6"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss ein Array sein."
+
+["editly.error.spec_layer_type_entry_object"]
+hash = "sha256-f27dd1e9e61aa45cd157b5eadb0b3ddc385cdd93ac262ec3e127ee2718dc6e91"
+other = "Einträge in defaults.layerType der editly-Spezifikation müssen Objekte sein."
+
+["editly.error.spec_func_unsupported"]
+hash = "sha256-c2eb13b9ed4f745b0a89b6b93967f548c2adb0eba6304dc50467767e1be9861c"
+other = "Benutzerdefinierte JavaScript-func-Ebenen werden in CLI-JSON5-Spezifikationen nicht unterstützt."
+
+["editly.error.spec_canvas_unsupported"]
+hash = "sha256-e2039a4beb0d2515c8f8cd8f0c60a15877a6d84b46498149120988c47e9d7cdc"
+other = "canvas- und fabric-Ebenen erfordern JavaScript-Funktionen, die über CLI-JSON5 nicht unterstützt werden."
+
+["editly.error.spec_clips_empty"]
+hash = "sha256-513e3e56a7c850fe5359cda1400902d52d1badaf02eba2bfb5896be65b14576a"
+other = "Die editly-Spezifikation erfordert ein nicht leeres clips-Array."
+
+["editly.error.spec_clip_layers_empty"]
+hash = "sha256-f17ad532f05980f8466deb987048d26e327faf89c4e8984146652fd2dfbb84d3"
+other = "Jeder Clip erfordert mindestens eine Ebene."
+
+["editly.error.spec_clip_layers_type"]
+hash = "sha256-eb79f71965df915dffde89dc2b6dcb24fd729459020b6d0ebf24f8adcb2190f2"
+other = "Clip-Ebenen müssen ein Objekt oder ein Array von Objekten sein."
+
+["editly.error.spec_layer_type_empty"]
+hash = "sha256-2a080b9cb7e59335c18c4a24eb48f8c063b877c1bd1aa77ba20456e4ede00acb"
+other = "Jede Ebene muss eine nicht leere Zeichenkette als type deklarieren."
+
+["editly.error.spec_layer_type_unsupported"]
+hash = "sha256-237490c3b4c40d7c7cb3a58f8a2341ebcf237fa3874a8256c39b0637f77d03b0"
+other = "Nicht unterstützter editly-Ebenentyp {{.Layer}}."
+
+["editly.error.spec_layer_field_required"]
+hash = "sha256-b30ba3cfff603f9b20898713b79bfc37a43b02d9baf3a5f6c2299e9cd21a16d0"
+other = "Die editly-Ebene {{.Layer}} erfordert ein nicht leeres Feld {{.Field}}."
+
+["editly.error.spec_local_path"]
+hash = "sha256-f86d6325b1cd0308d65ce0f6fc3280121032fa1cbc20e09e7ea6836d6a57f137"
+other = "Das Feld {{.Field}} der editly-Spezifikation muss ein nicht leerer lokaler Dateipfad sein."
+
+["editly.error.spec_transition_name_invalid"]
+hash = "sha256-c827f394f94486acc6cd27a5e53739d63aa00ef569b0693883f47419ed80044c"
+other = "Der Übergangsname in der editly-Spezifikation ist ungültig."
+
+["editly.error.spec_transition_easing"]
+hash = "sha256-122e80cd47270e476c9bc8867f8e11715cc41c53667f8f98f2018d5834e519f4"
+other = "transition.easing muss null oder easeOutExpo sein."
+
+["editly.error.spec_transition_curve"]
+hash = "sha256-5966e01a65dccecb13a6215fbe69cdf8e454038d44d0c0603fa8187c6c0dc525"
+other = "Die Übergangsoption {{.Field}} muss ein einfacher Kurvenname sein."
+
+["editly.error.spec_cut_order"]
+hash = "sha256-818eda0194c28902b231cb7e6838d8d28f3c14f12486ded6fa5c9ef17448cc17"
+other = "cutFrom muss kleiner als cutTo sein."
+
+["editly.error.spec_track_loop"]
+hash = "sha256-98c85562bc2401125bb114aa0907ef44b19fc2578844af76f529801f7b536ce7"
+other = "loop einer Spur muss false oder eine ganze Zahl größer oder gleich -1 sein."
+
+["editly.hint.spec"]
+hash = "sha256-65af28abc0fc0a4afaaee0b1d033d11ad72180c615cf4cd9f61225402d433bbb"
+other = "Korrigieren Sie JSON5-Syntax, clips-Array oder Ebenenfelder in der Spezifikationsdatei."
+
+["editly.hint.spec_func"]
+hash = "sha256-fe15475157257653f1353a43bd0af0afd4bcb32667b86df86ad24d4d1a0c4323"
+other = "Entfernen Sie canvas-, fabric- und func-Ebenen aus der JSON5-Spezifikation; die editly-CLI rendert nur deklarative Ebenen."
+
+["editly.error.clip"]
+hash = "sha256-d63594feaec9ed029fc57f99e1e9f3bfb2d69b0c194896fbb92cd4fac1793a10"
+other = "Die Clip-Datei ist beschädigt oder hat einen nicht unterstützten Medientyp: {{.Detail}}"
+
+["editly.hint.clip"]
+hash = "sha256-775781bf6f81ad0a333d9a50f7796fd13d882c2309821cdfcc77e659947cd666"
+other = "Übergeben Sie eine gültige Videodatei, Bilddatei oder einen title:<text>-Clip."
+
+["editly.error.transition"]
+hash = "sha256-3061fdebccd389ba98556cc86f10a292c1a9f3d46f16a694fb34554820e6955d"
+other = "Der Übergangsname ist unbekannt oder ungültig."
+
+["editly.hint.transition"]
+hash = "sha256-4b6fa58c0b0b252645cd9537c3dd6dd3e362dada68d28688d0da7296109a6b7e"
+other = "Wählen Sie einen unterstützten gl-transitions-Namen wie fade, crosswarp, directional-left, dummy oder random."
+
+["editly.error.remote"]
+hash = "sha256-690e5aa44966f78cdd4d6dee883e490655567951f281084fd752ccb861cb27bf"
+other = "Entfernte Medien-URLs erfordern --allow-remote-requests."
+
+["editly.hint.remote"]
+hash = "sha256-87700f8f4ce94ed9b669607e37b0b28fb6ca92e55f22f20b209712c627cf98e8"
+other = "Übergeben Sie --allow-remote-requests, um http- und https-Mediendownloads zu erlauben, oder verwenden Sie lokale Dateien."
+
+["editly.error.display"]
+hash = "sha256-c766a856b19114949c3e2b67674bdfb9988d06db87a647ee4542a14eb1d6a23b"
+other = "editly konnte auf dem aktuellen Display keinen WebGL-Kontext öffnen."
+
+["editly.hint.display"]
+hash = "sha256-a2716003996ef6450532278c35443fde040b4bd5b9bcd12a8d5ccedff369cf98"
+other = "Führen Sie den Befehl in einem funktionierenden X-Display aus, entfernen Sie ein ungültiges DISPLAY (damit xvfb-run verwendet wird) oder installieren Sie Xvfb und Mesa-GL-Bibliotheken."
+
+["editly.error.usage"]
+hash = "sha256-e0f7a868a3c39f476827049a27a59a068b1f28ed827e3afcadaec077debd66f8"
+other = "Ungültige Argumente für {{.Command}}."
+
+["editly.error.usage_detail"]
+hash = "sha256-19856355b8295dd22b331fb25ff0d6cd77921925e1b7aed86ebfd7c77fa1c0eb"
+other = "Ungültige Eingabe: {{.Detail}}"
+
+["editly.error.field"]
+hash = "sha256-cd16c8389d265fc57c61538e9344347f055852a63c7cefd9dbe229e525edb211"
+other = "Ungültiger Wert für {{.Field}}."
+
+["editly.hint.usage"]
+hash = "sha256-87d9483cf2f3fcf89b0c32d521fcceab4a0f6b56da6bd87dba271c4ecf2dd575"
+other = "Führen Sie `ncly describe {{.Command}}` aus, um akzeptierte Argumente und Optionen anzuzeigen."
+
+["editly.hint.required"]
+hash = "sha256-6474f72b6b515fdd842f6d68d1a1ee3daa3255b0f50cb032408d4c34746fd6ea"
+other = "Geben Sie einen Wert für {{.Field}} an."
+
+["editly.hint.nul"]
+hash = "sha256-8a0290980002bfe2fa001dfd995198726d927769f4d958c554d490eb3024d3bb"
+other = "Entfernen Sie NUL-Bytes aus Argumenten und Optionswerten."
+
+["editly.hint.integer"]
+hash = "sha256-1c7422ae24824f30fe9771c04fc5762ed19d07049a0dfe7f303d9ac8f5922462"
+other = "Übergeben Sie eine ganze Zahl für {{.Field}}."
+
+["editly.hint.number"]
+hash = "sha256-7840d8940cabb2dfdda7c0b4c5ae1857dea39569c39fd01f3023b39ce61a682f"
+other = "Übergeben Sie eine endliche Zahl für {{.Field}}."
+
+["editly.hint.positive_integer"]
+hash = "sha256-5c339419c70da89dfaf8062c1d258a89723c78ddd4ffe6adec6ba8e8d7ab5beb"
+other = "Übergeben Sie eine ganze Zahl größer als 0 für {{.Field}}."
+
+["editly.hint.positive_number"]
+hash = "sha256-232dda12976a9a7e5685d376be52595ea312d7b5f0ac16913c74887d462beea2"
+other = "Übergeben Sie eine Zahl größer als 0 für {{.Field}}."
+
+["editly.hint.transition_duration"]
+hash = "sha256-bdd3dffba8a32258ce21baa90571a9d0a1eb4c4fc5e464e453db99def9ddcfd2"
+other = "Übergeben Sie eine Zahl größer als 0 für --transition-duration; verwenden Sie eine JSON5-Spezifikation mit transition: null, um Übergänge zu deaktivieren."
+
+["editly.hint.transition_name"]
+hash = "sha256-cff77a42129e8039460b68f4ef2be402f7518a4d9060af0e442fad5feca72e3f"
+other = "Übergeben Sie einen nicht leeren Übergangsnamen ohne führende Bindestriche oder umgebende Leerzeichen."
+
+["editly.hint.output_volume"]
+hash = "sha256-bca140a36b3d060a186cb82bad2b9f7af923bb8776c39b8efe04c30389f3ca66"
+other = "Übergeben Sie eine nicht negative Zahl (z. B. 0.5) oder einen Dezibelwert (z. B. -6dB)."
+
+["editly.hint.timeout"]
+hash = "sha256-da61375aa8d76cdb8001627025a90cb20550645ab8294d9d0fb11dcdbcdb91b7"
+other = "Übergeben Sie eine positive Go-Dauer oder eine Anzahl Sekunden bis 30m (z. B. 90s oder 5m)."
+
+["editly.hint.regular"]
+hash = "sha256-a1ee74e8683a7f097702787cbd1ec98fe0cc9430a71454e2e8da0ddd3bb7f264"
+other = "Übergeben Sie für {{.Field}} den Pfad zu einer vorhandenen regulären lokalen Datei."
+
+["editly.hint.output_file"]
+hash = "sha256-7608d0c1c2f84119f1df8c927ecb55c9ab74f80e2d706b84efe6e317ff18ff82"
+other = "Übergeben Sie für --output einen regulären lokalen Dateipfad, keinen Ordner und kein '-'."
+
+["editly.hint.output_directory"]
+hash = "sha256-82937e9bbeba532e0c2b4ae36b729b6242e91306c82b177b4dc131b3496fa812"
+other = "Stellen Sie sicher, dass der übergeordnete Ordner von --output existiert und keine fehlerhaften Symlink-Schleifen enthält."
+
+["editly.hint.output_extension"]
+hash = "sha256-d29ffbe3408fb9a9f1ad2b9bbb79545ee0b7b607d3a349f19cb2d438408cfcc8"
+other = "Verwenden Sie eine unterstützte Einzeldatei-Erweiterung: .mp4, .m4v, .mov, .mkv, .gif oder .avi."
+
+["editly.hint.distinct_input_output"]
+hash = "sha256-8ab9bde506700692dc7c5a8db0e1129ca2a317ee406dee798212ac319f7162b9"
+other = "Wählen Sie einen --output-Pfad, der sich von allen Eingabe-Clips, Audio-, Schriftart-, Shader- und Spezifikationsdateien unterscheidet."
+
+["editly.hint.use_render"]
+hash = "sha256-8fe71c598d37ba71f042ebddefd3761d1da0cee063f1fbd05f05be5c8503e015"
+other = "Führen Sie `ncly editly render <spec>` aus, um eine JSON- oder JSON5-Bearbeitungsspezifikation zu rendern."
+
+["editly.hint.title_text"]
+hash = "sha256-3785c80751c918c850d2f7cdc71cf906fedf59262dda448153583b49b855cca6"
+other = "Geben Sie nach title: einen nicht leeren einzeiligen Text an, z. B. title:'Mein Video'."
+
+["editly.hint.remote_image"]
+hash = "sha256-64198dde3f7b8db68b8d56a893f2d9b1777a74c27416d3b63c6934db07247550"
+other = "Verwenden Sie eine http- oder https-URL mit kleingeschriebener Endung .jpg, .jpeg, .png, .webp, .gif oder .svg, oder rendern Sie aus einer JSON5-Spezifikation."
+
+["editly.hint.spec_forbidden_bin"]
+hash = "sha256-eea9b17f8cbe12609139560282ff50787b80121cafd21fd7fd4fcf0d7515c26a"
+other = "Entfernen Sie ffmpegPath und ffprobePath aus der Spezifikation; editly verwendet ffmpeg und ffprobe aus PATH."
+
+["editly.hint.spec_forbidden_args"]
+hash = "sha256-dd13f3be87a38ae24b4854677038692469b9a9cc8ddf271f8c35a9ac4b4ef2b4"
+other = "Entfernen Sie customOutputArgs aus der Spezifikation; editly verwendet verwaltete Ausgabeargumente."
+
+["editly.hint.spec_keep_tmp"]
+hash = "sha256-39ddb2ffe90cb31403406be2d3d86a136c9e2ef69a24e16ca0cf6331e417365c"
+other = "Entfernen Sie keepTmp oder setzen Sie es auf false, damit editly seine Arbeitsdateien bereinigt."
+
+["editly.error.runtime"]
+hash = "sha256-3b7c1e0584f4b684bbcf177bbdfed4bdc369190b9e7e5c164dd21ccd31db8985"
+other = "editly ist beim Rendern des Videos fehlgeschlagen."
+
+["editly.error.runtime_detail"]
+hash = "sha256-57018ff2a48de8c9b15cb8d58dda049931777aa6a52bb2a86eb0dd5d4ccf9e14"
+other = "editly ist beim Rendern des Videos fehlgeschlagen: {{.Detail}}"
+
+["editly.hint.runtime"]
+hash = "sha256-67862c4fb30f17c58f7c6793b1f7b58ae2cdbb8a19525687cf8107cd72cfea67"
+other = "Führen Sie den Befehl erneut mit --editly-verbose aus, um die Fehlerzeile von editly oder ffmpeg anzuzeigen."
+
+["editly.hint.runtime_verbose"]
+hash = "sha256-44f90fe8ebf195eba8d2175b6e75d9ae2443cddbf61c61e15776a5ec17f6c9e1"
+other = "Prüfen Sie den obigen editly- oder ffmpeg-Fehler sowie Ihre Eingaben und Optionen."

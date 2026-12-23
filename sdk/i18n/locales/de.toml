@@ -1,0 +1,688 @@
+["extension.file_syntax"]
+hash = "sha256-22c15cce9ae7b1c50dcd3f5657315c3b715fd61913b2bc1473df63cc6b19f62e"
+other = "{{.File}} enthält einen TOML-Syntaxfehler in Zeile {{.Line}}."
+
+["extension.file_invalid"]
+hash = "sha256-421a21f90637a2de470b97758407981fcc17d77db590e13fade79f9508a58cfd"
+other = "{{.File}} hat nicht das erwartete Format."
+
+["extension.format_version"]
+hash = "sha256-a3920fa188370d9c1a298abf26b64075d5845f4e22856c5a625732d22e614603"
+other = "{{.File}} hat format_version {{.Value}}, diese Version von ncly liest jedoch nur {{.Want}}."
+
+["extension.contract_version"]
+hash = "sha256-50a1b6521a2a6507f81044b0b03b9d70d406c613b184218136c4a40d07d04da1"
+other = "{{.File}} hat contract_version {{.Value}}, diese Version von ncly unterstützt jedoch nur {{.Want}}."
+
+["extension.domain"]
+hash = "sha256-da116ce955d82ed701a684a98bc0ef69acaa212682b401c3310d8073db6b3ef8"
+other = "{{.File}} deklariert die Domäne „{{.Value}}“ statt {{.Want}}."
+
+["extension.domain_command"]
+hash = "sha256-f5a946bc8f9bb8ec6fa2484711da312c68be6ae485e4c1d0af0468ba215c9eb7"
+other = "{{.File}} deklariert keinen Befehl für den Anbieter-Stammbefehl {{.Path}}."
+
+["extension.identity_name"]
+hash = "sha256-f67a25b4fb603a1ccf87a1406862bf873587199bc19012d2041b8b16c728fe0e"
+other = "{{.File}} deklariert den ungültigen Namen „{{.Value}}“. Verwenden Sie Kleinbuchstaben und Ziffern, beginnend mit einem Buchstaben."
+
+["extension.identity_slug"]
+hash = "sha256-e4305d3ac7edbdc4f99ad08db3431f7f71bb62a96bb29de443a05f282c1ec82b"
+other = "{{.File}} deklariert den Slug „{{.Value}}“ statt {{.Want}}."
+
+["extension.domain_name"]
+hash = "sha256-3e89a7ee34c79f462a02964003c2c92d629d06ad188f9934b88f388fc60d81bf"
+other = "{{.File}} deklariert die ungültige Domäne „{{.Value}}“. Verwenden Sie Kleinbuchstaben und Ziffern, beginnend mit einem Buchstaben."
+
+["extension.path"]
+hash = "sha256-6439ea87ce2f9913f732e40d90439e61e8461d78bd7430f80860fc93414fe68c"
+other = "{{.File}} deklariert den Befehl „{{.Path}}“, dessen Wörter nur aus Kleinbuchstaben, Ziffern und Bindestrichen bestehen dürfen."
+
+["extension.path_domain"]
+hash = "sha256-eddfc895f2e10bb96b9ac4cb2f2bafb0498b68443937e0c7730b5f0522b304d2"
+other = "{{.File}} deklariert den Befehl „{{.Path}}“, der nicht mit {{.Domain}} beginnt."
+
+["extension.path_twice"]
+hash = "sha256-cebf962ebe208f667d8a058528d4541e9ac4d470d9a9433147e161ab5624c23d"
+other = "{{.File}} deklariert den Befehl „{{.Path}}“ doppelt."
+
+["extension.parent"]
+hash = "sha256-82ed46aa99ab399bcc174ad09575aa027d70bf0bec5e0692b09d66b983599bd7"
+other = "{{.File}} deklariert den Befehl „{{.Path}}“ ohne übergeordneten Befehl „{{.Parent}}“."
+
+["extension.result"]
+hash = "sha256-5c8a117a85ab7351a486e86a8f25006156f0881dccced527e5610425d3ff29ff"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ den unbekannten Ergebnistyp „{{.Value}}“ zu."
+
+["extension.name"]
+hash = "sha256-df15a50498deaed31bb97c34bb4863427fdef4832ae6638ff305d29922919f10"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ den Namen „{{.Name}}“ zu, der nur aus Kleinbuchstaben, Ziffern und Bindestrichen bestehen darf."
+
+["extension.shorthand"]
+hash = "sha256-58b888a8d338b0a2b26bca39659563593c74b3369f1f203e23c4156d10bcbd64"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ die Kurzform „{{.Name}}“ zu, die genau ein ASCII-Buchstabe sein muss."
+
+["extension.values_from_switch"]
+hash = "sha256-b50d66142832cb28df49ff020f5c9e89b05f1645b07aaaa64f7e393907fb5711"
+other = "{{.File}} weist dem Schalter „{{.Name}}“ des Befehls „{{.Path}}“ ein values_from zu; dies ist nur für ein Argument oder eine Option mit Wert zulässig."
+
+["extension.values_from_empty"]
+hash = "sha256-884ebd26d2be35d98b3c012522f898bd9af2ae72efac75155e7221ad71e42d41"
+other = "{{.File}} weist „{{.Name}}“ des Befehls „{{.Path}}“ ein values_from ohne command, key und field zu."
+
+["extension.values_from_command"]
+hash = "sha256-c26d1dc80224e74b42524dc13b705f3c4cc2f7a6bd9ec78909ed9997763093b3"
+other = "{{.File}} weist „{{.Name}}“ des Befehls „{{.Path}}“ ein values_from für „{{.Command}}“ zu; dies muss ein list-Befehl des Manifests ohne Argument sein, der ein Objekt zurückgibt und Effekte deklariert, die weder Benutzerdateien ändern noch Kosten verursachen."
+
+["extension.flag_taken"]
+hash = "sha256-502f73ea2b7557d44774fdf90ff39d8ae1a04d52555595d8846ee19385871ed6"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ die Option {{.Name}} zu, die bereits durch eine globale Option, --dry-run, --run-id oder eine andere eigene Option belegt ist."
+
+["extension.type"]
+hash = "sha256-667ab8545f8882db75d292755a8ed2c308ad71da494d5f9b2be26b7a2e55534b"
+other = "{{.File}} weist „{{.Name}}“ des Befehls „{{.Path}}“ den Typ „{{.Value}}“ zu; ein Wert muss string, boolean, integer oder number sein, ein Schalter muss boolean sein."
+
+["extension.required"]
+hash = "sha256-7e11894aed09e31f42912e358a1d73eb116e513b1eabdc4f5f14d0192acc5215"
+other = "{{.File}} markiert „{{.Name}}“ des Befehls „{{.Path}}“ als erforderlich; dies ist weder für einen Schalter noch für ein Argument nach einem optionalen Argument zulässig."
+
+["extension.variadic"]
+hash = "sha256-4293f304b00da181bb1195793ad40035d5f093443aabbf708fe0204559397d7d"
+other = "{{.File}} erlaubt mehrere Werte für „{{.Name}}“ des Befehls „{{.Path}}“; dies ist nur für das letzte Argument oder eine Option mit Wert zulässig."
+
+["extension.values"]
+hash = "sha256-115bc29556765b6d522c419249bec541ab2ded2a86f8e0e4be3770af4a03d7e5"
+other = "{{.File}} weist „{{.Name}}“ des Befehls „{{.Path}}“ ungeeignete values zu: leer, doppelt, nicht mit dem Typ vereinbar oder für einen Schalter angegeben."
+
+["extension.default"]
+hash = "sha256-1b0a0cd81899c56bb8248ff340419204a7ecd23b988881103923ddda653a81da"
+other = "{{.File}} weist der Option „{{.Name}}“ des Befehls „{{.Path}}“ einen ungeeigneten Standardwert zu: anderer Typ, keine endliche Zahl, Standardwert für eine Pflichtoption oder eine Option mit mehreren Werten oder ein Schalter-Standardwert ungleich false."
+
+["extension.flag_group"]
+hash = "sha256-f9811666e3a9dfb69cda9812a5ab217d93cbd1c667bc2d49167810d6debf0820"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ die Optionsgruppe {{.Value}} zu; eine Gruppe muss mindestens zwei eigene Optionen des Befehls jeweils einmal nennen, mit 0 <= min <= max <= ihrer Anzahl und max mindestens 1."
+
+["extension.bin"]
+hash = "sha256-229c263dd1b6b86fd5acdc4cc76179ce4e3fd33339b25df8df9e181477c5d803"
+other = "{{.File}} nennt „{{.Name}}“ in requires.bins des Befehls „{{.Path}}“; dies muss genau einmal einen Schlüssel aus programs nennen."
+
+["extension.program_version"]
+hash = "sha256-aa89746e076183d2d648580fd34da234e8ac616344af66375fdb10c5b31e0e5b"
+other = "{{.File}} weist dem Programm „{{.Name}}“ die Version „{{.Value}}“ zu, die aus Zahlen getrennt durch Punkte bestehen muss, z. B. 6.0."
+
+["extension.program_probe"]
+hash = "sha256-31d9f270170d3ac253ff156ce6099fa0c2826981a38c79241ca93fc3b2492284"
+other = "{{.File}} weist dem Programm „{{.Name}}“ eine leere Versionsabfrage zu; sie muss mindestens ein Argument enthalten."
+
+["extension.program_install"]
+hash = "sha256-f15bbf95d376e134c0804edc2fddb76bc281c0afbe6c0cf7f9c9f7bc33f135cf"
+other = "{{.File}} weist dem Programm „{{.Name}}“ einen leeren Installationsbefehl für „{{.Manager}}“ zu."
+
+["extension.doctor"]
+hash = "sha256-66bc88cc4faad063fe4ba75ba5fe3e8b199fdff861a8dbcc7aea7292a893d1a1"
+other = "{{.File}} setzt doctor für den Befehl „{{.Path}}“, der der Statusbefehl seiner Domäne sein muss: <domain> status, ein report ohne Argumente oder Optionsgruppen, dessen einzige Optionen live (ein Schalter mit Standardwert false) und timeout (ein string, weder erforderlich noch mit festen Werten) sind, mit effects, die weder schreiben noch Kosten verursachen, live bei Netzwerkzugriff, und ohne Modus."
+
+["extension.dry_run"]
+hash = "sha256-a15d2396fdf0d408b687550782399ff327a3a956d74f1089a63b943bc8b84aa1"
+other = "{{.File}} deklariert user_writes für den Befehl „{{.Path}}“ ohne Testlauf. Setzen Sie dry_run in modes."
+
+["extension.key"]
+hash = "sha256-edb044d50a2e81389a760c170c9249be0646b91e242a420961bfff84dd5eabe6"
+other = "{{.File}} nennt „{{.Name}}“ in requires.keys des Befehls „{{.Path}}“; dies muss genau einmal einen Dienstnamen aus Kleinbuchstaben und Ziffern nennen, beginnend mit einem Buchstaben, außer keychain und grants."
+
+["extension.config_key"]
+hash = "sha256-34a5608cb17d71930ccc47bbf4e6a513b3a1a821adac87bc2d817773b42e9592"
+other = "{{.File}} nennt „{{.Name}}“ in config des Befehls „{{.Path}}“; dies muss genau einmal einen Schlüssel unter {{.Domain}} aus Wörtern mit Kleinbuchstaben, Ziffern, Bindestrichen und Unterstrichen getrennt durch Punkte nennen."
+
+["extension.schema"]
+hash = "sha256-3060acc885eb308a4f5f0cbaf5fb058fbf72ccafd8aa7c6772cc9768f5a081d4"
+other = "{{.File}} weist dem Befehl „{{.Path}}“ ein {{.Name}} zu, das kein JSON Schema der Schlüssel eines Objekts ist (auf oberster Ebene nur type, properties, required, title und description sowie nur lokale $ref) oder das bei einem text-Ergebnis bzw. für dry_run_schema bei einem Befehl ohne Testlauf unzulässig ist."
+
+["extension.program"]
+hash = "sha256-aa51719bab79259b108be77f8f90604d72d9102a405292c9bde4dc9e18ebf5e4"
+other = "{{.File}} deklariert das Programm „{{.Name}}“ in programs; dies muss ein Dateiname ohne / sein, der in requires.bins eines Befehls vorkommt."
+
+["extension.key_table"]
+hash = "sha256-b85c91c2a9a74e45f4f722f74cae9c1ca654f5daaac3c6b35519819ab98b5174"
+other = "{{.File}} deklariert den Dienst „{{.Name}}“ in keys; dies muss ein Dienst sein, der in requires.keys eines Befehls vorkommt."
+
+["extension.key_optional"]
+hash = "sha256-b71a520eab655de0d351d647aef2b8c279f8febb41f684bec8bf74a4eb6f484c"
+other = "{{.File}} weist dem Dienst „{{.Name}}“ ein optional zu, das weder true noch false ist."
+
+["extension.code_prefix"]
+hash = "sha256-226175f96d5454c88825ca04eeeb11c6cad7aadaa12765d7b8a17148863288dc"
+other = "{{.File}} deklariert den Fehlercode {{.Code}}, der nicht mit {{.Prefix}} beginnt."
+
+["extension.code_core"]
+hash = "sha256-57f75f2e1da10d6e1c2d1d6083e6145155ec4d5d93fa1703f950ef4d740a1b6a"
+other = "{{.File}} deklariert den Fehlercode {{.Code}}, der zu ncly gehört."
+
+["extension.code_twice"]
+hash = "sha256-4fdd8aa6029152c15d72a87d34d590c56d21bb77ecf9a78cec3c287c05ddde2d"
+other = "{{.File}} deklariert den Fehlercode {{.Code}} doppelt."
+
+["extension.code_exit"]
+hash = "sha256-7016ec0ea367b37ce4ca91fa9502255da62ecb0c0a1974954f9a1fdf300bd149"
+other = "{{.File}} ordnet dem Fehlercode {{.Code}} den Exit-Code {{.Value}} zu; ein Anbietercode darf nur 1, 2 oder 78 zugeordnet sein."
+
+["extension.declared_code_twice"]
+hash = "sha256-49e97441fcebab45c0658d1f5448f7f4e55edec371039bf38b8de2690fb72b40"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}} erscheint doppelt in errors und warnings."
+
+["extension.warning_prefix"]
+hash = "sha256-9de65ce464020942e721944c8f2c6ee62096f594f26b9aafe4f19a38f3c0a9cf"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Warnung {{.Code}} muss aus Großbuchstaben, Ziffern und Unterstrichen bestehen und mit {{.Prefix}} beginnen."
+
+["extension.warning_core"]
+hash = "sha256-3a347855a85bab7983e300b8b40dce57c5233ffd4d4428c877ae9f073ce5e19b"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Warnung {{.Code}} gehört zu ncly."
+
+["extension.warning_exit"]
+hash = "sha256-9121e2051457adc52eb25f1c608154087802a75e3ac074386a2395a243e1c195"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Warnung {{.Code}} darf kein exit deklarieren."
+
+["extension.code_commands_empty"]
+hash = "sha256-5a6cdccffe205e5a11ee5ff7336cc1326242c9d7b3f3019f1a7380d5630d2363"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: commands muss mindestens einen ausführbaren Befehl nennen."
+
+["extension.code_command"]
+hash = "sha256-03da4f6fc2097e183587bfaee872d5a7f17719e1aab67170eef30beeadd8fb21"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: Befehl „{{.Path}}“ muss einen deklarierten ausführbaren Befehl nennen."
+
+["extension.code_command_twice"]
+hash = "sha256-5ae8bce53b571a43be0c7a9a1d1538da352120e170e1d65bf5d6a50e9b50fb83"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: Befehl „{{.Path}}“ erscheint doppelt."
+
+["extension.code_modes_empty"]
+hash = "sha256-d4f36b32f641fefa94fa2571fbd13153124d2ef4d95e64c566fb340025106e7f"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: modes muss run oder dry_run enthalten."
+
+["extension.code_mode"]
+hash = "sha256-8ded8f4ad8d8bd233d26d0294fb3faaa8a06ae722e5d3730749267fd26146519"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: Modus „{{.Mode}}“ muss run oder dry_run sein."
+
+["extension.code_mode_twice"]
+hash = "sha256-9eaab5ec89361ef668cff294996d499d130a6c52800ac2381af1c0f5c88df22f"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: Modus „{{.Mode}}“ erscheint doppelt."
+
+["extension.code_dry_run"]
+hash = "sha256-34e7450d2ba6e46fc5db6bdf1b564bf2fb7387a92f8d85a5889c5c8cb271290a"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: Befehl „{{.Path}}“ bietet kein dry_run. Grenzen Sie commands oder modes ein."
+
+["extension.code_untested"]
+hash = "sha256-d1e9585902695af93fbb10e62083cc36d67a1d2b49e8502c01d154a81d4c7775"
+other = "{{.File}}:{{.Line}}:{{.Column}}: Code {{.Code}}: untested muss eine Begründung und eine Issue-URL angeben."
+
+["extension.catalog_id"]
+hash = "sha256-f91045fabcb6a09384e947fe4e9207e1569c615e152e6655326eba699797ce1b"
+other = "{{.File}} fehlt die ID „{{.Value}}“, die das Manifest nennt."
+
+["flag.help"]
+hash = "sha256-885c97d5942dce5c335ff45907f949e57ccd714d52fd4daac5919ed10afe5a26"
+other = "Hilfe für einen Befehl anzeigen"
+
+["flag.json"]
+hash = "sha256-829ac6a5a7add6ad5ddda2e3a8c8cb4a1e367076bf99dcc6b6291278376ce575"
+other = "Mit einer einzelnen JSON-Zeile antworten"
+
+["flag.lang"]
+hash = "sha256-99bbf403376c33ddd8a6ed8e6325d4b11f8e1322aa8bda05d9d511224fd07b3e"
+other = "Sprache für menschenlesbare Texte, z. B. fr-CA"
+
+["flag.no_color"]
+hash = "sha256-0bbeb4001fa2e0ef5af42f7f8cb983eea4ca9bd45e316e05c86441d890e8efcc"
+other = "Reinen Text ohne Farben ausgeben"
+
+["flag.no_input"]
+hash = "sha256-cb1ae47799a145edf6b9b828853fa699e48cbd4a29a29f42eec57572e11d85ab"
+other = "Nie interaktiv nachfragen, auch nicht im Terminal"
+
+["flag.verbose"]
+hash = "sha256-6ff4f44af39c12bd8ceec3edba880295b71c7c53f39043d703411e9910b119a7"
+other = "Schrittdetails auf stderr ausgeben"
+
+["flag.version"]
+hash = "sha256-f419c9d22c3202ff1df4db23200fd8cffa48d1b3d18fe77d5822c7ff82f5ac4f"
+other = "Version ausgeben"
+
+["flag.dry_run"]
+hash = "sha256-4de8ff1c16e6c1e8f7714f35cceac58ed1f5f45c320ad602e92f23b175271d0f"
+other = "Geplante Effekte und ausstehende Prüfungen ohne Ausführung anzeigen"
+
+["flag.run_id"]
+hash = "sha256-2a16439e37755cddd0f7d6ea20fe8d897b8283924c2b92500b254b3c96de1e1d"
+other = "Ausführung benennen, damit ein wiederholter Aufruf sie fortsetzt"
+
+["usage.unknown_command"]
+hash = "sha256-1cff1f7edf3ae95779a22a48119b5b947f55bf57c893681f9806229149a5b0af"
+other = "Unbekannter Befehl „{{.Name}}“."
+
+["usage.unknown_command_suggestion"]
+hash = "sha256-40b63aad2a3f2ba811b2a5ca7ad5a9826ad46ab6dee9305b11e69f182cbad545"
+other = "Unbekannter Befehl „{{.Name}}“. Meinten Sie „{{.Suggestion}}“?"
+
+["usage.unexpected_argument"]
+hash = "sha256-6ae1bfbf2e702915e47a1f0dfccecb549d8d23e1c0e53e1aa11f6e0da16be8a4"
+other = "Unerwartetes Argument „{{.Arg}}“."
+
+["usage.unknown_flag"]
+hash = "sha256-808cc73f50b4506febd32cedc13dac365516960a76bf50a0425d1e631234de25"
+other = "Unbekannte Option {{.Flag}}."
+
+["usage.flag_needs_value"]
+hash = "sha256-c4d6683b0326954ecdd87b07c107759d45e31f3821bdce8efddfdd9320985535"
+other = "Die Option {{.Flag}} erfordert einen Wert."
+
+["usage.invalid_flag_value"]
+hash = "sha256-a345960b94225ddcb2e5865b1f0a0f8b00201f66a1415f352beb4b96a2fd6094"
+other = "Die Option {{.Flag}} akzeptiert den Wert „{{.Value}}“ nicht."
+
+["usage.missing_argument"]
+hash = "sha256-9444541b8ad9ad72d432dc4c24d780574cc8290822b87dbb1e479109703eeb1a"
+other = "Das Argument <{{.Name}}> fehlt."
+
+["usage.missing_flag"]
+hash = "sha256-c420cb2f1d06c628e59374f913acffab2a0820030b609183279a6cca46ed6366"
+other = "Die Option {{.Flag}} fehlt."
+
+["usage.invalid_argument_value"]
+hash = "sha256-f9b87a33a5603b57b0421b5fe4c4f10c88503c3f66e489a3a9059c965c29ad72"
+other = "Das Argument <{{.Name}}> akzeptiert den Wert „{{.Value}}“ nicht."
+
+["usage.flag_group_exactly"]
+hash = "sha256-5bc8defa419bb56070f4ab9b97e04f6c1b57af73203d90789377fd8f6a57967e"
+one = "Geben Sie genau eine der folgenden Optionen an: {{.Flags}}."
+other = "Geben Sie genau {{.Count}} der folgenden Optionen an: {{.Flags}}."
+
+["usage.flag_group_at_least"]
+hash = "sha256-7859aef0b521a6e661efd2b4750411b091b1fc9e77726982680b7fcc16aaffa9"
+one = "Geben Sie mindestens eine der folgenden Optionen an: {{.Flags}}."
+other = "Geben Sie mindestens {{.Count}} der folgenden Optionen an: {{.Flags}}."
+
+["usage.flag_group_at_most"]
+hash = "sha256-10f84dc354e49d074c6a8d394fa6f487d5a9691c96dd3336b304e606bf5ad7b4"
+one = "Geben Sie höchstens eine der folgenden Optionen an: {{.Flags}}."
+other = "Geben Sie höchstens {{.Count}} der folgenden Optionen an: {{.Flags}}."
+
+["usage.invalid_flag_syntax"]
+hash = "sha256-f1bc120ea58c06d6c12aab010dbb3089be02b5e8be0bf5864acbdb61eb62f764"
+other = "Das Argument {{.Arg}} ist keine gültige Option."
+
+["usage.invalid"]
+hash = "sha256-9ca2b4a13ea2df3e513a521b6225baa5b0377ecd17d930e37aa4cd6911ddbe4a"
+other = "Diese Befehlszeile ist nicht gültig."
+
+["usage.invalid_variable"]
+hash = "sha256-bffcec86cf737079a225dd1bde73b435035c66e4bd91c6c85b6b4937711880ec"
+other = "Die Variable {{.Name}} akzeptiert den Wert „{{.Value}}“ nicht."
+
+["usage.invalid_variable_hint"]
+hash = "sha256-340a36e83eb506389145eac4e8d7aa8e70ad5df5d94272c5b9da0647ea02de2c"
+other = "Setzen Sie {{.Name}} auf 1 zum Aktivieren oder auf 0 zum Deaktivieren."
+
+["usage.invalid_language"]
+hash = "sha256-724cc615f5a224f1bb93946548a7fd612fee1fd9fd0e26613838ed0fc70a27ea"
+other = "{{.Name}} enthält „{{.Value}}“, was kein gültiges Sprachkürzel ist."
+
+["usage.invalid_language_hint"]
+hash = "sha256-f1c695125ee0d7a5fe89cc2055831a82b28e737e8e3c6ff6da747c397af03c04"
+other = "Verwenden Sie ein Sprachkürzel, z. B. en oder fr-CA."
+
+["outcome.interrupted"]
+hash = "sha256-cf5935967def85549be7676520b8b483f51decabb1f293f44c1d019e5536b4f8"
+other = "Durch Ctrl-C gestoppt. Abgeschlossene Arbeit bleibt erhalten."
+
+["outcome.terminated"]
+hash = "sha256-211a84e3cfffd04005e2c20faab7ff28feed628a8b9b8245f12ddc3becfc9b77"
+other = "Durch SIGTERM gestoppt. Abgeschlossene Arbeit bleibt erhalten."
+
+["outcome.temporary"]
+hash = "sha256-150c22fbfe9398bc71c5df20dc109cbbbe20ef246f73526527fbba5c7705c707"
+other = "Ein Teil der Arbeit ist aus einem vorübergehenden Grund fehlgeschlagen."
+
+["outcome.temporary_hint"]
+hash = "sha256-a91495d4fc799623d1feb5177d2c896a768a8810284ed58d8621bf929f96a08b"
+other = "Führen Sie denselben Befehl erneut aus."
+
+["outcome.runtime"]
+hash = "sha256-4b68cbb058d766a92155b4f744bff9d498a83707e45442bad0a5db153aace275"
+other = "Ein Teil der Arbeit ist fehlgeschlagen; eine erneute Ausführung könnte abgeschlossene Arbeit wiederholen."
+
+["outcome.check_hint"]
+hash = "sha256-704e7adef7aa9b90c426b20f7f03b3d9bc762f86fede3857105b6b29db9927b5"
+other = "Prüfen Sie die Ergebnisse, bevor Sie erneut etwas ausführen."
+
+["output.write_failed"]
+hash = "sha256-2b31ae04eda41c93191b12eaa30853fa07a64ac00f246f00370001709a538430"
+other = "Die Ausgabe konnte nicht geschrieben werden."
+
+["output.write_failed_hint"]
+hash = "sha256-8d8321d4a130142120e8db984744b5946e790e82fce639b8060b1786f45ce13e"
+other = "Prüfen Sie die Datei oder Pipe, die die Ausgabe empfängt, z. B. den freien Speicherplatz."
+
+["duration.milliseconds"]
+hash = "sha256-50c1ab1aaf0d191904fa0e2efd4d1ccd316150675955911434a925c5cc19434b"
+one = "{{.N}} ms"
+other = "{{.N}} ms"
+
+["duration.seconds"]
+hash = "sha256-ad092d147c714a2c7b9bd782d7530b7536655101f8e4e6d3ff6b01990fbdeadc"
+one = "{{.N}} s"
+other = "{{.N}} s"
+
+["duration.minutes"]
+hash = "sha256-9f48890f76f2592fd984536740b2dd779c04f80d1721efd49c4fbb3e613934d2"
+one = "{{.N}} min"
+other = "{{.N}} min"
+
+["duration.hours"]
+hash = "sha256-a005a4bcdd47da123d152f06dc20c8cf1b86c1624d5b77955b4411a3a8629506"
+one = "{{.N}} h"
+other = "{{.N}} h"
+
+["size.bytes"]
+hash = "sha256-70e24f2d7162e1e27f05c05e4c129548fc89be93513719f5d6effd54714a1ea0"
+one = "{{.N}} B"
+other = "{{.N}} B"
+
+["size.kilobytes"]
+hash = "sha256-2d4c587fc448da3e820676b4a1a6880c7ec500fcecc51dac69fc7c7d0fa8efaf"
+one = "{{.N}} kB"
+other = "{{.N}} kB"
+
+["size.megabytes"]
+hash = "sha256-efdb123e3f79223f2a331b542e31ce4fc2383182e666456f31c6985080c11776"
+one = "{{.N}} MB"
+other = "{{.N}} MB"
+
+["size.gigabytes"]
+hash = "sha256-08d47bbbf77b37705cf09a7aa946bc1d4a4dd239945987a7d3bcafafd7542eed"
+one = "{{.N}} GB"
+other = "{{.N}} GB"
+
+["size.terabytes"]
+hash = "sha256-d2a37d026de3b6997c6058686f25d55aafcc924386cebfce271a8b81e1efaf99"
+one = "{{.N}} TB"
+other = "{{.N}} TB"
+
+["help.effects"]
+hash = "sha256-668c86fb0788558099a2f59d364ad72db75e82cc4c7ebffcb2386010f4bf3002"
+other = "Effekte: {{.Effects}}."
+
+["help.effects_dry_run"]
+hash = "sha256-2ae9c87d29021e8e0a9bb089ea73596ea4e98142c7fc97b9b46f64c92eb81181"
+other = "Effekte: {{.Effects}}. Vorschau mit {{.Flag}}."
+
+["help.effect_user_writes"]
+hash = "sha256-ea4145554e8a229ea9f38c47865247ac520d15fac2c5f5283dc417091f17ba0d"
+other = "ändert Ihre Dateien"
+
+["help.effect_network"]
+hash = "sha256-8a39972d2cb56b2c0f15e0bca2760900b1118431f44b226ea509b8b242462b65"
+other = "nutzt das Netzwerk"
+
+["help.effect_paid"]
+hash = "sha256-851bb744bafd2cb4e74e4fe1736cfc3796b885b4e24b40c0febd83c9cdc460e5"
+other = "kann Kosten verursachen"
+
+["help.effect_separator"]
+hash = "sha256-3fd4cbd7eb83d570c3216585c789dad4d698d25adc2c6e7897ff68f47e2ff54b"
+other = ", "
+
+["help.usage"]
+hash = "sha256-e787f1a40efe291b6ab3d9c16725f1ef53e56371dda0a24b8b9f7fbd60690b1d"
+other = "AUFRUF"
+
+["help.commands"]
+hash = "sha256-6cc4fc1c020927b5e6203302d61f61c118500c79d37c390236036f884edcfbfd"
+other = "BEFEHLE"
+
+["help.flags"]
+hash = "sha256-e8376b456e2f9b3d9058ba23eb8a73957277960e06ad54302fd73aa1d85dc4ee"
+other = "OPTIONEN"
+
+["help.global_flags"]
+hash = "sha256-1f44f3ca02741ba0eac89aea4761187d83d6172bd95be159675051e229e11053"
+other = "GLOBALE OPTIONEN"
+
+["help.examples"]
+hash = "sha256-da1adc493663793de76e9b0afd724823b9fe048a49034799711f55a99bd6b684"
+other = "BEISPIELE"
+
+["error.label"]
+hash = "sha256-0fec8419b5e3fe938ff848b92a9dc69992f67f5f29f4931e04d02c3e2f9f5ca4"
+other = "Fehler[{{.Code}}]:"
+
+["warning.label"]
+hash = "sha256-b5f7c770447807874ee9e886ef17375c5c90fd85635d8fff5c99a8895a334003"
+other = "Warnung[{{.Code}}]:"
+
+["error.hint"]
+hash = "sha256-1cdf01b59f43e019512ec65af7699d9d31ae0d110c971b3f531329eca25b6018"
+other = "Hinweis:"
+
+["outcome.extension_broken"]
+hash = "sha256-2f4a09e2d0cfa161d946cd57b0307adffa307f7273ba1ad750d6f269a32192a5"
+other = "Dieser Anbieter stimmt nicht mit seinem eigenen Manifest überein."
+
+["outcome.extension_broken_hint"]
+hash = "sha256-363f379915cbf1f9e089e53968238a0407b938161e955a83e01c630462e17b7e"
+other = "Melden Sie das Problem der Autorin oder dem Autor des Anbieters mit den Details aus --verbose."
+
+["form.key_enter"]
+hash = "sha256-3f2578923b658200bae31d35dfba5114774ae7c73cb1140e392641467b85d81f"
+other = "Enter"
+
+["form.submit"]
+hash = "sha256-da1bebc82e7163e12e4377c77199ee15eb6f44926e0022391d8f5727c55e62e4"
+other = "absenden"
+
+["form.up"]
+hash = "sha256-6ce41e34f2760864e925cfae7a2e6c3325e559f8305d005293d5d12f664f8557"
+other = "hoch"
+
+["form.down"]
+hash = "sha256-6865e7c52d4c7f32224e9a89a0b395be9939297f962f462ba0d3cddd5e9317f3"
+other = "runter"
+
+["form.filter"]
+hash = "sha256-df7aaf66f9b646de7cb3228c5b722caba92c0e339efefaaaa2b54946ae73076e"
+other = "filtern"
+
+["form.key_esc"]
+hash = "sha256-bb3730979645b8527dbec59453c61703e9a16ab23cba0c840dfc929ea25808b0"
+other = "Esc"
+
+["form.set_filter"]
+hash = "sha256-ddd0dd8a4062b176b738bb783b62a4982c019a7182e638a54d1700de3e59e1ef"
+other = "Filter setzen"
+
+["form.clear_filter"]
+hash = "sha256-628424f2f71411b9e85745addbee071a42ef21044ce960b0aee5d8277a2c7287"
+other = "Filter löschen"
+
+["form.complete"]
+hash = "sha256-b674dfffc5694fbcbf00b7ee29ef2f24de463c82635543900a039dde8b118598"
+other = "vervollständigen"
+
+["form.number"]
+hash = "sha256-c2e4fe18d6a49a5ed80458e5a2fc786b02801aec70622784810d8309112bd05a"
+one = "Geben Sie eine Zahl von 1 bis {{.Count}} ein:"
+other = "Geben Sie eine Zahl von 1 bis {{.Count}} ein:"
+
+["form.group_title"]
+hash = "sha256-92d12d431e423c6921d750b67df8be37c778a5e8404f378985c0ac8283658d74"
+other = "Option auswählen"
+
+["form.next_time"]
+hash = "sha256-b92ec976ad3a84733940cc92e3efe3d510b2778e9ac9a83ba118342eaaf6b4e2"
+other = "Nächstes Mal:"
+
+["confirm.choices"]
+hash = "sha256-01a9e56b4f42de6c89308601162dc68329da0d9ee214ab6840c922d5b73f5685"
+other = "[j/N]"
+
+["confirm.yes"]
+hash = "sha256-c375c03508da0e5fab53214831d26aa2c828f39305edddede15703f0b0514634"
+other = "j, ja"
+
+["confirm.overwrite"]
+hash = "sha256-acc2db9c4a15c7f6324fe1b38459ed7063932b4b09739842beb5c61da508b898"
+other = "Vorhandene Datei {{.Path}} ersetzen?"
+
+["confirm.output"]
+hash = "sha256-1bc177d188cf18dea1b80a1809b50cb49131a12bb6705dd4393095a96de7b961"
+other = "Ausgabe"
+
+["confirm.required"]
+hash = "sha256-34df39dcc9b1cf2fb162fa93ac51e72fdbd4879e58e847b03f53ed60081a9a94"
+other = "Die Ausgabedatei {{.Path}} existiert bereits."
+
+["confirm.declined"]
+hash = "sha256-61c01c3aeb4ef22ac0af4b74b66789830fc89410feb0844e6c6b39574c4dcf12"
+other = "Ersetzen abgebrochen."
+
+["confirm.hint"]
+hash = "sha256-bac72b1ae64654d8eb70261268cc859233311879f55c5dd638b6b3f99cebbe04"
+other = "Übergeben Sie --force, um die Datei zu ersetzen, oder wählen Sie einen anderen Ausgabepfad."
+
+["key.not_granted"]
+hash = "sha256-6896283d95eee9accd7a7b14165bdda01d9b06f4caf4718e01b5b5347c154a45"
+other = "Der Schlüssel für {{.Service}} ist für {{.Domain}} nicht freigegeben."
+
+["key.missing"]
+hash = "sha256-dcab30932ababf7979203f0fa7d02b3844f4f9b1506c36cc981f33756d9feb48"
+other = "Kein Schlüssel für {{.Service}} in {{.Variable}} oder im Schlüsselbund."
+
+["key.unavailable"]
+hash = "sha256-5243e0c9c65b2564ba1a23b9a202debf78eb57cf6fd01b378cc980afc2776ea3"
+other = "Der Schlüsselbund antwortet nicht und {{.Variable}} ist leer."
+
+["key.unavailable_hint"]
+hash = "sha256-6524d24f2182f6b559eb97f6b2bc6bbe75ba5c041256d46fb1af28d9aeb28f71"
+other = "Exportieren Sie {{.Variable}} oder entsperren Sie den Schlüsselbund."
+
+["key.undeclared"]
+hash = "sha256-f225e1203c3ab4bb7b04db30900de3ae880f94d7e7d65536bd585290a8cc4a6c"
+other = "Der Befehl {{.Path}} fordert den Schlüssel für {{.Service}} an, der nicht in requires.keys deklariert ist."
+
+["wrap.undeclared"]
+hash = "sha256-6cb551fad55c7abb9ee0cdf41f69bea5b7971cd76e30960bbb6ff193fb31cc1a"
+other = "Der Befehl {{.Path}} führt {{.Name}} aus, was nicht in requires.bins deklariert ist."
+
+["wrap.missing"]
+hash = "sha256-8113ed74a9f17eb74152a49888b7fdec569415c7ca359d6171783f06e436f3fa"
+other = "{{.Name}} ist nicht installiert."
+
+["wrap.too_old"]
+hash = "sha256-d2b88e333227fb13e143ed5abaab6ce0d2c3f3fa62183d63d8e8eb16090d720f"
+other = "{{.Name}} {{.Found}} ist älter als {{.Version}}."
+
+["wrap.probe_failed"]
+hash = "sha256-fcf6f7f01890042e4d5b0ddf15aeebdb9126a5bc2925f6316b0ba06af6b71542"
+other = "{{.Probe}} wurde mit Exit-Code {{.Exit}} beendet; die Version ist unbekannt."
+
+["wrap.no_version"]
+hash = "sha256-6dec5ff773248b0bedc12d6a5cd1c93d551fc368b66d3a5758aa43ea70404b56"
+other = "{{.Probe}} hat keine Version ausgegeben."
+
+["wrap.probe_timeout"]
+hash = "sha256-990d2df261fb0044be13b61e268d5d959733c28a8b0a492c599f0d0ee0ab3312"
+other = "{{.Probe}} hat die Version nicht rechtzeitig ausgegeben."
+
+["wrap.probe_timeout_hint"]
+hash = "sha256-b9e3e0fe20f8a21db96d70bb4961fa9a42f95555d989ca12dd60bb3f17fd13b8"
+other = "Prüfen Sie, ob {{.Probe}} eine Version ausgibt und sich beendet."
+
+["wrap.install"]
+hash = "sha256-1121bcad6f65f650249feb66caad1a9a23fc0f13d2503f171382e5be9a77724a"
+other = "Installieren Sie {{.Name}}."
+
+["wrap.start_failed"]
+hash = "sha256-b324308400fd1f3bcfd8cfa8821fdd9899f0acf359a455306fe8a4dc9a9f0385"
+other = "{{.Name}} konnte nicht gestartet werden."
+
+["wrap.timeout"]
+hash = "sha256-9d81afceae3dc7b94776d4a977f0b00f14e421bcaca115d4170c56adc42c2702"
+other = "{{.Name}} wurde nicht innerhalb von {{.Timeout}} beendet und daher gestoppt."
+
+["wrap.output_over"]
+hash = "sha256-39f7697b768323a3c03d961860d4e17c52af542ae9c2c3f396078a6504560fca"
+other = "{{.Name}} hat mehr als {{.Limit}} Ausgabe erzeugt."
+
+["wrap.failed"]
+hash = "sha256-b3c47ee06323f46ace04ec066fce06f87d4f34b926c5906d7c902ceb5053ce67"
+other = "{{.Name}} ist mit Exit-Code {{.Exit}} fehlgeschlagen."
+
+["wrap.malformed"]
+hash = "sha256-2ed3e074dc1dd5925e29e0e0331597a1918909004913dcf1631a180a8a04ef7e"
+other = "{{.Name}} lieferte eine Ausgabe, die dieser Befehl nicht lesen kann."
+
+["wrap.start_failed_input"]
+hash = "sha256-5e2ca9686256cb0d0071b47e0cb96fcdf896c34245c7be15e2e6cf0f2bcb1b96"
+other = "{{.Name}} konnte für {{.Input}} nicht gestartet werden."
+
+["wrap.timeout_input"]
+hash = "sha256-e5964b5fbb67a4db792d62ffb87b9845c684d4ba011ce1af39ddeddff7b8e8d7"
+other = "{{.Name}} hat die Arbeit an {{.Input}} nicht innerhalb von {{.Timeout}} beendet und wurde gestoppt."
+
+["wrap.output_over_input"]
+hash = "sha256-f95789dfcce9a431a952eac36f8310885807cec6b035711e68dd6322022c046e"
+other = "{{.Name}} hat für {{.Input}} mehr als {{.Limit}} Ausgabe erzeugt."
+
+["wrap.failed_input"]
+hash = "sha256-44a324add60769785e599fa6ab913bd0829093975a63f87de5120310d9c577b2"
+other = "{{.Name}} ist bei {{.Input}} mit Exit-Code {{.Exit}} fehlgeschlagen."
+
+["wrap.malformed_input"]
+hash = "sha256-7e7454f9dd5e96c024452b09fbc3c4362287d111c320b98d706057410272d6f3"
+other = "{{.Name}} lieferte für {{.Input}} eine Ausgabe, die dieser Befehl nicht lesen kann."
+
+["wrap.interrupted"]
+hash = "sha256-03e627852b438827af27b2c0841289f2dac94c1c5b71551fff5691e9a6e94388"
+other = "Während der Arbeit an {{.Input}} durch Ctrl-C gestoppt. Abgeschlossene Arbeit bleibt erhalten."
+
+["wrap.terminated"]
+hash = "sha256-01dc0494dae031f632340110ad39737aecbe7b0286069a353df2e1b64f0d30fa"
+other = "Während der Arbeit an {{.Input}} durch SIGTERM gestoppt. Abgeschlossene Arbeit bleibt erhalten."
+
+["provider.pending_link"]
+hash = "sha256-3747add4b84ab83dbceb71779b78ad9a3ba82b035f9716f1b64ab5ec12f759ae"
+other = "Die Veröffentlichung erfordert das Erstellen des Ziels, ohne eine vorhandene Datei zu ersetzen."
+
+["provider.pending_rename"]
+hash = "sha256-2a18c1b867e4ccb24200e6736b32e2f15aadde06b823d155d3a9517c0ae523af"
+other = "Die Veröffentlichung erfordert das atomare Ersetzen des freigegebenen Ziels."
+
+["provider.missing_handler"]
+hash = "sha256-8d87a3200a8af4eb9d3ef5da8d39a6c34ef265f2015999e473b75936fcaf9892"
+other = "Der Befehl „{{.Path}}“ ist ausführbar, hat aber keinen Handler."
+
+["provider.orphan_handler"]
+hash = "sha256-c6ddd1219ab682b99bbbfc276589258f70a5b971e6e791a999a19b20bdb5aeca"
+other = "Der Handler „{{.Path}}“ hat keinen ausführbaren Befehl."
+
+["provider.catalogs_failed"]
+hash = "sha256-3e58303ebca093fb12a70851f44dbb9aa6e80e1274863ff526a0dce1f30b20f7"
+other = "Kataloge konnten nicht geladen werden: {{.Detail}}."
+
+["worker.missing"]
+hash = "sha256-79c08e6a055a674228dc0382a8d722031764fd7b056d2791ff6e53f1d18a3631"
+other = "Dieser Anbieter bettet keinen Worker namens {{.Name}} ein."
+
+["worker.extract_failed"]
+hash = "sha256-9e550e9efd9a9ba895d9e98508ebe0d6da8db261150367cdbc57a08438e4ebd2"
+other = "Der Worker {{.Name}} konnte nicht in einen temporären Ordner geschrieben werden."
+
+["worker.extract_failed_hint"]
+hash = "sha256-d2d3ce685ef880fc5a800d50b2a2c40da49d70f9577a2f255d6e7bb8adb5d4f1"
+other = "Geben Sie Speicherplatz frei oder setzen Sie TMPDIR auf einen beschreibbaren Ordner."
+
+["extensiontest.code_missing"]
+hash = "sha256-62536e773cef0f2d033dd37e4a3b5244532a079928520644b4d3b9298272da96"
+other = "manifest.toml:{{.Position}}: {{.Kind}} {{.Code}} wurde für `ncly {{.Path}}` im Modus {{.Mode}} nie beobachtet. Behebung: Fügen Sie ein JSON-Szenario hinzu, das {{.Code}} im Modus {{.Mode}} beobachtet. Korrigieren Sie andernfalls commands oder modes oder geben Sie unter untested eine Begründung mit Issue-URL an."
+
+["extensiontest.code_untested"]
+hash = "sha256-c396b63e5da90eaf29fd1d31d8310f1f6003d1e8f758e9f156ba666d549e76b5"
+other = "manifest.toml:{{.Position}}: {{.Kind}} {{.Code}} ungeprüft (commands={{.Commands}}; modes={{.Modes}}): {{.Reason}}"

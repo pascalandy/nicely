@@ -84,7 +84,7 @@ Required CLDR forms: `one`, `other`. German has no `many` form.
 | record | `Aufzeichnung` | Distinct from log (`Protokoll`) |
 | lock | `Sperre` | |
 | timeout | `Zeitlimit` | |
-| exit code | `Exit-Code` | Or `Rückgabecode`; stay consistent |
+| exit code | `Exit-Code` | Preferred over `Rückgabecode` |
 | input | `Eingabe` | File: `Eingabedatei` |
 | output | `Ausgabe` | File: `Ausgabedatei` |
 | regular file | `reguläre Datei` | |
@@ -101,7 +101,7 @@ Required CLDR forms: `one`, `other`. German has no `many` form.
 | compression level | `Kompressionsstufe` | |
 | lossless | `verlustfrei` | |
 | container | `Container` | Cognate; use `Same as English:` if standalone |
-| stream | `Stream` | Or `Datenstrom`; stay consistent |
+| stream | `Stream` | Preferred over `Datenstrom` |
 | track | `Spur` | Audio, video, or subtitle track |
 | frame | `Einzelbild` | Video frame; use `Frame` for Zstd/FLAC frames |
 | frame rate | `Bildrate` | |
@@ -109,8 +109,8 @@ Required CLDR forms: `one`, `other`. German has no `many` form.
 | subtitle | `Untertitel` | Invariant plural |
 | chapter | `Kapitel` | Invariant plural |
 | codec | `Codec` | Masculine; cognate |
-| encoder | `Encoder` | Or `Kodierer`; stay consistent |
-| decoder | `Decoder` | Or `Dekodierer`; stay consistent |
+| encoder | `Encoder` | Preferred over `Kodierer` |
+| decoder | `Decoder` | Preferred over `Dekodierer` |
 | bitrate | `Bitrate` | Cognate; feminine `die Bitrate` |
 | preset | `Voreinstellung` | Distinct from `Standardwert` |
 | filter | `Filter` | Masculine; cognate |
@@ -120,3 +120,46 @@ Required CLDR forms: `one`, `other`. German has no `many` form.
 | sidecar | `Begleitdatei` | Sibling subtitle or metadata file |
 | transcript | `Transkript` | |
 | page | `Seite` | |
+
+### Additional terms
+
+Recurring terms settled across core and providers:
+
+| English | `de` | Note |
+|---|---|---|
+| service | `Dienst` | |
+| item | `Element` | Heading: `ELEMENTE` |
+| state folder | `Zustandsordner` | |
+| component | `Komponente` | |
+| capability | `Fähigkeit` | Distinct from `Skill` |
+| completion | `Vervollständigung` | Shell completion |
+| endpoint | `Endpunkt` | |
+| report | `Bericht` | |
+| pass (check) | `OK` | Encoding pass: `Durchgang` |
+| warn (check) | `Warnung` | |
+| fail (check) | `Fehler` | |
+| pending | `ausstehend` | Pending line prefix |
+| batch | `Stapelverarbeitung` | |
+| worker | `Worker` | Background worker |
+| handler | `Handler` | Protocol or event handler |
+| frontmatter | `Frontmatter` | Markdown metadata block |
+| timeline | `Zeitleiste` | |
+| queue | `Warteschlange` | |
+| clip | `Clip` | Video or timeline clip |
+| layer | `Ebene` | |
+| transition | `Übergang` | |
+| crop | `Zuschnitt` | Verb: `zuschneiden` |
+| aspect ratio | `Seitenverhältnis` | |
+| pixel format | `Pixelformat` | |
+| bit depth | `Bittiefe` | |
+| filtergraph | `Filtergraph` | |
+| dictionary | `Wörterbuch` | Zstandard compression dictionary |
+| tune | `Feinabstimmung` | Codec tuning option |
+| annotation | `Anmerkung` | PDF annotation |
+| form | `Formular` | PDF form |
+| cross-reference | `Querverweis` | PDF xref table |
+| linearization | `Linearisierung` | Fast web view for PDF |
+| keyframe | `Keyframe` | |
+| playlist | `Wiedergabeliste` | |
+| muxer / demuxer | `Muxer` / `Demuxer` | |
+| refiner | `Refiner` | Subliminal subtitle refiner |
