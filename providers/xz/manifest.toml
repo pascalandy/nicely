@@ -1,0 +1,181 @@
+format_version = 1
+contract_version = 1
+domain = "xz"
+
+[programs.xz]
+version = "5.8.4"
+install = { brew = ["brew", "install", "xz"], pacman = ["sudo", "pacman", "-S", "xz"] }
+
+[[errors]]
+code = "XZ_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "XZ_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "XZ_INVALID_ARCHIVE"
+exit = 2
+commands = ["xz decompress", "xz test", "xz list"]
+modes = ["run"]
+
+[[errors]]
+code = "XZ_EMPTY_OUTPUT"
+exit = 2
+commands = ["xz decompress"]
+modes = ["run"]
+
+[[errors]]
+code = "XZ_OUTPUT_CONFLICT"
+exit = 1
+commands = ["xz compress", "xz decompress"]
+modes = ["run"]
+
+[[commands]]
+path = "xz"
+summary = "xz.summary"
+examples = [
+  "ncly xz compress notes.txt notes.txt.xz --dry-run",
+  "ncly xz decompress notes.txt.xz notes.txt --dry-run",
+  "ncly xz test notes.txt.xz",
+  "ncly xz list notes.txt.xz",
+]
+
+[[commands]]
+path = "xz compress"
+summary = "xz.command.compress"
+examples = [
+  "ncly xz compress notes.txt notes.txt.xz --dry-run",
+  "ncly xz compress notes.txt notes.txt.xz --level 9 --extreme --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xz"] }
+args = [
+  { name = "input", required = true, summary = "xz.arg.input" },
+  { name = "output", required = true, summary = "xz.arg.output" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 6, summary = "xz.flag.level" },
+  { name = "extreme", shorthand = "e", summary = "xz.flag.extreme" },
+  { name = "force", shorthand = "f", summary = "xz.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "level", "extreme"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+level = { type = "integer", minimum = 0, maximum = 9 }
+extreme = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "level", "extreme", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+level = { type = "integer", minimum = 0, maximum = 9 }
+extreme = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "xz decompress"
+summary = "xz.command.decompress"
+examples = [
+  "ncly xz decompress notes.txt.xz notes.txt --dry-run",
+  "ncly xz decompress notes.txt.xz notes.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xz"] }
+args = [
+  { name = "input", required = true, summary = "xz.arg.archive" },
+  { name = "output", required = true, summary = "xz.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xz.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "xz test"
+summary = "xz.command.test"
+examples = [
+  "ncly xz test notes.txt.xz",
+  "ncly xz test notes.txt.xz --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xz"] }
+args = [
+  { name = "input", required = true, summary = "xz.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "xz list"
+summary = "xz.command.list"
+examples = [
+  "ncly xz list notes.txt.xz",
+  "ncly xz list notes.txt.xz --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xz"] }
+args = [
+  { name = "input", required = true, summary = "xz.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "streams", "blocks", "compressed_bytes", "uncompressed_bytes", "check"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+streams = { type = "integer", minimum = 1 }
+blocks = { type = "integer", minimum = 0 }
+compressed_bytes = { type = "integer", minimum = 0 }
+uncompressed_bytes = { type = "integer", minimum = 0 }
+check = { type = "string" }

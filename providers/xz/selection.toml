@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "172ed4c9ce19fada24e815e8a4e4552119f4af4fba56be1f600baa7a86c52a74"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["compress", "decompress", "test", "list"]

@@ -1,0 +1,133 @@
+# English catalog for ncly xz.
+
+["xz.summary"]
+description = "One-line summary of the xz provider"
+other = "Compress, decompress, verify, and inspect local XZ archives"
+
+["xz.command.compress"]
+description = "Summary of xz compress"
+other = "Compress one local file into an XZ archive without changing the input"
+
+["xz.command.decompress"]
+description = "Summary of xz decompress"
+other = "Decompress one local XZ archive without changing the input"
+
+["xz.command.test"]
+description = "Summary of xz test"
+other = "Verify the integrity of a local XZ archive"
+
+["xz.command.list"]
+description = "Summary of xz list"
+other = "Show stream, block, and exact byte counts of a local XZ archive"
+
+["xz.arg.input"]
+description = "Summary of input positional argument"
+other = "Path to the local regular file to read"
+
+["xz.arg.archive"]
+description = "Summary of archive positional argument"
+other = "Path to the local XZ archive"
+
+["xz.arg.output"]
+description = "Summary of output positional argument"
+other = "Path for the new or replaced local output file"
+
+["xz.flag.level"]
+description = "Summary of --level"
+other = "Compression preset from 0 (fastest) to 9 (smallest)"
+
+["xz.flag.extreme"]
+description = "Summary of --extreme"
+other = "Spend more CPU time to improve compression ratio"
+
+["xz.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["xz.text.compress_done"]
+description = "Human output after compressing a file"
+other = "Compressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["xz.text.compress_dry_run"]
+description = "Human output for compress dry run"
+other = "Planned compression of {{.Input}} to {{.Output}}."
+
+["xz.text.decompress_done"]
+description = "Human output after decompressing a file"
+other = "Decompressed {{.Input}} to {{.Output}} ({{.Size}})."
+
+["xz.text.decompress_dry_run"]
+description = "Human output for decompress dry run"
+other = "Planned decompression of {{.Input}} to {{.Output}}."
+
+["xz.text.test_ok"]
+description = "Human output when archive integrity check passes"
+other = "Verified XZ archive {{.Input}}."
+
+["xz.text.list_ok"]
+description = "Human output for xz list"
+other = "{{.Input}}: {{.Streams}} stream(s), {{.Blocks}} block(s), {{.Compressed}} compressed, {{.Uncompressed}} uncompressed ({{.Check}})."
+
+["xz.error.file_not_found"]
+description = "Error when input file does not exist"
+other = "File not found: {{.Path}}."
+
+["xz.hint.file_not_found"]
+description = "Hint when input file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["xz.error.permission_denied"]
+description = "Error when file cannot be accessed due to permissions"
+other = "Permission denied for {{.Path}}."
+
+["xz.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check file and directory permissions before retrying."
+
+["xz.error.invalid_archive"]
+description = "Error when input is not a valid XZ archive"
+other = "Invalid or corrupted XZ archive: {{.Path}}."
+
+["xz.hint.invalid_archive"]
+description = "Hint for invalid XZ archive"
+other = "Supply a complete, valid XZ (.xz) file."
+
+["xz.error.empty_output"]
+description = "Error when an XZ archive decompresses to zero bytes"
+other = "Archive {{.Path}} decompresses to an empty file, which ncly xz cannot publish."
+
+["xz.hint.empty_output"]
+description = "Hint for empty decompressed output"
+other = "Pass a non-empty archive, or extract zero-byte archives directly with xz -d -c."
+
+["xz.error.output_conflict"]
+description = "Error when authorized destination changed concurrently during publication"
+other = "Destination {{.Path}} changed during publication."
+
+["xz.hint.output_conflict"]
+description = "Hint for concurrent destination change"
+other = "Inspect the destination file and retry when no other writer is active."
+
+["xz.error.usage"]
+description = "Generic usage error message"
+other = "Invalid arguments: {{.Detail}}."
+
+["xz.hint.level"]
+description = "Hint for out-of-range --level"
+other = "Pass an integer compression preset between 0 and 9."
+
+["xz.hint.input"]
+description = "Hint for invalid input path"
+other = "Pass an existing regular local file path."
+
+["xz.hint.output"]
+description = "Hint for invalid output path"
+other = "Pass a regular destination path distinct from the input inside an existing directory."
+
+["xz.error.runtime"]
+description = "Generic runtime error"
+other = "xz failed to complete the operation."
+
+["xz.hint.runtime"]
+description = "Generic runtime hint"
+other = "Check the input file, destination directory, and available disk space."

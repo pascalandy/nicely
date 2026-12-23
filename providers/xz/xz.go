@@ -1,0 +1,202 @@
+// Package xz provides bounded local XZ archive commands through Nicely.
+package xz
+
+import (
+	"context"
+	"embed"
+	"errors"
+	"strconv"
+
+	"github.com/pascalandy/nicely/providers/xz/client"
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/provider"
+)
+
+//go:embed manifest.toml
+var manifest []byte
+
+//go:embed locales/*.toml
+var locales embed.FS
+
+//go:embed skill
+var skill embed.FS
+
+// Provider registers the xz commands and their catalogs.
+var Provider = provider.Provider{
+	Manifest: manifest,
+	Locales:  locales,
+	Skill:    skill,
+	Handlers: map[string]provider.Handler{
+		"xz compress":   handleCompress,
+		"xz decompress": handleDecompress,
+		"xz test":       handleTest,
+		"xz list":       handleList,
+	},
+}
+
+type fields = map[string]any
+
+func newClient() client.Client { return client.Client{Manifest: manifest} }
+
+func mapError(call provider.Call, err error) contract.Outcome {
+	var wrapped *client.WrapOutcomeError
+	if errors.As(err, &wrapped) {
+		return wrapped.Outcome
+	}
+	var notFound *client.FileNotFoundError
+	if errors.As(err, &notFound) {
+		return provider.Fail(call, client.CodeFileNotFound, "xz.error.file_not_found", "xz.hint.file_not_found", fields{"Path": provider.Display(notFound.Path)})
+	}
+	var perm *client.PermissionDeniedError
+	if errors.As(err, &perm) {
+		return provider.Fail(call, client.CodePermissionDenied, "xz.error.permission_denied", "xz.hint.permission_denied", fields{"Path": provider.Display(perm.Path)})
+	}
+	var invalid *client.InvalidArchiveError
+	if errors.As(err, &invalid) {
+		return provider.Fail(call, client.CodeInvalidArchive, "xz.error.invalid_archive", "xz.hint.invalid_archive", fields{"Path": provider.Display(invalid.Path)})
+	}
+	var empty *client.EmptyOutputError
+	if errors.As(err, &empty) {
+		return provider.Fail(call, client.CodeEmptyOutput, "xz.error.empty_output", "xz.hint.empty_output", fields{"Path": provider.Display(empty.Path)})
+	}
+	var overwrite *client.OverwriteRequiredError
+	if errors.As(err, &overwrite) {
+		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})
+	}
+	var conflict *client.OutputConflictError
+	if errors.As(err, &conflict) {
+		return provider.Fail(call, client.CodeOutputConflict, "xz.error.output_conflict", "xz.hint.output_conflict", fields{"Path": provider.Display(conflict.Path)})
+	}
+	var usage *client.UsageError
+	if errors.As(err, &usage) {
+		hint := "xz.hint.input"
+		if usage.HintKey != "" {
+			hint = "xz.hint." + usage.HintKey
+		}
+		return provider.Fail(call, contract.UsageInvalid, "xz.error.usage", hint, fields{"Detail": i18n.Clip(usage.Detail)})
+	}
+	return provider.Fail(call, contract.Runtime, "xz.error.runtime", "xz.hint.runtime", nil)
+}
+
+func parseLevel(call provider.Call) (int, error) {
+	raw, ok := call.Flags["level"]
+	if !ok || raw == "" {
+		return 6, nil
+	}
+	n, err := strconv.Atoi(raw)
+	if err != nil || n < 0 || n > 9 {
+		return 0, &client.UsageError{HintKey: "level", Detail: "invalid --level value"}
+	}
+	return n, nil
+}
+
+func argAt(args []string, i int) string {
+	if i < 0 || i >= len(args) {
+		return ""
+	}
+	return args[i]
+}
+
+func handleCompress(ctx context.Context, call provider.Call) contract.Outcome {
+	level, err := parseLevel(call)
+	if err != nil {
+		return mapError(call, err)
+	}
+	dryRun := call.Flags["dry-run"] == "true"
+	req := client.CompressRequest{
+		Input: argAt(call.Args, 0), Output: argAt(call.Args, 1),
+		Level: level, Extreme: call.Flags["extreme"] == "true",
+		Force: call.Flags["force"] == "true", DryRun: dryRun,
+	}
+	c := newClient()
+	res, err := c.Compress(ctx, call, req)
+	var overwrite *client.OverwriteRequiredError
+	if errors.As(err, &overwrite) && !dryRun && !req.Force {
+		confirmed, denied := provider.ConfirmOverwrite(ctx, call, req.Output)
+		if !confirmed {
+			return denied
+		}
+		req.Force = true
+		res, err = c.Compress(ctx, call, req)
+	}
+	if err != nil {
+		return mapError(call, err)
+	}
+	if dryRun {
+		provider.PrintLine(call, call.Printer.T("xz.text.compress_dry_run", fields{"Input": provider.Display(res.Input), "Output": provider.Display(res.Output)}))
+		return contract.Outcome{Data: fields{
+			"dry_run": true, "input": res.Input, "output": res.Output,
+			"overwrite": res.Overwrite, "level": res.Level, "extreme": res.Extreme,
+			"pending_checks": provider.PendingWrite(call.Printer, res.Overwrite),
+		}}
+	}
+	provider.PrintLine(call, call.Printer.T("xz.text.compress_done", fields{
+		"Input": provider.Display(res.Input), "Output": provider.Display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
+	}))
+	return contract.Outcome{Data: fields{
+		"input": res.Input, "output": res.Output, "bytes_written": res.BytesWritten,
+		"level": res.Level, "extreme": res.Extreme,
+	}}
+}
+
+func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome {
+	dryRun := call.Flags["dry-run"] == "true"
+	req := client.DecompressRequest{
+		Input: argAt(call.Args, 0), Output: argAt(call.Args, 1),
+		Force: call.Flags["force"] == "true", DryRun: dryRun,
+	}
+	c := newClient()
+	res, err := c.Decompress(ctx, call, req)
+	var overwrite *client.OverwriteRequiredError
+	if errors.As(err, &overwrite) && !dryRun && !req.Force {
+		confirmed, denied := provider.ConfirmOverwrite(ctx, call, req.Output)
+		if !confirmed {
+			return denied
+		}
+		req.Force = true
+		res, err = c.Decompress(ctx, call, req)
+	}
+	if err != nil {
+		return mapError(call, err)
+	}
+	if dryRun {
+		provider.PrintLine(call, call.Printer.T("xz.text.decompress_dry_run", fields{"Input": provider.Display(res.Input), "Output": provider.Display(res.Output)}))
+		return contract.Outcome{Data: fields{
+			"dry_run": true, "input": res.Input, "output": res.Output,
+			"overwrite": res.Overwrite, "pending_checks": provider.PendingWrite(call.Printer, res.Overwrite),
+		}}
+	}
+	provider.PrintLine(call, call.Printer.T("xz.text.decompress_done", fields{
+		"Input": provider.Display(res.Input), "Output": provider.Display(res.Output), "Size": call.Printer.Size(res.BytesWritten),
+	}))
+	return contract.Outcome{Data: fields{
+		"input": res.Input, "output": res.Output, "bytes_written": res.BytesWritten,
+	}}
+}
+
+func handleTest(ctx context.Context, call provider.Call) contract.Outcome {
+	res, err := newClient().Test(ctx, call, argAt(call.Args, 0))
+	if err != nil {
+		return mapError(call, err)
+	}
+	provider.PrintLine(call, call.Printer.T("xz.text.test_ok", fields{"Input": provider.Display(res.Input)}))
+	return contract.Outcome{Data: fields{"input": res.Input, "valid": res.Valid}}
+}
+
+func handleList(ctx context.Context, call provider.Call) contract.Outcome {
+	res, err := newClient().List(ctx, call, argAt(call.Args, 0))
+	if err != nil {
+		return mapError(call, err)
+	}
+	provider.PrintLine(call, call.Printer.T("xz.text.list_ok", fields{
+		"Input": provider.Display(res.Input), "Streams": res.Streams, "Blocks": res.Blocks,
+		"Compressed": call.Printer.Size(res.CompressedBytes), "Uncompressed": call.Printer.Size(res.UncompressedBytes),
+		"Check": res.Check,
+	}))
+	return contract.Outcome{Data: fields{
+		"input": res.Input, "streams": res.Streams, "blocks": res.Blocks,
+		"compressed_bytes": res.CompressedBytes, "uncompressed_bytes": res.UncompressedBytes,
+		"check": res.Check,
+	}}
+}

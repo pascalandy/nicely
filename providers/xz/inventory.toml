@@ -1,0 +1,149 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "xz"
+executable = "xz"
+public_name = "xz"
+version = "5.8.4"
+
+[[sources]]
+id = "xz-help"
+kind = "help"
+revision = "5.8.4"
+location = "sources/xz-help.txt"
+sha256 = "8ff2554bde5ffe8012281e60289925e086de95570af5e2d2598bdd5e878535cf"
+items = [
+  "compress",
+  "compress-level",
+  "compress-extreme",
+  "decompress",
+  "test",
+  "list",
+  "show-help",
+  "show-long-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decompress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-long-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "compress"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-z", "-c"]
+target = "result"
+job = "compress"
+
+[[coverage]]
+id = "compress-level"
+source_id = "xz-help"
+kind = "flag"
+source = "xz"
+flags = ["-9"]
+target = "parameter"
+job = "compress"
+name = "level"
+assertion = "compress-level"
+
+[[coverage]]
+id = "compress-extreme"
+source_id = "xz-help"
+kind = "flag"
+source = "xz"
+flags = ["-e"]
+target = "parameter"
+job = "compress"
+name = "extreme"
+assertion = "compress-extreme"
+
+[[coverage]]
+id = "decompress"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-d", "-c"]
+target = "result"
+job = "decompress"
+
+[[coverage]]
+id = "test"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-t"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "list"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-l"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "show-help"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-long-help"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-H"]
+target = "exclusion"
+job = "show-long-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "xz-help"
+kind = "operation"
+source = "xz"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"

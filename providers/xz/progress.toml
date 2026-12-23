@@ -1,0 +1,73 @@
+format_version = 1
+contract_version = 1
+skill = "3610d1b85ee72014bb00b0eaa743c516947ace62"
+selection_sha256 = "de7d6397f474efd05bb53667e31a93bd2e8e148c7c78b7d91520d990268c0a54"
+
+[[jobs]]
+id = "compress"
+source = "xz"
+flags = ["-z", "-c"]
+class = "command"
+wave = 1
+command = "xz compress"
+status = "tested"
+tool_version = "5.8.4"
+owner = "gemini-4-neon"
+evidence = "providers/xz/live.json"
+
+[[jobs]]
+id = "decompress"
+source = "xz"
+flags = ["-d", "-c"]
+class = "command"
+wave = 1
+command = "xz decompress"
+status = "tested"
+tool_version = "5.8.4"
+owner = "gemini-4-neon"
+evidence = "providers/xz/live.json"
+
+[[jobs]]
+id = "test"
+source = "xz"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "xz test"
+status = "tested"
+tool_version = "5.8.4"
+owner = "gemini-4-neon"
+evidence = "providers/xz/live.json"
+
+[[jobs]]
+id = "list"
+source = "xz"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "xz list"
+status = "tested"
+tool_version = "5.8.4"
+owner = "gemini-4-neon"
+evidence = "providers/xz/live.json"
+
+[[jobs]]
+id = "show-help"
+source = "xz"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-long-help"
+source = "xz"
+flags = ["-H"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "xz"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

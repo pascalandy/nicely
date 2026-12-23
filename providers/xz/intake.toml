@@ -1,0 +1,65 @@
+# Intake record for XZ Utils 5.8.4.
+# Facts come from /usr/bin/xz --version, --help, pacman -Si xz, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: XZ Utils 5.8.4 ships executable xz. Arch Linux provides it via sudo pacman -S xz (core/xz 5.8.4-1) and macOS via brew install xz."
+source = "sources/xz-help.txt and pacman -Si xz"
+revision = "xz 5.8.4"
+read = "xz --version, xz --help, and pacman -Si xz"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: xz is a single-executable flag-driven CLI. Default -z -c compresses one regular file to stdout while preserving input; -d -c decompresses to stdout; -t verifies integrity; --robot --list emits stable tab-separated stream, block, compressed byte, uncompressed byte, and integrity-check columns. Upkeep flags -h, -H, and -V are out-of-scope."
+source = "sources/xz-help.txt"
+revision = "xz 5.8.4"
+read = "full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Compression parameters: presets -0 through -9 (default 6) and -e/--extreme tune compression effort. Single-file publication uses platform.FileOutput with sdk/wrap and sdk/provider helpers so sources remain intact and overwrites require --force or interactive confirmation."
+source = "sources/xz-help.txt"
+revision = "xz 5.8.4"
+read = "option list in --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and error patterns: exit 0 indicates success. Invalid, truncated, or corrupted archives exit 1 with stderr diagnostics including 'file format not recognized', 'unexpected end of input', 'compressed data is corrupt', 'too small to be a valid .xz file', 'unsupported options', and 'integrity check'. Missing files report 'no such file or directory' and unreadable paths report 'permission denied'. Unmatched failures map to RUNTIME."
+source = "isolated xz 5.8.4 experiments"
+revision = "xz 5.8.4"
+read = "observed stderr and exit codes for invalid, truncated, corrupt, and empty files"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) xz --robot --list provides machine-readable exact byte counts (sanitizing control characters and newlines in filenames to '?') and parses strictly against the exact 3-line name/file/totals schema, returning RUNTIME on drift. (2) Inherited XZ_OPT and XZ_DEFAULTS are stripped before invoking xz so environment flags such as --ignore-check or --verbose cannot bypass integrity checks or alter robot output. (3) Compress runs a lossless xz -d -c byte-for-byte round-trip against input before publication; Decompress verifies exact decoded byte count against xz --robot --list (which records exact stream totals even for streamed .xz files), verifies integrity via xz -d -c, rejects truncated exit-0 outputs before publication, and maps zero-byte outputs to XZ_EMPTY_OUTPUT (exit 2). (4) prompt, exit-lies, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "sources/xz-help.txt and isolated xz 5.8.4 experiments"
+revision = "xz 5.8.4"
+read = "LC_ALL=C xz --robot --list, -t, and compress/decompress runs"
+
+[[experiments]]
+command = "xz --version"
+result = "exit 0; stdout first line: xz (XZ Utils) 5.8.4"
+
+[[experiments]]
+command = "LC_ALL=C xz --robot --list -- <sample.txt.xz>"
+result = "exit 0; 3 tab-separated lines: name, file (streams=1 blocks=1 compressed=88 uncompressed=22 check=CRC64), totals"
+
+[[experiments]]
+command = "LC_ALL=C xz --robot --list -- <empty.txt.xz>"
+result = "exit 0; file row reports streams=1 blocks=0 compressed=32 uncompressed=0 check=CRC64"
+
+[[experiments]]
+command = "LC_ALL=C xz -t -- <invalid.xz>"
+result = "exit 1; stderr: xz: <invalid.xz>: File format not recognized"
+
+[[experiments]]
+command = "LC_ALL=C xz -t -- <truncated.xz>"
+result = "exit 1; stderr: xz: <truncated.xz>: Unexpected end of input"
+
+[[experiments]]
+command = "LC_ALL=C xz -t -- <corrupt.xz>"
+result = "exit 1; stderr: xz: <corrupt.xz>: Compressed data is corrupt"
+
+[[experiments]]
+command = "LC_ALL=C xz --robot --list -- <truncated.xz>"
+result = "exit 1; stderr: xz: <truncated.xz>: Too small to be a valid .xz file"
