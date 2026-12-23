@@ -32,7 +32,7 @@ Prefer neutral, impersonal phrasing in errors and reports, and lowercase `вы` 
 - **Colons:** Attach `:` directly to the preceding word (`ошибка[{{.Code}}]:`, `подсказка:`).
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`значение…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1 234,5` (`U+00A0` grouping, comma decimal). Use `Б`, `КБ`, `МБ`, `ГБ`, `ТБ` and `мс`, `с`, `мин`, `ч` after `U+00A0` (`1,5 МБ`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization: sentence case where English uses sentence case (`Глобальные флаги`), and all capitals where English uses all capitals (`ЗАПУСК`, `СТАТУС`, `ВХОДНЫЕ ДАННЫЕ`).
+- **Headings:** Write each heading in capitals, as `en.toml` does (`ГЛОБАЛЬНЫЕ ФЛАГИ`, `ЗАПУСК`, `СТАТУС`, `ВХОДНЫЕ ДАННЫЕ`).
 - **Case agreement around placeholders:** Russian declines nouns across six cases. Never rely on the grammatical gender or case of an unknown `{{.Path}}`, `{{.Service}}`, or `{{.Domain}}`. Place a Russian head noun before the placeholder and decline that noun (`файл {{.Path}}`, `сервис {{.Service}}`, `провайдер {{.Domain}}`).
 
 ## Confirmation
@@ -67,7 +67,7 @@ Required CLDR forms: `one`, `few`, `many`, `other`. Every plural entry in `ru.to
 | manifest | `манифест` | |
 | bundled | `встроенный` | As in `встроен в ncly` |
 | skill | `навык` | Keep `ncly skill` untranslated |
-| usage | `использование` | Heading: `Использование` |
+| usage | `использование` | Heading: `ИСПОЛЬЗОВАНИЕ` |
 | default | `по умолчанию` | Noun: `значение по умолчанию` |
 | config | `конфигурация` | |
 | shared config | `общая конфигурация` | |

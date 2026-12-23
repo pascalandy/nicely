@@ -31,7 +31,7 @@ Use infinitive instructions in hints and nominal or passive constructions in err
 - **Colons:** Attach `:` directly to the preceding word (`errore[{{.Code}}]:`, `suggerimento:`).
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`valore…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization: sentence case where English uses sentence case (`Opzioni globali`), and accented all capitals where English uses all capitals (`ESECUZIONE`, `STATO`, `COMANDO`).
+- **Headings:** Write each heading in accented capitals, as `en.toml` does (`OPZIONI GLOBALI`, `ESECUZIONE`, `STATO`, `COMANDO`).
 
 ## Confirmation
 
@@ -63,7 +63,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | manifest | `manifesto` | Or `manifest` |
 | bundled | `integrato` | As in `integrato in ncly` |
 | skill | `skill` | Distinct from `capacità` (capabilities) |
-| usage | `utilizzo` | Heading: `Utilizzo` |
+| usage | `utilizzo` | Heading: `UTILIZZO` |
 | default | `predefinito` | Phrase: `per impostazione predefinita` |
 | config | `configurazione` | |
 | shared config | `configurazione condivisa` | |

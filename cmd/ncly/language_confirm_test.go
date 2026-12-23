@@ -15,6 +15,8 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/creack/pty"
 	"golang.org/x/sys/unix"
+
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
 // TestLanguageConfirmationsInPTY proves AC-07 for every active language.
@@ -33,14 +35,27 @@ func TestLanguageConfirmationsInPTY(t *testing.T) {
 	}
 	h.installLangProviders(t, dataDir, "gzip")
 
-	langs := append([]string{"en"}, activeLanguages()...)
+	english := map[string]string{
+		"core":     loadOwnerPrinter(t, "en", "internal/cli/locales").T("auth.remove_question", map[string]any{"Service": "openai"}),
+		"provider": loadOwnerPrinter(t, "en", "sdk/i18n/locales").T("confirm.overwrite", map[string]any{"Path": provider.Display("out.gz")}),
+	}
+	langs := append([]string{"en"}, activeLanguages(t)...)
 	for _, lang := range langs {
 		t.Run(lang, func(t *testing.T) {
 			t.Parallel()
 			p := loadOwnerPrinter(t, lang, "sdk/i18n/locales")
 			choices := p.T("confirm.choices")
 			localYes := pickLocalYes(p.T("confirm.yes"))
-
+			question := map[string]string{
+				"core":     loadOwnerPrinter(t, lang, "internal/cli/locales").T("auth.remove_question", map[string]any{"Service": "openai"}),
+				"provider": p.T("confirm.overwrite", map[string]any{"Path": provider.Display("out.gz")}),
+			}
+			if lang != "en" && (localYes == "y" || localYes == "yes") {
+				t.Fatalf("confirm.yes holds no local answer: %q", p.T("confirm.yes"))
+			}
+			if lang != "en" && (question["core"] == english["core"] || question["provider"] == english["provider"]) {
+				t.Fatalf("a confirmation asks in English: %q", question)
+			}
 			answers := []struct {
 				name   string
 				reply  string
@@ -48,6 +63,7 @@ func TestLanguageConfirmationsInPTY(t *testing.T) {
 			}{
 				{name: "local_yes", reply: localYes, accept: true},
 				{name: "ascii_y", reply: "y", accept: true},
+				{name: "ascii_yes", reply: "yes", accept: true},
 				{name: "refused_word", reply: "nope", accept: false},
 			}
 
@@ -69,8 +85,8 @@ func TestLanguageConfirmationsInPTY(t *testing.T) {
 						[]string{"--lang", lang, "auth", "logout", "openai"},
 						choices, ans.reply)
 					plain := ansi.Strip(screen)
-					if !strings.Contains(plain, choices) {
-						t.Fatalf("core prompt missing choices %q:\n%s", choices, plain)
+					if !strings.Contains(plain, choices) || !strings.Contains(plain, question["core"]) {
+						t.Fatalf("core prompt missing %q or %q:\n%s", question["core"], choices, plain)
 					}
 					logBytes, err := os.ReadFile(filepath.Join(homeDir, "test-keychain.jsonl"))
 					if err != nil {
@@ -113,8 +129,8 @@ func TestLanguageConfirmationsInPTY(t *testing.T) {
 						[]string{"--lang", lang, "gzip", "compress", "in.txt", "out.gz"},
 						choices, ans.reply)
 					plain := ansi.Strip(screen)
-					if !strings.Contains(plain, choices) {
-						t.Fatalf("provider prompt missing choices %q:\n%s", choices, plain)
+					if !strings.Contains(plain, choices) || !strings.Contains(plain, question["provider"]) {
+						t.Fatalf("provider prompt missing %q or %q:\n%s", question["provider"], choices, plain)
 					}
 					gotBytes, err := os.ReadFile(outPath)
 					if err != nil {

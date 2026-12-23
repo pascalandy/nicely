@@ -19,3 +19,9 @@ It runs `run` against a real cancellable context and waits for the test's startu
 Once started, it cancels the context with `runner.SignalCause` and waits for `run` to return.
 It checks the returned verdict through `registry` and verifies that every protected path stays unchanged.
 It relies only on `os.Stat` and timers, so it behaves the same on Linux and macOS without FIFOs or socket deadlines.
+
+## ConfirmCases
+
+`providertest.ConfirmCases(t, locales)` gives the answers to test on a provider's own confirmation, in English and in each translation that the SDK ships.
+Each case holds a printer for its language, the typed answer, the choices that the question shows, and whether the answer confirms.
+`y` and `yes` confirm in every language, beside the local answers. Another word and an empty line refuse.

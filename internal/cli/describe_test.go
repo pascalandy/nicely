@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"io/fs"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -107,7 +108,11 @@ description = "Test grant."
 other = "{{.Domain}}: 許可"
 `)},
 	}
-	cats, err := i18n.Load(i18n.Locales(), coreLocalesFS(t), overlay)
+	own, err := fs.Sub(locales, "locales")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cats, err := i18n.Load(i18n.Locales(), own, overlay)
 	if err != nil {
 		t.Fatal(err)
 	}

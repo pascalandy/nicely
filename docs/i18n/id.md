@@ -31,7 +31,7 @@ Prefer pronoun-free phrasing in errors and reports, and direct polite imperative
 - **Colons:** Attach `:` directly to the preceding word (`galat[{{.Code}}]:`, `petunjuk:`).
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`nilai…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization: sentence case where English uses sentence case (`Opsi global`), and all capitals where English uses all capitals (`EKSEKUSI`, `STATUS`, `MASUKAN`).
+- **Headings:** Write each heading in capitals, as `en.toml` does (`OPSI GLOBAL`, `EKSEKUSI`, `STATUS`, `MASUKAN`).
 
 ## Confirmation
 
@@ -62,7 +62,7 @@ Required CLDR form: `other` only. `CheckCatalogs` refuses `one`, `few`, `many`, 
 | manifest | `manifes` | |
 | bundled | `disertakan` | As in `disertakan dalam ncly`; distinct from `bawaan` |
 | skill | `keterampilan` | Keep `ncly skill` untranslated |
-| usage | `penggunaan` | Heading: `Penggunaan` |
+| usage | `penggunaan` | Heading: `PENGGUNAAN` |
 | default | `bawaan` | Phrase: `secara bawaan` |
 | config | `konfigurasi` | |
 | shared config | `konfigurasi bersama` | |

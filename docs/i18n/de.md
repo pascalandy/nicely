@@ -31,7 +31,7 @@ Prefer neutral, pronoun-free phrasing in errors and status lines, and formal `Si
 - **Colons:** Attach `:` directly to the preceding word (`Fehler[{{.Code}}]:`, `Hinweis:`).
 - **Ellipsis:** Use `…` (`U+2026`). Attach directly to truncated words (`Wert…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization, capitalizing German nouns in sentence-case headings (`Globale Optionen`). Keep umlauts (`Ä`, `Ö`, `Ü`) and write `SS` for `ß` in all-capitals headings (`LAUF`, `STATUS`, `EINGABEN`).
+- **Headings:** Write each heading in capitals, as `en.toml` does. Keep umlauts (`Ä`, `Ö`, `Ü`) and write `SS` for `ß` (`GLOBALE OPTIONEN`, `LAUF`, `STATUS`, `EINGABEN`).
 
 ## Confirmation
 
@@ -63,7 +63,7 @@ Required CLDR forms: `one`, `other`. German has no `many` form.
 | manifest | `Manifest` | Cognate; neuter `das Manifest` |
 | bundled | `integriert` | As in `in ncly integriert` |
 | skill | `Skill` | Distinct from `Fähigkeiten` (capabilities) |
-| usage | `Aufruf` | Heading: `Aufruf` |
+| usage | `Aufruf` | Heading: `AUFRUF` |
 | default | `Standard` | Value: `Standardwert`; phrase: `standardmäßig` |
 | config | `Konfiguration` | |
 | shared config | `gemeinsame Konfiguration` | |

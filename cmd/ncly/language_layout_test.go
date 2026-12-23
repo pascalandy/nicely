@@ -30,7 +30,7 @@ func TestLanguageColumnAlignment(t *testing.T) {
 	installAuthFixture(t, dataDir)
 	seedSampleRuns(t, stateDir)
 
-	langs := append([]string{"en", "en-XA"}, activeLanguages()...)
+	langs := append([]string{"en", "en-XA"}, activeLanguages(t)...)
 	for _, lang := range langs {
 		t.Run(lang, func(t *testing.T) {
 			t.Parallel()

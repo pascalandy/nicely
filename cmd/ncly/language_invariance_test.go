@@ -62,7 +62,7 @@ func TestLanguageJSONInvariance(t *testing.T) {
 		{name: "describe_detail_provider", args: []string{"describe", "gzip", "compress", "--json"}, wantExit: 0, expectStream: "stdout"},
 		{name: "dry_run_core", args: []string{"auth", "login", "deepgram", "--dry-run", "--json"}, wantExit: 0, expectStream: "stdout"},
 		{name: "dry_run_fixture", args: []string{"hello", "pick", "Ada", "--mood", "calm", "--left", "--dry-run", "--json"}, wantExit: 0, expectStream: "stdout"},
-		{name: "dry_run_provider", args: []string{"gzip", "compress", "in.txt", "out-dry.gz", "--json"}, wantExit: 0, expectStream: "stdout"},
+		{name: "dry_run_provider", args: []string{"gzip", "compress", "in.txt", "out-dry.gz", "--dry-run", "--json"}, wantExit: 0, expectStream: "stdout"},
 		{name: "provider_error_fixture", args: []string{"hello", "run", "--grumpy", "--json"}, wantExit: 1, expectStream: "stderr"},
 		{name: "provider_error_real", args: []string{"gzip", "compress", "missing.txt", "out-miss.gz", "--json"}, wantExit: 2, expectStream: "stderr"},
 	}
@@ -113,7 +113,7 @@ func TestLanguageJSONInvariance(t *testing.T) {
 	}
 
 	baseline := runAll(t, "en")
-	langs := append([]string{"en-XA"}, activeLanguages()...)
+	langs := append([]string{"en-XA"}, activeLanguages(t)...)
 	for _, lang := range langs {
 		t.Run(lang, func(t *testing.T) {
 			t.Parallel()

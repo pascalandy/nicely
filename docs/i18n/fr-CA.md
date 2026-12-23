@@ -31,7 +31,7 @@ Prefer neutral, pronoun-free wording in errors and status lines, and use `vous` 
 - **Colons:** Follow Canadian French spacing (`label : valeur`) in prose and labels; keep `:` unspaced inside literal URLs, timestamps, or key syntax.
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`mot…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1 234,5` (`U+00A0` grouping, comma decimal). Use `o`, `ko`, `Mo`, `Go`, `To` and `ms`, `s`, `min`, `h` after `U+00A0` (`1,5 Mo`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization: sentence case where English uses sentence case (`Options globales`), and accented all capitals where English uses all capitals (`EXÉCUTION`, `ÉTAT`, `ENTRÉES`).
+- **Headings:** Write each heading in accented capitals, as `en.toml` does (`OPTIONS GLOBALES`, `EXÉCUTION`, `ÉTAT`, `ENTRÉES`).
 
 ## Confirmation
 
@@ -63,7 +63,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | manifest | `manifeste` | |
 | bundled | `intégré` | As in `intégré à ncly` |
 | skill | `compétence` | Keep `ncly skill` untranslated |
-| usage | `utilisation` | Heading: `Utilisation` |
+| usage | `utilisation` | Heading: `UTILISATION` |
 | default | `par défaut` | Noun: `valeur par défaut` |
 | config | `configuration` | |
 | shared config | `configuration partagée` | |

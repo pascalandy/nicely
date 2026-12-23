@@ -141,7 +141,7 @@ func TestLanguageSelectionAndPrecedence(t *testing.T) {
 	// --lang > NCLY_LANG > config.local.toml > config.toml > LC_ALL > LC_MESSAGES > LANG.
 	levels := []string{"flag", "NCLY_LANG", "local", "shared", "LC_ALL", "LC_MESSAGES", "LANG"}
 
-	langs := append([]string{"en-XA"}, activeLanguages()...)
+	langs := append([]string{"en-XA"}, activeLanguages(t)...)
 	for _, lang := range langs {
 		t.Run("precedence_"+lang, func(t *testing.T) {
 			t.Parallel()
@@ -225,15 +225,18 @@ func TestLanguageSelectionAndPrecedence(t *testing.T) {
 		})
 	}
 
-	// Valid languages without a translation fall back to English without error.
+	// Valid languages without a translation fall back to English without error, even over a French system.
 	t.Run("untranslated_fallback", func(t *testing.T) {
 		t.Parallel()
 		for _, tag := range []string{"eu", "ms", "be", "az", "is", "C", "POSIX"} {
-			checkSurfaces(t, t.TempDir(), nil, []string{"--lang", tag}, enM, true, tag)
+			checkSurfaces(t, t.TempDir(), map[string]string{"LANG": "fr_CA.UTF-8"}, []string{"--lang", tag}, enM, true, tag)
 		}
 	})
 
 	// Chinese regional variants select Traditional or Simplified script once both catalogs exist.
+	if hasCoreCatalog("zh-Hans") != hasCoreCatalog("zh-Hant") {
+		t.Error("one Chinese script ships without the other")
+	}
 	if hasCoreCatalog("zh-Hans") && hasCoreCatalog("zh-Hant") {
 		t.Run("chinese_scripts", func(t *testing.T) {
 			t.Parallel()

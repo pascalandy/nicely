@@ -63,7 +63,7 @@ Required CLDR forms: `one`, `other`. Turkish has no `many` form.
 | manifest | `bildirim` | Or `manifest` |
 | bundled | `yerleşik` | As in `ncly ile yerleşik` |
 | skill | `beceri` | Keep `ncly skill` untranslated |
-| usage | `kullanım` | Heading: `Kullanım` |
+| usage | `kullanım` | Heading: `KULLANIM` |
 | default | `varsayılan` | |
 | config | `yapılandırma` | |
 | shared config | `paylaşılan yapılandırma` | |

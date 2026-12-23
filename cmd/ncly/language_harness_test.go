@@ -36,12 +36,17 @@ func hasCoreCatalog(lang string) bool {
 }
 
 // activeLanguages returns every released translation that has a core catalog.
-func activeLanguages() []string {
+// Without any, a language test would pass and prove nothing, so it fails.
+func activeLanguages(t *testing.T) []string {
+	t.Helper()
 	var langs []string
 	for _, lang := range i18n.ReleasedTranslations() {
 		if hasCoreCatalog(lang) {
 			langs = append(langs, lang)
 		}
+	}
+	if len(langs) == 0 {
+		t.Fatal("no released translation has a core catalog")
 	}
 	return langs
 }

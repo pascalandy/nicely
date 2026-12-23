@@ -5,66 +5,41 @@ import (
 	"io/fs"
 	"strings"
 	"testing"
-	"testing/fstest"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
-func TestConfirmNonEnglishCatalog(t *testing.T) {
+func TestConfirmInEachLanguage(t *testing.T) {
 	own, err := fs.Sub(Provider.Locales, "locales")
 	if err != nil {
 		t.Fatal(err)
 	}
-	overlay := fstest.MapFS{
-		"en.toml": {Data: []byte("")},
-		"fr-CA.toml": {Data: []byte(`
-["confirm.choices"]
-description = "Test French confirmation choices."
-other = "[o/N]"
-
-["confirm.yes"]
-description = "Test French confirmation answers."
-other = "o, oui"
-`)},
-	}
-	cats, err := i18n.Load(i18n.Locales(), own, overlay)
-	if err != nil {
-		t.Fatal(err)
-	}
-	p := cats.Printer("fr-CA")
-
-	for _, tc := range []struct {
-		name     string
-		input    string
-		wantCode contract.Code
-		wantKey  string
-	}{
-		{name: "local short", input: "o\n"},
-		{name: "local word upper", input: "OUI\n"},
-		{name: "english y", input: "y\n"},
-		{name: "english yes", input: "yes\n"},
-		{name: "other word refused", input: "non\n", wantCode: contract.ConfirmationRequired, wantKey: "ffmpeg.confirm.declined"},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
+	for _, tc := range providertest.ConfirmCases(t, own) {
+		t.Run(tc.Name, func(t *testing.T) {
+			var wantCode contract.Code
+			wantKey := ""
+			if !tc.Accepted {
+				wantCode, wantKey = contract.ConfirmationRequired, "ffmpeg.confirm.declined"
+			}
 			var out bytes.Buffer
 			r := &request{
 				call: provider.Call{
 					Mode:    contract.Interactive,
-					Printer: p,
-					Stdin:   strings.NewReader(tc.input),
+					Printer: tc.Printer,
+					Stdin:   strings.NewReader(tc.Input),
 					Stdout:  &out,
 				},
 				output: "/tmp/out.mp4",
 				change: "ffmpeg.confirm.overwrite",
 			}
 			code, key := r.confirm(t.Context())
-			if code != tc.wantCode || key != tc.wantKey {
-				t.Fatalf("confirm(%q) = (%q, %q), want (%q, %q)", tc.input, code, key, tc.wantCode, tc.wantKey)
+			if code != wantCode || key != wantKey {
+				t.Fatalf("confirm(%q) = (%q, %q), want (%q, %q)", tc.Input, code, key, wantCode, wantKey)
 			}
-			if !strings.Contains(out.String(), "[o/N]") {
-				t.Fatalf("prompt %q does not show [o/N]", out.String())
+			if !strings.Contains(out.String(), tc.Choices) {
+				t.Fatalf("prompt %q does not show %s", out.String(), tc.Choices)
 			}
 		})
 	}

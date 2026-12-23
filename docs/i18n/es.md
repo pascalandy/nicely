@@ -31,7 +31,7 @@ Prefer impersonal or nominal phrasing in errors and status lines, and `usted` im
 - **Colons:** Attach `:` directly to the preceding word (`error[{{.Code}}]:`, `sugerencia:`).
 - **Ellipsis:** Use `…` (`U+2026`) with no preceding space (`valor…`), matching `i18n.Clip`.
 - **Numbers:** Go formats numbers as `1.234,5` (dot grouping, comma decimal). Keep SI units `B`, `kB`, `MB`, `GB`, `TB` and `ms`, `s`, `min`, `h` after a space (`1,5 MB`). Keep ISO 8601 dates (`2026-10-06`).
-- **Headings:** Match `en.toml` capitalization: sentence case where English uses sentence case (`Opciones globales`), and accented all capitals where English uses all capitals (`EJECUCIÓN`, `ESTADO`, `ENTRADAS`).
+- **Headings:** Write each heading in accented capitals, as `en.toml` does (`OPCIONES GLOBALES`, `EJECUCIÓN`, `ESTADO`, `ENTRADAS`).
 
 ## Confirmation
 
@@ -63,7 +63,7 @@ Required CLDR forms: `one`, `other`. Optional form: `many` (exact millions; may 
 | manifest | `manifiesto` | |
 | bundled | `integrado` | As in `integrado en ncly` |
 | skill | `habilidad` | Keep `ncly skill` untranslated |
-| usage | `uso` | Heading: `Uso` |
+| usage | `uso` | Heading: `USO` |
 | default | `predeterminado` | Phrase: `de forma predeterminada` |
 | config | `configuración` | |
 | shared config | `configuración compartida` | |

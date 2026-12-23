@@ -65,6 +65,7 @@ func TestLanguagePluralsAndSizes(t *testing.T) {
 		t.Error(problem)
 	}
 
+	checked := 0
 	for _, lang := range ReleasedTranslations() {
 		if !catalogExists(qpdfDir, lang) || !catalogExists(sdkDir, lang) {
 			continue
@@ -74,11 +75,15 @@ func TestLanguagePluralsAndSizes(t *testing.T) {
 			t.Errorf("%s: missing entry in languagePluralSpecs", lang)
 			continue
 		}
+		checked++
 		t.Run(lang, func(t *testing.T) {
 			for _, problem := range checkPluralSpec(lang, cats.Printer(lang), enP, realPluralMessageID, spec) {
 				t.Error(problem)
 			}
 		})
+	}
+	if checked == 0 {
+		t.Error("no released translation was checked")
 	}
 }
 
