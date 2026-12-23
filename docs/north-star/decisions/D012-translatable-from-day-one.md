@@ -6,7 +6,7 @@ Decided 2026-10-05. Core uses go-i18n catalogs with descriptions in `en.toml`. E
 
 `i18n.CheckCatalogs` compares each translation with `en.toml` in `just check`. It enforces canonical tag names, no extra keys, per-language CLDR plural rules, template field parity, and untranslated detection against `sdk/i18n/glossary.toml`. Descriptions stay in `en.toml`, except `"Same as English: <reason>"` exemptions. In `go-i18n` v2, omitted Romance `many` forms are accepted through the `other` fallback. Russian requires `one`, `few`, `many`, and `other`; CJK and Indonesian use `other` only.
 
-Missing keys and stale `hash` values fall back to English during development. The release gate (`just catalogs release` in `scripts/release-check.sh`) refuses absent languages, missing entries, and stale hashes across core, SDK, and first-party providers. `i18n.Load` reads `en.toml` up front and loads other languages or `en-XA` lazily. `Match` stays strictly within the same language and script.
+A missing key falls back to English. A stale translation, whose `hash` no longer matches, still shows until the release gate refuses it. The release gate (`just catalogs release` in `scripts/release-check.sh`) refuses absent languages, missing entries, and stale hashes across core, SDK, and first-party providers. `i18n.Load` reads `en.toml` up front and loads other languages or `en-XA` lazily. `Match` stays strictly within the same language and script.
 
 **Why.** Early translation avoids revisiting every string and format. A pseudo-locale exposes missing strings and truncated layouts. Per-language CLDR plural checks catch missing forms such as Russian `few` and `many`, and accept `other`-only languages such as Japanese. Lazy loading keeps `ncly --help` fast with twelve languages.
 
