@@ -527,7 +527,7 @@ description = "End of a confirmation in a terminal, after its question: the answ
 other = "[y/N]"
 
 ["confirm.yes"]
-description = "The answers that confirm a confirmation, separated by commas, in lowercase. Any other answer means no. Include the letter that confirm.choices shows for yes."
+description = "The words that confirm a confirmation, separated by commas, in lowercase. The words y and yes always confirm too, and any other answer means no. Include the letter that confirm.choices shows for yes."
 other = "y, yes"
 
 ["confirm.overwrite"]
