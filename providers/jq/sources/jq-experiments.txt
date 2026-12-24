@@ -1,0 +1,202 @@
+$ jq --version
+exit: 0
+stdout:
+jq-1.8.2
+
+$ jq -c . a.json
+exit: 0
+stdout:
+{"b":1,"a":[1,2]}
+
+$ jq -c . bad.json
+exit: 5
+stderr:
+jq: parse error: Unfinished JSON term at EOF at line 1, column 5
+
+$ jq -c . empty.json
+exit: 0
+
+$ jq .\[ a.json
+exit: 3
+stderr:
+jq: error: syntax error, unexpected end of file at <top-level>, line 1, column 2:
+    .[
+     ^
+jq: 1 compile error
+
+$ jq .a.b a.json
+exit: 5
+stderr:
+jq: error (at a.json:1): Cannot index array with string ("b")
+
+$ jq . missing.json
+exit: 2
+stderr:
+jq: error: Could not open file missing.json: No such file or directory
+
+$ jq . lib
+exit: 2
+stderr:
+jq: error: Is a directory
+
+$ jq -e . values.json
+exit: 1
+stdout:
+1
+2
+false
+
+$ jq -e .b a.json
+exit: 0
+stdout:
+1
+
+$ jq -e empty a.json
+exit: 4
+
+$ jq -e false\,halt a.json
+exit: 0
+stdout:
+false
+
+$ jq halt_error\(7\) a.json
+exit: 7
+stderr:
+{"b":1,"a":[1,2]}
+
+$ jq --slurpfile x bad.json \$x a.json
+exit: 2
+stderr:
+jq: Bad JSON in --slurpfile x bad.json: Unfinished JSON term at EOF at line 1, column 5
+
+$ jq --argjson x \{ \$x a.json
+exit: 2
+stderr:
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs at https://jqlang.org
+
+$ jq --raw-output0 . nul.json
+exit: 5
+stderr:
+jq: error (at nul.json:0): Cannot dump a string containing NUL with --raw-output0 option
+
+$ jq -c . one two
+exit: 0
+stdout:
+12
+
+$ jq -R . t.txt
+exit: 0
+stdout:
+"x"
+"y"
+
+$ jq -Rs . t.txt
+exit: 0
+stdout:
+"x\ny"
+
+$ jq -c --stream . a.json
+exit: 0
+stdout:
+[["b"],1]
+[["a",0],1]
+[["a",1],2]
+[["a",1]]
+[["a"]]
+
+$ jq -c --stream-errors . bad.json
+exit: 0
+stdout:
+["Unfinished JSON term at EOF at line 1, column 5",["b"]]
+
+$ jq -c --seq .a s.seq
+exit: 0
+stdout:
+^^1
+^^2
+
+$ jq -c --seq .a mid.seq
+exit: 0
+stdout:
+^^1
+^^3
+
+$ jq -c --seq .a cut.seq
+exit: 0
+stdout:
+^^1
+stderr:
+jq: ignoring parse error: Unfinished JSON term at EOF at line 3, column 0
+
+$ jq -L lib include\ \"m\"\;\ f a.json
+exit: 0
+stdout:
+42
+
+$ jq -L missing include\ \"m\"\;\ f a.json
+exit: 3
+stderr:
+jq: error: module not found: m
+
+jq: 1 compile error
+
+$ jq --run-tests ok.test
+exit: 0
+stdout:
+Test #1: '.a' at line number 1
+1 of 1 tests passed (0 malformed, 0 skipped)
+Test jq_state: .[]
+Test jq_state: .[] | if .%2 == 0 then halt_error else . end
+Test jq_compile_args with array args
+  subtest: 42
+  subtest: $val
+  subtest: $x + $y
+  subtest: $a + $b + $c
+  subtest: $x * $y
+Test jq recompile on same state
+Test jq exhaust and reuse
+
+$ jq --run-tests failing.test
+exit: 1
+stdout:
+Test #1: '.a+1' at line number 1
+*** Expected 3, but got 2 for test at line number 3: .a+1
+0 of 1 tests passed (0 malformed, 0 skipped)
+
+$ jq --run-tests empty.test
+exit: 0
+stdout:
+0 of 0 tests passed (0 malformed, 0 skipped)
+Test jq_state: .[]
+Test jq_state: .[] | if .%2 == 0 then halt_error else . end
+Test jq_compile_args with array args
+  subtest: 42
+  subtest: $val
+  subtest: $x + $y
+  subtest: $a + $b + $c
+  subtest: $x * $y
+Test jq recompile on same state
+Test jq exhaust and reuse
+
+$ jq --indent 0 . a.json
+exit: 0
+stdout:
+{
+"b": 1,
+"a": [
+1,
+2
+]
+}
+
+$ HOME=home jq -c "map(.)" a.json   (home/.jq redefines map)
+"replaced"
+$ HOME=/dev/null jq -c ".a|map(.)" a.json
+[1,2]
+$ JQ_COLORS=zz jq -n 1
+Failed to set $JQ_COLORS
+1
+$ JQ_COLORS= jq -n 1
+1

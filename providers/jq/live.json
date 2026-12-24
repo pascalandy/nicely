@@ -1,0 +1,1278 @@
+{
+  "Fixtures": {
+    "data.json": "eyJiIjoyLCJhIjoiw6kiLCJpdGVtcyI6W3sibiI6MX0seyJuIjoyfSx7Im4iOjN9XX0K",
+    "extra.json": "eyJpdGVtcyI6W3sibiI6Mn1dfQo=",
+    "bad.json": "eyJiIjo=",
+    "joined.json": "MQ==",
+    "latin.json": "IukiCg==",
+    "ids.json": "WzIsM10K",
+    "ids.txt": "Mwo=",
+    "pick.jq": "ZGVmIHBpY2tfYmlnOiBzZWxlY3QoLm4gPiAxKTsK",
+    "log.txt": "aW5mbyBzdGFydAplcnJvciBkaXNrCmVycm9yIG5ldAo=",
+    "events.seq": "HnsiaWQiOjF9Ch57ImlkIjoyfQo=",
+    "damaged.seq": "HnsiaWQiOjF9Ch57ImlkIjoKHnsiaWQiOjN9Cg==",
+    "good.test": "LmEKeyJhIjoxfQoxCgouW10KWzEsMl0KMQoyCgo=",
+    "failing.test": "LmErMQp7ImEiOjF9CjMKCi5hCnsiYSI6MX0KMQoK",
+    "empty.test": "IyBubyB0ZXN0Cg==",
+    "kept.json": "WzBdCg=="
+  },
+  "Cases": [
+    {
+      "ID": "jq",
+      "Assertions": [
+        {
+          "Job": "query",
+          "ID": "query",
+          "Args": [
+            "query",
+            ".items[] | select(.n > 1)",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-slurp",
+          "Args": [
+            "query",
+            ".[1].items[]",
+            "data.json",
+            "extra.json",
+            "--slurp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-arg",
+          "Args": [
+            "query",
+            ".items[] | select(.n == ($n | tonumber))",
+            "data.json",
+            "--arg",
+            "n=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-json-arg",
+          "Args": [
+            "query",
+            ".items[] | select(.n >= $n)",
+            "data.json",
+            "--json-arg",
+            "n=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-json-file",
+          "Args": [
+            "query",
+            ".items[] | select(.n | IN($ids[0][]))",
+            "data.json",
+            "--json-file",
+            "ids=ids.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-text-file",
+          "Args": [
+            "query",
+            ".items[] | select(.n == ($id | tonumber))",
+            "data.json",
+            "--text-file",
+            "id=ids.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-library",
+          "Args": [
+            "query",
+            "include \"pick\"; .items[] | pick_big",
+            "data.json",
+            "--library",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-files",
+          "Args": [
+            "query",
+            ".items[]",
+            "data.json",
+            "extra.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-invalid-input",
+          "Args": [
+            "query",
+            ".",
+            "bad.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-joined-files",
+          "Args": [
+            "query",
+            ".",
+            "joined.json",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-not-utf8",
+          "Args": [
+            "query",
+            ".",
+            "latin.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-invalid-filter",
+          "Args": [
+            "query",
+            ".[",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_FILTER"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-filter-failed",
+          "Args": [
+            "query",
+            ".items.n",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_FILTER_FAILED"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-missing-file",
+          "Args": [
+            "query",
+            ".",
+            "nope.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-invalid-variable-file",
+          "Args": [
+            "query",
+            ".",
+            "data.json",
+            "--json-file",
+            "x=bad.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform",
+          "Args": [
+            "transform",
+            "{b, a}",
+            "data.json",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 26,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202262223a20322c0a20202261223a2022c3a9220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-compact",
+          "Args": [
+            "transform",
+            "{b, a}",
+            "data.json",
+            "out",
+            "--compact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 17,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b2262223a322c2261223a22c3a9227d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-tab",
+          "Args": [
+            "transform",
+            "{b, a}",
+            "data.json",
+            "out",
+            "--tab",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 24,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a092262223a20322c0a092261223a2022c3a9220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-indent",
+          "Args": [
+            "transform",
+            "{b, a}",
+            "data.json",
+            "out",
+            "--indent",
+            "4",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 30,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a202020202262223a20322c0a202020202261223a2022c3a9220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-sort-keys",
+          "Args": [
+            "transform",
+            "{b, a}",
+            "data.json",
+            "out",
+            "--sort-keys",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 26,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202261223a2022c3a9222c0a20202262223a20320a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-ascii",
+          "Args": [
+            "transform",
+            ".a",
+            "data.json",
+            "out",
+            "--ascii",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 9,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "225c7530306539220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-slurp",
+          "Args": [
+            "transform",
+            "length",
+            "data.json",
+            "out",
+            "--slurp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 2,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-arg",
+          "Args": [
+            "transform",
+            "$x",
+            "data.json",
+            "out",
+            "--arg",
+            "x=7",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 4,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "2237220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-json-arg",
+          "Args": [
+            "transform",
+            "$x",
+            "data.json",
+            "out",
+            "--json-arg",
+            "x=7",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 2,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "370a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-json-file",
+          "Args": [
+            "transform",
+            "$x[0][]",
+            "data.json",
+            "out",
+            "--json-file",
+            "x=ids.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 4,
+              "count": 2
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "320a330a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-force",
+          "Args": [
+            "transform",
+            ".b",
+            "data.json",
+            "kept.json",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 2,
+              "count": 1
+            },
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Prefix": "320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-dry-run",
+          "Args": [
+            "transform",
+            ".",
+            "data.json",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-occupied",
+          "Args": [
+            "transform",
+            ".",
+            "data.json",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-invalid-input",
+          "Args": [
+            "transform",
+            ".",
+            "bad.json",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-invalid-input-dry-run",
+          "Args": [
+            "transform",
+            ".",
+            "bad.json",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-empty",
+          "Args": [
+            "transform",
+            "empty",
+            "data.json",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_EMPTY_OUTPUT",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            ".a, (.items | map(.n) | @csv)",
+            "data.json",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 9
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "c3a90a312c322c330a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-nul",
+          "Args": [
+            "text",
+            ".a, .b",
+            "data.json",
+            "out",
+            "--nul",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 5
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "c3a9003200"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-arg",
+          "Args": [
+            "text",
+            "$x",
+            "data.json",
+            "out",
+            "--arg",
+            "x=hi",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 3
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "68690a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-dry-run",
+          "Args": [
+            "text",
+            ".a",
+            "data.json",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-filter-failed",
+          "Args": [
+            "text",
+            ".a.b",
+            "data.json",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_FILTER_FAILED",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-nul-in-string",
+          "Args": [
+            "text",
+            "\"a\\u0000b\"",
+            "data.json",
+            "out",
+            "--nul",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_FILTER_FAILED",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build",
+          "Args": [
+            "build",
+            "{a: (1 + 2)}",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 13,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202261223a20330a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-arg",
+          "Args": [
+            "build",
+            "$ARGS.named",
+            "out",
+            "--arg",
+            "x=7",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 15,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202278223a202237220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-json-arg",
+          "Args": [
+            "build",
+            "$ARGS.named",
+            "out",
+            "--json-arg",
+            "x=[7]",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 23,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202278223a205b0a20202020370a20205d0a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-dry-run",
+          "Args": [
+            "build",
+            "1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-invalid-variable",
+          "Args": [
+            "build",
+            "$x",
+            "out",
+            "--json-arg",
+            "x={",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-occupied",
+          "Args": [
+            "build",
+            "1",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines",
+          "Args": [
+            "lines",
+            "select(startswith(\"error\"))",
+            "log.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-slurp",
+          "Args": [
+            "lines",
+            ".",
+            "log.txt",
+            "--slurp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-arg",
+          "Args": [
+            "lines",
+            "select(contains($x))",
+            "log.txt",
+            "--arg",
+            "x=disk",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-not-utf8",
+          "Args": [
+            "lines",
+            ".",
+            "latin.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "stream",
+          "ID": "stream",
+          "Args": [
+            "stream",
+            "select(length == 2)",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 5
+            }
+          }
+        },
+        {
+          "Job": "stream",
+          "ID": "stream-keep-errors",
+          "Args": [
+            "stream",
+            ".",
+            "bad.json",
+            "--keep-errors",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "stream",
+          "ID": "stream-arg",
+          "Args": [
+            "stream",
+            "select(length == 2 and .[0][0] == $k)",
+            "data.json",
+            "--arg",
+            "k=items",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "stream",
+          "ID": "stream-invalid-input",
+          "Args": [
+            "stream",
+            ".",
+            "bad.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq",
+          "Args": [
+            "seq",
+            ".id",
+            "events.seq",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 6,
+              "count": 2
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "1e310a1e320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq-arg",
+          "Args": [
+            "seq",
+            "select(.id == ($n | tonumber)) | .id",
+            "events.seq",
+            "out",
+            "--arg",
+            "n=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 3,
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "1e320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq-dry-run",
+          "Args": [
+            "seq",
+            ".id",
+            "events.seq",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq-damaged",
+          "Args": [
+            "seq",
+            ".id",
+            "damaged.seq",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq-damaged-dry-run",
+          "Args": [
+            "seq",
+            ".id",
+            "damaged.seq",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            ".b == 2",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-slurp",
+          "Args": [
+            "check",
+            "length == 1",
+            "data.json",
+            "--slurp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-arg",
+          "Args": [
+            "check",
+            ".a == $x",
+            "data.json",
+            "--arg",
+            "x=é",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-false",
+          "Args": [
+            "check",
+            ".b == 3",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": false,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-no-value",
+          "Args": [
+            "check",
+            "empty",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": false,
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-halt",
+          "Args": [
+            "check",
+            "false, halt",
+            "data.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_FILTER_FAILED"
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test",
+          "Args": [
+            "test",
+            "good.test",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true,
+              "total": 2,
+              "succeeded": 2,
+              "malformed": 0,
+              "skipped": 0
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-failing",
+          "Args": [
+            "test",
+            "failing.test",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": false,
+              "total": 2,
+              "succeeded": 1
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-empty",
+          "Args": [
+            "test",
+            "empty.test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JQ_INVALID_INPUT"
+          }
+        }
+      ]
+    }
+  ]
+}

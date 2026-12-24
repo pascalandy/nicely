@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all seventeen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all eighteen external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; live proof pending |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
@@ -44,7 +45,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the fifteen distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the sixteen distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](tool-graph/README.md).
 
 ## Standalone providers outside Nicely

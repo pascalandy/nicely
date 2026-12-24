@@ -1,0 +1,245 @@
+# English catalog for ncly jq.
+
+["jq.summary"]
+description = "One-line summary of the jq provider"
+other = "Query, transform, build, and check local JSON files with jq filters"
+
+["jq.command.query"]
+description = "Summary of jq query"
+other = "Return each value that a filter gives for one or more JSON files"
+
+["jq.command.transform"]
+description = "Summary of jq transform"
+other = "Write the values of a filter to a new JSON file, or format a JSON file"
+
+["jq.command.text"]
+description = "Summary of jq text"
+other = "Write the strings of a filter to a plain text file, without JSON quotes"
+
+["jq.command.build"]
+description = "Summary of jq build"
+other = "Build a JSON file from variables, without an input file"
+
+["jq.command.lines"]
+description = "Summary of jq lines"
+other = "Run a filter on each line of a text file, as a JSON string"
+
+["jq.command.stream"]
+description = "Summary of jq stream"
+other = "Run a filter on the path and value events of a large JSON file"
+
+["jq.command.seq"]
+description = "Summary of jq seq"
+other = "Filter a JSON text sequence into a new JSON text sequence"
+
+["jq.command.check"]
+description = "Summary of jq check"
+other = "Tell if the last value of a filter is true, so neither false nor null"
+
+["jq.command.test"]
+description = "Summary of jq test"
+other = "Run a jq test file and count the tests that succeed"
+
+["jq.arg.filter"]
+description = "Summary of the filter argument"
+other = "Filter in the jq language, such as .items[].name"
+
+["jq.arg.input"]
+description = "Summary of a JSON input argument"
+other = "Path to one local JSON file"
+
+["jq.arg.inputs"]
+description = "Summary of the repeated JSON input argument"
+other = "Paths to one or more local JSON files, read in order"
+
+["jq.arg.text_input"]
+description = "Summary of the text input argument"
+other = "Path to one local UTF-8 text file"
+
+["jq.arg.seq_input"]
+description = "Summary of the JSON text sequence argument"
+other = "Path to one local JSON text sequence (RFC 7464)"
+
+["jq.arg.test_file"]
+description = "Summary of the test file argument"
+other = "Path to one jq test file with a program, an input, and the expected outputs per test"
+
+["jq.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced local output file"
+
+["jq.flag.slurp"]
+description = "Summary of --slurp"
+other = "Read the whole input as one value: an array of all JSON values, or one string for text"
+
+["jq.flag.arg"]
+description = "Summary of --arg. name=text is a form, not a word to translate"
+other = "Set the variable $name to a string, as name=text. Repeat it for more variables"
+
+["jq.flag.json_arg"]
+description = "Summary of --json-arg"
+other = "Set the variable $name to a JSON value, as name=json"
+
+["jq.flag.json_file"]
+description = "Summary of --json-file"
+other = "Set the variable $name to the array of all JSON values of a file, as name=path"
+
+["jq.flag.text_file"]
+description = "Summary of --text-file"
+other = "Set the variable $name to the text of a file, as name=path"
+
+["jq.flag.library"]
+description = "Summary of --library"
+other = "Folder that holds the jq modules that the filter imports"
+
+["jq.flag.compact"]
+description = "Summary of --compact"
+other = "Write each value on one line"
+
+["jq.flag.tab"]
+description = "Summary of --tab"
+other = "Indent with tabs"
+
+["jq.flag.indent"]
+description = "Summary of --indent"
+other = "Indent with 1 to 7 spaces instead of 2"
+
+["jq.flag.sort_keys"]
+description = "Summary of --sort-keys"
+other = "Sort the keys of each object"
+
+["jq.flag.ascii"]
+description = "Summary of --ascii"
+other = "Write each character outside ASCII as an escape sequence"
+
+["jq.flag.nul"]
+description = "Summary of --nul"
+other = "End each string with a NUL character instead of a line break"
+
+["jq.flag.keep_errors"]
+description = "Summary of --keep-errors"
+other = "Return a parse error as an event instead of a failure"
+
+["jq.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["jq.text.no_value"]
+description = "Human output when a filter gives no value"
+other = "The filter gave no value."
+
+["jq.text.write_done"]
+description = "Human output after writing a file"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["jq.text.write_dry_run"]
+description = "Human output of a dry run that writes nothing"
+other = "Planned output {{.Output}}. The filter ran without an error."
+
+["jq.text.check_true"]
+description = "Human output when a check passes"
+other = "The check passed."
+
+["jq.text.check_false"]
+description = "Human output when a check does not pass"
+other = "The check did not pass."
+
+["jq.text.test_done"]
+description = "Human output after a jq test file"
+other = "{{.Input}}: {{.Succeeded}} of {{.Total}} tests succeeded."
+
+["jq.error.file_not_found"]
+description = "Error when a file does not exist"
+other = "File not found: {{.Path}}."
+
+["jq.hint.file_not_found"]
+description = "Hint when a file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["jq.error.permission_denied"]
+description = "Error when a path cannot be accessed"
+other = "Permission denied for {{.Path}}."
+
+["jq.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check the file and folder permissions before you retry."
+
+["jq.error.invalid_input"]
+description = "Error when the content of a file cannot be read whole. Detail comes from jq or the provider, in English"
+other = "Cannot read all of {{.Path}}: {{.Detail}}."
+
+["jq.hint.invalid_input"]
+description = "Hint for invalid input content"
+other = "Supply a complete UTF-8 file in the format that this command reads."
+
+["jq.error.invalid_filter"]
+description = "Error when jq cannot compile the filter. Detail comes from jq"
+other = "Invalid jq filter: {{.Detail}}."
+
+["jq.hint.invalid_filter"]
+description = "Hint for a filter that does not compile"
+other = "Correct the filter, its variables, or its --library folder."
+
+["jq.error.filter_failed"]
+description = "Error when the filter stops on the data. Detail comes from jq"
+other = "The filter failed on the data: {{.Detail}}."
+
+["jq.hint.filter_failed"]
+description = "Hint for a filter that stops on the data"
+other = "Compare the filter with the types of the data, for example with the filter type."
+
+["jq.error.empty_output"]
+description = "Error when a filter gives nothing to write"
+other = "The filter gave no output, so no file can be written."
+
+["jq.hint.empty_output"]
+description = "Hint for an empty output"
+other = "Change the filter so that it gives at least one value."
+
+["jq.error.output_conflict"]
+description = "Error when the destination changed during the run"
+other = "Destination {{.Path}} changed during publication."
+
+["jq.hint.output_conflict"]
+description = "Hint for a changed destination"
+other = "Inspect the destination and retry when no other writer is active."
+
+["jq.error.usage"]
+description = "Error for an invalid argument or flag value"
+other = "Invalid value: {{.Detail}}."
+
+["jq.hint.variable"]
+description = "Hint for a malformed variable"
+other = "Pass name=value, with a name of letters, digits, and underscores."
+
+["jq.hint.variable_repeat"]
+description = "Hint for a repeated variable name"
+other = "Give each variable a different name."
+
+["jq.hint.variable_json"]
+description = "Hint for a --json-arg value that is not JSON"
+other = "Pass one valid JSON value after the equals sign, or use --arg for a string."
+
+["jq.hint.indent"]
+description = "Hint for --indent out of range"
+other = "Pass a number from 1 to 7, or use --compact."
+
+["jq.hint.library"]
+description = "Hint for an invalid --library"
+other = "Pass an existing folder that holds .jq modules."
+
+["jq.hint.input"]
+description = "Hint for an input that is not a regular file"
+other = "Pass an existing regular local file."
+
+["jq.hint.output"]
+description = "Hint for an invalid output path"
+other = "Pass a file path in an existing folder that differs from every input."
+
+["jq.error.runtime"]
+description = "Error for an unexpected failure"
+other = "jq failed to complete the operation."
+
+["jq.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the filter, the input files, and the free disk space."

@@ -1310,8 +1310,10 @@ command = "sudo pacman -S gnuplot"
 [tool.jq]
 kind = "cli"
 collections = ["spreadsheet"]
-evidence = "brew 803,760 (#14)"
-status = "candidate"
+evidence = "brew 803,760 (#14); provider: `ncly jq`"
+status = "distilled"
+provider = "jq"
+access = "open"
 
 [tool.jq.install.macos]
 with = "brew"

@@ -1,0 +1,84 @@
+# Intake record for jq 1.8.2.
+# Facts come from the saved help, the saved manual sections, and experiments on /usr/bin/jq.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the executable is jq, its probe prints jq-1.8.2, and jq needs no account or network."
+source = "sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "jq --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: jq is one flag-driven executable. The bare call filters JSON, -r writes raw strings, -n runs without input, -R reads lines, --stream reads events, --seq uses application/json-seq, and -e reports the truth of the last value."
+source = "sources/jq-help.txt"
+revision = "jq 1.8.2"
+read = "Command options"
+
+[[facts]]
+kind = "sourced"
+statement = "--run-tests runs the tests of a file and prints a summary line. The manual warns that this option can change incompatibly, so the client answers RUNTIME when the summary drifts."
+source = "sources/jq-manual.txt and sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "--run-tests, and the runs of ok.test, failing.test, and empty.test"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 on success, 1 or 4 with -e for a last value of false or null and for no value, 2 for a usage or system error, 3 for a compile error, and 5 for a parse error or a filter error. halt_error can choose any exit."
+source = "sources/jq-manual.txt and sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "--exit-status, halt_error, and the exit of each run"
+
+[[facts]]
+kind = "sourced"
+statement = "Stderr patterns: 'compile error' with exit 3, 'jq: parse error:' with exit 5 for invalid input, and 'Bad JSON in --slurpfile' with exit 2. Any other exit 5 is a failure of the filter, and its stderr can be empty."
+source = "sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "the failing runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: --seq drops a damaged record, sometimes without a warning, and exits 0. The client checks every record before the run, and refuses the warning 'ignoring parse error'."
+source = "sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "the runs of mid.seq and cut.seq"
+
+[[facts]]
+kind = "sourced"
+statement = "Several files form one stream. The files 1 and 2 without a final line break give the single value 12. The client refuses a file whose end can join the next file."
+source = "sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "the run of one and two"
+
+[[facts]]
+kind = "sourced"
+statement = "User defaults: a file ~/.jq can redefine a builtin such as map, and an invalid JQ_COLORS writes on stderr. The client clears JQ_COLORS, passes -M, and sets HOME to /dev/null only when ~/.jq is a file."
+source = "sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "the runs with HOME and JQ_COLORS"
+
+[[facts]]
+kind = "sourced"
+statement = "--indent takes 1 to 7 spaces here. The value 0 prints line breaks without indentation, so --compact is the only compact form."
+source = "sources/jq-help.txt and sources/jq-experiments.txt"
+revision = "jq 1.8.2"
+read = "--indent n, and the run of --indent 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: these flags stay unexposed. -j equals join in the filter, and -f and --args only change how arguments arrive, as --jsonargs does. -C, -M, --unbuffered, and --binary only tune a terminal, a pipe, or Windows."
+source = "sources/jq-help.txt and sources/jq-manual.txt"
+revision = "jq 1.8.2"
+read = "Command options, and INVOKING JQ"
+
+[[facts]]
+kind = "inference"
+statement = "A filter can read the environment of the caller through env, apart from the variables named *_API_KEY that the runner removes. The skill states this limit."
+
+[[facts]]
+kind = "inference"
+statement = "Gaps create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply to a local filter without network."
+
+[[experiments]]
+command = "bash experiments.sh <empty folder>"
+result = "Every command, exit, stdout, and stderr is saved in sources/jq-experiments.txt"

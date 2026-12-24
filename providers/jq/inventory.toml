@@ -1,0 +1,530 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "jq"
+executable = "jq"
+public_name = "jq"
+version = "1.8.2"
+
+[[sources]]
+id = "jq-help"
+kind = "help"
+revision = "1.8.2"
+location = "sources/jq-help.txt"
+sha256 = "5c898b31692462fc23bbab43036f3f56a701187c0292989d4d84ef1d47a3b11d"
+items = [
+  "query",
+  "query-slurp",
+  "query-arg",
+  "query-json-arg",
+  "query-json-file",
+  "query-text-file",
+  "query-library",
+  "transform",
+  "transform-compact",
+  "transform-tab",
+  "transform-indent",
+  "transform-sort-keys",
+  "transform-ascii",
+  "transform-slurp",
+  "transform-arg",
+  "transform-json-arg",
+  "transform-json-file",
+  "text",
+  "text-nul",
+  "text-arg",
+  "build",
+  "build-arg",
+  "build-json-arg",
+  "lines",
+  "lines-slurp",
+  "lines-arg",
+  "stream",
+  "stream-keep-errors",
+  "stream-arg",
+  "seq",
+  "seq-arg",
+  "check",
+  "check-slurp",
+  "check-arg",
+  "show-help",
+  "show-version",
+  "show-build-configuration",
+]
+
+[[sources]]
+id = "jq-manual"
+kind = "manual"
+revision = "1.8.2"
+location = "sources/jq-manual.txt"
+sha256 = "7b4ea756979b72afce9518b318b6a7441d4255ad9a648e54c68aaa6b0a74cb87"
+items = [
+  "test",
+]
+
+[[sources]]
+id = "jq-experiments"
+kind = "docs"
+revision = "1.8.2"
+location = "sources/jq-experiments.txt"
+sha256 = "3e723c95b0741fd1be2d3a852201a3c17f791dd12c2c067a027fccf431dd05cf"
+items = [
+]
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transform"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lines"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stream"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "seq"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-build-configuration"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "query"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = []
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "query-slurp"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-s"]
+target = "parameter"
+job = "query"
+name = "slurp"
+assertion = "query-slurp"
+
+[[coverage]]
+id = "query-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--arg"]
+target = "parameter"
+job = "query"
+name = "arg"
+assertion = "query-arg"
+
+[[coverage]]
+id = "query-json-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--argjson"]
+target = "parameter"
+job = "query"
+name = "json-arg"
+assertion = "query-json-arg"
+
+[[coverage]]
+id = "query-json-file"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--slurpfile"]
+target = "parameter"
+job = "query"
+name = "json-file"
+assertion = "query-json-file"
+
+[[coverage]]
+id = "query-text-file"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--rawfile"]
+target = "parameter"
+job = "query"
+name = "text-file"
+assertion = "query-text-file"
+
+[[coverage]]
+id = "query-library"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-L"]
+target = "parameter"
+job = "query"
+name = "library"
+assertion = "query-library"
+
+[[coverage]]
+id = "transform"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--indent"]
+target = "result"
+job = "transform"
+
+[[coverage]]
+id = "transform-compact"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "-c"]
+target = "parameter"
+job = "transform"
+name = "compact"
+assertion = "transform-compact"
+
+[[coverage]]
+id = "transform-tab"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "--tab"]
+target = "parameter"
+job = "transform"
+name = "tab"
+assertion = "transform-tab"
+
+[[coverage]]
+id = "transform-indent"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent"]
+target = "parameter"
+job = "transform"
+name = "indent"
+assertion = "transform-indent"
+
+[[coverage]]
+id = "transform-sort-keys"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "-S"]
+target = "parameter"
+job = "transform"
+name = "sort-keys"
+assertion = "transform-sort-keys"
+
+[[coverage]]
+id = "transform-ascii"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "-a"]
+target = "parameter"
+job = "transform"
+name = "ascii"
+assertion = "transform-ascii"
+
+[[coverage]]
+id = "transform-slurp"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "-s"]
+target = "parameter"
+job = "transform"
+name = "slurp"
+assertion = "transform-slurp"
+
+[[coverage]]
+id = "transform-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "--arg"]
+target = "parameter"
+job = "transform"
+name = "arg"
+assertion = "transform-arg"
+
+[[coverage]]
+id = "transform-json-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "--argjson"]
+target = "parameter"
+job = "transform"
+name = "json-arg"
+assertion = "transform-json-arg"
+
+[[coverage]]
+id = "transform-json-file"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--indent", "--slurpfile"]
+target = "parameter"
+job = "transform"
+name = "json-file"
+assertion = "transform-json-file"
+
+[[coverage]]
+id = "text"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["-r"]
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "text-nul"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-r", "--raw-output0"]
+target = "parameter"
+job = "text"
+name = "nul"
+assertion = "text-nul"
+
+[[coverage]]
+id = "text-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-r", "--arg"]
+target = "parameter"
+job = "text"
+name = "arg"
+assertion = "text-arg"
+
+[[coverage]]
+id = "build"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["-n"]
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "build-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-n", "--arg"]
+target = "parameter"
+job = "build"
+name = "arg"
+assertion = "build-arg"
+
+[[coverage]]
+id = "build-json-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-n", "--argjson"]
+target = "parameter"
+job = "build"
+name = "json-arg"
+assertion = "build-json-arg"
+
+[[coverage]]
+id = "lines"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["-R"]
+target = "result"
+job = "lines"
+
+[[coverage]]
+id = "lines-slurp"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-R", "-s"]
+target = "parameter"
+job = "lines"
+name = "slurp"
+assertion = "lines-slurp"
+
+[[coverage]]
+id = "lines-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-R", "--arg"]
+target = "parameter"
+job = "lines"
+name = "arg"
+assertion = "lines-arg"
+
+[[coverage]]
+id = "stream"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--stream"]
+target = "result"
+job = "stream"
+
+[[coverage]]
+id = "stream-keep-errors"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--stream", "--stream-errors"]
+target = "parameter"
+job = "stream"
+name = "keep-errors"
+assertion = "stream-keep-errors"
+
+[[coverage]]
+id = "stream-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--stream", "--arg"]
+target = "parameter"
+job = "stream"
+name = "arg"
+assertion = "stream-arg"
+
+[[coverage]]
+id = "seq"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--seq"]
+target = "result"
+job = "seq"
+
+[[coverage]]
+id = "seq-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["--seq", "--arg"]
+target = "parameter"
+job = "seq"
+name = "arg"
+assertion = "seq-arg"
+
+[[coverage]]
+id = "check"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["-e"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "check-slurp"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-e", "-s"]
+target = "parameter"
+job = "check"
+name = "slurp"
+assertion = "check-slurp"
+
+[[coverage]]
+id = "check-arg"
+source_id = "jq-help"
+kind = "flag"
+source = "jq"
+flags = ["-e", "--arg"]
+target = "parameter"
+job = "check"
+name = "arg"
+assertion = "check-arg"
+
+[[coverage]]
+id = "test"
+source_id = "jq-manual"
+kind = "operation"
+source = "jq"
+flags = ["--run-tests"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "show-help"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-build-configuration"
+source_id = "jq-help"
+kind = "operation"
+source = "jq"
+flags = ["--build-configuration"]
+target = "exclusion"
+job = "show-build-configuration"

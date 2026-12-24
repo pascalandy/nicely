@@ -1,0 +1,369 @@
+format_version = 1
+contract_version = 1
+domain = "jq"
+
+[programs.jq]
+version = "1.8.2"
+install = { brew = ["brew", "install", "jq"], pacman = ["sudo", "pacman", "-S", "jq"] }
+
+[[errors]]
+code = "JQ_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "JQ_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "JQ_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "JQ_INVALID_FILTER"
+exit = 2
+commands = ["jq query", "jq transform", "jq text", "jq build", "jq lines", "jq stream", "jq seq", "jq check"]
+
+[[errors]]
+code = "JQ_FILTER_FAILED"
+exit = 2
+commands = ["jq query", "jq transform", "jq text", "jq build", "jq lines", "jq stream", "jq seq", "jq check"]
+
+[[errors]]
+code = "JQ_EMPTY_OUTPUT"
+exit = 2
+commands = ["jq transform", "jq text", "jq build", "jq seq"]
+
+[[errors]]
+code = "JQ_OUTPUT_CONFLICT"
+exit = 1
+commands = ["jq transform", "jq text", "jq build", "jq seq"]
+modes = ["run"]
+
+[[commands]]
+path = "jq"
+summary = "jq.summary"
+examples = ["ncly jq query .name data.json", "ncly jq transform . data.json pretty.json --dry-run", "ncly jq check .enabled config.json"]
+
+[[commands]]
+path = "jq query"
+summary = "jq.command.query"
+examples = [
+  "ncly jq query .name data.json",
+  "ncly jq query .total one.json two.json --slurp --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, variadic = true, summary = "jq.arg.inputs" },
+]
+flags = [
+  { name = "slurp", summary = "jq.flag.slurp" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+  { name = "json-arg", value = "json", variadic = true, summary = "jq.flag.json_arg" },
+  { name = "json-file", value = "file", variadic = true, summary = "jq.flag.json_file" },
+  { name = "text-file", value = "file", variadic = true, summary = "jq.flag.text_file" },
+  { name = "library", value = "folder", summary = "jq.flag.library" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "jq transform"
+summary = "jq.command.transform"
+examples = [
+  "ncly jq transform . data.json pretty.json --dry-run",
+  "ncly jq transform . data.json small.json --compact --sort-keys --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.input" },
+  { name = "output", required = true, summary = "jq.arg.output" },
+]
+flags = [
+  { name = "compact", summary = "jq.flag.compact" },
+  { name = "tab", summary = "jq.flag.tab" },
+  { name = "indent", value = "number", type = "integer", summary = "jq.flag.indent" },
+  { name = "sort-keys", summary = "jq.flag.sort_keys" },
+  { name = "ascii", summary = "jq.flag.ascii" },
+  { name = "slurp", summary = "jq.flag.slurp" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+  { name = "json-arg", value = "json", variadic = true, summary = "jq.flag.json_arg" },
+  { name = "json-file", value = "file", variadic = true, summary = "jq.flag.json_file" },
+  { name = "force", shorthand = "f", summary = "jq.flag.force" },
+]
+flag_groups = [{ flags = ["compact", "tab", "indent"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jq text"
+summary = "jq.command.text"
+examples = [
+  "ncly jq text .name data.json names.txt --dry-run",
+  "ncly jq text .name data.json names.bin --nul --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.input" },
+  { name = "output", required = true, summary = "jq.arg.output" },
+]
+flags = [
+  { name = "nul", summary = "jq.flag.nul" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+  { name = "force", shorthand = "f", summary = "jq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jq build"
+summary = "jq.command.build"
+examples = [
+  "ncly jq build $ARGS.named config.json --arg name=Ada --dry-run",
+  "ncly jq build $ARGS.named config.json --json-arg port=8080 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "output", required = true, summary = "jq.arg.output" },
+]
+flags = [
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+  { name = "json-arg", value = "json", variadic = true, summary = "jq.flag.json_arg" },
+  { name = "force", shorthand = "f", summary = "jq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jq lines"
+summary = "jq.command.lines"
+examples = [
+  "ncly jq lines length notes.txt",
+  "ncly jq lines length notes.txt --slurp --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.text_input" },
+]
+flags = [
+  { name = "slurp", summary = "jq.flag.slurp" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "jq stream"
+summary = "jq.command.stream"
+examples = [
+  "ncly jq stream . large.json",
+  "ncly jq stream . damaged.json --keep-errors --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.input" },
+]
+flags = [
+  { name = "keep-errors", summary = "jq.flag.keep_errors" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "jq seq"
+summary = "jq.command.seq"
+examples = [
+  "ncly jq seq .id events.json-seq ids.json-seq --dry-run",
+  "ncly jq seq .id events.json-seq ids.json-seq --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.seq_input" },
+  { name = "output", required = true, summary = "jq.arg.output" },
+]
+flags = [
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+  { name = "force", shorthand = "f", summary = "jq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jq check"
+summary = "jq.command.check"
+examples = [
+  "ncly jq check .enabled config.json",
+  "ncly jq check length config.json --slurp --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jq"] }
+args = [
+  { name = "filter", required = true, summary = "jq.arg.filter" },
+  { name = "input", required = true, summary = "jq.arg.input" },
+]
+flags = [
+  { name = "slurp", summary = "jq.flag.slurp" },
+  { name = "arg", value = "text", variadic = true, summary = "jq.flag.arg" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passed", "count"]
+
+[commands.result.schema.properties]
+passed = { type = "boolean" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "jq test"
+summary = "jq.command.test"
+examples = [
+  "ncly jq test filters.test",
+  "ncly jq test filters.test --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jq"] }
+args = [
+  { name = "input", required = true, summary = "jq.arg.test_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "passed", "total", "succeeded", "malformed", "skipped"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+passed = { type = "boolean" }
+total = { type = "integer", minimum = 0 }
+succeeded = { type = "integer", minimum = 0 }
+malformed = { type = "integer", minimum = 0 }
+skipped = { type = "integer", minimum = 0 }
