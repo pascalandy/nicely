@@ -1,0 +1,8 @@
+$ jq 'null | halt_error' a.json
+exit: 5
+stderr: empty
+
+$ jq 'error(null)' a.json
+exit: 5
+stderr:
+jq: error (at a.json:1) (not a string): null

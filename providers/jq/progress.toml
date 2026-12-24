@@ -10,9 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "jq query"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "transform"
@@ -21,9 +20,8 @@ flags = ["--indent"]
 class = "command"
 wave = 1
 command = "jq transform"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "text"
@@ -32,9 +30,8 @@ flags = ["-r"]
 class = "command"
 wave = 1
 command = "jq text"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "build"
@@ -43,9 +40,8 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "jq build"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "lines"
@@ -54,9 +50,8 @@ flags = ["-R"]
 class = "command"
 wave = 1
 command = "jq lines"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "stream"
@@ -65,9 +60,8 @@ flags = ["--stream"]
 class = "command"
 wave = 1
 command = "jq stream"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "seq"
@@ -76,9 +70,8 @@ flags = ["--seq"]
 class = "command"
 wave = 1
 command = "jq seq"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "check"
@@ -87,9 +80,8 @@ flags = ["-e"]
 class = "command"
 wave = 1
 command = "jq check"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "test"
@@ -98,9 +90,8 @@ flags = ["--run-tests"]
 class = "command"
 wave = 1
 command = "jq test"
-status = "blocked"
-owner = "the human"
-last_failure = "just distill verify: upstream version \"\" differs from the approved inventory \"1.8.2\". The probe prints jq-1.8.2, which versionIn in tools/cmd/distill/live/version.go does not read"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "show-help"

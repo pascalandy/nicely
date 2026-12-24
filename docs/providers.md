@@ -22,7 +22,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
-| `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; live proof blocked, because the verifier cannot read the version `jq-1.8.2` |
+| `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |

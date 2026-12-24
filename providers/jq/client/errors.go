@@ -77,16 +77,15 @@ func (e *RuntimeError) Error() string {
 	return e.Err.Error()
 }
 
-// seqWarning marks a record that --seq dropped while jq exits 0 (sources/jq-experiments.txt, cut.seq).
-const seqWarning = "ignoring parse error"
-
-// stderrRules maps the ends of jq 1.8.2 that sources/jq-experiments.txt records.
+// stderrRules maps the ends of jq 1.8.2 that sources/jq-experiments.txt and sources/jq-halt-error.txt record.
 // A rule needs both its exit and its text. An empty text matches any stderr.
+// Exit 0 with its text marks a record that --seq dropped, as the run of cut.seq shows.
 var stderrRules = []struct {
 	exit  int
 	text  string
 	build func(path, detail string) error
 }{
+	{0, "ignoring parse error", func(p, d string) error { return &InvalidInputError{Path: p, Detail: d} }},
 	{3, "compile error", func(_, d string) error { return &InvalidFilterError{Detail: d} }},
 	{5, "jq: parse error:", func(p, d string) error { return &InvalidInputError{Path: p, Detail: d} }},
 	{2, "Bad JSON in --slurpfile", func(p, d string) error { return &InvalidInputError{Path: p, Detail: d} }},
@@ -99,6 +98,9 @@ func mapFailure(path string, exit int, stderr []byte) error {
 		if exit == rule.exit && strings.Contains(text, rule.text) {
 			return rule.build(path, detail(text))
 		}
+	}
+	if exit == 0 {
+		return nil
 	}
 	return &RuntimeError{Err: fmt.Errorf("unexpected exit %d", exit)}
 }

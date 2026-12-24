@@ -179,8 +179,8 @@ properties = { id = { type = "string" }, message = { type = "string" } }
 path = "jq build"
 summary = "jq.command.build"
 examples = [
-  "ncly jq build $ARGS.named config.json --arg name=Ada --dry-run",
-  "ncly jq build $ARGS.named config.json --json-arg port=8080 --json",
+  "ncly jq build '$ARGS.named' config.json --arg name=Ada --dry-run",
+  "ncly jq build '$ARGS.named' config.json --json-arg port=8080 --json",
 ]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }

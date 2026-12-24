@@ -79,7 +79,7 @@ func TestRefusals(t *testing.T) {
 		{"parse error", `echo "jq: parse error: Unfinished JSON term" >&2; exit 5`, "transform", []string{".", "in", "out"}, nil, nil, client.CodeInvalidInput},
 		{"compile error", `echo "jq: 1 compile error" >&2; exit 3`, "transform", []string{".[", "in", "out"}, nil, nil, client.CodeInvalidFilter},
 		{"filter error", `echo "jq: error (at in:1): Cannot index" >&2; exit 5`, "text", []string{".a", "in", "out"}, nil, nil, client.CodeFilterFailed},
-		{"silent filter error", "exit 5", "text", []string{"error(null)", "in", "out"}, nil, nil, client.CodeFilterFailed},
+		{"silent filter error", "exit 5", "text", []string{"null | halt_error", "in", "out"}, nil, nil, client.CodeFilterFailed},
 		{"no output", quiet, "transform", []string{"empty", "in", "out"}, nil, nil, client.CodeEmptyOutput},
 		{"occupied", output, "transform", []string{".", "in", "kept"}, nil, nil, contract.ConfirmationRequired},
 		{"occupied build", output, "build", []string{"1", "kept"}, nil, nil, contract.ConfirmationRequired},

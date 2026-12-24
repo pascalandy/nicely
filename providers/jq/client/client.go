@@ -113,10 +113,7 @@ func firstInput(req Request) string {
 
 // ended maps the end of a filter run to a typed error.
 func ended(req Request, vars []variable, end wrap.Ended) error {
-	if end.Exit == 0 {
-		if req.Mode == Seq && bytes.Contains(end.Stderr, []byte(seqWarning)) {
-			return &InvalidInputError{Path: firstInput(req), Detail: detail(string(end.Stderr))}
-		}
+	if end.Exit == 0 && req.Mode != Seq {
 		return nil
 	}
 	path := firstInput(req)

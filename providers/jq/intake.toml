@@ -32,9 +32,9 @@ read = "--exit-status, halt_error, and the exit of each run"
 [[facts]]
 kind = "sourced"
 statement = "Stderr patterns: 'compile error' with exit 3, 'jq: parse error:' with exit 5 for invalid input, and 'Bad JSON in --slurpfile' with exit 2. Any other exit 5 is a failure of the filter, and its stderr can be empty."
-source = "sources/jq-experiments.txt"
+source = "sources/jq-experiments.txt and sources/jq-halt-error.txt"
 revision = "jq 1.8.2"
-read = "the failing runs"
+read = "the failing runs, and the run of halt_error"
 
 [[facts]]
 kind = "sourced"
