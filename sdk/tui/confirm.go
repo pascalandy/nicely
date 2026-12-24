@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"slices"
 	"strings"
@@ -28,8 +27,8 @@ type Confirmation struct {
 	Facts []Fact
 	// Choices shows the answers and the default, such as [y/N].
 	Choices string
-	// Yes holds the answers that confirm, separated by commas, such as
-	// "y, yes".
+	// Yes holds the words that confirm beside y and yes, separated by commas,
+	// such as "o, oui".
 	Yes string
 }
 
@@ -40,8 +39,8 @@ type Fact struct {
 
 // Confirm asks c on out, then reads the answer from in, a terminal whose
 // echo leaves the question and the answer on screen. It reports whether the
-// answer is one of the words of c.Yes. Any other answer, an empty one, and
-// the end of input mean no. The end of ctx, such as by Ctrl-C, returns its
+// answer is y, yes, or one of the words of c.Yes. Any other answer, an empty
+// one, and the end of input mean no. The end of ctx, such as by Ctrl-C, returns its
 // error.
 func Confirm(ctx context.Context, in io.Reader, out io.Writer, noColor bool, c Confirmation) (bool, error) {
 	yes := yesWords(c.Yes)
@@ -82,16 +81,14 @@ func prompt(c Confirmation) string {
 	return b.String()
 }
 
-// yesWords splits the comma-separated words that confirm.
+// yesWords returns y, yes, and the comma-separated words of list. The choices
+// that every confirmation shows, [y/N], promise the first two.
 func yesWords(list string) []string {
-	var words []string
+	words := []string{"y", "yes"}
 	for word := range strings.SplitSeq(list, ",") {
 		if word = strings.ToLower(strings.TrimSpace(word)); word != "" {
 			words = append(words, word)
 		}
-	}
-	if len(words) == 0 {
-		panic(fmt.Sprintf("tui: no word confirms in %q", list))
 	}
 	return words
 }
