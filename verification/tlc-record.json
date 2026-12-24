@@ -19,7 +19,12 @@
     "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
     "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
     "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
-    "verification/tlc.json": "fcd5a585109802d011a8700d46dc30e393329c20f7a9ff91805e7acccb38b1fb"
+    "verification/runner/Tree.tla": "617356d3334be4d0b48b600b5eff03933d008fa9d54e3b3a5d0293eab04d7a9a",
+    "verification/runner/TreeCurrent.cfg": "60ff569390e9e361d56df2d35bc5e525db9ef23f89d43413a7b05a55485610ed",
+    "verification/runner/TreeKilled.cfg": "ab78dbc6ecfaf94b64331aedbca60f50b8833470ad4d7fb391b9ca7f0f1eb6bb",
+    "verification/runner/TreeLeavesFirst.cfg": "8869933ee8d6fae76c1d3ff9a523ed4cc048819fd59d9bd810fee71d12ed5321",
+    "verification/runner/TreeUntracked.cfg": "10197c85c45a8b5779290721ba8e343286a0afeabacb7b40520f42f1d9a557ff",
+    "verification/tlc.json": "1c2ddf2ca40cf6009e64fb0b13825ce9f31034c2d59557f46a88306260b1d9ba"
   },
   "results": [
     {
@@ -43,6 +48,27 @@
       "name": "RunnerPreFix",
       "exit": 12,
       "violation": "LateEndKeepsResult"
+    },
+    {
+      "name": "TreeCurrent",
+      "exit": 0,
+      "distinct": 134,
+      "depth": 13
+    },
+    {
+      "name": "TreeLeavesFirst",
+      "exit": 12,
+      "violation": "AnswerKept"
+    },
+    {
+      "name": "TreeKilled",
+      "exit": 12,
+      "violation": "QuietKill"
+    },
+    {
+      "name": "TreeUntracked",
+      "exit": 12,
+      "violation": "NoSurvivor"
     },
     {
       "name": "ClaimsCurrent",

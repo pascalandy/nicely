@@ -14,7 +14,7 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 | S33 | A program without a terminal gets no terminal descriptor | [runner.go][runner] | [Session test][session-test], [streams.go][streams] |
 | S34 | Bound the kept output of a noisy program with Capture | [runner.go][runner] | [Session test][session-test], [capture.go][capture], partial: callers choose the limits |
 | S35 | Read stdout and stderr through pipes of the runner, so descendants cannot block Wait | [runner.go][runner] | [Runner test][runner-test], [streams test][streams-test] |
-| S36 | Signal and clean the whole process tree, not only the direct child | [runner.go][runner] | [Runner test][runner-test], [wrap stop scenario][wrap-stop] |
+| S36 | Signal and clean the whole process tree, not only the direct child, and signal a parent before its children | [runner.go][runner] | [Runner test][runner-test], [signal order test][signal-order], [descendants model][runner-model], [wrap stop scenario][wrap-stop] |
 | S37 | Keep the signal handler until cleanup ends, also for a second Ctrl-C | [runner.go][runner] | [Stubborn cancel scenario][cancel-stubborn], [signal.go][runner-signal] |
 | S38 | Shorten cleanup only in the test binary, so scenarios reach SIGKILL without a long wait | [runner.go][runner] | [Script test][script-test], [wrap stop scenario][wrap-stop] |
 | S39 | Build each interactive screen from `sdk/tui` | [tui.go][tui] | Prose only |
@@ -50,6 +50,7 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], an
 [streams-test]: ../../../sdk/runner/streams_test.go
 [phases]: ../../../sdk/runner/phases.go
 [phases-test]: ../../../sdk/runner/phases_test.go
+[signal-order]: ../../../sdk/runner/signal_order_test.go
 [runner-model]: ../../../verification/runner/README.md
 [streams]: ../../../sdk/runner/streams.go
 [capture]: ../../../sdk/runner/capture.go

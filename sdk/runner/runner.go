@@ -12,7 +12,8 @@
 // Read a program's stdout and stderr through pipes that the runner owns: a
 // writer that exec.Cmd copies can keep Wait blocked until descendants close
 // the pipe. Send cleanup signals through the runner to the whole process
-// tree, because exec.CommandContext kills only the direct child. Keep the
+// tree, because exec.CommandContext kills only the direct child. Signal a
+// parent before its children, so that it can still answer. Keep the
 // signal handler registered until cleanup ends, because stopping
 // signal.NotifyContext first lets a second Ctrl-C end ncly at once. The test
 // binary shortens the 15 seconds of cleanup, so a scenario proves the

@@ -45,12 +45,12 @@ func stopDescendants(tree *platform.Tree, cleanupEnds time.Time) {
 	}
 }
 
-// signalTree refreshes observed descendants and sends sig leaves-first to
-// every running descendant except keep, when nonzero.
+// signalTree refreshes observed descendants and sends sig to every running
+// descendant except keep, when nonzero. A parent gets it before its children:
+// a parent that sees a child end first exits without its answer, or reports
+// the kill on stderr. verification/runner/Tree.tla checks this order.
 func signalTree(tree *platform.Tree, sig os.Signal, keep int) {
-	pids := tree.Live()
-	for i := len(pids) - 1; i >= 0; i-- {
-		pid := pids[i]
+	for _, pid := range tree.Live() {
 		if pid == keep {
 			continue
 		}
