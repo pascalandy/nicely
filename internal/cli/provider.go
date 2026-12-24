@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/config"
@@ -116,12 +117,26 @@ func (h host) selected() []*provider {
 // all reads every selected provider for inventory listings.
 func (h host) all() []*provider { return loadSelected(h.selected()) }
 
+// maxLoads bounds the providers that loadSelected reads together. Each one
+// opens files, and a refused open would mark a valid provider as broken.
+const maxLoads = 8
+
+// loadSelected reads the manifests and catalogs of the installed providers
+// together, because help, describe, and completion wait for all of them.
 func loadSelected(selected []*provider) []*provider {
+	slots := make(chan struct{}, maxLoads)
+	var wg sync.WaitGroup
 	for i, e := range selected {
-		if !e.bundled {
-			selected[i] = loadProvider(e.slug, e.path)
+		if e.bundled {
+			continue
 		}
+		slots <- struct{}{}
+		wg.Go(func() {
+			defer func() { <-slots }()
+			selected[i] = loadProvider(e.slug, e.path)
+		})
 	}
+	wg.Wait()
 	return selected
 }
 
