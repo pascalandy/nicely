@@ -1,0 +1,6 @@
+$ cjxl trunc.jpg z.jxl --lossless_jpeg=1
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [JPEG, lossless transcode, effort: 7]
+Error while decoding the JPEG image. It may be corrupt (e.g. truncated) or of an unsupported type (e.g. CMYK).
+EncodeImageJXL() failed.
+exit 1

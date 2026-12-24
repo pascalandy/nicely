@@ -1,0 +1,4 @@
+$ djxl cut.jxl - --output_format pam --quiet
+Input file is truncated (total bytes: 2000, processed bytes: 2000) and --allow_partial_files is not present.
+DecompressJxlToPackedPixelFile failed
+exit 1

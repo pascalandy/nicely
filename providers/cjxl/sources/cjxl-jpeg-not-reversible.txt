@@ -1,0 +1,7 @@
+$ cjxl cmyk.jpg z.jxl --lossless_jpeg=1
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [JPEG, lossless transcode, effort: 7]
+JPEG bitstream reconstruction data could not be created. Possibly there is too much tail data.
+Try using --allow_jpeg_reconstruction 0, to losslessly recompress the JPEG image data without bitstream reconstruction data.
+EncodeImageJXL() failed.
+exit 1

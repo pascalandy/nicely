@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "2f30315f5c8fb6e0b82d95b65d8fdf36a5a4c6be240c987fe28eb731ba244922"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "transcode-jpeg", "benchmark"]

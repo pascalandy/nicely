@@ -1,0 +1,84 @@
+["cjxl.summary"]
+description = "Summary of JPEG XL encoding"
+other = "Encode local images to JPEG XL with cjxl"
+["cjxl.encode"]
+description = "Summary of cjxl encode"
+other = "Encode the pixels of one local image to JPEG XL"
+["cjxl.transcode"]
+description = "Summary of cjxl transcode"
+other = "Store one local JPEG as a JPEG XL file that can rebuild the same JPEG"
+["cjxl.benchmark"]
+description = "Summary of cjxl benchmark"
+other = "Measure the size and speed of a JPEG XL encode without writing a file"
+["cjxl.input"]
+description = "Input path"
+other = "Path to a local PNG, APNG, GIF, JPEG, PPM, PNM, PFM, PAM, PGX, or JXL image"
+["cjxl.input.jpeg"]
+description = "JPEG input path"
+other = "Path to a local JPEG image"
+["cjxl.output"]
+description = "Output path"
+other = "Path for the new JPEG XL file"
+["cjxl.distance"]
+description = "Visual distance"
+other = "Visual distance from 0 (lossless) to 25, where 1 is visually lossless, without --quality"
+["cjxl.quality"]
+description = "Quality"
+other = "Quality from 0 (lowest) to 100 (lossless), without --distance"
+["cjxl.effort"]
+description = "Encoder effort"
+other = "Encoder effort from 1 (fastest) to 10 (slowest)"
+["cjxl.alpha-distance"]
+description = "Alpha distance"
+other = "Visual distance of the alpha channel from 0 (lossless) to 25"
+["cjxl.progressive"]
+description = "Progressive decoding"
+other = "Order the file for more progressive decoding"
+["cjxl.reps"]
+description = "Repetitions"
+other = "Number of encodes to measure, from 1 to 1000"
+["cjxl.force"]
+description = "Replace output"
+other = "Replace an existing regular output file"
+["cjxl.error.conflict"]
+description = "Output changed during the run"
+other = "The output changed while the encoder ran: {{.Path}}"
+["cjxl.hint.conflict"]
+description = "Inspect the output or choose another"
+other = "Inspect the file at the output path, or choose another output path"
+["cjxl.error.media"]
+description = "Input is damaged or unsupported"
+other = "The image is damaged, or its format is not supported: {{.Path}}"
+["cjxl.hint.media"]
+description = "Provide a supported image"
+other = "Choose a complete PNG, APNG, GIF, JPEG, PPM, PNM, PFM, PAM, PGX, or JXL file"
+["cjxl.hint.media.jpeg"]
+description = "Provide a JPEG"
+other = "Choose a complete JPEG file, or use the encode command for another format"
+["cjxl.error.reversible"]
+description = "JPEG cannot be rebuilt"
+other = "cjxl cannot store this JPEG in a form that rebuilds the same file: {{.Path}}"
+["cjxl.hint.reversible"]
+description = "Use another JPEG or encode"
+other = "Convert a CMYK image to an RGB PNG, then use the encode command. For any other JPEG, use the encode command"
+["cjxl.error.invalid"]
+description = "Invalid request"
+other = "The input, output, or encoding parameters are invalid"
+["cjxl.hint.invalid"]
+description = "Correct the request"
+other = "Use distinct regular files, only one of --distance (0 to 25) and --quality (0 to 100), --alpha-distance from 0 to 25, --effort from 1 to 10, and --reps from 1 to 1000"
+["cjxl.error.runtime"]
+description = "JPEG XL encoding failed"
+other = "cjxl could not complete the operation"
+["cjxl.hint.runtime"]
+description = "Inspect the input and output folder"
+other = "Check that the input opens in another program and that the output folder is writable"
+["cjxl.text.done"]
+description = "Successful encoding output"
+other = "Wrote {{.Output}} ({{.Size}})"
+["cjxl.text.plan"]
+description = "Dry run output"
+other = "Would encode {{.Input}} to {{.Output}}"
+["cjxl.text.benchmark"]
+description = "Benchmark output"
+other = "{{.Input}}: {{.Size}} at {{.Speed}} megapixels per second"

@@ -1,0 +1,2 @@
+cjxl v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Copyright (c) the JPEG XL Project

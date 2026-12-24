@@ -1,0 +1,6 @@
+$ cjxl trunc.jpg z.jxl --lossless_jpeg=0 -d 1
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 1797 bytes (1.170 bpp).
+128 x 96, 0.479 MP/s, 20 threads.
+exit 0

@@ -1,0 +1,154 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "cjxl"
+executable = "cjxl"
+public_name = "cjxl"
+version = "0.13.0"
+
+[[sources]]
+id = "cjxl-help"
+kind = "help"
+revision = "0.13.0"
+sha256 = "8d1ab7247ccdd18865c90fc23f27fab5d8e8f331086c7fd29e3f42d99e919505"
+location = "sources/cjxl-help.txt"
+items = ["encode", "lossless-jpeg", "disable-output", "distance", "quality", "effort", "alpha-distance", "progressive", "num-reps", "show-help", "show-version"]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transcode-jpeg"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "cjxl-help"
+kind = "operation"
+source = "cjxl"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "lossless-jpeg"
+source_id = "cjxl-help"
+kind = "operation"
+source = "cjxl"
+flags = ["--lossless_jpeg=1"]
+target = "result"
+job = "transcode-jpeg"
+
+[[coverage]]
+id = "disable-output"
+source_id = "cjxl-help"
+kind = "operation"
+source = "cjxl"
+flags = ["--disable_output"]
+target = "result"
+job = "benchmark"
+
+[[coverage]]
+id = "distance"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--distance"]
+target = "parameter"
+job = "encode"
+name = "distance"
+assertion = "encode-distance"
+
+[[coverage]]
+id = "quality"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--quality"]
+target = "parameter"
+job = "encode"
+name = "quality"
+assertion = "encode-quality"
+
+[[coverage]]
+id = "effort"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--effort"]
+target = "parameter"
+job = "encode"
+name = "effort"
+assertion = "encode-effort"
+
+[[coverage]]
+id = "alpha-distance"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--alpha_distance"]
+target = "parameter"
+job = "encode"
+name = "alpha-distance"
+assertion = "encode-alpha-distance"
+
+[[coverage]]
+id = "progressive"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--progressive"]
+target = "parameter"
+job = "encode"
+name = "progressive"
+assertion = "encode-progressive"
+
+[[coverage]]
+id = "num-reps"
+source_id = "cjxl-help"
+kind = "flag"
+source = "cjxl"
+flags = ["--num_reps"]
+target = "parameter"
+job = "benchmark"
+name = "reps"
+assertion = "benchmark-reps"
+
+[[coverage]]
+id = "show-help"
+source_id = "cjxl-help"
+kind = "operation"
+source = "cjxl"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "cjxl-help"
+kind = "operation"
+source = "cjxl"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

@@ -386,12 +386,18 @@ command = "sudo pacman -S libavif"
 [tool.cjxl]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 88,844 (#215, formula `jpeg-xl`)"
-status = "candidate"
+evidence = "brew 88,844 (#215, formula `jpeg-xl`); provider: `ncly cjxl`"
+status = "distilled"
+provider = "cjxl"
+access = "open"
 
 [tool.cjxl.install.macos]
 with = "brew"
 command = "brew install jpeg-xl"
+
+[tool.cjxl.install.linux]
+with = "pacman"
+command = "sudo pacman -S libjxl"
 
 [tool.svgo]
 kind = "cli"

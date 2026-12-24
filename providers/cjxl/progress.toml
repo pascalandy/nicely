@@ -1,0 +1,48 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "ab7b87e9c5935cab281b86ce470bfb943f4bc8d1032c3c86ed1a08fad2efff63"
+
+[[jobs]]
+id = "encode"
+source = "cjxl"
+flags = []
+class = "command"
+wave = 1
+command = "cjxl encode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "transcode-jpeg"
+source = "cjxl"
+flags = ["--lossless_jpeg=1"]
+class = "command"
+wave = 1
+command = "cjxl transcode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "benchmark"
+source = "cjxl"
+flags = ["--disable_output"]
+class = "command"
+wave = 1
+command = "cjxl benchmark"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "cjxl"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "cjxl"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

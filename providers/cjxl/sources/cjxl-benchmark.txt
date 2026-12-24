@@ -1,0 +1,25 @@
+$ cjxl --disable_output rgb.png
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 3321 bytes (2.162 bpp).
+128 x 96, 0.490 MP/s, 20 threads.
+$ cjxl --disable_output rgb.png --num_reps=2
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 3321 bytes (2.162 bpp).
+128 x 96, second: 0.525 MP/s [0.442, 0.525], 2 reps, 20 threads.
+$ cjxl --disable_output rgb.png --num_reps=5
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 3321 bytes (2.162 bpp).
+128 x 96, geomean: 0.624 MP/s [0.486, 0.920], 5 reps, 20 threads.
+$ cjxl --disable_output anim.gif
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [Modular, lossless, effort: 7]
+Compressed to 78 bytes (0.203 bpp/frame).
+32 x 32, 0.083 MP/s, 20 threads.
+$ cjxl --disable_output m.png -d 0
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [Modular, lossless, effort: 7]
+Compressed to 591.5 kB (35.211 bpp).
+420 x 320, 0.380 MP/s, 20 threads.

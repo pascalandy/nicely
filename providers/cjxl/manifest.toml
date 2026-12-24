@@ -1,0 +1,106 @@
+format_version = 1
+contract_version = 1
+domain = "cjxl"
+
+[programs.cjxl]
+version = "0.13.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "jpeg-xl"], pacman = ["sudo", "pacman", "-S", "libjxl"] }
+
+[programs.djxl]
+version = "0.13.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "jpeg-xl"], pacman = ["sudo", "pacman", "-S", "libjxl"] }
+
+[[errors]]
+code = "CJXL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["cjxl encode", "cjxl transcode"]
+modes = ["run"]
+
+[[errors]]
+code = "CJXL_INVALID_MEDIA"
+exit = 2
+commands = ["cjxl encode", "cjxl transcode", "cjxl benchmark"]
+
+[[errors]]
+code = "CJXL_JPEG_NOT_REVERSIBLE"
+exit = 2
+commands = ["cjxl transcode"]
+modes = ["run"]
+
+[[commands]]
+path = "cjxl"
+summary = "cjxl.summary"
+
+[[commands]]
+path = "cjxl encode"
+summary = "cjxl.encode"
+examples = ["ncly cjxl encode photo.png photo.jxl --dry-run", "ncly cjxl encode photo.png photo.jxl --quality 80 --effort 9", "ncly cjxl encode scan.png scan.jxl --distance 0"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["cjxl", "djxl"] }
+args = [{ name = "input", required = true, summary = "cjxl.input" }, { name = "output", required = true, summary = "cjxl.output" }]
+flags = [
+  { name = "distance", shorthand = "d", value = "number", type = "number", summary = "cjxl.distance" },
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "cjxl.quality" },
+  { name = "effort", shorthand = "e", value = "number", type = "integer", default = 7, summary = "cjxl.effort" },
+  { name = "alpha-distance", shorthand = "a", value = "number", type = "number", summary = "cjxl.alpha-distance" },
+  { name = "progressive", shorthand = "p", summary = "cjxl.progressive" },
+  { name = "force", summary = "cjxl.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "width", "height", "lossless_verified", "channels", "bit_depth", "frames"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, lossless_verified = { type = "boolean" }, channels = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "cjxl transcode"
+summary = "cjxl.transcode"
+examples = ["ncly cjxl transcode photo.jpg photo.jxl --dry-run", "ncly cjxl transcode photo.jpg photo.jxl"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["cjxl", "djxl"] }
+args = [{ name = "input", required = true, summary = "cjxl.input.jpeg" }, { name = "output", required = true, summary = "cjxl.output" }]
+flags = [
+  { name = "force", summary = "cjxl.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "width", "height", "lossless_verified", "input_bytes"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, lossless_verified = { type = "boolean" }, input_bytes = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "cjxl benchmark"
+summary = "cjxl.benchmark"
+examples = ["ncly cjxl benchmark photo.png", "ncly cjxl benchmark photo.png --quality 80 --reps 5"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cjxl"] }
+args = [{ name = "input", required = true, summary = "cjxl.input" }]
+flags = [
+  { name = "distance", shorthand = "d", value = "number", type = "number", summary = "cjxl.distance" },
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "cjxl.quality" },
+  { name = "effort", shorthand = "e", value = "number", type = "integer", default = 7, summary = "cjxl.effort" },
+  { name = "alpha-distance", shorthand = "a", value = "number", type = "number", summary = "cjxl.alpha-distance" },
+  { name = "reps", value = "count", type = "integer", default = 1, summary = "cjxl.reps" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "width", "height", "reps", "compressed_bytes", "compressed_bytes_exact", "bits_per_pixel", "megapixels_per_second"]
+properties = { input = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, reps = { type = "integer", minimum = 1 }, compressed_bytes = { type = "integer", minimum = 1 }, compressed_bytes_exact = { type = "boolean" }, bits_per_pixel = { type = "number", minimum = 0 }, megapixels_per_second = { type = "number", minimum = 0 } }

@@ -1,0 +1,137 @@
+format_version = 1
+contract_version = 1
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the tool is the JPEG XL encoder cjxl from libjxl 0.13.0 (Arch package libjxl 0.13.0-1). It takes local files, and needs no account and no key."
+source = "sources/cjxl-help.txt and sources/cjxl-version.txt"
+revision = "libjxl 0.13.0"
+read = "the Usage line and the version line"
+
+[[facts]]
+kind = "sourced"
+statement = "Install: macOS installs with brew install jpeg-xl, as the graph records. Arch Linux installs with sudo pacman -S libjxl, the package that owns /usr/bin/cjxl and /usr/bin/djxl."
+source = "docs/tool-graph/graph.toml and pacman -Qo /usr/bin/cjxl"
+revision = "199453c606108344d71381ebddbc4e7ca8a1bd75"
+read = "the table tool.cjxl.install.macos, and the package owner of the executable"
+
+[[facts]]
+kind = "sourced"
+statement = "The default call encodes one JXL, PPM, PNM, PFM, PAM, PGX, PNG, APNG, GIF, or JPEG file to one JXL file."
+source = "sources/cjxl-help.txt"
+revision = "libjxl 0.13.0"
+read = "the INPUT and OUTPUT lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Two flags select a different result of the same executable: --lossless_jpeg=1 transcodes JPEG data losslessly instead of encoding pixels, and --disable_output with --num_reps measures the encoder without an output file. --help and --version are upkeep."
+source = "sources/cjxl-help.txt"
+revision = "libjxl 0.13.0"
+read = "the options --lossless_jpeg, --disable_output, --num_reps, --help, and --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: --distance takes 0.0 to 25.0, where 0 is mathematically lossless. --quality takes 0 to 100, where 100 is lossless. --effort takes 1 to 10. --alpha_distance takes 0.0 to 25.0. --progressive is a switch. --num_reps belongs to the benchmark."
+source = "sources/cjxl-help.txt"
+revision = "libjxl 0.13.0"
+read = "the Basic options, the Advanced options, and --num_reps"
+
+[[facts]]
+kind = "sourced"
+statement = "--distance and --quality exclude each other: both together exit 1, so the provider refuses the pair before the call."
+source = "sources/cjxl-quality-distance-conflict.txt"
+revision = "libjxl 0.13.0"
+read = "the error line"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, not exposed: --strip_alpha, --group_order, --container, --compress_boxes, --brotli_effort, --modular, --num_threads, --photon_noise_iso, --intensity_target, --dec-hints, --allow_jpeg_reconstruction, --codestream_level, --buffering, --faster_decoding, --premultiply, --keep_invisible, --center_x, --center_y, --progressive_ac, --qprogressive_ac, --progressive_dc, --resampling, --ec_resampling, --already_downsampled, --upsampling_mode, --epf, --gaborish, --override_bitdepth, --noise, --jpeg_reconstruction_cfl, --jpeg_reconstruction_lfs, --streaming_input, --streaming_output, --output_mode, --dots, --patches, --frame_indexing, --allow_expert_options, --disable_perceptual_optimizations, --quiet, --verbose, and the options of the modular mode."
+source = "sources/cjxl-help.txt"
+revision = "libjxl 0.13.0"
+read = "every option of the help that the manifest does not declare"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: cjxl exits 0 on a truncated JPEG that it encodes from pixels. It also exits 0 on an APNG cut between two chunks, and drops the missing frames, while it refuses a cut inside a chunk. The provider therefore checks that a JPEG reaches its end marker and that a PNG reaches its IEND chunk before either mode."
+source = "sources/cjxl-truncated-jpeg-encode.txt and sources/cjxl-truncated-apng-encode.txt"
+revision = "libjxl 0.13.0"
+read = "the exit 0 of each saved call, and the frames that jxlinfo lists for the whole and the cut APNG"
+
+[[facts]]
+kind = "sourced"
+statement = "An unreadable or truncated input prints 'Getting pixel data failed', and a truncated JPEG transcode prints 'Error while decoding the JPEG image'. Both exit 1 and map to CJXL_INVALID_MEDIA with exit 2."
+source = "sources/cjxl-invalid-input.txt, sources/cjxl-truncated-png.txt, and sources/cjxl-truncated-jpeg-transcode.txt"
+revision = "libjxl 0.13.0"
+read = "the error lines"
+
+[[facts]]
+kind = "sourced"
+statement = "A JPEG whose bytes cjxl cannot promise to rebuild prints 'JPEG bitstream reconstruction data could not be created' and exits 1. It maps to CJXL_JPEG_NOT_REVERSIBLE with exit 2. Any other failure maps to RUNTIME."
+source = "sources/cjxl-jpeg-not-reversible.txt"
+revision = "libjxl 0.13.0"
+read = "the error line"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: the benchmark prints its size, bits per pixel, dimensions, and speed as text on stderr. Above a threshold cjxl rounds the size to a tenth of a kB, so the provider reports whether the size is exact. A shape that differs gives RUNTIME."
+source = "sources/cjxl-benchmark.txt"
+revision = "libjxl 0.13.0"
+read = "the Compressed line and the MP/s line of each call"
+
+[[facts]]
+kind = "sourced"
+statement = "djxl decodes a JXL file to PAM on stdout with --output_format pam, one PAM image for each frame with --output_frames, and rebuilds the original JPEG with --reconstruct_jpeg. It exits 1 on a truncated file. The provider uses it to check each staged output."
+source = "sources/djxl-help.txt and sources/djxl-truncated.txt"
+revision = "libjxl 0.13.0"
+read = "the options --output_format, --output_frames, and --reconstruct_jpeg, and the truncation error"
+
+[[facts]]
+kind = "sourced"
+statement = "A JPEG or GIF input is lossless by default, also when the JPEG is encoded from pixels, where the result is larger than the JPEG."
+source = "sources/cjxl-help.txt and an isolated cjxl 0.13.0 experiment"
+revision = "libjxl 0.13.0"
+read = "the --distance option, and the experiment with --lossless_jpeg=0"
+
+[[facts]]
+kind = "inference"
+statement = "The encode and benchmark commands give a JPEG the distance 1 when the caller names no distance and no quality, because lossless pixels of a lossy JPEG grow the file. Lossless JPEG work belongs to the transcode command."
+
+[[facts]]
+kind = "inference"
+statement = "The lossless pixel check covers still PNG inputs without an eXIf or sBIT chunk, since the decoder may apply an orientation or a lower depth there. For every other lossless input the provider checks a full decode only."
+
+[[facts]]
+kind = "inference"
+statement = "A corrupt JPEG scan that still reaches its end marker can pass the encode command, because cjxl exits 0 for it."
+
+[[experiments]]
+command = "cjxl rgb.png with -d 3, -q 50, -e 3, -p, and -d 0, three times each"
+result = "exit 0 each; 946, 611, 3177, 3960, and 18598 bytes, identical in size between runs"
+
+[[experiments]]
+command = "cjxl alpha.png with -a 0 (default), -a 1, -a 5"
+result = "exit 0 each; 3335, 3375, and 3385 bytes"
+
+[[experiments]]
+command = "cjxl photo.jpg --lossless_jpeg=1, then djxl --reconstruct_jpeg"
+result = "exit 0 each; 5335 bytes become 4918, and the rebuilt JPEG is byte-identical"
+
+[[experiments]]
+command = "cjxl s.jpg --lossless_jpeg=1, a JPEG of 1645 bytes"
+result = "exit 0; 1729 bytes: a very small JPEG can grow, because of the container"
+
+[[experiments]]
+command = "cjxl photo.jpg --lossless_jpeg=0, without and with -d 1"
+result = "exit 0 each; 18045 and 3544 bytes"
+
+[[experiments]]
+command = "cjxl rgb.png -a 30, and cjxl rgb.png -q 101"
+result = "exit 0 each: cjxl accepts values outside the documented range, so the provider checks the ranges"
+
+[[experiments]]
+command = "cjxl rgb.png out.png"
+result = "exit 0; the output is JPEG XL whatever its name, and an existing file is overwritten without a prompt"
+
+[[experiments]]
+command = "cjxl -d 0 on 16-bit gray, 16-bit RGBA, 8-bit gray with alpha, 1-bit gray, and gAMA PNG files, then djxl"
+result = "exit 0 each; magick compare -metric AE reports 0 differing pixels"

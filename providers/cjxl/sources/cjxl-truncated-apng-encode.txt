@@ -1,0 +1,37 @@
+$ cjxl five.apng five.apng.jxl
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 1601 bytes (2.502 bpp/frame).
+32 x 32, 0.027 MP/s, 20 threads.
+exit 0
+$ jxlinfo five.apng.jxl
+JPEG XL animation, 32x32, lossy, 8-bit RGB
+Color space: RGB
+White point: D65
+Primaries: sRGB
+Transfer function: sRGB
+Rendering intent: Relative
+Frame: Full image size, duration: 1000.0 ms
+Frame: 32x5 at position (0,24), duration: 1000.0 ms
+Frame: 32x5 at position (0,24), duration: 1000.0 ms
+Frame: 32x5 at position (0,24), duration: 1000.0 ms
+Frame: 32x5 at position (0,24), duration: 1000.0 ms
+Animation length: 5.000 seconds (looping)
+exit 0
+$ cjxl trunc.apng trunc.apng.jxl
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 7]
+Compressed to 1212 bytes (4.734 bpp/frame).
+32 x 32, 0.026 MP/s, 20 threads.
+exit 0
+$ jxlinfo trunc.apng.jxl
+JPEG XL animation, 32x32, lossy, 8-bit RGB
+Color space: RGB
+White point: D65
+Primaries: sRGB
+Transfer function: sRGB
+Rendering intent: Relative
+Frame: Full image size, duration: 1000.0 ms
+Frame: 32x5 at position (0,24), duration: 1000.0 ms
+Animation length: 2.000 seconds (looping)
+exit 0
