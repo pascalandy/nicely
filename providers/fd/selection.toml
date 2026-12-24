@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "d2970e7e9fe41934c391df4483fdf842deedb0fee48b1d5076cb7b1b3b5c05a1"
+inventory_sha256 = "2383d72cb76477d8f8ef49120d3e5441607e40e022dc43c6f157b992e7e2c658"
+previous_sha256 = "cc2112e8404bacda587d1624a8c3d6f70f202fbc78097df4750478e4fa4d7412"
+approval = "1a, in answer to: Est-ce qu'on exclut exec et exec-batch du provider fd ? a) Oui, exclure les deux"
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["search", "exists", "list-details", "format", "exec", "exec-batch"]
+selected = ["search", "exists", "list-details", "format"]

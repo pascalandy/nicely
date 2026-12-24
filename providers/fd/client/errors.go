@@ -13,10 +13,6 @@ const (
 	CodePathNotFound     contract.Code = "FD_PATH_NOT_FOUND"
 	CodePermissionDenied contract.Code = "FD_PERMISSION_DENIED"
 	CodeInvalidPattern   contract.Code = "FD_INVALID_PATTERN"
-	CodeCommandNotFound  contract.Code = "FD_COMMAND_NOT_FOUND"
-	CodeTooManyMatches   contract.Code = "FD_TOO_MANY_MATCHES"
-	CodeNameNotUTF8      contract.Code = "FD_NAME_NOT_UTF8"
-	CodeCommandFailed    contract.Code = "FD_COMMAND_FAILED"
 )
 
 // WrapOutcomeError carries a prebuilt SDK outcome, such as PREREQ_MISSING or a signal.
@@ -41,7 +37,7 @@ func usage(reason, value string) error {
 }
 
 // stderrRules maps the stderr of fd 10.5.2, which intake.toml records under
-// "Exit codes and stderr" and "Command templates". The first match wins.
+// "Exit codes and stderr". The first match wins.
 var stderrRules = []struct {
 	pattern string
 	code    contract.Code
@@ -53,9 +49,6 @@ var stderrRules = []struct {
 	{"contains a path-separation character", CodeInvalidPattern, "separator"},
 	{"is not a valid date or duration", contract.UsageInvalid, "time"},
 	{"for '--size <size>'", contract.UsageInvalid, "size"},
-	{"only one placeholder allowed", contract.UsageInvalid, "template"},
-	{"must be a fixed executable", contract.UsageInvalid, "template"},
-	{"is not a directory", CodePathNotFound, "path_not_found"},
 }
 
 // mapStderr maps a failed search. An unknown failure is RUNTIME.

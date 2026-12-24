@@ -24,28 +24,21 @@ read = "the description, and --no-ignore"
 
 [[facts]]
 kind = "sourced"
-statement = "Exposed filters: glob, fixed-strings, exact, case-sensitive, ignore-case, full-path, max-depth, min-depth, type, extension, exclude, size, changed-within, changed-before, and max-results, each with its own live assertion on the job search. The other commands build their search with the same client function."
+statement = "Exposed filters: hidden, no-ignore, glob, fixed-strings, exact, case-sensitive, ignore-case, full-path, max-depth, min-depth, type, extension, exclude, size, changed-within, changed-before, and max-results, each with its own live assertion on the job search. The other commands build their search with the same client function."
 source = "sources/fd-help.txt"
 revision = "fd 10.5.2"
 read = "option list in --help"
 
 [[facts]]
 kind = "sourced"
-statement = "Exposed filters without a live assertion: hidden, no-ignore, and follow. Live fixtures are plain visible regular files, because their names start with a letter or a digit, so no fixture can be a dotfile, an ignore file, or a symbolic link. These three flags therefore have no inventory item. TestRealTool proves them against the installed fd."
-source = "docs/north-star/contract/distillation-live.md and tools/cmd/distill/live/types.go"
-revision = "9b04a1a53e83bbad5083b46aa06907ec51254180"
-read = "Folder of an assertion, and fixtureName"
-
-[[facts]]
-kind = "sourced"
-statement = "Bounded scope: the provider does not expose --and, --owner, --prune, --one-file-system, --ignore-file, --ignore-contain, --no-ignore-vcs, --no-ignore-parent, --no-require-git, --absolute-path, --batch-size, or --threads. Color, hyperlinks, separators, and --print0 only shape text output, and the client fixes them: --color=never and --print0 on each search."
+statement = "Bounded scope: the provider does not expose --follow, --and, --owner, --prune, --one-file-system, --ignore-file, --ignore-contain, --no-ignore-vcs, --no-ignore-parent, --no-require-git, --absolute-path, --batch-size, or --threads. Color, hyperlinks, separators, and --print0 only shape text output, and the client fixes them: --color=never and --print0 on each search."
 source = "sources/fd-help.txt"
 revision = "fd 10.5.2"
 read = "option list in --help"
 
 [[facts]]
 kind = "sourced"
-statement = "Exit codes and stderr: exit 0 is a success, with or without a match. With -q, exit 1 means no match, and it also means an error. An invalid pattern exits 1 with 'regex parse error', 'error parsing glob', 'Compiled regex exceeds size limit', or 'contains a path-separation character'. An invalid date exits 1 with 'is not a valid date or duration'. An invalid option value exits 2 with 'invalid value'. A search path that is no directory gives 'is not a directory'."
+statement = "Exit codes and stderr: exit 0 is a success, with or without a match. With -q, exit 1 means no match, and it also means an error. An invalid pattern exits 1 with 'regex parse error', 'error parsing glob', 'Compiled regex exceeds size limit', or 'contains a path-separation character'. An invalid date exits 1 with 'is not a valid date or duration'. An invalid option value exits 2 with 'invalid value'. The client checks each search path first, so a path that stops being a directory during the run answers RUNTIME."
 source = "isolated fd 10.5.2 experiments"
 revision = "fd 10.5.2"
 read = "observed stderr and exit codes"
@@ -66,24 +59,10 @@ read = "--print0, --list-details, and names that hold a newline"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap partial-batch: fd -x gives one exit code for all matches. The client searches first, then runs fd -x once per match, on the exact name in its parent folder, so each match has its own verdict."
-source = "isolated fd 10.5.2 experiments"
-revision = "fd 10.5.2"
-read = "fd -u -s --exact --exact-depth 1 --search-path <dir> -x <command> ';' -- <name>"
-
-[[facts]]
-kind = "sourced"
-statement = "Effects of -x and -X: the caller chooses the command, so it can write, use the network, or bill. The manifest omits the effects of both commands, which reports each effect as possible. The live runner accepts only commands with declared local effects, so both jobs have no live proof."
-source = "sources/fd-help.txt, docs/north-star/contract/manifest.md, and docs/north-star/contract/distillation-live.md"
+statement = "Effects of -x and -X: the caller chooses the command, so it can write, use the network, or bill. The human excluded both jobs, because a provider command is one bounded operation."
+source = "sources/fd-help.txt and docs/north-star/contract/providers.md"
 revision = "9b04a1a53e83bbad5083b46aa06907ec51254180"
-read = "--exec, --exec-batch, commands[].effects, and What the runner accepts"
-
-[[facts]]
-kind = "sourced"
-statement = "Command templates: a word that is only ';' ends the template, so the client refuses it. -X accepts one placeholder and no placeholder as its first word. A child that fails makes fd exit 1."
-source = "isolated fd 10.5.2 experiments"
-revision = "fd 10.5.2"
-read = "'Only one placeholder allowed for batch commands' and 'must be a fixed executable'"
+read = "--exec, --exec-batch, and the rule One job"
 
 [[experiments]]
 command = "fd '('"
@@ -116,11 +95,3 @@ result = "exit 2; stderr: error: invalid value '1x' for '--size <size>'"
 [[experiments]]
 command = "fd --changed-within blah txt"
 result = "exit 1; stderr: 'blah' is not a valid date or duration"
-
-[[experiments]]
-command = "fd one a -X echo {} x{}"
-result = "exit 2; stderr: error: Only one placeholder allowed for batch commands"
-
-[[experiments]]
-command = "fd txt a -x sh -c 'exit 3'"
-result = "exit 1; the exit code of the child is lost"

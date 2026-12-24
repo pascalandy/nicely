@@ -5,7 +5,10 @@
     "beta.log": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgK",
     "a-c.md": "ZGFzaAo=",
     "a.c.md": "ZG90Cg==",
-    "empty.dat": ""
+    "empty.dat": "",
+    ".hidden.txt": "aGlkZGVuCg==",
+    ".ignore": "aWdub3JlZC50eHQK",
+    "ignored.txt": "aWdub3JlZAo="
   },
   "Cases": [
     {
@@ -27,6 +30,10 @@
         {"Job": "search", "ID": "search-changed-within", "Args": ["find", "--changed-within", "2099-01-01", "--json"], "Expected": {"Fields": {"count": 0}}},
         {"Job": "search", "ID": "search-changed-before", "Args": ["find", "--changed-before", "2000-01-01", "--json"], "Expected": {"Fields": {"count": 0}}},
         {"Job": "search", "ID": "search-max-results", "Args": ["find", "--max-results", "2", "--json"], "Expected": {"Fields": {"count": 2, "truncated": true}}},
+        {"Job": "search", "ID": "search-hidden", "Args": ["find", "hidden", "--hidden", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-hidden-default", "Args": ["find", "hidden", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-no-ignore", "Args": ["find", "ignored", "--no-ignore", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-no-ignore-default", "Args": ["find", "ignored", "--json"], "Expected": {"Fields": {"count": 0}}},
         {"Job": "search", "ID": "search-all", "Args": ["find", "--json"], "Expected": {"Fields": {"count": 6}}},
         {"Job": "search", "ID": "search-invalid-pattern", "Args": ["find", "[", "--json"], "Expected": {"Exit": 2, "Code": "FD_INVALID_PATTERN"}},
         {"Job": "search", "ID": "search-missing-folder", "Args": ["find", "beta", "nope", "--json"], "Expected": {"Exit": 2, "Code": "FD_PATH_NOT_FOUND"}},
@@ -39,17 +46,6 @@
         {"Job": "format", "ID": "format", "Args": ["format", "--template", "{.}", "--json"], "Expected": {"Fields": {"count": 6, "distinct": 6}}},
         {"Job": "format", "ID": "format-parent", "Args": ["format", "--template", "{//}", "--json"], "Expected": {"Fields": {"count": 6, "distinct": 1}}},
         {"Job": "format", "ID": "format-invalid-pattern", "Args": ["format", "[", "--template", "{}", "--json"], "Expected": {"Exit": 2, "Code": "FD_INVALID_PATTERN"}}
-      ]
-    },
-    {
-      "ID": "commands",
-      "Assertions": [
-        {"Job": "exec", "ID": "exec", "Args": ["exec", "--pattern", "alpha", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "exec", "ID": "exec-dry-run", "Args": ["exec", "--pattern", "alpha", "--dry-run", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1, "dry_run": true}}},
-        {"Job": "exec", "ID": "exec-missing-command", "Args": ["exec", "no-such-program", "--json"], "Expected": {"Exit": 2, "Code": "FD_COMMAND_NOT_FOUND"}},
-        {"Job": "exec-batch", "ID": "exec-batch", "Args": ["exec-batch", "--pattern", "alpha", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "exec-batch", "ID": "exec-batch-dry-run", "Args": ["exec-batch", "--pattern", "alpha", "--dry-run", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1, "dry_run": true}}},
-        {"Job": "exec-batch", "ID": "exec-batch-missing-command", "Args": ["exec-batch", "no-such-program", "--json"], "Expected": {"Exit": 2, "Code": "FD_COMMAND_NOT_FOUND"}}
       ]
     }
   ]

@@ -30,12 +30,10 @@ var Provider = provider.Provider{
 	Locales:  locales,
 	Skill:    skill,
 	Handlers: map[string]provider.Handler{
-		"fd find":       handleFind,
-		"fd exists":     handleExists,
-		"fd list":       handleList,
-		"fd format":     handleFormat,
-		"fd exec":       handleExec,
-		"fd exec-batch": handleExecBatch,
+		"fd find":   handleFind,
+		"fd exists": handleExists,
+		"fd list":   handleList,
+		"fd format": handleFormat,
 	},
 }
 
@@ -65,7 +63,7 @@ func invalid(reason, value string) error {
 }
 
 var (
-	switches = []string{"hidden", "no-ignore", "glob", "fixed-strings", "exact", "case-sensitive", "ignore-case", "full-path", "follow"}
+	switches = []string{"hidden", "no-ignore", "glob", "fixed-strings", "exact", "case-sensitive", "ignore-case", "full-path"}
 	options  = []string{"size", "changed-within", "changed-before"}
 	lists    = []string{"type", "extension", "exclude"}
 )

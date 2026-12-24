@@ -18,27 +18,6 @@ exit = 2
 code = "FD_INVALID_PATTERN"
 exit = 2
 
-[[errors]]
-code = "FD_COMMAND_NOT_FOUND"
-exit = 2
-commands = ["fd exec", "fd exec-batch"]
-
-[[errors]]
-code = "FD_TOO_MANY_MATCHES"
-exit = 2
-commands = ["fd exec", "fd exec-batch"]
-
-[[errors]]
-code = "FD_NAME_NOT_UTF8"
-exit = 2
-commands = ["fd exec", "fd exec-batch"]
-
-[[errors]]
-code = "FD_COMMAND_FAILED"
-exit = 1
-commands = ["fd exec", "fd exec-batch"]
-modes = ["run"]
-
 [[commands]]
 path = "fd"
 summary = "fd.summary"
@@ -46,7 +25,7 @@ examples = [
   "ncly fd find report src",
   "ncly fd exists --glob '*.lock'",
   "ncly fd list --type file --size +10m",
-  "ncly fd exec --extension log --dry-run -- gzip {}",
+  "ncly fd exists package.json --exact",
 ]
 
 [[commands]]
@@ -71,7 +50,6 @@ flags = [
   { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
   { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
   { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
   { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
   { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
   { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
@@ -121,7 +99,6 @@ flags = [
   { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
   { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
   { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
   { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
   { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
   { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
@@ -167,7 +144,6 @@ flags = [
   { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
   { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
   { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
   { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
   { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
   { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
@@ -219,7 +195,6 @@ flags = [
   { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
   { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
   { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
   { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
   { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
   { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
@@ -242,145 +217,6 @@ required = ["lines", "distinct", "count", "truncated", "non_utf8", "search_error
 [commands.result.schema.properties]
 lines = { type = "array", items = { type = "string" } }
 distinct = { type = "integer", minimum = 0 }
-count = { type = "integer", minimum = 0 }
-truncated = { type = "boolean" }
-non_utf8 = { type = "integer", minimum = 0 }
-search_errors = { type = "integer", minimum = 0 }
-search_error_samples = { type = "array", items = { type = "string" } }
-
-[[commands]]
-path = "fd exec"
-summary = "fd.command.exec"
-examples = [
-  "ncly fd exec --extension log --dry-run -- gzip {}",
-  "ncly fd exec --extension jpg --json -- magick {} {.}.png",
-]
-modes = { dry_run = true }
-requires = { bins = ["fd"] }
-args = [
-  { name = "command", required = true, variadic = true, summary = "fd.arg.command" },
-]
-flags = [
-  { name = "pattern", value = "pattern", summary = "fd.flag.pattern" },
-  { name = "path", value = "folder", variadic = true, summary = "fd.flag.path" },
-  { name = "hidden", shorthand = "H", summary = "fd.flag.hidden" },
-  { name = "no-ignore", shorthand = "I", summary = "fd.flag.no_ignore" },
-  { name = "glob", shorthand = "g", summary = "fd.flag.glob" },
-  { name = "fixed-strings", shorthand = "F", summary = "fd.flag.fixed_strings" },
-  { name = "exact", summary = "fd.flag.exact" },
-  { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
-  { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
-  { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
-  { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
-  { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
-  { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
-  { name = "extension", shorthand = "e", value = "extension", variadic = true, summary = "fd.flag.extension" },
-  { name = "exclude", shorthand = "E", value = "glob", variadic = true, summary = "fd.flag.exclude" },
-  { name = "size", shorthand = "S", value = "size", summary = "fd.flag.size" },
-  { name = "changed-within", value = "time", summary = "fd.flag.changed_within" },
-  { name = "changed-before", value = "time", summary = "fd.flag.changed_before" },
-  { name = "max-results", value = "count", type = "integer", default = 1000, summary = "fd.flag.max_results" },
-  { name = "timeout", value = "duration", default = "10m", summary = "fd.flag.timeout" },
-]
-flag_groups = [
-  { flags = ["glob", "fixed-strings", "exact"], max = 1 },
-  { flags = ["case-sensitive", "ignore-case"], max = 1 },
-]
-
-[commands.result]
-kind = "batch"
-
-[commands.result.schema]
-type = "object"
-required = ["count", "truncated", "non_utf8", "search_errors", "search_error_samples"]
-
-[commands.result.schema.properties]
-count = { type = "integer", minimum = 0 }
-truncated = { type = "boolean" }
-non_utf8 = { type = "integer", minimum = 0 }
-search_errors = { type = "integer", minimum = 0 }
-search_error_samples = { type = "array", items = { type = "string" } }
-results = { type = "array", items = { type = "object", required = ["path", "stdout", "stderr"], properties = { path = { type = "string" }, stdout = { type = "string" }, stderr = { type = "string" } } } }
-
-[commands.result.dry_run_schema]
-type = "object"
-required = ["dry_run", "command", "matches", "pending_checks", "count", "truncated", "non_utf8", "search_errors", "search_error_samples"]
-
-[commands.result.dry_run_schema.properties]
-dry_run = { const = true }
-command = { type = "array", items = { type = "string" } }
-matches = { type = "array", items = { type = "string" } }
-pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
-count = { type = "integer", minimum = 0 }
-truncated = { type = "boolean" }
-non_utf8 = { type = "integer", minimum = 0 }
-search_errors = { type = "integer", minimum = 0 }
-search_error_samples = { type = "array", items = { type = "string" } }
-
-[[commands]]
-path = "fd exec-batch"
-summary = "fd.command.exec_batch"
-examples = [
-  "ncly fd exec-batch --extension go --dry-run -- wc -l",
-  "ncly fd exec-batch --extension go --json -- wc -l",
-]
-modes = { dry_run = true }
-requires = { bins = ["fd"] }
-args = [
-  { name = "command", required = true, variadic = true, summary = "fd.arg.command" },
-]
-flags = [
-  { name = "pattern", value = "pattern", summary = "fd.flag.pattern" },
-  { name = "path", value = "folder", variadic = true, summary = "fd.flag.path" },
-  { name = "hidden", shorthand = "H", summary = "fd.flag.hidden" },
-  { name = "no-ignore", shorthand = "I", summary = "fd.flag.no_ignore" },
-  { name = "glob", shorthand = "g", summary = "fd.flag.glob" },
-  { name = "fixed-strings", shorthand = "F", summary = "fd.flag.fixed_strings" },
-  { name = "exact", summary = "fd.flag.exact" },
-  { name = "case-sensitive", shorthand = "s", summary = "fd.flag.case_sensitive" },
-  { name = "ignore-case", shorthand = "i", summary = "fd.flag.ignore_case" },
-  { name = "full-path", shorthand = "p", summary = "fd.flag.full_path" },
-  { name = "follow", shorthand = "L", summary = "fd.flag.follow" },
-  { name = "max-depth", shorthand = "d", value = "levels", type = "integer", summary = "fd.flag.max_depth" },
-  { name = "min-depth", value = "levels", type = "integer", summary = "fd.flag.min_depth" },
-  { name = "type", shorthand = "t", value = "type", variadic = true, values = ["file", "directory", "symlink", "socket", "pipe", "block-device", "char-device", "executable", "empty"], summary = "fd.flag.type" },
-  { name = "extension", shorthand = "e", value = "extension", variadic = true, summary = "fd.flag.extension" },
-  { name = "exclude", shorthand = "E", value = "glob", variadic = true, summary = "fd.flag.exclude" },
-  { name = "size", shorthand = "S", value = "size", summary = "fd.flag.size" },
-  { name = "changed-within", value = "time", summary = "fd.flag.changed_within" },
-  { name = "changed-before", value = "time", summary = "fd.flag.changed_before" },
-  { name = "max-results", value = "count", type = "integer", default = 1000, summary = "fd.flag.max_results" },
-  { name = "timeout", value = "duration", default = "10m", summary = "fd.flag.timeout" },
-]
-flag_groups = [
-  { flags = ["glob", "fixed-strings", "exact"], max = 1 },
-  { flags = ["case-sensitive", "ignore-case"], max = 1 },
-]
-
-[commands.result.schema]
-type = "object"
-required = ["ran", "stdout", "stderr", "count", "truncated", "non_utf8", "search_errors", "search_error_samples"]
-
-[commands.result.schema.properties]
-ran = { type = "boolean" }
-stdout = { type = "string" }
-stderr = { type = "string" }
-count = { type = "integer", minimum = 0 }
-truncated = { type = "boolean" }
-non_utf8 = { type = "integer", minimum = 0 }
-search_errors = { type = "integer", minimum = 0 }
-search_error_samples = { type = "array", items = { type = "string" } }
-
-[commands.result.dry_run_schema]
-type = "object"
-required = ["dry_run", "command", "matches", "pending_checks", "count", "truncated", "non_utf8", "search_errors", "search_error_samples"]
-
-[commands.result.dry_run_schema.properties]
-dry_run = { const = true }
-command = { type = "array", items = { type = "string" } }
-matches = { type = "array", items = { type = "string" } }
-pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 count = { type = "integer", minimum = 0 }
 truncated = { type = "boolean" }
 non_utf8 = { type = "integer", minimum = 0 }

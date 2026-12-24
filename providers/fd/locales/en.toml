@@ -2,7 +2,7 @@
 
 ["fd.summary"]
 description = "One-line summary of the fd provider"
-other = "Find local files and folders, and act on the matches"
+other = "Find local files and folders, and describe the matches"
 
 ["fd.command.find"]
 description = "Summary of fd find"
@@ -20,14 +20,6 @@ other = "List the matches with their type, size, mode, and modification time"
 description = "Summary of fd format"
 other = "Print one line per match from a template"
 
-["fd.command.exec"]
-description = "Summary of fd exec"
-other = "Run a command once per match"
-
-["fd.command.exec_batch"]
-description = "Summary of fd exec-batch"
-other = "Run one command with every match as arguments"
-
 ["fd.arg.pattern"]
 description = "Summary of the pattern argument"
 other = "Regular expression that the name must match, or every entry when it is absent"
@@ -35,18 +27,6 @@ other = "Regular expression that the name must match, or every entry when it is 
 ["fd.arg.paths"]
 description = "Summary of the paths argument"
 other = "Folders to search, or the current folder when none is given"
-
-["fd.arg.command"]
-description = "Summary of the command argument"
-other = "Command to run, after --, with the placeholders {}, {/}, {//}, {.}, and {/.}"
-
-["fd.flag.pattern"]
-description = "Summary of --pattern"
-other = "Regular expression that the name must match"
-
-["fd.flag.path"]
-description = "Summary of --path"
-other = "Folder to search, which can repeat"
 
 ["fd.flag.template"]
 description = "Summary of --template"
@@ -84,10 +64,6 @@ other = "Ignore upper and lower case"
 description = "Summary of --full-path"
 other = "Match the pattern against the absolute path"
 
-["fd.flag.follow"]
-description = "Summary of --follow"
-other = "Search the folders that symbolic links name"
-
 ["fd.flag.max_depth"]
 description = "Summary of --max-depth"
 other = "Deepest folder level to search"
@@ -124,10 +100,6 @@ other = "Keep what changed before a duration or a date, such as 2weeks or 2026-0
 description = "Summary of --max-results"
 other = "Most matches to accept, from 1 to 100000"
 
-["fd.flag.timeout"]
-description = "Summary of --timeout"
-other = "Longest time for each run of the command"
-
 ["fd.text.count"]
 description = "Human output with the number of matches"
 one = "Matches: {{.Count}}"
@@ -155,16 +127,8 @@ other = "A match exists."
 description = "Human output of fd exists without a match"
 other = "Nothing matches."
 
-["fd.text.dry_run"]
-description = "Human output of a dry run, before the matches"
-other = "Planned command {{.Command}} for these matches:"
-
-["fd.pending.command"]
-description = "Pending check of a dry run of a command"
-other = "Whether the command succeeds, which only running it shows."
-
 ["fd.error.path_not_found"]
-description = "Error when a search path or a match does not exist"
+description = "Error when a search path does not exist"
 other = "Path not found: {{.Value}}."
 
 ["fd.hint.path_not_found"]
@@ -242,54 +206,6 @@ other = "Empty value for {{.Value}}."
 ["fd.hint.empty_value"]
 description = "Hint for an empty filter value"
 other = "Give the filter a value, or remove it."
-
-["fd.error.timeout"]
-description = "Error for an invalid --timeout"
-other = "Invalid --timeout: {{.Value}}."
-
-["fd.hint.timeout"]
-description = "Hint for an invalid --timeout"
-other = "Pass a duration such as 30s or 5m."
-
-["fd.error.template"]
-description = "Error when fd cannot use a command template"
-other = "Invalid command template: {{.Value}}."
-
-["fd.hint.template"]
-description = "Hint for an invalid command template"
-other = "Remove a lone ';'. With exec-batch, use one placeholder, and never as the program."
-
-["fd.error.command_not_found"]
-description = "Error when the program of the command is missing"
-other = "Program not found: {{.Value}}."
-
-["fd.hint.command_not_found"]
-description = "Hint for a missing program"
-other = "Check the name, or install the program."
-
-["fd.error.too_many_matches"]
-description = "Error when a command would run on part of the matches"
-other = "More entries match than --max-results, so no command ran."
-
-["fd.hint.too_many_matches"]
-description = "Hint for too many matches"
-other = "Narrow the search, or raise --max-results."
-
-["fd.error.name_not_utf8"]
-description = "Error when a match cannot be named in the answer"
-other = "A matching name is not UTF-8, so no command ran."
-
-["fd.hint.name_not_utf8"]
-description = "Hint for a name that is not UTF-8"
-other = "Exclude or rename that entry."
-
-["fd.error.command_failed"]
-description = "Error when a command of the caller fails"
-other = "The command {{.Value}} failed."
-
-["fd.hint.command_failed"]
-description = "Hint for a failed command"
-other = "Read its stderr, and check what it changed before running it again."
 
 ["fd.error.runtime"]
 description = "Error for an unexpected end of fd"

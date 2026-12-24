@@ -35,6 +35,8 @@ items = [
   "search-changed-within",
   "search-changed-before",
   "search-max-results",
+  "search-hidden",
+  "search-no-ignore",
   "show-help",
   "show-version",
 ]
@@ -63,11 +65,15 @@ depends_on = []
 id = "exec"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "1a, in answer to: Est-ce qu'on exclut exec et exec-batch du provider fd ? a) Oui, exclure les deux"
 
 [[jobs]]
 id = "exec-batch"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "1a, in answer to: Est-ce qu'on exclut exec et exec-batch du provider fd ? a) Oui, exclure les deux"
 
 [[jobs]]
 id = "show-help"
@@ -123,7 +129,7 @@ source_id = "fd-help"
 kind = "operation"
 source = "fd"
 flags = ["-x"]
-target = "result"
+target = "exclusion"
 job = "exec"
 
 [[coverage]]
@@ -132,7 +138,7 @@ source_id = "fd-help"
 kind = "operation"
 source = "fd"
 flags = ["-X"]
-target = "result"
+target = "exclusion"
 job = "exec-batch"
 
 [[coverage]]
@@ -317,3 +323,25 @@ source = "fd"
 flags = ["--version"]
 target = "exclusion"
 job = "show-version"
+
+[[coverage]]
+id = "search-hidden"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--hidden"]
+target = "parameter"
+job = "search"
+name = "hidden"
+assertion = "search-hidden"
+
+[[coverage]]
+id = "search-no-ignore"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--no-ignore"]
+target = "parameter"
+job = "search"
+name = "no-ignore"
+assertion = "search-no-ignore"

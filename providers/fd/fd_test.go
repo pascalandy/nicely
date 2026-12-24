@@ -13,7 +13,6 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
 const probe = `if [ "$1" = "--version" ]; then echo "fd 10.5.2"; exit 0; fi
@@ -79,15 +78,9 @@ func TestProviderCheck(t *testing.T) {
 	}
 }
 
-// refuses checks both modes of a command that has a dry run, and the one mode of a read.
-func refuses(t *testing.T, call provider.Call, want contract.Verdict, dir string) {
+func refuses(t *testing.T, call provider.Call, want contract.Verdict) {
 	t.Helper()
-	call.Printer = testPrinter(t)
-	if strings.HasPrefix(call.Path, "fd exec") {
-		providertest.Refuses(t, Provider, call, want, dir)
-		return
-	}
-	call.JSON = true
+	call.Printer, call.JSON = testPrinter(t), true
 	if got := registry(t).Decide(run(call)); got != want {
 		t.Fatalf("got %+v, want %+v", got, want)
 	}
@@ -95,10 +88,8 @@ func refuses(t *testing.T, call provider.Call, want contract.Verdict, dir string
 
 func TestMissingProgram(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
-	dir := t.TempDir()
 	for path := range Provider.Handlers {
-		call := provider.Call{Path: path, Args: []string{"echo"}}
-		refuses(t, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
+		refuses(t, provider.Call{Path: path}, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman})
 	}
 }
 
@@ -119,9 +110,6 @@ func TestRefusals(t *testing.T) {
 	find := func(flags map[string]string, args ...string) provider.Call {
 		return provider.Call{Path: "fd find", Args: args, Flags: flags}
 	}
-	command := func(path string, words ...string) provider.Call {
-		return provider.Call{Path: path, Args: words, Lists: map[string][]string{"path": {dir}}}
-	}
 	for _, tc := range []struct {
 		name, script string
 		call         provider.Call
@@ -133,6 +121,12 @@ func TestRefusals(t *testing.T) {
 		{"negative depth", "exit 9", find(map[string]string{"max-depth": "-1"}), usage},
 		{"zero results", "exit 9", find(map[string]string{"max-results": "0"}), usage},
 		{"empty extension", "exit 9", provider.Call{Path: "fd find", Lists: map[string][]string{"extension": {""}}}, usage},
+		{"empty type", "exit 9", provider.Call{Path: "fd find", Lists: map[string][]string{"type": {""}}}, usage},
+		{"empty exclude", "exit 9", provider.Call{Path: "fd find", Lists: map[string][]string{"exclude": {""}}}, usage},
+		{"negative min depth", "exit 9", find(map[string]string{"min-depth": "-1"}), usage},
+		{"too many results", "exit 9", find(map[string]string{"max-results": "100001"}), usage},
+		{"exclude glob", stderr("[fd error]: error parsing glob '[': unclosed character class; missing ']'", "1"), provider.Call{Path: "fd find", Lists: map[string][]string{"exclude": {"["}}}, own(client.CodeInvalidPattern)},
+		{"changed before", stderr("[fd error]: 'blah' is not a valid date or duration. See 'fd --help'.", "1"), find(map[string]string{"changed-before": "blah"}), usage},
 		{"regex", stderr("[fd error]: regex parse error:", "1"), find(nil, "("), own(client.CodeInvalidPattern)},
 		{"glob", stderr("[fd error]: error parsing glob '[': unclosed character class; missing ']'", "1"), find(nil, "["), own(client.CodeInvalidPattern)},
 		{"large regex", stderr("[fd error]: Compiled regex exceeds size limit of 10485760 bytes.", "1"), find(nil, "x"), own(client.CodeInvalidPattern)},
@@ -144,17 +138,10 @@ func TestRefusals(t *testing.T) {
 		{"exists unknown failure", stderr("boom", "1"), provider.Call{Path: "fd exists"}, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
 		{"unknown message with exit 0", stderr("boom", "0"), find(nil), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
 		{"truncated output with exit 0", `printf './a\0./b'`, find(nil), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
-		{"lone terminator", "exit 9", command("fd exec", "/bin/sh", ";", "--no-ignore"), usage},
-		{"batch program placeholder", "exit 9", command("fd exec-batch", "{}"), usage},
-		{"batch placeholders", "exit 9", command("fd exec-batch", "/bin/sh", "{}", "x{.}"), usage},
-		{"missing command", "exit 9", command("fd exec", "no-such-program"), own(client.CodeCommandNotFound)},
-		{"not UTF-8", `printf './a\377\0'`, command("fd exec", "/bin/sh"), own(client.CodeNameNotUTF8)},
-		{"too many", `printf './a\0./b\0'`, provider.Call{Path: "fd exec-batch", Args: []string{"/bin/sh"}, Flags: map[string]string{"max-results": "1"}}, own(client.CodeTooManyMatches)},
-		{"timeout", "exit 9", provider.Call{Path: "fd exec", Args: []string{"/bin/sh"}, Flags: map[string]string{"timeout": "-1s"}}, usage},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fake(t, tc.script)
-			refuses(t, tc.call, tc.want, dir)
+			refuses(t, tc.call, tc.want)
 		})
 	}
 }

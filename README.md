@@ -56,7 +56,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled official CLI providers in `providers/`: `autoeditor`, `avifenc`, `editly`, `fd`, `ffmpeg`, `flac`, `ghostscript`, `gzip`, `handbrake`, `jq`, `lame`, `mpv`, `qpdf`, `subliminal`, `tesseract`, `xz`, and `zstd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The sixteen distilled CLI providers build with `just install` and pass offline Go tests.
+The seventeen distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
 
