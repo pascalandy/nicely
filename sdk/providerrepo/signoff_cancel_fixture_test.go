@@ -70,7 +70,7 @@ func cancelCommand(t *testing.T, dir string, env []string, name string, args ...
 	return string(out)
 }
 
-// TestSignoffCancelHelper supplies strict tool fixtures through this test binary, without changing production code.
+// TestSignoffCancelHelper supplies strict tool fixtures through an ordinary build of this test binary, without changing production code.
 func TestSignoffCancelHelper(t *testing.T) {
 	at := slices.Index(os.Args, "--")
 	if at < 0 {

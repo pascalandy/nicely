@@ -22,17 +22,13 @@ func cancelCase(t *testing.T, source, bin, mode string, sig syscall.Signal) {
 			t.Fatal(err)
 		}
 	}
-	helper, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
 	git, err := exec.LookPath("git")
 	if err != nil {
 		t.Fatal(err)
 	}
 	env := append(cancelEnv(), "NCLY_SIGNOFF_CANCEL_ROOT="+dir, "NCLY_SIGNOFF_CANCEL_MODE="+mode,
-		"NCLY_SIGNOFF_CANCEL_HELPER="+helper, "NCLY_SIGNOFF_CANCEL_GIT="+git,
-		"NCLY_SIGNOFF_CANCEL_BIN="+bin, "GORACE=atexit_sleep_ms=0", "PATH="+filepath.Join(dir, "bin")+":"+os.Getenv("PATH"), "XDG_CACHE_HOME="+filepath.Join(dir, "cache"))
+		"NCLY_SIGNOFF_CANCEL_HELPER="+filepath.Join(bin, "helper"), "NCLY_SIGNOFF_CANCEL_GIT="+git,
+		"NCLY_SIGNOFF_CANCEL_BIN="+bin, "PATH="+filepath.Join(dir, "bin")+":"+os.Getenv("PATH"), "XDG_CACHE_HOME="+filepath.Join(dir, "cache"))
 	for _, tool := range []string{"go", "git", "gh"} {
 		cancelWrite(t, filepath.Join(dir, "bin", tool), "#!/bin/sh\nexec \"$NCLY_SIGNOFF_CANCEL_HELPER\" -test.run='^TestSignoffCancelHelper$' -- "+tool+" \"$@\"\n")
 	}
@@ -86,6 +82,7 @@ check:
 		t.Fatal(err)
 	}
 	cmd.Stdout, cmd.Stderr = stdoutFile, stderrFile
+	launched := time.Now()
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
@@ -142,6 +139,7 @@ check:
 		files, _ := filepath.Glob(filepath.Join(dir, "events", "ready-*"))
 		return len(files) == ready
 	})
+	t.Logf("mode=%s ready_seconds=%.3f", mode, time.Since(launched).Seconds())
 	checker := cancelPID(t, filepath.Join(dir, "events/checker.pid"))
 	rows := cancelCommand(t, caller, nil, "ps", "-eo", "pid=,ppid=,pgid=,stat=")
 	groups := map[int][]string{}

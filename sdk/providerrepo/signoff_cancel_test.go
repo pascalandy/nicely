@@ -17,7 +17,10 @@ func TestSignoffCancellation(t *testing.T) {
 	bin := cancelCanonical(t, t.TempDir())
 	cancelCommand(t, source, nil, "go", "build", "-o", filepath.Join(bin, "providerrepo"), "./sdk/providerrepo/cmd/providerrepo")
 	cancelCommand(t, filepath.Join(source, "tools"), nil, "go", "build", "-o", filepath.Join(bin, "checker"), "./cmd/check")
-	for _, name := range []string{"providerrepo", "checker"} {
+	// Signoff starts about twenty fake tools before the fixture is ready. Under -race, this
+	// test binary takes six times the CPU of an ordinary build to start, so the tools use one.
+	cancelCommand(t, source, nil, "go", "test", "-race=false", "-c", "-o", filepath.Join(bin, "helper"), "./sdk/providerrepo")
+	for _, name := range []string{"providerrepo", "checker", "helper"} {
 		t.Logf("binary=%s sha256=%x", name, sha256.Sum256(cancelRead(t, filepath.Join(bin, name))))
 	}
 	for _, mode := range []string{"metadata", "execution", "stubborn"} {
