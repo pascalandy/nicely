@@ -90,7 +90,7 @@ func Required(coverage []inventory.Coverage, selected []string) (map[string][]st
 
 var (
 	digest      = regexp.MustCompile("^[0-9a-f]{64}$")
-	fixtureName = regexp.MustCompile("^[A-Za-z0-9][A-Za-z0-9._-]*$")
+	fixtureName = regexp.MustCompile("^[.]?[A-Za-z0-9][A-Za-z0-9._-]*$")
 )
 
 func validate(w *workspace.Workspace, b Binding, p Plan) error {

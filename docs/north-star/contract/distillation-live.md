@@ -15,6 +15,7 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 `Build` gives the `Revision` of the clean checkout, the `Package` `./providers/<tool>/cmd/ncly-<tool>` and the `Name` `ncly-<tool>`.
 `Program` is the absolute path of the upstream program.
 `Fixtures` holds small input files by plain name, with their bytes in base64.
+A name can start with one dot, such as `.ignore`.
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.
 
 The runner reads the cases and fixtures from the tested revision, never from the workspace or the working tree.

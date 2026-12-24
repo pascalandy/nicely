@@ -63,3 +63,15 @@ func TestPlanIsOneValue(t *testing.T) {
 		}
 	}
 }
+
+func TestFixtureName(t *testing.T) {
+	for name, want := range map[string]bool{
+		"two.pdf": true, "a-b_c.1": true, ".ignore": true, ".hidden.txt": true,
+		"": false, ".": false, "..": false, "..a": false, ".-a": false, "-a": false,
+		"a/b": false, "./a": false, "../a": false, ".a/b": false, "a\n": false,
+	} {
+		if got := fixtureName.MatchString(name); got != want {
+			t.Errorf("%q: got %v, want %v", name, got, want)
+		}
+	}
+}
