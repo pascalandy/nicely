@@ -1519,7 +1519,9 @@ command = "sudo pacman -S trash-cli"
 kind = "cli"
 collections = ["file"]
 evidence = "brew 276,581 (#76)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "fd"
 
 [tool.fd.install.macos]
 with = "brew"

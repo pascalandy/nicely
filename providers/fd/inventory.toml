@@ -1,0 +1,319 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "fd"
+executable = "fd"
+public_name = "fd"
+version = "10.5.2"
+
+[[sources]]
+id = "fd-help"
+kind = "help"
+revision = "10.5.2"
+location = "sources/fd-help.txt"
+sha256 = "53a1463a015943e1af688e642d2d311ea75b4722c3c415b3eb9229aeda89b1c2"
+items = [
+  "search",
+  "exists",
+  "list-details",
+  "format",
+  "exec",
+  "exec-batch",
+  "search-glob",
+  "search-fixed-strings",
+  "search-exact",
+  "search-case-sensitive",
+  "search-ignore-case",
+  "search-full-path",
+  "search-max-depth",
+  "search-min-depth",
+  "search-type",
+  "search-extension",
+  "search-exclude",
+  "search-size",
+  "search-changed-within",
+  "search-changed-before",
+  "search-max-results",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exists"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-details"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exec"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exec-batch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "search"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "exists"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["-q"]
+target = "result"
+job = "exists"
+
+[[coverage]]
+id = "list-details"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["-l"]
+target = "result"
+job = "list-details"
+
+[[coverage]]
+id = "format"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["--format"]
+target = "result"
+job = "format"
+
+[[coverage]]
+id = "exec"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["-x"]
+target = "result"
+job = "exec"
+
+[[coverage]]
+id = "exec-batch"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["-X"]
+target = "result"
+job = "exec-batch"
+
+[[coverage]]
+id = "search-glob"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--glob"]
+target = "parameter"
+job = "search"
+name = "glob"
+assertion = "search-glob"
+
+[[coverage]]
+id = "search-fixed-strings"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--fixed-strings"]
+target = "parameter"
+job = "search"
+name = "fixed-strings"
+assertion = "search-fixed-strings"
+
+[[coverage]]
+id = "search-exact"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--exact"]
+target = "parameter"
+job = "search"
+name = "exact"
+assertion = "search-exact"
+
+[[coverage]]
+id = "search-case-sensitive"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--case-sensitive"]
+target = "parameter"
+job = "search"
+name = "case-sensitive"
+assertion = "search-case-sensitive"
+
+[[coverage]]
+id = "search-ignore-case"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "search"
+name = "ignore-case"
+assertion = "search-ignore-case"
+
+[[coverage]]
+id = "search-full-path"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--full-path"]
+target = "parameter"
+job = "search"
+name = "full-path"
+assertion = "search-full-path"
+
+[[coverage]]
+id = "search-max-depth"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--max-depth"]
+target = "parameter"
+job = "search"
+name = "max-depth"
+assertion = "search-max-depth"
+
+[[coverage]]
+id = "search-min-depth"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--min-depth"]
+target = "parameter"
+job = "search"
+name = "min-depth"
+assertion = "search-min-depth"
+
+[[coverage]]
+id = "search-type"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--type"]
+target = "parameter"
+job = "search"
+name = "type"
+assertion = "search-type"
+
+[[coverage]]
+id = "search-extension"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--extension"]
+target = "parameter"
+job = "search"
+name = "extension"
+assertion = "search-extension"
+
+[[coverage]]
+id = "search-exclude"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--exclude"]
+target = "parameter"
+job = "search"
+name = "exclude"
+assertion = "search-exclude"
+
+[[coverage]]
+id = "search-size"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--size"]
+target = "parameter"
+job = "search"
+name = "size"
+assertion = "search-size"
+
+[[coverage]]
+id = "search-changed-within"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--changed-within"]
+target = "parameter"
+job = "search"
+name = "changed-within"
+assertion = "search-changed-within"
+
+[[coverage]]
+id = "search-changed-before"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--changed-before"]
+target = "parameter"
+job = "search"
+name = "changed-before"
+assertion = "search-changed-before"
+
+[[coverage]]
+id = "search-max-results"
+source_id = "fd-help"
+kind = "flag"
+source = "fd"
+flags = ["--max-results"]
+target = "parameter"
+job = "search"
+name = "max-results"
+assertion = "search-max-results"
+
+[[coverage]]
+id = "show-help"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "fd-help"
+kind = "operation"
+source = "fd"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d2970e7e9fe41934c391df4483fdf842deedb0fee48b1d5076cb7b1b3b5c05a1"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["search", "exists", "list-details", "format", "exec", "exec-batch"]

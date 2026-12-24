@@ -1,0 +1,78 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "cc2112e8404bacda587d1624a8c3d6f70f202fbc78097df4750478e4fa4d7412"
+
+[[jobs]]
+id = "search"
+source = "fd"
+flags = []
+class = "command"
+wave = 1
+command = "fd find"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "exists"
+source = "fd"
+flags = ["-q"]
+class = "command"
+wave = 1
+command = "fd exists"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-details"
+source = "fd"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "fd list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "format"
+source = "fd"
+flags = ["--format"]
+class = "command"
+wave = 1
+command = "fd format"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "exec"
+source = "fd"
+flags = ["-x"]
+class = "command"
+wave = 1
+command = "fd exec"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "exec-batch"
+source = "fd"
+flags = ["-X"]
+class = "command"
+wave = 1
+command = "fd exec-batch"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "fd"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "fd"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

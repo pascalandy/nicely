@@ -1,0 +1,300 @@
+# English catalog for ncly fd.
+
+["fd.summary"]
+description = "One-line summary of the fd provider"
+other = "Find local files and folders, and act on the matches"
+
+["fd.command.find"]
+description = "Summary of fd find"
+other = "Find files and folders by name, type, size, or age"
+
+["fd.command.exists"]
+description = "Summary of fd exists"
+other = "Say whether at least one file or folder matches"
+
+["fd.command.list"]
+description = "Summary of fd list"
+other = "List the matches with their type, size, mode, and modification time"
+
+["fd.command.format"]
+description = "Summary of fd format"
+other = "Print one line per match from a template"
+
+["fd.command.exec"]
+description = "Summary of fd exec"
+other = "Run a command once per match"
+
+["fd.command.exec_batch"]
+description = "Summary of fd exec-batch"
+other = "Run one command with every match as arguments"
+
+["fd.arg.pattern"]
+description = "Summary of the pattern argument"
+other = "Regular expression that the name must match, or every entry when it is absent"
+
+["fd.arg.paths"]
+description = "Summary of the paths argument"
+other = "Folders to search, or the current folder when none is given"
+
+["fd.arg.command"]
+description = "Summary of the command argument"
+other = "Command to run, after --, with the placeholders {}, {/}, {//}, {.}, and {/.}"
+
+["fd.flag.pattern"]
+description = "Summary of --pattern"
+other = "Regular expression that the name must match"
+
+["fd.flag.path"]
+description = "Summary of --path"
+other = "Folder to search, which can repeat"
+
+["fd.flag.template"]
+description = "Summary of --template"
+other = "Line to print, with {} for the path, {/} name, {//} folder, {.} path or {/.} name without extension"
+
+["fd.flag.hidden"]
+description = "Summary of --hidden"
+other = "Include hidden files and folders"
+
+["fd.flag.no_ignore"]
+description = "Summary of --no-ignore"
+other = "Include entries that .gitignore, .ignore, or .fdignore excludes"
+
+["fd.flag.glob"]
+description = "Summary of --glob"
+other = "Read the pattern as a glob, such as '*.md'"
+
+["fd.flag.fixed_strings"]
+description = "Summary of --fixed-strings"
+other = "Read the pattern as plain text"
+
+["fd.flag.exact"]
+description = "Summary of --exact"
+other = "Match the whole name as plain text"
+
+["fd.flag.case_sensitive"]
+description = "Summary of --case-sensitive"
+other = "Match upper and lower case exactly"
+
+["fd.flag.ignore_case"]
+description = "Summary of --ignore-case"
+other = "Ignore upper and lower case"
+
+["fd.flag.full_path"]
+description = "Summary of --full-path"
+other = "Match the pattern against the absolute path"
+
+["fd.flag.follow"]
+description = "Summary of --follow"
+other = "Search the folders that symbolic links name"
+
+["fd.flag.max_depth"]
+description = "Summary of --max-depth"
+other = "Deepest folder level to search"
+
+["fd.flag.min_depth"]
+description = "Summary of --min-depth"
+other = "First folder level to show"
+
+["fd.flag.type"]
+description = "Summary of --type"
+other = "Type of entry to keep, which can repeat"
+
+["fd.flag.extension"]
+description = "Summary of --extension"
+other = "File extension to keep, which can repeat"
+
+["fd.flag.exclude"]
+description = "Summary of --exclude"
+other = "Glob to leave out, which can repeat"
+
+["fd.flag.size"]
+description = "Summary of --size"
+other = "Size to keep, such as +10m, -1k, or 0b"
+
+["fd.flag.changed_within"]
+description = "Summary of --changed-within"
+other = "Keep what changed after a duration or a date, such as 2weeks or 2026-01-31"
+
+["fd.flag.changed_before"]
+description = "Summary of --changed-before"
+other = "Keep what changed before a duration or a date, such as 2weeks or 2026-01-31"
+
+["fd.flag.max_results"]
+description = "Summary of --max-results"
+other = "Most matches to accept, from 1 to 100000"
+
+["fd.flag.timeout"]
+description = "Summary of --timeout"
+other = "Longest time for each run of the command"
+
+["fd.text.count"]
+description = "Human output with the number of matches"
+one = "Matches: {{.Count}}"
+other = "Matches: {{.Count}}"
+
+["fd.text.truncated"]
+description = "Human output when more entries match than --max-results"
+other = "More entries match. Raise --max-results or narrow the search."
+
+["fd.text.non_utf8"]
+description = "Human output for matches whose names are not UTF-8"
+one = "Left out, because the name is not UTF-8: {{.Count}}"
+other = "Left out, because the name is not UTF-8: {{.Count}}"
+
+["fd.text.search_errors"]
+description = "Human output before the folders that fd could not read"
+one = "Not searched, because of an error: {{.Count}}"
+other = "Not searched, because of an error: {{.Count}}"
+
+["fd.text.found"]
+description = "Human output of fd exists with a match"
+other = "A match exists."
+
+["fd.text.not_found"]
+description = "Human output of fd exists without a match"
+other = "Nothing matches."
+
+["fd.text.dry_run"]
+description = "Human output of a dry run, before the matches"
+other = "Planned command {{.Command}} for these matches:"
+
+["fd.pending.command"]
+description = "Pending check of a dry run of a command"
+other = "Whether the command succeeds, which only running it shows."
+
+["fd.error.path_not_found"]
+description = "Error when a search path or a match does not exist"
+other = "Path not found: {{.Value}}."
+
+["fd.hint.path_not_found"]
+description = "Hint for a missing path"
+other = "Pass an existing folder, then search again."
+
+["fd.error.permission_denied"]
+description = "Error when a search folder is unreadable"
+other = "Permission denied for {{.Value}}."
+
+["fd.hint.permission_denied"]
+description = "Hint for an unreadable search folder"
+other = "Check the permissions of the folder."
+
+["fd.error.not_a_folder"]
+description = "Error when a search path is not a folder"
+other = "Not a folder to search: {{.Value}}."
+
+["fd.hint.not_a_folder"]
+description = "Hint for a search path that is not a folder"
+other = "Pass a folder, and put the file name in the pattern."
+
+["fd.error.pattern"]
+description = "Error when fd cannot read a pattern"
+other = "The pattern or an --exclude glob is invalid."
+
+["fd.hint.pattern"]
+description = "Hint for an invalid pattern"
+other = "Fix the syntax, or use --fixed-strings for plain text or --glob for a glob."
+
+["fd.error.separator"]
+description = "Error when a pattern holds a slash without --full-path"
+other = "The pattern holds a slash, so no name can match it."
+
+["fd.hint.separator"]
+description = "Hint for a pattern with a slash"
+other = "Pass the folder as a search path, or add --full-path."
+
+["fd.error.time"]
+description = "Error for an invalid --changed-within or --changed-before"
+other = "The value of --changed-within or --changed-before is invalid."
+
+["fd.hint.time"]
+description = "Hint for an invalid time filter"
+other = "Pass a duration such as 10h or 2weeks, or a date such as 2026-01-31."
+
+["fd.error.size"]
+description = "Error for an invalid --size"
+other = "The value of --size is invalid."
+
+["fd.hint.size"]
+description = "Hint for an invalid --size"
+other = "Pass a number and a unit, such as +10m, -1k, or 0b."
+
+["fd.error.depth"]
+description = "Error for an invalid depth"
+other = "Invalid depth: {{.Value}}."
+
+["fd.hint.depth"]
+description = "Hint for an invalid depth"
+other = "Pass a whole number of 0 or more."
+
+["fd.error.max_results"]
+description = "Error for an invalid --max-results"
+other = "Invalid --max-results: {{.Value}}."
+
+["fd.hint.max_results"]
+description = "Hint for an invalid --max-results"
+other = "Pass a whole number from 1 to 100000."
+
+["fd.error.empty_value"]
+description = "Error when a filter has an empty value"
+other = "Empty value for {{.Value}}."
+
+["fd.hint.empty_value"]
+description = "Hint for an empty filter value"
+other = "Give the filter a value, or remove it."
+
+["fd.error.timeout"]
+description = "Error for an invalid --timeout"
+other = "Invalid --timeout: {{.Value}}."
+
+["fd.hint.timeout"]
+description = "Hint for an invalid --timeout"
+other = "Pass a duration such as 30s or 5m."
+
+["fd.error.template"]
+description = "Error when fd cannot use a command template"
+other = "Invalid command template: {{.Value}}."
+
+["fd.hint.template"]
+description = "Hint for an invalid command template"
+other = "Remove a lone ';'. With exec-batch, use one placeholder, and never as the program."
+
+["fd.error.command_not_found"]
+description = "Error when the program of the command is missing"
+other = "Program not found: {{.Value}}."
+
+["fd.hint.command_not_found"]
+description = "Hint for a missing program"
+other = "Check the name, or install the program."
+
+["fd.error.too_many_matches"]
+description = "Error when a command would run on part of the matches"
+other = "More entries match than --max-results, so no command ran."
+
+["fd.hint.too_many_matches"]
+description = "Hint for too many matches"
+other = "Narrow the search, or raise --max-results."
+
+["fd.error.name_not_utf8"]
+description = "Error when a match cannot be named in the answer"
+other = "A matching name is not UTF-8, so no command ran."
+
+["fd.hint.name_not_utf8"]
+description = "Hint for a name that is not UTF-8"
+other = "Exclude or rename that entry."
+
+["fd.error.command_failed"]
+description = "Error when a command of the caller fails"
+other = "The command {{.Value}} failed."
+
+["fd.hint.command_failed"]
+description = "Hint for a failed command"
+other = "Read its stderr, and check what it changed before running it again."
+
+["fd.error.runtime"]
+description = "Error for an unexpected end of fd"
+other = "fd failed to complete the search."
+
+["fd.hint.runtime"]
+description = "Hint for an unexpected end of fd"
+other = "Run fd directly with the same filters to see its message."

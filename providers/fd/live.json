@@ -1,0 +1,56 @@
+{
+  "Fixtures": {
+    "alpha.txt": "YWxwaGEK",
+    "Beta.txt": "YmV0YQo=",
+    "beta.log": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgK",
+    "a-c.md": "ZGFzaAo=",
+    "a.c.md": "ZG90Cg==",
+    "empty.dat": ""
+  },
+  "Cases": [
+    {
+      "ID": "reads",
+      "Assertions": [
+        {"Job": "search", "ID": "search", "Args": ["find", "beta", "--json"], "Expected": {"Fields": {"count": 2, "truncated": false, "search_errors": 0, "non_utf8": 0}}},
+        {"Job": "search", "ID": "search-glob", "Args": ["find", "*.txt", "--glob", "--json"], "Expected": {"Fields": {"count": 2}}},
+        {"Job": "search", "ID": "search-fixed-strings", "Args": ["find", "a.c", "--fixed-strings", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-exact", "Args": ["find", "beta", "--exact", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-case-sensitive", "Args": ["find", "beta", "--case-sensitive", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-ignore-case", "Args": ["find", "Beta", "--ignore-case", "--json"], "Expected": {"Fields": {"count": 2}}},
+        {"Job": "search", "ID": "search-full-path", "Args": ["find", "live-.*alpha", "--full-path", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-max-depth", "Args": ["find", "--max-depth", "0", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-min-depth", "Args": ["find", "--min-depth", "2", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-type", "Args": ["find", "--type", "empty", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-extension", "Args": ["find", "--extension", "txt", "--json"], "Expected": {"Fields": {"count": 2}}},
+        {"Job": "search", "ID": "search-exclude", "Args": ["find", "--exclude", "*.txt", "--json"], "Expected": {"Fields": {"count": 4}}},
+        {"Job": "search", "ID": "search-size", "Args": ["find", "--size", "+100b", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "search", "ID": "search-changed-within", "Args": ["find", "--changed-within", "2099-01-01", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-changed-before", "Args": ["find", "--changed-before", "2000-01-01", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "search", "ID": "search-max-results", "Args": ["find", "--max-results", "2", "--json"], "Expected": {"Fields": {"count": 2, "truncated": true}}},
+        {"Job": "search", "ID": "search-all", "Args": ["find", "--json"], "Expected": {"Fields": {"count": 6}}},
+        {"Job": "search", "ID": "search-invalid-pattern", "Args": ["find", "[", "--json"], "Expected": {"Exit": 2, "Code": "FD_INVALID_PATTERN"}},
+        {"Job": "search", "ID": "search-missing-folder", "Args": ["find", "beta", "nope", "--json"], "Expected": {"Exit": 2, "Code": "FD_PATH_NOT_FOUND"}},
+        {"Job": "search", "ID": "search-invalid-size", "Args": ["find", "--size", "1x", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
+        {"Job": "exists", "ID": "exists", "Args": ["exists", "alpha", "--json"], "Expected": {"Fields": {"found": true, "search_errors": 0}}},
+        {"Job": "exists", "ID": "exists-none", "Args": ["exists", "zeta", "--json"], "Expected": {"Fields": {"found": false}}},
+        {"Job": "exists", "ID": "exists-invalid-pattern", "Args": ["exists", "[", "--json"], "Expected": {"Exit": 2, "Code": "FD_INVALID_PATTERN"}},
+        {"Job": "list-details", "ID": "list-details", "Args": ["list", "--json"], "Expected": {"Fields": {"count": 6, "total_size_bytes": 140}}},
+        {"Job": "list-details", "ID": "list-details-missing-folder", "Args": ["list", "beta", "nope", "--json"], "Expected": {"Exit": 2, "Code": "FD_PATH_NOT_FOUND"}},
+        {"Job": "format", "ID": "format", "Args": ["format", "--template", "{.}", "--json"], "Expected": {"Fields": {"count": 6, "distinct": 6}}},
+        {"Job": "format", "ID": "format-parent", "Args": ["format", "--template", "{//}", "--json"], "Expected": {"Fields": {"count": 6, "distinct": 1}}},
+        {"Job": "format", "ID": "format-invalid-pattern", "Args": ["format", "[", "--template", "{}", "--json"], "Expected": {"Exit": 2, "Code": "FD_INVALID_PATTERN"}}
+      ]
+    },
+    {
+      "ID": "commands",
+      "Assertions": [
+        {"Job": "exec", "ID": "exec", "Args": ["exec", "--pattern", "alpha", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "exec", "ID": "exec-dry-run", "Args": ["exec", "--pattern", "alpha", "--dry-run", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1, "dry_run": true}}},
+        {"Job": "exec", "ID": "exec-missing-command", "Args": ["exec", "no-such-program", "--json"], "Expected": {"Exit": 2, "Code": "FD_COMMAND_NOT_FOUND"}},
+        {"Job": "exec-batch", "ID": "exec-batch", "Args": ["exec-batch", "--pattern", "alpha", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "exec-batch", "ID": "exec-batch-dry-run", "Args": ["exec-batch", "--pattern", "alpha", "--dry-run", "fd", "{/}", "--json"], "Expected": {"Fields": {"count": 1, "dry_run": true}}},
+        {"Job": "exec-batch", "ID": "exec-batch-missing-command", "Args": ["exec-batch", "no-such-program", "--json"], "Expected": {"Exit": 2, "Code": "FD_COMMAND_NOT_FOUND"}}
+      ]
+    }
+  ]
+}

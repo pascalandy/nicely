@@ -53,7 +53,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
-- Distilled official CLI providers in `providers/`: `autoeditor`, `avifenc`, `editly`, `ffmpeg`, `flac`, `ghostscript`, `gzip`, `handbrake`, `jq`, `lame`, `mpv`, `qpdf`, `subliminal`, `tesseract`, `xz`, and `zstd`
+- Distilled official CLI providers in `providers/`: `autoeditor`, `avifenc`, `editly`, `fd`, `ffmpeg`, `flac`, `ghostscript`, `gzip`, `handbrake`, `jq`, `lame`, `mpv`, `qpdf`, `subliminal`, `tesseract`, `xz`, and `zstd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
 The sixteen distilled CLI providers build with `just install` and pass offline Go tests.
@@ -80,7 +80,7 @@ Start with the [documentation map](docs/README.md) or jump straight to a guide:
 - [Install Nicely](docs/installation.md): Homebrew, Linux archives, completions, and checkout builds
 - [Manage keys and grants](docs/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/providers.md): all eighteen in-repo providers and live discovery commands
+- [First-party providers](docs/providers.md): all nineteen in-repo providers and live discovery commands
 - [How Nicely works](docs/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/official-provider.md): propose or distill a new CLI or HTTP API provider
 
