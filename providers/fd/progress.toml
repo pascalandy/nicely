@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
-selection_sha256 = "cc2112e8404bacda587d1624a8c3d6f70f202fbc78097df4750478e4fa4d7412"
+selection_sha256 = "3bc8887f0e5b44a9a77d76f668b1e734cb5d589665e6ed951e9cb99485b67948"
 
 [[jobs]]
 id = "search"
