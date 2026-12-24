@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "fd find"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "10.5.2"
+evidence = "providers/fd/live.json:17"
 
 [[jobs]]
 id = "exists"
@@ -20,8 +22,10 @@ flags = ["-q"]
 class = "command"
 wave = 1
 command = "fd exists"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "10.5.2"
+evidence = "providers/fd/live.json:41"
 
 [[jobs]]
 id = "list-details"
@@ -30,8 +34,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "fd list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "10.5.2"
+evidence = "providers/fd/live.json:44"
 
 [[jobs]]
 id = "format"
@@ -40,8 +46,10 @@ flags = ["--format"]
 class = "command"
 wave = 1
 command = "fd format"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "10.5.2"
+evidence = "providers/fd/live.json:46"
 
 [[jobs]]
 id = "exec"
