@@ -39,12 +39,13 @@ func probeOf(manifest []byte, executable string) (string, error) {
 	return entry.Probe[0], nil
 }
 
-// versionIn returns the first word that starts with two numbers joined by a dot,
-// accepting an optional leading v/V prefix such as v1.6.0.
+// versionIn returns the first word that starts with two numbers joined by a dot.
+// It accepts a leading v/V, such as v1.6.0, and the name of the approved program, such as jq-1.8.2.
 // The whole word is the version, so 1.2.3-rc1 never passes for 1.2.3.
-func versionIn(text string) string {
+func versionIn(text, executable string) string {
 	for word := range strings.FieldsSeq(text) {
 		word = strings.Trim(word, "(),;:")
+		word = strings.TrimPrefix(word, executable+"-")
 		word = strings.TrimPrefix(word, "v")
 		word = strings.TrimPrefix(word, "V")
 		rest := strings.TrimLeft(word, "0123456789")
@@ -69,9 +70,9 @@ func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage,
 	probe := exec.CommandContext(ctx, program, arg)
 	probe.Dir, probe.Env, probe.Stdout, probe.Stderr = w.Target(), w.Environment(), &stdout, &stderr
 	err = probe.Run()
-	version := versionIn(stdout.String())
+	version := versionIn(stdout.String(), b.Executable)
 	if version == "" {
-		version = versionIn(stderr.String())
+		version = versionIn(stderr.String(), b.Executable)
 	}
 	if err != nil || version != b.Version {
 		return fmt.Errorf("upstream version %q differs from the approved inventory %q", version, b.Version)

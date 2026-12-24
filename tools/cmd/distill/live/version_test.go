@@ -39,8 +39,12 @@ func TestVersionProbe(t *testing.T) {
 		"tool V2.4.1":                                           "2.4.1",
 		"tool 7 from 2026":                                      "",
 		"release 3. next":                                       "",
+		"jq-1.8.2":                                              "1.8.2",
+		"jq-1.8.2-rc1":                                          "1.8.2-rc1",
+		"libjq-1.8.2":                                           "",
+		"other-1.8.2":                                           "",
 	} {
-		if got := versionIn(text); got != want {
+		if got := versionIn(text, "jq"); got != want {
 			t.Errorf("%q: got %q, want %q", text, got, want)
 		}
 	}

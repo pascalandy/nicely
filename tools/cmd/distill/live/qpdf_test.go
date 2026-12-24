@@ -33,7 +33,7 @@ func TestLiveQPDF(t *testing.T) {
 	versions := "format_version=1\ncontract_version=1\n"
 	versionOut, err := exec.CommandContext(t.Context(), program, "--version").Output()
 	must(t, err)
-	version := versionIn(string(versionOut))
+	version := versionIn(string(versionOut), "qpdf")
 	jobs := []string{"inspect-page-count", "check", "rewrite-copy"}
 	source := "three jobs of qpdf\n"
 	put(t, filepath.Join(input, "source.txt"), source)
