@@ -29,7 +29,7 @@ TLC finds that trace in three states: the start, the exit, and a deadline in the
 | `ProgramExits` | The goroutine of `cmd.Wait` closes `waited` |
 | `CtrlC`, `OtherEnd` | `endOf`: a `SignalCause`, or any other end of ctx |
 | `LimitPasses` | The timer of `Program.Limit` |
-| `SettleEnds` | `signalSettle` passes in the phase `settling` |
+| `SettleEnds` | `settleTime` passes in the phase `settling` |
 | `CleanupEnds` | `waitCleanup` returns in the phase `stopping` |
 | `KillEnds` | `<-waited` after SIGKILL in the phase `killing` |
 | `DrainEnds` | `drain` returns in the phase `draining` or `reading` |

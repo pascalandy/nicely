@@ -21,7 +21,7 @@ const (
 	// running: the program runs.
 	running phase = iota
 	// settling: the program exited, and a Ctrl-C that reached it may still
-	// reach ncly within signalSettle.
+	// reach ncly within the settle wait.
 	settling
 	// stopping: an end of ctx stops the program and every descendant: its
 	// signal, then Cleanup, then SIGKILL to what still runs.
@@ -46,7 +46,7 @@ const (
 	signalled              // a signal ended ctx
 	cancelled              // ctx ended for another reason, such as a deadline
 	expired                // the program still ran at its Limit
-	settled                // signalSettle passed after the exit
+	settled                // the settle wait passed after the exit
 	cleaned                // the program exited after the signal, or Cleanup ended
 	killed                 // the program exited after SIGKILL
 	drained                // each stream ended, or its deadline passed

@@ -80,7 +80,7 @@ type Result struct {
 	Exit int
 	// Signal is the signal that ended ctx before the program exited, or
 	// SIGTERM when another cause, such as a deadline, ended it. A signal that
-	// ends ctx within signalSettle after the exit counts too, because it may
+	// ends ctx within the settle wait after the exit counts too, because it may
 	// have reached the program first. Signal is nil otherwise.
 	Signal os.Signal
 	// TimedOut reports that the program still ran at its Limit.
@@ -101,7 +101,7 @@ const DrainLimit = 2 * time.Second
 // sends the signal that ended it, or SIGTERM for any other end, to every
 // descendant of ncly that it can reach, the program included, and sends
 // SIGKILL to what still runs once Cleanup has passed. A signal that ends
-// ctx within signalSettle after the exit does the same. Any other later end
+// ctx within the settle wait after the exit does the same. Any other later end
 // of ctx, such as a deadline, changes nothing. Run reads a stream that is
 // not a file for at most DrainLimit after the program exits.
 func Run(ctx context.Context, p Program) (Result, error) {
@@ -185,8 +185,13 @@ func Run(ctx context.Context, p Program) (Result, error) {
 			select {
 			case <-ctx.Done():
 				e = endOf(ctx)
-			case <-time.After(signalSettle):
+			case <-time.After(settleTime(p, exitCode(cmd.ProcessState))):
+				// Go picks any ready case, so an end of ctx that came first
+				// still counts.
 				e = settled
+				if ctx.Err() != nil {
+					e = endOf(ctx)
+				}
 			}
 		case stopping:
 			cleanupEnds := time.Now().Add(Cleanup)
