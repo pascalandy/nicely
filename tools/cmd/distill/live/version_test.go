@@ -52,11 +52,14 @@ func TestVersionProbe(t *testing.T) {
 
 func TestCheckVersion(t *testing.T) {
 	stage := t.TempDir()
-	put(t, filepath.Join(stage, "providers/tool/manifest.toml"), "[programs.tool]\nversion = '1'\n")
-	b := Binding{Tool: "tool", Executable: "tool", Version: "1.2.3"}
+	put(t, filepath.Join(stage, "providers/mytool/manifest.toml"), "[programs.tool]\nversion = '1'\n")
+	b := Binding{Tool: "mytool", Executable: "tool", Version: "1.2.3"}
 	for name, script := range map[string]string{
 		"same":       "echo 'tool 1.2.3'",
 		"stderr":     "echo 'tool 1.2.3' >&2",
+		"named":      "echo 'tool-1.2.3'",
+		"named-rc":   "echo 'tool-1.2.3-rc1'",
+		"provider":   "echo 'mytool-1.2.3'",
 		"older":      "echo 'tool 1.2'",
 		"prerelease": "echo 'tool 1.2.3-rc1'",
 		"failed":     "echo 'tool 1.2.3'; exit 3",
@@ -70,7 +73,7 @@ func TestCheckVersion(t *testing.T) {
 		put(t, program, "#!/bin/sh\n"+script+"\n")
 		must(t, os.Chmod(program, 0o700))
 		err = checkVersion(t.Context(), w, b, stage, program)
-		if accepted := name == "same" || name == "stderr"; (err == nil) != accepted {
+		if accepted := name == "same" || name == "stderr" || name == "named"; (err == nil) != accepted {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
