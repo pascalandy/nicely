@@ -41,11 +41,11 @@ func probeOf(manifest []byte, executable string) (string, error) {
 
 // versionIn returns the first word that starts with two numbers joined by a dot.
 // It accepts a leading v/V, such as v1.6.0, and the name of the approved program, such as jq-1.8.2.
-// The dot that ends a sentence is no part of it, such as in "potrace 1.16. Copyright".
+// One dot that ends a sentence is no part of it, such as in "potrace 1.16. Copyright".
 // The rest of the word is the version, so 1.2.3-rc1 never passes for 1.2.3.
 func versionIn(text, executable string) string {
 	for word := range strings.FieldsSeq(text) {
-		word = strings.TrimRight(strings.Trim(word, "(),;:"), ".")
+		word = strings.Trim(strings.TrimSuffix(word, "."), "(),;:")
 		word = strings.TrimPrefix(word, executable+"-")
 		word = strings.TrimPrefix(word, "v")
 		word = strings.TrimPrefix(word, "V")

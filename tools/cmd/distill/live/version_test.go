@@ -3,6 +3,7 @@ package live
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
@@ -41,6 +42,11 @@ func TestVersionProbe(t *testing.T) {
 		"release 3. next":                                       "",
 		"jq-1.8.2":                                              "1.8.2",
 		"potrace 1.16. Copyright (C) 2001-2019":                 "1.16",
+		"tool (1.16).":                                          "1.16",
+		"tool 1.16..":                                           "1.16.",
+		"tool 1.16.,":                                           "1.16.",
+		"tool (1.16.)":                                          "1.16.",
+		"tool .1.16.":                                           "",
 		"tool 1.2.3-rc1.":                                       "1.2.3-rc1",
 		"tool 1.2.x.":                                           "1.2.x",
 		"jq-1.8.2-rc1":                                          "1.8.2-rc1",
@@ -61,6 +67,9 @@ func TestCheckVersion(t *testing.T) {
 		"same":       "echo 'tool 1.2.3'",
 		"stderr":     "echo 'tool 1.2.3' >&2",
 		"named":      "echo 'tool-1.2.3'",
+		"sentence":   "echo 'tool 1.2.3.'",
+		"two-dots":   "echo 'tool 1.2.3..'",
+		"rc-dot":     "echo 'tool 1.2.3-rc1.'",
 		"named-rc":   "echo 'tool-1.2.3-rc1'",
 		"provider":   "echo 'mytool-1.2.3'",
 		"older":      "echo 'tool 1.2'",
@@ -76,7 +85,7 @@ func TestCheckVersion(t *testing.T) {
 		put(t, program, "#!/bin/sh\n"+script+"\n")
 		must(t, os.Chmod(program, 0o700))
 		err = checkVersion(t.Context(), w, b, stage, program)
-		if accepted := name == "same" || name == "stderr" || name == "named"; (err == nil) != accepted {
+		if accepted := slices.Contains([]string{"same", "stderr", "named", "sentence"}, name); (err == nil) != accepted {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
