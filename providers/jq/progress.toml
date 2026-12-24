@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "jq query"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:25"
 
 [[jobs]]
 id = "transform"
@@ -20,8 +22,10 @@ flags = ["--indent"]
 class = "command"
 wave = 1
 command = "jq transform"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:259"
 
 [[jobs]]
 id = "text"
@@ -30,8 +34,10 @@ flags = ["-r"]
 class = "command"
 wave = 1
 command = "jq text"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:631"
 
 [[jobs]]
 id = "build"
@@ -40,8 +46,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "jq build"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:764"
 
 [[jobs]]
 id = "lines"
@@ -50,8 +58,10 @@ flags = ["-R"]
 class = "command"
 wave = 1
 command = "jq lines"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:897"
 
 [[jobs]]
 id = "stream"
@@ -60,8 +70,10 @@ flags = ["--stream"]
 class = "command"
 wave = 1
 command = "jq stream"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:959"
 
 [[jobs]]
 id = "seq"
@@ -70,8 +82,10 @@ flags = ["--seq"]
 class = "command"
 wave = 1
 command = "jq seq"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:1021"
 
 [[jobs]]
 id = "check"
@@ -80,8 +94,10 @@ flags = ["-e"]
 class = "command"
 wave = 1
 command = "jq check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:1133"
 
 [[jobs]]
 id = "test"
@@ -90,8 +106,10 @@ flags = ["--run-tests"]
 class = "command"
 wave = 1
 command = "jq test"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.8.2"
+evidence = "providers/jq/live.json:1230"
 
 [[jobs]]
 id = "show-help"
