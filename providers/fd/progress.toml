@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "fd find"
-status = "implemented"
+status = "tested"
+tool_version = "10.5.2"
 owner = "claude-opus-5-6"
+evidence = "providers/fd/live.json"
 
 [[jobs]]
 id = "exists"
@@ -20,8 +22,10 @@ flags = ["-q"]
 class = "command"
 wave = 1
 command = "fd exists"
-status = "implemented"
+status = "tested"
+tool_version = "10.5.2"
 owner = "claude-opus-5-6"
+evidence = "providers/fd/live.json"
 
 [[jobs]]
 id = "list-details"
@@ -30,8 +34,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "fd list"
-status = "implemented"
+status = "tested"
+tool_version = "10.5.2"
 owner = "claude-opus-5-6"
+evidence = "providers/fd/live.json"
 
 [[jobs]]
 id = "format"
@@ -40,8 +46,10 @@ flags = ["--format"]
 class = "command"
 wave = 1
 command = "fd format"
-status = "implemented"
+status = "tested"
+tool_version = "10.5.2"
 owner = "claude-opus-5-6"
+evidence = "providers/fd/live.json"
 
 [[jobs]]
 id = "exec"
@@ -50,8 +58,9 @@ flags = ["-x"]
 class = "command"
 wave = 1
 command = "fd exec"
-status = "implemented"
-owner = "claude-opus-5-6"
+status = "blocked"
+owner = "the human"
+last_failure = "just distill verify: uncached live tests failed or required tests did not execute: exit status 1. The harness of tools/cmd/distill/live/harness.go stops with \"only local commands are supported\", because the caller chooses the command, so the manifest cannot declare that it uses no network and no billing"
 
 [[jobs]]
 id = "exec-batch"
@@ -60,8 +69,9 @@ flags = ["-X"]
 class = "command"
 wave = 1
 command = "fd exec-batch"
-status = "implemented"
-owner = "claude-opus-5-6"
+status = "blocked"
+owner = "the human"
+last_failure = "just distill verify: uncached live tests failed or required tests did not execute: exit status 1. The harness of tools/cmd/distill/live/harness.go stops with \"only local commands are supported\", because the caller chooses the command, so the manifest cannot declare that it uses no network and no billing"
 
 [[jobs]]
 id = "show-help"
