@@ -82,3 +82,15 @@ statement = "Gaps create-repeats, no-finish-check, late-job, prompt, self-update
 [[experiments]]
 command = "bash experiments.sh <empty folder>"
 result = "Every command, exit, stdout, and stderr is saved in sources/jq-experiments.txt"
+
+[[experiments]]
+command = "jq -c . <file with the byte FF in a string>, also with -R, --stream, and --rawfile"
+result = "exit 0, empty stderr, and U+FFFD in place of the byte, so the client refuses invalid UTF-8 first"
+
+[[experiments]]
+command = "jq -c . <file that holds nan>"
+result = "exit 0 and null. The provider keeps this behavior of jq"
+
+[[experiments]]
+command = "jq with each of --version, -V, -version, -v, and version"
+result = "--version and -V print jq-1.8.2 with exit 0. The other three fail, so no probe prints the version as a word of its own"
