@@ -233,11 +233,6 @@ func endOf(ctx context.Context) event {
 	return cancelled
 }
 
-// signalSettle is how long Run waits, once the program has exited, for a
-// signal that ncly received at the same time, which the Go runtime delivers
-// within a millisecond. A signal that arrives later changes nothing.
-const signalSettle = 25 * time.Millisecond
-
 // Stop sends sig to every descendant of ncly, then waits until none runs,
 // and sends SIGKILL to those that still run once cleanup ends, as
 // Cancellation in contract.md defines. It reaches a program that starts
