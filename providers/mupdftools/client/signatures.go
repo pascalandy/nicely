@@ -116,13 +116,13 @@ func (c Client) ClearSignatures(ctx context.Context, call provider.Call, input s
 	}
 	return c.rewrite(ctx, call, []string{input}, to, plan, func(stage string) []string {
 		return []string{"sign", "-c", "-o", stage, fileArg(input)}
-	}, true)
+	})
 }
 
 // Sign signs each empty signature field with a PKCS 12 certificate, as an incremental update.
 func (c Client) Sign(ctx context.Context, call provider.Call, input string, to Target, certificate, passwordFile string) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: []string{input}, support: []string{certificate, passwordFile}, format: "pdf", need: session.readPDF, verify: loosePDF,
+		inputs: []string{input}, support: []string{certificate, passwordFile}, format: "pdf", need: session.readPDF, verify: rewrittenPDF,
 		plan: func(s session, docs []Document) (int, error) {
 			found, err := s.signatures(input)
 			if err == nil && !anyUnsigned(found) {

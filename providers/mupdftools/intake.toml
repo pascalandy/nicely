@@ -136,6 +136,14 @@ statement = "The option string of MuPDF separates options with a comma, so a pas
 
 [[facts]]
 kind = "inference"
+statement = "Rewrites keep the shape of their input. The shared PDF check refuses valid shapes such as an indirect media box, so a rewrite relies on a reopen without repair, the page count, and the end marker. New PDFs of convert, read-scan, and create pass the shared check."
+
+[[facts]]
+kind = "inference"
+statement = "mutool trim finds no box that a page inherits from the page tree, with -f too. A copy by merge holds the box in each page, and trim then works."
+
+[[facts]]
+kind = "inference"
 statement = "Bounded scope: these flags tune a result and stay out of the inventory: antialiasing, gamma, ICC profiles, bands, threads, spot colors, box and size of a render, EPUB layout, skew, image resampling, appearance streams, font subsets, and the search and text option strings. The render formats pkm, j2k, and psd are out too."
 
 [[facts]]
