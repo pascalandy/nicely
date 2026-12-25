@@ -33,29 +33,37 @@ func TestTableSelectsAndJSONMeasures(t *testing.T) {
 	}
 }
 
-// TestStackedMounts keeps two mounts of one path apart, also when all names agree.
+// TestStackedMounts reports the last mount of a mount point, which is the one in use.
 func TestStackedMounts(t *testing.T) {
-	first, second := mount("/o", "tmpfs", "t"), mount("/o", "tmpfs", "t")
-	second.Used = 100
-	answers(t, table("| /o | tmpfs | t |", "| /o | tmpfs | t |"), first, second)
-	entries := data(t, provider.Call{Path: "duf list"})["filesystems"].([]fields)
-	if len(entries) != 2 || entries[0]["used_bytes"] != uint64(345) || entries[1]["used_bytes"] != uint64(100) {
-		t.Fatalf("got %+v", entries)
+	first, second := mount("/o", "autofs", "auto"), mount("/o", "nfs4", "nas:/v")
+	for name, tc := range map[string]struct {
+		rows []string
+		args []string
+	}{
+		"list": {[]string{"| /o | autofs | auto |", "| /o | nfs4 | nas:/v |"}, nil},
+		"path": {[]string{"| /o | autofs | auto |"}, []string{"."}},
+	} {
+		answers(t, table(tc.rows...), first, second)
+		entries := data(t, provider.Call{Path: "duf list", Args: tc.args})["filesystems"].([]fields)
+		if len(entries) != 1 || entries[0]["device"] != "nas:/v" {
+			t.Fatalf("%s: got %+v", name, entries)
+		}
 	}
+	first = mount("/o", "tmpfs", "t")
 	answers(t, table("| /o | tmpfs | t |", "| /o | tmpfs | t |"), first)
 	refuses(t, provider.Call{Path: "duf list"}, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime})
 }
 
-// TestNamesThatDufChanges covers the rows of duf 0.9.1 for names with a tab, a
-// line break, or a space at the end.
+// TestNamesThatDufChanges covers rows of duf 0.9.1 for names that it changes.
+// They hold a tab, a line break, an emoji of two code points, or a last space.
 func TestNamesThatDufChanges(t *testing.T) {
-	row := table("| /tab here  | tmpfs | t |", "| /tabby     | tmpfs | t |", "| /cd e      | tmpfs | t |", "| f          |       |   |", "| /trail     | tmpfs | t |")
-	names := []client.Mount{mount("/tab\there", "tmpfs", "t"), mount("/tabby", "tmpfs", "t"), mount("/cd\te\tf", "tmpfs", "t"), mount("/trail ", "tmpfs", "t")}
+	row := table("| /tab here  | tmpfs | t |", "| /tabby     | tmpfs | t |", "| /cd e      | tmpfs | t |", "| f          |       |   |", "| /trail     | tmpfs | t |", "| /👍 | tmpfs | t |", "| 🏽 | | |", "| /dev | tmpfs | n |", "| | | l |", "| /dt | tmpfs | d    t |")
+	names := []client.Mount{mount("/tab\there", "tmpfs", "t"), mount("/tabby", "tmpfs", "t"), mount("/cd\te\tf", "tmpfs", "t"), mount("/trail ", "tmpfs", "t"), mount("/👍🏽", "tmpfs", "t"), mount("/dev", "tmpfs", "n\nl"), mount("/dt", "tmpfs", "d\tt")}
 	answers(t, row, names...)
-	if got := points(data(t, provider.Call{Path: "duf list"})); got != "/tab\there /tabby /cd\te\tf /trail " {
+	if got := points(data(t, provider.Call{Path: "duf list"})); got != "/tab\there /tabby /cd\te\tf /trail  /👍🏽 /dev /dt" {
 		t.Fatalf("got %q", got)
 	}
-	answers(t, row, append(names, mount("/tab\tother", "tmpfs", "t"))...)
+	answers(t, row, append(names, mount("/tabhe\tre", "tmpfs", "t"))...)
 	refuses(t, provider.Call{Path: "duf list"}, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime})
 }
 
@@ -66,8 +74,8 @@ func TestMountPointFilters(t *testing.T) {
 		only, hide []string
 		want       string
 	}{
-		{[]string{"/vol/a,b"}, nil, "/Vol/A,b"},
-		{[]string{"/Vol/*"}, []string{"*C"}, "/Vol/A,b"},
+		{[]string{"/Vol/A,b", "/vol/c"}, nil, "/Vol/A,b"},
+		{[]string{"/Vol/*"}, []string{"*c", "*A,B"}, "/Vol/A,b"},
 		{[]string{"/t?p", "/Vol/c"}, nil, "/Vol/c /tmp"},
 		{[]string{"/t.p", "/tm", "["}, nil, ""},
 		{nil, []string{"/Vol*"}, "/tmp"},

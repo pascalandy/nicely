@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 )
 
 // tableWidth is over the longest row, because duf wraps a cell that exceeds a share of it.
@@ -47,32 +48,37 @@ func decode(stdout []byte) ([]Mount, error) {
 	return mounts, nil
 }
 
-// continued matches the next line of a mount point that holds a line break.
-var continued = regexp.MustCompile(`\| +\| +\|$`)
-
-// selected returns the mounts of the table, in its order.
+// selected returns the mounts of the table, in its order. A row is one line
+// that holds a type, then the lines that continue its cells.
 func selected(table []byte, mounts []Mount) ([]Mount, error) {
-	found := []Mount{}
-	used := make([]bool, len(mounts))
-	header := false
+	types := []string{}
+	for _, m := range mounts {
+		types = append(types, regexp.QuoteMeta(m.Type))
+	}
+	starts := regexp.MustCompile(`\| (?:` + strings.Join(types, "|") + `) *\|`)
+	rows, header := [][]string{}, false
 	for line := range strings.Lines(string(table)) {
 		line = strings.TrimRight(line, "\r\n")
 		switch {
 		case strings.HasPrefix(line, "+-"):
-			continue
 		case !strings.HasPrefix(line, "| "):
 			return nil, runtimeError()
 		case strings.Count(line, "|") == 2:
 			// The title of the next group, such as "7 local devices".
 			header = true
-			continue
 		case header:
 			header = false
-			continue
-		case continued.MatchString(line):
-			continue
+		case starts.MatchString(line):
+			rows = append(rows, []string{line})
+		case len(rows) == 0:
+			return nil, runtimeError()
+		default:
+			rows[len(rows)-1] = append(rows[len(rows)-1], line)
 		}
-		at := match(line, mounts, used)
+	}
+	found, used := []Mount{}, make([]bool, len(mounts))
+	for _, row := range rows {
+		at := match(row, mounts, used)
 		if at < 0 {
 			return nil, runtimeError()
 		}
@@ -82,21 +88,20 @@ func selected(table []byte, mounts []Mount) ([]Mount, error) {
 	return found, nil
 }
 
-// match returns the unused mount of a row, or -1. A whole name wins. duf
-// changes a tab and a line break, so such a name is compared up to there.
-// A row that several of these names fit has no safe answer.
-func match(line string, mounts []Mount, used []bool) int {
-	at := -1
+// match returns the unused mount of a row, or -1. A whole name on one line
+// wins. duf wraps some names, and changes a tab and a line break, so other
+// rows are compared by their visible characters. A row that several of these
+// names fit has no safe answer.
+func match(row []string, mounts []Mount, used []bool) int {
+	at, visible := -1, visibleRunes(row...)
 	for i, m := range mounts {
-		name, fits := m.name(line)
-		if !fits || used[i] {
+		if used[i] {
 			continue
 		}
-		if name == strings.TrimRight(m.MountPoint, " ") {
+		if name, fits := m.name(row[0]); fits && len(row) == 1 && name == strings.TrimRight(m.MountPoint, " ") {
 			return i
 		}
-		end := strings.IndexAny(m.MountPoint, "\t\n")
-		if end < 0 || !strings.HasPrefix(name+" ", m.MountPoint[:end]+" ") {
+		if visible != visibleRunes(m.MountPoint, m.Type, m.Device) {
 			continue
 		}
 		if at >= 0 {
@@ -109,6 +114,36 @@ func match(line string, mounts []Mount, used []bool) int {
 		return -1
 	}
 	return at
+}
+
+// visibleRunes returns the sorted characters of the cells, without spaces,
+// control characters, and the border of the table.
+func visibleRunes(cells ...string) string {
+	runes := slices.DeleteFunc([]rune(strings.Join(cells, "")), func(r rune) bool {
+		return r == '|' || unicode.IsSpace(r) || unicode.IsControl(r)
+	})
+	slices.Sort(runes)
+	return string(runes)
+}
+
+// onTop keeps one mount for each mount point. The last one mounted there is
+// the one in use, and duf reads its numbers for each of them. A path selects
+// the first one in duf, so replace puts the one in use in its place.
+func onTop(selection, mounts []Mount, replace bool) []Mount {
+	last := map[string]int{}
+	for i, m := range mounts {
+		last[m.MountPoint] = i
+	}
+	kept, seen := []Mount{}, map[string]bool{}
+	for _, m := range selection {
+		top := mounts[last[m.MountPoint]]
+		if seen[m.MountPoint] || m != top && !replace {
+			continue
+		}
+		seen[m.MountPoint] = true
+		kept = append(kept, top)
+	}
+	return kept
 }
 
 // name returns the first cell of a row whose other cells are those of m. It
@@ -125,7 +160,7 @@ func (m Mount) name(line string) (string, bool) {
 
 // filterMounts keeps the mounts whose mount point matches only, when it is
 // set, and does not match hide. duf never matches a mount point that holds a
-// capital letter, so the client applies these two filters.
+// capital letter, so the client applies these two filters, with exact case.
 func filterMounts(mounts []Mount, only, hide []string) []Mount {
 	keep, drop := pattern(only), pattern(hide)
 	return slices.DeleteFunc(mounts, func(m Mount) bool {
@@ -139,5 +174,5 @@ func pattern(globs []string) *regexp.Regexp {
 	for i, glob := range globs {
 		quoted[i] = strings.NewReplacer(`\*`, ".*", `\?`, ".").Replace(regexp.QuoteMeta(glob))
 	}
-	return regexp.MustCompile(`(?is)^(?:` + strings.Join(quoted, "|") + `)$`)
+	return regexp.MustCompile(`(?s)^(?:` + strings.Join(quoted, "|") + `)$`)
 }

@@ -13,6 +13,7 @@ description: Show how full disks and other mounted filesystems are, find the fil
 
 `duf` hides some filesystems, such as proc and overlay mounts. When a path gives no filesystem, repeat the call with `--all`.
 Several mounts can share one disk, so never add their sizes.
+When two filesystems share one mount point, `list` and `inodes` give the one in use. `mounts` gives both, each with the numbers of the one in use.
 Read `truncated` and `unreadable` before you trust an answer as complete. They report filesystems over `--max-results`, and mounts that `duf` could not read.
 
 To find which folders or files take the space, use another tool.

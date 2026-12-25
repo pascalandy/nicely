@@ -129,10 +129,11 @@ func (c Client) List(ctx context.Context, call provider.Call, q Query, limit int
 	if err != nil {
 		return Found{}, err
 	}
-	if mounts, err = selected(table, mounts); err != nil {
+	selection, err := selected(table, mounts)
+	if err != nil {
 		return Found{}, err
 	}
-	found.Mounts = filterMounts(mounts, q.OnlyMounts, q.HideMounts)
+	found.Mounts = filterMounts(onTop(selection, mounts, len(paths) > 0), q.OnlyMounts, q.HideMounts)
 	if len(found.Mounts) > limit {
 		found.Mounts, found.Truncated = found.Mounts[:limit], true
 	}

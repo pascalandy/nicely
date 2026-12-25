@@ -24,7 +24,7 @@ read = "the same filters with and without -json"
 
 [[facts]]
 kind = "sourced"
-statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a mount point becomes one space or more, or a wrap, and a line break continues on a row whose other cells are empty. The client compares such a name up to there, and gives RUNTIME when several names fit one row. An empty selection prints nothing and exits 0."
+statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a name becomes one space or more, or a wrap. A line break, and an emoji of several code points, continue on a line without a type. The client joins these lines, compares the visible characters, and gives RUNTIME when several names fit one row. A carriage return in a name hides a character of the table, so it gives RUNTIME too. An empty selection prints nothing and exits 0."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "tables of tmpfs mounts with unusual names in bubblewrap"
@@ -38,7 +38,7 @@ read = "-warnings, and a mount below a folder of mode 000"
 
 [[facts]]
 kind = "sourced"
-statement = "Mount point filters: duf puts the pattern of -only-mp and -hide-mp in lowercase and compares it with the unchanged mount point, so a mount such as /Foo never matches. A comma in a mount point cannot be written either. The client therefore applies both filters to the rows that duf selects, with * for any text and ? for one character, and ignores case."
+statement = "Mount point filters: duf puts the pattern of -only-mp and -hide-mp in lowercase and compares it with the unchanged mount point, so a mount such as /Foo never matches. A comma in a mount point cannot be written either. The client therefore applies both filters to the rows that duf selects, with * for any text and ? for one character. It compares the case, because Linux keeps /Foo and /foo apart."
 source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "-only-mp /Foo, -hide-mp '/A*', and -only-mp '/t?p'"
@@ -73,10 +73,17 @@ read = "option list in -help, and a run with CLICOLOR_FORCE=1"
 
 [[facts]]
 kind = "sourced"
-statement = "Limit: duf leaves out a mount whose name is not valid UTF-8, from the tables, from -json, and from -warnings. The provider cannot report it."
+statement = "Stacked mounts: when two filesystems share one mount point, as with an automount, duf lists both and gives each the numbers of the one on top. A path selects the one below. -json keeps the order in which they were mounted, so the client reports only the last one, except in duf mounts."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
-read = "a tmpfs mount whose name ends with the byte ff"
+read = "two tmpfs of different sizes on one mount point"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit: duf leaves out a mount whose name is not valid UTF-8, or whose device has an empty name, from the tables, from -json, and from -warnings. The provider cannot report it."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "a tmpfs mount whose name ends with the byte ff, and one with an empty device name"
 
 [[facts]]
 kind = "inference"
@@ -101,6 +108,14 @@ result = "exit 0; the special devices are listed"
 [[experiments]]
 command = "duf -only-mp /Foo, with a tmpfs mounted on /Foo"
 result = "exit 0; empty output"
+
+[[experiments]]
+command = "duf /st, with a tmpfs named over mounted on top of one named under"
+result = "exit 0; the row names under, with the size of over"
+
+[[experiments]]
+command = "duf -width=1000000, with a mount point of a thumb emoji and a skin tone"
+result = "exit 0; the skin tone stands on a second line"
 
 [[experiments]]
 command = "duf -warnings, with a mount on /x/y and /x of mode 000"

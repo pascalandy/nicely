@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "duf list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.9.1"
-evidence = "providers/duf/live.json:9"
 
 [[jobs]]
 id = "inodes"
@@ -22,10 +20,8 @@ flags = ["-inodes"]
 class = "command"
 wave = 1
 command = "duf inodes"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.9.1"
-evidence = "providers/duf/live.json:25"
 
 [[jobs]]
 id = "json"
@@ -34,10 +30,8 @@ flags = ["-json"]
 class = "command"
 wave = 1
 command = "duf mounts"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.9.1"
-evidence = "providers/duf/live.json:28"
 
 [[jobs]]
 id = "show-help"

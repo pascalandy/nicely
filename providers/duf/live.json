@@ -15,7 +15,7 @@
         {"Job": "usage", "ID": "usage-hide", "Args": ["list", "--hide", "special", "--only-mp", "?dev", "--json"], "Expected": {"Fields": {"count": 0}}},
         {"Job": "usage", "ID": "usage-only-fs", "Args": ["list", "--all", "--only-fs", "proc", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1}}},
         {"Job": "usage", "ID": "usage-hide-fs", "Args": ["list", "--hide-fs", "devtmpfs", "--only-mp", "?dev*", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "usage", "ID": "usage-only-mp", "Args": ["list", "--only-mp", "?DEV/*", "--json"], "Expected": {"Fields": {"count": 6}}},
+        {"Job": "usage", "ID": "usage-only-mp", "Args": ["list", "--only-mp", "?dev/*", "--json"], "Expected": {"Fields": {"count": 6}}},
         {"Job": "usage", "ID": "usage-hide-mp", "Args": ["list", "--only-mp", "?dev*", "--hide-mp", "?dev/?ull", "--json"], "Expected": {"Fields": {"count": 5}}},
         {"Job": "usage", "ID": "usage-sort", "Args": ["list", "--all", "--only-mp", "?dev", "--only-mp", "?proc", "--sort", "size", "--max-results", "1", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1, "truncated": true}}},
         {"Job": "usage", "ID": "usage-sort-default", "Args": ["list", "--all", "--only-mp", "?dev", "--only-mp", "?proc", "--max-results", "1", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 0, "truncated": true}}},
