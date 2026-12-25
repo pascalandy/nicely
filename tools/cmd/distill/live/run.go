@@ -20,10 +20,10 @@ import (
 
 // Sandbox is empty only in tests of the harness itself. Run always confines the provider.
 type harnessInput struct {
-	Tool, Executable, Target, Sandbox string
-	Env, Visible, Scratch             []string
-	Hashes, Fixtures, Commands        map[string]string
-	Cases                             []Case
+	Tool, Executable, Target   string
+	Env, Sandbox               []string
+	Hashes, Fixtures, Commands map[string]string
+	Cases                      []Case
 }
 
 // Run uses the verified Go toolchain and only local commands of the approved tool.
@@ -139,14 +139,11 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 			hashes[filepath.Join(store, name)] = digest
 		}
 	}
-	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: bubblewrap, Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
-	in.Visible = []string{filepath.Dir(build.Executable), programs}
+	visible := []string{filepath.Dir(build.Executable), programs}
 	if build.Core != "" {
-		in.Visible = append(in.Visible, filepath.Dir(build.Core))
+		visible = append(visible, filepath.Dir(build.Core))
 	}
-	for _, name := range []string{"home", "config", "data", "state", "cache"} {
-		in.Scratch = append(in.Scratch, filepath.Join(w.Dir(), name))
-	}
+	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: confinement(w, visible...), Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
 	raw, err := json.Marshal(in)
 	if err != nil {
 		return report, err

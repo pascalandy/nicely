@@ -28,7 +28,7 @@ type file struct { Exists bool; Prefix string ` + "`json:\",omitempty\"`" + `; S
 type outcome struct { Exit int; Code string; Fields map[string]any; Files map[string]file ` + "`json:\",omitempty\"`" + ` }
 type assertion struct { Job, ID string; Args []string; Expected outcome }
 type testCase struct { ID string; Skip bool; Assertions []assertion }
-type input struct { Tool, Executable, Target, Sandbox string; Env, Visible, Scratch []string; Hashes, Fixtures, Commands map[string]string; Cases []testCase }
+type input struct { Tool, Executable, Target string; Env, Sandbox []string; Hashes, Fixtures, Commands map[string]string; Cases []testCase }
 type observation struct { Job, ID string; Observed outcome; AuditSHA256 string }
 func sum(data []byte) string { return fmt.Sprintf("%x", sha256.Sum256(data)) }
 // declared returns the longest command that the manifest runs for these arguments.
@@ -71,13 +71,7 @@ func TestDistill(t *testing.T) {
    }
    ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
    argv := append([]string{in.Executable}, a.Args...)
-   if in.Sandbox != "" {
-    opts := []string{in.Sandbox, "--unshare-all", "--new-session", "--die-with-parent", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--setenv", "TMPDIR", "/tmp",
-     "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache"}
-    for _, path := range in.Visible { opts = append(opts, "--ro-bind", path, path) }
-    for _, path := range in.Scratch { opts = append(opts, "--tmpfs", path) }
-    argv = append(append(opts, "--bind", dir, dir, "--chdir", dir, "--"), argv...)
-   }
+   if len(in.Sandbox) > 0 { argv = slices.Concat(in.Sandbox, []string{"--bind", dir, dir, "--chdir", dir, "--"}, argv) }
    cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
    cmd.Dir, cmd.Env = dir, in.Env
    var stderr bytes.Buffer; cmd.Stderr = &stderr

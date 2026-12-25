@@ -47,6 +47,7 @@ A file from one assertion never reaches the next one.
 To prove a refusal on an occupied output, supply that output as a fixture.
 
 The runner confines the provider with bubblewrap, so a live proof needs Linux.
+The version probe runs in the same sandbox, in the empty target. Its `PATH` is `/usr/bin`, because a program can be a script.
 The provider gets no network. It reads `/usr`, its own files and the program.
 It writes in the folder of the assertion. Its `/tmp` and its home folders start empty and vanish after the command.
 The runner never falls back to a command without that sandbox.

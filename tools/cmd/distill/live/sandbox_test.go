@@ -8,7 +8,18 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
+	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
+
+// needSandbox skips a test that starts a confined program where bubblewrap cannot confine one, such as macOS.
+func needSandbox(t *testing.T) {
+	t.Helper()
+	if sandboxReady(t.Context()) != nil {
+		t.Skip("bubblewrap cannot confine a command on this system")
+	}
+}
 
 // The fake provider reports what it can reach: a file outside its folder, the network and another folder.
 const prober = `#!/bin/sh
@@ -18,17 +29,21 @@ echo "{\"ok\":true,\"contract_version\":1,\"outside\":$outside,\"other\":$other,
 `
 
 func TestHarnessSandbox(t *testing.T) {
-	if sandboxReady(t.Context()) != nil {
-		t.Skip("bubblewrap cannot confine a command on this system")
-	}
+	needSandbox(t)
+	w, err := workspace.Create(testutil.TempDir(t), "first")
+	must(t, err)
 	goPath, err := exec.LookPath("go")
 	must(t, err)
 	repo, err := filepath.Abs("../../../..")
 	must(t, err)
 	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
 	must(t, err)
-	for _, sandbox := range []string{bubblewrap, ""} {
+	for _, confine := range []bool{true, false} {
 		dir, other := t.TempDir(), t.TempDir()
+		var sandbox []string
+		if confine {
+			sandbox = confinement(w, dir)
+		}
 		provider, outside := filepath.Join(dir, "ncly-qpdf"), filepath.Join(other, "outside.txt")
 		put(t, provider, prober)
 		must(t, os.Chmod(provider, 0o700))
@@ -36,7 +51,7 @@ func TestHarnessSandbox(t *testing.T) {
 		put(t, filepath.Join(dir, "fixtures/two.pdf"), "fixture")
 		a := Assertion{Job: "job", ID: "reach", Args: []string{"rewrite", "two.pdf", outside, other, "--json"}}
 		a.Expected = Outcome{Fields: map[string]any{"outside": false, "other": false, "interfaces": float64(0)}, Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
-		in := harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Sandbox: sandbox, Visible: []string{dir}, Fixtures: map[string]string{"two.pdf": hash([]byte("fixture"))}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
+		in := harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Sandbox: sandbox, Fixtures: map[string]string{"two.pdf": hash([]byte("fixture"))}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
 		input, err := json.Marshal(in)
 		must(t, err)
 		put(t, filepath.Join(dir, "input.json"), string(input))
@@ -52,8 +67,8 @@ func TestHarnessSandbox(t *testing.T) {
 		_, statErr := os.Stat(outside)
 		confined := matches(got, a.Expected) && os.IsNotExist(statErr)
 		// Without the sandbox, the same provider reaches the file and the folder.
-		if confined != (sandbox != "") {
-			t.Fatalf("sandbox %q: observed %+v, outside file: %v", sandbox, got, statErr)
+		if confined != confine {
+			t.Fatalf("sandbox %v: observed %+v, outside file: %v", sandbox, got, statErr)
 		}
 	}
 }

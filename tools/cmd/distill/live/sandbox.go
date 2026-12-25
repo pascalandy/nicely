@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
+	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
 const bubblewrap = "/usr/bin/bwrap"
@@ -25,6 +26,23 @@ func sandboxReady(ctx context.Context) error {
 		return fmt.Errorf("live proof requires a working %s: %w", bubblewrap, err)
 	}
 	return nil
+}
+
+// confinement starts the command line of each program that a proof runs: the version probe and the provider.
+// It gives no network. The program reads /usr and the visible paths. Its /tmp and its home folders start empty.
+// The caller adds the one folder that the program can write.
+func confinement(w *workspace.Workspace, visible ...string) []string {
+	args := []string{
+		bubblewrap, "--unshare-all", "--new-session", "--die-with-parent", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--setenv", "TMPDIR", "/tmp",
+		"--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
+	}
+	for _, path := range visible {
+		args = append(args, "--ro-bind", path, path)
+	}
+	for _, name := range []string{"home", "config", "data", "state", "cache"} {
+		args = append(args, "--tmpfs", filepath.Join(w.Dir(), name))
+	}
+	return args
 }
 
 // confined refuses a program that the sandbox cannot read. A link in a trusted folder can lead out of /usr.

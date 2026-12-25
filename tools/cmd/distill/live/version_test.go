@@ -78,6 +78,7 @@ func TestVersionProbe(t *testing.T) {
 }
 
 func TestCheckVersion(t *testing.T) {
+	needSandbox(t)
 	stage := t.TempDir()
 	put(t, filepath.Join(stage, "providers/mytool/manifest.toml"), "[programs.tool]\nversion = '1'\n")
 	b := Binding{Tool: "mytool", Executable: "tool", Version: "1.2.3"}
@@ -111,8 +112,42 @@ func TestCheckVersion(t *testing.T) {
 	}
 }
 
+// A probe can call the system programs. It reaches no network, no file of the caller and no folder but the target.
+func TestProbeSandbox(t *testing.T) {
+	needSandbox(t)
+	stage, other := t.TempDir(), testutil.TempDir(t)
+	put(t, filepath.Join(stage, "providers/mytool/manifest.toml"), "[programs.tool]\nversion = '1'\n")
+	put(t, filepath.Join(other, "private"), "text")
+	b := Binding{Tool: "mytool", Executable: "tool", Version: "1.2.3"}
+	for name, script := range map[string]string{
+		"helper":  "echo 'tool x.2.3' | sed s/x/1/",
+		"path":    "[ \"$PATH\" = /usr/bin ] && echo 'tool 1.2.3'",
+		"network": "[ $(grep -c : /proc/net/dev) = 1 ] && echo 'tool 1.2.3'",
+		"private": "[ ! -e '" + other + "/private' ] && echo 'tool 1.2.3'",
+		"home":    ": > \"$HOME/left\" && : > /tmp/left && echo 'tool 1.2.3'",
+		"outside": "{ echo x > '" + other + "/left'; } 2>/dev/null || echo 'tool 1.2.3'",
+		"system":  "{ echo x > /usr/bin/left; } 2>/dev/null || echo 'tool 1.2.3'",
+		"itself":  "{ echo x > \"$0\"; } 2>/dev/null || echo 'tool 1.2.3'",
+	} {
+		w, err := workspace.Create(testutil.TempDir(t), "first")
+		must(t, err)
+		program := filepath.Join(stage, name)
+		put(t, program, "#!/bin/sh\n"+script+"\n")
+		must(t, os.Chmod(program, 0o700))
+		if err := checkVersion(t.Context(), w, b, stage, program); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		for _, path := range []string{filepath.Join(w.Dir(), "home/left"), filepath.Join(other, "left")} {
+			if _, err := os.Lstat(path); !os.IsNotExist(err) {
+				t.Errorf("%s: the probe wrote %s", name, path)
+			}
+		}
+	}
+}
+
 // exiftool prints its version for -ver alone. The probe must leave the target empty, as for the others.
 func TestVerProbe(t *testing.T) {
+	needSandbox(t)
 	stage := t.TempDir()
 	put(t, filepath.Join(stage, "providers/exiftool/manifest.toml"), "[programs.exiftool]\nprobe = ['-ver']\n")
 	b := Binding{Tool: "exiftool", Executable: "exiftool", Version: "13.68"}
