@@ -37,7 +37,7 @@ func TestReviewRefusals(t *testing.T) {
 		{"message of -e in another command", "", fail1("Error: Error: no matches found"), "text", []string{".", "in.yaml", "out"}, nil, client.CodeExpressionFailed, 2},
 		{"HCL reference", one, `case "$*" in *json*) echo '[{"p":"a","t":"!!str","s":"","v":"var.a"}]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
 		{"HCL map as a block", one, `case "$*" in */again*json*|*json*/again*) echo '[{"p":"m","k":"map","s":""}]';; *json*) echo '[{"p":"m","k":"map","s":"flow"}]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
-		{"invalid HCL output", `'; case "$*" in */again*) echo "Error: bad file 'x/again': cut" >&2; exit 1;; esac; printf 'a: 1\0`, `case "$*" in *json*) echo '[]';; *' -i '*) echo 'a = 1' > "$TMPDIR/edit";; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
+		{"invalid HCL output", `'; case "$*" in */again*) echo "Error: bad file 'x/again': cut" >&2; exit 1;; esac; printf 'a: 1\0`, `case "$*" in */again*) echo "Error: bad file 'x/again': cut" >&2; exit 1;; *json*) echo '[]';; *' -i '*) echo 'a = 1' > "$TMPDIR/edit";; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
 		{"changed HCL text", one, `case "$*" in *same.hcl*) echo '[]';; *json*) echo '[{"p":"a","t":"!!int","s":"","v":"1"}]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
 		{"cut shell text", `a: hello world\0`, "printf \"a='hel\"", "transform", []string{".", "in.yaml", "out.sh"}, nil, contract.Runtime, 1},
 	} {
