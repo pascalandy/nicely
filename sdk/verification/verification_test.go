@@ -142,7 +142,8 @@ func TestCheckReadsOnlyTheRecord(t *testing.T) {
 // round with no state passed, and that gate violates NoOpenPass. Its second
 // model is the phases of sdk/runner. At the parent of e08b3e98, a deadline
 // after the exit stopped the program, and that table violates
-// LateEndKeepsResult. Its third model is the count claims of the docs check.
+// LateEndKeepsResult. The model of its descendants checks two
+// past runners: one signalled children first, and one forgot an orphan. Its third model is the count claims of the docs check.
 // At the parent of 0cbe36f8, the check read no count, and it violates
 // NoMissedCount. Its fourth model is the verdicts of the review test of
 // providers/skill. At 220d9be9, the test ran each command through bash -c,
@@ -162,6 +163,12 @@ func TestCoreModels(t *testing.T) {
 		"PreFix":        {Name: "PreFix", Exit: 12, Violation: "NoOpenPass"},
 		"RunnerCurrent": {Name: "RunnerCurrent"},
 		"RunnerPreFix":  {Name: "RunnerPreFix", Exit: 12, Violation: "LateEndKeepsResult"},
+
+		"TreeCurrent":     {Name: "TreeCurrent"},
+		"TreeLeavesFirst": {Name: "TreeLeavesFirst", Exit: 12, Violation: "AnswerKept"},
+		"TreeKilled":      {Name: "TreeKilled", Exit: 12, Violation: "QuietKill"},
+		"TreeUntracked":   {Name: "TreeUntracked", Exit: 12, Violation: "NoSurvivor"},
+
 		"ClaimsCurrent": {Name: "ClaimsCurrent"},
 		"ClaimsPreFix":  {Name: "ClaimsPreFix", Exit: 12, Violation: "NoMissedCount"},
 		"ReviewCurrent": {Name: "ReviewCurrent"},

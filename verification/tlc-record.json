@@ -19,7 +19,7 @@
     "verification/runner/Current.cfg": "04ed39af6087cc3822b955eaa2f5821195cd6f4ad488dd25bc3dc58805f74eac",
     "verification/runner/PreFix.cfg": "00cf4b8cb842d76be49893f914bf26a16223637f784a07ba0e0486b0808f59ed",
     "verification/runner/Runner.tla": "181bc096a7cf3c94da337599372e1728a8bcee206b6827e251581f88ef82d531",
-    "verification/runner/Tree.tla": "617356d3334be4d0b48b600b5eff03933d008fa9d54e3b3a5d0293eab04d7a9a",
+    "verification/runner/Tree.tla": "fcea82b150ca4bd3a4e897514ae2280346ef83f3745f68cd9c1ef36d1b522edf",
     "verification/runner/TreeCurrent.cfg": "60ff569390e9e361d56df2d35bc5e525db9ef23f89d43413a7b05a55485610ed",
     "verification/runner/TreeKilled.cfg": "ab78dbc6ecfaf94b64331aedbca60f50b8833470ad4d7fb391b9ca7f0f1eb6bb",
     "verification/runner/TreeLeavesFirst.cfg": "8869933ee8d6fae76c1d3ff9a523ed4cc048819fd59d9bd810fee71d12ed5321",
@@ -52,7 +52,7 @@
     {
       "name": "TreeCurrent",
       "exit": 0,
-      "distinct": 134,
+      "distinct": 167,
       "depth": 13
     },
     {

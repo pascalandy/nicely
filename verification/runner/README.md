@@ -82,16 +82,16 @@ Issues #676 and #756 record both violations on hosted CI.
 | `Order` | `Tree.Live` of `sdk/platform` returns a parent before its children, and `signalTree` keeps that order |
 | `Found`, `seen` | The processes that `Tree.Live` returns, and the identities that it retains |
 | `Init` | `signalTree` with the signal of ctx |
-| `Reserve` | `waitCleanup` spares the direct program and kills its descendants |
+| `Reserve` | `waitCleanup` spares the direct program and kills its descendants, when `CleanupReserve` is set and the program still runs |
 | `Final` | `waitCleanup` and `stopDescendants` kill what still runs |
-| `Return` | `stopDescendants` finds no process |
+| `Return` | `stopDescendants` finds no process. The code also gives up one second after the final SIGKILL, which the model leaves out |
 | `Answer`, `End`, `Notice`, `Start` | What a program does: answer, end on its signal, exit because its child ended, start a child |
 
 ### Rules of the descendants
 
 - `AnswerKept`: the program never exits for the end of a child before it has its own signal
 - `QuietKill`: the final SIGKILL never ends a child whose parent still runs and can report it
-- `NoSurvivor`: no process that the runner saw still runs when it returns
+- `NoSurvivor`: no process that the runner saw still runs when it returns. `Return` waits for that, so only a runner that forgets an orphan breaks this rule
 
 `TestStopSignalsAParentBeforeItsChildren` of [signal_order_test.go](../../sdk/runner/signal_order_test.go) checks the first two rules on real processes.
 

@@ -68,8 +68,9 @@ Reserve == /\ queue = <<>> /\ round = "ask" /\ Found # {}
            /\ queue' = Order(Found \ {Program})
            /\ UNCHANGED <<live, told, starts, lost, noisy>>
 
-\* Cleanup ends: SIGKILL to what still runs, again until nothing does.
-Final == /\ queue = <<>> /\ round \in {"reserve", "final"} /\ Found # {}
+\* Cleanup ends: SIGKILL to what still runs, again until nothing does. Without
+\* a reservation, or once the program has exited, no Reserve comes before it.
+Final == /\ queue = <<>> /\ round # "done" /\ Found # {}
          /\ round' = "final" /\ seen' = seen \cup Found
          /\ queue' = Order(Found)
          /\ UNCHANGED <<live, told, starts, lost, noisy>>
