@@ -37,6 +37,7 @@ fct_commit() {
 
 fct_main() {
 	local group="${1:-all}" root pin scratch copier template_src proxy cache_proxy
+	(($# <= 1)) || fct_fail "too many groups: name one, or none for every group"
 	case "${group}" in
 	all | named | whole | upgrade) ;;
 	*) fct_fail "unknown group ${group}: use named, whole, or upgrade" ;;

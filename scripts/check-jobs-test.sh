@@ -57,7 +57,13 @@ SCRIPT
 		NCLY_CHECK_JOBS_LOG="${test_root}/split" PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/check.sh" --part "${part}" 2>/dev/null
 	done
 	diff -u <(sort "${test_root}/whole") <(sort "${test_root}/split")
-	if bash "${root}/scripts/check.sh" --part none 2>/dev/null; then return 1; fi
+	for part in none list ''; do
+		if PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/check.sh" --part "${part}" >/dev/null 2>&1; then
+			printf 'check.sh --part "%s" passed without a check\n' "${part}" >&2
+			return 1
+		fi
+	done
+	if bash "${root}/scripts/template-test.sh" named upgrade >/dev/null 2>&1; then return 1; fi
 }
 
 # fct_job prints the job of the workflow with this name.

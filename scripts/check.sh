@@ -8,6 +8,7 @@ keep_going=""
 check_flags="$*"
 base=origin/main
 part=""
+list=""
 
 # fct_part prints the part of a check. A check without a line here belongs to code, so no check is lost.
 fct_part() {
@@ -42,10 +43,14 @@ while (($# > 0)); do
 			exit 2
 		fi
 		part="$2"
+		if [[ -z "${part}" ]]; then
+			echo "just check-full: --part needs a name" >&2
+			exit 2
+		fi
 		shift 2
 		;;
 	--parts)
-		part=list
+		list=1
 		shift
 		;;
 	*)
@@ -55,7 +60,7 @@ while (($# > 0)); do
 	esac
 done
 checks=(fmt-check lint tidy-check test-go race test-kit test-tools test-shell "template named" "template whole" "template upgrade" python release-lint gitleaks-rules gitleaks "limits --base ${base}")
-if [[ "${part}" == list ]]; then
+if [[ -n "${list}" ]]; then
 	for check in "${checks[@]}"; do fct_part "${check}"; done | sort -u
 	exit 0
 fi
