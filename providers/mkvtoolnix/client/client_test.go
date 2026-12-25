@@ -114,3 +114,15 @@ func TestCheckXML(t *testing.T) {
 		}
 	}
 }
+
+func TestAsked(t *testing.T) {
+	m := Media{Chapters: []entries{{Entries: 3}}}
+	for call, want := range map[[2]string]int{
+		{"at", "1s,2s"}: 3, {"frames", "11"}: 2, {"parts", "0s-1s,+2s-"}: 2, {"frame-parts", "1-2"}: 1, {"chapters", "all"}: 3,
+		{"chapters", "2,3"}: 3, {"chapters", "01,2"}: 2, {"duration", "1s"}: 0, {"size", "1k"}: 0,
+	} {
+		if got := m.asked(call[0], call[1]); got != want {
+			t.Errorf("%v: %d", call, got)
+		}
+	}
+}

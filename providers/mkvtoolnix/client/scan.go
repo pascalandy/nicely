@@ -199,7 +199,8 @@ func cutPages(r io.Reader) bool {
 		stream, number, sum := binary.LittleEndian.Uint32(page[14:]), binary.LittleEndian.Uint32(page[18:]), binary.LittleEndian.Uint32(page[22:])
 		want, known := next[stream]
 		clear(page[22:26])
-		if sum != pageSum(page) || known && page[5]&first == 0 && number != want {
+		again := page[5]&first != 0
+		if sum != pageSum(page) || known && !again && number != want || again && open[stream] {
 			return true
 		}
 		next[stream], open[stream] = number+1, true

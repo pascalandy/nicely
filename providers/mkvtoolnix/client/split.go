@@ -68,40 +68,75 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 		warnings, err := c.rehearse(ctx, call, p)
 		return []Result{{Path: r.Output, Replaces: len(old) > 0, Planned: len(p.tracks), Warnings: warnings}}, warnings, err
 	}
-	return c.cut(ctx, call, r, was, append([]string{"--split", argument}, p.args...))
+	asked := p.source[0].asked(mode, r.Flags[mode])
+	if strings.Contains(argument, "+") {
+		// A joined range has no file of its own, so a first pass counts the same ranges as separate files.
+		made, _, err := c.make(ctx, call, r, append([]string{"--split", strings.ReplaceAll(argument, "+", "")}, p.args...), asked)
+		if err != nil {
+			return nil, nil, err
+		}
+		made.close()
+		asked = 0
+	}
+	return c.cut(ctx, call, r, was, append([]string{"--split", argument}, p.args...), asked)
 }
 
-// cut makes every part in a private folder beside the output, and publishes them once all of them are there.
-func (c Client) cut(ctx context.Context, call provider.Call, r Request, was map[string]fs.FileInfo, args []string) ([]Result, []string, error) {
-	folder, _ := filepath.Split(r.Output)
-	stage, err := os.MkdirTemp(folder+".", ".ncly-")
-	if err != nil {
-		return nil, nil, err
+// pieces holds the private parts of one pass, in order.
+type pieces struct {
+	stage string
+	paths []string
+}
+
+func (p pieces) close() {
+	if p.stage != "" {
+		_ = os.RemoveAll(p.stage)
 	}
-	defer func() { _ = os.RemoveAll(stage) }()
+}
+
+// make writes every part in a private folder beside the output. mkvmerge exits 0 when a point or a range holds no key frame
+// and gives no part, so it counts them.
+func (c Client) make(ctx context.Context, call provider.Call, r Request, args []string, asked int) (made pieces, warnings []string, err error) {
+	folder, _ := filepath.Split(r.Output)
+	if made.stage, err = os.MkdirTemp(folder+".", ".ncly-"); err != nil {
+		return made, nil, err
+	}
+	defer func() {
+		if err != nil {
+			made.close()
+		}
+	}()
+	// mkvmerge fills each % of a name, so the private one never holds the text of the caller.
+	name := made.stage + "/part.mkv"
+	if r.webm() {
+		name = made.stage + "/part.webm"
+	}
+	if warnings, err = c.mux(ctx, call, r.Inputs[0], name, args); err != nil {
+		return made, nil, err
+	}
+	if made.paths, err = parts(name); err != nil {
+		return made, nil, err
+	}
+	// One output without a split has no number.
+	if _, err := os.Lstat(name); err == nil {
+		made.paths = append(made.paths, name)
+	}
+	if len(made.paths) < max(asked, 1) {
+		return made, nil, refused(CodeNoContent, "split-key", r.Inputs[0], "%d of %d parts", len(made.paths), max(asked, 1))
+	}
+	return made, warnings, nil
+}
+
+// cut makes every part, and publishes them once all of them are there.
+func (c Client) cut(ctx context.Context, call provider.Call, r Request, was map[string]fs.FileInfo, args []string, asked int) ([]Result, []string, error) {
 	if r.on("link") {
 		args = append([]string{"--link"}, args...)
 	}
-	// mkvmerge fills each % of a name, so the private one never holds the text of the caller.
-	name := "part.mkv"
-	if r.webm() {
-		name = "part.webm"
-	}
-	warnings, err := c.mux(ctx, call, r.Inputs[0], stage+"/"+name, args)
+	pieces, warnings, err := c.make(ctx, call, r, args, asked)
 	if err != nil {
 		return nil, nil, err
 	}
-	made, err := parts(stage + "/" + name)
-	if err != nil {
-		return nil, nil, err
-	}
-	// One output without a split has no number.
-	if _, err := os.Lstat(stage + "/" + name); err == nil {
-		made = append(made, stage+"/"+name)
-	}
-	if len(made) == 0 {
-		return nil, nil, refused(CodeNoContent, "split-end", r.Inputs[0], "no part")
-	}
+	defer pieces.close()
+	made := pieces.paths
 	results := make([]Result, len(made))
 	for i, path := range made {
 		if results[i], err = c.examine(ctx, call, path, partName(r.Output, i+1), r.webm()); err != nil {

@@ -2246,6 +2246,54 @@
         },
         {
           "Job": "split",
+          "ID": "split-late-point",
+          "Args": [
+            "split",
+            "full.mkv",
+            "out.mkv",
+            "--at",
+            "1s,2.8s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MKVTOOLNIX_NO_CONTENT"
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-late-joined-range",
+          "Args": [
+            "split",
+            "full.mkv",
+            "out.mkv",
+            "--parts",
+            "0s-1s,+2.8s-2.9s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MKVTOOLNIX_NO_CONTENT"
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-late-range",
+          "Args": [
+            "split",
+            "full.mkv",
+            "out.mkv",
+            "--parts",
+            "0s-1s,2.8s-2.9s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MKVTOOLNIX_NO_CONTENT"
+          }
+        },
+        {
+          "Job": "split",
           "ID": "split-late-frame",
           "Args": [
             "split",

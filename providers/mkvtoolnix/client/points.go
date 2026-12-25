@@ -3,6 +3,7 @@ package client
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -130,4 +131,22 @@ func (m Media) reachable(mode, text string, points []int64, path string) error {
 		}
 	}
 	return nil
+}
+
+// asked gives the number of parts that the points ask for, and 0 when they set only the longest part.
+// A split at chapter 1 can fall on the start of the file, where it makes no part.
+func (m Media) asked(mode, text string) int {
+	items := strings.Split(text, ",")
+	switch mode {
+	case "at", "frames":
+		return len(items) + 1
+	case "parts", "frame-parts":
+		return len(items)
+	case "chapters":
+		if text == "all" {
+			return m.ChapterCount()
+		}
+		return len(slices.DeleteFunc(items, func(item string) bool { return strings.TrimLeft(item, "0") == "1" })) + 1
+	}
+	return 0
 }

@@ -141,8 +141,8 @@ func (w *walker) walk(size int64) (matroska, error) {
 			return m, errCut
 		}
 		top := id == idHeader || id == idSegment
-		framed := id == idBlockGroup || id == idBlock || id == idSimpleBlock
-		if top && segment >= 0 || !top && !inSegment && id != idVoid || framed && !inCluster {
+		framed := id == idBlockGroup || id == idSimpleBlock
+		if top && segment >= 0 || !top && !inSegment && id != idVoid || framed && (!inCluster || group >= 0) || id == idBlock && group < 0 {
 			return m, errCut
 		}
 		switch {
@@ -162,7 +162,7 @@ func (w *walker) walk(size int64) (matroska, error) {
 			return m, errCut
 		case id == idChapters:
 			m.chapters, err = w.take(length)
-		case id == idBlockGroup && group < 0:
+		case id == idBlockGroup:
 			group = next
 		case id == idBlock || id == idSimpleBlock:
 			err = w.block(int64(length), &m)

@@ -100,3 +100,22 @@ func TestSplitAgain(t *testing.T) {
 		t.Errorf("%+v %v %s", v, data, names(t, s.dir))
 	}
 }
+
+// TestFewerParts refuses a split that gives fewer parts than the call asks for. The fake always makes two.
+func TestFewerParts(t *testing.T) {
+	for name, tc := range map[string]struct {
+		flags flags
+		ok    bool
+	}{
+		"at": {flags{"at": "1s"}, true}, "at, missing": {flags{"at": "0.5s,1s"}, false},
+		"parts": {flags{"parts": "0s-1s,1.5s-"}, true}, "parts, missing": {flags{"parts": "0s-0.5s,1s-1.2s,1.5s-"}, false},
+		"joined": {flags{"parts": "0s-1s,+1.5s-"}, true}, "joined, missing": {flags{"parts": "0s-0.5s,+1s-1.2s,1.5s-"}, false},
+		"chapters": {flags{"chapters": "2"}, true}, "duration": {flags{"duration": "0.1s"}, true},
+	} {
+		s := tool(t, "")
+		v, _ := run(t, newCall(t, "split", tc.flags, s.dir+"/a.mkv", s.dir+"/x.mkv"))
+		if tc.ok != (v.Exit == 0) || !tc.ok && (v != refusal(client.CodeNoContent) || names(t, s.dir) != "a.mkv") {
+			t.Errorf("%s: %+v %s", name, v, names(t, s.dir))
+		}
+	}
+}

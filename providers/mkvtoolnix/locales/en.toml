@@ -346,7 +346,11 @@ other = "{{.Path}} names another file in its element {{.Detail}}."
 
 ["mkvtoolnix.pending.parts"]
 description = "Pending check of a dry run of split"
-other = "The run checks that a part starts at each point. No part starts after the last key frame."
+other = "The run checks that each point and each range gives a part. A part starts only at a key frame."
+
+["mkvtoolnix.hint.split-key"]
+description = "Hint split-key"
+other = "Choose points with a key frame after them, and ranges that hold one. For an exact cut, encode again with the ffmpeg provider."
 
 ["mkvtoolnix.hint.split-codec"]
 description = "Hint split-codec"
