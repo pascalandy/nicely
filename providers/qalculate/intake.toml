@@ -126,7 +126,7 @@ read = "the part Rounding, forms, and refused functions"
 
 [[facts]]
 kind = "sourced"
-statement = "Long whole numbers: -p rounds the decimal form past the precision, without a word. The client sets a precision of 100 digits, and calls a longer number approximate."
+statement = "Long whole numbers: -p rounds the decimal form past the precision, without a word. The hexadecimal form keeps each digit. The client sets a precision of 100 digits, and calls the answer approximate when the two forms differ."
 source = "sources/qalc-result-experiments.txt"
 revision = "5.13.1"
 read = "the part Rounding, forms, and refused functions"

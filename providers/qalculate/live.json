@@ -505,6 +505,20 @@
         },
         {
           "Job": "bases",
+          "ID": "bases-rounded-fraction",
+          "Args": [
+            "bases",
+            "2**(-149)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "bases",
           "ID": "program-base",
           "Args": [
             "bases",

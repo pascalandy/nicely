@@ -150,12 +150,16 @@ func TestWarnings(t *testing.T) {
 	}
 }
 
-// TestLongBases proves that a number past the precision is never called exact.
-func TestLongBases(t *testing.T) {
-	for decimal, want := range map[string]bool{strings.Repeat("9", 99): false, strings.Repeat("9", 101): true, "1E103": true} {
-		fake(t, "5.13.1", "echo 'x = 0 = 0 = -"+decimal+" = 0'", "echo '0 = 0 = -"+decimal+" = 0'")
-		if out := run(t, "bases", []string{"x"}, nil); len(out.Errors) != 0 || out.Data.(fields)["approximate"] != want {
-			t.Fatalf("%s: %+v", decimal, out)
+// TestRoundedBases proves that a decimal form that differs from the hexadecimal one is never called exact.
+func TestRoundedBases(t *testing.T) {
+	for _, tc := range []struct {
+		decimal, hexadecimal string
+		want                 bool
+	}{{"-255", "-0xFF", false}, {"2.5", "0x2.8", false}, {"1E2", "0x64", false}, {"1E2", "0x65", true}, {"0.1", "0x0.1", true}, {"5", "odd", true}} {
+		forms := "0 = 0 = " + tc.decimal + " = " + tc.hexadecimal
+		fake(t, "5.13.1", "echo 'x = "+forms+"'", "echo '"+forms+"'")
+		if out := run(t, "bases", []string{"x"}, nil); len(out.Errors) != 0 || out.Data.(fields)["approximate"] != tc.want {
+			t.Fatalf("%s: %+v", forms, out)
 		}
 	}
 }

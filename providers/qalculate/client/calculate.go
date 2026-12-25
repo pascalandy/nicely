@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"math"
+	"math/big"
 	"regexp"
 	"strconv"
 	"strings"
@@ -108,11 +108,15 @@ type Forms struct {
 	Binary, Octal, Decimal, Hexadecimal string
 }
 
-// The programming mode keeps a whole number exact below exactLimit, which has one digit more than the precision.
-const (
-	wholeDigits = 100
-	exactLimit  = 1e100
-)
+// basesPrecision keeps the decimal form of each whole number below 2^332 exact.
+const basesPrecision = "100"
+
+// sameValue compares the decimal form with the hexadecimal one, which qalc does not round.
+func sameValue(decimal, hexadecimal string) bool {
+	a, readA := new(big.Rat).SetString(decimal)
+	b, readB := new(big.Rat).SetString(hexadecimal + "p0")
+	return readA && readB && a.Cmp(b) == 0
+}
 
 // Bases evaluates one expression in the programming mode, where ^ is an exclusive or.
 func (c Client) Bases(ctx context.Context, call provider.Call, expression string, o Options) (Forms, error) {
@@ -123,7 +127,7 @@ func (c Client) Bases(ctx context.Context, call provider.Call, expression string
 		}
 		input = o.InputBase
 	}
-	answer, err := c.evaluate(ctx, call, expression, Options{TimeLimit: o.TimeLimit, Precision: strconv.Itoa(wholeDigits)}, combine, "-p", input)
+	answer, err := c.evaluate(ctx, call, expression, Options{TimeLimit: o.TimeLimit, Precision: basesPrecision}, combine, "-p", input)
 	if err != nil {
 		return Forms{}, err
 	}
@@ -135,7 +139,7 @@ func (c Client) Bases(ctx context.Context, call provider.Call, expression string
 	if forms.Number = parseNumber(forms.Decimal, 10); forms.Number == nil {
 		return Forms{}, refuse(CodeNotANumber, expression, 0)
 	}
-	// qalc rounds a longer number without a word, and can write it as 1E103.
-	forms.Approximate = forms.Approximate || math.Abs(*forms.Number) >= exactLimit
+	// qalc rounds a long decimal form without a word.
+	forms.Approximate = forms.Approximate || !sameValue(forms.Decimal, forms.Hexadecimal)
 	return forms, nil
 }
