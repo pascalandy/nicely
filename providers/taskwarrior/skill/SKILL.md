@@ -11,7 +11,7 @@ The provider needs `task` 3.5.0 or later, and no account. It works on the task l
 
 - Start with `ncly taskwarrior report next`, or `overdue`, `waiting`, and the other names that `reports` lists. A report hides waiting tasks and follows the active context, unless the filter holds an ID or a UUID
 - `export` gives every matching task, also completed and deleted ones, without the context
-- A filter is a list of words, such as `project:Home +shop due.before:friday`. Write a word that is also a command, such as `delete`, as `/delete/`
+- A filter is a list of words, such as `project:Home +shop due.before:friday`. A plain word searches the description and the notes
 - Pass a filter word that starts with `-`, such as `-BLOCKED`, after `--`
 - Keep the UUID of a task. A working ID changes after `refresh`, or when the user runs a report
 - Use `get` for one value, `info` for the history of one task, and `values` for the projects or tags in use

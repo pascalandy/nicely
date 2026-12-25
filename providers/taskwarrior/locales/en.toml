@@ -422,7 +422,7 @@ other = "Taskwarrior cannot evaluate the filter or the expression: {{.Detail}}."
 
 ["taskwarrior.hint.expression_invalid"]
 description = "Hint of expression_invalid"
-other = "Close each parenthesis. Write a single word that names a command as /word/."
+other = "Close each parenthesis, and give each operator two values."
 
 ["taskwarrior.error.reference_invalid"]
 description = "Error reference_invalid. Detail holds the cause"

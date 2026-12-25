@@ -57,9 +57,13 @@ func (c Client) columns(ctx context.Context, call provider.Call, p Place) ([]str
 // expression joins the words of a filter for a config value. task splits that value again, so a value with a space needs quotes.
 // The filter never stands on the command line, where task would run a word such as delete as a command.
 func expression(words []string) string {
-	joined := make([]string, len(words))
+	joined, plain := make([]string, len(words)), !slices.ContainsFunc(words, operator.MatchString)
 	for i, w := range words {
 		joined[i] = w
+		if plain && bareWord.MatchString(w) && !slices.Contains([]string{"and", "or", "xor"}, w) && !identity.MatchString(w) {
+			// task refuses a word that is or shortens a command, such as report. Its manual gives this as the same search.
+			joined[i] = "description.contains:" + w
+		}
 		if m := attribute.FindStringSubmatch(w); m != nil && strings.Contains(m[3], " ") && !strings.HasPrefix(m[3], `"`) {
 			joined[i] = m[1] + m[2] + `:"` + strings.ReplaceAll(m[3], `"`, `\"`) + `"`
 		}
@@ -85,6 +89,11 @@ func (c Client) tasks(ctx context.Context, call provider.Call, p Place, words []
 	}
 	return c.export(ctx, call, p, "rc.report.ncly.columns=uuid", "rc.report.ncly.context=0", "rc.report.ncly.filter="+filter, "export", "ncly")
 }
+
+var (
+	bareWord = regexp.MustCompile(`^\pL[\pL\pN_-]*$`)
+	operator = regexp.MustCompile(`^(?:[<>=!~+*/-]+|_\w+_)$`)
+)
 
 var identity = regexp.MustCompile(`^(?:\d[\d,-]*|[0-9a-f]{8}(?:-[0-9a-f-]*)?)$`)
 
