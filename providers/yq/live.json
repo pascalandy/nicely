@@ -2502,6 +2502,47 @@
               }
             }
           }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-bad-name",
+          "Args": [
+            "edit",
+            ".[\"a b\"] = 1",
+            "plain.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "plain.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-hcl-bad-text",
+          "Args": [
+            "transform",
+            ".name = \"line ${z}\nnext\"",
+            "plain.hcl",
+            "out.hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.hcl": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     }
