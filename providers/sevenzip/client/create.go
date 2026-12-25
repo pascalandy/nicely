@@ -246,8 +246,10 @@ func (c *Client) compare(stage string, r result, req CreateRequest) (Counts, boo
 	if err != nil {
 		return Counts{}, false, err
 	}
+	// A wim gets an entry for each folder above an input. The other formats get none.
+	folders := got.Folders == sent.Folders || req.Format == "wim" && got.Folders > sent.Folders
 	// A tar gives a link no size, so its bytes differ.
-	if got.Files != sent.Files || got.Folders != sent.Folders || !req.KeepLinks && got.Bytes != sent.Bytes {
+	if got.Files != sent.Files || !folders || !req.KeepLinks && got.Bytes != sent.Bytes {
 		return Counts{}, false, broken("content of the new archive")
 	}
 	if c.password != "" && got.Bytes > 0 && !l.Encrypted() {
