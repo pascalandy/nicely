@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller altkv"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "bar"
@@ -20,8 +22,10 @@ flags = ["-f", "--hi"]
 class = "command"
 wave = 1
 command = "miller bar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "bootstrap"
@@ -30,8 +34,10 @@ flags = ["--seed"]
 class = "command"
 wave = 1
 command = "miller bootstrap"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "bootstrap-ci"
@@ -40,8 +46,10 @@ flags = ["-f", "--seed"]
 class = "command"
 wave = 1
 command = "miller bootstrap-ci"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "case"
@@ -50,8 +58,10 @@ flags = ["-u"]
 class = "command"
 wave = 1
 command = "miller case"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "cat"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller cat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "check"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "clean-whitespace"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller clean-whitespace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "count"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller count"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "count-distinct"
@@ -100,8 +118,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller count-distinct"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "count-similar"
@@ -110,8 +130,10 @@ flags = ["-g"]
 class = "command"
 wave = 1
 command = "miller count-similar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "cut"
@@ -120,8 +142,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller cut"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "decimate"
@@ -130,8 +154,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller decimate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "describe"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller describe"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "fill-down"
@@ -150,8 +178,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller fill-down"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "fill-empty"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller fill-empty"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "filter"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "flatten"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller flatten"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "format-values"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller format-values"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "fraction"
@@ -200,8 +238,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller fraction"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "gap"
@@ -210,8 +250,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller gap"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "grep"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller grep"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "group-by"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller group-by"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "group-like"
@@ -240,8 +286,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller group-like"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "gsub"
@@ -250,8 +298,10 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller gsub"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "having-fields"
@@ -260,8 +310,10 @@ flags = ["--at-least"]
 class = "command"
 wave = 1
 command = "miller having-fields"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "head"
@@ -270,8 +322,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller head"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "hex"
@@ -280,8 +334,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller hex"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "histogram"
@@ -290,8 +346,10 @@ flags = ["-f", "--lo", "--hi", "--nbins"]
 class = "command"
 wave = 1
 command = "miller histogram"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "join"
@@ -300,8 +358,10 @@ flags = ["-f", "-j"]
 class = "command"
 wave = 1
 command = "miller join"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "json-parse"
@@ -310,8 +370,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller json-parse"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "json-stringify"
@@ -320,8 +382,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller json-stringify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "label"
@@ -330,8 +394,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller label"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "latin1-to-utf8"
@@ -340,8 +406,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller latin1-to-utf8"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "least-frequent"
@@ -350,8 +418,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller least-frequent"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "lecat"
@@ -360,8 +430,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller lecat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "merge-fields"
@@ -370,8 +442,10 @@ flags = ["-a", "-f", "-o"]
 class = "command"
 wave = 1
 command = "miller merge-fields"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "most-frequent"
@@ -380,8 +454,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller most-frequent"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "nest"
@@ -390,8 +466,10 @@ flags = ["--explode", "--values", "--across-records", "-f"]
 class = "command"
 wave = 1
 command = "miller nest"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "nothing"
@@ -400,8 +478,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller nothing"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "put"
@@ -410,8 +490,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller put"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "rank"
@@ -420,8 +502,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller rank"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "regularize"
@@ -430,8 +514,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller regularize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "remove-empty-columns"
@@ -440,8 +526,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller remove-empty-columns"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "rename"
@@ -450,8 +538,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller rename"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "reorder"
@@ -460,8 +550,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller reorder"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "repeat"
@@ -470,8 +562,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller repeat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "reshape"
@@ -480,8 +574,10 @@ flags = ["-i", "-o"]
 class = "command"
 wave = 1
 command = "miller reshape"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sample"
@@ -490,8 +586,10 @@ flags = ["-k", "--seed"]
 class = "command"
 wave = 1
 command = "miller sample"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sec2gmt"
@@ -500,8 +598,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller sec2gmt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sec2gmtdate"
@@ -510,8 +610,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller sec2gmtdate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "seqgen"
@@ -520,8 +622,10 @@ flags = ["--stop"]
 class = "command"
 wave = 1
 command = "miller seqgen"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "shuffle"
@@ -530,8 +634,10 @@ flags = ["--seed"]
 class = "command"
 wave = 1
 command = "miller shuffle"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "skip-trivial-records"
@@ -540,8 +646,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller skip-trivial-records"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sort"
@@ -550,8 +658,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller sort"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sort-within-records"
@@ -560,8 +670,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller sort-within-records"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sparkline"
@@ -570,8 +682,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller sparkline"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sparsify"
@@ -580,8 +694,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller sparsify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "split"
@@ -590,8 +706,10 @@ flags = ["-m", "--folder"]
 class = "command"
 wave = 1
 command = "miller split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "ssub"
@@ -600,8 +718,10 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller ssub"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "stats1"
@@ -610,8 +730,10 @@ flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller stats1"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "stats2"
@@ -620,8 +742,10 @@ flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller stats2"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "step"
@@ -630,8 +754,10 @@ flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller step"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "sub"
@@ -640,8 +766,10 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller sub"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "summary"
@@ -650,8 +778,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller summary"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "surv"
@@ -660,8 +790,10 @@ flags = ["-d", "-s"]
 class = "command"
 wave = 1
 command = "miller surv"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "tac"
@@ -670,8 +802,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller tac"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "tail"
@@ -680,8 +814,10 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller tail"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "tee"
@@ -690,8 +826,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller tee"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "template"
@@ -700,8 +838,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller template"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "termcvt"
@@ -710,8 +850,10 @@ flags = ["--lf2cr"]
 class = "command"
 wave = 1
 command = "miller termcvt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "top"
@@ -720,8 +862,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller top"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "unflatten"
@@ -730,8 +874,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller unflatten"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "unhex"
@@ -740,8 +886,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller unhex"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "uniq"
@@ -750,8 +898,10 @@ flags = ["-g"]
 class = "command"
 wave = 1
 command = "miller uniq"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "unspace"
@@ -760,8 +910,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller unspace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "unsparsify"
@@ -770,8 +922,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller unsparsify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "utf8-to-latin1"
@@ -780,8 +934,10 @@ flags = []
 class = "command"
 wave = 1
 command = "miller utf8-to-latin1"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "6.25.0"
+evidence = "providers/miller/live.json"
 
 [[jobs]]
 id = "version"
