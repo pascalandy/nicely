@@ -6,17 +6,11 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
-	"time"
 	"unicode"
-	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
-
-// textLimit stays below the size that Linux allows for one argument of a program.
-const textLimit = 100_000
 
 // Changed reports a planned or completed change of a journal.
 type Changed struct {
@@ -29,37 +23,6 @@ type Changed struct {
 	Skipped    int
 	Duplicates int
 }
-
-// Text is a new entry as the caller gives it.
-type Text struct {
-	Body, Date string
-	Starred    bool
-}
-
-func (t Text) argument() (string, error) {
-	body := strings.TrimSpace(t.Body)
-	if body == "" || len(body) > textLimit || !utf8.ValidString(body) || strings.ContainsRune(body, 0) {
-		return "", &UsageError{Field: "text", Detail: "the text is empty, is not UTF-8, or has more than 100,000 bytes"}
-	}
-	date := t.Date
-	if date == "" || date == "now" {
-		// jrnl reads now, but not now with a star.
-		date = time.Now().Format(time.DateTime)
-	}
-	if strings.TrimSpace(date) != date || strings.HasPrefix(date, "-") || strings.Trim(date, "*") != date ||
-		strings.Contains(date, ": ") || strings.ContainsAny(date, "\n\x00") || !utf8.ValidString(date) {
-		return "", &UsageError{Field: "date", Detail: "--date has no form that jrnl reads"}
-	}
-	if t.Starred {
-		// A star in the text would stay in the title of the file.
-		date += " *"
-	}
-	// Without a date, jrnl would look for one in the text.
-	return date + ": " + body, nil
-}
-
-// midnight finds the forms of 00:00 in --date.
-var midnight = regexp.MustCompile(`(?i)(?:^|[^0-9:])(?:0?0:00(?::[0-9]{2})?|12(?::00){0,2} ?a\.?m\b)`)
 
 // squeeze removes white space, because jrnl moves the line end between the title and the body.
 func squeeze(text string) string {
@@ -165,11 +128,17 @@ func (c Client) Add(ctx context.Context, call provider.Call, from Source, t Text
 		return Changed{}, err
 	}
 	defer l.close()
-	if midnight.MatchString(t.Date) {
-		// jrnl takes midnight for a missing time, and then uses the default time.
-		set := l.set
-		set.hour, set.minute = 0, 0
-		if l.config, err = l.session.config("journal", set, map[string]any{"default": l.file}); err != nil {
+	exact := t
+	if t.Starred && t.Date != "" && t.Date != "now" {
+		if exact.Date, err = l.exactDate(ctx, l.set, t.Date); err != nil {
+			return Changed{}, err
+		}
+		if argument, err = exact.argument(); err != nil {
+			return Changed{}, err
+		}
+	}
+	if midnight.MatchString(exact.Date) {
+		if l.config, err = l.session.config("journal", l.set.atMidnight(), map[string]any{"default": l.file}); err != nil {
 			return Changed{}, err
 		}
 	}

@@ -1,0 +1,38 @@
+jrnl 4.6 with a star behind a date. Run on 2026-12-25 at 20:48 with timeformat '%Y-%m-%d %H:%M' and default_hour 9.
+Each run starts from an empty journal, and the line after it is the journal.
+
+$ jrnl --config-file c.yaml '2026-03-04 10:30: Hello'
+[2026-03-04 10:30] Hello
+
+$ jrnl --config-file c.yaml '2026-03-04 10:30 *: Hello'
+[2026-03-04 10:30] Hello *
+
+$ jrnl --config-file c.yaml '2026-03-04T10:30: Hello'
+[2026-03-04 10:30] Hello
+
+$ jrnl --config-file c.yaml '2026-03-04T10:30 *: Hello'
+[2026-12-25 20:26] Hello *
+
+$ jrnl --config-file c.yaml '2026-03-04T00:00: Hello'
+[2026-03-04 09:00] Hello
+
+$ jrnl --config-file c.yaml '2026-03-04T00:00 *: Hello'
+[2026-12-25 20:26] Hello *
+
+$ jrnl --config-file c.yaml '20260304: Hello'
+[2026-03-04 09:00] Hello
+
+$ jrnl --config-file c.yaml '20260304 *: Hello'
+[2026-12-25 20:49] 20260304 *: Hello
+
+$ jrnl --config-file c.yaml '2026-03: Hello'
+[2026-03-01 09:00] Hello
+
+$ jrnl --config-file c.yaml '2026-03 *: Hello'
+[2026-12-25 20:26] Hello *
+
+$ jrnl --config-file c.yaml 'yesterday at 3pm: Hello'
+[2026-12-24 15:00] Hello
+
+$ jrnl --config-file c.yaml 'yesterday at 3pm *: Hello'
+[2026-12-24 15:00] Hello *

@@ -77,6 +77,7 @@ if [ "$last" = json ]; then
   if [ -e "$dir/ran" ]; then printf '%s' '` + after + `'; else printf '%s' '` + before + `'; fi
   exit 0
 fi
+case "$2" in *date.yaml) printf '%s x\n' "${DATE_LINE:-[2026-01-02 09:00:00]}" > "$dir/date.txt"; exit 0 ;; esac
 : > "$dir/ran"
 ` + mode + "\n"
 	bin := t.TempDir()

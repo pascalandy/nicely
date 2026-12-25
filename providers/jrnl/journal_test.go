@@ -69,6 +69,22 @@ func TestUnreadDate(t *testing.T) {
 	holds(t, journal, oneText)
 }
 
+// The date behind a star is the one that jrnl read without the star.
+func TestStarredDate(t *testing.T) {
+	_, config := diary(t)
+	log := filepath.Join(t.TempDir(), "log")
+	star := strings.Replace(newEntry, `"starred":false`, `"starred":true`, 1)
+	fake(t, answer(oneEntry), answer(oneEntry, star), `echo "$last" > '`+log+`'`)
+	call := provider.Call{Path: "jrnl add", Args: []string{"B"}, Flags: map[string]string{"config": config, "date": "2026-01-03T09:00", "starred": "true", "dry-run": "true"}, JSON: true, Printer: testPrinter(t)}
+	for line, want := range map[string]contract.Code{"[2026-01-03 09:00:00]": "", "[0012-01-03 09:00:00]": client.CodeDateNotRead, "[2026-12-25 09:00:00] 2026-01-03T09:00:": client.CodeDateNotRead} {
+		t.Setenv("DATE_LINE", line)
+		if v := registry(t).Decide(handleAdd(t.Context(), call)); v.Lead != want {
+			t.Errorf("%s: got %+v", line, v)
+		}
+	}
+	holds(t, log, "2026-01-03 09:00:00 *: B\n")
+}
+
 func TestPaths(t *testing.T) {
 	old := syscall.Umask(0o077)
 	defer syscall.Umask(old)
