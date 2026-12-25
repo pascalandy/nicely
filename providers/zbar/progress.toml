@@ -1,0 +1,45 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "48570174ef3b1347ba5343db44346ea1af881dff695ff86aeab5a3dd96a67b31"
+
+[[jobs]]
+id = "scan"
+source = "zbarimg"
+flags = ["--xml"]
+class = "command"
+wave = 1
+command = "zbar scan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "zbarimg"
+flags = ["--raw"]
+class = "command"
+wave = 1
+command = "zbar extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "display"
+source = "zbarimg"
+flags = ["--display"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "zbarimg"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "zbarimg"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

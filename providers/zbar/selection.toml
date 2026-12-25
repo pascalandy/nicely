@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "eb636579bcf224f8a83f8b3fa38a3ebd3d3849ed53ae4d47128e9db9a66fdd8a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["scan", "extract"]

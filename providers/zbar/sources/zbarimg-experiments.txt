@@ -1,0 +1,28 @@
+Observed with zbarimg 0.23.95 (Arch zbar 0.23.95-3, GraphicsMagick 1.3.49), LC_ALL=C, --nodbus --xml.
+Each entry gives the input, the exit code, and stderr. (f) stands for the file name.
+
+one QR code            exit 0
+no code                exit 4, no stderr with --xml
+random text            exit 1, ERROR: Improper image header (f)
+missing or mode 000    exit 1, ERROR: Unable to open file (f)
+truncated PNG          exit 1, ERROR: Read Exception (f) or ERROR: Insufficient image data in file (f)
+corrupt PNG byte       exit 1, ERROR: IDAT: incorrect data check (f)
+truncated GIF          exit 1, ERROR: Unexpected end-of-file (f) or ERROR: Corrupt image (f)
+truncated TIFF         exit 1, ERROR: (f): Can not read TIFF directory count. (TIFFFetchDirectory)
+truncated WebP         exit 1, ERROR: No data returned (f) or ERROR: Insufficient image data in file (f)
+truncated BMP          exit 1, ERROR: Improper image header (f)
+truncated JPEG header  exit 1, ERROR: Insufficient image data in file (f)
+JPEG cut at half       exit 4, no stderr: the loss is silent
+PNG named x.jpg with prefix jpeg:   exit 1, ERROR: Not a JPEG file: starts with 0x89 0x50 (f)
+unknown -S setting     exit 1, ERROR: invalid configuration setting: foo.enable
+
+--xml                  <symbol type orientation><polygon points='+x,+y ...'/><data>. Data other than printable ASCII is base64
+--xml href attribute   holds the path without XML escaping, so a quote in a path breaks the document
+--xml carriage return  stays raw inside CDATA
+--xml multi-page file  one <index num='N'> per page that holds a code
+--oneshot              stops after the first code of each page, not of the file
+--raw -Sbinary         exact payload bytes, no charset conversion, no separator between codes
+--raw -Sbinary --oneshot   ignores --oneshot: two codes gave both payloads, joined
+--xml -Sbinary         prints the payload in place of the XML
+UTF-8 QR without ECI   text and --xml convert it from a guessed charset: e-acute became U+71C7
+-Sdisable -Sisbn13.enable or -Supca.enable   finds nothing: the EAN-13 subsets need ean13 enabled

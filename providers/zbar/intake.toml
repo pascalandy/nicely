@@ -1,0 +1,100 @@
+# Intake record for zbar 0.23.95.
+# Facts come from zbarimg --help, its manual, zbar.h, and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package zbar ships the executable zbarimg, which reads codes in image files. No executable is named zbar. zbarcam, zbarcam-gtk, and zbarcam-qt read a camera and are other tools under the progress record rule, so this provider leaves them out. Install with sudo pacman -S zbar or brew install zbar. No account, key, or payment."
+source = "pacman -Ql zbar and docs/tool-graph/graph.toml"
+revision = "zbar 0.23.95-3"
+read = "the list of /usr/bin files and the install commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: zbarimg has no subcommand. --xml reports each code with its type, orientation, polygon, and data. --raw prints the payload without charset conversion. --display opens a window and waits for the user, so it is interactive. --help and --version are upkeep."
+source = "sources/zbarimg-help.txt"
+revision = "0.23.95"
+read = "the full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: -S<symbology>.enable after -Sdisable limits the code types, -Stest-inverted also reads white-on-black codes, and -1 stops after the first code. The manual names the symbologies ean13, ean8, i25, codabar, code39, code93, code128, and qrcode, which --symbology accepts."
+source = "sources/zbarimg-man.txt"
+revision = "0.23.95"
+read = "OPTIONS and EXAMPLES"
+
+[[facts]]
+kind = "sourced"
+statement = "The binary config keeps the exact payload bytes: ZBAR_CFG_BINARY, do not convert binary data to text."
+source = "sources/zbar-h-config.txt"
+revision = "0.23.95"
+read = "enum zbar_config_e"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: these tuning flags stay unexposed. They are --quiet, --verbose, --noxml, --nodisplay, emit-check, add-check, ascii, position, min-length, max-length, x-density, and y-density. The EAN-13 subsets upca, upce, isbn13, and isbn10 stay at their disabled default, so such a code reads as ean13. --polygon adds nothing, because --xml already holds the polygon. Several images need one call each."
+source = "sources/zbarimg-man.txt"
+revision = "0.23.95"
+read = "OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 when codes are found, 1 for bad arguments or image errors, 2 for a fatal image library error, 3 for a user quit in display mode, 4 when an image holds no code."
+source = "sources/zbarimg-man.txt"
+revision = "0.23.95"
+read = "EXIT STATUS"
+
+[[facts]]
+kind = "sourced"
+statement = "Image errors on stderr with exit 1: improper image header, insufficient image data, read exception, corrupt image, unexpected end-of-file, no data returned, incorrect data check, can not read tiff directory, and not a jpeg file mean a damaged image. Unable to open file means an unreadable path."
+source = "sources/zbarimg-experiments.txt"
+revision = "0.23.95"
+read = "the exit and stderr table"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: exit-lies applies, because a JPEG cut in half exits 4 with no error, so the client checks the JPEG end marker before it reports no code. no-machine-output does not apply, because --xml exists. prompt applies only to --display. The other gaps do not apply, because zbarimg only reads one local file."
+source = "sources/zbarimg-experiments.txt"
+revision = "0.23.95"
+read = "the JPEG and --xml entries"
+
+[[facts]]
+kind = "sourced"
+statement = "Charset: zbarimg guesses the charset of a QR code without an ECI marker, and turned UTF-8 text with accents into other characters. The client reads the exact bytes again when the image holds one code, and flags a guessed charset otherwise."
+source = "sources/zbarimg-experiments.txt"
+revision = "0.23.95"
+read = "the UTF-8 QR entry and the --raw -Sbinary entry"
+
+[[facts]]
+kind = "sourced"
+statement = "D-Bus: zbarimg can send a dbus message, and --nodbus disables it. The client always passes --nodbus, so decoded data stays in the process."
+source = "sources/zbarimg-help.txt"
+revision = "0.23.95"
+read = "the --nodbus line"
+
+[[facts]]
+kind = "inference"
+statement = "The manual accepts every format of the image library, including vector formats that can run other programs or read other files. The provider accepts PNG, JPEG, GIF, TIFF, WebP, and BMP by their first bytes, and forces that format, so an untrusted file cannot select another reader."
+
+[[experiments]]
+command = "zbarimg --version"
+result = "exit 0; stdout: 0.23.95"
+
+[[experiments]]
+command = "zbarimg --nodbus --xml <two-codes.png>"
+result = "exit 0; two symbol elements under index 0"
+
+[[experiments]]
+command = "zbarimg --nodbus --xml <blank.png>"
+result = "exit 4; a source element without an index"
+
+[[experiments]]
+command = "zbarimg --nodbus -q --raw -1 -Sbinary <binary-qr.png>"
+result = "exit 0; the exact bytes 61 00 62 ff 0a"
+
+[[experiments]]
+command = "zbarimg --nodbus --xml <half.jpg>"
+result = "exit 4; no error, although the image is cut"
+
+[[experiments]]
+command = "the format, damage, and option runs"
+result = "sources/zbarimg-experiments.txt holds each exit and message"

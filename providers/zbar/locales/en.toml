@@ -1,0 +1,141 @@
+# English catalog for ncly zbar.
+
+["zbar.summary"]
+description = "One-line summary of the provider"
+other = "Read barcodes and QR codes from local images"
+
+["zbar.command.scan"]
+description = "Summary of zbar scan"
+other = "List each barcode and QR code of one image, with its type, data, and position"
+
+["zbar.command.extract"]
+description = "Summary of zbar extract"
+other = "Write the exact payload bytes of the one code of an image to a file"
+
+["zbar.arg.input"]
+description = "Summary of the image argument"
+other = "Path to a local PNG, JPEG, GIF, TIFF, WebP, or BMP image"
+
+["zbar.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced payload file"
+
+["zbar.flag.symbology"]
+description = "Summary of --symbology"
+other = "Read only this code type. Repeat the flag for several types"
+
+["zbar.flag.inverted"]
+description = "Summary of --inverted"
+other = "Try the image with inverted colors when the first read finds nothing"
+
+["zbar.flag.first"]
+description = "Summary of --first"
+other = "Stop after the first code of each page"
+
+["zbar.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["zbar.text.none"]
+description = "Human output when a scan finds no code"
+other = "No code found in {{.Input}}."
+
+["zbar.text.code"]
+description = "Human output for one code of a scan"
+other = "{{.Symbology}}, page {{.Page}}: {{.Data}}"
+
+["zbar.text.code_guessed"]
+description = "Human output for one code whose text may be wrong"
+other = "{{.Symbology}}, page {{.Page}}: {{.Data}} (guessed charset, accents may be wrong)"
+
+["zbar.text.binary"]
+description = "Stands for a payload that is not text"
+other = "binary data ({{.Size}})"
+
+["zbar.text.extracted"]
+description = "Human output after an extraction"
+other = "Wrote the payload of {{.Input}} to {{.Output}} ({{.Size}})."
+
+["zbar.text.extract_planned"]
+description = "Human output of an extraction dry run"
+other = "Planned write of the payload of {{.Input}} to {{.Output}} ({{.Size}})."
+
+["zbar.error.file_not_found"]
+description = "Error for a missing image"
+other = "File not found: {{.Path}}."
+
+["zbar.hint.file_not_found"]
+description = "Hint for a missing image"
+other = "Check the path and pass an existing image."
+
+["zbar.error.permission_denied"]
+description = "Error for a path without access"
+other = "Permission denied for {{.Path}}."
+
+["zbar.hint.permission_denied"]
+description = "Hint for a path without access"
+other = "Check the permissions of the file and its folder."
+
+["zbar.error.unsupported_format"]
+description = "Error for a file that is no supported image"
+other = "{{.Path}} is not a PNG, JPEG, GIF, TIFF, WebP, or BMP image."
+
+["zbar.hint.unsupported_format"]
+description = "Hint for an unsupported format"
+other = "Convert the file to PNG first. For a PDF, render the page to PNG."
+
+["zbar.error.invalid_image"]
+description = "Error for a damaged image"
+other = "The image {{.Path}} is damaged or incomplete."
+
+["zbar.hint.invalid_image"]
+description = "Hint for a damaged image"
+other = "Pass a complete image, such as a fresh copy or export."
+
+["zbar.error.no_code"]
+description = "Error when an extraction finds no code"
+other = "No code found in {{.Path}}."
+
+["zbar.hint.no_code"]
+description = "Hint when an extraction finds no code"
+other = "Use a sharper or larger image, add --inverted for light codes on a dark background, or drop --symbology."
+
+["zbar.error.multiple_codes"]
+description = "Error when an extraction finds several codes"
+other = "{{.Path}} holds {{.Codes}} codes, and an extraction needs one."
+
+["zbar.hint.multiple_codes"]
+description = "Hint when an extraction finds several codes"
+other = "Select one type with --symbology, crop the image to one code, or add --first when the first code is plain ASCII."
+
+["zbar.error.output_conflict"]
+description = "Error when another writer changed the output"
+other = "The output {{.Path}} changed during the write."
+
+["zbar.hint.output_conflict"]
+description = "Hint for a changed output"
+other = "Inspect the file, and run the command again when no other program writes it."
+
+["zbar.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid arguments: {{.Detail}}."
+
+["zbar.hint.input"]
+description = "Hint for an invalid image path"
+other = "Pass the path of a regular local file."
+
+["zbar.hint.output"]
+description = "Hint for an invalid output path"
+other = "Pass a file path distinct from the image, in an existing folder."
+
+["zbar.hint.symbology"]
+description = "Hint for an unknown code type"
+other = "Pass one of these types: {{.Symbologies}}."
+
+["zbar.error.runtime"]
+description = "Error for an unexpected failure of zbarimg"
+other = "zbarimg failed to read the image."
+
+["zbar.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the image, the free disk space, and the zbar install with ncly doctor zbar."

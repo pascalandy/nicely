@@ -100,6 +100,8 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 			exe = "rg"
 		case "ghostscript":
 			exe = "gs"
+		case "zbar":
+			exe = "zbarimg"
 		}
 		public := name
 		if t.Provider != "" {

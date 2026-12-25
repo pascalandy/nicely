@@ -505,7 +505,9 @@ command = "sudo pacman -S qrencode"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 24,934 (#568); raycast 20,070 (QR Code Scanner)"
-status = "candidate"
+status = "distilled"
+provider = "zbar"
+access = "open"
 
 [tool.zbar.install.macos]
 with = "brew"

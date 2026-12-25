@@ -1,0 +1,149 @@
+format_version = 1
+contract_version = 1
+domain = "zbar"
+
+[programs.zbarimg]
+version = "0.23.95"
+install = { brew = ["brew", "install", "zbar"], pacman = ["sudo", "pacman", "-S", "zbar"] }
+
+[[errors]]
+code = "ZBAR_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "ZBAR_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "ZBAR_UNSUPPORTED_FORMAT"
+exit = 2
+
+[[errors]]
+code = "ZBAR_INVALID_IMAGE"
+exit = 2
+
+[[errors]]
+code = "ZBAR_NO_CODE"
+exit = 2
+commands = ["zbar extract"]
+
+[[errors]]
+code = "ZBAR_MULTIPLE_CODES"
+exit = 2
+commands = ["zbar extract"]
+
+[[errors]]
+code = "ZBAR_OUTPUT_CONFLICT"
+exit = 1
+commands = ["zbar extract"]
+modes = ["run"]
+
+[[commands]]
+path = "zbar"
+summary = "zbar.summary"
+examples = [
+  "ncly zbar scan ticket.png",
+  "ncly zbar extract ticket.png payload.bin --dry-run",
+]
+
+[[commands]]
+path = "zbar scan"
+summary = "zbar.command.scan"
+examples = [
+  "ncly zbar scan ticket.png --json",
+  "ncly zbar scan shelf.jpg --symbology ean13 --symbology code128",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zbarimg"] }
+args = [
+  { name = "input", required = true, summary = "zbar.arg.input" },
+]
+flags = [
+  { name = "symbology", shorthand = "s", value = "type", variadic = true, summary = "zbar.flag.symbology" },
+  { name = "inverted", summary = "zbar.flag.inverted" },
+  { name = "first", summary = "zbar.flag.first" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "codes", "inverted", "first"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+codes = { type = "array", items = { "$ref" = "#/$defs/code" } }
+inverted = { type = "boolean" }
+first = { type = "boolean" }
+
+[commands.result.schema."$defs".code]
+type = "object"
+required = ["symbology", "page", "data", "encoding", "charset_guessed", "orientation"]
+
+[commands.result.schema."$defs".code.properties]
+symbology = { type = "string" }
+page = { type = "integer", minimum = 1 }
+data = { type = "string" }
+encoding = { enum = ["text", "base64"] }
+charset_guessed = { type = "boolean" }
+orientation = { type = "string" }
+bounds = { "$ref" = "#/$defs/bounds" }
+
+[commands.result.schema."$defs".bounds]
+type = "object"
+required = ["x", "y", "width", "height"]
+properties = { x = { type = "integer" }, y = { type = "integer" }, width = { type = "integer", minimum = 0 }, height = { type = "integer", minimum = 0 } }
+
+[[commands]]
+path = "zbar extract"
+summary = "zbar.command.extract"
+examples = [
+  "ncly zbar extract ticket.png payload.bin --dry-run",
+  "ncly zbar extract ticket.png payload.bin --symbology qrcode --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["zbarimg"] }
+args = [
+  { name = "input", required = true, summary = "zbar.arg.input" },
+  { name = "output", required = true, summary = "zbar.arg.output" },
+]
+flags = [
+  { name = "symbology", shorthand = "s", value = "type", variadic = true, summary = "zbar.flag.symbology" },
+  { name = "inverted", summary = "zbar.flag.inverted" },
+  { name = "first", summary = "zbar.flag.first" },
+  { name = "force", shorthand = "f", summary = "zbar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "symbology", "page", "inverted", "first", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+symbology = { type = "string" }
+page = { type = "integer", minimum = 1 }
+inverted = { type = "boolean" }
+first = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "symbology", "page", "inverted", "first", "payload_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+symbology = { type = "string" }
+page = { type = "integer", minimum = 1 }
+inverted = { type = "boolean" }
+first = { type = "boolean" }
+payload_bytes = { type = "integer", minimum = 1 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

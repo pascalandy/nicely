@@ -1,0 +1,197 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "zbar"
+executable = "zbarimg"
+public_name = "zbar"
+version = "0.23.95"
+
+[[sources]]
+id = "zbarimg-help"
+kind = "help"
+revision = "0.23.95"
+location = "sources/zbarimg-help.txt"
+sha256 = "d5c4040b0794201b0fbed85d97e41cd34223a3c53e6e9b494a1f8bcdc1fc35b7"
+items = [
+  "scan",
+  "scan-first",
+  "extract",
+  "extract-first",
+  "display",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "zbarimg-man"
+kind = "manual"
+revision = "0.23.95"
+location = "sources/zbarimg-man.txt"
+sha256 = "da450388914a89cc2b94a9e99f55e2e80b4857ae4202c85acc3a2e470f8a5689"
+items = [
+  "scan-symbology",
+  "scan-inverted",
+  "extract-symbology",
+  "extract-inverted",
+]
+
+[[sources]]
+id = "zbar-h-config"
+kind = "docs"
+revision = "0.23.95"
+location = "sources/zbar-h-config.txt"
+sha256 = "fff1b1eb0b1fc348c3741f66e015b799d43588958bfc48258f80ef27ce56e412"
+items = [
+  "extract-binary",
+]
+
+[[jobs]]
+id = "scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "display"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "scan"
+source_id = "zbarimg-help"
+kind = "operation"
+source = "zbarimg"
+flags = ["--xml"]
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "scan-first"
+source_id = "zbarimg-help"
+kind = "flag"
+source = "zbarimg"
+flags = ["-1"]
+target = "parameter"
+job = "scan"
+name = "first"
+assertion = "scan-first"
+
+[[coverage]]
+id = "extract"
+source_id = "zbarimg-help"
+kind = "operation"
+source = "zbarimg"
+flags = ["--raw"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-first"
+source_id = "zbarimg-help"
+kind = "flag"
+source = "zbarimg"
+flags = ["--raw", "-1"]
+target = "parameter"
+job = "extract"
+name = "first"
+assertion = "extract-first"
+
+[[coverage]]
+id = "display"
+source_id = "zbarimg-help"
+kind = "operation"
+source = "zbarimg"
+flags = ["--display"]
+target = "exclusion"
+job = "display"
+
+[[coverage]]
+id = "show-help"
+source_id = "zbarimg-help"
+kind = "operation"
+source = "zbarimg"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "zbarimg-help"
+kind = "operation"
+source = "zbarimg"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "scan-symbology"
+source_id = "zbarimg-man"
+kind = "flag"
+source = "zbarimg"
+flags = ["-Sdisable", "-Sqrcode.enable"]
+target = "parameter"
+job = "scan"
+name = "symbology"
+assertion = "scan-symbology"
+
+[[coverage]]
+id = "scan-inverted"
+source_id = "zbarimg-man"
+kind = "flag"
+source = "zbarimg"
+flags = ["-Stest-inverted"]
+target = "parameter"
+job = "scan"
+name = "inverted"
+assertion = "scan-inverted"
+
+[[coverage]]
+id = "extract-symbology"
+source_id = "zbarimg-man"
+kind = "flag"
+source = "zbarimg"
+flags = ["--raw", "-Sdisable", "-Sqrcode.enable"]
+target = "parameter"
+job = "extract"
+name = "symbology"
+assertion = "extract-symbology"
+
+[[coverage]]
+id = "extract-inverted"
+source_id = "zbarimg-man"
+kind = "flag"
+source = "zbarimg"
+flags = ["--raw", "-Stest-inverted"]
+target = "parameter"
+job = "extract"
+name = "inverted"
+assertion = "extract-inverted"
+
+[[coverage]]
+id = "extract-binary"
+source_id = "zbar-h-config"
+kind = "flag"
+source = "zbarimg"
+flags = ["--raw", "-Sbinary"]
+target = "variant"
+job = "extract"
+name = "binary"
+assertion = "extract-binary"
