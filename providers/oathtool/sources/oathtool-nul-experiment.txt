@@ -1,0 +1,9 @@
+oathtool 2.6.15, throwaway key files
+
+nul.txt holds 3132, a NUL byte, 3334 and a line end. cut.txt holds only 3132
+$ oathtool @nul.txt
+594270
+[exit 0]
+$ oathtool @cut.txt
+594270
+[exit 0]
