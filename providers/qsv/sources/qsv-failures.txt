@@ -189,6 +189,34 @@ stdout:
 stderr:
 syntax error: unexpected end of input, expected end of variable block (in template:1)
 
+$ qsv template --template {{ n|nofilter }} d.csv
+exit 0
+stdout:
+RENDERING ERROR (1): unknown filter: filter nofilter is unknown (in template:1)
+RENDERING ERROR (2): unknown filter: filter nofilter is unknown (in template:1)
+RENDERING ERROR (3): unknown filter: filter nofilter is unknown (in template:1)
+RENDERING ERROR (4): unknown filter: filter nofilter is unknown (in template:1)
+
+stderr:
+qsv template: 4 row(s) failed to render; see "RENDERING ERROR (rowno): ..." entries in the output.
+
+$ qsv validate --offline d.csv remote.json
+exit 1
+stdout:
+
+stderr:
+Cannot compile JSONschema. error: Resource 'https://example.com/s.json' is not present in a registry and retrieving it failed: Retrieval is disabled, cannot fetch https://example.com/s.json
+Try running `qsv validate schema remote.json` to check the JSON Schema file.
+
+$ qsv sqlp d.csv select * from read_csv('https://example.com/a.csv')
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from read_csv('https://example.com/a.csv')
+
+ERROR: Polars error: Attached { error: IO { error: Custom { kind: ConnectionRefused, error: PolarsObjectStoreError { base_url: PlRefPath { inner: "https://example.com/a.csv" }, source: Generic { store: "HTTP", source: LocationError { location: "a.csv", source: RetryError(RetryErrorImpl { method: HEAD, uri: Some(https://example.com/a.csv), retries: 10, max_retries: 10, elapsed: 5.99847379s, retry_timeout: 180s, inner: Http(HttpError { kind: Connect, source: reqwest::Error { kind: Request, source: hyper_util::client::legacy::Error(Connect, ConnectFailed(ConnectError("tcp connect error", 127.0.0.1:9, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))) } }) }) } } } }, msg: None }, attachment: SqlLocation(SqlLocation { kind: Statement, start: SqlPosition { line: 1, column: 1 }, end: SqlPosit
 $ qsv json bad.csv
 exit 1
 stdout:
@@ -227,6 +255,71 @@ stdout:
 
 stderr:
 Cannot retrieve range "Z9:Z10": larger than sheet
+
+$ qsv viz histogram d.csv --x name -o h.html
+exit 1
+stdout:
+
+stderr:
+No numeric values found in the --x column for the histogram.
+
+$ qsv viz bar d.csv --x name --y name -o h.html
+exit 1
+stdout:
+
+stderr:
+No plottable rows found (is --y numeric?).
+
+$ qsv viz map place.csv --lat p --lon w -o h.html
+exit 1
+stdout:
+
+stderr:
+No mappable rows found (are --lat/--lon numeric and within valid coordinate ranges?).
+
+$ qsv viz sankey flow.csv --source s --target t --value u -o h.html
+exit 1
+stdout:
+
+stderr:
+No flows found for the sankey diagram (need --source and --target).
+
+$ qsv viz candlestick ohlc.csv --x d --ohlc-open o --high h --low l --close e -o h.html
+exit 1
+stdout:
+
+stderr:
+No complete rows found (need numeric --ohlc-open/--high/--low/--close).
+
+$ qsv geoconvert place.csv csv geojson --latitude p --longitude lon
+exit 1
+stdout:
+{
+"type": "FeatureCollection",
+"features": []}
+stderr:
+All 2 rows were skipped for unusable geometry (2 invalid coordinates; first at line 2).
+
+$ qsv geoconvert place.csv shp csv
+exit 1
+stdout:
+
+stderr:
+Shapefile component 'place.shx' not found. A shapefile needs its .shp, .shx and .dbf files side by side.
+
+$ qsv edit d.csv nope 0 x
+exit 1
+stdout:
+
+stderr:
+Invalid column selected.
+
+$ qsv excel book.xlsx --range nope
+exit 1
+stdout:
+
+stderr:
+"nope" named range not found. Available named ranges are []
 
 $ qsv readstat d.csv
 exit 2
@@ -367,15 +460,15 @@ stdout:
 
 stderr:
 Calculating BLAKE3 hash of <folder>/d.csv...
-(elapsed: 67.16µs)
+(elapsed: 51.69µs)
 Analyzing data...
   Checking analysis cache...
   Compiling Summary Statistics (options: '--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl')...
-  (elapsed: 0.27s)
+  (elapsed: 0.03s)
   Compiling Frequency Distribution (options: '--limit 10 --rank-strategy dense')...
-  (elapsed: 0.07s)
-  Headers retrieved (elapsed: 0.03s)
-Analyzed data. (elapsed: 0.40s)
+  (elapsed: 0.02s)
+  Headers retrieved (elapsed: 0.01s)
+Analyzed data. (elapsed: 0.07s)
 
 Interacting with LLM...
 network error: error sending request for url (http://localhost:1234/v1/models)
@@ -393,11 +486,11 @@ stdout:
 
 stderr:
 Calculating BLAKE3 hash of <folder>/d.csv...
-(elapsed: 62.47µs)
+(elapsed: 44.86µs)
 Analyzing data...
   Checking analysis cache...
     Analysis disk cache hit!
-Analyzed data. (elapsed: 0.04s)
+Analyzed data. (elapsed: 0.00s)
 --forget: could not look up the model `google/gemma-4-26b-a4b` at the LLM API (error sending request for url (http://localhost:1234/v1/models)); using the name as given. If the cached run used a short model name, pass the full one.
 No cached Dictionary answer found
 

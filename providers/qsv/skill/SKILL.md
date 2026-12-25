@@ -30,6 +30,7 @@ Every command keeps its input files unchanged. A command that writes refuses an 
 - Use `ncly qsv excel` to read a workbook, and `ncly qsv to xlsx` to write one. `ncly qsv excel sheets` lists the sheets
 - Use `ncly qsv to parquet`, `ncly qsv to sqlite`, `ncly qsv json`, and `ncly qsv tojsonl` for other formats
 - Use `ncly qsv viz smart` for a first dashboard, or another `viz` command for one chart. Each chart is one HTML page. This provider makes no image
+- `ncly qsv viz choropleth` leaves a region empty when its code is unknown. `ncly qsv viz geokeys` finds the key that fits your own regions
 - A page of `ncly qsv viz map` loads its street map from the network when someone opens it. `ncly qsv viz geo` does not
 
 ## Check the answer

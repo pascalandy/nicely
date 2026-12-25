@@ -2,7 +2,7 @@ qsv 30.0.0 experiments that end well, with stdout and stderr cut at 700 and 900 
 $ qsv --version
 exit 0
 stdout:
-qsv 30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau 0.748;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;-4-4;24.63 GiB-31.82 GiB-16.32 GiB-30.79 GiB (x86_64-unknown-linux-gnu compiled with Rust 1.100;Linux (Arch Linux 20261220.0.641360)-Linux 7.3.6-17-omarchy;Intel(R) Core(TM) Ultra 7 265T-20) compiled
+qsv 30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau 0.748;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;-4-4;24.63 GiB-29.69 GiB-18.30 GiB-30.79 GiB (x86_64-unknown-linux-gnu compiled with Rust 1.100;Linux (Arch Linux 20261220.0.641360)-Linux 7.3.6-17-omarchy;Intel(R) Core(TM) Ultra 7 265T-20) compiled
 
 stderr:
 
@@ -163,7 +163,9 @@ fwraw.txt
 gap.csv
 gapk.csv
 gone.csv
+gone2.csv
 good.b3
+hash.bin
 hdr.csv
 hollow.csv
 home
@@ -175,7 +177,6 @@ kept.html
 kept.ods
 kept.sav
 kept.xlsx
-key.bin
 latin.csv
 list.csv
 mail.csv
@@ -198,8 +199,7 @@ p.csv
 pad.csv
 piv.csv
 piv2.csv
-place.csv
-pre.
+pla
 stderr:
 
 $ qsv get d.csv --name shop.csv
@@ -220,13 +220,13 @@ stdout:
     "resolved_uri": "<folder>/d.csv",
     "blake3": "4c79ad844b39122180ea7afd08099174f604b6584c0e082468bc744b3598666d",
     "etag": null,
-    "last_modified": "Fri, 25 Dec 2026 21:06:20 +0000",
+    "last_modified": "Fri, 25 Dec 2026 23:17:42 +0000",
     "ckan_resource_hash": null,
     "size_compressed": 51,
     "size_uncompressed": 42,
     "record_count": 4,
     "indexed": true,
-    "downloaded_at": 1798232783,
+    "downloaded_at": 1798240663,
     "ttl_secs": 2419200,
     "refresh_policy": "on-stale",
     "compression": "zstd",
