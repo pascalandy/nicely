@@ -87,7 +87,8 @@ A new file takes its permissions from the process umask. Replacement preserves t
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
 Before the rename, the SDK compares the old file with its state at the start of `Publish`: inode, mode, size, modification time, and change time.
-A write in place is thus a conflict. So is a new hard link or a `touch`, because the SDK cannot tell them from a write. A read is none.
+A write in place is thus a conflict. So is a `touch`, a new hard link, or a new extended attribute, because the SDK cannot tell them from a write. A read is none.
 Another writer can still change that path between the check and rename. A program that keeps the old file open can also write to it later.
-Two writes can stay invisible to the check: through a memory map already in use, and from another machine on a network file system.
+Some writes can stay invisible to the check: through a memory map, or from another machine on a network file system.
+So can a write of the same size where the file system has coarse times or no change time, such as FAT.
 A failure before publication leaves the destination untouched. The SDK removes its own staging directory.

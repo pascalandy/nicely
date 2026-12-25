@@ -23,12 +23,12 @@ func rewrite(t *testing.T, path, content string, flag int) {
 	}
 }
 
-// waitTick returns once a new file gets a later time than path. Some kernels give one time to every change
+// waitTick returns once a write gets another time than path has. Some kernels give one time to every change
 // of a few milliseconds.
 func waitTick(t *testing.T, path string) {
 	t.Helper()
 	probe := filepath.Join(t.TempDir(), "probe")
-	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); {
+	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(time.Millisecond) {
 		if err := os.WriteFile(probe, []byte("x"), 0o600); err != nil {
 			t.Fatal(err)
 		}
@@ -62,11 +62,14 @@ func TestFileOutputKeepsTheWorkOfAnotherWriter(t *testing.T) {
 				t.Fatal(err)
 			}
 		},
-		// The second new file can get the inode that the first rename freed, as on ext4.
+		// The second new file can get the inode that the first rename freed, as on ext4. It keeps the old time.
 		"replaced twice": func(t *testing.T, path string) {
 			before := inode(t, path)
 			for range 2 {
 				if err := os.WriteFile(path+".new", []byte("OTHER"), 0o600); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Chtimes(path+".new", past, past); err != nil {
 					t.Fatal(err)
 				}
 				if err := os.Rename(path+".new", path); err != nil {

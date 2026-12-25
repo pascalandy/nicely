@@ -20,7 +20,8 @@ func flush(f *os.File) error {
 	return err
 }
 
-// changeTime returns when the content or the metadata of a file last changed. No program can set it.
+// changeTime returns when the content or the metadata of a file last changed. Unlike the
+// modification time, a program cannot set it with the usual calls.
 func changeTime(info fs.FileInfo) syscall.Timespec {
 	if st, ok := info.Sys().(*syscall.Stat_t); ok {
 		return st.Ctimespec
