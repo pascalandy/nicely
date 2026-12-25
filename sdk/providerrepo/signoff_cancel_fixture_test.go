@@ -41,12 +41,13 @@ func cancelPID(t *testing.T, file string) int {
 	return pid
 }
 
-func cancelWait(t *testing.T, ready func() bool) {
+// cancelWait waits up to 20 seconds. After that, state says how far the programs came.
+func cancelWait(t *testing.T, ready func() bool, state func() string) {
 	t.Helper()
 	until := time.Now().Add(20 * time.Second)
 	for !ready() {
 		if time.Now().After(until) {
-			t.Fatal("fixture readiness timed out")
+			t.Fatalf("fixture readiness timed out: %s", state())
 		}
 		time.Sleep(20 * time.Millisecond)
 	}

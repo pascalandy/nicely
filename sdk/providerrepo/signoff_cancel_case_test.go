@@ -2,6 +2,7 @@ package providerrepo
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -129,7 +130,7 @@ check:
 				}
 			}
 			return true
-		})
+		}, func() string { return "a program of the fixture still runs" })
 	})
 	ready := 1
 	if mode == "metadata" {
@@ -138,6 +139,9 @@ check:
 	cancelWait(t, func() bool {
 		files, _ := filepath.Glob(filepath.Join(dir, "events", "ready-*"))
 		return len(files) == ready
+	}, func() string {
+		files, _ := filepath.Glob(filepath.Join(dir, "events", "*"))
+		return fmt.Sprintf("mode=%s, want %d ready programs, events %v", mode, ready, files)
 	})
 	t.Logf("mode=%s ready_seconds=%.3f", mode, time.Since(launched).Seconds())
 	checker := cancelPID(t, filepath.Join(dir, "events/checker.pid"))
