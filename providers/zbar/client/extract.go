@@ -47,37 +47,57 @@ func (c Client) Extract(ctx context.Context, call provider.Call, req ExtractRequ
 		return ExtractResult{}, outputError(req.Output, err, &UsageError{Field: "output", Detail: err.Error()})
 	}
 	_, statErr := os.Lstat(req.Output)
-	codes, err := c.read(ctx, call, req.Request, true)
-	switch {
-	case err != nil:
-		return ExtractResult{}, err
-	case len(codes) == 0:
-		return ExtractResult{}, &PathError{Code: CodeNoCode, Path: req.Input}
-	case len(codes) > 1:
-		return ExtractResult{}, &MultipleCodesError{Path: req.Input, Count: len(codes)}
+	var result ExtractResult
+	extract := func() error {
+		code, err := c.single(ctx, call, req.Request)
+		result = ExtractResult{Code: code, PayloadBytes: int64(len(code.Payload)), Overwrite: statErr == nil}
+		return err
 	}
-	payload := codes[0].Payload
-	result := ExtractResult{Code: codes[0], PayloadBytes: int64(len(payload)), Overwrite: statErr == nil}
 	if req.DryRun {
-		return result, nil
+		err := extract()
+		return result, err
 	}
-	_, err = out.Publish(
-		func(stage string) error { return os.WriteFile(stage, payload, 0o600) },
+	// The read runs inside Publish, which sees a file that another program puts there meanwhile.
+	var readErr error
+	_, err := out.Publish(
+		func(stage string) error {
+			if readErr = extract(); readErr != nil {
+				return readErr
+			}
+			return os.WriteFile(stage, result.Code.Payload, 0o600)
+		},
 		func(r io.Reader) error {
 			written, err := io.ReadAll(r)
 			if err != nil {
 				return err
 			}
-			if !bytes.Equal(written, payload) {
+			if !bytes.Equal(written, result.Code.Payload) {
 				return fmt.Errorf("the staged file differs from the payload")
 			}
 			return nil
 		},
 	)
-	if err != nil {
+	switch {
+	case readErr != nil:
+		return ExtractResult{}, readErr
+	case err != nil:
 		return ExtractResult{}, outputError(req.Output, err, &RuntimeError{Err: err})
 	}
 	return result, nil
+}
+
+// single reads the exact payload of the one code of an image.
+func (c Client) single(ctx context.Context, call provider.Call, req Request) (Code, error) {
+	codes, err := c.read(ctx, call, req, true)
+	switch {
+	case err != nil:
+		return Code{}, err
+	case len(codes) == 0:
+		return Code{}, &PathError{Code: CodeNoCode, Path: req.Input}
+	case len(codes) > 1:
+		return Code{}, &MultipleCodesError{Path: req.Input, Count: len(codes)}
+	}
+	return codes[0], nil
 }
 
 func outputError(path string, err, other error) error {

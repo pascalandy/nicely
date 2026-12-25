@@ -116,12 +116,16 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if dir, err = filepath.Abs(dir); err != nil {
 		return Result{}, err
 	}
+	before, err := r.neighbors()
+	if err != nil {
+		return Result{}, err
+	}
 	res := Result{Format: l.format}
 	if res.Files, res.losses, err = c.decode(ctx, call, r, l, dir); err != nil {
 		return res, err
 	}
 	for i := range res.Files {
-		if err := r.allow(&res.Files[i]); err != nil {
+		if err := r.allow(&res.Files[i], before); err != nil {
 			return res, err
 		}
 	}
@@ -181,8 +185,31 @@ func (c Client) decode(ctx context.Context, call provider.Call, r Request, l lay
 	return files, lost, nil
 }
 
-// allow stops at an occupied path that the caller did not allow to replace.
-func (r Request) allow(f *File) error {
+// neighbors gives the files that stand beside the output before the decoding, whose numbered names are unknown then.
+func (r Request) neighbors() (map[string]fs.FileInfo, error) {
+	dir, name := filepath.Split(r.Output)
+	if dir == "" {
+		dir = "."
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	found := map[string]fs.FileInfo{}
+	for _, e := range entries {
+		if !strings.HasPrefix(e.Name(), strings.TrimSuffix(name, filepath.Ext(name))) {
+			continue
+		}
+		// A file that vanished meanwhile is no neighbor.
+		if info, err := e.Info(); err == nil {
+			found[e.Name()] = info
+		}
+	}
+	return found, nil
+}
+
+// allow stops at an occupied path that the caller did not allow to replace, and at a file that came during the decoding.
+func (r Request) allow(f *File, before map[string]fs.FileInfo) error {
 	if err := platform.CheckDistinctPaths(r.Input, f.Path); err != nil {
 		return invalid("output", "%s", err)
 	}
@@ -198,6 +225,9 @@ func (r Request) allow(f *File) error {
 		if err := r.Confirm(f.Path); err != nil {
 			return err
 		}
+	}
+	if info, err := os.Lstat(f.Path); r.Force && (err != nil || before[filepath.Base(f.Path)] == nil || !os.SameFile(info, before[filepath.Base(f.Path)])) {
+		return &ConflictError{f.Path}
 	}
 	f.replaces = true
 	return nil

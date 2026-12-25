@@ -93,3 +93,24 @@ func TestCancel(t *testing.T) {
 		})
 	}
 }
+
+// TestForcedConflict lets another program write a numbered output during the decoding, although the caller passed --force.
+func TestForcedConflict(t *testing.T) {
+	input := writeFile(t, filepath.Join(t.TempDir(), "a.heic"), "x")
+	for _, old := range []string{"", "old"} {
+		dir := t.TempDir()
+		writeFile(t, dir+"/x-1.png", "first")
+		if old != "" {
+			writeFile(t, dir+"/x-2.png", old)
+		}
+		tool(t, `echo other > '`+dir+`/new'; /bin/mv '`+dir+`/new' '`+dir+`/x-2.png'; `+two)
+		if v, _ := run(t, newCall(t, "convert", flags{"force": "true"}, input, dir+"/x.png")); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
+			t.Errorf("%q: %+v", old, v)
+		}
+		first, _ := os.ReadFile(dir + "/x-1.png")
+		second, _ := os.ReadFile(dir + "/x-2.png")
+		if string(first) != "first" || string(second) != "other\n" || names(t, dir) != "x-1.png x-2.png" {
+			t.Errorf("%q: a file is lost: %q %q %s", old, first, second, names(t, dir))
+		}
+	}
+}
