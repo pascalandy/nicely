@@ -133,7 +133,7 @@ read = "the part Rounding, forms, and refused functions"
 
 [[facts]]
 kind = "sourced"
-statement = "Questions: qalc asks how to read a comma, a percentage, an implicit multiplication, a temperature, and sinc. An empty stdin takes the default. The client removes the question and warns about the choice."
+statement = "Questions: qalc asks how to read a comma, a percentage, an implicit multiplication, a temperature, and sinc. An empty stdin takes the default. The client removes the question. It warns for an implicit multiplication, a temperature, and sinc."
 source = "sources/qalc-result-experiments.txt"
 revision = "5.13.1"
 read = "the part Questions of an expression with two readings"

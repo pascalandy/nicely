@@ -150,19 +150,12 @@ func TestWarnings(t *testing.T) {
 	}
 }
 
-func TestCommaNotice(t *testing.T) {
-	fake(t, "5.13.1", "echo '3,14 = [3  14]'", "echo '[3  14]'")
-	if out := run(t, "calculate", []string{"3,14"}, nil); len(out.Warnings) != 1 || out.Warnings[0].Code != client.CodeNotice {
-		t.Fatalf("%+v", out)
-	}
-}
-
 // TestLongBases proves that a number past the precision is never called exact.
 func TestLongBases(t *testing.T) {
-	for digits, want := range map[int]bool{100: false, 101: true} {
-		fake(t, "5.13.1", "echo 'x = 0 = 0 = -"+strings.Repeat("9", digits)+" = 0'", "echo '0 = 0 = -"+strings.Repeat("9", digits)+" = 0'")
+	for decimal, want := range map[string]bool{strings.Repeat("9", 99): false, strings.Repeat("9", 101): true, "1E103": true} {
+		fake(t, "5.13.1", "echo 'x = 0 = 0 = -"+decimal+" = 0'", "echo '0 = 0 = -"+decimal+" = 0'")
 		if out := run(t, "bases", []string{"x"}, nil); len(out.Errors) != 0 || out.Data.(fields)["approximate"] != want {
-			t.Fatalf("%d digits: %+v", digits, out)
+			t.Fatalf("%s: %+v", decimal, out)
 		}
 	}
 }

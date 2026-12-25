@@ -28,7 +28,7 @@ var (
 	answered = regexp.MustCompile(`^(?:Comma interpretation|Dot interpretation|Percentage interpretation|Temperature calculation mode|Sinc function|Parsing mode): `)
 )
 
-// settled questions have one usual answer, or their own notice.
+// settled questions have one usual answer, so they give no warning.
 var settled = regexp.MustCompile(`^interpretation of (?:comma|percentage)`)
 
 func parseReply(output string) reply {
@@ -81,12 +81,6 @@ type Answer struct {
 	Number   *float64
 	Warnings []string
 	RatesAge int
-}
-
-func (a *Answer) noteComma(expression string) {
-	if digitComma.MatchString(expression) {
-		a.Warnings = append(a.Warnings, commaNotice)
-	}
 }
 
 const (

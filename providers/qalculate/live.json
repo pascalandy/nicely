@@ -491,6 +491,20 @@
         },
         {
           "Job": "bases",
+          "ID": "bases-rounded",
+          "Args": [
+            "bases",
+            "10**103 + 1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "bases",
           "ID": "program-base",
           "Args": [
             "bases",

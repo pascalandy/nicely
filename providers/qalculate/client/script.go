@@ -161,7 +161,6 @@ func (c Client) Run(ctx context.Context, call provider.Call, path string, o Opti
 	}
 	for i := range steps {
 		steps[i].Answer = combine(full[i], terse[i], 10)
-		steps[i].noteComma(steps[i].Input)
 	}
 	return steps, nil
 }

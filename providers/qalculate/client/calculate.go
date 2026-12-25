@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"math"
 	"regexp"
 	"strconv"
 	"strings"
@@ -20,11 +21,6 @@ const shadows = "function command error(\"" + refusal + "\")\nfunction export er
 // unsafeNames refuses before the run, also inside a longer word, because qalc reads 2command as a product.
 // The shadows still hold for a name that it misses.
 var unsafeNames = regexp.MustCompile(`(?i)command|export|plot`)
-
-// digitComma finds 3,14 and 1,234. qalc reads both as two values.
-var digitComma = regexp.MustCompile(`[0-9],[0-9]`)
-
-const commaNotice = "a comma between two digits separates two values"
 
 // expressionLimit stays below the size that Linux accepts for one argument.
 const expressionLimit = 100_000
@@ -87,7 +83,6 @@ func (c Client) evaluate(ctx context.Context, call provider.Call, expression str
 		base, _ = strconv.Atoi(o.Base)
 	}
 	answer := join(replies[0], replies[1], base)
-	answer.noteComma(expression)
 	switch {
 	case answer.Result != "":
 		return answer, nil
@@ -113,8 +108,11 @@ type Forms struct {
 	Binary, Octal, Decimal, Hexadecimal string
 }
 
-// wholeDigits keeps each whole number below 2^332 exact in the programming mode.
-const wholeDigits = 100
+// The programming mode keeps a whole number exact below exactLimit, which has one digit more than the precision.
+const (
+	wholeDigits = 100
+	exactLimit  = 1e100
+)
 
 // Bases evaluates one expression in the programming mode, where ^ is an exclusive or.
 func (c Client) Bases(ctx context.Context, call provider.Call, expression string, o Options) (Forms, error) {
@@ -137,7 +135,7 @@ func (c Client) Bases(ctx context.Context, call provider.Call, expression string
 	if forms.Number = parseNumber(forms.Decimal, 10); forms.Number == nil {
 		return Forms{}, refuse(CodeNotANumber, expression, 0)
 	}
-	// qalc rounds a longer number without a word.
-	forms.Approximate = forms.Approximate || len(strings.TrimPrefix(forms.Decimal, "-")) > wholeDigits
+	// qalc rounds a longer number without a word, and can write it as 1E103.
+	forms.Approximate = forms.Approximate || math.Abs(*forms.Number) >= exactLimit
 	return forms, nil
 }
