@@ -51,7 +51,7 @@ func TestArgumentsAndEnvironment(t *testing.T) {
 	t.Chdir(t.TempDir())
 	put(t, "-in.csv", "a\n1\n")
 	_, err := c.Run(t.Context(), provider.Call{Path: "qsv search"}, Request{
-		Op: "search", Args: map[string]string{"pattern": "-x", "in": "-in.csv", "out": "-out.csv"}, Flags: map[string]string{"select": "--x", "ignore-case": "true"},
+		Op: "search", Args: map[string]string{"pattern": "-x", "in": "-in.csv", "out": "-out.csv", "select": "--x"}, Flags: map[string]string{"match": "ignore-case", "invert-match": "true"},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -61,7 +61,7 @@ func TestArgumentsAndEnvironment(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := strings.Split(strings.TrimSpace(string(data)), "\n")
-	want := []string{"search", "--not-one", "--ignore-case", "--select=--x", "", "--", "-x", "", ""}
+	want := []string{"search", "--not-one", "--select=--x", "--invert-match", "--ignore-case", "", "--", "-x", "", ""}
 	if len(got) != len(want) {
 		t.Fatalf("got %q", got)
 	}
@@ -70,12 +70,12 @@ func TestArgumentsAndEnvironment(t *testing.T) {
 			t.Errorf("word %d: got %q, want %q", i, got[i], word)
 		}
 	}
-	last := strings.Split(got[8], "|")
+	last := strings.Split(got[9], "|")
 	if last[0] != "" || last[1] != "<NONE>" || last[2] != deadProxy || !strings.Contains(last[3], "ncly-qsv-") {
 		t.Errorf("environment %q", last)
 	}
-	if !strings.Contains(got[7], "ncly-qsv-") || !strings.HasSuffix(got[7], "/-in.csv") {
-		t.Errorf("input %q is no private copy", got[7])
+	if !strings.Contains(got[8], "ncly-qsv-") || !strings.HasSuffix(got[8], "/-in.csv") {
+		t.Errorf("input %q is no private copy", got[8])
 	}
 }
 

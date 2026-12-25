@@ -24,61 +24,42 @@ items = [
   "apply-calcconv",
   "datefmt",
   "datefmt-formatstr",
-  "datefmt-new-column",
-  "datefmt-prefer-dmy",
   "edit",
   "enum",
   "enum-constant",
-  "enum-copy",
-  "enum-uuid4",
   "enum-hash",
+  "enum-kind",
   "fill",
   "fill-default",
-  "fill-groupby",
   "pseudo",
-  "pseudo-formatstr",
   "replace",
-  "replace-ignore-case",
-  "replace-literal",
-  "replace-select",
+  "replace-match",
   "safenames-rename",
-  "safenames-rename-mode",
   "safenames-check",
   "rename",
-  "rename-pairwise",
-  "rename-no-headers",
   "select",
   "behead",
   "dedup",
-  "dedup-select",
   "exclude",
   "exclude-invert",
   "explode",
   "implode",
   "extdedup",
-  "extdedup-select",
   "extsort",
-  "extsort-select",
   "fixlengths",
-  "fixlengths-length",
   "reverse",
   "sample",
   "sample-seed",
-  "sample-stratified",
-  "sample-weighted",
   "search",
-  "search-ignore-case",
-  "search-select",
   "search-invert-match",
+  "search-match",
   "searchset",
   "slice",
   "slice-start",
   "slice-len",
   "sort",
-  "sort-select",
-  "sort-numeric",
   "sort-reverse",
-  "sort-unique",
+  "sort-compare",
   "transpose",
   "transpose-long",
   "cat-rows",
@@ -86,119 +67,73 @@ items = [
   "cat-rowskey-group",
   "cat-columns",
   "join",
-  "join-left",
-  "join-left-anti",
-  "join-full",
-  "join-ignore-case",
+  "join-type",
   "join-cross",
   "joinp",
-  "joinp-left",
-  "joinp-full",
-  "joinp-sql-filter",
+  "joinp-type",
   "joinp-cross",
   "joinp-where",
   "joinp-asof",
-  "joinp-asof-strategy",
-  "joinp-asof-tolerance",
   "diff",
   "diff-key",
   "partition",
-  "partition-filename",
   "split",
-  "split-size",
-  "split-chunks",
   "blake3-hash",
   "blake3-hash-key-file",
   "blake3-check",
   "clean",
-  "clean-stale",
   "count",
   "headers",
-  "headers-union",
   "sniff",
-  "sniff-delimiter",
   "sniff-mime",
   "sortcheck",
-  "sortcheck-select",
   "flatten",
   "table",
   "table-align",
   "fmt",
   "fmt-out-delimiter",
-  "fmt-crlf",
-  "fmt-quote-always",
   "input",
   "input-delimiter",
-  "input-skip-lines",
-  "input-auto-skip",
-  "input-trim-fields",
   "index",
   "fixedwidth",
-  "fixedwidth-widths",
   "stats",
-  "stats-select",
   "stats-everything",
-  "stats-infer-dates",
   "frequency",
-  "frequency-select",
   "frequency-limit",
   "moarstats",
   "moarstats-advanced",
   "moarstats-bivariate",
   "pragmastat",
-  "pragmastat-select",
   "pragmastat-pairs",
   "pragmastat-test",
   "pragmastat-testpairs",
   "denull-report",
-  "denull-report-add-vocab",
   "denull-apply",
-  "denull-apply-add-vocab",
   "schema-json",
-  "schema-json-strict-formats",
   "schema-polars",
   "profile",
   "synthesize",
-  "synthesize-rows",
   "synthesize-seed",
   "synthesize-fit",
   "synthesize-model",
-  "synthesize-model-rows",
   "scoresql",
   "sqlp",
-  "sqlp-try-parsedates",
   "sqlp-export",
-  "sqlp-export-compression",
   "luau-map",
   "luau-map-begin",
-  "luau-map-remap",
   "luau-filter",
   "foreach",
   "foreach-unify",
   "foreach-plan",
   "template",
-  "template-template",
-  "template-template-file",
-  "template-globals-json",
   "template-files",
-  "template-files-template",
-  "template-files-template-file",
-  "template-files-outfilename",
   "pivotp",
-  "pivotp-grand-total",
   "pivotp-group",
-  "pivotp-group-values",
-  "pivotp-group-agg",
   "timebucketp",
-  "timebucketp-by",
-  "timebucketp-agg",
-  "timebucketp-fill-gaps",
   "timebucketp-rolling",
-  "timebucketp-rolling-agg",
   "excel",
   "excel-sheet",
   "excel-range",
-  "excel-date-format",
   "excel-sheets",
   "geoconvert",
   "geoconvert-latitude",
@@ -207,7 +142,6 @@ items = [
   "json",
   "json-jaq",
   "jsonl",
-  "jsonl-ignore-errors",
   "tojsonl",
   "readstat",
   "readstat-value-labels",
@@ -219,7 +153,6 @@ items = [
   "snappy-check",
   "snappy-validate",
   "to-parquet",
-  "to-parquet-all-strings",
   "to-xlsx",
   "to-xlsx-all-strings",
   "to-ods",
@@ -230,86 +163,48 @@ items = [
   "to-datapackage",
   "validate-csv",
   "validate-data",
-  "validate-data-trim",
   "validate-split",
   "validate-schema",
   "describegpt-prepare",
-  "describegpt-prepare-dictionary",
-  "describegpt-prepare-description",
-  "describegpt-prepare-tags",
   "describegpt-process",
-  "describegpt-process-dictionary",
-  "describegpt-process-description",
-  "describegpt-process-tags",
-  "describegpt-process-format",
   "describegpt-flush",
   "cache-add",
   "cache-list",
-  "cache-list-verify",
-  "cache-list-source",
   "cache-fetch",
-  "cache-fetch-source",
   "cache-clear",
-  "cache-clear-source",
   "cache-prune",
-  "cache-prune-source",
   "cache-ttl",
-  "cache-ttl-source",
   "cache-policy",
-  "cache-policy-source",
   "geocache-info",
   "geocache-clear",
   "geocache-prune",
   "viz-smart",
-  "viz-smart-max-charts",
   "viz-bar",
-  "viz-bar-agg",
-  "viz-bar-series",
   "viz-line",
-  "viz-line-series",
   "viz-scatter",
-  "viz-scatter-series",
-  "viz-scatter-color",
   "viz-scatter3d",
   "viz-histogram",
-  "viz-histogram-bins",
   "viz-box",
-  "viz-box-x",
   "viz-violin",
-  "viz-violin-x",
   "viz-pie",
-  "viz-pie-y",
   "viz-funnel",
-  "viz-funnel-y",
   "viz-heatmap",
-  "viz-heatmap-cols",
-  "viz-heatmap-x",
-  "viz-heatmap-y",
-  "viz-heatmap-z",
   "viz-contour",
   "viz-candlestick",
   "viz-ohlc",
   "viz-sankey",
-  "viz-sankey-value",
   "viz-radar",
   "viz-barpolar",
   "viz-ternary",
   "viz-treemap",
-  "viz-treemap-value",
   "viz-sunburst",
-  "viz-sunburst-value",
   "viz-icicle",
   "viz-splom",
-  "viz-splom-cols",
   "viz-parcats",
   "viz-parcoords",
-  "viz-parcoords-cols",
   "viz-map",
-  "viz-map-density",
   "viz-geo",
-  "viz-geo-color",
   "viz-choropleth",
-  "viz-choropleth-value",
   "viz-choropleth-location-mode",
   "viz-choropleth-geojson",
   "viz-geokeys",
@@ -1509,28 +1404,6 @@ name = "formatstr"
 assertion = "datefmt-formatstr"
 
 [[coverage]]
-id = "datefmt-new-column"
-source_id = "qsv-help"
-kind = "flag"
-source = "datefmt"
-flags = ["--new-column"]
-target = "parameter"
-job = "datefmt"
-name = "new-column"
-assertion = "datefmt-new-column"
-
-[[coverage]]
-id = "datefmt-prefer-dmy"
-source_id = "qsv-help"
-kind = "flag"
-source = "datefmt"
-flags = ["--prefer-dmy"]
-target = "parameter"
-job = "datefmt"
-name = "prefer-dmy"
-assertion = "datefmt-prefer-dmy"
-
-[[coverage]]
 id = "edit"
 source_id = "qsv-help"
 kind = "operation"
@@ -1560,28 +1433,6 @@ name = "constant"
 assertion = "enum-constant"
 
 [[coverage]]
-id = "enum-copy"
-source_id = "qsv-help"
-kind = "flag"
-source = "enum"
-flags = ["--copy"]
-target = "parameter"
-job = "enum"
-name = "copy"
-assertion = "enum-copy"
-
-[[coverage]]
-id = "enum-uuid4"
-source_id = "qsv-help"
-kind = "flag"
-source = "enum"
-flags = ["--uuid4"]
-target = "parameter"
-job = "enum"
-name = "uuid4"
-assertion = "enum-uuid4"
-
-[[coverage]]
 id = "enum-hash"
 source_id = "qsv-help"
 kind = "flag"
@@ -1593,11 +1444,22 @@ name = "hash"
 assertion = "enum-hash"
 
 [[coverage]]
+id = "enum-kind"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--kind"]
+target = "parameter"
+job = "enum"
+name = "kind"
+assertion = "enum-kind"
+
+[[coverage]]
 id = "fill"
 source_id = "qsv-help"
 kind = "operation"
 source = "fill"
-flags = []
+flags = ["--groupby"]
 target = "result"
 job = "fill"
 
@@ -1606,22 +1468,11 @@ id = "fill-default"
 source_id = "qsv-help"
 kind = "flag"
 source = "fill"
-flags = ["--default"]
+flags = ["--groupby", "--default"]
 target = "parameter"
 job = "fill"
 name = "default"
 assertion = "fill-default"
-
-[[coverage]]
-id = "fill-groupby"
-source_id = "qsv-help"
-kind = "flag"
-source = "fill"
-flags = ["--groupby"]
-target = "parameter"
-job = "fill"
-name = "groupby"
-assertion = "fill-groupby"
 
 [[coverage]]
 id = "pseudo"
@@ -1633,57 +1484,24 @@ target = "result"
 job = "pseudo"
 
 [[coverage]]
-id = "pseudo-formatstr"
-source_id = "qsv-help"
-kind = "flag"
-source = "pseudo"
-flags = ["--formatstr"]
-target = "parameter"
-job = "pseudo"
-name = "formatstr"
-assertion = "pseudo-formatstr"
-
-[[coverage]]
 id = "replace"
 source_id = "qsv-help"
 kind = "operation"
 source = "replace"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "replace"
 
 [[coverage]]
-id = "replace-ignore-case"
+id = "replace-match"
 source_id = "qsv-help"
 kind = "flag"
 source = "replace"
-flags = ["--ignore-case"]
+flags = ["--select", "--match"]
 target = "parameter"
 job = "replace"
-name = "ignore-case"
-assertion = "replace-ignore-case"
-
-[[coverage]]
-id = "replace-literal"
-source_id = "qsv-help"
-kind = "flag"
-source = "replace"
-flags = ["--literal"]
-target = "parameter"
-job = "replace"
-name = "literal"
-assertion = "replace-literal"
-
-[[coverage]]
-id = "replace-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "replace"
-flags = ["--select"]
-target = "parameter"
-job = "replace"
-name = "select"
-assertion = "replace-select"
+name = "match"
+assertion = "replace-match"
 
 [[coverage]]
 id = "safenames-rename"
@@ -1693,17 +1511,6 @@ source = "safenames"
 flags = []
 target = "result"
 job = "safenames-rename"
-
-[[coverage]]
-id = "safenames-rename-mode"
-source_id = "qsv-help"
-kind = "flag"
-source = "safenames"
-flags = ["--mode"]
-target = "parameter"
-job = "safenames-rename"
-name = "mode"
-assertion = "safenames-rename-mode"
 
 [[coverage]]
 id = "safenames-check"
@@ -1722,28 +1529,6 @@ source = "rename"
 flags = []
 target = "result"
 job = "rename"
-
-[[coverage]]
-id = "rename-pairwise"
-source_id = "qsv-help"
-kind = "flag"
-source = "rename"
-flags = ["--pairwise"]
-target = "parameter"
-job = "rename"
-name = "pairwise"
-assertion = "rename-pairwise"
-
-[[coverage]]
-id = "rename-no-headers"
-source_id = "qsv-help"
-kind = "flag"
-source = "rename"
-flags = ["--no-headers"]
-target = "parameter"
-job = "rename"
-name = "no-headers"
-assertion = "rename-no-headers"
 
 [[coverage]]
 id = "select"
@@ -1768,20 +1553,9 @@ id = "dedup"
 source_id = "qsv-help"
 kind = "operation"
 source = "dedup"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "dedup"
-
-[[coverage]]
-id = "dedup-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "dedup"
-flags = ["--select"]
-target = "parameter"
-job = "dedup"
-name = "select"
-assertion = "dedup-select"
 
 [[coverage]]
 id = "exclude"
@@ -1826,40 +1600,18 @@ id = "extdedup"
 source_id = "qsv-help"
 kind = "operation"
 source = "extdedup"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "extdedup"
-
-[[coverage]]
-id = "extdedup-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "extdedup"
-flags = ["--select"]
-target = "parameter"
-job = "extdedup"
-name = "select"
-assertion = "extdedup-select"
 
 [[coverage]]
 id = "extsort"
 source_id = "qsv-help"
 kind = "operation"
 source = "extsort"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "extsort"
-
-[[coverage]]
-id = "extsort-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "extsort"
-flags = ["--select"]
-target = "parameter"
-job = "extsort"
-name = "select"
-assertion = "extsort-select"
 
 [[coverage]]
 id = "fixlengths"
@@ -1869,17 +1621,6 @@ source = "fixlengths"
 flags = []
 target = "result"
 job = "fixlengths"
-
-[[coverage]]
-id = "fixlengths-length"
-source_id = "qsv-help"
-kind = "flag"
-source = "fixlengths"
-flags = ["--length"]
-target = "parameter"
-job = "fixlengths"
-name = "length"
-assertion = "fixlengths-length"
 
 [[coverage]]
 id = "reverse"
@@ -1911,28 +1652,6 @@ name = "seed"
 assertion = "sample-seed"
 
 [[coverage]]
-id = "sample-stratified"
-source_id = "qsv-help"
-kind = "flag"
-source = "sample"
-flags = ["--stratified"]
-target = "parameter"
-job = "sample"
-name = "stratified"
-assertion = "sample-stratified"
-
-[[coverage]]
-id = "sample-weighted"
-source_id = "qsv-help"
-kind = "flag"
-source = "sample"
-flags = ["--weighted"]
-target = "parameter"
-job = "sample"
-name = "weighted"
-assertion = "sample-weighted"
-
-[[coverage]]
 id = "search"
 source_id = "qsv-help"
 kind = "operation"
@@ -1940,28 +1659,6 @@ source = "search"
 flags = []
 target = "result"
 job = "search"
-
-[[coverage]]
-id = "search-ignore-case"
-source_id = "qsv-help"
-kind = "flag"
-source = "search"
-flags = ["--ignore-case"]
-target = "parameter"
-job = "search"
-name = "ignore-case"
-assertion = "search-ignore-case"
-
-[[coverage]]
-id = "search-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "search"
-flags = ["--select"]
-target = "parameter"
-job = "search"
-name = "select"
-assertion = "search-select"
 
 [[coverage]]
 id = "search-invert-match"
@@ -1973,6 +1670,17 @@ target = "parameter"
 job = "search"
 name = "invert-match"
 assertion = "search-invert-match"
+
+[[coverage]]
+id = "search-match"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--match"]
+target = "parameter"
+job = "search"
+name = "match"
+assertion = "search-match"
 
 [[coverage]]
 id = "searchset"
@@ -2019,53 +1727,31 @@ id = "sort"
 source_id = "qsv-help"
 kind = "operation"
 source = "sort"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "sort"
-
-[[coverage]]
-id = "sort-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "sort"
-flags = ["--select"]
-target = "parameter"
-job = "sort"
-name = "select"
-assertion = "sort-select"
-
-[[coverage]]
-id = "sort-numeric"
-source_id = "qsv-help"
-kind = "flag"
-source = "sort"
-flags = ["--numeric"]
-target = "parameter"
-job = "sort"
-name = "numeric"
-assertion = "sort-numeric"
 
 [[coverage]]
 id = "sort-reverse"
 source_id = "qsv-help"
 kind = "flag"
 source = "sort"
-flags = ["--reverse"]
+flags = ["--select", "--reverse"]
 target = "parameter"
 job = "sort"
 name = "reverse"
 assertion = "sort-reverse"
 
 [[coverage]]
-id = "sort-unique"
+id = "sort-compare"
 source_id = "qsv-help"
 kind = "flag"
 source = "sort"
-flags = ["--unique"]
+flags = ["--select", "--compare"]
 target = "parameter"
 job = "sort"
-name = "unique"
-assertion = "sort-unique"
+name = "compare"
+assertion = "sort-compare"
 
 [[coverage]]
 id = "transpose"
@@ -2133,48 +1819,15 @@ target = "result"
 job = "join"
 
 [[coverage]]
-id = "join-left"
+id = "join-type"
 source_id = "qsv-help"
 kind = "flag"
 source = "join"
-flags = ["--left"]
+flags = ["--type"]
 target = "parameter"
 job = "join"
-name = "left"
-assertion = "join-left"
-
-[[coverage]]
-id = "join-left-anti"
-source_id = "qsv-help"
-kind = "flag"
-source = "join"
-flags = ["--left-anti"]
-target = "parameter"
-job = "join"
-name = "left-anti"
-assertion = "join-left-anti"
-
-[[coverage]]
-id = "join-full"
-source_id = "qsv-help"
-kind = "flag"
-source = "join"
-flags = ["--full"]
-target = "parameter"
-job = "join"
-name = "full"
-assertion = "join-full"
-
-[[coverage]]
-id = "join-ignore-case"
-source_id = "qsv-help"
-kind = "flag"
-source = "join"
-flags = ["--ignore-case"]
-target = "parameter"
-job = "join"
-name = "ignore-case"
-assertion = "join-ignore-case"
+name = "type"
+assertion = "join-type"
 
 [[coverage]]
 id = "join-cross"
@@ -2195,37 +1848,15 @@ target = "result"
 job = "joinp"
 
 [[coverage]]
-id = "joinp-left"
+id = "joinp-type"
 source_id = "qsv-help"
 kind = "flag"
 source = "joinp"
-flags = ["--left"]
+flags = ["--type"]
 target = "parameter"
 job = "joinp"
-name = "left"
-assertion = "joinp-left"
-
-[[coverage]]
-id = "joinp-full"
-source_id = "qsv-help"
-kind = "flag"
-source = "joinp"
-flags = ["--full"]
-target = "parameter"
-job = "joinp"
-name = "full"
-assertion = "joinp-full"
-
-[[coverage]]
-id = "joinp-sql-filter"
-source_id = "qsv-help"
-kind = "flag"
-source = "joinp"
-flags = ["--sql-filter"]
-target = "parameter"
-job = "joinp"
-name = "sql-filter"
-assertion = "joinp-sql-filter"
+name = "type"
+assertion = "joinp-type"
 
 [[coverage]]
 id = "joinp-cross"
@@ -2253,28 +1884,6 @@ source = "joinp"
 flags = ["--asof"]
 target = "result"
 job = "joinp-asof"
-
-[[coverage]]
-id = "joinp-asof-strategy"
-source_id = "qsv-help"
-kind = "flag"
-source = "joinp"
-flags = ["--asof", "--strategy"]
-target = "parameter"
-job = "joinp-asof"
-name = "strategy"
-assertion = "joinp-asof-strategy"
-
-[[coverage]]
-id = "joinp-asof-tolerance"
-source_id = "qsv-help"
-kind = "flag"
-source = "joinp"
-flags = ["--asof", "--tolerance"]
-target = "parameter"
-job = "joinp-asof"
-name = "tolerance"
-assertion = "joinp-asof-tolerance"
 
 [[coverage]]
 id = "diff"
@@ -2306,46 +1915,13 @@ target = "result"
 job = "partition"
 
 [[coverage]]
-id = "partition-filename"
-source_id = "qsv-help"
-kind = "flag"
-source = "partition"
-flags = ["--filename"]
-target = "parameter"
-job = "partition"
-name = "filename"
-assertion = "partition-filename"
-
-[[coverage]]
 id = "split"
 source_id = "qsv-help"
 kind = "operation"
 source = "split"
-flags = []
+flags = ["--size"]
 target = "result"
 job = "split"
-
-[[coverage]]
-id = "split-size"
-source_id = "qsv-help"
-kind = "flag"
-source = "split"
-flags = ["--size"]
-target = "parameter"
-job = "split"
-name = "size"
-assertion = "split-size"
-
-[[coverage]]
-id = "split-chunks"
-source_id = "qsv-help"
-kind = "flag"
-source = "split"
-flags = ["--chunks"]
-target = "parameter"
-job = "split"
-name = "chunks"
-assertion = "split-chunks"
 
 [[coverage]]
 id = "blake3-hash"
@@ -2386,17 +1962,6 @@ target = "result"
 job = "clean"
 
 [[coverage]]
-id = "clean-stale"
-source_id = "qsv-help"
-kind = "flag"
-source = "clean"
-flags = ["--stale"]
-target = "parameter"
-job = "clean"
-name = "stale"
-assertion = "clean-stale"
-
-[[coverage]]
 id = "count"
 source_id = "qsv-help"
 kind = "operation"
@@ -2415,17 +1980,6 @@ target = "result"
 job = "headers"
 
 [[coverage]]
-id = "headers-union"
-source_id = "qsv-help"
-kind = "flag"
-source = "headers"
-flags = ["--just-names", "--union"]
-target = "parameter"
-job = "headers"
-name = "union"
-assertion = "headers-union"
-
-[[coverage]]
 id = "sniff"
 source_id = "qsv-help"
 kind = "operation"
@@ -2433,17 +1987,6 @@ source = "sniff"
 flags = ["--json"]
 target = "result"
 job = "sniff"
-
-[[coverage]]
-id = "sniff-delimiter"
-source_id = "qsv-help"
-kind = "flag"
-source = "sniff"
-flags = ["--json", "--delimiter"]
-target = "parameter"
-job = "sniff"
-name = "delimiter"
-assertion = "sniff-delimiter"
 
 [[coverage]]
 id = "sniff-mime"
@@ -2459,20 +2002,9 @@ id = "sortcheck"
 source_id = "qsv-help"
 kind = "operation"
 source = "sortcheck"
-flags = ["--json"]
+flags = ["--json", "--select"]
 target = "result"
 job = "sortcheck"
-
-[[coverage]]
-id = "sortcheck-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "sortcheck"
-flags = ["--json", "--select"]
-target = "parameter"
-job = "sortcheck"
-name = "select"
-assertion = "sortcheck-select"
 
 [[coverage]]
 id = "flatten"
@@ -2524,28 +2056,6 @@ name = "out-delimiter"
 assertion = "fmt-out-delimiter"
 
 [[coverage]]
-id = "fmt-crlf"
-source_id = "qsv-help"
-kind = "flag"
-source = "fmt"
-flags = ["--crlf"]
-target = "parameter"
-job = "fmt"
-name = "crlf"
-assertion = "fmt-crlf"
-
-[[coverage]]
-id = "fmt-quote-always"
-source_id = "qsv-help"
-kind = "flag"
-source = "fmt"
-flags = ["--quote-always"]
-target = "parameter"
-job = "fmt"
-name = "quote-always"
-assertion = "fmt-quote-always"
-
-[[coverage]]
 id = "input"
 source_id = "qsv-help"
 kind = "operation"
@@ -2566,39 +2076,6 @@ name = "delimiter"
 assertion = "input-delimiter"
 
 [[coverage]]
-id = "input-skip-lines"
-source_id = "qsv-help"
-kind = "flag"
-source = "input"
-flags = ["--skip-lines"]
-target = "parameter"
-job = "input"
-name = "skip-lines"
-assertion = "input-skip-lines"
-
-[[coverage]]
-id = "input-auto-skip"
-source_id = "qsv-help"
-kind = "flag"
-source = "input"
-flags = ["--auto-skip"]
-target = "parameter"
-job = "input"
-name = "auto-skip"
-assertion = "input-auto-skip"
-
-[[coverage]]
-id = "input-trim-fields"
-source_id = "qsv-help"
-kind = "flag"
-source = "input"
-flags = ["--trim-fields"]
-target = "parameter"
-job = "input"
-name = "trim-fields"
-assertion = "input-trim-fields"
-
-[[coverage]]
 id = "index"
 source_id = "qsv-help"
 kind = "operation"
@@ -2612,89 +2089,45 @@ id = "fixedwidth"
 source_id = "qsv-help"
 kind = "operation"
 source = "fixedwidth"
-flags = []
+flags = ["--widths"]
 target = "result"
 job = "fixedwidth"
-
-[[coverage]]
-id = "fixedwidth-widths"
-source_id = "qsv-help"
-kind = "flag"
-source = "fixedwidth"
-flags = ["--widths"]
-target = "parameter"
-job = "fixedwidth"
-name = "widths"
-assertion = "fixedwidth-widths"
 
 [[coverage]]
 id = "stats"
 source_id = "qsv-help"
 kind = "operation"
 source = "stats"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "stats"
-
-[[coverage]]
-id = "stats-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "stats"
-flags = ["--select"]
-target = "parameter"
-job = "stats"
-name = "select"
-assertion = "stats-select"
 
 [[coverage]]
 id = "stats-everything"
 source_id = "qsv-help"
 kind = "flag"
 source = "stats"
-flags = ["--everything"]
+flags = ["--select", "--everything"]
 target = "parameter"
 job = "stats"
 name = "everything"
 assertion = "stats-everything"
 
 [[coverage]]
-id = "stats-infer-dates"
-source_id = "qsv-help"
-kind = "flag"
-source = "stats"
-flags = ["--infer-dates"]
-target = "parameter"
-job = "stats"
-name = "infer-dates"
-assertion = "stats-infer-dates"
-
-[[coverage]]
 id = "frequency"
 source_id = "qsv-help"
 kind = "operation"
 source = "frequency"
-flags = []
+flags = ["--select"]
 target = "result"
 job = "frequency"
-
-[[coverage]]
-id = "frequency-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "frequency"
-flags = ["--select"]
-target = "parameter"
-job = "frequency"
-name = "select"
-assertion = "frequency-select"
 
 [[coverage]]
 id = "frequency-limit"
 source_id = "qsv-help"
 kind = "flag"
 source = "frequency"
-flags = ["--limit"]
+flags = ["--select", "--limit"]
 target = "parameter"
 job = "frequency"
 name = "limit"
@@ -2734,20 +2167,9 @@ id = "pragmastat"
 source_id = "qsv-help"
 kind = "operation"
 source = "pragmastat"
-flags = ["--standalone"]
+flags = ["--standalone", "--select"]
 target = "result"
 job = "pragmastat"
-
-[[coverage]]
-id = "pragmastat-select"
-source_id = "qsv-help"
-kind = "flag"
-source = "pragmastat"
-flags = ["--standalone", "--select"]
-target = "parameter"
-job = "pragmastat"
-name = "select"
-assertion = "pragmastat-select"
 
 [[coverage]]
 id = "pragmastat-pairs"
@@ -2786,17 +2208,6 @@ target = "result"
 job = "denull-report"
 
 [[coverage]]
-id = "denull-report-add-vocab"
-source_id = "qsv-help"
-kind = "flag"
-source = "denull"
-flags = ["--add-vocab"]
-target = "parameter"
-job = "denull-report"
-name = "add-vocab"
-assertion = "denull-report-add-vocab"
-
-[[coverage]]
 id = "denull-apply"
 source_id = "qsv-help"
 kind = "operation"
@@ -2806,17 +2217,6 @@ target = "result"
 job = "denull-apply"
 
 [[coverage]]
-id = "denull-apply-add-vocab"
-source_id = "qsv-help"
-kind = "flag"
-source = "denull"
-flags = ["--apply", "--add-vocab"]
-target = "parameter"
-job = "denull-apply"
-name = "add-vocab"
-assertion = "denull-apply-add-vocab"
-
-[[coverage]]
 id = "schema-json"
 source_id = "qsv-help"
 kind = "operation"
@@ -2824,17 +2224,6 @@ source = "schema"
 flags = ["--stdout"]
 target = "result"
 job = "schema-json"
-
-[[coverage]]
-id = "schema-json-strict-formats"
-source_id = "qsv-help"
-kind = "flag"
-source = "schema"
-flags = ["--stdout", "--strict-formats"]
-target = "parameter"
-job = "schema-json"
-name = "strict-formats"
-assertion = "schema-json-strict-formats"
 
 [[coverage]]
 id = "schema-polars"
@@ -2859,27 +2248,16 @@ id = "synthesize"
 source_id = "qsv-help"
 kind = "operation"
 source = "synthesize"
-flags = []
+flags = ["--rows"]
 target = "result"
 job = "synthesize"
-
-[[coverage]]
-id = "synthesize-rows"
-source_id = "qsv-help"
-kind = "flag"
-source = "synthesize"
-flags = ["--rows"]
-target = "parameter"
-job = "synthesize"
-name = "rows"
-assertion = "synthesize-rows"
 
 [[coverage]]
 id = "synthesize-seed"
 source_id = "qsv-help"
 kind = "flag"
 source = "synthesize"
-flags = ["--seed"]
+flags = ["--rows", "--seed"]
 target = "parameter"
 job = "synthesize"
 name = "seed"
@@ -2904,17 +2282,6 @@ target = "result"
 job = "synthesize-model"
 
 [[coverage]]
-id = "synthesize-model-rows"
-source_id = "qsv-help"
-kind = "flag"
-source = "synthesize"
-flags = ["--model", "--rows"]
-target = "parameter"
-job = "synthesize-model"
-name = "rows"
-assertion = "synthesize-model-rows"
-
-[[coverage]]
 id = "scoresql"
 source_id = "qsv-help"
 kind = "operation"
@@ -2933,17 +2300,6 @@ target = "result"
 job = "sqlp"
 
 [[coverage]]
-id = "sqlp-try-parsedates"
-source_id = "qsv-help"
-kind = "flag"
-source = "sqlp"
-flags = ["--try-parsedates"]
-target = "parameter"
-job = "sqlp"
-name = "try-parsedates"
-assertion = "sqlp-try-parsedates"
-
-[[coverage]]
 id = "sqlp-export"
 source_id = "qsv-help"
 kind = "operation"
@@ -2951,17 +2307,6 @@ source = "sqlp"
 flags = ["--format"]
 target = "result"
 job = "sqlp-export"
-
-[[coverage]]
-id = "sqlp-export-compression"
-source_id = "qsv-help"
-kind = "flag"
-source = "sqlp"
-flags = ["--format", "--compression"]
-target = "parameter"
-job = "sqlp-export"
-name = "compression"
-assertion = "sqlp-export-compression"
 
 [[coverage]]
 id = "luau-map"
@@ -2982,17 +2327,6 @@ target = "parameter"
 job = "luau-map"
 name = "begin"
 assertion = "luau-map-begin"
-
-[[coverage]]
-id = "luau-map-remap"
-source_id = "qsv-help"
-kind = "flag"
-source = "luau map"
-flags = ["--remap"]
-target = "parameter"
-job = "luau-map"
-name = "remap"
-assertion = "luau-map-remap"
 
 [[coverage]]
 id = "luau-filter"
@@ -3037,42 +2371,9 @@ id = "template"
 source_id = "qsv-help"
 kind = "operation"
 source = "template"
-flags = []
+flags = ["--template"]
 target = "result"
 job = "template"
-
-[[coverage]]
-id = "template-template"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--template"]
-target = "parameter"
-job = "template"
-name = "template"
-assertion = "template-template"
-
-[[coverage]]
-id = "template-template-file"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--template-file"]
-target = "parameter"
-job = "template"
-name = "template-file"
-assertion = "template-template-file"
-
-[[coverage]]
-id = "template-globals-json"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--globals-json"]
-target = "parameter"
-job = "template"
-name = "globals-json"
-assertion = "template-globals-json"
 
 [[coverage]]
 id = "template-files"
@@ -3084,39 +2385,6 @@ target = "result"
 job = "template-files"
 
 [[coverage]]
-id = "template-files-template"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--outfilename", "--template"]
-target = "parameter"
-job = "template-files"
-name = "template"
-assertion = "template-files-template"
-
-[[coverage]]
-id = "template-files-template-file"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--outfilename", "--template-file"]
-target = "parameter"
-job = "template-files"
-name = "template-file"
-assertion = "template-files-template-file"
-
-[[coverage]]
-id = "template-files-outfilename"
-source_id = "qsv-help"
-kind = "flag"
-source = "template"
-flags = ["--outfilename", "--outfilename"]
-target = "parameter"
-job = "template-files"
-name = "outfilename"
-assertion = "template-files-outfilename"
-
-[[coverage]]
 id = "pivotp"
 source_id = "qsv-help"
 kind = "operation"
@@ -3124,17 +2392,6 @@ source = "pivotp"
 flags = []
 target = "result"
 job = "pivotp"
-
-[[coverage]]
-id = "pivotp-grand-total"
-source_id = "qsv-help"
-kind = "flag"
-source = "pivotp"
-flags = ["--grand-total"]
-target = "parameter"
-job = "pivotp"
-name = "grand-total"
-assertion = "pivotp-grand-total"
 
 [[coverage]]
 id = "pivotp-group"
@@ -3146,88 +2403,22 @@ target = "result"
 job = "pivotp-group"
 
 [[coverage]]
-id = "pivotp-group-values"
-source_id = "qsv-help"
-kind = "flag"
-source = "pivotp"
-flags = ["--index", "--values", "--values"]
-target = "parameter"
-job = "pivotp-group"
-name = "values"
-assertion = "pivotp-group-values"
-
-[[coverage]]
-id = "pivotp-group-agg"
-source_id = "qsv-help"
-kind = "flag"
-source = "pivotp"
-flags = ["--index", "--values", "--agg"]
-target = "parameter"
-job = "pivotp-group"
-name = "agg"
-assertion = "pivotp-group-agg"
-
-[[coverage]]
 id = "timebucketp"
 source_id = "qsv-help"
 kind = "operation"
 source = "timebucketp"
-flags = ["--index", "--every"]
+flags = ["--index", "--every", "--agg"]
 target = "result"
 job = "timebucketp"
-
-[[coverage]]
-id = "timebucketp-by"
-source_id = "qsv-help"
-kind = "flag"
-source = "timebucketp"
-flags = ["--index", "--every", "--by"]
-target = "parameter"
-job = "timebucketp"
-name = "by"
-assertion = "timebucketp-by"
-
-[[coverage]]
-id = "timebucketp-agg"
-source_id = "qsv-help"
-kind = "flag"
-source = "timebucketp"
-flags = ["--index", "--every", "--agg"]
-target = "parameter"
-job = "timebucketp"
-name = "agg"
-assertion = "timebucketp-agg"
-
-[[coverage]]
-id = "timebucketp-fill-gaps"
-source_id = "qsv-help"
-kind = "flag"
-source = "timebucketp"
-flags = ["--index", "--every", "--fill-gaps"]
-target = "parameter"
-job = "timebucketp"
-name = "fill-gaps"
-assertion = "timebucketp-fill-gaps"
 
 [[coverage]]
 id = "timebucketp-rolling"
 source_id = "qsv-help"
 kind = "operation"
 source = "timebucketp"
-flags = ["--rolling", "--index", "--period"]
+flags = ["--rolling", "--index", "--period", "--agg"]
 target = "result"
 job = "timebucketp-rolling"
-
-[[coverage]]
-id = "timebucketp-rolling-agg"
-source_id = "qsv-help"
-kind = "flag"
-source = "timebucketp"
-flags = ["--rolling", "--index", "--period", "--agg"]
-target = "parameter"
-job = "timebucketp-rolling"
-name = "agg"
-assertion = "timebucketp-rolling-agg"
 
 [[coverage]]
 id = "excel"
@@ -3259,17 +2450,6 @@ target = "parameter"
 job = "excel"
 name = "range"
 assertion = "excel-range"
-
-[[coverage]]
-id = "excel-date-format"
-source_id = "qsv-help"
-kind = "flag"
-source = "excel"
-flags = ["--date-format"]
-target = "parameter"
-job = "excel"
-name = "date-format"
-assertion = "excel-date-format"
 
 [[coverage]]
 id = "excel-sheets"
@@ -3350,17 +2530,6 @@ source = "jsonl"
 flags = []
 target = "result"
 job = "jsonl"
-
-[[coverage]]
-id = "jsonl-ignore-errors"
-source_id = "qsv-help"
-kind = "flag"
-source = "jsonl"
-flags = ["--ignore-errors"]
-target = "parameter"
-job = "jsonl"
-name = "ignore-errors"
-assertion = "jsonl-ignore-errors"
 
 [[coverage]]
 id = "tojsonl"
@@ -3466,17 +2635,6 @@ target = "result"
 job = "to-parquet"
 
 [[coverage]]
-id = "to-parquet-all-strings"
-source_id = "qsv-help"
-kind = "flag"
-source = "to parquet"
-flags = ["--all-strings"]
-target = "parameter"
-job = "to-parquet"
-name = "all-strings"
-assertion = "to-parquet-all-strings"
-
-[[coverage]]
 id = "to-xlsx"
 source_id = "qsv-help"
 kind = "operation"
@@ -3571,17 +2729,6 @@ target = "result"
 job = "validate-data"
 
 [[coverage]]
-id = "validate-data-trim"
-source_id = "qsv-help"
-kind = "flag"
-source = "validate"
-flags = ["--trim"]
-target = "parameter"
-job = "validate-data"
-name = "trim"
-assertion = "validate-data-trim"
-
-[[coverage]]
 id = "validate-split"
 source_id = "qsv-help"
 kind = "operation"
@@ -3604,95 +2751,18 @@ id = "describegpt-prepare"
 source_id = "qsv-help"
 kind = "operation"
 source = "describegpt"
-flags = ["--prepare-context"]
+flags = ["--prepare-context", "--$phase"]
 target = "result"
 job = "describegpt-prepare"
-
-[[coverage]]
-id = "describegpt-prepare-dictionary"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--prepare-context", "--dictionary"]
-target = "parameter"
-job = "describegpt-prepare"
-name = "dictionary"
-assertion = "describegpt-prepare-dictionary"
-
-[[coverage]]
-id = "describegpt-prepare-description"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--prepare-context", "--description"]
-target = "parameter"
-job = "describegpt-prepare"
-name = "description"
-assertion = "describegpt-prepare-description"
-
-[[coverage]]
-id = "describegpt-prepare-tags"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--prepare-context", "--tags"]
-target = "parameter"
-job = "describegpt-prepare"
-name = "tags"
-assertion = "describegpt-prepare-tags"
 
 [[coverage]]
 id = "describegpt-process"
 source_id = "qsv-help"
 kind = "operation"
 source = "describegpt"
-flags = ["--process-response"]
+flags = ["--process-response", "--$phase"]
 target = "result"
 job = "describegpt-process"
-
-[[coverage]]
-id = "describegpt-process-dictionary"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--process-response", "--dictionary"]
-target = "parameter"
-job = "describegpt-process"
-name = "dictionary"
-assertion = "describegpt-process-dictionary"
-
-[[coverage]]
-id = "describegpt-process-description"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--process-response", "--description"]
-target = "parameter"
-job = "describegpt-process"
-name = "description"
-assertion = "describegpt-process-description"
-
-[[coverage]]
-id = "describegpt-process-tags"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--process-response", "--tags"]
-target = "parameter"
-job = "describegpt-process"
-name = "tags"
-assertion = "describegpt-process-tags"
-
-[[coverage]]
-id = "describegpt-process-format"
-source_id = "qsv-help"
-kind = "flag"
-source = "describegpt"
-flags = ["--process-response", "--format"]
-target = "parameter"
-job = "describegpt-process"
-name = "format"
-assertion = "describegpt-process-format"
 
 [[coverage]]
 id = "describegpt-flush"
@@ -3722,28 +2792,6 @@ target = "result"
 job = "cache-list"
 
 [[coverage]]
-id = "cache-list-verify"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-list"
-flags = ["--json", "--verify"]
-target = "parameter"
-job = "cache-list"
-name = "verify"
-assertion = "cache-list-verify"
-
-[[coverage]]
-id = "cache-list-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-list"
-flags = ["--json", "<source>"]
-target = "parameter"
-job = "cache-list"
-name = "source"
-assertion = "cache-list-source"
-
-[[coverage]]
 id = "cache-fetch"
 source_id = "qsv-help"
 kind = "operation"
@@ -3751,17 +2799,6 @@ source = "get cache-fetch"
 flags = []
 target = "result"
 job = "cache-fetch"
-
-[[coverage]]
-id = "cache-fetch-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-fetch"
-flags = ["<source>"]
-target = "parameter"
-job = "cache-fetch"
-name = "source"
-assertion = "cache-fetch-source"
 
 [[coverage]]
 id = "cache-clear"
@@ -3773,17 +2810,6 @@ target = "result"
 job = "cache-clear"
 
 [[coverage]]
-id = "cache-clear-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-clear"
-flags = ["<source>"]
-target = "parameter"
-job = "cache-clear"
-name = "source"
-assertion = "cache-clear-source"
-
-[[coverage]]
 id = "cache-prune"
 source_id = "qsv-help"
 kind = "operation"
@@ -3791,17 +2817,6 @@ source = "get cache-prune"
 flags = ["--older-than"]
 target = "result"
 job = "cache-prune"
-
-[[coverage]]
-id = "cache-prune-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-prune"
-flags = ["--older-than", "<source>"]
-target = "parameter"
-job = "cache-prune"
-name = "source"
-assertion = "cache-prune-source"
 
 [[coverage]]
 id = "cache-ttl"
@@ -3813,17 +2828,6 @@ target = "result"
 job = "cache-ttl"
 
 [[coverage]]
-id = "cache-ttl-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-set-ttl"
-flags = ["--ttl", "<source>"]
-target = "parameter"
-job = "cache-ttl"
-name = "source"
-assertion = "cache-ttl-source"
-
-[[coverage]]
 id = "cache-policy"
 source_id = "qsv-help"
 kind = "operation"
@@ -3831,17 +2835,6 @@ source = "get cache-set-policy"
 flags = ["--refresh"]
 target = "result"
 job = "cache-policy"
-
-[[coverage]]
-id = "cache-policy-source"
-source_id = "qsv-help"
-kind = "flag"
-source = "get cache-set-policy"
-flags = ["--refresh", "<source>"]
-target = "parameter"
-job = "cache-policy"
-name = "source"
-assertion = "cache-policy-source"
 
 [[coverage]]
 id = "geocache-info"
@@ -3880,97 +2873,31 @@ target = "result"
 job = "viz-smart"
 
 [[coverage]]
-id = "viz-smart-max-charts"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz smart"
-flags = ["--max-charts"]
-target = "parameter"
-job = "viz-smart"
-name = "max-charts"
-assertion = "viz-smart-max-charts"
-
-[[coverage]]
 id = "viz-bar"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz bar"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--agg"]
 target = "result"
 job = "viz-bar"
-
-[[coverage]]
-id = "viz-bar-agg"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz bar"
-flags = ["--x", "--y", "--agg"]
-target = "parameter"
-job = "viz-bar"
-name = "agg"
-assertion = "viz-bar-agg"
-
-[[coverage]]
-id = "viz-bar-series"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz bar"
-flags = ["--x", "--y", "--series"]
-target = "parameter"
-job = "viz-bar"
-name = "series"
-assertion = "viz-bar-series"
 
 [[coverage]]
 id = "viz-line"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz line"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--series"]
 target = "result"
 job = "viz-line"
-
-[[coverage]]
-id = "viz-line-series"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz line"
-flags = ["--x", "--y", "--series"]
-target = "parameter"
-job = "viz-line"
-name = "series"
-assertion = "viz-line-series"
 
 [[coverage]]
 id = "viz-scatter"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz scatter"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--series"]
 target = "result"
 job = "viz-scatter"
-
-[[coverage]]
-id = "viz-scatter-series"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz scatter"
-flags = ["--x", "--y", "--series"]
-target = "parameter"
-job = "viz-scatter"
-name = "series"
-assertion = "viz-scatter-series"
-
-[[coverage]]
-id = "viz-scatter-color"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz scatter"
-flags = ["--x", "--y", "--color"]
-target = "parameter"
-job = "viz-scatter"
-name = "color"
-assertion = "viz-scatter-color"
 
 [[coverage]]
 id = "viz-scatter3d"
@@ -3991,148 +2918,49 @@ target = "result"
 job = "viz-histogram"
 
 [[coverage]]
-id = "viz-histogram-bins"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz histogram"
-flags = ["--x", "--bins"]
-target = "parameter"
-job = "viz-histogram"
-name = "bins"
-assertion = "viz-histogram-bins"
-
-[[coverage]]
 id = "viz-box"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz box"
-flags = ["--y"]
+flags = ["--y", "--x"]
 target = "result"
 job = "viz-box"
-
-[[coverage]]
-id = "viz-box-x"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz box"
-flags = ["--y", "--x"]
-target = "parameter"
-job = "viz-box"
-name = "x"
-assertion = "viz-box-x"
 
 [[coverage]]
 id = "viz-violin"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz violin"
-flags = ["--y"]
+flags = ["--y", "--x"]
 target = "result"
 job = "viz-violin"
-
-[[coverage]]
-id = "viz-violin-x"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz violin"
-flags = ["--y", "--x"]
-target = "parameter"
-job = "viz-violin"
-name = "x"
-assertion = "viz-violin-x"
 
 [[coverage]]
 id = "viz-pie"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz pie"
-flags = ["--x"]
+flags = ["--x", "--y"]
 target = "result"
 job = "viz-pie"
-
-[[coverage]]
-id = "viz-pie-y"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz pie"
-flags = ["--x", "--y"]
-target = "parameter"
-job = "viz-pie"
-name = "y"
-assertion = "viz-pie-y"
 
 [[coverage]]
 id = "viz-funnel"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz funnel"
-flags = ["--x"]
+flags = ["--x", "--y"]
 target = "result"
 job = "viz-funnel"
-
-[[coverage]]
-id = "viz-funnel-y"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz funnel"
-flags = ["--x", "--y"]
-target = "parameter"
-job = "viz-funnel"
-name = "y"
-assertion = "viz-funnel-y"
 
 [[coverage]]
 id = "viz-heatmap"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz heatmap"
-flags = []
+flags = ["--cols"]
 target = "result"
 job = "viz-heatmap"
-
-[[coverage]]
-id = "viz-heatmap-cols"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz heatmap"
-flags = ["--cols"]
-target = "parameter"
-job = "viz-heatmap"
-name = "cols"
-assertion = "viz-heatmap-cols"
-
-[[coverage]]
-id = "viz-heatmap-x"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz heatmap"
-flags = ["--x"]
-target = "parameter"
-job = "viz-heatmap"
-name = "x"
-assertion = "viz-heatmap-x"
-
-[[coverage]]
-id = "viz-heatmap-y"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz heatmap"
-flags = ["--y"]
-target = "parameter"
-job = "viz-heatmap"
-name = "y"
-assertion = "viz-heatmap-y"
-
-[[coverage]]
-id = "viz-heatmap-z"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz heatmap"
-flags = ["--z"]
-target = "parameter"
-job = "viz-heatmap"
-name = "z"
-assertion = "viz-heatmap-z"
 
 [[coverage]]
 id = "viz-contour"
@@ -4166,20 +2994,9 @@ id = "viz-sankey"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz sankey"
-flags = ["--source", "--target"]
+flags = ["--source", "--target", "--value"]
 target = "result"
 job = "viz-sankey"
-
-[[coverage]]
-id = "viz-sankey-value"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz sankey"
-flags = ["--source", "--target", "--value"]
-target = "parameter"
-job = "viz-sankey"
-name = "value"
-assertion = "viz-sankey-value"
 
 [[coverage]]
 id = "viz-radar"
@@ -4213,47 +3030,25 @@ id = "viz-treemap"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz treemap"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 target = "result"
 job = "viz-treemap"
-
-[[coverage]]
-id = "viz-treemap-value"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz treemap"
-flags = ["--cols", "--value"]
-target = "parameter"
-job = "viz-treemap"
-name = "value"
-assertion = "viz-treemap-value"
 
 [[coverage]]
 id = "viz-sunburst"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz sunburst"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 target = "result"
 job = "viz-sunburst"
-
-[[coverage]]
-id = "viz-sunburst-value"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz sunburst"
-flags = ["--cols", "--value"]
-target = "parameter"
-job = "viz-sunburst"
-name = "value"
-assertion = "viz-sunburst-value"
 
 [[coverage]]
 id = "viz-icicle"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz icicle"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 target = "result"
 job = "viz-icicle"
 
@@ -4262,20 +3057,9 @@ id = "viz-splom"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz splom"
-flags = []
+flags = ["--cols"]
 target = "result"
 job = "viz-splom"
-
-[[coverage]]
-id = "viz-splom-cols"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz splom"
-flags = ["--cols"]
-target = "parameter"
-job = "viz-splom"
-name = "cols"
-assertion = "viz-splom-cols"
 
 [[coverage]]
 id = "viz-parcats"
@@ -4291,20 +3075,9 @@ id = "viz-parcoords"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz parcoords"
-flags = []
+flags = ["--cols"]
 target = "result"
 job = "viz-parcoords"
-
-[[coverage]]
-id = "viz-parcoords-cols"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz parcoords"
-flags = ["--cols"]
-target = "parameter"
-job = "viz-parcoords"
-name = "cols"
-assertion = "viz-parcoords-cols"
 
 [[coverage]]
 id = "viz-map"
@@ -4316,17 +3089,6 @@ target = "result"
 job = "viz-map"
 
 [[coverage]]
-id = "viz-map-density"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz map"
-flags = ["--lat", "--lon", "--density"]
-target = "parameter"
-job = "viz-map"
-name = "density"
-assertion = "viz-map-density"
-
-[[coverage]]
 id = "viz-geo"
 source_id = "qsv-help"
 kind = "operation"
@@ -4336,42 +3098,20 @@ target = "result"
 job = "viz-geo"
 
 [[coverage]]
-id = "viz-geo-color"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz geo"
-flags = ["--lat", "--lon", "--color"]
-target = "parameter"
-job = "viz-geo"
-name = "color"
-assertion = "viz-geo-color"
-
-[[coverage]]
 id = "viz-choropleth"
 source_id = "qsv-help"
 kind = "operation"
 source = "viz choropleth"
-flags = ["--locations"]
+flags = ["--locations", "--value"]
 target = "result"
 job = "viz-choropleth"
-
-[[coverage]]
-id = "viz-choropleth-value"
-source_id = "qsv-help"
-kind = "flag"
-source = "viz choropleth"
-flags = ["--locations", "--value"]
-target = "parameter"
-job = "viz-choropleth"
-name = "value"
-assertion = "viz-choropleth-value"
 
 [[coverage]]
 id = "viz-choropleth-location-mode"
 source_id = "qsv-help"
 kind = "flag"
 source = "viz choropleth"
-flags = ["--locations", "--location-mode"]
+flags = ["--locations", "--value", "--location-mode"]
 target = "parameter"
 job = "viz-choropleth"
 name = "location-mode"
@@ -4382,7 +3122,7 @@ id = "viz-choropleth-geojson"
 source_id = "qsv-help"
 kind = "flag"
 source = "viz choropleth"
-flags = ["--locations", "--geojson"]
+flags = ["--locations", "--value", "--geojson"]
 target = "parameter"
 job = "viz-choropleth"
 name = "geojson"

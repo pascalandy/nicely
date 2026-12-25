@@ -20,7 +20,7 @@ var change = map[string]Op{
 	},
 	"datefmt": {
 		Call: "datefmt $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "formatstr= new-column= prefer-dmy",
+		Flags: "formatstr=",
 		Keep:  true,
 	},
 	"edit": {
@@ -29,35 +29,32 @@ var change = map[string]Op{
 	},
 	"enum": {
 		Call: "enum $in", Args: "in out", Kind: CSV,
-		Flags: "constant= copy= uuid4 hash=",
+		Flags: "constant= hash= kind*",
 		Keep:  true,
 	},
 	"fill": {
-		Call: "fill $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "default= groupby=",
+		Call: "fill --groupby=$?groupby $columns $in", Args: "columns in out groupby", Kind: CSV,
+		Flags: "default=",
 		Keep:  true,
 	},
 	"pseudo": {
 		Call: "pseudo $column $in", Args: "column in out", Kind: CSV,
-		Flags: "formatstr=",
-		Keep:  true,
+		Keep: true,
 	},
 	"replace": {
-		Call: "replace --not-one $pattern $replacement $in", Args: "pattern replacement in out", Kind: CSV,
-		Flags: "ignore-case literal select=",
+		Call: "replace --not-one --select=$?select $pattern $replacement $in", Args: "pattern replacement in out select", Kind: CSV,
+		Flags: "match*",
 		Keep:  true,
 	},
 	"safenames rename": {
 		Call: "safenames $in", Args: "in out", Kind: CSV,
-		Flags: "mode=",
-		Keep:  true,
+		Keep: true,
 	},
 	"safenames check": {
 		Call: "safenames --mode=j $in", Args: "in", Kind: Document,
 	},
 	"rename": {
 		Call: "rename $headers $in", Args: "headers in out", Kind: CSV,
-		Flags: "pairwise no-headers",
 	},
 	"select": {
 		Call: "select $columns $in", Args: "columns in out", Kind: CSV,
