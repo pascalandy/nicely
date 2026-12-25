@@ -28,7 +28,7 @@ func inspect(verb string, data []byte) ([]byte, Counts, error) {
 	case "html":
 		return inspectHTML(clean(data))
 	case "words", "blocks":
-		data = clean(data)
+		data = bytes.ReplaceAll(clean(data), []byte("\f"), nil)
 		counts, err := inspectXML(data)
 		return data, counts, err
 	case "table":
@@ -39,7 +39,7 @@ func inspect(verb string, data []byte) ([]byte, Counts, error) {
 	return data, counts, err
 }
 
-// clean removes what XML forbids. A form feed stays, because only the HTML output holds one, between two pages.
+// clean removes what XML forbids. A form feed stays, because it ends each page of the HTML output.
 func clean(data []byte) []byte {
 	return bytes.Map(func(c rune) rune {
 		if c < ' ' && !strings.ContainsRune("\t\n\r\f", c) || c == 0xfffe || c == 0xffff {
@@ -78,7 +78,8 @@ func inspectHTML(data []byte) ([]byte, Counts, error) {
 	const start, end = "<pre>\n", "</pre>\n</body>\n</html>\n"
 	head, rest, found := strings.Cut(string(data), start)
 	text, whole := strings.CutSuffix(rest, end)
-	before, after, headed := strings.Cut(head, "<head>\n")
+	// The title or the author of a document can hold a form feed too.
+	before, after, headed := strings.Cut(strings.ReplaceAll(head, "\f", ""), "<head>\n")
 	if !found || !whole || !headed {
 		return nil, Counts{}, errShape
 	}

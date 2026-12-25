@@ -66,6 +66,8 @@ func TestToolRefusals(t *testing.T) {
 		"damaged":       {"text", `echo "Syntax Error: Couldn't read xref table" >&2; exit 1`, bad},
 		"empty file":    {"text", `echo 'Syntax Error: Document stream is empty' >&2; exit 1`, bad},
 		"no pages":      {"text", `printf 'Syntax Error: Invalid page count 0\nCommand Line Error: Wrong page range given: x\n' >&2; exit 99`, bad},
+		"no catalog":    {"text", `printf "Syntax Error: Catalog object is wrong type (null)\nSyntax Error: Couldn't read page catalog\n" >&2; exit 1`, bad},
+		"no page list":  {"text", `echo 'Command Line Error: Wrong page range given: the first page (1) can not be after the last page (0).' >&2; exit 99`, bad},
 		"lost page":     {"text", `printf 'Internal Error: x\nSyntax Error: Kid object (page 2) is wrong type (null)\n' >&2; printf 'One\n\f'; exit 0`, bad},
 		"password":      {"layout", `echo 'Command Line Error: Incorrect password' >&2; exit 1`, contract.Verdict{Lead: client.CodePasswordRequired, Exit: contract.ExitUsage}},
 		"after the end": {"raw", `echo 'Command Line Error: Wrong page range given: x' >&2; exit 99`, contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}},
@@ -116,9 +118,19 @@ func TestCompetingWriter(t *testing.T) {
 	if raw, _ := os.ReadFile(dir + "/x"); string(raw) != "other\n" || names(t, dir) != "x" {
 		t.Errorf("the other writer lost its file: %q %s", raw, names(t, dir))
 	}
-	out := failure(newCall(t, "text", nil), &client.ConflictError{Path: "x"})
-	if v := registry(t).Decide(out); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
-		t.Errorf("conflict: %+v", v)
+	// With --force, the new file of another program stays too, whether the call saw an older file or none.
+	for _, old := range []string{"", "old"} {
+		dir := t.TempDir()
+		if old != "" {
+			writeFile(t, dir+"/x", old)
+		}
+		tool(t, `echo other > '`+dir+`/new'; /bin/mv '`+dir+`/new' '`+dir+`/x'`)
+		if v, _ := run(t, newCall(t, "text", flags{"force": "true"}, input, dir+"/x")); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
+			t.Errorf("%q: %+v", old, v)
+		}
+		if raw, _ := os.ReadFile(dir + "/x"); string(raw) != "other\n" || names(t, dir) != "x" {
+			t.Errorf("%q: the other writer lost its file: %q %s", old, raw, names(t, dir))
+		}
 	}
 }
 

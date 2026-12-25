@@ -60,6 +60,7 @@ func invalid(hint, format string, args ...any) error {
 
 // stderrRows holds the starts of lines in sources/pdftotext-documents-runs.txt and sources/pdftotext-calls-runs.txt.
 // "Invalid page count" stands in sources/pdftotext-spacing-runs.txt.
+// "Couldn't read page catalog" and "last page (0)" stand in sources/pdftotext-damage-runs.txt.
 // The first row that fits wins. A document without pages also gives the line of a wrong range.
 var stderrRows = []struct {
 	exit         int
@@ -68,6 +69,7 @@ var stderrRows = []struct {
 	{1, "Command Line Error: Incorrect password", "password"},
 	{1, "Syntax Error: Couldn't read xref table", "document"},
 	{1, "Syntax Error: Document stream is empty", "document"},
+	{1, "Syntax Error: Couldn't read page catalog", "document"},
 	{99, "Syntax Error: Invalid page count", "document"},
 	{99, "Command Line Error: Wrong page range given", "pages"},
 	// pdftotext leaves the page out and goes on.
@@ -84,6 +86,10 @@ func mapStderr(input string, ended wrap.Ended) (int, error) {
 		case "password":
 			return 0, &PasswordError{input}
 		case "pages":
+			// Every range is wrong for a damaged document without pages.
+			if bytes.Contains(ended.Stderr, []byte("after the last page (0)")) {
+				return 0, &DocumentError{input}
+			}
 			return 0, invalid("pages", "the first page is after the end of the document")
 		}
 		return 0, &DocumentError{input}

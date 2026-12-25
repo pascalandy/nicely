@@ -75,39 +75,53 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if _, problem := wrap.Check(ctx, call, c.program(r.Input)); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
-	res := Result{Replaces: replaces}
-	data, warnings, err := c.extract(ctx, call, r.Input, append(slices.Clone(args), "-enc", "UTF-8"))
-	if err != nil {
+	if r.DryRun {
+		_, res, err := c.read(ctx, call, r, args)
+		res.Replaces = replaces
 		return res, err
 	}
-	res.Warnings = warnings
-	if data, res.Counts, err = inspect(r.Verb, data); err != nil {
-		return res, err
-	}
-	if res.Words == 0 {
-		return res, &NoTextError{r.Input}
-	}
-	if r.NoPageBreaks || r.Encoding != "" && r.Encoding != "UTF-8" {
-		if data, err = c.variant(ctx, call, r, args, data); err != nil {
-			return res, err
-		}
-		res.Unencoded = unencoded(r.Encoding, res.text)
-	}
-	if res.Bytes = int64(len(data)); r.DryRun {
-		return res, nil
-	}
+	var data []byte
+	var res Result
+	// The extraction runs inside Publish, which sees a file that another program puts there meanwhile.
 	_, err = out.Publish(
-		func(stage string) error { return os.WriteFile(stage, data, 0o600) },
+		func(stage string) (err error) {
+			if data, res, err = c.read(ctx, call, r, args); err != nil {
+				return err
+			}
+			return os.WriteFile(stage, data, 0o600)
+		},
 		func(file io.Reader) error {
 			if saved, err := io.ReadAll(file); err != nil || !bytes.Equal(saved, data) {
 				return errors.Join(errShape, err)
 			}
 			return nil
 		})
+	res.Replaces = replaces
+	return res, mapOutput(r.Output, err)
+}
+
+// read gives the checked output of one request.
+func (c Client) read(ctx context.Context, call provider.Call, r Request, args []string) ([]byte, Result, error) {
+	var res Result
+	data, warnings, err := c.extract(ctx, call, r.Input, append(slices.Clone(args), "-enc", "UTF-8"))
 	if err != nil {
-		return res, mapOutput(r.Output, err)
+		return nil, res, err
 	}
-	return res, nil
+	res.Warnings = warnings
+	if data, res.Counts, err = inspect(r.Verb, data); err != nil {
+		return nil, res, err
+	}
+	if res.Words == 0 {
+		return nil, res, &NoTextError{r.Input}
+	}
+	if r.NoPageBreaks || r.Encoding != "" && r.Encoding != "UTF-8" {
+		if data, err = c.variant(ctx, call, r, args, data); err != nil {
+			return nil, res, err
+		}
+		res.Unencoded = unencoded(r.Encoding, res.text)
+	}
+	res.Bytes = int64(len(data))
+	return data, res, nil
 }
 
 // variant extracts the text again in the form that the caller asked for, and compares it with the checked text.

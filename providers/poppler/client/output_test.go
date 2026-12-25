@@ -11,7 +11,7 @@ import (
 
 const (
 	plain   = "Left café\nRight\n\n\fSecond page\n\n\f"
-	page    = "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"x\"><html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<title>A&amp;B \x01</title>\n</head>\n<body>\n"
+	page    = "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"x\"><html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<title>A&amp;B \x01\f</title>\n</head>\n<body>\n"
 	wrapped = page + "<pre>\n<script>R&D</script>\n\f</pre>\n</body>\n</html>\n"
 	boxes   = page + "<doc>\n<page width=\"4\"><flow><block><line><word xMin=\"1\">A&lt;\x02</word>\n<word>b</word></line></block></flow></page>\n</doc>\n</body>\n</html>\n"
 	table   = tableHead + "1\t1\t0\t0\t0\t0\t0\t0\t4\t3\t-1\t###PAGE###\n3\t1\t0\t0\t0\t0\t0\t0\t4\t3\t-1\t###FLOW###\n4\t1\t0\t0\t0\t0\t0\t0\t4\t3\t-1\t###LINE###\n5\t1\t0\t0\t0\t0\t0\t0\t4\t3\t100\tcafé\n"
@@ -33,7 +33,8 @@ func TestInspect(t *testing.T) {
 		if err != nil || got != tc.want {
 			t.Errorf("%s: %+v %v", tc.verb, got, err)
 		}
-		if strings.ContainsAny(string(data), "\x01\x02") {
+		breaks := map[string]int{"text": 2, "raw": 1, "html": 1}[tc.verb]
+		if strings.ContainsAny(string(data), "\x01\x02") || strings.Count(string(data), "\f") != breaks {
 			t.Errorf("%s keeps a control character", tc.verb)
 		}
 	}

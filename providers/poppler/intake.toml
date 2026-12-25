@@ -8,6 +8,13 @@ revision = "26.11.0"
 read = "the usage, the DESCRIPTION, and the calls with --version and -v"
 
 [[facts]]
+kind = "sourced"
+statement = "Damaged structure: without its catalog, a document exits 1. Without its list of pages, it exits 99 and names a wrong page range up to page 0. The provider refuses both as damaged. A title can hold a form feed, which -bbox and -bbox-layout copy, so the provider removes it."
+source = "sources/pdftotext-damage-runs.txt"
+revision = "26.11.0"
+read = "each call"
+
+[[facts]]
 kind = "inference"
 statement = "Choice of the executable: no executable has the name poppler. The package installs thirteen programs, and an attempt proves one executable. Text extraction with layout, word positions, and tables is what no other provider gives. qpdf already inspects PDF files, and ghostscript renders pages. pdfattach, pdfdetach, pdffonts, pdfimages, pdfinfo, pdfseparate, pdfsig, pdftocairo, pdftohtml, pdftoppm, pdftops, and pdfunite are other tools, left out of this provider."
 

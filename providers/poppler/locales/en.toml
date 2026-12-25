@@ -158,7 +158,7 @@ other = "Pass x,y,width,height as whole points up to 100000, such as --crop 0,0,
 
 ["poppler.hint.spacing"]
 description = "Hint for a refused column spacing"
-other = "Pass a number such as 0.7."
+other = "Pass a number above 0 and up to 10, such as 0.7."
 
 ["poppler.error.runtime"]
 description = "Error for an unexpected failure"

@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "poppler text"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:18"
 
 [[jobs]]
 id = "layout"
@@ -22,10 +20,8 @@ flags = ["-layout"]
 class = "command"
 wave = 1
 command = "poppler layout"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:467"
 
 [[jobs]]
 id = "raw"
@@ -34,10 +30,8 @@ flags = ["-raw"]
 class = "command"
 wave = 1
 command = "poppler raw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:538"
 
 [[jobs]]
 id = "html"
@@ -46,10 +40,8 @@ flags = ["-htmlmeta"]
 class = "command"
 wave = 1
 command = "poppler html"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:609"
 
 [[jobs]]
 id = "words"
@@ -58,10 +50,8 @@ flags = ["-bbox"]
 class = "command"
 wave = 1
 command = "poppler words"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:680"
 
 [[jobs]]
 id = "blocks"
@@ -70,10 +60,8 @@ flags = ["-bbox-layout"]
 class = "command"
 wave = 1
 command = "poppler blocks"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:750"
 
 [[jobs]]
 id = "table"
@@ -82,10 +70,8 @@ flags = ["-tsv"]
 class = "command"
 wave = 1
 command = "poppler table"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:822"
 
 [[jobs]]
 id = "encodings"
@@ -94,10 +80,8 @@ flags = ["-listenc"]
 class = "command"
 wave = 1
 command = "poppler encodings"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.11.0"
-evidence = "providers/poppler/live.json:894"
 
 [[jobs]]
 id = "show-help"
