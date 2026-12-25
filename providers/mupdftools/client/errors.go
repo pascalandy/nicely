@@ -61,7 +61,7 @@ func (e *RuntimeError) Error() string { return e.Err.Error() }
 func (e *RuntimeError) Unwrap() error { return e.Err }
 
 // diagnostics maps the stderr of mutool 1.28.7 to codes, in order. Sources: sources/mutool-experiments.txt and,
-// for E-BROKEN-DATA, sources/mutool-damage.txt.
+// for E-BROKEN-DATA, E-MESSAGES and E-BLANK, sources/mutool-damage.txt. Many of these lines come after exit 0.
 var diagnostics = []struct {
 	pattern string
 	code    contract.Code
@@ -76,17 +76,18 @@ var diagnostics = []struct {
 	{"cannot find page", CodeObjectNotFound},                          // E-OBJECT
 	{"no objects found", CodeInputInvalid},                            // E-DAMAGED
 	{repairNote, CodeDamaged},                                         // E-BROKEN-DATA, after exit 0
-	{"premature end", CodeInputInvalid},                               // E-BROKEN-DATA, this row and the next ones after exit 0 too
-	{"possibly truncated", CodeInputInvalid},                          // E-BROKEN-DATA
-	{"treating as end of file", CodeInputInvalid},                     // E-BROKEN-DATA
+	{"premature end", CodeInputInvalid},                               // E-BROKEN-DATA
+	{"possibly truncated", CodeInputInvalid},                          // E-MESSAGES
+	{"treating as end of file", CodeInputInvalid},                     // E-MESSAGES
 	{"ignoring zlib error", CodeInputInvalid},                         // E-BROKEN-DATA
-	{"ignoring compression error", CodeInputInvalid},                  // E-BROKEN-DATA
+	{"ignoring compression error", CodeInputInvalid},                  // E-MESSAGES
 	{"padding truncated image", CodeInputInvalid},                     // E-BROKEN-DATA
-	{"cannot decode image on page", CodeInputInvalid},                 // E-BROKEN-DATA
-	{"cannot decode jbig2", CodeInputInvalid},                         // E-BROKEN-DATA
-	{"corrupt object stream", CodeInputInvalid},                       // E-BROKEN-DATA
+	{"cannot decode image", CodeInputInvalid},                         // E-MESSAGES
+	{"cannot render image on page", CodeInputInvalid},                 // E-BLANK
+	{"cannot decode jbig2", CodeInputInvalid},                         // E-MESSAGES
+	{"corrupt object stream", CodeInputInvalid},                       // E-MESSAGES
 	{"error during interpretation", CodeInputInvalid},                 // E-BROKEN-DATA
-	{"ignoring rest of page", CodeInputInvalid},                       // E-BROKEN-DATA
+	{"ignoring rest of page", CodeInputInvalid},                       // E-MESSAGES
 	{"cannot draw '", CodeInputInvalid},                               // E-DAMAGED
 	{"No such file or directory", CodeInputInvalid},                   // E-CREATE, a file that a page names
 }
@@ -95,8 +96,9 @@ var diagnostics = []struct {
 const repairNote = "warning: repairing PDF document"
 
 // inputErrors holds the classes of MuPDF errors that blame the data of a file. After a failed run, such a line
-// names a damaged or unknown input. System and argument errors stay unmapped. Source: E-CLASSES.
-var inputErrors = regexp.MustCompile(`(?m)^(format|syntax|library|limit|unsupported) error: `)
+// names a damaged or unknown input. System and argument errors stay unmapped. mutool can print it in the middle of
+// a line. Source: sources/mutool-damage.txt (E-CLASSES).
+var inputErrors = regexp.MustCompile(`(format|syntax|library|limit|unsupported) error: `)
 
 // diagnose returns the typed error of the first pattern in the text of a run, or nil.
 // Only a session that repairs accepts a damaged PDF.

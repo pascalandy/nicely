@@ -191,4 +191,11 @@ kind = "sourced"
 statement = "Gap exit-lies: mutool repairs a cut PDF, pads a truncated image, and skips a zlib error with exit 0, and the text or the picture can then be wrong. Only stderr tells it. The provider refuses such an input, and only clean accepts a PDF that needs a repair."
 source = "sources/mutool-damage.txt"
 revision = "1.28.7"
-read = "E-BROKEN-DATA"
+read = "E-BROKEN-DATA and E-MESSAGES"
+
+[[facts]]
+kind = "sourced"
+statement = "Each error line of MuPDF names its class. A format, syntax, library, limit, or unsupported error of a failed run blames the data of the input. A system or argument error does not. convert and draw can also copy a damaged image, or leave a blank page, with exit 0, so the provider draws the pages once in memory first."
+source = "sources/mutool-damage.txt"
+revision = "1.28.7"
+read = "E-CLASSES and E-BLANK"
