@@ -13,16 +13,24 @@ func TestParseRow(t *testing.T) {
 		"h" + start + `"h" link to "a"`:          {Name: "h", Target: "a", Kind: KindHardLink},
 		"V" + start + `"label"--Volume Header--`: {Name: "label", Kind: KindLabel},
 		"b" + start + `"disk"`:                   {Name: "disk", Kind: KindOther},
+		"-" + start + `  "padded"`:               {Name: "padded", Kind: KindFile},
 	} {
-		got, ok := parseRow(line)
+		got, ok := parseRow("block 7: " + line)
 		if !ok || got.Name != want.Name || got.Target != want.Target || got.Kind != want.Kind || got.Size != 3 || got.Modified.Nanosecond() != 250_000_000 {
 			t.Errorf("%s: %+v %v", line, got, ok)
 		}
 	}
 	for _, line := range []string{"", "-" + start + `"a`, "-" + start + `"a" more`, "l" + start + `"a"`, "l" + start + `"a" -> b`} {
-		if got, ok := parseRow(line); ok {
+		if got, ok := parseRow("block 7: " + line); ok {
 			t.Errorf("accepted %q as %+v", line, got)
 		}
+	}
+}
+
+func TestLongYear(t *testing.T) {
+	got, ok := parseRow(`block 0: -rw-r--r-- 0/0 3 33658-09-27 01:46:39 "a"`)
+	if !ok || got.Modified.Format("2006-01-02T15:04:05Z07:00") != "33658-09-27T01:46:39Z" {
+		t.Errorf("%+v %v", got, ok)
 	}
 }
 

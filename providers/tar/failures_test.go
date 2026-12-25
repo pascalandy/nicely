@@ -51,6 +51,7 @@ func TestFailuresOfTheRun(t *testing.T) {
 		"unreadable input": {"create out a.txt", `echo "$0: a.txt: Cannot open: Permission denied" >&2; exit 2`, contract.Verdict{Lead: client.CodePermissionDenied, Exit: contract.ExitUsage}},
 		"skipped socket":   {"create out a.txt", `echo "$0: a.txt: socket ignored" >&2`, contract.Verdict{Lead: client.CodeUnsupportedFile, Exit: contract.ExitUsage}},
 		"damaged archive":  {"list a.tar", `echo "$0: Skipping to next header" >&2; exit 2`, contract.Verdict{Lead: client.CodeInvalidArchive, Exit: contract.ExitUsage}},
+		"cut in a file":    {"list a.tar", `echo "$0: rmtlseek not stopped at a record boundary" >&2; exit 2`, contract.Verdict{Lead: client.CodeInvalidArchive, Exit: contract.ExitUsage}},
 		"unknown failure":  {"create out a.txt", `echo boom >&2; exit 2`, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
 		"cut result":       {"create out a.txt", `printf cut > "$file"; exit 0`, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
 		"no result":        {"create out a.txt", `exit 0`, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},

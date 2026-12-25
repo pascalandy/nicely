@@ -100,3 +100,10 @@ statement = "Gaps: no-machine-output applies to -t and -d, and the typed parsers
 [[experiments]]
 command = "the commands of sources/tar-experiments.txt"
 result = "each command with its output and its exit, on throwaway files in a disposable Arch container"
+
+[[facts]]
+kind = "sourced"
+statement = "End of an archive: with --block-number, -t prints '** Block of NULs **' and its block number at the end, or '** End of File **' when the zero blocks are missing. tar exits 0 in both cases, also when one zero block is left or a second archive follows. The client requires two zero blocks and only zeros after them."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "the listings of one.tar, zeros.tar, lone.tar, and joined.tar"

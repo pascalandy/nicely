@@ -57,7 +57,7 @@ commands = ["tar create", "tar append", "tar update"]
 [[errors]]
 code = "TAR_FORMAT_LIMIT"
 exit = 2
-commands = ["tar create", "tar append", "tar update"]
+commands = ["tar create", "tar append", "tar update", "tar delete"]
 modes = ["run"]
 
 [[errors]]

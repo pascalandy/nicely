@@ -39,7 +39,11 @@ type Entry struct {
 	Modified     time.Time
 }
 
-var row = regexp.MustCompile(`^(\S)([-rwxsStT]{9}) +\d+/\d+ +(\d+(?:,\d+)?) (\d{4,}-\d\d-\d\d) (\d\d:\d\d:\d\d(?:\.\d+)?) (".*)$`)
+// row is one member. tar cuts the zeros that end a fraction of a second, and fills the column with spaces.
+var row = regexp.MustCompile(`^block \d+: (\S)([-rwxsStT]{9}) +\d+/\d+ +(\d+(?:,\d+)?) (\d{4,}-\d\d-\d\d) (\d\d:\d\d:\d\d(?:\.\d+)?) +(".*)$`)
+
+// lastRow is what tar prints in place of a member at the end of an archive.
+var lastRow = regexp.MustCompile(`^block (\d+): \*\* (?:Block of NULs|End of File) \*\*$`)
 
 // List reads the members of an archive in their order.
 func (c Client) List(ctx context.Context, call provider.Call, archive string) ([]Entry, error) {
@@ -53,7 +57,7 @@ func (c Client) list(ctx context.Context, call provider.Call, archive string) ([
 	if err := checkArchive(archive); err != nil {
 		return nil, err
 	}
-	args := append([]string{"--list", "--verbose", "--quoting-style=c", "--full-time", "--utc", "--numeric-owner"}, archiveFlag(archive)...)
+	args := append([]string{"--list", "--verbose", "--block-number", "--quoting-style=c", "--full-time", "--utc", "--numeric-owner"}, archiveFlag(archive)...)
 	ended, err := c.exec(ctx, call, archive, args)
 	if err != nil {
 		return nil, err
@@ -61,15 +65,24 @@ func (c Client) list(ctx context.Context, call provider.Call, archive string) ([
 	if ended.Exit != 0 {
 		return nil, failure(archive, ended.Stderr)
 	}
-	entries := []Entry{}
+	entries, end := []Entry{}, int64(-1)
 	for line := range strings.Lines(string(ended.Stdout)) {
+		if last := lastRow.FindStringSubmatch(strings.TrimSuffix(line, "\n")); last != nil {
+			if end, err = strconv.ParseInt(last[1], 10, 64); err != nil {
+				return nil, broken("unknown end of a listing")
+			}
+			continue
+		}
 		entry, ok := parseRow(strings.TrimSuffix(line, "\n"))
 		if !ok {
 			return nil, broken("unknown line of a listing")
 		}
 		entries = append(entries, entry)
 	}
-	return entries, nil
+	if end < 0 {
+		return nil, broken("a listing has no end")
+	}
+	return entries, checkEnd(archive, end*blockSize)
 }
 
 func parseRow(line string) (Entry, bool) {
@@ -89,11 +102,17 @@ func parseRow(line string) (Entry, bool) {
 		}
 		entry.Size = size
 	}
-	modified, err := time.Parse(time.RFC3339Nano, fields[4]+"T"+fields[5]+"Z")
+	// A year can have more than four digits, which time.Parse refuses.
+	year, date, _ := strings.Cut(fields[4], "-")
+	years, err := strconv.Atoi(year)
 	if err != nil {
 		return Entry{}, false
 	}
-	entry.Modified = modified
+	modified, err := time.Parse(time.RFC3339Nano, "2000-"+date+"T"+fields[5]+"Z")
+	if err != nil {
+		return Entry{}, false
+	}
+	entry.Modified = time.Date(years, modified.Month(), modified.Day(), modified.Hour(), modified.Minute(), modified.Second(), modified.Nanosecond(), time.UTC)
 	name, rest, ok := cString(fields[6])
 	if !ok {
 		return Entry{}, false

@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"errors"
 	"io"
 	"os"
 	"slices"
@@ -52,17 +53,25 @@ func (c Client) Create(ctx context.Context, call provider.Call, req CreateReques
 		return Written{}, err
 	}
 	excludes := len(req.Excludes) > 0
-	sources, count, err := readSources(ctx, req.Paths, req.Output, excludes)
-	if err != nil || req.DryRun {
+	if req.DryRun {
+		_, _, err := readSources(ctx, req.Paths, req.Output, excludes)
 		return result, err
 	}
 	args := []string{"--create", "--format=" + req.Format, "--sort=name"}
 	for _, pattern := range req.Excludes {
 		args = append(args, "--exclude="+pattern)
 	}
-	produce := func(stage string) error { return c.change(ctx, call, req.Output, stage, args, sources) }
+	var sources []source
+	var count int
+	produce := func(stage string) error {
+		// The sources are read here, so Publish notices another writer of the output from the start.
+		if sources, count, err = readSources(ctx, req.Paths, req.Output, excludes); err != nil {
+			return err
+		}
+		return c.change(ctx, call, req.Output, stage, args, sources)
+	}
 	result.BytesWritten, err = out.Publish(produce, func(r io.Reader) error {
-		members, err := decodeAll(contextReader{ctx, r})
+		members, err := decodeResult(ctx, r)
 		if err != nil {
 			return err
 		}
@@ -126,7 +135,9 @@ func (c Client) Concatenate(ctx context.Context, call provider.Call, req ChangeR
 			return edit{}, refuse(SamePath, req.Output)
 		}
 		var err error
-		more, err = readArchive(ctx, other)
+		if err = checkArchive(other); err == nil {
+			more, err = readArchive(ctx, other, other)
+		}
 		return edit{args: []string{"--concatenate"}, sources: []source{{path: other}}}, err
 	}, func(old, members []member) (int, error) {
 		if !slices.Equal(members, slices.Concat(old, more)) {
@@ -154,7 +165,8 @@ func (c Client) Delete(ctx context.Context, call provider.Call, req ChangeReques
 		return edit{args: []string{"--delete", "--no-wildcards"}, sources: names}, nil
 	}, func(old, members []member) (int, error) {
 		if !slices.Equal(members, kept) {
-			return 0, broken("the kept members changed")
+			// GNU tar damages some archives, such as one with a sparse file in the pax format.
+			return 0, refuse(DeleteLimit, req.Archive)
 		}
 		return len(old) - len(kept), nil
 	})
@@ -217,22 +229,30 @@ func (c Client) rewrite(ctx context.Context, call provider.Call, req ChangeReque
 	if err != nil {
 		return Written{}, err
 	}
-	old, err := readArchive(ctx, req.Archive)
-	if err != nil {
-		return Written{}, err
+	var old []member
+	prepare := func(path string) (edit, error) {
+		if old, err = readArchive(ctx, path, req.Archive); err != nil {
+			return edit{}, err
+		}
+		return plan(old)
 	}
-	change, err := plan(old)
-	if err != nil || req.DryRun {
+	if req.DryRun {
+		_, err := prepare(req.Archive)
 		return result, err
 	}
 	produce := func(stage string) error {
 		if err := copyFile(ctx, req.Archive, stage); err != nil {
 			return fileError(err, req.Archive, "")
 		}
+		// The copy is read, so a later change of the archive cannot mix two states.
+		change, err := prepare(stage)
+		if err != nil {
+			return err
+		}
 		return c.change(ctx, call, req.Archive, stage, change.args, change.sources)
 	}
 	result.BytesWritten, err = out.Publish(produce, func(r io.Reader) error {
-		members, err := decodeAll(contextReader{ctx, r})
+		members, err := decodeResult(ctx, r)
 		if err != nil {
 			return err
 		}
@@ -241,6 +261,16 @@ func (c Client) rewrite(ctx context.Context, call provider.Call, req ChangeReque
 		return err
 	})
 	return result, publishError(ctx, err, req.Output)
+}
+
+// decodeResult reads an archive that tar wrote. A damaged one is a failure of tar, and not of the input.
+func decodeResult(ctx context.Context, r io.Reader) ([]member, error) {
+	members, err := decodeAll(contextReader{ctx, r}, "")
+	var damaged *SubjectError
+	if errors.As(err, &damaged) {
+		return nil, broken(damaged.Error())
+	}
+	return members, err
 }
 
 func copyFile(ctx context.Context, from, to string) error {

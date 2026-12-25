@@ -15,6 +15,9 @@ import (
 
 const blockSize = 512
 
+// endSize is the size of the two zero blocks that end an archive.
+const endSize = 2 * blockSize
+
 // checksum fields of a tar header.
 const checksumStart, checksumEnd = 148, 156
 
@@ -75,6 +78,36 @@ func (c contextReader) Read(p []byte) (int, error) {
 	return c.r.Read(p)
 }
 
+// endReader tells whether the end of the file came before the end of the archive.
+type endReader struct {
+	r     io.Reader
+	ended bool
+}
+
+func (e *endReader) Read(p []byte) (int, error) {
+	n, err := e.r.Read(p)
+	e.ended = e.ended || errors.Is(err, io.EOF)
+	return n, err
+}
+
+// onlyZeros reads the rest of a file. clean is false when a byte is not zero.
+func onlyZeros(r io.Reader) (count int64, clean bool, err error) {
+	buffer := make([]byte, 32*1024)
+	for {
+		n, err := r.Read(buffer)
+		if len(bytes.Trim(buffer[:n], "\x00")) != 0 {
+			return count, false, nil
+		}
+		count += int64(n)
+		if errors.Is(err, io.EOF) {
+			return count, true, nil
+		}
+		if err != nil {
+			return count, false, err
+		}
+	}
+}
+
 // decode reads each member with its content.
 func decode(r io.Reader) ([]member, error) {
 	members := []member{}
@@ -99,40 +132,33 @@ func decode(r io.Reader) ([]member, error) {
 	}
 }
 
-// decodeAll also requires that only zero blocks follow the last member.
-func decodeAll(r io.Reader) ([]member, error) {
-	members, err := decode(r)
+// decodeAll also requires both zero blocks of the end, and that only zeros follow them.
+func decodeAll(r io.Reader, subject string) ([]member, error) {
+	source := &endReader{r: r}
+	members, err := decode(source)
 	if err != nil {
 		return nil, err
 	}
-	buffer := make([]byte, 32*1024)
-	for {
-		n, err := r.Read(buffer)
-		if len(bytes.Trim(buffer[:n], "\x00")) != 0 {
-			return nil, broken("data follows the end of the archive")
-		}
-		if errors.Is(err, io.EOF) {
-			return members, nil
-		}
-		if err != nil {
-			return nil, err
-		}
+	if source.ended {
+		return nil, refuse(InvalidArchive, subject)
 	}
+	_, clean, err := onlyZeros(r)
+	if err == nil && !clean {
+		err = refuse(TrailingData, subject)
+	}
+	return members, err
 }
 
-// readArchive checks and decodes an archive of the caller.
-func readArchive(ctx context.Context, path string) ([]member, error) {
-	if err := checkArchive(path); err != nil {
-		return nil, err
-	}
+// readArchive checks and decodes an archive. subject is the path that the caller knows.
+func readArchive(ctx context.Context, path, subject string) ([]member, error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return nil, fileError(err, path, "")
+		return nil, fileError(err, subject, "")
 	}
 	defer func() { _ = f.Close() }()
-	members, err := decode(contextReader{ctx, f})
+	members, err := decodeAll(contextReader{ctx, f}, subject)
 	if err != nil {
-		return nil, fileError(err, path, InvalidArchive)
+		return nil, fileError(err, subject, InvalidArchive)
 	}
 	return members, nil
 }

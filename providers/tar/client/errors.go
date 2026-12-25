@@ -38,6 +38,7 @@ const (
 	FileNotFound      Reason = "file_not_found"
 	PermissionDenied  Reason = "permission_denied"
 	InvalidArchive    Reason = "invalid_archive"
+	TrailingData      Reason = "trailing_data"
 	CompressedArchive Reason = "compressed_archive"
 	UnsafeMember      Reason = "unsafe_member"
 	MemberNotFound    Reason = "member_not_found"
@@ -46,6 +47,7 @@ const (
 	OutputExists      Reason = "output_exists"
 	UnsupportedFile   Reason = "unsupported_file"
 	FormatLimit       Reason = "format_limit"
+	DeleteLimit       Reason = "delete_limit"
 	InputChanged      Reason = "input_changed"
 	OutputConflict    Reason = "output_conflict"
 	OverwriteRequired Reason = "overwrite_required"
@@ -59,10 +61,10 @@ const (
 
 var codes = map[Reason]contract.Code{
 	FileNotFound: CodeFileNotFound, PermissionDenied: CodePermissionDenied,
-	InvalidArchive: CodeInvalidArchive, CompressedArchive: CodeCompressedArchive,
+	InvalidArchive: CodeInvalidArchive, TrailingData: CodeInvalidArchive, CompressedArchive: CodeCompressedArchive,
 	UnsafeMember: CodeUnsafeMember, MemberNotFound: CodeMemberNotFound, MemberLinked: CodeMemberLinked,
 	EmptyOutput: CodeEmptyOutput, OutputExists: CodeOutputExists, UnsupportedFile: CodeUnsupportedFile,
-	FormatLimit: CodeFormatLimit, InputChanged: CodeInputChanged, OutputConflict: CodeOutputConflict,
+	FormatLimit: CodeFormatLimit, DeleteLimit: CodeFormatLimit, InputChanged: CodeInputChanged, OutputConflict: CodeOutputConflict,
 	OverwriteRequired: contract.ConfirmationRequired,
 	BadInput:          contract.UsageInvalid, BadOutput: contract.UsageInvalid, BadFolder: contract.UsageInvalid,
 	SamePath: contract.UsageInvalid, OutputInside: contract.UsageInvalid, MemberNotFile: contract.UsageInvalid,
@@ -157,6 +159,7 @@ var diagnostics = []struct {
 	{"This does not look like a tar archive", InvalidArchive},
 	{"Unexpected EOF in archive", InvalidArchive},
 	{"Skipping to next header", InvalidArchive},
+	{"rmtlseek not stopped at a record boundary", InvalidArchive},
 }
 
 // speaker is what tar writes before a message: its own path, as the runner starts it.

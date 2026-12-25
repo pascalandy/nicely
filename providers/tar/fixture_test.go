@@ -24,7 +24,7 @@ for a; do case "$a" in --file=*) file="${a#--file=}";; --directory=*) folder="${
 EXTRA
 case "$1" in
 --create|--append|--update|--concatenate|--delete) /bin/cp "$FAKE/result.tar" "$file";;
---list) /bin/cat "$FAKE/listing";;
+--list) while IFS= read -r line; do printf 'block 0: %s\n' "$line"; done <"$FAKE/listing"; echo "block ${END:-3}: ** Block of NULs **";;
 --extract) if [ "$2" = --to-stdout ]; then printf alpha; else /bin/cp -R "$FAKE/tree/." "$folder"; fi;;
 --compare) /bin/cat "$FAKE/comparison"; [ ! -e "$FAKE/lost" ] || echo "$0: \"d\": Warning: Cannot stat: No such file or directory" >&2; exit 1;;
 esac

@@ -1,7 +1,6 @@
 package client
 
 import (
-	"bytes"
 	"context"
 	"io"
 	"os"
@@ -90,19 +89,31 @@ func checkArchive(path string) error {
 	if isCompressed(block[:n]) && !validHeader(block) {
 		return refuse(CompressedArchive, path)
 	}
-	if n < blockSize || !validHeader(block) || !endsInZeros(f) {
+	if n < blockSize || !validHeader(block) {
 		return refuse(InvalidArchive, path)
 	}
 	return nil
 }
 
-// endsInZeros checks the end that each archive has. tar lists an archive that was cut between two members without a word.
-func endsInZeros(f *os.File) bool {
-	info, err := f.Stat()
-	if err != nil || info.Size()%blockSize != 0 {
-		return false
+// checkEnd requires the two zero blocks that end an archive, and nothing but zeros after them.
+// tar lists an archive that was cut between two members, or that hides a second archive, without a word.
+func checkEnd(path string, end int64) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return fileError(err, path, "")
 	}
-	block := make([]byte, blockSize)
-	_, err = f.ReadAt(block, info.Size()-blockSize)
-	return err == nil && len(bytes.Trim(block, "\x00")) == 0
+	defer func() { _ = f.Close() }()
+	if _, err := f.Seek(end, io.SeekStart); err != nil {
+		return fileError(err, path, InvalidArchive)
+	}
+	zeros, clean, err := onlyZeros(f)
+	switch {
+	case err != nil:
+		return fileError(err, path, InvalidArchive)
+	case !clean:
+		return refuse(TrailingData, path)
+	case zeros < endSize:
+		return refuse(InvalidArchive, path)
+	}
+	return nil
 }

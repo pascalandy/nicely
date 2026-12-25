@@ -47,7 +47,7 @@ func readSources(ctx context.Context, paths []string, output string, excludes bo
 		if err := checkOutside(path, output); err != nil {
 			return nil, 0, err
 		}
-		err := filepath.WalkDir(path, func(name string, entry fs.DirEntry, err error) error {
+		err := walk(path, func(name string, entry fs.DirEntry, err error) error {
 			if stop := stopped(ctx); stop != nil {
 				return stop
 			}
@@ -70,6 +70,24 @@ func readSources(ctx context.Context, paths []string, output string, excludes bo
 		sources = append(sources, source{path, storedName(path)})
 	}
 	return sources, count, nil
+}
+
+// walk visits a path and what it holds. filepath.WalkDir would clean link/../folder, which names another folder.
+func walk(path string, visit fs.WalkDirFunc) error {
+	info, err := os.Lstat(path)
+	if err != nil || !info.IsDir() {
+		var entry fs.DirEntry
+		if err == nil {
+			entry = fs.FileInfoToDirEntry(info)
+		}
+		return visit(path, entry, err)
+	}
+	return fs.WalkDir(os.DirFS(platform.FileArg(path)), ".", func(name string, entry fs.DirEntry, err error) error {
+		if name == "." {
+			return visit(path, entry, err)
+		}
+		return visit(path+"/"+name, entry, err)
+	})
 }
 
 // checkOutside refuses an output below an added folder, because the archive would then hold its own copy.

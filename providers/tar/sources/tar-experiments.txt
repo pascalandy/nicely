@@ -214,3 +214,47 @@ d/
 tar: Exiting with failure status due to previous errors
 exit 2
 
+
+The end of an archive. zeros.tar is cut after a file of 512 zeros, lone.tar keeps one zero block, joined.tar is one.tar twice, cut.tar ends inside a.bin, and pax.tar holds a time with the fraction .25
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=one.tar
+block 0: -rw-r--r-- 1000/1000         6 2026-01-02 03:04:05 "a.txt"
+block 2: ** Block of NULs **
+exit 0
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=zeros.tar
+block 0: -rw-r--r-- 1000/1000       512 2026-01-02 03:04:05 "z"
+block 2: ** End of File **
+exit 0
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=lone.tar
+block 0: -rw-r--r-- 1000/1000         6 2026-01-02 03:04:05 "a.txt"
+block 2: ** Block of NULs **
+tar: A lone zero block at 3
+exit 0
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=joined.tar
+block 0: -rw-r--r-- 1000/1000         6 2026-01-02 03:04:05 "a.txt"
+block 2: ** Block of NULs **
+exit 0
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=pax.tar
+block 2: -rw-r--r-- 1000/1000         6 2026-01-02 03:04:05.25 "a.txt"
+block 6: -rw-r--r-- 1000/1000     20000 2026-01-02 03:04:05    "a.bin"
+block 47: ** Block of NULs **
+exit 0
+
+$ tar --list --verbose --block-number --quoting-style=c --full-time --utc --numeric-owner --file=cut.tar
+block 2: -rw-r--r-- 1000/1000         6 2026-01-02 03:04:05.25 "a.txt"
+block 6: -rw-r--r-- 1000/1000     20000 2026-01-02 03:04:05    "a.bin"
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+exit 2
+
+p.tar holds a.bin of 20000 bytes in the pax format, and cut2.tar is its first 1536 bytes
+
+$ tar --list --file=cut2.tar
+a.bin
+tar: rmtlseek not stopped at a record boundary
+tar: Error is not recoverable: exiting now
+exit 2

@@ -188,6 +188,14 @@ other = "{{.Subject}} is not a complete tar archive."
 description = "Hint for a damaged archive or another kind of file"
 other = "Give a complete plain tar archive."
 
+["tar.error.trailing_data"]
+description = "Error for data after the end of an archive, such as a second archive"
+other = "{{.Subject}} holds more data after the end of its archive."
+
+["tar.hint.trailing_data"]
+description = "Hint for data after the end of an archive"
+other = "Members after that end stay hidden. Ask for a new copy, or join the original archives with ncly tar concatenate."
+
 ["tar.error.compressed_archive"]
 description = "Error for a compressed archive"
 other = "{{.Subject}} is compressed, and ncly tar reads plain archives only."
@@ -251,6 +259,14 @@ other = "The name {{.Subject}} is too long for the format of the archive."
 ["tar.hint.format_limit"]
 description = "Hint for a name that is too long for the format"
 other = "Use --format pax or --format gnu for a new archive."
+
+["tar.error.delete_limit"]
+description = "Error for an archive that tar damages when it deletes a member"
+other = "tar cannot delete these members of {{.Subject}} without damage to the others."
+
+["tar.hint.delete_limit"]
+description = "Hint for an archive that tar damages when it deletes a member"
+other = "Extract the archive with ncly tar extract, then create a new one with the files to keep."
 
 ["tar.error.input_changed"]
 description = "Error for a file that changed during the run"
