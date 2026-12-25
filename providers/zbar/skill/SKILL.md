@@ -19,5 +19,7 @@ It needs zbar 0.23.95 or newer (`ncly doctor zbar`), and no account, key, or pay
 - Images are PNG, JPEG, GIF, TIFF, WebP, or BMP. Render a PDF page to PNG first, such as with `ncly ghostscript`
 - When `encoding` is `base64`, the payload is binary. When `charset_guessed` is true, accents may be wrong: crop the image to that code and scan again for its exact text
 - UPC-A and ISBN codes read as `ean13`, with all 13 digits
+- A damaged or cut image is refused, even when a code is still readable
+- When a scan of a black and white TIFF finds nothing, convert it to PNG and scan again
 - When a scan finds nothing, try `--inverted` for light codes on a dark background, or a larger image
 - Limit `--symbology` to the expected types when stripes or texture give false barcodes

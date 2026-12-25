@@ -127,6 +127,9 @@ func (c Client) read(ctx context.Context, call provider.Call, req Request, exact
 	if err != nil {
 		return nil, err
 	}
+	if err := checkContainer(req.Input, format); err != nil {
+		return nil, err
+	}
 	link, remove, err := alias(req.Input)
 	if err != nil {
 		return nil, err
@@ -136,15 +139,6 @@ func (c Client) read(ctx context.Context, call provider.Call, req Request, exact
 	codes, err := c.list(ctx, call, req, operand)
 	if err != nil {
 		return nil, err
-	}
-	if len(codes) == 0 && format == "jpeg" {
-		complete, err := jpegComplete(req.Input)
-		if err != nil {
-			return nil, err
-		}
-		if !complete {
-			return nil, &PathError{Code: CodeInvalidImage, Path: req.Input}
-		}
 	}
 	if len(codes) != 1 || !exact && !codes[0].Guessed {
 		return codes, nil

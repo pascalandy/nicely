@@ -83,15 +83,3 @@ func TestImageFormatAndAlias(t *testing.T) {
 		t.Fatal("the alias stays after its removal")
 	}
 }
-
-func TestCompleteJPEG(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "a.jpg")
-	for content, want := range map[string]bool{"\xff\xd8\xff\xda..\xff\xd9": true, "\xff\xd8\xff\xd9\xff\xda..": false} {
-		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		if got, err := jpegComplete(path); err != nil || got != want {
-			t.Fatalf("%q: %v %v", content, got, err)
-		}
-	}
-}

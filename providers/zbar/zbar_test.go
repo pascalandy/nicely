@@ -77,7 +77,7 @@ func TestRefusals(t *testing.T) {
 	dir := t.TempDir()
 	image := write(t, filepath.Join(dir, "code.png"), png)
 	text := write(t, filepath.Join(dir, "notes.txt"), "plain")
-	jpeg := write(t, filepath.Join(dir, "cut.jpg"), "\xff\xd8\xff\xda cut")
+	jpeg := write(t, filepath.Join(dir, "cut.jpg"), "\xff\xd8\xff\xda\x00\x02 cut")
 	kept := write(t, filepath.Join(dir, "kept.bin"), "kept")
 	out := filepath.Join(dir, "out.bin")
 	fails := func(message string) string { return "echo 'ERROR: " + message + "' >&2; exit 1" }
@@ -96,6 +96,8 @@ func TestRefusals(t *testing.T) {
 		{"symbology", "zbar scan", "exit 9", "", []string{image}, "aztec", contract.UsageInvalid, usage},
 		{"damaged", "zbar scan", fails("Read Exception (x)"), "", []string{image}, "", client.CodeInvalidImage, usage},
 		{"cut jpeg", "zbar scan", says(noCode) + "; exit 4", "", []string{jpeg}, "", client.CodeInvalidImage, usage},
+		{"cut jpeg with a code", "zbar extract", says(oneCode), "printf hello", []string{jpeg, out}, "", client.CodeInvalidImage, usage},
+		{"too large", "zbar extract", fails("Image pixel width limit exceeded (x)"), "", []string{image, out}, "", contract.UsageInvalid, usage},
 		{"unreadable", "zbar scan", fails("Unable to open file (x)"), "", []string{image}, "", client.CodePermissionDenied, usage},
 		{"unmatched", "zbar scan", fails("boom"), "", []string{image}, "", contract.Runtime, contract.ExitRuntime},
 		{"cut output", "zbar scan", says(oneCode[:60]), "", []string{image}, "", contract.Runtime, contract.ExitRuntime},

@@ -69,8 +69,37 @@ var stderrRules = []struct {
 	{"unexpected end-of-file", CodeInvalidImage},
 	{"no data returned", CodeInvalidImage},
 	{"incorrect data check", CodeInvalidImage},
-	{"can not read tiff directory", CodeInvalidImage},
 	{"not a jpeg file", CodeInvalidImage},
+	// libpng
+	{"bad header", CodeInvalidImage},
+	{"ihdr: too long", CodeInvalidImage},
+	{"invalid ihdr data", CodeInvalidImage},
+	{"not enough image data", CodeInvalidImage},
+	{"bad adaptive filter value", CodeInvalidImage},
+	// libjpeg
+	{"bogus ", CodeInvalidImage},
+	{"invalid jpeg file structure", CodeInvalidImage},
+	{"jpeg datastream contains no image", CodeInvalidImage},
+	{"premature end of jpeg file", CodeInvalidImage},
+	{"quantization table", CodeInvalidImage},
+	{"unsupported marker type", CodeInvalidImage},
+	// libtiff
+	{"can not read tiff directory", CodeInvalidImage},
+	{"cannot read tiff header", CodeInvalidImage},
+	{"bad version number", CodeInvalidImage},
+	{"not enough data at scanline", CodeInvalidImage},
+	{"sanity check on directory count failed", CodeInvalidImage},
+	{"using code not yet in table", CodeInvalidImage},
+	// GIF and BMP readers of GraphicsMagick
+	{"invalid colormap index", CodeInvalidImage},
+	{"negative or zero image size", CodeInvalidImage},
+	{"unable to read extension block", CodeInvalidImage},
+	{"bmp header size", CodeInvalidImage},
+	{"static planes value", CodeInvalidImage},
+	{"unrecognized bits per pixel", CodeInvalidImage},
+	{"unrecognized compression", CodeInvalidImage},
+	{"image pixel width limit exceeded", contract.UsageInvalid},
+	{"image pixel height limit exceeded", contract.UsageInvalid},
 }
 
 func mapStderr(path string, exit int, stderr []byte) error {
@@ -78,6 +107,9 @@ func mapStderr(path string, exit int, stderr []byte) error {
 		lower := strings.ToLower(string(stderr))
 		for _, rule := range stderrRules {
 			if strings.Contains(lower, rule.pattern) {
+				if rule.code == contract.UsageInvalid {
+					return &UsageError{Field: "size", Detail: "the image is larger than zbarimg accepts"}
+				}
 				return &PathError{Code: rule.code, Path: path}
 			}
 		}

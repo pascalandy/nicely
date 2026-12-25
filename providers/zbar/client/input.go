@@ -63,17 +63,6 @@ func imageFormat(path string) (string, error) {
 	return "", &PathError{Code: CodeUnsupportedFormat, Path: path}
 }
 
-// jpegComplete reports whether an end marker follows the last scan of a JPEG.
-// zbarimg finds no code in a JPEG cut in half, and reports no error.
-func jpegComplete(path string) (bool, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return false, &RuntimeError{Err: err}
-	}
-	scan := bytes.LastIndex(data, []byte{0xff, 0xda})
-	return scan >= 0 && bytes.LastIndex(data, []byte{0xff, 0xd9}) > scan, nil
-}
-
 // alias links the input under a plain name, because zbarimg reads prefixes in a path and
 // writes it unescaped in its XML. The returned function removes the link.
 func alias(path string) (string, func(), error) {

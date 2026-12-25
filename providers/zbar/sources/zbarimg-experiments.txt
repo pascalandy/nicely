@@ -26,3 +26,20 @@ unknown -S setting     exit 1, ERROR: invalid configuration setting: foo.enable
 --xml -Sbinary         prints the payload in place of the XML
 UTF-8 QR without ECI   text and --xml convert it from a guessed charset: e-acute became U+71C7
 -Sdisable -Sisbn13.enable or -Supca.enable   finds nothing: the EAN-13 subsets need ean13 enabled
+
+Damage sweep: 1,456 cut or altered images, each read with --nodbus --xml. Each message below came with exit 1.
+PNG    bad header, IHDR: too long, Invalid IHDR data, Not enough image data, bad adaptive filter value
+JPEG   Bogus marker length, Bogus DQT index, Bogus Huffman table definition, Invalid JPEG file structure: missing SOS marker,
+       JPEG datastream contains no image, Premature end of JPEG file, Quantization table 0x00 was not defined, Unsupported marker type
+TIFF   Can not read TIFF directory, Cannot read TIFF header, bad version number, Not enough data at scanline,
+       Sanity check on directory count failed, Using code not yet in table
+GIF    Invalid colormap index, Negative or zero image size, Unable to read extension block
+BMP    Non OS2 BMP header size less than 40, Static planes value not equal to 1, Unrecognized bits per pixel,
+       Unrecognized compression, Image pixel width limit exceeded, Image pixel height limit exceeded
+Silent, exit 0 or 4:
+JPEG cut at most points after its first scan starts, also with a code in the part that remains
+GIF without its trailer byte
+TIFF of two pages cut after the first page: only the codes of the first page
+BMP whose declared file size differs from the real one
+PNG whose header fails its checksum
+intact 1-bit TIFF with an alpha channel: exit 4, although the same image as PNG gives its code

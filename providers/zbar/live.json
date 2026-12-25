@@ -11,7 +11,14 @@
     "damaged.png": "iVBORw0KGgoAAAANSUhEUgAAAFcAAABXAQMAAABLBksvAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC6SURBVDiNzdOxEYMwDAVQ5SjUkQV05zXcsZK9gIEFkpXovEbuWMB0LnxRxHGExogyUfXK7y8L+Bj4CyeAYAnAKF64OFt6Vj2R68jhhYMtl/ZMF+biM30zVC35fTzeUrVMEuydVJ1sabHcJs2c50E=",
     "document.pdf": "JVBERi0xLjQK",
     "kept.bin": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
-    "accent-first.png": "iVBORw0KGgoAAAANSUhEUgAAANYAAAB/AQAAAAC7iwGlAAAAAmJLR0QAAd2KE6QAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAAHdElNRQfqDBkDHC0yBNghAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTI1VDAzOjE5OjM5KzAwOjAwWp2W4AAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0yNVQwMzoxOTozOSswMDowMCvALlwAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMjVUMDM6Mjg6NDUrMDA6MDDHkGHRAAAAIXRFWHRoaXN0b2dyYW06Y29udHJhc3Qtc3RyZXRjaAAweDEwMCV14ylhAAAAEGNhTnYAAAB/AAAAfwAAAAAAAAAA4aiCGQAAAVFJREFUSMft1TFuxSAMBmBHDNmSC0TiGmxc6eUCry8XgCtlyzWQfIGwMaDnOq0SvaoNoJZuYUr0Tdi/DdDpiXBZBXMA8aYAdEVDCm4M9KxqD+XuynWVLY6huuFTVTYKuKrTmv3KuH9oznv7agAtTjM0WftgTXvOUiZpEXYhnzUOxNAHMRXY0CzCLzBmjfiLbdVFhrbE0M6x00NXZtKXWOxaaIK7FRjXRU57XVLmOiVNK15qfWrcv2E8+p6w7RoTkdF52/iAlG05o8D/eRN2dm/z0GeNIYKW+zykjPPIa4OmvD0Ux4ILmDdhWvRh73vaXE/HjKUMV01GIZVYvCs0BQb9gp6kzxvvF77DkYmEfZYbp6xx/7iAw1hgnDO4a2mzdpy88TwQd4Zq2rYLDJCtbMKGL6NUw3hrCl/Ttn39/PbC/M22/dIEtDXt53PZZZf9s70DKPBo/7HeZBcAAAAASUVORK5CYII="
+    "accent-first.png": "iVBORw0KGgoAAAANSUhEUgAAANYAAAB/AQAAAAC7iwGlAAAAAmJLR0QAAd2KE6QAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAAHdElNRQfqDBkDHC0yBNghAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTI1VDAzOjE5OjM5KzAwOjAwWp2W4AAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0yNVQwMzoxOTozOSswMDowMCvALlwAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMjVUMDM6Mjg6NDUrMDA6MDDHkGHRAAAAIXRFWHRoaXN0b2dyYW06Y29udHJhc3Qtc3RyZXRjaAAweDEwMCV14ylhAAAAEGNhTnYAAAB/AAAAfwAAAAAAAAAA4aiCGQAAAVFJREFUSMft1TFuxSAMBmBHDNmSC0TiGmxc6eUCry8XgCtlyzWQfIGwMaDnOq0SvaoNoJZuYUr0Tdi/DdDpiXBZBXMA8aYAdEVDCm4M9KxqD+XuynWVLY6huuFTVTYKuKrTmv3KuH9oznv7agAtTjM0WftgTXvOUiZpEXYhnzUOxNAHMRXY0CzCLzBmjfiLbdVFhrbE0M6x00NXZtKXWOxaaIK7FRjXRU57XVLmOiVNK15qfWrcv2E8+p6w7RoTkdF52/iAlG05o8D/eRN2dm/z0GeNIYKW+zykjPPIa4OmvD0Ux4ILmDdhWvRh73vaXE/HjKUMV01GIZVYvCs0BQb9gp6kzxvvF77DkYmEfZYbp6xx/7iAw1hgnDO4a2mzdpy88TwQd4Zq2rYLDJCtbMKGL6NUw3hrCl/Ttn39/PbC/M22/dIEtDXt53PZZZf9s70DKPBo/7HeZBcAAAAASUVORK5CYII=",
+    "cut-code.jpg": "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",
+    "no-marker.jpg": "/9j/4AAQSkZJRgABAQIAHAAcAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//wAALCAB0ADoBAREA/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFBgf/xAA/EAAAAwYFAQUEBwYHAAAAAAABAgQAAwUREhMGFBUhMTIWIiNBUSVhcYEHJCYzNFJTNTZCRIOzF0NUVYKk0g==",
+    "cut-page.tiff": "SUkqAOQAAACAP+BQN/sCCQODQeCwqFwqEweHwSIwh/gABvMYAAfwaLRiNQYfvN/jN/xuSyKSSYYDMZvMByqWS6YSOXwaVzSYMwZzV/yudTyQsCRSag0OOAMZxmTRakx+BySBQ+oQsBgCdyKDVWrwuSAB+DCTV2v0sYDBgAyyWa0QZ5gx4Ax+Qu22+4wYGPN4W+TXe82uBg94A+TQLAYKjg8eWDD4miS62wuQxcGQuVgMYVGezvL5QZsxmZebZ3P5wGMCeSvS0CMYjIaseQuLDxhjylgPZbSJ5iHQzcw2IbzgQ6AgEwD+AAQAAQAAAAIAAAAAAQMAAQAAADoAAAABAQMAAQAAADoAAAACAQMAAQAAAAEAAAADAQMAAQAAAAUAAAAGAQMAAQAAAAEAAAAKAQMAAQAAAAEAAAARAQQAAQAAAAgAAAASAQMAAQAAAAEAAAAVAQMAAQAAAAEAAAAWAQMAAQAAADoAAAAXAQQAAQAAANwAAAAaAQUAAQAAAM4BAAAbAQUAAQAAANYBAAAcAQMAAQAAAAEAAAAeAQUAAQAAAN4BAAAfAQUAAQAAAOYBAAAoAQMAAQAAAAMAAAApAQMAAgAAAAAAAgDKAgAAKVxxAAAABAApXHEAAAAEAAAAAAABAAAAAAAAAAEAAACAP+BQN/sCCQODQeCwqFwqEweHwSIwh/gABswYAAfwaLRiNQYfvMGPN/xuSyKSSYYDMHjMByqWS6YMx5y+DSuaTZ/ysfzKbjOezqQjwZyWQPOiUaKgMZxmTRamx+BxqBQ+qQsGPBhvAYVitVyFs8Hg+MSaxWQYSZ/vAfjxn2q2W6VPx4PNmQsYXS7Q0AM+5Qm+3+BgyQQ/CUqLD9hgCF4nFwuQ2ylZEf0qcMwGXgZszMZoBvAGTDP6GfvOeaXTycZs+q6rWY0Bg8YXeObHZw2IQyJ62Hbrfb2HQEAA",
+    "pages.tiff": "SUkqAOQAAACAP+BQN/sCCQODQeCwqFwqEweHwSIwh/gABvMYAAfwaLRiNQYfvN/jN/xuSyKSSYYDMZvMByqWS6YSOXwaVzSYMwZzV/yudTyQsCRSag0OOAMZxmTRakx+BySBQ+oQsBgCdyKDVWrwuSAB+DCTV2v0sYDBgAyyWa0QZ5gx4Ax+Qu22+4wYGPN4W+TXe82uBg94A+TQLAYKjg8eWDD4miS62wuQxcGQuVgMYVGezvL5QZsxmZebZ3P5wGMCeSvS0CMYjIaseQuLDxhjylgPZbSJ5iHQzcw2IbzgQ6AgEwD+AAQAAQAAAAIAAAAAAQMAAQAAADoAAAABAQMAAQAAADoAAAACAQMAAQAAAAEAAAADAQMAAQAAAAUAAAAGAQMAAQAAAAEAAAAKAQMAAQAAAAEAAAARAQQAAQAAAAgAAAASAQMAAQAAAAEAAAAVAQMAAQAAAAEAAAAWAQMAAQAAADoAAAAXAQQAAQAAANwAAAAaAQUAAQAAAM4BAAAbAQUAAQAAANYBAAAcAQMAAQAAAAEAAAAeAQUAAQAAAN4BAAAfAQUAAQAAAOYBAAAoAQMAAQAAAAMAAAApAQMAAgAAAAAAAgDKAgAAKVxxAAAABAApXHEAAAAEAAAAAAABAAAAAAAAAAEAAACAP+BQN/sCCQODQeCwqFwqEweHwSIwh/gABswYAAfwaLRiNQYfvMGPN/xuSyKSSYYDMHjMByqWS6YMx5y+DSuaTZ/ysfzKbjOezqQjwZyWQPOiUaKgMZxmTRamx+BxqBQ+qQsGPBhvAYVitVyFs8Hg+MSaxWQYSZ/vAfjxn2q2W6VPx4PNmQsYXS7Q0AM+5Qm+3+BgyQQ/CUqLD9hgCF4nFwuQ2ylZEf0qcMwGXgZszMZoBvAGTDP6GfvOeaXTycZs+q6rWY0Bg8YXeObHZw2IQyJ62Hbrfb2HQEAAEwD+AAQAAQAAAAIAAAAAAQMAAQAAADoAAAABAQMAAQAAADoAAAACAQMAAQAAAAEAAAADAQMAAQAAAAUAAAAGAQMAAQAAAAEAAAAKAQMAAQAAAAEAAAARAQQAAQAAAO4BAAASAQMAAQAAAAEAAAAVAQMAAQAAAAEAAAAWAQMAAQAAADoAAAAXAQQAAQAAANsAAAAaAQUAAQAAALQDAAAbAQUAAQAAALwDAAAcAQMAAQAAAAEAAAAeAQUAAQAAAMQDAAAfAQUAAQAAAMwDAAAoAQMAAQAAAAMAAAApAQMAAgAAAAEAAgAAAAAAKVxxAAAABAApXHEAAAAEAAAAAAABAAAAAAAAAAEAAAA=",
+    "cut.gif": "R0lGODlhOgA6APABAAAAAP///yH5BAAAAAAALAAAAAA6ADoAAAL/jI+py+0Po5y02ouz3rz7D4biApTmeSqlsQboa1IwrAKs7c6ojDOtj/uRehFhzdEyJpTI4C53iy6dKegk+cRKEdgqs9GNWYHS17ZIFX/Lae217eSm2V4iJOymx3N1XlNedXb09ndgZmg3xaOjtoens8joOCmZ6JE3YoGZeciop7T20AlpdSiHsTllivjoNza0etP6NiPb+FgXWlPLdwuXa4lme8YLGiwRRkzzKoiGaSxULIbceKpKJK2bEXjNrY063R3+zSo5jAgIF+nZa30eK3pc+mTdVxE6W199rz5vz61hlsA5HQbq03PO1aiD/ggqzEIQF8SH//ZValaITENvJtjkadQo0R0zZ+ZeJTMZ7k6lPQhRkssEM6bMmTRr2ryJM6dOBgUAAA==",
+    "size.bmp": "Qk08AAAAAAAAAIIAAABsAAAAOgAAADoAAAABAAEAAAAAANABAAASCwAAEgsAAAIAAAACAAAAAAD/AAD/AAD/AAAAAAAA/0JHUnMAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAA////AP/////////A/////////8D/////////wP/////////A/////////8D/////////wP/////////A/////////8D/AAM8wzw/wP8AAzzDPD/A/z/zMA88/8D/P/MwDzz/wP8wMwzAAz/A/zAzDMADP8D/MDPMzDD/wP8wM8zMMP/A/zAzAzD//8D/MDMDMP//wP8/8wPzDP/A/z/zA/MM/8D/AAMPPDA/wP8AAw88MD/A////D/APP8D///8P8A8/wP8M8/DwDD/A/wzz8PAMP8D/8wzwDPz/wP/zDPAM/P/A/wAwMMAMP8D/ADAwwAw/wP8z/wD8MD/A/zP/APwwP8D/AwAzA/P/wP8DADMD8//A////M////8D///8z////wP8AAzMwAD/A/wADMzAAP8D/P/PA8/8/wP8/88Dz/z/A/zAzzDMDP8D/MDPMMwM/wP8wM/8zAz/A/zAz/zMDP8D/MDMz8wM/wP8wMzPzAz/A/z/z/zP/P8D/P/P/M/8/wP8AA/MwAD/A/wAD8zAAP8D/////////wP/////////A/////////8D/////////wP/////////A/////////8D/////////wP/////////A",
+    "height.png": "iVBORw0KGgoAAAANSUhEUgAAADoAAAAaAQAAAADJwHeFAAAAgklEQVQoz63RsQpDMQgFUMFVyK8IrgF/PdA1HxNwfXBfadOiWVunAw73ioT3DPoVxKHkGR4wFKhZ8AHYiXnAYwQKiO2TtYFnwu6zwWQcBQa61DNIdUhByJILGRJrvVZfAG21AuLWtcCDQ5ChxooDc+oBGfv2DQ9tHRnE/dE94z8fvAGbey1ICrHqkQAAAABJRU5ErkJggg=="
   },
   "Cases": [
     {
@@ -424,6 +431,185 @@
                 "Exists": false
               }
             }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-tiff-pages",
+          "Args": [
+            "scan",
+            "pages.tiff",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-cut-code-jpg",
+          "Args": [
+            "scan",
+            "cut-code.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-cut-code-jpg",
+          "Args": [
+            "extract",
+            "cut-code.jpg",
+            "out.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-cut-code-jpg-dry-run",
+          "Args": [
+            "extract",
+            "cut-code.jpg",
+            "out.bin",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-no-marker-jpg",
+          "Args": [
+            "scan",
+            "no-marker.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-no-marker-jpg",
+          "Args": [
+            "extract",
+            "no-marker.jpg",
+            "out.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-no-marker-jpg-dry-run",
+          "Args": [
+            "extract",
+            "no-marker.jpg",
+            "out.bin",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-cut-page-tiff",
+          "Args": [
+            "scan",
+            "cut-page.tiff",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-cut-page-tiff",
+          "Args": [
+            "extract",
+            "cut-page.tiff",
+            "out.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-refuses-cut-page-tiff-dry-run",
+          "Args": [
+            "extract",
+            "cut-page.tiff",
+            "out.bin",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-cut-gif",
+          "Args": [
+            "scan",
+            "cut.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-size-bmp",
+          "Args": [
+            "scan",
+            "size.bmp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-refuses-height-png",
+          "Args": [
+            "scan",
+            "height.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZBAR_INVALID_IMAGE"
           }
         }
       ]

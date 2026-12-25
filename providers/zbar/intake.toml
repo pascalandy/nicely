@@ -45,17 +45,24 @@ read = "EXIT STATUS"
 
 [[facts]]
 kind = "sourced"
-statement = "Image errors on stderr with exit 1: improper image header, insufficient image data, read exception, corrupt image, unexpected end-of-file, no data returned, incorrect data check, can not read tiff directory, and not a jpeg file mean a damaged image. Unable to open file means an unreadable path."
+statement = "Image errors on stderr with exit 1: improper image header, insufficient image data, read exception, corrupt image, unexpected end-of-file, no data returned, incorrect data check, can not read tiff directory, and not a jpeg file mean a damaged image, as do the messages of the damage sweep. A pixel limit message means an image beyond the limit of the image library. Unable to open file means an unreadable path."
 source = "sources/zbarimg-experiments.txt"
 revision = "0.23.95"
 read = "the exit and stderr table"
 
 [[facts]]
 kind = "sourced"
-statement = "Gaps: exit-lies applies, because a JPEG cut in half exits 4 with no error, so the client checks the JPEG end marker before it reports no code. no-machine-output does not apply, because --xml exists. prompt applies only to --display. The other gaps do not apply, because zbarimg only reads one local file."
+statement = "Gaps: exit-lies applies, because zbarimg exits 0 or 4 without an error on a cut JPEG, on a GIF without its trailer, on a TIFF cut after its first page, on a BMP with another declared size, and on a PNG with a damaged header checksum. The client checks these parts before each read, and refuses the image. no-machine-output does not apply, because --xml exists. prompt applies only to --display. The other gaps do not apply, because zbarimg only reads one local file."
 source = "sources/zbarimg-experiments.txt"
 revision = "0.23.95"
 read = "the JPEG and --xml entries"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit: zbarimg finds no code in an intact 1-bit TIFF with an alpha channel, because GraphicsMagick decodes it wrong. The same image reads as PNG. The skill says so."
+source = "sources/zbarimg-experiments.txt"
+revision = "0.23.95"
+read = "the damage sweep, last entry"
 
 [[facts]]
 kind = "sourced"

@@ -124,6 +124,10 @@ other = "Invalid arguments: {{.Detail}}."
 description = "Hint for an invalid image path"
 other = "Pass the path of a regular local file."
 
+["zbar.hint.size"]
+description = "Hint for an image beyond the size limit of zbarimg"
+other = "Pass a smaller image, or crop it around the code."
+
 ["zbar.hint.output"]
 description = "Hint for an invalid output path"
 other = "Pass a file path distinct from the image, in an existing folder."
