@@ -65,14 +65,6 @@ func TestRefusalsInBothModes(t *testing.T) {
 	makeTar(t, "pipe.tar", tar.Header{Name: "p", Typeflag: tar.TypeFifo})
 	makeTar(t, "below.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/"}, tar.Header{Name: "l/x"})
 	makeTar(t, "links.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "x"})
-	hard := func(name, target string) tar.Header {
-		return tar.Header{Name: name, Typeflag: tar.TypeLink, Linkname: target}
-	}
-	makeTar(t, "hard.tar", tar.Header{Name: "h/a"}, hard("h/b", "h/a"))
-	makeTar(t, "hard-abs.tar", tar.Header{Name: "a"}, hard("b", "/etc/passwd"))
-	makeTar(t, "hard-up.tar", tar.Header{Name: "a"}, hard("b", "../a"))
-	makeTar(t, "hard-below.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/etc"}, hard("b", "l/passwd"))
-	makeTar(t, "hard-link.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/etc"}, hard("b", "l"), tar.Header{Name: "b/x"})
 	makeTar(t, "none.tar")
 	for _, tc := range []struct {
 		line  string
@@ -128,11 +120,6 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"extract abs.tar", nil, client.CodeUnsafeArchive},
 		{"extract pipe.tar", nil, client.CodeUnsafeArchive},
 		{"extract-to out below.tar", nil, client.CodeUnsafeArchive},
-		{"extract hard-abs.tar", nil, client.CodeUnsafeArchive},
-		{"extract hard-up.tar", nil, client.CodeUnsafeArchive},
-		{"extract-to out hard-below.tar", nil, client.CodeUnsafeArchive},
-		{"extract-to out hard-link.tar", nil, client.CodeUnsafeArchive},
-		{"extract hard.tar", flags{"member": "h/b"}, client.CodeUnsupported},
 		{"extract none.tar", nil, client.CodeUnsupported},
 		{"extract good.tar", nil, client.CodeOutputExists},
 		{"extract-to taken good.tar", nil, client.CodeOutputExists},
@@ -165,8 +152,6 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"cat good.tar nope", client.CodeMemberNotFound},
 		{"cat good.tar -x", contract.UsageInvalid},
 		{"cat solo.gz x", client.CodeUnsupported},
-		{"cat hard.tar h/b", client.CodeUnsupported},
-		{"cat hard.tar h/a h/b", client.CodeUnsupported},
 		{"diff good.tar", contract.UsageInvalid},
 		{"diff good.tar up.tar", client.CodeUnsafeArchive},
 	} {

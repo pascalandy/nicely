@@ -57,7 +57,7 @@ type OverwriteError struct{ Path string }
 
 func (e *OverwriteError) Error() string { return "output exists: " + e.Path }
 
-// failures maps the messages of the helpers, as sources/atool-experiments.txt and sources/atool-review-runs.txt show them.
+// failures maps the messages of the helpers, as the experiments, review runs, and damage runs in sources show them.
 // The first match wins. atool writes its own message right after the last one of unrar, without a line end.
 var failures = []struct {
 	pattern *regexp.Regexp

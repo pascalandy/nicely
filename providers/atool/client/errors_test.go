@@ -11,7 +11,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
-// The messages come from sources/atool-experiments.txt and sources/atool-review-runs.txt.
+// The messages come from the runs in sources.
 func TestFailureTable(t *testing.T) {
 	for message, code := range map[string]contract.Code{
 		"   skipping: s.txt                   unable to get password": CodeEncrypted,
@@ -80,8 +80,10 @@ func TestFailureTable(t *testing.T) {
 			t.Errorf("%q: %v, want %s", message, refusal, code)
 		}
 	}
-	for _, line := range []string{"1 block", "a.zip: extracted to `out' (multiple files in root)", "tar: Removing leading `/' from member names",
-		"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.creationtime'", "tar: old.txt: implausibly old time stamp 1960-01-01 00:00:00", "tar: new.txt: time stamp 2040-01-01 00:00:00 is 4.5 s in the future", ""} {
+	for _, line := range []string{
+		"1 block", "a.zip: extracted to `out' (multiple files in root)", "tar: Removing leading `/' from member names",
+		"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.creationtime'", "tar: old.txt: implausibly old time stamp 1960-01-01 00:00:00", "tar: new.txt: time stamp 2040-01-01 00:00:00 is 4.5 s in the future", "",
+	} {
 		if got := unexpected(line); got != "" {
 			t.Errorf("%q is no failure", got)
 		}

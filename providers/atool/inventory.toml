@@ -31,14 +31,6 @@ location = "sources/atool-experiments.txt"
 sha256 = "e228b74a5b103ad28ffbc960c0f0d5698c6e10923dd64a3c8e5422ab3181a275"
 items = []
 
-[[sources]]
-id = "atool-review-runs"
-kind = "docs"
-revision = "0.39.0"
-location = "sources/atool-review-runs.txt"
-sha256 = "0e803027dba961ae3f61596171c01eb7a98c4e3152cd033f0708c23a2ef782f0"
-items = []
-
 [[jobs]]
 id = "list"
 class = "command"

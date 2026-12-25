@@ -98,7 +98,7 @@ read = "the last run of run 3"
 [[facts]]
 kind = "sourced"
 statement = "Damage: each helper has its own messages for a damaged file, and bzip2, lzop, cpio, and tar can write one while atool exits 0. The client answers ATOOL_INVALID_ARCHIVE for each of these messages, also for extra bytes after the end. A tar with one empty block at its end is one of them."
-source = "sources/atool-review-runs.txt"
+source = "sources/atool-damage-runs.txt and sources/atool-review-runs.txt"
 revision = "0.39.0"
 read = "the runs under Damaged archives, one empty block, and a damaged header"
 
