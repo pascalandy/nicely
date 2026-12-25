@@ -99,13 +99,7 @@ test *args:
     bash scripts/release-check-test.sh
     bash scripts/release-verify-test.sh
     bash scripts/test-hook-env.sh
-    bash scripts/check-layers-test.sh
-    bash scripts/signoff-test.sh
-    bash scripts/check-test.sh
-    bash scripts/preflight-test.sh
-    bash scripts/scenario-test.sh
-    bash scripts/install-test.sh
-    bash scripts/fleet-apply-test.sh
+    for name in check-layers signoff check check-proof preflight scenario install fleet-apply; do bash "scripts/$name-test.sh"; done
 
 # Run the tools tests that read documentation
 [group('checks')]

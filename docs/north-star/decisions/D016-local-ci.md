@@ -1,8 +1,23 @@
 # D016 Run checks locally and on GitHub, and release by hand
 
-Decided 2026-10-05. Changed 2026-10-29 by [#373](https://github.com/pascalandy/nicely/issues/373), and confirmed by Pascal in [#381](https://github.com/pascalandy/nicely/issues/381). Changed 2026-10-30 by [#413](https://github.com/pascalandy/nicely/issues/413). Checks run through `just`, Lefthook, and `just signoff`, whose `signoff` status the ruleset of `main` requires. GitHub Actions runs `just check` again for each push to `main` and each pull request. That check is advisory: the ruleset does not require it. External pull requests go through the maintainer's agent and `just signoff`. A release runs only when an agent starts the release workflow.
+Decided 2026-10-05. Changed 2026-10-29 by [#373](https://github.com/pascalandy/nicely/issues/373), and confirmed by Pascal in [#381](https://github.com/pascalandy/nicely/issues/381). Changed 2026-10-30 by [#413](https://github.com/pascalandy/nicely/issues/413). Changed by Pascal on 2026-12-24: GitHub reuses the proof of a commit. Checks run through `just`, Lefthook, and `just signoff`, whose `signoff` status the ruleset of `main` requires. GitHub Actions runs `just check` again for each pull request, and `just check-full` for each push to `main`. The ruleset does not require that check. `just merge` does: it waits for the check of the pull request, and refuses a red one. External pull requests go through the maintainer's agent and `just signoff`. A release runs only when an agent starts the release workflow.
 
 **Why.** Local checks are faster, and `just signoff` proves the exact commit that reaches `main`. A push can skip the pre-push hook of Lefthook, so a second run on a clean runner shows a broken `main`. Nicely is public, so standard GitHub runners run that check for free.
+
+## Reuse the proof of a commit
+
+GitHub runs no check again for a commit that an earlier run proved in the needed tier:
+
+- A push to `main` needs the full tier. The fast-forward merge keeps the SHA of the pull request, so its full run covers that commit
+- An edit of the text or of a label of a pull request needs any tier, on the same base. With `epic-close`, it needs the full tier
+- A new commit, a new base, or a change of the `epic-close` label always runs the checks
+
+A green check never says which tier it ran. The workflow therefore ends with a step that names the tier and the base, such as `Proved full on main`.
+[check-proof.sh](../../../scripts/check-proof.sh) reads that step, and accepts only a positive proof.
+Without that proof, `main` runs its checks in full. These answers prove nothing: a run in the affected tier, a later red run, a run in progress, and an API error.
+This reuse never replaces `just signoff`, which repeats its checks on each call.
+
+## Sign off a commit
 
 `just signoff` uses `sdk/extensionrepo` in core and extension repositories.
 The program freezes the full HEAD SHA and creates a detached scratch worktree at that SHA.
@@ -28,4 +43,4 @@ The scratch worktree goes when the program returns.
 After SIGKILL, run `git worktree remove --force <receipt-folder>/worktree` from the caller, using the printed receipt's folder.
 Every run repeats the checks, even when a receipt already exists.
 
-**Rejected.** Local checks alone, because a skipped hook then leaves a broken `main` unseen, as #373 found. GitHub Actions as the only gate, because Pascal often hits its limits, and local checks are faster. A required `check` status, because `signoff` already gates `main`.
+**Rejected.** Local checks alone, because a skipped hook then leaves a broken `main` unseen, as #373 found. GitHub Actions as the only gate, because Pascal often hits its limits, and local checks are faster. A required `check` status, because `signoff` already gates `main`. A proof from the conclusion of the check alone, because an affected run and a full run are both green.

@@ -1,4 +1,5 @@
 # Check the exact PR head with the affected policy. Main and epic closure run full checks.
+# A commit that an earlier run proved in the needed tier runs no check again, as D016 says.
 name: Check
 
 on:
@@ -9,9 +10,12 @@ on:
 
 concurrency:
   group: check-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # An edit of the text or of a label waits for the current run, then reads its verdict.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && !(github.event.action == 'edited' && !github.event.changes.base || contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) && github.event.label.name != 'epic-close') }}
 
 permissions:
+  # check-proof.sh reads the earlier runs of the commit.
+  actions: read
   contents: read
 
 jobs:
@@ -22,6 +26,8 @@ jobs:
       EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
       CHECK_FULL: ${{ github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'epic-close') }}
+      # A push to main, or an edit that changes neither the commit, the base, nor epic-close.
+      CHECK_REUSE: ${{ github.event_name == 'push' || github.event.action == 'edited' && !github.event.changes.base || contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) && github.event.label.name != 'epic-close' }}
     steps:
       - name: Check out
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -31,7 +37,22 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Look for an earlier proof
+        id: proof
+        if: env.CHECK_REUSE == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          tier=any
+          if [[ "${CHECK_FULL}" == true ]]; then tier=full; fi
+          bash scripts/check-proof.sh "${CHECK_HEAD}" "${tier}" "${PULL}" "${BASE_REF}" | tee -a "${GITHUB_OUTPUT}" ||
+            echo 'no answer, such as from a commit older than the script: run the checks'
+
       - name: Set up Go
+        if: steps.proof.outputs.reuse != 'true'
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version-file: tools/go.mod
@@ -42,11 +63,13 @@ jobs:
             testdata/providers/standalone-named/go.sum
 
       - name: Set up just
+        if: steps.proof.outputs.reuse != 'true'
         uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
         with:
           just-version: '1.58.0'
 
       - name: Select scope
+        if: steps.proof.outputs.reuse != 'true'
         id: scope
         shell: bash
         run: |
@@ -64,6 +87,7 @@ jobs:
             --github-output "${GITHUB_OUTPUT}" "${flags[@]}"
 
       - name: Cache golangci analysis
+        if: steps.proof.outputs.reuse != 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/golangci-lint
@@ -138,6 +162,7 @@ jobs:
           printf '%s\n' "${RUNNER_TEMP}/check-bin" >>"${GITHUB_PATH}"
 
       - name: Install security scanner
+        if: steps.proof.outputs.reuse != 'true'
         shell: bash
         run: |
           curl --fail --silent --show-error --location \
@@ -157,3 +182,9 @@ jobs:
         if: steps.scope.outputs.full == 'true'
         shell: bash
         run: just check-full --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --keep-going
+
+      # check-proof.sh reads this name. The conclusion of a run never names its tier.
+      - name: Proved ${{ steps.scope.outputs.full == 'true' && 'full' || 'affected' }} on ${{ github.event.pull_request.base.ref || 'main' }}
+        if: steps.proof.outputs.reuse != 'true'
+        shell: bash
+        run: printf 'checked %s against %s\n' "${CHECK_HEAD}" "${CHECK_BASE}"

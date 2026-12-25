@@ -9,6 +9,7 @@ This part of the [core rule index](README.md) holds the verification rules for c
 | V04 | The review test runs no shell, so an edit of review.md cannot run code in CI. It runs rg with -n, -i, -o, -l, and --glob, or an awk program of approvedAwk. Then it can sort the lines with sort -u. Each path stays in the planted checkout | [review_search_test.go][review-search] | [Review search test][review-moves], [review verdicts model][review-model] |
 | V05 | Epic closure requires full local and CI proof on its closing PR head | [Close an epic](verification.md#close-an-epic) | [CI](../../../.github/workflows/check.yml). Partial: PO checks local evidence and existing SDLC closure conditions |
 | V06 | `distill verify` requires regular candidate records and sources, validates progress against the selection and tool version, and compares statuses | [Distillation verdict](../contract/distillation-verdict.md#final-result) | [Finish](../../../tools/cmd/distill/finish/progress.go), [finish test](../../../tools/cmd/distill/finish/finish_test.go), [check](../../../tools/cmd/distill/check.go), [check test](../../../tools/cmd/distill/check_test.go) |
+| V07 | CI skips the checks of a commit only on a positive proof that names the needed tier. `main` never accepts the affected tier | [D016](../decisions/D016-local-ci.md) | [check-proof.sh](../../../scripts/check-proof.sh), [its test](../../../scripts/check-proof-test.sh) |
 
 [verify]: ../../../.agents/skills/verify-nicely/SKILL.md
 [test]: ../../../cmd/ncly/keyring_linux_test.go
@@ -77,13 +78,14 @@ Signoff and stack checks ignore a caller's measurement base override.
 `just check-full` runs every original check and nested suite, including documentation changes.
 Main, release rehearsal, and macOS release verification select this tier explicitly.
 Ordinary PR CI selects the affected tier, with full fallback when ownership is uncertain.
+CI reuses the proof of a commit as [D016](../decisions/D016-local-ci.md#reuse-the-proof-of-a-commit) says, so `main` skips a commit that a pull request proved in the full tier.
 CI checks the immutable PR head against the immutable event base. Benchmark base overrides never enter CI.
 Scope reports integration prerequisites separately from the check tier.
 Broad Go and documentation consumers retain the full tool setup. Only the proven qpdf leaf graph skips that setup.
 
 ## Close an epic
 
-1. Apply `epic-close` to the designated closing PR. CI reevaluates the tier after label changes and pushes.
+1. Apply `epic-close` to the designated closing PR. That label always starts a full run in CI, also on a commit that is already green.
 2. Run `just check-full --keep-going` locally at that PR's current head. Require exit 0.
 3. Require successful full-tier CI on that exact head SHA before merging the closing PR.
 4. Complete the existing SDLC closure guard, including task outcomes, QA verdict chains, findings, and PM waivers.
