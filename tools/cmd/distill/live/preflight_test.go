@@ -49,6 +49,17 @@ func TestPreflight(t *testing.T) {
 	must(t, validate(w, b, p))
 	p.Cases[0].Assertions[0].Expected = Outcome{Exit: 2, Code: "FLAC_OUTPUT_EXISTS", Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
 	must(t, validate(w, b, p))
+	// The name of a program may start with a digit. The name of a provider may not, and neither one is a path.
+	for _, name := range []struct {
+		tool, executable string
+		want             bool
+	}{{"sevenzip", "7z", true}, {"7z", "7z", false}, {"sevenzip", "../7z", false}, {"sevenzip", "7z/x", false}, {"sevenzip", "..", false}, {"sevenzip", ".", false}, {"sevenzip", "-7z", false}, {"sevenzip", "", false}} {
+		b, p := setup()
+		b.Tool, b.Executable = name.tool, name.executable
+		if err := validate(w, b, p); (err == nil) != name.want {
+			t.Errorf("tool %q with program %q: %v", name.tool, name.executable, err)
+		}
+	}
 	// A plan can add an assertion to a selected job, with a valid ID.
 	b, p = setup()
 	p.Cases[0].Assertions = append(p.Cases[0].Assertions, Assertion{Job: "count", ID: "refusal", Args: []string{"check", "two.pdf", "--json"}, Expected: Outcome{Exit: 2, Code: "QPDF_INVALID_PDF"}})
@@ -131,10 +142,13 @@ func TestPreflight(t *testing.T) {
 	if safeLocal(b, p) == nil {
 		t.Fatal("accepted another program")
 	}
-	for name, want := range map[string]bool{"7z": true, "7zip-tool": true, "../7z": false, "7z/x": false, "-7z": false, "7Z": false, "": false} {
-		if programName.MatchString(name) != want {
-			t.Errorf("program name %q: want accepted = %v", name, want)
-		}
+	b.Executable = "../bin/sh"
+	if safeLocal(b, p) == nil {
+		t.Fatal("accepted a path as a program name")
+	}
+	b.Executable = "7z"
+	if err := safeLocal(b, p); err == nil || !strings.Contains(err.Error(), "not the trusted local 7z") {
+		t.Fatalf("7z must pass the name check and fail on the file: %v", err)
 	}
 }
 
