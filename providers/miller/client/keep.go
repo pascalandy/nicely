@@ -36,33 +36,73 @@ func (p plan) keepText(to string, own, verb []string) []string {
 	return append(verb, "then", "put", KeepText)
 }
 
-// separators gives the text between two fields in each format that writes a value without quotes.
-// The other formats of the list hold any text but a line break.
-var separators = map[string]string{"csvlite": ",", "dkvp": ",", "nidx": " ", "xtab": "", "pprint": "", "box": "", "markdown": ""}
+// limit names the texts that a format without quotes cannot hold in a value or in a field name.
+// Each one comes from a file that Miller could not read again, or read in another way (sources/miller-format-runs.txt).
+type limit struct {
+	values, names []string
+	// edges is true when the format drops a space at the start or the end of a value.
+	edges bool
+	// empty is true when the format drops an empty value.
+	empty bool
+}
+
+// between stands for the text between two fields, which --output-delimiter can change.
+const between = "between"
+
+// limits leaves out csv, json, jsonl, yaml and dkvpx, which hold any text.
+// The formats pprint, box and markdown are for people, so only a line break counts there.
+var limits = map[string]limit{
+	"csvlite":  {values: []string{between, "\n", "\r"}, names: []string{between, "\n", "\r"}},
+	"tsv":      {names: []string{"\t", "\n", "\r", `\`}},
+	"tsvlite":  {values: []string{between, "\n", "\r"}, names: []string{between, "\n", "\r"}},
+	"dkvp":     {values: []string{between, "\n", "\r"}, names: []string{between, "=", "\n", "\r"}},
+	"nidx":     {values: []string{between, "\t", "\n", "\r"}, empty: true},
+	"xtab":     {values: []string{"\n", "\r"}, names: []string{" ", "\n", "\r"}, edges: true},
+	"pprint":   {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
+	"box":      {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
+	"markdown": {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
+	"dcf":      {values: []string{"\n", "\r"}, names: []string{":", " ", "\n", "\r"}, edges: true},
+	"recutils": {names: []string{":", " ", "\n", "\r"}},
+	"asv":      {values: []string{"\x1f", "\x1e"}, names: []string{"\x1f", "\x1e"}},
+	"usv":      {values: []string{"\u241f", "\u241e"}, names: []string{"\u241f", "\u241e"}},
+}
+
+var betweenFields = map[string]string{"csvlite": ",", "tsvlite": "\t", "dkvp": ",", "nidx": " "}
 
 var separatorNames = map[string]string{"comma": ",", "semicolon": ";", "pipe": "|", "tab": "\t", "space": " ", "colon": ":"}
 
-// misfit gives a step that prints a line when a value would break the output, and tells if the format needs it.
+// literal writes a text as a string of the Miller language.
+var literal = strings.NewReplacer("\x1f", `\x1f`, "\x1e", `\x1e`, `\`, `\\`, `"`, `\"`, "\t", `\t`, "\n", `\n`, "\r", `\r`)
+
+// misfit gives a step that prints a line when a value or a name would break the output, and tells if the format needs it.
 func (p plan) misfit() (string, bool) {
-	separator, needed := separators[p.to]
+	limit, needed := limits[p.to]
 	if !needed || p.Verb.Aux {
 		return "", false
 	}
-	if own := p.Flags["output-delimiter"]; own != "" && separator != "" {
+	separator := betweenFields[p.to]
+	if own := p.Flags["output-delimiter"]; own != "" {
 		separator = own
 		if named, ok := separatorNames[own]; ok {
 			separator = named
 		}
 	}
-	tests := []string{`index(v . "", "\n") > 0`, `index(v . "", "\r") > 0`}
-	if separator != "" {
-		quoted := strings.NewReplacer(`\`, `\\`, `"`, `\"`, "\t", `\t`).Replace(separator)
-		tests = append(tests, `index(v . "", "`+quoted+`") > 0`)
-		if p.to == "nidx" {
-			tests = append(tests, `v . "" == ""`)
-		} else {
-			tests = append(tests, `index(k, "`+quoted+`") > 0`)
+	var tests []string
+	add := func(subject string, texts []string) {
+		for _, text := range texts {
+			if text == between {
+				text = separator
+			}
+			tests = append(tests, "index("+subject+`, "`+literal.Replace(text)+`") > 0`)
 		}
+	}
+	add(`v . ""`, limit.values)
+	add("k", limit.names)
+	if limit.edges {
+		tests = append(tests, `strlen(strip(v . "")) < strlen(v . "")`)
+	}
+	if limit.empty {
+		tests = append(tests, `v . "" == ""`)
 	}
 	return "for (k,v in $*) { if (" + strings.Join(tests, " || ") + ") { @bad = 1 } } end { if (is_present(@bad)) { emit @bad } }", true
 }
@@ -72,7 +112,8 @@ func (c Client) guarded(ctx context.Context, call provider.Call, p plan, stage, 
 	if err := os.WriteFile(stage, nil, 0o600); err != nil {
 		return err
 	}
-	args := append(p.args(p.to, nil), "then", "flatten", "then", "tee", "--o"+p.to, stage, "then", "put", "-q", misfit)
+	args := append(p.args(p.to, nil), "then", "flatten", "then", "tee")
+	args = append(append(args, formatOption("o", p.to)...), stage, "then", "put", "-q", misfit)
 	return c.fits(ctx, call, p, args)
 }
 

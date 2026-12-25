@@ -195,5 +195,14 @@ func (r Request) formats() (from, to string, err error) {
 // knownFormats lists the values of --from and --to. The manifest repeats them for ncly miller cat.
 var knownFormats = strings.Fields("csv csvlite tsv tsvlite json jsonl yaml dkvp dkvpx nidx xtab pprint box markdown dcf recutils asv usv")
 
+// formatOption selects a format for the main input or output, or for the verbs join, split and tee.
+// mlr knows dkvpx only in the long form.
+func formatOption(side, name string) []string {
+	if name == "dkvpx" {
+		return []string{"-" + side, name}
+	}
+	return []string{"--" + side + name}
+}
+
 // nested tells if a format can hold values inside values.
 func nested(format string) bool { return slices.Contains([]string{"json", "jsonl", "yaml"}, format) }

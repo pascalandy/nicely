@@ -44,7 +44,9 @@
     "comma.csv": "ayx2CjEsImEsYiIK",
     "twice.json": "eyJhIjoxLCJhIjoyfQo=",
     "half.json": "W3si",
-    "one-byte.txt": "YQ=="
+    "one-byte.txt": "YQ==",
+    "tab.csv": "YSxiCiJ4CXkiLDEK",
+    "name.csv": "IkZpcnN0IE5hbWUiLG4KQWRhLDEK"
   },
   "Cases": [
     {
@@ -6167,6 +6169,98 @@
             "Files": {
               "o.txt": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-tab-tsvlite",
+          "Args": [
+            "cat",
+            "tab.csv",
+            "--output",
+            "o.txt",
+            "--to",
+            "tsvlite",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_UNSUPPORTED_VALUE",
+            "Files": {
+              "o.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-name-xtab",
+          "Args": [
+            "cat",
+            "name.csv",
+            "--output",
+            "o.txt",
+            "--to",
+            "xtab",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_UNSUPPORTED_VALUE",
+            "Files": {
+              "o.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-name-pprint",
+          "Args": [
+            "cat",
+            "name.csv",
+            "--output",
+            "o.txt",
+            "--to",
+            "pprint",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "written": true
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "4669727374204e616d65206e0a4164612020202020202020310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-dkvpx",
+          "Args": [
+            "cat",
+            "comma.csv",
+            "--output",
+            "o.txt",
+            "--to",
+            "dkvpx",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "written": true
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "6b3d312c763d22612c62220a"
               }
             }
           }

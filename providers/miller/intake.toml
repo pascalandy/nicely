@@ -102,10 +102,10 @@ read = "the part Numbers that change in JSON"
 
 [[facts]]
 kind = "sourced"
-statement = "Formats without quotes: csvlite, dkvp, nidx, xtab, pprint and markdown write a separator or a line break of a value as it is, with exit 0"
-source = "sources/miller-review-runs.txt"
+statement = "Formats without quotes: mlr writes a separator or a line break of a value or a field name as it is, with exit 0. The lists in client/keep.go come from a round trip of each format with 20 texts"
+source = "sources/miller-format-runs.txt"
 revision = "6.25.0"
-read = "the part Values that a format writes without quotes"
+read = "the part Names that a format writes without quotes. The part about values is in sources/miller-review-runs.txt"
 
 [[facts]]
 kind = "sourced"
@@ -113,6 +113,13 @@ statement = "Repeated JSON keys: mlr keeps the last value, with exit 0"
 source = "sources/miller-review-runs.txt"
 revision = "6.25.0"
 read = "the part Repeated keys of JSON"
+
+[[facts]]
+kind = "sourced"
+statement = "The format dkvpx has no option such as --odkvpx. mlr, tee, split and join know it as -i dkvpx and -o dkvpx"
+source = "sources/miller-format-runs.txt"
+revision = "6.25.0"
+read = "the part The format dkvpx"
 
 [[experiments]]
 command = "bash experiments.sh <empty folder>"

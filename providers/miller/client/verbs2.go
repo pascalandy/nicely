@@ -13,7 +13,7 @@ var verbsSecond = []Verb{
 	}},
 	{Name: "join", Flags: []string{
 		"left -f %s",
-		"left-format --i%s",
+		"left-format -",
 		"on -j %s",
 		"left-on -l %s",
 		"right-on -r %s",

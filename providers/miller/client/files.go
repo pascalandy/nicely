@@ -73,7 +73,7 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 		return res, drift(err.Error())
 	}
 	defer func() { _ = os.RemoveAll(private) }()
-	if _, err := c.answer(ctx, call, p, []string{"--o" + p.to, "--folder", private}); err != nil {
+	if _, err := c.answer(ctx, call, p, append(formatOption("o", p.to), "--folder", private)); err != nil {
 		return res, err
 	}
 	if err := res.collect(p, private, folder); err != nil {

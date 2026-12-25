@@ -76,8 +76,14 @@ func (c Client) prepare(ctx context.Context, call provider.Call, r Request) (pla
 	if p.from, p.to, err = r.formats(); err != nil {
 		return p, err
 	}
-	if left := r.Flags["left"]; left != "" && r.Flags["left-format"] == "" && format(left) != "" {
-		p.words.verb = append(p.words.verb, "--i"+format(left))
+	if left := r.Flags["left"]; left != "" {
+		name := r.Flags["left-format"]
+		if name == "" {
+			name = format(left)
+		}
+		if name != "" {
+			p.words.verb = append(p.words.verb, formatOption("i", name)...)
+		}
 	}
 	if c := r.Flags["decompress"]; c != "" {
 		p.words.main = append(p.words.main, compressions[c].option)
@@ -129,7 +135,7 @@ func (p plan) args(to string, own []string) []string {
 		}
 		return append(args, fileArg(p.Inputs[0]))
 	}
-	args := append([]string{"--norc", "-M", "--no-shell", "-x", "--i" + p.from, "--o" + to}, p.words.main...)
+	args := slices.Concat([]string{"--norc", "-M", "--no-shell", "-x"}, formatOption("i", p.from), formatOption("o", to), p.words.main)
 	if len(p.Inputs) == 0 {
 		args = append(args, "-n")
 	}

@@ -1,0 +1,186 @@
+# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the second review, in a folder of disposable files. Each block has the command, its output and its exit.
+
+## More messages
+
+$ cat i.csv
+a,b
+1,"x,y"
+
+$ mlr --icsv --ojsonl filter filter\ true i.csv
+mlr: filter expressions must not also contain the "filter" keyword
+[exit 1]
+
+$ mlr --icsv --ojsonl put unset\ 3 i.csv
+mlr: int_literal is not valid for unset statement
+[exit 1]
+
+## Names that a format writes without quotes
+
+$ cat k.csv
+"a,b",c
+1,2
+
+$ mlr --icsv --ocsvlite cat k.csv
+a,b,c
+1,2
+[exit 0]
+
+$ mlr --icsv --odkvp cat k.csv
+a,b=1,c=2
+[exit 0]
+
+$ cat k.csv
+"a=b",c
+1,2
+
+$ mlr --icsv --odkvp cat k.csv
+a=b=1,c=2
+[exit 0]
+
+$ cat k.csv
+"a b",c
+1,2
+
+$ mlr --icsv --oxtab cat k.csv
+a b 1
+c   2
+[exit 0]
+
+$ mlr --icsv --opprint cat k.csv
+a b c
+1   2
+[exit 0]
+
+$ mlr --icsv --onidx cat k.csv
+1 2
+[exit 0]
+
+$ cat k.csv
+"a:b",c
+1,2
+
+$ mlr --icsv --odcf cat k.csv
+a:b: 1
+c: 2
+
+[exit 0]
+
+$ mlr --icsv --orecutils cat k.csv
+a:b: 1
+c: 2
+
+[exit 0]
+
+$ cat k.csv
+"a
+b",c
+1,2
+
+$ mlr --icsv --ocsvlite cat k.csv
+a
+b,c
+1,2
+[exit 0]
+
+$ mlr --icsv --otsvlite cat k.csv
+a
+b	c
+1	2
+[exit 0]
+
+$ mlr --icsv --odkvp cat k.csv
+a
+b=1,c=2
+[exit 0]
+
+$ mlr --icsv --oxtab cat k.csv
+a
+b 1
+c  2
+[exit 0]
+
+$ mlr --icsv --opprint cat k.csv
+a
+b c
+1  2
+[exit 0]
+
+$ mlr --icsv --obox cat k.csv
+┌────┬───┐
+│ a
+b │ c │
+├────┼───┤
+│ 1  │ 2 │
+└────┴───┘
+[exit 0]
+
+$ mlr --icsv --omarkdown cat k.csv
+| a
+b | c |
+| --- | --- |
+| 1 | 2 |
+[exit 0]
+
+$ mlr --icsv --odcf cat k.csv
+a
+b: 1
+c: 2
+
+[exit 0]
+
+$ mlr --icsv --orecutils cat k.csv
+a
+b: 1
+c: 2
+
+[exit 0]
+
+$ cat k.csv
+a,b
+"x	y",1
+
+$ mlr --icsv --otsv cat k.csv
+a	b
+x\ty	1
+[exit 0]
+
+$ mlr --icsv --otsvlite cat k.csv
+a	b
+x	y	1
+[exit 0]
+
+$ cat k.csv
+a,b
+" x ",1
+
+$ mlr --icsv --oxtab cat k.csv
+a  x 
+b 1
+[exit 0]
+
+$ mlr --icsv --odcf cat k.csv
+a:  x 
+b: 1
+
+[exit 0]
+
+## The format dkvpx
+
+$ mlr --icsv --odkvpx cat i.csv
+mlr: option "--odkvpx" not recognized. Please run "mlr --help" for usage information.
+[exit 1]
+
+$ mlr --icsv -o dkvpx cat i.csv
+a=1,b="x,y"
+[exit 0]
+
+$ mlr --icsv --ojsonl tee -o dkvpx t.txt i.csv
+{"a": 1, "b": "x,y"}
+[exit 0]
+
+$ cat t.txt
+a=1,b="x,y"
+
+$ mlr -i dkvpx --ojsonl cat t.txt
+{"a": 1, "b": "x,y"}
+[exit 0]

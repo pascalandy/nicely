@@ -2,32 +2,72 @@ package client
 
 import (
 	"os"
-	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
 )
 
-// TestRulesHaveSources finds a saved message for each part of each pattern.
+// TestRulesHaveSources finds a message of a saved run for each part of each pattern. Commands and help texts do not count.
 func TestRulesHaveSources(t *testing.T) {
 	var saved strings.Builder
-	files, err := filepath.Glob("../sources/*-*.txt")
-	if err != nil || len(files) == 0 {
-		t.Fatal(files, err)
-	}
-	for _, file := range files {
-		text, err := os.ReadFile(file)
+	for _, name := range []string{"miller-experiments.txt", "miller-review-runs.txt", "miller-format-runs.txt"} {
+		text, err := os.ReadFile("../sources/" + name)
 		if err != nil {
 			t.Fatal(err)
 		}
-		saved.Write(text)
+		for line := range strings.Lines(string(text)) {
+			if !strings.HasPrefix(line, "$") && !strings.HasPrefix(line, "#") {
+				saved.WriteString(line)
+			}
+		}
 	}
 	for _, r := range rules {
-		pattern := strings.ReplaceAll(r.pattern, "(?:for|on)", "on")
+		pattern := strings.ReplaceAll(r.pattern, "is not valid (?:for|on)", "is not valid for|is not valid on")
 		for part := range strings.SplitSeq(pattern, "|") {
 			if !regexp.MustCompile("(?m)" + part).MatchString(saved.String()) {
 				t.Errorf("no saved run prints %q", part)
 			}
+		}
+	}
+}
+
+// TestMisfit names the texts that each format refuses.
+func TestMisfit(t *testing.T) {
+	for _, tc := range []struct {
+		to, delimiter string
+		want, not     []string
+	}{
+		{"csvlite", "", []string{`index(v . "", ",")`, `index(k, ",")`, `index(k, "\n")`}, []string{`"="`}},
+		{"csvlite", "semicolon", []string{`index(v . "", ";")`}, []string{`","`}},
+		{"tsvlite", "", []string{`index(v . "", "\t")`, `index(k, "\r")`}, nil},
+		{"tsv", "", []string{`index(k, "\t")`, `index(k, "\\")`}, []string{"index(v"}},
+		{"dkvp", "", []string{`index(k, "=")`}, []string{`index(v . "", "=")`}},
+		{"nidx", "", []string{`index(v . "", " ")`, `v . "" == ""`}, []string{"index(k"}},
+		{"xtab", "", []string{`index(k, " ")`, "strip"}, []string{`index(v . "", " ")`}},
+		{"pprint", "", []string{`index(k, "\n")`, `index(v . "", "\n")`}, []string{`" "`}},
+		{"dcf", "", []string{`index(k, ":")`}, nil},
+		{"usv", "", []string{"\u241f"}, nil},
+		{"asv", "", []string{`"\x1f"`}, nil},
+	} {
+		p := plan{Request: Request{Verb: Verb{Name: "cat"}, Flags: map[string]string{"output-delimiter": tc.delimiter}}, to: tc.to}
+		got, needed := p.misfit()
+		if !needed {
+			t.Errorf("%s: no step", tc.to)
+		}
+		for _, text := range tc.want {
+			if !strings.Contains(got, text) {
+				t.Errorf("%s: %s is not in %s", tc.to, text, got)
+			}
+		}
+		for _, text := range tc.not {
+			if strings.Contains(got, text) {
+				t.Errorf("%s: %s is in %s", tc.to, text, got)
+			}
+		}
+	}
+	for _, to := range []string{"csv", "json", "jsonl", "yaml", "dkvpx"} {
+		if _, needed := (plan{Request: Request{Verb: Verb{Name: "cat"}}, to: to}).misfit(); needed {
+			t.Errorf("%s holds any text", to)
 		}
 	}
 }

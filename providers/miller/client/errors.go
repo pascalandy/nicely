@@ -59,7 +59,7 @@ var rules = []rule{
 	{`(?m)^mlr: data error at `, CodeDataError, nil},
 	{`cannot parse DSL expression`, CodeInvalidExpression, language},
 	{`function name not found|invoked with \d+ argument|must not override a built-in`, CodeInvalidExpression, language},
-	{`expression did not evaluate|filter statement|couldn't assign variable|type-assertion failed`, CodeInvalidExpression, language},
+	{`expression did not evaluate|must not also contain the "filter" keyword|couldn't assign variable|type-assertion failed`, CodeInvalidExpression, language},
 	{`node types must be|is not valid (?:for|on)|has already been defined|subroutine name not found`, CodeInvalidExpression, language},
 	{`only valid within|blocks cannot refer to|blocks can only be`, CodeInvalidExpression, language},
 	{`header/data length mismatch`, CodeInvalidInput, nil},

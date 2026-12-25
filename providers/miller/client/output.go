@@ -85,7 +85,7 @@ func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage s
 		if err := os.WriteFile(stage, nil, 0o600); err != nil {
 			return err
 		}
-		if err := c.read(ctx, call, p, []string{"--o" + p.to, stage}, res); err != nil {
+		if err := c.read(ctx, call, p, append(formatOption("o", p.to), stage), res); err != nil {
 			return err
 		}
 	case needed:

@@ -38,6 +38,8 @@ func TestArguments(t *testing.T) {
 		{"put", nil, nil, []string{"-ab", "a.csv"}, start + "--icsv --ojsonl --from a.csv put -e  -ab"},
 		{"tee", flags{"output": "o.jsonl"}, nil, []string{"a.csv"}, "START put " + client.KeepText + " then tee --ojsonl"},
 		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee --ocsvlite"},
+		{"cat", flags{"to": "dkvpx", "output": "o"}, nil, []string{"a.csv"}, start + "--icsv -o dkvpx --from a.csv cat"},
+		{"join", flags{"left": "l.json", "left-format": "dkvpx", "on": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv join -f l.json -j a -i dkvpx"},
 		{"seqgen", flags{"stop": "3"}, nil, nil, start + "--icsv --ojsonl -n seqgen --stop 3"},
 		{"lecat", nil, nil, []string{"-a.csv"}, "lecat --mono ./-a.csv"},
 	} {

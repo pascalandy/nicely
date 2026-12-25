@@ -26,7 +26,8 @@ The extension of a file gives its format. Name another format with `--from` and 
 - Use `ncly miller lecat`, `hex`, `unhex`, and `termcvt` to look at bytes and repair line endings
 
 In a JSON or YAML result, a value such as `+14185551234` or `0xff` of a CSV file stays a text. Miller still computes with it as a number.
-The formats `csvlite`, `dkvp`, `nidx`, `xtab`, `pprint`, `box`, and `markdown` have no quotes. A value with their separator or a line break is refused.
+Some formats have no quotes: `csvlite`, `tsvlite`, `dkvp`, `nidx`, `xtab`, `dcf`, `recutils`, `asv`, and `usv`. A value or a field name that such a format cannot hold is refused.
+The formats `pprint`, `box`, and `markdown` are for people. They refuse a line break, but a space can make them unreadable for a program.
 A JSON file where one map holds a key twice is refused.
 
 `ncly describe miller` lists every verb. To apply several verbs, write a file and give it to the next command.
