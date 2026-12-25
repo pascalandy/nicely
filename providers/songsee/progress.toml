@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "dce511ae0235dc4a2ceebe0b589337da783ff3cffc7a64e7e2f765e129958e59"
+selection_sha256 = "d9c83ed2878f68a692ee8736a4b1d5497d77b3561f1fb15d4e62c6d65d7757f3"
 
 [[jobs]]
 id = "spectrogram"
@@ -10,10 +10,8 @@ flags = ["--viz", "spectrogram", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:21"
 
 [[jobs]]
 id = "mel"
@@ -22,10 +20,8 @@ flags = ["--viz", "mel", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:56"
 
 [[jobs]]
 id = "chroma"
@@ -34,10 +30,8 @@ flags = ["--viz", "chroma", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:91"
 
 [[jobs]]
 id = "hpss"
@@ -46,10 +40,8 @@ flags = ["--viz", "hpss", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:126"
 
 [[jobs]]
 id = "selfsim"
@@ -58,10 +50,8 @@ flags = ["--viz", "selfsim", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:161"
 
 [[jobs]]
 id = "loudness"
@@ -70,10 +60,8 @@ flags = ["--viz", "loudness", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:196"
 
 [[jobs]]
 id = "tempogram"
@@ -82,10 +70,8 @@ flags = ["--viz", "tempogram", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:231"
 
 [[jobs]]
 id = "mfcc"
@@ -94,10 +80,8 @@ flags = ["--viz", "mfcc", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:266"
 
 [[jobs]]
 id = "flux"
@@ -106,10 +90,8 @@ flags = ["--viz", "flux", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:301"
 
 [[jobs]]
 id = "grid"
@@ -118,10 +100,8 @@ flags = ["--viz", "mel,chroma", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.6"
-evidence = "providers/songsee/live.json:336"
 
 [[jobs]]
 id = "show-help"
@@ -138,14 +118,6 @@ status = "out-of-scope"
 reason = "tool-upkeep"
 
 [[jobs]]
-id = "draw-other-format"
-source = "songsee"
-flags = ["--ffmpeg"]
-status = "out-of-scope"
-reason = "excluded-by-human"
-quote = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
-
-[[jobs]]
 id = "draw-to-stdout"
 source = "songsee"
 flags = ["-o", "-"]
@@ -158,3 +130,10 @@ source = "songsee -"
 flags = []
 status = "out-of-scope"
 reason = "duplicate"
+
+[[jobs]]
+id = "draw-other-format"
+source = "songsee"
+flags = ["--ffmpeg"]
+class = "command"
+status = "missing"

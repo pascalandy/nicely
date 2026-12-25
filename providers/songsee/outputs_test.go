@@ -81,7 +81,8 @@ func TestPaths(t *testing.T) {
 func TestCompetingWriter(t *testing.T) {
 	dir := t.TempDir()
 	input, output := writeFile(t, filepath.Join(t.TempDir(), "a.wav"), "sound"), filepath.Join(dir, "x.png")
-	tool(t, `if [ $kind = png ]; then echo other > '`+output+`.new'; /bin/mv -f '`+output+`.new' '`+output+`'; fi`)
+	// The other program writes while songsee counts the samples, before the drawing starts.
+	tool(t, `if [ $kind = probe ]; then echo other > '`+output+`.new'; /bin/mv -f '`+output+`.new' '`+output+`'; fi`)
 	if v, _ := run(t, newCall(t, nil, input, output)); v.Lead != contract.ConfirmationRequired || v.Exit != contract.ExitUsage {
 		t.Errorf("new output: %+v", v)
 	}

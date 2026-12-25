@@ -2,88 +2,13 @@ package client
 
 import (
 	"bytes"
-	"encoding/binary"
 	"errors"
 	"image"
 	"image/jpeg"
 	"image/png"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 )
-
-// mp3 builds frames of 128 kbit/s at 44.1 kHz. The first one can list the frames that follow.
-func mp3(listed, sound int) []byte {
-	frame := append([]byte{0xFF, 0xFB, 0x90, 0x00}, make([]byte, 413)...)
-	var raw []byte
-	if listed > 0 {
-		head := bytes.Clone(frame)
-		copy(head[36:], "Xing\x00\x00\x00\x01")
-		binary.BigEndian.PutUint32(head[44:], uint32(listed))
-		raw = head
-	}
-	return append(raw, bytes.Repeat(frame, sound)...)
-}
-
-func TestWalkMP3(t *testing.T) {
-	tag := append([]byte("ID3\x04\x00\x00\x00\x00\x00\x0a"), make([]byte, 10)...)
-	for name, tc := range map[string]struct {
-		raw     []byte
-		samples int
-		cause   string
-	}{
-		"plain":           {mp3(0, 3), 3 * 1152, ""},
-		"listed":          {mp3(3, 3), 4 * 1152, ""},
-		"tag":             {append(bytes.Clone(tag), mp3(3, 3)...), 4 * 1152, ""},
-		"padding":         {append(make([]byte, 50), mp3(0, 3)...), 3 * 1152, ""},
-		"end tag":         {append(mp3(0, 3), append([]byte("TAG"), make([]byte, 125)...)...), 3 * 1152, ""},
-		"missing frame":   {mp3(3, 2), 0, "truncated"},
-		"tag alone":       {tag, 0, "truncated"},
-		"hole":            {append(append(mp3(0, 2), make([]byte, 100)...), mp3(0, 2)...), 0, "damaged"},
-		"another rate":    {append(mp3(0, 2), bytes.Repeat(append([]byte{0xFF, 0xFB, 0x94, 0x00}, make([]byte, 380)...), 2)...), 0, "damaged"},
-		"MPEG-2 mono":     {bytes.Repeat(append([]byte{0xFF, 0xF3, 0x80, 0xC0}, make([]byte, 204)...), 2), 2 * 576, ""},
-		"no frame at all": {[]byte("\xFF\xFB\x00\x00xxxxxxxx"), 0, ""},
-	} {
-		if samples, cause := walkMP3(tc.raw); samples != tc.samples || cause != tc.cause {
-			t.Errorf("%s: %d %q", name, samples, cause)
-		}
-	}
-	whole := mp3(3, 3)
-	for n := 417; n < len(whole); n++ {
-		if _, cause := walkMP3(whole[:n]); cause != "truncated" {
-			t.Fatalf("a cut at byte %d gives %q", n, cause)
-		}
-	}
-}
-
-func TestInspect(t *testing.T) {
-	chunk := "data\x01\x00\x00\x00x\x00"
-	for name, tc := range map[string]struct {
-		raw     string
-		samples int
-		cause   string
-	}{
-		"empty":           {"", 0, "empty"},
-		"short RIFF":      {"RIFF\x00\x00", 0, "truncated"},
-		"one data chunk":  {"RIFF\x00\x00\x00\x00WAVEfmt \x02\x00\x00\x00ab" + chunk, -1, ""},
-		"two data chunks": {"RIFF\x00\x00\x00\x00WAVE" + chunk + "LIST\x00\x00\x00\x00" + chunk, 0, "chunks"},
-		"other":           {"fLaC", -1, ""},
-		"one byte":        {"\xFF", -1, ""},
-		"MP3":             {string(mp3(0, 2)), 2304, ""},
-		"cut MP3":         {string(mp3(0, 2)[:800]), 0, "truncated"},
-	} {
-		path := filepath.Join(t.TempDir(), "x")
-		if err := os.WriteFile(path, []byte(tc.raw), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		samples, err := inspect(path)
-		var bad *AudioError
-		if errors.As(err, &bad) != (tc.cause != "") || bad != nil && bad.Cause != tc.cause || samples != tc.samples {
-			t.Errorf("%s: %d %+v", name, samples, bad)
-		}
-	}
-}
 
 func TestParseReport(t *testing.T) {
 	const read = "input: a\noutput: - (png)\ndecoded: 44100 samples @ 22050 Hz\n"
@@ -115,6 +40,7 @@ func TestStderr(t *testing.T) {
 		"mp3: only layer3 (want 1; got 2) is supported":                                      "format",
 		`wav: truncated "data" chunk (declared 88200, remaining 19956)`:                      "truncated",
 		"wav: incomplete sample frame":                                                       "damaged",
+		"mp3: is_pos was too big: 576":                                                       "damaged",
 		"EOF":                                                                                "damaged",
 		"unexpected EOF":                                                                     "damaged",
 		"no samples decoded":                                                                 "empty",

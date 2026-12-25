@@ -30,14 +30,14 @@ read = "Exit codes of docs/cli.md, and the calls under files"
 
 [[facts]]
 kind = "sourced"
-statement = "mp3: MPEG version 2.5 is not supported, and mp3: only layer3 is supported, are the other two format errors of the MP3 decoder"
+statement = "mp3: MPEG version 2.5 is not supported, and mp3: only layer3 is supported, are the other two format errors of the MP3 decoder. Its other messages that start with mp3: name damaged sound data, such as 'mp3: is_pos was too big: 576'"
 source = "internal/frame/frame.go of github.com/hajimehoshi/go-mp3, the decoder that songsee 0.1.6 builds in"
 revision = "v0.3.4"
 read = "the function Read"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: songsee exits 0 for an MP3 that is cut or damaged inside, and draws what is left. It also draws only the last data chunk of a WAV file, and draws NaN samples. The provider walks the MP3 frames and the WAV chunks, compares the number of samples, and refuses each such file"
+statement = "Gap exit-lies: songsee exits 0 for an MP3 that is cut or damaged inside, and draws what is left. It also draws only the last data chunk of a WAV file, and draws NaN samples. It believes each size of a WAV file, also when more data follows. The provider walks the MP3 frames and the WAV chunks, compares the sizes and the number of samples, and refuses each such file"
 source = "sources/songsee-experiments.txt"
 revision = "0.1.6"
 read = "the calls with cut.mp3, mid.mp3, twodata.wav, and nan.wav"

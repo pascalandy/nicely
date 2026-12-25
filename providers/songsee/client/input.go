@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"encoding/binary"
 	"io"
 	"os"
@@ -16,45 +17,58 @@ func inspect(path string) (int, error) {
 	defer func() { _ = f.Close() }()
 	head := make([]byte, 12)
 	n, err := io.ReadFull(f, head)
-	if n == 0 {
-		return 0, &AudioError{path, "empty"}
-	}
+	cause, samples := "", -1
 	switch {
+	case n == 0:
+		cause = "empty"
 	case string(head[:4]) == "RIFF" && err != nil:
-		return 0, &AudioError{path, "truncated"}
-	case string(head[:4]) == "RIFF":
-		// songsee draws only the last data chunk.
-		if string(head[8:]) == "WAVE" && dataChunks(f) > 1 {
-			return 0, &AudioError{path, "chunks"}
+		cause = "truncated"
+	case string(head[:4]) == "RIFF" && string(head[8:]) == "WAVE":
+		info, err := f.Stat()
+		if err != nil {
+			return 0, usage("input", "%s", err)
 		}
+		cause = walkWAV(f, int64(binary.LittleEndian.Uint32(head[4:]))+8, info.Size())
 	case string(head[:3]) == "ID3" || head[0] == 0xFF && head[1]&0xE6 == 0xE2:
 		raw, err := os.ReadFile(path)
 		if err != nil {
 			return 0, usage("input", "%s", err)
 		}
-		samples, cause := walkMP3(raw)
-		if cause != "" {
-			return 0, &AudioError{path, cause}
-		}
-		return samples, nil
+		samples, cause = walkMP3(raw)
 	}
-	return -1, nil
+	if cause != "" {
+		return 0, &AudioError{path, cause}
+	}
+	return samples, nil
 }
 
-// dataChunks counts the data chunks after the RIFF header.
-func dataChunks(f io.ReaderAt) int {
-	count, at := 0, int64(12)
-	for {
+// walkWAV checks that the chunks fill the file. songsee draws only the last data chunk, and believes each size.
+func walkWAV(f io.ReaderAt, declared, size int64) string {
+	switch {
+	case declared > size:
+		return "truncated"
+	case declared < size:
+		return "damaged"
+	}
+	count := 0
+	for at := int64(12); at < size; {
 		var head [8]byte
 		if _, err := f.ReadAt(head[:], at); err != nil {
-			return count
+			return "truncated"
+		}
+		length := int64(binary.LittleEndian.Uint32(head[4:]))
+		if at += 8 + length; at > size {
+			return "truncated"
 		}
 		if string(head[:4]) == "data" {
 			count++
 		}
-		size := int64(binary.LittleEndian.Uint32(head[4:]))
-		at += 8 + size + size%2
+		at += length % 2
 	}
+	if count > 1 {
+		return "chunks"
+	}
+	return ""
 }
 
 // frame describes one MP3 frame. Size 0 marks bytes that are no frame of MPEG-1 or MPEG-2 Layer III.
@@ -86,78 +100,79 @@ func parseFrame(b []byte) frame {
 }
 
 // walkMP3 counts the samples of every frame. The cause names a cut or a gap, which songsee passes over in silence.
-// Without any frame it returns 0 samples, and songsee then names the problem.
+// For a first frame of another kind it returns 0 samples, and songsee then names the problem.
 func walkMP3(b []byte) (samples int, cause string) {
-	at := 0
 	if len(b) >= 10 && string(b[:3]) == "ID3" {
-		at = 10 + int(b[6])<<21 + int(b[7])<<14 + int(b[8])<<7 + int(b[9])
-		if at >= len(b) {
-			return 0, "truncated"
-		}
-	}
-	if parseFrame(b[at:]).size == 0 {
-		next := nextFrame(b[at:], 0)
-		if next < 0 {
-			return 0, ""
-		}
-		at += next
-	}
-	first := parseFrame(b[at:])
-	frames, listed := 0, 0
-	for at < len(b) {
-		f := parseFrame(b[at:])
-		if f.size == 0 {
-			rest := b[at:]
-			switch {
-			case len(rest) < 4 && rest[0] == 0xFF:
-				return 0, "truncated"
-			case nextFrame(rest, first.rate) >= 0:
-				return 0, "damaged"
-			}
-			break // a tag or other data ends the file
-		}
-		if f.rate != first.rate {
+		if (b[6]|b[7]|b[8]|b[9])&0x80 != 0 {
 			return 0, "damaged"
 		}
-		if at+f.size > len(b) {
+		size := 10 + int(b[6])<<21 + int(b[7])<<14 + int(b[8])<<7 + int(b[9])
+		if b[5]&0x10 != 0 {
+			size += 10
+		}
+		b = bytes.TrimLeft(b[min(size, len(b)):], "\x00")
+	}
+	b = trimTags(b)
+	if len(b) < 4 {
+		return 0, "truncated"
+	}
+	first := parseFrame(b)
+	if first.size == 0 && b[0] == 0xFF && b[1]&0xE0 == 0xE0 {
+		return 0, ""
+	}
+	listed := listedFrames(b[:min(first.size, len(b))], 4+first.side)
+	frames := 0
+	for ; len(b) > 0; frames++ {
+		f := parseFrame(b)
+		switch {
+		case f.size == 0 && len(bytes.TrimLeft(b, "\x00")) == 0:
+			b = nil
+			frames--
+			continue
+		case len(b) < 4 && b[0] == 0xFF || f.size > len(b):
 			return 0, "truncated"
+		case f.size == 0 || f.rate != first.rate:
+			return 0, "damaged"
 		}
-		if frames == 0 {
-			listed = listedFrames(b[at:at+f.size], 4+f.side)
-		}
-		frames++
 		samples += f.samples
-		at += f.size
+		b = b[f.size:]
 	}
 	// The first frame then holds this count instead of sound.
-	if listed > frames-1 {
+	switch {
+	case listed > frames-1:
 		return 0, "truncated"
+	case listed >= 0 && listed < frames-1:
+		return 0, "damaged"
 	}
 	return samples, ""
 }
 
-// nextFrame finds the next two frames in a row, or the last frame. Rate 0 accepts any sample rate.
-func nextFrame(b []byte, rate int) int {
-	for i := range b {
-		f := parseFrame(b[i:])
-		if f.size == 0 || rate != 0 && f.rate != rate {
-			continue
-		}
-		end := i + f.size
-		if end == len(b) || end < len(b) && parseFrame(b[end:]).rate == f.rate {
-			return i
-		}
+// trimTags removes the ID3v1 and APE tags after the audio.
+func trimTags(b []byte) []byte {
+	if n := len(b); n >= 128 && string(b[n-128:n-125]) == "TAG" {
+		b = b[:n-128]
 	}
-	return -1
+	if n := len(b); n >= 32 && string(b[n-32:n-24]) == "APETAGEX" {
+		size := int(binary.LittleEndian.Uint32(b[n-20:]))
+		if b[n-9]&0x80 != 0 {
+			size += 32
+		}
+		b = b[:n-min(size, n)]
+	}
+	return b
 }
 
-// listedFrames reads the number of sound frames of a Xing or Info header, or 0.
+// listedFrames reads the number of sound frames of a Xing or Info header, or -1 without one.
+// The two bytes of a CRC move the header.
 func listedFrames(b []byte, at int) int {
+	if len(b) > 1 && b[1]&1 == 0 {
+		at += 2
+	}
 	if len(b) < at+12 {
-		return 0
+		return -1
 	}
 	if name := string(b[at : at+4]); name != "Xing" && name != "Info" || b[at+7]&1 == 0 {
-		return 0
+		return -1
 	}
 	return int(binary.BigEndian.Uint32(b[at+8:]))
 }

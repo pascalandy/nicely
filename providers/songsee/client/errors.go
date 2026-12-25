@@ -60,6 +60,7 @@ var audioErrors = []struct{ start, cause string }{
 	{"mp3: only layer3 ", ""},
 	{"wav: truncated ", "truncated"},
 	{"wav: ", "damaged"},
+	{"mp3: ", "damaged"},
 	{"EOF", "damaged"},
 	{"unexpected EOF", "damaged"},
 	{"no samples decoded", "empty"},

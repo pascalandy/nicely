@@ -122,47 +122,49 @@ func (c Client) measure(ctx context.Context, call provider.Call, input string) (
 	return a, err
 }
 
+// image checks the audio, draws it once, and checks the image.
+func (c Client) image(ctx context.Context, call provider.Call, input string, s settings) (Result, []byte, error) {
+	if _, problem := wrap.Check(ctx, call, c.program(nil, input)); problem != nil {
+		return Result{}, nil, &WrapError{*problem}
+	}
+	source, err := c.measure(ctx, call, input)
+	if err != nil {
+		return Result{}, nil, err
+	}
+	drawn, err := s.fit(source)
+	if err != nil {
+		return Result{}, nil, err
+	}
+	raw, a, err := c.run(ctx, call, s.args, input)
+	if err != nil {
+		return Result{}, nil, err
+	}
+	if a != (audio{source.samples, source.rate, drawn}) {
+		return Result{}, nil, errors.New("songsee read another part of the audio")
+	}
+	res := Result{Format: s.format, Layout: s.Layout, SampleRate: source.rate, Length: source.samples, Samples: drawn}
+	res.Brightness, res.Blank, err = checkImage(raw, s.format, s.Width, s.Height)
+	return res, raw, err
+}
+
 // Draw makes one image file. A dry run makes and checks the same image in memory.
 func (c Client) Draw(ctx context.Context, call provider.Call, r Request) (Result, error) {
 	s, err := r.prepare()
 	if err != nil {
 		return Result{}, err
 	}
-	if _, problem := wrap.Check(ctx, call, c.program(nil, r.Input)); problem != nil {
-		return Result{}, &WrapError{*problem}
-	}
-	source, err := c.measure(ctx, call, r.Input)
-	if err != nil {
-		return Result{}, err
-	}
-	drawn, err := s.fit(source)
-	if err != nil {
-		return Result{}, err
-	}
-	res := Result{Format: s.format, Layout: s.Layout, SampleRate: source.rate, Length: source.samples, Samples: drawn}
-	if _, err := os.Lstat(r.Output); err == nil {
-		res.Replaces = true
-	}
-	draw := func() ([]byte, error) {
-		raw, a, err := c.run(ctx, call, s.args, r.Input)
-		if err != nil {
-			return nil, err
-		}
-		if a != (audio{source.samples, source.rate, drawn}) {
-			return nil, errors.New("songsee read another part of the audio")
-		}
-		res.Brightness, res.Blank, err = checkImage(raw, s.format, s.Width, s.Height)
-		return raw, err
-	}
 	if r.DryRun {
-		_, err := draw()
+		_, missing := os.Lstat(r.Output)
+		res, _, err := c.image(ctx, call, r.Input, s)
+		res.Replaces = missing == nil
 		return res, err
 	}
 	// songsee runs inside Publish, which then sees every change of the output since its start.
+	var res Result
 	var raw []byte
-	res.Bytes, err = r.output().Publish(func(stage string) error {
+	size, err := r.output().Publish(func(stage string) error {
 		var err error
-		if raw, err = draw(); err != nil {
+		if res, raw, err = c.image(ctx, call, r.Input, s); err != nil {
 			return err
 		}
 		return os.WriteFile(stage, raw, 0o600)
@@ -173,5 +175,6 @@ func (c Client) Draw(ctx context.Context, call provider.Call, r Request) (Result
 		}
 		return err
 	})
+	res.Bytes = size
 	return res, mapOutput(r.Output, err)
 }

@@ -129,8 +129,6 @@ reason = "tool-upkeep"
 id = "draw-other-format"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
 
 [[jobs]]
 id = "draw-to-stdout"
@@ -423,7 +421,7 @@ source_id = "songsee-docs"
 kind = "operation"
 source = "songsee"
 flags = ["--ffmpeg"]
-target = "exclusion"
+target = "result"
 job = "draw-other-format"
 
 [[coverage]]

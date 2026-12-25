@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "9dae3c867b9af6ef0a7c6b1fe88ec0c07445ff2c78e8556a522218ac24f2ca23"
+inventory_sha256 = "a6f211e51d8deb6f12554c80930a6ac000675985b32c537117452b51e92ec897"
 request = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
 
 [[waves]]

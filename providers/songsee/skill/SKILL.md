@@ -27,6 +27,6 @@ What to know before a call:
 - `drawn_seconds` is shorter than the requested duration when the audio ends first
 - Only `spectrogram`, `mel`, and `mfcc` have a frequency band. A band above half the sample rate is refused, because songsee alone would draw the whole spectrum
 - FLAC, OGG, M4A, and other formats are refused with `SONGSEE_FORMAT_UNSUPPORTED`. Convert them to WAV first, for example with ncly ffmpeg
-- A cut or damaged MP3 is refused, because songsee alone would draw the rest and report success. A cut between two frames shows only when the file lists its frames
+- A cut or damaged MP3 or WAV file is refused, because songsee alone can draw the rest and report success. A cut between two MP3 frames shows only when the file lists its frames
 - About 28 minutes at 44.1 kHz fit with the default analysis. For a longer file, raise `--hop`, or draw a part
 - An existing output needs `--force`, so run `--dry-run` first. It draws and checks the same image, but saves nothing
