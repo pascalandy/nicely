@@ -1,7 +1,9 @@
 package platform
 
 import (
+	"io/fs"
 	"os"
+	"syscall"
 
 	"golang.org/x/sys/unix"
 )
@@ -16,4 +18,12 @@ func flush(f *os.File) error {
 	}
 	_, err := unix.FcntlInt(f.Fd(), unix.F_FULLFSYNC, 0)
 	return err
+}
+
+// changeTime returns when the content or the metadata of a file last changed. No program can set it.
+func changeTime(info fs.FileInfo) syscall.Timespec {
+	if st, ok := info.Sys().(*syscall.Stat_t); ok {
+		return st.Ctimespec
+	}
+	return syscall.Timespec{}
 }
