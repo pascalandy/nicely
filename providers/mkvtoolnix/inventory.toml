@@ -1,0 +1,980 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mkvtoolnix"
+executable = "mkvmerge"
+public_name = "mkvtoolnix"
+version = "103.0"
+
+[[sources]]
+id = "mkvmerge-help"
+kind = "help"
+revision = "103.0"
+location = "sources/mkvmerge-help.txt"
+sha256 = "92e4cc4e304aecaf5e7d5eb3cadf524bc744f4105124808377860d09c116331e"
+items = [
+  "inspect",
+  "merge",
+  "merge-title",
+  "merge-webm",
+  "merge-default-language",
+  "merge-video-tracks",
+  "merge-audio-tracks",
+  "merge-subtitle-tracks",
+  "merge-track-order",
+  "merge-language",
+  "merge-track-name",
+  "merge-flag-default",
+  "merge-flag-enabled",
+  "merge-flag-forced",
+  "merge-flag-hearing-impaired",
+  "merge-flag-visual-impaired",
+  "merge-flag-text-descriptions",
+  "merge-flag-original",
+  "merge-flag-commentary",
+  "merge-sync",
+  "merge-default-duration",
+  "merge-timestamps",
+  "merge-compression",
+  "merge-cues",
+  "merge-track-tags",
+  "merge-display-dimensions",
+  "merge-aspect-ratio",
+  "merge-cropping",
+  "merge-stereo-mode",
+  "merge-audio-emphasis",
+  "merge-sub-charset",
+  "merge-chapters",
+  "merge-chapter-language",
+  "merge-chapter-every",
+  "merge-chapter-name",
+  "merge-global-tags",
+  "merge-attach",
+  "merge-drop-chapters",
+  "merge-drop-global-tags",
+  "merge-drop-track-tags",
+  "merge-drop-attachments",
+  "merge-stop-after-video",
+  "merge-no-date",
+  "merge-seed",
+  "append-mode",
+  "append-chapter-per-file",
+  "append-chapter-name",
+  "append-title",
+  "split",
+  "split-size",
+  "split-parts",
+  "split-link",
+  "types",
+  "languages",
+  "stereo-modes",
+  "audio-emphases",
+  "identify-text",
+  "show-version",
+]
+
+[[sources]]
+id = "mkvmerge-manual"
+kind = "manual"
+revision = "103.0"
+location = "sources/mkvmerge-manual.txt"
+sha256 = "60a945de80c1753fab57b26d14f69abf030e02ee8f18a713180c4db959462254"
+items = [
+  "append",
+  "join",
+  "split-at",
+  "split-parts-joined",
+  "split-frames",
+  "split-frame-parts",
+  "split-chapters",
+  "split-chapters-all",
+  "features",
+  "option-file",
+  "redirect-output",
+  "show-help",
+  "list-translations",
+  "list-hacks",
+]
+
+[[sources]]
+id = "mkvmerge-lists"
+kind = "help"
+revision = "103.0"
+location = "sources/mkvmerge-lists.txt"
+sha256 = "432ebd6377ec58d45065d386ef9d9d7e896899a1f5bfb1a493279cf0704ffcf2"
+items = []
+
+[[sources]]
+id = "mkvmerge-merge-runs"
+kind = "docs"
+revision = "103.0"
+location = "sources/mkvmerge-merge-runs.txt"
+sha256 = "181796b79f1d6f51a911de30d835e00ed418f71e2c6dfbfd816946b8897bfdeb"
+items = []
+
+[[sources]]
+id = "mkvmerge-option-runs"
+kind = "docs"
+revision = "103.0"
+location = "sources/mkvmerge-option-runs.txt"
+sha256 = "f112a9e3214b557bceadd01908e1fc39fed3a439dfc68f2f15f81045fe14f6ba"
+items = []
+
+[[sources]]
+id = "mkvmerge-split-runs"
+kind = "docs"
+revision = "103.0"
+location = "sources/mkvmerge-split-runs.txt"
+sha256 = "9a7697fc242cc5141c09808a14693df27b608d78cc3dd51d5dc6ddccab941636"
+items = []
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "types"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "languages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stereo-modes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "audio-emphases"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "features"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "identify-text"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "option-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "redirect-output"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-translations"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-hacks"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "inspect"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["-J"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "merge"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--output"]
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "merge-title"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--title"]
+target = "parameter"
+job = "merge"
+name = "title"
+assertion = "merge-title"
+
+[[coverage]]
+id = "merge-webm"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--webm"]
+target = "parameter"
+job = "merge"
+name = "webm"
+assertion = "merge-webm"
+
+[[coverage]]
+id = "merge-default-language"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--default-language"]
+target = "parameter"
+job = "merge"
+name = "default-language"
+assertion = "merge-default-language"
+
+[[coverage]]
+id = "merge-video-tracks"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--video-tracks"]
+target = "parameter"
+job = "merge"
+name = "video-tracks"
+assertion = "merge-video-tracks"
+
+[[coverage]]
+id = "merge-audio-tracks"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--audio-tracks"]
+target = "parameter"
+job = "merge"
+name = "audio-tracks"
+assertion = "merge-audio-tracks"
+
+[[coverage]]
+id = "merge-subtitle-tracks"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--subtitle-tracks"]
+target = "parameter"
+job = "merge"
+name = "subtitle-tracks"
+assertion = "merge-subtitle-tracks"
+
+[[coverage]]
+id = "merge-track-order"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--track-order"]
+target = "parameter"
+job = "merge"
+name = "track-order"
+assertion = "merge-track-order"
+
+[[coverage]]
+id = "merge-language"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--language"]
+target = "parameter"
+job = "merge"
+name = "language"
+assertion = "merge-language"
+
+[[coverage]]
+id = "merge-track-name"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--track-name"]
+target = "parameter"
+job = "merge"
+name = "track-name"
+assertion = "merge-track-name"
+
+[[coverage]]
+id = "merge-flag-default"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--default-track-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-default"
+assertion = "merge-flag-default"
+
+[[coverage]]
+id = "merge-flag-enabled"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--track-enabled-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-enabled"
+assertion = "merge-flag-enabled"
+
+[[coverage]]
+id = "merge-flag-forced"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--forced-display-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-forced"
+assertion = "merge-flag-forced"
+
+[[coverage]]
+id = "merge-flag-hearing-impaired"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--hearing-impaired-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-hearing-impaired"
+assertion = "merge-flag-hearing-impaired"
+
+[[coverage]]
+id = "merge-flag-visual-impaired"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--visual-impaired-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-visual-impaired"
+assertion = "merge-flag-visual-impaired"
+
+[[coverage]]
+id = "merge-flag-text-descriptions"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--text-descriptions-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-text-descriptions"
+assertion = "merge-flag-text-descriptions"
+
+[[coverage]]
+id = "merge-flag-original"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--original-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-original"
+assertion = "merge-flag-original"
+
+[[coverage]]
+id = "merge-flag-commentary"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--commentary-flag"]
+target = "parameter"
+job = "merge"
+name = "flag-commentary"
+assertion = "merge-flag-commentary"
+
+[[coverage]]
+id = "merge-sync"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--sync"]
+target = "parameter"
+job = "merge"
+name = "sync"
+assertion = "merge-sync"
+
+[[coverage]]
+id = "merge-default-duration"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--default-duration"]
+target = "parameter"
+job = "merge"
+name = "default-duration"
+assertion = "merge-default-duration"
+
+[[coverage]]
+id = "merge-timestamps"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--timestamps"]
+target = "parameter"
+job = "merge"
+name = "timestamps"
+assertion = "merge-timestamps"
+
+[[coverage]]
+id = "merge-compression"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--compression"]
+target = "parameter"
+job = "merge"
+name = "compression"
+assertion = "merge-compression"
+
+[[coverage]]
+id = "merge-cues"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--cues"]
+target = "parameter"
+job = "merge"
+name = "cues"
+assertion = "merge-cues"
+
+[[coverage]]
+id = "merge-track-tags"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--tags"]
+target = "parameter"
+job = "merge"
+name = "track-tags"
+assertion = "merge-track-tags"
+
+[[coverage]]
+id = "merge-display-dimensions"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--display-dimensions"]
+target = "parameter"
+job = "merge"
+name = "display-dimensions"
+assertion = "merge-display-dimensions"
+
+[[coverage]]
+id = "merge-aspect-ratio"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--aspect-ratio"]
+target = "parameter"
+job = "merge"
+name = "aspect-ratio"
+assertion = "merge-aspect-ratio"
+
+[[coverage]]
+id = "merge-cropping"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--cropping"]
+target = "parameter"
+job = "merge"
+name = "cropping"
+assertion = "merge-cropping"
+
+[[coverage]]
+id = "merge-stereo-mode"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--stereo-mode"]
+target = "parameter"
+job = "merge"
+name = "stereo-mode"
+assertion = "merge-stereo-mode"
+
+[[coverage]]
+id = "merge-audio-emphasis"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--audio-emphasis"]
+target = "parameter"
+job = "merge"
+name = "audio-emphasis"
+assertion = "merge-audio-emphasis"
+
+[[coverage]]
+id = "merge-sub-charset"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--sub-charset"]
+target = "parameter"
+job = "merge"
+name = "sub-charset"
+assertion = "merge-sub-charset"
+
+[[coverage]]
+id = "merge-chapters"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--chapters"]
+target = "parameter"
+job = "merge"
+name = "chapters"
+assertion = "merge-chapters"
+
+[[coverage]]
+id = "merge-chapter-language"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--chapter-language"]
+target = "parameter"
+job = "merge"
+name = "chapter-language"
+assertion = "merge-chapter-language"
+
+[[coverage]]
+id = "merge-chapter-every"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--generate-chapters"]
+target = "parameter"
+job = "merge"
+name = "chapter-every"
+assertion = "merge-chapter-every"
+
+[[coverage]]
+id = "merge-chapter-name"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--generate-chapters-name-template"]
+target = "parameter"
+job = "merge"
+name = "chapter-name"
+assertion = "merge-chapter-name"
+
+[[coverage]]
+id = "merge-global-tags"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--global-tags"]
+target = "parameter"
+job = "merge"
+name = "global-tags"
+assertion = "merge-global-tags"
+
+[[coverage]]
+id = "merge-attach"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--attach-file"]
+target = "parameter"
+job = "merge"
+name = "attach"
+assertion = "merge-attach"
+
+[[coverage]]
+id = "merge-drop-chapters"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--no-chapters"]
+target = "parameter"
+job = "merge"
+name = "drop-chapters"
+assertion = "merge-drop-chapters"
+
+[[coverage]]
+id = "merge-drop-global-tags"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--no-global-tags"]
+target = "parameter"
+job = "merge"
+name = "drop-global-tags"
+assertion = "merge-drop-global-tags"
+
+[[coverage]]
+id = "merge-drop-track-tags"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--no-track-tags"]
+target = "parameter"
+job = "merge"
+name = "drop-track-tags"
+assertion = "merge-drop-track-tags"
+
+[[coverage]]
+id = "merge-drop-attachments"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--no-attachments"]
+target = "parameter"
+job = "merge"
+name = "drop-attachments"
+assertion = "merge-drop-attachments"
+
+[[coverage]]
+id = "merge-stop-after-video"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--stop-after-video-ends"]
+target = "parameter"
+job = "merge"
+name = "stop-after-video"
+assertion = "merge-stop-after-video"
+
+[[coverage]]
+id = "merge-no-date"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--no-date"]
+target = "parameter"
+job = "merge"
+name = "no-date"
+assertion = "merge-no-date"
+
+[[coverage]]
+id = "merge-seed"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--deterministic"]
+target = "parameter"
+job = "merge"
+name = "seed"
+assertion = "merge-seed"
+
+[[coverage]]
+id = "append"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["+"]
+target = "result"
+job = "append"
+
+[[coverage]]
+id = "append-mode"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--append-mode", "+"]
+target = "parameter"
+job = "append"
+name = "append-mode"
+assertion = "append-mode"
+
+[[coverage]]
+id = "append-chapter-per-file"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--generate-chapters", "+"]
+target = "parameter"
+job = "append"
+name = "chapter-per-file"
+assertion = "append-chapter-per-file"
+
+[[coverage]]
+id = "append-chapter-name"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--generate-chapters-name-template", "+"]
+target = "parameter"
+job = "append"
+name = "chapter-name"
+assertion = "append-chapter-name"
+
+[[coverage]]
+id = "append-title"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--title", "+"]
+target = "parameter"
+job = "append"
+name = "title"
+assertion = "append-title"
+
+[[coverage]]
+id = "join"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["(", ")"]
+target = "result"
+job = "join"
+
+[[coverage]]
+id = "split"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--split"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "split-size"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "size"
+assertion = "split-size"
+
+[[coverage]]
+id = "split-at"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "at"
+assertion = "split-at"
+
+[[coverage]]
+id = "split-parts"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "parts"
+assertion = "split-parts"
+
+[[coverage]]
+id = "split-parts-joined"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "parts-joined"
+assertion = "split-parts-joined"
+
+[[coverage]]
+id = "split-frames"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "frames"
+assertion = "split-frames"
+
+[[coverage]]
+id = "split-frame-parts"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "frame-parts"
+assertion = "split-frame-parts"
+
+[[coverage]]
+id = "split-chapters"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "chapters"
+assertion = "split-chapters"
+
+[[coverage]]
+id = "split-chapters-all"
+source_id = "mkvmerge-manual"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--split"]
+target = "parameter"
+job = "split"
+name = "chapters-all"
+assertion = "split-chapters-all"
+
+[[coverage]]
+id = "split-link"
+source_id = "mkvmerge-help"
+kind = "flag"
+source = "mkvmerge"
+flags = ["--link"]
+target = "parameter"
+job = "split"
+name = "link"
+assertion = "split-link"
+
+[[coverage]]
+id = "types"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--list-types"]
+target = "result"
+job = "types"
+
+[[coverage]]
+id = "languages"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--list-languages"]
+target = "result"
+job = "languages"
+
+[[coverage]]
+id = "stereo-modes"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--list-stereo-modes"]
+target = "result"
+job = "stereo-modes"
+
+[[coverage]]
+id = "audio-emphases"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--list-audio-emphasis"]
+target = "result"
+job = "audio-emphases"
+
+[[coverage]]
+id = "features"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--capabilities"]
+target = "result"
+job = "features"
+
+[[coverage]]
+id = "identify-text"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--identify"]
+target = "exclusion"
+job = "identify-text"
+
+[[coverage]]
+id = "option-file"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["@options-file.json"]
+target = "exclusion"
+job = "option-file"
+
+[[coverage]]
+id = "redirect-output"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--redirect-output"]
+target = "exclusion"
+job = "redirect-output"
+
+[[coverage]]
+id = "show-help"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "mkvmerge-help"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "list-translations"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--ui-language", "list"]
+target = "exclusion"
+job = "list-translations"
+
+[[coverage]]
+id = "list-hacks"
+source_id = "mkvmerge-manual"
+kind = "operation"
+source = "mkvmerge"
+flags = ["--engage", "list"]
+target = "exclusion"
+job = "list-hacks"

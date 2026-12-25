@@ -1,0 +1,265 @@
+
+$ mkvmerge --command-line-charset UTF-8 -o u.mkv --title Café --track-name 0:Zoé é.ivf
+Error: The file '
+exit 2
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+jq: parse error: Unfinished string at EOF at line 14, column 19
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  locale::facet::_S_create_c_locale name not valid
+lab2.sh: line 7: 19611 Aborted                    (core dumped) LC_ALL=xx_YY.UTF-8 mkvmerge -q -o u2.mkv --title 'Café' 'é.ivf'
+jq: parse error: Unfinished string at EOF at line 14, column 19
+
+$ mkvmerge @o.json
+Error: The file '
+exit 2
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+
+$ mkvmerge --title @x -o at.mkv clip.ivf
+Error: The file 'x' could not be opened for reading: open file error.
+exit 2
+
+$ mkvmerge --title @@x -o at.mkv clip.ivf
+exit 0
+["@x",2900000000,["v:30:und:"]]
+== devnull
+
+$ mkvmerge --gui-mode -o /dev/null clip.ivf song.mp3
+#GUI#warning Updating the 'document type version' or 'document type read version' header fields failed. No 'EBML head' element was found.
+exit 1
+crw-rw-rw- 1 nobody nobody 1, 3 Dec 24 20:48 /dev/null
+
+$ mkvmerge --gui-mode -o /dev/full clip.ivf
+#GUI#error An exception occurred when writing the destination file. The drive may be full. Exception details: reading from/writing to the file error; No space left to write to
+exit 2
+== errors
+
+$ mkvmerge --gui-mode -o x.mkv note.txt
+#GUI#error The type of file 'note.txt' could not be recognized.
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv nope
+#GUI#error The file 'nope' could not be opened for reading: open file error.
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv --chapters note.txt clip.ivf
+#GUI#error Unknown chapter file format in 'note.txt'. It does not contain a supported chapter format.
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv --global-tags note.txt clip.ivf
+#GUI#error The XML tag file 'note.txt' contains an error at position 10: No document element found
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv --language 0:qqzz clip.ivf
+#GUI#error 'qqzz' is not a valid IETF BCP 47/RFC 5646 language tag in '--language 0:qqzz'. Additional information from the parser: Four-letter language codes are reserved for future use and not supported.
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv --language 7:fre clip.ivf
+#GUI#warning 'clip.ivf': A track with the ID 7 was requested but not found in the file. The corresponding option will be ignored.
+exit 1
+
+$ mkvmerge --gui-mode -o x.mkv -d 7 clip.ivf
+#GUI#warning 'clip.ivf': A track with the ID 7 was requested but not found in the file. The corresponding option will be ignored.
+exit 1
+
+$ mkvmerge --gui-mode -o x.mkv -D clip.ivf
+exit 0
+
+$ mkvmerge --gui-mode -w -o x.mkv song.mp3
+#GUI#error The codec type 'MPEG-1/2 Audio Layer II/III' cannot be used in a WebM compliant file.
+exit 2
+
+$ mkvmerge --gui-mode -o x.mkv clip.ivf +song.mp3
+No append mapping was given for the file no. 1 ('song.mp3'). A default mapping of 1:0:0:0 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+#GUI#error The track number 0 from the file 'song.mp3' cannot be appended to the track number 0 from the file 'clip.ivf'. The formats do not match.
+exit 2
+-rw-r--r-- 1 user user 4285 Dec 25 19:33 x.mkv
+== file tags
+
+$ mkvmerge --gui-mode -o ft.mkv --global-tags file-tags.xml clip.ivf
+exit 0
+2026-12-25 19:33:47g
+_STATISTICS_TAGSD
+BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES
+host-a
+== cut
+-- 60
+
+$ mkvmerge --gui-mode -o c.mkv cut.mkv
+exit 0
+[null,null,[]]
+[true,[],[],null]
+-- 300
+
+$ mkvmerge --gui-mode -o c.mkv cut.mkv
+exit 0
+[null,null,[]]
+[true,[],[],null]
+-- 1000
+
+$ mkvmerge --gui-mode -o c.mkv cut.mkv
+exit 0
+[null,null,[]]
+[true,[],[],null]
+-- 2500
+
+$ mkvmerge --gui-mode -o c.mkv cut.mkv
+exit 0
+[null,null,[]]
+[true,[],[],null]
+-- 4500
+
+$ mkvmerge --gui-mode -o c.mkv cut.mkv
+exit 0
+jq: parse error: Unfinished string at EOF at line 13, column 19
+jq: parse error: Unfinished string at EOF at line 12, column 19
+
+$ mkvmerge --gui-mode -o c.mkv cut.ivf
+exit 0
+[null,1600000000,["v:17:und:"]]
+
+$ mkvmerge --gui-mode -o c.mkv cut.wav
+exit 0
+[null,184748522,["a:5:und:"]]
+
+$ mkvmerge -o z.mkv clip.ivf + full.mkv
+#GUI#error The file no. 0 ('clip.ivf') does not contain a track with the ID 1, or that track is not to be copied. Therefore no track can be appended to it. The argument for '--append-to' was invalid.
+exit 2
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+
+$ mkvmerge -o z.mkv full.mkv + clip.ivf
+exit 0
+[5900000000,3,1,["v:60","a:42","s:2"]]
+
+$ mkvmerge -o /dev/null full.mkv + full.mkv
+#GUI#warning Updating the 'document type version' or 'document type read version' header fields failed. No 'EBML head' element was found.
+exit 1
+
+$ mkvmerge -o /dev/null --webm --attach-file dot.png --chapters chapters.txt clip.ivf
+Automatic MIME type recognition for 'dot.png': image/png
+#GUI#warning Updating the 'document type version' or 'document type read version' header fields failed. No 'EBML head' element was found.
+exit 1
+
+$ mkvmerge -o /dev/null full.mkv
+#GUI#warning Updating the 'document type version' or 'document type read version' header fields failed. No 'EBML head' element was found.
+exit 1
+
+$ mkvmerge -o z.mkv --sync 0:200 clip.ivf
+exit 0
+[2900000000,null,0,["v:30"]]
+
+$ mkvmerge -o z.mkv --sync 0:-200 clip.ivf
+exit 0
+[2700000000,null,0,["v:28"]]
+
+$ mkvmerge -o z.mkv --default-duration 0:25fps clip.ivf
+exit 0
+[1200000000,null,0,["v:30"]]
+
+$ mkvmerge -o z.mkv --timestamps 0:times.txt clip.ivf
+exit 0
+[6000000000,null,0,["v:30"]]
+
+$ mkvmerge -o z.mkv --timestamps 0:note.txt clip.ivf
+#GUI#error The timestamp file 'note.txt' contains an unsupported/unrecognized format line. The very first line must look like '# timestamp format v1'.
+exit 2
+
+$ mkvmerge -o z.mkv --timestamps 0:nope clip.ivf
+#GUI#error The timestamp file 'nope' could not be opened for reading.
+exit 2
+
+$ mkvmerge -o z.mkv --default-duration 0:x clip.ivf
+#GUI#error 'x' is not recognized as a valid number format or it doesn't contain a valid unit ('s', 'ms', 'us', 'ns', 'fps', 'p' or 'i') in '--default-duration 0:x'.
+exit 2
+
+$ mkvmerge -o z.mkv --default-duration 0:0fps clip.ivf
+terminate called after throwing an instance of 'boost::wrapexcept<std::overflow_error>'
+  what():  Division by zero.
+exit 134
+
+$ mkvmerge -o z.mkv --compression 0:zlib --language 0:fr --title a%db clip.ivf
+exit 0
+[2900000000,null,0,["v:30"]]
+
+$ mkvmerge -o z.mkv --generate-chapters interval:1s --chapters chapters.txt clip.ivf
+Using the track with the ID 0 from the file 'clip.ivf' as the reference for chapter generation.
+exit 0
+[{"num_entries":6}]
+
+$ mkvmerge -o z.mkv latin.srt
+#GUI#warning 'latin.srt' track 0: This text subtitle track contains invalid 8-bit characters outside valid multi-byte UTF-8 sequences. Please specify the correct encoding for this track.
+exit 1
+"6"
+
+$ mkvmerge -o z.mkv --sub-charset 0:ISO-8859-1 latin.srt
+exit 0
+"5"
+
+$ mkvmerge -o z.mkv --attach-file dot.png --attach-file dot.png full.mkv
+Automatic MIME type recognition for 'dot.png': image/png
+Automatic MIME type recognition for 'dot.png': image/png
+exit 0
+["dot.png","dot.png"]
+
+$ mkvmerge -o z.mkv --chapters file-tags.xml clip.ivf
+#GUI#error The XML chapter file 'file-tags.xml' contains an error: The root element must be <Chapters>.
+exit 2
+
+$ mkvmerge -o z.mkv --chapters fch.xml clip.ivf
+exit 0
+1
+
+$ mkvmerge -o z.mkv --global-tags ent.xml clip.ivf
+exit 0
+0
+
+$ mkvmerge -o z.mkv --global-tags str.xml clip.ivf
+exit 0
+@/etc/hostnameD{
+
+$ mkvmerge -o z.mkv --global-tags hex.xml clip.ivf
+exit 0
+1
+
+$ mkvmerge -o z.mkv nodata.wav
+exit 0
+{"properties":{"container_type":35,"is_providing_timestamps":false},"recognized":true,"supported":true,"type":"WAV"}
+
+$ mkvmerge -o z.mkv e.srt
+exit 0
+
+$ mkvmerge -o z.mkv --split parts-frames:5-2 clip.ivf
+#GUI#error Invalid end frame/field number for '--split' in '--split parts-frames:5-2' (current part: 5-2). The end number must be bigger than the start number.
+exit 2
+
+$ mkvmerge -o z.mkv --split duration:0s clip.ivf
+exit 0
+
+$ mkvmerge -o z.mkv --split frames:0 clip.ivf
+#GUI#error Invalid frame for '--split' in '--split frames:0'.
+exit 2
+
+$ mkvmerge -o z.mkv --split size:0 clip.ivf
+exit 0
+
+$ mkvmerge -o z.mkv --split timestamps:2s,1s clip.ivf
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+#GUI#splitting_before_timestamp 00:00:02.500000000
+Timestamp used in split decision: 00:00:02.500000000
+exit 0
+
+$ mkvmerge -o z.mkv -a 1 --track-order 0:1 -D -S full.mkv
+exit 0
+[1007997984,3,1,["a:42"]]
+
+$ mkvmerge -o z.mkv --chapters /etc/hostname:2 clip.ivf
+#GUI#error Could not open '/etc/hostname:2' for reading.
+exit 2
+.init
+.init_array
+["MPEG transport stream",{"container_type":22,"is_providing_timestamps":true},[{"codec":"MP3","id":0,"properties":{"audio_channels":1,"audio_sampling_frequency":48000,"number":257,"program_number":1,"stream_id":257},"type":"audio"}]]
+0000000   V   E   R   S   I   O   N   =   m   k   v   m   e   r   g   e
+0000020       v   1   0   3   .   0       (   '   T   h   e       D   a
+0000040   r   k   n   e   s   s   '   )       6   4   -   b   i   t  \n
+0000060   F   L   A   C  \n
+0000065

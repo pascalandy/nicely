@@ -1,0 +1,673 @@
+$ mkvmerge --list-types
+Supported file types:
+  Dolby Digital/Dolby Digital Plus (AC-3, E-AC-3) [ac3 eac3 eb3 ec3]
+  AAC (Advanced Audio Coding) [aac m4a mp4]
+  AVC/H.264 elementary streams [264 avc h264 x264]
+  AVI (Audio/Video Interleaved) [avi]
+  ALAC (Apple Lossless Audio Codec) [caf m4a mp4]
+  Dirac [drc]
+  Dolby TrueHD [mlp thd thd+ac3 truehd true-hd]
+  DTS/DTS-HD (Digital Theater System) [dts dtshd dts-hd dtsma]
+  FLAC (Free Lossless Audio Codec) [flac ogg]
+  FLV (Flash Video) [f4v flv]
+  HDMV TextST [textst]
+  HEVC/H.265 elementary streams [265 hevc h265 x265]
+  IVF (AV1, VP8, VP9) [ivf]
+  MP4 audio/video files [mp4 m4v]
+  MPEG-1/2 Audio Layer II/III elementary streams [mp2 mp3]
+  MPEG program streams [mpg mpeg m2v mpv evo evob vob]
+  MPEG transport streams [ts m2ts mts]
+  MPEG-1/2 video elementary streams [m1v m2v mpv]
+  MPLS Blu-ray playlist [mpls]
+  Matroska audio/video files [mk3d mka mks mkv]
+  PGS/SUP subtitles [sup]
+  QuickTime audio/video files [mov]
+  AV1 Open Bitstream Units stream [av1 obu]
+  Ogg/OGM audio/video files [ogg ogm ogv]
+  Opus (in Ogg) audio files [opus ogg]
+  RealMedia audio/video files [ra ram rm rmvb rv]
+  SRT text subtitles [srt]
+  SSA/ASS text subtitles [ass ssa]
+  TTA (The lossless True Audio codec) [tta]
+  USF text subtitles [usf xml]
+  VC-1 elementary streams [vc1]
+  VobButtons [btn]
+  VobSub subtitles [idx]
+  WAVE (uncompressed PCM audio) [wav]
+  WAVPACK v4 audio [wv]
+  WebM audio/video files [weba webm webma webmv]
+  WebVTT subtitles [vtt webvtt]
+exit 0
+$ mkvmerge --list-stereo-modes
+Number | Symbolic name                  | Description                               
+-------+--------------------------------+-------------------------------------------
+     0 | mono                           | mono                                      
+     1 | side_by_side_left_first        | side by side (left first)                 
+     2 | top_bottom_right_first         | top bottom (right first)                  
+     3 | top_bottom_left_first          | top bottom (left first)                   
+     4 | checkerboard_right_first       | checkerboard (right first)                
+     5 | checkerboard_left_first        | checkerboard (left first)                 
+     6 | row_interleaved_right_first    | row interleaved (right first)             
+     7 | row_interleaved_left_first     | row interleaved (left first)              
+     8 | column_interleaved_right_first | column interleaved (right first)          
+     9 | column_interleaved_left_first  | column interleaved (left first)           
+    10 | anaglyph_cyan_red              | anaglyph (cyan/red)                       
+    11 | side_by_side_right_first       | side by side (right first)                
+    12 | anaglyph_green_magenta         | anaglyph (green/magenta)                  
+    13 | both_eyes_laced_left_first     | both eyes laced in one block (left first) 
+    14 | both_eyes_laced_right_first    | both eyes laced in one block (right first)
+exit 0
+$ mkvmerge --list-audio-emphasis
+Number | Symbolic name     | Description                                  
+-------+-------------------+----------------------------------------------
+     0 | none              | no emphasis                                  
+     1 | cd_audio          | first order filter found in CD/DVD/MPEG audio
+     3 | ccit_j_17         | CCIT-J.17                                    
+     4 | fm_50             | FM radio in Europe                           
+     5 | fm_75             | FM radio in the USA                          
+    10 | phono_riaa        | phono filter (RIAA)                          
+    11 | phono_iec_n78     | phono filter (IEC N78)                       
+    12 | phono_teldec      | phono filter (Teldec)                        
+    13 | phono_emi         | phono filter (EMI)                           
+    14 | phono_columbia_lp | phono filter (Columbia LP)                   
+    15 | phono_london      | phono filter (London)                        
+    16 | phono_nartb       | phono filter (NARTB)                         
+exit 0
+$ mkvmerge --capabilities
+VERSION=mkvmerge v103.0 ('The Darkness') 64-bit
+FLAC
+exit 0
+$ mkvmerge --ui-language list
+Available translations:
+  en_US (English)
+  eu_ES (Basque)
+  be_BY (Belarusian)
+  bg_BG (Bulgarian)
+  ca_ES (Catalan)
+  zh_CN (Chinese (Simplified))
+  zh_SG (Chinese (Singapore & Malaysia))
+  zh_TW (Chinese (Traditional))
+  cs_CZ (Czech)
+  nl_NL (Dutch)
+  fr_FR (French)
+  de_DE (German)
+  hu_HU (Hungarian)
+  it_IT (Italian)
+  ja_JP (Japanese)
+  ko_KR (Korean)
+  lt_LT (Lithuanian)
+  nb_NO (Norwegian)
+  pl_PL (Polish)
+  pt_BR (Portuguese (Brazil))
+  pt_PT (Portuguese)
+  ro_RO (Romanian)
+  ru_RU (Russian)
+  es_ES (Spanish)
+  sr_RS (Serbian Cyrillic)
+  sr_RS@latin (Serbian Latin)
+  sv_SE (Swedish)
+  tr_TR (Turkish)
+  uk_UA (Ukrainian)
+exit 0
+$ mkvmerge --engage list
+Valid hacks are:
+  • space_after_chapters — Leave additional space (EbmlVoid) in the destination file after the chapters.
+  • no_chapters_in_meta_seek — Do not add an entry for the chapters in the meta seek element.
+  • no_meta_seek — Do not write meta seek elements at all.
+  • lacing_xiph — Force Xiph style lacing.
+  • lacing_ebml — Force EBML style lacing.
+  • native_mpeg4 — Analyze MPEG4 bitstreams, put each frame into one Matroska block, use proper timestamping (I P B B = 0 120 40 80), use V_MPEG4/ISO/... CodecIDs.
+  • no_variable_data — Use fixed values for the elements that change with each file otherwise (multiplexing date, segment UID, track UIDs etc.). Two files multiplexed with the same settings and this switch activated will be identical.
+  • force_passthrough_packetizer — Forces the Matroska reader to use the generic passthrough packetizer even for known and supported track types.
+  • write_headers_twice — Causes mkvmerge to write a second set of identical track headers near the end of the file (after all the clusters).
+  • allow_avc_in_vfw_mode — Allows storing AVC/H.264 video in Video-for-Windows compatibility mode, e.g. when it is read from an AVI.
+  • keep_bitstream_ar_info — This option does nothing and is only kept for backwards compatibility.
+  • no_simpleblocks — Disable the use of SimpleBlocks instead of BlockGroups.
+  • use_codec_state_only — Store changes in CodecPrivate data in CodecState elements instead of the frames. This is used for e.g. MPEG-1/-2 video tracks for storing the sequence headers.
+  • enable_timestamp_warning — Enables warnings for certain conditions where timestamps aren't monotonous in situations where they should be which could indicate either a problem with the file or a programming error.
+  • remove_bitstream_ar_info — Normally mkvmerge keeps aspect ratio information in MPEG4 video bitstreams and puts the information into the container. This option causes mkvmerge to remove the aspect ratio information from the bitstream.
+  • vobsub_subpic_stop_cmds — Causes mkvmerge to add 'stop display' commands to VobSub subtitle packets that do not contain a duration field.
+  • no_cue_duration — Causes mkvmerge not to write 'CueDuration' elements in the cues.
+  • no_cue_relative_position — Causes mkvmerge not to write 'CueRelativePosition' elements in the cues.
+  • no_delay_for_garbage_in_avi — Garbage at the start of audio tracks in AVI files is normally used for delaying that track. mkvmerge normally calculates the delay implied by its presence and offsets all of the track's timestamps by it. This option prevents that behavior.
+  • keep_last_chapter_in_mpls — Blu-ray discs often contain a chapter entry very close to the end of the movie. mkvmerge normally removes that last entry if it's timestamp is within five seconds of the total duration. Enabling this option causes mkvmerge to keep that last entry.
+  • keep_track_statistics_tags — Don't remove track statistics tags when reading Matroska files, no matter if new ones are created or not.
+  • all_i_slices_are_key_frames — Some AVC/H.264 tracks contain I slices but lack real key frames. This option forces mkvmerge to treat all of those I slices as key frames.
+  • append_and_split_flac — Enable appending and splitting FLAC tracks. The resulting tracks will be broken: the official FLAC tools will not be able to decode them and seeking will not work as expected.
+  • dont_normalize_parameter_sets — Normally the HEVC/H.265 code in mkvmerge and mkvextract normalizes parameter sets by prefixing all key frames with all currently active parameter sets and removes duplicates that might already be present. If this hack is enabled, the code will leave the parameter sets as they are.
+  • keep_whitespaces_in_text_subtitles — Normally spaces & tabs are removed from the beginning & the end of each line in text subtitles. If this hack is enabled, they won't be removed.
+  • always_write_block_add_ids — If enabled, the BlockAddID element will be written even if it's set to its default value of 1.
+  • keep_dolby_vision_layers_separate — Prevents mkvmerge from looking for Dolby Vision Enhancement Layers stored in a separate track & combining them with the track containing the Dolby Vision Base Layer.
+  • keep_bsid_9_10_in_ac3_codec_id — Causes mkvmerge to use the codec IDs A_AC3/BSID9 & A_AC3/BSID10 instead of A_AC3 for AC-3 tracks with BSIDs of 9 or 10 like older versions of mkvmerge did.
+  • cow — No help available.
+exit 0
+$ mkvmerge --list-languages (8783 rows; the first ones and two others)
+English language name                                      | ISO 639-3 code | ISO 639-2 code | ISO 639-1 code
+-----------------------------------------------------------+----------------+----------------+---------------
+'Are'are                                                   | alu            |                |               
+'Auhelawa                                                  | kud            |                |               
+A'ou                                                       | aou            |                |               
+A-Pucikwar                                                 | apq            |                |               
+French Sign Language                                       | fsl            |                |               
+French                                                     | fre            | fre            | fr            
+Reserved for local use                                     | qaa-qtz        | qaa-qtz        |               
+Reserved for local use: qaa                                | qaa            | qaa            |               
+Reserved for local use: qab                                | qab            | qab            |               
+Reserved for local use: qac                                | qac            | qac            |               
+Reserved for local use: qad                                | qad            | qad            |               
+Reserved for local use: qae                                | qae            | qae            |               
+Reserved for local use: qaf                                | qaf            | qaf            |               
+Reserved for local use: qag                                | qag            | qag            |               
+Reserved for local use: qah                                | qah            | qah            |               
+Reserved for local use: qai                                | qai            | qai            |               
+Reserved for local use: qaj                                | qaj            | qaj            |               
+Reserved for local use: qak                                | qak            | qak            |               
+Reserved for local use: qal                                | qal            | qal            |               
+Reserved for local use: qam                                | qam            | qam            |               
+Reserved for local use: qan                                | qan            | qan            |               
+Reserved for local use: qao                                | qao            | qao            |               
+Reserved for local use: qap                                | qap            | qap            |               
+Reserved for local use: qaq                                | qaq            | qaq            |               
+Reserved for local use: qar                                | qar            | qar            |               
+Reserved for local use: qas                                | qas            | qas            |               
+Reserved for local use: qat                                | qat            | qat            |               
+Reserved for local use: qau                                | qau            | qau            |               
+Reserved for local use: qav                                | qav            | qav            |               
+Reserved for local use: qaw                                | qaw            | qaw            |               
+Reserved for local use: qax                                | qax            | qax            |               
+Reserved for local use: qay                                | qay            | qay            |               
+Reserved for local use: qaz                                | qaz            | qaz            |               
+Reserved for local use: qba                                | qba            | qba            |               
+Reserved for local use: qbb                                | qbb            | qbb            |               
+Reserved for local use: qbc                                | qbc            | qbc            |               
+Reserved for local use: qbd                                | qbd            | qbd            |               
+Reserved for local use: qbe                                | qbe            | qbe            |               
+Reserved for local use: qbf                                | qbf            | qbf            |               
+Reserved for local use: qbg                                | qbg            | qbg            |               
+Reserved for local use: qbh                                | qbh            | qbh            |               
+Reserved for local use: qbi                                | qbi            | qbi            |               
+Reserved for local use: qbj                                | qbj            | qbj            |               
+Reserved for local use: qbk                                | qbk            | qbk            |               
+Reserved for local use: qbl                                | qbl            | qbl            |               
+Reserved for local use: qbm                                | qbm            | qbm            |               
+Reserved for local use: qbn                                | qbn            | qbn            |               
+Reserved for local use: qbo                                | qbo            | qbo            |               
+Reserved for local use: qbp                                | qbp            | qbp            |               
+Reserved for local use: qbq                                | qbq            | qbq            |               
+Reserved for local use: qbr                                | qbr            | qbr            |               
+Reserved for local use: qbs                                | qbs            | qbs            |               
+Reserved for local use: qbt                                | qbt            | qbt            |               
+Reserved for local use: qbu                                | qbu            | qbu            |               
+Reserved for local use: qbv                                | qbv            | qbv            |               
+Reserved for local use: qbw                                | qbw            | qbw            |               
+Reserved for local use: qbx                                | qbx            | qbx            |               
+Reserved for local use: qby                                | qby            | qby            |               
+Reserved for local use: qbz                                | qbz            | qbz            |               
+Reserved for local use: qca                                | qca            | qca            |               
+Reserved for local use: qcb                                | qcb            | qcb            |               
+Reserved for local use: qcc                                | qcc            | qcc            |               
+Reserved for local use: qcd                                | qcd            | qcd            |               
+Reserved for local use: qce                                | qce            | qce            |               
+Reserved for local use: qcf                                | qcf            | qcf            |               
+Reserved for local use: qcg                                | qcg            | qcg            |               
+Reserved for local use: qch                                | qch            | qch            |               
+Reserved for local use: qci                                | qci            | qci            |               
+Reserved for local use: qcj                                | qcj            | qcj            |               
+Reserved for local use: qck                                | qck            | qck            |               
+Reserved for local use: qcl                                | qcl            | qcl            |               
+Reserved for local use: qcm                                | qcm            | qcm            |               
+Reserved for local use: qcn                                | qcn            | qcn            |               
+Reserved for local use: qco                                | qco            | qco            |               
+Reserved for local use: qcp                                | qcp            | qcp            |               
+Reserved for local use: qcq                                | qcq            | qcq            |               
+Reserved for local use: qcr                                | qcr            | qcr            |               
+Reserved for local use: qcs                                | qcs            | qcs            |               
+Reserved for local use: qct                                | qct            | qct            |               
+Reserved for local use: qcu                                | qcu            | qcu            |               
+Reserved for local use: qcv                                | qcv            | qcv            |               
+Reserved for local use: qcw                                | qcw            | qcw            |               
+Reserved for local use: qcx                                | qcx            | qcx            |               
+Reserved for local use: qcy                                | qcy            | qcy            |               
+Reserved for local use: qcz                                | qcz            | qcz            |               
+Reserved for local use: qda                                | qda            | qda            |               
+Reserved for local use: qdb                                | qdb            | qdb            |               
+Reserved for local use: qdc                                | qdc            | qdc            |               
+Reserved for local use: qdd                                | qdd            | qdd            |               
+Reserved for local use: qde                                | qde            | qde            |               
+Reserved for local use: qdf                                | qdf            | qdf            |               
+Reserved for local use: qdg                                | qdg            | qdg            |               
+Reserved for local use: qdh                                | qdh            | qdh            |               
+Reserved for local use: qdi                                | qdi            | qdi            |               
+Reserved for local use: qdj                                | qdj            | qdj            |               
+Reserved for local use: qdk                                | qdk            | qdk            |               
+Reserved for local use: qdl                                | qdl            | qdl            |               
+Reserved for local use: qdm                                | qdm            | qdm            |               
+Reserved for local use: qdn                                | qdn            | qdn            |               
+Reserved for local use: qdo                                | qdo            | qdo            |               
+Reserved for local use: qdp                                | qdp            | qdp            |               
+Reserved for local use: qdq                                | qdq            | qdq            |               
+Reserved for local use: qdr                                | qdr            | qdr            |               
+Reserved for local use: qds                                | qds            | qds            |               
+Reserved for local use: qdt                                | qdt            | qdt            |               
+Reserved for local use: qdu                                | qdu            | qdu            |               
+Reserved for local use: qdv                                | qdv            | qdv            |               
+Reserved for local use: qdw                                | qdw            | qdw            |               
+Reserved for local use: qdx                                | qdx            | qdx            |               
+Reserved for local use: qdy                                | qdy            | qdy            |               
+Reserved for local use: qdz                                | qdz            | qdz            |               
+Reserved for local use: qea                                | qea            | qea            |               
+Reserved for local use: qeb                                | qeb            | qeb            |               
+Reserved for local use: qec                                | qec            | qec            |               
+Reserved for local use: qed                                | qed            | qed            |               
+Reserved for local use: qee                                | qee            | qee            |               
+Reserved for local use: qef                                | qef            | qef            |               
+Reserved for local use: qeg                                | qeg            | qeg            |               
+Reserved for local use: qeh                                | qeh            | qeh            |               
+Reserved for local use: qei                                | qei            | qei            |               
+Reserved for local use: qej                                | qej            | qej            |               
+Reserved for local use: qek                                | qek            | qek            |               
+Reserved for local use: qel                                | qel            | qel            |               
+Reserved for local use: qem                                | qem            | qem            |               
+Reserved for local use: qen                                | qen            | qen            |               
+Reserved for local use: qeo                                | qeo            | qeo            |               
+Reserved for local use: qep                                | qep            | qep            |               
+Reserved for local use: qeq                                | qeq            | qeq            |               
+Reserved for local use: qer                                | qer            | qer            |               
+Reserved for local use: qes                                | qes            | qes            |               
+Reserved for local use: qet                                | qet            | qet            |               
+Reserved for local use: qeu                                | qeu            | qeu            |               
+Reserved for local use: qev                                | qev            | qev            |               
+Reserved for local use: qew                                | qew            | qew            |               
+Reserved for local use: qex                                | qex            | qex            |               
+Reserved for local use: qey                                | qey            | qey            |               
+Reserved for local use: qez                                | qez            | qez            |               
+Reserved for local use: qfa                                | qfa            | qfa            |               
+Reserved for local use: qfb                                | qfb            | qfb            |               
+Reserved for local use: qfc                                | qfc            | qfc            |               
+Reserved for local use: qfd                                | qfd            | qfd            |               
+Reserved for local use: qfe                                | qfe            | qfe            |               
+Reserved for local use: qff                                | qff            | qff            |               
+Reserved for local use: qfg                                | qfg            | qfg            |               
+Reserved for local use: qfh                                | qfh            | qfh            |               
+Reserved for local use: qfi                                | qfi            | qfi            |               
+Reserved for local use: qfj                                | qfj            | qfj            |               
+Reserved for local use: qfk                                | qfk            | qfk            |               
+Reserved for local use: qfl                                | qfl            | qfl            |               
+Reserved for local use: qfm                                | qfm            | qfm            |               
+Reserved for local use: qfn                                | qfn            | qfn            |               
+Reserved for local use: qfo                                | qfo            | qfo            |               
+Reserved for local use: qfp                                | qfp            | qfp            |               
+Reserved for local use: qfq                                | qfq            | qfq            |               
+Reserved for local use: qfr                                | qfr            | qfr            |               
+Reserved for local use: qfs                                | qfs            | qfs            |               
+Reserved for local use: qft                                | qft            | qft            |               
+Reserved for local use: qfu                                | qfu            | qfu            |               
+Reserved for local use: qfv                                | qfv            | qfv            |               
+Reserved for local use: qfw                                | qfw            | qfw            |               
+Reserved for local use: qfx                                | qfx            | qfx            |               
+Reserved for local use: qfy                                | qfy            | qfy            |               
+Reserved for local use: qfz                                | qfz            | qfz            |               
+Reserved for local use: qga                                | qga            | qga            |               
+Reserved for local use: qgb                                | qgb            | qgb            |               
+Reserved for local use: qgc                                | qgc            | qgc            |               
+Reserved for local use: qgd                                | qgd            | qgd            |               
+Reserved for local use: qge                                | qge            | qge            |               
+Reserved for local use: qgf                                | qgf            | qgf            |               
+Reserved for local use: qgg                                | qgg            | qgg            |               
+Reserved for local use: qgh                                | qgh            | qgh            |               
+Reserved for local use: qgi                                | qgi            | qgi            |               
+Reserved for local use: qgj                                | qgj            | qgj            |               
+Reserved for local use: qgk                                | qgk            | qgk            |               
+Reserved for local use: qgl                                | qgl            | qgl            |               
+Reserved for local use: qgm                                | qgm            | qgm            |               
+Reserved for local use: qgn                                | qgn            | qgn            |               
+Reserved for local use: qgo                                | qgo            | qgo            |               
+Reserved for local use: qgp                                | qgp            | qgp            |               
+Reserved for local use: qgq                                | qgq            | qgq            |               
+Reserved for local use: qgr                                | qgr            | qgr            |               
+Reserved for local use: qgs                                | qgs            | qgs            |               
+Reserved for local use: qgt                                | qgt            | qgt            |               
+Reserved for local use: qgu                                | qgu            | qgu            |               
+Reserved for local use: qgv                                | qgv            | qgv            |               
+Reserved for local use: qgw                                | qgw            | qgw            |               
+Reserved for local use: qgx                                | qgx            | qgx            |               
+Reserved for local use: qgy                                | qgy            | qgy            |               
+Reserved for local use: qgz                                | qgz            | qgz            |               
+Reserved for local use: qha                                | qha            | qha            |               
+Reserved for local use: qhb                                | qhb            | qhb            |               
+Reserved for local use: qhc                                | qhc            | qhc            |               
+Reserved for local use: qhd                                | qhd            | qhd            |               
+Reserved for local use: qhe                                | qhe            | qhe            |               
+Reserved for local use: qhf                                | qhf            | qhf            |               
+Reserved for local use: qhg                                | qhg            | qhg            |               
+Reserved for local use: qhh                                | qhh            | qhh            |               
+Reserved for local use: qhi                                | qhi            | qhi            |               
+Reserved for local use: qhj                                | qhj            | qhj            |               
+Reserved for local use: qhk                                | qhk            | qhk            |               
+Reserved for local use: qhl                                | qhl            | qhl            |               
+Reserved for local use: qhm                                | qhm            | qhm            |               
+Reserved for local use: qhn                                | qhn            | qhn            |               
+Reserved for local use: qho                                | qho            | qho            |               
+Reserved for local use: qhp                                | qhp            | qhp            |               
+Reserved for local use: qhq                                | qhq            | qhq            |               
+Reserved for local use: qhr                                | qhr            | qhr            |               
+Reserved for local use: qhs                                | qhs            | qhs            |               
+Reserved for local use: qht                                | qht            | qht            |               
+Reserved for local use: qhu                                | qhu            | qhu            |               
+Reserved for local use: qhv                                | qhv            | qhv            |               
+Reserved for local use: qhw                                | qhw            | qhw            |               
+Reserved for local use: qhx                                | qhx            | qhx            |               
+Reserved for local use: qhy                                | qhy            | qhy            |               
+Reserved for local use: qhz                                | qhz            | qhz            |               
+Reserved for local use: qia                                | qia            | qia            |               
+Reserved for local use: qib                                | qib            | qib            |               
+Reserved for local use: qic                                | qic            | qic            |               
+Reserved for local use: qid                                | qid            | qid            |               
+Reserved for local use: qie                                | qie            | qie            |               
+Reserved for local use: qif                                | qif            | qif            |               
+Reserved for local use: qig                                | qig            | qig            |               
+Reserved for local use: qih                                | qih            | qih            |               
+Reserved for local use: qii                                | qii            | qii            |               
+Reserved for local use: qij                                | qij            | qij            |               
+Reserved for local use: qik                                | qik            | qik            |               
+Reserved for local use: qil                                | qil            | qil            |               
+Reserved for local use: qim                                | qim            | qim            |               
+Reserved for local use: qin                                | qin            | qin            |               
+Reserved for local use: qio                                | qio            | qio            |               
+Reserved for local use: qip                                | qip            | qip            |               
+Reserved for local use: qiq                                | qiq            | qiq            |               
+Reserved for local use: qir                                | qir            | qir            |               
+Reserved for local use: qis                                | qis            | qis            |               
+Reserved for local use: qit                                | qit            | qit            |               
+Reserved for local use: qiu                                | qiu            | qiu            |               
+Reserved for local use: qiv                                | qiv            | qiv            |               
+Reserved for local use: qiw                                | qiw            | qiw            |               
+Reserved for local use: qix                                | qix            | qix            |               
+Reserved for local use: qiy                                | qiy            | qiy            |               
+Reserved for local use: qiz                                | qiz            | qiz            |               
+Reserved for local use: qja                                | qja            | qja            |               
+Reserved for local use: qjb                                | qjb            | qjb            |               
+Reserved for local use: qjc                                | qjc            | qjc            |               
+Reserved for local use: qjd                                | qjd            | qjd            |               
+Reserved for local use: qje                                | qje            | qje            |               
+Reserved for local use: qjf                                | qjf            | qjf            |               
+Reserved for local use: qjg                                | qjg            | qjg            |               
+Reserved for local use: qjh                                | qjh            | qjh            |               
+Reserved for local use: qji                                | qji            | qji            |               
+Reserved for local use: qjj                                | qjj            | qjj            |               
+Reserved for local use: qjk                                | qjk            | qjk            |               
+Reserved for local use: qjl                                | qjl            | qjl            |               
+Reserved for local use: qjm                                | qjm            | qjm            |               
+Reserved for local use: qjn                                | qjn            | qjn            |               
+Reserved for local use: qjo                                | qjo            | qjo            |               
+Reserved for local use: qjp                                | qjp            | qjp            |               
+Reserved for local use: qjq                                | qjq            | qjq            |               
+Reserved for local use: qjr                                | qjr            | qjr            |               
+Reserved for local use: qjs                                | qjs            | qjs            |               
+Reserved for local use: qjt                                | qjt            | qjt            |               
+Reserved for local use: qju                                | qju            | qju            |               
+Reserved for local use: qjv                                | qjv            | qjv            |               
+Reserved for local use: qjw                                | qjw            | qjw            |               
+Reserved for local use: qjx                                | qjx            | qjx            |               
+Reserved for local use: qjy                                | qjy            | qjy            |               
+Reserved for local use: qjz                                | qjz            | qjz            |               
+Reserved for local use: qka                                | qka            | qka            |               
+Reserved for local use: qkb                                | qkb            | qkb            |               
+Reserved for local use: qkc                                | qkc            | qkc            |               
+Reserved for local use: qkd                                | qkd            | qkd            |               
+Reserved for local use: qke                                | qke            | qke            |               
+Reserved for local use: qkf                                | qkf            | qkf            |               
+Reserved for local use: qkg                                | qkg            | qkg            |               
+Reserved for local use: qkh                                | qkh            | qkh            |               
+Reserved for local use: qki                                | qki            | qki            |               
+Reserved for local use: qkj                                | qkj            | qkj            |               
+Reserved for local use: qkk                                | qkk            | qkk            |               
+Reserved for local use: qkl                                | qkl            | qkl            |               
+Reserved for local use: qkm                                | qkm            | qkm            |               
+Reserved for local use: qkn                                | qkn            | qkn            |               
+Reserved for local use: qko                                | qko            | qko            |               
+Reserved for local use: qkp                                | qkp            | qkp            |               
+Reserved for local use: qkq                                | qkq            | qkq            |               
+Reserved for local use: qkr                                | qkr            | qkr            |               
+Reserved for local use: qks                                | qks            | qks            |               
+Reserved for local use: qkt                                | qkt            | qkt            |               
+Reserved for local use: qku                                | qku            | qku            |               
+Reserved for local use: qkv                                | qkv            | qkv            |               
+Reserved for local use: qkw                                | qkw            | qkw            |               
+Reserved for local use: qkx                                | qkx            | qkx            |               
+Reserved for local use: qky                                | qky            | qky            |               
+Reserved for local use: qkz                                | qkz            | qkz            |               
+Reserved for local use: qla                                | qla            | qla            |               
+Reserved for local use: qlb                                | qlb            | qlb            |               
+Reserved for local use: qlc                                | qlc            | qlc            |               
+Reserved for local use: qld                                | qld            | qld            |               
+Reserved for local use: qle                                | qle            | qle            |               
+Reserved for local use: qlf                                | qlf            | qlf            |               
+Reserved for local use: qlg                                | qlg            | qlg            |               
+Reserved for local use: qlh                                | qlh            | qlh            |               
+Reserved for local use: qli                                | qli            | qli            |               
+Reserved for local use: qlj                                | qlj            | qlj            |               
+Reserved for local use: qlk                                | qlk            | qlk            |               
+Reserved for local use: qll                                | qll            | qll            |               
+Reserved for local use: qlm                                | qlm            | qlm            |               
+Reserved for local use: qln                                | qln            | qln            |               
+Reserved for local use: qlo                                | qlo            | qlo            |               
+Reserved for local use: qlp                                | qlp            | qlp            |               
+Reserved for local use: qlq                                | qlq            | qlq            |               
+Reserved for local use: qlr                                | qlr            | qlr            |               
+Reserved for local use: qls                                | qls            | qls            |               
+Reserved for local use: qlt                                | qlt            | qlt            |               
+Reserved for local use: qlu                                | qlu            | qlu            |               
+Reserved for local use: qlv                                | qlv            | qlv            |               
+Reserved for local use: qlw                                | qlw            | qlw            |               
+Reserved for local use: qlx                                | qlx            | qlx            |               
+Reserved for local use: qly                                | qly            | qly            |               
+Reserved for local use: qlz                                | qlz            | qlz            |               
+Reserved for local use: qma                                | qma            | qma            |               
+Reserved for local use: qmb                                | qmb            | qmb            |               
+Reserved for local use: qmc                                | qmc            | qmc            |               
+Reserved for local use: qmd                                | qmd            | qmd            |               
+Reserved for local use: qme                                | qme            | qme            |               
+Reserved for local use: qmf                                | qmf            | qmf            |               
+Reserved for local use: qmg                                | qmg            | qmg            |               
+Reserved for local use: qmh                                | qmh            | qmh            |               
+Reserved for local use: qmi                                | qmi            | qmi            |               
+Reserved for local use: qmj                                | qmj            | qmj            |               
+Reserved for local use: qmk                                | qmk            | qmk            |               
+Reserved for local use: qml                                | qml            | qml            |               
+Reserved for local use: qmm                                | qmm            | qmm            |               
+Reserved for local use: qmn                                | qmn            | qmn            |               
+Reserved for local use: qmo                                | qmo            | qmo            |               
+Reserved for local use: qmp                                | qmp            | qmp            |               
+Reserved for local use: qmq                                | qmq            | qmq            |               
+Reserved for local use: qmr                                | qmr            | qmr            |               
+Reserved for local use: qms                                | qms            | qms            |               
+Reserved for local use: qmt                                | qmt            | qmt            |               
+Reserved for local use: qmu                                | qmu            | qmu            |               
+Reserved for local use: qmv                                | qmv            | qmv            |               
+Reserved for local use: qmw                                | qmw            | qmw            |               
+Reserved for local use: qmx                                | qmx            | qmx            |               
+Reserved for local use: qmy                                | qmy            | qmy            |               
+Reserved for local use: qmz                                | qmz            | qmz            |               
+Reserved for local use: qna                                | qna            | qna            |               
+Reserved for local use: qnb                                | qnb            | qnb            |               
+Reserved for local use: qnc                                | qnc            | qnc            |               
+Reserved for local use: qnd                                | qnd            | qnd            |               
+Reserved for local use: qne                                | qne            | qne            |               
+Reserved for local use: qnf                                | qnf            | qnf            |               
+Reserved for local use: qng                                | qng            | qng            |               
+Reserved for local use: qnh                                | qnh            | qnh            |               
+Reserved for local use: qni                                | qni            | qni            |               
+Reserved for local use: qnj                                | qnj            | qnj            |               
+Reserved for local use: qnk                                | qnk            | qnk            |               
+Reserved for local use: qnl                                | qnl            | qnl            |               
+Reserved for local use: qnm                                | qnm            | qnm            |               
+Reserved for local use: qnn                                | qnn            | qnn            |               
+Reserved for local use: qno                                | qno            | qno            |               
+Reserved for local use: qnp                                | qnp            | qnp            |               
+Reserved for local use: qnq                                | qnq            | qnq            |               
+Reserved for local use: qnr                                | qnr            | qnr            |               
+Reserved for local use: qns                                | qns            | qns            |               
+Reserved for local use: qnt                                | qnt            | qnt            |               
+Reserved for local use: qnu                                | qnu            | qnu            |               
+Reserved for local use: qnv                                | qnv            | qnv            |               
+Reserved for local use: qnw                                | qnw            | qnw            |               
+Reserved for local use: qnx                                | qnx            | qnx            |               
+Reserved for local use: qny                                | qny            | qny            |               
+Reserved for local use: qnz                                | qnz            | qnz            |               
+Reserved for local use: qoa                                | qoa            | qoa            |               
+Reserved for local use: qob                                | qob            | qob            |               
+Reserved for local use: qoc                                | qoc            | qoc            |               
+Reserved for local use: qod                                | qod            | qod            |               
+Reserved for local use: qoe                                | qoe            | qoe            |               
+Reserved for local use: qof                                | qof            | qof            |               
+Reserved for local use: qog                                | qog            | qog            |               
+Reserved for local use: qoh                                | qoh            | qoh            |               
+Reserved for local use: qoi                                | qoi            | qoi            |               
+Reserved for local use: qoj                                | qoj            | qoj            |               
+Reserved for local use: qok                                | qok            | qok            |               
+Reserved for local use: qol                                | qol            | qol            |               
+Reserved for local use: qom                                | qom            | qom            |               
+Reserved for local use: qon                                | qon            | qon            |               
+Reserved for local use: qoo                                | qoo            | qoo            |               
+Reserved for local use: qop                                | qop            | qop            |               
+Reserved for local use: qoq                                | qoq            | qoq            |               
+Reserved for local use: qor                                | qor            | qor            |               
+Reserved for local use: qos                                | qos            | qos            |               
+Reserved for local use: qot                                | qot            | qot            |               
+Reserved for local use: qou                                | qou            | qou            |               
+Reserved for local use: qov                                | qov            | qov            |               
+Reserved for local use: qow                                | qow            | qow            |               
+Reserved for local use: qox                                | qox            | qox            |               
+Reserved for local use: qoy                                | qoy            | qoy            |               
+Reserved for local use: qoz                                | qoz            | qoz            |               
+Reserved for local use: qpa                                | qpa            | qpa            |               
+Reserved for local use: qpb                                | qpb            | qpb            |               
+Reserved for local use: qpc                                | qpc            | qpc            |               
+Reserved for local use: qpd                                | qpd            | qpd            |               
+Reserved for local use: qpe                                | qpe            | qpe            |               
+Reserved for local use: qpf                                | qpf            | qpf            |               
+Reserved for local use: qpg                                | qpg            | qpg            |               
+Reserved for local use: qph                                | qph            | qph            |               
+Reserved for local use: qpi                                | qpi            | qpi            |               
+Reserved for local use: qpj                                | qpj            | qpj            |               
+Reserved for local use: qpk                                | qpk            | qpk            |               
+Reserved for local use: qpl                                | qpl            | qpl            |               
+Reserved for local use: qpm                                | qpm            | qpm            |               
+Reserved for local use: qpn                                | qpn            | qpn            |               
+Reserved for local use: qpo                                | qpo            | qpo            |               
+Reserved for local use: qpp                                | qpp            | qpp            |               
+Reserved for local use: qpq                                | qpq            | qpq            |               
+Reserved for local use: qpr                                | qpr            | qpr            |               
+Reserved for local use: qps                                | qps            | qps            |               
+Reserved for local use: qpt                                | qpt            | qpt            |               
+Reserved for local use: qpu                                | qpu            | qpu            |               
+Reserved for local use: qpv                                | qpv            | qpv            |               
+Reserved for local use: qpw                                | qpw            | qpw            |               
+Reserved for local use: qpx                                | qpx            | qpx            |               
+Reserved for local use: qpy                                | qpy            | qpy            |               
+Reserved for local use: qpz                                | qpz            | qpz            |               
+Reserved for local use: qqa                                | qqa            | qqa            |               
+Reserved for local use: qqb                                | qqb            | qqb            |               
+Reserved for local use: qqc                                | qqc            | qqc            |               
+Reserved for local use: qqd                                | qqd            | qqd            |               
+Reserved for local use: qqe                                | qqe            | qqe            |               
+Reserved for local use: qqf                                | qqf            | qqf            |               
+Reserved for local use: qqg                                | qqg            | qqg            |               
+Reserved for local use: qqh                                | qqh            | qqh            |               
+Reserved for local use: qqi                                | qqi            | qqi            |               
+Reserved for local use: qqj                                | qqj            | qqj            |               
+Reserved for local use: qqk                                | qqk            | qqk            |               
+Reserved for local use: qql                                | qql            | qql            |               
+Reserved for local use: qqm                                | qqm            | qqm            |               
+Reserved for local use: qqn                                | qqn            | qqn            |               
+Reserved for local use: qqo                                | qqo            | qqo            |               
+Reserved for local use: qqp                                | qqp            | qqp            |               
+Reserved for local use: qqq                                | qqq            | qqq            |               
+Reserved for local use: qqr                                | qqr            | qqr            |               
+Reserved for local use: qqs                                | qqs            | qqs            |               
+Reserved for local use: qqt                                | qqt            | qqt            |               
+Reserved for local use: qqu                                | qqu            | qqu            |               
+Reserved for local use: qqv                                | qqv            | qqv            |               
+Reserved for local use: qqw                                | qqw            | qqw            |               
+Reserved for local use: qqx                                | qqx            | qqx            |               
+Reserved for local use: qqy                                | qqy            | qqy            |               
+Reserved for local use: qqz                                | qqz            | qqz            |               
+Reserved for local use: qra                                | qra            | qra            |               
+Reserved for local use: qrb                                | qrb            | qrb            |               
+Reserved for local use: qrc                                | qrc            | qrc            |               
+Reserved for local use: qrd                                | qrd            | qrd            |               
+Reserved for local use: qre                                | qre            | qre            |               
+Reserved for local use: qrf                                | qrf            | qrf            |               
+Reserved for local use: qrg                                | qrg            | qrg            |               
+Reserved for local use: qrh                                | qrh            | qrh            |               
+Reserved for local use: qri                                | qri            | qri            |               
+Reserved for local use: qrj                                | qrj            | qrj            |               
+Reserved for local use: qrk                                | qrk            | qrk            |               
+Reserved for local use: qrl                                | qrl            | qrl            |               
+Reserved for local use: qrm                                | qrm            | qrm            |               
+Reserved for local use: qrn                                | qrn            | qrn            |               
+Reserved for local use: qro                                | qro            | qro            |               
+Reserved for local use: qrp                                | qrp            | qrp            |               
+Reserved for local use: qrq                                | qrq            | qrq            |               
+Reserved for local use: qrr                                | qrr            | qrr            |               
+Reserved for local use: qrs                                | qrs            | qrs            |               
+Reserved for local use: qrt                                | qrt            | qrt            |               
+Reserved for local use: qru                                | qru            | qru            |               
+Reserved for local use: qrv                                | qrv            | qrv            |               
+Reserved for local use: qrw                                | qrw            | qrw            |               
+Reserved for local use: qrx                                | qrx            | qrx            |               
+Reserved for local use: qry                                | qry            | qry            |               
+Reserved for local use: qrz                                | qrz            | qrz            |               
+Reserved for local use: qsa                                | qsa            | qsa            |               
+Reserved for local use: qsb                                | qsb            | qsb            |               
+Reserved for local use: qsc                                | qsc            | qsc            |               
+Reserved for local use: qsd                                | qsd            | qsd            |               
+Reserved for local use: qse                                | qse            | qse            |               
+Reserved for local use: qsf                                | qsf            | qsf            |               
+Reserved for local use: qsg                                | qsg            | qsg            |               
+Reserved for local use: qsh                                | qsh            | qsh            |               
+Reserved for local use: qsi                                | qsi            | qsi            |               
+Reserved for local use: qsj                                | qsj            | qsj            |               
+Reserved for local use: qsk                                | qsk            | qsk            |               
+Reserved for local use: qsl                                | qsl            | qsl            |               
+Reserved for local use: qsm                                | qsm            | qsm            |               
+Reserved for local use: qsn                                | qsn            | qsn            |               
+Reserved for local use: qso                                | qso            | qso            |               
+Reserved for local use: qsp                                | qsp            | qsp            |               
+Reserved for local use: qsq                                | qsq            | qsq            |               
+Reserved for local use: qsr                                | qsr            | qsr            |               
+Reserved for local use: qss                                | qss            | qss            |               
+Reserved for local use: qst                                | qst            | qst            |               
+Reserved for local use: qsu                                | qsu            | qsu            |               
+Reserved for local use: qsv                                | qsv            | qsv            |               
+Reserved for local use: qsw                                | qsw            | qsw            |               
+Reserved for local use: qsx                                | qsx            | qsx            |               
+Reserved for local use: qsy                                | qsy            | qsy            |               
+Reserved for local use: qsz                                | qsz            | qsz            |               
+Reserved for local use: qta                                | qta            | qta            |               
+Reserved for local use: qtb                                | qtb            | qtb            |               
+Reserved for local use: qtc                                | qtc            | qtc            |               
+Reserved for local use: qtd                                | qtd            | qtd            |               
+Reserved for local use: qte                                | qte            | qte            |               
+Reserved for local use: qtf                                | qtf            | qtf            |               
+Reserved for local use: qtg                                | qtg            | qtg            |               
+Reserved for local use: qth                                | qth            | qth            |               
+Reserved for local use: qti                                | qti            | qti            |               
+Reserved for local use: qtj                                | qtj            | qtj            |               
+Reserved for local use: qtk                                | qtk            | qtk            |               
+Reserved for local use: qtl                                | qtl            | qtl            |               
+Reserved for local use: qtm                                | qtm            | qtm            |               
+Reserved for local use: qtn                                | qtn            | qtn            |               
+Reserved for local use: qto                                | qto            | qto            |               
+Reserved for local use: qtp                                | qtp            | qtp            |               
+Reserved for local use: qtq                                | qtq            | qtq            |               
+Reserved for local use: qtr                                | qtr            | qtr            |               
+Reserved for local use: qts                                | qts            | qts            |               
+Reserved for local use: qtt                                | qtt            | qtt            |               
+Reserved for local use: qtu                                | qtu            | qtu            |               
+Reserved for local use: qtv                                | qtv            | qtv            |               
+Reserved for local use: qtw                                | qtw            | qtw            |               
+Reserved for local use: qtx                                | qtx            | qtx            |               
+Reserved for local use: qty                                | qty            | qty            |               
+Reserved for local use: qtz                                | qtz            | qtz            |               

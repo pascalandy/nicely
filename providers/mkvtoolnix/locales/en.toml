@@ -1,0 +1,545 @@
+# English catalog for ncly mkvtoolnix.
+
+["mkvtoolnix.summary"]
+description = "Summary of the mkvtoolnix provider"
+other = "Build, split, join, and describe Matroska (MKV) and WebM files without encoding them again"
+
+["mkvtoolnix.inspect"]
+description = "Summary of mkvtoolnix inspect"
+other = "Show the tracks, chapters, tags, and attachments of a media file"
+
+["mkvtoolnix.merge"]
+description = "Summary of mkvtoolnix merge"
+other = "Put the tracks of one or more media files in one Matroska or WebM file"
+
+["mkvtoolnix.append"]
+description = "Summary of mkvtoolnix append"
+other = "Put files with the same tracks one after the other in one Matroska file"
+
+["mkvtoolnix.join"]
+description = "Summary of mkvtoolnix join"
+other = "Read the pieces of one MPEG recording as one file, and save it as Matroska"
+
+["mkvtoolnix.split"]
+description = "Summary of mkvtoolnix split"
+other = "Cut one media file into several Matroska files"
+
+["mkvtoolnix.types"]
+description = "Summary of mkvtoolnix types"
+other = "List the file types that mkvmerge reads"
+
+["mkvtoolnix.languages"]
+description = "Summary of mkvtoolnix languages"
+other = "List the languages that a track can have, with their codes"
+
+["mkvtoolnix.stereo-modes"]
+description = "Summary of mkvtoolnix stereo-modes"
+other = "List the 3D layouts that a video track can have"
+
+["mkvtoolnix.audio-emphases"]
+description = "Summary of mkvtoolnix audio-emphases"
+other = "List the emphasis filters that an audio track can have"
+
+["mkvtoolnix.features"]
+description = "Summary of mkvtoolnix features"
+other = "List the optional features of the installed mkvmerge"
+
+["mkvtoolnix.arg.input"]
+description = "Summary of the argument input"
+other = "Local media file"
+
+["mkvtoolnix.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the Matroska or WebM file to write"
+
+["mkvtoolnix.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Local media files. The options count them from 0"
+
+["mkvtoolnix.arg.append-inputs"]
+description = "Summary of the argument append-inputs"
+other = "Local media files, in the order of time. Each one holds the same tracks"
+
+["mkvtoolnix.arg.join-inputs"]
+description = "Summary of the argument join-inputs"
+other = "Pieces of one recording, in order, such as .VOB or .ts files"
+
+["mkvtoolnix.arg.split-output"]
+description = "Summary of the argument split-output"
+other = "Name of the parts. part.mkv gives part-001.mkv, part-002.mkv, and so on"
+
+["mkvtoolnix.flag.title"]
+description = "Summary of --title"
+other = "Title of the output. An empty text removes the title"
+
+["mkvtoolnix.flag.webm"]
+description = "Summary of --webm"
+other = "Write WebM, which takes only VP8, VP9, AV1, Vorbis, and Opus. A name that ends in .webm does the same"
+
+["mkvtoolnix.flag.default-language"]
+description = "Summary of --default-language"
+other = "Language of each track that has none"
+
+["mkvtoolnix.flag.video-tracks"]
+description = "Summary of --video-tracks"
+other = "Video tracks to keep, as FILE:ID,ID or FILE:none"
+
+["mkvtoolnix.flag.audio-tracks"]
+description = "Summary of --audio-tracks"
+other = "Audio tracks to keep, as FILE:ID,ID, FILE:none, or by language as FILE:fr"
+
+["mkvtoolnix.flag.subtitle-tracks"]
+description = "Summary of --subtitle-tracks"
+other = "Subtitle tracks to keep, as FILE:ID,ID, FILE:none, or by language as FILE:fr"
+
+["mkvtoolnix.flag.track-order"]
+description = "Summary of --track-order"
+other = "Tracks that come first in the output, as FILE:TRACK,FILE:TRACK"
+
+["mkvtoolnix.flag.language"]
+description = "Summary of --language"
+other = "Language of a track, as FILE:TRACK:LANGUAGE, such as 1:0:fr-CA"
+
+["mkvtoolnix.flag.track-name"]
+description = "Summary of --track-name"
+other = "Name of a track, as FILE:TRACK:NAME"
+
+["mkvtoolnix.flag.track-flag"]
+description = "Summary of --track-flag"
+other = "Flag of a track, as FILE:TRACK:FLAG or FILE:TRACK:FLAG=0. The flags are default, enabled, forced, hearing-impaired, visual-impaired, text-descriptions, original, and commentary"
+
+["mkvtoolnix.flag.sync"]
+description = "Summary of --sync"
+other = "Delay of a track in milliseconds, as FILE:TRACK:DELAY. FILE:TRACK:DELAY,O/P also stretches it. A negative delay drops the start of the track"
+
+["mkvtoolnix.flag.default-duration"]
+description = "Summary of --default-duration"
+other = "Duration of each frame, as FILE:TRACK:25fps or FILE:TRACK:40ms"
+
+["mkvtoolnix.flag.timestamps"]
+description = "Summary of --timestamps"
+other = "Text file with the time of each frame, as FILE:TRACK:PATH"
+
+["mkvtoolnix.flag.compression"]
+description = "Summary of --compression"
+other = "Compression of a track, as FILE:TRACK:zlib or FILE:TRACK:none"
+
+["mkvtoolnix.flag.cues"]
+description = "Summary of --cues"
+other = "Frames of a track that the index names, as FILE:TRACK:none, iframes, or all"
+
+["mkvtoolnix.flag.track-tags"]
+description = "Summary of --track-tags"
+other = "XML file with the tags of a track, as FILE:TRACK:PATH"
+
+["mkvtoolnix.flag.display-dimensions"]
+description = "Summary of --display-dimensions"
+other = "Size to show a video track at, as FILE:TRACK:1920x1080"
+
+["mkvtoolnix.flag.aspect-ratio"]
+description = "Summary of --aspect-ratio"
+other = "Shape to show a video track in, as FILE:TRACK:16/9"
+
+["mkvtoolnix.flag.cropping"]
+description = "Summary of --cropping"
+other = "Pixels that a player hides, as FILE:TRACK:LEFT,TOP,RIGHT,BOTTOM"
+
+["mkvtoolnix.flag.stereo-mode"]
+description = "Summary of --stereo-mode"
+other = "3D layout of a video track, as FILE:TRACK:NAME. ncly mkvtoolnix stereo-modes lists the names"
+
+["mkvtoolnix.flag.audio-emphasis"]
+description = "Summary of --audio-emphasis"
+other = "Emphasis filter of an audio track, as FILE:TRACK:NAME. ncly mkvtoolnix audio-emphases lists the names"
+
+["mkvtoolnix.flag.sub-charset"]
+description = "Summary of --sub-charset"
+other = "Encoding of a text subtitle file, as FILE:TRACK:ISO-8859-1. The default is UTF-8"
+
+["mkvtoolnix.flag.chapters"]
+description = "Summary of --chapters"
+other = "File with chapters, in the OGM text form or in the XML form of Matroska"
+
+["mkvtoolnix.flag.chapter-language"]
+description = "Summary of --chapter-language"
+other = "Language of the chapter names that have none"
+
+["mkvtoolnix.flag.chapter-every"]
+description = "Summary of --chapter-every"
+other = "Make a chapter at each interval, such as 300s or 00:05:00"
+
+["mkvtoolnix.flag.chapter-name"]
+description = "Summary of --chapter-name"
+other = "Name of each made chapter, such as \"Part <NUM:2>\""
+
+["mkvtoolnix.flag.global-tags"]
+description = "Summary of --global-tags"
+other = "XML file with tags for the whole file"
+
+["mkvtoolnix.flag.attach"]
+description = "Summary of --attach"
+other = "File to hold inside the output, such as a cover or a font. Repeat it for more files"
+
+["mkvtoolnix.flag.drop-chapters"]
+description = "Summary of --drop-chapters"
+other = "Number of a file whose chapters stay out"
+
+["mkvtoolnix.flag.drop-global-tags"]
+description = "Summary of --drop-global-tags"
+other = "Number of a file whose global tags stay out"
+
+["mkvtoolnix.flag.drop-track-tags"]
+description = "Summary of --drop-track-tags"
+other = "Number of a file whose track tags stay out"
+
+["mkvtoolnix.flag.drop-attachments"]
+description = "Summary of --drop-attachments"
+other = "Number of a file whose attachments stay out"
+
+["mkvtoolnix.flag.stop-after-video"]
+description = "Summary of --stop-after-video"
+other = "End the output with its first video track"
+
+["mkvtoolnix.flag.no-date"]
+description = "Summary of --no-date"
+other = "Leave out the date of the work"
+
+["mkvtoolnix.flag.seed"]
+description = "Summary of --seed"
+other = "Make the same bytes each time for the same files, options, and text. This also leaves out the date"
+
+["mkvtoolnix.flag.append-mode"]
+description = "Summary of --append-mode"
+other = "Start each file after the longest track (file), or each track after its own end (track). The default is file"
+
+["mkvtoolnix.flag.chapter-per-file"]
+description = "Summary of --chapter-per-file"
+other = "Make a chapter at the start of each file"
+
+["mkvtoolnix.flag.duration"]
+description = "Summary of --duration"
+other = "Start a new part after this time, such as 600s or 00:10:00"
+
+["mkvtoolnix.flag.size"]
+description = "Summary of --size"
+other = "Start a new part after this size, such as 700m"
+
+["mkvtoolnix.flag.at"]
+description = "Summary of --at"
+other = "Start a new part at each of these times, such as 60s,120s"
+
+["mkvtoolnix.flag.parts"]
+description = "Summary of --parts"
+other = "Keep only these times, such as 10s-20s,30s-40s. A + before a range joins it to the one before"
+
+["mkvtoolnix.flag.frames"]
+description = "Summary of --frames"
+other = "Start a new part at each of these video frames, such as 100,200. The first frame is 1"
+
+["mkvtoolnix.flag.frame-parts"]
+description = "Summary of --frame-parts"
+other = "Keep only these video frames, such as 1-100,+200-300"
+
+["mkvtoolnix.flag.split-chapters"]
+description = "Summary of --split-chapters"
+other = "Start a new part at each of these chapters, such as 2,5, or at all of them"
+
+["mkvtoolnix.flag.link"]
+description = "Summary of --link"
+other = "Make each part name the parts before and after it, for players that join them"
+
+["mkvtoolnix.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without asking"
+
+["mkvtoolnix.flag.find"]
+description = "Summary of --find"
+other = "List only the rows that hold this text"
+
+["mkvtoolnix.text.container"]
+description = "First line of mkvtoolnix inspect"
+other = "{{.Container}}, tracks: {{.Tracks}}"
+
+["mkvtoolnix.text.track"]
+description = "One track of mkvtoolnix inspect. Kind stays in English"
+other = "{{.ID}}. {{.Kind}}: {{.Codec}} {{.Language}}"
+
+["mkvtoolnix.text.truncated"]
+description = "Line of mkvtoolnix inspect for a file that is cut short"
+other = "The file is cut short or damaged."
+
+["mkvtoolnix.text.type"]
+description = "One file type"
+other = "{{.name}}: {{.extensions}}"
+
+["mkvtoolnix.text.language"]
+description = "One language with its codes"
+other = "{{.name}}: {{.iso639_3}} {{.iso639_2}} {{.iso639_1}}"
+
+["mkvtoolnix.text.numbered"]
+description = "One row of a numbered list"
+other = "{{.number}}. {{.name}}: {{.description}}"
+
+["mkvtoolnix.text.feature"]
+description = "One feature of mkvmerge"
+other = "{{.name}}"
+
+["mkvtoolnix.text.none"]
+description = "Line of a list without rows"
+other = "No row matches."
+
+["mkvtoolnix.text.plan"]
+description = "Line of a dry run"
+other = "Would write {{.Output}}"
+
+["mkvtoolnix.text.done"]
+description = "Line after a write"
+other = "Wrote {{.Output}} ({{.Size}})"
+
+["mkvtoolnix.pending.content"]
+description = "Check that only the run can make"
+other = "The frames and the settings of the output are checked after the write."
+
+["mkvtoolnix.warning.notice"]
+description = "Warning that mkvmerge gave"
+other = "mkvmerge warned: {{.Detail}}"
+
+["mkvtoolnix.hint.notice"]
+description = "Hint for a warning of mkvmerge"
+other = "Check the output. It can lack what the warning names."
+
+["mkvtoolnix.error.invalid"]
+description = "Error for a refused option, path, or file of settings"
+other = "Invalid value: {{.Detail}}"
+
+["mkvtoolnix.error.conflict"]
+description = "Error for an output that changed during the work"
+other = "{{.Path}} changed during the work."
+
+["mkvtoolnix.error.runtime"]
+description = "Error without a known cause"
+other = "mkvmerge did not give a valid result."
+
+["mkvtoolnix.error.damaged_input"]
+description = "Error for a cut input"
+other = "{{.Path}} is cut short or damaged."
+
+["mkvtoolnix.error.not_recognized"]
+description = "Error for an unknown format"
+other = "mkvmerge does not read the format of {{.Path}}."
+
+["mkvtoolnix.error.no_content"]
+description = "Error for a result without content"
+other = "{{.Path}} gives no content: {{.Detail}}"
+
+["mkvtoolnix.error.track_not_found"]
+description = "Error for a track that is not there"
+other = "{{.Path}} has no such track in the output: {{.Detail}}"
+
+["mkvtoolnix.error.incompatible"]
+description = "Error for files or codecs that do not fit"
+other = "{{.Path}} does not fit: {{.Detail}}"
+
+["mkvtoolnix.error.file_reference"]
+description = "Error for an XML file that names another file"
+other = "{{.Path}} names another file in its element {{.Detail}}."
+
+["mkvtoolnix.hint.conflict"]
+description = "Hint conflict"
+other = "Check the file, and the parts that are already there. Then run the command again when no other program writes them."
+
+["mkvtoolnix.hint.runtime"]
+description = "Hint runtime"
+other = "Check the inputs, the free disk space, and ncly doctor mkvtoolnix."
+
+["mkvtoolnix.hint.damaged"]
+description = "Hint damaged"
+other = "Use a complete copy of the file. ncly mkvtoolnix inspect shows what it still holds."
+
+["mkvtoolnix.hint.not-recognized"]
+description = "Hint not-recognized"
+other = "Run ncly mkvtoolnix types to see the types that mkvmerge reads."
+
+["mkvtoolnix.hint.no-tracks"]
+description = "Hint no-tracks"
+other = "Keep at least one track with content."
+
+["mkvtoolnix.hint.empty-track"]
+description = "Hint empty-track"
+other = "Leave out the empty track with --video-tracks or --audio-tracks of ncly mkvtoolnix merge."
+
+["mkvtoolnix.hint.split-end"]
+description = "Hint split-end"
+other = "Choose a time before the end of the file. ncly mkvtoolnix inspect gives its duration."
+
+["mkvtoolnix.hint.split-video"]
+description = "Hint split-video"
+other = "Use --duration, --size, --at, or --parts for a file without video."
+
+["mkvtoolnix.hint.split-chapters"]
+description = "Hint split-chapters"
+other = "Choose a chapter that the file has. ncly mkvtoolnix inspect counts them."
+
+["mkvtoolnix.hint.track"]
+description = "Hint track"
+other = "Run ncly mkvtoolnix inspect on that file, and use the ID of a track of the right type that the output keeps."
+
+["mkvtoolnix.hint.webm"]
+description = "Hint webm"
+other = "Leave out the option for WebM, or keep only VP8, VP9, AV1, Vorbis, and Opus tracks."
+
+["mkvtoolnix.hint.append"]
+description = "Hint append"
+other = "Append only files with the same tracks and codecs. Use ncly mkvtoolnix merge to put them side by side."
+
+["mkvtoolnix.hint.join"]
+description = "Hint join"
+other = "Join only MPEG program streams or only MPEG transport streams. Use ncly mkvtoolnix append for other files."
+
+["mkvtoolnix.hint.file-reference"]
+description = "Hint file-reference"
+other = "Remove the text that starts with @ from that element, or put the Base64 form of the bytes there."
+
+["mkvtoolnix.hint.input"]
+description = "Hint input"
+other = "Choose a readable local file, not a folder or an address."
+
+["mkvtoolnix.hint.output"]
+description = "Hint output"
+other = "Choose a file in an existing folder that is not one of the inputs."
+
+["mkvtoolnix.hint.two-inputs"]
+description = "Hint two-inputs"
+other = "Give the output, then two inputs or more."
+
+["mkvtoolnix.hint.text"]
+description = "Hint text"
+other = "Use UTF-8 text of at most 1024 bytes."
+
+["mkvtoolnix.hint.chapter-every"]
+description = "Hint chapter-every"
+other = "Use a time above zero, such as 300s or 00:05:00."
+
+["mkvtoolnix.hint.chapter-name"]
+description = "Hint chapter-name"
+other = "Add --chapter-every, or --chapter-per-file of ncly mkvtoolnix append."
+
+["mkvtoolnix.hint.chapter-source"]
+description = "Hint chapter-source"
+other = "Choose one of the two options."
+
+["mkvtoolnix.hint.chapters"]
+description = "Hint chapters"
+other = "Use lines such as CHAPTER01=00:00:00.000 and CHAPTER01NAME=Intro, or XML with the root Chapters."
+
+["mkvtoolnix.hint.tags"]
+description = "Hint tags"
+other = "Use XML in UTF-8 with the root Tags."
+
+["mkvtoolnix.hint.timestamps"]
+description = "Hint timestamps"
+other = "Use a text file that starts with # timestamp format v1, v2, v3, or v4."
+
+["mkvtoolnix.hint.language"]
+description = "Hint language"
+other = "Use a language tag such as fr or fr-CA. ncly mkvtoolnix languages lists the codes."
+
+["mkvtoolnix.hint.track-value"]
+description = "Hint track-value"
+other = "Use FILE:TRACK:VALUE, such as 0:1:fr. The first file is 0, and ncly mkvtoolnix inspect gives the track IDs."
+
+["mkvtoolnix.hint.track-flag"]
+description = "Hint track-flag"
+other = "Use FILE:TRACK:FLAG or FILE:TRACK:FLAG=0, with the flag default, enabled, forced, hearing-impaired, visual-impaired, text-descriptions, original, or commentary."
+
+["mkvtoolnix.hint.file-number"]
+description = "Hint file-number"
+other = "Use the number of an input. The first one is 0."
+
+["mkvtoolnix.hint.tracks"]
+description = "Hint tracks"
+other = "Use FILE:none or FILE:ID,ID once for each file, such as 0:1,2."
+
+["mkvtoolnix.hint.track-order"]
+description = "Hint track-order"
+other = "Use FILE:TRACK pairs with a comma between them, such as 1:0,0:0."
+
+["mkvtoolnix.hint.track-name"]
+description = "Hint track-name"
+other = "Use FILE:TRACK:NAME."
+
+["mkvtoolnix.hint.track-tags"]
+description = "Hint track-tags"
+other = "Use FILE:TRACK:PATH."
+
+["mkvtoolnix.hint.sync"]
+description = "Hint sync"
+other = "Use FILE:TRACK:DELAY in milliseconds, or FILE:TRACK:DELAY,O/P."
+
+["mkvtoolnix.hint.compression"]
+description = "Hint compression"
+other = "Use none or zlib."
+
+["mkvtoolnix.hint.cues"]
+description = "Hint cues"
+other = "Use none, iframes, or all."
+
+["mkvtoolnix.hint.default-duration"]
+description = "Hint default-duration"
+other = "Use a number above zero with the unit s, ms, us, ns, fps, p, or i, such as 25fps or 24000/1001p."
+
+["mkvtoolnix.hint.display-dimensions"]
+description = "Hint display-dimensions"
+other = "Use WIDTHxHEIGHT, such as 1920x1080."
+
+["mkvtoolnix.hint.aspect-ratio"]
+description = "Hint aspect-ratio"
+other = "Use a number above zero or a fraction, such as 16/9."
+
+["mkvtoolnix.hint.cropping"]
+description = "Hint cropping"
+other = "Use four numbers of pixels: LEFT,TOP,RIGHT,BOTTOM."
+
+["mkvtoolnix.hint.stereo-mode"]
+description = "Hint stereo-mode"
+other = "Use a name that ncly mkvtoolnix stereo-modes lists."
+
+["mkvtoolnix.hint.audio-emphasis"]
+description = "Hint audio-emphasis"
+other = "Use a name that ncly mkvtoolnix audio-emphases lists."
+
+["mkvtoolnix.hint.sub-charset"]
+description = "Hint sub-charset"
+other = "Use the name of an encoding, such as ISO-8859-1."
+
+["mkvtoolnix.hint.split-mode"]
+description = "Hint split-mode"
+other = "Give exactly one of --duration, --size, --at, --parts, --frames, --frame-parts, and --chapters."
+
+["mkvtoolnix.hint.split-folder"]
+description = "Hint split-folder"
+other = "Choose an output folder without % in its path."
+
+["mkvtoolnix.hint.split-duration"]
+description = "Hint split-duration"
+other = "Use a time above zero, such as 600s or 00:10:00."
+
+["mkvtoolnix.hint.split-size"]
+description = "Hint split-size"
+other = "Use a size above zero in bytes, or with k, m, or g, such as 700m."
+
+["mkvtoolnix.hint.split-at"]
+description = "Hint split-at"
+other = "Use times above zero in rising order, such as 60s,120s."
+
+["mkvtoolnix.hint.split-parts"]
+description = "Hint split-parts"
+other = "Use ranges in rising order, such as 10s-20s,+30s-40s."
+
+["mkvtoolnix.hint.split-frames"]
+description = "Hint split-frames"
+other = "Use numbers above zero in rising order, such as 100,200."
+
+["mkvtoolnix.hint.split-frame-parts"]
+description = "Hint split-frame-parts"
+other = "Use ranges of numbers in rising order, such as 1-100,200-300."

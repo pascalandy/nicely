@@ -1,0 +1,160 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "409e72d2235da4f7d1eb6e0eb10ad86f011c26bda93cf1f7f270be1dfebc545b"
+
+[[jobs]]
+id = "inspect"
+source = "mkvmerge"
+flags = ["-J"]
+class = "command"
+wave = 1
+command = "mkvtoolnix inspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "merge"
+source = "mkvmerge"
+flags = ["--output"]
+class = "command"
+wave = 1
+command = "mkvtoolnix merge"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append"
+source = "mkvmerge"
+flags = ["+"]
+class = "command"
+wave = 1
+command = "mkvtoolnix append"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "join"
+source = "mkvmerge"
+flags = ["(", ")"]
+class = "command"
+wave = 1
+command = "mkvtoolnix join"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "mkvmerge"
+flags = ["--split"]
+class = "command"
+wave = 1
+command = "mkvtoolnix split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "types"
+source = "mkvmerge"
+flags = ["--list-types"]
+class = "command"
+wave = 1
+command = "mkvtoolnix types"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "languages"
+source = "mkvmerge"
+flags = ["--list-languages"]
+class = "command"
+wave = 1
+command = "mkvtoolnix languages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stereo-modes"
+source = "mkvmerge"
+flags = ["--list-stereo-modes"]
+class = "command"
+wave = 1
+command = "mkvtoolnix stereo-modes"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "audio-emphases"
+source = "mkvmerge"
+flags = ["--list-audio-emphasis"]
+class = "command"
+wave = 1
+command = "mkvtoolnix audio-emphases"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "features"
+source = "mkvmerge"
+flags = ["--capabilities"]
+class = "command"
+wave = 1
+command = "mkvtoolnix features"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "identify-text"
+source = "mkvmerge"
+flags = ["--identify"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "option-file"
+source = "mkvmerge"
+flags = ["@options-file.json"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "redirect-output"
+source = "mkvmerge"
+flags = ["--redirect-output"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "mkvmerge"
+flags = ["--help"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "mkvmerge"
+flags = ["--version"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-translations"
+source = "mkvmerge"
+flags = ["--ui-language", "list"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-hacks"
+source = "mkvmerge"
+flags = ["--engage", "list"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"

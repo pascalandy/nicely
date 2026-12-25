@@ -1,0 +1,253 @@
+
+$ mkvmerge -o sp/p.mkv --split duration:1s full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7445
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-003.mkv 7407
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split size:2k full.mkv
+#GUI#splitting_before_timestamp 00:00:00.500000000
+Timestamp used in split decision: 00:00:00.500000000
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:01.500000000
+Timestamp used in split decision: 00:00:01.500000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+#GUI#splitting_before_timestamp 00:00:02.500000000
+Timestamp used in split decision: 00:00:02.500000000
+exit 0
+sp/p-001.mkv 9264
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 9303
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-003.mkv 7216
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-004.mkv 7253
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-005.mkv 7216
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-006.mkv 7216
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split timestamps:1s,2s full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7445
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-003.mkv 7407
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split parts:0s-1s,+2s- full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p.mkv 11915
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split parts:0s-1s,2s- full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7407
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split parts-frames:1-6,16-21 full.mkv
+#GUI#splitting_before_timestamp 00:00:00.000000000
+Timestamp used in split decision: 00:00:00.000000000
+#GUI#splitting_before_timestamp 00:00:00.500000000
+Timestamp used in split decision: 00:00:00.500000000
+#GUI#splitting_before_timestamp 00:00:01.500000000
+Timestamp used in split decision: 00:00:01.500000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 9264
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7253
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split frames:11 full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7825
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split chapters:all full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7445
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-003.mkv 7407
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split chapters:2 full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+exit 0
+sp/p-001.mkv 11535
+jq: parse error: Unfinished string at EOF at line 29, column 19
+sp/p-002.mkv 7825
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --split chapters:9 full.mkv
+#GUI#warning Invalid chapter number '9' for '--split' in '--split chapters:9': Only 3 chapters found in source files & chapter files.
+exit 1
+sp/p-001.mkv 12333
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o sp/p.mkv --link --split duration:1s full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+sp/p-001.mkv 11555
+jq: parse error: Unfinished string at EOF at line 30, column 19
+sp/p-002.mkv 7487
+jq: parse error: Unfinished string at EOF at line 31, column 19
+sp/p-003.mkv 7449
+jq: parse error: Unfinished string at EOF at line 30, column 19
+
+$ mkvmerge -o sp/p.mkv --split parts:50s-60s full.mkv
+exit 0
+stat: cannot statx 'sp/*': No such file or directory
+sp/* 
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+
+$ mkvmerge -o sp/p.mkv --split frames:11 song.mp3
+exit 0
+sp/p-001.mkv 9876
+["<stdin>",1007997984,null,null,"fe73cfa0019a6a0f56c857b971f61805",null,0,["a:42"]]
+
+$ mkvmerge -o sp/p.mkv --split junk:1 full.mkv
+#GUI#error Invalid split size in '--split junk:1'.
+exit 2
+stat: cannot statx 'sp/*': No such file or directory
+sp/* 
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+
+$ mkvmerge -o sp/p.mkv --split parts:5s-1s full.mkv
+#GUI#error Invalid end time for '--split' in '--split parts:5s-1s' (current part: 5s-1s). The end time must be bigger than the start time.
+exit 2
+stat: cannot statx 'sp/*': No such file or directory
+sp/* 
+jq: error (at <stdin>:6): Cannot iterate over null (null)
+=== append
+
+$ mkvmerge -o ap.mkv clip.ivf +clip.ivf
+No append mapping was given for the file no. 1 ('clip.ivf'). A default mapping of 1:0:0:0 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Appending track 0 from file no. 1 ('clip.ivf') to track 0 from file no. 0 ('clip.ivf').
+exit 0
+["<stdin>",5800000000,null,null,"3d846757693d9889020eec292dee3eeb",null,0,["v:60"]]
+
+$ mkvmerge -o ap.mkv full.mkv +full.mkv
+No append mapping was given for the file no. 1 ('full.mkv'). A default mapping of 1:0:0:0,1:1:0:1,1:2:0:2 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Appending track 1 from file no. 1 ('full.mkv') to track 1 from file no. 0 ('full.mkv').
+Appending track 2 from file no. 1 ('full.mkv') to track 2 from file no. 0 ('full.mkv').
+Appending track 0 from file no. 1 ('full.mkv') to track 0 from file no. 0 ('full.mkv').
+exit 0
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o ap.mkv --append-mode track full.mkv +full.mkv
+No append mapping was given for the file no. 1 ('full.mkv'). A default mapping of 1:0:0:0,1:1:0:1,1:2:0:2 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Appending track 1 from file no. 1 ('full.mkv') to track 1 from file no. 0 ('full.mkv').
+Appending track 2 from file no. 1 ('full.mkv') to track 2 from file no. 0 ('full.mkv').
+Appending track 0 from file no. 1 ('full.mkv') to track 0 from file no. 0 ('full.mkv').
+exit 0
+jq: parse error: Unfinished string at EOF at line 29, column 19
+
+$ mkvmerge -o ap.mkv full.mkv +clip.ivf
+No append mapping was given for the file no. 1 ('clip.ivf'). A default mapping of 1:0:0:0 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Appending track 0 from file no. 1 ('clip.ivf') to track 0 from file no. 0 ('full.mkv').
+exit 0
+jq: parse error: Unfinished string at EOF at line 29, column 19
+=== concat
+
+$ mkvmerge -o co.mkv ( a.ts b.ts )
+exit 0
+["<stdin>",2399992224,null,null,"f0b39a25ee1c35195653fe5ee1fe27e9",null,0,["a:100"]]
+
+$ mkvmerge -o co.mkv a.ts
+exit 0
+["<stdin>",1200006528,null,null,"55e7f1c4cd063393e67533b8c4e47d47",null,0,["a:50"]]
+
+$ mkvmerge -o co.mkv ( clip.ivf clip.ivf )
+exit 0
+["<stdin>",2900000000,null,null,"3d4fd898442579fc359a28e8a612e22f",null,0,["v:30"]]
+=== webm
+
+$ mkvmerge -w -o w.webm clip.ivf
+exit 0
+{"properties":{"container_type":17,"date_local":"2026-12-25T19:33:49+00:00","date_utc":"2026-12-25T19:33:49Z","duration":2900000000,"is_providing_timestamps":true,"muxing_application":"libebml v1.4.7 + libmatroska v1.7.2","timestamp_scale":1000000,"writing_application":"mkvmerge v103.0 ('The Darkness') 64-bit"},"recognized":true,"supported":true,"type":"Matroska"}
+
+$ mkvmerge -w -o w.webm --chapters chapters.txt full.mkv
+#GUI#error The codec type 'MPEG-1/2 Audio Layer II/III' cannot be used in a WebM compliant file.
+exit 2
+=== vob seq
+
+$ mkvmerge -o v.mkv S_01_1.VOB
+exit 0
+["<stdin>",1200006528,null,null,"da453692d931afcf49ca8187995a5ec5",null,0,["a:50"]]
+
+$ mkvmerge -o v.mkv = S_01_1.VOB
+exit 0
+["<stdin>",1200006528,null,null,"5340cfbdee44177abf74a3032741768a",null,0,["a:50"]]
+
+$ mkvmerge --generate-chapters interval:1s --generate-chapters-name-template C<NUM:3> -o gc.mkv clip.ivf
+Using the track with the ID 0 from the file 'clip.ivf' as the reference for chapter generation.
+exit 0
+["<stdin>",2900000000,null,null,"b76fddc26fc0c876ae9f057642b42f77",3,0,["v:30"]]
+
+$ mkvmerge --segmentinfo info.xml -o gc.mkv clip.ivf
+exit 0
+
+$ mkvmerge --chapters tags.xml -o gc.mkv clip.ivf
+#GUI#error The XML chapter file 'tags.xml' contains an error: The root element must be <Chapters>.
+exit 2
+
+$ mkvmerge -o gc.mkv --sub-charset 0:ISO-8859-1 latin.srt
+exit 0
+{"codec_id":"S_TEXT/UTF8","codec_private_length":0,"default_track":true,"enabled_track":true,"encoding":"UTF-8","forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":500000000,"num_index_entries":1,"number":1,"tag__statistics_tags":"BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES","tag__statistics_writing_app":"mkvmerge v103.0 ('The Darkness') 64-bit","tag__statistics_writing_date_utc":"2026-12-25 19:33:49","tag_bps":"80","tag_duration":"00:00:00.500000000","tag_number_of_bytes":"5","tag_number_of_frames":"1","text_subtitles":true,"uid":12783475052043853911}
+
+$ mkvmerge -o gc.mkv latin.srt
+exit 0
+
+$ mkvmerge -o gc.mkv --sub-charset 0:NOPE latin.srt
+#GUI#warning Could not initialize the iconv library for the conversion from NOPE to UTF-8. Some strings will not be converted to UTF-8 and the resulting Matroska file might not comply with the Matroska specs (error: 22, Invalid argument).
+#GUI#warning Could not initialize the iconv library for the conversion from UTF-8 to NOPE. Some strings cannot be converted from UTF-8 and might be displayed incorrectly (error: 22, Invalid argument).
+#GUI#warning 'latin.srt' track 0: This text subtitle track contains invalid 8-bit characters outside valid multi-byte UTF-8 sequences. Please specify the correct encoding for this track.
+exit 1
+
+$ mkvmerge -o d1.mkv --deterministic s clip.ivf
+exit 0
+
+$ mkvmerge -o d2.mkv --deterministic s clip.ivf
+exit 0
+same

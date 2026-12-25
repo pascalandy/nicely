@@ -1,0 +1,262 @@
+
+$ mkvmerge -o z.mkv --language 0:fre clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"fre","language_ietf":"fr","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --language 0:fr-CA clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"fre","language_ietf":"fr-CA","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --track-name 0:Zoé clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16","track_name":"Zoé"}
+
+$ mkvmerge -o z.mkv --default-track-flag 0:0 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":false,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --track-enabled-flag 0:0 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":false,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --forced-display-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":true,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --hearing-impaired-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"flag_hearing_impaired":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --visual-impaired-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"flag_visual_impaired":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --text-descriptions-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"flag_text_descriptions":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --original-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"flag_original":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --commentary-flag 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"flag_commentary":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --sync 0:200 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":200000000,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --sync 0:0,2/1 clip.ivf
+exit 0
+{"default_duration":200000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --compression 0:zlib clip.ivf
+exit 0
+{"content_encoding_algorithms":"0","default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --compression 0:none clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --cues 0:none clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":0,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --cues 0:all clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":30,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --default-duration 0:25fps clip.ivf
+exit 0
+{"default_duration":40000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --display-dimensions 0:32x16 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"32x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --aspect-ratio 0:16/9 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"28x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --aspect-ratio-factor 0:2 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"32x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --cropping 0:1,2,3,4 clip.ivf
+exit 0
+{"cropping":"1,2,3,4","default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --stereo-mode 0:side_by_side_left_first clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16","stereo_mode":1}
+
+$ mkvmerge -o z.mkv --stereo-mode 0:99 clip.ivf
+#GUI#error Stereo mode parameter: not given in the form <TID>:<n|keyword> where n is a number between 0 and 14 or one of these keywords: 'mono', 'side_by_side_left_first', 'top_bottom_right_first', 'top_bottom_left_first', 'checkerboard_right_first', 'checkerboard_left_first', 'row_interleaved_right_first', 'row_interleaved_left_first', 'column_interleaved_right_first', 'column_interleaved_left_first', 'anaglyph_cyan_red', 'side_by_side_right_first', 'anaglyph_green_magenta', 'both_eyes_laced_left_first', 'both_eyes_laced_right_first' (argument was '0:99').
+exit 2
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16","stereo_mode":1}
+
+$ mkvmerge -o z.mkv --field-order 0:1 clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --color-range 0:1 clip.ivf
+exit 0
+{"color_range":1,"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --timestamps 0:times.txt clip.ivf
+exit 0
+{"default_duration":200000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --tags 0:tags.xml clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --cropping 0:x clip.ivf
+#GUI#error Cropping parameters: not given in the form <TID>:<left>,<top>,<right>,<bottom> e.g. 0:10,5,10,5 (argument was '0:x').
+exit 2
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --cues 0:x clip.ivf
+#GUI#error '0:x' is an unsupported argument for --cues.
+exit 2
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --sync 0:x clip.ivf
+#GUI#error Invalid sync option specified in '--sync 0:x'.
+exit 2
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --display-dimensions 0:x clip.ivf
+#GUI#error Display dimensions: not given in the form <TID>:<width>x<height>, e.g. 1:640x480 (argument was '0:x').
+exit 2
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --audio-emphasis 0:cd_audio song.mp3
+exit 0
+{"audio_channels":1,"audio_emphasis":1,"audio_sampling_frequency":48000,"default_duration":24000000,"default_track":true,"enabled_track":true,"forced_track":false,"language":"und","language_ietf":"und","minimum_timestamp":0,"num_index_entries":2}
+
+$ mkvmerge -o z.mkv --title  full.mkv
+exit 0
+null
+
+$ mkvmerge -o z.mkv --default-language fr clip.ivf
+exit 0
+{"default_duration":100000000,"default_track":true,"display_dimensions":"16x16","display_unit":0,"enabled_track":true,"forced_track":false,"language":"fre","language_ietf":"fr","minimum_timestamp":0,"num_index_entries":6,"pixel_dimensions":"16x16"}
+
+$ mkvmerge -o z.mkv --stop-after-video-ends clip.ivf b.ts
+exit 0
+
+$ mkvmerge -o z.mkv ( clip.ivf ) + ( clip.ivf )
+No append mapping was given for the file no. 1 ('clip.ivf'). A default mapping of 1:0:0:0 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Appending track 0 from file no. 1 ('clip.ivf') to track 0 from file no. 0 ('clip.ivf').
+exit 0
+5800000000
+
+$ mkvmerge -o z.mkv ( ./clip.ivf ) ( ./song.mp3 )
+exit 0
+
+$ mkvmerge -o z.mkv ./+a.ts
+exit 0
+
+$ mkvmerge -o d%c%03d/p-%03d.mkv --split duration:1s full.mkv
+#GUI#splitting_before_timestamp 00:00:01.000000000
+Timestamp used in split decision: 00:00:01.000000000
+#GUI#splitting_before_timestamp 00:00:02.000000000
+Timestamp used in split decision: 00:00:02.000000000
+exit 0
+d%c%03d
+d%c001
+d%c002
+d%c003
+d1.mkv
+d2.mkv
+dot.png
+
+$ mkvmerge -o z.mkv --track-order 0:2,0:0,0:1 full.mkv
+exit 0
+["subtitles","video","audio"]
+
+$ mkvmerge -o z.mkv --track-order 0:9 full.mkv
+exit 0
+
+$ mkvmerge -o z.mkv --no-chapters --no-global-tags --no-attachments --no-track-tags full.mkv
+exit 0
+[[],[],[],[]]
+
+$ mkvmerge -o z.mkv --chapters tags.xml full.mkv
+#GUI#error The XML chapter file 'tags.xml' contains an error: The root element must be <Chapters>.
+exit 2
+
+$ mkvmerge -o z.mkv --chapters chapters.txt --chapter-language fr full.mkv
+#GUI#error '--chapter-language' must be given before '--chapters' in '--chapter-language fr'.
+exit 2
+[]
+
+$ mkvmerge -o z.mkv --attach-file nope clip.ivf
+#GUI#error The file 'nope' cannot be attached because it does not exist or cannot be read.
+exit 2
+
+$ mkvmerge -o z.mkv --tags 0:file-tags.xml clip.ivf
+exit 0
+[{"num_entries":1,"track_id":0}]
+
+$ mkvmerge -o z.mkv --generate-chapters when-appending clip.ivf +clip.ivf
+No append mapping was given for the file no. 1 ('clip.ivf'). A default mapping of 1:0:0:0 will be used instead. Please keep that in mind if mkvmerge aborts with an error message regarding invalid '--append-to' options.
+Using the track with the ID 0 from the file 'clip.ivf' as the reference for chapter generation.
+Appending track 0 from file no. 1 ('clip.ivf') to track 0 from file no. 0 ('clip.ivf').
+exit 0
+[{"num_entries":2}]
+
+$ mkvmerge -o z.mkv --generate-chapters interval:x clip.ivf
+#GUI#error The chapter generation interval must be a positive number in '--generate-chapters interval:x'.
+exit 2
+Number | Symbolic name                  | Description                               
+-------+--------------------------------+-------------------------------------------
+     0 | mono                           | mono                                      
+     1 | side_by_side_left_first        | side by side (left first)                 
+     2 | top_bottom_right_first         | top bottom (right first)                  
+     3 | top_bottom_left_first          | top bottom (left first)                   
+     4 | checkerboard_right_first       | checkerboard (right first)                
+     5 | checkerboard_left_first        | checkerboard (left first)                 
+     6 | row_interleaved_right_first    | row interleaved (right first)             
+     7 | row_interleaved_left_first     | row interleaved (left first)              
+     8 | column_interleaved_right_first | column interleaved (right first)          
+     9 | column_interleaved_left_first  | column interleaved (left first)           
+    10 | anaglyph_cyan_red              | anaglyph (cyan/red)                       
+    11 | side_by_side_right_first       | side by side (right first)                
+    12 | anaglyph_green_magenta         | anaglyph (green/magenta)                  
+    13 | both_eyes_laced_left_first     | both eyes laced in one block (left first) 
+    14 | both_eyes_laced_right_first    | both eyes laced in one block (right first)
+exit 0
+English language name                                      | ISO 639-3 code | ISO 639-2 code | ISO 639-1 code
+-----------------------------------------------------------+----------------+----------------+---------------
+'Are'are                                                   | alu            |                |               
+French Sign Language                                       | fsl            |                |               
+French                                                     | fre            | fre            | fr            
+Undetermined                                               | und            | und            |               
+8785
+Available translations:
+  en_US (English)
+  eu_ES (Basque)
+MPEG program streams
+MPEG transport streams
+MPEG program stream
+MPEG transport stream
+Program stream dump:
+a --full
+0
+
+$ mkvmerge -o z.mkv --global-tags u16.xml clip.ivf
+exit 0
+mkvmerge -o out [global options] [options1] <file1> [@option-file.json] …
+
+ Global options:
+  -v, --verbose            Increase verbosity.
+  -q, --quiet              Suppress status output.
+  -o, --output out         Write to the file 'out'.
+  -w, --webm               Create WebM compliant file.
+  --title <title>          Title for this destination file.
+  --global-tags <file>     Read global tags from an XML file.
+
+/usr/sbin/script

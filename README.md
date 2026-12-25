@@ -54,7 +54,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
 - Distilled audio providers in `providers/`: `flac` and `lame`
-- Distilled video providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `handbrake`, `mediainfo`, `mpv`, and `subliminal`
+- Distilled video providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `handbrake`, `mediainfo`, `mkvtoolnix`, `mpv`, and `subliminal`
 - Distilled image providers in `providers/`: `avifenc`, `cjxl`, `graphicsmagick`, `imagemagick`, and `libheif`
 - Distilled drawing and barcode providers in `providers/`: `librsvg`, `potrace`, `qrencode`, and `zbar`
 - Distilled PDF providers in `providers/`: `ghostscript`, `poppler`, and `qpdf`
@@ -65,7 +65,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled password, encryption, and privacy provider in `providers/`: `oathtool`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The thirty-eight distilled CLI providers build with `just install` and pass offline Go tests.
+The thirty-nine distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/reference/providers.md) for prerequisites, keys, and verification details.
 

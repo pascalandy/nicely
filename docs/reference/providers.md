@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all forty external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all forty-one external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `libheif` | external | `heif-dec` | none | none | Convert HEIC, HEIF, and AVIF images, and take out their frames, tiles, depth maps, and metadata | Distilled; verified with `just distill verify` |
 | `librsvg` | external | `rsvg-convert` | none | none | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG | Distilled; verified with `just distill verify` |
 | `mediainfo` | external | `mediainfo` | none | none | Read the technical details and tags of local media files with MediaInfo | Distilled; verified with `just distill verify` |
+| `mkvtoolnix` | external | `mkvmerge` | none | none | Build, split, join, and describe Matroska (MKV) and WebM files without encoding them again | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../../plan/waves/W27B-provider-distillation.md) |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `oathtool` | external | `oathtool` | none | none | Generate and check HOTP and TOTP one-time passwords from a key file | Distilled; verified with `just distill verify` |

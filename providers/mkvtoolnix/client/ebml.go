@@ -1,0 +1,209 @@
+package client
+
+import (
+	"bufio"
+	"bytes"
+	"errors"
+	"io"
+	"math"
+	"os"
+)
+
+// The elements that the walk of a Matroska file needs, by their IDs in the Matroska specification.
+const (
+	idHeader      = 0x1A45DFA3
+	idDocType     = 0x4282
+	idSegment     = 0x18538067
+	idCluster     = 0x1F43B675
+	idChapters    = 0x1043A770
+	idBlockGroup  = 0xA0
+	idBlock       = 0xA1
+	idSimpleBlock = 0xA3
+)
+
+// matroska describes the structure of a Matroska or WebM file.
+type matroska struct {
+	docType  string
+	clusters int
+	// frames and content count the frames of each track number, and their bytes as stored.
+	frames, content map[uint64]int64
+	// chapters holds the element of the chapters, with their names and languages.
+	chapters []byte
+}
+
+// errCut reports a file that ends inside an element, or whose elements do not fill it.
+var errCut = errors.New("the file ends too early or is damaged")
+
+// walker reads elements one after the other. It enters a segment, a cluster, and a block group, and passes over the rest.
+type walker struct {
+	r    *bufio.Reader
+	file *os.File
+	pos  int64
+}
+
+// vint reads a number of variable length. With marked, it keeps the length marker, as an ID does.
+func (w *walker) vint(marked bool) (value uint64, unknown bool, err error) {
+	first, err := w.r.ReadByte()
+	if err != nil {
+		return 0, false, err
+	}
+	w.pos++
+	length, mask := 1, byte(0x80)
+	for ; mask != 0 && first&mask == 0; mask >>= 1 {
+		length++
+	}
+	if mask == 0 || marked && length > 4 {
+		return 0, false, errCut
+	}
+	value = uint64(first)
+	if !marked {
+		value &^= uint64(mask)
+	}
+	ones := first|^(mask-1) == 0xff
+	for range length - 1 {
+		b, err := w.r.ReadByte()
+		if err != nil {
+			return 0, false, errCut
+		}
+		w.pos++
+		value, ones = value<<8|uint64(b), ones && b == 0xff
+	}
+	return value, ones && !marked, nil
+}
+
+func (w *walker) skip(n int64) error {
+	w.pos += n
+	if w.file != nil && n > int64(w.r.Buffered()) {
+		if _, err := w.file.Seek(w.pos, io.SeekStart); err != nil {
+			return err
+		}
+		w.r.Reset(w.file)
+		return nil
+	}
+	if _, err := io.CopyN(io.Discard, w.r, n); err != nil {
+		return errCut
+	}
+	return nil
+}
+
+func (w *walker) take(n uint64) ([]byte, error) {
+	if n > sidecarLimit {
+		return nil, errCut
+	}
+	data := make([]byte, n)
+	if _, err := io.ReadFull(w.r, data); err != nil {
+		return nil, errCut
+	}
+	w.pos += int64(n)
+	return data, nil
+}
+
+// walk reads a file of at most size bytes, whose last segment ends with it. With deep it counts each frame. Without it, it passes over the content of each cluster.
+func (w *walker) walk(size int64, deep bool) (matroska, error) {
+	m := matroska{frames: map[uint64]int64{}, content: map[uint64]int64{}}
+	segment, end := false, int64(-1)
+	for {
+		id, _, err := w.vint(true)
+		if errors.Is(err, io.EOF) && segment && (end < 0 || w.pos == end) {
+			return m, nil
+		}
+		if err != nil {
+			return m, errCut
+		}
+		length, unknown, err := w.vint(false)
+		if err != nil || !unknown && length > uint64(size-w.pos) || m.docType == "" && id != idHeader {
+			return m, errCut
+		}
+		switch {
+		case id == idHeader:
+			head, err := w.take(length)
+			if err != nil {
+				return m, err
+			}
+			m.docType = docType(head)
+		case id == idSegment:
+			segment, end = true, -1
+			if !unknown {
+				end = w.pos + int64(length)
+			}
+		case id == idCluster:
+			m.clusters++
+			if !deep && !unknown {
+				err = w.skip(int64(length))
+			}
+		case unknown:
+			return m, errCut
+		case id == idChapters && deep:
+			m.chapters, err = w.take(length)
+		case id == idBlockGroup && deep:
+		case (id == idBlock || id == idSimpleBlock) && deep:
+			err = w.block(int64(length), &m)
+		default:
+			err = w.skip(int64(length))
+		}
+		if err != nil {
+			return m, err
+		}
+	}
+}
+
+// block counts the frames of one block, which lacing can group.
+func (w *walker) block(length int64, m *matroska) error {
+	end := w.pos + length
+	track, _, err := w.vint(false)
+	if err != nil {
+		return errCut
+	}
+	head, err := w.take(3)
+	if err != nil {
+		return err
+	}
+	frames := int64(1)
+	if head[2]&0x06 != 0 {
+		count, err := w.take(1)
+		if err != nil {
+			return err
+		}
+		frames += int64(count[0])
+	}
+	if end < w.pos {
+		return errCut
+	}
+	m.frames[track] += frames
+	m.content[track] += end - w.pos
+	return w.skip(end - w.pos)
+}
+
+// docType finds the document type in the content of the first element.
+func docType(head []byte) string {
+	w := &walker{r: bufio.NewReader(bytes.NewReader(head))}
+	for {
+		id, _, err := w.vint(true)
+		if err != nil {
+			return ""
+		}
+		length, _, err := w.vint(false)
+		if err != nil {
+			return ""
+		}
+		data, err := w.take(length)
+		if err != nil {
+			return ""
+		}
+		if id == idDocType {
+			return string(bytes.TrimRight(data, "\x00"))
+		}
+	}
+}
+
+// readMatroska counts the frames of a whole file, and reads each byte.
+func readMatroska(r io.Reader) (matroska, error) {
+	w := &walker{r: bufio.NewReaderSize(r, 1<<20)}
+	return w.walk(math.MaxInt64, true)
+}
+
+// scanMatroska checks that the elements of a file fill it, without reading its frames.
+func scanMatroska(f *os.File, size int64) (matroska, error) {
+	w := &walker{r: bufio.NewReader(f), file: f}
+	return w.walk(size, false)
+}

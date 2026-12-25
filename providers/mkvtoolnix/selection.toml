@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "689364d808dd3c53a7b4640770ef2fc13644db83b869be80e3b9c36d87c42781"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["inspect", "merge", "append", "join", "split", "types", "languages", "stereo-modes", "audio-emphases", "features"]

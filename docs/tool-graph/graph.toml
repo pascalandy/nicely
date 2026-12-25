@@ -62,9 +62,11 @@ command = "sudo pacman -S handbrake-cli"
 
 [tool.mkvtoolnix]
 kind = "cli"
+executable = "mkvmerge"
 collections = ["video", "movie"]
 evidence = "brew 22,617"
-status = "candidate"
+status = "distilled"
+provider = "mkvtoolnix"
 access = "open"
 
 [tool.mkvtoolnix.install.macos]

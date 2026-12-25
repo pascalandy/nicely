@@ -1,0 +1,15 @@
+$ head -c 37 full.mkv > head.mkv
+$ mkvmerge -J head.mkv
+{
+  "errors": [
+    "The demultiplexer for the file 'head.mkv' failed to initialize:\nThe file headers could not be parsed, e.g. because they're incomplete, invalid or damaged.\n"
+  ],
+  "warnings": []
+}
+exit 2
+$ mkvmerge --gui-mode -o c.mkv head.mkv
+mkvmerge v103.0 ('The Darkness') 64-bit
+#GUI#warning matroska_reader: No segment found.
+#GUI#error The demultiplexer for the file 'head.mkv' failed to initialize:
+The file headers could not be parsed, e.g. because they're incomplete, invalid or damaged.
+exit 2

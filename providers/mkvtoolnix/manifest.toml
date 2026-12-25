@@ -1,0 +1,447 @@
+format_version = 1
+contract_version = 1
+domain = "mkvtoolnix"
+
+[programs.mkvmerge]
+version = "103.0"
+install = { brew = ["brew", "install", "mkvtoolnix"], pacman = ["sudo", "pacman", "-S", "mkvtoolnix-cli"] }
+
+[[errors]]
+code = "MKVTOOLNIX_OUTPUT_CONFLICT"
+exit = 1
+commands = ["mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+modes = ["run"]
+
+[[errors]]
+code = "MKVTOOLNIX_DAMAGED_INPUT"
+exit = 2
+commands = ["mkvtoolnix inspect", "mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+
+[[errors]]
+code = "MKVTOOLNIX_NOT_RECOGNIZED"
+exit = 2
+commands = ["mkvtoolnix inspect", "mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+
+[[errors]]
+code = "MKVTOOLNIX_NO_CONTENT"
+exit = 2
+commands = ["mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+
+[[errors]]
+code = "MKVTOOLNIX_TRACK_NOT_FOUND"
+exit = 2
+commands = ["mkvtoolnix merge"]
+
+[[errors]]
+code = "MKVTOOLNIX_INCOMPATIBLE"
+exit = 2
+commands = ["mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+
+[[errors]]
+code = "MKVTOOLNIX_FILE_REFERENCE"
+exit = 2
+commands = ["mkvtoolnix merge"]
+
+[[warnings]]
+code = "MKVTOOLNIX_NOTICE"
+commands = ["mkvtoolnix merge", "mkvtoolnix append", "mkvtoolnix join", "mkvtoolnix split"]
+
+[[commands]]
+path = "mkvtoolnix"
+summary = "mkvtoolnix.summary"
+
+[[commands]]
+path = "mkvtoolnix inspect"
+summary = "mkvtoolnix.inspect"
+examples = [
+  "ncly mkvtoolnix inspect movie.mkv",
+  "ncly mkvtoolnix inspect movie.mp4 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+args = [
+  { name = "input", required = true, summary = "mkvtoolnix.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["container", "truncated", "title", "duration_ms", "tracks", "attachments", "track_count", "video_count", "audio_count", "subtitle_count", "button_count", "attachment_count", "chapter_count", "global_tag_count", "track_tag_count"]
+
+[commands.result.schema.properties]
+container = { type = "string" }
+truncated = { type = "boolean" }
+title = { type = "string" }
+duration_ms = { type = "integer", minimum = 0 }
+tracks = { type = "array", items = { type = "object" } }
+attachments = { type = "array", items = { type = "object" } }
+track_count = { type = "integer", minimum = 0 }
+video_count = { type = "integer", minimum = 0 }
+audio_count = { type = "integer", minimum = 0 }
+subtitle_count = { type = "integer", minimum = 0 }
+button_count = { type = "integer", minimum = 0 }
+attachment_count = { type = "integer", minimum = 0 }
+chapter_count = { type = "integer", minimum = 0 }
+global_tag_count = { type = "integer", minimum = 0 }
+track_tag_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "mkvtoolnix merge"
+summary = "mkvtoolnix.merge"
+examples = [
+  "ncly mkvtoolnix merge movie.mkv video.mp4 french.srt --language 1:0:fr --dry-run",
+  "ncly mkvtoolnix merge small.mkv movie.mkv --audio-tracks 0:fr --subtitle-tracks 0:none",
+  "ncly mkvtoolnix merge movie.mkv video.mp4 --chapters chapters.txt --attach cover.jpg --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mkvmerge"] }
+args = [
+  { name = "output", required = true, summary = "mkvtoolnix.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "mkvtoolnix.arg.inputs" },
+]
+flags = [
+  { name = "title", value = "text", summary = "mkvtoolnix.flag.title" },
+  { name = "webm", summary = "mkvtoolnix.flag.webm" },
+  { name = "default-language", value = "language", summary = "mkvtoolnix.flag.default-language" },
+  { name = "video-tracks", value = "file-tracks", variadic = true, summary = "mkvtoolnix.flag.video-tracks" },
+  { name = "audio-tracks", value = "file-tracks", variadic = true, summary = "mkvtoolnix.flag.audio-tracks" },
+  { name = "subtitle-tracks", value = "file-tracks", variadic = true, summary = "mkvtoolnix.flag.subtitle-tracks" },
+  { name = "track-order", value = "file-tracks", summary = "mkvtoolnix.flag.track-order" },
+  { name = "language", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.language" },
+  { name = "track-name", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.track-name" },
+  { name = "track-flag", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.track-flag" },
+  { name = "sync", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.sync" },
+  { name = "default-duration", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.default-duration" },
+  { name = "timestamps", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.timestamps" },
+  { name = "compression", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.compression" },
+  { name = "cues", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.cues" },
+  { name = "track-tags", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.track-tags" },
+  { name = "display-dimensions", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.display-dimensions" },
+  { name = "aspect-ratio", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.aspect-ratio" },
+  { name = "cropping", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.cropping" },
+  { name = "stereo-mode", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.stereo-mode" },
+  { name = "audio-emphasis", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.audio-emphasis" },
+  { name = "sub-charset", value = "file-track-value", variadic = true, summary = "mkvtoolnix.flag.sub-charset" },
+  { name = "chapters", value = "path", summary = "mkvtoolnix.flag.chapters" },
+  { name = "chapter-language", value = "language", summary = "mkvtoolnix.flag.chapter-language" },
+  { name = "chapter-every", value = "time", summary = "mkvtoolnix.flag.chapter-every" },
+  { name = "chapter-name", value = "text", summary = "mkvtoolnix.flag.chapter-name" },
+  { name = "global-tags", value = "path", summary = "mkvtoolnix.flag.global-tags" },
+  { name = "attach", value = "path", variadic = true, summary = "mkvtoolnix.flag.attach" },
+  { name = "drop-chapters", value = "file", variadic = true, summary = "mkvtoolnix.flag.drop-chapters" },
+  { name = "drop-global-tags", value = "file", variadic = true, summary = "mkvtoolnix.flag.drop-global-tags" },
+  { name = "drop-track-tags", value = "file", variadic = true, summary = "mkvtoolnix.flag.drop-track-tags" },
+  { name = "drop-attachments", value = "file", variadic = true, summary = "mkvtoolnix.flag.drop-attachments" },
+  { name = "stop-after-video", summary = "mkvtoolnix.flag.stop-after-video" },
+  { name = "no-date", summary = "mkvtoolnix.flag.no-date" },
+  { name = "seed", value = "text", summary = "mkvtoolnix.flag.seed" },
+  { name = "force", shorthand = "f", summary = "mkvtoolnix.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "webm", "frame_count", "content_bytes", "settings_applied", "title", "duration_ms", "tracks", "attachments", "track_count", "video_count", "audio_count", "subtitle_count", "button_count", "attachment_count", "chapter_count", "global_tag_count", "track_tag_count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+webm = { type = "boolean" }
+frame_count = { type = "integer", minimum = 1 }
+content_bytes = { type = "integer", minimum = 0 }
+settings_applied = { type = "integer", minimum = 0 }
+title = { type = "string" }
+duration_ms = { type = "integer", minimum = 0 }
+tracks = { type = "array", items = { type = "object" } }
+attachments = { type = "array", items = { type = "object" } }
+track_count = { type = "integer", minimum = 0 }
+video_count = { type = "integer", minimum = 0 }
+audio_count = { type = "integer", minimum = 0 }
+subtitle_count = { type = "integer", minimum = 0 }
+button_count = { type = "integer", minimum = 0 }
+attachment_count = { type = "integer", minimum = 0 }
+chapter_count = { type = "integer", minimum = 0 }
+global_tag_count = { type = "integer", minimum = 0 }
+track_tag_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "track_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+track_count = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mkvtoolnix append"
+summary = "mkvtoolnix.append"
+examples = [
+  "ncly mkvtoolnix append whole.mkv part1.mkv part2.mkv --dry-run",
+  "ncly mkvtoolnix append day.mkv one.mp4 two.mp4 --chapter-per-file --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mkvmerge"] }
+args = [
+  { name = "output", required = true, summary = "mkvtoolnix.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "mkvtoolnix.arg.append-inputs" },
+]
+flags = [
+  { name = "title", value = "text", summary = "mkvtoolnix.flag.title" },
+  { name = "append-mode", value = "mode", values = ["file", "track"], summary = "mkvtoolnix.flag.append-mode" },
+  { name = "chapter-per-file", summary = "mkvtoolnix.flag.chapter-per-file" },
+  { name = "chapter-name", value = "text", summary = "mkvtoolnix.flag.chapter-name" },
+  { name = "force", shorthand = "f", summary = "mkvtoolnix.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "webm", "frame_count", "content_bytes", "settings_applied", "title", "duration_ms", "tracks", "attachments", "track_count", "video_count", "audio_count", "subtitle_count", "button_count", "attachment_count", "chapter_count", "global_tag_count", "track_tag_count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+webm = { type = "boolean" }
+frame_count = { type = "integer", minimum = 1 }
+content_bytes = { type = "integer", minimum = 0 }
+settings_applied = { type = "integer", minimum = 0 }
+title = { type = "string" }
+duration_ms = { type = "integer", minimum = 0 }
+tracks = { type = "array", items = { type = "object" } }
+attachments = { type = "array", items = { type = "object" } }
+track_count = { type = "integer", minimum = 0 }
+video_count = { type = "integer", minimum = 0 }
+audio_count = { type = "integer", minimum = 0 }
+subtitle_count = { type = "integer", minimum = 0 }
+button_count = { type = "integer", minimum = 0 }
+attachment_count = { type = "integer", minimum = 0 }
+chapter_count = { type = "integer", minimum = 0 }
+global_tag_count = { type = "integer", minimum = 0 }
+track_tag_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "track_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+track_count = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mkvtoolnix join"
+summary = "mkvtoolnix.join"
+examples = [
+  "ncly mkvtoolnix join film.mkv VTS_01_1.VOB VTS_01_2.VOB --dry-run",
+  "ncly mkvtoolnix join show.mkv one.ts two.ts --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mkvmerge"] }
+args = [
+  { name = "output", required = true, summary = "mkvtoolnix.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "mkvtoolnix.arg.join-inputs" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mkvtoolnix.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "webm", "frame_count", "content_bytes", "settings_applied", "title", "duration_ms", "tracks", "attachments", "track_count", "video_count", "audio_count", "subtitle_count", "button_count", "attachment_count", "chapter_count", "global_tag_count", "track_tag_count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+webm = { type = "boolean" }
+frame_count = { type = "integer", minimum = 1 }
+content_bytes = { type = "integer", minimum = 0 }
+settings_applied = { type = "integer", minimum = 0 }
+title = { type = "string" }
+duration_ms = { type = "integer", minimum = 0 }
+tracks = { type = "array", items = { type = "object" } }
+attachments = { type = "array", items = { type = "object" } }
+track_count = { type = "integer", minimum = 0 }
+video_count = { type = "integer", minimum = 0 }
+audio_count = { type = "integer", minimum = 0 }
+subtitle_count = { type = "integer", minimum = 0 }
+button_count = { type = "integer", minimum = 0 }
+attachment_count = { type = "integer", minimum = 0 }
+chapter_count = { type = "integer", minimum = 0 }
+global_tag_count = { type = "integer", minimum = 0 }
+track_tag_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "track_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+track_count = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mkvtoolnix split"
+summary = "mkvtoolnix.split"
+examples = [
+  "ncly mkvtoolnix split movie.mkv part.mkv --duration 00:30:00 --dry-run",
+  "ncly mkvtoolnix split movie.mkv clip.mkv --parts 00:01:00-00:02:00,+00:05:00-00:06:00",
+  "ncly mkvtoolnix split movie.mkv chapter.mkv --chapters all --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mkvmerge"] }
+args = [
+  { name = "input", required = true, summary = "mkvtoolnix.arg.input" },
+  { name = "output", required = true, summary = "mkvtoolnix.arg.split-output" },
+]
+flags = [
+  { name = "duration", value = "time", summary = "mkvtoolnix.flag.duration" },
+  { name = "size", value = "bytes", summary = "mkvtoolnix.flag.size" },
+  { name = "at", value = "times", summary = "mkvtoolnix.flag.at" },
+  { name = "parts", value = "ranges", summary = "mkvtoolnix.flag.parts" },
+  { name = "frames", value = "numbers", summary = "mkvtoolnix.flag.frames" },
+  { name = "frame-parts", value = "ranges", summary = "mkvtoolnix.flag.frame-parts" },
+  { name = "chapters", value = "numbers", summary = "mkvtoolnix.flag.split-chapters" },
+  { name = "link", summary = "mkvtoolnix.flag.link" },
+  { name = "force", shorthand = "f", summary = "mkvtoolnix.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["part_count", "parts", "frame_count", "bytes_written", "linked_count"]
+
+[commands.result.schema.properties]
+part_count = { type = "integer", minimum = 1 }
+parts = { type = "array", minItems = 1, items = { type = "object" } }
+frame_count = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+linked_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "track_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+track_count = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mkvtoolnix types"
+summary = "mkvtoolnix.types"
+examples = [
+  "ncly mkvtoolnix types --find matroska --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+flags = [
+  { name = "find", value = "text", summary = "mkvtoolnix.flag.find" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "mkvtoolnix languages"
+summary = "mkvtoolnix.languages"
+examples = [
+  "ncly mkvtoolnix languages --find french --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+flags = [
+  { name = "find", value = "text", summary = "mkvtoolnix.flag.find" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "mkvtoolnix stereo-modes"
+summary = "mkvtoolnix.stereo-modes"
+examples = [
+  "ncly mkvtoolnix stereo-modes --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "mkvtoolnix audio-emphases"
+summary = "mkvtoolnix.audio-emphases"
+examples = [
+  "ncly mkvtoolnix audio-emphases --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "mkvtoolnix features"
+summary = "mkvtoolnix.features"
+examples = [
+  "ncly mkvtoolnix features --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mkvmerge"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object" } }

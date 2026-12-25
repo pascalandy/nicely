@@ -1,0 +1,169 @@
+# Intake record for MKVToolNix 103.0, whose executable is mkvmerge.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: MKVToolNix is a free, local package without account or key. No executable has its name. --version prints mkvmerge v103.0. pacman gives the package mkvtoolnix-cli, and brew mkvtoolnix."
+source = "sources/mkvmerge-lists.txt and docs/tool-graph/graph.toml"
+revision = "103.0"
+read = "the answer of --capabilities, and the install commands of the tool"
+
+[[facts]]
+kind = "inference"
+statement = "Choice of the executable: the package installs mkvmerge, mkvextract, mkvinfo, and mkvpropedit. An attempt proves one executable, and the rules of the progress record call each other executable of a package another tool. mkvmerge makes, joins, splits, and identifies files, which is the task that the tool graph names. mkvextract writes raw tracks, mkvpropedit edits a file in place, and mkvinfo prints a report for people. They are other tools, left out of this provider."
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: mkvmerge has no subcommand. --output writes one file from the tracks of the inputs. A + before a file appends it. Round brackets read several files as one. --split writes numbered files. -J describes one file as JSON. Five options print a list or the compiled features."
+source = "sources/mkvmerge-help.txt and sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "the options, and the sections about splitting, appending, and identification"
+
+[[facts]]
+kind = "sourced"
+statement = "Track options take TID:value and apply to the next file. The provider names a track as FILE:TRACK, with files counted from 0 as --track-order does."
+source = "sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "the sections OPTION ORDER and TRACK IDS, and --track-order"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 for success, 1 for a warning with a finished file, and 2 for an error. Messages go to stdout. --gui-mode marks each one with #GUI#error or #GUI#warning, always in English."
+source = "sources/mkvmerge-manual.txt and sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "EXIT CODES, --gui-mode, and the calls with note.txt and nope"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: each start of an error line that the error map holds stands in the saved runs."
+source = "sources/mkvmerge-merge-runs.txt and sources/mkvmerge-option-runs.txt"
+revision = "103.0"
+read = "the calls that end with exit 2"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, cut inputs: for a Matroska file that ends too early, mkvmerge exits 0 without a warning. It writes a file without a track or without a frame. A cut IVF or WAV file gives a shorter file. The provider refuses a Matroska, RIFF, or MP4 file whose declared sizes pass its end. The other formats declare no size that every writer fills in, so a cut one stays unseen."
+source = "sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "the part that starts with cut"
+
+[[facts]]
+kind = "sourced"
+statement = "A Matroska file that ends inside its first header: -J and a merge exit 2 with a line about the demultiplexer. The provider calls the file damaged."
+source = "sources/mkvmerge-header-runs.txt"
+revision = "103.0"
+read = "both calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, unknown tracks: an option for a track that is not there gives a warning and exit 1, and --track-order ignores one without a word. The provider refuses both before the call."
+source = "sources/mkvmerge-merge-runs.txt and sources/mkvmerge-option-runs.txt"
+revision = "103.0"
+read = "the calls with track 7, and --track-order 0:9"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, brackets: round brackets around files that each have a header keep only the frames of the first one, with exit 0. The manual allows brackets for MPEG program and transport streams. The provider takes only these two."
+source = "sources/mkvmerge-split-runs.txt and sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "the call on clip.ivf twice, and the option ( file1 file2 )"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, split points: a range after the end writes no file, --split frames without a video track writes one whole file, and a chapter that does not exist gives a warning. All but the last exit 0. The provider refuses each one."
+source = "sources/mkvmerge-split-runs.txt"
+revision = "103.0"
+read = "the calls with parts:50s-60s, frames:11 on song.mp3, and chapters:9"
+
+[[facts]]
+kind = "sourced"
+statement = "Split names: mkvmerge adds -001 before the extension, and it fills each % of the whole path, also in the name of a folder. The provider splits in a private folder, gives the names itself, and refuses an output folder with %."
+source = "sources/mkvmerge-manual.txt and sources/mkvmerge-option-runs.txt"
+revision = "103.0"
+read = "the end of --split, and the call in the folder d%c%03d"
+
+[[facts]]
+kind = "sourced"
+statement = "Appending: the second file needs a track with the same ID and format for each track. A file with fewer tracks passes without a word. The provider asks for the same tracks in each file."
+source = "sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "the calls with clip.ivf + full.mkv and full.mkv + clip.ivf"
+
+[[facts]]
+kind = "sourced"
+statement = "Texts: in the locale C, mkvmerge drops each letter outside ASCII from a title, cannot open a file with such a name, and prints JSON that no reader accepts. A locale that does not exist aborts it. The provider sets C.UTF-8, or en_US.UTF-8 on macOS."
+source = "sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "the first six calls, with Café"
+
+[[facts]]
+kind = "sourced"
+statement = "Arguments: a text that starts with @ names an option file, and @@ stands for one @. A file name that starts with + = ( [ or - has a meaning too, so the provider starts each relative path with ./."
+source = "sources/mkvmerge-manual.txt and sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "the options @options-file.json, +, =, and ( ), and the calls with --title @x"
+
+[[facts]]
+kind = "sourced"
+statement = "Files that XML names: a text that starts with @ in the element Binary or ChapterProcessPrivate puts the content of that file in the output. In the element String it stays a text. The provider refuses it in each element of bytes, and gives mkvmerge the copy that it checked."
+source = "sources/mkvmerge-manual.txt and sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "Data types of the section TAGS, and the calls with file-tags.xml, fch.xml, str.xml, hex.xml, and ent.xml"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: MKVMERGE_, MKVTOOLNIX_, and MTX_ with DEBUG or ENGAGE change a run. An empty ENGAGE stops it. The provider removes the six variables."
+source = "sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "ENVIRONMENT VARIABLES"
+
+[[facts]]
+kind = "sourced"
+statement = "Crash: a default duration of 0fps aborts mkvmerge with a division by zero. The provider refuses a zero."
+source = "sources/mkvmerge-merge-runs.txt"
+revision = "103.0"
+read = "the call with --default-duration 0:0fps"
+
+[[facts]]
+kind = "sourced"
+statement = "Properties: -J shows the title, language, name, flags, first time, compression, index entries, frame duration, sizes, cropping, stereo mode, and emphasis of a written track. The provider reads each one back after the write."
+source = "sources/mkvmerge-option-runs.txt"
+revision = "103.0"
+read = "the properties after each option"
+
+[[facts]]
+kind = "sourced"
+statement = "Numbered DVD files: mkvmerge adds the next files of a series such as VTS_01_1.VOB on its own, unless the name stands in brackets. merge puts each program stream in brackets."
+source = "sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "the options = and ( )"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: no option of mkvmerge names an address, and no function downloads or serves anything. So no job meets the exclusion that the human allowed."
+source = "sources/mkvmerge-help.txt and sources/mkvmerge-manual.txt"
+revision = "103.0"
+read = "every option"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one local call for each result. The provider leaves out tuning that few files need: cluster and lacing options, the timestamp scale, color, light, and projection values, FourCC, AAC, DTS, and dialog switches, field order, legacy languages and font types, segment UIDs and links to other files, segment information, chapter sync, CUE names, attachment names and types, button tracks, append mappings, process priority, and probe ranges. Reading a DVD folder or a Blu-ray playlist as a chapter source stays out too."
+
+[[facts]]
+kind = "inference"
+statement = "Other gaps: no-machine-output holds for the lists, whose rows the provider checks one by one. create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply to a local program that writes files and ends."
+
+[[experiments]]
+command = "mkvmerge -o /dev/null <inputs>"
+result = "the same errors as a real run, and one warning about the document type version. The dry run uses it and drops that warning"
+
+[[experiments]]
+command = "mkvmerge --deterministic s, twice on clip.ivf"
+result = "the same bytes"
+
+[[experiments]]
+command = "mkvmerge --sync 0:-200 on clip.ivf"
+result = "28 of 30 frames stay, because the frames before 0 are dropped"
+
+[[experiments]]
+command = "ldd mkvmerge"
+result = "no library for HTTP or TLS"
