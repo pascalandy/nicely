@@ -41,8 +41,33 @@ func (c *Client) zipPassword() bool {
 	return len(c.password) <= 99 && !strings.ContainsFunc(c.password, func(r rune) bool { return r < ' ' || r > '~' })
 }
 
-// native returns a path that 7z reads as the system does. 7z drops "link/.." as text, but the system follows the link first.
+// tidy drops the empty and the "." steps of a path, which mean nothing to the system.
+// 7z reads "a//b" as "a/a/b", and stores "a/./b" without its folders. A last "." stays: it means the content of the folder.
+func tidy(path string) string {
+	steps := strings.Split(path, "/")
+	last := len(steps) - 1
+	kept := make([]string, 0, len(steps))
+	for i, step := range steps {
+		if i == last || step != "." && (step != "" || i == 0) {
+			kept = append(kept, step)
+		}
+	}
+	return strings.Join(kept, "/")
+}
+
+// operands returns the inputs as 7z reads them. A link stays in the path, because the archive stores that name.
+func operands(paths []string) []string {
+	clean := make([]string, 0, len(paths))
+	for _, path := range paths {
+		clean = append(clean, tidy(path))
+	}
+	return clean
+}
+
+// native returns the path of an archive, of a checksum file, or of a private file, as 7z must read it.
+// 7z drops "link/.." as text, but the system follows the link first.
 func native(path string) string {
+	path = tidy(path)
 	dir, name := filepath.Split(path)
 	if slices.Contains(strings.Split(dir, "/"), "..") {
 		if real, err := filepath.EvalSymlinks(dir); err == nil {

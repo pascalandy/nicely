@@ -53,6 +53,11 @@ if [ "$1" = a ]; then for one; do case "$one" in -v*) for out; do [ "$out" = -- 
 		makes string
 	}{
 		{"create", []string{"link/../o.7z", "in.txt"}, nil, "real/o.7z"},
+		{"create", []string{"sub//p.7z", "sub//.//..//in.txt"}, nil, "sub/p.7z"},
+		{"sfx", []string{"sub//p.run", ".//in.txt"}, nil, "sub/p.run"},
+		{"split", []string{"sub//w.7z", "in.txt"}, size, "sub/w.7z.001"},
+		{"list", []string{"real//x.7z"}, nil, "real/x.7z"},
+		{"test", []string{"real/.//x.7z"}, nil, "real/x.7z"},
 		{"create", []string{"-dash/o.7z", "-in.txt"}, nil, "-dash/o.7z"},
 		{"sfx", []string{"link/../o.run", "in.txt"}, nil, "real/o.run"},
 		{"split", []string{"link/../v.7z", "in.txt"}, size, "real/v.7z.001"},
@@ -78,7 +83,7 @@ if [ "$1" = a ]; then for one; do case "$one" in -v*) for out; do [ "$out" = -- 
 		}
 		words := args()
 		for i, word := range words {
-			if strings.Contains(word, "..") || strings.Contains(word, "//") || strings.HasPrefix(word, "-dash") {
+			if strings.Contains(word, "..") && word != "sub/../in.txt" || strings.Contains(word, "//") || strings.HasPrefix(word, "-dash") {
 				t.Errorf("%s: 7z reads %q", tc.path, word)
 			}
 			if word == "--" && !slices.Contains(words[:i], "-spd") {
@@ -135,7 +140,31 @@ printf '\nAdd new data to archive: 1 folder, 2 files, 13 bytes\n'; exit 0; fi`)
 	out := Provider.Handlers[call.Path](t.Context(), call)
 	data, _ := out.Data.(map[string]any)
 	volumes, _ := data["volumes"].([]string)
-	if len(volumes) != 1001 || volumes[1000] != filepath.Join(dir, "v.7z.1001") || volumes[100] != filepath.Join(dir, "v.7z.101") {
+	if out.Data == nil || len(volumes) != 1001 || volumes[1000] != filepath.Join(dir, "v.7z.1001") || volumes[100] != filepath.Join(dir, "v.7z.101") {
 		t.Errorf("%+v %d volumes", out.Errors, len(volumes))
+	}
+}
+
+// Each path of the answer must lead to its file, also through "link/..".
+func TestVolumesKeepTheGivenPath(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	if err := os.MkdirAll("real/nested", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("real/nested", "link"); err != nil {
+		t.Fatal(err)
+	}
+	put(t, "in.txt", "hello")
+	tool(t, `if [ "$1" = a ]; then for out; do [ "$out" = -- ] && break; stage="$out"; done; echo x > "$stage.001"; printf '\nAdd new data to archive: 1 folder, 2 files, 13 bytes\n'; exit 0; fi`)
+	call := provider.Call{Path: "sevenzip split", Args: []string{"link/../v.7z", "in.txt"}, Flags: flags{"volume-size": "1k"}, JSON: true, Printer: printer(t)}
+	out := Provider.Handlers[call.Path](t.Context(), call)
+	data, _ := out.Data.(map[string]any)
+	if volumes, _ := data["volumes"].([]string); !slices.Equal(volumes, []string{"link/../v.7z.001"}) {
+		t.Errorf("%+v %v", out.Errors, volumes)
+	}
+	again := Provider.Handlers[call.Path](t.Context(), call)
+	if len(again.Errors) != 1 || !strings.Contains(again.Errors[0].Message, "link/../v.7z.001") {
+		t.Errorf("occupied: %+v", again.Errors)
 	}
 }

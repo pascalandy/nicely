@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip create"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:45"
 
 [[jobs]]
 id = "split"
@@ -22,10 +20,8 @@ flags = ["-v"]
 class = "command"
 wave = 1
 command = "sevenzip split"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:488"
 
 [[jobs]]
 id = "sfx"
@@ -34,10 +30,8 @@ flags = ["-sfx"]
 class = "command"
 wave = 1
 command = "sevenzip sfx"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:629"
 
 [[jobs]]
 id = "update"
@@ -46,10 +40,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip update"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:746"
 
 [[jobs]]
 id = "delete"
@@ -58,10 +50,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip delete"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:985"
 
 [[jobs]]
 id = "rename"
@@ -70,10 +60,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip rename"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1133"
 
 [[jobs]]
 id = "extract"
@@ -82,10 +70,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip extract"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1237"
 
 [[jobs]]
 id = "extract-flat"
@@ -94,10 +80,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip extract"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1486"
 
 [[jobs]]
 id = "entry"
@@ -106,10 +90,8 @@ flags = ["-so"]
 class = "command"
 wave = 1
 command = "sevenzip entry"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1516"
 
 [[jobs]]
 id = "list"
@@ -118,10 +100,8 @@ flags = ["-slt"]
 class = "command"
 wave = 1
 command = "sevenzip list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1680"
 
 [[jobs]]
 id = "test"
@@ -130,10 +110,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip test"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1832"
 
 [[jobs]]
 id = "hash"
@@ -142,10 +120,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip hash"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:1953"
 
 [[jobs]]
 id = "write-checksums"
@@ -154,10 +130,8 @@ flags = ["-thash"]
 class = "command"
 wave = 1
 command = "sevenzip checksums"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:2141"
 
 [[jobs]]
 id = "verify-checksums"
@@ -166,10 +140,8 @@ flags = ["-thash"]
 class = "command"
 wave = 1
 command = "sevenzip verify"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:2246"
 
 [[jobs]]
 id = "formats"
@@ -178,10 +150,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip formats"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:2306"
 
 [[jobs]]
 id = "benchmark"
@@ -190,10 +160,8 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip benchmark"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.06"
-evidence = "providers/sevenzip/live.json:2327"
 
 [[jobs]]
 id = "show-help"

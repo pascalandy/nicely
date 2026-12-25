@@ -69,7 +69,7 @@ func (c *Client) Hash(paths []string, algorithm string) ([]Hashed, error) {
 	if err := checkInputs(paths, false); err != nil {
 		return nil, err
 	}
-	r, err := c.must(paths[0], append([]string{"h", "-scrc" + name, "-spd", "--"}, paths...)...)
+	r, err := c.must(paths[0], append([]string{"h", "-scrc" + name, "-spd", "--"}, operands(paths)...)...)
 	if err != nil {
 		return nil, err
 	}

@@ -39,7 +39,7 @@ func (c *Client) Change(req ChangeRequest) (Changed, error) {
 	if err != nil {
 		return Changed{}, err
 	}
-	if before.Volumes > 0 || before.Prefixed || !slices.Contains([]string{"7z", "zip", "tar", "wim"}, before.Type) {
+	if before.Split || before.Volumes > 1 || before.Prefixed || !slices.Contains([]string{"7z", "zip", "tar", "wim"}, before.Type) {
 		return Changed{}, fail(CodeUnsupportedChange, req.Archive)
 	}
 	// Without the password, 7z would add files in the clear beside the encrypted ones.
@@ -47,6 +47,9 @@ func (c *Client) Change(req ChangeRequest) (Changed, error) {
 		return Changed{}, fail(CodePasswordRequired, req.Archive)
 	}
 	if c.password != "" && len(req.Inputs) > 0 {
+		if before.Type != "7z" && before.Type != "zip" {
+			return Changed{}, usage("encrypt", req.Archive)
+		}
 		if before.clear() {
 			return Changed{}, usage("clear_files", req.Archive)
 		}
@@ -139,6 +142,10 @@ func (req ChangeRequest) plan(before Listing) (args, want []string, gone int, er
 				want[i] = req.To + strings.TrimPrefix(path, req.From)
 			}
 		}
+		// A wim gets an entry for each new folder above the new name. The other formats get none.
+		for dir := filepath.Dir(req.To); before.Type == "wim" && dir != "." && !before.holds(dir); dir = filepath.Dir(dir) {
+			want = append(want, dir)
+		}
 		slices.Sort(want)
 		return []string{"rn", "--", req.From, req.To}, want, 0, nil
 	}
@@ -151,7 +158,7 @@ func (req ChangeRequest) plan(before Listing) (args, want []string, gone int, er
 			return nil, nil, 0, err
 		}
 	}
-	return append([]string{"u", req.rules(), "--"}, req.Inputs...), before.paths(), gone, nil
+	return append([]string{"u", req.rules(), "--"}, operands(req.Inputs)...), before.paths(), gone, nil
 }
 
 // rules gives one action per state of a file, as -u of 7z defines them.
@@ -168,7 +175,11 @@ func (req ChangeRequest) rules() string {
 }
 
 // stored returns the name that 7z gives to an input. It keeps only the last word of an absolute path or of a path with "..".
+// It is "." when 7z stores the content of a folder without the folder.
 func stored(input string) string {
+	if input == "." || strings.HasSuffix(input, "/.") {
+		return "."
+	}
 	if filepath.IsAbs(input) || slices.Contains(strings.Split(input, "/"), "..") {
 		return filepath.Base(input)
 	}

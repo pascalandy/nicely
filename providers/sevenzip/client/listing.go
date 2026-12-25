@@ -21,7 +21,9 @@ type Entry struct {
 type Listing struct {
 	// Type is the type that 7z found, such as 7z, zip, or tar. For a split archive, it is the type inside.
 	Type string
-	// Volumes is 0 for an archive in one file.
+	// Split is set for a set of volumes, even a set of one.
+	Split bool
+	// Volumes is 0 when 7z gives no number. A wim in one file has 1.
 	Volumes int64
 	// Prefixed is set when the archive starts after other data, as in a self-extracting program.
 	Prefixed bool
@@ -84,6 +86,7 @@ func parseListing(text string) (Listing, error) {
 		switch key {
 		case "Type":
 			l.Type = value
+			l.Split = l.Split || value == "Split"
 		case "Volumes":
 			l.Volumes, _ = strconv.ParseInt(value, 10, 64)
 		case "Offset":

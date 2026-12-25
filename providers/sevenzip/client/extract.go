@@ -257,7 +257,7 @@ func (c *Client) Split(req SplitRequest) (Written, []string, error) {
 	}
 	for _, e := range entries {
 		if end, ok := strings.CutPrefix(e.Name(), name); ok && volumeName.MatchString(end) {
-			return Written{}, nil, fail(CodeOutputExists, filepath.Join(dir, e.Name()))
+			return Written{}, nil, fail(CodeOutputExists, req.Path+end)
 		}
 	}
 	w := Written{Output: req.Path, Format: req.Format}
@@ -268,7 +268,7 @@ func (c *Client) Split(req SplitRequest) (Written, []string, error) {
 	err = inFolder(dir, func(stage string) (content, error) {
 		first := stage + "/" + name
 		args := append(c.createArgs(req.CreateRequest), "-v"+req.VolumeSize, "-xr!"+filepath.Base(stage), first, "--")
-		r, err := c.must(req.Path, append(args, req.Inputs...)...)
+		r, err := c.must(req.Path, append(args, operands(req.Inputs)...)...)
 		if err != nil {
 			return content{}, err
 		}
@@ -282,7 +282,7 @@ func (c *Client) Split(req SplitRequest) (Written, []string, error) {
 			if !slices.Contains(got.names, volume) {
 				return content{}, broken("names of the volumes")
 			}
-			volumes = append(volumes, filepath.Join(dir, volume))
+			volumes = append(volumes, req.Path+strings.TrimPrefix(volume, name))
 		}
 		if len(volumes) == 0 {
 			return content{}, broken("names of the volumes")

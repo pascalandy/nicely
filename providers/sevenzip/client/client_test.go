@@ -133,7 +133,7 @@ func TestExistingLinkCannotMoveAWrite(t *testing.T) {
 }
 
 func TestStoredName(t *testing.T) {
-	for input, want := range map[string]string{"./d/": "d", "d/e": "d/e", "/x/y": "y", "../w/a": "a"} {
+	for input, want := range map[string]string{"./d/": "d", "d/e": "d/e", "/x/y": "y", "../w/a": "a", "d/.": ".", ".": "."} {
 		if got := stored(input); got != want {
 			t.Errorf("%s: %s, want %s", input, got, want)
 		}
@@ -151,6 +151,16 @@ func TestUnsafeEntryNamesTheEntry(t *testing.T) {
 	} {
 		if m := unsafeEntry.FindStringSubmatch("x\n" + line + "\n"); m == nil || m[1] != want {
 			t.Errorf("%s: %q", line, m)
+		}
+	}
+}
+
+func TestPathsAreTidy(t *testing.T) {
+	for path, want := range map[string]string{
+		"a//b": "a/b", "a/./b": "a/b", "./a": "a", ".//a": "a", "//a///b//": "/a/b/", "a/.": "a/.", ".": ".", "./": "", "/": "/", "link/../a": "link/../a", "a": "a", ".x/..y": ".x/..y",
+	} {
+		if got := tidy(path); got != want {
+			t.Errorf("%q: %q, want %q", path, got, want)
 		}
 	}
 }

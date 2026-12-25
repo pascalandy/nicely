@@ -219,7 +219,7 @@ func (c *Client) Create(req CreateRequest) (Written, error) {
 	}
 	w.Bytes, err = publish(out, func(stage string) error {
 		args := append(c.createArgs(req), without(stage), stage, "--")
-		r, err := c.must(req.Path, append(args, req.Inputs...)...)
+		r, err := c.must(req.Path, append(args, operands(req.Inputs)...)...)
 		if err != nil {
 			return err
 		}
@@ -280,7 +280,7 @@ func (c *Client) WriteChecksums(t Target, inputs []string) (Written, error) {
 	line := regexp.MustCompile(fmt.Sprintf(`(?m)^\\?[0-9A-Fa-f]{%d}  .+$`, digits))
 	w.Bytes, err = publish(out, func(stage string) error {
 		args := []string{"a", "-sae", "-spd", "-thash", without(stage), stage, "--"}
-		r, err := c.must(t.Path, append(args, inputs...)...)
+		r, err := c.must(t.Path, append(args, operands(inputs)...)...)
 		if err != nil {
 			return err
 		}
