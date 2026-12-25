@@ -1,0 +1,1820 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "7f9afa681f792b8eef006cb1bb9a8bf2fa57829229c6b5d4d89215e0cb6227d4"
+
+[[jobs]]
+id = "apply-operations"
+source = "apply operations"
+flags = []
+class = "command"
+wave = 1
+command = "qsv apply operations"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "apply-emptyreplace"
+source = "apply emptyreplace"
+flags = []
+class = "command"
+wave = 1
+command = "qsv apply emptyreplace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "apply-dynfmt"
+source = "apply dynfmt"
+flags = []
+class = "command"
+wave = 1
+command = "qsv apply dynfmt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "apply-calcconv"
+source = "apply calcconv"
+flags = []
+class = "command"
+wave = 1
+command = "qsv apply calcconv"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "datefmt"
+source = "datefmt"
+flags = []
+class = "command"
+wave = 1
+command = "qsv datefmt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = []
+class = "command"
+wave = 1
+command = "qsv edit"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "enum"
+source = "enum"
+flags = []
+class = "command"
+wave = 1
+command = "qsv enum"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fill"
+source = "fill"
+flags = []
+class = "command"
+wave = 1
+command = "qsv fill"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pseudo"
+source = "pseudo"
+flags = []
+class = "command"
+wave = 1
+command = "qsv pseudo"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "replace"
+source = "replace"
+flags = []
+class = "command"
+wave = 1
+command = "qsv replace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "safenames-rename"
+source = "safenames"
+flags = []
+class = "command"
+wave = 1
+command = "qsv safenames rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "safenames-check"
+source = "safenames"
+flags = ["--mode=j"]
+class = "command"
+wave = 1
+command = "qsv safenames check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rename"
+source = "rename"
+flags = []
+class = "command"
+wave = 1
+command = "qsv rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "select"
+source = "select"
+flags = []
+class = "command"
+wave = 1
+command = "qsv select"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "behead"
+source = "behead"
+flags = []
+class = "command"
+wave = 1
+command = "qsv behead"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dedup"
+source = "dedup"
+flags = []
+class = "command"
+wave = 1
+command = "qsv dedup"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "exclude"
+source = "exclude"
+flags = []
+class = "command"
+wave = 1
+command = "qsv exclude"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "explode"
+source = "explode"
+flags = []
+class = "command"
+wave = 1
+command = "qsv explode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "implode"
+source = "implode"
+flags = []
+class = "command"
+wave = 1
+command = "qsv implode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extdedup"
+source = "extdedup"
+flags = []
+class = "command"
+wave = 1
+command = "qsv extdedup"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extsort"
+source = "extsort"
+flags = []
+class = "command"
+wave = 1
+command = "qsv extsort"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fixlengths"
+source = "fixlengths"
+flags = []
+class = "command"
+wave = 1
+command = "qsv fixlengths"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "reverse"
+source = "reverse"
+flags = []
+class = "command"
+wave = 1
+command = "qsv reverse"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sample"
+source = "sample"
+flags = []
+class = "command"
+wave = 1
+command = "qsv sample"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+command = "qsv search"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "searchset"
+source = "searchset"
+flags = []
+class = "command"
+wave = 1
+command = "qsv searchset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "slice"
+source = "slice"
+flags = []
+class = "command"
+wave = 1
+command = "qsv slice"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sort"
+source = "sort"
+flags = []
+class = "command"
+wave = 1
+command = "qsv sort"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "transpose"
+source = "transpose"
+flags = []
+class = "command"
+wave = 1
+command = "qsv transpose"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "transpose-long"
+source = "transpose"
+flags = ["--long"]
+class = "command"
+wave = 1
+command = "qsv transpose long"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cat-rows"
+source = "cat rows"
+flags = []
+class = "command"
+wave = 1
+command = "qsv cat rows"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cat-rowskey"
+source = "cat rowskey"
+flags = []
+class = "command"
+wave = 1
+command = "qsv cat rowskey"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cat-columns"
+source = "cat columns"
+flags = []
+class = "command"
+wave = 1
+command = "qsv cat columns"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "join"
+source = "join"
+flags = []
+class = "command"
+wave = 1
+command = "qsv join"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "join-cross"
+source = "join"
+flags = ["--cross"]
+class = "command"
+wave = 1
+command = "qsv join cross"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "joinp"
+source = "joinp"
+flags = []
+class = "command"
+wave = 1
+command = "qsv joinp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "joinp-cross"
+source = "joinp"
+flags = ["--cross"]
+class = "command"
+wave = 1
+command = "qsv joinp cross"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "joinp-where"
+source = "joinp"
+flags = ["--non-equi"]
+class = "command"
+wave = 1
+command = "qsv joinp where"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "joinp-asof"
+source = "joinp"
+flags = ["--asof"]
+class = "command"
+wave = 1
+command = "qsv joinp asof"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "diff"
+source = "diff"
+flags = []
+class = "command"
+wave = 1
+command = "qsv diff"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "partition"
+source = "partition"
+flags = []
+class = "command"
+wave = 1
+command = "qsv partition"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "split"
+flags = []
+class = "command"
+wave = 1
+command = "qsv split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "blake3-hash"
+source = "blake3"
+flags = []
+class = "command"
+wave = 1
+command = "qsv blake3 hash"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "blake3-check"
+source = "blake3"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "qsv blake3 check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clean"
+source = "clean"
+flags = []
+class = "command"
+wave = 1
+command = "qsv clean"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count"
+source = "count"
+flags = ["--json", "--width"]
+class = "command"
+wave = 1
+command = "qsv count"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "headers"
+source = "headers"
+flags = ["--just-names"]
+class = "command"
+wave = 1
+command = "qsv headers"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sniff"
+source = "sniff"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qsv sniff"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sniff-mime"
+source = "sniff"
+flags = ["--json", "--just-mime"]
+class = "command"
+wave = 1
+command = "qsv sniff mime"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sortcheck"
+source = "sortcheck"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qsv sortcheck"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "flatten"
+source = "flatten"
+flags = []
+class = "command"
+wave = 1
+command = "qsv flatten"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "table"
+source = "table"
+flags = []
+class = "command"
+wave = 1
+command = "qsv table"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fmt"
+source = "fmt"
+flags = []
+class = "command"
+wave = 1
+command = "qsv fmt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "input"
+source = "input"
+flags = []
+class = "command"
+wave = 1
+command = "qsv input"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "index"
+source = "index"
+flags = []
+class = "command"
+wave = 1
+command = "qsv index"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fixedwidth"
+source = "fixedwidth"
+flags = []
+class = "command"
+wave = 1
+command = "qsv fixedwidth"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stats"
+source = "stats"
+flags = []
+class = "command"
+wave = 1
+command = "qsv stats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "frequency"
+source = "frequency"
+flags = []
+class = "command"
+wave = 1
+command = "qsv frequency"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "moarstats"
+source = "moarstats"
+flags = []
+class = "command"
+wave = 1
+command = "qsv moarstats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "moarstats-bivariate"
+source = "moarstats"
+flags = ["--bivariate"]
+class = "command"
+wave = 1
+command = "qsv moarstats bivariate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pragmastat"
+source = "pragmastat"
+flags = ["--standalone"]
+class = "command"
+wave = 1
+command = "qsv pragmastat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pragmastat-pairs"
+source = "pragmastat"
+flags = ["--twosample"]
+class = "command"
+wave = 1
+command = "qsv pragmastat pairs"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pragmastat-test"
+source = "pragmastat"
+flags = ["--compare1"]
+class = "command"
+wave = 1
+command = "qsv pragmastat test"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pragmastat-testpairs"
+source = "pragmastat"
+flags = ["--compare2"]
+class = "command"
+wave = 1
+command = "qsv pragmastat testpairs"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "denull-report"
+source = "denull"
+flags = []
+class = "command"
+wave = 1
+command = "qsv denull report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "denull-apply"
+source = "denull"
+flags = ["--apply"]
+class = "command"
+wave = 1
+command = "qsv denull apply"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "schema-json"
+source = "schema"
+flags = ["--stdout"]
+class = "command"
+wave = 1
+command = "qsv schema json"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "schema-polars"
+source = "schema"
+flags = ["--polars"]
+class = "command"
+wave = 1
+command = "qsv schema polars"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "profile"
+source = "profile"
+flags = []
+class = "command"
+wave = 1
+command = "qsv profile"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "synthesize"
+source = "synthesize"
+flags = []
+class = "command"
+wave = 1
+command = "qsv synthesize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "synthesize-fit"
+source = "synthesize"
+flags = ["--save-model"]
+class = "command"
+wave = 1
+command = "qsv synthesize fit"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "synthesize-model"
+source = "synthesize"
+flags = ["--model"]
+class = "command"
+wave = 1
+command = "qsv synthesize model"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "scoresql"
+source = "scoresql"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qsv scoresql"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sqlp"
+source = "sqlp"
+flags = []
+class = "command"
+wave = 1
+command = "qsv sqlp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sqlp-export"
+source = "sqlp"
+flags = ["--format"]
+class = "command"
+wave = 1
+command = "qsv sqlp export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "luau-map"
+source = "luau map"
+flags = []
+class = "command"
+wave = 1
+command = "qsv luau map"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "luau-filter"
+source = "luau filter"
+flags = []
+class = "command"
+wave = 1
+command = "qsv luau filter"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "foreach"
+source = "foreach"
+flags = ["--dry-run=false"]
+class = "command"
+wave = 1
+command = "qsv foreach"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "foreach-plan"
+source = "foreach"
+flags = ["--dry-run=true"]
+class = "command"
+wave = 1
+command = "qsv foreach plan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "template"
+source = "template"
+flags = []
+class = "command"
+wave = 1
+command = "qsv template"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "template-files"
+source = "template"
+flags = ["--outfilename"]
+class = "command"
+wave = 1
+command = "qsv template files"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pivotp"
+source = "pivotp"
+flags = []
+class = "command"
+wave = 1
+command = "qsv pivotp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pivotp-group"
+source = "pivotp"
+flags = ["--index", "--values"]
+class = "command"
+wave = 1
+command = "qsv pivotp group"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "timebucketp"
+source = "timebucketp"
+flags = []
+class = "command"
+wave = 1
+command = "qsv timebucketp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "timebucketp-rolling"
+source = "timebucketp"
+flags = ["--rolling"]
+class = "command"
+wave = 1
+command = "qsv timebucketp rolling"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "excel"
+source = "excel"
+flags = []
+class = "command"
+wave = 1
+command = "qsv excel"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "excel-sheets"
+source = "excel"
+flags = ["--metadata"]
+class = "command"
+wave = 1
+command = "qsv excel sheets"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geoconvert"
+source = "geoconvert"
+flags = []
+class = "command"
+wave = 1
+command = "qsv geoconvert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "json"
+source = "json"
+flags = []
+class = "command"
+wave = 1
+command = "qsv json"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "jsonl"
+source = "jsonl"
+flags = []
+class = "command"
+wave = 1
+command = "qsv jsonl"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tojsonl"
+source = "tojsonl"
+flags = []
+class = "command"
+wave = 1
+command = "qsv tojsonl"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "readstat"
+source = "readstat"
+flags = []
+class = "command"
+wave = 1
+command = "qsv readstat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "readstat-variables"
+source = "readstat"
+flags = ["--metadata"]
+class = "command"
+wave = 1
+command = "qsv readstat variables"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "writestat"
+source = "writestat"
+flags = []
+class = "command"
+wave = 1
+command = "qsv writestat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "snappy-compress"
+source = "snappy compress"
+flags = []
+class = "command"
+wave = 1
+command = "qsv snappy compress"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "snappy-decompress"
+source = "snappy decompress"
+flags = []
+class = "command"
+wave = 1
+command = "qsv snappy decompress"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "snappy-check"
+source = "snappy check"
+flags = []
+class = "command"
+wave = 1
+command = "qsv snappy check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "snappy-validate"
+source = "snappy validate"
+flags = []
+class = "command"
+wave = 1
+command = "qsv snappy validate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-parquet"
+source = "to parquet"
+flags = []
+class = "command"
+wave = 1
+command = "qsv to parquet"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-xlsx"
+source = "to xlsx"
+flags = []
+class = "command"
+wave = 1
+command = "qsv to xlsx"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-ods"
+source = "to ods"
+flags = []
+class = "command"
+wave = 1
+command = "qsv to ods"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-sqlite"
+source = "to sqlite"
+flags = []
+class = "command"
+wave = 1
+command = "qsv to sqlite"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-sqlitedump"
+source = "to sqlite"
+flags = ["--dump"]
+class = "command"
+wave = 1
+command = "qsv to sqlitedump"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-postgresdump"
+source = "to postgres"
+flags = ["--dump"]
+class = "command"
+wave = 1
+command = "qsv to postgresdump"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "to-datapackage"
+source = "to datapackage"
+flags = []
+class = "command"
+wave = 1
+command = "qsv to datapackage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "validate-csv"
+source = "validate"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qsv validate csv"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "validate-data"
+source = "validate"
+flags = []
+class = "command"
+wave = 1
+command = "qsv validate data"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "validate-split"
+source = "validate"
+flags = ["--valid", "--invalid"]
+class = "command"
+wave = 1
+command = "qsv validate split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "validate-schema"
+source = "validate schema"
+flags = []
+class = "command"
+wave = 1
+command = "qsv validate schema"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "describegpt-prepare"
+source = "describegpt"
+flags = ["--prepare-context"]
+class = "command"
+wave = 1
+command = "qsv describegpt prepare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "describegpt-process"
+source = "describegpt"
+flags = ["--process-response"]
+class = "command"
+wave = 1
+command = "qsv describegpt process"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "describegpt-flush"
+source = "describegpt"
+flags = ["--flush-cache"]
+class = "command"
+wave = 1
+command = "qsv describegpt flush"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-add"
+source = "get"
+flags = ["--name"]
+class = "command"
+wave = 1
+command = "qsv cache add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-list"
+source = "get cache-list"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "qsv cache list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-fetch"
+source = "get cache-fetch"
+flags = []
+class = "command"
+wave = 1
+command = "qsv cache fetch"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-clear"
+source = "get cache-clear"
+flags = []
+class = "command"
+wave = 1
+command = "qsv cache clear"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-prune"
+source = "get cache-prune"
+flags = ["--older-than"]
+class = "command"
+wave = 1
+command = "qsv cache prune"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-ttl"
+source = "get cache-set-ttl"
+flags = ["--ttl"]
+class = "command"
+wave = 1
+command = "qsv cache ttl"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cache-policy"
+source = "get cache-set-policy"
+flags = ["--refresh"]
+class = "command"
+wave = 1
+command = "qsv cache policy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geocache-info"
+source = "geocode cache-info"
+flags = []
+class = "command"
+wave = 1
+command = "qsv geocache info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geocache-clear"
+source = "geocode cache-clear"
+flags = []
+class = "command"
+wave = 1
+command = "qsv geocache clear"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geocache-prune"
+source = "geocode cache-prune"
+flags = ["--older-than"]
+class = "command"
+wave = 1
+command = "qsv geocache prune"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-smart"
+source = "viz smart"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz smart"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-bar"
+source = "viz bar"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz bar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-line"
+source = "viz line"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz line"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-scatter"
+source = "viz scatter"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz scatter"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-scatter3d"
+source = "viz scatter3d"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz scatter3d"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-histogram"
+source = "viz histogram"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz histogram"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-box"
+source = "viz box"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz box"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-violin"
+source = "viz violin"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz violin"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-pie"
+source = "viz pie"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz pie"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-funnel"
+source = "viz funnel"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz funnel"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-heatmap"
+source = "viz heatmap"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz heatmap"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-contour"
+source = "viz contour"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz contour"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-candlestick"
+source = "viz candlestick"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz candlestick"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-ohlc"
+source = "viz ohlc"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz ohlc"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-sankey"
+source = "viz sankey"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz sankey"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-radar"
+source = "viz radar"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz radar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-barpolar"
+source = "viz barpolar"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz barpolar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-ternary"
+source = "viz ternary"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz ternary"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-treemap"
+source = "viz treemap"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz treemap"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-sunburst"
+source = "viz sunburst"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz sunburst"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-icicle"
+source = "viz icicle"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz icicle"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-splom"
+source = "viz splom"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz splom"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-parcats"
+source = "viz parcats"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz parcats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-parcoords"
+source = "viz parcoords"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz parcoords"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-map"
+source = "viz map"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz map"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-geo"
+source = "viz geo"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz geo"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-choropleth"
+source = "viz choropleth"
+flags = []
+class = "command"
+wave = 1
+command = "qsv viz choropleth"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viz-geokeys"
+source = "viz choropleth"
+flags = ["--check-geojson-key", "--locations", "--geojson"]
+class = "command"
+wave = 1
+command = "qsv viz geokeys"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geocode-suggest"
+source = "geocode suggest"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-suggestnow"
+source = "geocode suggestnow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-reverse"
+source = "geocode reverse"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-reversenow"
+source = "geocode reversenow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-countryinfo"
+source = "geocode countryinfo"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-countryinfonow"
+source = "geocode countryinfonow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-iplookup"
+source = "geocode iplookup"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-iplookupnow"
+source = "geocode iplookupnow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-opencage"
+source = "geocode opencage"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-opencagenow"
+source = "geocode opencagenow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-geoclient"
+source = "geocode geoclient"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-geoclientnow"
+source = "geocode geoclientnow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-census"
+source = "geocode census"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-censusnow"
+source = "geocode censusnow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-load"
+source = "geocode index-load"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-check"
+source = "geocode index-check"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-update"
+source = "geocode index-update"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-reset"
+source = "geocode index-reset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "apply-summarize"
+source = "apply summarize"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-infer"
+source = "describegpt"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-forget"
+source = "describegpt"
+flags = ["--forget"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-redis-cache"
+source = "describegpt"
+flags = ["--redis-cache"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetch"
+source = "fetch"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetchpost"
+source = "fetchpost"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "get-remote"
+source = "get https"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "to-postgres-server"
+source = "to postgres"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "viz-image"
+source = "viz"
+flags = ["--output"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pro-lens"
+source = "pro lens"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pro-workflow"
+source = "pro workflow"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "log"
+source = "log"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "qsv"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-command"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "qsv"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-commands"
+source = "qsv"
+flags = ["--list"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-environment"
+source = "qsv"
+flags = ["--envlist"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-capabilities"
+source = "qsv"
+flags = ["--capabilities"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update"
+source = "qsv"
+flags = ["--update"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update-now"
+source = "qsv"
+flags = ["--updatenow"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "generate-help-md"
+source = "qsv"
+flags = ["--generate-help-md"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "export-tool-definitions"
+source = "qsv"
+flags = ["--export-tool-definitions"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update-mcp-skills"
+source = "qsv"
+flags = ["--update-mcp-skills"]
+status = "out-of-scope"
+reason = "tool-upkeep"

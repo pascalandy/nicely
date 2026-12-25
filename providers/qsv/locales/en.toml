@@ -1,0 +1,2309 @@
+# English catalog for ncly qsv.
+
+["qsv.summary"]
+description = "One-line summary of the qsv provider"
+other = "Query, clean, join, summarize, check, chart, and convert local CSV files"
+
+["qsv.arg.in"]
+description = "Summary of the argument input"
+other = "Path to the local input file"
+
+["qsv.arg.in1"]
+description = "Summary of the argument first"
+other = "Path to the first CSV file"
+
+["qsv.arg.in2"]
+description = "Summary of the argument second"
+other = "Path to the second CSV file"
+
+["qsv.arg.inputs"]
+description = "Summary of the argument input"
+other = "Paths to one or more local files"
+
+["qsv.arg.out"]
+description = "Summary of the argument output"
+other = "Path of the new or replaced file"
+
+["qsv.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder for the new files, which is created when its parent exists"
+
+["qsv.arg.columns"]
+description = "Summary of the argument columns"
+other = "Columns in the qsv select syntax, such as name, 1-3, or /regex/"
+
+["qsv.arg.columns1"]
+description = "Summary of the argument first-columns"
+other = "Key columns of the first file"
+
+["qsv.arg.columns2"]
+description = "Summary of the argument second-columns"
+other = "Key columns of the second file"
+
+["qsv.arg.column"]
+description = "Summary of the argument column"
+other = "Name or number of one column"
+
+["qsv.arg.operations"]
+description = "Summary of the argument operations"
+other = "Operations in order, separated by commas, such as trim,lower"
+
+["qsv.arg.row"]
+description = "Summary of the argument row"
+other = "Row number, where 0 is the first row below the header"
+
+["qsv.arg.value"]
+description = "Summary of the argument value"
+other = "New value of the cell"
+
+["qsv.arg.pattern"]
+description = "Summary of the argument pattern"
+other = "Regular expression in the Rust syntax"
+
+["qsv.arg.replacement"]
+description = "Summary of the argument replacement"
+other = "Replacement, where $1 is the first group and <NULL> is an empty text"
+
+["qsv.arg.headers"]
+description = "Summary of the argument headers"
+other = "New column names, separated by commas, or _all_generic"
+
+["qsv.arg.separator"]
+description = "Summary of the argument separator"
+other = "Text between two values"
+
+["qsv.arg.size"]
+description = "Summary of the argument size"
+other = "Number of rows, or a share between 0 and 1 for some methods"
+
+["qsv.arg.patterns"]
+description = "Summary of the argument patterns"
+other = "Text file with one regular expression per line"
+
+["qsv.arg.sums"]
+description = "Summary of the argument sums"
+other = "File with BLAKE3 checksums"
+
+["qsv.arg.thresholds"]
+description = "Summary of the argument thresholds"
+other = "Metrics and values, such as center:10,spread:2"
+
+["qsv.arg.sql"]
+description = "Summary of the argument sql"
+other = "SQL query, where each file is a table named after its file name without the extension"
+
+["qsv.arg.script"]
+description = "Summary of the argument script"
+other = "Luau script, or file:PATH for a script file"
+
+["qsv.arg.command"]
+description = "Summary of the argument command"
+other = "Program and its words, where {} is the value of the column"
+
+["qsv.arg.expression"]
+description = "Summary of the argument expression"
+other = "Condition on columns with the suffix _left or _right"
+
+["qsv.arg.from"]
+description = "Summary of the argument from"
+other = "Format of the input"
+
+["qsv.arg.to"]
+description = "Summary of the argument to"
+other = "Format of the output"
+
+["qsv.arg.schema"]
+description = "Summary of the argument schema"
+other = "Path to a JSON Schema file"
+
+["qsv.arg.responses"]
+description = "Summary of the argument responses"
+other = "JSON file with the prompts of describegpt prepare and an answer for each"
+
+["qsv.arg.name"]
+description = "Summary of the argument name"
+other = "Name of the copy in the cache"
+
+["qsv.arg.model"]
+description = "Summary of the argument model"
+other = "Path to a model of qsv synthesize fit"
+
+["qsv.arg.geojson"]
+description = "Summary of the argument geojson"
+other = "Path to a GeoJSON file"
+
+["qsv.arg.age"]
+description = "Summary of the argument age"
+other = "Age in seconds, or with s, m, h, d, or w, such as 30d"
+
+["qsv.arg.seconds"]
+description = "Summary of the argument seconds"
+other = "Life in seconds, or -1 for no end"
+
+["qsv.arg.rule"]
+description = "Summary of the argument rule"
+other = "When qsv reads the source again"
+
+["qsv.flag.force"]
+description = "Summary of --force"
+other = "Replace existing files without prompting"
+
+["qsv.flag.force_delete"]
+description = "Summary of --force for a deletion"
+other = "Confirm the deletion"
+
+["qsv.group.apply"]
+description = "Summary of the group qsv apply"
+other = "Change cells with operations, templates, or math"
+
+["qsv.command.apply_operations"]
+description = "Summary of qsv apply operations"
+other = "Clean or transform cells with a chain of operations, such as trim,upper or round"
+
+["qsv.flag.new_column"]
+description = "Summary of --new-column"
+other = "Keep the source column and put the result in this new column"
+
+["qsv.flag.rename"]
+description = "Summary of --rename"
+other = "Rename the transformed columns, separated by commas"
+
+["qsv.flag.comparand"]
+description = "Summary of --comparand"
+other = "Text to compare with, or to look for, for the operations that need one"
+
+["qsv.flag.replacement"]
+description = "Summary of --replacement"
+other = "Replacement text of replace and regex_replace, or the rate of numtocurrency"
+
+["qsv.flag.formatstr"]
+description = "Summary of --formatstr"
+other = "Format of round, thousands, currencytonum, or numtocurrency"
+
+["qsv.command.apply_emptyreplace"]
+description = "Summary of qsv apply emptyreplace"
+other = "Replace each empty cell of the selected columns with one text"
+
+["qsv.flag.replacement_2"]
+description = "Summary of --replacement"
+other = "Text that replaces an empty cell"
+
+["qsv.command.apply_dynfmt"]
+description = "Summary of qsv apply dynfmt"
+other = "Add a column built from a template over other columns, such as {first} {last}"
+
+["qsv.flag.formatstr_2"]
+description = "Summary of --formatstr"
+other = "Template with column names in braces"
+
+["qsv.flag.new_column_2"]
+description = "Summary of --new-column"
+other = "Name of the new column"
+
+["qsv.command.apply_calcconv"]
+description = "Summary of qsv apply calcconv"
+other = "Add a column computed from a math expression or a unit conversion"
+
+["qsv.flag.formatstr_3"]
+description = "Summary of --formatstr"
+other = "Expression with column names in braces, such as {km} km to miles"
+
+["qsv.command.datefmt"]
+description = "Summary of qsv datefmt"
+other = "Rewrite the dates of columns in one format, ISO 8601 by default"
+
+["qsv.flag.formatstr_4"]
+description = "Summary of --formatstr"
+other = "Date format in strftime form, such as %Y-%m-%d"
+
+["qsv.flag.new_column_3"]
+description = "Summary of --new-column"
+other = "Keep the source columns and put the dates in new columns"
+
+["qsv.flag.rename_2"]
+description = "Summary of --rename"
+other = "Rename the changed columns"
+
+["qsv.flag.prefer_dmy"]
+description = "Summary of --prefer-dmy"
+other = "Read an ambiguous date as day, month, year"
+
+["qsv.flag.input_tz"]
+description = "Summary of --input-tz"
+other = "Time zone of dates without one"
+
+["qsv.flag.output_tz"]
+description = "Summary of --output-tz"
+other = "Time zone of the written dates"
+
+["qsv.flag.keep_zero_time"]
+description = "Summary of --keep-zero-time"
+other = "Keep a time of midnight"
+
+["qsv.flag.ts_resolution"]
+description = "Summary of --ts-resolution"
+other = "Unit of a Unix timestamp"
+
+["qsv.command.edit"]
+description = "Summary of qsv edit"
+other = "Replace the value of one cell, given its column and its row number from 0"
+
+["qsv.command.enum"]
+description = "Summary of qsv enum"
+other = "Add a column with a row number, a UUID, a constant, a copy, or a hash"
+
+["qsv.flag.start"]
+description = "Summary of --start"
+other = "First number"
+
+["qsv.flag.increment"]
+description = "Summary of --increment"
+other = "Step between two numbers"
+
+["qsv.flag.constant"]
+description = "Summary of --constant"
+other = "Fill the column with this text"
+
+["qsv.flag.copy"]
+description = "Summary of --copy"
+other = "Copy this column"
+
+["qsv.flag.uuid4"]
+description = "Summary of --uuid4"
+other = "Fill the column with random UUIDs"
+
+["qsv.flag.uuid7"]
+description = "Summary of --uuid7"
+other = "Fill the column with UUIDs in time order"
+
+["qsv.flag.hash"]
+description = "Summary of --hash"
+other = "Fill the column with a hash of these columns"
+
+["qsv.command.fill"]
+description = "Summary of qsv fill"
+other = "Fill empty cells with the last value above them, or with a default"
+
+["qsv.flag.default"]
+description = "Summary of --default"
+other = "Fill with this text instead"
+
+["qsv.flag.first"]
+description = "Summary of --first"
+other = "Fill with the first value of the column"
+
+["qsv.flag.backfill"]
+description = "Summary of --backfill"
+other = "Also fill the empty cells above the first value"
+
+["qsv.flag.groupby"]
+description = "Summary of --groupby"
+other = "Fill only from rows with the same values in these columns"
+
+["qsv.command.pseudo"]
+description = "Summary of qsv pseudo"
+other = "Replace the values of a column with stable identifiers"
+
+["qsv.flag.start_2"]
+description = "Summary of --start"
+other = "First identifier"
+
+["qsv.flag.increment_2"]
+description = "Summary of --increment"
+other = "Step between two identifiers"
+
+["qsv.flag.formatstr_5"]
+description = "Summary of --formatstr"
+other = "Template of the identifier, with one {}"
+
+["qsv.command.replace"]
+description = "Summary of qsv replace"
+other = "Replace each match of a regular expression in the cells of a CSV file"
+
+["qsv.flag.ignore_case"]
+description = "Summary of --ignore-case"
+other = "Ignore case"
+
+["qsv.flag.literal"]
+description = "Summary of --literal"
+other = "Read the pattern as plain text"
+
+["qsv.flag.exact"]
+description = "Summary of --exact"
+other = "Match only a whole cell"
+
+["qsv.flag.select"]
+description = "Summary of --select"
+other = "Search only these columns"
+
+["qsv.flag.unicode"]
+description = "Summary of --unicode"
+other = "Match Unicode classes, such as \\w for é"
+
+["qsv.group.safenames"]
+description = "Summary of the group qsv safenames"
+other = "Make headers safe for a database, or check them"
+
+["qsv.command.safenames_rename"]
+description = "Summary of qsv safenames rename"
+other = "Rename the headers to names that are safe in a database"
+
+["qsv.flag.mode"]
+description = "Summary of --mode"
+other = "always renames all, conditional keeps quoted names, s collapses symbols, S also keeps Unicode letters"
+
+["qsv.flag.reserved"]
+description = "Summary of --reserved"
+other = "More names to treat as reserved, separated by commas"
+
+["qsv.flag.prefix"]
+description = "Summary of --prefix"
+other = "Prefix of a header that starts with an underscore"
+
+["qsv.flag.collapse"]
+description = "Summary of --collapse"
+other = "Turn a run of symbols into one underscore"
+
+["qsv.flag.unicode_2"]
+description = "Summary of --unicode"
+other = "Keep Unicode letters and digits"
+
+["qsv.command.safenames_check"]
+description = "Summary of qsv safenames check"
+other = "Count the headers that are unsafe or repeated in a database"
+
+["qsv.command.rename"]
+description = "Summary of qsv rename"
+other = "Rename the columns of a CSV file"
+
+["qsv.flag.pairwise"]
+description = "Summary of --pairwise"
+other = "Read the names as old,new pairs"
+
+["qsv.flag.no_headers"]
+description = "Summary of --no-headers"
+other = "Add the names above a file that has no header"
+
+["qsv.command.select"]
+description = "Summary of qsv select"
+other = "Keep, reorder, repeat, or drop columns"
+
+["qsv.flag.sort"]
+description = "Summary of --sort"
+other = "Sort the selected columns by name"
+
+["qsv.flag.random"]
+description = "Summary of --random"
+other = "Shuffle the selected columns"
+
+["qsv.flag.seed"]
+description = "Summary of --seed"
+other = "Seed of --random"
+
+["qsv.command.behead"]
+description = "Summary of qsv behead"
+other = "Remove the header row of a CSV file"
+
+["qsv.command.dedup"]
+description = "Summary of qsv dedup"
+other = "Remove repeated rows, and sort the result"
+
+["qsv.flag.select_2"]
+description = "Summary of --select"
+other = "Compare only these columns"
+
+["qsv.flag.numeric"]
+description = "Summary of --numeric"
+other = "Compare numbers by value"
+
+["qsv.flag.sorted"]
+description = "Summary of --sorted"
+other = "The file is already sorted, so stream it"
+
+["qsv.command.exclude"]
+description = "Summary of qsv exclude"
+other = "Keep the rows whose key is absent from a second file"
+
+["qsv.flag.invert"]
+description = "Summary of --invert"
+other = "Keep the rows whose key is present in both files"
+
+["qsv.command.explode"]
+description = "Summary of qsv explode"
+other = "Split a cell with several values into one row per value"
+
+["qsv.flag.rename_3"]
+description = "Summary of --rename"
+other = "New name of the column"
+
+["qsv.command.implode"]
+description = "Summary of qsv implode"
+other = "Join the values of a column into one row per key"
+
+["qsv.flag.keys"]
+description = "Summary of --keys"
+other = "Columns that group the rows"
+
+["qsv.flag.value"]
+description = "Summary of --value"
+other = "Column whose values are joined"
+
+["qsv.flag.rename_4"]
+description = "Summary of --rename"
+other = "New name of the joined column"
+
+["qsv.flag.sorted_2"]
+description = "Summary of --sorted"
+other = "The rows are already sorted by key, so stream them"
+
+["qsv.flag.skip_empty"]
+description = "Summary of --skip-empty"
+other = "Leave out empty values"
+
+["qsv.command.extdedup"]
+description = "Summary of qsv extdedup"
+other = "Remove repeated lines or rows of a file larger than memory, in the original order"
+
+["qsv.flag.select_3"]
+description = "Summary of --select"
+other = "Read the file as CSV and compare only these columns"
+
+["qsv.command.extsort"]
+description = "Summary of qsv extsort"
+other = "Sort the lines or rows of a file larger than memory"
+
+["qsv.flag.select_4"]
+description = "Summary of --select"
+other = "Read the file as CSV and sort by these columns"
+
+["qsv.flag.reverse"]
+description = "Summary of --reverse"
+other = "Sort in reverse order"
+
+["qsv.flag.no_headers_2"]
+description = "Summary of --no-headers"
+other = "Sort the first line with the others"
+
+["qsv.command.fixlengths"]
+description = "Summary of qsv fixlengths"
+other = "Give each row the same number of cells"
+
+["qsv.flag.length"]
+description = "Summary of --length"
+other = "Force this number of cells"
+
+["qsv.flag.remove_empty"]
+description = "Summary of --remove-empty"
+other = "Remove the columns without a value"
+
+["qsv.flag.insert"]
+description = "Summary of --insert"
+other = "Insert the missing cells at this position"
+
+["qsv.command.reverse"]
+description = "Summary of qsv reverse"
+other = "Reverse the order of the rows"
+
+["qsv.flag.no_headers_3"]
+description = "Summary of --no-headers"
+other = "Move the first row too"
+
+["qsv.command.sample"]
+description = "Summary of qsv sample"
+other = "Take a random sample of rows"
+
+["qsv.flag.seed_2"]
+description = "Summary of --seed"
+other = "Seed that repeats the same sample"
+
+["qsv.flag.bernoulli"]
+description = "Summary of --bernoulli"
+other = "Take each row with this probability"
+
+["qsv.flag.systematic"]
+description = "Summary of --systematic"
+other = "Take every nth row"
+
+["qsv.flag.stratified"]
+description = "Summary of --stratified"
+other = "Take this number of rows per value of the column"
+
+["qsv.flag.weighted"]
+description = "Summary of --weighted"
+other = "Prefer the rows with a larger weight in this column"
+
+["qsv.flag.cluster"]
+description = "Summary of --cluster"
+other = "Take whole groups of rows"
+
+["qsv.flag.timeseries"]
+description = "Summary of --timeseries"
+other = "Take one row per time interval of this column"
+
+["qsv.flag.ts_interval"]
+description = "Summary of --ts-interval"
+other = "Interval of --timeseries, such as 1h, 1d, or 1m for a month"
+
+["qsv.command.search"]
+description = "Summary of qsv search"
+other = "Keep the rows that match a regular expression"
+
+["qsv.flag.invert_match"]
+description = "Summary of --invert-match"
+other = "Keep the rows that do not match"
+
+["qsv.flag.flag"]
+description = "Summary of --flag"
+other = "Keep every row and mark a match in this new column"
+
+["qsv.command.searchset"]
+description = "Summary of qsv searchset"
+other = "Keep the rows that match any regular expression of a file"
+
+["qsv.flag.literal_2"]
+description = "Summary of --literal"
+other = "Read each pattern as plain text"
+
+["qsv.flag.flag_2"]
+description = "Summary of --flag"
+other = "Keep every row and list its matches in this new column"
+
+["qsv.flag.flag_matches_only"]
+description = "Summary of --flag-matches-only"
+other = "With --flag, keep only the rows that match"
+
+["qsv.command.slice"]
+description = "Summary of qsv slice"
+other = "Return a range of rows of a CSV file in the answer"
+
+["qsv.flag.start_3"]
+description = "Summary of --start"
+other = "First row, from 0. A negative row counts from the end"
+
+["qsv.flag.end"]
+description = "Summary of --end"
+other = "Row after the last one"
+
+["qsv.flag.len"]
+description = "Summary of --len"
+other = "Number of rows"
+
+["qsv.flag.index"]
+description = "Summary of --index"
+other = "Return only this row"
+
+["qsv.flag.invert_2"]
+description = "Summary of --invert"
+other = "Return the rows outside the range"
+
+["qsv.command.sort"]
+description = "Summary of qsv sort"
+other = "Sort the rows of a CSV file"
+
+["qsv.flag.select_5"]
+description = "Summary of --select"
+other = "Sort by these columns"
+
+["qsv.flag.natural"]
+description = "Summary of --natural"
+other = "Compare the numbers inside texts by value"
+
+["qsv.flag.unique"]
+description = "Summary of --unique"
+other = "Drop rows that compare as equal"
+
+["qsv.flag.random_2"]
+description = "Summary of --random"
+other = "Shuffle the rows instead"
+
+["qsv.flag.no_headers_4"]
+description = "Summary of --no-headers"
+other = "Sort the first row too"
+
+["qsv.command.transpose"]
+description = "Summary of qsv transpose"
+other = "Turn rows into columns"
+
+["qsv.flag.select_6"]
+description = "Summary of --select"
+other = "Use only these columns"
+
+["qsv.command.transpose_long"]
+description = "Summary of qsv transpose long"
+other = "Turn a wide CSV file into field, attribute, and value rows"
+
+["qsv.flag.select_7"]
+description = "Summary of --select"
+other = "Turn only these columns into attributes"
+
+["qsv.group.cat"]
+description = "Summary of the group qsv cat"
+other = "Append CSV files by rows or columns"
+
+["qsv.command.cat_rows"]
+description = "Summary of qsv cat rows"
+other = "Append the rows of CSV files with the same columns"
+
+["qsv.flag.flexible"]
+description = "Summary of --flexible"
+other = "Accept files with different numbers of columns"
+
+["qsv.command.cat_rowskey"]
+description = "Summary of qsv cat rowskey"
+other = "Append the rows of CSV files by column name, with empty cells for missing columns"
+
+["qsv.flag.group"]
+description = "Summary of --group"
+other = "Add a first column with the source file, as its name or its name without the extension"
+
+["qsv.flag.group_name"]
+description = "Summary of --group-name"
+other = "Name of the column of --group"
+
+["qsv.command.cat_columns"]
+description = "Summary of qsv cat columns"
+other = "Put CSV files side by side, up to the shortest one"
+
+["qsv.flag.pad"]
+description = "Summary of --pad"
+other = "Keep all rows of the longer files"
+
+["qsv.command.join"]
+description = "Summary of qsv join"
+other = "Join two CSV files on key columns"
+
+["qsv.flag.left"]
+description = "Summary of --left"
+other = "Keep all rows of the first file"
+
+["qsv.flag.left_anti"]
+description = "Summary of --left-anti"
+other = "Return only the rows of the first file without a match"
+
+["qsv.flag.left_semi"]
+description = "Summary of --left-semi"
+other = "Return only the rows of the first file with a match"
+
+["qsv.flag.right"]
+description = "Summary of --right"
+other = "Keep all rows of the second file"
+
+["qsv.flag.right_anti"]
+description = "Summary of --right-anti"
+other = "Return only the rows of the second file without a match"
+
+["qsv.flag.right_semi"]
+description = "Summary of --right-semi"
+other = "Return only the rows of the second file with a match"
+
+["qsv.flag.full"]
+description = "Summary of --full"
+other = "Keep all rows of both files"
+
+["qsv.flag.ignore_leading_zeros"]
+description = "Summary of --ignore-leading-zeros"
+other = "Ignore leading zeros of a key"
+
+["qsv.flag.nulls"]
+description = "Summary of --nulls"
+other = "Match empty keys too"
+
+["qsv.command.join_cross"]
+description = "Summary of qsv join cross"
+other = "Pair each row of a CSV file with each row of another"
+
+["qsv.command.joinp"]
+description = "Summary of qsv joinp"
+other = "Join two large CSV files on key columns with the Polars engine"
+
+["qsv.flag.coalesce"]
+description = "Summary of --coalesce"
+other = "Merge the key columns into one"
+
+["qsv.flag.filter_left"]
+description = "Summary of --filter-left"
+other = "Keep only these rows of the first file before the join"
+
+["qsv.flag.filter_right"]
+description = "Summary of --filter-right"
+other = "Keep only these rows of the second file before the join"
+
+["qsv.flag.validate"]
+description = "Summary of --validate"
+other = "Refuse keys that repeat on the side that must be unique"
+
+["qsv.flag.sql_filter"]
+description = "Summary of --sql-filter"
+other = "Run this SQL on the result, as FROM join_result"
+
+["qsv.command.joinp_cross"]
+description = "Summary of qsv joinp cross"
+other = "Pair each row of a CSV file with each row of another with the Polars engine"
+
+["qsv.command.joinp_where"]
+description = "Summary of qsv joinp where"
+other = "Join two CSV files on a condition, such as start_left < day_right"
+
+["qsv.command.joinp_asof"]
+description = "Summary of qsv joinp asof"
+other = "Join each row to the nearest row of a second file, such as the last price before a trade"
+
+["qsv.flag.strategy"]
+description = "Summary of --strategy"
+other = "Side where the nearest row is searched"
+
+["qsv.flag.tolerance"]
+description = "Summary of --tolerance"
+other = "Largest accepted distance, with the strategy nearest"
+
+["qsv.flag.allow_exact_matches"]
+description = "Summary of --allow-exact-matches"
+other = "Accept an equal key as a match"
+
+["qsv.command.diff"]
+description = "Summary of qsv diff"
+other = "Write the added, deleted, and changed rows between two CSV files"
+
+["qsv.flag.key"]
+description = "Summary of --key"
+other = "Columns that identify a row, by name or from 0"
+
+["qsv.flag.sort_columns"]
+description = "Summary of --sort-columns"
+other = "Sort the result by these columns"
+
+["qsv.flag.drop_equal_fields"]
+description = "Summary of --drop-equal-fields"
+other = "Leave the equal cells of a changed row empty"
+
+["qsv.flag.drop_equal_columns"]
+description = "Summary of --drop-equal-columns"
+other = "Drop the columns without a difference"
+
+["qsv.command.partition"]
+description = "Summary of qsv partition"
+other = "Write one CSV file per value of a column"
+
+["qsv.flag.filename"]
+description = "Summary of --filename"
+other = "Name of each file, with {} for the value"
+
+["qsv.flag.prefix_length"]
+description = "Summary of --prefix-length"
+other = "Use only the first characters of the value"
+
+["qsv.flag.drop"]
+description = "Summary of --drop"
+other = "Leave the column out of the files"
+
+["qsv.command.split"]
+description = "Summary of qsv split"
+other = "Split a CSV file into smaller files"
+
+["qsv.flag.size"]
+description = "Summary of --size"
+other = "Rows per file"
+
+["qsv.flag.chunks"]
+description = "Summary of --chunks"
+other = "Number of files"
+
+["qsv.flag.kb_size"]
+description = "Summary of --kb-size"
+other = "Largest size of a file in kilobytes"
+
+["qsv.flag.filename_2"]
+description = "Summary of --filename"
+other = "Name of each file, with {} for its first row number"
+
+["qsv.flag.pad_2"]
+description = "Summary of --pad"
+other = "Digits of the row number"
+
+["qsv.group.blake3"]
+description = "Summary of the group qsv blake3"
+other = "Compute or check BLAKE3 hashes"
+
+["qsv.command.blake3_hash"]
+description = "Summary of qsv blake3 hash"
+other = "Compute the BLAKE3 hash of files, and write them as a checksum file"
+
+["qsv.flag.length_2"]
+description = "Summary of --length"
+other = "Length of the hash in bytes"
+
+["qsv.flag.derive_key"]
+description = "Summary of --derive-key"
+other = "Derive a key from this context text"
+
+["qsv.flag.key_file"]
+description = "Summary of --key-file"
+other = "File with the 32-byte key of a keyed hash"
+
+["qsv.command.blake3_check"]
+description = "Summary of qsv blake3 check"
+other = "Check files against a BLAKE3 checksum file"
+
+["qsv.command.clean"]
+description = "Summary of qsv clean"
+other = "Delete the index, statistics, and frequency caches that qsv left in a folder"
+
+["qsv.arg.clean_folder"]
+description = "Summary of an argument of qsv clean"
+other = "Folder to clean"
+
+["qsv.flag.stale"]
+description = "Summary of --stale"
+other = "Delete only a cache whose source changed or is gone"
+
+["qsv.flag.all"]
+description = "Summary of --all"
+other = "Also delete the schema, validation, and moarstats outputs of qsv"
+
+["qsv.command.count"]
+description = "Summary of qsv count"
+other = "Count the rows of a CSV file and measure their width"
+
+["qsv.flag.no_headers_5"]
+description = "Summary of --no-headers"
+other = "Count the first row too"
+
+["qsv.flag.flexible_2"]
+description = "Summary of --flexible"
+other = "Accept rows with different numbers of cells"
+
+["qsv.command.headers"]
+description = "Summary of qsv headers"
+other = "List the column names of CSV files"
+
+["qsv.flag.union"]
+description = "Summary of --union"
+other = "List each name once"
+
+["qsv.flag.trim"]
+description = "Summary of --trim"
+other = "Remove spaces and quotes around a name"
+
+["qsv.command.sniff"]
+description = "Summary of qsv sniff"
+other = "Guess the delimiter, header, size, and column types of a CSV file"
+
+["qsv.flag.sample"]
+description = "Summary of --sample"
+other = "Rows to read, or a share between 0 and 1"
+
+["qsv.flag.delimiter"]
+description = "Summary of --delimiter"
+other = "Delimiter, when the guess fails"
+
+["qsv.flag.stats_types"]
+description = "Summary of --stats-types"
+other = "Name the types as qsv stats does"
+
+["qsv.command.sniff_mime"]
+description = "Summary of qsv sniff mime"
+other = "Detect the type of any file"
+
+["qsv.command.sortcheck"]
+description = "Summary of qsv sortcheck"
+other = "Tell whether a CSV file is sorted, and count its breaks and repeats"
+
+["qsv.flag.select_8"]
+description = "Summary of --select"
+other = "Check the order of these columns only"
+
+["qsv.command.flatten"]
+description = "Summary of qsv flatten"
+other = "Return each row as a list of names and values"
+
+["qsv.flag.condense"]
+description = "Summary of --condense"
+other = "Shorten each value"
+
+["qsv.flag.field_separator"]
+description = "Summary of --field-separator"
+other = "Text between a name and its value"
+
+["qsv.flag.separator"]
+description = "Summary of --separator"
+other = "Text after each row"
+
+["qsv.command.table"]
+description = "Summary of qsv table"
+other = "Write a CSV file as an aligned text table"
+
+["qsv.flag.width"]
+description = "Summary of --width"
+other = "Smallest width of a column"
+
+["qsv.flag.pad_3"]
+description = "Summary of --pad"
+other = "Spaces between two columns"
+
+["qsv.flag.align"]
+description = "Summary of --align"
+other = "Alignment, where leftfwf writes fixed-width text with its column positions"
+
+["qsv.command.fmt"]
+description = "Summary of qsv fmt"
+other = "Write a CSV file with another delimiter, quote style, or line ending"
+
+["qsv.flag.out_delimiter"]
+description = "Summary of --out-delimiter"
+other = "Delimiter to write, or T for a tab"
+
+["qsv.flag.crlf"]
+description = "Summary of --crlf"
+other = "End each line as Windows does"
+
+["qsv.flag.ascii"]
+description = "Summary of --ascii"
+other = "Use the ASCII unit and record separators"
+
+["qsv.flag.quote"]
+description = "Summary of --quote"
+other = "Quote character"
+
+["qsv.flag.quote_always"]
+description = "Summary of --quote-always"
+other = "Quote each value"
+
+["qsv.flag.quote_never"]
+description = "Summary of --quote-never"
+other = "Never quote a value"
+
+["qsv.flag.escape"]
+description = "Summary of --escape"
+other = "Escape character of a quote"
+
+["qsv.flag.no_final_newline"]
+description = "Summary of --no-final-newline"
+other = "Write no line break at the end"
+
+["qsv.command.input"]
+description = "Summary of qsv input"
+other = "Turn an irregular CSV file into standard UTF-8 CSV"
+
+["qsv.flag.delimiter_2"]
+description = "Summary of --delimiter"
+other = "Delimiter of the input"
+
+["qsv.flag.quote_2"]
+description = "Summary of --quote"
+other = "Quote character of the input"
+
+["qsv.flag.escape_2"]
+description = "Summary of --escape"
+other = "Escape character of the input"
+
+["qsv.flag.no_quoting"]
+description = "Summary of --no-quoting"
+other = "Read quotes as ordinary text"
+
+["qsv.flag.quote_style"]
+description = "Summary of --quote-style"
+other = "Values that get quotes in the output"
+
+["qsv.flag.skip_lines"]
+description = "Summary of --skip-lines"
+other = "Rows to skip at the start"
+
+["qsv.flag.auto_skip"]
+description = "Summary of --auto-skip"
+other = "Find and skip the lines above the header"
+
+["qsv.flag.skip_lastlines"]
+description = "Summary of --skip-lastlines"
+other = "Rows to skip at the end"
+
+["qsv.flag.trim_headers"]
+description = "Summary of --trim-headers"
+other = "Remove spaces and quotes around the names"
+
+["qsv.flag.trim_fields"]
+description = "Summary of --trim-fields"
+other = "Remove spaces around the values"
+
+["qsv.flag.comment"]
+description = "Summary of --comment"
+other = "Skip the lines that start with this character"
+
+["qsv.flag.encoding_errors"]
+description = "Summary of --encoding-errors"
+other = "Handling of text that is not UTF-8"
+
+["qsv.command.index"]
+description = "Summary of qsv index"
+other = "Write the row index of a CSV file, which later qsv calls use when it is named FILE.idx"
+
+["qsv.command.fixedwidth"]
+description = "Summary of qsv fixedwidth"
+other = "Turn fixed-width text into CSV"
+
+["qsv.flag.positions"]
+description = "Summary of --positions"
+other = "First byte of each column, from 1"
+
+["qsv.flag.widths"]
+description = "Summary of --widths"
+other = "Width of each column in bytes"
+
+["qsv.command.stats"]
+description = "Summary of qsv stats"
+other = "Return the type and the statistics of each column"
+
+["qsv.flag.everything"]
+description = "Summary of --everything"
+other = "Compute every statistic"
+
+["qsv.flag.typesonly"]
+description = "Summary of --typesonly"
+other = "Return only the type of each column"
+
+["qsv.flag.infer_boolean"]
+description = "Summary of --infer-boolean"
+other = "Detect true and false columns"
+
+["qsv.flag.mode_2"]
+description = "Summary of --mode"
+other = "Add the most and least frequent values"
+
+["qsv.flag.cardinality"]
+description = "Summary of --cardinality"
+other = "Add the number of different values"
+
+["qsv.flag.median"]
+description = "Summary of --median"
+other = "Add the median"
+
+["qsv.flag.mad"]
+description = "Summary of --mad"
+other = "Add the median absolute deviation"
+
+["qsv.flag.quartiles"]
+description = "Summary of --quartiles"
+other = "Add the quartiles and the outlier fences"
+
+["qsv.flag.percentiles"]
+description = "Summary of --percentiles"
+other = "Add percentiles"
+
+["qsv.flag.percentile_list"]
+description = "Summary of --percentile-list"
+other = "Percentiles to add"
+
+["qsv.flag.infer_dates"]
+description = "Summary of --infer-dates"
+other = "Detect dates"
+
+["qsv.flag.dates_whitelist"]
+description = "Summary of --dates-whitelist"
+other = "Name parts of the columns to check for dates, or all"
+
+["qsv.flag.nulls_2"]
+description = "Summary of --nulls"
+other = "Count empty cells in the mean and the variance"
+
+["qsv.flag.round"]
+description = "Summary of --round"
+other = "Decimal places"
+
+["qsv.flag.weight"]
+description = "Summary of --weight"
+other = "Weight each row by this column"
+
+["qsv.command.frequency"]
+description = "Summary of qsv frequency"
+other = "Return how often each value of each column occurs"
+
+["qsv.flag.limit"]
+description = "Summary of --limit"
+other = "Largest number of values per column, or 0 for all"
+
+["qsv.flag.asc"]
+description = "Summary of --asc"
+other = "Put the rarest values first"
+
+["qsv.flag.no_other"]
+description = "Summary of --no-other"
+other = "Leave out the total of the other values"
+
+["qsv.flag.no_nulls"]
+description = "Summary of --no-nulls"
+other = "Leave out empty cells"
+
+["qsv.flag.rank_strategy"]
+description = "Summary of --rank-strategy"
+other = "Rank of values with the same count"
+
+["qsv.command.moarstats"]
+description = "Summary of qsv moarstats"
+other = "Write a wide table of statistics with outliers, skewness, and robust spreads"
+
+["qsv.flag.advanced"]
+description = "Summary of --advanced"
+other = "Add kurtosis, entropy, Gini, and other slow statistics"
+
+["qsv.flag.stats_options"]
+description = "Summary of --stats-options"
+other = "Options of the stats run that this command starts"
+
+["qsv.flag.use_percentiles"]
+description = "Summary of --use-percentiles"
+other = "Use percentiles instead of quartiles to trim outliers"
+
+["qsv.command.moarstats_bivariate"]
+description = "Summary of qsv moarstats bivariate"
+other = "Write the correlation and association of each pair of columns"
+
+["qsv.flag.bivariate_stats"]
+description = "Summary of --bivariate-stats"
+other = "Statistics to compute: pearson, spearman, kendall, covariance, mi, nmi, fast, or all"
+
+["qsv.command.pragmastat"]
+description = "Summary of qsv pragmastat"
+other = "Return the robust center and spread of each number column, with bounds"
+
+["qsv.flag.misrate"]
+description = "Summary of --misrate"
+other = "Accepted risk that a bound is wrong"
+
+["qsv.flag.no_bounds"]
+description = "Summary of --no-bounds"
+other = "Skip the bounds"
+
+["qsv.flag.subsample"]
+description = "Summary of --subsample"
+other = "Use a random subset of this size"
+
+["qsv.flag.seed_3"]
+description = "Summary of --seed"
+other = "Seed of --subsample"
+
+["qsv.command.pragmastat_pairs"]
+description = "Summary of qsv pragmastat pairs"
+other = "Return the robust shift, ratio, and disparity of each pair of number columns"
+
+["qsv.command.pragmastat_test"]
+description = "Summary of qsv pragmastat test"
+other = "Test the center or the spread of each number column against a threshold"
+
+["qsv.command.pragmastat_testpairs"]
+description = "Summary of qsv pragmastat testpairs"
+other = "Test the shift, ratio, or disparity of each pair of number columns against a threshold"
+
+["qsv.group.denull"]
+description = "Summary of the group qsv denull"
+other = "Find and empty texts that only mean missing"
+
+["qsv.command.denull_report"]
+description = "Summary of qsv denull report"
+other = "Report texts such as NULL or N/A that hide a number column"
+
+["qsv.flag.select_9"]
+description = "Summary of --select"
+other = "Scan only these columns"
+
+["qsv.flag.vocab"]
+description = "Summary of --vocab"
+other = "Replace the known texts with this list"
+
+["qsv.flag.add_vocab"]
+description = "Summary of --add-vocab"
+other = "Add these texts to the known ones"
+
+["qsv.flag.max_distinct"]
+description = "Summary of --max-distinct"
+other = "Reject a column with more different texts than this"
+
+["qsv.flag.all_columns"]
+description = "Summary of --all-columns"
+other = "Report the clean columns too"
+
+["qsv.command.denull_apply"]
+description = "Summary of qsv denull apply"
+other = "Empty the cells whose text only means missing, in number columns"
+
+["qsv.flag.select_10"]
+description = "Summary of --select"
+other = "Change only these columns"
+
+["qsv.group.schema"]
+description = "Summary of the group qsv schema"
+other = "Infer the schema of a CSV file"
+
+["qsv.command.schema_json"]
+description = "Summary of qsv schema json"
+other = "Infer a JSON Schema that checks files like this one"
+
+["qsv.flag.enum_threshold"]
+description = "Summary of --enum-threshold"
+other = "Largest number of different values that become an enum"
+
+["qsv.flag.ignore_case_2"]
+description = "Summary of --ignore-case"
+other = "Ignore case in an enum"
+
+["qsv.flag.strict_dates"]
+description = "Summary of --strict-dates"
+other = "Require RFC 3339 dates"
+
+["qsv.flag.strict_formats"]
+description = "Summary of --strict-formats"
+other = "Detect emails, host names, and IP addresses"
+
+["qsv.flag.pattern_columns"]
+description = "Summary of --pattern-columns"
+other = "Derive a pattern from the values of these columns"
+
+["qsv.command.schema_polars"]
+description = "Summary of qsv schema polars"
+other = "Write the Polars types of the columns as JSON"
+
+["qsv.command.profile"]
+description = "Summary of qsv profile"
+other = "Write DCAT-US and Croissant metadata for a CSV file"
+
+["qsv.flag.spec"]
+description = "Summary of --spec"
+other = "CKAN scheming YAML file"
+
+["qsv.flag.initial_context"]
+description = "Summary of --initial-context"
+other = "JSON file with starting values"
+
+["qsv.flag.no_projection"]
+description = "Summary of --no-projection"
+other = "Leave out the DCAT or Croissant part"
+
+["qsv.flag.no_ckan"]
+description = "Summary of --no-ckan"
+other = "Leave out the CKAN part"
+
+["qsv.flag.profile"]
+description = "Summary of --profile"
+other = "Metadata profile, such as dcat-us-v3 or croissant"
+
+["qsv.command.synthesize"]
+description = "Summary of qsv synthesize"
+other = "Generate random rows that follow the statistics of a CSV file"
+
+["qsv.flag.rows"]
+description = "Summary of --rows"
+other = "Number of rows"
+
+["qsv.flag.seed_4"]
+description = "Summary of --seed"
+other = "Seed that repeats the same rows"
+
+["qsv.flag.format"]
+description = "Summary of --format"
+other = "Format of the output"
+
+["qsv.flag.min_count"]
+description = "Summary of --min-count"
+other = "Write a real value only when at least this many rows hold it"
+
+["qsv.command.synthesize_fit"]
+description = "Summary of qsv synthesize fit"
+other = "Save the statistics of a CSV file as a model for synthesize model"
+
+["qsv.flag.seed_5"]
+description = "Summary of --seed"
+other = "Seed of the model"
+
+["qsv.flag.min_count_2"]
+description = "Summary of --min-count"
+other = "Keep a real value only when at least this many rows hold it"
+
+["qsv.command.synthesize_model"]
+description = "Summary of qsv synthesize model"
+other = "Generate random rows from a saved model"
+
+["qsv.command.scoresql"]
+description = "Summary of qsv scoresql"
+other = "Score a SQL query and suggest how to make it faster"
+
+["qsv.command.sqlp"]
+description = "Summary of qsv sqlp"
+other = "Run a SQL query on CSV files and return its rows"
+
+["qsv.flag.try_parsedates"]
+description = "Summary of --try-parsedates"
+other = "Detect dates"
+
+["qsv.flag.rnull_values"]
+description = "Summary of --rnull-values"
+other = "Texts to read as null, separated by commas"
+
+["qsv.flag.ignore_errors"]
+description = "Summary of --ignore-errors"
+other = "Read a value that does not fit its type as null"
+
+["qsv.flag.infer_len"]
+description = "Summary of --infer-len"
+other = "Rows to read to guess the types"
+
+["qsv.command.sqlp_export"]
+description = "Summary of qsv sqlp export"
+other = "Run a SQL query on CSV files and write CSV, JSON, JSON lines, Parquet, Arrow, or Avro"
+
+["qsv.flag.date_format"]
+description = "Summary of --date-format"
+other = "Format of dates in CSV"
+
+["qsv.flag.float_precision"]
+description = "Summary of --float-precision"
+other = "Decimal places in CSV"
+
+["qsv.flag.wnull_value"]
+description = "Summary of --wnull-value"
+other = "Text of a null in CSV"
+
+["qsv.flag.compression"]
+description = "Summary of --compression"
+other = "Compression of Arrow, Avro, or Parquet"
+
+["qsv.flag.statistics"]
+description = "Summary of --statistics"
+other = "Add column statistics to Parquet"
+
+["qsv.group.luau"]
+description = "Summary of the group qsv luau"
+other = "Add columns or filter rows with a Luau script"
+
+["qsv.command.luau_map"]
+description = "Summary of qsv luau map"
+other = "Add columns computed by a Luau script for each row"
+
+["qsv.flag.begin"]
+description = "Summary of --begin"
+other = "Script to run before the first row"
+
+["qsv.flag.remap"]
+description = "Summary of --remap"
+other = "Write only the new columns"
+
+["qsv.flag.colindex"]
+description = "Summary of --colindex"
+other = "Allow col[1] for the first column"
+
+["qsv.flag.no_globals"]
+description = "Summary of --no-globals"
+other = "Read a column only as col.name"
+
+["qsv.command.luau_filter"]
+description = "Summary of qsv luau filter"
+other = "Keep the rows for which a Luau script gives true"
+
+["qsv.command.foreach"]
+description = "Summary of qsv foreach"
+other = "Run a local program once per row and write all its output"
+
+["qsv.flag.unify"]
+description = "Summary of --unify"
+other = "Read each output as CSV and keep one header"
+
+["qsv.flag.new_column_4"]
+description = "Summary of --new-column"
+other = "With --unify, add a column with the value of the row"
+
+["qsv.command.foreach_plan"]
+description = "Summary of qsv foreach plan"
+other = "Write the command of each row without running it"
+
+["qsv.command.template"]
+description = "Summary of qsv template"
+other = "Fill a text template with each row and write one file"
+
+["qsv.flag.template"]
+description = "Summary of --template"
+other = "MiniJinja template, such as {{\"{{\"}}name}}"
+
+["qsv.flag.template_file"]
+description = "Summary of --template-file"
+other = "File with the template"
+
+["qsv.flag.globals_json"]
+description = "Summary of --globals-json"
+other = "JSON file whose values appear as qsv_g.name"
+
+["qsv.command.template_files"]
+description = "Summary of qsv template files"
+other = "Fill a text template with each row and write one file per row"
+
+["qsv.flag.outfilename"]
+description = "Summary of --outfilename"
+other = "Template of each file name"
+
+["qsv.command.pivotp"]
+description = "Summary of qsv pivotp"
+other = "Turn the values of a column into new columns, with an aggregate per cell"
+
+["qsv.flag.index_2"]
+description = "Summary of --index"
+other = "Columns that name the rows"
+
+["qsv.flag.values"]
+description = "Summary of --values"
+other = "Columns to aggregate"
+
+["qsv.flag.agg"]
+description = "Summary of --agg"
+other = "first, last, sum, min, max, mean, median, len, item, smart, or quantile@0.95"
+
+["qsv.flag.sort_columns_2"]
+description = "Summary of --sort-columns"
+other = "Sort the new columns by name"
+
+["qsv.flag.grand_total"]
+description = "Summary of --grand-total"
+other = "Add a row with the totals"
+
+["qsv.flag.subtotal"]
+description = "Summary of --subtotal"
+other = "Add a subtotal per group, for two index columns"
+
+["qsv.flag.total_label"]
+description = "Summary of --total-label"
+other = "Label of a total"
+
+["qsv.command.pivotp_group"]
+description = "Summary of qsv pivotp group"
+other = "Group the rows and aggregate columns"
+
+["qsv.flag.index_3"]
+description = "Summary of --index"
+other = "Columns that group the rows"
+
+["qsv.flag.values_2"]
+description = "Summary of --values"
+other = "Columns to aggregate. Without it, the rows are counted"
+
+["qsv.flag.agg_2"]
+description = "Summary of --agg"
+other = "first, last, sum, min, max, mean, median, len, smart, or quantile@0.95"
+
+["qsv.command.timebucketp"]
+description = "Summary of qsv timebucketp"
+other = "Group time series into windows, such as sums per month"
+
+["qsv.flag.index_4"]
+description = "Summary of --index"
+other = "Column with the date or the integer"
+
+["qsv.flag.every"]
+description = "Summary of --every"
+other = "Distance between two windows, such as 15m, 1d, or 1mo"
+
+["qsv.flag.period"]
+description = "Summary of --period"
+other = "Length of a window"
+
+["qsv.flag.offset"]
+description = "Summary of --offset"
+other = "Shift of the windows"
+
+["qsv.flag.by"]
+description = "Summary of --by"
+other = "Group by these columns too"
+
+["qsv.flag.agg_3"]
+description = "Summary of --agg"
+other = "Aggregates such as sum:v,mean:v, or len"
+
+["qsv.flag.label"]
+description = "Summary of --label"
+other = "Date that names a window"
+
+["qsv.flag.closed"]
+description = "Summary of --closed"
+other = "Bounds that belong to a window"
+
+["qsv.flag.fill_gaps"]
+description = "Summary of --fill-gaps"
+other = "Write the empty windows too"
+
+["qsv.flag.boundaries"]
+description = "Summary of --boundaries"
+other = "Add the bounds of each window"
+
+["qsv.command.timebucketp_rolling"]
+description = "Summary of qsv timebucketp rolling"
+other = "Aggregate the time before each row, such as an average over 7 days"
+
+["qsv.flag.period_2"]
+description = "Summary of --period"
+other = "Length of the window"
+
+["qsv.flag.by_2"]
+description = "Summary of --by"
+other = "Compute the windows of each group apart"
+
+["qsv.command.excel"]
+description = "Summary of qsv excel"
+other = "Export a sheet, table, or range of an Excel or ODS workbook to CSV"
+
+["qsv.flag.sheet"]
+description = "Summary of --sheet"
+other = "Name of the sheet, or its number from 0"
+
+["qsv.flag.header_row"]
+description = "Summary of --header-row"
+other = "Row of the header"
+
+["qsv.flag.range"]
+description = "Summary of --range"
+other = "Cells such as A1:B2"
+
+["qsv.flag.cell"]
+description = "Summary of --cell"
+other = "One cell such as B2"
+
+["qsv.flag.trim_2"]
+description = "Summary of --trim"
+other = "Remove spaces around the values"
+
+["qsv.flag.date_format_2"]
+description = "Summary of --date-format"
+other = "Format of dates in strftime form"
+
+["qsv.command.excel_sheets"]
+description = "Summary of qsv excel sheets"
+other = "List the sheets, headers, and sizes of a workbook"
+
+["qsv.command.geoconvert"]
+description = "Summary of qsv geoconvert"
+other = "Convert places between GeoJSON, shapefile, CSV, and SVG"
+
+["qsv.flag.latitude"]
+description = "Summary of --latitude"
+other = "CSV column with the latitude"
+
+["qsv.flag.longitude"]
+description = "Summary of --longitude"
+other = "CSV column with the longitude"
+
+["qsv.flag.geometry"]
+description = "Summary of --geometry"
+other = "CSV column with the shape as WKT"
+
+["qsv.flag.max_length"]
+description = "Summary of --max-length"
+other = "Shorten a longer value in CSV output"
+
+["qsv.command.json"]
+description = "Summary of qsv json"
+other = "Convert a JSON array of objects to CSV"
+
+["qsv.flag.jaq"]
+description = "Summary of --jaq"
+other = "jq filter to run first, such as .items"
+
+["qsv.flag.select_11"]
+description = "Summary of --select"
+other = "Column names to keep, in this order"
+
+["qsv.command.jsonl"]
+description = "Summary of qsv jsonl"
+other = "Convert JSON lines to CSV"
+
+["qsv.flag.ignore_errors_2"]
+description = "Summary of --ignore-errors"
+other = "Skip a damaged line"
+
+["qsv.command.tojsonl"]
+description = "Summary of qsv tojsonl"
+other = "Convert CSV to JSON lines with typed values"
+
+["qsv.flag.no_boolean"]
+description = "Summary of --no-boolean"
+other = "Keep true and false columns as written"
+
+["qsv.command.readstat"]
+description = "Summary of qsv readstat"
+other = "Convert an SPSS, Stata, or SAS file to CSV"
+
+["qsv.flag.value_labels"]
+description = "Summary of --value-labels"
+other = "Write the label of a coded value"
+
+["qsv.flag.compress_numeric"]
+description = "Summary of --compress-numeric"
+other = "Write whole numbers without .0"
+
+["qsv.flag.sentinels_as"]
+description = "Summary of --sentinels-as"
+other = "Keep the codes of missing values in a column of their own"
+
+["qsv.flag.select_12"]
+description = "Summary of --select"
+other = "Variables to read"
+
+["qsv.flag.offset_2"]
+description = "Summary of --offset"
+other = "Rows to skip"
+
+["qsv.flag.limit_2"]
+description = "Summary of --limit"
+other = "Largest number of rows"
+
+["qsv.flag.sample_2"]
+description = "Summary of --sample"
+other = "Take a random sample of this size"
+
+["qsv.flag.seed_6"]
+description = "Summary of --seed"
+other = "Seed of --sample"
+
+["qsv.command.readstat_variables"]
+description = "Summary of qsv readstat variables"
+other = "List the variables, types, and labels of an SPSS, Stata, or SAS file"
+
+["qsv.flag.select_13"]
+description = "Summary of --select"
+other = "Variables to list"
+
+["qsv.command.writestat"]
+description = "Summary of qsv writestat"
+other = "Convert CSV to an SPSS, Stata, or SAS transport file"
+
+["qsv.flag.dictionary"]
+description = "Summary of --dictionary"
+other = "JSON Schema with the labels and types"
+
+["qsv.flag.format_2"]
+description = "Summary of --format"
+other = "Format, when the name of the output does not tell it"
+
+["qsv.flag.compress"]
+description = "Summary of --compress"
+other = "Compress an SPSS file"
+
+["qsv.flag.lossy"]
+description = "Summary of --lossy"
+other = "Write the file even when a label does not fit the format"
+
+["qsv.group.snappy"]
+description = "Summary of the group qsv snappy"
+other = "Compress, decompress, or check Snappy files"
+
+["qsv.command.snappy_compress"]
+description = "Summary of qsv snappy compress"
+other = "Compress a file with Snappy"
+
+["qsv.command.snappy_decompress"]
+description = "Summary of qsv snappy decompress"
+other = "Decompress a Snappy file"
+
+["qsv.command.snappy_check"]
+description = "Summary of qsv snappy check"
+other = "Tell quickly whether a file starts as a Snappy file"
+
+["qsv.command.snappy_validate"]
+description = "Summary of qsv snappy validate"
+other = "Tell whether a Snappy file is complete and undamaged"
+
+["qsv.group.to"]
+description = "Summary of the group qsv to"
+other = "Convert CSV files to databases, workbooks, and Parquet"
+
+["qsv.command.to_parquet"]
+description = "Summary of qsv to parquet"
+other = "Convert CSV to Parquet"
+
+["qsv.flag.compression_2"]
+description = "Summary of --compression"
+other = "Compression"
+
+["qsv.flag.compress_level"]
+description = "Summary of --compress-level"
+other = "Level of gzip or zstd"
+
+["qsv.flag.try_parse_dates"]
+description = "Summary of --try-parse-dates"
+other = "Detect dates"
+
+["qsv.flag.all_strings"]
+description = "Summary of --all-strings"
+other = "Write each value as text"
+
+["qsv.command.to_xlsx"]
+description = "Summary of qsv to xlsx"
+other = "Put CSV files in an Excel workbook, one sheet per file"
+
+["qsv.flag.table"]
+description = "Summary of --table"
+other = "Name of the sheet, for one file"
+
+["qsv.command.to_ods"]
+description = "Summary of qsv to ods"
+other = "Put CSV files in an ODS workbook, one sheet per file"
+
+["qsv.command.to_sqlite"]
+description = "Summary of qsv to sqlite"
+other = "Load CSV files in a new SQLite database, one table per file"
+
+["qsv.command.to_sqlitedump"]
+description = "Summary of qsv to sqlitedump"
+other = "Write the sqlite3 script that loads CSV files"
+
+["qsv.flag.table_2"]
+description = "Summary of --table"
+other = "Name of the table, for one file"
+
+["qsv.command.to_postgresdump"]
+description = "Summary of qsv to postgresdump"
+other = "Write the psql script that loads CSV files"
+
+["qsv.flag.schema"]
+description = "Summary of --schema"
+other = "PostgreSQL schema of the table"
+
+["qsv.command.to_datapackage"]
+description = "Summary of qsv to datapackage"
+other = "Write a Data Package description of CSV files"
+
+["qsv.flag.stats"]
+description = "Summary of --stats"
+other = "Add statistics"
+
+["qsv.group.validate"]
+description = "Summary of the group qsv validate"
+other = "Check CSV files and JSON Schemas"
+
+["qsv.command.validate_csv"]
+description = "Summary of qsv validate csv"
+other = "Check that a CSV file is well formed"
+
+["qsv.command.validate_data"]
+description = "Summary of qsv validate data"
+other = "Check each row of a CSV file against a JSON Schema"
+
+["qsv.flag.trim_3"]
+description = "Summary of --trim"
+other = "Remove spaces around the values first"
+
+["qsv.flag.no_format_validation"]
+description = "Summary of --no-format-validation"
+other = "Ignore format rules, such as email"
+
+["qsv.command.validate_split"]
+description = "Summary of qsv validate split"
+other = "Write the valid rows, the invalid rows, and the errors to three files"
+
+["qsv.command.validate_schema"]
+description = "Summary of qsv validate schema"
+other = "Check that a JSON Schema file is valid"
+
+["qsv.group.describegpt"]
+description = "Summary of the group qsv describegpt"
+other = "Prepare and read the work of a language model, without a server"
+
+["qsv.command.describegpt_prepare"]
+description = "Summary of qsv describegpt prepare"
+other = "Write the prompts and statistics that a language model needs to describe a CSV file"
+
+["qsv.flag.dictionary_2"]
+description = "Summary of --dictionary"
+other = "Ask for a data dictionary"
+
+["qsv.flag.description"]
+description = "Summary of --description"
+other = "Ask for a description"
+
+["qsv.flag.tags"]
+description = "Summary of --tags"
+other = "Ask for tags"
+
+["qsv.flag.num_tags"]
+description = "Summary of --num-tags"
+other = "Largest number of tags"
+
+["qsv.flag.language"]
+description = "Summary of --language"
+other = "Language of the texts"
+
+["qsv.command.describegpt_process"]
+description = "Summary of qsv describegpt process"
+other = "Turn the answers of a language model into a data dictionary, a description, or tags"
+
+["qsv.flag.dictionary_3"]
+description = "Summary of --dictionary"
+other = "The answers hold a data dictionary"
+
+["qsv.flag.description_2"]
+description = "Summary of --description"
+other = "The answers hold a description"
+
+["qsv.flag.tags_2"]
+description = "Summary of --tags"
+other = "The answers hold tags"
+
+["qsv.command.describegpt_flush"]
+description = "Summary of qsv describegpt flush"
+other = "Delete every stored answer of a language model"
+
+["qsv.group.cache"]
+description = "Summary of the group qsv cache"
+other = "Keep copies of CSV files in the qsv cache"
+
+["qsv.command.cache_add"]
+description = "Summary of qsv cache add"
+other = "Keep a compressed copy of a local CSV file in the qsv cache"
+
+["qsv.flag.ttl"]
+description = "Summary of --ttl"
+other = "Life of the copy, or -1 for no end"
+
+["qsv.flag.refresh"]
+description = "Summary of --refresh"
+other = "When qsv reads the source again"
+
+["qsv.flag.compress_2"]
+description = "Summary of --compress"
+other = "Compression of the copy"
+
+["qsv.command.cache_list"]
+description = "Summary of qsv cache list"
+other = "List the copies in the qsv cache"
+
+["qsv.flag.verify"]
+description = "Summary of --verify"
+other = "Check the content of each copy"
+
+["qsv.flag.source"]
+description = "Summary of --source"
+other = "Put this local CSV file in the cache first, under the same name"
+
+["qsv.flag.name"]
+description = "Summary of --name"
+other = "Name of the copy of --source"
+
+["qsv.command.cache_fetch"]
+description = "Summary of qsv cache fetch"
+other = "Write a copy of the qsv cache to a file, also after its source is gone"
+
+["qsv.command.cache_clear"]
+description = "Summary of qsv cache clear"
+other = "Delete every copy in the qsv cache"
+
+["qsv.command.cache_prune"]
+description = "Summary of qsv cache prune"
+other = "Delete the copies of the qsv cache that are older than an age such as 30d"
+
+["qsv.command.cache_ttl"]
+description = "Summary of qsv cache ttl"
+other = "Change the life of a copy in the qsv cache"
+
+["qsv.command.cache_policy"]
+description = "Summary of qsv cache policy"
+other = "Change when qsv reads the source of a cached copy again"
+
+["qsv.group.geocache"]
+description = "Summary of the group qsv geocache"
+other = "Manage the stored answers of online geocoding"
+
+["qsv.command.geocache_info"]
+description = "Summary of qsv geocache info"
+other = "Show the size of the stored answers of online geocoding"
+
+["qsv.command.geocache_clear"]
+description = "Summary of qsv geocache clear"
+other = "Delete the stored answers of online geocoding"
+
+["qsv.command.geocache_prune"]
+description = "Summary of qsv geocache prune"
+other = "Delete the stored answers of online geocoding that are older than an age"
+
+["qsv.group.viz"]
+description = "Summary of the group qsv viz"
+other = "Draw a chart of a CSV file as one HTML page"
+
+["qsv.command.viz_smart"]
+description = "Summary of qsv viz smart"
+other = "Draw a dashboard with a fitting chart for each column"
+
+["qsv.flag.title"]
+description = "Summary of --title"
+other = "Title of the chart"
+
+["qsv.flag.max_charts"]
+description = "Summary of --max-charts"
+other = "Largest number of panels, or 0 for all"
+
+["qsv.flag.limit_3"]
+description = "Summary of --limit"
+other = "Largest number of categories per bar chart"
+
+["qsv.flag.smarter"]
+description = "Summary of --smarter"
+other = "Compute more statistics to choose the charts"
+
+["qsv.flag.bivariate"]
+description = "Summary of --bivariate"
+other = "Add the associations between columns"
+
+["qsv.command.viz_bar"]
+description = "Summary of qsv viz bar"
+other = "Draw a bar chart"
+
+["qsv.flag.x"]
+description = "Summary of --x"
+other = "Column of the horizontal axis, the category, or the label"
+
+["qsv.flag.y"]
+description = "Summary of --y"
+other = "Column of the vertical axis or the value"
+
+["qsv.flag.agg_4"]
+description = "Summary of --agg"
+other = "Combine the values of one category"
+
+["qsv.flag.series"]
+description = "Summary of --series"
+other = "Draw one series per value of this column"
+
+["qsv.command.viz_line"]
+description = "Summary of qsv viz line"
+other = "Draw a line chart"
+
+["qsv.command.viz_scatter"]
+description = "Summary of qsv viz scatter"
+other = "Draw a scatter plot"
+
+["qsv.flag.color"]
+description = "Summary of --color"
+other = "Color the points by this number column"
+
+["qsv.flag.size_2"]
+description = "Summary of --size"
+other = "Size the points by this number column"
+
+["qsv.command.viz_scatter3d"]
+description = "Summary of qsv viz scatter3d"
+other = "Draw a scatter plot with three axes"
+
+["qsv.flag.z"]
+description = "Summary of --z"
+other = "Column of the third value"
+
+["qsv.command.viz_histogram"]
+description = "Summary of qsv viz histogram"
+other = "Draw the distribution of a number column"
+
+["qsv.flag.bins"]
+description = "Summary of --bins"
+other = "Number of bars"
+
+["qsv.command.viz_box"]
+description = "Summary of qsv viz box"
+other = "Draw the spread of a number column as boxes"
+
+["qsv.command.viz_violin"]
+description = "Summary of qsv viz violin"
+other = "Draw the shape of a distribution as violins"
+
+["qsv.command.viz_pie"]
+description = "Summary of qsv viz pie"
+other = "Draw the share of each category"
+
+["qsv.flag.donut"]
+description = "Summary of --donut"
+other = "Leave the center open"
+
+["qsv.command.viz_funnel"]
+description = "Summary of qsv viz funnel"
+other = "Draw the drop between the stages of a process"
+
+["qsv.flag.area"]
+description = "Summary of --area"
+other = "Size each section by its share"
+
+["qsv.command.viz_heatmap"]
+description = "Summary of qsv viz heatmap"
+other = "Draw the correlations of number columns, or a value per pair of categories"
+
+["qsv.flag.cols"]
+description = "Summary of --cols"
+other = "Columns to draw, separated by commas"
+
+["qsv.command.viz_contour"]
+description = "Summary of qsv viz contour"
+other = "Draw the density of two number columns"
+
+["qsv.flag.bins_2"]
+description = "Summary of --bins"
+other = "Cells per axis"
+
+["qsv.command.viz_candlestick"]
+description = "Summary of qsv viz candlestick"
+other = "Draw prices as candlesticks"
+
+["qsv.flag.ohlc_open"]
+description = "Summary of --ohlc-open"
+other = "Column of the opening price"
+
+["qsv.flag.high"]
+description = "Summary of --high"
+other = "Column of the highest price"
+
+["qsv.flag.low"]
+description = "Summary of --low"
+other = "Column of the lowest price"
+
+["qsv.flag.close"]
+description = "Summary of --close"
+other = "Column of the closing price"
+
+["qsv.command.viz_ohlc"]
+description = "Summary of qsv viz ohlc"
+other = "Draw prices as open, high, low, and close bars"
+
+["qsv.command.viz_sankey"]
+description = "Summary of qsv viz sankey"
+other = "Draw flows between two columns"
+
+["qsv.flag.source_2"]
+description = "Summary of --source"
+other = "Column of the start of a flow"
+
+["qsv.flag.target"]
+description = "Summary of --target"
+other = "Column of the end of a flow"
+
+["qsv.flag.value_2"]
+description = "Summary of --value"
+other = "Column of the value"
+
+["qsv.command.viz_radar"]
+description = "Summary of qsv viz radar"
+other = "Compare number columns on a round chart"
+
+["qsv.command.viz_barpolar"]
+description = "Summary of qsv viz barpolar"
+other = "Draw bars around a circle, such as a wind rose"
+
+["qsv.flag.degrees"]
+description = "Summary of --degrees"
+other = "Read the category as an angle"
+
+["qsv.command.viz_ternary"]
+description = "Summary of qsv viz ternary"
+other = "Draw the shares of three parts in a triangle"
+
+["qsv.command.viz_treemap"]
+description = "Summary of qsv viz treemap"
+other = "Draw a hierarchy as nested tiles"
+
+["qsv.command.viz_sunburst"]
+description = "Summary of qsv viz sunburst"
+other = "Draw a hierarchy as rings"
+
+["qsv.command.viz_icicle"]
+description = "Summary of qsv viz icicle"
+other = "Draw a hierarchy as stacked bars"
+
+["qsv.command.viz_splom"]
+description = "Summary of qsv viz splom"
+other = "Draw a scatter plot for each pair of number columns"
+
+["qsv.command.viz_parcats"]
+description = "Summary of qsv viz parcats"
+other = "Draw how rows flow across category columns"
+
+["qsv.command.viz_parcoords"]
+description = "Summary of qsv viz parcoords"
+other = "Draw each row as a line across number columns"
+
+["qsv.flag.color_2"]
+description = "Summary of --color"
+other = "Color the lines by this number column"
+
+["qsv.command.viz_map"]
+description = "Summary of qsv viz map"
+other = "Draw points on a street map, which loads its tiles when it is opened"
+
+["qsv.flag.lat"]
+description = "Summary of --lat"
+other = "Column with the latitude"
+
+["qsv.flag.lon"]
+description = "Summary of --lon"
+other = "Column with the longitude"
+
+["qsv.flag.density"]
+description = "Summary of --density"
+other = "Draw a density instead of points"
+
+["qsv.command.viz_geo"]
+description = "Summary of qsv viz geo"
+other = "Draw points on a world map that works offline"
+
+["qsv.flag.projection"]
+description = "Summary of --projection"
+other = "Map projection, such as orthographic"
+
+["qsv.command.viz_choropleth"]
+description = "Summary of qsv viz choropleth"
+other = "Color countries, US states, or your own regions by a value"
+
+["qsv.flag.locations"]
+description = "Summary of --locations"
+other = "Column with the code of the region"
+
+["qsv.flag.location_mode"]
+description = "Summary of --location-mode"
+other = "Form of the region codes"
+
+["qsv.flag.geojson"]
+description = "Summary of --geojson"
+other = "Local GeoJSON file with your own regions"
+
+["qsv.command.viz_geokeys"]
+description = "Summary of qsv viz geokeys"
+other = "Find which key of a GeoJSON file matches a column, before you draw your own regions"
+
+["qsv.note"]
+description = "Warning that qsv itself gave. Detail comes from qsv, in English"
+other = "qsv noted: {{.Detail}}."
+
+["qsv.hint.note"]
+description = "Hint for a warning of qsv"
+other = "Check whether the result still holds what you need."
+
+["qsv.text.written"]
+description = "Human output after writing"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["qsv.text.dry_run"]
+description = "Human output of a dry run"
+other = "Nothing was changed. The checks that ran passed."
+
+["qsv.text.done"]
+description = "Human output with the facts of an answer"
+other = "Done: {{.Facts}}."
+
+["qsv.pending.programs"]
+description = "Pending check of a call that runs other programs"
+other = "The programs did not run, so their success is unknown"
+
+["qsv.pending.store"]
+description = "Pending check of a change to a cache"
+other = "The files can change before the real call"
+
+["qsv.error.file_not_found"]
+description = "Error when a file does not exist"
+other = "File not found: {{.Detail}}."
+
+["qsv.hint.file_not_found"]
+description = "Hint when a file does not exist"
+other = "Check the path and pass an existing regular file."
+
+["qsv.error.permission_denied"]
+description = "Error when a path cannot be accessed"
+other = "Permission denied for {{.Detail}}."
+
+["qsv.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Check the permissions of the file and its folder."
+
+["qsv.error.invalid_input"]
+description = "Error when qsv cannot read a file. Detail comes from qsv"
+other = "qsv cannot read the input: {{.Detail}}."
+
+["qsv.hint.invalid_input"]
+description = "Hint for an input that qsv cannot read"
+other = "Check the format of the file. Use ncly qsv input or ncly qsv fixlengths to repair an irregular CSV file."
+
+["qsv.error.invalid_request"]
+description = "Error when qsv refuses a column, a query, or an option. Detail comes from qsv"
+other = "qsv refuses the request: {{.Detail}}."
+
+["qsv.hint.invalid_request"]
+description = "Hint for a refused request"
+other = "Correct the column, the query, or the flag. ncly qsv headers lists the column names."
+
+["qsv.error.script_failed"]
+description = "Error when a script or a program fails on a row. Detail comes from qsv"
+other = "The script failed on the data: {{.Detail}}."
+
+["qsv.hint.script_failed"]
+description = "Hint for a failed script"
+other = "Correct the script. Programs of qsv foreach may already have changed files."
+
+["qsv.error.network_refused"]
+description = "Error when a call needs a remote file"
+other = "This provider never uses the network: {{.Detail}}."
+
+["qsv.hint.network_refused"]
+description = "Hint for a remote file"
+other = "Download the file yourself and name the local copy."
+
+["qsv.error.not_cached"]
+description = "Error when the cache holds no such name"
+other = "The qsv cache holds no copy named {{.Detail}}."
+
+["qsv.hint.not_cached"]
+description = "Hint for a missing copy"
+other = "List the names with ncly qsv cache list, or add the file with ncly qsv cache add."
+
+["qsv.error.empty_output"]
+description = "Error when the result is empty"
+other = "The result is empty, so no file was written."
+
+["qsv.hint.empty_output"]
+description = "Hint for an empty result"
+other = "Check that the input holds data and that the template or script gives text."
+
+["qsv.error.delete"]
+description = "Error when a deletion is not confirmed"
+other = "The deletion of cached files needs a confirmation. Files or entries found: {{.Found}}."
+
+["qsv.hint.delete"]
+description = "Hint for a deletion"
+other = "Run the command with --dry-run to see them, then with --force."
+
+["qsv.error.output_conflict"]
+description = "Error when the destination changed during the run"
+other = "Destination {{.Detail}} changed during publication."
+
+["qsv.hint.output_conflict"]
+description = "Hint for a changed destination"
+other = "Inspect the destination and retry when no other writer is active."
+
+["qsv.error.usage"]
+description = "Error for an invalid path"
+other = "Invalid path: {{.Detail}}."
+
+["qsv.hint.input"]
+description = "Hint for an input that is not a regular file"
+other = "Pass an existing regular local file, not a folder, a pipe, or a list of files."
+
+["qsv.hint.output"]
+description = "Hint for an invalid output path"
+other = "Pass a file path in an existing folder that differs from every input."
+
+["qsv.hint.folder"]
+description = "Hint for an invalid folder"
+other = "Pass a folder whose parent exists, and where no result has the name of an input."
+
+["qsv.hint.sz"]
+description = "Hint for a compressed output"
+other = "Write a plain file, then compress it with ncly qsv snappy compress."
+
+["qsv.error.runtime"]
+description = "Error for an unexpected failure. Detail comes from qsv or the provider"
+other = "qsv failed: {{.Detail}}."
+
+["qsv.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the input, the options, and the free space of the temporary folder."
+
+["qsv.hint.extension"]
+description = "Hint for an output with a wrong extension"
+other = "Name the file .html for a chart, .xlsx for Excel, or .ods for ODS. This provider makes no image."
+
+["qsv.hint.tolerance"]
+description = "Hint for --tolerance without its strategy"
+other = "Add --strategy nearest, because qsv ignores the tolerance otherwise."

@@ -1,0 +1,8871 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "qsv"
+executable = "qsv"
+public_name = "qsv"
+version = "30.0.0"
+
+[[sources]]
+id = "qsv-help"
+kind = "help"
+revision = "30.0.0"
+location = "sources/qsv-help.txt"
+sha256 = "391e03ad2351da08340f6e851dfe863a450a5376fadb84b55243e84099968a46"
+items = [
+  "apply-operations",
+  "apply-operations-new-column",
+  "apply-operations-rename",
+  "apply-operations-comparand",
+  "apply-operations-replacement",
+  "apply-operations-formatstr",
+  "apply-emptyreplace",
+  "apply-emptyreplace-replacement",
+  "apply-dynfmt",
+  "apply-dynfmt-formatstr",
+  "apply-dynfmt-new-column",
+  "apply-calcconv",
+  "apply-calcconv-formatstr",
+  "apply-calcconv-new-column",
+  "datefmt",
+  "datefmt-formatstr",
+  "datefmt-new-column",
+  "datefmt-rename",
+  "datefmt-prefer-dmy",
+  "datefmt-input-tz",
+  "datefmt-output-tz",
+  "datefmt-keep-zero-time",
+  "datefmt-ts-resolution",
+  "edit",
+  "enum",
+  "enum-new-column",
+  "enum-start",
+  "enum-increment",
+  "enum-constant",
+  "enum-copy",
+  "enum-uuid4",
+  "enum-uuid7",
+  "enum-hash",
+  "fill",
+  "fill-default",
+  "fill-first",
+  "fill-backfill",
+  "fill-groupby",
+  "pseudo",
+  "pseudo-start",
+  "pseudo-increment",
+  "pseudo-formatstr",
+  "replace",
+  "replace-ignore-case",
+  "replace-literal",
+  "replace-exact",
+  "replace-select",
+  "replace-unicode",
+  "safenames-rename",
+  "safenames-rename-mode",
+  "safenames-rename-reserved",
+  "safenames-rename-prefix",
+  "safenames-rename-collapse",
+  "safenames-rename-unicode",
+  "safenames-check",
+  "rename",
+  "rename-pairwise",
+  "rename-no-headers",
+  "select",
+  "select-sort",
+  "select-random",
+  "select-seed",
+  "behead",
+  "dedup",
+  "dedup-select",
+  "dedup-numeric",
+  "dedup-ignore-case",
+  "dedup-sorted",
+  "exclude",
+  "exclude-invert",
+  "exclude-ignore-case",
+  "explode",
+  "explode-rename",
+  "implode",
+  "implode-keys",
+  "implode-value",
+  "implode-rename",
+  "implode-sorted",
+  "implode-skip-empty",
+  "extdedup",
+  "extdedup-select",
+  "extsort",
+  "extsort-select",
+  "extsort-reverse",
+  "extsort-no-headers",
+  "fixlengths",
+  "fixlengths-length",
+  "fixlengths-remove-empty",
+  "fixlengths-insert",
+  "reverse",
+  "reverse-no-headers",
+  "sample",
+  "sample-seed",
+  "sample-bernoulli",
+  "sample-systematic",
+  "sample-stratified",
+  "sample-weighted",
+  "sample-cluster",
+  "sample-timeseries",
+  "sample-ts-interval",
+  "search",
+  "search-ignore-case",
+  "search-literal",
+  "search-exact",
+  "search-select",
+  "search-invert-match",
+  "search-unicode",
+  "search-flag",
+  "searchset",
+  "searchset-ignore-case",
+  "searchset-literal",
+  "searchset-exact",
+  "searchset-select",
+  "searchset-invert-match",
+  "searchset-unicode",
+  "searchset-flag",
+  "searchset-flag-matches-only",
+  "slice",
+  "slice-start",
+  "slice-end",
+  "slice-len",
+  "slice-index",
+  "slice-invert",
+  "sort",
+  "sort-select",
+  "sort-numeric",
+  "sort-natural",
+  "sort-reverse",
+  "sort-ignore-case",
+  "sort-unique",
+  "sort-random",
+  "sort-seed",
+  "sort-no-headers",
+  "transpose",
+  "transpose-select",
+  "transpose-long",
+  "transpose-long-select",
+  "cat-rows",
+  "cat-rows-flexible",
+  "cat-rowskey",
+  "cat-rowskey-group",
+  "cat-rowskey-group-name",
+  "cat-columns",
+  "cat-columns-pad",
+  "join",
+  "join-left",
+  "join-left-anti",
+  "join-left-semi",
+  "join-right",
+  "join-right-anti",
+  "join-right-semi",
+  "join-full",
+  "join-ignore-case",
+  "join-ignore-leading-zeros",
+  "join-nulls",
+  "join-cross",
+  "joinp",
+  "joinp-left",
+  "joinp-left-anti",
+  "joinp-left-semi",
+  "joinp-right",
+  "joinp-right-anti",
+  "joinp-right-semi",
+  "joinp-full",
+  "joinp-coalesce",
+  "joinp-filter-left",
+  "joinp-filter-right",
+  "joinp-validate",
+  "joinp-sql-filter",
+  "joinp-ignore-case",
+  "joinp-ignore-leading-zeros",
+  "joinp-cross",
+  "joinp-where",
+  "joinp-asof",
+  "joinp-asof-strategy",
+  "joinp-asof-tolerance",
+  "joinp-asof-allow-exact-matches",
+  "diff",
+  "diff-key",
+  "diff-sort-columns",
+  "diff-drop-equal-fields",
+  "diff-drop-equal-columns",
+  "partition",
+  "partition-filename",
+  "partition-prefix-length",
+  "partition-drop",
+  "split",
+  "split-size",
+  "split-chunks",
+  "split-kb-size",
+  "split-filename",
+  "split-pad",
+  "blake3-hash",
+  "blake3-hash-length",
+  "blake3-hash-derive-key",
+  "blake3-hash-key-file",
+  "blake3-check",
+  "clean",
+  "clean-stale",
+  "clean-all",
+  "count",
+  "count-no-headers",
+  "count-flexible",
+  "headers",
+  "headers-union",
+  "headers-trim",
+  "sniff",
+  "sniff-sample",
+  "sniff-delimiter",
+  "sniff-stats-types",
+  "sniff-mime",
+  "sortcheck",
+  "sortcheck-select",
+  "sortcheck-numeric",
+  "sortcheck-natural",
+  "sortcheck-ignore-case",
+  "flatten",
+  "flatten-condense",
+  "flatten-field-separator",
+  "flatten-separator",
+  "table",
+  "table-width",
+  "table-pad",
+  "table-align",
+  "table-condense",
+  "fmt",
+  "fmt-out-delimiter",
+  "fmt-crlf",
+  "fmt-ascii",
+  "fmt-quote",
+  "fmt-quote-always",
+  "fmt-quote-never",
+  "fmt-escape",
+  "fmt-no-final-newline",
+  "input",
+  "input-delimiter",
+  "input-quote",
+  "input-escape",
+  "input-no-quoting",
+  "input-quote-style",
+  "input-skip-lines",
+  "input-auto-skip",
+  "input-skip-lastlines",
+  "input-trim-headers",
+  "input-trim-fields",
+  "input-comment",
+  "input-encoding-errors",
+  "index",
+  "fixedwidth",
+  "fixedwidth-positions",
+  "fixedwidth-widths",
+  "stats",
+  "stats-select",
+  "stats-everything",
+  "stats-typesonly",
+  "stats-infer-boolean",
+  "stats-mode",
+  "stats-cardinality",
+  "stats-median",
+  "stats-mad",
+  "stats-quartiles",
+  "stats-percentiles",
+  "stats-percentile-list",
+  "stats-infer-dates",
+  "stats-dates-whitelist",
+  "stats-prefer-dmy",
+  "stats-nulls",
+  "stats-round",
+  "stats-weight",
+  "frequency",
+  "frequency-select",
+  "frequency-limit",
+  "frequency-asc",
+  "frequency-no-other",
+  "frequency-no-nulls",
+  "frequency-ignore-case",
+  "frequency-rank-strategy",
+  "frequency-weight",
+  "moarstats",
+  "moarstats-advanced",
+  "moarstats-round",
+  "moarstats-stats-options",
+  "moarstats-use-percentiles",
+  "moarstats-bivariate",
+  "moarstats-bivariate-bivariate-stats",
+  "pragmastat",
+  "pragmastat-select",
+  "pragmastat-misrate",
+  "pragmastat-round",
+  "pragmastat-no-bounds",
+  "pragmastat-subsample",
+  "pragmastat-seed",
+  "pragmastat-pairs",
+  "pragmastat-pairs-select",
+  "pragmastat-test",
+  "pragmastat-test-select",
+  "pragmastat-testpairs",
+  "pragmastat-testpairs-select",
+  "denull-report",
+  "denull-report-select",
+  "denull-report-vocab",
+  "denull-report-add-vocab",
+  "denull-report-max-distinct",
+  "denull-report-all-columns",
+  "denull-apply",
+  "denull-apply-select",
+  "denull-apply-add-vocab",
+  "schema-json",
+  "schema-json-enum-threshold",
+  "schema-json-ignore-case",
+  "schema-json-strict-dates",
+  "schema-json-strict-formats",
+  "schema-json-pattern-columns",
+  "schema-json-dates-whitelist",
+  "schema-polars",
+  "profile",
+  "profile-spec",
+  "profile-initial-context",
+  "profile-no-projection",
+  "profile-no-ckan",
+  "profile-profile",
+  "synthesize",
+  "synthesize-rows",
+  "synthesize-seed",
+  "synthesize-format",
+  "synthesize-min-count",
+  "synthesize-fit",
+  "synthesize-fit-seed",
+  "synthesize-fit-min-count",
+  "synthesize-model",
+  "synthesize-model-rows",
+  "synthesize-model-seed",
+  "synthesize-model-format",
+  "scoresql",
+  "sqlp",
+  "sqlp-try-parsedates",
+  "sqlp-rnull-values",
+  "sqlp-ignore-errors",
+  "sqlp-infer-len",
+  "sqlp-export",
+  "sqlp-export-format",
+  "sqlp-export-try-parsedates",
+  "sqlp-export-date-format",
+  "sqlp-export-float-precision",
+  "sqlp-export-wnull-value",
+  "sqlp-export-compression",
+  "sqlp-export-statistics",
+  "luau-map",
+  "luau-map-begin",
+  "luau-map-remap",
+  "luau-map-colindex",
+  "luau-map-no-globals",
+  "luau-filter",
+  "luau-filter-begin",
+  "luau-filter-colindex",
+  "luau-filter-no-globals",
+  "foreach",
+  "foreach-unify",
+  "foreach-new-column",
+  "foreach-plan",
+  "template",
+  "template-template",
+  "template-template-file",
+  "template-globals-json",
+  "template-files",
+  "template-files-template",
+  "template-files-template-file",
+  "template-files-globals-json",
+  "template-files-outfilename",
+  "pivotp",
+  "pivotp-index",
+  "pivotp-values",
+  "pivotp-agg",
+  "pivotp-sort-columns",
+  "pivotp-grand-total",
+  "pivotp-subtotal",
+  "pivotp-total-label",
+  "pivotp-group",
+  "pivotp-group-index",
+  "pivotp-group-values",
+  "pivotp-group-agg",
+  "pivotp-group-grand-total",
+  "timebucketp",
+  "timebucketp-index",
+  "timebucketp-every",
+  "timebucketp-period",
+  "timebucketp-offset",
+  "timebucketp-by",
+  "timebucketp-agg",
+  "timebucketp-label",
+  "timebucketp-closed",
+  "timebucketp-fill-gaps",
+  "timebucketp-boundaries",
+  "timebucketp-rolling",
+  "timebucketp-rolling-index",
+  "timebucketp-rolling-period",
+  "timebucketp-rolling-by",
+  "timebucketp-rolling-agg",
+  "excel",
+  "excel-sheet",
+  "excel-header-row",
+  "excel-range",
+  "excel-cell",
+  "excel-trim",
+  "excel-date-format",
+  "excel-sheets",
+  "geoconvert",
+  "geoconvert-latitude",
+  "geoconvert-longitude",
+  "geoconvert-geometry",
+  "geoconvert-max-length",
+  "json",
+  "json-jaq",
+  "json-select",
+  "jsonl",
+  "jsonl-ignore-errors",
+  "tojsonl",
+  "tojsonl-trim",
+  "tojsonl-no-boolean",
+  "readstat",
+  "readstat-value-labels",
+  "readstat-compress-numeric",
+  "readstat-sentinels-as",
+  "readstat-select",
+  "readstat-offset",
+  "readstat-limit",
+  "readstat-sample",
+  "readstat-seed",
+  "readstat-variables",
+  "readstat-variables-select",
+  "writestat",
+  "writestat-dictionary",
+  "writestat-format",
+  "writestat-compress",
+  "writestat-lossy",
+  "snappy-compress",
+  "snappy-decompress",
+  "snappy-check",
+  "snappy-validate",
+  "to-parquet",
+  "to-parquet-compression",
+  "to-parquet-compress-level",
+  "to-parquet-try-parse-dates",
+  "to-parquet-all-strings",
+  "to-xlsx",
+  "to-xlsx-table",
+  "to-xlsx-all-strings",
+  "to-ods",
+  "to-ods-table",
+  "to-ods-all-strings",
+  "to-sqlite",
+  "to-sqlite-all-strings",
+  "to-sqlitedump",
+  "to-sqlitedump-table",
+  "to-sqlitedump-all-strings",
+  "to-postgresdump",
+  "to-postgresdump-table",
+  "to-postgresdump-all-strings",
+  "to-postgresdump-schema",
+  "to-datapackage",
+  "to-datapackage-stats",
+  "validate-csv",
+  "validate-data",
+  "validate-data-trim",
+  "validate-data-no-format-validation",
+  "validate-split",
+  "validate-split-trim",
+  "validate-schema",
+  "describegpt-prepare",
+  "describegpt-prepare-dictionary",
+  "describegpt-prepare-description",
+  "describegpt-prepare-tags",
+  "describegpt-prepare-num-tags",
+  "describegpt-prepare-language",
+  "describegpt-process",
+  "describegpt-process-dictionary",
+  "describegpt-process-description",
+  "describegpt-process-tags",
+  "describegpt-process-format",
+  "describegpt-flush",
+  "cache-add",
+  "cache-add-ttl",
+  "cache-add-refresh",
+  "cache-add-compress",
+  "cache-list",
+  "cache-list-verify",
+  "cache-list-source",
+  "cache-list-name",
+  "cache-fetch",
+  "cache-fetch-source",
+  "cache-clear",
+  "cache-clear-source",
+  "cache-clear-name",
+  "cache-prune",
+  "cache-prune-source",
+  "cache-prune-name",
+  "cache-ttl",
+  "cache-ttl-source",
+  "cache-policy",
+  "cache-policy-source",
+  "geocache-info",
+  "geocache-clear",
+  "geocache-prune",
+  "viz-smart",
+  "viz-smart-title",
+  "viz-smart-max-charts",
+  "viz-smart-limit",
+  "viz-smart-smarter",
+  "viz-smart-bivariate",
+  "viz-bar",
+  "viz-bar-title",
+  "viz-bar-x",
+  "viz-bar-y",
+  "viz-bar-agg",
+  "viz-bar-series",
+  "viz-line",
+  "viz-line-title",
+  "viz-line-x",
+  "viz-line-y",
+  "viz-line-agg",
+  "viz-line-series",
+  "viz-scatter",
+  "viz-scatter-title",
+  "viz-scatter-x",
+  "viz-scatter-y",
+  "viz-scatter-series",
+  "viz-scatter-color",
+  "viz-scatter-size",
+  "viz-scatter3d",
+  "viz-scatter3d-title",
+  "viz-scatter3d-x",
+  "viz-scatter3d-y",
+  "viz-scatter3d-z",
+  "viz-scatter3d-series",
+  "viz-histogram",
+  "viz-histogram-title",
+  "viz-histogram-x",
+  "viz-histogram-bins",
+  "viz-box",
+  "viz-box-title",
+  "viz-box-y",
+  "viz-box-x",
+  "viz-violin",
+  "viz-violin-title",
+  "viz-violin-y",
+  "viz-violin-x",
+  "viz-pie",
+  "viz-pie-title",
+  "viz-pie-x",
+  "viz-pie-y",
+  "viz-pie-donut",
+  "viz-funnel",
+  "viz-funnel-title",
+  "viz-funnel-x",
+  "viz-funnel-y",
+  "viz-funnel-area",
+  "viz-heatmap",
+  "viz-heatmap-title",
+  "viz-heatmap-cols",
+  "viz-heatmap-x",
+  "viz-heatmap-y",
+  "viz-heatmap-z",
+  "viz-contour",
+  "viz-contour-title",
+  "viz-contour-x",
+  "viz-contour-y",
+  "viz-contour-bins",
+  "viz-candlestick",
+  "viz-candlestick-title",
+  "viz-candlestick-x",
+  "viz-candlestick-ohlc-open",
+  "viz-candlestick-high",
+  "viz-candlestick-low",
+  "viz-candlestick-close",
+  "viz-ohlc",
+  "viz-ohlc-title",
+  "viz-ohlc-x",
+  "viz-ohlc-ohlc-open",
+  "viz-ohlc-high",
+  "viz-ohlc-low",
+  "viz-ohlc-close",
+  "viz-sankey",
+  "viz-sankey-title",
+  "viz-sankey-source",
+  "viz-sankey-target",
+  "viz-sankey-value",
+  "viz-radar",
+  "viz-radar-title",
+  "viz-radar-cols",
+  "viz-radar-series",
+  "viz-barpolar",
+  "viz-barpolar-title",
+  "viz-barpolar-x",
+  "viz-barpolar-y",
+  "viz-barpolar-degrees",
+  "viz-barpolar-series",
+  "viz-ternary",
+  "viz-ternary-title",
+  "viz-ternary-cols",
+  "viz-ternary-series",
+  "viz-treemap",
+  "viz-treemap-title",
+  "viz-treemap-cols",
+  "viz-treemap-value",
+  "viz-sunburst",
+  "viz-sunburst-title",
+  "viz-sunburst-cols",
+  "viz-sunburst-value",
+  "viz-icicle",
+  "viz-icicle-title",
+  "viz-icicle-cols",
+  "viz-icicle-value",
+  "viz-splom",
+  "viz-splom-title",
+  "viz-splom-cols",
+  "viz-parcats",
+  "viz-parcats-title",
+  "viz-parcats-cols",
+  "viz-parcoords",
+  "viz-parcoords-title",
+  "viz-parcoords-cols",
+  "viz-parcoords-color",
+  "viz-map",
+  "viz-map-title",
+  "viz-map-lat",
+  "viz-map-lon",
+  "viz-map-density",
+  "viz-map-color",
+  "viz-geo",
+  "viz-geo-title",
+  "viz-geo-lat",
+  "viz-geo-lon",
+  "viz-geo-projection",
+  "viz-geo-color",
+  "viz-choropleth",
+  "viz-choropleth-title",
+  "viz-choropleth-locations",
+  "viz-choropleth-value",
+  "viz-choropleth-location-mode",
+  "viz-choropleth-geojson",
+  "viz-geokeys",
+  "geocode-suggest",
+  "geocode-suggestnow",
+  "geocode-reverse",
+  "geocode-reversenow",
+  "geocode-countryinfo",
+  "geocode-countryinfonow",
+  "geocode-iplookup",
+  "geocode-iplookupnow",
+  "geocode-opencage",
+  "geocode-opencagenow",
+  "geocode-geoclient",
+  "geocode-geoclientnow",
+  "geocode-census",
+  "geocode-censusnow",
+  "geocode-index-load",
+  "geocode-index-check",
+  "geocode-index-update",
+  "geocode-index-reset",
+  "apply-summarize",
+  "describegpt-infer",
+  "describegpt-forget",
+  "describegpt-redis-cache",
+  "fetch",
+  "fetchpost",
+  "get-remote",
+  "to-postgres-server",
+  "viz-image",
+  "pro-lens",
+  "pro-workflow",
+  "log",
+  "show-help",
+  "show-help-command",
+  "show-version",
+  "list-commands",
+  "list-environment",
+  "show-capabilities",
+  "update",
+  "update-now",
+  "generate-help-md",
+  "export-tool-definitions",
+  "update-mcp-skills",
+]
+
+[[sources]]
+id = "qsv-notes"
+kind = "help"
+revision = "30.0.0"
+location = "sources/qsv-notes.txt"
+sha256 = "89244ee29766e52ccae413a46156e2a65a1472d53777644f27b27a066f45af96"
+items = [
+]
+
+[[sources]]
+id = "qsv-runs"
+kind = "docs"
+revision = "30.0.0"
+location = "sources/qsv-runs.txt"
+sha256 = "a34d58ade83a0e856c8a17ed4403b61f5d72b001e3964d850823080f33a09518"
+items = [
+]
+
+[[sources]]
+id = "qsv-failures"
+kind = "docs"
+revision = "30.0.0"
+location = "sources/qsv-failures.txt"
+sha256 = "0664c3b77e2967310aa0b664f66f76bdd2fd81eaa8a1e74b43e62f82f8c31983"
+items = [
+]
+
+[[jobs]]
+id = "apply-operations"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apply-emptyreplace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apply-dynfmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apply-calcconv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "datefmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "enum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pseudo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "safenames-rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "safenames-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "select"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "behead"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dedup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exclude"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "explode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "implode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extdedup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extsort"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fixlengths"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reverse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sample"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "searchset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "slice"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sort"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transpose"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transpose-long"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat-rows"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat-rowskey"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat-columns"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join-cross"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "joinp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "joinp-cross"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "joinp-where"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "joinp-asof"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "diff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "partition"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "blake3-hash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "blake3-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "headers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sniff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sniff-mime"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sortcheck"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "table"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "input"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fixedwidth"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "frequency"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "moarstats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "moarstats-bivariate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pragmastat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pragmastat-pairs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pragmastat-test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pragmastat-testpairs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "denull-report"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "denull-apply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema-json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema-polars"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "profile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "synthesize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "synthesize-fit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "synthesize-model"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scoresql"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sqlp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sqlp-export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "luau-map"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "luau-filter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "foreach"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "foreach-plan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pivotp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pivotp-group"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "timebucketp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "timebucketp-rolling"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "excel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "excel-sheets"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geoconvert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "jsonl"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tojsonl"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "readstat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "readstat-variables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "writestat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "snappy-compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "snappy-decompress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "snappy-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "snappy-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-parquet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-xlsx"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-ods"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-sqlite"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-sqlitedump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-postgresdump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-datapackage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate-csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate-data"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate-split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate-schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "describegpt-prepare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "describegpt-process"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "describegpt-flush"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-fetch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-clear"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-prune"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-ttl"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-policy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geocache-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geocache-clear"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geocache-prune"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-smart"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-bar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-line"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-scatter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-scatter3d"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-histogram"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-box"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-violin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-pie"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-funnel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-heatmap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-contour"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-candlestick"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-ohlc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-sankey"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-radar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-barpolar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-ternary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-treemap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-sunburst"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-icicle"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-splom"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-parcats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-parcoords"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-map"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-geo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-choropleth"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viz-geokeys"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geocode-suggest"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-suggestnow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-reverse"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-reversenow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-countryinfo"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-countryinfonow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-iplookup"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-iplookupnow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-opencage"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-opencagenow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-geoclient"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-geoclientnow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-census"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-censusnow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-load"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-check"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "geocode-index-reset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "apply-summarize"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-infer"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-forget"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "describegpt-redis-cache"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetchpost"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "get-remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "to-postgres-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "viz-image"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pro-lens"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pro-workflow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "log"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-command"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-commands"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-environment"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-capabilities"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update-now"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "generate-help-md"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "export-tool-definitions"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "update-mcp-skills"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "apply-operations"
+source_id = "qsv-help"
+kind = "operation"
+source = "apply operations"
+flags = []
+target = "result"
+job = "apply-operations"
+
+[[coverage]]
+id = "apply-operations-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply operations"
+flags = ["--new-column"]
+target = "parameter"
+job = "apply-operations"
+name = "new-column"
+assertion = "apply-operations-new-column"
+
+[[coverage]]
+id = "apply-operations-rename"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply operations"
+flags = ["--rename"]
+target = "parameter"
+job = "apply-operations"
+name = "rename"
+assertion = "apply-operations-rename"
+
+[[coverage]]
+id = "apply-operations-comparand"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply operations"
+flags = ["--comparand"]
+target = "parameter"
+job = "apply-operations"
+name = "comparand"
+assertion = "apply-operations-comparand"
+
+[[coverage]]
+id = "apply-operations-replacement"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply operations"
+flags = ["--replacement"]
+target = "parameter"
+job = "apply-operations"
+name = "replacement"
+assertion = "apply-operations-replacement"
+
+[[coverage]]
+id = "apply-operations-formatstr"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply operations"
+flags = ["--formatstr"]
+target = "parameter"
+job = "apply-operations"
+name = "formatstr"
+assertion = "apply-operations-formatstr"
+
+[[coverage]]
+id = "apply-emptyreplace"
+source_id = "qsv-help"
+kind = "operation"
+source = "apply emptyreplace"
+flags = []
+target = "result"
+job = "apply-emptyreplace"
+
+[[coverage]]
+id = "apply-emptyreplace-replacement"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply emptyreplace"
+flags = ["--replacement"]
+target = "parameter"
+job = "apply-emptyreplace"
+name = "replacement"
+assertion = "apply-emptyreplace-replacement"
+
+[[coverage]]
+id = "apply-dynfmt"
+source_id = "qsv-help"
+kind = "operation"
+source = "apply dynfmt"
+flags = []
+target = "result"
+job = "apply-dynfmt"
+
+[[coverage]]
+id = "apply-dynfmt-formatstr"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply dynfmt"
+flags = ["--formatstr"]
+target = "parameter"
+job = "apply-dynfmt"
+name = "formatstr"
+assertion = "apply-dynfmt-formatstr"
+
+[[coverage]]
+id = "apply-dynfmt-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply dynfmt"
+flags = ["--new-column"]
+target = "parameter"
+job = "apply-dynfmt"
+name = "new-column"
+assertion = "apply-dynfmt-new-column"
+
+[[coverage]]
+id = "apply-calcconv"
+source_id = "qsv-help"
+kind = "operation"
+source = "apply calcconv"
+flags = []
+target = "result"
+job = "apply-calcconv"
+
+[[coverage]]
+id = "apply-calcconv-formatstr"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply calcconv"
+flags = ["--formatstr"]
+target = "parameter"
+job = "apply-calcconv"
+name = "formatstr"
+assertion = "apply-calcconv-formatstr"
+
+[[coverage]]
+id = "apply-calcconv-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "apply calcconv"
+flags = ["--new-column"]
+target = "parameter"
+job = "apply-calcconv"
+name = "new-column"
+assertion = "apply-calcconv-new-column"
+
+[[coverage]]
+id = "datefmt"
+source_id = "qsv-help"
+kind = "operation"
+source = "datefmt"
+flags = []
+target = "result"
+job = "datefmt"
+
+[[coverage]]
+id = "datefmt-formatstr"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--formatstr"]
+target = "parameter"
+job = "datefmt"
+name = "formatstr"
+assertion = "datefmt-formatstr"
+
+[[coverage]]
+id = "datefmt-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--new-column"]
+target = "parameter"
+job = "datefmt"
+name = "new-column"
+assertion = "datefmt-new-column"
+
+[[coverage]]
+id = "datefmt-rename"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--rename"]
+target = "parameter"
+job = "datefmt"
+name = "rename"
+assertion = "datefmt-rename"
+
+[[coverage]]
+id = "datefmt-prefer-dmy"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--prefer-dmy"]
+target = "parameter"
+job = "datefmt"
+name = "prefer-dmy"
+assertion = "datefmt-prefer-dmy"
+
+[[coverage]]
+id = "datefmt-input-tz"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--input-tz"]
+target = "parameter"
+job = "datefmt"
+name = "input-tz"
+assertion = "datefmt-input-tz"
+
+[[coverage]]
+id = "datefmt-output-tz"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--output-tz"]
+target = "parameter"
+job = "datefmt"
+name = "output-tz"
+assertion = "datefmt-output-tz"
+
+[[coverage]]
+id = "datefmt-keep-zero-time"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--keep-zero-time"]
+target = "parameter"
+job = "datefmt"
+name = "keep-zero-time"
+assertion = "datefmt-keep-zero-time"
+
+[[coverage]]
+id = "datefmt-ts-resolution"
+source_id = "qsv-help"
+kind = "flag"
+source = "datefmt"
+flags = ["--ts-resolution"]
+target = "parameter"
+job = "datefmt"
+name = "ts-resolution"
+assertion = "datefmt-ts-resolution"
+
+[[coverage]]
+id = "edit"
+source_id = "qsv-help"
+kind = "operation"
+source = "edit"
+flags = []
+target = "result"
+job = "edit"
+
+[[coverage]]
+id = "enum"
+source_id = "qsv-help"
+kind = "operation"
+source = "enum"
+flags = []
+target = "result"
+job = "enum"
+
+[[coverage]]
+id = "enum-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--new-column"]
+target = "parameter"
+job = "enum"
+name = "new-column"
+assertion = "enum-new-column"
+
+[[coverage]]
+id = "enum-start"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--start"]
+target = "parameter"
+job = "enum"
+name = "start"
+assertion = "enum-start"
+
+[[coverage]]
+id = "enum-increment"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--increment"]
+target = "parameter"
+job = "enum"
+name = "increment"
+assertion = "enum-increment"
+
+[[coverage]]
+id = "enum-constant"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--constant"]
+target = "parameter"
+job = "enum"
+name = "constant"
+assertion = "enum-constant"
+
+[[coverage]]
+id = "enum-copy"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--copy"]
+target = "parameter"
+job = "enum"
+name = "copy"
+assertion = "enum-copy"
+
+[[coverage]]
+id = "enum-uuid4"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--uuid4"]
+target = "parameter"
+job = "enum"
+name = "uuid4"
+assertion = "enum-uuid4"
+
+[[coverage]]
+id = "enum-uuid7"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--uuid7"]
+target = "parameter"
+job = "enum"
+name = "uuid7"
+assertion = "enum-uuid7"
+
+[[coverage]]
+id = "enum-hash"
+source_id = "qsv-help"
+kind = "flag"
+source = "enum"
+flags = ["--hash"]
+target = "parameter"
+job = "enum"
+name = "hash"
+assertion = "enum-hash"
+
+[[coverage]]
+id = "fill"
+source_id = "qsv-help"
+kind = "operation"
+source = "fill"
+flags = []
+target = "result"
+job = "fill"
+
+[[coverage]]
+id = "fill-default"
+source_id = "qsv-help"
+kind = "flag"
+source = "fill"
+flags = ["--default"]
+target = "parameter"
+job = "fill"
+name = "default"
+assertion = "fill-default"
+
+[[coverage]]
+id = "fill-first"
+source_id = "qsv-help"
+kind = "flag"
+source = "fill"
+flags = ["--first"]
+target = "parameter"
+job = "fill"
+name = "first"
+assertion = "fill-first"
+
+[[coverage]]
+id = "fill-backfill"
+source_id = "qsv-help"
+kind = "flag"
+source = "fill"
+flags = ["--backfill"]
+target = "parameter"
+job = "fill"
+name = "backfill"
+assertion = "fill-backfill"
+
+[[coverage]]
+id = "fill-groupby"
+source_id = "qsv-help"
+kind = "flag"
+source = "fill"
+flags = ["--groupby"]
+target = "parameter"
+job = "fill"
+name = "groupby"
+assertion = "fill-groupby"
+
+[[coverage]]
+id = "pseudo"
+source_id = "qsv-help"
+kind = "operation"
+source = "pseudo"
+flags = []
+target = "result"
+job = "pseudo"
+
+[[coverage]]
+id = "pseudo-start"
+source_id = "qsv-help"
+kind = "flag"
+source = "pseudo"
+flags = ["--start"]
+target = "parameter"
+job = "pseudo"
+name = "start"
+assertion = "pseudo-start"
+
+[[coverage]]
+id = "pseudo-increment"
+source_id = "qsv-help"
+kind = "flag"
+source = "pseudo"
+flags = ["--increment"]
+target = "parameter"
+job = "pseudo"
+name = "increment"
+assertion = "pseudo-increment"
+
+[[coverage]]
+id = "pseudo-formatstr"
+source_id = "qsv-help"
+kind = "flag"
+source = "pseudo"
+flags = ["--formatstr"]
+target = "parameter"
+job = "pseudo"
+name = "formatstr"
+assertion = "pseudo-formatstr"
+
+[[coverage]]
+id = "replace"
+source_id = "qsv-help"
+kind = "operation"
+source = "replace"
+flags = []
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "replace-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "replace"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "replace"
+name = "ignore-case"
+assertion = "replace-ignore-case"
+
+[[coverage]]
+id = "replace-literal"
+source_id = "qsv-help"
+kind = "flag"
+source = "replace"
+flags = ["--literal"]
+target = "parameter"
+job = "replace"
+name = "literal"
+assertion = "replace-literal"
+
+[[coverage]]
+id = "replace-exact"
+source_id = "qsv-help"
+kind = "flag"
+source = "replace"
+flags = ["--exact"]
+target = "parameter"
+job = "replace"
+name = "exact"
+assertion = "replace-exact"
+
+[[coverage]]
+id = "replace-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "replace"
+flags = ["--select"]
+target = "parameter"
+job = "replace"
+name = "select"
+assertion = "replace-select"
+
+[[coverage]]
+id = "replace-unicode"
+source_id = "qsv-help"
+kind = "flag"
+source = "replace"
+flags = ["--unicode"]
+target = "parameter"
+job = "replace"
+name = "unicode"
+assertion = "replace-unicode"
+
+[[coverage]]
+id = "safenames-rename"
+source_id = "qsv-help"
+kind = "operation"
+source = "safenames"
+flags = []
+target = "result"
+job = "safenames-rename"
+
+[[coverage]]
+id = "safenames-rename-mode"
+source_id = "qsv-help"
+kind = "flag"
+source = "safenames"
+flags = ["--mode"]
+target = "parameter"
+job = "safenames-rename"
+name = "mode"
+assertion = "safenames-rename-mode"
+
+[[coverage]]
+id = "safenames-rename-reserved"
+source_id = "qsv-help"
+kind = "flag"
+source = "safenames"
+flags = ["--reserved"]
+target = "parameter"
+job = "safenames-rename"
+name = "reserved"
+assertion = "safenames-rename-reserved"
+
+[[coverage]]
+id = "safenames-rename-prefix"
+source_id = "qsv-help"
+kind = "flag"
+source = "safenames"
+flags = ["--prefix"]
+target = "parameter"
+job = "safenames-rename"
+name = "prefix"
+assertion = "safenames-rename-prefix"
+
+[[coverage]]
+id = "safenames-rename-collapse"
+source_id = "qsv-help"
+kind = "flag"
+source = "safenames"
+flags = ["--collapse"]
+target = "parameter"
+job = "safenames-rename"
+name = "collapse"
+assertion = "safenames-rename-collapse"
+
+[[coverage]]
+id = "safenames-rename-unicode"
+source_id = "qsv-help"
+kind = "flag"
+source = "safenames"
+flags = ["--unicode"]
+target = "parameter"
+job = "safenames-rename"
+name = "unicode"
+assertion = "safenames-rename-unicode"
+
+[[coverage]]
+id = "safenames-check"
+source_id = "qsv-help"
+kind = "operation"
+source = "safenames"
+flags = ["--mode=j"]
+target = "result"
+job = "safenames-check"
+
+[[coverage]]
+id = "rename"
+source_id = "qsv-help"
+kind = "operation"
+source = "rename"
+flags = []
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "rename-pairwise"
+source_id = "qsv-help"
+kind = "flag"
+source = "rename"
+flags = ["--pairwise"]
+target = "parameter"
+job = "rename"
+name = "pairwise"
+assertion = "rename-pairwise"
+
+[[coverage]]
+id = "rename-no-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "rename"
+flags = ["--no-headers"]
+target = "parameter"
+job = "rename"
+name = "no-headers"
+assertion = "rename-no-headers"
+
+[[coverage]]
+id = "select"
+source_id = "qsv-help"
+kind = "operation"
+source = "select"
+flags = []
+target = "result"
+job = "select"
+
+[[coverage]]
+id = "select-sort"
+source_id = "qsv-help"
+kind = "flag"
+source = "select"
+flags = ["--sort"]
+target = "parameter"
+job = "select"
+name = "sort"
+assertion = "select-sort"
+
+[[coverage]]
+id = "select-random"
+source_id = "qsv-help"
+kind = "flag"
+source = "select"
+flags = ["--random"]
+target = "parameter"
+job = "select"
+name = "random"
+assertion = "select-random"
+
+[[coverage]]
+id = "select-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "select"
+flags = ["--seed"]
+target = "parameter"
+job = "select"
+name = "seed"
+assertion = "select-seed"
+
+[[coverage]]
+id = "behead"
+source_id = "qsv-help"
+kind = "operation"
+source = "behead"
+flags = []
+target = "result"
+job = "behead"
+
+[[coverage]]
+id = "dedup"
+source_id = "qsv-help"
+kind = "operation"
+source = "dedup"
+flags = []
+target = "result"
+job = "dedup"
+
+[[coverage]]
+id = "dedup-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "dedup"
+flags = ["--select"]
+target = "parameter"
+job = "dedup"
+name = "select"
+assertion = "dedup-select"
+
+[[coverage]]
+id = "dedup-numeric"
+source_id = "qsv-help"
+kind = "flag"
+source = "dedup"
+flags = ["--numeric"]
+target = "parameter"
+job = "dedup"
+name = "numeric"
+assertion = "dedup-numeric"
+
+[[coverage]]
+id = "dedup-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "dedup"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "dedup"
+name = "ignore-case"
+assertion = "dedup-ignore-case"
+
+[[coverage]]
+id = "dedup-sorted"
+source_id = "qsv-help"
+kind = "flag"
+source = "dedup"
+flags = ["--sorted"]
+target = "parameter"
+job = "dedup"
+name = "sorted"
+assertion = "dedup-sorted"
+
+[[coverage]]
+id = "exclude"
+source_id = "qsv-help"
+kind = "operation"
+source = "exclude"
+flags = []
+target = "result"
+job = "exclude"
+
+[[coverage]]
+id = "exclude-invert"
+source_id = "qsv-help"
+kind = "flag"
+source = "exclude"
+flags = ["--invert"]
+target = "parameter"
+job = "exclude"
+name = "invert"
+assertion = "exclude-invert"
+
+[[coverage]]
+id = "exclude-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "exclude"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "exclude"
+name = "ignore-case"
+assertion = "exclude-ignore-case"
+
+[[coverage]]
+id = "explode"
+source_id = "qsv-help"
+kind = "operation"
+source = "explode"
+flags = []
+target = "result"
+job = "explode"
+
+[[coverage]]
+id = "explode-rename"
+source_id = "qsv-help"
+kind = "flag"
+source = "explode"
+flags = ["--rename"]
+target = "parameter"
+job = "explode"
+name = "rename"
+assertion = "explode-rename"
+
+[[coverage]]
+id = "implode"
+source_id = "qsv-help"
+kind = "operation"
+source = "implode"
+flags = []
+target = "result"
+job = "implode"
+
+[[coverage]]
+id = "implode-keys"
+source_id = "qsv-help"
+kind = "flag"
+source = "implode"
+flags = ["--keys"]
+target = "parameter"
+job = "implode"
+name = "keys"
+assertion = "implode-keys"
+
+[[coverage]]
+id = "implode-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "implode"
+flags = ["--value"]
+target = "parameter"
+job = "implode"
+name = "value"
+assertion = "implode-value"
+
+[[coverage]]
+id = "implode-rename"
+source_id = "qsv-help"
+kind = "flag"
+source = "implode"
+flags = ["--rename"]
+target = "parameter"
+job = "implode"
+name = "rename"
+assertion = "implode-rename"
+
+[[coverage]]
+id = "implode-sorted"
+source_id = "qsv-help"
+kind = "flag"
+source = "implode"
+flags = ["--sorted"]
+target = "parameter"
+job = "implode"
+name = "sorted"
+assertion = "implode-sorted"
+
+[[coverage]]
+id = "implode-skip-empty"
+source_id = "qsv-help"
+kind = "flag"
+source = "implode"
+flags = ["--skip-empty"]
+target = "parameter"
+job = "implode"
+name = "skip-empty"
+assertion = "implode-skip-empty"
+
+[[coverage]]
+id = "extdedup"
+source_id = "qsv-help"
+kind = "operation"
+source = "extdedup"
+flags = []
+target = "result"
+job = "extdedup"
+
+[[coverage]]
+id = "extdedup-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "extdedup"
+flags = ["--select"]
+target = "parameter"
+job = "extdedup"
+name = "select"
+assertion = "extdedup-select"
+
+[[coverage]]
+id = "extsort"
+source_id = "qsv-help"
+kind = "operation"
+source = "extsort"
+flags = []
+target = "result"
+job = "extsort"
+
+[[coverage]]
+id = "extsort-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "extsort"
+flags = ["--select"]
+target = "parameter"
+job = "extsort"
+name = "select"
+assertion = "extsort-select"
+
+[[coverage]]
+id = "extsort-reverse"
+source_id = "qsv-help"
+kind = "flag"
+source = "extsort"
+flags = ["--reverse"]
+target = "parameter"
+job = "extsort"
+name = "reverse"
+assertion = "extsort-reverse"
+
+[[coverage]]
+id = "extsort-no-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "extsort"
+flags = ["--no-headers"]
+target = "parameter"
+job = "extsort"
+name = "no-headers"
+assertion = "extsort-no-headers"
+
+[[coverage]]
+id = "fixlengths"
+source_id = "qsv-help"
+kind = "operation"
+source = "fixlengths"
+flags = []
+target = "result"
+job = "fixlengths"
+
+[[coverage]]
+id = "fixlengths-length"
+source_id = "qsv-help"
+kind = "flag"
+source = "fixlengths"
+flags = ["--length"]
+target = "parameter"
+job = "fixlengths"
+name = "length"
+assertion = "fixlengths-length"
+
+[[coverage]]
+id = "fixlengths-remove-empty"
+source_id = "qsv-help"
+kind = "flag"
+source = "fixlengths"
+flags = ["--remove-empty"]
+target = "parameter"
+job = "fixlengths"
+name = "remove-empty"
+assertion = "fixlengths-remove-empty"
+
+[[coverage]]
+id = "fixlengths-insert"
+source_id = "qsv-help"
+kind = "flag"
+source = "fixlengths"
+flags = ["--insert"]
+target = "parameter"
+job = "fixlengths"
+name = "insert"
+assertion = "fixlengths-insert"
+
+[[coverage]]
+id = "reverse"
+source_id = "qsv-help"
+kind = "operation"
+source = "reverse"
+flags = []
+target = "result"
+job = "reverse"
+
+[[coverage]]
+id = "reverse-no-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "reverse"
+flags = ["--no-headers"]
+target = "parameter"
+job = "reverse"
+name = "no-headers"
+assertion = "reverse-no-headers"
+
+[[coverage]]
+id = "sample"
+source_id = "qsv-help"
+kind = "operation"
+source = "sample"
+flags = []
+target = "result"
+job = "sample"
+
+[[coverage]]
+id = "sample-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--seed"]
+target = "parameter"
+job = "sample"
+name = "seed"
+assertion = "sample-seed"
+
+[[coverage]]
+id = "sample-bernoulli"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--bernoulli"]
+target = "parameter"
+job = "sample"
+name = "bernoulli"
+assertion = "sample-bernoulli"
+
+[[coverage]]
+id = "sample-systematic"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--systematic"]
+target = "parameter"
+job = "sample"
+name = "systematic"
+assertion = "sample-systematic"
+
+[[coverage]]
+id = "sample-stratified"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--stratified"]
+target = "parameter"
+job = "sample"
+name = "stratified"
+assertion = "sample-stratified"
+
+[[coverage]]
+id = "sample-weighted"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--weighted"]
+target = "parameter"
+job = "sample"
+name = "weighted"
+assertion = "sample-weighted"
+
+[[coverage]]
+id = "sample-cluster"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--cluster"]
+target = "parameter"
+job = "sample"
+name = "cluster"
+assertion = "sample-cluster"
+
+[[coverage]]
+id = "sample-timeseries"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--timeseries"]
+target = "parameter"
+job = "sample"
+name = "timeseries"
+assertion = "sample-timeseries"
+
+[[coverage]]
+id = "sample-ts-interval"
+source_id = "qsv-help"
+kind = "flag"
+source = "sample"
+flags = ["--ts-interval"]
+target = "parameter"
+job = "sample"
+name = "ts-interval"
+assertion = "sample-ts-interval"
+
+[[coverage]]
+id = "search"
+source_id = "qsv-help"
+kind = "operation"
+source = "search"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "search-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "search"
+name = "ignore-case"
+assertion = "search-ignore-case"
+
+[[coverage]]
+id = "search-literal"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--literal"]
+target = "parameter"
+job = "search"
+name = "literal"
+assertion = "search-literal"
+
+[[coverage]]
+id = "search-exact"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--exact"]
+target = "parameter"
+job = "search"
+name = "exact"
+assertion = "search-exact"
+
+[[coverage]]
+id = "search-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--select"]
+target = "parameter"
+job = "search"
+name = "select"
+assertion = "search-select"
+
+[[coverage]]
+id = "search-invert-match"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--invert-match"]
+target = "parameter"
+job = "search"
+name = "invert-match"
+assertion = "search-invert-match"
+
+[[coverage]]
+id = "search-unicode"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--unicode"]
+target = "parameter"
+job = "search"
+name = "unicode"
+assertion = "search-unicode"
+
+[[coverage]]
+id = "search-flag"
+source_id = "qsv-help"
+kind = "flag"
+source = "search"
+flags = ["--flag"]
+target = "parameter"
+job = "search"
+name = "flag"
+assertion = "search-flag"
+
+[[coverage]]
+id = "searchset"
+source_id = "qsv-help"
+kind = "operation"
+source = "searchset"
+flags = []
+target = "result"
+job = "searchset"
+
+[[coverage]]
+id = "searchset-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "searchset"
+name = "ignore-case"
+assertion = "searchset-ignore-case"
+
+[[coverage]]
+id = "searchset-literal"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--literal"]
+target = "parameter"
+job = "searchset"
+name = "literal"
+assertion = "searchset-literal"
+
+[[coverage]]
+id = "searchset-exact"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--exact"]
+target = "parameter"
+job = "searchset"
+name = "exact"
+assertion = "searchset-exact"
+
+[[coverage]]
+id = "searchset-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--select"]
+target = "parameter"
+job = "searchset"
+name = "select"
+assertion = "searchset-select"
+
+[[coverage]]
+id = "searchset-invert-match"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--invert-match"]
+target = "parameter"
+job = "searchset"
+name = "invert-match"
+assertion = "searchset-invert-match"
+
+[[coverage]]
+id = "searchset-unicode"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--unicode"]
+target = "parameter"
+job = "searchset"
+name = "unicode"
+assertion = "searchset-unicode"
+
+[[coverage]]
+id = "searchset-flag"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--flag"]
+target = "parameter"
+job = "searchset"
+name = "flag"
+assertion = "searchset-flag"
+
+[[coverage]]
+id = "searchset-flag-matches-only"
+source_id = "qsv-help"
+kind = "flag"
+source = "searchset"
+flags = ["--flag-matches-only"]
+target = "parameter"
+job = "searchset"
+name = "flag-matches-only"
+assertion = "searchset-flag-matches-only"
+
+[[coverage]]
+id = "slice"
+source_id = "qsv-help"
+kind = "operation"
+source = "slice"
+flags = []
+target = "result"
+job = "slice"
+
+[[coverage]]
+id = "slice-start"
+source_id = "qsv-help"
+kind = "flag"
+source = "slice"
+flags = ["--start"]
+target = "parameter"
+job = "slice"
+name = "start"
+assertion = "slice-start"
+
+[[coverage]]
+id = "slice-end"
+source_id = "qsv-help"
+kind = "flag"
+source = "slice"
+flags = ["--end"]
+target = "parameter"
+job = "slice"
+name = "end"
+assertion = "slice-end"
+
+[[coverage]]
+id = "slice-len"
+source_id = "qsv-help"
+kind = "flag"
+source = "slice"
+flags = ["--len"]
+target = "parameter"
+job = "slice"
+name = "len"
+assertion = "slice-len"
+
+[[coverage]]
+id = "slice-index"
+source_id = "qsv-help"
+kind = "flag"
+source = "slice"
+flags = ["--index"]
+target = "parameter"
+job = "slice"
+name = "index"
+assertion = "slice-index"
+
+[[coverage]]
+id = "slice-invert"
+source_id = "qsv-help"
+kind = "flag"
+source = "slice"
+flags = ["--invert"]
+target = "parameter"
+job = "slice"
+name = "invert"
+assertion = "slice-invert"
+
+[[coverage]]
+id = "sort"
+source_id = "qsv-help"
+kind = "operation"
+source = "sort"
+flags = []
+target = "result"
+job = "sort"
+
+[[coverage]]
+id = "sort-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--select"]
+target = "parameter"
+job = "sort"
+name = "select"
+assertion = "sort-select"
+
+[[coverage]]
+id = "sort-numeric"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--numeric"]
+target = "parameter"
+job = "sort"
+name = "numeric"
+assertion = "sort-numeric"
+
+[[coverage]]
+id = "sort-natural"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--natural"]
+target = "parameter"
+job = "sort"
+name = "natural"
+assertion = "sort-natural"
+
+[[coverage]]
+id = "sort-reverse"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--reverse"]
+target = "parameter"
+job = "sort"
+name = "reverse"
+assertion = "sort-reverse"
+
+[[coverage]]
+id = "sort-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "sort"
+name = "ignore-case"
+assertion = "sort-ignore-case"
+
+[[coverage]]
+id = "sort-unique"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--unique"]
+target = "parameter"
+job = "sort"
+name = "unique"
+assertion = "sort-unique"
+
+[[coverage]]
+id = "sort-random"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--random"]
+target = "parameter"
+job = "sort"
+name = "random"
+assertion = "sort-random"
+
+[[coverage]]
+id = "sort-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--seed"]
+target = "parameter"
+job = "sort"
+name = "seed"
+assertion = "sort-seed"
+
+[[coverage]]
+id = "sort-no-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "sort"
+flags = ["--no-headers"]
+target = "parameter"
+job = "sort"
+name = "no-headers"
+assertion = "sort-no-headers"
+
+[[coverage]]
+id = "transpose"
+source_id = "qsv-help"
+kind = "operation"
+source = "transpose"
+flags = []
+target = "result"
+job = "transpose"
+
+[[coverage]]
+id = "transpose-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "transpose"
+flags = ["--select"]
+target = "parameter"
+job = "transpose"
+name = "select"
+assertion = "transpose-select"
+
+[[coverage]]
+id = "transpose-long"
+source_id = "qsv-help"
+kind = "operation"
+source = "transpose"
+flags = ["--long"]
+target = "result"
+job = "transpose-long"
+
+[[coverage]]
+id = "transpose-long-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "transpose"
+flags = ["--long", "--select"]
+target = "parameter"
+job = "transpose-long"
+name = "select"
+assertion = "transpose-long-select"
+
+[[coverage]]
+id = "cat-rows"
+source_id = "qsv-help"
+kind = "operation"
+source = "cat rows"
+flags = []
+target = "result"
+job = "cat-rows"
+
+[[coverage]]
+id = "cat-rows-flexible"
+source_id = "qsv-help"
+kind = "flag"
+source = "cat rows"
+flags = ["--flexible"]
+target = "parameter"
+job = "cat-rows"
+name = "flexible"
+assertion = "cat-rows-flexible"
+
+[[coverage]]
+id = "cat-rowskey"
+source_id = "qsv-help"
+kind = "operation"
+source = "cat rowskey"
+flags = []
+target = "result"
+job = "cat-rowskey"
+
+[[coverage]]
+id = "cat-rowskey-group"
+source_id = "qsv-help"
+kind = "flag"
+source = "cat rowskey"
+flags = ["--group"]
+target = "parameter"
+job = "cat-rowskey"
+name = "group"
+assertion = "cat-rowskey-group"
+
+[[coverage]]
+id = "cat-rowskey-group-name"
+source_id = "qsv-help"
+kind = "flag"
+source = "cat rowskey"
+flags = ["--group-name"]
+target = "parameter"
+job = "cat-rowskey"
+name = "group-name"
+assertion = "cat-rowskey-group-name"
+
+[[coverage]]
+id = "cat-columns"
+source_id = "qsv-help"
+kind = "operation"
+source = "cat columns"
+flags = []
+target = "result"
+job = "cat-columns"
+
+[[coverage]]
+id = "cat-columns-pad"
+source_id = "qsv-help"
+kind = "flag"
+source = "cat columns"
+flags = ["--pad"]
+target = "parameter"
+job = "cat-columns"
+name = "pad"
+assertion = "cat-columns-pad"
+
+[[coverage]]
+id = "join"
+source_id = "qsv-help"
+kind = "operation"
+source = "join"
+flags = []
+target = "result"
+job = "join"
+
+[[coverage]]
+id = "join-left"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--left"]
+target = "parameter"
+job = "join"
+name = "left"
+assertion = "join-left"
+
+[[coverage]]
+id = "join-left-anti"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--left-anti"]
+target = "parameter"
+job = "join"
+name = "left-anti"
+assertion = "join-left-anti"
+
+[[coverage]]
+id = "join-left-semi"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--left-semi"]
+target = "parameter"
+job = "join"
+name = "left-semi"
+assertion = "join-left-semi"
+
+[[coverage]]
+id = "join-right"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--right"]
+target = "parameter"
+job = "join"
+name = "right"
+assertion = "join-right"
+
+[[coverage]]
+id = "join-right-anti"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--right-anti"]
+target = "parameter"
+job = "join"
+name = "right-anti"
+assertion = "join-right-anti"
+
+[[coverage]]
+id = "join-right-semi"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--right-semi"]
+target = "parameter"
+job = "join"
+name = "right-semi"
+assertion = "join-right-semi"
+
+[[coverage]]
+id = "join-full"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--full"]
+target = "parameter"
+job = "join"
+name = "full"
+assertion = "join-full"
+
+[[coverage]]
+id = "join-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "join"
+name = "ignore-case"
+assertion = "join-ignore-case"
+
+[[coverage]]
+id = "join-ignore-leading-zeros"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--ignore-leading-zeros"]
+target = "parameter"
+job = "join"
+name = "ignore-leading-zeros"
+assertion = "join-ignore-leading-zeros"
+
+[[coverage]]
+id = "join-nulls"
+source_id = "qsv-help"
+kind = "flag"
+source = "join"
+flags = ["--nulls"]
+target = "parameter"
+job = "join"
+name = "nulls"
+assertion = "join-nulls"
+
+[[coverage]]
+id = "join-cross"
+source_id = "qsv-help"
+kind = "operation"
+source = "join"
+flags = ["--cross"]
+target = "result"
+job = "join-cross"
+
+[[coverage]]
+id = "joinp"
+source_id = "qsv-help"
+kind = "operation"
+source = "joinp"
+flags = []
+target = "result"
+job = "joinp"
+
+[[coverage]]
+id = "joinp-left"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--left"]
+target = "parameter"
+job = "joinp"
+name = "left"
+assertion = "joinp-left"
+
+[[coverage]]
+id = "joinp-left-anti"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--left-anti"]
+target = "parameter"
+job = "joinp"
+name = "left-anti"
+assertion = "joinp-left-anti"
+
+[[coverage]]
+id = "joinp-left-semi"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--left-semi"]
+target = "parameter"
+job = "joinp"
+name = "left-semi"
+assertion = "joinp-left-semi"
+
+[[coverage]]
+id = "joinp-right"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--right"]
+target = "parameter"
+job = "joinp"
+name = "right"
+assertion = "joinp-right"
+
+[[coverage]]
+id = "joinp-right-anti"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--right-anti"]
+target = "parameter"
+job = "joinp"
+name = "right-anti"
+assertion = "joinp-right-anti"
+
+[[coverage]]
+id = "joinp-right-semi"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--right-semi"]
+target = "parameter"
+job = "joinp"
+name = "right-semi"
+assertion = "joinp-right-semi"
+
+[[coverage]]
+id = "joinp-full"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--full"]
+target = "parameter"
+job = "joinp"
+name = "full"
+assertion = "joinp-full"
+
+[[coverage]]
+id = "joinp-coalesce"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--coalesce"]
+target = "parameter"
+job = "joinp"
+name = "coalesce"
+assertion = "joinp-coalesce"
+
+[[coverage]]
+id = "joinp-filter-left"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--filter-left"]
+target = "parameter"
+job = "joinp"
+name = "filter-left"
+assertion = "joinp-filter-left"
+
+[[coverage]]
+id = "joinp-filter-right"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--filter-right"]
+target = "parameter"
+job = "joinp"
+name = "filter-right"
+assertion = "joinp-filter-right"
+
+[[coverage]]
+id = "joinp-validate"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--validate"]
+target = "parameter"
+job = "joinp"
+name = "validate"
+assertion = "joinp-validate"
+
+[[coverage]]
+id = "joinp-sql-filter"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--sql-filter"]
+target = "parameter"
+job = "joinp"
+name = "sql-filter"
+assertion = "joinp-sql-filter"
+
+[[coverage]]
+id = "joinp-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "joinp"
+name = "ignore-case"
+assertion = "joinp-ignore-case"
+
+[[coverage]]
+id = "joinp-ignore-leading-zeros"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--ignore-leading-zeros"]
+target = "parameter"
+job = "joinp"
+name = "ignore-leading-zeros"
+assertion = "joinp-ignore-leading-zeros"
+
+[[coverage]]
+id = "joinp-cross"
+source_id = "qsv-help"
+kind = "operation"
+source = "joinp"
+flags = ["--cross"]
+target = "result"
+job = "joinp-cross"
+
+[[coverage]]
+id = "joinp-where"
+source_id = "qsv-help"
+kind = "operation"
+source = "joinp"
+flags = ["--non-equi"]
+target = "result"
+job = "joinp-where"
+
+[[coverage]]
+id = "joinp-asof"
+source_id = "qsv-help"
+kind = "operation"
+source = "joinp"
+flags = ["--asof"]
+target = "result"
+job = "joinp-asof"
+
+[[coverage]]
+id = "joinp-asof-strategy"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--asof", "--strategy"]
+target = "parameter"
+job = "joinp-asof"
+name = "strategy"
+assertion = "joinp-asof-strategy"
+
+[[coverage]]
+id = "joinp-asof-tolerance"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--asof", "--tolerance"]
+target = "parameter"
+job = "joinp-asof"
+name = "tolerance"
+assertion = "joinp-asof-tolerance"
+
+[[coverage]]
+id = "joinp-asof-allow-exact-matches"
+source_id = "qsv-help"
+kind = "flag"
+source = "joinp"
+flags = ["--asof", "--allow-exact-matches"]
+target = "parameter"
+job = "joinp-asof"
+name = "allow-exact-matches"
+assertion = "joinp-asof-allow-exact-matches"
+
+[[coverage]]
+id = "diff"
+source_id = "qsv-help"
+kind = "operation"
+source = "diff"
+flags = []
+target = "result"
+job = "diff"
+
+[[coverage]]
+id = "diff-key"
+source_id = "qsv-help"
+kind = "flag"
+source = "diff"
+flags = ["--key"]
+target = "parameter"
+job = "diff"
+name = "key"
+assertion = "diff-key"
+
+[[coverage]]
+id = "diff-sort-columns"
+source_id = "qsv-help"
+kind = "flag"
+source = "diff"
+flags = ["--sort-columns"]
+target = "parameter"
+job = "diff"
+name = "sort-columns"
+assertion = "diff-sort-columns"
+
+[[coverage]]
+id = "diff-drop-equal-fields"
+source_id = "qsv-help"
+kind = "flag"
+source = "diff"
+flags = ["--drop-equal-fields"]
+target = "parameter"
+job = "diff"
+name = "drop-equal-fields"
+assertion = "diff-drop-equal-fields"
+
+[[coverage]]
+id = "diff-drop-equal-columns"
+source_id = "qsv-help"
+kind = "flag"
+source = "diff"
+flags = ["--drop-equal-columns"]
+target = "parameter"
+job = "diff"
+name = "drop-equal-columns"
+assertion = "diff-drop-equal-columns"
+
+[[coverage]]
+id = "partition"
+source_id = "qsv-help"
+kind = "operation"
+source = "partition"
+flags = []
+target = "result"
+job = "partition"
+
+[[coverage]]
+id = "partition-filename"
+source_id = "qsv-help"
+kind = "flag"
+source = "partition"
+flags = ["--filename"]
+target = "parameter"
+job = "partition"
+name = "filename"
+assertion = "partition-filename"
+
+[[coverage]]
+id = "partition-prefix-length"
+source_id = "qsv-help"
+kind = "flag"
+source = "partition"
+flags = ["--prefix-length"]
+target = "parameter"
+job = "partition"
+name = "prefix-length"
+assertion = "partition-prefix-length"
+
+[[coverage]]
+id = "partition-drop"
+source_id = "qsv-help"
+kind = "flag"
+source = "partition"
+flags = ["--drop"]
+target = "parameter"
+job = "partition"
+name = "drop"
+assertion = "partition-drop"
+
+[[coverage]]
+id = "split"
+source_id = "qsv-help"
+kind = "operation"
+source = "split"
+flags = []
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "split-size"
+source_id = "qsv-help"
+kind = "flag"
+source = "split"
+flags = ["--size"]
+target = "parameter"
+job = "split"
+name = "size"
+assertion = "split-size"
+
+[[coverage]]
+id = "split-chunks"
+source_id = "qsv-help"
+kind = "flag"
+source = "split"
+flags = ["--chunks"]
+target = "parameter"
+job = "split"
+name = "chunks"
+assertion = "split-chunks"
+
+[[coverage]]
+id = "split-kb-size"
+source_id = "qsv-help"
+kind = "flag"
+source = "split"
+flags = ["--kb-size"]
+target = "parameter"
+job = "split"
+name = "kb-size"
+assertion = "split-kb-size"
+
+[[coverage]]
+id = "split-filename"
+source_id = "qsv-help"
+kind = "flag"
+source = "split"
+flags = ["--filename"]
+target = "parameter"
+job = "split"
+name = "filename"
+assertion = "split-filename"
+
+[[coverage]]
+id = "split-pad"
+source_id = "qsv-help"
+kind = "flag"
+source = "split"
+flags = ["--pad"]
+target = "parameter"
+job = "split"
+name = "pad"
+assertion = "split-pad"
+
+[[coverage]]
+id = "blake3-hash"
+source_id = "qsv-help"
+kind = "operation"
+source = "blake3"
+flags = []
+target = "result"
+job = "blake3-hash"
+
+[[coverage]]
+id = "blake3-hash-length"
+source_id = "qsv-help"
+kind = "flag"
+source = "blake3"
+flags = ["--length"]
+target = "parameter"
+job = "blake3-hash"
+name = "length"
+assertion = "blake3-hash-length"
+
+[[coverage]]
+id = "blake3-hash-derive-key"
+source_id = "qsv-help"
+kind = "flag"
+source = "blake3"
+flags = ["--derive-key"]
+target = "parameter"
+job = "blake3-hash"
+name = "derive-key"
+assertion = "blake3-hash-derive-key"
+
+[[coverage]]
+id = "blake3-hash-key-file"
+source_id = "qsv-help"
+kind = "flag"
+source = "blake3"
+flags = ["--keyed"]
+target = "parameter"
+job = "blake3-hash"
+name = "key-file"
+assertion = "blake3-hash-key-file"
+
+[[coverage]]
+id = "blake3-check"
+source_id = "qsv-help"
+kind = "operation"
+source = "blake3"
+flags = ["--check"]
+target = "result"
+job = "blake3-check"
+
+[[coverage]]
+id = "clean"
+source_id = "qsv-help"
+kind = "operation"
+source = "clean"
+flags = []
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "clean-stale"
+source_id = "qsv-help"
+kind = "flag"
+source = "clean"
+flags = ["--stale"]
+target = "parameter"
+job = "clean"
+name = "stale"
+assertion = "clean-stale"
+
+[[coverage]]
+id = "clean-all"
+source_id = "qsv-help"
+kind = "flag"
+source = "clean"
+flags = ["--all"]
+target = "parameter"
+job = "clean"
+name = "all"
+assertion = "clean-all"
+
+[[coverage]]
+id = "count"
+source_id = "qsv-help"
+kind = "operation"
+source = "count"
+flags = ["--json", "--width"]
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "count-no-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "count"
+flags = ["--json", "--width", "--no-headers"]
+target = "parameter"
+job = "count"
+name = "no-headers"
+assertion = "count-no-headers"
+
+[[coverage]]
+id = "count-flexible"
+source_id = "qsv-help"
+kind = "flag"
+source = "count"
+flags = ["--json", "--width", "--flexible"]
+target = "parameter"
+job = "count"
+name = "flexible"
+assertion = "count-flexible"
+
+[[coverage]]
+id = "headers"
+source_id = "qsv-help"
+kind = "operation"
+source = "headers"
+flags = ["--just-names"]
+target = "result"
+job = "headers"
+
+[[coverage]]
+id = "headers-union"
+source_id = "qsv-help"
+kind = "flag"
+source = "headers"
+flags = ["--just-names", "--union"]
+target = "parameter"
+job = "headers"
+name = "union"
+assertion = "headers-union"
+
+[[coverage]]
+id = "headers-trim"
+source_id = "qsv-help"
+kind = "flag"
+source = "headers"
+flags = ["--just-names", "--trim"]
+target = "parameter"
+job = "headers"
+name = "trim"
+assertion = "headers-trim"
+
+[[coverage]]
+id = "sniff"
+source_id = "qsv-help"
+kind = "operation"
+source = "sniff"
+flags = ["--json"]
+target = "result"
+job = "sniff"
+
+[[coverage]]
+id = "sniff-sample"
+source_id = "qsv-help"
+kind = "flag"
+source = "sniff"
+flags = ["--json", "--sample"]
+target = "parameter"
+job = "sniff"
+name = "sample"
+assertion = "sniff-sample"
+
+[[coverage]]
+id = "sniff-delimiter"
+source_id = "qsv-help"
+kind = "flag"
+source = "sniff"
+flags = ["--json", "--delimiter"]
+target = "parameter"
+job = "sniff"
+name = "delimiter"
+assertion = "sniff-delimiter"
+
+[[coverage]]
+id = "sniff-stats-types"
+source_id = "qsv-help"
+kind = "flag"
+source = "sniff"
+flags = ["--json", "--stats-types"]
+target = "parameter"
+job = "sniff"
+name = "stats-types"
+assertion = "sniff-stats-types"
+
+[[coverage]]
+id = "sniff-mime"
+source_id = "qsv-help"
+kind = "operation"
+source = "sniff"
+flags = ["--json", "--just-mime"]
+target = "result"
+job = "sniff-mime"
+
+[[coverage]]
+id = "sortcheck"
+source_id = "qsv-help"
+kind = "operation"
+source = "sortcheck"
+flags = ["--json"]
+target = "result"
+job = "sortcheck"
+
+[[coverage]]
+id = "sortcheck-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "sortcheck"
+flags = ["--json", "--select"]
+target = "parameter"
+job = "sortcheck"
+name = "select"
+assertion = "sortcheck-select"
+
+[[coverage]]
+id = "sortcheck-numeric"
+source_id = "qsv-help"
+kind = "flag"
+source = "sortcheck"
+flags = ["--json", "--numeric"]
+target = "parameter"
+job = "sortcheck"
+name = "numeric"
+assertion = "sortcheck-numeric"
+
+[[coverage]]
+id = "sortcheck-natural"
+source_id = "qsv-help"
+kind = "flag"
+source = "sortcheck"
+flags = ["--json", "--natural"]
+target = "parameter"
+job = "sortcheck"
+name = "natural"
+assertion = "sortcheck-natural"
+
+[[coverage]]
+id = "sortcheck-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "sortcheck"
+flags = ["--json", "--ignore-case"]
+target = "parameter"
+job = "sortcheck"
+name = "ignore-case"
+assertion = "sortcheck-ignore-case"
+
+[[coverage]]
+id = "flatten"
+source_id = "qsv-help"
+kind = "operation"
+source = "flatten"
+flags = []
+target = "result"
+job = "flatten"
+
+[[coverage]]
+id = "flatten-condense"
+source_id = "qsv-help"
+kind = "flag"
+source = "flatten"
+flags = ["--condense"]
+target = "parameter"
+job = "flatten"
+name = "condense"
+assertion = "flatten-condense"
+
+[[coverage]]
+id = "flatten-field-separator"
+source_id = "qsv-help"
+kind = "flag"
+source = "flatten"
+flags = ["--field-separator"]
+target = "parameter"
+job = "flatten"
+name = "field-separator"
+assertion = "flatten-field-separator"
+
+[[coverage]]
+id = "flatten-separator"
+source_id = "qsv-help"
+kind = "flag"
+source = "flatten"
+flags = ["--separator"]
+target = "parameter"
+job = "flatten"
+name = "separator"
+assertion = "flatten-separator"
+
+[[coverage]]
+id = "table"
+source_id = "qsv-help"
+kind = "operation"
+source = "table"
+flags = []
+target = "result"
+job = "table"
+
+[[coverage]]
+id = "table-width"
+source_id = "qsv-help"
+kind = "flag"
+source = "table"
+flags = ["--width"]
+target = "parameter"
+job = "table"
+name = "width"
+assertion = "table-width"
+
+[[coverage]]
+id = "table-pad"
+source_id = "qsv-help"
+kind = "flag"
+source = "table"
+flags = ["--pad"]
+target = "parameter"
+job = "table"
+name = "pad"
+assertion = "table-pad"
+
+[[coverage]]
+id = "table-align"
+source_id = "qsv-help"
+kind = "flag"
+source = "table"
+flags = ["--align"]
+target = "parameter"
+job = "table"
+name = "align"
+assertion = "table-align"
+
+[[coverage]]
+id = "table-condense"
+source_id = "qsv-help"
+kind = "flag"
+source = "table"
+flags = ["--condense"]
+target = "parameter"
+job = "table"
+name = "condense"
+assertion = "table-condense"
+
+[[coverage]]
+id = "fmt"
+source_id = "qsv-help"
+kind = "operation"
+source = "fmt"
+flags = []
+target = "result"
+job = "fmt"
+
+[[coverage]]
+id = "fmt-out-delimiter"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--out-delimiter"]
+target = "parameter"
+job = "fmt"
+name = "out-delimiter"
+assertion = "fmt-out-delimiter"
+
+[[coverage]]
+id = "fmt-crlf"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--crlf"]
+target = "parameter"
+job = "fmt"
+name = "crlf"
+assertion = "fmt-crlf"
+
+[[coverage]]
+id = "fmt-ascii"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--ascii"]
+target = "parameter"
+job = "fmt"
+name = "ascii"
+assertion = "fmt-ascii"
+
+[[coverage]]
+id = "fmt-quote"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--quote"]
+target = "parameter"
+job = "fmt"
+name = "quote"
+assertion = "fmt-quote"
+
+[[coverage]]
+id = "fmt-quote-always"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--quote-always"]
+target = "parameter"
+job = "fmt"
+name = "quote-always"
+assertion = "fmt-quote-always"
+
+[[coverage]]
+id = "fmt-quote-never"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--quote-never"]
+target = "parameter"
+job = "fmt"
+name = "quote-never"
+assertion = "fmt-quote-never"
+
+[[coverage]]
+id = "fmt-escape"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--escape"]
+target = "parameter"
+job = "fmt"
+name = "escape"
+assertion = "fmt-escape"
+
+[[coverage]]
+id = "fmt-no-final-newline"
+source_id = "qsv-help"
+kind = "flag"
+source = "fmt"
+flags = ["--no-final-newline"]
+target = "parameter"
+job = "fmt"
+name = "no-final-newline"
+assertion = "fmt-no-final-newline"
+
+[[coverage]]
+id = "input"
+source_id = "qsv-help"
+kind = "operation"
+source = "input"
+flags = []
+target = "result"
+job = "input"
+
+[[coverage]]
+id = "input-delimiter"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--delimiter"]
+target = "parameter"
+job = "input"
+name = "delimiter"
+assertion = "input-delimiter"
+
+[[coverage]]
+id = "input-quote"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--quote"]
+target = "parameter"
+job = "input"
+name = "quote"
+assertion = "input-quote"
+
+[[coverage]]
+id = "input-escape"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--escape"]
+target = "parameter"
+job = "input"
+name = "escape"
+assertion = "input-escape"
+
+[[coverage]]
+id = "input-no-quoting"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--no-quoting"]
+target = "parameter"
+job = "input"
+name = "no-quoting"
+assertion = "input-no-quoting"
+
+[[coverage]]
+id = "input-quote-style"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--quote-style"]
+target = "parameter"
+job = "input"
+name = "quote-style"
+assertion = "input-quote-style"
+
+[[coverage]]
+id = "input-skip-lines"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--skip-lines"]
+target = "parameter"
+job = "input"
+name = "skip-lines"
+assertion = "input-skip-lines"
+
+[[coverage]]
+id = "input-auto-skip"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--auto-skip"]
+target = "parameter"
+job = "input"
+name = "auto-skip"
+assertion = "input-auto-skip"
+
+[[coverage]]
+id = "input-skip-lastlines"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--skip-lastlines"]
+target = "parameter"
+job = "input"
+name = "skip-lastlines"
+assertion = "input-skip-lastlines"
+
+[[coverage]]
+id = "input-trim-headers"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--trim-headers"]
+target = "parameter"
+job = "input"
+name = "trim-headers"
+assertion = "input-trim-headers"
+
+[[coverage]]
+id = "input-trim-fields"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--trim-fields"]
+target = "parameter"
+job = "input"
+name = "trim-fields"
+assertion = "input-trim-fields"
+
+[[coverage]]
+id = "input-comment"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--comment"]
+target = "parameter"
+job = "input"
+name = "comment"
+assertion = "input-comment"
+
+[[coverage]]
+id = "input-encoding-errors"
+source_id = "qsv-help"
+kind = "flag"
+source = "input"
+flags = ["--encoding-errors"]
+target = "parameter"
+job = "input"
+name = "encoding-errors"
+assertion = "input-encoding-errors"
+
+[[coverage]]
+id = "index"
+source_id = "qsv-help"
+kind = "operation"
+source = "index"
+flags = []
+target = "result"
+job = "index"
+
+[[coverage]]
+id = "fixedwidth"
+source_id = "qsv-help"
+kind = "operation"
+source = "fixedwidth"
+flags = []
+target = "result"
+job = "fixedwidth"
+
+[[coverage]]
+id = "fixedwidth-positions"
+source_id = "qsv-help"
+kind = "flag"
+source = "fixedwidth"
+flags = ["--positions"]
+target = "parameter"
+job = "fixedwidth"
+name = "positions"
+assertion = "fixedwidth-positions"
+
+[[coverage]]
+id = "fixedwidth-widths"
+source_id = "qsv-help"
+kind = "flag"
+source = "fixedwidth"
+flags = ["--widths"]
+target = "parameter"
+job = "fixedwidth"
+name = "widths"
+assertion = "fixedwidth-widths"
+
+[[coverage]]
+id = "stats"
+source_id = "qsv-help"
+kind = "operation"
+source = "stats"
+flags = []
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "stats-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--select"]
+target = "parameter"
+job = "stats"
+name = "select"
+assertion = "stats-select"
+
+[[coverage]]
+id = "stats-everything"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--everything"]
+target = "parameter"
+job = "stats"
+name = "everything"
+assertion = "stats-everything"
+
+[[coverage]]
+id = "stats-typesonly"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--typesonly"]
+target = "parameter"
+job = "stats"
+name = "typesonly"
+assertion = "stats-typesonly"
+
+[[coverage]]
+id = "stats-infer-boolean"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--infer-boolean"]
+target = "parameter"
+job = "stats"
+name = "infer-boolean"
+assertion = "stats-infer-boolean"
+
+[[coverage]]
+id = "stats-mode"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--mode"]
+target = "parameter"
+job = "stats"
+name = "mode"
+assertion = "stats-mode"
+
+[[coverage]]
+id = "stats-cardinality"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--cardinality"]
+target = "parameter"
+job = "stats"
+name = "cardinality"
+assertion = "stats-cardinality"
+
+[[coverage]]
+id = "stats-median"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--median"]
+target = "parameter"
+job = "stats"
+name = "median"
+assertion = "stats-median"
+
+[[coverage]]
+id = "stats-mad"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--mad"]
+target = "parameter"
+job = "stats"
+name = "mad"
+assertion = "stats-mad"
+
+[[coverage]]
+id = "stats-quartiles"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--quartiles"]
+target = "parameter"
+job = "stats"
+name = "quartiles"
+assertion = "stats-quartiles"
+
+[[coverage]]
+id = "stats-percentiles"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--percentiles"]
+target = "parameter"
+job = "stats"
+name = "percentiles"
+assertion = "stats-percentiles"
+
+[[coverage]]
+id = "stats-percentile-list"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--percentile-list"]
+target = "parameter"
+job = "stats"
+name = "percentile-list"
+assertion = "stats-percentile-list"
+
+[[coverage]]
+id = "stats-infer-dates"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--infer-dates"]
+target = "parameter"
+job = "stats"
+name = "infer-dates"
+assertion = "stats-infer-dates"
+
+[[coverage]]
+id = "stats-dates-whitelist"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--dates-whitelist"]
+target = "parameter"
+job = "stats"
+name = "dates-whitelist"
+assertion = "stats-dates-whitelist"
+
+[[coverage]]
+id = "stats-prefer-dmy"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--prefer-dmy"]
+target = "parameter"
+job = "stats"
+name = "prefer-dmy"
+assertion = "stats-prefer-dmy"
+
+[[coverage]]
+id = "stats-nulls"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--nulls"]
+target = "parameter"
+job = "stats"
+name = "nulls"
+assertion = "stats-nulls"
+
+[[coverage]]
+id = "stats-round"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--round"]
+target = "parameter"
+job = "stats"
+name = "round"
+assertion = "stats-round"
+
+[[coverage]]
+id = "stats-weight"
+source_id = "qsv-help"
+kind = "flag"
+source = "stats"
+flags = ["--weight"]
+target = "parameter"
+job = "stats"
+name = "weight"
+assertion = "stats-weight"
+
+[[coverage]]
+id = "frequency"
+source_id = "qsv-help"
+kind = "operation"
+source = "frequency"
+flags = []
+target = "result"
+job = "frequency"
+
+[[coverage]]
+id = "frequency-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--select"]
+target = "parameter"
+job = "frequency"
+name = "select"
+assertion = "frequency-select"
+
+[[coverage]]
+id = "frequency-limit"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--limit"]
+target = "parameter"
+job = "frequency"
+name = "limit"
+assertion = "frequency-limit"
+
+[[coverage]]
+id = "frequency-asc"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--asc"]
+target = "parameter"
+job = "frequency"
+name = "asc"
+assertion = "frequency-asc"
+
+[[coverage]]
+id = "frequency-no-other"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--no-other"]
+target = "parameter"
+job = "frequency"
+name = "no-other"
+assertion = "frequency-no-other"
+
+[[coverage]]
+id = "frequency-no-nulls"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--no-nulls"]
+target = "parameter"
+job = "frequency"
+name = "no-nulls"
+assertion = "frequency-no-nulls"
+
+[[coverage]]
+id = "frequency-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--ignore-case"]
+target = "parameter"
+job = "frequency"
+name = "ignore-case"
+assertion = "frequency-ignore-case"
+
+[[coverage]]
+id = "frequency-rank-strategy"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--rank-strategy"]
+target = "parameter"
+job = "frequency"
+name = "rank-strategy"
+assertion = "frequency-rank-strategy"
+
+[[coverage]]
+id = "frequency-weight"
+source_id = "qsv-help"
+kind = "flag"
+source = "frequency"
+flags = ["--weight"]
+target = "parameter"
+job = "frequency"
+name = "weight"
+assertion = "frequency-weight"
+
+[[coverage]]
+id = "moarstats"
+source_id = "qsv-help"
+kind = "operation"
+source = "moarstats"
+flags = []
+target = "result"
+job = "moarstats"
+
+[[coverage]]
+id = "moarstats-advanced"
+source_id = "qsv-help"
+kind = "flag"
+source = "moarstats"
+flags = ["--advanced"]
+target = "parameter"
+job = "moarstats"
+name = "advanced"
+assertion = "moarstats-advanced"
+
+[[coverage]]
+id = "moarstats-round"
+source_id = "qsv-help"
+kind = "flag"
+source = "moarstats"
+flags = ["--round"]
+target = "parameter"
+job = "moarstats"
+name = "round"
+assertion = "moarstats-round"
+
+[[coverage]]
+id = "moarstats-stats-options"
+source_id = "qsv-help"
+kind = "flag"
+source = "moarstats"
+flags = ["--stats-options"]
+target = "parameter"
+job = "moarstats"
+name = "stats-options"
+assertion = "moarstats-stats-options"
+
+[[coverage]]
+id = "moarstats-use-percentiles"
+source_id = "qsv-help"
+kind = "flag"
+source = "moarstats"
+flags = ["--use-percentiles"]
+target = "parameter"
+job = "moarstats"
+name = "use-percentiles"
+assertion = "moarstats-use-percentiles"
+
+[[coverage]]
+id = "moarstats-bivariate"
+source_id = "qsv-help"
+kind = "operation"
+source = "moarstats"
+flags = ["--bivariate"]
+target = "result"
+job = "moarstats-bivariate"
+
+[[coverage]]
+id = "moarstats-bivariate-bivariate-stats"
+source_id = "qsv-help"
+kind = "flag"
+source = "moarstats"
+flags = ["--bivariate", "--bivariate-stats"]
+target = "parameter"
+job = "moarstats-bivariate"
+name = "bivariate-stats"
+assertion = "moarstats-bivariate-bivariate-stats"
+
+[[coverage]]
+id = "pragmastat"
+source_id = "qsv-help"
+kind = "operation"
+source = "pragmastat"
+flags = ["--standalone"]
+target = "result"
+job = "pragmastat"
+
+[[coverage]]
+id = "pragmastat-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--select"]
+target = "parameter"
+job = "pragmastat"
+name = "select"
+assertion = "pragmastat-select"
+
+[[coverage]]
+id = "pragmastat-misrate"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--misrate"]
+target = "parameter"
+job = "pragmastat"
+name = "misrate"
+assertion = "pragmastat-misrate"
+
+[[coverage]]
+id = "pragmastat-round"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--round"]
+target = "parameter"
+job = "pragmastat"
+name = "round"
+assertion = "pragmastat-round"
+
+[[coverage]]
+id = "pragmastat-no-bounds"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--no-bounds"]
+target = "parameter"
+job = "pragmastat"
+name = "no-bounds"
+assertion = "pragmastat-no-bounds"
+
+[[coverage]]
+id = "pragmastat-subsample"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--subsample"]
+target = "parameter"
+job = "pragmastat"
+name = "subsample"
+assertion = "pragmastat-subsample"
+
+[[coverage]]
+id = "pragmastat-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--standalone", "--seed"]
+target = "parameter"
+job = "pragmastat"
+name = "seed"
+assertion = "pragmastat-seed"
+
+[[coverage]]
+id = "pragmastat-pairs"
+source_id = "qsv-help"
+kind = "operation"
+source = "pragmastat"
+flags = ["--twosample"]
+target = "result"
+job = "pragmastat-pairs"
+
+[[coverage]]
+id = "pragmastat-pairs-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--twosample", "--select"]
+target = "parameter"
+job = "pragmastat-pairs"
+name = "select"
+assertion = "pragmastat-pairs-select"
+
+[[coverage]]
+id = "pragmastat-test"
+source_id = "qsv-help"
+kind = "operation"
+source = "pragmastat"
+flags = ["--compare1"]
+target = "result"
+job = "pragmastat-test"
+
+[[coverage]]
+id = "pragmastat-test-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--compare1", "--select"]
+target = "parameter"
+job = "pragmastat-test"
+name = "select"
+assertion = "pragmastat-test-select"
+
+[[coverage]]
+id = "pragmastat-testpairs"
+source_id = "qsv-help"
+kind = "operation"
+source = "pragmastat"
+flags = ["--compare2"]
+target = "result"
+job = "pragmastat-testpairs"
+
+[[coverage]]
+id = "pragmastat-testpairs-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "pragmastat"
+flags = ["--compare2", "--select"]
+target = "parameter"
+job = "pragmastat-testpairs"
+name = "select"
+assertion = "pragmastat-testpairs-select"
+
+[[coverage]]
+id = "denull-report"
+source_id = "qsv-help"
+kind = "operation"
+source = "denull"
+flags = []
+target = "result"
+job = "denull-report"
+
+[[coverage]]
+id = "denull-report-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--select"]
+target = "parameter"
+job = "denull-report"
+name = "select"
+assertion = "denull-report-select"
+
+[[coverage]]
+id = "denull-report-vocab"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--vocab"]
+target = "parameter"
+job = "denull-report"
+name = "vocab"
+assertion = "denull-report-vocab"
+
+[[coverage]]
+id = "denull-report-add-vocab"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--add-vocab"]
+target = "parameter"
+job = "denull-report"
+name = "add-vocab"
+assertion = "denull-report-add-vocab"
+
+[[coverage]]
+id = "denull-report-max-distinct"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--max-distinct"]
+target = "parameter"
+job = "denull-report"
+name = "max-distinct"
+assertion = "denull-report-max-distinct"
+
+[[coverage]]
+id = "denull-report-all-columns"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--all-columns"]
+target = "parameter"
+job = "denull-report"
+name = "all-columns"
+assertion = "denull-report-all-columns"
+
+[[coverage]]
+id = "denull-apply"
+source_id = "qsv-help"
+kind = "operation"
+source = "denull"
+flags = ["--apply"]
+target = "result"
+job = "denull-apply"
+
+[[coverage]]
+id = "denull-apply-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--apply", "--select"]
+target = "parameter"
+job = "denull-apply"
+name = "select"
+assertion = "denull-apply-select"
+
+[[coverage]]
+id = "denull-apply-add-vocab"
+source_id = "qsv-help"
+kind = "flag"
+source = "denull"
+flags = ["--apply", "--add-vocab"]
+target = "parameter"
+job = "denull-apply"
+name = "add-vocab"
+assertion = "denull-apply-add-vocab"
+
+[[coverage]]
+id = "schema-json"
+source_id = "qsv-help"
+kind = "operation"
+source = "schema"
+flags = ["--stdout"]
+target = "result"
+job = "schema-json"
+
+[[coverage]]
+id = "schema-json-enum-threshold"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--enum-threshold"]
+target = "parameter"
+job = "schema-json"
+name = "enum-threshold"
+assertion = "schema-json-enum-threshold"
+
+[[coverage]]
+id = "schema-json-ignore-case"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--ignore-case"]
+target = "parameter"
+job = "schema-json"
+name = "ignore-case"
+assertion = "schema-json-ignore-case"
+
+[[coverage]]
+id = "schema-json-strict-dates"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--strict-dates"]
+target = "parameter"
+job = "schema-json"
+name = "strict-dates"
+assertion = "schema-json-strict-dates"
+
+[[coverage]]
+id = "schema-json-strict-formats"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--strict-formats"]
+target = "parameter"
+job = "schema-json"
+name = "strict-formats"
+assertion = "schema-json-strict-formats"
+
+[[coverage]]
+id = "schema-json-pattern-columns"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--pattern-columns"]
+target = "parameter"
+job = "schema-json"
+name = "pattern-columns"
+assertion = "schema-json-pattern-columns"
+
+[[coverage]]
+id = "schema-json-dates-whitelist"
+source_id = "qsv-help"
+kind = "flag"
+source = "schema"
+flags = ["--stdout", "--dates-whitelist"]
+target = "parameter"
+job = "schema-json"
+name = "dates-whitelist"
+assertion = "schema-json-dates-whitelist"
+
+[[coverage]]
+id = "schema-polars"
+source_id = "qsv-help"
+kind = "operation"
+source = "schema"
+flags = ["--polars"]
+target = "result"
+job = "schema-polars"
+
+[[coverage]]
+id = "profile"
+source_id = "qsv-help"
+kind = "operation"
+source = "profile"
+flags = []
+target = "result"
+job = "profile"
+
+[[coverage]]
+id = "profile-spec"
+source_id = "qsv-help"
+kind = "flag"
+source = "profile"
+flags = ["--spec"]
+target = "parameter"
+job = "profile"
+name = "spec"
+assertion = "profile-spec"
+
+[[coverage]]
+id = "profile-initial-context"
+source_id = "qsv-help"
+kind = "flag"
+source = "profile"
+flags = ["--initial-context"]
+target = "parameter"
+job = "profile"
+name = "initial-context"
+assertion = "profile-initial-context"
+
+[[coverage]]
+id = "profile-no-projection"
+source_id = "qsv-help"
+kind = "flag"
+source = "profile"
+flags = ["--no-projection"]
+target = "parameter"
+job = "profile"
+name = "no-projection"
+assertion = "profile-no-projection"
+
+[[coverage]]
+id = "profile-no-ckan"
+source_id = "qsv-help"
+kind = "flag"
+source = "profile"
+flags = ["--no-ckan"]
+target = "parameter"
+job = "profile"
+name = "no-ckan"
+assertion = "profile-no-ckan"
+
+[[coverage]]
+id = "profile-profile"
+source_id = "qsv-help"
+kind = "flag"
+source = "profile"
+flags = ["--profile"]
+target = "parameter"
+job = "profile"
+name = "profile"
+assertion = "profile-profile"
+
+[[coverage]]
+id = "synthesize"
+source_id = "qsv-help"
+kind = "operation"
+source = "synthesize"
+flags = []
+target = "result"
+job = "synthesize"
+
+[[coverage]]
+id = "synthesize-rows"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--rows"]
+target = "parameter"
+job = "synthesize"
+name = "rows"
+assertion = "synthesize-rows"
+
+[[coverage]]
+id = "synthesize-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--seed"]
+target = "parameter"
+job = "synthesize"
+name = "seed"
+assertion = "synthesize-seed"
+
+[[coverage]]
+id = "synthesize-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--format"]
+target = "parameter"
+job = "synthesize"
+name = "format"
+assertion = "synthesize-format"
+
+[[coverage]]
+id = "synthesize-min-count"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--min-count"]
+target = "parameter"
+job = "synthesize"
+name = "min-count"
+assertion = "synthesize-min-count"
+
+[[coverage]]
+id = "synthesize-fit"
+source_id = "qsv-help"
+kind = "operation"
+source = "synthesize"
+flags = ["--save-model"]
+target = "result"
+job = "synthesize-fit"
+
+[[coverage]]
+id = "synthesize-fit-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--save-model", "--seed"]
+target = "parameter"
+job = "synthesize-fit"
+name = "seed"
+assertion = "synthesize-fit-seed"
+
+[[coverage]]
+id = "synthesize-fit-min-count"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--save-model", "--min-count"]
+target = "parameter"
+job = "synthesize-fit"
+name = "min-count"
+assertion = "synthesize-fit-min-count"
+
+[[coverage]]
+id = "synthesize-model"
+source_id = "qsv-help"
+kind = "operation"
+source = "synthesize"
+flags = ["--model"]
+target = "result"
+job = "synthesize-model"
+
+[[coverage]]
+id = "synthesize-model-rows"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--model", "--rows"]
+target = "parameter"
+job = "synthesize-model"
+name = "rows"
+assertion = "synthesize-model-rows"
+
+[[coverage]]
+id = "synthesize-model-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--model", "--seed"]
+target = "parameter"
+job = "synthesize-model"
+name = "seed"
+assertion = "synthesize-model-seed"
+
+[[coverage]]
+id = "synthesize-model-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "synthesize"
+flags = ["--model", "--format"]
+target = "parameter"
+job = "synthesize-model"
+name = "format"
+assertion = "synthesize-model-format"
+
+[[coverage]]
+id = "scoresql"
+source_id = "qsv-help"
+kind = "operation"
+source = "scoresql"
+flags = ["--json"]
+target = "result"
+job = "scoresql"
+
+[[coverage]]
+id = "sqlp"
+source_id = "qsv-help"
+kind = "operation"
+source = "sqlp"
+flags = []
+target = "result"
+job = "sqlp"
+
+[[coverage]]
+id = "sqlp-try-parsedates"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--try-parsedates"]
+target = "parameter"
+job = "sqlp"
+name = "try-parsedates"
+assertion = "sqlp-try-parsedates"
+
+[[coverage]]
+id = "sqlp-rnull-values"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--rnull-values"]
+target = "parameter"
+job = "sqlp"
+name = "rnull-values"
+assertion = "sqlp-rnull-values"
+
+[[coverage]]
+id = "sqlp-ignore-errors"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--ignore-errors"]
+target = "parameter"
+job = "sqlp"
+name = "ignore-errors"
+assertion = "sqlp-ignore-errors"
+
+[[coverage]]
+id = "sqlp-infer-len"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--infer-len"]
+target = "parameter"
+job = "sqlp"
+name = "infer-len"
+assertion = "sqlp-infer-len"
+
+[[coverage]]
+id = "sqlp-export"
+source_id = "qsv-help"
+kind = "operation"
+source = "sqlp"
+flags = ["--format"]
+target = "result"
+job = "sqlp-export"
+
+[[coverage]]
+id = "sqlp-export-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--format"]
+target = "parameter"
+job = "sqlp-export"
+name = "format"
+assertion = "sqlp-export-format"
+
+[[coverage]]
+id = "sqlp-export-try-parsedates"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--try-parsedates"]
+target = "parameter"
+job = "sqlp-export"
+name = "try-parsedates"
+assertion = "sqlp-export-try-parsedates"
+
+[[coverage]]
+id = "sqlp-export-date-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--date-format"]
+target = "parameter"
+job = "sqlp-export"
+name = "date-format"
+assertion = "sqlp-export-date-format"
+
+[[coverage]]
+id = "sqlp-export-float-precision"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--float-precision"]
+target = "parameter"
+job = "sqlp-export"
+name = "float-precision"
+assertion = "sqlp-export-float-precision"
+
+[[coverage]]
+id = "sqlp-export-wnull-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--wnull-value"]
+target = "parameter"
+job = "sqlp-export"
+name = "wnull-value"
+assertion = "sqlp-export-wnull-value"
+
+[[coverage]]
+id = "sqlp-export-compression"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--compression"]
+target = "parameter"
+job = "sqlp-export"
+name = "compression"
+assertion = "sqlp-export-compression"
+
+[[coverage]]
+id = "sqlp-export-statistics"
+source_id = "qsv-help"
+kind = "flag"
+source = "sqlp"
+flags = ["--format", "--statistics"]
+target = "parameter"
+job = "sqlp-export"
+name = "statistics"
+assertion = "sqlp-export-statistics"
+
+[[coverage]]
+id = "luau-map"
+source_id = "qsv-help"
+kind = "operation"
+source = "luau map"
+flags = []
+target = "result"
+job = "luau-map"
+
+[[coverage]]
+id = "luau-map-begin"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau map"
+flags = ["--begin"]
+target = "parameter"
+job = "luau-map"
+name = "begin"
+assertion = "luau-map-begin"
+
+[[coverage]]
+id = "luau-map-remap"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau map"
+flags = ["--remap"]
+target = "parameter"
+job = "luau-map"
+name = "remap"
+assertion = "luau-map-remap"
+
+[[coverage]]
+id = "luau-map-colindex"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau map"
+flags = ["--colindex"]
+target = "parameter"
+job = "luau-map"
+name = "colindex"
+assertion = "luau-map-colindex"
+
+[[coverage]]
+id = "luau-map-no-globals"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau map"
+flags = ["--no-globals"]
+target = "parameter"
+job = "luau-map"
+name = "no-globals"
+assertion = "luau-map-no-globals"
+
+[[coverage]]
+id = "luau-filter"
+source_id = "qsv-help"
+kind = "operation"
+source = "luau filter"
+flags = []
+target = "result"
+job = "luau-filter"
+
+[[coverage]]
+id = "luau-filter-begin"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau filter"
+flags = ["--begin"]
+target = "parameter"
+job = "luau-filter"
+name = "begin"
+assertion = "luau-filter-begin"
+
+[[coverage]]
+id = "luau-filter-colindex"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau filter"
+flags = ["--colindex"]
+target = "parameter"
+job = "luau-filter"
+name = "colindex"
+assertion = "luau-filter-colindex"
+
+[[coverage]]
+id = "luau-filter-no-globals"
+source_id = "qsv-help"
+kind = "flag"
+source = "luau filter"
+flags = ["--no-globals"]
+target = "parameter"
+job = "luau-filter"
+name = "no-globals"
+assertion = "luau-filter-no-globals"
+
+[[coverage]]
+id = "foreach"
+source_id = "qsv-help"
+kind = "operation"
+source = "foreach"
+flags = ["--dry-run=false"]
+target = "result"
+job = "foreach"
+
+[[coverage]]
+id = "foreach-unify"
+source_id = "qsv-help"
+kind = "flag"
+source = "foreach"
+flags = ["--dry-run=false", "--unify"]
+target = "parameter"
+job = "foreach"
+name = "unify"
+assertion = "foreach-unify"
+
+[[coverage]]
+id = "foreach-new-column"
+source_id = "qsv-help"
+kind = "flag"
+source = "foreach"
+flags = ["--dry-run=false", "--new-column"]
+target = "parameter"
+job = "foreach"
+name = "new-column"
+assertion = "foreach-new-column"
+
+[[coverage]]
+id = "foreach-plan"
+source_id = "qsv-help"
+kind = "operation"
+source = "foreach"
+flags = ["--dry-run=true"]
+target = "result"
+job = "foreach-plan"
+
+[[coverage]]
+id = "template"
+source_id = "qsv-help"
+kind = "operation"
+source = "template"
+flags = []
+target = "result"
+job = "template"
+
+[[coverage]]
+id = "template-template"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--template"]
+target = "parameter"
+job = "template"
+name = "template"
+assertion = "template-template"
+
+[[coverage]]
+id = "template-template-file"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--template-file"]
+target = "parameter"
+job = "template"
+name = "template-file"
+assertion = "template-template-file"
+
+[[coverage]]
+id = "template-globals-json"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--globals-json"]
+target = "parameter"
+job = "template"
+name = "globals-json"
+assertion = "template-globals-json"
+
+[[coverage]]
+id = "template-files"
+source_id = "qsv-help"
+kind = "operation"
+source = "template"
+flags = ["--outfilename"]
+target = "result"
+job = "template-files"
+
+[[coverage]]
+id = "template-files-template"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--outfilename", "--template"]
+target = "parameter"
+job = "template-files"
+name = "template"
+assertion = "template-files-template"
+
+[[coverage]]
+id = "template-files-template-file"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--outfilename", "--template-file"]
+target = "parameter"
+job = "template-files"
+name = "template-file"
+assertion = "template-files-template-file"
+
+[[coverage]]
+id = "template-files-globals-json"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--outfilename", "--globals-json"]
+target = "parameter"
+job = "template-files"
+name = "globals-json"
+assertion = "template-files-globals-json"
+
+[[coverage]]
+id = "template-files-outfilename"
+source_id = "qsv-help"
+kind = "flag"
+source = "template"
+flags = ["--outfilename", "--outfilename"]
+target = "parameter"
+job = "template-files"
+name = "outfilename"
+assertion = "template-files-outfilename"
+
+[[coverage]]
+id = "pivotp"
+source_id = "qsv-help"
+kind = "operation"
+source = "pivotp"
+flags = []
+target = "result"
+job = "pivotp"
+
+[[coverage]]
+id = "pivotp-index"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--index"]
+target = "parameter"
+job = "pivotp"
+name = "index"
+assertion = "pivotp-index"
+
+[[coverage]]
+id = "pivotp-values"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--values"]
+target = "parameter"
+job = "pivotp"
+name = "values"
+assertion = "pivotp-values"
+
+[[coverage]]
+id = "pivotp-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--agg"]
+target = "parameter"
+job = "pivotp"
+name = "agg"
+assertion = "pivotp-agg"
+
+[[coverage]]
+id = "pivotp-sort-columns"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--sort-columns"]
+target = "parameter"
+job = "pivotp"
+name = "sort-columns"
+assertion = "pivotp-sort-columns"
+
+[[coverage]]
+id = "pivotp-grand-total"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--grand-total"]
+target = "parameter"
+job = "pivotp"
+name = "grand-total"
+assertion = "pivotp-grand-total"
+
+[[coverage]]
+id = "pivotp-subtotal"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--subtotal"]
+target = "parameter"
+job = "pivotp"
+name = "subtotal"
+assertion = "pivotp-subtotal"
+
+[[coverage]]
+id = "pivotp-total-label"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--total-label"]
+target = "parameter"
+job = "pivotp"
+name = "total-label"
+assertion = "pivotp-total-label"
+
+[[coverage]]
+id = "pivotp-group"
+source_id = "qsv-help"
+kind = "operation"
+source = "pivotp"
+flags = ["--index", "--values"]
+target = "result"
+job = "pivotp-group"
+
+[[coverage]]
+id = "pivotp-group-index"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--index", "--values", "--index"]
+target = "parameter"
+job = "pivotp-group"
+name = "index"
+assertion = "pivotp-group-index"
+
+[[coverage]]
+id = "pivotp-group-values"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--index", "--values", "--values"]
+target = "parameter"
+job = "pivotp-group"
+name = "values"
+assertion = "pivotp-group-values"
+
+[[coverage]]
+id = "pivotp-group-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--index", "--values", "--agg"]
+target = "parameter"
+job = "pivotp-group"
+name = "agg"
+assertion = "pivotp-group-agg"
+
+[[coverage]]
+id = "pivotp-group-grand-total"
+source_id = "qsv-help"
+kind = "flag"
+source = "pivotp"
+flags = ["--index", "--values", "--grand-total"]
+target = "parameter"
+job = "pivotp-group"
+name = "grand-total"
+assertion = "pivotp-group-grand-total"
+
+[[coverage]]
+id = "timebucketp"
+source_id = "qsv-help"
+kind = "operation"
+source = "timebucketp"
+flags = []
+target = "result"
+job = "timebucketp"
+
+[[coverage]]
+id = "timebucketp-index"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--index"]
+target = "parameter"
+job = "timebucketp"
+name = "index"
+assertion = "timebucketp-index"
+
+[[coverage]]
+id = "timebucketp-every"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--every"]
+target = "parameter"
+job = "timebucketp"
+name = "every"
+assertion = "timebucketp-every"
+
+[[coverage]]
+id = "timebucketp-period"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--period"]
+target = "parameter"
+job = "timebucketp"
+name = "period"
+assertion = "timebucketp-period"
+
+[[coverage]]
+id = "timebucketp-offset"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--offset"]
+target = "parameter"
+job = "timebucketp"
+name = "offset"
+assertion = "timebucketp-offset"
+
+[[coverage]]
+id = "timebucketp-by"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--by"]
+target = "parameter"
+job = "timebucketp"
+name = "by"
+assertion = "timebucketp-by"
+
+[[coverage]]
+id = "timebucketp-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--agg"]
+target = "parameter"
+job = "timebucketp"
+name = "agg"
+assertion = "timebucketp-agg"
+
+[[coverage]]
+id = "timebucketp-label"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--label"]
+target = "parameter"
+job = "timebucketp"
+name = "label"
+assertion = "timebucketp-label"
+
+[[coverage]]
+id = "timebucketp-closed"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--closed"]
+target = "parameter"
+job = "timebucketp"
+name = "closed"
+assertion = "timebucketp-closed"
+
+[[coverage]]
+id = "timebucketp-fill-gaps"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--fill-gaps"]
+target = "parameter"
+job = "timebucketp"
+name = "fill-gaps"
+assertion = "timebucketp-fill-gaps"
+
+[[coverage]]
+id = "timebucketp-boundaries"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--boundaries"]
+target = "parameter"
+job = "timebucketp"
+name = "boundaries"
+assertion = "timebucketp-boundaries"
+
+[[coverage]]
+id = "timebucketp-rolling"
+source_id = "qsv-help"
+kind = "operation"
+source = "timebucketp"
+flags = ["--rolling"]
+target = "result"
+job = "timebucketp-rolling"
+
+[[coverage]]
+id = "timebucketp-rolling-index"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--rolling", "--index"]
+target = "parameter"
+job = "timebucketp-rolling"
+name = "index"
+assertion = "timebucketp-rolling-index"
+
+[[coverage]]
+id = "timebucketp-rolling-period"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--rolling", "--period"]
+target = "parameter"
+job = "timebucketp-rolling"
+name = "period"
+assertion = "timebucketp-rolling-period"
+
+[[coverage]]
+id = "timebucketp-rolling-by"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--rolling", "--by"]
+target = "parameter"
+job = "timebucketp-rolling"
+name = "by"
+assertion = "timebucketp-rolling-by"
+
+[[coverage]]
+id = "timebucketp-rolling-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "timebucketp"
+flags = ["--rolling", "--agg"]
+target = "parameter"
+job = "timebucketp-rolling"
+name = "agg"
+assertion = "timebucketp-rolling-agg"
+
+[[coverage]]
+id = "excel"
+source_id = "qsv-help"
+kind = "operation"
+source = "excel"
+flags = []
+target = "result"
+job = "excel"
+
+[[coverage]]
+id = "excel-sheet"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--sheet"]
+target = "parameter"
+job = "excel"
+name = "sheet"
+assertion = "excel-sheet"
+
+[[coverage]]
+id = "excel-header-row"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--header-row"]
+target = "parameter"
+job = "excel"
+name = "header-row"
+assertion = "excel-header-row"
+
+[[coverage]]
+id = "excel-range"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--range"]
+target = "parameter"
+job = "excel"
+name = "range"
+assertion = "excel-range"
+
+[[coverage]]
+id = "excel-cell"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--cell"]
+target = "parameter"
+job = "excel"
+name = "cell"
+assertion = "excel-cell"
+
+[[coverage]]
+id = "excel-trim"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--trim"]
+target = "parameter"
+job = "excel"
+name = "trim"
+assertion = "excel-trim"
+
+[[coverage]]
+id = "excel-date-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "excel"
+flags = ["--date-format"]
+target = "parameter"
+job = "excel"
+name = "date-format"
+assertion = "excel-date-format"
+
+[[coverage]]
+id = "excel-sheets"
+source_id = "qsv-help"
+kind = "operation"
+source = "excel"
+flags = ["--metadata"]
+target = "result"
+job = "excel-sheets"
+
+[[coverage]]
+id = "geoconvert"
+source_id = "qsv-help"
+kind = "operation"
+source = "geoconvert"
+flags = []
+target = "result"
+job = "geoconvert"
+
+[[coverage]]
+id = "geoconvert-latitude"
+source_id = "qsv-help"
+kind = "flag"
+source = "geoconvert"
+flags = ["--latitude"]
+target = "parameter"
+job = "geoconvert"
+name = "latitude"
+assertion = "geoconvert-latitude"
+
+[[coverage]]
+id = "geoconvert-longitude"
+source_id = "qsv-help"
+kind = "flag"
+source = "geoconvert"
+flags = ["--longitude"]
+target = "parameter"
+job = "geoconvert"
+name = "longitude"
+assertion = "geoconvert-longitude"
+
+[[coverage]]
+id = "geoconvert-geometry"
+source_id = "qsv-help"
+kind = "flag"
+source = "geoconvert"
+flags = ["--geometry"]
+target = "parameter"
+job = "geoconvert"
+name = "geometry"
+assertion = "geoconvert-geometry"
+
+[[coverage]]
+id = "geoconvert-max-length"
+source_id = "qsv-help"
+kind = "flag"
+source = "geoconvert"
+flags = ["--max-length"]
+target = "parameter"
+job = "geoconvert"
+name = "max-length"
+assertion = "geoconvert-max-length"
+
+[[coverage]]
+id = "json"
+source_id = "qsv-help"
+kind = "operation"
+source = "json"
+flags = []
+target = "result"
+job = "json"
+
+[[coverage]]
+id = "json-jaq"
+source_id = "qsv-help"
+kind = "flag"
+source = "json"
+flags = ["--jaq"]
+target = "parameter"
+job = "json"
+name = "jaq"
+assertion = "json-jaq"
+
+[[coverage]]
+id = "json-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "json"
+flags = ["--select"]
+target = "parameter"
+job = "json"
+name = "select"
+assertion = "json-select"
+
+[[coverage]]
+id = "jsonl"
+source_id = "qsv-help"
+kind = "operation"
+source = "jsonl"
+flags = []
+target = "result"
+job = "jsonl"
+
+[[coverage]]
+id = "jsonl-ignore-errors"
+source_id = "qsv-help"
+kind = "flag"
+source = "jsonl"
+flags = ["--ignore-errors"]
+target = "parameter"
+job = "jsonl"
+name = "ignore-errors"
+assertion = "jsonl-ignore-errors"
+
+[[coverage]]
+id = "tojsonl"
+source_id = "qsv-help"
+kind = "operation"
+source = "tojsonl"
+flags = []
+target = "result"
+job = "tojsonl"
+
+[[coverage]]
+id = "tojsonl-trim"
+source_id = "qsv-help"
+kind = "flag"
+source = "tojsonl"
+flags = ["--trim"]
+target = "parameter"
+job = "tojsonl"
+name = "trim"
+assertion = "tojsonl-trim"
+
+[[coverage]]
+id = "tojsonl-no-boolean"
+source_id = "qsv-help"
+kind = "flag"
+source = "tojsonl"
+flags = ["--no-boolean"]
+target = "parameter"
+job = "tojsonl"
+name = "no-boolean"
+assertion = "tojsonl-no-boolean"
+
+[[coverage]]
+id = "readstat"
+source_id = "qsv-help"
+kind = "operation"
+source = "readstat"
+flags = []
+target = "result"
+job = "readstat"
+
+[[coverage]]
+id = "readstat-value-labels"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--value-labels"]
+target = "parameter"
+job = "readstat"
+name = "value-labels"
+assertion = "readstat-value-labels"
+
+[[coverage]]
+id = "readstat-compress-numeric"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--compress-numeric"]
+target = "parameter"
+job = "readstat"
+name = "compress-numeric"
+assertion = "readstat-compress-numeric"
+
+[[coverage]]
+id = "readstat-sentinels-as"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--sentinels-as"]
+target = "parameter"
+job = "readstat"
+name = "sentinels-as"
+assertion = "readstat-sentinels-as"
+
+[[coverage]]
+id = "readstat-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--select"]
+target = "parameter"
+job = "readstat"
+name = "select"
+assertion = "readstat-select"
+
+[[coverage]]
+id = "readstat-offset"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--offset"]
+target = "parameter"
+job = "readstat"
+name = "offset"
+assertion = "readstat-offset"
+
+[[coverage]]
+id = "readstat-limit"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--limit"]
+target = "parameter"
+job = "readstat"
+name = "limit"
+assertion = "readstat-limit"
+
+[[coverage]]
+id = "readstat-sample"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--sample"]
+target = "parameter"
+job = "readstat"
+name = "sample"
+assertion = "readstat-sample"
+
+[[coverage]]
+id = "readstat-seed"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--seed"]
+target = "parameter"
+job = "readstat"
+name = "seed"
+assertion = "readstat-seed"
+
+[[coverage]]
+id = "readstat-variables"
+source_id = "qsv-help"
+kind = "operation"
+source = "readstat"
+flags = ["--metadata"]
+target = "result"
+job = "readstat-variables"
+
+[[coverage]]
+id = "readstat-variables-select"
+source_id = "qsv-help"
+kind = "flag"
+source = "readstat"
+flags = ["--metadata", "--select"]
+target = "parameter"
+job = "readstat-variables"
+name = "select"
+assertion = "readstat-variables-select"
+
+[[coverage]]
+id = "writestat"
+source_id = "qsv-help"
+kind = "operation"
+source = "writestat"
+flags = []
+target = "result"
+job = "writestat"
+
+[[coverage]]
+id = "writestat-dictionary"
+source_id = "qsv-help"
+kind = "flag"
+source = "writestat"
+flags = ["--dictionary"]
+target = "parameter"
+job = "writestat"
+name = "dictionary"
+assertion = "writestat-dictionary"
+
+[[coverage]]
+id = "writestat-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "writestat"
+flags = ["--format"]
+target = "parameter"
+job = "writestat"
+name = "format"
+assertion = "writestat-format"
+
+[[coverage]]
+id = "writestat-compress"
+source_id = "qsv-help"
+kind = "flag"
+source = "writestat"
+flags = ["--compress"]
+target = "parameter"
+job = "writestat"
+name = "compress"
+assertion = "writestat-compress"
+
+[[coverage]]
+id = "writestat-lossy"
+source_id = "qsv-help"
+kind = "flag"
+source = "writestat"
+flags = ["--lossy"]
+target = "parameter"
+job = "writestat"
+name = "lossy"
+assertion = "writestat-lossy"
+
+[[coverage]]
+id = "snappy-compress"
+source_id = "qsv-help"
+kind = "operation"
+source = "snappy compress"
+flags = []
+target = "result"
+job = "snappy-compress"
+
+[[coverage]]
+id = "snappy-decompress"
+source_id = "qsv-help"
+kind = "operation"
+source = "snappy decompress"
+flags = []
+target = "result"
+job = "snappy-decompress"
+
+[[coverage]]
+id = "snappy-check"
+source_id = "qsv-help"
+kind = "operation"
+source = "snappy check"
+flags = []
+target = "result"
+job = "snappy-check"
+
+[[coverage]]
+id = "snappy-validate"
+source_id = "qsv-help"
+kind = "operation"
+source = "snappy validate"
+flags = []
+target = "result"
+job = "snappy-validate"
+
+[[coverage]]
+id = "to-parquet"
+source_id = "qsv-help"
+kind = "operation"
+source = "to parquet"
+flags = []
+target = "result"
+job = "to-parquet"
+
+[[coverage]]
+id = "to-parquet-compression"
+source_id = "qsv-help"
+kind = "flag"
+source = "to parquet"
+flags = ["--compression"]
+target = "parameter"
+job = "to-parquet"
+name = "compression"
+assertion = "to-parquet-compression"
+
+[[coverage]]
+id = "to-parquet-compress-level"
+source_id = "qsv-help"
+kind = "flag"
+source = "to parquet"
+flags = ["--compress-level"]
+target = "parameter"
+job = "to-parquet"
+name = "compress-level"
+assertion = "to-parquet-compress-level"
+
+[[coverage]]
+id = "to-parquet-try-parse-dates"
+source_id = "qsv-help"
+kind = "flag"
+source = "to parquet"
+flags = ["--try-parse-dates"]
+target = "parameter"
+job = "to-parquet"
+name = "try-parse-dates"
+assertion = "to-parquet-try-parse-dates"
+
+[[coverage]]
+id = "to-parquet-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to parquet"
+flags = ["--all-strings"]
+target = "parameter"
+job = "to-parquet"
+name = "all-strings"
+assertion = "to-parquet-all-strings"
+
+[[coverage]]
+id = "to-xlsx"
+source_id = "qsv-help"
+kind = "operation"
+source = "to xlsx"
+flags = []
+target = "result"
+job = "to-xlsx"
+
+[[coverage]]
+id = "to-xlsx-table"
+source_id = "qsv-help"
+kind = "flag"
+source = "to xlsx"
+flags = ["--table"]
+target = "parameter"
+job = "to-xlsx"
+name = "table"
+assertion = "to-xlsx-table"
+
+[[coverage]]
+id = "to-xlsx-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to xlsx"
+flags = ["--all-strings"]
+target = "parameter"
+job = "to-xlsx"
+name = "all-strings"
+assertion = "to-xlsx-all-strings"
+
+[[coverage]]
+id = "to-ods"
+source_id = "qsv-help"
+kind = "operation"
+source = "to ods"
+flags = []
+target = "result"
+job = "to-ods"
+
+[[coverage]]
+id = "to-ods-table"
+source_id = "qsv-help"
+kind = "flag"
+source = "to ods"
+flags = ["--table"]
+target = "parameter"
+job = "to-ods"
+name = "table"
+assertion = "to-ods-table"
+
+[[coverage]]
+id = "to-ods-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to ods"
+flags = ["--all-strings"]
+target = "parameter"
+job = "to-ods"
+name = "all-strings"
+assertion = "to-ods-all-strings"
+
+[[coverage]]
+id = "to-sqlite"
+source_id = "qsv-help"
+kind = "operation"
+source = "to sqlite"
+flags = []
+target = "result"
+job = "to-sqlite"
+
+[[coverage]]
+id = "to-sqlite-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to sqlite"
+flags = ["--all-strings"]
+target = "parameter"
+job = "to-sqlite"
+name = "all-strings"
+assertion = "to-sqlite-all-strings"
+
+[[coverage]]
+id = "to-sqlitedump"
+source_id = "qsv-help"
+kind = "operation"
+source = "to sqlite"
+flags = ["--dump"]
+target = "result"
+job = "to-sqlitedump"
+
+[[coverage]]
+id = "to-sqlitedump-table"
+source_id = "qsv-help"
+kind = "flag"
+source = "to sqlite"
+flags = ["--dump", "--table"]
+target = "parameter"
+job = "to-sqlitedump"
+name = "table"
+assertion = "to-sqlitedump-table"
+
+[[coverage]]
+id = "to-sqlitedump-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to sqlite"
+flags = ["--dump", "--all-strings"]
+target = "parameter"
+job = "to-sqlitedump"
+name = "all-strings"
+assertion = "to-sqlitedump-all-strings"
+
+[[coverage]]
+id = "to-postgresdump"
+source_id = "qsv-help"
+kind = "operation"
+source = "to postgres"
+flags = ["--dump"]
+target = "result"
+job = "to-postgresdump"
+
+[[coverage]]
+id = "to-postgresdump-table"
+source_id = "qsv-help"
+kind = "flag"
+source = "to postgres"
+flags = ["--dump", "--table"]
+target = "parameter"
+job = "to-postgresdump"
+name = "table"
+assertion = "to-postgresdump-table"
+
+[[coverage]]
+id = "to-postgresdump-all-strings"
+source_id = "qsv-help"
+kind = "flag"
+source = "to postgres"
+flags = ["--dump", "--all-strings"]
+target = "parameter"
+job = "to-postgresdump"
+name = "all-strings"
+assertion = "to-postgresdump-all-strings"
+
+[[coverage]]
+id = "to-postgresdump-schema"
+source_id = "qsv-help"
+kind = "flag"
+source = "to postgres"
+flags = ["--dump", "--schema"]
+target = "parameter"
+job = "to-postgresdump"
+name = "schema"
+assertion = "to-postgresdump-schema"
+
+[[coverage]]
+id = "to-datapackage"
+source_id = "qsv-help"
+kind = "operation"
+source = "to datapackage"
+flags = []
+target = "result"
+job = "to-datapackage"
+
+[[coverage]]
+id = "to-datapackage-stats"
+source_id = "qsv-help"
+kind = "flag"
+source = "to datapackage"
+flags = ["--stats"]
+target = "parameter"
+job = "to-datapackage"
+name = "stats"
+assertion = "to-datapackage-stats"
+
+[[coverage]]
+id = "validate-csv"
+source_id = "qsv-help"
+kind = "operation"
+source = "validate"
+flags = ["--json"]
+target = "result"
+job = "validate-csv"
+
+[[coverage]]
+id = "validate-data"
+source_id = "qsv-help"
+kind = "operation"
+source = "validate"
+flags = []
+target = "result"
+job = "validate-data"
+
+[[coverage]]
+id = "validate-data-trim"
+source_id = "qsv-help"
+kind = "flag"
+source = "validate"
+flags = ["--trim"]
+target = "parameter"
+job = "validate-data"
+name = "trim"
+assertion = "validate-data-trim"
+
+[[coverage]]
+id = "validate-data-no-format-validation"
+source_id = "qsv-help"
+kind = "flag"
+source = "validate"
+flags = ["--no-format-validation"]
+target = "parameter"
+job = "validate-data"
+name = "no-format-validation"
+assertion = "validate-data-no-format-validation"
+
+[[coverage]]
+id = "validate-split"
+source_id = "qsv-help"
+kind = "operation"
+source = "validate"
+flags = ["--valid", "--invalid"]
+target = "result"
+job = "validate-split"
+
+[[coverage]]
+id = "validate-split-trim"
+source_id = "qsv-help"
+kind = "flag"
+source = "validate"
+flags = ["--valid", "--invalid", "--trim"]
+target = "parameter"
+job = "validate-split"
+name = "trim"
+assertion = "validate-split-trim"
+
+[[coverage]]
+id = "validate-schema"
+source_id = "qsv-help"
+kind = "operation"
+source = "validate schema"
+flags = []
+target = "result"
+job = "validate-schema"
+
+[[coverage]]
+id = "describegpt-prepare"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = ["--prepare-context"]
+target = "result"
+job = "describegpt-prepare"
+
+[[coverage]]
+id = "describegpt-prepare-dictionary"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--prepare-context", "--dictionary"]
+target = "parameter"
+job = "describegpt-prepare"
+name = "dictionary"
+assertion = "describegpt-prepare-dictionary"
+
+[[coverage]]
+id = "describegpt-prepare-description"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--prepare-context", "--description"]
+target = "parameter"
+job = "describegpt-prepare"
+name = "description"
+assertion = "describegpt-prepare-description"
+
+[[coverage]]
+id = "describegpt-prepare-tags"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--prepare-context", "--tags"]
+target = "parameter"
+job = "describegpt-prepare"
+name = "tags"
+assertion = "describegpt-prepare-tags"
+
+[[coverage]]
+id = "describegpt-prepare-num-tags"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--prepare-context", "--num-tags"]
+target = "parameter"
+job = "describegpt-prepare"
+name = "num-tags"
+assertion = "describegpt-prepare-num-tags"
+
+[[coverage]]
+id = "describegpt-prepare-language"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--prepare-context", "--language"]
+target = "parameter"
+job = "describegpt-prepare"
+name = "language"
+assertion = "describegpt-prepare-language"
+
+[[coverage]]
+id = "describegpt-process"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = ["--process-response"]
+target = "result"
+job = "describegpt-process"
+
+[[coverage]]
+id = "describegpt-process-dictionary"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--process-response", "--dictionary"]
+target = "parameter"
+job = "describegpt-process"
+name = "dictionary"
+assertion = "describegpt-process-dictionary"
+
+[[coverage]]
+id = "describegpt-process-description"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--process-response", "--description"]
+target = "parameter"
+job = "describegpt-process"
+name = "description"
+assertion = "describegpt-process-description"
+
+[[coverage]]
+id = "describegpt-process-tags"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--process-response", "--tags"]
+target = "parameter"
+job = "describegpt-process"
+name = "tags"
+assertion = "describegpt-process-tags"
+
+[[coverage]]
+id = "describegpt-process-format"
+source_id = "qsv-help"
+kind = "flag"
+source = "describegpt"
+flags = ["--process-response", "--format"]
+target = "parameter"
+job = "describegpt-process"
+name = "format"
+assertion = "describegpt-process-format"
+
+[[coverage]]
+id = "describegpt-flush"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = ["--flush-cache"]
+target = "result"
+job = "describegpt-flush"
+
+[[coverage]]
+id = "cache-add"
+source_id = "qsv-help"
+kind = "operation"
+source = "get"
+flags = ["--name"]
+target = "result"
+job = "cache-add"
+
+[[coverage]]
+id = "cache-add-ttl"
+source_id = "qsv-help"
+kind = "flag"
+source = "get"
+flags = ["--name", "--ttl"]
+target = "parameter"
+job = "cache-add"
+name = "ttl"
+assertion = "cache-add-ttl"
+
+[[coverage]]
+id = "cache-add-refresh"
+source_id = "qsv-help"
+kind = "flag"
+source = "get"
+flags = ["--name", "--refresh"]
+target = "parameter"
+job = "cache-add"
+name = "refresh"
+assertion = "cache-add-refresh"
+
+[[coverage]]
+id = "cache-add-compress"
+source_id = "qsv-help"
+kind = "flag"
+source = "get"
+flags = ["--name", "--compress"]
+target = "parameter"
+job = "cache-add"
+name = "compress"
+assertion = "cache-add-compress"
+
+[[coverage]]
+id = "cache-list"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-list"
+flags = ["--json"]
+target = "result"
+job = "cache-list"
+
+[[coverage]]
+id = "cache-list-verify"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-list"
+flags = ["--json", "--verify"]
+target = "parameter"
+job = "cache-list"
+name = "verify"
+assertion = "cache-list-verify"
+
+[[coverage]]
+id = "cache-list-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-list"
+flags = ["--json", "<source>"]
+target = "parameter"
+job = "cache-list"
+name = "source"
+assertion = "cache-list-source"
+
+[[coverage]]
+id = "cache-list-name"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-list"
+flags = ["--json", "--name"]
+target = "parameter"
+job = "cache-list"
+name = "name"
+assertion = "cache-list-name"
+
+[[coverage]]
+id = "cache-fetch"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-fetch"
+flags = []
+target = "result"
+job = "cache-fetch"
+
+[[coverage]]
+id = "cache-fetch-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-fetch"
+flags = ["<source>"]
+target = "parameter"
+job = "cache-fetch"
+name = "source"
+assertion = "cache-fetch-source"
+
+[[coverage]]
+id = "cache-clear"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-clear"
+flags = []
+target = "result"
+job = "cache-clear"
+
+[[coverage]]
+id = "cache-clear-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-clear"
+flags = ["<source>"]
+target = "parameter"
+job = "cache-clear"
+name = "source"
+assertion = "cache-clear-source"
+
+[[coverage]]
+id = "cache-clear-name"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-clear"
+flags = ["--name"]
+target = "parameter"
+job = "cache-clear"
+name = "name"
+assertion = "cache-clear-name"
+
+[[coverage]]
+id = "cache-prune"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-prune"
+flags = ["--older-than"]
+target = "result"
+job = "cache-prune"
+
+[[coverage]]
+id = "cache-prune-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-prune"
+flags = ["--older-than", "<source>"]
+target = "parameter"
+job = "cache-prune"
+name = "source"
+assertion = "cache-prune-source"
+
+[[coverage]]
+id = "cache-prune-name"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-prune"
+flags = ["--older-than", "--name"]
+target = "parameter"
+job = "cache-prune"
+name = "name"
+assertion = "cache-prune-name"
+
+[[coverage]]
+id = "cache-ttl"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-set-ttl"
+flags = ["--ttl"]
+target = "result"
+job = "cache-ttl"
+
+[[coverage]]
+id = "cache-ttl-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-set-ttl"
+flags = ["--ttl", "<source>"]
+target = "parameter"
+job = "cache-ttl"
+name = "source"
+assertion = "cache-ttl-source"
+
+[[coverage]]
+id = "cache-policy"
+source_id = "qsv-help"
+kind = "operation"
+source = "get cache-set-policy"
+flags = ["--refresh"]
+target = "result"
+job = "cache-policy"
+
+[[coverage]]
+id = "cache-policy-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "get cache-set-policy"
+flags = ["--refresh", "<source>"]
+target = "parameter"
+job = "cache-policy"
+name = "source"
+assertion = "cache-policy-source"
+
+[[coverage]]
+id = "geocache-info"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode cache-info"
+flags = []
+target = "result"
+job = "geocache-info"
+
+[[coverage]]
+id = "geocache-clear"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode cache-clear"
+flags = []
+target = "result"
+job = "geocache-clear"
+
+[[coverage]]
+id = "geocache-prune"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode cache-prune"
+flags = ["--older-than"]
+target = "result"
+job = "geocache-prune"
+
+[[coverage]]
+id = "viz-smart"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz smart"
+flags = []
+target = "result"
+job = "viz-smart"
+
+[[coverage]]
+id = "viz-smart-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz smart"
+flags = ["--title"]
+target = "parameter"
+job = "viz-smart"
+name = "title"
+assertion = "viz-smart-title"
+
+[[coverage]]
+id = "viz-smart-max-charts"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz smart"
+flags = ["--max-charts"]
+target = "parameter"
+job = "viz-smart"
+name = "max-charts"
+assertion = "viz-smart-max-charts"
+
+[[coverage]]
+id = "viz-smart-limit"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz smart"
+flags = ["--limit"]
+target = "parameter"
+job = "viz-smart"
+name = "limit"
+assertion = "viz-smart-limit"
+
+[[coverage]]
+id = "viz-smart-smarter"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz smart"
+flags = ["--smarter"]
+target = "parameter"
+job = "viz-smart"
+name = "smarter"
+assertion = "viz-smart-smarter"
+
+[[coverage]]
+id = "viz-smart-bivariate"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz smart"
+flags = ["--bivariate"]
+target = "parameter"
+job = "viz-smart"
+name = "bivariate"
+assertion = "viz-smart-bivariate"
+
+[[coverage]]
+id = "viz-bar"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz bar"
+flags = []
+target = "result"
+job = "viz-bar"
+
+[[coverage]]
+id = "viz-bar-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz bar"
+flags = ["--title"]
+target = "parameter"
+job = "viz-bar"
+name = "title"
+assertion = "viz-bar-title"
+
+[[coverage]]
+id = "viz-bar-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz bar"
+flags = ["--x"]
+target = "parameter"
+job = "viz-bar"
+name = "x"
+assertion = "viz-bar-x"
+
+[[coverage]]
+id = "viz-bar-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz bar"
+flags = ["--y"]
+target = "parameter"
+job = "viz-bar"
+name = "y"
+assertion = "viz-bar-y"
+
+[[coverage]]
+id = "viz-bar-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz bar"
+flags = ["--agg"]
+target = "parameter"
+job = "viz-bar"
+name = "agg"
+assertion = "viz-bar-agg"
+
+[[coverage]]
+id = "viz-bar-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz bar"
+flags = ["--series"]
+target = "parameter"
+job = "viz-bar"
+name = "series"
+assertion = "viz-bar-series"
+
+[[coverage]]
+id = "viz-line"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz line"
+flags = []
+target = "result"
+job = "viz-line"
+
+[[coverage]]
+id = "viz-line-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz line"
+flags = ["--title"]
+target = "parameter"
+job = "viz-line"
+name = "title"
+assertion = "viz-line-title"
+
+[[coverage]]
+id = "viz-line-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz line"
+flags = ["--x"]
+target = "parameter"
+job = "viz-line"
+name = "x"
+assertion = "viz-line-x"
+
+[[coverage]]
+id = "viz-line-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz line"
+flags = ["--y"]
+target = "parameter"
+job = "viz-line"
+name = "y"
+assertion = "viz-line-y"
+
+[[coverage]]
+id = "viz-line-agg"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz line"
+flags = ["--agg"]
+target = "parameter"
+job = "viz-line"
+name = "agg"
+assertion = "viz-line-agg"
+
+[[coverage]]
+id = "viz-line-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz line"
+flags = ["--series"]
+target = "parameter"
+job = "viz-line"
+name = "series"
+assertion = "viz-line-series"
+
+[[coverage]]
+id = "viz-scatter"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz scatter"
+flags = []
+target = "result"
+job = "viz-scatter"
+
+[[coverage]]
+id = "viz-scatter-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--title"]
+target = "parameter"
+job = "viz-scatter"
+name = "title"
+assertion = "viz-scatter-title"
+
+[[coverage]]
+id = "viz-scatter-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--x"]
+target = "parameter"
+job = "viz-scatter"
+name = "x"
+assertion = "viz-scatter-x"
+
+[[coverage]]
+id = "viz-scatter-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--y"]
+target = "parameter"
+job = "viz-scatter"
+name = "y"
+assertion = "viz-scatter-y"
+
+[[coverage]]
+id = "viz-scatter-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--series"]
+target = "parameter"
+job = "viz-scatter"
+name = "series"
+assertion = "viz-scatter-series"
+
+[[coverage]]
+id = "viz-scatter-color"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--color"]
+target = "parameter"
+job = "viz-scatter"
+name = "color"
+assertion = "viz-scatter-color"
+
+[[coverage]]
+id = "viz-scatter-size"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter"
+flags = ["--size"]
+target = "parameter"
+job = "viz-scatter"
+name = "size"
+assertion = "viz-scatter-size"
+
+[[coverage]]
+id = "viz-scatter3d"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz scatter3d"
+flags = []
+target = "result"
+job = "viz-scatter3d"
+
+[[coverage]]
+id = "viz-scatter3d-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter3d"
+flags = ["--title"]
+target = "parameter"
+job = "viz-scatter3d"
+name = "title"
+assertion = "viz-scatter3d-title"
+
+[[coverage]]
+id = "viz-scatter3d-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter3d"
+flags = ["--x"]
+target = "parameter"
+job = "viz-scatter3d"
+name = "x"
+assertion = "viz-scatter3d-x"
+
+[[coverage]]
+id = "viz-scatter3d-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter3d"
+flags = ["--y"]
+target = "parameter"
+job = "viz-scatter3d"
+name = "y"
+assertion = "viz-scatter3d-y"
+
+[[coverage]]
+id = "viz-scatter3d-z"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter3d"
+flags = ["--z"]
+target = "parameter"
+job = "viz-scatter3d"
+name = "z"
+assertion = "viz-scatter3d-z"
+
+[[coverage]]
+id = "viz-scatter3d-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz scatter3d"
+flags = ["--series"]
+target = "parameter"
+job = "viz-scatter3d"
+name = "series"
+assertion = "viz-scatter3d-series"
+
+[[coverage]]
+id = "viz-histogram"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz histogram"
+flags = []
+target = "result"
+job = "viz-histogram"
+
+[[coverage]]
+id = "viz-histogram-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz histogram"
+flags = ["--title"]
+target = "parameter"
+job = "viz-histogram"
+name = "title"
+assertion = "viz-histogram-title"
+
+[[coverage]]
+id = "viz-histogram-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz histogram"
+flags = ["--x"]
+target = "parameter"
+job = "viz-histogram"
+name = "x"
+assertion = "viz-histogram-x"
+
+[[coverage]]
+id = "viz-histogram-bins"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz histogram"
+flags = ["--bins"]
+target = "parameter"
+job = "viz-histogram"
+name = "bins"
+assertion = "viz-histogram-bins"
+
+[[coverage]]
+id = "viz-box"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz box"
+flags = []
+target = "result"
+job = "viz-box"
+
+[[coverage]]
+id = "viz-box-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz box"
+flags = ["--title"]
+target = "parameter"
+job = "viz-box"
+name = "title"
+assertion = "viz-box-title"
+
+[[coverage]]
+id = "viz-box-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz box"
+flags = ["--y"]
+target = "parameter"
+job = "viz-box"
+name = "y"
+assertion = "viz-box-y"
+
+[[coverage]]
+id = "viz-box-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz box"
+flags = ["--x"]
+target = "parameter"
+job = "viz-box"
+name = "x"
+assertion = "viz-box-x"
+
+[[coverage]]
+id = "viz-violin"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz violin"
+flags = []
+target = "result"
+job = "viz-violin"
+
+[[coverage]]
+id = "viz-violin-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz violin"
+flags = ["--title"]
+target = "parameter"
+job = "viz-violin"
+name = "title"
+assertion = "viz-violin-title"
+
+[[coverage]]
+id = "viz-violin-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz violin"
+flags = ["--y"]
+target = "parameter"
+job = "viz-violin"
+name = "y"
+assertion = "viz-violin-y"
+
+[[coverage]]
+id = "viz-violin-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz violin"
+flags = ["--x"]
+target = "parameter"
+job = "viz-violin"
+name = "x"
+assertion = "viz-violin-x"
+
+[[coverage]]
+id = "viz-pie"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz pie"
+flags = []
+target = "result"
+job = "viz-pie"
+
+[[coverage]]
+id = "viz-pie-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz pie"
+flags = ["--title"]
+target = "parameter"
+job = "viz-pie"
+name = "title"
+assertion = "viz-pie-title"
+
+[[coverage]]
+id = "viz-pie-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz pie"
+flags = ["--x"]
+target = "parameter"
+job = "viz-pie"
+name = "x"
+assertion = "viz-pie-x"
+
+[[coverage]]
+id = "viz-pie-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz pie"
+flags = ["--y"]
+target = "parameter"
+job = "viz-pie"
+name = "y"
+assertion = "viz-pie-y"
+
+[[coverage]]
+id = "viz-pie-donut"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz pie"
+flags = ["--donut"]
+target = "parameter"
+job = "viz-pie"
+name = "donut"
+assertion = "viz-pie-donut"
+
+[[coverage]]
+id = "viz-funnel"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz funnel"
+flags = []
+target = "result"
+job = "viz-funnel"
+
+[[coverage]]
+id = "viz-funnel-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz funnel"
+flags = ["--title"]
+target = "parameter"
+job = "viz-funnel"
+name = "title"
+assertion = "viz-funnel-title"
+
+[[coverage]]
+id = "viz-funnel-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz funnel"
+flags = ["--x"]
+target = "parameter"
+job = "viz-funnel"
+name = "x"
+assertion = "viz-funnel-x"
+
+[[coverage]]
+id = "viz-funnel-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz funnel"
+flags = ["--y"]
+target = "parameter"
+job = "viz-funnel"
+name = "y"
+assertion = "viz-funnel-y"
+
+[[coverage]]
+id = "viz-funnel-area"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz funnel"
+flags = ["--area"]
+target = "parameter"
+job = "viz-funnel"
+name = "area"
+assertion = "viz-funnel-area"
+
+[[coverage]]
+id = "viz-heatmap"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz heatmap"
+flags = []
+target = "result"
+job = "viz-heatmap"
+
+[[coverage]]
+id = "viz-heatmap-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz heatmap"
+flags = ["--title"]
+target = "parameter"
+job = "viz-heatmap"
+name = "title"
+assertion = "viz-heatmap-title"
+
+[[coverage]]
+id = "viz-heatmap-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz heatmap"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-heatmap"
+name = "cols"
+assertion = "viz-heatmap-cols"
+
+[[coverage]]
+id = "viz-heatmap-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz heatmap"
+flags = ["--x"]
+target = "parameter"
+job = "viz-heatmap"
+name = "x"
+assertion = "viz-heatmap-x"
+
+[[coverage]]
+id = "viz-heatmap-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz heatmap"
+flags = ["--y"]
+target = "parameter"
+job = "viz-heatmap"
+name = "y"
+assertion = "viz-heatmap-y"
+
+[[coverage]]
+id = "viz-heatmap-z"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz heatmap"
+flags = ["--z"]
+target = "parameter"
+job = "viz-heatmap"
+name = "z"
+assertion = "viz-heatmap-z"
+
+[[coverage]]
+id = "viz-contour"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz contour"
+flags = []
+target = "result"
+job = "viz-contour"
+
+[[coverage]]
+id = "viz-contour-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz contour"
+flags = ["--title"]
+target = "parameter"
+job = "viz-contour"
+name = "title"
+assertion = "viz-contour-title"
+
+[[coverage]]
+id = "viz-contour-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz contour"
+flags = ["--x"]
+target = "parameter"
+job = "viz-contour"
+name = "x"
+assertion = "viz-contour-x"
+
+[[coverage]]
+id = "viz-contour-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz contour"
+flags = ["--y"]
+target = "parameter"
+job = "viz-contour"
+name = "y"
+assertion = "viz-contour-y"
+
+[[coverage]]
+id = "viz-contour-bins"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz contour"
+flags = ["--bins"]
+target = "parameter"
+job = "viz-contour"
+name = "bins"
+assertion = "viz-contour-bins"
+
+[[coverage]]
+id = "viz-candlestick"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz candlestick"
+flags = []
+target = "result"
+job = "viz-candlestick"
+
+[[coverage]]
+id = "viz-candlestick-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--title"]
+target = "parameter"
+job = "viz-candlestick"
+name = "title"
+assertion = "viz-candlestick-title"
+
+[[coverage]]
+id = "viz-candlestick-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--x"]
+target = "parameter"
+job = "viz-candlestick"
+name = "x"
+assertion = "viz-candlestick-x"
+
+[[coverage]]
+id = "viz-candlestick-ohlc-open"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--ohlc-open"]
+target = "parameter"
+job = "viz-candlestick"
+name = "ohlc-open"
+assertion = "viz-candlestick-ohlc-open"
+
+[[coverage]]
+id = "viz-candlestick-high"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--high"]
+target = "parameter"
+job = "viz-candlestick"
+name = "high"
+assertion = "viz-candlestick-high"
+
+[[coverage]]
+id = "viz-candlestick-low"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--low"]
+target = "parameter"
+job = "viz-candlestick"
+name = "low"
+assertion = "viz-candlestick-low"
+
+[[coverage]]
+id = "viz-candlestick-close"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz candlestick"
+flags = ["--close"]
+target = "parameter"
+job = "viz-candlestick"
+name = "close"
+assertion = "viz-candlestick-close"
+
+[[coverage]]
+id = "viz-ohlc"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz ohlc"
+flags = []
+target = "result"
+job = "viz-ohlc"
+
+[[coverage]]
+id = "viz-ohlc-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--title"]
+target = "parameter"
+job = "viz-ohlc"
+name = "title"
+assertion = "viz-ohlc-title"
+
+[[coverage]]
+id = "viz-ohlc-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--x"]
+target = "parameter"
+job = "viz-ohlc"
+name = "x"
+assertion = "viz-ohlc-x"
+
+[[coverage]]
+id = "viz-ohlc-ohlc-open"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--ohlc-open"]
+target = "parameter"
+job = "viz-ohlc"
+name = "ohlc-open"
+assertion = "viz-ohlc-ohlc-open"
+
+[[coverage]]
+id = "viz-ohlc-high"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--high"]
+target = "parameter"
+job = "viz-ohlc"
+name = "high"
+assertion = "viz-ohlc-high"
+
+[[coverage]]
+id = "viz-ohlc-low"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--low"]
+target = "parameter"
+job = "viz-ohlc"
+name = "low"
+assertion = "viz-ohlc-low"
+
+[[coverage]]
+id = "viz-ohlc-close"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ohlc"
+flags = ["--close"]
+target = "parameter"
+job = "viz-ohlc"
+name = "close"
+assertion = "viz-ohlc-close"
+
+[[coverage]]
+id = "viz-sankey"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz sankey"
+flags = []
+target = "result"
+job = "viz-sankey"
+
+[[coverage]]
+id = "viz-sankey-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sankey"
+flags = ["--title"]
+target = "parameter"
+job = "viz-sankey"
+name = "title"
+assertion = "viz-sankey-title"
+
+[[coverage]]
+id = "viz-sankey-source"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sankey"
+flags = ["<source>"]
+target = "parameter"
+job = "viz-sankey"
+name = "source"
+assertion = "viz-sankey-source"
+
+[[coverage]]
+id = "viz-sankey-target"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sankey"
+flags = ["--target"]
+target = "parameter"
+job = "viz-sankey"
+name = "target"
+assertion = "viz-sankey-target"
+
+[[coverage]]
+id = "viz-sankey-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sankey"
+flags = ["--value"]
+target = "parameter"
+job = "viz-sankey"
+name = "value"
+assertion = "viz-sankey-value"
+
+[[coverage]]
+id = "viz-radar"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz radar"
+flags = []
+target = "result"
+job = "viz-radar"
+
+[[coverage]]
+id = "viz-radar-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz radar"
+flags = ["--title"]
+target = "parameter"
+job = "viz-radar"
+name = "title"
+assertion = "viz-radar-title"
+
+[[coverage]]
+id = "viz-radar-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz radar"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-radar"
+name = "cols"
+assertion = "viz-radar-cols"
+
+[[coverage]]
+id = "viz-radar-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz radar"
+flags = ["--series"]
+target = "parameter"
+job = "viz-radar"
+name = "series"
+assertion = "viz-radar-series"
+
+[[coverage]]
+id = "viz-barpolar"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz barpolar"
+flags = []
+target = "result"
+job = "viz-barpolar"
+
+[[coverage]]
+id = "viz-barpolar-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz barpolar"
+flags = ["--title"]
+target = "parameter"
+job = "viz-barpolar"
+name = "title"
+assertion = "viz-barpolar-title"
+
+[[coverage]]
+id = "viz-barpolar-x"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz barpolar"
+flags = ["--x"]
+target = "parameter"
+job = "viz-barpolar"
+name = "x"
+assertion = "viz-barpolar-x"
+
+[[coverage]]
+id = "viz-barpolar-y"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz barpolar"
+flags = ["--y"]
+target = "parameter"
+job = "viz-barpolar"
+name = "y"
+assertion = "viz-barpolar-y"
+
+[[coverage]]
+id = "viz-barpolar-degrees"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz barpolar"
+flags = ["--degrees"]
+target = "parameter"
+job = "viz-barpolar"
+name = "degrees"
+assertion = "viz-barpolar-degrees"
+
+[[coverage]]
+id = "viz-barpolar-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz barpolar"
+flags = ["--series"]
+target = "parameter"
+job = "viz-barpolar"
+name = "series"
+assertion = "viz-barpolar-series"
+
+[[coverage]]
+id = "viz-ternary"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz ternary"
+flags = []
+target = "result"
+job = "viz-ternary"
+
+[[coverage]]
+id = "viz-ternary-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ternary"
+flags = ["--title"]
+target = "parameter"
+job = "viz-ternary"
+name = "title"
+assertion = "viz-ternary-title"
+
+[[coverage]]
+id = "viz-ternary-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ternary"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-ternary"
+name = "cols"
+assertion = "viz-ternary-cols"
+
+[[coverage]]
+id = "viz-ternary-series"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz ternary"
+flags = ["--series"]
+target = "parameter"
+job = "viz-ternary"
+name = "series"
+assertion = "viz-ternary-series"
+
+[[coverage]]
+id = "viz-treemap"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz treemap"
+flags = []
+target = "result"
+job = "viz-treemap"
+
+[[coverage]]
+id = "viz-treemap-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz treemap"
+flags = ["--title"]
+target = "parameter"
+job = "viz-treemap"
+name = "title"
+assertion = "viz-treemap-title"
+
+[[coverage]]
+id = "viz-treemap-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz treemap"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-treemap"
+name = "cols"
+assertion = "viz-treemap-cols"
+
+[[coverage]]
+id = "viz-treemap-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz treemap"
+flags = ["--value"]
+target = "parameter"
+job = "viz-treemap"
+name = "value"
+assertion = "viz-treemap-value"
+
+[[coverage]]
+id = "viz-sunburst"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz sunburst"
+flags = []
+target = "result"
+job = "viz-sunburst"
+
+[[coverage]]
+id = "viz-sunburst-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sunburst"
+flags = ["--title"]
+target = "parameter"
+job = "viz-sunburst"
+name = "title"
+assertion = "viz-sunburst-title"
+
+[[coverage]]
+id = "viz-sunburst-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sunburst"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-sunburst"
+name = "cols"
+assertion = "viz-sunburst-cols"
+
+[[coverage]]
+id = "viz-sunburst-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz sunburst"
+flags = ["--value"]
+target = "parameter"
+job = "viz-sunburst"
+name = "value"
+assertion = "viz-sunburst-value"
+
+[[coverage]]
+id = "viz-icicle"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz icicle"
+flags = []
+target = "result"
+job = "viz-icicle"
+
+[[coverage]]
+id = "viz-icicle-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz icicle"
+flags = ["--title"]
+target = "parameter"
+job = "viz-icicle"
+name = "title"
+assertion = "viz-icicle-title"
+
+[[coverage]]
+id = "viz-icicle-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz icicle"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-icicle"
+name = "cols"
+assertion = "viz-icicle-cols"
+
+[[coverage]]
+id = "viz-icicle-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz icicle"
+flags = ["--value"]
+target = "parameter"
+job = "viz-icicle"
+name = "value"
+assertion = "viz-icicle-value"
+
+[[coverage]]
+id = "viz-splom"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz splom"
+flags = []
+target = "result"
+job = "viz-splom"
+
+[[coverage]]
+id = "viz-splom-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz splom"
+flags = ["--title"]
+target = "parameter"
+job = "viz-splom"
+name = "title"
+assertion = "viz-splom-title"
+
+[[coverage]]
+id = "viz-splom-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz splom"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-splom"
+name = "cols"
+assertion = "viz-splom-cols"
+
+[[coverage]]
+id = "viz-parcats"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz parcats"
+flags = []
+target = "result"
+job = "viz-parcats"
+
+[[coverage]]
+id = "viz-parcats-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz parcats"
+flags = ["--title"]
+target = "parameter"
+job = "viz-parcats"
+name = "title"
+assertion = "viz-parcats-title"
+
+[[coverage]]
+id = "viz-parcats-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz parcats"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-parcats"
+name = "cols"
+assertion = "viz-parcats-cols"
+
+[[coverage]]
+id = "viz-parcoords"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz parcoords"
+flags = []
+target = "result"
+job = "viz-parcoords"
+
+[[coverage]]
+id = "viz-parcoords-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz parcoords"
+flags = ["--title"]
+target = "parameter"
+job = "viz-parcoords"
+name = "title"
+assertion = "viz-parcoords-title"
+
+[[coverage]]
+id = "viz-parcoords-cols"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz parcoords"
+flags = ["--cols"]
+target = "parameter"
+job = "viz-parcoords"
+name = "cols"
+assertion = "viz-parcoords-cols"
+
+[[coverage]]
+id = "viz-parcoords-color"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz parcoords"
+flags = ["--color"]
+target = "parameter"
+job = "viz-parcoords"
+name = "color"
+assertion = "viz-parcoords-color"
+
+[[coverage]]
+id = "viz-map"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz map"
+flags = []
+target = "result"
+job = "viz-map"
+
+[[coverage]]
+id = "viz-map-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz map"
+flags = ["--title"]
+target = "parameter"
+job = "viz-map"
+name = "title"
+assertion = "viz-map-title"
+
+[[coverage]]
+id = "viz-map-lat"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz map"
+flags = ["--lat"]
+target = "parameter"
+job = "viz-map"
+name = "lat"
+assertion = "viz-map-lat"
+
+[[coverage]]
+id = "viz-map-lon"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz map"
+flags = ["--lon"]
+target = "parameter"
+job = "viz-map"
+name = "lon"
+assertion = "viz-map-lon"
+
+[[coverage]]
+id = "viz-map-density"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz map"
+flags = ["--density"]
+target = "parameter"
+job = "viz-map"
+name = "density"
+assertion = "viz-map-density"
+
+[[coverage]]
+id = "viz-map-color"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz map"
+flags = ["--color"]
+target = "parameter"
+job = "viz-map"
+name = "color"
+assertion = "viz-map-color"
+
+[[coverage]]
+id = "viz-geo"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz geo"
+flags = []
+target = "result"
+job = "viz-geo"
+
+[[coverage]]
+id = "viz-geo-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz geo"
+flags = ["--title"]
+target = "parameter"
+job = "viz-geo"
+name = "title"
+assertion = "viz-geo-title"
+
+[[coverage]]
+id = "viz-geo-lat"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz geo"
+flags = ["--lat"]
+target = "parameter"
+job = "viz-geo"
+name = "lat"
+assertion = "viz-geo-lat"
+
+[[coverage]]
+id = "viz-geo-lon"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz geo"
+flags = ["--lon"]
+target = "parameter"
+job = "viz-geo"
+name = "lon"
+assertion = "viz-geo-lon"
+
+[[coverage]]
+id = "viz-geo-projection"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz geo"
+flags = ["--projection"]
+target = "parameter"
+job = "viz-geo"
+name = "projection"
+assertion = "viz-geo-projection"
+
+[[coverage]]
+id = "viz-geo-color"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz geo"
+flags = ["--color"]
+target = "parameter"
+job = "viz-geo"
+name = "color"
+assertion = "viz-geo-color"
+
+[[coverage]]
+id = "viz-choropleth"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz choropleth"
+flags = []
+target = "result"
+job = "viz-choropleth"
+
+[[coverage]]
+id = "viz-choropleth-title"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz choropleth"
+flags = ["--title"]
+target = "parameter"
+job = "viz-choropleth"
+name = "title"
+assertion = "viz-choropleth-title"
+
+[[coverage]]
+id = "viz-choropleth-locations"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz choropleth"
+flags = ["--locations"]
+target = "parameter"
+job = "viz-choropleth"
+name = "locations"
+assertion = "viz-choropleth-locations"
+
+[[coverage]]
+id = "viz-choropleth-value"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz choropleth"
+flags = ["--value"]
+target = "parameter"
+job = "viz-choropleth"
+name = "value"
+assertion = "viz-choropleth-value"
+
+[[coverage]]
+id = "viz-choropleth-location-mode"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz choropleth"
+flags = ["--location-mode"]
+target = "parameter"
+job = "viz-choropleth"
+name = "location-mode"
+assertion = "viz-choropleth-location-mode"
+
+[[coverage]]
+id = "viz-choropleth-geojson"
+source_id = "qsv-help"
+kind = "flag"
+source = "viz choropleth"
+flags = ["--geojson"]
+target = "parameter"
+job = "viz-choropleth"
+name = "geojson"
+assertion = "viz-choropleth-geojson"
+
+[[coverage]]
+id = "viz-geokeys"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz choropleth"
+flags = ["--check-geojson-key", "--locations", "--geojson"]
+target = "result"
+job = "viz-geokeys"
+
+[[coverage]]
+id = "geocode-suggest"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode suggest"
+flags = []
+target = "exclusion"
+job = "geocode-suggest"
+
+[[coverage]]
+id = "geocode-suggestnow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode suggestnow"
+flags = []
+target = "exclusion"
+job = "geocode-suggestnow"
+
+[[coverage]]
+id = "geocode-reverse"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode reverse"
+flags = []
+target = "exclusion"
+job = "geocode-reverse"
+
+[[coverage]]
+id = "geocode-reversenow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode reversenow"
+flags = []
+target = "exclusion"
+job = "geocode-reversenow"
+
+[[coverage]]
+id = "geocode-countryinfo"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode countryinfo"
+flags = []
+target = "exclusion"
+job = "geocode-countryinfo"
+
+[[coverage]]
+id = "geocode-countryinfonow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode countryinfonow"
+flags = []
+target = "exclusion"
+job = "geocode-countryinfonow"
+
+[[coverage]]
+id = "geocode-iplookup"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode iplookup"
+flags = []
+target = "exclusion"
+job = "geocode-iplookup"
+
+[[coverage]]
+id = "geocode-iplookupnow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode iplookupnow"
+flags = []
+target = "exclusion"
+job = "geocode-iplookupnow"
+
+[[coverage]]
+id = "geocode-opencage"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode opencage"
+flags = []
+target = "exclusion"
+job = "geocode-opencage"
+
+[[coverage]]
+id = "geocode-opencagenow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode opencagenow"
+flags = []
+target = "exclusion"
+job = "geocode-opencagenow"
+
+[[coverage]]
+id = "geocode-geoclient"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode geoclient"
+flags = []
+target = "exclusion"
+job = "geocode-geoclient"
+
+[[coverage]]
+id = "geocode-geoclientnow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode geoclientnow"
+flags = []
+target = "exclusion"
+job = "geocode-geoclientnow"
+
+[[coverage]]
+id = "geocode-census"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode census"
+flags = []
+target = "exclusion"
+job = "geocode-census"
+
+[[coverage]]
+id = "geocode-censusnow"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode censusnow"
+flags = []
+target = "exclusion"
+job = "geocode-censusnow"
+
+[[coverage]]
+id = "geocode-index-load"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode index-load"
+flags = []
+target = "exclusion"
+job = "geocode-index-load"
+
+[[coverage]]
+id = "geocode-index-check"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode index-check"
+flags = []
+target = "exclusion"
+job = "geocode-index-check"
+
+[[coverage]]
+id = "geocode-index-update"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode index-update"
+flags = []
+target = "exclusion"
+job = "geocode-index-update"
+
+[[coverage]]
+id = "geocode-index-reset"
+source_id = "qsv-help"
+kind = "operation"
+source = "geocode index-reset"
+flags = []
+target = "exclusion"
+job = "geocode-index-reset"
+
+[[coverage]]
+id = "apply-summarize"
+source_id = "qsv-help"
+kind = "operation"
+source = "apply summarize"
+flags = []
+target = "exclusion"
+job = "apply-summarize"
+
+[[coverage]]
+id = "describegpt-infer"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = []
+target = "exclusion"
+job = "describegpt-infer"
+
+[[coverage]]
+id = "describegpt-forget"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = ["--forget"]
+target = "exclusion"
+job = "describegpt-forget"
+
+[[coverage]]
+id = "describegpt-redis-cache"
+source_id = "qsv-help"
+kind = "operation"
+source = "describegpt"
+flags = ["--redis-cache"]
+target = "exclusion"
+job = "describegpt-redis-cache"
+
+[[coverage]]
+id = "fetch"
+source_id = "qsv-help"
+kind = "operation"
+source = "fetch"
+flags = []
+target = "exclusion"
+job = "fetch"
+
+[[coverage]]
+id = "fetchpost"
+source_id = "qsv-help"
+kind = "operation"
+source = "fetchpost"
+flags = []
+target = "exclusion"
+job = "fetchpost"
+
+[[coverage]]
+id = "get-remote"
+source_id = "qsv-help"
+kind = "operation"
+source = "get https"
+flags = []
+target = "exclusion"
+job = "get-remote"
+
+[[coverage]]
+id = "to-postgres-server"
+source_id = "qsv-help"
+kind = "operation"
+source = "to postgres"
+flags = []
+target = "exclusion"
+job = "to-postgres-server"
+
+[[coverage]]
+id = "viz-image"
+source_id = "qsv-help"
+kind = "operation"
+source = "viz"
+flags = ["--output"]
+target = "exclusion"
+job = "viz-image"
+
+[[coverage]]
+id = "pro-lens"
+source_id = "qsv-help"
+kind = "operation"
+source = "pro lens"
+flags = []
+target = "exclusion"
+job = "pro-lens"
+
+[[coverage]]
+id = "pro-workflow"
+source_id = "qsv-help"
+kind = "operation"
+source = "pro workflow"
+flags = []
+target = "exclusion"
+job = "pro-workflow"
+
+[[coverage]]
+id = "log"
+source_id = "qsv-help"
+kind = "operation"
+source = "log"
+flags = []
+target = "exclusion"
+job = "log"
+
+[[coverage]]
+id = "show-help"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-help-command"
+source_id = "qsv-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "show-help-command"
+
+[[coverage]]
+id = "show-version"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "list-commands"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--list"]
+target = "exclusion"
+job = "list-commands"
+
+[[coverage]]
+id = "list-environment"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--envlist"]
+target = "exclusion"
+job = "list-environment"
+
+[[coverage]]
+id = "show-capabilities"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--capabilities"]
+target = "exclusion"
+job = "show-capabilities"
+
+[[coverage]]
+id = "update"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--update"]
+target = "exclusion"
+job = "update"
+
+[[coverage]]
+id = "update-now"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--updatenow"]
+target = "exclusion"
+job = "update-now"
+
+[[coverage]]
+id = "generate-help-md"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--generate-help-md"]
+target = "exclusion"
+job = "generate-help-md"
+
+[[coverage]]
+id = "export-tool-definitions"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--export-tool-definitions"]
+target = "exclusion"
+job = "export-tool-definitions"
+
+[[coverage]]
+id = "update-mcp-skills"
+source_id = "qsv-help"
+kind = "operation"
+source = "qsv"
+flags = ["--update-mcp-skills"]
+target = "exclusion"
+job = "update-mcp-skills"

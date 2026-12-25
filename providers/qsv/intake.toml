@@ -1,0 +1,131 @@
+# Intake record for qsv 30.0.0.
+# Facts come from the saved help and from offline experiments on /usr/bin/qsv.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the executable is qsv, its probe --version prints a first line that starts with 'qsv 30.0.0-jemalloc', and the local commands need no account."
+source = "sources/qsv-runs.txt"
+revision = "qsv 30.0.0"
+read = "qsv --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: qsv lists 77 commands. Several have subcommands, or flags that select another result. Each of these is one job here."
+source = "sources/qsv-help.txt"
+revision = "qsv 30.0.0"
+read = "qsv --help, and the Usage part of each command"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 on success, 2 for a usage error, 3 for a network error, and 1 for each other failure. The exit 1 also means an answer of no: unsorted for sortcheck, invalid for validate, a mismatch for blake3 --check, and not Snappy for snappy check and validate."
+source = "sources/qsv-runs.txt and sources/qsv-failures.txt"
+revision = "qsv 30.0.0"
+read = "The exit of each run"
+
+[[facts]]
+kind = "sourced"
+statement = "Stderr patterns: the error map of the client holds one text per failure, such as 'does not exist as a named header', 'csv error:', 'Polars error', and 'network error'."
+source = "sources/qsv-failures.txt"
+revision = "qsv 30.0.0"
+read = "The failing runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: qsv exits 0 when excel does not find the sheet and reads the first one, when edit names a row out of range, and when dynfmt or calcconv name an unknown column and read the first one. It also exits 0 when calcconv writes 'ERROR:' texts in cells. The client checks each case itself and refuses it."
+source = "sources/qsv-runs.txt and sources/qsv-failures.txt"
+revision = "qsv 30.0.0"
+read = "excel --sheet nope, edit row 99, and the runs of apply dynfmt and apply calcconv"
+
+[[facts]]
+kind = "sourced"
+statement = "Side files: stats, frequency, sqlp, schema, and other commands write caches beside the input, also through a symbolic link. The client gives qsv a private copy of each input, so the folder of the user stays unchanged."
+source = "sources/qsv-runs.txt"
+revision = "qsv 30.0.0"
+read = "qsv stats d.csv, then ls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: headers, clean, blake3, snappy, and the GeoJSON key report print text for humans. The client parses each into typed values and answers RUNTIME when the form drifts."
+source = "sources/qsv-runs.txt"
+revision = "qsv 30.0.0"
+read = "The runs of clean, blake3 --check, and viz choropleth --check-geojson-key"
+
+[[facts]]
+kind = "sourced"
+statement = "Excluded by the human, checked on the tool: suggest, reverse, countryinfo, iplookup, and their now forms download the Geonames index first. index-update, index-reset, and index-load download it too, and a local index file exists only after such a download. index-check asks the Geonames website."
+source = "sources/qsv-failures.txt and sources/qsv-notes.txt"
+revision = "qsv 30.0.0"
+read = "The runs of geocode, and the text on index-* operations"
+
+[[facts]]
+kind = "sourced"
+statement = "Excluded by the human, checked on the tool: opencage, geoclient, census, fetch, fetchpost, get with a URL, to postgres without --dump, apply summarize, describegpt with a model, its Redis cache, and pro connect to a server. The image export of viz starts a WebDriver server."
+source = "sources/qsv-failures.txt and sources/qsv-help.txt"
+revision = "qsv 30.0.0"
+read = "The runs of each command, and the help of pro and fetchpost"
+
+[[facts]]
+kind = "sourced"
+statement = "describegpt --forget removes answers that only a run with a model server stores, and it asks that server for its models first. So it is excluded with the run itself. Its --prepare-context, --process-response, and --flush-cache need no server and stay selected."
+source = "sources/qsv-failures.txt and sources/qsv-help.txt"
+revision = "qsv 30.0.0"
+read = "describegpt d.csv --dictionary --forget, and the text of --forget"
+
+[[facts]]
+kind = "sourced"
+statement = "qsv log writes the audit trail of the MCP server of qsv. Its help says that it is not for general use, so it is upkeep of the tool."
+source = "sources/qsv-notes.txt"
+revision = "qsv 30.0.0"
+read = "qsv log --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Flags without an effect in this version: --left_by and --right_by of joinp --asof, and --unq-limit of frequency. The provider does not expose them."
+source = "sources/qsv-runs.txt"
+revision = "qsv 30.0.0"
+read = "The two runs of joinp --asof, and frequency --unq-limit 2"
+
+[[facts]]
+kind = "sourced"
+statement = "joinp --asof uses --tolerance only with the strategy nearest, and ignores it otherwise. The client refuses that combination."
+source = "sources/qsv-help.txt and sources/qsv-runs.txt"
+revision = "qsv 30.0.0"
+read = "--tolerance, and joinp --asof --tolerance 1"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, common flags: --output, --quiet, --jobs, --batch, --memcheck, and --progressbar are set by the provider or only tune speed. --delimiter is exposed in input and sniff alone, and --no-headers only where it changes the job. ncly qsv input turns any other file into standard CSV first."
+source = "sources/qsv-help.txt"
+revision = "qsv 30.0.0"
+read = "Common options of each command"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, other flags: regex size limits, sketches, caches, and flags that only repeat an exposed result in another format stay unexposed. So do side outputs such as --dupes-output, the tuning of viz smart, and the lookup, cloud, and email options. clean --recursive, validate --fail-fast, synthesize --no-relationships, and the dataset name of writestat have no effect that a flat test folder shows, so they stay unexposed too."
+source = "sources/qsv-help.txt"
+revision = "qsv 30.0.0"
+read = "The options of each command"
+
+[[facts]]
+kind = "inference"
+statement = "A Luau script, a template, or a JSON Schema can name a remote file. The client sets each proxy variable to a closed port and passes --offline to validate, so such a call fails instead of downloading."
+
+[[facts]]
+kind = "inference"
+statement = "The environment of the caller and a .env file can change any result through QSV_ variables. The client removes them all and sets QSV_DOTENV_PATH to <NONE>."
+
+[[facts]]
+kind = "inference"
+statement = "Gaps create-repeats, no-finish-check, late-job, prompt, rate-limit, out-of-credit, and partial-batch do not apply to local commands. For the gap self-update, qsv updates only on --update, and the client sets QSV_NO_UPDATE."
+
+[[experiments]]
+command = "qsv for each row of sources/qsv-runs.txt and sources/qsv-failures.txt"
+result = "The files hold each command, its exit, its stdout, and its stderr"
+
+[[experiments]]
+command = "qsv describegpt --prepare-context --dictionary d.csv, then find ~/.qsv-cache"
+result = "qsv ignores QSV_CACHE_DIR here and writes two database files in the home folder, so the client gives qsv a private HOME"
+
+[[experiments]]
+command = "qsv viz bar data.csv --x g --y x -o chart.html"
+result = "One HTML page with the plotly library and one JSON specification per chart. With QSV_VIZ_NO_COMPRESS the client reads each specification back"

@@ -1,0 +1,472 @@
+qsv 30.0.0 experiments that fail, that lie, or that need a server or a download. stdout and stderr are cut at 700 and 900 bytes. No network: each proxy variable names a closed port.
+$ qsv sort nope.csv
+exit 1
+stdout:
+
+stderr:
+io error: failed to open nope.csv: No such file or directory (os error 2)
+
+$ qsv sort d.csv --bogus
+exit 2
+stdout:
+
+stderr:
+Unknown flag: '--bogus'
+
+Usage:
+    qsv sort [options] [<input>]
+    qsv sort --help
+
+$ qsv sort d.csv --select nope
+exit 1
+stdout:
+
+stderr:
+Selector name 'nope' does not exist as a named header in the given CSV data.
+
+$ qsv select 9 d.csv
+exit 1
+stdout:
+
+stderr:
+Selector index 9 is out of bounds. Index must be >= 1 and <= 3.
+
+$ qsv sort broken.csv
+exit 1
+stdout:
+
+stderr:
+csv error: CSV error: record 2 (line: 3, byte: 8): found record with 1 fields, but the previous record has 2 fields
+
+$ qsv search ( d.csv
+exit 1
+stdout:
+
+stderr:
+Regex error: Syntax(
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+regex parse error:
+    (
+    ^
+error: unclosed group
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+)
+
+$ qsv search --not-one zzz d.csv
+exit 0
+stdout:
+id,name,n
+
+stderr:
+
+$ qsv apply operations bogus name d.csv
+exit 2
+stdout:
+
+stderr:
+usage error: Unknown 'bogus' operation
+
+$ qsv apply calcconv --formatstr {nope} + 1 --new-column k d.csv
+exit 0
+stdout:
+id,name,n,k
+3,cy,30,3
+1,al,10,1
+2,bo,20,2
+4,al,40,4
+
+stderr:
+
+$ qsv apply calcconv --formatstr {n} +* 1 --new-column k d.csv
+exit 0
+stdout:
+id,name,n,k
+3,cy,30,"ERROR: Parsing error: Unexpected token Operator(Multiply), expected paren or number"
+1,al,10,"ERROR: Parsing error: Unexpected token Operator(Multiply), expected paren or number"
+2,bo,20,"ERROR: Parsing error: Unexpected token Operator(Multiply), expected paren or number"
+4,al,40,"ERROR: Parsing error: Unexpected token Operator(Multiply), expected paren or number"
+
+stderr:
+
+$ qsv apply dynfmt --formatstr {nope} --new-column k d.csv
+exit 0
+stdout:
+id,name,n,k
+3,cy,30,3
+1,al,10,1
+2,bo,20,2
+4,al,40,4
+
+stderr:
+
+$ qsv edit d.csv name 99 x
+exit 0
+stdout:
+id,name,n
+3,cy,30
+1,al,10
+2,bo,20
+4,al,40
+
+stderr:
+Warning: row 99 not found; input passed through unchanged.
+
+$ qsv sqlp d.csv select * from nope
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from nope
+
+ERROR: Polars error: Attached { error: SQLInterface(ErrString("relation 'nope' was not found")), attachment: SqlLocation(SqlLocation { kind: Exact, start: SqlPosition { line: 1, column: 15 }, end: SqlPosition { line: 1, column: 19 }, line: "select * from nope" }) }
+
+$ qsv sqlp mix.csv --infer-len 1 select * from mix
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from mix
+
+ERROR: Polars error: ComputeError(ErrString("could not parse `x` as dtype `i64` at column 'v' (column number 1)\n\nThe current offset in the file is 4 bytes.\n\nYou might want to try:\n- increasing `infer_schema_length` (e.g. `infer_schema_length=10000`),\n- increasing `infer_schema_files` (e.g. `infer_schema_files=50`),\n- specifying correct dtype with the `schema_overrides` argument\n- setting `ignore_errors` to `True`,\n- adding `x` to the `null_values` list.\n\nOriginal error: ```invalid primitive value found during CSV parsing```"))
+
+$ qsv pivotp zz --index r --values v --agg sum piv.csv
+exit 1
+stdout:
+
+stderr:
+Polars error: Attached { error: Context { error: Context { error: ExprContext { error: ColumnNotFound(ErrString("unable to find column \"zz\"; valid columns: [\"r\", \"q\", \"g\", \"v\", \"w\"]")), expr: ErrString("col(\"zz\")") }, msg: ErrString("'select'") }, msg: ErrString("'unique'") }, attachment: ResolvedPlan { node: "'unique'", plan: "Csv SCAN [piv.csv]\nPROJECT */5 COLUMNS\nESTIMATED ROWS: 5" } }
+
+$ qsv joinp name d1.csv name k.csv --validate onetoone --left
+exit 1
+stdout:
+
+stderr:
+Polars error: ComputeError(ErrString("join keys did not fulfill 1:1 validation"))
+
+$ qsv luau map k foo( d.csv
+exit 1
+stdout:
+id,name,n,k
+
+stderr:
+syntax error: 3: Expected identifier when parsing expression, got <eof>
+
+$ qsv luau map k n / {} d.csv
+exit 1
+stdout:
+id,name,n,k
+3,cy,30,"<ERROR> _IDX: 1 error(1): RuntimeError(""src/cmd/luau.rs:1086:3: attempt to perform arithmetic (div) on string and table\nstack traceback:\n\t[C]: in ?\n\tsrc/cmd/luau.rs:1086:3: in function <src/cmd/luau.rs:1086:1>"")"
+1,al,10,"<ERROR> _IDX: 2 error(2): RuntimeError(""src/cmd/luau.rs:1086:3: attempt to perform arithmetic (div) on string and table\nstack traceback:\n\t[C]: in ?\n\tsrc/cmd/luau.rs:1086:3: in function <src/cmd/luau.rs:1086:1>"")"
+2,bo,20,"<ERROR> _IDX: 3 error(3): RuntimeError(""src/cmd/luau.rs:1086:3: attempt to perform arithmetic (div) on string and table\nstack traceback:\n\t[C]: in ?\n\tsrc/cmd/luau.rs:1086:3: in function <src/cmd/luau.rs:1086:1>"")"
+4
+stderr:
+Luau errors encountered: 4
+
+$ qsv foreach name false {} d.csv --dry-run=false
+exit 1
+stdout:
+
+stderr:
+foreach: row 1 command failed (exit 1)
+foreach: row 2 command failed (exit 1)
+foreach: row 3 command failed (exit 1)
+foreach: row 4 command failed (exit 1)
+foreach: one or more child commands exited with non-zero status
+
+$ qsv foreach name nope {} d.csv --dry-run=false
+exit 1
+stdout:
+
+stderr:
+io error: No such file or directory (os error 2)
+
+$ qsv template --template {{name d.csv
+exit 1
+stdout:
+
+stderr:
+syntax error: unexpected end of input, expected end of variable block (in template:1)
+
+$ qsv json bad.csv
+exit 1
+stdout:
+
+stderr:
+Failed to parse JSON from file: expected value at line 1 column 1
+
+$ qsv jsonl badl.jsonl
+exit 1
+stdout:
+a
+1
+
+stderr:
+Could not parse input line 2 as JSON
+Use `--ignore-errors` option to skip malformed input lines.
+Use `tojsonl` command to convert _to_ jsonl instead of _from_ jsonl.
+
+$ qsv snappy decompress d.csv
+exit 1
+stdout:
+
+stderr:
+io error: snappy: corrupt input (expected stream header but got unexpected chunk type byte 105)
+
+$ qsv excel d.csv
+exit 2
+stdout:
+
+stderr:
+usage error: "csv" not supported. The excel command only supports the following file formats - xls, xlsx, xlsm, xlsb and ods.
+
+$ qsv excel book.xlsx --range Z9:Z10
+exit 1
+stdout:
+
+stderr:
+Cannot retrieve range "Z9:Z10": larger than sheet
+
+$ qsv readstat d.csv
+exit 2
+stdout:
+
+stderr:
+usage error: Don't know how to read ".csv". qsv readstat handles .sas7bdat, .xpt/.xpt5/.xpt8, .dta, .sav/.zsav & .por files.
+
+$ qsv geoconvert d.csv csv geojson
+exit 1
+stdout:
+
+stderr:
+Please specify a geometry column with the --geometry option or longitude/latitude with the --latitude and --longitude options.
+
+$ qsv blake3 --check d.csv
+exit 1
+stdout:
+
+stderr:
+Invalid checksum line: id,name,n
+
+$ qsv get cache-fetch nope
+exit 1
+stdout:
+
+stderr:
+get: no cached entry named 'nope'
+
+$ qsv to sqlite x.db broken.csv
+exit 1
+stdout:
+
+stderr:
+Conversion error: DescribeError { source: CSVRead(Error(UnequalLengths { pos: Some(Position { byte: 8, line: 3, record: 2 }), expected_len: 2, len: 1 })) }
+
+$ qsv geocode suggestnow Paris
+exit 3
+stdout:
+
+stderr:
+network error: error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities15000)
+
+$ qsv geocode reversenow 1,2
+exit 3
+stdout:
+
+stderr:
+network error: error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities15000)
+
+$ qsv geocode countryinfonow US
+exit 3
+stdout:
+
+stderr:
+network error: error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities15000)
+
+$ qsv geocode iplookupnow 1.1.1.1
+exit 3
+stdout:
+
+stderr:
+network error: error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities15000)
+
+$ qsv geocode index-check
+exit 2
+stdout:
+
+stderr:
+Checking main Geonames website for updates...
+usage error: Alternate Geonames index file <folder>/home/cache/qsv-30.0.0-geocode-index.rkyv does not exist.
+
+$ qsv geocode index-update
+exit 2
+stdout:
+
+stderr:
+usage error: Alternate Geonames index file <folder>/home/cache/qsv-30.0.0-geocode-index.rkyv does not exist.
+
+$ qsv geocode index-reset
+exit 3
+stdout:
+
+stderr:
+Resetting Geonames index to default: <folder>/home/cache/qsv-30.0.0-geocode-index.rkyv...
+network error: error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities15000)
+
+$ qsv geocode index-load 1000
+exit 1
+stdout:
+
+stderr:
+Validating alternate Geonames index: 1000...
+Could not download the prebuilt cities1000 index for the qsv 30.0.0 release (error sending request for url (https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-geocode-index.rkyv.cities1000.sz)). If that release does not carry it, build it locally with `qsv geocode index-update --cities-url 1000`.
+
+$ qsv geocode index-load none.rkyv
+exit 2
+stdout:
+
+stderr:
+Validating alternate Geonames index: none.rkyv...
+usage error: Alternate Geonames index file none.rkyv does not exist.
+
+$ qsv geocode opencagenow x
+exit 2
+stdout:
+
+stderr:
+usage error: OpenCage geocoding requires an API key. Set it with --api-key or the QSV_OPENCAGE_API_KEY environment variable. Get a free key at https://opencagedata.com/users/sign_up
+
+$ qsv geocode geoclientnow x
+exit 2
+stdout:
+
+stderr:
+usage error: The public NYC Geoclient API requires a subscription key. Set it with --api-key or the QSV_GEOCLIENT_API_KEY environment variable. Get one free at https://api-portal.nyc.gov (subscribe to "Geoclient V2 User"), or point QSV_GEOCLIENT_API_URL at a self-hosted Geoclient.
+
+$ qsv geocode censusnow x
+exit 0
+stdout:
+Location
+x
+
+stderr:
+1 Census Geocoder lookup(s) failed after retries (network error, rate limit or server error), so those rows were left unchanged. Set QSV_LOG_LEVEL=warn to log each failure to the qsv log file.
+
+$ qsv apply summarize name -c s d.csv
+exit 3
+stdout:
+id,name,n,s
+
+stderr:
+network error: error sending request for url (http://localhost:1234/v1/chat/completions)
+
+$ qsv describegpt d.csv --all
+exit 3
+stdout:
+
+stderr:
+Calculating BLAKE3 hash of <folder>/d.csv...
+(elapsed: 67.16µs)
+Analyzing data...
+  Checking analysis cache...
+  Compiling Summary Statistics (options: '--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl')...
+  (elapsed: 0.27s)
+  Compiling Frequency Distribution (options: '--limit 10 --rank-strategy dense')...
+  (elapsed: 0.07s)
+  Headers retrieved (elapsed: 0.03s)
+Analyzed data. (elapsed: 0.40s)
+
+Interacting with LLM...
+network error: error sending request for url (http://localhost:1234/v1/models)
+
+$ qsv describegpt --redis-cache --flush-cache
+exit 1
+stdout:
+
+stderr:
+Cannot connect to Redis using "redis://127.0.0.1:6379/3": Connection refused (os error 111)
+
+$ qsv describegpt d.csv --dictionary --forget
+exit 0
+stdout:
+
+stderr:
+Calculating BLAKE3 hash of <folder>/d.csv...
+(elapsed: 62.47µs)
+Analyzing data...
+  Checking analysis cache...
+    Analysis disk cache hit!
+Analyzed data. (elapsed: 0.04s)
+--forget: could not look up the model `google/gemma-4-26b-a4b` at the LLM API (error sending request for url (http://localhost:1234/v1/models)); using the name as given. If the cached run used a short model name, pass the full one.
+No cached Dictionary answer found
+
+$ qsv fetch --url-template http://127.0.0.1:9/{id} one.csv
+exit 0
+stdout:
+{}
+
+stderr:
+0 records successfully fetched as JSONL. 1 errors.
+
+$ qsv fetchpost --help
+exit 0
+stdout:
+Fetchpost sends/fetches data to/from web services for every row using HTTP Post.
+As opposed to fetch, which uses HTTP Get.
+
+CSV data is posted using two methods:
+1. As an HTML Form using using the <column-list> argument
+   The columns are used to construct the HTML form data and posted to the server
+   as a URL-encoded form. (content-type: application/x-www-form-urlencoded)
+2. As a payload using a MiniJinja template with the --payload-tpl <file> option
+   The template file is used to construct the payload and posted to the server
+   as JSON by default (content-type: application/json), with automatic checking if the
+   rendered template is valid JSON.
+   The --content-type option can override
+stderr:
+
+$ qsv get https://example.com/d.csv
+exit 1
+stdout:
+
+stderr:
+get: request to https://example.com/d.csv failed: error sending request for url (https://example.com/d.csv)
+
+$ qsv to postgres postgres://u@127.0.0.1:1/x d.csv
+exit 1
+stdout:
+
+stderr:
+Conversion error: PostgresError { source: Error { kind: Connect, cause: Some(Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }) } }
+
+$ qsv viz bar big.csv --x g --y x -o c.svg
+exit 1
+stdout:
+
+stderr:
+Static image export failed: Failed to create StaticExporter: Failed to spawn new WebDriver on port 4444: WebDriver binary not available. Set WEBDRIVER_PATH environment variable or use the webdriver_download feature.
+
+qsv viz exports images through a headless Chrome/Chromium driven by chromedriver
+(Firefox is not supported in this build).
+
+  * install a chromedriver whose MAJOR version matches your installed Chrome
+      https://googlechromelabs.github.io/chrome-for-testing/
+      (Homebrew's chromedriver cask was disabled 2026-09-01)
+  * point WEBDRIVER_PATH at the chromedriver binary
+  * optionally set BROWSER_PATH to a non-default Chrome/Chromium
+
+$ qsv pro lens d.csv
+exit 0
+stdout:
+Cannot use the lens subcommand on a non-Windows device.
+
+stderr:
+
+$ qsv pro workflow d.csv
+exit 3
+stdout:
+
+stderr:
+network error: error sending request for url (http://localhost:14462/api/v1/workflow)
+

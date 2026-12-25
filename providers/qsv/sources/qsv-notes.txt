@@ -1,0 +1,1059 @@
+qsv 30.0.0: parts of the text above Usage in the help of a command.
+
+===== qsv joinp --help, before Usage
+Joins two sets of CSV data on the specified columns using the Polars engine.
+
+The default join operation is an 'inner' join. This corresponds to the
+intersection of rows on the keys specified.
+
+Unlike the join command, joinp can process files larger than RAM, is multithreaded,
+has join key validation, a maintain row order option, pre-join filtering, supports
+non-equi & asof joins and its output columns can be coalesced (no duplicate columns).
+
+Returns the shape of the join result (number of rows, number of columns) to stderr.
+
+For examples, see https://github.com/dathere/qsv/blob/master/tests/test_joinp.rs.
+See also https://github.com/dathere/qsv/wiki/Joins-and-Set-Ops#joinp
+
+
+
+===== qsv viz --help, before Usage
+Generate charts/maps from CSV data using the plotly charting library.
+
+Produces a self-contained, interactive HTML chart - the plotly.js runtime is embedded, so
+charts work offline. Tile basemaps (`viz map`, `viz choropleth --map`) are the exception:
+they fetch tiles over the network at view time. Titles and labels are plain text; LaTeX is
+not typeset. With a build that includes the `viz_static` feature, charts can also be exported
+as static PNG/SVG/PDF/JPEG/WebP. That needs Chrome/Chromium plus a matching chromedriver at
+runtime (Firefox is NOT supported). qsv looks for chromedriver in ~/.local/bin and on your
+PATH; set WEBDRIVER_PATH to the chromedriver binary to override, and BROWSER_PATH to point at
+a non-default Chrome/Chromium. The chromedriver MAJOR version must match your Chrome - get a
+matched pair at https://googlechromelabs.github.io/chrome-for-testing/
+
+Set QSV_VIZ_CDN to load plotly.js from its CDN (~1.9MB smaller, but the page then needs the
+network to be VIEWED). Set QSV_VIZ_NO_COMPRESS for plain-text HTML that works on pre-2023
+browsers and strict-CSP embeds. Progress is shown on stderr, auto-hidden when stderr is not a
+terminal, and disabled by setting QSV_PROGRESSBAR to a falsy value. For all of the above, see
+https://github.com/dathere/qsv/wiki/Visualization#output-and-file-size
+A `smart` HTML Data Schematic embeds a small qsv-clientd bridge (see --no-daemon-bridge):
+QSV_CLIENTD_PORT sets the daemon port it probes (default 14470), and QSV_VIZ_NO_DAEMON
+leaves it, and the input fingerprint, out.
+
+The output format is inferred from the --output file extension (.html is the default).
+Interactive HTML is written to stdout when --output is not given; image formats always
+require --output. Use --open to view the result in your default browser/viewer.
+
+Chart types (subcommands):
+    smart       Auto-dashboard (Data Schematic) - picks a chart per column from the
+                dataset's statistics & frequency distribution. No --x/--y needed.
+    bar         --x = category column, --y = value column.
+    line        --x = x column, --y = y column.
+    scatter     --x = x column, --y = y column.
+    scatter3d   --x, --y, --z = three numeric columns.
+    histogram   --x = numeric column to bin.
+    box         --y = value column, optional --x = group column.
+    violin      Box plot plus a KDE density curve revealing the distribution's shape
+                (modes, shoulders). Same inputs as box.
+    pie         --x = label column, optional --y = value column.
+    funnel      Stage-by-stage drop-off. --x = stage column, optional --y = value column
+                (counts stage occurrences when omitted). Stages keep the order they first
+                appear in the file, so the rows define the pipeline. --area draws it as a
+                funnel area instead: stacked sections sized by each stage's share.
+    heatmap     Correlation matrix of numeric columns (default; subset with --cols), or a
+                category x category pivot with --x/--y/--z.
+    contour     2D density contour of --x and --y, binned into a --bins x --bins grid.
+    candlestick Financial OHLC. --x = date column, plus --ohlc-open/--high/--low/--close.
+    ohlc        Financial OHLC bars (same inputs as candlestick).
+    sankey      Flow diagram. --source, --target, optional --value column.
+    radar       Polar/radar chart of numeric --cols, optional --series per trace.
+    barpolar    Polar bar chart (a wind rose): one bar per --x category around the
+                circle, clockwise from the top, as long as the --y total (rows are
+                counted when --y is omitted; see --agg). Compass points (N, NE, NNE...)
+                sit at their bearings on a full 8- or 16-point rose. Other categories
+                get evenly spaced slots in the order they first appear in the file
+                (numeric ones sort ascending); --degrees places numeric angles at their
+                true bearing instead. --series stacks one colored segment per value.
+    ternary     Ternary (triangle) plot of three parts of a whole: --cols names exactly
+                3 numeric columns (a, b, c), and each row is drawn at its shares
+                a/(a+b+c), b/(a+b+c) and c/(a+b+c). Optional --series, or --color/--size.
+                Rows with a blank, non-numeric or negative part, or parts summing to 0,
+                are skipped (and counted on stderr).
+                The first column's corner is the top, the second's bottom-left and the
+                third's bottom-right.
+    treemap     Part-to-whole hierarchy as nested tiles. --cols = 2+ dimension columns
+                (levels, outermost first), optional --value and --agg.
+    sunburst    Same inputs as treemap, as concentric rings. Better for deep hierarchies.
+    icicle      Same inputs as treemap, as level-aligned stacked bars. Good for deep,
+                wide hierarchies.
+    splom       Scatter-plot matrix: every pair of numeric --cols in a grid, with each
+                column's distribution on the diagonal (default: all numeric).
+    parcats     Parallel categories: ribbons showing how rows flow across the
+                categorical --cols (best with 3-4). Complements sankey, which takes
+                2 columns.
+    parcoords   Parallel coordinates: one line per row across the numeric --cols
+                (default: all numeric), with an optional numeric --color column.
+                The numeric twin of parcats. Drag along an axis to filter rows.
+    map         Point map (or --density heatmap) on MapLibre tile basemaps. Pick the
+                coordinate columns with the lat/lon options below.
+    geo         Point map on a projection basemap - coastlines/land/countries, no tiles
+                and no token. Same lat/lon options as `map`, plus --projection.
+    choropleth  Fill whole regions (countries, US states, or custom GeoJSON areas) by a
+                value. --locations names the region-code column, --value/--agg the
+                measure (row counts if omitted). Defaults to a token-free projection
+                basemap; --map switches to MapLibre tiles.
+
+`qsv viz smart` builds a DATA SCHEMATIC - a single, self-contained rendering of a dataset's
+schema and statistics in which every claim shown is checkable against the data it describes.
+The format is specified in docs/DATA_SCHEMATIC.md and is tool-neutral. A DETERMINISTIC half
+(statistics and heuristics - reproducible, offline, no tokens) picks the panels and scales the
+axes; a SEMANTIC half (an optional LLM-inferred Data Dictionary, see the dictionary option)
+supplies what the fields MEAN. Both halves show their work, and the dictionary is a
+hand-editable sidecar, so a Data Steward can correct anything the model proposed.
+
+It reuses qsv's stats and frequency caches (the first run computes & caches stats; later runs
+are fast) and auto-picks panels, so no --x/--y is needed:
+
+  Per-column panels flow in a grid below the overview rows (see --grid-cols):
+    continuous numeric -> violin or box plot; low-cardinality/boolean -> frequency bar;
+    confirmed-bimodal -> histogram (needs --smarter). ID-like (near-unique) and all-empty
+    columns are skipped and reported.
+
+  Overview panels each lead the Data Schematic on their own full-width row: a KPI "big
+  number" strip, a declared pipeline funnel or bridge, a correlation heatmap with a
+  drill-down scatter/contour/3D triple, a time-series line, a part-to-whole hierarchy, and
+  a geographic map plus region choropleth. Each is drawn only when the data supports it;
+  which panel is chosen, and why, is documented at
+  https://github.com/dathere/qsv/wiki/Visualization#smart-panels
+
+Examples:
+  # Data Schematic for a dataset, opened in the browser
+  qsv viz smart data.csv --open
+
+  # Data Schematic, at most 6 panels in a 3-column grid, top-5 categories per bar
+  qsv viz smart data.csv --max-charts 6 --grid-cols 3 --limit 5 -o dashboard.html
+
+  # Semantics-guided Data Schematic with a browsable Data Dictionary drawer
+  qsv viz smart data.csv --dictionary infer --dict-info -o dashboard.html
+
+  # Richer Data Schematic: extra distribution-shape stats plus pairwise associations
+  qsv viz smart data.csv --smarter --bivariate -o dashboard.html
+
+  # Aggregate (sum) sales by region into a titled bar chart, opened in the browser
+  qsv viz bar sales.csv --x region --y amount --agg sum --title "Sales by region" --open
+
+  # Chart piped CSV: pass - as the input (every chart type except smart)
+  qsv search -s region West sales.csv | qsv viz histogram --x amount - -o west.html
+
+  # Scatter plot with a separate series (trace) per category
+  qsv viz scatter data.csv --x age --y income --series gender -o scatter.html
+
+  # Bubble scatter: marker size by population, marker color by a numeric score
+  qsv viz scatter data.csv --x gdp --y life_exp --size population --color score -o bubble.html
+
+  # Gapminder bubble animation: one bubble per region moving over time
+  qsv viz scatter regions.csv --x
+
+===== qsv luau --help, before Usage
+Create multiple new computed columns, filter rows or compute aggregations by
+executing a Luau 0.748 script for every row (SEQUENTIAL MODE) or for
+specified rows (RANDOM ACCESS MODE) of a CSV file.
+
+Luau is not just another qsv command. It is qsv's Domain-Specific Language (DSL)
+for data-wrangling. 👑
+
+The executed Luau has 3 ways to reference row columns (as strings):
+  1. Directly by using column name (e.g. Amount), can be disabled with --no-globals
+  2. Indexing col variable by column name: col.Amount or col["Total Balance"]
+  3. Indexing col variable by column 1-based index: col[1], col[2], etc.
+     This is only available with the --colindex or --no-headers options.
+
+Of course, if your input has no headers, then 3. will be the only available
+option.
+
+For speed, a column's value is only handed to Luau when a script reads it.
+Scripts that could notice this (e.g. ones iterating col with pairs(), or using
+_G, getfenv, setfenv or require) get every column up front instead. Set the
+QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
+
+It has two subcommands:
+  map     - Create new columns by mapping the result of a Luau script for each row.
+  filter  - Filter rows by executing a Luau script for each row. Rows that return
+            true are kept, the rest are filtered out.
+
+Some examples:
+
+  Sum numeric columns 'a' and 'b' and call new column 'c'
+  $ qsv luau map c "a + b"
+  $ qsv luau map c "col.a + col['b']"
+  $ qsv luau map c --colindex "col[1] + col[2]"
+
+  There is some magic in the previous example as 'a' and 'b' are passed in
+  as strings (not numbers), but Luau still manages to add them up.
+  A more explicit way of doing it, is by using the tonumber() function.
+  See https://luau-lang.org/library for a list of built-in functions.
+  $ qsv luau map c "tonumber(a) + tonumber(b)"
+
+  Add running total column for Amount
+  $ qsv luau map Total "tot = (tot or 0) + Amount; return tot"
+
+  Or use the --begin and --end options to compute the running & grand totals
+  $ qsv luau map Total --begin "tot = 0; gtotal = 0" \
+        "tot = tot + Amount; gtotal = gtotal + tot; return tot" --end "return gtotal"
+
+  Add running total column for Amount when previous balance was 900
+  $ qsv luau map Total "tot = (tot or 900) + Amount; return tot"
+
+  Use the qsv_cumsum() helper function to compute the running total.
+  See https://github.com/dathere/qsv/wiki/Luau-Helper-Functions-Examples for more examples.
+
+  $ qsv luau map Total "qsv_cumsum(Amount)"
+
+  Convert Amount to always-positive AbsAmount and Type (debit/credit) columns
+  $ qsv luau map Type \
+        "if tonumber(Amount) < 0 then return 'debit' else return 'credit' end" | \
+    qsv luau map AbsAmount "math.abs(tonumber(Amount))"
+
+  Map multiple new columns in one pass
+  $ qsv luau map newcol1,newcol2,newcol3 "{cola + 1, colb + 2, colc + 3}"
+
+  Filter some rows based on numerical filtering
+  $ qsv luau filter "tonumber(a) > 45"
+  $ qsv luau filter "tonumber(a) >= tonumber(b)"
+
+PATTERN MATCHING WITH string.find AND OTHER STRING FUNCTIONS:
+  Lua/Luau string functions like string.find, string.match, string.gsub use 
+  PATTERN MATCHING by default, where certain characters have special meanings:
+    ( ) . % + - * ? [ ] ^ $
+
+  If you need to search for these characters literally, you have two options:
+
+  1. Escape special characters with % (percent sign):
+     $ qsv luau filter "string.find(Name, 'John %(Jr%)')"
+     $ qsv luau map dots "string.gsub(col.text, '%%.', '')"
+
+  2. Use plain text mode (4th parameter = true):
+     $ qsv luau filter "string.find(Name, 'John (Jr)', 1, true)"
+     $ qsv luau map match "string.find(col.text, 'Mr.', 1, true)"
+
+  Common gotchas:
+  - Parentheses in names like "Jane (Smith)" need escaping or plain mode
+  - Dots in email addresses, URLs, or decimal numbers
+  - Hyphens in phone numbers or dates
+
+  For more on Lua patterns: https://www.lua.org/manual/5.4/manual.html#6.4.1
+
+  Typing long scripts on the command line gets tiresome rather quickly. Use the
+  "file:" prefix or the ".lua/.luau" file extension to read non-trivial scripts
+  from the filesystem.
+
+  In the following example, both the BEGIN and END scripts have the lua/luau file
+  extension so they are read from the filesystem.  With the debitcredit.script file,
+  we use the "file:" prefix to read it from the filesystem.
+
+  $ qsv luau map Type -B init.lua file:debitcredit.script -E end.luau
+
+With "luau map", if the MAIN script is invalid for a row, "<ERROR>" followed by a
+detailed error message is returned for that row.
+With "luau filter", if the MAIN script is invalid for a row, that row is not filtered.
+
+If any row has an invalid result, or the END script fails, an exitcode of 1 is
+returned and an error count is logged.
+
+SPECIAL VARIABLES:
+  "_IDX" - a READ-only variable that is zero during the BEGIN script and
+       set to the current row number during the MAIN & END scripts.
+
+       It is primarily used in SEQUENTIAL MODE when the CSV has no index or you
+       wish to process the CSV sequentially.
+
+  "_INDEX" - a READ/WRITE variable that enables RANDOM ACCESS MODE when used in
+       a script. Using "_INDEX" in a script switches qsv to RANDOM ACCESS MODE
+       where setting it to a row number will change the current row to the
+       specified row number. It will only work, however, if the CSV has an index.
+
+       When using _INDEX, the MAIN script will keep looping and evaluate the row
+       specified by _INDEX until _INDEX is set to an invalid row number
+       (e.g. <= zero or to a value greater than _ROWCOUNT).
+
+       If the CSV has no index, qsv will abort with an error unless "qsv_autoindex()"
+       is called in the BEGIN script to create an index.
+
+  "_ROWCOUNT" - a READ-only variable which is zero during the BEGIN & MAIN scripts,
+       and set to the rowcount during the END script when the CSV has no index
+       (SEQUENTIAL MODE).
+
+       When using _INDEX and the CSV has an index, _ROWCOUNT will be set to the
+       rowcount of the CSV file, even from the BEGINning
+       (RANDOM ACCESS MODE).
+
+  "_LASTROW" - a READ-only variable that is set to the last row number of the CSV.
+       Like _INDEX, it will also trigger RANDOM ACCESS MODE if used in a script.
+
+       Similarly, if the CSV has no index, qsv will also abort with an error unless
+       "qsv_autoindex()" is called in the BEGIN script to create an index.
+
+For security and safety reasons as a purpose-built embeddable interpreter,
+Luau's standard library is relatively minimal (https://luau-lang.org/library).
+That's why qsv bundles & preloads LuaDate v2.2.1 as date manipulation is a common task.
+See https://tieske.github.io/date/ on how to use the LuaDate library.
+To use it, add 'date = require "./date"' to a script. qsv writes the library to
+date.lua in the current directory for the run, and deletes it afterwards.
+If a date.lua already exists there, it is used instead and left untouched.
+
+Additional libraries can be loaded using Luau's "require" function.
+See https://github.com/LewisJEllis/awesome-lua for a list of other libraries.
+
+With the judicious use of "require", the BEGIN script & special variables, one can
+create variables, tables, arrays & functions that can be used for complex aggregation
+operations in the END script.
+
+SCRIPT DEVELOPMENT TIPS:
+When developing Luau scripts, be sure to take advantage of the "qsv_log" function to
+debug your script. It will log messages at the level (INFO, WARN, ERROR, DEBUG, TRACE)
+specified by the QSV_LOG_LEVEL environment variable (see docs/Logging.md for details).
+
+At the DEBUG level, the log messages will be more verbose to facilitate debugging.
+It will also skip precompiling the MAIN script to bytecode so you can see more
+detailed error messages with line numbers.
+
+Bear in mind that qsv strips comments from Luau scripts before executing them.
+This is done so qsv doesn't falsely trigger on special variables mentioned in comments.
+When checking line numbers in DEBUG mode, be sure to refer to the comment-stripped
+scripts in the log file, not the original commented scripts.
+
+There are more Luau helper functions in addition to "qsv_log", notably the powerful
+"qsv_register_lookup" which allows you to "lookup" values against other
+CSVs on the filesystem, a URL, datHere's lookup repo or CKAN instances.
+
+Detailed descriptions of these helpers can be found in the "setup_helpers" section at
+the bottom of this file and on the Wiki (https://github.com/dathere/qsv/wiki)
+
+For more detailed examples, see https://github.com/dathere/qsv/blob/master/tests/test_luau.rs.
+See also https://github.com/dathere/qsv/wiki/Scripting-Luau-Python#luau
+
+
+
+===== qsv writestat --help, before Usage
+Write a CSV as an SPSS, Stata or SAS transport file.
+
+EXPERIMENTAL: the writers this command is built on are young. Check the files
+it writes in the package that will read them before relying on them, and please
+report anything that looks wrong.
+
+Output formats, chosen by the --output file's extension or by --format:
+    SPSS    .sav, .por
+    Stata   .dta
+    SAS     .xpt (transport version 8, or 5 with --format xpt5)
+Compressed SPSS .zsav files & SAS .sas7bdat datasets can't be written. SPSS
+portable .por files hold only plain printable ASCII text: a value with any
+other character, such as an accented letter or a line break, is an error.
+
+The variable metadata comes from a JSON Schema data dictionary (--dictionary).
+One written by 'qsv readstat --dictionary' brings a converted file back with its
+variable labels, value labels, missing values & display settings; one written
+by 'qsv describegpt --dictionary' gives its labels as variable labels. Without
+a dictionary, the column types are inferred from the CSV: numbers from its stats
+cache (created beside it if missing, so later runs are faster), and dates, times
+& true/false values as Polars recognises them. Set QSV_STATSCACHE_MODE to none
+to have Polars infer every type itself instead, reading the whole file on a
+single thread, which is much slower.
+
+The dictionary also says how readstat wrote the CSV, and that is undone: the
+values decoded by the option --value-labels go back to their codes, and the
+SPSS sentinels of --sentinels-as become declared missing values again, whether
+in <name>_null columns or embedded. A label that can't be turned back into one
+code - shared by two codes, reading as a number that isn't its code, or also
+an ordinary value - is an error: write the CSV again with readstat without
+the label.
+
+Metadata the output format can't hold is refused rather than dropped silently:
+value labels & missing values in SAS transport & SPSS portable files, missing
+values & file labels in Stata files, labels too long for SAS transport files,
+column names Stata would have to change, and so on. So are data it would lose,
+such as numbers beyond ±7.2e75 or, other than 0, closer to 0 than ±5.4e-79 in a
+SAS transport file, which it writes as missing (or, below ±2.2e-308, as 0).
+With --lossy, the file is written anyway, and a warning names everything left
+out. Display settings
+(measure, alignment, width & format) are written where the format has them and
+left out where it doesn't.
+
+  Convert an SPSS file to CSV & back, with its metadata:
+    qsv readstat --dictionary survey.schema.json survey.sav -o survey.csv
+    qsv writestat --dictionary survey.schema.json survey.csv -o survey2.sav
+
+  Write the same data as a Stata file:
+    qsv writestat --dictionary survey.schema.json survey.csv -o survey.dta
+
+  Write a CSV as a SAS transport file, inferring the types:
+    qsv writestat data.csv -o data.xpt
+
+For examples, see https://github.com/dathere/qsv/blob/master/tests/test_writestat.rs.
+
+
+
+===== qsv describegpt --help, before Usage
+Create a "neuro-symbolic" Data Dictionary and/or infer Description & Tags about a Dataset
+using an OpenAI API-compatible Large Language Model (LLM).
+
+It does this by compiling Summary Statistics & a Frequency Distribution of the Dataset,
+and then prompting the LLM with detailed, configurable, MiniJinja-templated prompts with
+these extended statistical context.
+
+The Data Dictionary is "neuro-symbolic" as it uses a hybrid approach. It's primarily populated
+deterministically using Summary Statistics & Frequency Distribution, and only the human-friendly
+Label and Description (plus Content Type when --infer-content-type is set) are populated by the
+"neural network" LLM using the same statistical context.
+
+CHAT MODE:
+You can also use the --prompt option to ask a natural language question about the Dataset.
+
+If the question can be answered by solely using the Dataset's Summary Statistics and
+Frequency Distribution data, the LLM will return the answer directly.
+
+CHAT SQL RETRIEVAL-AUGMENTED GENERATION (RAG) SUB-MODE:
+If the question cannot be answered using the Dataset's Summary Statistics & Frequency Distribution,
+it will first create a Data Dictionary and a small random sample (default: 100 rows) of the Dataset
+and provide it to the LLM as additional context to help it generate a SQL query that DETERMINISTICALLY
+answers the natural language question.
+
+Two SQL dialects are currently supported - DuckDB (highly recommended) & Polars. If the
+QSV_DUCKDB_PATH environment variable is set to the absolute path of the DuckDB binary,
+DuckDB will be used to answer the question. Otherwise, if the "polars" feature is enabled,
+Polars SQL will be used.
+
+If neither DuckDB nor Polars is available, the SQL query will be returned in a Markdown code block,
+along with the reasoning behind the query.
+
+Even in "SQL RAG" mode, though the SQL query is guaranteed to be deterministic, the query itself
+may not be correct. In the event of a SQL query execution failure, run the same --prompt with
+the --fresh option to request the LLM to generate a new SQL query.
+
+When using DuckDB, all loaded DuckDB extensions will be sent as additional context to the LLM to let
+it know what functions (even UDFs!) it can use in the SQL queries it generates. If you want a
+specific function or technique to be used in the SQL query, mention it in the prompt.
+
+SUPPORTED MODELS & LLM PROVIDERS:
+OpenAI's open-weights gpt-oss model (both 20b and 120b variants) was used during development &
+is recommended for most use cases.
+It was also tested with OpenAI, TogetherAI, OpenRouter and Google Gemini cloud providers.
+For Gemini, use the base URL "https://generativelanguage.googleapis.com/v1beta/openai".
+Local LLMs tested include Ollama, Jan and LM Studio.
+
+NOTE: LLMs are prone to inaccurate information being produced. Verify output results before using them.
+
+CACHING:
+As LLM inferencing takes time and can be expensive, describegpt caches the LLM inferencing results
+in a either a disk cache (default) or a Redis cache. It does so by calculating the BLAKE3 hash of the
+input file and using it as the primary cache key along with the prompt type, model and every flag that
+influences the rendered prompt (including prompt-file, context-file, language, tag-vocab, num-tags,
+enum-threshold, infer-content-type, sample-size, fewshot-examples, the QSV_DUCKDB_PATH toggle and the
+generated Data Dictionary), so changing any of them produces a fresh LLM call rather than stale cached output.
+
+The default disk cache is stored in the ~/.qsv-cache/describegpt directory with a default TTL of 28 days
+and cache hits NOT refreshing an existing cached value's TTL.
+Adjust the QSV_DISKCACHE_TTL_SECS & QSV_DISKCACHE_TTL_REFRESH env vars to change disk cache settings.
+A QSV_DISKCACHE_TTL_SECS of 0 disables time-based expiration (entries are cached indefinitely).
+
+Alternatively a Redis cache can be used instead of the disk cache. This is especially useful if you want
+to share the cache across the network with other users or computers.
+The Redis cache is stored in database 3 by default with a TTL of 28 days and cache hits NOT refreshing
+an existing cached value's TTL. Adjust the QSV_DG_REDIS_CONNSTR, QSV_REDIS_MAX_POOL_SIZE,
+QSV_REDIS_TTL_SECS & QSV_REDIS_TTL_REFRESH env vars to change Redis cache settings.
+A QSV_REDIS_TTL_SECS of 0 disables expiration (entries are cached indefinitely).
+
+Examples:
+
+  # Generate a Data Dictionary, Description & Tags of data.csv using the bundled defaults
+  # (a local LLM on http://localhost:1234/v1 running the google/gemma-4-26b-a4b model)
+  qsv describegpt data.csv --all
+
+  # Same, but against OpenAI's cloud API instead of a local LLM
+  # (replace <API_KEY> with your OpenAI API key)
+  qsv describegpt data.csv --base-url https://api.openai.com/v1 --api-key <API_KEY> --model openai/gpt-oss-20b --all
+
+  # Generate a Data Dictionary of data.csv using the DeepSeek R1:14b model on a local Ollama instance
+  qsv describegpt data.csv -u http://localhost:11434/v1 --model deepseek-r1:14b --dictionary
+
+  # Generate a Data Dictionary that also infers a semantic Content Type for each field
+  # (e.g. email, city, latitude) so the dictionary can later drive synthetic data generation
+  qsv describegpt data.csv --dictionary --infer-content-type
+
+  # Ask questions about the sample NYC 311 dataset using LM Studio with the default gemma-4-26b-a4b model.
+  # Questions that can be answered using the Summary Statistics & Frequency Distribution of the dataset.
+  qsv describegpt NYC_311.csv --prompt "What is the most common complaint?"
+
+  # Ask detailed natural language questions that require SQL queries and auto-invoke SQL RAG mode
+  # Generate a DuckDB SQL query to answer the question
+  QSV_DUCKDB_PATH=/path/to/duckdb \
+  qsv describegpt NYC_311.csv -p "What's the breakdown of complaint types by borough descending order?"
+  
+  # Prompt requires a natural language query. Convert query to SQL using the LLM and save results to
+  # a file with the --sql-results option.  If generated SQL query runs successfully,
+  # the file is "results.csv". Otherwise, it is "results.sql".
+  qsv describegpt NYC_311.csv -p "Aggregate complaint types by community board" --sql-results results
+
+  # Cache Dictionary, Description & Tags inference results using the Redis cache instead of the disk cache
+  qsv describegpt data.csv --all --redis-cache
+
+  # Get fresh Description & Tags inference results from the LLM and refresh disk cache entries for both
+  qsv describegpt data.csv --description --tags --fresh
+
+  # Get fresh inference results from the LLM and refresh the Redis cache entries for all three
+  qsv describegpt data.csv --all --redis-cache --fresh
+
+  # Forget a cached response for data.csv's data dictionary if it exists and then exit
+  qsv describegpt data.csv --dictionary --forget
+
+  # Flush/Remove ALL cached entries in the disk cache
+  qsv describegpt --flush-cache
+
+  # Flush/Remove ALL cached entries in the Redis cache
+  qsv describegpt --redis-cache --flush-cache
+
+  # Generate Data Dictionary but exclude ID columns from frequency analysis to reduce overhead
+  qsv describegpt data.csv --dictionary --freq-options "--select '!id,!uuid' --limit 20"
+
+  # Generate Data Dictionary, Description & Tags but reduce frequency context
+  # by showing only top 5 values per field
+  qsv describegpt data.csv --all --freq-options "--limit 5"
+
+  # Generate Description using weighted frequencies with ascending sort
+  qsv describegpt data.csv --description --freq-options "--limit 50 --asc --weight count_column"
+
+  # Generate a Data Dictionary, Description & Tags using a previously compiled stats CSV file and
+  # frequency CSV file instead of running the stats and frequency commands
+  qsv describegpt data.csv --all --stats-options "file:my_stats.csv" --freq-options "file:my_freq.csv"
+
+For more examples, see https://github.com/dathere/qsv/blob/master/tests/test_describegpt.rs.
+
+For more detailed info on how describegpt works and how to prepare a prompt file,
+see https://github.com/dathere/qsv/blob/master/docs/Describegpt.md and
+https://github.com/dathere/qsv/wiki/AI-and-Documentation#describegpt
+
+
+
+===== qsv geocode --help, before Usage
+Geocodes a location in CSV data using one of five geocoders:
+ * Geonames  - OFFLINE. Matches partial city names, WGS-84 coordinates and country codes
+               against a local, updatable index of Geonames cities, downloaded
+               automatically on first use. Multithreaded and cached.
+ * GeoIP2    - OFFLINE. Locates IP addresses and URLs using a local copy of the MaxMind
+               GeoLite2 City database, which you download manually.
+ * OpenCage  - ONLINE. Worldwide forward geocoding of free-form street addresses and
+               reverse geocoding of coordinates, using the OpenCage API. Requires an
+               OpenCage API key.
+ * Geoclient - ONLINE. Geocodes New York City addresses, BBLs, BINs, intersections and
+               places using NYC's Geoclient API, returning NYC-specific attributes such
+               as council districts and census tracts. Requires a free NYC API key.
+ * Census    - ONLINE. Geocodes US addresses and coordinates using the free, keyless US
+               Census Geocoder, returning Census geographies (state, county, tract,
+               block group and block GEOIDs, and more) for Census data enrichment.
+
+The major subcommands are:
+ * suggest      - (Geonames) given a partial city name, return the closest city.
+ * reverse      - (Geonames) given a WGS-84 coordinate, return the nearest city.
+ * countryinfo  - (Geonames) given an ISO 3166-1 alpha-2 country code, return the
+                  country's information.
+ * iplookup     - (GeoIP2) given an IP address or URL, return its city.
+ * opencage     - (OpenCage) forward or reverse geocode an address or coordinate.
+ * geoclient    - (Geoclient) geocode a New York City location.
+ * census       - (Census) geocode a US address or coordinate.
+ * index-*      - manage the local Geonames cities index.
+                  (index-check, index-update, index-load & index-reset)
+ * cache-*      - manage the persistent on-disk OpenCage, Geoclient and Census result
+                  caches.
+                  (cache-clear, cache-prune & cache-info)
+
+Each geocoding subcommand has a "now" variant - suggestnow, reversenow, countryinfonow,
+iplookupnow, opencagenow, geoclientnow and censusnow - that geocodes a single location
+given on the command line instead of a CSV column.
+
+### Geonames
+The suggest, reverse and countryinfo subcommands use a local Geonames cities index. Two
+prebuilt, English-only indexes, built from the Geonames Gazetteer cities files, are
+distributed on the qsv GitHub repo:
+
+ * cities15000 - cities with populations > 15,000 (about ~26k cities). The default.
+ * cities1000  - cities with populations > 1,000 (about ~140k cities). Resolves small
+                 towns the default omits, at ~4x the index size.
+
+The first time you run one of these subcommands, qsv downloads the default cities15000
+index and uses it going forward. To switch to cities1000, run `qsv geocode index-load 1000`.
+See https://download.geonames.org/export/dump/ for more information.
+Use the index-* operations (see "index-* operations" below) to update the index, rebuild it
+with other languages or more cities, or load another one.
+
+#### suggest
+Suggest a Geonames city based on a partial city name. It returns the closest Geonames
+city record based on the Jaro-Winkler distance between the partial city name and the
+Geonames city name.
+
+The geocoded information is formatted based on --formatstr, returning it in
+'%location' format (i.e. "(lat, long)") if not specified.
+
+Use the --new-column option if you want to keep the location column, e.g.
+
+Geocode file.csv city column and set the geocoded value to a new column named lat_long.
+
+  $ qsv geocode suggest city --new-column lat_long file.csv
+
+Limit suggestions to the US, Canada and Mexico.
+
+  $ qsv geocode suggest city --country us,ca,mx file.csv
+
+Limit suggestions to New York State and California, with matches in New York state
+having higher priority as its listed first.
+
+  $ qsv geocode suggest city --country us --admin1 "New York,US.CA" file.csv
+
+If we use admin1 codes, we can omit --country as it will be inferred from the admin1 code prefix.
+
+  $ qsv geocode suggest city --admin1 "US.NY,US.CA" file.csv
+
+Geocode file.csv city column with --formatstr=%state and set the
+geocoded value a new column named state.
+
+  $ qsv geocode suggest city --formatstr %state --new-column state file.csv
+
+Use dynamic formatting to create a custom format.
+
+  $ qsv geocode suggest city -f "{name}, {admin1}, {country} in {timezone}" file.csv
+
+Using French place names. You'll need to rebuild the index with the --languages option first
+
+  $ qsv geocode suggest city -f "{name}, {admin1}, {country} in {timezone}" -l fr file.csv
+
+#### suggestnow
+Accepts the same options as suggest, but does not require an input file.
+Its default format is more verbose - "{name}, {admin1} {country}: {latitude}, {longitude}"
+
+  $ qsv geocode suggestnow "New York"
+  $ qsv geocode suggestnow --country US -f %cityrecord "Paris"
+  $ qsv geocode suggestnow --admin1 "US.OH" "Athens"
+
+#### reverse
+Reverse geocode a WGS 84 coordinate to the nearest City. It returns the closest Geonames
+city record based on the Euclidean distance between the coordinate and the nearest city.
+It accepts "lat, long" or "(lat, long)" format.
+
+The geocoded information is formatted based on --formatstr, returning it in
+'%city-admin1' format if not specified, e.g.
+
+Reverse geocode file.csv LatLong column. Set the geocoded value to a new column named City.
+
+  $ qsv geocode reverse LatLong -c City file.csv
+
+Reverse geocode file.csv LatLong column and set the geocoded value to a new column
+named CityState, output to a file named file_with_citystate.csv.
+
+  $ qsv geocode reverse LatLong -c CityState file.csv -o file_with_citystate.csv
+
+The same as above, but get the timezone instead of the city and state.
+
+  $ qsv geocode reverse LatLong -f %timezone -c tz file.csv -o file_with_tz.csv
+
+#### reversenow
+Accepts the same options as reverse, but does not require an input file.
+
+  $ qsv geocode reversenow "40.71427, -74.00597"
+  $ qsv geocode reversenow --country US -f %cityrecord "40.71427, -74.00597"
+  $ qsv geocode reversenow "(39.32924, -82.10126)"
+
+#### countryinfo
+Returns the country information for the specified ISO-3166 2-letter country code.
+
+  $ qsv geocode countryinfo country_col data.csv
+  $ qsv geocode countryinfo --formatstr "%json" country_col data.csv
+  $ qsv geocode countryinfo -f "%continent" country_col data.csv
+  $ qsv geocode countryinfo -f "{country_name} ({fips}) in {continent}" country_col data.csv
+
+#### countryinfonow
+Accepts the same options as countryinfo, but does not require an input file.
+
+  $ qsv geocode countryinfonow US
+  $ qsv geocode countryinfonow --formatstr "%pretty-json" US
+  $ qsv geocode countryinfonow -f "%continent" US
+  $ qsv geocode countryinfonow -f "{country_name} ({fips}) in {continent}" US
+
+#### index-* operations
+Manage the local Geonames cities index used by the Geonames and GeoIP2 subcommands.
+
+It has four operations:
+ * check  - checks if the local Geonames index is up-to-date compared to the Geonames website.
+            returns the index file's metadata JSON to stdout.
+ * update - updates the local Geonames index with the latest changes from the Geonames website.
+            use this command judiciously as it downloads about ~200mb of data from Geonames
+            and rebuilds the index from scratch using the --languages option.
+            If you don't need a language other than English, use the index-load subcommand instead
+            as it's faster and will not download any data from Geonames.
+ * reset  - resets the local Geonames index to the default prebuilt, English-only Geonames cities
+            index (cities15000) - downloading it from the qsv GitHub repo for the current qsv version.
+ * load   - load a Geonames cities index from a file, making it the default index going forward.
+            If set to a published population floor (15000 or 1000), it will download that
+            prebuilt English-only Geonames index rkyv file from the qsv GitHub repo for the
+            current qsv version. cities1000 (~140k cities) resolves small towns the default
+            cities15000 (~26k) omits, at ~4x the index size.
+
+Update the Geonames cities index with the latest changes.
+
+  $ qsv geocode index-update
+
+Rebuild the index using the latest Geonames data w/ English, French, German & Spanish place names
+
+  $ qsv geocode index-update --languages en,fr,de,es
+
+Load an alternative Geonames cities index from a file, making it the default index going forward.
+
+  $ qsv geocode index-load my_geonames_index.rkyv
+
+### GeoIP2
+The iplookup subcommand locates an IP address - or the IP address a URL's host resolves
+to - using a local copy of the MaxMind GeoLite2 City database, then returns that city's
+record from the local Geonames cities index. It therefore supports the same --formatstr
+formats as the Geonames subcommands. If the IP address cannot be located, or its c
+
+===== qsv denull --help, before Usage
+Detect null sentinels - literal text like "NULL" or "N/A" standing in for a missing
+value - that stop a numeric column from being recognized as numeric.
+
+A cell holding the text "NULL" is a VALUE, not a null. `qsv stats` therefore types
+the whole column as String, its nullcount stays 0, and no quartiles are computed.
+Everything downstream degrades quietly: `viz smart` drops the column, `schema`
+declares it a string, and `describegpt` describes a category that isn't one.
+
+denull scans each column ONCE, with bounded memory, and partitions its values into
+those that parse as a finite number and those that don't. A column is CONFIRMED when
+every non-numeric value it holds is a known null sentinel and at least two distinct
+numeric values remain.
+
+A column is REJECTED - with the reason - when it cannot be promoted anyway: another
+value is not a sentinel ("OK"), its numbers carry leading zeros and are really codes
+("007"), or it buries the sentinel under more than --max-distinct other non-numeric
+values.
+
+Only columns worth acting on are listed: those holding a known sentinel, and those
+that are predominantly numeric, whose few odd values are candidates for a sentinel
+denull does not know yet - name them with --add-vocab. An ordinary categorical is
+not a near miss and is not reported; nor is a free-text column that merely happens
+to be unpromotable. Use --all-columns to see everything scanned.
+
+The scan is exhaustive, not sampled: a column is never confirmed on the strength of
+the values that happen to sort first. A genuine free-text column disqualifies itself
+as soon as it accumulates --max-distinct different non-numeric values, so memory
+stays flat. A 434 MB, 86-column file peaks at ~40 MB - the same as a type-inference
+pass, and ~19x less than an exhaustive frequency table of every distinct value.
+
+By default denull only REPORTS; it never rewrites your data. Pass --apply to
+rewrite it, blanking sentinels ONLY in the columns denull CONFIRMED. A column it
+REJECTED is copied through untouched, as is every column it did not scan:
+
+  $ qsv denull --apply data.csv -o clean.csv
+  $ qsv stats clean.csv --everything
+
+Cleaning is per-column, which is what a single `qsv replace` pass cannot do: it
+takes one regex across all selected columns, so it cannot blank "NULL" in one
+column and "-" in another while leaving a literal "-" alone in a third.
+
+Once blanked, `qsv stats` treats those cells as MISSING: it excludes them from mean,
+stddev and the quartiles, and counts them in `nullcount` and `sparsity`. Do not reach
+for the `--nulls` option of `qsv stats` to "restore" them. That option puts the blanks
+back into the denominator while they contribute nothing to the sum, which is the same
+as imputing zero. On a column that is 54% sentinel, that pulls the mean from 271 down
+to 123 and SHRINKS the reported standard error - more confidence in a worse number.
+A well with no recorded casing depth does not have a casing depth of zero.
+
+Note also that `--nulls` reaches only the moment-based statistics - mean, stddev,
+variance, cv, sem, geometric_mean, harmonic_mean and n_zero. The order statistics
+(median, quartiles, iqr, mad, skewness) ALWAYS ignore blanks, whether or not the flag
+is set, so a `--nulls` summary does not agree with itself: on that same column the mean
+drops to 123 while the median stays at 200. And because one zero annihilates a product,
+geometric_mean collapses to 0 and harmonic_mean to nothing at all.
+
+So `--nulls` is not a general "treat blanks as zero" switch, even for data where an
+empty cell genuinely MEANS zero (no events, no charge). If that is your data, and you
+want every statistic to see those zeroes, materialize them first and leave the flag
+alone:
+
+  $ qsv fill --default 0 -s events data.csv | qsv stats --everything
+
+Statistics over the cleaned column are still complete-case: they describe the rows
+that HAVE a value. If a value is missing for a reason correlated with the value
+itself, the estimate is biased. denull does not create that bias - before it ran, the
+column was a String with no statistics at all - but it does not remove it either. It
+makes the missingness visible so you can reason about it.
+
+Numeric sentinels (-999, -9999, 9999) are deliberately NOT detected. They parse as
+valid numbers, so no scan can distinguish them from real data - a depth-to-water
+reading of -140 ft is an artesian well, not a missing value. Only a human or a
+domain-aware model can propose those, and only a human should apply them.
+
+The `sentinels` column lists the sentinel tokens OBSERVED in that column. They are
+only safe to remove when the verdict is `confirmed`.
+
+Examples:
+
+  Report every column holding a null sentinel:
+    $ qsv denull data.csv
+
+  Restrict to a few columns, and emit JSON for a script to consume:
+    $ qsv denull -s HoleDepth,WellDepth,CasingDepth --json data.csv
+
+  Treat the site-specific "no reading" marker as a sentinel too:
+    $ qsv denull --add-vocab "no reading,not recorded" data.csv
+
+  Show every scanned column, including those with nothing to report:
+    $ qsv denull --all-columns data.csv
+
+  Blank the sentinels in every confirmed column; the report goes to stderr:
+    $ qsv denull --apply data.csv -o clean.csv
+
+For the tests, see https://github.com/dathere/qsv/blob/master/tests/test_denull.rs.
+
+
+
+===== qsv clean --help, before Usage
+Removes qsv-generated cache files to reduce clutter and simplify data packaging.
+
+By default, clean removes the three auto-regenerable CACHES qsv writes next to a
+source file:
+
+  * <file>.idx                                              (index)
+  * <stem>.stats.csv / .stats.weighted.csv / .stats.csv.json
+    / .stats.csv.data.jsonl                                 (stats cache)
+  * <stem>.freq.csv.data.jsonl                              (frequency cache)
+
+Only files that are VERIFIABLY generated by qsv are removed, so a user file that
+merely happens to be named e.g. report.stats.csv is never touched (qsv stats
+caches are only removed when their companion .stats.csv.json sidecar is present).
+
+clean is, by default, a DRY-RUN: it only lists what it WOULD remove (and the
+bytes that would be reclaimed). Pass --force to actually delete.
+
+User OUTPUTS from schema, validate and moarstats are NOT caches and are only
+removed when you ask for them explicitly with --schema / --validate / --moarstats
+(or --all).
+
+Examples:
+  Preview the caches qsv would remove from the current directory:
+    $ qsv clean
+
+  Actually remove them:
+    $ qsv clean --force
+
+  Remove only STALE or orphaned caches (source changed, or source is gone),
+  recursively, from a specific directory:
+    $ qsv clean --stale --recursive --force ./data
+
+  Remove just the caches & outputs associated with one file:
+    $ qsv clean --all --force data.csv
+
+For the tests, see https://github.com/dathere/qsv/blob/master/tests/test_clean.rs.
+
+
+
+===== qsv template --help, before Usage
+Renders a template using CSV data with the MiniJinja template engine.
+https://docs.rs/minijinja/latest/minijinja/
+
+This command processes each row of the CSV file, making the column values available as variables.
+Each row is rendered using the template. Column headers become variable names, with non-alphanumeric
+characters converted to underscore (_).
+
+Templates use Jinja2 syntax (https://jinja.palletsprojects.com/en/stable/templates/)
+and can access an extensive library of built-in filters/functions, with additional ones
+from minijinja_contrib https://docs.rs/minijinja-contrib/latest/minijinja_contrib/.
+Additional qsv custom filters are also documented at the end of this file.
+
+If the <outdir> argument is specified, it will create a file for each row in <outdir>, with
+the filename rendered using --outfilename option.
+Otherwise, ALL the rendered rows will be sent to STDOUT or the designated --output.
+
+Example:
+
+data.csv
+```csv
+"first name","last name",balance,"loyalty points",active,us_state
+alice,jones,100.50,1000,true,TX
+bob,smith,200.75,2000,false,CA
+john,doe,10,1,true,NJ
+```
+
+template.tpl
+```jinja
+{% set us_state_lookup_loaded = register_lookup("us_states", "dathere://us-states-example.csv") -%}
+Dear {{ first_name|title }} {{ last_name|title }}!
+Your account balance is {{ balance|format_float(2) }}
+    with {{ loyalty_points|human_count }} point{{ loyalty_points|int|pluralize }}!
+{# This is a comment and will not be rendered. The closing minus sign in this
+    block tells MiniJinja to trim whitespaces -#}
+{% if us_state_lookup_loaded -%}
+    {% if us_state not in ["DE", "CA"] -%}
+        {% set tax_rate = us_state|lookup("us_states", "Sales Tax (2023)")|float -%}
+        State: {{ us_state|lookup("us_states", "Name") }} {{us_state}} Tax Rate: {{ tax_rate }}%
+        {% set loyalty_value = loyalty_points|int / 100 -%}
+        {%- set tax_amount = loyalty_value * (tax_rate / 100) -%}
+        {%- set loyalty_value = loyalty_value - tax_amount -%}
+        Value of Points: {{ loyalty_value }}
+    {% else %}
+        {% set loyalty_value = 0 -%}
+    {% endif %}
+    Final Balance: {{ (balance|int - loyalty_value)|format_float(2) }}
+{% endif %}
+Status: {% if active|to_bool %}Active{% else %}Inactive{% endif %}
+```
+
+  $ qsv template --template-file template.tpl data.csv
+
+> [!NOTE]
+> All variables are of type String and will need to be cast with the `|float` or `|int`
+>  filters for math operations and when a MiniJinja filter/function requires it.
+> qsv's custom filters (substr, format_float, human_count, human_float_count, round_banker &
+> str_to_bool) do not require casting for convenience.
+> Booleans render as `True`/`False` and none (e.g. a JSON null reached via `fromjson`)
+>  renders as `None`, matching Jinja2. Use `{{ v or "" }}` for an empty string instead —
+>  a bare `{{ v|default("") }}` does NOT substitute for none, only for undefined.
+> Time zones (e.g. `datetimeformat(tz=...)`) are looked up in the OS time zone database,
+>  falling back to qsv's bundled copy for names the OS lacks, so legacy aliases like "EST"
+>  or "US/Eastern" work even on systems without them (e.g. Ubuntu 26.04 without the
+>  tzdata-legacy package). Canonical IANA names such as "America/New_York" are preferred.
+
+Additional qsv-specific data-wrangling filters/functions (available in all binary variants):
+```
+regex_replace(pattern, replacement)  Replace ALL regex matches ($1/${name} capture refs).
+regex_match(pattern)                 True if the regex matches anywhere, e.g. in {% if %}.
+regex_find(pattern)                  First whole regex match, or "" if none.
+floor / ceil                         Round down / up. Integer inputs stay exact; fractional
+                                     inputs return a float (pipe |int, e.g. v|floor|int).
+datefmt(fmt[, prefer_dmy])           Parse a messy date string (19+ formats) & reformat with
+                                     a chrono format string, e.g. d|datefmt("%Y-%m-%d").
+zfill(width)                         Left-pad with zeros (keeps leading sign), "42"|zfill(5)="00042".
+lpad(width[, fill]) / rpad(...)      Left/right pad to width with fill char (default space).
+slugify                              URL/DB/CKAN-safe slug, "NYC 311 Data!"|slugify="nyc-311-data".
+blake3                               BLAKE3 hex digest of the value (stable surrogate/content keys).
+fromjson / parse_json                Parse a JSON string into an indexable value, (j|fromjson).key.
+coalesce(a, b, ...)                  First argument that is not undefined/none/empty string.
+```
+
+For more examples, see https://github.com/dathere/qsv/blob/master/tests/test_template.rs.
+See also https://github.com/dathere/qsv/wiki/Scripting-Luau-Python#template
+For a relatively complex MiniJinja template, see https://github.com/dathere/qsv/blob/master/scripts/template.tpl
+
+
+
+===== qsv pro --help, before Usage
+Interact with qsv pro API. Learn more about qsv pro at: https://qsvpro.dathere.com.
+
+- qsv pro must be running for this command to work as described.
+- Some features of this command require a paid plan of qsv pro and may require an Internet connection.
+
+The qsv pro command has subcommands:
+    lens:     Run csvlens on a local file in a new Alacritty terminal emulator window (Windows only).
+    workflow: Import a local file into the qsv pro Workflow (Workflow must be open).
+
+See also https://github.com/dathere/qsv/wiki/Integrations#qsv-pro-bridge
+
+
+
+===== qsv log --help, before Usage
+Logs an MCP tool invocation entry to qsvmcp.log. Only intended for internal use by the
+qsv MCP server, not for general CLI use and only available from the qsvmcp binary variant.
+
+This command is used internally by the MCP server to create an audit trail of
+tool invocations. Each entry includes the tool name, a prefixed invocation UUID
+(with a "s-" prefix for start, "e-" for end), and context (agent's reason or result).
+
+The log file (qsvmcp.log) is written in the current working directory of the
+process. When invoked by the MCP server, this is the server's configured working
+directory (set via qsv_set_working_dir). Ensure the CWD is consistent to avoid
+logs being scattered across directories.
+
+
+
+===== qsv readstat --help, before Usage
+Convert SAS, Stata & SPSS files to CSV.
+
+EXPERIMENTAL: the readers this command is built on are young. Spot-check the
+output against your source files before relying on a conversion, and please
+report anything that looks wrong.
+
+Supported input formats:
+    SAS     .sas7bdat, .xpt, .xpt5, .xpt8
+    Stata   .dta
+    SPSS    .sav, .zsav, .por
+
+Coded values are written as their underlying codes, not their labels, so the
+conversion is lossless. SPSS durations (DTIME) are written as their number of
+seconds, as SPSS stores them. Use --value-labels to decode them instead. SAS keeps
+its value labels in a separate .sas7bcat format catalog, which --value-labels
+finds next to the data file, or --sas7bcat names.
+
+User-defined missing values ("sentinels") - SAS's .A to .Z & ._, Stata's .a
+to .z, SPSS's declared missing codes - become empty cells by default, like any
+other missing value. Use --sentinels-as to keep them. Without it, a warning
+says how many sentinels were dropped & where. Counting them reads files on a
+single thread, and SPSS files whole (see --batch), so it is skipped when the
+option --jobs is above 1, and for SPSS files holding over about 128 MB of
+data. As SPSS files declare their missing values, the warning then names the
+variables that do instead. SAS & Stata files don't, so they get no warning.
+
+The variable metadata these formats carry - variable labels, value labels,
+missing-value codes, measure & display settings - can be dumped instead of the
+data with --metadata. Or --dictionary writes it alongside the data, as a JSON
+Schema data dictionary of the CSV written: variable labels become titles,
+value labels an enum (when they cover every value written), and the rest is
+kept under "x-qsv". It has the shape 'qsv describegpt --dictionary' writes, so
+'qsv validate' & 'qsv viz smart --dictionary' read it - without an LLM.
+
+Only part of a file can be read: --select picks variables, which the readers
+skip over without decoding, and --offset, --limit & --sample pick rows. Stata,
+uncompressed SPSS & SAS transport files jump straight to the --offset. SAS
+datasets & compressed SPSS files still pass over the rows before it (decoding
+them, for a SAS dataset at --jobs > 1), and .por files are read whole. Reading
+stops once --limit is reached.
+
+  Convert a SAS dataset to CSV:
+    qsv readstat data.sas7bdat > data.csv
+
+  Convert an SPSS file, decoding coded values to their labels:
+    qsv readstat --value-labels survey.sav -o survey.csv
+
+  Keep the sentinel codes of a SAS dataset, in a <name>_null column after each
+  numeric variable:
+    qsv readstat --sentinels-as value data.sas7bdat
+
+  Keep them in the variables' own columns instead:
+    qsv readstat --sentinels-as value --sentinels-embedded data.sas7bdat
+
+  Keep the sentinels of two SPSS variables as their labels, leaving the other
+  values as codes:
+    qsv readstat --sentinels-as label --sentinels-columns q1,q2 survey.sav
+
+  Read three variables & the first 1000 rows of a wide SPSS file:
+    qsv readstat --select id,age,income --limit 1000 survey.sav
+
+  Read every variable from "q1" to "q20", in file order:
+    qsv readstat --select q1-q20 survey.sav
+
+  Read every variable except two (a leading ! excludes those listed):
+    qsv readstat --select '!notes,comments' survey.sav
+
+  Take a reproducible random sample of 500 rows, in file order:
+    qsv readstat --sample 500 --seed 42 data.sas7bdat
+
+  Convert an SPSS file & write its data dictionary, then chart it with the
+  variable labels as titles:
+    qsv readstat --dictionary survey.schema.json survey.sav -o survey.csv
+    qsv viz smart --dictionary survey.schema.json survey.csv
+
+  Dump the variable dictionary of a Stata file:
+    qsv readstat --metadata pretty-json panel.dta
+
+  Dump the metadata of just two variables:
+    qsv readstat --metadata json --select age,income panel.dta
+
+  Pipe straight into another qsv command:
+    qsv readstat data.sas7bdat | qsv stats
+
+For examples, see https://github.com/dathere/qsv/blob/master/tests/test_readstat.rs.
+
+
