@@ -148,12 +148,18 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 	return nil
 }
 
+// trustedDirs are the only folders that hold a program of the system.
+// The Perl packages of Arch, such as exiftool, install their programs in vendor_perl.
+var trustedDirs = []string{"/usr/bin", "/usr/local/bin", "/usr/bin/vendor_perl"}
+
 // safeLocal accepts only the program that the system installed under the approved name.
-func safeLocal(b Binding, p Plan) error {
+func safeLocal(b Binding, p Plan) error { return installedIn(trustedDirs, b, p) }
+
+func installedIn(dirs []string, b Binding, p Plan) error {
 	if !records.IsID(b.Executable) {
 		return fmt.Errorf("live binding requires the approved executable")
 	}
-	for _, dir := range []string{"/usr/bin", "/usr/local/bin"} {
+	for _, dir := range dirs {
 		if sameExecutable(p.Program, filepath.Join(dir, b.Executable)) {
 			return nil
 		}

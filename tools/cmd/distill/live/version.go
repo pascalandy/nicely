@@ -17,7 +17,7 @@ import (
 )
 
 // The only probes that the runner sends to a program. Each one only asks for the version.
-var probes = []string{"--version", "-version", "-V", "-v", "version"}
+var probes = []string{"--version", "-version", "-V", "-v", "-ver", "version"}
 
 // probeOf reads the probe that the pinned manifest declares for the approved program.
 // A manifest cannot choose other arguments: the probe runs before any check of an effect.

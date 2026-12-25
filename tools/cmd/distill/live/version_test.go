@@ -16,6 +16,9 @@ func TestVersionProbe(t *testing.T) {
 		"[programs.flac]\nversion = '1'":                       "--version",
 		"[programs.flac]\nprobe = ['-V']":                      "-V",
 		"[programs.flac]\nprobe = ['version']":                 "version",
+		"[programs.flac]\nprobe = ['-ver']":                    "-ver",
+		"[programs.flac]\nprobe = ['-ver', '-o', 'x']":         "",
+		"[programs.flac]\nprobe = ['-version2']":               "",
 		"[programs.other]\nversion = '1'":                      "",
 		"[programs.flac]\nprobe = []":                          "",
 		"[programs.flac]\nprobe = ['-c', 'echo 1.5.0']":        "",
@@ -92,6 +95,27 @@ func TestCheckVersion(t *testing.T) {
 		must(t, os.Chmod(program, 0o700))
 		err = checkVersion(t.Context(), w, b, stage, program)
 		if accepted := slices.Contains([]string{"same", "stderr", "named", "sentence", "ispell"}, name); (err == nil) != accepted {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+// exiftool prints its version for -ver alone. The probe must leave the target empty, as for the others.
+func TestVerProbe(t *testing.T) {
+	stage := t.TempDir()
+	put(t, filepath.Join(stage, "providers/exiftool/manifest.toml"), "[programs.exiftool]\nprobe = ['-ver']\n")
+	b := Binding{Tool: "exiftool", Executable: "exiftool", Version: "13.68"}
+	for name, script := range map[string]string{
+		"exiftool":  "[ \"$*\" = -ver ] && echo 13.68",
+		"left-file": "echo 13.68; : > left",
+		"older":     "echo 13.67",
+	} {
+		w, err := workspace.Create(testutil.TempDir(t), "first")
+		must(t, err)
+		program := filepath.Join(stage, name)
+		put(t, program, "#!/bin/sh\n"+script+"\n")
+		must(t, os.Chmod(program, 0o700))
+		if err := checkVersion(t.Context(), w, b, stage, program); (err == nil) != (name == "exiftool") {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
