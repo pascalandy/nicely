@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:39"
 
 [[jobs]]
 id = "combine-row"
@@ -20,8 +22,10 @@ flags = ["+append"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1163"
 
 [[jobs]]
 id = "combine-column"
@@ -30,8 +34,10 @@ flags = ["-append"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1295"
 
 [[jobs]]
 id = "combine-average"
@@ -40,8 +46,10 @@ flags = ["-average"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1427"
 
 [[jobs]]
 id = "combine-flatten"
@@ -50,8 +58,10 @@ flags = ["-flatten"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1576"
 
 [[jobs]]
 id = "combine-mosaic"
@@ -60,8 +70,10 @@ flags = ["-mosaic"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1708"
 
 [[jobs]]
 id = "combine-morph"
@@ -70,8 +82,10 @@ flags = ["-morph"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:1840"
 
 [[jobs]]
 id = "combine-sequence"
@@ -80,8 +94,10 @@ flags = ["-adjoin"]
 class = "command"
 wave = 1
 command = "graphicsmagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:2018"
 
 [[jobs]]
 id = "difference"
@@ -90,8 +106,10 @@ flags = ["-file"]
 class = "command"
 wave = 1
 command = "graphicsmagick difference"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:2278"
 
 [[jobs]]
 id = "composite"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick composite"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:2491"
 
 [[jobs]]
 id = "montage"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick montage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:2847"
 
 [[jobs]]
 id = "mogrify"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick mogrify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:3123"
 
 [[jobs]]
 id = "batch"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick batch"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4247"
 
 [[jobs]]
 id = "conjure"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick conjure"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4415"
 
 [[jobs]]
 id = "identify"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick identify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4551"
 
 [[jobs]]
 id = "compare"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick compare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4611"
 
 [[jobs]]
 id = "benchmark"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick benchmark"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4761"
 
 [[jobs]]
 id = "time"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "graphicsmagick time"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4857"
 
 [[jobs]]
 id = "list"
@@ -190,8 +226,10 @@ flags = ["-list"]
 class = "command"
 wave = 1
 command = "graphicsmagick list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.3.49"
+evidence = "providers/graphicsmagick/live.json:4904"
 
 [[jobs]]
 id = "animate"
