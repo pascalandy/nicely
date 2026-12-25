@@ -194,7 +194,7 @@ other = "List the names with ncly mediainfo parameters. Letter case matters."
 
 ["mediainfo.hint.template"]
 description = "Hint for a bad template file"
-other = "Write one section per line, such as Video;%Width% pixels. A text cannot start with file://."
+other = "Write one section per line, such as Video;%Width% pixels. A text cannot hold file://."
 
 ["mediainfo.hint.format"]
 description = "Hint for an unknown format"

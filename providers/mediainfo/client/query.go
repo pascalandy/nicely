@@ -143,8 +143,8 @@ func readTemplate(path string) (string, error) {
 	if len(data) > templateLimit || !utf8.Valid(data) {
 		return "", invalid("template", "the template is over 64 KiB or is not UTF-8")
 	}
-	// mediainfo ignores a template that starts with a byte order mark.
-	return strings.TrimPrefix(string(data), "\ufeff"), nil
+	// mediainfo ignores a template that starts with a byte order mark, and it also ends a line at a lone carriage return.
+	return strings.NewReplacer("\r\n", "\n", "\r", "\n").Replace(strings.TrimPrefix(string(data), "\ufeff")), nil
 }
 
 var (
@@ -154,16 +154,16 @@ var (
 
 func checkTemplate(text string, known []Parameter) error {
 	texts := 0
-	for i, line := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
+	for i, line := range strings.Split(text, "\n") {
 		if line == "" {
 			continue
 		}
 		m := templateLine.FindStringSubmatch(line)
-		// mediainfo would print the file that such a text names.
-		if m == nil || strings.HasPrefix(m[2], "file://") {
+		// mediainfo can print the file that such a text names, and it drops each quote first.
+		if m == nil || strings.Contains(strings.ReplaceAll(m[2], `"`, ""), "file://") {
 			return invalid("template", "line %d is no section with a text", i+1)
 		}
-		if m[2] != "" {
+		if slices.Contains(Kinds, strings.TrimSuffix(line, ";"+m[2])) && m[2] != "" {
 			texts++
 		}
 		for _, field := range templateField.FindAllStringSubmatch(m[2], -1) {
@@ -172,7 +172,7 @@ func checkTemplate(text string, known []Parameter) error {
 			}
 		}
 	}
-	// mediainfo prints its plain report when no section has a text.
+	// mediainfo prints its plain report when no stream section has a text.
 	if texts == 0 {
 		return invalid("template", "the template is empty")
 	}

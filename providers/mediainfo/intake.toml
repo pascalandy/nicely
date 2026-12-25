@@ -65,10 +65,10 @@ read = "the calls on art.m4a, cut.m4a, and cut.mp3"
 
 [[facts]]
 kind = "sourced"
-statement = "Template details: mediainfo accepts a section without a text when another one has a text. It gives the plain report when no section has a text, or when a byte order mark stands before the first text. It opens a file only when the text starts with file://."
+statement = "Template details: mediainfo accepts a section without a text when another one has a text. It gives the plain report when no section has a text, or when a byte order mark stands before the first text. It opens the file that a text names with file:// at its start, and it ends a line at a lone carriage return too. It drops each quote of a text first. The provider refuses file:// anywhere in the text without its quotes, and gives mediainfo the text that it checked."
 source = "sources/mediainfo-cut-runs.txt"
 revision = "26.12"
-read = "the calls with blank.txt, no-mark.txt, empty.txt, inner.txt, and mark.txt"
+read = "the calls with blank.txt, no-mark.txt, empty.txt, inner.txt, mark.txt, return.txt, page.txt, and quote.txt"
 
 [[facts]]
 kind = "sourced"

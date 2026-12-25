@@ -57,3 +57,17 @@ $ printf '\xef\xbb\xbfGeneral;%%Format%%\n' > mark.txt; mediainfo --Output=file:
 General
 Complete name                            : clip.avi
 exit 0
+
+$ echo SAVED > saved.txt; printf 'General;a\rVideo;file://saved.txt\r' > return.txt; mediainfo --Output=file://return.txt clip.avi
+aSAVED
+
+exit 0
+
+$ echo 'Page_Begin;x' > page.txt; mediainfo --Output=file://page.txt clip.avi | head -c 60
+xGeneral
+Complete name                            : clip.aviexit 0
+
+$ echo SAVED > saved.txt; echo 'General;fi""le://saved.txt' > quote.txt; mediainfo --Output=file://quote.txt clip.avi
+SAVED
+
+exit 0
