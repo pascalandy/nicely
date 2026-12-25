@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qalculate calculate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:41"
 
 [[jobs]]
 id = "latex"
@@ -20,8 +22,10 @@ flags = ["--latex"]
 class = "command"
 wave = 1
 command = "qalculate latex"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:335"
 
 [[jobs]]
 id = "bases"
@@ -30,8 +34,10 @@ flags = ["-p"]
 class = "command"
 wave = 1
 command = "qalculate bases"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:378"
 
 [[jobs]]
 id = "run-script"
@@ -40,8 +46,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "qalculate run"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:435"
 
 [[jobs]]
 id = "search"
@@ -50,8 +58,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "qalculate search"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:869"
 
 [[jobs]]
 id = "list-functions"
@@ -60,8 +70,10 @@ flags = ["--list-functions"]
 class = "command"
 wave = 1
 command = "qalculate functions"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:897"
 
 [[jobs]]
 id = "list-units"
@@ -70,8 +82,10 @@ flags = ["--list-units"]
 class = "command"
 wave = 1
 command = "qalculate units"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:911"
 
 [[jobs]]
 id = "list-variables"
@@ -80,8 +94,10 @@ flags = ["--list-variables"]
 class = "command"
 wave = 1
 command = "qalculate variables"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:925"
 
 [[jobs]]
 id = "list-prefixes"
@@ -90,8 +106,10 @@ flags = ["--list-prefixes"]
 class = "command"
 wave = 1
 command = "qalculate prefixes"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:939"
 
 [[jobs]]
 id = "info"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qalculate info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.13.1"
+evidence = "providers/qalculate/live.json:952"
 
 [[jobs]]
 id = "interactive-session"
