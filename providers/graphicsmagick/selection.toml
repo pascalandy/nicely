@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "da3e6355b6be388d915ab255ad11474e5d572ec33c4256f4494d7bd5a56040dc"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "combine-row", "combine-column", "combine-average", "combine-flatten", "combine-mosaic", "combine-morph", "combine-sequence", "difference", "composite", "montage", "mogrify", "batch", "conjure", "identify", "compare", "benchmark", "time", "list"]

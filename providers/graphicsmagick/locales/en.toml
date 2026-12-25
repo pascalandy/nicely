@@ -1,0 +1,573 @@
+# English catalog for ncly graphicsmagick.
+
+["graphicsmagick.summary"]
+description = "Summary of the graphicsmagick provider"
+other = "Convert, change, compare, and combine images with GraphicsMagick"
+
+["graphicsmagick.convert"]
+description = "Summary of graphicsmagick convert"
+other = "Change the format, the size, or the look of one image"
+
+["graphicsmagick.arg.convert.input"]
+description = "Summary of the argument input of convert"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, or PPM"
+
+["graphicsmagick.arg.convert.output"]
+description = "Summary of the argument output of convert"
+other = "Path of the image to write. Its extension picks the format"
+
+["graphicsmagick.flag.frame"]
+description = "Summary of --frame"
+other = "Frame to take from an image with several frames, counted from 0"
+
+["graphicsmagick.flag.auto-orient"]
+description = "Summary of --auto-orient"
+other = "Turn the image upright, as its orientation tag says"
+
+["graphicsmagick.flag.trim"]
+description = "Summary of --trim"
+other = "Cut off the edges that have the color of the corners"
+
+["graphicsmagick.flag.crop"]
+description = "Summary of --crop"
+other = "Part to keep, such as 200x100+10+20 for its size and its left and top offsets"
+
+["graphicsmagick.flag.resize"]
+description = "Summary of --resize"
+other = "New size, such as 50%, 800x600 to fit inside, 800x to fix the width, or 800x600! to stretch. End with > to only shrink"
+
+["graphicsmagick.flag.rotate"]
+description = "Summary of --rotate"
+other = "Angle, clockwise. --background fills the new corners"
+
+["graphicsmagick.flag.flip"]
+description = "Summary of --flip"
+other = "Swap top and bottom"
+
+["graphicsmagick.flag.flop"]
+description = "Summary of --flop"
+other = "Swap left and right"
+
+["graphicsmagick.flag.blur"]
+description = "Summary of --blur"
+other = "Blur, such as 0x2. A radius of 0 lets gm choose it"
+
+["graphicsmagick.flag.sharpen"]
+description = "Summary of --sharpen"
+other = "Sharpen, written like --blur"
+
+["graphicsmagick.flag.normalize"]
+description = "Summary of --normalize"
+other = "Stretch the contrast over the full range"
+
+["graphicsmagick.flag.negate"]
+description = "Summary of --negate"
+other = "Replace each color with its opposite"
+
+["graphicsmagick.flag.gamma"]
+description = "Summary of --gamma"
+other = "Gamma correction, from 0.01 to 100. Over 1 is brighter"
+
+["graphicsmagick.flag.modulate"]
+description = "Summary of --modulate"
+other = "Brightness, saturation, and hue in percent, such as 120,80. 100 keeps a value"
+
+["graphicsmagick.flag.grayscale"]
+description = "Summary of --grayscale"
+other = "Turn the colors into shades of gray"
+
+["graphicsmagick.flag.monochrome"]
+description = "Summary of --monochrome"
+other = "Turn the image into black and white dots"
+
+["graphicsmagick.flag.colors"]
+description = "Summary of --colors"
+other = "Most colors to keep, from 1 to 65536"
+
+["graphicsmagick.flag.border"]
+description = "Summary of --border"
+other = "Width and height of a border, such as 10x10"
+
+["graphicsmagick.flag.border-color"]
+description = "Summary of --border-color"
+other = "Color of --border, as a name or #rrggbb"
+
+["graphicsmagick.flag.extent"]
+description = "Summary of --extent"
+other = "Size of a canvas around the image, such as 800x600. It cuts what does not fit"
+
+["graphicsmagick.flag.gravity"]
+description = "Summary of --gravity"
+other = "Place of the image on the canvas of --extent"
+
+["graphicsmagick.flag.background"]
+description = "Summary of --background"
+other = "Color of the canvas of --extent, and of the corners of --rotate"
+
+["graphicsmagick.flag.strip"]
+description = "Summary of --strip"
+other = "Remove the comments, the profiles, and the other metadata"
+
+["graphicsmagick.flag.depth"]
+description = "Summary of --depth"
+other = "Bits of each color value in the file"
+
+["graphicsmagick.flag.quality"]
+description = "Summary of --quality"
+other = "Quality of a JPEG or WebP file, or the compression of a PNG file, from 1 to 100"
+
+["graphicsmagick.flag.interlace"]
+description = "Summary of --interlace"
+other = "Line or Plane shows a coarse image first while the file loads"
+
+["graphicsmagick.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output"
+
+["graphicsmagick.combine"]
+description = "Summary of graphicsmagick combine"
+other = "Join images in a row, a column, a stack, or an animation"
+
+["graphicsmagick.arg.combine.output"]
+description = "Summary of the argument output of combine"
+other = "Path of the image to write. Its extension picks the format"
+
+["graphicsmagick.arg.combine.input"]
+description = "Summary of the argument input of combine"
+other = "Images, in order"
+
+["graphicsmagick.flag.mode"]
+description = "Summary of --mode"
+other = "What the images become together"
+
+["graphicsmagick.flag.steps"]
+description = "Summary of --steps"
+other = "Images to add between each pair, with the mode morph"
+
+["graphicsmagick.flag.delay"]
+description = "Summary of --delay"
+other = "Time of each frame of a GIF file, in hundredths of a second"
+
+["graphicsmagick.flag.loop"]
+description = "Summary of --loop"
+other = "Times that a GIF file repeats. 0 repeats it forever"
+
+["graphicsmagick.difference"]
+description = "Summary of graphicsmagick difference"
+other = "Draw where two images of the same size differ"
+
+["graphicsmagick.arg.difference.reference"]
+description = "Summary of the argument reference of difference"
+other = "Image to compare with"
+
+["graphicsmagick.arg.difference.compared"]
+description = "Summary of the argument compared of difference"
+other = "Image to check"
+
+["graphicsmagick.arg.difference.output"]
+description = "Summary of the argument output of difference"
+other = "Path of the image to write. Its extension picks the format"
+
+["graphicsmagick.flag.highlight-style"]
+description = "Summary of --highlight-style"
+other = "How the changed pixels stand out"
+
+["graphicsmagick.flag.highlight-color"]
+description = "Summary of --highlight-color"
+other = "Color of the changed pixels, as a name or #rrggbb"
+
+["graphicsmagick.composite"]
+description = "Summary of graphicsmagick composite"
+other = "Put one image on another one, such as a logo on a photo"
+
+["graphicsmagick.arg.composite.overlay"]
+description = "Summary of the argument overlay of composite"
+other = "Image to put on top"
+
+["graphicsmagick.arg.composite.base"]
+description = "Summary of the argument base of composite"
+other = "Image below"
+
+["graphicsmagick.arg.composite.output"]
+description = "Summary of the argument output of composite"
+other = "Path of the image to write. Its extension picks the format"
+
+["graphicsmagick.flag.compose"]
+description = "Summary of --compose"
+other = "How the two images mix. Over is the default"
+
+["graphicsmagick.flag.composite.gravity"]
+description = "Summary of --gravity"
+other = "Place of the overlay on the base"
+
+["graphicsmagick.flag.offset"]
+description = "Summary of --offset"
+other = "Distance from that place, such as +10+20"
+
+["graphicsmagick.flag.dissolve"]
+description = "Summary of --dissolve"
+other = "Opacity of the overlay, from 0 to 100"
+
+["graphicsmagick.flag.mask"]
+description = "Summary of --mask"
+other = "Image as large as the base, whose bright parts let the overlay through"
+
+["graphicsmagick.flag.tile"]
+description = "Summary of --tile"
+other = "Repeat the overlay over the whole base"
+
+["graphicsmagick.montage"]
+description = "Summary of graphicsmagick montage"
+other = "Lay images out in a grid, as a contact sheet"
+
+["graphicsmagick.arg.montage.output"]
+description = "Summary of the argument output of montage"
+other = "Path of the image to write. Its extension picks the format"
+
+["graphicsmagick.arg.montage.input"]
+description = "Summary of the argument input of montage"
+other = "Images, in order"
+
+["graphicsmagick.flag.montage.tile"]
+description = "Summary of --tile"
+other = "Columns and rows, such as 3x2. More images give more pages"
+
+["graphicsmagick.flag.geometry"]
+description = "Summary of --geometry"
+other = "Size of each tile and the space around it, such as 200x150+5+5"
+
+["graphicsmagick.flag.montage.background"]
+description = "Summary of --background"
+other = "Color behind the tiles, as a name or #rrggbb"
+
+["graphicsmagick.flag.arrangement"]
+description = "Summary of --arrangement"
+other = "Concatenate puts the images side by side without space"
+
+["graphicsmagick.mogrify"]
+description = "Summary of graphicsmagick mogrify"
+other = "Change many images in one call, in a folder or in place"
+
+["graphicsmagick.arg.mogrify.input"]
+description = "Summary of the argument input of mogrify"
+other = "Images to change"
+
+["graphicsmagick.flag.output-dir"]
+description = "Summary of --output-dir"
+other = "Existing folder for the results, under the same names"
+
+["graphicsmagick.flag.in-place"]
+description = "Summary of --in-place"
+other = "Replace the input files themselves"
+
+["graphicsmagick.flag.format"]
+description = "Summary of --format"
+other = "Format of the results, which also gives their extension"
+
+["graphicsmagick.batch"]
+description = "Summary of graphicsmagick batch"
+other = "Run a file of convert, composite, and montage lines in one process"
+
+["graphicsmagick.arg.batch.script"]
+description = "Summary of the argument script of batch"
+other = "Text file with one gm command per line, such as: convert a.png -resize 50% b.jpg"
+
+["graphicsmagick.conjure"]
+description = "Summary of graphicsmagick conjure"
+other = "Run an image script in the Magick Scripting Language (MSL)"
+
+["graphicsmagick.arg.conjure.script"]
+description = "Summary of the argument script of conjure"
+other = "MSL file, which is XML"
+
+["graphicsmagick.identify"]
+description = "Summary of graphicsmagick identify"
+other = "Show the format, the size, and the colors of images"
+
+["graphicsmagick.arg.identify.input"]
+description = "Summary of the argument input of identify"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, or PPM"
+
+["graphicsmagick.compare"]
+description = "Summary of graphicsmagick compare"
+other = "Measure how much two images of the same size differ"
+
+["graphicsmagick.arg.compare.reference"]
+description = "Summary of the argument reference of compare"
+other = "Image to compare with"
+
+["graphicsmagick.arg.compare.compared"]
+description = "Summary of the argument compared of compare"
+other = "Image to check"
+
+["graphicsmagick.flag.metric"]
+description = "Summary of --metric"
+other = "Measure to use. MSE is the default, and PSNR grows when the images are closer"
+
+["graphicsmagick.flag.maximum-error"]
+description = "Summary of --maximum-error"
+other = "Largest total error to accept, from 0 to 1. It does not work with PSNR"
+
+["graphicsmagick.benchmark"]
+description = "Summary of graphicsmagick benchmark"
+other = "Repeat a conversion to measure its speed"
+
+["graphicsmagick.arg.benchmark.input"]
+description = "Summary of the argument input of benchmark"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, or PPM"
+
+["graphicsmagick.flag.iterations"]
+description = "Summary of --iterations"
+other = "Times to repeat the conversion"
+
+["graphicsmagick.flag.duration"]
+description = "Summary of --duration"
+other = "Seconds to repeat it for, from 1 to 60"
+
+["graphicsmagick.time"]
+description = "Summary of graphicsmagick time"
+other = "Measure the processor time of one conversion"
+
+["graphicsmagick.arg.time.input"]
+description = "Summary of the argument input of time"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, or PPM"
+
+["graphicsmagick.list"]
+description = "Summary of graphicsmagick list"
+other = "List the colors, the formats, or the limits that gm knows"
+
+["graphicsmagick.arg.list.kind"]
+description = "Summary of the argument kind of list"
+other = "What to list"
+
+["graphicsmagick.hint.input"]
+description = "Hint for a refused value: input"
+other = "Pass the path of an existing image or script that you can read."
+
+["graphicsmagick.hint.output"]
+description = "Hint for a refused value: output"
+other = "Pass a file name in an existing folder. It must differ from every input, and it cannot be a link or a folder."
+
+["graphicsmagick.hint.twice"]
+description = "Hint for a refused value: twice"
+other = "Give each output its own name. Inputs with the same name need separate calls."
+
+["graphicsmagick.hint.format"]
+description = "Hint for a refused value: format"
+other = "Use .png, .jpg, .jpeg, .gif, .tif, .tiff, .bmp, .webp, .pbm, .pgm, or .ppm."
+
+["graphicsmagick.hint.frames"]
+description = "Hint for a refused value: frames"
+other = "Only .gif and .tiff hold several frames. Use one of them, or take one frame with ncly graphicsmagick convert --frame."
+
+["graphicsmagick.hint.single"]
+description = "Hint for a refused value: single"
+other = "Take one frame first with ncly graphicsmagick convert --frame."
+
+["graphicsmagick.hint.frame"]
+description = "Hint for a refused value: frame"
+other = "Pass a frame number from 0. Run ncly graphicsmagick identify to see how many frames the image has."
+
+["graphicsmagick.hint.color"]
+description = "Hint for a refused value: color"
+other = "Use a name from ncly graphicsmagick list color, or #rgb, #rrggbb, or #rrggbbaa."
+
+["graphicsmagick.hint.crop"]
+description = "Hint for a refused value: crop"
+other = "Use WIDTHxHEIGHT+LEFT+TOP, such as 200x100+0+0, with a part that lies inside the image."
+
+["graphicsmagick.hint.resize"]
+description = "Hint for a refused value: resize"
+other = "Use 50%, 800x600, 800x, x600, or 800x600!, with sides up to 32768 and percents up to 1000."
+
+["graphicsmagick.hint.rotate"]
+description = "Hint for a refused value: rotate"
+other = "Use degrees from -360 to 360."
+
+["graphicsmagick.hint.radius"]
+description = "Hint for a refused value: radius"
+other = "Use RADIUSxSIGMA, such as 0x2, with a radius up to 100 and a sigma from 0.1 to 100. The radius must be smaller than the image."
+
+["graphicsmagick.hint.gamma"]
+description = "Hint for a refused value: gamma"
+other = "Use a number from 0.01 to 100."
+
+["graphicsmagick.hint.modulate"]
+description = "Hint for a refused value: modulate"
+other = "Use up to three percents from 0 to 1000, such as 120,80,100."
+
+["graphicsmagick.hint.border"]
+description = "Hint for a refused value: border"
+other = "Use WIDTHxHEIGHT, such as 10x10."
+
+["graphicsmagick.hint.extent"]
+description = "Hint for a refused value: extent"
+other = "Use WIDTHxHEIGHT, such as 800x600."
+
+["graphicsmagick.hint.gravity"]
+description = "Hint for a refused value: gravity"
+other = "Use Center, North, NorthEast, East, SouthEast, South, SouthWest, West, or NorthWest."
+
+["graphicsmagick.hint.colors"]
+description = "Hint for a refused value: colors"
+other = "Use a number from 1 to 65536."
+
+["graphicsmagick.hint.depth"]
+description = "Hint for a refused value: depth"
+other = "Use 8 or 16."
+
+["graphicsmagick.hint.quality"]
+description = "Hint for a refused value: quality"
+other = "Use a number from 1 to 100."
+
+["graphicsmagick.hint.interlace"]
+description = "Hint for a refused value: interlace"
+other = "Use None, Line, or Plane."
+
+["graphicsmagick.hint.pair"]
+description = "Hint for a refused value: pair"
+other = "Add the flag that uses this setting, or leave the setting out."
+
+["graphicsmagick.hint.mode"]
+description = "Hint for a refused value: mode"
+other = "Use row, column, average, flatten, mosaic, morph, or sequence."
+
+["graphicsmagick.hint.several"]
+description = "Hint for a refused value: several"
+other = "Pass two images or more. For one image, use ncly graphicsmagick convert."
+
+["graphicsmagick.hint.steps"]
+description = "Hint for a refused value: steps"
+other = "Pass --steps from 1 to 1000 with --mode morph, and only there."
+
+["graphicsmagick.hint.timing"]
+description = "Hint for a refused value: timing"
+other = "Use --delay and --loop from 0 to 65535 with the modes sequence and morph, for a .gif output."
+
+["graphicsmagick.hint.style"]
+description = "Hint for a refused value: style"
+other = "Use Assign, Threshold, Tint, or XOR."
+
+["graphicsmagick.hint.compose"]
+description = "Hint for a refused value: compose"
+other = "Use a name that ncly describe graphicsmagick composite lists."
+
+["graphicsmagick.hint.offset"]
+description = "Hint for a refused value: offset"
+other = "Use +LEFT+TOP, such as +10+20."
+
+["graphicsmagick.hint.dissolve"]
+description = "Hint for a refused value: dissolve"
+other = "Use a percent from 0 to 100."
+
+["graphicsmagick.hint.tile"]
+description = "Hint for a refused value: tile"
+other = "Use COLUMNSxROWS, such as 3x2."
+
+["graphicsmagick.hint.geometry"]
+description = "Hint for a refused value: geometry"
+other = "Use WIDTHxHEIGHT or WIDTHxHEIGHT+X+Y, such as 200x150+5+5."
+
+["graphicsmagick.hint.arrangement"]
+description = "Hint for a refused value: arrangement"
+other = "Use Frame, Unframe, or Concatenate."
+
+["graphicsmagick.hint.place"]
+description = "Hint for a refused value: place"
+other = "Pass --output-dir, or --in-place without --format."
+
+["graphicsmagick.hint.metric"]
+description = "Hint for a refused value: metric"
+other = "Use MAE, MSE, PAE, PSNR, or RMSE."
+
+["graphicsmagick.hint.limit"]
+description = "Hint for a refused value: limit"
+other = "Use a number from 0 to 1, with a metric other than PSNR."
+
+["graphicsmagick.hint.repeat"]
+description = "Hint for a refused value: repeat"
+other = "Pass --iterations from 1 to 1000000, or --duration from 1 to 60."
+
+["graphicsmagick.hint.kind"]
+description = "Hint for a refused value: kind"
+other = "Use color, format, resource, module, magic, or delegate."
+
+["graphicsmagick.error.invalid"]
+description = "Error for a refused option or path. {{.Detail}} is a short technical reason"
+other = "GraphicsMagick cannot use this request: {{.Detail}}."
+
+["graphicsmagick.error.image"]
+description = "Error for a file that gm cannot decode whole. {{.Path}} is quoted"
+other = "{{.Path}} is no complete image of a supported format."
+
+["graphicsmagick.hint.image"]
+description = "Hint under error.image"
+other = "Use a complete PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, or PPM file."
+
+["graphicsmagick.error.size"]
+description = "Error when images must have the same size"
+other = "The images have different sizes."
+
+["graphicsmagick.hint.size"]
+description = "Hint under error.size. 800x600! is a value of a flag"
+other = "Give them the same size first, such as with ncly graphicsmagick convert --resize 800x600!."
+
+["graphicsmagick.error.script"]
+description = "Error for a refused line of a script. {{.Line}} is a number and {{.Detail}} a short technical reason"
+other = "Line {{.Line}} of the script is not allowed: {{.Detail}}."
+
+["graphicsmagick.hint.script"]
+description = "Hint under error.script"
+other = "Fix that line. Run ncly skill view graphicsmagick for what a script can hold."
+
+["graphicsmagick.error.conflict"]
+description = "Error when an output changed after its replacement was allowed. {{.Path}} is quoted"
+other = "{{.Path}} changed while the command ran, so it was kept."
+
+["graphicsmagick.hint.conflict"]
+description = "Hint under error.conflict"
+other = "Look at the file, then run the command again."
+
+["graphicsmagick.error.runtime"]
+description = "Error for an unknown failure of gm"
+other = "GraphicsMagick failed."
+
+["graphicsmagick.hint.runtime"]
+description = "Hint under error.runtime"
+other = "Run ncly doctor graphicsmagick, then check the free disk space and memory."
+
+["graphicsmagick.text.done"]
+description = "Line for a written image. {{.Output}} is a quoted path and {{.Size}} a size with its unit"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Size}}."
+
+["graphicsmagick.text.plan"]
+description = "Line of a dry run for one image, with the values of text.done"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Size}}."
+
+["graphicsmagick.text.image"]
+description = "Line that describes an image. {{.Path}} is quoted"
+other = "{{.Path}}: {{.Format}}, {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Depth}}-bit, colors {{.Colors}}, {{.Size}}."
+
+["graphicsmagick.text.identical"]
+description = "Result of compare for equal pixels. {{.Metric}} is a name such as MSE"
+other = "The pixels are identical ({{.Metric}})."
+
+["graphicsmagick.text.different"]
+description = "Result of compare. {{.Metric}} is a name such as MSE and {{.Total}} a number"
+other = "The images differ: {{.Metric}} {{.Total}}."
+
+["graphicsmagick.text.over"]
+description = "Line under text.different when the error is over the limit of the caller"
+other = "The difference is over the limit."
+
+["graphicsmagick.text.benchmark"]
+description = "Result of benchmark"
+other = "Repetitions: {{.Iterations}} in {{.Seconds}} s, {{.PerSecond}} per second."
+
+["graphicsmagick.text.time"]
+description = "Result of time, in seconds"
+other = "User {{.User}} s, system {{.System}} s, elapsed {{.Elapsed}} s."
+
+["graphicsmagick.text.entry"]
+description = "Line of a list. {{.Name}} and {{.Detail}} come from gm"
+other = "{{.Name}}: {{.Detail}}"

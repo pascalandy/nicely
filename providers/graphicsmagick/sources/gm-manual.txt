@@ -1,0 +1,1373 @@
+Excerpts of the manual page gm(1) of GraphicsMagick 1.3.49, printed by: man gm | col -b
+
+== lines 8,374
+SYNOPSIS
+     gm animate [ options ... ] file [ [ options ... ] file ... ]
+
+     gm batch [ options ... ] [ script ]
+
+     gm benchmark [ options ... ] subcommand
+
+     gm compare [ options ... ] reference-image [ options ... ] compare-image [
+     options ... ]
+
+     gm composite [ options ... ] change-image base-image [ mask-image	]  out‐
+     put-image
+
+     gm conjure [ options ] script.msl [ [ options ] script.msl ]
+
+     gm convert [ [ options ... ] [ input-file ...  ] [ options ... ] ] output-
+     file
+
+     gm display [ options ... ] file ...  [ [options ... ]file ... ]
+
+     gm identify file [ file ... ]
+
+     gm import [ options ... ] file
+
+     gm mogrify [ options ... ] file ...
+
+     gm montage [ options ... ] file [ [ options ... ] file ... ] output-file
+
+     gm time subcommand
+
+     gm version
+
+DESCRIPTION
+     GraphicsMagick's gm provides a suite of utilities for creating, comparing,
+     converting, editing, and displaying images.  All of the utilities are pro‐
+     vided  as	sub-commands  of a single gm executable.  The gm executable re‐
+     turns the exit code 0 to indicate success, or 1 to indicate failure:
+
+     animate displays an animation (e.g. a GIF file) on any workstation display
+     running an X server.
+
+     batch executes an arbitrary number of the utility commands (e.g.  convert)
+     in	 the form of a simple linear batch script in order to improve execution
+     efficiency, and/or to allow use as a subordinate co-process under the con‐
+     trol of an arbitrary script or program.
+
+     benchmark executes one of the other utility commands (e.g. convert) for  a
+     specified	number	of iterations, or execution time, and reports execution
+     time and other profiling information such as  CPU	utilization.  Benchmark
+     provides  various	operating  modes including executing the command with a
+     varying number of threads, and alternate reporting formats such as	 comma-
+     separated value (CSV).
+
+     compare compares two images and reports difference statistics according to
+     specified	metrics and/or outputs an image with a visual representation of
+     the differences.  It may also be used to test if images are similar within
+     a particular range and specified metric, returning a truth	 value	to  the
+     executing environment.
+
+     composite	composites  images (blends or merges images together) to create
+     new images.
+
+     conjure interprets and executes scripts in the Magick  Scripting  Language
+     (MSL).
+
+     convert  converts	an  input file using one image format to an output file
+     with the same or differing image format while applying an arbitrary number
+     of image transformations.
+
+     display is a machine architecture independent image processing and display
+     facility. It can display an image on any workstation display running an  X
+     server.
+
+     identify  describes  the  format  and characteristics of one or more image
+     files. It will also report if an image is incomplete or corrupt.
+
+     import reads an image from any visible window on an X server  and	outputs
+     it	 as  an image file. You can capture a single window, the entire screen,
+     or any rectangular portion of the screen.
+
+     mogrify transforms an image or a sequence of images. These transforms  in‐
+     clude  image  scaling,  image  rotation,  color reduction, and others. The
+     transmogrified image overwrites the original image.
+
+     montage creates a composite by combining several separate images. The  im‐
+     ages  are	tiled on the composite image with the name of the image option‐
+     ally appearing just below the individual tile.
+
+     time executes a subcommand and reports the user, system, and total	 execu‐
+     tion time consumed.
+
+     version  reports the GraphicsMagick release version, maximum sample-depth,
+     copyright notice, supported features, and the options used while  building
+     the software.
+
+     The GraphicsMagick utilities recognize the following image formats:
+
+     Name  Mode Description
+      o	 3FR	   r-- Hasselblad Photo RAW
+      o	 8BIM	   rw- Photoshop resource format
+      o	 8BIMTEXT  rw- Photoshop resource text format
+      o	 8BIMWTEXT rw- Photoshop resource wide text format
+      o	 APP1	   rw- Raw application information
+      o	 APP1JPEG  rw- Raw JPEG binary data
+      o	 ART	   r-- PF1: 1st Publisher
+      o	 ARW	   r-- Sony Alpha DSLR RAW
+      o	 AVS	   rw+ AVS X image
+      o	 BIE	   rw- Joint Bi-level Image experts Group
+		       interchange format
+      o	 BMP	   rw+ Microsoft Windows bitmap image
+      o	 BMP2	   -w- Microsoft Windows bitmap image v2
+      o	 BMP3	   -w- Microsoft Windows bitmap image v3
+      o	 CACHE	   --- Magick Persistent Cache image format
+      o	 CALS	   rw- Continuous Acquisition and Life-cycle
+		       Support Type 1 image
+      o	 CAPTION   r-- Caption (requires separate size info)
+      o	 CIN	   rw- Kodak Cineon Format
+      o	 CMYK	   rw- Raw cyan, magenta, yellow, and black
+		       samples (8 or 16 bits, depending on
+		       the image depth)
+      o	 CMYKA	   rw- Raw cyan, magenta, yellow, black, and
+		       matte samples (8 or 16 bits, depending
+		       on the image depth)
+      o	 CR2	   r-- Canon Photo RAW
+      o	 CRW	   r-- Canon Photo RAW
+      o	 CUR	   r-- Microsoft Cursor Icon
+      o	 CUT	   r-- DR Halo
+      o	 DCM	   r-- Digital Imaging and Communications in
+		       Medicine image
+      o	 DCR	   r-- Kodak Photo RAW
+      o	 DCX	   rw+ ZSoft IBM PC multi-page Paintbrush
+      o	 DNG	   r-- Adobe Digital Negative
+      o	 DPX	   rw- Digital Moving Picture Exchange
+      o	 EPDF	   rw- Encapsulated Portable Document Format
+      o	 EPI	   rw- Adobe Encapsulated PostScript
+		       Interchange format
+      o	 EPS	   rw- Adobe Encapsulated PostScript
+      o	 EPS2	   -w- Adobe Level II Encapsulated PostScript
+      o	 EPS3	   -w- Adobe Level III Encapsulated PostScript
+      o	 EPSF	   rw- Adobe Encapsulated PostScript
+      o	 EPSI	   rw- Adobe Encapsulated PostScript
+		       Interchange format
+      o	 EPT	   rw- Adobe Encapsulated PostScript with MS-DOS
+		       TIFF preview
+      o	 EPT2	   rw- Adobe Level II Encapsulated PostScript
+		       with MS-DOS TIFF preview
+      o	 EPT3	   rw- Adobe Level III Encapsulated PostScript
+		       with MS-DOS TIFF preview
+      o	 EXIF	   rw- Exif digital camera binary data
+      o	 FAX	   rw+ Group 3 FAX (Not TIFF Group3 FAX!)
+      o	 FITS	   rw- Flexible Image Transport System
+      o	 FRACTAL   r-- Plasma fractal image
+      o	 FPX	   rw- FlashPix Format
+      o	 GIF	   rw+ CompuServe graphics interchange format
+      o	 GIF87	   rw- CompuServe graphics interchange format
+		       (version 87a)
+      o	 GRADIENT  r-- Gradual passing from one shade to
+		       another
+      o	 GRAY	   rw+ Raw gray samples (8/16/32 bits,
+		       depending on the image depth)
+      o	 HISTOGRAM -w- Histogram of the image
+      o	 HRZ	   r-- HRZ: Slow scan TV
+      o	 HTML	   -w- Hypertext Markup Language and a
+		       client-side image map
+      o	 ICB	   rw+ Truevision Targa image
+      o	 ICC	   rw- ICC Color Profile
+      o	 ICM	   rw- ICC Color Profile
+      o	 ICO	   r-- Microsoft icon
+      o	 ICON	   r-- Microsoft icon
+      o	 IDENTITY  r-- Hald CLUT identity image
+      o	 IMAGE	   r-- GraphicsMagick Embedded Image
+      o	 INFO	   -w+ Image descriptive information and
+			statistics
+      o	 IPTC	   rw- IPTC Newsphoto
+      o	 IPTCTEXT  rw- IPTC Newsphoto text format
+      o	 IPTCWTEXT rw- IPTC Newsphoto wide text format
+      o	 JBG	   rw+ Joint Bi-level Image experts Group
+		       interchange format
+      o	 JBIG	   rw+ Joint Bi-level Image experts Group
+		       interchange format
+      o	 JNG	   rw- JPEG Network Graphics
+      o	 JP2	   rw- JPEG-2000 JP2 File Format Syntax
+      o	 JPC	   rw- JPEG-2000 Code Stream Syntax
+      o	 JPEG	   rw- Joint Photographic Experts Group
+		       JFIF format
+      o	 JPG	   rw- Joint Photographic Experts Group
+		       JFIF format
+      o	 K25	   r-- Kodak Photo RAW
+      o	 KDC	   r-- Kodak Photo RAW
+      o	 LABEL	   r-- Text image format
+      o	 M2V	   rw+ MPEG-2 Video Stream
+      o	 MAP	   rw- Colormap intensities and indices
+      o	 MAT	   r-- MATLAB image format
+      o	 MATTE	   -w+ MATTE format
+      o	 MIFF	   rw+ Magick Image File Format
+      o	 MNG	   rw+ Multiple-image Network Graphics
+      o	 MONO	   rw- Bi-level bitmap in least-significant-
+		       -byte-first order
+      o	 MPC	   rw+ Magick Persistent Cache image format
+      o	 MPEG	   rw+ MPEG-1 Video Stream
+      o	 MPG	   rw+ MPEG-1 Video Stream
+      o	 MRW	   r-- Minolta Photo Raw
+      o	 MSL	   r-- Magick Scripting Language
+      o	 MTV	   rw+ MTV Raytracing image format
+      o	 MVG	   rw- Magick Vector Graphics
+      o	 NEF	   r-- Nikon Electronic Format
+      o	 NULL	   r-- Constant image of uniform color
+      o	 OTB	   rw- On-the-air bitmap
+      o	 P7	   rw+ Xv thumbnail format
+      o	 PAL	   rw- 16bit/pixel interleaved YUV
+      o	 PALM	   rw- Palm Pixmap
+      o	 PBM	   rw+ Portable bitmap format (black and white)
+      o	 PCD	   rw- Photo CD
+      o	 PCDS	   rw- Photo CD
+      o	 PCL	   -w- Page Control Language
+      o	 PCT	   rw- Apple Macintosh QuickDraw/PICT
+      o	 PCX	   rw- ZSoft IBM PC Paintbrush
+      o	 PDB	   rw+ Palm Database ImageViewer Format
+      o	 PDF	   rw+ Portable Document Format
+      o	 PEF	   r-- Pentax Electronic File
+      o	 PFA	   r-- TrueType font
+      o	 PFB	   r-- TrueType font
+      o	 PGM	   rw+ Portable graymap format (gray scale)
+      o	 PGX	   r-- JPEG-2000 VM Format
+      o	 PICON	   rw- Personal Icon
+      o	 PICT	   rw- Apple Macintosh QuickDraw/PICT
+      o	 PIX	   r-- Alias/Wavefront RLE image format
+      o	 PLASMA	   r-- Plasma fractal image
+      o	 PNG	   rw- Portable Network Graphics
+      o	 PNG24	   rw- Portable Network Graphics, 24 bit RGB
+		       opaque only
+      o	 PNG32	   rw- Portable Network Graphics, 32 bit RGBA
+		       semitransparency OK
+      o	 PNG8	   rw- Portable Network Graphics, 8-bit
+		       indexed, binary transparency only
+      o	 PNM	   rw+ Portable anymap
+      o	 PPM	   rw+ Portable pixmap format (color)
+      o	 PREVIEW   -w- Show a preview an image enhancement,
+		       effect, or f/x
+      o	 PS	   rw+ Adobe PostScript
+      o	 PS2	   -w+ Adobe Level II PostScript
+      o	 PS3	   -w+ Adobe Level III PostScript
+      o	 PSD	   rw- Adobe Photoshop bitmap
+      o	 PTIF	   rw- Pyramid encoded TIFF
+      o	 PWP	   r-- Seattle Film Works
+      o	 RAF	   r-- Fuji Photo RAW
+      o	 RAS	   rw+ SUN Rasterfile
+      o	 RGB	   rw+ Raw red, green, and blue samples
+      o	 RGBA	   rw+ Raw red, green, blue, and matte samples
+      o	 RLA	   r-- Alias/Wavefront image
+      o	 RLE	   r-- Utah Run length encoded image
+      o	 SCT	   r-- Scitex HandShake
+      o	 SFW	   r-- Seattle Film Works
+      o	 SGI	   rw+ Irix RGB image
+      o	 SHTML	   -w- Hypertext Markup Language and a
+		       client-side image map
+      o	 STEGANO   r-- Steganographic image
+      o	 SUN	   rw+ SUN Rasterfile
+      o	 SVG	   rw+ Scalable Vector Gaphics
+      o	 TEXT	   rw+ Raw text
+      o	 TGA	   rw+ Truevision Targa image
+      o	 TIFF	   rw+ Tagged Image File Format
+      o	 TILE	   r-- Tile image with a texture
+      o	 TIM	   r-- PSX TIM
+      o	 TOPOL	   r-- TOPOL X Image
+      o	 TTF	   r-- TrueType font
+      o	 TXT	   rw+ Raw text
+      o	 UIL	   -w- X-Motif UIL table
+      o	 UYVY	   rw- 16bit/pixel interleaved YUV
+      o	 VDA	   rw+ Truevision Targa image
+      o	 VICAR	   rw- VICAR rasterfile format
+      o	 VID	   rw+ Visual Image Directory
+      o	 VIFF	   rw+ Khoros Visualization image
+      o	 VST	   rw+ Truevision Targa image
+      o	 WBMP	   rw- Wireless Bitmap (level 0) image
+      o	 WMF	   r-- Windows Metafile
+      o	 WPG	   r-- Word Perfect Graphics
+      o	 X	   rw- X Image
+      o	 X3F	   r-- Foveon X3 (Sigma/Polaroid) RAW
+      o	 XBM	   rw- X Windows system bitmap (black
+		       and white)
+      o	 XC	   r-- Constant image uniform color
+      o	 XCF	   r-- GIMP image
+      o	 XMP	   rw- Adobe XML metadata
+      o	 XPM	   rw- X Windows system pixmap (color)
+      o	 XV	   rw+ Khoros Visualization image
+      o	 XWD	   rw- X Windows system window dump (color)
+      o	 YUV	   rw- CCIR 601 4:1:1 or 4:2:2 (8-bit only)
+
+	 Modes:
+		   r   Read
+		   w   Write
+		   +   Multi-image
+
+     Support  for  some	 of  these  formats  require additional programs or li‐
+     braries.  See README in the source package for where to find optional  ad‐
+     ditional software.
+
+     Note,  a  format  delineated  with	 + means that if more than one image is
+     specified, frames are combined into a single multi-image file. Use +adjoin
+     if you want a single image produced for each frame.
+
+     Your installation might not support all of the formats in	the  list.   To
+     get  an  accurate listing of the formats supported by your particular con‐
+     figuration, run "gm convert -list format".
+
+     Raw images are expected to have one byte per pixel unless gm  is  compiled
+     in	 16-bit	 quantum  mode or in 32-bit quantum mode. Here, the raw data is
+     expected to be stored two or four bytes per pixel, respectively, in  most-
+     significant-byte-first  order.   For  example, you can tell if gm was com‐
+     piled in 16-bit mode by typing "gm version" without any options, and look‐
+     ing for "Q:16" in the first line of output.
+
+FILES AND FORMATS
+     By default, the image format is determined by its magic number, i.e.,  the
+     first few bytes of the file. To specify a particular image format, precede
+     the filename with an image format name and a colon (i.e.ps:image) or spec‐
+     ify  the image type as the filename suffix (i.e.image.ps).	 The magic num‐
+     ber takes precedence over the filename suffix and the prefix takes	 prece‐
+     dence over the magic number and the suffix in input files.	 When a file is
+     read, its magic number is stored in the "image->magick" string.  In output
+     files, the prefix takes precedence over the filename suffix, and the file‐
+     name suffix takes precedence over the "image->magick" string.
+
+     To	 read  the  "built-in" formats (GRANITE, H, LOGO, NETSCAPE, PLASMA, and
+     ROSE) use a prefix (including the colon) without a filename or suffix.  To
+     read the XC format, follow the colon with a color specification.  To  read
+     the CAPTION format, follow the colon with a text string or with a filename
+     prefixed with the at symbol (@).
+
+     When  you	specify X as your image type, the filename has special meaning.
+     It specifies an X window by id, name, or root. If no  filename  is	 speci‐
+     fied, the window is selected by clicking the mouse in the desired window.
+
+     Specify  input_file as - for standard input, output_file as - for standard
+     output.  If input_file has the extension .Z or .gz,  the  file  is	 uncom‐
+     pressed  with  uncompress	or gunzip respectively.	 If output_file has the
+     extension .Z or .gz, the file is compressed using with  compress  or  gzip
+     respectively.
+
+     Use  an  optional	index  enclosed in brackets after an input file name to
+     specify a desired subimage of a multi-resolution image format  like  Photo
+     CD	  (e.g.	  "img0001.pcd[4]")   or   a   range   for  MPEG  images  (e.g.
+     "video.mpg[50-75]"). A subimage specification can be disjoint  (e.g.  "im‐
+     age.tiff[2,7,4]").	 For  raw  images,  specify  a subimage with a geometry
+     (e.g. -size 640x512 "image.rgb[320x256+50+50]").  Surround the image  name
+     with  quotation  marks  to prevent your shell from interpreting the square
+     brackets. Single images are written with the filename  you	 specify.  How‐
+     ever,  multi-part images (e.g., a multi-page PostScript document with +ad‐
+     join specified) may be written with the scene number included as  part  of
+     the  filename. In order to include the scene number in the filename, it is
+     necessary to include a printf-style %d format specification  in  the  file
+     name and use the +adjoin option. For example,
+
+	 image%02d.miff
+
+     writes  files image00.miff, image01.miff, etc. Only a single specification
+     is allowed within an output filename. If more than	 one  specification  is
+     present,  it  will be ignored. It is best to embed the scene number in the
+     base part of the file name, not in the extension,	because	 the  extension
+     will not be a recognizable image type.
+
+     When  running  a  commandline  utility,  you can prepend an at sign @ to a
+     filename to read a list of image filenames from that file. This is	 conve‐
+     nient in the event you have too many image filenames to fit on the command
+     line.
+
+
+== lines 2160,2240
+	    The	 color	is specified using the format described under the -fill
+	    option.
+
+     -format <type>
+	    the image format type
+
+	    When used with the mogrify utility, this option  will  convert  any
+	    image to the image format you specify.  See gm(1) for a list of im‐
+	    age	 format types supported by GraphicsMagick, or see the output of
+	    'gm convert -list format'.
+
+	    By default the file is written to its original name.   However,  if
+	    the filename extension matches a supported format, the extension is
+	    replaced  with  the	 image format type specified with -format.  For
+	    example, if you specify tiff as the format type and the input image
+	    filename is	 image.gif,  the  output  image	 filename  becomes  im‐
+	    age.tiff.
+
+     -format <string>
+	    output formatted image characteristics
+
+	    When  used	with  the identify utility, or the convert utility with
+	    output written to the 'info:-' file specification, use this	 option
+	    to	print information about the image in a format of your choosing.
+	    You can include the image filename, type, width, height, Exif data,
+	    or other image attributes by embedding special format characters:
+
+		 %b   file size
+		 %c   comment
+		 %d   directory
+		 %e   filename extension
+		 %f   filename
+		 %g   page dimensions and offsets
+		 %h   height
+		 %i   input filename
+		 %k   number of unique colors
+		 %l   label
+		 %m   magick
+		 %n   number of scenes
+		 %o   output filename
+		 %p   page number
+		 %q   image bit depth
+		 %r   image type description
+		 %s   scene number
+		 %t   top of filename
+		 %u   unique temporary filename
+		 %w   width
+		 %x   horizontal resolution
+		 %y   vertical resolution
+		 %A   transparency supported
+		 %C   compression type
+		 %D   GIF disposal method
+		 %G   Original width and height
+		 %H   page height
+		 %M   original filename specification
+		 %O   page offset (x,y)
+		 %P   page dimensions (width,height)
+		 %Q   compression quality
+		 %T   time delay (in centi-seconds)
+		 %U   resolution units
+		 %W   page width
+		 %X   page horizontal offset (x)
+		 %Y   page vertical offset (y)
+		 %@   trim bounding box
+		 %#   signature
+		 \n   newline
+		 \r   carriage return
+		 %%   %
+
+	    For example,
+
+		 -format "%m:%f %wx%h"
+
+	    displays MIFF:bird.miff 512x480 for an image titled	 bird.miff  and
+	    whose width is 512 and height is 480.
+
+	    If	the  first  character of string is @, the format is read from a
+	    file titled by the remaining characters in the string.  Please note
+	    that if the string comes from an untrusted source that it should be
+	    sanitized before use since this may	 be  used  to  incorporate  any
+	    readable file on the system (a security risk).
+
+== lines 4433,4632
+ENVIRONMENT
+     COLUMNS
+	    Output screen width. Used when formatting text for the screen. Many
+	    Unix  systems  keep this shell variable up to date, but it may need
+	    to be explicitly exported in order for GraphicsMagick to see it.
+
+     DISPLAY
+	    X11 display ID (host, display number, and screen in the form  host‐
+	    name:display.screen).
+
+     HOME   Location  of  user's home directory. For security reasons, now only
+	    observed by "uninstalled" builds of	 GraphicsMagick	 which	do  not
+	    have  their	 location hard-coded or set by an installer.  When sup‐
+	    ported,  GraphicsMagick  searches  for   configuration   files   in
+	    $HOME/.magick   if	the  directory	exists.	 See  MAGICK_CODER_MOD‐
+	    ULE_PATH, MAGICK_CONFIGURE_PATH, and  MAGICK_FILTER_MODULE_PATH  if
+	    more flexibility is needed.
+
+     MAGICK_ACCESS_MONITOR
+	    When  set  to TRUE, command line monitor mode (enabled by -monitor)
+	    will also show files accessed (including temporary files)  and  any
+	    external commands which are executed. This is useful for debugging,
+	    but	 also illustrates arguments made available to an access handler
+	    registered by the MagickSetConfirmAccessHandler() C	 library  func‐
+	    tion.
+
+     MAGICK_CODER_STABILITY
+	    The	 minimum  coder	 stability  level  before  it will be used. The
+	    available levels are PRIMARY, STABLE, UNSTABLE,  and  BROKEN.   The
+	    default  minimum  level is UNSTABLE, which means that all available
+	    working coders will be used. The purpose of this option is	to  re‐
+	    duce the security exposure (or apparent complexity) due to the huge
+	    number  of	formats supported. Coders at the PRIMARY level are com‐
+	    monly used	formats	 with  very  well  maintained  implementations.
+	    Coders  at the STABLE level are reasonably well maintained but rep‐
+	    resent less used formats. Coders at the UNSTABLE level either  have
+	    weak implementations, the file format itself is weak, or the proba‐
+	    bility the coder will be needed is vanishingly small. Coders at the
+	    BROKEN  level  are known to often not work properly or might not be
+	    useful in their current state at all.
+
+     MAGICK_CODER_MODULE_PATH
+	    Search path to use when searching for image format	coder  modules.
+	    This  path	allows the user to arbitrarily extend the image formats
+	    supported by GraphicsMagick by adding loadable modules to an  arbi‐
+	    trary location rather than copying them into the GraphicsMagick in‐
+	    stallation	directory. The formatting of the search path is similar
+	    to operating system search paths (i.e. colon  delimited  for  Unix,
+	    and	 semi-colon  delimited for Microsoft Windows). This user speci‐
+	    fied search path is used before trying the default search path.
+
+     MAGICK_CONFIGURE_PATH
+	    Search path to use when searching for configuration	 (.mgk)	 files.
+	    The	 formatting  of	 the search path is similar to operating system
+	    search paths (i.e. colon delimited for Unix, and semi-colon	 delim‐
+	    ited  for  Microsoft  Windows).  This user specified search path is
+	    used before trying the default search path.
+
+     MAGICK_DEBUG
+	    Debug options (see -debug for details).  Setting the configure  de‐
+	    bug	 option	 via an environment variable (e.g. MAGICK_DEBUG=config‐
+	    ure) is necessary to see the complete initialization process, which
+	    includes searching for configuration files.
+
+     MAGICK_FILTER_MODULE_PATH
+	    Search path to use when searching for filter process  modules  (in‐
+	    voked  via	-process). This path allows the user to arbitrarily ex‐
+	    tend GraphicsMagick's  image  processing  functionality  by	 adding
+	    loadable  modules to an arbitrary location rather than copying them
+	    into the GraphicsMagick installation directory. The	 formatting  of
+	    the	 search	 path is similar to operating system search paths (i.e.
+	    colon delimited for Unix, and semi-colon  delimited	 for  Microsoft
+	    Windows). This user specified search path is used before trying the
+	    default search path.
+
+     MAGICK_GHOSTSCRIPT_PATH
+	    For	 Microsoft Windows, specify the path to the Ghostscript instal‐
+	    lation rather than searching for it via the Windows registry.  This
+	    helps in case Ghostscript is not installed via the Ghostscript Win‐
+	    dows installer or the user wants more control over the  Ghostscript
+	    used.
+
+     MAGICK_HOME
+	    Path to top of GraphicsMagick installation directory. Only observed
+	    by	"uninstalled"  builds of GraphicsMagick which do not have their
+	    location hard-coded or set by an installer.
+
+     MAGICK_MMAP_READ
+	    If MAGICK_MMAP_READ is set to TRUE, GraphicsMagick will attempt  to
+	    memory-map	the  input file for reading. This usually substantially
+	    improves repeated read performance since the  file	is  already  in
+	    memory  after  the	first  time  it has been read. However, testing
+	    shows that performance may be reduced for files  accessed  for  the
+	    first  time	 since data is accessed via page-faults (upon first ac‐
+	    cess) and many operating systems fail to do	 sequential  read-ahead
+	    of	memory	mapped	files,	and particularly if those files are ac‐
+	    cessed over a network.  If many large input files  are  read,  then
+	    enabling  this option may harm performance by overloading the oper‐
+	    ating system's VM system as it then needs to  free	unmapped  pages
+	    and map new ones.
+
+     MAGICK_IO_FSYNC
+	    If MAGICK_IO_FSYNC is set to TRUE, then GraphicsMagick will request
+	    that the output file is fully flushed and synchronized to disk when
+	    it	is closed. This incurs a performance penalty, but has the bene‐
+	    fit that if the power fails or the system crashes, the file	 should
+	    be	valid  on  disk. If image files are referenced from a database,
+	    then this option helps assure that	the  files  referenced	by  the
+	    database are valid.
+
+     MAGICK_IOBUF_SIZE
+	    The	 amount	 of  I/O  buffering  (in bytes) to use when reading and
+	    writing encoded files. The default is 16384, which is  observed  to
+	    work  well for many cases. The best value for a local filesystem is
+	    usually the the native filesystem block size (e.g. 4096,  8192,  or
+	    even  131,072  for ZFS) in order to minimize the number of physical
+	    disk I/O operations.  I/O performance to files accessed over a net‐
+	    work may benefit significantly by tuning this option. Larger values
+	    are not necessarily better (they may  be  slower!),	 and  there  is
+	    rarely  any	 benefit  from using values larger than 32768. Use con‐
+	    vert's -verbose option in order to evaluate read and write rates in
+	    pixels per second while keeping in mind that the  operating	 system
+	    will try to cache files in RAM.
+
+     MAGICK_LIMIT_DISK
+	    Maximum amount of disk space allowed for use by the pixel cache.
+
+     MAGICK_LIMIT_FILES
+	    Maximum number of open files.
+
+     MAGICK_LIMIT_MAP
+	    Maximum  size  of a memory mapped file allocation.	A memory mapped
+	    file consumes memory when the file is accessed, although the system
+	    may reclaim such memory when needed.
+
+     MAGICK_LIMIT_MEMORY
+	    Maximum amount of memory to allocate from the heap.
+
+     MAGICK_LIMIT_PIXELS
+	    Maximum number of total pixels (image rows times image columns)  to
+	    allow for any image which is requested to be created or read.  This
+	    is	useful	to  place a limit on how large an image may be.	 If the
+	    input image file has image dimensions larger than the pixel	 limit,
+	    then the image memory allocation is denied and an error is returned
+	    immediately.   This is a per-image limit and does not limit the to‐
+	    tal number of pixels  due  to  multiple  image  frames/pages  (e.g.
+	    multi-page document or an animation).
+
+     MAGICK_LIMIT_READ
+	    Maximum number of uncompressed bytes which may be read while decod‐
+	    ing	 an  image.   Each  read by the software from the input file is
+	    counted against the total, even if it has been read before.	 Decod‐
+	    ing fails when the limit  is  reached.   This  limit  helps	 defend
+	    against highly compressed files (e.g. via gzip), or files which use
+	    complex  looping  structures,  or  when  data  is being read from a
+	    stream (pipe).
+
+     MAGICK_LIMIT_WIDTH
+	    Maximum pixel width of an image read, or created.
+
+     MAGICK_LIMIT_HEIGHT
+	    Maximum pixel height of an image read, or created.
+
+     MAGICK_TMPDIR
+	    Path to  directory	where  GraphicsMagick  should  write  temporary
+	    files.  The	 default  is to use the system default, or the location
+	    set by TMPDIR.  Warning: Linux and some other systems  often  mount
+	    the	 default  temporary  file  directory ("/tmp") as a memory-based
+	    filesystem (e.g. "tmpfs"), which is paged out to the "swap"	 parti‐
+	    tion  when	there  is  memory  pressure. When GraphicsMagick writes
+	    large pixel-cache files, this causes memory contention  with  other
+	    processes, and GraphicsMagick (or another program!) may encounter a
+	    SIGBUS  signal when swap becomes full. The user may create a direc‐
+	    tory on a normal "disk" based filesystem, which has plenty of  free
+	    space  (e.g.  using ´mktemp -d $HOME/tmp') and use MAGICK_TMPDIR to
+	    cause GraphicsMagick to use it.   Note  that  while	 GraphicsMagick
+	    makes  every  effort  to free temporary files it creates, a memory-
+	    based temporary file directory has the security advantage  of  for‐
+	    getting everything after a reboot.
+
+     TMPDIR
+	    For POSIX-compatible systems (Unix-compatible), the path to the di‐
+	    rectory where all applications should write temporary files.  Over‐
+	    ridden by MAGICK_TMPDIR if it is set.
+
+     TMP or TEMP
+	    For Microsoft Windows, the path to the directory where applications
+	    should  write temporary files. Overridden by MAGICK_TMPDIR if it is
+	    set.
+
+     OMP_NUM_THREADS
+	    As per the OpenMP standard, this specifies the number of threads to
+	    use in parallel regions.  Some  compilers  default	the  number  of
+	    threads  to	 use  to  the number of processor cores available while
+	    others default to just one thread. See the OpenMP specification for
+	    other standard adjustments and your compiler's manual  for	vendor-
+	    specific settings.
+
+CONFIGURATION FILES
+     GraphicsMagick uses a number of XML format configuration files:
+
+== lines 5047,5243
+GM BATCH
+DESCRIPTION
+     batch  executes an arbitrary number of the utility commands (e.g. convert)
+     in the form of a simple linear batch script in order to improve  execution
+     efficiency, and/or to allow use as a subordinate co-process under the con‐
+     trol of an arbitrary script or program.
+
+EXAMPLES
+      To  drive	 'gm  batch'  using a shell script (or a program written in any
+     language), have the script/program send commands to  'gm  batch'  via  its
+     standard  input.	Specify that standard input should be used by using '-'
+     as the file name.	The  following	example	 converts  all	files  matching
+     '*.jpg'  to  TIFF format while rotating each file by 90 degrees and strip‐
+     ping all embedded profiles.  The shell  script  syntax  is	 standard  Unix
+     shell:
+
+       for file in *.jpg
+       do
+	 outfile=‘basename $file .jpg‘.tiff
+	 echo convert -verbose "'$file'" -rotate 90 \
+	 +profile "'*'" "'$outfile'"
+       done | gm batch -echo on -feedback on -
+
+     We can accomplish the same as the previous example by putting all the com‐
+     mands  in a text file and then specifying the name of the text file as the
+     script to execute:
+
+       for file in *.jpg
+       do
+	 outfile=‘basename $file .jpg‘.tiff
+	 echo convert -verbose "'$file'" -rotate 90 \
+	 +profile "'*'" "'$outfile'"
+       done > script.txt
+       gm batch -echo on -feedback on script.txt
+
+OPTIONS
+     Options are processed from left to right and must appear before any  file‐
+     name argument.
+
+     -echo on|off
+	    command echo on or off
+
+	    Specify  on	 to  enable echoing commands to standard output as they
+	    are read or off to disable.	 The default is off.
+
+     -escape unix|windows
+	    Parse using unix or windows syntax
+
+	    Commands must be parsed from the input stream and escaping needs to
+	    be used to protect spaces or quoting characters in the input. Spec‐
+	    ify unix to use unix-style command line parsing or windows for  Mi‐
+	    crosoft Windows command shell style parsing. The default depends on
+	    if	the  software  is compiled for Microsoft Windows or for a Unix-
+	    type system (including Cygwin on Microsoft Windows).  It is	 recom‐
+	    mended  to	use  unix  syntax  because it is more powerful and more
+	    portable.
+
+     -fail text
+	    text to print if a command fails
+
+	    When feedback is enabled, this specifies the text to print when the
+	    command fails.  The default text is FAIL.
+
+     -feedback on|off
+	    enable error feedback
+
+	    Print text (see -pass and -fail options) feedback after  each  com‐
+	    mand to indicate the result, the default is off.
+
+     -help
+
+	    Prints batch command help.
+
+     -pass text
+	    text to print if a command passes
+
+	    When feedback is enabled, this specifies the text to print when the
+	    command passes.  The default text is PASS.
+
+     -prompt text
+	    Prompt text to use for command line
+
+	    If	no filename argument was specified, a simple command prompt ap‐
+	    pears where you may enter  GraphicsMagick  commands.   The	default
+	    prompt  is	GM>.  Use this option to change the prompt to something
+	    else.
+
+     -stop-on-error on|off
+	    Specify if command processing stops on error
+
+	    Normally command processing continues if a	command	 encounters  an
+	    error.  Specify -stop-on-error on to cause processing to quit imme‐
+	    diately on error.
+
+GM BENCHMARK
+DESCRIPTION
+     benchmark	executes an arbitrary gm utility command (e.g. convert) for one
+     or more loops, and/or a specified execution time, and reports many	 execu‐
+     tion  metrics.  For builds using OpenMP, a mode is provided to execute the
+     benchmark with an increasing number of threads and	 provide  a  report  of
+     speedup  and  multi-thread	 execution efficiency.	If benchmark is used to
+     execute a command without any additional benchmark options, then the  com‐
+     mand is run once.
+
+EXAMPLES
+     To obtain benchmark information for a single execution of a command:
+
+	 gm benchmark convert input.ppm -gaussian 0x1 output.ppm
+     To obtain benchmark information from 100 iterations of the command:
+
+	 gm benchmark -iterations 100 convert input.ppm \
+	   -gaussian 0x1 output.ppm
+     To obtain benchmark information by iterating the command until a specified
+     amount of time (in seconds) has been consumed:
+
+	 gm benchmark -duration 30 convert input.ppm \
+	   -gaussian 0x1 output.ppm
+     To	 obtain	 a full performance report with an increasing number of threads
+     (1-32 threads, stepping the number of threads by four each time):
+
+	 gm benchmark -duration 3 -stepthreads 4 convert \
+	   input.ppm -gaussian 0x2 output.ppm
+     Here is the interpretation of the output:
+
+	 threads - number of threads used.
+	 iter - number of command iterations executed.
+	 user - total user time consumed.
+	 total - total elapsed time consumed.
+	 iter/s - number of command iterations per second.
+	 iter/cpu - amount of CPU time consumed per iteration.
+	 speedup - speedup compared with one thread.
+	 karp-flatt - Karp-Flatt measure of speedup efficiency.
+
+     Please note that the reported "speedup" is based on the execution time  of
+     just  one	thread.	  A  preliminary warm-up pass is used before timing the
+     first loop in order to ensure that the CPU is brought out of  power-saving
+     modes  and	 that  system caches are warmed up.  Most modern CPUs provide a
+     "turbo" mode where the CPU clock speed is increased (e.g. by a  factor  of
+     two)  when only one or two cores are active.  If the CPU grows excessively
+     hot (due to insufficient cooling), then it may dial back its  clock  rates
+     as a form of thermal management.  These factors result in an under-report‐
+     ing  of  speedup compared to if "turbo" mode was disabled and the CPU does
+     not need to worry about thermal management.  The powertop	utility	 avail‐
+     able  under  Linux	 and  Solaris  provides a way to observe CPU core clock
+     rates while a benchmark is running.
+
+OPTIONS
+      Options are processed from left to right and must appear before any argu‐
+     ment.
+
+     -duration duration
+	    duration to run benchmark Specify the number of seconds to run  the
+	    benchmark.	The  command is executed repeatedly until the specified
+	    amount of time has elapsed.
+
+     -help
+
+	    Prints benchmark command help.
+
+     -iterations loops
+	    number of command iterations Specify the number  of	 iterations  to
+	    run	 the  benchmark.  The  command is executed repeatedly until the
+	    specified number of iterations has been reached.
+
+     -rawcsv
+	    Print results in CSV format	 Print	results	 in  a	comma-separated
+	    value (CSV) format which is easy to parse for plotting or importing
+	    into  a  spreadsheet or database.  The values reported are threads,
+	    iterations, user_time, and elapsed_time.
+
+     -stepthreads step
+	    execute a per-thread benchmark ramp
+	     Execute a per-thread benchmark ramp, incrementing	the  number  of
+	    threads at each step by the specified value.  The maximum number of
+	    threads  is	 taken	from  the  standard OMP_NUM_THREADS environment
+	    variable.
+
+GM COMPARE
+     compare compares two similar images using a specified  statistical	 method
+     (see  -metric)  and/or by writing a difference image (-file), with the al‐
+     tered pixels annotated using a specified method (see -highlight-style) and
+     color (see -highlight-color). Reference-image is the  original  image  and
+     compare-image  is	the  (possibly)	 altered version, which should have the
+     same dimensions as reference-image.
+
+EXAMPLES
+     To compare two images using Mean Square Error (MSE)  statistical  analysis
+     use:
+
+	 gm compare -metric mse original.miff compare.miff
+
+     To create an annotated difference image use:
+
+	 gm compare -highlight-style assign -highlight-color purple \
+	   -file diff.miff original.miff compare.miff
+
+OPTIONS
+
+== lines 5333,5373
+GM COMPOSITE
+     composite	composites  (combines) images to create new images.  base-image
+     is the base image and change-image contains the changes.	ouput-image  is
+     the result, and normally has the same dimensions as base-image.
+
+     The  optional  mask-image	can  be used to provide opacity information for
+     change-image when it has none or if you want a different mask.  A mask im‐
+     age is typically grayscale and the same size as base-image. If  mask-image
+     is	 not grayscale, it is converted to grayscale and the resulting intensi‐
+     ties are used as opacity information.
+
+EXAMPLES
+     To composite an image of a cockatoo with a perch, use:
+
+	 gm composite cockatoo.miff perch.ras composite.miff
+
+     To compute the difference between images in a series, use:
+
+	 gm composite -compose difference series.2 series.1
+		   difference.miff
+
+     To composite an image of a cockatoo with  a  perch	 starting  at  location
+     (100,150), use:
+
+	 gm composite -geometry +100+150 cockatoo.miff
+		   perch.ras composite.miff
+
+     To tile a logo across your image of a cockatoo, use
+
+	 gm convert +shade 30x60 cockatoo.miff mask.miff
+	 gm composite -compose bumpmap -tile logo.png
+		   cockatoo.miff mask.miff composite.miff
+
+     To	 composite  a  red, green, and blue color plane into a single composite
+     image, try
+
+	 gm composite -compose CopyGreen green.png red.png
+		   red-green.png
+	 gm composite -compose CopyBlue blue.png red-green.png
+		   gm composite.png
+
+
+== lines 5571,5890
+GM CONJURE
+     The Magick scripting language (MSL) will primarily benefit those that want
+     to accomplish custom image processing tasks but do not wish to program, or
+     those that do not have access to a Perl interpreter or  a	compiler.   The
+     interpreter is called conjure and here is an example script:
+
+	 <?xml version="1.0" encoding="UTF-8"?>
+	 <image size="400x400" >
+	   <read filename="image.gif" />
+	   <get width="base-width" height="base-height" />
+	   <resize geometry="%[dimensions]" />
+	   <get width="width" height="height" />
+	   <print output=
+	     "Image sized from %[base-width]x%[base-height]
+	      to %[width]x%[height].\n" />
+	   <write filename="image.png" />
+	 </image>
+
+     invoked with
+
+	 gm conjure -dimensions 400x400 incantation.msl
+
+     All operations will closely follow the key/value pairs defined in PerlMag‐
+     ick, unless otherwise noted.
+
+OPTIONS
+     Options are processed in command line order. Any option you specify on the
+     command  line remains in effect until it is explicitly changed by specify‐
+     ing the option again with a different effect, or if it  is	 changed  by  a
+     statement in the scripting language.
+
+     You  can  define  your  own  keyword/value pairs on the command line.  The
+     script can then use this information  when	 setting  values  by  including
+     %[keyword]	 in  the  string.   For	 example,  if you included "-dimensions
+     400x400" on the command line, as illustrated above, then any  string  con‐
+     taining  "%[dimensions]"  would have 400x400 substituted.	The "%[string]"
+     can be used either an entire string, such as  geometry="%[dimensions]"  or
+     as a part of a string such as filename="%[basename].png".
+
+     The  keyword  can	be any string except for the following reserved strings
+     (in any upper, lower, or mixed case variant): debug,  help,  and  verbose,
+     whose usage is described below.
+
+     The  value can be any string.  If either the keyword or the value contains
+     white space or any symbols that have special meanings to your  shell  such
+     as	 "#",  "|", or "%", enclose the string in quotation marks or use "\" to
+     escape the white space and special symbols.
+
+     Keywords and values are case dependent.  "Key", "key", and "KEY" would  be
+     three different keywords.
+
+     For a more detailed description of each option, see Options, above.
+
+     -debug <events>
+	    enable debug printout
+
+     -define <key>{=<value>},...
+	    add coder/decoder specific options
+
+     -help  print usage instructions
+
+     -log <string>
+	    Specify format for debug log
+
+     -verbose
+	    print detailed information about the image
+
+     -version
+	    print detailed GraphicsMagick version/build information
+
+     -version
+	    print compact GNU-style GraphicsMagick version information
+
+MAGICK SCRIPTING LANGUAGE
+     The  Magick  Scripting Language (MSL) presently defines the following ele‐
+     ments and their attributes:
+
+	       <image>
+
+		    background, color, id, size
+
+		    Define a new image object.	</image> destroys  it.	Because
+		    of this, if you wish to reference multiple "subimages" (aka
+		    pages or layers), you can embed one image element inside of
+		    another. For example:
+
+			<image>
+			<read filename="input.png" />
+			<get width="base-width" height="base-height" />
+			<image height="base-height" width="base-width">
+			<image />
+			<write filename="output.mng" />
+			</image>
+
+			<image size="400x400" />
+
+	       <group>
+
+		    Define  a  new  group of image objects.  By default, images
+		    are only valid for the life of their <image>element.
+
+			<image>	  -- creates the image
+			.....	  -- do stuff with it
+			</image>  -- dispose of the image
+
+		    However, in a group, all images in	that  group  will  stay
+		    around for the life of the group:
+
+			<group>				  -- start a group
+			    <image>			  -- create an image
+			    ....			  -- do stuff
+			    </image>			  -- NOOP
+			    <image>			  -- create another image
+			    ....			  -- do more stuff
+			    </image>			  -- NOOP
+			    <write filename="image.mng" />  -- output
+			</group>			  -- dispose of both images
+
+	       <read>
+
+			filename
+
+		    Read a new image from a disk file.
+
+			<read filename="image.gif" />
+
+		    To read two images use
+
+			<read filename="image.gif" />
+			<read filename="image.png />
+
+	       <write>
+
+			filename
+		    Write the image(s) to disk, either as a single multiple-im‐
+		    age file or multiple ones if necessary.
+
+			 <write filename=image.tiff" />
+	       <get>
+
+		    Get any attribute recognized by PerlMagick's GetAttribute()
+		    and	 stores	 it  as	 an image attribute for later use. Cur‐
+		    rently only width and height are supported.
+
+			<get width="base-width" height="base-height" />
+			<print output="Image size is %[base-width]x%[base-height].\n" />
+
+	       <set>
+
+		    background, bordercolor,  clip-mask,  colorspace,  density,
+		    magick,  mattecolor,  opacity.  Set an attribute recognized
+		    by PerlMagick's GetAttribute().
+	       <profile>
+
+			[profilename]
+
+		    Read one or more IPTC, ICC or generic  profiles  from  file
+		    and assign to image
+
+			<profile iptc="profile.iptc" generic="generic.dat" />
+
+		    To remove a specified profile use "!" as the filename eg
+
+			<profile icm="!" iptc="profile.iptc" />
+
+	       <border>
+
+			fill, geometry, height, width
+	       <blur>
+
+			radius, sigma
+	       <charcoal>
+
+			radius, sigma
+	       <chop>
+
+			geometry, height, width, x, y
+	       <crop>
+
+			geometry, height, width, x, y
+	       <composite>
+
+			compose, geometry, gravity, image, x, y
+
+			<?xml version="1.0" encoding="UTF-8"?>
+			<group>
+			    <image id="image_01">
+				<read filename="cloud3.gif"/>
+				<resize geometry="250x90"/>
+			    </image>
+			    <image id="image_02">
+				<read filename="cloud4.gif"/>
+				<resize geometry="190x100"/>
+			    </image>
+			    <image>
+				<read filename="background.jpg"/>
+				<composite image="image_01" geometry="+740+470"/>
+				<composite image="image_02" geometry="+390+415"/>
+			    </image>
+			    <write filename="result.png"/>
+			</group>
+
+	       <despeckle>
+
+	       <emboss>
+
+			radius, sigma
+	       <enhance>
+
+	       <equalize>
+
+	       <edge>
+
+			radius
+	       <flip>
+
+	       <flop>
+
+	       <frame>
+
+			fill, geometry, height, width, x, y, inner, outer
+	       <flatten>
+
+	       <get>
+
+			height, width
+	       <gamma>
+
+			red, green, blue
+	       <image>
+
+			background, color, id, size
+	       <implode>
+
+			amount
+	       <magnify>
+
+	       <minify>
+
+	       <medianfilter>
+
+			radius
+	       <normalize>
+
+	       <oilpaint>
+
+			radius
+	       <print>
+
+			output
+	       <profile>
+
+			[profilename]
+	       <read>
+
+	       <resize>
+
+			blur, filter, geometry, height, width
+	       <roll>
+
+			geometry, x, y
+	       <rotate>
+
+			degrees
+	       <reducenoise>
+
+			radius
+	       <sample>
+
+			geometry, height, width
+	       <scale>
+
+			geometry, height, width
+	       <sharpen>
+
+			radius, sigma
+	       <shave>
+
+			geometry, height, width
+	       <shear>
+
+			x, y
+	       <solarize>
+
+			threshold
+	       <spread>
+
+			radius
+	       <stegano>
+
+			image
+	       <stereo>
+
+			image
+	       <swirl>
+
+			degrees
+	       <texture>
+
+			image
+	       <threshold>
+
+			threshold
+	       <transparent>
+
+			color
+	       <trim>
+
+GM CONVERT
+     Convert  converts	an  input file using one image format to an output file
+     with a differing image format. In addition, various types	of  image  pro‐
+     cessing  can  be  performed  on  the converted image during the conversion
+     process. Convert recognizes the image formats listed in gm(1).
+
+EXAMPLES
+     To make a thumbnail of a JPEG image, use:
+
+	 gm convert -size 120x120 cockatoo.jpg -resize 120x120
+		 +profile "*" thumbnail.jpg
+
+
+== lines 8596,8627
+GM MOGRIFY
+     Mogrify  transforms an image or a sequence of images. These transforms in‐
+     clude image scaling, image rotation, color	 reduction,  and  others.  Each
+     transmogrified  image  overwrites the corresponding original image, unless
+     an option such as -format causes the output filename to be different  from
+     the input filename.
+
+     The graphics formats supported by mogrify are listed in gm(1).
+
+EXAMPLES
+     To convert all the TIFF files in a particular directory to JPEG, use:
+
+	 gm mogrify -format jpeg *.tiff
+
+     To convert a directory full of JPEG images to thumbnails, use:
+
+	 gm mogrify -size 120x120 *.jpg -resize 120x120 +profile "*"
+
+     In this example, '-size 120x120' gives a hint to the JPEG decoder that the
+     images are going to be downscaled to 120x120, allowing it to run faster by
+     avoiding returning full-resolution images to GraphicsMagick for the subse‐
+     quent resizing operation.	The ´-resize 120x120' specifies the desired di‐
+     mensions of the output images.  It will be scaled so its largest dimension
+     is	 120  pixels.  The ´+profile "*"' removes any ICM, EXIF, IPTC, or other
+     profiles that might be present in the  input  and	aren't	needed	in  the
+     thumbnails.
+
+     To	 scale	an  image  of a cockatoo to exactly 640 pixels in width and 480
+     pixels in height, use:
+
+	 gm mogrify -resize 640x480! cockatoo.miff
+
+
+== lines 9060,9144
+GM MONTAGE
+     montage  creates  a  composite image by combining several separate images.
+     The images are tiled on the composite image with the name of the image op‐
+     tionally appearing just below the individual tile.
+
+     The composite image is constructed in the following  manner.  First,  each
+     image specified on the command line, except for the last, is scaled to fit
+     the  maximum  tile	 size. The maximum tile size by default is 120x120.  It
+     can be modified with the -geometry command line argument  or  X  resource.
+     See  Options  for more information on command line arguments. See X(1) for
+     more information on X resources.  Note that the maximum tile size need not
+     be a square.
+
+     Next the composite image is initialized with the color  specified	by  the
+     -background  command  line argument or X resource. The width and height of
+     the composite image is determined by the title specified, the maximum tile
+     size, the number of tiles per row, the tile border width and  height,  the
+     image  border  width,  and	 the  label height. The number of tiles per row
+     specifies how many images are to appear in each row of the	 composite  im‐
+     age. The default is to have 5 tiles in each row and 4 tiles in each column
+     of the composite.	A specific value is specified with -tile. The tile bor‐
+     der  width and height, and the image border width defaults to the value of
+     the X resource -borderwidth. It can be changed with  the  -borderwidth  or
+     -geometry	command line argument or X resource. The label height is deter‐
+     mined by the font you specify with the -font command line	argument  or  X
+     resource.	If  you do not specify a font, a font is chosen that allows the
+     name of the image to fit the maximum width of a  tiled  area.   The  label
+     colors is determined by the -background and -fill command line argument or
+     X	resource. Note, that if the background and pen colors are the same, la‐
+     bels will not appear.
+
+     Initially, the composite image title is placed at the top if one is speci‐
+     fied (refer to -fill). Next, each image is set onto the  composite	 image,
+     surrounded	 by its border color, with its name centered just below it. The
+     individual images are left-justified within the width of the  tiled  area.
+     The order of the images is the same as they appear on the command line un‐
+     less  the	images	have a scene keyword. If a scene number is specified in
+     each image, then the images are tiled onto the composite in the  order  of
+     their  scene number. Finally, the last argument on the command line is the
+     name assigned to the composite image. By default, the image is written  in
+     the MIFF format and can be viewed or printed with gm display.
+
+     Note,  that if the number of tiles exceeds the default number of 20 (5 per
+     row, 4 per column), more than one composite image is created. To ensure  a
+     single  image  is	produced,  use -tile to increase the number of tiles to
+     meet or exceed the number of input images.
+
+     Finally, to create one or more empty spaces in the sequence of tiles,  use
+     the "NULL:" image format.
+
+     Note,  a composite MIFF image displayed to an X server with gm display be‐
+     haves differently than other images. You can think of the composite  as  a
+     visual  image  directory.	Choose	a  particular tile of the composite and
+     press a button to display it. See gm and miff(5)
+
+EXAMPLES
+     To create a montage of a cockatoo, a parrot, and a hummingbird  and  write
+     it to a file called birds, use:
+
+	 gm montage cockatoo.miff parrot.miff hummingbird.miff
+		 birds.miff
+
+     To	 tile  several bird images so that they are at most 256 pixels in width
+     and 192 pixels in height, surrounded by a red border, and separated by  10
+     pixels of background color, use:
+
+	 gm montage -geometry 256x192+10+10 -bordercolor red
+		 birds.* montage.miff
+
+     To	 create an unlabeled parrot image, 640 by 480 pixels, and surrounded by
+     a border of black, use:
+
+	 gm montage -geometry 640x480 -bordercolor black
+		 -label "" parrot.miff bird.miff
+
+     To create an image of an eagle with a textured background, use:
+
+	 gm montage -texture bumps.jpg eagle.jpg eagle.png
+
+     To join several GIF images together without any extraneous graphics  (e.g.
+     no label, no shadowing, no surrounding tile frame), use:
+
+	 gm montage +frame +shadow +label -tile 5x1
+		 -geometry 50x50+0+0 *.png joined.png
+
+
+== lines 9432,9462
+GM TIME
+DESCRIPTION
+     time executes an arbitrary gm utility command (e.g. convert)  and	reports
+     the user and elapsed time.	 This provides way to measure command execution
+     times  similar to the Unix ´time' command but in a portable and consistent
+     way.
+
+EXAMPLES
+     To obtain time information for the execution of a command:
+
+     % gm time convert input.ppm -gaussian 0x2 output.ppm
+     convert input.ppm -gaussian 0x2 output.ppm	   22.60s user 0.00s system 2354% cpu 0.960 total
+     Here is the interpretation of the above output:
+
+	 user - the total user time consumed.
+	 system - the total system time consumed.
+	 total - the total elapsed time consumed.
+
+OPTIONS
+     The time command reqires no options other than the gm command to execute.
+
+GM VERSION
+DESCRIPTION
+     version displays the software release version, build quantum  (pixel  sam‐
+     ple) depth, web site URL, copyright notice, enabled features support, con‐
+     figuration parameters, and final build options used to build the software.
+     The  available  information depends on how the software was configured and
+     the host system.
+
+EXAMPLES
+     To display the version information:

@@ -1,0 +1,155 @@
+package graphicsmagick
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"testing"
+
+	"github.com/pascalandy/nicely/providers/graphicsmagick/client"
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/providertest"
+)
+
+// TestArguments checks the one gm call that draws, among the calls that read and encode.
+func TestArguments(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		flags flags
+		args  []string
+		want  string
+	}{
+		{"convert", flags{"resize": "50%", "flip": "true", "quality": "80"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2 -resize 50% -flip MIFF:@/f1.miff"},
+		{"convert", flags{"flip": "false", "crop": "2x1+1+0"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2 -crop 2x1+1+0 +repage MIFF:@/f1.miff"},
+		{"convert", flags{"quality": "80", "strip": "true"}, []string{"a.pgm", "x.png"}, "convert MIFF:@/f1.miff -quality 80 PNG:@/f3"},
+		{"convert", flags{"frame": "1"}, []string{"two.gif", "x.png"}, "convert MIFF:@/f3.miff[1] MIFF:@/f1.miff"},
+		{"combine", flags{"mode": "row"}, []string{"x.png", "a.pgm", "b.pgm"}, "convert PNM:@/f2 PNM:@/f3 +append MIFF:@/f1.miff"},
+		{"combine", flags{"mode": "morph", "steps": "2", "delay": "5", "loop": "0"}, []string{"x.gif", "a.pgm", "b.pgm"}, "convert -delay 5 -loop 0 PNM:@/f2 PNM:@/f3 -morph 2 MIFF:@/f1.miff"},
+		{"difference", flags{"highlight-color": "red"}, []string{"a.pgm", "b.pgm", "x.png"}, "compare -highlight-color red PNM:@/f2 PNM:@/f3 -file MIFF:@/f1.miff"},
+		{"composite", flags{"offset": "+1-2", "mask": "b.pgm"}, []string{"wide.pgm", "a.pgm", "x.png"}, "composite -geometry +1-2 PNM:@/f2 PNM:@/f3 PNM:@/f4 MIFF:@/f1.miff"},
+		{"montage", flags{"tile": "2x1", "arrangement": "Concatenate"}, []string{"x.png", "a.pgm", "b.pgm"}, "montage -tile 2x1 -mode Concatenate PNM:@/f2 PNM:@/f3 MIFF:@/f1.miff"},
+		{"mogrify", flags{"output-dir": ".", "format": "png", "negate": "true"}, []string{"a.pgm", "b.pgm"}, "mogrify -format miff -negate PNM:@/f3 PNM:@/f4"},
+		{"batch", nil, []string{"jobs.txt"}, "batch -stop-on-error on -escape unix @/f5"},
+		{"conjure", nil, []string{"a.msl"}, "conjure @/f3"},
+		{"benchmark", flags{"iterations": "3"}, []string{"a.pgm"}, "benchmark -iterations 3 convert PNM:@/f1 MIFF:@/f2"},
+		{"time", flags{"resize": "50%"}, []string{"a.pgm"}, "time convert PNM:@/f1 -resize 50% MIFF:@/f2"},
+	} {
+		t.Run(tc.want, func(t *testing.T) {
+			log := tool(t, "")
+			inputs(t)
+			v, _ := run(t, newCall(t, tc.name, tc.flags, tc.args...))
+			text, _ := os.ReadFile(log)
+			if v.Exit != 0 || !strings.Contains("\n"+string(text), "\n"+tc.want+"\n") {
+				t.Errorf("%+v\n%s", v, text)
+			}
+		})
+	}
+}
+
+func TestPublication(t *testing.T) {
+	tool(t, "")
+	private := t.TempDir()
+	t.Setenv("TMPDIR", private)
+	old := syscall.Umask(0o077)
+	defer syscall.Umask(old)
+	dir := inputs(t)
+	before := names(t, dir)
+	for _, tc := range []struct {
+		name  string
+		flags flags
+		args  []string
+		files []string
+	}{
+		{"convert", flags{}, []string{"a.pgm", "x.png"}, []string{"x.png"}},
+		{"batch", flags{}, []string{"jobs.txt"}, []string{"x.png", "y.jpg"}},
+		{"mogrify", flags{"output-dir": ".", "format": "bmp"}, []string{"a.pgm", "b.pgm"}, []string{"a.bmp", "b.bmp"}},
+	} {
+		tc.flags["dry-run"] = "true"
+		if v, data := run(t, newCall(t, tc.name, tc.flags, tc.args...)); v.Exit != 0 || data["files"] != len(tc.files) || data["overwrite"] != false || names(t, dir) != before {
+			t.Errorf("dry run of %s: %+v %v", tc.name, v, data)
+		}
+		delete(tc.flags, "dry-run")
+		v, data := run(t, newCall(t, tc.name, tc.flags, tc.args...))
+		if v.Exit != 0 || data["bytes_written"] != int64(9*len(tc.files)) || data["signature"] != signature {
+			t.Errorf("%s: %+v %v", tc.name, v, data)
+		}
+		for _, name := range tc.files {
+			raw, _ := os.ReadFile(name)
+			info, err := os.Stat(name)
+			if err != nil || info.Mode().Perm() != 0o600 || string(raw) != "P2 image\n" {
+				t.Errorf("%s: %v %q", name, err, raw)
+			}
+			if err := os.Remove(name); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	v, data := run(t, newCall(t, "mogrify", flags{"in-place": "true", "force": "true"}, "a.pgm"))
+	if raw, _ := os.ReadFile("a.pgm"); v.Exit != 0 || data["files"] != 1 || string(raw) != "P2 image\n" {
+		t.Errorf("in place: %+v %v", v, data)
+	}
+	if v, data = run(t, newCall(t, "combine", flags{"mode": "sequence"}, "x.gif", "a.pgm", "b.pgm")); v.Lead != contract.Runtime {
+		t.Errorf("a file with other frames than the result passed: %+v %v", v, data)
+	}
+	if names(t, private) != "" || names(t, dir) != before {
+		t.Errorf("left %q and %q", names(t, private), names(t, dir))
+	}
+}
+
+func TestPaths(t *testing.T) {
+	tool(t, "")
+	inputs(t)
+	for _, dir := range []string{"-in", "png:", "real/deep"} {
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink("real/deep", "link"); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ input, output, file string }{
+		{"-in/a.pgm", "-x.png", "-x.png"}, {"png:/a[1].pgm", "link/../y.png", "real/y.png"}, {"@a.pgm", "a %d.png", "a %d.png"},
+	} {
+		writeFile(t, tc.input, "P2 a")
+		if v, _ := run(t, newCall(t, "convert", nil, tc.input, tc.output)); v.Exit != 0 {
+			t.Errorf("%s: %+v", tc.input, v)
+		}
+		if _, err := os.Stat(tc.file); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+func TestCompetingWriter(t *testing.T) {
+	dir := inputs(t)
+	output := filepath.Join(dir, "x.png")
+	tool(t, `echo other > '`+output+`.new'; /bin/mv -f '`+output+`.new' '`+output+`'`)
+	if v, _ := run(t, newCall(t, "convert", nil, "a.pgm", output)); v.Lead != contract.ConfirmationRequired || v.Exit != contract.ExitUsage {
+		t.Errorf("new output: %+v", v)
+	}
+	if v, _ := run(t, newCall(t, "convert", flags{"force": "true"}, "a.pgm", output)); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
+		t.Errorf("replaced output: %+v", v)
+	}
+	if raw, _ := os.ReadFile(output); string(raw) != "other\n" {
+		t.Errorf("the other writer lost its file: %q", raw)
+	}
+}
+
+func TestCancel(t *testing.T) {
+	for _, tc := range []struct {
+		signal os.Signal
+		want   contract.Verdict
+	}{
+		{syscall.SIGINT, contract.Verdict{Lead: contract.Interrupted, Exit: contract.ExitInterrupted}},
+		{syscall.SIGTERM, contract.Verdict{Lead: contract.Terminated, Exit: contract.ExitTerminated}},
+	} {
+		dir, marker := inputs(t), filepath.Join(t.TempDir(), "started")
+		tool(t, `: > '`+marker+`'; exec /bin/sleep 60`)
+		call := newCall(t, "convert", flags{"force": "true"}, "a.pgm", "old.png")
+		providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: tc.signal, Want: tc.want, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome {
+			return write(ctx, call)
+		})
+	}
+}

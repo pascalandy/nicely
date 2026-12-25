@@ -1,0 +1,229 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "6cb76616e0a2f75481ef9b7c979880f17ab180a19e10e6ba47b495c8a9e55c41"
+
+[[jobs]]
+id = "convert"
+source = "convert"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-row"
+source = "convert"
+flags = ["+append"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-column"
+source = "convert"
+flags = ["-append"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-average"
+source = "convert"
+flags = ["-average"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-flatten"
+source = "convert"
+flags = ["-flatten"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-mosaic"
+source = "convert"
+flags = ["-mosaic"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-morph"
+source = "convert"
+flags = ["-morph"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-sequence"
+source = "convert"
+flags = ["-adjoin"]
+class = "command"
+wave = 1
+command = "graphicsmagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "difference"
+source = "compare"
+flags = ["-file"]
+class = "command"
+wave = 1
+command = "graphicsmagick difference"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "composite"
+source = "composite"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick composite"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "montage"
+source = "montage"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick montage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mogrify"
+source = "mogrify"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick mogrify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "batch"
+source = "batch"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick batch"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "conjure"
+source = "conjure"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick conjure"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "identify"
+source = "identify"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick identify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "compare"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick compare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "benchmark"
+source = "benchmark"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick benchmark"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "time"
+source = "time"
+flags = []
+class = "command"
+wave = 1
+command = "graphicsmagick time"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "convert"
+flags = ["-list"]
+class = "command"
+wave = 1
+command = "graphicsmagick list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "animate"
+source = "animate"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "display"
+source = "display"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,1255 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "graphicsmagick"
+executable = "gm"
+public_name = "graphicsmagick"
+version = "1.3.49"
+
+[[sources]]
+id = "gm-help"
+kind = "help"
+revision = "1.3.49"
+location = "sources/gm-help.txt"
+sha256 = "d54ad7533c6874baef2796bc16e039eae7d2aed9d3d624ba7fba728a4f9d7f00"
+items = [
+  "convert",
+  "convert-auto-orient",
+  "convert-trim",
+  "convert-crop",
+  "convert-resize",
+  "convert-rotate",
+  "convert-flip",
+  "convert-flop",
+  "convert-blur",
+  "convert-sharpen",
+  "convert-normalize",
+  "convert-negate",
+  "convert-gamma",
+  "convert-modulate",
+  "convert-grayscale",
+  "convert-monochrome",
+  "convert-colors",
+  "convert-border",
+  "convert-border-color",
+  "convert-extent",
+  "convert-gravity",
+  "convert-background",
+  "convert-strip",
+  "convert-depth",
+  "convert-quality",
+  "convert-interlace",
+  "combine-row",
+  "combine-column",
+  "combine-average",
+  "combine-flatten",
+  "combine-mosaic",
+  "combine-morph",
+  "combine-morph-steps",
+  "combine-sequence",
+  "combine-sequence-delay",
+  "combine-sequence-loop",
+  "difference",
+  "difference-highlight-style",
+  "difference-highlight-color",
+  "composite",
+  "composite-compose",
+  "composite-gravity",
+  "composite-offset",
+  "composite-dissolve",
+  "composite-tile",
+  "montage",
+  "montage-tile",
+  "montage-geometry",
+  "montage-background",
+  "montage-arrangement",
+  "mogrify",
+  "mogrify-output-dir",
+  "mogrify-format",
+  "mogrify-auto-orient",
+  "mogrify-trim",
+  "mogrify-crop",
+  "mogrify-resize",
+  "mogrify-rotate",
+  "mogrify-flip",
+  "mogrify-flop",
+  "mogrify-blur",
+  "mogrify-sharpen",
+  "mogrify-normalize",
+  "mogrify-negate",
+  "mogrify-gamma",
+  "mogrify-modulate",
+  "mogrify-grayscale",
+  "mogrify-monochrome",
+  "mogrify-colors",
+  "mogrify-border",
+  "mogrify-border-color",
+  "mogrify-extent",
+  "mogrify-gravity",
+  "mogrify-background",
+  "mogrify-strip",
+  "mogrify-depth",
+  "mogrify-quality",
+  "mogrify-interlace",
+  "batch",
+  "conjure",
+  "identify",
+  "compare",
+  "compare-metric",
+  "compare-maximum-error",
+  "benchmark",
+  "benchmark-iterations",
+  "benchmark-duration",
+  "time",
+  "list",
+  "animate",
+  "display",
+  "import",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "gm-manual"
+kind = "manual"
+revision = "1.3.49"
+location = "sources/gm-manual.txt"
+sha256 = "55a48b4896e0dd9a57ec3d075e44f27929c98e7c238a4bf9eba27ca29e95cba6"
+items = [
+  "convert-frame",
+  "composite-mask",
+]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-row"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-column"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-average"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-flatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-mosaic"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-morph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-sequence"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "difference"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "composite"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "montage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mogrify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "conjure"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "identify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "time"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "animate"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "display"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "convert-frame"
+source_id = "gm-manual"
+kind = "example"
+source = "convert"
+flags = ["file[1]"]
+target = "parameter"
+job = "convert"
+name = "frame"
+assertion = "convert-frame"
+
+[[coverage]]
+id = "convert-auto-orient"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-auto-orient"]
+target = "parameter"
+job = "convert"
+name = "auto-orient"
+assertion = "convert-auto-orient"
+
+[[coverage]]
+id = "convert-trim"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-trim"]
+target = "parameter"
+job = "convert"
+name = "trim"
+assertion = "convert-trim"
+
+[[coverage]]
+id = "convert-crop"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-crop"]
+target = "parameter"
+job = "convert"
+name = "crop"
+assertion = "convert-crop"
+
+[[coverage]]
+id = "convert-resize"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-resize"]
+target = "parameter"
+job = "convert"
+name = "resize"
+assertion = "convert-resize"
+
+[[coverage]]
+id = "convert-rotate"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-rotate"]
+target = "parameter"
+job = "convert"
+name = "rotate"
+assertion = "convert-rotate"
+
+[[coverage]]
+id = "convert-flip"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-flip"]
+target = "parameter"
+job = "convert"
+name = "flip"
+assertion = "convert-flip"
+
+[[coverage]]
+id = "convert-flop"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-flop"]
+target = "parameter"
+job = "convert"
+name = "flop"
+assertion = "convert-flop"
+
+[[coverage]]
+id = "convert-blur"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-blur"]
+target = "parameter"
+job = "convert"
+name = "blur"
+assertion = "convert-blur"
+
+[[coverage]]
+id = "convert-sharpen"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-sharpen"]
+target = "parameter"
+job = "convert"
+name = "sharpen"
+assertion = "convert-sharpen"
+
+[[coverage]]
+id = "convert-normalize"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-normalize"]
+target = "parameter"
+job = "convert"
+name = "normalize"
+assertion = "convert-normalize"
+
+[[coverage]]
+id = "convert-negate"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-negate"]
+target = "parameter"
+job = "convert"
+name = "negate"
+assertion = "convert-negate"
+
+[[coverage]]
+id = "convert-gamma"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-gamma"]
+target = "parameter"
+job = "convert"
+name = "gamma"
+assertion = "convert-gamma"
+
+[[coverage]]
+id = "convert-modulate"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-modulate"]
+target = "parameter"
+job = "convert"
+name = "modulate"
+assertion = "convert-modulate"
+
+[[coverage]]
+id = "convert-grayscale"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-colorspace"]
+target = "parameter"
+job = "convert"
+name = "grayscale"
+assertion = "convert-grayscale"
+
+[[coverage]]
+id = "convert-monochrome"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-monochrome"]
+target = "parameter"
+job = "convert"
+name = "monochrome"
+assertion = "convert-monochrome"
+
+[[coverage]]
+id = "convert-colors"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-colors"]
+target = "parameter"
+job = "convert"
+name = "colors"
+assertion = "convert-colors"
+
+[[coverage]]
+id = "convert-border"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-border"]
+target = "parameter"
+job = "convert"
+name = "border"
+assertion = "convert-border"
+
+[[coverage]]
+id = "convert-border-color"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-bordercolor"]
+target = "parameter"
+job = "convert"
+name = "border-color"
+assertion = "convert-border-color"
+
+[[coverage]]
+id = "convert-extent"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-extent"]
+target = "parameter"
+job = "convert"
+name = "extent"
+assertion = "convert-extent"
+
+[[coverage]]
+id = "convert-gravity"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-gravity"]
+target = "parameter"
+job = "convert"
+name = "gravity"
+assertion = "convert-gravity"
+
+[[coverage]]
+id = "convert-background"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-background"]
+target = "parameter"
+job = "convert"
+name = "background"
+assertion = "convert-background"
+
+[[coverage]]
+id = "convert-strip"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-strip"]
+target = "parameter"
+job = "convert"
+name = "strip"
+assertion = "convert-strip"
+
+[[coverage]]
+id = "convert-depth"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-depth"]
+target = "parameter"
+job = "convert"
+name = "depth"
+assertion = "convert-depth"
+
+[[coverage]]
+id = "convert-quality"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-quality"]
+target = "parameter"
+job = "convert"
+name = "quality"
+assertion = "convert-quality"
+
+[[coverage]]
+id = "convert-interlace"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-interlace"]
+target = "parameter"
+job = "convert"
+name = "interlace"
+assertion = "convert-interlace"
+
+[[coverage]]
+id = "combine-row"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["+append"]
+target = "result"
+job = "combine-row"
+
+[[coverage]]
+id = "combine-column"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-append"]
+target = "result"
+job = "combine-column"
+
+[[coverage]]
+id = "combine-average"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-average"]
+target = "result"
+job = "combine-average"
+
+[[coverage]]
+id = "combine-flatten"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-flatten"]
+target = "result"
+job = "combine-flatten"
+
+[[coverage]]
+id = "combine-mosaic"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-mosaic"]
+target = "result"
+job = "combine-mosaic"
+
+[[coverage]]
+id = "combine-morph"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-morph"]
+target = "result"
+job = "combine-morph"
+
+[[coverage]]
+id = "combine-morph-steps"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-morph"]
+target = "parameter"
+job = "combine-morph"
+name = "steps"
+assertion = "combine-morph-steps"
+
+[[coverage]]
+id = "combine-sequence"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-adjoin"]
+target = "result"
+job = "combine-sequence"
+
+[[coverage]]
+id = "combine-sequence-delay"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-delay"]
+target = "parameter"
+job = "combine-sequence"
+name = "delay"
+assertion = "combine-sequence-delay"
+
+[[coverage]]
+id = "combine-sequence-loop"
+source_id = "gm-help"
+kind = "flag"
+source = "convert"
+flags = ["-loop"]
+target = "parameter"
+job = "combine-sequence"
+name = "loop"
+assertion = "combine-sequence-loop"
+
+[[coverage]]
+id = "difference"
+source_id = "gm-help"
+kind = "operation"
+source = "compare"
+flags = ["-file"]
+target = "result"
+job = "difference"
+
+[[coverage]]
+id = "difference-highlight-style"
+source_id = "gm-help"
+kind = "flag"
+source = "compare"
+flags = ["-highlight-style"]
+target = "parameter"
+job = "difference"
+name = "highlight-style"
+assertion = "difference-highlight-style"
+
+[[coverage]]
+id = "difference-highlight-color"
+source_id = "gm-help"
+kind = "flag"
+source = "compare"
+flags = ["-highlight-color"]
+target = "parameter"
+job = "difference"
+name = "highlight-color"
+assertion = "difference-highlight-color"
+
+[[coverage]]
+id = "composite"
+source_id = "gm-help"
+kind = "operation"
+source = "composite"
+flags = []
+target = "result"
+job = "composite"
+
+[[coverage]]
+id = "composite-compose"
+source_id = "gm-help"
+kind = "flag"
+source = "composite"
+flags = ["-compose"]
+target = "parameter"
+job = "composite"
+name = "compose"
+assertion = "composite-compose"
+
+[[coverage]]
+id = "composite-gravity"
+source_id = "gm-help"
+kind = "flag"
+source = "composite"
+flags = ["-gravity"]
+target = "parameter"
+job = "composite"
+name = "gravity"
+assertion = "composite-gravity"
+
+[[coverage]]
+id = "composite-offset"
+source_id = "gm-help"
+kind = "flag"
+source = "composite"
+flags = ["-geometry"]
+target = "parameter"
+job = "composite"
+name = "offset"
+assertion = "composite-offset"
+
+[[coverage]]
+id = "composite-dissolve"
+source_id = "gm-help"
+kind = "flag"
+source = "composite"
+flags = ["-dissolve"]
+target = "parameter"
+job = "composite"
+name = "dissolve"
+assertion = "composite-dissolve"
+
+[[coverage]]
+id = "composite-tile"
+source_id = "gm-help"
+kind = "flag"
+source = "composite"
+flags = ["-tile"]
+target = "parameter"
+job = "composite"
+name = "tile"
+assertion = "composite-tile"
+
+[[coverage]]
+id = "composite-mask"
+source_id = "gm-manual"
+kind = "example"
+source = "composite"
+flags = ["mask"]
+target = "parameter"
+job = "composite"
+name = "mask"
+assertion = "composite-mask"
+
+[[coverage]]
+id = "montage"
+source_id = "gm-help"
+kind = "operation"
+source = "montage"
+flags = []
+target = "result"
+job = "montage"
+
+[[coverage]]
+id = "montage-tile"
+source_id = "gm-help"
+kind = "flag"
+source = "montage"
+flags = ["-tile"]
+target = "parameter"
+job = "montage"
+name = "tile"
+assertion = "montage-tile"
+
+[[coverage]]
+id = "montage-geometry"
+source_id = "gm-help"
+kind = "flag"
+source = "montage"
+flags = ["-geometry"]
+target = "parameter"
+job = "montage"
+name = "geometry"
+assertion = "montage-geometry"
+
+[[coverage]]
+id = "montage-background"
+source_id = "gm-help"
+kind = "flag"
+source = "montage"
+flags = ["-background"]
+target = "parameter"
+job = "montage"
+name = "background"
+assertion = "montage-background"
+
+[[coverage]]
+id = "montage-arrangement"
+source_id = "gm-help"
+kind = "flag"
+source = "montage"
+flags = ["-mode"]
+target = "parameter"
+job = "montage"
+name = "arrangement"
+assertion = "montage-arrangement"
+
+[[coverage]]
+id = "mogrify"
+source_id = "gm-help"
+kind = "operation"
+source = "mogrify"
+flags = []
+target = "result"
+job = "mogrify"
+
+[[coverage]]
+id = "mogrify-output-dir"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-output-directory"]
+target = "parameter"
+job = "mogrify"
+name = "output-dir"
+assertion = "mogrify-output-dir"
+
+[[coverage]]
+id = "mogrify-format"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-format"]
+target = "parameter"
+job = "mogrify"
+name = "format"
+assertion = "mogrify-format"
+
+[[coverage]]
+id = "mogrify-auto-orient"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-auto-orient"]
+target = "parameter"
+job = "mogrify"
+name = "auto-orient"
+assertion = "mogrify-auto-orient"
+
+[[coverage]]
+id = "mogrify-trim"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-trim"]
+target = "parameter"
+job = "mogrify"
+name = "trim"
+assertion = "mogrify-trim"
+
+[[coverage]]
+id = "mogrify-crop"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-crop"]
+target = "parameter"
+job = "mogrify"
+name = "crop"
+assertion = "mogrify-crop"
+
+[[coverage]]
+id = "mogrify-resize"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-resize"]
+target = "parameter"
+job = "mogrify"
+name = "resize"
+assertion = "mogrify-resize"
+
+[[coverage]]
+id = "mogrify-rotate"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-rotate"]
+target = "parameter"
+job = "mogrify"
+name = "rotate"
+assertion = "mogrify-rotate"
+
+[[coverage]]
+id = "mogrify-flip"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-flip"]
+target = "parameter"
+job = "mogrify"
+name = "flip"
+assertion = "mogrify-flip"
+
+[[coverage]]
+id = "mogrify-flop"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-flop"]
+target = "parameter"
+job = "mogrify"
+name = "flop"
+assertion = "mogrify-flop"
+
+[[coverage]]
+id = "mogrify-blur"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-blur"]
+target = "parameter"
+job = "mogrify"
+name = "blur"
+assertion = "mogrify-blur"
+
+[[coverage]]
+id = "mogrify-sharpen"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-sharpen"]
+target = "parameter"
+job = "mogrify"
+name = "sharpen"
+assertion = "mogrify-sharpen"
+
+[[coverage]]
+id = "mogrify-normalize"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-normalize"]
+target = "parameter"
+job = "mogrify"
+name = "normalize"
+assertion = "mogrify-normalize"
+
+[[coverage]]
+id = "mogrify-negate"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-negate"]
+target = "parameter"
+job = "mogrify"
+name = "negate"
+assertion = "mogrify-negate"
+
+[[coverage]]
+id = "mogrify-gamma"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-gamma"]
+target = "parameter"
+job = "mogrify"
+name = "gamma"
+assertion = "mogrify-gamma"
+
+[[coverage]]
+id = "mogrify-modulate"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-modulate"]
+target = "parameter"
+job = "mogrify"
+name = "modulate"
+assertion = "mogrify-modulate"
+
+[[coverage]]
+id = "mogrify-grayscale"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-colorspace"]
+target = "parameter"
+job = "mogrify"
+name = "grayscale"
+assertion = "mogrify-grayscale"
+
+[[coverage]]
+id = "mogrify-monochrome"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-monochrome"]
+target = "parameter"
+job = "mogrify"
+name = "monochrome"
+assertion = "mogrify-monochrome"
+
+[[coverage]]
+id = "mogrify-colors"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-colors"]
+target = "parameter"
+job = "mogrify"
+name = "colors"
+assertion = "mogrify-colors"
+
+[[coverage]]
+id = "mogrify-border"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-border"]
+target = "parameter"
+job = "mogrify"
+name = "border"
+assertion = "mogrify-border"
+
+[[coverage]]
+id = "mogrify-border-color"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-bordercolor"]
+target = "parameter"
+job = "mogrify"
+name = "border-color"
+assertion = "mogrify-border-color"
+
+[[coverage]]
+id = "mogrify-extent"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-extent"]
+target = "parameter"
+job = "mogrify"
+name = "extent"
+assertion = "mogrify-extent"
+
+[[coverage]]
+id = "mogrify-gravity"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-gravity"]
+target = "parameter"
+job = "mogrify"
+name = "gravity"
+assertion = "mogrify-gravity"
+
+[[coverage]]
+id = "mogrify-background"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-background"]
+target = "parameter"
+job = "mogrify"
+name = "background"
+assertion = "mogrify-background"
+
+[[coverage]]
+id = "mogrify-strip"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-strip"]
+target = "parameter"
+job = "mogrify"
+name = "strip"
+assertion = "mogrify-strip"
+
+[[coverage]]
+id = "mogrify-depth"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-depth"]
+target = "parameter"
+job = "mogrify"
+name = "depth"
+assertion = "mogrify-depth"
+
+[[coverage]]
+id = "mogrify-quality"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-quality"]
+target = "parameter"
+job = "mogrify"
+name = "quality"
+assertion = "mogrify-quality"
+
+[[coverage]]
+id = "mogrify-interlace"
+source_id = "gm-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-interlace"]
+target = "parameter"
+job = "mogrify"
+name = "interlace"
+assertion = "mogrify-interlace"
+
+[[coverage]]
+id = "batch"
+source_id = "gm-help"
+kind = "operation"
+source = "batch"
+flags = []
+target = "result"
+job = "batch"
+
+[[coverage]]
+id = "conjure"
+source_id = "gm-help"
+kind = "operation"
+source = "conjure"
+flags = []
+target = "result"
+job = "conjure"
+
+[[coverage]]
+id = "identify"
+source_id = "gm-help"
+kind = "operation"
+source = "identify"
+flags = []
+target = "result"
+job = "identify"
+
+[[coverage]]
+id = "compare"
+source_id = "gm-help"
+kind = "operation"
+source = "compare"
+flags = []
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compare-metric"
+source_id = "gm-help"
+kind = "flag"
+source = "compare"
+flags = ["-metric"]
+target = "parameter"
+job = "compare"
+name = "metric"
+assertion = "compare-metric"
+
+[[coverage]]
+id = "compare-maximum-error"
+source_id = "gm-help"
+kind = "flag"
+source = "compare"
+flags = ["-maximum-error"]
+target = "parameter"
+job = "compare"
+name = "maximum-error"
+assertion = "compare-maximum-error"
+
+[[coverage]]
+id = "benchmark"
+source_id = "gm-help"
+kind = "operation"
+source = "benchmark"
+flags = []
+target = "result"
+job = "benchmark"
+
+[[coverage]]
+id = "benchmark-iterations"
+source_id = "gm-help"
+kind = "flag"
+source = "benchmark"
+flags = ["-iterations"]
+target = "parameter"
+job = "benchmark"
+name = "iterations"
+assertion = "benchmark-iterations"
+
+[[coverage]]
+id = "benchmark-duration"
+source_id = "gm-help"
+kind = "flag"
+source = "benchmark"
+flags = ["-duration"]
+target = "parameter"
+job = "benchmark"
+name = "duration"
+assertion = "benchmark-duration"
+
+[[coverage]]
+id = "time"
+source_id = "gm-help"
+kind = "operation"
+source = "time"
+flags = []
+target = "result"
+job = "time"
+
+[[coverage]]
+id = "list"
+source_id = "gm-help"
+kind = "operation"
+source = "convert"
+flags = ["-list"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "animate"
+source_id = "gm-help"
+kind = "operation"
+source = "animate"
+flags = []
+target = "exclusion"
+job = "animate"
+
+[[coverage]]
+id = "display"
+source_id = "gm-help"
+kind = "operation"
+source = "display"
+flags = []
+target = "exclusion"
+job = "display"
+
+[[coverage]]
+id = "import"
+source_id = "gm-help"
+kind = "operation"
+source = "import"
+flags = []
+target = "exclusion"
+job = "import"
+
+[[coverage]]
+id = "show-help"
+source_id = "gm-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "gm-help"
+kind = "operation"
+source = "version"
+flags = []
+target = "exclusion"
+job = "show-version"

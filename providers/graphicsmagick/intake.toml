@@ -1,0 +1,128 @@
+# Intake record for GraphicsMagick 1.3.49.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package graphicsmagick installs one executable, gm, whose first argument names a command. pacman and Homebrew name the package graphicsmagick."
+source = "sources/gm-help.txt and docs/tool-graph/graph.toml"
+revision = "GraphicsMagick 1.3.49"
+read = "the command list, and the install commands of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Commands: animate, batch, benchmark, compare, composite, conjure, convert, display, help, identify, import, mogrify, montage, time, and version. animate, display, and import need an X server and a person, so they are out of scope as interactive. help and version are upkeep."
+source = "sources/gm-help.txt and sources/gm-manual.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the command list and the section DESCRIPTION"
+
+[[facts]]
+kind = "sourced"
+statement = "Flag-selected jobs: convert joins its images with -append, +append, -average, -flatten, -mosaic, -morph, or -adjoin, and prints lists with -list. compare draws the changes with -file."
+source = "sources/gm-help.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the options of convert and compare"
+
+[[facts]]
+kind = "sourced"
+statement = "A file name can hold a format before a colon, a frame in brackets, or a leading @. So the client copies each input to a private name and always names its format."
+source = "sources/gm-manual.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the section FILES AND FORMATS"
+
+[[facts]]
+kind = "sourced"
+statement = "Variables that start with MAGICK_ change the limits, the modules, and the log of gm. The client clears them."
+source = "sources/gm-manual.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the section ENVIRONMENT"
+
+[[facts]]
+kind = "sourced"
+statement = "identify -format prints the format, the size, the depth, the colors, the transparency, the JPEG quality, and a signature of the pixels, so it reads each image whole."
+source = "sources/gm-manual.txt and sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the escapes of -format, and the runs of identify"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: gm identify exits 0 on some cut JPEG files, gm convert -average exits 0 without an average, and gm batch exits 0 after a failed line without -stop-on-error. The client takes any text on stderr as a failure and decodes each result."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs with [exit 0] and a message"
+
+[[facts]]
+kind = "sourced"
+statement = "One text on stderr is harmless: libpng names a damaged color profile (iCCP) and still decodes every pixel."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the run on icc.png"
+
+[[facts]]
+kind = "sourced"
+statement = "A frame of an animated GIF file can hold a part of the picture. -coalesce completes the frames."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs on an.gif"
+
+[[facts]]
+kind = "sourced"
+statement = "compare measures images of different sizes over a common part without a message. The client refuses them. It exits 1 with one known line when the error is over -maximum-error."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs of compare"
+
+[[facts]]
+kind = "sourced"
+statement = "conjure ignores a damaged geometry with exit 0, does not know negate, modulate, quantize, or strip, and saves only the last image of a group. The client accepts only checked elements and refuses a write in a group."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs of conjure"
+
+[[facts]]
+kind = "sourced"
+statement = "Refusals of a value: Unrecognized color, geometry does not contain image, image smaller than radius, and image widths or heights differ."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs of convert that print them"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: benchmark and time print one text line on stderr, and compare and -list print tables. The client parses them, and any other shape is a RUNTIME error."
+source = "sources/gm-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "the runs of benchmark, time, compare, and convert -list"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the options: the provider exposes the options that the inventory lists. It leaves out the drawing and text options (such as -draw, -font, and -label), the effects (such as -charcoal, -swirl, and -wave), the color science options, and the debug and resource options. Several of them read other files or start other programs."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the formats: the provider reads and writes PNG, JPEG, GIF, TIFF, BMP, WebP, and PNM. gm knows about 200 formats, and reads some through a delegate program, a script, or the network."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the scripts: a batch script holds convert, composite, and montage lines, and an MSL script holds the elements that the skill lists. The interactive prompt of gm batch is left out."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply to a local program that writes files."
+
+[[experiments]]
+command = "gm convert PNM:g.pgm -crop 2x2+50+50 MIFF:x.miff"
+result = "exit 1; geometry does not contain image"
+
+[[experiments]]
+command = "gm convert -average PNM:g.pgm PNM:s.pgm MIFF:x.miff"
+result = "exit 0 with a message on stderr, for images of different sizes"
+
+[[experiments]]
+command = "gm conjure group.msl"
+result = "exit 0, and the file holds one image of two"
+
+[[experiments]]
+command = "gm batch two.txt"
+result = "exit 0 although the first line failed"
+
+[[experiments]]
+command = "gm compare -metric MSE -maximum-error 0.01 PNM:g.pgm PNM:k.pgm"
+result = "exit 1; image difference exceeds limit"

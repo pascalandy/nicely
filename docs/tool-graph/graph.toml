@@ -221,9 +221,12 @@ command = "sudo pacman -S imagemagick"
 
 [tool.graphicsmagick]
 kind = "cli"
+executable = "gm"
 collections = ["image"]
 evidence = "brew 38,119 (#424)"
-status = "candidate"
+status = "distilled"
+provider = "graphicsmagick"
+access = "open"
 
 [tool.graphicsmagick.install.macos]
 with = "brew"

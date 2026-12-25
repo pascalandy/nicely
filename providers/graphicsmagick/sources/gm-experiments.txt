@@ -1,0 +1,200 @@
+Runs of GraphicsMagick 1.3.49 in a scratch folder. g.pgm and k.pgm are 4x2, s.pgm is 3x2, an.gif holds frames of 2x2, 4x2, and 3x2.
+part.jpg is cut, icc.png has a damaged color profile, and extra.jpg has two stray bytes.
+
+$ gm -version
+GraphicsMagick 1.3.49 2026-10-08 Q16 http://www.GraphicsMagick.org/
+Copyright (C) 2002-2026 GraphicsMagick Group.
+Additional copyrights and licenses apply to this software.
+See http://www.GraphicsMagick.org/www/Copyright.html for details.
+
+Feature Support:
+[cut]
+
+$ gm identify -format %m|%w|%h|%q|%k|%A|%Q|%#\n PNM:g.pgm
+PNM|4|2|8|8|false|75|66953bc76411840e0bc32cb2b5a4d8a29a829bbd7759e0f2ee47dcce93fb23db
+
+[exit 0]
+
+$ gm identify -format %w\n JPEG:part.jpg
+gm identify: Premature end of JPEG file (part.jpg).
+gm identify: Request did not return an image.
+[exit 1]
+
+$ gm identify -format %w\n PNG:icc.png
+2
+
+gm identify: iCCP: too short (icc.png).
+[exit 0]
+
+$ gm identify -format %w\n JPEG:extra.jpg
+200
+
+gm identify: Corrupt JPEG data: 2 extraneous bytes before marker 0xe0 (extra.jpg) [No such file or directory].
+[exit 0]
+
+$ gm identify nope.png
+gm identify: Unable to open file (nope.png).
+gm identify: Request did not return an image.
+[exit 1]
+
+$ gm convert PNM:g.pgm -bordercolor nocolor -border 1 MIFF:x.miff
+gm convert: Unrecognized color (nocolor).
+[exit 1]
+
+$ gm convert PNM:g.pgm -crop 2x2+50+50 MIFF:x.miff
+gm convert: geometry does not contain image (unable to crop image).
+[exit 1]
+
+$ gm convert PNM:g.pgm -sharpen 0x1 MIFF:x.miff
+gm convert: Unable to sharpen image (image smaller than radius).
+[exit 1]
+
+$ gm convert -average PNM:g.pgm PNM:s.pgm MIFF:x.miff
+gm convert: unable to average image sequence (image widths or heights differ).
+[exit 0]
+
+$ gm identify -format %w %h %g\n GIF:an.gif
+2 2 2x2+0+0
+4 2 2x2+0+0
+3 2 2x2+0+0
+
+[exit 0]
+
+$ gm convert GIF:an.gif -coalesce MIFF:c.miff
+[exit 0]
+
+$ gm identify -format %w %h %g\n MIFF:c.miff
+2 2 2x2+0+0
+2 2 2x2+0+0
+2 2 2x2+0+0
+
+[exit 0]
+
+$ gm compare -metric MSE PNM:g.pgm PNM:k.pgm
+Image Difference (MeanSquaredError):
+           Normalized    Absolute
+          ============  ==========
+     Red: 0.1092848904     7162.0
+   Green: 0.1092848904     7162.0
+    Blue: 0.1092848904     7162.0
+   Total: 0.1092848904     7162.0
+[exit 0]
+
+$ gm compare -metric MSE -maximum-error 0.01 PNM:g.pgm PNM:k.pgm
+gm compare: image difference exceeds limit (0.109285 > 0.01).
+Image Difference (MeanSquaredError):
+           Normalized    Absolute
+          ============  ==========
+     Red: 0.1092848904     7162.0
+   Green: 0.1092848904     7162.0
+    Blue: 0.1092848904     7162.0
+   Total: 0.1092848904     7162.0
+[exit 1]
+
+$ gm compare -metric PSNR PNM:g.pgm PNM:g.pgm
+Image Difference (PeakSignalToNoiseRatio):
+           PSNR
+          ======
+     Red: inf   
+   Green: inf   
+    Blue: inf   
+   Total: inf   
+[exit 0]
+
+$ gm compare -metric MSE PNM:g.pgm PNM:s.pgm
+Image Difference (MeanSquaredError):
+           Normalized    Absolute
+          ============  ==========
+     Red: 0.1182372165     7748.7
+   Green: 0.1182372165     7748.7
+    Blue: 0.1182372165     7748.7
+   Total: 0.1182372165     7748.7
+[exit 0]
+
+$ gm benchmark -iterations 2 convert PNM:g.pgm MIFF:x.miff
+Results: 20 threads 2 iter 0.00s user 0.000220s total 9092.726 iter/s 2000000000000.000 iter/cpu
+[exit 0]
+
+$ gm benchmark -iterations 2 convert nope.png MIFF:x.miff
+Results: 20 threads 1 iter 0.00s user 0.000118s total 8460.739 iter/s 1000000000000.000 iter/cpu
+gm benchmark convert: Unable to open file (nope.png).
+[exit 1]
+
+$ gm time convert PNM:g.pgm MIFF:x.miff
+convert PNM:g.pgm MIFF:x.miff    0.00s user 0.00s system 0% cpu 0.000181 total
+[exit 0]
+
+<image><read filename="PNM:g.pgm"/><resize geometry="junk"/><write filename="MIFF:m.miff"/></image>
+
+$ gm conjure junk.msl
+[exit 0]
+
+$ gm identify -format %w %h\n MIFF:m.miff
+4 2
+
+[exit 0]
+
+<group><image><read filename="PNM:g.pgm"/></image><image><read filename="PNM:k.pgm"/></image><write filename="MIFF:n.miff"/></group>
+
+$ gm conjure group.msl
+[exit 0]
+
+$ gm identify -format %n frame\n MIFF:n.miff
+1 frame
+
+[exit 0]
+
+$ gm conjure e.msl
+gm conjure: Unrecognized element (negate).
+[exit 1]
+
+$ gm conjure e.msl
+gm conjure: Unrecognized element (modulate).
+[exit 1]
+
+$ gm conjure e.msl
+gm conjure: Unrecognized element (quantize).
+[exit 1]
+
+$ gm conjure e.msl
+gm conjure: Unrecognized element (strip).
+[exit 1]
+
+convert nope.pgm MIFF:p.miff
+convert PNM:g.pgm MIFF:p.miff
+
+$ gm batch two.txt
+convert: Unable to open file (nope.pgm).
+[exit 0]
+
+$ gm batch -stop-on-error on two.txt
+convert: Unable to open file (nope.pgm).
+[exit 1]
+
+$ gm convert -list resource
+Resource Limits (Q16, 64 bits/pixel, 64bit address)
+----------------------------------------------------
+    Disk:  Unlimited (MAGICK_LIMIT_DISK)
+   Files:        256 (MAGICK_LIMIT_FILES)
+     Map:    61.6GiB (MAGICK_LIMIT_MAP)
+  Memory:    30.8GiB (MAGICK_LIMIT_MEMORY)
+  Pixels:  Unlimited (MAGICK_LIMIT_PIXELS)
+ Threads:         20 (OMP_NUM_THREADS)
+   Width:   256.0MiP (MAGICK_LIMIT_WIDTH)
+  Height:   256.0MiP (MAGICK_LIMIT_HEIGHT)
+    Read:  Unlimited (MAGICK_LIMIT_READ)
+   Write:  Unlimited (MAGICK_LIMIT_WRITE)
+  Images:  Unlimited (MAGICK_LIMIT_IMAGES)
+
+  IEC Binary Ranges:
+    Ki = "kibi" (2^10)
+    Mi = "mebi" (2^20)
+    Gi = "gibi" (2^30)
+    Ti = "tebi" (2^40)
+    Pi = "pebi" (2^50)
+    Ei = "exbi" (2^60)
+[exit 0]
+
+$ gm convert -list nothing
+gm convert: Unrecognized list type (nothing).
+[exit 1]
