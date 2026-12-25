@@ -87,6 +87,27 @@ func TestBlockedTrash(t *testing.T) {
 	}
 }
 
+// TestLinkToTheTrash proves that a link on the way to the home trash stays.
+func TestLinkToTheTrash(t *testing.T) {
+	dir := fake(t, "exit 9")
+	root := filepath.Dir(dir)
+	for _, path := range []string{"real/Trash/info", "far"} {
+		if err := os.MkdirAll(filepath.Join(root, path), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for link, target := range map[string]string{"far/Trash": "real/Trash", "linked": "far"} {
+		if err := os.Symlink(filepath.Join(root, target), filepath.Join(root, link)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("XDG_DATA_HOME", filepath.Join(root, "linked"))
+	for _, path := range []string{"linked", "linked/Trash", "far/Trash", "far", "real/Trash", "real"} {
+		call := put(t, filepath.Join(root, path), "force")
+		providertest.Refuses(t, Provider, call, contract.Verdict{Lead: client.CodeProtectedPath, Exit: contract.ExitUsage}, dir)
+	}
+}
+
 func TestFailedFallback(t *testing.T) {
 	dir := fake(t, `echo "trash-put:  because trash dir and file to be trashed are not in the same volume, x" >&2; exit 74`)
 	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force", "home-fallback")

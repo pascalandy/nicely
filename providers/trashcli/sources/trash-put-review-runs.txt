@@ -35,3 +35,16 @@ $ find ../home/.local/share/Trash -name *.trashinfo
 ../home/.local/share/Trash/files/info/n.trashinfo
 ../home/.local/share/Trash/files/info/info.trashinfo
 exit 0
+## a folder that holds a mount
+# /D/src is also bound on /D/work/holder/sub
+$ ls -A ../src
+p
+exit 0
+$ trash-put -- holder
+exit 0
+$ trash-empty -f
+trash-empty: cannot remove /D/home/.local/share/Trash/files/holder
+trash-empty: cannot remove /D/home/.local/share/Trash/files/holder
+exit 0
+$ ls -A ../src
+exit 0

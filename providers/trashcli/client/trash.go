@@ -10,21 +10,36 @@ import (
 	"syscall"
 )
 
-type mount struct {
-	id   uint64
-	root bool
-}
-
-// checkMount refuses a move that is no rename. trash-put then copies the item and removes the source,
-// which empties a mount point and can leave a folder half removed.
-func checkMount(folder bool, item, trash mount) error {
-	switch {
-	case item.root:
-		return errProtected
-	case folder && item.id != trash.id:
+// checkMount refuses an item that is or holds a mount point. A move empties the first one.
+// The second one moves with its mount, and a later trash-empty deletes the mounted files.
+// It also refuses a folder whose trash is on another mount. trash-put copies such a folder,
+// then removes the source, and can stop halfway.
+func checkMount(folder bool, item, trash string, points []string) error {
+	for _, point := range points {
+		if within(point, item) {
+			return errProtected
+		}
+	}
+	if folder && mountOf(item, points) != mountOf(trash, points) {
 		return errNoTrash
 	}
 	return nil
+}
+
+// within reports whether the path is the folder or lies in it.
+func within(path, folder string) bool {
+	return path == folder || strings.HasPrefix(path, strings.TrimSuffix(folder, "/")+"/")
+}
+
+// mountOf returns the mount point that is closest above the path.
+func mountOf(path string, points []string) string {
+	found := ""
+	for _, point := range points {
+		if within(path, point) && len(point) > len(found) {
+			found = point
+		}
+	}
+	return found
 }
 
 var (
@@ -51,7 +66,7 @@ func inTrash(operand string) bool {
 		return false
 	}
 	home, err := filepath.EvalSymlinks(filepath.Join(data, "Trash"))
-	return err == nil && (operand == home || strings.HasPrefix(operand, home+"/"))
+	return err == nil && within(operand, home)
 }
 
 // checkTrash looks at the trash that trash-put selects for an item in parent.
@@ -64,24 +79,23 @@ func (t Target) checkTrash(parent string, homeFallback bool) error {
 	home := filepath.Join(data, "Trash")
 	near := existing(home)
 	top, homeTop := volumeOf(parent), volumeOf(near)
-	trash, shown := filepath.Join(top, ".Trash-"+strconv.Itoa(os.Getuid())), top
+	uid, place := strconv.Itoa(os.Getuid()), top
+	folders := []string{filepath.Join(top, ".Trash-"+uid)}
+	// trash-put uses a shared trash folder only when it is sticky and no link.
+	if info, err := os.Lstat(filepath.Join(top, ".Trash")); err == nil && info.IsDir() && info.Mode()&os.ModeSticky != 0 {
+		folders = append(folders, filepath.Join(top, ".Trash", uid))
+	}
 	if top == homeTop {
-		trash, shown = home, near
-	}
-	item, err := mountOf(t.Operand)
-	if err != nil {
-		return err
-	}
-	place, err := mountOf(shown)
-	if err != nil {
-		return err
-	}
-	if err := checkMount(t.Info.IsDir(), item, place); err != nil {
-		return err
-	}
-	folders := []string{trash}
-	if homeFallback {
+		folders, place = []string{home}, near
+	} else if homeFallback {
 		folders = append(folders, home)
+	}
+	points, err := mountPoints()
+	if err != nil {
+		return err
+	}
+	if err := checkMount(t.Info.IsDir(), t.Operand, place, points); err != nil {
+		return err
 	}
 	for _, folder := range folders {
 		for _, path := range []string{folder, filepath.Join(folder, "info"), filepath.Join(folder, "files")} {

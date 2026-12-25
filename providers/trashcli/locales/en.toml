@@ -74,11 +74,11 @@ other = "Get write access to the parent folder, and to the folder itself. When t
 
 ["trashcli.error.protected_path"]
 description = "Error for a path that must stay"
-other = "{{.Path}} is a mount point, lies in a trash folder, or holds your home folder or your trash. Nothing moved."
+other = "{{.Path}} is or holds a mount point, your home folder, or a trash folder, or leads to one of them. Nothing moved."
 
 ["trashcli.hint.protected_path"]
 description = "Hint for a path that must stay"
-other = "Pass a file or a folder that is no mount point and is outside each trash."
+other = "Pass a file or a folder outside each trash that holds no mount point. Unmount a volume before you move its folder."
 
 ["trashcli.error.no_trash_folder"]
 description = "Error when the volume of the file has no usable trash"

@@ -21,7 +21,6 @@ exit = 2
 [[errors]]
 code = "TRASHCLI_NO_TRASH_FOLDER"
 exit = 2
-modes = ["run"]
 
 [[commands]]
 path = "trashcli"

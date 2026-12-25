@@ -1,13 +1,25 @@
 package client
 
-import "golang.org/x/sys/unix"
+import (
+	"os"
+	"strings"
+)
 
-// mountOf names the mount that shows a path. root is true at a mount point.
-// A bind mount keeps the device of its source, so the device alone does not find it.
-func mountOf(path string) (mount, error) {
-	var st unix.Statx_t
-	if err := unix.Statx(unix.AT_FDCWD, path, unix.AT_SYMLINK_NOFOLLOW, unix.STATX_MNT_ID, &st); err != nil {
-		return mount{}, err
+// The kernel writes these characters of a path as octal codes.
+var mountEscapes = strings.NewReplacer(`\040`, " ", `\011`, "\t", `\012`, "\n", `\134`, `\`)
+
+// mountPoints lists each mount that this process sees. A bind mount keeps the device of its source,
+// so the device of a folder does not find it.
+func mountPoints() ([]string, error) {
+	data, err := os.ReadFile("/proc/self/mountinfo")
+	if err != nil {
+		return nil, err
 	}
-	return mount{id: st.Mnt_id, root: st.Attributes&unix.STATX_ATTR_MOUNT_ROOT != 0}, nil
+	var points []string
+	for _, line := range strings.Split(string(data), "\n") {
+		if parts := strings.Fields(line); len(parts) > 4 {
+			points = append(points, mountEscapes.Replace(parts[4]))
+		}
+	}
+	return points, nil
 }

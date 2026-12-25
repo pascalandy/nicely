@@ -100,7 +100,7 @@ func pathProblem(path string, err error) error {
 const writeSearch = 0x2 | 0x1
 
 func (t Target) movable(parent string) error {
-	if inTrash(t.Operand) {
+	if inTrash(t.Operand) || t.holdsProtected() {
 		return errProtected
 	}
 	folder, err := os.Stat(parent)
@@ -113,7 +113,7 @@ func (t Target) movable(parent string) error {
 		return errors.New("no owner information")
 	}
 	if t.Info.IsDir() {
-		if item.Dev != around.Dev || t.holdsProtected() {
+		if item.Dev != around.Dev {
 			return errProtected
 		}
 		// Moving a folder rewrites its "..", which needs access to the folder itself.
@@ -131,7 +131,8 @@ func (t Target) movable(parent string) error {
 	return nil
 }
 
-// holdsProtected reports whether the folder is or holds the home folder or the home trash.
+// holdsProtected reports whether the item is or holds the home folder or the home trash.
+// A link on the way to one of them counts too, because its move cuts the way.
 func (t Target) holdsProtected() bool {
 	var kept []string
 	if home, err := os.UserHomeDir(); err == nil {
@@ -141,19 +142,17 @@ func (t Target) holdsProtected() bool {
 		kept = append(kept, filepath.Join(data, "Trash"))
 	}
 	for _, path := range kept {
-		for {
-			if info, err := os.Stat(path); err == nil && os.SameFile(info, t.Info) {
-				return true
+		for _, way := range []string{path, existing(path)} {
+			for ; ; way = filepath.Dir(way) {
+				link, errLink := os.Lstat(way)
+				folder, errFolder := os.Stat(way)
+				if errLink == nil && os.SameFile(link, t.Info) || errFolder == nil && os.SameFile(folder, t.Info) {
+					return true
+				}
+				if way == filepath.Dir(way) {
+					break
+				}
 			}
-			// A link in the path leads to another chain of parents.
-			if real, err := filepath.EvalSymlinks(path); err == nil {
-				path = real
-			}
-			up := filepath.Dir(path)
-			if up == path {
-				break
-			}
-			path = up
 		}
 	}
 	return false

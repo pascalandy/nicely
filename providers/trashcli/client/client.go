@@ -75,15 +75,11 @@ func (c Client) Put(ctx context.Context, call provider.Call, req Request, target
 			"LC_ALL": "C", "XDG_DATA_HOME": data, "TRASH_PUT_DISABLE_SHRINK": "1", "TRASH_ENABLE_HOME_FALLBACK": "0",
 			"TRASH_PUT_FAKE_UID_FOR_TESTING": strconv.Itoa(os.Getuid()),
 		},
-		Timeout: moveLimit,
-	}
-	if c.Limit != 0 {
-		program.Timeout = c.Limit
+		Timeout: c.limit(req, target.Info.Size()),
 	}
 	if req.HomeFallback {
 		program.Args = append([]string{"--home-fallback"}, program.Args...)
 		program.Env["TRASH_ENABLE_HOME_FALLBACK"] = "1"
-		program.Timeout += time.Duration(target.Info.Size()/copyPerSec) * time.Second
 	}
 	ended, problem := wrap.Exec(ctx, call, program)
 	if problem != nil {
@@ -100,6 +96,18 @@ func (c Client) Put(ctx context.Context, call provider.Call, req Request, target
 		return Trashed{}, &RuntimeError{Err: err}
 	}
 	return trashed, nil
+}
+
+// limit gives the home fallback more time for a large file.
+func (c Client) limit(req Request, size int64) time.Duration {
+	limit := moveLimit
+	if c.Limit != 0 {
+		limit = c.Limit
+	}
+	if req.HomeFallback {
+		limit += time.Duration(size/copyPerSec) * time.Second
+	}
+	return limit
 }
 
 // parseTrashed reads the last two messages of -vv. A name can hold a line break, so the
