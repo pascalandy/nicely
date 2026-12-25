@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3a8f7d92ac19372f8d7f2e8c6dabecc02ced9c7f388f255067e25e8e064e836c"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "frames", "tiles", "auxiliary", "exif", "xmp", "item", "decoders"]

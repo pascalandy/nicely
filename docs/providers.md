@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all twenty-four external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all twenty-five external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -26,6 +26,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `handbrake` | external | `HandBrakeCLI` | none | none | Scan, transcode, and manage presets for video files with HandBrakeCLI | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
+| `libheif` | external | `heif-dec` | none | none | Convert HEIC, HEIF, and AVIF images, and take out their frames, tiles, depth maps, and metadata | Distilled; verified with `just distill verify` |
 | `librsvg` | external | `rsvg-convert` | none | none | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |

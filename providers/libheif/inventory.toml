@@ -1,0 +1,322 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "libheif"
+executable = "heif-dec"
+public_name = "libheif"
+version = "1.23.7"
+
+[[sources]]
+id = "heif-dec-help"
+kind = "help"
+revision = "1.23.7"
+location = "sources/heif-dec-help.txt"
+sha256 = "413e0222b4d929145a0af311953687149f5c5928b24371226ae1bbffb69af0eb"
+items = [
+  "convert",
+  "frames",
+  "tiles",
+  "auxiliary",
+  "exif",
+  "xmp",
+  "item",
+  "decoders",
+  "format-png",
+  "format-tiff",
+  "format-webp",
+  "format-y4m",
+  "quality",
+  "decoder",
+  "chroma-upsampling",
+  "png-compression-level",
+  "transparency-composition-mode",
+  "ignore-editlist",
+  "skip-exif-offset",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "heif-dec-manual"
+kind = "manual"
+revision = "1.23.7"
+location = "sources/heif-dec-manual.txt"
+sha256 = "c1bcb6cf55e85b0f5a7c81e175cc75942eab7cd76a158917fbe39e4f3e27f69f"
+items = [
+  "manual-quality",
+]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "frames"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tiles"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "auxiliary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exif"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "xmp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "item"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decoders"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "frames"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["-S"]
+target = "result"
+job = "frames"
+
+[[coverage]]
+id = "tiles"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--tiles"]
+target = "result"
+job = "tiles"
+
+[[coverage]]
+id = "auxiliary"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--with-aux"]
+target = "result"
+job = "auxiliary"
+
+[[coverage]]
+id = "exif"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--with-exif"]
+target = "result"
+job = "exif"
+
+[[coverage]]
+id = "xmp"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--with-xmp"]
+target = "result"
+job = "xmp"
+
+[[coverage]]
+id = "item"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--extract-mime-item"]
+target = "result"
+job = "item"
+
+[[coverage]]
+id = "decoders"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["--list-decoders"]
+target = "result"
+job = "decoders"
+
+[[coverage]]
+id = "format-png"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = []
+target = "variant"
+job = "convert"
+name = "format-png"
+assertion = "convert-png"
+
+[[coverage]]
+id = "format-tiff"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = []
+target = "variant"
+job = "convert"
+name = "format-tiff"
+assertion = "convert-tiff"
+
+[[coverage]]
+id = "format-webp"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = []
+target = "variant"
+job = "convert"
+name = "format-webp"
+assertion = "convert-webp"
+
+[[coverage]]
+id = "format-y4m"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = []
+target = "variant"
+job = "convert"
+name = "format-y4m"
+assertion = "convert-y4m"
+
+[[coverage]]
+id = "quality"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["-q"]
+target = "parameter"
+job = "convert"
+name = "quality"
+assertion = "convert-quality"
+
+[[coverage]]
+id = "decoder"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["-d"]
+target = "parameter"
+job = "convert"
+name = "decoder"
+assertion = "convert-decoder"
+
+[[coverage]]
+id = "chroma-upsampling"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["-C"]
+target = "parameter"
+job = "convert"
+name = "chroma-upsampling"
+assertion = "convert-chroma-upsampling"
+
+[[coverage]]
+id = "png-compression-level"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["--png-compression-level"]
+target = "parameter"
+job = "convert"
+name = "png-compression-level"
+assertion = "convert-png-compression-level"
+
+[[coverage]]
+id = "transparency-composition-mode"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["--transparency-composition-mode"]
+target = "parameter"
+job = "convert"
+name = "transparency-composition-mode"
+assertion = "convert-transparency-composition-mode"
+
+[[coverage]]
+id = "ignore-editlist"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["-S", "--ignore-editlist"]
+target = "parameter"
+job = "frames"
+name = "ignore-editlist"
+assertion = "frames-endless"
+
+[[coverage]]
+id = "skip-exif-offset"
+source_id = "heif-dec-help"
+kind = "flag"
+source = "heif-dec"
+flags = ["--with-exif", "--skip-exif-offset"]
+target = "parameter"
+job = "exif"
+name = "skip-exif-offset"
+assertion = "exif-header"
+
+[[coverage]]
+id = "show-help"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "heif-dec-help"
+kind = "operation"
+source = "heif-dec"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "manual-quality"
+source_id = "heif-dec-manual"
+kind = "example"
+source = "heif-dec"
+flags = ["-q"]
+target = "variant"
+job = "convert"
+name = "manual-quality"
+assertion = "convert-manual"

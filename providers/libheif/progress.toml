@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "d70dfccab6b88c41f1fe126f77c772d08a8b3f60cdacb611fcd144f2d8f21dd3"
+
+[[jobs]]
+id = "convert"
+source = "heif-dec"
+flags = []
+class = "command"
+wave = 1
+command = "libheif convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "frames"
+source = "heif-dec"
+flags = ["-S"]
+class = "command"
+wave = 1
+command = "libheif frames"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tiles"
+source = "heif-dec"
+flags = ["--tiles"]
+class = "command"
+wave = 1
+command = "libheif tiles"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "auxiliary"
+source = "heif-dec"
+flags = ["--with-aux"]
+class = "command"
+wave = 1
+command = "libheif auxiliary"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "exif"
+source = "heif-dec"
+flags = ["--with-exif"]
+class = "command"
+wave = 1
+command = "libheif exif"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "xmp"
+source = "heif-dec"
+flags = ["--with-xmp"]
+class = "command"
+wave = 1
+command = "libheif xmp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "item"
+source = "heif-dec"
+flags = ["--extract-mime-item"]
+class = "command"
+wave = 1
+command = "libheif item"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "decoders"
+source = "heif-dec"
+flags = ["--list-decoders"]
+class = "command"
+wave = 1
+command = "libheif decoders"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "heif-dec"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "heif-dec"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

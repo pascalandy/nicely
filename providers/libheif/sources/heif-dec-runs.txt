@@ -1,0 +1,194 @@
+Experiments with heif-dec 1.23.7 on Arch Linux, LC_ALL=C. Every call is local and free.
+The files come from heif-enc 1.23.7. cut.heic and cuthead.heic are cut, flip.heic has one changed byte of image data,
+badconf.heic has a damaged decoder setup, huge.heic declares 60000 x 60000 pixels, and badexif.heic has a wrong Exif offset.
+depth.avif and gain.avif are alpha.avif with another type for its auxiliary image. endless.avifs repeats without end.
+
+$ heif-dec still.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ heif-dec none.heic o/x.png
+exit 10
+stderr: Input file does not exist.
+
+$ heif-dec empty.heic o/x.png
+exit 1
+stderr: Input file does not appear to start with a valid box length.
+
+$ heif-dec note.heic o/x.png
+exit 1
+stderr: Input file does not appear to start with a valid box length.
+
+$ heif-dec image.heic o/x.png
+exit 1
+stderr: Input file does not appear to start with a valid box length.
+
+$ heif-dec cuthead.heic o/x.png
+exit 1
+stderr: Could not read HEIF/AVIF file: Invalid input: No 'meta' box: Cannot read full meta box
+
+$ heif-dec cut.heic o/x.png
+exit 1
+stdout: File contains 1 image
+stderr: Could not decode image: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 417)
+
+$ heif-dec badconf.heic o/x.png
+exit 1
+stderr: Could not read HEIF/AVIF file: Invalid input: Unexpected end of file
+
+$ heif-dec huge.heic o/x.png
+exit 1
+stdout: File contains 1 image
+stderr: Could not decode image: Memory allocation error: Security limit exceeded: Image size 60000x60000 exceeds the maximum image size 1073741824
+
+$ heif-dec flip.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ heif-dec still.avif o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ heif-dec two.heic o/x.png
+exit 0
+stdout: File contains 2 images
+stdout: Written to o/x-1.png
+stdout: Written to o/x-2.png
+file: x-1.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+file: x-2.png: PNG image data, 32 x 32, 8-bit/color RGBA, non-interlaced
+
+$ heif-dec deep.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 16-bit/color RGB, non-interlaced
+
+$ heif-dec alpha.avif o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 32 x 32, 8-bit/color RGBA, non-interlaced
+
+$ heif-dec endless.avifs o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 32 x 32, 8-bit/color RGB, non-interlaced
+
+$ heif-dec still.heic o/x.bmp
+exit 1
+stderr: Unknown file type in o/x.bmp
+
+$ heif-dec still.heic nodir/x.png
+exit 0
+stdout: File contains 1 image
+stderr: Can't open nodir/x.png: No such file or directory
+stderr: could not write image
+
+$ heif-dec -d nope still.heic o/x.png
+exit 1
+stdout: File contains 1 image
+stderr: Could not decode image: Error while loading plugin: Unspecified: No decoder with that ID found.
+
+$ heif-dec -d dav1d still.heic o/x.png
+exit 1
+stdout: File contains 1 image
+stderr: Could not decode image: Error while loading plugin: Unspecified: No decoder with that ID found.
+
+$ heif-dec -d ffmpeg still.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ env LIBHEIF_PLUGIN_PATH=/none heif-dec tiles.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ heif-dec -C foo still.heic o/x.png
+exit 5
+stderr: Undefined chroma upsampling algorithm.
+
+$ heif-dec --png-compression-level 12 still.heic o/x.png
+exit 5
+stderr: Invalid PNG compression level. Has to be between 0 (fastest) and 9 (best).
+stderr: You can also use -1 to use the default compression level.
+
+$ heif-dec --transparency-composition-mode red still.heic o/x.jpg
+exit 5
+stderr: Unknown transparency composition mode. Must be one of: white, black, checkerboard.
+
+$ heif-dec -q 500 still.heic o/x.jpg
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.jpg
+file: x.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 64x48, components 3
+
+$ heif-dec --bogus still.heic o/x.png
+exit 0
+stderr: heif-dec: unrecognized option '--bogus'
+stderr:  heif-dec  libheif version: 1.23.7
+stderr: -----------------------------------
+stderr: Usage: heif-dec [options]  <input-image> [output-image]
+
+$ heif-dec deep.heic o/x.tiff
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.tiff
+file: x.tiff: TIFF image data, little-endian, direntries=12, width=64, height=48, bps=11678, compression=none, PhotometricInterpretation=RGB, orientation=up
+
+  Bits/Sample: 10
+
+$ heif-dec wide.avif o/x.webp
+exit 0
+stdout: File contains 1 image
+stderr: Image dimension is too large for WEBP
+stderr: could not write image
+
+$ heif-dec wider.avif o/x.jpg
+exit 0
+stdout: File contains 1 image
+stderr: Maximum supported image dimension is 65500 pixels
+stderr: could not write image
+file: x.jpg: empty
+
+$ heif-dec badexif.heic o/x.jpg
+exit 0
+stdout: File contains 1 image
+stderr: Invalid EXIF data (offset too large)
+stderr: could not write image
+file: x.jpg: empty
+
+$ heif-dec badexif.heic o/x.png
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.png
+stderr: Invalid EXIF data (offset too large)
+file: x.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced
+
+$ heif-dec badexif.heic o/x.webp
+exit 0
+stdout: File contains 1 image
+stdout: Written to o/x.webp
+file: x.webp: RIFF (little-endian) data, WebP image, XMP metadata, 64x48 
+
+$ env LIBHEIF_SECURITY_LIMITS=off heif-dec huge.heic o/x.png
+exit 1
+stderr: Could not decode image: Invalid input: Invalid image size: Decoded image does not have the size signaled in the file.
+
+$ env LIBHEIF_SECURITY_LIMITS= heif-dec huge.heic o/x.png
+exit 1
+stderr: Could not decode image: Memory allocation error: Security limit exceeded: Image size 60000x60000 exceeds the maximum image size 1073741824
+
+First 32 bytes of alpha.avif as Y4M, whose first pixels are transparent: header of 30 bytes, then two luma bytes
+--transparency-composition-mode white: fefe, black: 0000, checkerboard: cbcb
+
+still.heic as PNG: --png-compression-level 0 gives 9344 bytes, 9 gives 313. As JPEG: -q 10 gives 726 bytes, 95 gives 1290.

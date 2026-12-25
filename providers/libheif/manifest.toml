@@ -1,0 +1,493 @@
+format_version = 1
+contract_version = 1
+domain = "libheif"
+
+[programs.heif-dec]
+version = "1.23.7"
+install = { brew = ["brew", "install", "libheif"], pacman = ["sudo", "pacman", "-S", "libheif"] }
+
+[[errors]]
+code = "LIBHEIF_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "LIBHEIF_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "LIBHEIF_PART_MISSING"
+exit = 2
+
+[[errors]]
+code = "LIBHEIF_DECODER_MISSING"
+exit = 2
+
+[[commands]]
+path = "libheif"
+summary = "libheif.summary"
+
+[[commands]]
+path = "libheif convert"
+summary = "libheif.convert"
+examples = [
+  "ncly libheif convert photo.heic photo.jpg --dry-run",
+  "ncly libheif convert photo.heic photo.png",
+  "ncly libheif convert logo.avif logo.jpg --quality 85 --background white",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.image" },
+]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "libheif.flag.quality" },
+  { name = "decoder", value = "id", summary = "libheif.flag.decoder" },
+  { name = "chroma-upsampling", value = "method", values = ["nn", "bilinear"], summary = "libheif.flag.chroma-upsampling" },
+  { name = "png-compression-level", value = "level", type = "integer", summary = "libheif.flag.png-compression-level" },
+  { name = "background", value = "color", values = ["white", "black", "checkerboard"], summary = "libheif.flag.background" },
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif frames"
+summary = "libheif.frames"
+examples = [
+  "ncly libheif frames clip.avifs frame.png --dry-run",
+  "ncly libheif frames clip.heics frame.jpg --quality 80",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.image" },
+]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "libheif.flag.quality" },
+  { name = "decoder", value = "id", summary = "libheif.flag.decoder" },
+  { name = "png-compression-level", value = "level", type = "integer", summary = "libheif.flag.png-compression-level" },
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif tiles"
+summary = "libheif.tiles"
+examples = [
+  "ncly libheif tiles map.heic tile.png --dry-run",
+  "ncly libheif tiles map.heic tile.jpg",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.image" },
+]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "libheif.flag.quality" },
+  { name = "decoder", value = "id", summary = "libheif.flag.decoder" },
+  { name = "chroma-upsampling", value = "method", values = ["nn", "bilinear"], summary = "libheif.flag.chroma-upsampling" },
+  { name = "png-compression-level", value = "level", type = "integer", summary = "libheif.flag.png-compression-level" },
+  { name = "background", value = "color", values = ["white", "black", "checkerboard"], summary = "libheif.flag.background" },
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif auxiliary"
+summary = "libheif.auxiliary"
+examples = [
+  "ncly libheif auxiliary portrait.heic map.png --dry-run",
+  "ncly libheif auxiliary portrait.heic map.png",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.image" },
+]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "libheif.flag.quality" },
+  { name = "png-compression-level", value = "level", type = "integer", summary = "libheif.flag.png-compression-level" },
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs", "format", "width", "height", "bit_depth", "alpha", "lost_metadata", "decoding_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 8 }
+alpha = { type = "boolean" }
+lost_metadata = { type = "integer", minimum = 0 }
+decoding_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "width", "height", "bit_depth", "alpha"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 8 }, alpha = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif exif"
+summary = "libheif.exif"
+examples = [
+  "ncly libheif exif photo.heic photo.exif --dry-run",
+  "ncly libheif exif photo.heic photo.exif",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.part" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif xmp"
+summary = "libheif.xmp"
+examples = [
+  "ncly libheif xmp photo.heic photo.xmp --dry-run",
+  "ncly libheif xmp photo.heic photo.xmp",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "output", required = true, summary = "libheif.arg.output.part" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif item"
+summary = "libheif.item"
+examples = [
+  "ncly libheif item photo.heic application/rdf+xml data.xml --dry-run",
+  "ncly libheif item photo.heic text/plain note.txt",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["heif-dec"] }
+args = [
+  { name = "input", required = true, summary = "libheif.arg.input" },
+  { name = "type", required = true, summary = "libheif.arg.type" },
+  { name = "output", required = true, summary = "libheif.arg.output.part" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "libheif.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "files", "outputs"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "outputs"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/output" } }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "libheif decoders"
+summary = "libheif.decoders"
+examples = ["ncly libheif decoders", "ncly libheif decoders --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["heif-dec"] }
+
+[commands.result.schema]
+type = "object"
+required = ["formats", "count", "decoders"]
+
+[commands.result.schema.properties]
+formats = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 0 }
+decoders = { type = "array", items = { "$ref" = "#/$defs/decoder" } }
+
+[commands.result.schema."$defs".decoder]
+type = "object"
+required = ["format", "id", "name"]
+properties = { format = { type = "string" }, id = { type = "string" }, name = { type = "string" } }

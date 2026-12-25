@@ -261,7 +261,9 @@ command = "brew install exiftool"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 91,491 (#212); HEIC is 17.3% of sources in one 320,000-request report"
-status = "candidate"
+status = "distilled"
+provider = "libheif"
+access = "open"
 
 [tool.libheif.install.macos]
 with = "brew"

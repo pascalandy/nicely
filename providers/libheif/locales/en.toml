@@ -1,0 +1,237 @@
+# English catalog for ncly libheif.
+
+["libheif.summary"]
+description = "Summary of the libheif provider"
+other = "Convert HEIC, HEIF, and AVIF images, and take out their frames, tiles, depth maps, and metadata"
+
+["libheif.convert"]
+description = "Summary of libheif convert"
+other = "Convert a HEIC, HEIF, or AVIF image to JPEG, PNG, TIFF, WebP, or Y4M"
+
+["libheif.frames"]
+description = "Summary of libheif frames"
+other = "Save each frame of an image sequence as an image"
+
+["libheif.tiles"]
+description = "Summary of libheif tiles"
+other = "Save each tile of a tiled image as an image"
+
+["libheif.auxiliary"]
+description = "Summary of libheif auxiliary"
+other = "Save the depth map, gain map, and other auxiliary images of a photo"
+
+["libheif.exif"]
+description = "Summary of libheif exif"
+other = "Save the Exif metadata of an image"
+
+["libheif.xmp"]
+description = "Summary of libheif xmp"
+other = "Save the XMP metadata of an image"
+
+["libheif.item"]
+description = "Summary of libheif item"
+other = "Save an item that the file embeds under a content type"
+
+["libheif.decoders"]
+description = "Summary of libheif decoders"
+other = "List the installed decoders of each compression format"
+
+["libheif.arg.input"]
+description = "Summary of the input argument"
+other = "HEIC, HEIF, or AVIF file"
+
+["libheif.arg.type"]
+description = "Summary of the type argument"
+other = "Content type of the item, such as application/rdf+xml"
+
+["libheif.arg.output.image"]
+description = "Summary of an image output"
+other = "Path of the image to write, ending in .jpg, .png, .tiff, .webp, or .y4m. Several images add a number before the extension"
+
+["libheif.arg.output.part"]
+description = "Summary of a metadata output"
+other = "Path of the file to write"
+
+["libheif.flag.quality"]
+description = "Summary of --quality"
+other = "Quality of a JPEG or WebP output, from 0 to 100. At 100, WebP is lossless"
+
+["libheif.flag.decoder"]
+description = "Summary of --decoder"
+other = "ID of the decoder to use, as libheif decoders lists it"
+
+["libheif.flag.chroma-upsampling"]
+description = "Summary of --chroma-upsampling"
+other = "How to enlarge the color planes: nn for the nearest neighbor, or bilinear"
+
+["libheif.flag.png-compression-level"]
+description = "Summary of --png-compression-level"
+other = "Compression of a PNG output, from 0 for the fastest to 9 for the smallest"
+
+["libheif.flag.background"]
+description = "Summary of --background"
+other = "What stands behind a transparent image in a JPEG or Y4M output. The default is checkerboard"
+
+["libheif.flag.force"]
+description = "Summary of --force"
+other = "Replace files that exist"
+
+["libheif.text.done.image"]
+description = "Result of one written image"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}} px, {{.Size}}."
+
+["libheif.text.plan.image"]
+description = "Plan of one image in a dry run"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}} px, {{.Size}}."
+
+["libheif.text.done"]
+description = "Result of one written metadata file"
+other = "Wrote {{.Output}}: {{.Size}}."
+
+["libheif.text.plan"]
+description = "Plan of one metadata file in a dry run"
+other = "Would write {{.Output}}: {{.Size}}."
+
+["libheif.text.losses"]
+description = "Line on what heif-dec reported about the images"
+other = "Lost metadata blocks: {{.Metadata}}. Decoding warnings: {{.Warnings}}."
+
+["libheif.text.decoder"]
+description = "One installed decoder"
+other = "{{.Format}}: {{.ID}} ({{.Name}})"
+
+["libheif.text.no_decoder"]
+description = "Line when no decoder is installed"
+other = "No decoder is installed."
+
+["libheif.error.conflict"]
+description = "Error when another program changed an output during the publication"
+other = "{{.Path}} changed during the run."
+
+["libheif.hint.conflict"]
+description = "Hint when another program changed an output"
+other = "Files before it may be saved already. Inspect the folder, then run the command again when nothing else writes to it."
+
+["libheif.error.image"]
+description = "Error for a file that cannot be decoded"
+other = "heif-dec cannot decode {{.Path}}."
+
+["libheif.hint.image.kind"]
+description = "Hint for a file of another kind"
+other = "The file is no HEIC, HEIF, or AVIF image, whatever its name says. Check its real type."
+
+["libheif.hint.image.damaged"]
+description = "Hint for a damaged file"
+other = "The file is cut or damaged. Copy or export it again."
+
+["libheif.hint.image.limit"]
+description = "Hint for an image beyond the security limits"
+other = "The image is larger than the security limits of libheif allow. Export a smaller one."
+
+["libheif.hint.image.feature"]
+description = "Hint for a feature that libheif lacks"
+other = "The file uses a feature that this version of libheif lacks. Export it in another way."
+
+["libheif.hint.image.exif"]
+description = "Hint for damaged Exif metadata"
+other = "The Exif metadata is damaged. To save the image itself, convert it to PNG, which leaves that metadata out."
+
+["libheif.hint.image.xmp"]
+description = "Hint for damaged XMP metadata"
+other = "The XMP metadata is cut or no valid XML. Export the image again."
+
+["libheif.error.decoder"]
+description = "Error when no decoder fits"
+other = "No installed decoder reads {{.Path}} with this choice."
+
+["libheif.hint.decoder"]
+description = "Hint when no decoder fits"
+other = "Run ncly libheif decoders, then pass an ID of the right format or leave out --decoder."
+
+["libheif.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["libheif.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["libheif.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the input."
+
+["libheif.hint.format"]
+description = "Hint for an unknown output format"
+other = "Use the extension .jpg, .jpeg, .png, .tif, .tiff, .webp, or .y4m."
+
+["libheif.hint.range"]
+description = "Hint for a number out of range"
+other = "Pass a number in that range."
+
+["libheif.hint.quality"]
+description = "Hint for a quality without an effect"
+other = "Leave out --quality, or choose a .jpg or .webp output."
+
+["libheif.hint.compression"]
+description = "Hint for a compression level without an effect"
+other = "Leave out --png-compression-level, or choose a .png output."
+
+["libheif.hint.background"]
+description = "Hint for a background without an effect"
+other = "Leave out --background, or choose a .jpg or .y4m output."
+
+["libheif.hint.type"]
+description = "Hint for a refused content type"
+other = "Pass a type such as application/rdf+xml."
+
+["libheif.hint.side"]
+description = "Hint for an image too large for its format"
+other = "WebP takes up to 16383 pixels on a side, and JPEG 65500. Choose a .png or .tiff output."
+
+["libheif.error.runtime"]
+description = "Error for an unexpected failure"
+other = "heif-dec did not give the expected result."
+
+["libheif.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor libheif."
+
+["libheif.error.part.frames"]
+description = "Error for a missing part of libheif frames"
+other = "{{.Path}} holds no image sequence."
+
+["libheif.hint.part.frames"]
+description = "Hint for a missing part of libheif frames"
+other = "Use libheif convert for still images."
+
+["libheif.error.part.auxiliary"]
+description = "Error for a missing part of libheif auxiliary"
+other = "{{.Path}} holds no depth map or other auxiliary image."
+
+["libheif.hint.part.auxiliary"]
+description = "Hint for a missing part of libheif auxiliary"
+other = "Use libheif convert for the image itself."
+
+["libheif.error.part.exif"]
+description = "Error for a missing part of libheif exif"
+other = "{{.Path}} holds no Exif metadata."
+
+["libheif.hint.part.exif"]
+description = "Hint for a missing part of libheif exif"
+other = "Many exports remove it. Try libheif xmp, or the original file."
+
+["libheif.error.part.xmp"]
+description = "Error for a missing part of libheif xmp"
+other = "{{.Path}} holds no XMP metadata."
+
+["libheif.hint.part.xmp"]
+description = "Hint for a missing part of libheif xmp"
+other = "Many exports remove it. Try libheif exif, or the original file."
+
+["libheif.error.part.item"]
+description = "Error for a missing part of libheif item"
+other = "{{.Path}} embeds no item of this content type."
+
+["libheif.hint.part.item"]
+description = "Hint for a missing part of libheif item"
+other = "Check the spelling of the type. The match is exact."

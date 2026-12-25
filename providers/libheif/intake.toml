@@ -1,0 +1,105 @@
+# Intake record for libheif 1.23.7, whose distilled command is heif-dec.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: heif-dec decodes HEIF, HEIC, and AVIF files. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/heif-dec-help.txt and sources/heif-dec-manual.txt"
+revision = "1.23.7"
+read = "the usage and NAME"
+
+[[facts]]
+kind = "inference"
+statement = "Choice of the executable: no executable has the name libheif. The package installs heif-dec, heif-enc, heif-info, and heif-view, and an attempt proves one executable. The tool graph wants libheif because HEIC files arrive as sources, so heif-dec fits. avifenc already writes AVIF. heif-enc, heif-info, and the viewer heif-view are other tools, left out of this provider."
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the plain call converts each still image. --sequence gives frames, --tiles gives tiles, --with-aux adds depth and auxiliary images, --with-exif and --with-xmp add metadata, --extract-mime-item gives an embedded item, and --list-decoders lists the decoders. The flags --help and --version are upkeep."
+source = "sources/heif-dec-help.txt"
+revision = "1.23.7"
+read = "the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Formats: the output extension selects JPEG, PNG, TIFF, WebP, or Y4M. Several images, frames, or tiles give numbered files beside that name."
+source = "sources/heif-dec-help.txt, sources/heif-dec-runs.txt, and sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the recognized suffixes, and the calls on two.heic, seq.avifs, and tiles.heic"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: heif-dec exits 0 when it cannot write an image, and can leave an empty file. It also exits 0 for an unknown option, and when the file lacks the requested auxiliary image, metadata, or item. The provider reads the log, compares it with a private folder, and decodes each file before its publication."
+source = "sources/heif-dec-runs.txt and sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the calls on wide.avif, wider.avif, badexif.heic, and still.heic with --with-aux and --with-exif"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: heif-dec prints text only. The provider parses the lines that name a written file and the list of decoders, and answers RUNTIME for another shape."
+source = "sources/heif-dec-runs.txt and sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the stdout lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Endless sequences: a sequence that repeats without end makes heif-dec write files without end. --ignore-editlist gives each stored frame once. The provider always passes it."
+source = "sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the calls on endless.avifs"
+
+[[facts]]
+kind = "sourced"
+statement = "Exif: the raw item starts with an offset of 4 bytes, which no Exif reader expects. --skip-exif-offset removes it. The provider always passes it."
+source = "sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the calls on meta.heic with --with-exif"
+
+[[facts]]
+kind = "sourced"
+statement = "Embedded items: --extract-mime-item writes mime-item.data into the current folder, whatever the output. The provider runs that call inside its private folder."
+source = "sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "the calls with --extract-mime-item"
+
+[[facts]]
+kind = "sourced"
+statement = "Limits: a WebP image has at most 16383 pixels on a side and a JPEG image 65500. An image over 1073741824 pixels passes the security limit. LIBHEIF_SECURITY_LIMITS=off removes that limit, so the provider clears the variable."
+source = "sources/heif-dec-runs.txt"
+revision = "1.23.7"
+read = "the calls on wide.avif, wider.avif, and huge.heic"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a refused option exits 5 and a refused file exits 1 or 10. Stderr names the cause."
+source = "sources/heif-dec-runs.txt and sources/heif-dec-part-runs.txt"
+revision = "1.23.7"
+read = "each call with an exit other than 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Silent damage: a changed byte inside the compressed image data decodes with exit 0 and an empty stderr, because the format holds no checksum. The provider cannot detect it, and the skill says so."
+source = "sources/heif-dec-runs.txt"
+revision = "1.23.7"
+read = "the call on flip.heic"
+
+[[facts]]
+kind = "sourced"
+statement = "Metadata: a PNG file loses an invalid Exif block with a line on stderr, and a JPEG file is not written. A WebP file loses it without a line. The provider counts the lines on stderr."
+source = "sources/heif-dec-runs.txt"
+revision = "1.23.7"
+read = "the calls on badexif.heic"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --disable-limits stays out because the help warns against it. --codec-threads and --tile-threads only change the speed. --auto-correct needs a camera file with a known fault, and --no-colons changes nothing, because each colon already becomes an underscore. No effect of these could be proven. --quiet hides lines that the provider reads. Two auxiliary images of one type would share a name, and the provider then answers RUNTIME."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. Every file is checked before the first publication, so a bad item never leaves a partial batch. Only another writer during the publication can."
+
+[[experiments]]
+command = "the commands of sources/heif-dec-runs.txt and sources/heif-dec-part-runs.txt"
+result = "each command stands in its file with its output and its exit"
+
+[[experiments]]
+command = "heif-dec on still.heic with each of 45 single bytes of the image data changed, also with -s and with -d ffmpeg"
+result = "each call exited 0 with other pixels and an empty stderr"

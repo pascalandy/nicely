@@ -100,6 +100,8 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 			exe = "rg"
 		case "ghostscript":
 			exe = "gs"
+		case "libheif":
+			exe = "heif-dec"
 		case "librsvg":
 			exe = "rsvg-convert"
 		case "zbar":

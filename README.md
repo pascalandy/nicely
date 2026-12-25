@@ -53,11 +53,11 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
-- Distilled audio, video, and image providers in `providers/`: `autoeditor`, `avifenc`, `cjxl`, `editly`, `ffmpeg`, `flac`, `handbrake`, `lame`, `mpv`, and `subliminal`
+- Distilled audio, video, and image providers in `providers/`: `autoeditor`, `avifenc`, `cjxl`, `editly`, `ffmpeg`, `flac`, `handbrake`, `lame`, `libheif`, `mpv`, and `subliminal`
 - Distilled file, document, and data providers in `providers/`: `fd`, `ghostscript`, `gzip`, `jq`, `librsvg`, `potrace`, `qpdf`, `qrencode`, `tesseract`, `xz`, `zbar`, and `zstd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The twenty-two distilled CLI providers build with `just install` and pass offline Go tests.
+The twenty-three distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
 
@@ -81,7 +81,7 @@ Start with the [documentation map](docs/README.md) or jump straight to a guide:
 - [Install Nicely](docs/installation.md): Homebrew, Linux archives, completions, and checkout builds
 - [Manage keys and grants](docs/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/providers.md): all twenty-five in-repo providers and live discovery commands
+- [First-party providers](docs/providers.md): all twenty-six in-repo providers and live discovery commands
 - [How Nicely works](docs/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/official-provider.md): propose or distill a new CLI or HTTP API provider
 
