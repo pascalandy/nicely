@@ -1,0 +1,93 @@
+format_version = 1
+contract_version = 1
+domain = "weasyprint"
+
+[programs.weasyprint]
+version = "70.0"
+install = { brew = ["brew", "install", "weasyprint"], pacman = ["sudo", "pacman", "-S", "python-weasyprint"] }
+
+[[errors]]
+code = "WEASYPRINT_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "WEASYPRINT_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "WEASYPRINT_RESOURCE_REMOTE"
+exit = 2
+
+[[errors]]
+code = "WEASYPRINT_RESOURCE_MISSING"
+exit = 2
+
+[[commands]]
+path = "weasyprint"
+summary = "weasyprint.summary"
+
+[[commands]]
+path = "weasyprint render"
+summary = "weasyprint.render"
+examples = [
+  "ncly weasyprint render invoice.html invoice.pdf --dry-run",
+  "ncly weasyprint render report.html report.pdf --stylesheet print.css --attachment data.csv",
+  "ncly weasyprint render form.html form.pdf --pdf-forms --pdf-variant pdf/ua-1",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["weasyprint"] }
+args = [{ name = "input", required = true, summary = "weasyprint.arg.input" }, { name = "output", required = true, summary = "weasyprint.arg.output" }]
+flags = [
+  { name = "stylesheet", shorthand = "s", value = "path", variadic = true, summary = "weasyprint.flag.stylesheet" },
+  { name = "attachment", shorthand = "a", value = "path", variadic = true, summary = "weasyprint.flag.attachment" },
+  { name = "pdf-variant", value = "variant", values = ["pdf/a-1a", "pdf/a-1b", "pdf/a-2a", "pdf/a-2b", "pdf/a-2u", "pdf/a-3a", "pdf/a-3b", "pdf/a-3u", "pdf/a-4e", "pdf/a-4f", "pdf/a-4u", "pdf/ua-1", "pdf/ua-2", "pdf/x-1a", "pdf/x-3", "pdf/x-4", "pdf/x-5g"], summary = "weasyprint.flag.pdf-variant" },
+  { name = "pdf-forms", summary = "weasyprint.flag.pdf-forms" },
+  { name = "pdf-tags", summary = "weasyprint.flag.pdf-tags" },
+  { name = "allow-missing", summary = "weasyprint.flag.allow-missing" },
+  { name = "force", shorthand = "f", summary = "weasyprint.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "variant", "pages", "attachments", "form_fields", "tagged", "has_language", "missing_resources", "remote_resources", "accessibility_errors", "other_warnings"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+variant = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+attachments = { type = "integer", minimum = 0 }
+form_fields = { type = "integer", minimum = 0 }
+tagged = { type = "boolean" }
+has_language = { type = "boolean" }
+missing_resources = { type = "integer", minimum = 0 }
+remote_resources = { type = "integer", minimum = 0 }
+accessibility_errors = { type = "integer", minimum = 0 }
+other_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "variant", "pages", "attachments", "form_fields", "tagged", "has_language", "missing_resources", "remote_resources", "accessibility_errors", "other_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+variant = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+attachments = { type = "integer", minimum = 0 }
+form_fields = { type = "integer", minimum = 0 }
+tagged = { type = "boolean" }
+has_language = { type = "boolean" }
+missing_resources = { type = "integer", minimum = 0 }
+remote_resources = { type = "integer", minimum = 0 }
+accessibility_errors = { type = "integer", minimum = 0 }
+other_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

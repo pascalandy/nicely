@@ -1,0 +1,88 @@
+Each error line, and the warnings on fonts, in the Python files of WeasyPrint 70.0, from the package python-weasyprint.
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+./__init__.py:217:            LOGGER.error('Unknown rendering option: %s.', unknown)
+./__init__.py-218-        new_options = DEFAULT_OPTIONS.copy()
+./__init__.py-219-        new_options.update(options)
+./css/__init__.py:345:                    LOGGER.error('Failed to load stylesheet at %s: %s', href, exception)
+./css/__init__.py:1618:                    LOGGER.error('Failed to load stylesheet at %s : %s', url, exception)
+./css/__init__.py-1619-                    LOGGER.debug('Error while loading stylesheet:', exc_info=exception)
+./css/__init__.py-1620-
+./css/__init__.py-346-                    LOGGER.debug('Error while loading stylesheet:', exc_info=exception)
+./css/__init__.py-347-
+./css/targets.py:125:            LOGGER.error(
+./css/targets.py-126-                'Content discarded: target points to undefined anchor %r',
+./css/targets.py-127-                anchor_token)
+./document.py:331:            LOGGER.error('Unknown PDF option: %s.', unknown)
+./document.py-332-        new_options = DEFAULT_OPTIONS.copy()
+./document.py-333-        new_options.update(options)
+./html.py:305:        LOGGER.error('Failed to load inline SVG: %s', exception)
+./html.py:362:                LOGGER.error('Missing href in <link rel="attachment">')
+./html.py-306-        LOGGER.debug('Error while loading inline SVG:', exc_info=exception)
+./html.py-307-        return []
+./html.py-363-            else:
+./html.py-364-                attachment = Attachment(
+./images.py:286:            LOGGER.error('Failed to render SVG image %s', self._base_url)
+./images.py:336:        LOGGER.error('Failed to load image at %r: %s', url, exception)
+./images.py-287-            LOGGER.debug('Error while rendering SVG image:', exc_info=exception)
+./images.py-288-
+./images.py-337-        LOGGER.debug('Error while loading image:', exc_info=exception)
+./images.py-338-        image = None
+./pdf/anchors.py:383:        LOGGER.error('Failed to load attachment: %s', exception)
+./pdf/anchors.py:461:                    LOGGER.error(
+./pdf/anchors.py-384-        LOGGER.debug('Error while loading attachment:', exc_info=exception)
+./pdf/anchors.py-385-        return
+./pdf/anchors.py-462-                        'No anchor #%s for internal URI reference',
+./pdf/anchors.py-463-                        anchor_name)
+./pdf/tags.py:78:        LOGGER.error('Missing required "lang" attribute at the root of the document')
+./pdf/tags.py:218:            LOGGER.error('Image "%s" has no required alt description', source)
+./pdf/tags.py-219-    elif tag == 'Table':
+./pdf/tags.py-220-        # Use wrapped table as tagged box, and put captions in it.
+./pdf/tags.py-79-        pdf.catalog['Lang'] = pydyf.String()
+./pdf/tags.py-80-
+./urls.py:119:        LOGGER.error('Relative URI reference without a base URI: %s', context)
+./urls.py:206:                LOGGER.error(
+./urls.py-120-        return None
+./urls.py-121-
+./urls.py-207-                    'Unsupported stylesheet type %s for %s',
+./urls.py-208-                    response.content_type, response.url)
+249:        LOGGER.warning('Font-face %r cannot be loaded', rule_descriptors['font_family'])
+
+The start of url fetching in urls.py:
+        # Discard URLs with forbidden protocol.
+        if self._allowed_protocols is not None:
+            if scheme not in self._allowed_protocols:
+                raise ValueError(f'URI uses disallowed protocol: {url}')
+
+Attachments that PDF/A leaves out, in pdf/pdfa.py:
+    # Handle attachments.
+    if version == 1:
+        # Remove embedded files dictionary.
+        if 'Names' in pdf.catalog and 'EmbeddedFiles' in pdf.catalog['Names']:
+            del pdf.catalog['Names']['EmbeddedFiles']
+    if version <= 2:
+        # Remove attachments.
+        for pdf_object in pdf.objects:
+            if not isinstance(pdf_object, dict):
+                continue
+            if pdf_object.get('Type') != '/Filespec':
+                continue
+            reference = int(pdf_object['EF']['F'].split()[0])
+            stream = pdf.objects[reference]
+            # Remove all attachments for version 1.
+            # Remove non-PDF attachments for version 2.
+            # TODO: check that PDFs are actually PDF/A-2+ files.
+            if version == 1 or stream.extra['Subtype'] != '/application#2fpdf':
+                del pdf_object['EF']

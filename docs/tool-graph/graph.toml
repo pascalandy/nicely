@@ -848,7 +848,8 @@ command = "sudo pacman -S img2pdf"
 kind = "cli"
 collections = ["pdf"]
 evidence = "brew 21,875 (#620)"
-status = "candidate"
+status = "distilled"
+provider = "weasyprint"
 access = "open"
 
 [tool.weasyprint.install.macos]

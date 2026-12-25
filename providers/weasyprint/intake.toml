@@ -1,0 +1,98 @@
+# Intake record for WeasyPrint 70.0, whose command is weasyprint.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package installs one executable, weasyprint, without subcommands. One call reads one HTML input and writes one PDF output. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/weasyprint-help.txt"
+revision = "70.0"
+read = "the usage, the positional arguments, and the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: --stylesheet and --attachment each take a file and repeat. --pdf-variant selects one of 18 names, --pdf-forms includes form fields, and --pdf-tags adds tags. The flags --help, --info, and --version are upkeep."
+source = "sources/weasyprint-help.txt"
+revision = "70.0"
+read = "the rendering options"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusion: with --allowed-protocols=file,data, a web input or stylesheet stops with exit 1, and a web image, font, or attachment is dropped with exit 0. So no web resource loads."
+source = "sources/weasyprint-experiments.txt and sources/weasyprint-log-lines.txt"
+revision = "70.0"
+read = "the calls on example.com, remote.html, and font.html, and the start of url fetching"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a missing or damaged image, stylesheet, font, or attachment gives one log line and exit 0. PDF/A-1 drops each attachment and PDF/A-2 each one but a PDF file, without a log line. The provider reads the log and the attachments of the file, and refuses the loss unless the caller allows it."
+source = "sources/weasyprint-experiments.txt and sources/weasyprint-log-lines.txt"
+revision = "70.0"
+read = "the calls on missing.html, remote.html, font.html, loss.html, and type.html, the calls with -a and pdf/a-1b or pdf/a-2b, and pdf/pdfa.py"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an input that is no HTML text, such as nul.html, gives a PDF file with exit 0. The provider refuses an empty file, a PDF file, and a file with a zero byte that is not UTF-16."
+source = "sources/weasyprint-experiments.txt"
+revision = "70.0"
+read = "the call on nul.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Encoding: a page in UTF-8 that names no encoding is read as windows-1252, so its accents come out wrong. With --encoding=utf-8 they are right, and a page in windows-1252 comes out wrong. The provider passes the option only for a valid UTF-8 page that names no encoding."
+source = "sources/weasyprint-variant-experiments.txt"
+revision = "70.0"
+read = "the titles of page.html and latin.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Variants: each one sets the PDF version and declares its name in the XMP metadata. The levels a of PDF/A and both PDF/UA variants add tags. The name debug fails on each page, so the provider leaves it out."
+source = "sources/weasyprint-variant-experiments.txt"
+revision = "70.0"
+read = "the calls with --pdf-variant"
+
+[[facts]]
+kind = "sourced"
+statement = "Accessibility: a tagged page without a lang attribute, or an image without an alt text, gives an error line and exit 0. The provider refuses it for a variant that requires tags, because the file would declare a standard that it does not meet."
+source = "sources/weasyprint-experiments.txt and sources/weasyprint-log-lines.txt"
+revision = "70.0"
+read = "the call on nolang.html, and pdf/tags.py"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a page with too many nested elements ends with RecursionError and exit 1. An input or stylesheet that is missing ends with a traceback and exit 1, which the provider refuses first."
+source = "sources/weasyprint-experiments.txt"
+revision = "70.0"
+read = "the calls on deep.html, none.html, and none.css"
+
+[[facts]]
+kind = "sourced"
+statement = "Paths: an argument that starts like a URL, such as http:/a.html, is read as a URL. The provider puts ./ before each relative path."
+source = "sources/weasyprint-experiments.txt"
+revision = "70.0"
+read = "the calls on http:/a.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the tuning flags are not exposed. They are --attachment-relationship, --pdf-identifier, --pdf-version, --uncompressed-pdf, --xmp-metadata, --custom-metadata, --output-intent, --presentational-hints, --optimize-images, --jpeg-quality, --dpi, --full-fonts, --hinting, --cache-folder, --encoding, --media-type, --base-url, --timeout, --no-http-redirects, --fail-on-http-errors, --verbose, --debug, and --quiet."
+source = "sources/weasyprint-help.txt"
+revision = "70.0"
+read = "the options"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one call reads one named file and writes one named file, so the operands - for stdin and stdout are left out."
+
+[[facts]]
+kind = "inference"
+statement = "A file address with a host, such as file://host/a.png, never loads. Python can look up the name of that host first, which --allowed-protocols does not prevent."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps no-machine-output, prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. The provider reads the output file itself. A single output file leaves no partial batch."
+
+[[experiments]]
+command = "the commands of sources/weasyprint-experiments.txt and sources/weasyprint-variant-experiments.txt"
+result = "each command stands in its file with its log, its exit, and what the PDF file holds"
+
+[[experiments]]
+command = "weasyprint without /etc, in the sandbox of the research sheet"
+result = "Fontconfig writes an error on stderr, and the PDF file still has its font. The provider ignores that line"

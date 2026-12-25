@@ -1,0 +1,85 @@
+WeasyPrint 70.0 on Arch Linux, 2026-12-25. The files, the folder, and the form of each call are the ones of weasyprint-experiments.txt. The file latin.html holds <title>, the byte E9, </title><p>, and the byte E9.
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-1a page.html out.pdf
+exit 0
+file: header %PDF-1.4, pages 1, attachments 0, left out 0, pdfaid:part="1", pdfaid:conformance="A", /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-1b page.html out.pdf
+exit 0
+file: header %PDF-1.4, pages 1, attachments 0, left out 0, pdfaid:part="1", pdfaid:conformance="B", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-2a page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="2", pdfaid:conformance="A", /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-2b page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="2", pdfaid:conformance="B", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-2u page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="2", pdfaid:conformance="U", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-3a page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="3", pdfaid:conformance="A", /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-3b page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="3", pdfaid:conformance="B", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-3u page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfaid:part="3", pdfaid:conformance="U", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-4e page.html out.pdf
+exit 0
+file: header %PDF-2.0, pages 1, attachments 0, left out 0, pdfaid:part="4", pdfaid:conformance="E", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-4f page.html out.pdf
+exit 0
+file: header %PDF-2.0, pages 1, attachments 0, left out 0, pdfaid:part="4", pdfaid:conformance="F", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-4u page.html out.pdf
+exit 0
+file: header %PDF-2.0, pages 1, attachments 0, left out 0, pdfaid:part="4", pdfaid:conformance="U", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/ua-1 page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, pdfuaid:part="1", /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/ua-2 page.html out.pdf
+exit 0
+file: header %PDF-2.0, pages 1, attachments 0, left out 0, pdfuaid:part="2", pdfuaid:conformance="PDF/UA-2", /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/x-1a page.html out.pdf
+exit 0
+file: header %PDF-1.4, pages 1, attachments 0, left out 0, pdfxid:part="1", <pdfxid:GTS_PDFXVersion>PDF/X-1a:2003, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/x-3 page.html out.pdf
+exit 0
+file: header %PDF-1.4, pages 1, attachments 0, left out 0, pdfxid:part="3", <pdfxid:GTS_PDFXVersion>PDF/X-3:2003, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/x-4 page.html out.pdf
+exit 0
+file: header %PDF-1.6, pages 1, attachments 0, left out 0, <pdfxid:GTS_PDFXVersion>PDF/X-4, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/x-5g page.html out.pdf
+exit 0
+file: header %PDF-1.6, pages 1, attachments 0, left out 0, <pdfxid:GTS_PDFXVersion>PDF/X-5g, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant debug page.html out.pdf
+TypeError: debug() missing 1 required positional argument: 'compress'
+exit 1
+
+$ weasyprint --allowed-protocols=file,data  page.html out.pdf
+titles in the file: ['(Un)', '<feff0044006500750078002000c300a9>', '(Page)']
+
+$ weasyprint --allowed-protocols=file,data --encoding=utf-8 page.html out.pdf
+titles in the file: ['(Un)', '<feff0044006500750078002000e9>', '(Page)']
+
+$ weasyprint --allowed-protocols=file,data  latin.html out.pdf
+titles in the file: ['<feff00e9>']
+
+$ weasyprint --allowed-protocols=file,data --encoding=utf-8 latin.html out.pdf
+titles in the file: ['<fefffffd>']

@@ -1,0 +1,127 @@
+["weasyprint.summary"]
+description = "Summary of the weasyprint provider"
+other = "Print local HTML pages to PDF files"
+
+["weasyprint.render"]
+description = "Summary of weasyprint render"
+other = "Print one HTML file, with its styles and images, to a PDF file"
+
+["weasyprint.arg.input"]
+description = "Summary of the input argument"
+other = "HTML file on this machine, not a web address"
+
+["weasyprint.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the PDF file to write"
+
+["weasyprint.flag.stylesheet"]
+description = "Summary of --stylesheet"
+other = "CSS file to apply on top of the styles of the page. Repeat it for several files"
+
+["weasyprint.flag.attachment"]
+description = "Summary of --attachment"
+other = "File to embed in the PDF. Repeat it for several files"
+
+["weasyprint.flag.pdf-variant"]
+description = "Summary of --pdf-variant"
+other = "Standard that the PDF declares: pdf/a for archives, pdf/ua for accessibility, or pdf/x for print shops"
+
+["weasyprint.flag.pdf-forms"]
+description = "Summary of --pdf-forms"
+other = "Turn the form fields of the page into fields that a reader can fill in"
+
+["weasyprint.flag.pdf-tags"]
+description = "Summary of --pdf-tags"
+other = "Add the structure that screen readers use"
+
+["weasyprint.flag.allow-missing"]
+description = "Summary of --allow-missing"
+other = "Print the page without the images, styles, fonts, or attachments that cannot load"
+
+["weasyprint.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["weasyprint.text.done"]
+description = "Result of one written file"
+other = "Wrote {{.Output}}: pages {{.Pages}}, attachments {{.Attachments}}, form fields {{.Fields}}."
+
+["weasyprint.text.plan"]
+description = "Plan of one file in a dry run"
+other = "Would write {{.Output}}: pages {{.Pages}}, attachments {{.Attachments}}, form fields {{.Fields}}."
+
+["weasyprint.text.losses"]
+description = "Line on what the PDF left out"
+other = "Left out or ignored: local files {{.Missing}}, web resources {{.Remote}}, accessibility gaps {{.Accessibility}}, other warnings {{.Warnings}}."
+
+["weasyprint.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["weasyprint.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["weasyprint.error.page"]
+description = "Error for a page that cannot be printed as asked"
+other = "WeasyPrint cannot print {{.Path}} as asked."
+
+["weasyprint.hint.page.empty"]
+description = "Hint for an empty page"
+other = "The file is empty. Pass an HTML file with content."
+
+["weasyprint.hint.page.binary"]
+description = "Hint for a file that is no HTML page"
+other = "The file is no HTML text. Pass an HTML file in UTF-8, or in the encoding that it declares."
+
+["weasyprint.hint.page.deep"]
+description = "Hint for a page with too many levels"
+other = "The elements of the page are nested too deeply. Simplify the page."
+
+["weasyprint.hint.page.accessibility"]
+description = "Hint for a page that lacks what its variant requires"
+other = "This variant requires a lang attribute on the html element, and an alt text on each image. Add them, or choose another variant."
+
+["weasyprint.error.remote"]
+description = "Error for web resources of a page"
+other = "Web resources that the page needs, which never load: {{.Total}}."
+
+["weasyprint.hint.remote"]
+description = "Hint for web resources of a page"
+other = "Save the images, styles, and attachments next to the page and link the copies, or pass --allow-missing."
+
+["weasyprint.error.missing"]
+description = "Error for files of a page that cannot load"
+other = "Images, styles, fonts, or attachments of the page that the PDF would lack: {{.Total}}."
+
+["weasyprint.hint.missing"]
+description = "Hint for files of a page that cannot load"
+other = "Check that each linked file exists and is not damaged. Fonts from the web never load. PDF/A-1 and PDF/A-2 drop attachments. Fix the links, or pass --allow-missing."
+
+["weasyprint.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["weasyprint.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read. A web address is no file."
+
+["weasyprint.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the inputs."
+
+["weasyprint.hint.variant"]
+description = "Hint for an unknown variant"
+other = "Pass a variant that ncly describe weasyprint render lists."
+
+["weasyprint.hint.attachment"]
+description = "Hint for an attachment that the variant drops"
+other = "PDF/A-1 holds no attachment, and PDF/A-2 only PDF files. Choose pdf/a-3b for other files."
+
+["weasyprint.error.runtime"]
+description = "Error for an unexpected failure"
+other = "WeasyPrint did not give the expected result, so nothing was saved."
+
+["weasyprint.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor weasyprint."

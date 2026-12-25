@@ -1,0 +1,128 @@
+WeasyPrint 70.0 on Arch Linux, 2026-12-25. Each call ran in one folder of small files. A line that starts with $ is a call. The log lines follow, with the folder as DIR, a long traceback as its last line, then the exit and what the file holds.
+
+== page.html
+<!doctype html><html lang="en"><title>Page</title><link rel="stylesheet" href="page.css"><h1>Un</h1><h1>Deux é</h1><img src="dot.png" alt="dot">
+== page.css
+h1{color:navy}
+== split.css
+h1+h1{break-before:page}
+== note.txt
+note
+== form.html
+<!doctype html><html lang="en"><title>Form</title><form><input type="checkbox" name="a"><input type="radio" name="r" value="1"><input type="radio" name="r" value="2"></form>
+== missing.html
+<title>M</title><img src="none.png"><p>x
+== remote.html
+<title>R</title><img src="http://example.com/a.png"><p>x
+== font.html
+<style>@font-face{font-family:F;src:url(http://example.com/f.woff)}h1{font-family:F}</style><h1>a</h1>
+== nolang.html
+<title>N</title><img src="dot.png"><p>x
+== loss.html
+<link rel=stylesheet href=no.css><link rel=stylesheet href=http://example.com/a.css><link rel=attachment href=no.txt><style>p{colr:1}</style><img src="note.txt"><p><a href="#no">x</a><svg><rect width="q"/></svg>
+== deep.html: 3000 nested div elements
+== nul.html: a, one zero byte, b
+
+$ weasyprint page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data -s split.css page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 2, attachments 0, left out 0, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data -a note.txt page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 1, left out 0, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-forms form.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /AcroForm <</Fields [8 0 R 9 0 R 11 0 R 13 0 R], /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-tags page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /Lang (en), /MarkInfo <</Marked true>>
+
+$ weasyprint --allowed-protocols=file,data --pdf-tags nolang.html out.pdf
+ERROR: Image "dot.png" has no required alt description
+ERROR: Missing required "lang" attribute at the root of the document
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /MarkInfo <</Marked true>>, /Lang ()
+
+$ weasyprint --allowed-protocols=file,data missing.html out.pdf
+ERROR: Failed to load image at 'file://DIR/none.png': URLError: <urlopen error [Errno 2] No such file or directory: 'DIR/none.png'>
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0
+
+$ weasyprint --allowed-protocols=file,data remote.html out.pdf
+ERROR: Failed to load image at 'http://example.com/a.png': ValueError: URI uses disallowed protocol: http://example.com/a.png
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0
+
+$ weasyprint --allowed-protocols=file,data font.html out.pdf
+WARNING: Font-face 'F' cannot be loaded
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0
+
+$ weasyprint --allowed-protocols=file,data loss.html out.pdf
+ERROR: Failed to load stylesheet at file://DIR/no.css: URLError: <urlopen error [Errno 2] No such file or directory: 'DIR/no.css'>
+ERROR: Failed to load stylesheet at http://example.com/a.css: ValueError: URI uses disallowed protocol: http://example.com/a.css
+WARNING: Ignored `colr:1` at 1:3, unknown property.
+ERROR: Failed to load image at 'file://DIR/note.txt':
+ERROR: No anchor #no for internal URI reference
+ERROR: Failed to render SVG image file://DIR/loss.html
+ERROR: Failed to load attachment: URLError: <urlopen error [Errno 2] No such file or directory: 'DIR/no.txt'>
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0
+
+$ weasyprint --allowed-protocols=file,data deep.html out.pdf
+RecursionError: maximum recursion depth exceeded
+exit 1
+
+$ weasyprint --allowed-protocols=file,data nul.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0
+
+$ weasyprint --allowed-protocols=file,data none.html out.pdf
+FileNotFoundError: [Errno 2] No such file or directory: 'none.html'
+exit 1
+
+$ weasyprint --allowed-protocols=file,data -s none.css page.html out.pdf
+FileNotFoundError: [Errno 2] No such file or directory: 'none.css'
+exit 1
+
+$ weasyprint --allowed-protocols=file,data http://example.com/ out.pdf
+weasyprint.urls.URLFetchingError: ValueError: URI uses disallowed protocol: http://example.com/
+exit 1
+
+$ weasyprint --allowed-protocols=file,data -s http://example.com/a.css page.html out.pdf
+weasyprint.urls.URLFetchingError: ValueError: URI uses disallowed protocol: http://example.com/a.css
+exit 1
+
+$ weasyprint --allowed-protocols=file,data -a http://example.com/a.txt page.html out.pdf
+ERROR: Failed to load attachment: ValueError: URI uses disallowed protocol: http://example.com/a.txt
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data http:/a.html out.pdf
+weasyprint.urls.URLFetchingError: ValueError: URI uses disallowed protocol: http:/a.html
+exit 1
+
+$ weasyprint --allowed-protocols=file,data ./http:/a.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 0, /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-1b -a note.txt page.html out.pdf
+exit 0
+file: header %PDF-1.4, pages 1, attachments 0, left out 1, pdfaid:part="1", pdfaid:conformance="B", /Lang (en)
+
+$ weasyprint --allowed-protocols=file,data --pdf-variant pdf/a-2b -a note.txt page.html out.pdf
+exit 0
+file: header %PDF-1.7, pages 1, attachments 0, left out 1, pdfaid:part="2", pdfaid:conformance="B", /Lang (en)
+
+== type.html
+<link rel=stylesheet href=note.txt><p>x
+
+$ weasyprint --allowed-protocols=file,data type.html out.pdf
+ERROR: Unsupported stylesheet type text/plain for file://DIR/note.txt
+exit 0

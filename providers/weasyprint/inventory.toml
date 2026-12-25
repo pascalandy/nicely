@@ -1,0 +1,364 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "weasyprint"
+executable = "weasyprint"
+public_name = "weasyprint"
+version = "70.0"
+
+[[sources]]
+id = "weasyprint-help"
+kind = "help"
+revision = "70.0"
+location = "sources/weasyprint-help.txt"
+sha256 = "a37f6e6b9ff27f78f54d0afa932c4d703115d2abb692c1f1eda2a7d35602f587"
+items = [
+  "html-to-pdf",
+  "user-stylesheet",
+  "attachment",
+  "pdf-variant",
+  "pdf-forms",
+  "pdf-tags",
+  "variant-a-1a",
+  "variant-a-1b",
+  "variant-a-2a",
+  "variant-a-2b",
+  "variant-a-2u",
+  "variant-a-3a",
+  "variant-a-3u",
+  "variant-a-4e",
+  "variant-a-4f",
+  "variant-a-4u",
+  "variant-ua-1",
+  "variant-ua-2",
+  "variant-x-1a",
+  "variant-x-3",
+  "variant-x-4",
+  "variant-x-5g",
+  "show-help",
+  "show-info",
+  "show-version",
+  "remote-resources",
+]
+
+[[jobs]]
+id = "html-to-pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "user-stylesheet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf-variant"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf-forms"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-resources"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "html-to-pdf"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = []
+target = "result"
+job = "html-to-pdf"
+
+[[coverage]]
+id = "user-stylesheet"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--stylesheet"]
+target = "result"
+job = "user-stylesheet"
+
+[[coverage]]
+id = "attachment"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--attachment"]
+target = "result"
+job = "attachment"
+
+[[coverage]]
+id = "pdf-variant"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant"]
+target = "result"
+job = "pdf-variant"
+
+[[coverage]]
+id = "pdf-forms"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-forms"]
+target = "result"
+job = "pdf-forms"
+
+[[coverage]]
+id = "pdf-tags"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-tags"]
+target = "result"
+job = "pdf-tags"
+
+[[coverage]]
+id = "variant-a-1a"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-1a"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-1a"
+assertion = "variant-a-1a"
+
+[[coverage]]
+id = "variant-a-1b"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-1b"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-1b"
+assertion = "variant-a-1b"
+
+[[coverage]]
+id = "variant-a-2a"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-2a"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-2a"
+assertion = "variant-a-2a"
+
+[[coverage]]
+id = "variant-a-2b"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-2b"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-2b"
+assertion = "variant-a-2b"
+
+[[coverage]]
+id = "variant-a-2u"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-2u"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-2u"
+assertion = "variant-a-2u"
+
+[[coverage]]
+id = "variant-a-3a"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-3a"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-3a"
+assertion = "variant-a-3a"
+
+[[coverage]]
+id = "variant-a-3u"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-3u"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-3u"
+assertion = "variant-a-3u"
+
+[[coverage]]
+id = "variant-a-4e"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-4e"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-4e"
+assertion = "variant-a-4e"
+
+[[coverage]]
+id = "variant-a-4f"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-4f"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-4f"
+assertion = "variant-a-4f"
+
+[[coverage]]
+id = "variant-a-4u"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/a-4u"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-a-4u"
+assertion = "variant-a-4u"
+
+[[coverage]]
+id = "variant-ua-1"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/ua-1"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-ua-1"
+assertion = "variant-ua-1"
+
+[[coverage]]
+id = "variant-ua-2"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/ua-2"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-ua-2"
+assertion = "variant-ua-2"
+
+[[coverage]]
+id = "variant-x-1a"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/x-1a"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-x-1a"
+assertion = "variant-x-1a"
+
+[[coverage]]
+id = "variant-x-3"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/x-3"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-x-3"
+assertion = "variant-x-3"
+
+[[coverage]]
+id = "variant-x-4"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/x-4"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-x-4"
+assertion = "variant-x-4"
+
+[[coverage]]
+id = "variant-x-5g"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--pdf-variant", "pdf/x-5g"]
+target = "variant"
+job = "pdf-variant"
+name = "variant-x-5g"
+assertion = "variant-x-5g"
+
+[[coverage]]
+id = "show-help"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-info"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--info"]
+target = "exclusion"
+job = "show-info"
+
+[[coverage]]
+id = "show-version"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "remote-resources"
+source_id = "weasyprint-help"
+kind = "operation"
+source = "weasyprint"
+flags = ["--allowed-protocols", "http,https"]
+target = "exclusion"
+job = "remote-resources"

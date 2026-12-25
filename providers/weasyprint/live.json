@@ -1,0 +1,1224 @@
+{
+ "Fixtures": {
+  "page.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjx0aXRsZT5QYWdlPC90aXRsZT48bGluayByZWw9InN0eWxlc2hlZXQiIGhyZWY9InBhZ2UuY3NzIj48aDE+VW48L2gxPjxoMT5EZXV4IMOpPC9oMT48aW1nIHNyYz0iZG90LnBuZyIgYWx0PSJkb3QiPgo=",
+  "page.css": "aDF7Y29sb3I6bmF2eX0K",
+  "split.css": "aDEraDF7YnJlYWstYmVmb3JlOnBhZ2V9Cg==",
+  "note.txt": "bm90ZQo=",
+  "dot.png": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARGDiPwMAHfAD/aAzCYkAAAAASUVORK5CYII=",
+  "form.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjx0aXRsZT5Gb3JtPC90aXRsZT48Zm9ybT48aW5wdXQgdHlwZT0iY2hlY2tib3giIG5hbWU9ImEiPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0iciIgdmFsdWU9IjEiPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0iciIgdmFsdWU9IjIiPjwvZm9ybT4K",
+  "missing.html": "PHRpdGxlPk08L3RpdGxlPjxpbWcgc3JjPSJub25lLnBuZyI+PHA+eAo=",
+  "remote.html": "PHRpdGxlPlI8L3RpdGxlPjxpbWcgc3JjPSJodHRwOi8vZXhhbXBsZS5jb20vYS5wbmciPjxwPngK",
+  "font.html": "PHN0eWxlPkBmb250LWZhY2V7Zm9udC1mYW1pbHk6RjtzcmM6dXJsKGh0dHA6Ly9leGFtcGxlLmNvbS9mLndvZmYpfWgxe2ZvbnQtZmFtaWx5OkZ9PC9zdHlsZT48aDE+YTwvaDE+Cg==",
+  "loss.html": "PGxpbmsgcmVsPXN0eWxlc2hlZXQgaHJlZj1uby5jc3M+PGxpbmsgcmVsPXN0eWxlc2hlZXQgaHJlZj1odHRwOi8vZXhhbXBsZS5jb20vYS5jc3M+PGxpbmsgcmVsPWF0dGFjaG1lbnQgaHJlZj1uby50eHQ+PHN0eWxlPnB7Y29scjoxfTwvc3R5bGU+PGltZyBzcmM9Im5vdGUudHh0Ij48cD48YSBocmVmPSIjbm8iPng8L2E+PHN2Zz48cmVjdCB3aWR0aD0icSIvPjwvc3ZnPgo=",
+  "nolang.html": "PHRpdGxlPk48L3RpdGxlPjxpbWcgc3JjPSJkb3QucG5nIj48cD54Cg==",
+  "attach.html": "PGh0bWwgbGFuZz0iZW4iPjx0aXRsZT5BPC90aXRsZT48bGluayByZWw9ImF0dGFjaG1lbnQiIGhyZWY9Im5vdGUudHh0Ij48aDI+PC9oMj4K",
+  "nul.html": "YQBi",
+  "deep.html": "PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+PGRpdj48ZGl2PjxkaXY+eAo=",
+  "old.pdf": "b2xkCg=="
+ },
+ "Cases": [
+  {
+   "ID": "weasyprint",
+   "Assertions": [
+    {
+     "Job": "html-to-pdf",
+     "ID": "html-to-pdf",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "dry-run",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "dry-run-replace",
+     "Args": [
+      "render",
+      "page.html",
+      "old.pdf",
+      "--dry-run",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0,
+       "dry_run": true,
+       "overwrite": true
+      },
+      "Files": {
+       "old.pdf": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "replace",
+     "Args": [
+      "render",
+      "page.html",
+      "old.pdf",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "old.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-occupied",
+     "Args": [
+      "render",
+      "page.html",
+      "old.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pdf": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-missing-image",
+     "Args": [
+      "render",
+      "missing.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_RESOURCE_MISSING",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-web-image",
+     "Args": [
+      "render",
+      "remote.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_RESOURCE_REMOTE",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-web-font",
+     "Args": [
+      "render",
+      "font.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_RESOURCE_MISSING",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-web-page",
+     "Args": [
+      "render",
+      "http://example.com/",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "allow-missing",
+     "Args": [
+      "render",
+      "loss.html",
+      "out.pdf",
+      "--allow-missing",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": false,
+       "missing_resources": 4,
+       "remote_resources": 1,
+       "accessibility_errors": 0,
+       "other_warnings": 2
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-binary",
+     "Args": [
+      "render",
+      "nul.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_INPUT_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "html-to-pdf",
+     "ID": "refuse-deep",
+     "Args": [
+      "render",
+      "deep.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_INPUT_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "user-stylesheet",
+     "ID": "user-stylesheet",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--stylesheet",
+      "split.css",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 2,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "user-stylesheet",
+     "ID": "refuse-web-stylesheet",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--stylesheet",
+      "http://example.com/a.css",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "attachment",
+     "ID": "attachment",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--attachment",
+      "note.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 1,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "attachment",
+     "ID": "several-attachments",
+     "Args": [
+      "render",
+      "attach.html",
+      "out.pdf",
+      "--attachment",
+      "note.txt",
+      "--attachment",
+      "dot.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 3,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "attachment",
+     "ID": "refuse-web-attachment",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--attachment",
+      "http://example.com/a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "attachment",
+     "ID": "refuse-attachment-variant",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--attachment",
+      "note.txt",
+      "--pdf-variant",
+      "pdf/a-2b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-forms",
+     "ID": "pdf-forms",
+     "Args": [
+      "render",
+      "form.html",
+      "out.pdf",
+      "--pdf-forms",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 2,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-forms",
+     "ID": "without-forms",
+     "Args": [
+      "render",
+      "form.html",
+      "out.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-tags",
+     "ID": "pdf-tags",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-tags",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-tags",
+     "ID": "tags-with-gaps",
+     "Args": [
+      "render",
+      "nolang.html",
+      "out.pdf",
+      "--pdf-tags",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": false,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 2,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "pdf-variant",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-3b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-1a",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-1a",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-1b",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-1b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-2a",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-2a",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-2b",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-2b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-2u",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-2u",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-3a",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-3a",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-3u",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-3u",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-4e",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-4e",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d322e300a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-4f",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-4f",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d322e300a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-a-4u",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-4u",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d322e300a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-ua-1",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/ua-1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-ua-2",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/ua-2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": true,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d322e300a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-x-1a",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/x-1a",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-x-3",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/x-3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-x-4",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/x-4",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e360a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-x-5g",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/x-5g",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 0,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e360a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "variant-with-attachment",
+     "Args": [
+      "render",
+      "page.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-3b",
+      "--attachment",
+      "note.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "pages": 1,
+       "attachments": 1,
+       "form_fields": 0,
+       "tagged": false,
+       "has_language": true,
+       "missing_resources": 0,
+       "remote_resources": 0,
+       "accessibility_errors": 0,
+       "other_warnings": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e370a25f09f96a40a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "refuse-attachment-loss",
+     "Args": [
+      "render",
+      "attach.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/a-1b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_RESOURCE_MISSING",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pdf-variant",
+     "ID": "refuse-accessibility-gaps",
+     "Args": [
+      "render",
+      "nolang.html",
+      "out.pdf",
+      "--pdf-variant",
+      "pdf/ua-1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "WEASYPRINT_INPUT_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

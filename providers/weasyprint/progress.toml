@@ -1,0 +1,93 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "bb208a199265d5c8b93935ccb4e333c756a1eeaa2731d584c4de239f3743a924"
+
+[[jobs]]
+id = "html-to-pdf"
+source = "weasyprint"
+flags = []
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "user-stylesheet"
+source = "weasyprint"
+flags = ["--stylesheet"]
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attachment"
+source = "weasyprint"
+flags = ["--attachment"]
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pdf-variant"
+source = "weasyprint"
+flags = ["--pdf-variant"]
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pdf-forms"
+source = "weasyprint"
+flags = ["--pdf-forms"]
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pdf-tags"
+source = "weasyprint"
+flags = ["--pdf-tags"]
+class = "command"
+wave = 1
+command = "weasyprint render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "weasyprint"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-info"
+source = "weasyprint"
+flags = ["--info"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "weasyprint"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-resources"
+source = "weasyprint"
+flags = ["--allowed-protocols", "http,https"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

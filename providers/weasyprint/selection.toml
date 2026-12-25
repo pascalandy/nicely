@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6f173a122b848e92dc411df9541eb14b12d15a1d58e865eb9373acacd5a51043"
+request = "HTML files and their local styles, images and attachments to PDF. No http(s) input, stylesheet, image, font or attachment"
+
+[[waves]]
+id = 1
+chosen = "HTML files and their local styles, images and attachments to PDF. No http(s) input, stylesheet, image, font or attachment"
+selected = ["html-to-pdf", "user-stylesheet", "attachment", "pdf-variant", "pdf-forms", "pdf-tags"]
