@@ -173,8 +173,12 @@ description = "Hint for a wrong or mirrored EXIF orientation"
 other = "The photo holds a wrong or mirrored EXIF orientation. Add --rotation ifvalid to ignore it."
 
 ["img2pdf.hint.image.alpha"]
-description = "Hint for a transparent image in a format other than PNG"
-other = "img2pdf reads transparency only from a PNG image. Save the image, or each frame, as PNG first."
+description = "Hint for a transparent image that img2pdf cannot store, such as WebP"
+other = "img2pdf cannot store the transparency of this image. Save the image, or each frame, as PNG first."
+
+["img2pdf.hint.image.deep"]
+description = "Hint for a transparent image of 16 bits per channel"
+other = "img2pdf cannot store transparency with 16 bits per channel. Convert the image to 8 bits, or remove its transparency."
 
 ["img2pdf.hint.image.depth"]
 description = "Hint for a TIFF image of 16 bits per channel"

@@ -78,8 +78,11 @@ func tiffValues(b []byte, order binary.ByteOrder, entry uint64) ([]uint64, bool)
 }
 
 func inside(offsets, lengths []uint64, size uint64) bool {
+	if len(offsets) != len(lengths) {
+		return false
+	}
 	for i, offset := range offsets {
-		if offset > size || i < len(lengths) && offset+lengths[i] > size {
+		if offset > size || offset+lengths[i] > size {
 			return false
 		}
 	}

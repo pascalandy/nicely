@@ -23,20 +23,53 @@ func decodes(b []byte) bool {
 	return err == nil || errors.As(err, &unknown)
 }
 
-// intactJPEG checks the first image of a file, and each later one when all is set.
+// span is a part of a file. img2pdf cuts an MPO file at these places.
+type span struct{ from, size uint64 }
+
+// intactJPEG checks the first image of a file, and each later image of an MPO file when all is set.
 func intactJPEG(b []byte, all bool) (jpegMarkers, bool) {
 	first := readJPEG(b)
-	for j := first; ; j = readJPEG(b) {
-		if !j.complete || !decodes(b) {
+	if !first.complete || !decodes(b) {
+		return first, false
+	}
+	for _, s := range first.others {
+		if !all {
+			break
+		}
+		if s.from+s.size > uint64(len(b)) {
 			return first, false
 		}
-		b = b[j.end:]
-		next := bytes.Index(b, []byte{0xff, 0xd8, 0xff})
-		if !all || !first.mpo || next < 0 {
-			return first, true
+		image := b[s.from : s.from+s.size]
+		if !bytes.HasPrefix(image, []byte{0xff, 0xd8, 0xff}) || !readJPEG(image).complete || !decodes(image) {
+			return first, false
 		}
-		b = b[next:]
 	}
+	return first, true
+}
+
+// laterImages reads the index of an MPO file, a small TIFF directory whose tag B002 lists the images.
+// A file without a readable index is a plain JPEG, also for Pillow.
+func laterImages(b []byte, base int) []span {
+	order := tiffOrder(b[min(base, len(b)):])
+	if order == nil || base+8 > len(b) {
+		return nil
+	}
+	index := b[base:]
+	size, at := uint64(len(index)), uint64(order.Uint32(index[4:]))
+	if at+2 > size {
+		return nil
+	}
+	var list []span
+	for entry, left := at+2, order.Uint16(index[at:]); left > 0 && entry+12 <= size; entry, left = entry+12, left-1 {
+		if order.Uint16(index[entry:]) != 0xb002 {
+			continue
+		}
+		length, from := uint64(order.Uint32(index[entry+4:])), uint64(order.Uint32(index[entry+8:]))
+		for image := from + 16; image+16 <= from+length && image+16 <= size; image += 16 {
+			list = append(list, span{uint64(base) + uint64(order.Uint32(index[image+8:])), uint64(order.Uint32(index[image+4:]))})
+		}
+	}
+	return list
 }
 
 // readPNG checks each chunk up to the end chunk, and reports more frames than the first one.

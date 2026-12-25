@@ -53,7 +53,7 @@ func invalid(hint, format string, args ...any) error {
 	return &InvalidError{hint, fmt.Sprintf(format, args...)}
 }
 
-// stderrRules holds the error lines of sources/img2pdf-experiments.txt. A row with an image blames
+// stderrRules holds the error lines of sources/img2pdf-experiments.txt and sources/img2pdf-errors.txt. A row with an image blames
 // the input, and another row blames a flag. Each cause and each hint ends a catalog ID.
 var stderrRules = []struct {
 	start string
@@ -71,14 +71,35 @@ var stderrRules = []struct {
 	{"error: failed to read next frame", true, "read"},
 	{"error: Failed to decode frame", true, "read"},
 	{"error: cannot identify image file", true, "read"},
+	{"error: invalid png:", true, "read"},
+	{"error: only enumerated color method", true, "read"},
+	{"error: only sRGB and greyscale color space", true, "read"},
+	{"error: no width in jp2", true, "read"},
+	{"error: no height in jp2", true, "read"},
+	{"error: no colorspace in jp2", true, "read"},
+	{"error: unsupported color space:", true, "read"},
+	{"error: unknown or unsupported colorspace:", true, "read"},
+	{"error: unknown colorspace", true, "read"},
+	{"error: Cannot have Palette images with ICC", true, "read"},
+	{"error: Image not compressed with CCITT", true, "read"},
+	{"error: Transcoding multiple strips", true, "read"},
+	{"error: Unsupported JBIG2 format;", true, "read"},
+	{"error: invalid bit depth:", true, "read"},
+	{"error: unsupported photometric interpretation", true, "read"},
+	{"error: unsupported FillOrder:", true, "read"},
+	{"error: ('MPO payload must be a JPEG", true, "read"},
+	{"error: Refusing to work with multiple >8bit channels", true, "deep"},
 	{"error: This function must not be called on images with alpha", true, "alpha"},
 	{"error: Invalid rotation (", true, "rotation"},
 	{"error: Unsupported flipped rotation mode (", true, "rotation"},
 	{"error: Image size (", true, "limit"},
 	{"error: one border dimension is larger than half", false, "border"},
+	{"error: at least one border dimension musts be smaller", false, "border"},
+	{"error: cannot fit into a rectangle", false, "border"},
+	{"error: pdf width or height must not exceed", false, "pagesize"},
 	{"error: horizontal ", false, "border"},
 	{"error: vertical ", false, "border"},
-	{"error: jpeg can't be monochrome", false, "colorspace"},
+	{"error: jpeg can't ", false, "colorspace"},
 }
 
 func mapStderr(stderr []byte) error {

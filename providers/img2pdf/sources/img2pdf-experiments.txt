@@ -184,3 +184,23 @@ stderr: Unsupported flipped rotation mode (2): use --rotation=ifvalid or rotatio
 $ --pagesize=10x10 --border=5 wide.png
 exit 0
 pdf: 0.0000 0 0 0.0000 5.0000 5.0000 cm
+## Several images in one file, and transparency
+two.mpo holds two photos of one size. few.gif has a transparent color and two colors. deep.png has 16 bits per channel and transparency.
+$ two.mpo
+exit 0
+pdf: 2 pages;  2 /BitsPerComponent 8 
+$ hole2.mpo
+exit 0
+pdf: 2 pages;  2 /BitsPerComponent 8 
+$ --first-frame-only two.mpo
+exit 0
+pdf: 1 pages;  1 /BitsPerComponent 8 
+$ few.gif
+exit 0
+pdf: 1 pages;  2 /BitsPerComponent 2 2 /BitsPerComponent 2 
+$ deep.png
+exit 1
+stderr: error: Refusing to work with multiple >8bit channels.
+$ --pagesize=10x10 --border=6 --fit=fill wide.png
+exit 1
+stderr: error: at least one border dimension musts be smaller than half the respective page dimension

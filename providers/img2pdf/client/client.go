@@ -142,7 +142,14 @@ func rehearse(produce func(string) error, verify func(io.Reader) error) error {
 }
 
 func (c Client) convert(ctx context.Context, call provider.Call, r Request, l layout, stage string) error {
-	err := c.run(ctx, call, append(l.args, "--output="+stage), r.Inputs)
+	try := func(args, inputs []string) error {
+		err := c.run(ctx, call, append(args, "--output="+stage), inputs)
+		if err != nil || l.flags["colorspace"] != "" {
+			return err
+		}
+		return brokenColors(stage)
+	}
+	err := try(l.args, r.Inputs)
 	var bad *ImageError
 	if !errors.As(err, &bad) {
 		return err
@@ -154,7 +161,7 @@ func (c Client) convert(ctx context.Context, call provider.Call, r Request, l la
 	// The error names no file, so each image runs alone until one fails the same way.
 	for _, path := range r.Inputs {
 		var alone *ImageError
-		err := c.run(ctx, call, append(l.reading, "--output="+stage), []string{path})
+		err := try(l.reading, []string{path})
 		if errors.As(err, &alone) {
 			alone.Path = path
 			return alone
@@ -164,6 +171,18 @@ func (c Client) convert(ctx context.Context, call provider.Call, r Request, l la
 		}
 	}
 	return errors.New("img2pdf refused the images together, and none alone")
+}
+
+// brokenColors finds an image that img2pdf stored with a wrong depth. It does so for a transparent GIF with few colors.
+func brokenColors(stage string) error {
+	raw, err := os.ReadFile(stage)
+	if err != nil {
+		return err
+	}
+	if d, err := readPDF(raw, nil); err != nil && d.badColor {
+		return &ImageError{Cause: "alpha"}
+	}
+	return nil
 }
 
 func (c Client) run(ctx context.Context, call provider.Call, args, inputs []string) error {

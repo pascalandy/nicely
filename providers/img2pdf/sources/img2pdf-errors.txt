@@ -1,0 +1,46 @@
+Each error that the Python source of img2pdf 0.6.3 raises while it reads an image or places it on a page.
+The file is img2pdf.py of the Arch package, with the SHA-256
+24ca176ccf26afa0ade9f6b86caf82740d2d884495facad6880b0603f60ebb1e.
+img2pdf prints each one on stderr after error: and exits 1. Each row has the function and the message.
+
+parse_colr: only enumerated color method supported
+parse_colr: only sRGB and greyscale color space is supported, got %d
+parsejp2: no width in jp2 header
+parsejp2: no height in jp2 header
+parsejp2: no colorspace in jp2 header
+add_imagepage: unknown engine: %s
+add_imagepage: pdfrw does not support hex strings for palette image input, re-run with --engine=internal or --engine=pikepdf
+add_imagepage: unsupported color space: %s
+add_imagepage: Cannot have Palette images with ICC profile
+get_imgmetadata: Refusing to work with multiple >8bit channels.
+get_imgmetadata: This function must not be called on images with alpha
+get_imgmetadata: Unsupported flipped rotation mode (%d): use --rotation=ifvalid or rotation=img2pdf.Rotation.ifvalid to ignore
+get_imgmetadata: Invalid rotation (%d): use --rotation=ifvalid or rotation=img2pdf.Rotation.ifvalid to ignore
+get_imgmetadata: invalid rotreq
+get_imgmetadata: unknown colorspace
+ccitt_payload_location_from_pil: Image not compressed with CCITT Group 4 but with: %s
+ccitt_payload_location_from_pil: Transcoding multiple strips not supported by the PDF format
+parse_png: invalid png: %d %d %d
+read_images: Unsupported JBIG2 format; only single-page generic coding is supported (e.g. from `jbig2enc`).
+read_images: Unsupported JBIG2 format; we expect end-of-page and end-of-file segments at the end (e.g. from `jbig2enc`).
+read_images: cannot read input image (not jpeg2000). PIL: error reading image: %s
+read_images: jpeg can't be monochrome
+read_images: jpeg can't have a color palette
+read_images: jpeg can't have an alpha channel
+read_images: MPO payload must be a JPEG %s
+read_images: invalid bit depth: %d
+read_images: PIL is unable to preserve more than 8 bits per sample
+read_images: unsupported photometric interpretation for group4 tiff: %d
+read_images: unsupported FillOrder: %d
+read_images: unknown or unsupported colorspace: %s
+to_png_data: invalid bit depth: %d
+fitfun: fitwidth and fitheight cannot both be None
+fitfun: cannot fit into a rectangle where both dimensions are negative
+fitfun: cannot fit into a rectangle where either dimensions are negative
+layout_fun: at least one border dimension musts be smaller than half the respective page dimension
+layout_fun: one border dimension is larger than half of the respective page dimension
+convert_to_docobject: Unable to process empty list
+convert_to_docobject: Neither read(), read_bytes() nor is str or bytes
+convert_to_docobject: pdf width or height must not exceed 200 inches.
+convert_to_docobject: horizontal %s border larger than page width
+convert_to_docobject: vertical %s border larger than page height

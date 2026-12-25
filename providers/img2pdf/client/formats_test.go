@@ -59,6 +59,17 @@ func TestDamagedImages(t *testing.T) {
 	if readJPEG2000(short) != 0 {
 		t.Error("a JPEG 2000 codestream without its end passes")
 	}
+	pair := load(t, "stereo.mpo")
+	if j, good := intactJPEG(pair, true); !good || len(j.others) != 1 {
+		t.Errorf("two photos are misread: %+v, %v", j, good)
+	}
+	if wholeJPEG(pair[:len(pair)-1]) {
+		t.Error("a cut second photo passes")
+	}
+	missing := bytes.Replace(load(t, "pages.tif"), []byte{0x17, 1}, []byte{0x16, 1}, 1)
+	if wholeTIFF(missing) {
+		t.Error("a TIFF without the lengths of its strips passes")
+	}
 	for name, want := range map[string]bool{"thumb.mpo": true, "cutthumb.mpo": false} {
 		data := load(t, name)
 		if _, first := intactJPEG(data, false); !first || wholeJPEG(data) != want {

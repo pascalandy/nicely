@@ -184,9 +184,13 @@ func TestErrorMap(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	list, err := os.ReadFile("../sources/img2pdf-errors.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, rule := range stderrRules {
-		if !strings.Contains(string(record), "stderr: "+rule.start) {
-			t.Errorf("no experiment shows %q", rule.start)
+		if !strings.Contains(string(record), "stderr: "+rule.start) && !strings.Contains(string(list), ": "+strings.TrimPrefix(strings.TrimPrefix(rule.start, "error: "), "('")) {
+			t.Errorf("no source shows %q", rule.start)
 		}
 	}
 	var usage *InvalidError

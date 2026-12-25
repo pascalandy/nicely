@@ -47,7 +47,7 @@ func TestRefusals(t *testing.T) {
 		"damaged PNG":         {"x.pdf", "hole.png", nil, image},
 		"damaged JPEG 2000":   {"x.pdf", "badpart.jp2", nil, image},
 		"cut TIFF":            {"x.pdf", "cut.tif", nil, image},
-		"cut thumbnail":       {"x.pdf", "cutthumb.mpo", flags{"include-thumbnails": "true"}, image},
+		"cut thumbnail":       {"x.pdf", "cutthumb.mpo", nil, image},
 		"animation":           {"x.pdf", "moving.png", nil, image},
 		"occupied":            {"old.pdf", "wide.png", nil, contract.ConfirmationRequired},
 	} {
@@ -135,9 +135,9 @@ func TestToolRefusals(t *testing.T) {
 // TestBadImageIsNamed gives several images. The error of img2pdf names none of them.
 func TestBadImageIsNamed(t *testing.T) {
 	tool(t, `case "$*" in *bad.png*) echo "error: broken data stream" >&2; exit 1;; esac`)
-	dir := folder(t)
-	writeFile(t, filepath.Join(dir, "bad.png"), "bad")
-	out := write(t.Context(), newCall(t, "convert", nil, dir+"/x.pdf", dir+"/wide.png", dir+"/bad.png"))
+	t.Chdir(folder(t))
+	writeFile(t, "bad.png", "bad")
+	out := write(t.Context(), newCall(t, "convert", nil, "x.pdf", "wide.png", "bad.png"))
 	if len(out.Errors) != 1 || out.Errors[0].Code != client.CodeImageInvalid || !strings.Contains(out.Errors[0].Message, "bad.png") {
 		t.Fatalf("errors %+v", out.Errors)
 	}

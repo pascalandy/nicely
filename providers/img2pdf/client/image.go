@@ -17,10 +17,12 @@ var (
 	j2kMagic = []byte{0xff, 0x4f, 0xff, 0x51}
 )
 
-// jpegMarkers is what the markers of a JPEG say. The image stops at end. MPO reports that other images can follow the first one.
+// jpegMarkers is what the markers of a JPEG say.
 type jpegMarkers struct {
-	channels, end int
-	mpo, complete bool
+	channels int
+	complete bool
+	// others holds the place of each later image of an MPO file.
+	others []span
 }
 
 func readJPEG(b []byte) jpegMarkers {
@@ -34,7 +36,7 @@ func readJPEG(b []byte) jpegMarkers {
 		marker := b[i+1]
 		i += 2
 		if marker == 0xd9 {
-			j.end, j.complete = i, scanned && j.channels > 0
+			j.complete = scanned && j.channels > 0
 			return j
 		}
 		if marker <= 0x01 || marker >= 0xd0 && marker <= 0xd8 {
@@ -56,7 +58,7 @@ func readJPEG(b []byte) jpegMarkers {
 		case marker >= 0xc0 && marker <= 0xcf && marker != 0xc4 && marker != 0xc8 && marker != 0xcc && size > 7:
 			j.channels = int(segment[7])
 		case marker == 0xe2 && bytes.HasPrefix(segment[2:], []byte("MPF\x00")):
-			j.mpo = true
+			j.others = laterImages(b, i+6)
 		}
 		i += size
 	}
@@ -111,8 +113,8 @@ func (r *Request) readImages(l layout) error {
 		switch {
 		case bytes.HasPrefix(data, []byte{0xff, 0xd8, 0xff}):
 			var j jpegMarkers
-			j, good = intactJPEG(data, l.on("include-thumbnails"))
-			copied = !j.mpo
+			j, good = intactJPEG(data, !l.on("first-frame-only"))
+			copied = len(j.others) == 0
 		case bytes.HasPrefix(data, jp2Magic), bytes.HasPrefix(data, j2kMagic):
 			good, copied = readJPEG2000(data) > 0, true
 		case bytes.HasPrefix(data, []byte("GIF8")):
