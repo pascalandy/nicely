@@ -125,3 +125,11 @@ result = "exit 1, so the client refuses a folder with a percent sign"
 [[experiments]]
 command = "pdftk A=a.pdf dump_data_utf8 dont_ask"
 result = "exit 1. pdftk takes dont_ask only after an output"
+
+[[experiments]]
+command = "ncly pdftk fill-form form.pdf values.xfdf filled.pdf, with a value outside ASCII"
+result = "exit 0, and fields reads the same value from the filled form"
+
+[[experiments]]
+command = "ncly pdftk rewrite on a file with a wrong startxref, and on one with a broken xref table"
+result = "exit 0 for both, with all three pages and a new table"
