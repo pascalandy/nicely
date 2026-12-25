@@ -21,8 +21,8 @@ var (
 type jpegMarkers struct {
 	channels int
 	complete bool
-	// others holds the place of each later image of an MPO file.
-	others []span
+	// images holds the place of each image of an MPO file. A plain JPEG has none.
+	images []span
 }
 
 func readJPEG(b []byte) jpegMarkers {
@@ -58,7 +58,7 @@ func readJPEG(b []byte) jpegMarkers {
 		case marker >= 0xc0 && marker <= 0xcf && marker != 0xc4 && marker != 0xc8 && marker != 0xcc && size > 7:
 			j.channels = int(segment[7])
 		case marker == 0xe2 && bytes.HasPrefix(segment[2:], []byte("MPF\x00")):
-			j.others = laterImages(b, i+6)
+			j.images = readIndex(b, i+6)
 		}
 		i += size
 	}
@@ -114,15 +114,19 @@ func (r *Request) readImages(l layout) error {
 		case bytes.HasPrefix(data, []byte{0xff, 0xd8, 0xff}):
 			var j jpegMarkers
 			j, good = intactJPEG(data, !l.on("first-frame-only"))
-			copied = len(j.others) == 0
+			copied = len(j.images) < 2
 		case bytes.HasPrefix(data, jp2Magic), bytes.HasPrefix(data, j2kMagic):
 			good, copied = readJPEG2000(data) > 0, true
 		case bytes.HasPrefix(data, []byte("GIF8")):
 			good = completeGIF(data)
 		case bytes.HasPrefix(data, pngMagic):
-			var moving bool
-			if good, moving = readPNG(data); good && moving && !l.on("first-frame-only") {
+			p := readPNG(data)
+			good = p.complete
+			if good && p.animated && !l.on("first-frame-only") {
 				return &ImageError{path, "animated"}
+			}
+			if good && p.loses {
+				return &ImageError{path, "alpha"}
 			}
 		case tiffOrder(data) != nil:
 			good = completeTIFF(data)

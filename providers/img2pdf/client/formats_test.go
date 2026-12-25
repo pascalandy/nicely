@@ -10,8 +10,7 @@ func wholePNG(b []byte) bool {
 	if !bytes.HasPrefix(b, pngMagic) {
 		return false
 	}
-	complete, _ := readPNG(b)
-	return complete
+	return readPNG(b).complete
 }
 
 func wholeTIFF(b []byte) bool { return tiffOrder(b) != nil && completeTIFF(b) }
@@ -60,11 +59,19 @@ func TestDamagedImages(t *testing.T) {
 		t.Error("a JPEG 2000 codestream without its end passes")
 	}
 	pair := load(t, "stereo.mpo")
-	if j, good := intactJPEG(pair, true); !good || len(j.others) != 1 {
+	if j, good := intactJPEG(pair, true); !good || len(j.images) != 2 {
 		t.Errorf("two photos are misread: %+v, %v", j, good)
 	}
 	if wholeJPEG(pair[:len(pair)-1]) {
 		t.Error("a cut second photo passes")
+	}
+	if _, good := intactJPEG(load(t, "shortfirst.mpo"), false); good {
+		t.Error("an MPO file with a short first image passes")
+	}
+	for _, name := range []string{"iccpal.png", "bits.png"} {
+		if p := readPNG(load(t, name)); !p.complete || !p.loses {
+			t.Errorf("%s: %+v", name, p)
+		}
 	}
 	missing := bytes.Replace(load(t, "pages.tif"), []byte{0x17, 1}, []byte{0x16, 1}, 1)
 	if wholeTIFF(missing) {
@@ -77,8 +84,8 @@ func TestDamagedImages(t *testing.T) {
 		}
 	}
 	for name, want := range map[string]bool{"moving.png": true, "wide.png": false} {
-		if complete, moving := readPNG(load(t, name)); !complete || moving != want {
-			t.Errorf("%s: complete %v, animated %v", name, complete, moving)
+		if p := readPNG(load(t, name)); !p.complete || p.animated != want || p.loses {
+			t.Errorf("%s: %+v", name, p)
 		}
 	}
 }

@@ -26,14 +26,17 @@ func decodes(b []byte) bool {
 // span is a part of a file. img2pdf cuts an MPO file at these places.
 type span struct{ from, size uint64 }
 
-// intactJPEG checks the first image of a file, and each later image of an MPO file when all is set.
+// intactJPEG checks a JPEG. It also checks each image that the index of an MPO file names, or only the first without all.
 func intactJPEG(b []byte, all bool) (jpegMarkers, bool) {
 	first := readJPEG(b)
 	if !first.complete || !decodes(b) {
 		return first, false
 	}
-	for _, s := range first.others {
-		if !all {
+	if len(first.images) < 2 {
+		return first, true
+	}
+	for i, s := range first.images {
+		if i > 0 && !all {
 			break
 		}
 		if s.from+s.size > uint64(len(b)) {
@@ -47,9 +50,9 @@ func intactJPEG(b []byte, all bool) (jpegMarkers, bool) {
 	return first, true
 }
 
-// laterImages reads the index of an MPO file, a small TIFF directory whose tag B002 lists the images.
+// readIndex reads the index of an MPO file, a small TIFF directory whose tag B002 lists the images.
 // A file without a readable index is a plain JPEG, also for Pillow.
-func laterImages(b []byte, base int) []span {
+func readIndex(b []byte, base int) []span {
 	order := tiffOrder(b[min(base, len(b)):])
 	if order == nil || base+8 > len(b) {
 		return nil
@@ -65,29 +68,48 @@ func laterImages(b []byte, base int) []span {
 			continue
 		}
 		length, from := uint64(order.Uint32(index[entry+4:])), uint64(order.Uint32(index[entry+8:]))
-		for image := from + 16; image+16 <= from+length && image+16 <= size; image += 16 {
-			list = append(list, span{uint64(base) + uint64(order.Uint32(index[image+8:])), uint64(order.Uint32(index[image+4:]))})
+		for image := from; image+16 <= from+length && image+16 <= size; image += 16 {
+			place := span{uint64(order.Uint32(index[image+8:])), uint64(order.Uint32(index[image+4:]))}
+			// Only the first image has the place 0, the start of the file.
+			if place.from > 0 {
+				place.from += uint64(base)
+			}
+			list = append(list, place)
 		}
 	}
 	return list
 }
 
-// readPNG checks each chunk up to the end chunk, and reports more frames than the first one.
-func readPNG(b []byte) (complete, animated bool) {
+// pngChunks is what the chunks of a PNG say. loses reports transparency that img2pdf drops without a word:
+// in a palette image with a color profile, and in a gray image of one bit.
+type pngChunks struct{ complete, animated, loses bool }
+
+// readPNG checks each chunk up to the end chunk.
+func readPNG(b []byte) pngChunks {
+	var p pngChunks
+	var transparent, profile, palette, bits bool
 	for b = b[len(pngMagic):]; len(b) >= 12; {
 		size := uint64(binary.BigEndian.Uint32(b))
 		if size > uint64(len(b)-12) || crc32.ChecksumIEEE(b[4:8+size]) != binary.BigEndian.Uint32(b[8+size:]) {
-			return false, animated
+			return p
 		}
 		switch string(b[4:8]) {
-		case "IEND":
-			return true, animated
+		case "IHDR":
+			palette = size > 9 && b[17] == 3
+			bits = size > 9 && b[16] == 1 && b[17] == 0
+		case "tRNS":
+			transparent = true
+		case "iCCP":
+			profile = true
 		case "acTL":
-			animated = size >= 4 && binary.BigEndian.Uint32(b[8:]) > 1
+			p.animated = size >= 4 && binary.BigEndian.Uint32(b[8:]) > 1
+		case "IEND":
+			p.complete, p.loses = true, transparent && (palette && profile || bits)
+			return p
 		}
 		b = b[size+12:]
 	}
-	return false, animated
+	return p
 }
 
 // readCodestream gives the channels of a raw JPEG 2000 codestream, or 0 when its parts do not reach its end.

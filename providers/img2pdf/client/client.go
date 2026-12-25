@@ -173,16 +173,21 @@ func (c Client) convert(ctx context.Context, call provider.Call, r Request, l la
 	return errors.New("img2pdf refused the images together, and none alone")
 }
 
-// brokenColors finds an image that img2pdf stored with a wrong depth. It does so for a transparent GIF with few colors.
+// brokenColors finds an image that img2pdf stored with a wrong depth. It does so for the transparency
+// of a palette with at most 16 colors.
 func brokenColors(stage string) error {
 	raw, err := os.ReadFile(stage)
 	if err != nil {
 		return err
 	}
-	if d, err := readPDF(raw, nil); err != nil && d.badColor {
+	d, err := readPDF(raw, nil)
+	switch {
+	case err == nil || !d.badColor:
+		return nil
+	case d.Masked > 0:
 		return &ImageError{Cause: "alpha"}
 	}
-	return nil
+	return &ImageError{Cause: "read"}
 }
 
 func (c Client) run(ctx context.Context, call provider.Call, args, inputs []string) error {

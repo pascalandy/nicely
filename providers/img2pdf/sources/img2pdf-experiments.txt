@@ -204,3 +204,18 @@ stderr: error: Refusing to work with multiple >8bit channels.
 $ --pagesize=10x10 --border=6 --fit=fill wide.png
 exit 1
 stderr: error: at least one border dimension musts be smaller than half the respective page dimension
+## Transparency that img2pdf drops or stores wrong, and a wrong MPO index
+fewpal.png has a palette of 4 colors, iccpal.png has a palette and a color profile, and bits.png has one bit per pixel. Each one has a transparent color.
+The index of shortfirst.mpo gives a first photo that is 50 bytes too short.
+$ fewpal.png
+exit 0
+pdf: 1 soft masks
+$ iccpal.png
+exit 0
+pdf: 0 soft masks
+$ bits.png
+exit 0
+pdf: 0 soft masks
+$ shortfirst.mpo
+exit 0
+pdf: 0 soft masks

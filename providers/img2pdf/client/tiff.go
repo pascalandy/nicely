@@ -82,7 +82,7 @@ func inside(offsets, lengths []uint64, size uint64) bool {
 		return false
 	}
 	for i, offset := range offsets {
-		if offset > size || offset+lengths[i] > size {
+		if lengths[i] == 0 || offset+lengths[i] > size {
 			return false
 		}
 	}
