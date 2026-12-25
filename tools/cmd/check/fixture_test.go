@@ -118,7 +118,8 @@ func invoke(t *testing.T, root string, args ...string) checkResult {
 	}
 	words := []string{"-test.run=^TestCheckProcess$", "--", "--root", root}
 	cmd := exec.CommandContext(t.Context(), executable, append(words, args...)...)
-	cmd.Env = append(cleanEnv(), "NCLY_CHECK_HELPER=1")
+	// Under -race, a process sleeps for one second before it exits, unless GORACE says otherwise.
+	cmd.Env = append(cleanEnv(), "NCLY_CHECK_HELPER=1", "GORACE=atexit_sleep_ms=0")
 	var out, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &stderr
 	err = cmd.Run()
