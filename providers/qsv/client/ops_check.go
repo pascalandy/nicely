@@ -6,18 +6,17 @@ var checks = map[string]Op{
 	},
 	"validate data": {
 		Call: "validate --offline --quiet $in $@schema", Args: "in schema", Kind: Validate,
-		Flags: "trim no-format-validation",
+		Flags: "trim",
 	},
 	"validate split": {
 		Call: "validate --offline --quiet $in $@schema", Args: "in schema folder", Kind: ValidSplit,
-		Flags: "trim",
 	},
 	"validate schema": {
 		Call: "validate schema --offline $@schema", Args: "schema", Kind: SchemaCheck,
 	},
 	"describegpt prepare": {
 		Call: "describegpt --prepare-context $in", Args: "in out", Kind: JSON,
-		Flags: "dictionary description tags num-tags= language=",
+		Flags: "dictionary description tags",
 	},
 	"describegpt process": {
 		Call: "describegpt --process-response $in", Args: "in responses out", Kind: Text,

@@ -3,49 +3,45 @@ package client
 var statistics = map[string]Op{
 	"stats": {
 		Call: "stats --force $in", Args: "in", Kind: Rows,
-		Flags: "select= everything typesonly infer-boolean mode cardinality median mad quartiles percentiles percentile-list= infer-dates dates-whitelist= prefer-dmy nulls round= weight=",
+		Flags: "select= everything infer-dates",
 	},
 	"frequency": {
 		Call: "frequency --force $in", Args: "in", Kind: Rows,
-		Flags: "select= limit= asc no-other no-nulls ignore-case rank-strategy= weight=",
+		Flags: "select= limit=",
 	},
 	"moarstats": {
 		Call: "moarstats --force $in", Args: "in out", Kind: CSV,
-		Flags: "advanced round= stats-options= use-percentiles",
+		Flags: "advanced",
 	},
 	"moarstats bivariate": {
 		Call: "moarstats --force --bivariate $in", Args: "in out", Kind: CSV,
-		Flags: "bivariate-stats=",
-		Side:  ".stats.bivariate.csv",
+		Side: ".stats.bivariate.csv",
 	},
 	"pragmastat": {
 		Call: "pragmastat --standalone $in", Args: "in", Kind: Rows,
-		Flags: "select= misrate= round= no-bounds subsample= seed=",
+		Flags: "select=",
 	},
 	"pragmastat pairs": {
 		Call: "pragmastat --twosample $in", Args: "in", Kind: Rows,
-		Flags: "select=",
 	},
 	"pragmastat test": {
 		Call: "pragmastat --compare1=$thresholds $in", Args: "thresholds in", Kind: Rows,
-		Flags: "select=",
 	},
 	"pragmastat testpairs": {
 		Call: "pragmastat --compare2=$thresholds $in", Args: "thresholds in", Kind: Rows,
-		Flags: "select=",
 	},
 	"denull report": {
 		Call: "denull $in", Args: "in", Kind: Rows,
-		Flags: "select= vocab= add-vocab= max-distinct= all-columns",
+		Flags: "add-vocab=",
 	},
 	"denull apply": {
 		Call: "denull --apply $in", Args: "in out", Kind: CSV,
-		Flags: "select= add-vocab=",
+		Flags: "add-vocab=",
 		Keep:  true,
 	},
 	"schema json": {
 		Call: "schema --stdout $in", Args: "in out", Kind: JSON,
-		Flags: "enum-threshold= ignore-case strict-dates strict-formats pattern-columns= dates-whitelist=",
+		Flags: "strict-formats",
 	},
 	"schema polars": {
 		Call: "schema --polars $in", Args: "in out", Kind: JSON,
@@ -53,19 +49,17 @@ var statistics = map[string]Op{
 	},
 	"profile": {
 		Call: "profile $in", Args: "in out", Kind: JSON,
-		Flags: "spec@ initial-context@ no-projection no-ckan profile=",
 	},
 	"synthesize": {
 		Call: "synthesize $in", Args: "in out", Kind: Synth,
-		Flags: "rows= seed= format= min-count=",
+		Flags: "rows= seed=",
 	},
 	"synthesize fit": {
 		Call: "synthesize --rows=1 --save-model=$result $in", Args: "in out", Kind: JSON,
-		Flags: "seed= min-count=",
 	},
 	"synthesize model": {
 		Call: "synthesize --model=$@model", Args: "model out", Kind: Synth,
-		Flags: "rows= seed= format=",
+		Flags: "rows=",
 	},
 	"scoresql": {
 		Call: "scoresql --json --quiet $inputs $sql", Args: "sql inputs", Kind: Document,

@@ -60,9 +60,6 @@ func (j *job) seed() error {
 	}
 	name := j.req.Args["name"]
 	if name == "" {
-		name = j.req.Flags["name"]
-	}
-	if name == "" {
 		name = filepath.Base(source)
 	}
 	_, err := j.exec(j.program([]string{"get", "--quiet", "--name=" + name, "--", platform.FileArg(source)}))

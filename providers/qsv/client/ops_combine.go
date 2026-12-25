@@ -3,26 +3,24 @@ package client
 var combine = map[string]Op{
 	"cat rows": {
 		Call: "cat rows $inputs", Args: "out inputs", Kind: CSV,
-		Flags: "flexible",
 	},
 	"cat rowskey": {
 		Call: "cat rowskey $inputs", Args: "out inputs", Kind: CSV,
-		Flags: "group= group-name=",
+		Flags: "group=",
 	},
 	"cat columns": {
 		Call: "cat columns $inputs", Args: "out inputs", Kind: CSV,
-		Flags: "pad",
 	},
 	"join": {
 		Call: "join $columns1 $in1 $columns2 $in2", Args: "columns1 in1 columns2 in2 out", Kind: CSV,
-		Flags: "left left-anti left-semi right right-anti right-semi full ignore-case ignore-leading-zeros nulls",
+		Flags: "left left-anti full ignore-case",
 	},
 	"join cross": {
 		Call: "join --cross 1 $in1 1 $in2", Args: "in1 in2 out", Kind: CSV,
 	},
 	"joinp": {
 		Call: "joinp --quiet $columns1 $in1 $columns2 $in2", Args: "columns1 in1 columns2 in2 out", Kind: CSV,
-		Flags: "left left-anti left-semi right right-anti right-semi full coalesce filter-left= filter-right= validate= sql-filter= ignore-case ignore-leading-zeros",
+		Flags: "left full sql-filter=",
 	},
 	"joinp cross": {
 		Call: "joinp --cross $in1 $in2", Args: "in1 in2 out", Kind: CSV,
@@ -32,18 +30,18 @@ var combine = map[string]Op{
 	},
 	"joinp asof": {
 		Call: "joinp --quiet --asof $columns1 $in1 $columns2 $in2", Args: "columns1 in1 columns2 in2 out", Kind: CSV,
-		Flags: "strategy= tolerance= allow-exact-matches",
+		Flags: "strategy= tolerance=",
 	},
 	"diff": {
 		Call: "diff $in1 $in2", Args: "in1 in2 out", Kind: CSV,
-		Flags: "key= sort-columns= drop-equal-fields drop-equal-columns",
+		Flags: "key=",
 	},
 	"partition": {
 		Call: "partition $column $dir $in", Args: "column in folder", Kind: Folder,
-		Flags: "filename= prefix-length= drop",
+		Flags: "filename=",
 	},
 	"split": {
 		Call: "split --quiet $dir $in", Args: "in folder", Kind: Folder,
-		Flags: "size= chunks= kb-size= filename= pad=",
+		Flags: "size= chunks=",
 	},
 }

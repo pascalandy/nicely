@@ -3,7 +3,6 @@ package client
 var stores = map[string]Op{
 	"cache add": {
 		Call: "get --name=$name $&in", Args: "in name", Kind: CacheWrite,
-		Flags: "ttl= refresh= compress=",
 	},
 	"cache list": {
 		Call: "get cache-list --json", Args: "", Kind: CacheList,
