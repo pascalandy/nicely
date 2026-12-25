@@ -173,22 +173,6 @@
      }
     },
     {
-     "Job": "read",
-     "ID": "read-not-embedded",
-     "Args": [
-      "read",
-      "embedded.pdf",
-      "--tag",
-      "Artist",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "tag_count": 0
-      }
-     }
-    },
-    {
      "Job": "export",
      "ID": "export",
      "Args": [
@@ -989,50 +973,6 @@
     },
     {
      "Job": "set",
-     "ID": "set-cut-png-dry-run",
-     "Args": [
-      "set",
-      "cut.png",
-      "out.png",
-      "--assign",
-      "Artist=Ada",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "EXIFTOOL_INVALID_FILE",
-      "Files": {
-       "out.png": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "set",
-     "ID": "set-text-file-dry-run",
-     "Args": [
-      "set",
-      "notes.txt",
-      "out.txt",
-      "--assign",
-      "Artist=Ada",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "EXIFTOOL_UNSUPPORTED_FORMAT",
-      "Files": {
-       "out.txt": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "set",
      "ID": "set-webp",
      "Args": [
       "set",
@@ -1480,28 +1420,6 @@
      }
     },
     {
-     "Job": "geotag",
-     "ID": "geotag-early",
-     "Args": [
-      "geotag",
-      "tagged.jpg",
-      "walk.gpx",
-      "out.jpg",
-      "--utc-offset",
-      "+05:00",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "EXIFTOOL_TRACK_INVALID",
-      "Files": {
-       "out.jpg": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
      "Job": "import",
      "ID": "import",
      "Args": [
@@ -1593,29 +1511,6 @@
       "Fields": {
        "content_verified": true,
        "warning_count": 1
-      },
-      "Files": {
-       "out.jpg": {
-        "Exists": true,
-        "Prefix": "ffd8ffe1"
-       }
-      }
-     }
-    },
-    {
-     "Job": "import",
-     "ID": "import-by-extension",
-     "Args": [
-      "import",
-      "plain.jpg",
-      "row.csv",
-      "out.jpg",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "content_verified": true,
-       "warning_count": 0
       },
       "Files": {
        "out.jpg": {

@@ -211,7 +211,11 @@ var positionTags = []string{"*GPS*", "*LocationInformation*"}
 // checkPosition refuses a result that still holds a position. ExifTool cannot remove the
 // GPS track inside the data of a video.
 func (c Client) checkPosition(ctx context.Context, call provider.Call, input, stage string) error {
-	files, err := c.Read(ctx, call, Query{Inputs: []string{stage}, Tags: positionTags, Embedded: true})
+	args, err := Query{Inputs: []string{stage}, Tags: positionTags, Embedded: true}.args("-j", "-G1")
+	if err != nil {
+		return err
+	}
+	files, err := c.records(ctx, call, input, args)
 	if err != nil {
 		return err
 	}
