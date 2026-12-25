@@ -26,7 +26,7 @@ exit 1
 $ ouch d num.tar -d o3 -y
 [INFO] Directory "o3" created
 [ERROR] Failed to decompress num.tar
- - numeric field was not a number: xyz7415 when getting cksum for n
+ - numeric field was not a number: xyz7426 when getting cksum for n
 exit 1
 
 $ ouch l sum.tar
@@ -36,12 +36,12 @@ exit 1
 
 $ ouch l num.tar
 Archive: "num.tar"
-[ERROR] numeric field was not a number: xyz7415 when getting cksum for n
+[ERROR] numeric field was not a number: xyz7426 when getting cksum for n
 exit 1
 
 $ ouch l utf.tar
 Archive: "utf.tar"
-[ERROR] numeric field was not a number: \377\376 when getting cksum for n
+[ERROR] numeric field did not have utf-8 text: ��07426 when getting cksum for n
 exit 1
 
 $ ouch l sign.tar.bz3
@@ -52,8 +52,8 @@ exit 1
 
 $ ouch l panic.tar.bz3
 
-thread 'main' (1066844) panicked at /build/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bzip3-0.12.0/src/read.rs:236:43:
-range end index 1543504732 out of range for slice of length 17112792
+thread 'main' (1248196) panicked at /build/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bzip3-0.12.0/src/read.rs:236:43:
+range end index 536871776 out of range for slice of length 17112792
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 exit 101
 
