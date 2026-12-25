@@ -1,0 +1,320 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "atool"
+executable = "atool"
+public_name = "atool"
+version = "0.39.0"
+
+[[sources]]
+id = "atool-help"
+kind = "help"
+revision = "0.39.0"
+location = "sources/atool-help.txt"
+sha256 = "8919067a5a8aa105527bab8cfc3bd81f3d0ba322192831b7e14c8015a558bb77"
+items = ["list", "list-format", "list-each", "extract", "extract-format", "extract-subdir", "extract-to", "extract-to-format", "create", "create-format", "create-level", "create-force", "cat", "cat-format", "diff", "repack", "show-help", "show-version"]
+
+[[sources]]
+id = "atool-manual"
+kind = "manual"
+revision = "0.39.0"
+location = "sources/atool-manual.txt"
+sha256 = "2033d37e7f7371b19600d7ee191df7a9083ecbadab73fd90e4308e2e96cc2632"
+items = ["extract-each", "extract-member", "extract-to-member", "create-each", "repack-each"]
+
+[[sources]]
+id = "atool-experiments"
+kind = "docs"
+revision = "0.39.0"
+location = "sources/atool-experiments.txt"
+sha256 = "e228b74a5b103ad28ffbc960c0f0d5698c6e10923dd64a3c8e5422ab3181a275"
+items = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-to"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create-each"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "diff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repack-each"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-l"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "list-format"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-l", "-F"]
+target = "parameter"
+job = "list"
+name = "format"
+assertion = "list-format"
+
+[[coverage]]
+id = "list-each"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-l", "-e"]
+target = "variant"
+job = "list"
+name = "several-archives"
+assertion = "list-each"
+
+[[coverage]]
+id = "extract"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-x"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-format"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-x", "-F"]
+target = "parameter"
+job = "extract"
+name = "format"
+assertion = "extract-format"
+
+[[coverage]]
+id = "extract-subdir"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-x", "-D"]
+target = "parameter"
+job = "extract"
+name = "subdir"
+assertion = "extract-subdir"
+
+[[coverage]]
+id = "extract-to"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-X"]
+target = "result"
+job = "extract-to"
+
+[[coverage]]
+id = "extract-to-format"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-X", "-F"]
+target = "parameter"
+job = "extract-to"
+name = "format"
+assertion = "extract-to-format"
+
+[[coverage]]
+id = "create"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-a"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "create-format"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-a", "-F"]
+target = "parameter"
+job = "create"
+name = "format"
+assertion = "create-format"
+
+[[coverage]]
+id = "create-level"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-a", "-O"]
+target = "parameter"
+job = "create"
+name = "level"
+assertion = "create-level"
+
+[[coverage]]
+id = "create-force"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-a", "-f"]
+target = "parameter"
+job = "create"
+name = "force"
+assertion = "create-force"
+
+[[coverage]]
+id = "cat"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-c"]
+target = "result"
+job = "cat"
+
+[[coverage]]
+id = "cat-format"
+source_id = "atool-help"
+kind = "flag"
+source = "atool"
+flags = ["-c", "-F"]
+target = "parameter"
+job = "cat"
+name = "format"
+assertion = "cat-format"
+
+[[coverage]]
+id = "diff"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-d"]
+target = "result"
+job = "diff"
+
+[[coverage]]
+id = "repack"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["-r"]
+target = "result"
+job = "repack"
+
+[[coverage]]
+id = "show-help"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "atool-help"
+kind = "operation"
+source = "atool"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "extract-each"
+source_id = "atool-manual"
+kind = "example"
+source = "atool"
+flags = ["-x", "-e"]
+target = "variant"
+job = "extract"
+name = "several-archives"
+assertion = "extract-each"
+
+[[coverage]]
+id = "extract-member"
+source_id = "atool-manual"
+kind = "example"
+source = "atool"
+flags = ["-x"]
+target = "variant"
+job = "extract"
+name = "chosen-members"
+assertion = "extract-member"
+
+[[coverage]]
+id = "extract-to-member"
+source_id = "atool-manual"
+kind = "example"
+source = "atool"
+flags = ["-X"]
+target = "variant"
+job = "extract-to"
+name = "chosen-members"
+assertion = "extract-to-member"
+
+[[coverage]]
+id = "create-each"
+source_id = "atool-manual"
+kind = "operation"
+source = "atool"
+flags = ["-a", "-e", "-F"]
+target = "result"
+job = "create-each"
+
+[[coverage]]
+id = "repack-each"
+source_id = "atool-manual"
+kind = "operation"
+source = "atool"
+flags = ["-r", "-e", "-F"]
+target = "result"
+job = "repack-each"

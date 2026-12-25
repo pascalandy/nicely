@@ -1,0 +1,493 @@
+format_version = 1
+contract_version = 1
+domain = "atool"
+
+[programs.atool]
+version = "0.39.0"
+install = { brew = ["brew", "install", "atool"], pacman = ["sudo", "pacman", "-S", "atool"] }
+
+# atool starts these helpers itself, each one only for some formats.
+[programs.tar]
+conditional = true
+install = { brew = ["brew", "install", "gnu-tar"], pacman = ["sudo", "pacman", "-S", "tar"] }
+
+[programs.gzip]
+conditional = true
+install = { brew = ["brew", "install", "gzip"], pacman = ["sudo", "pacman", "-S", "gzip"] }
+
+[programs.bzip2]
+conditional = true
+install = { brew = ["brew", "install", "bzip2"], pacman = ["sudo", "pacman", "-S", "bzip2"] }
+
+[programs.xz]
+conditional = true
+install = { brew = ["brew", "install", "xz"], pacman = ["sudo", "pacman", "-S", "xz"] }
+
+[programs.lzma]
+conditional = true
+install = { brew = ["brew", "install", "xz"], pacman = ["sudo", "pacman", "-S", "xz"] }
+
+[programs.lzop]
+conditional = true
+install = { brew = ["brew", "install", "lzop"], pacman = ["sudo", "pacman", "-S", "lzop"] }
+
+[programs.7z]
+conditional = true
+install = { brew = ["brew", "install", "sevenzip"], pacman = ["sudo", "pacman", "-S", "7zip"] }
+
+[programs.zip]
+conditional = true
+install = { brew = ["brew", "install", "zip"], pacman = ["sudo", "pacman", "-S", "zip"] }
+
+[programs.unzip]
+conditional = true
+install = { brew = ["brew", "install", "unzip"], pacman = ["sudo", "pacman", "-S", "unzip"] }
+
+[programs.unrar]
+conditional = true
+install = { brew = ["brew", "install", "--cask", "rar"], pacman = ["sudo", "pacman", "-S", "unrar"] }
+
+[programs.cpio]
+conditional = true
+install = { brew = ["brew", "install", "cpio"], pacman = ["sudo", "pacman", "-S", "cpio"] }
+
+[programs.find]
+conditional = true
+install = { brew = ["brew", "install", "findutils"], pacman = ["sudo", "pacman", "-S", "findutils"] }
+
+[programs.ar]
+conditional = true
+install = { brew = ["brew", "install", "binutils"], pacman = ["sudo", "pacman", "-S", "binutils"] }
+
+[programs.diff]
+conditional = true
+install = { brew = ["brew", "install", "diffutils"], pacman = ["sudo", "pacman", "-S", "diffutils"] }
+
+[[errors]]
+code = "ATOOL_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "ATOOL_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "ATOOL_INVALID_ARCHIVE"
+exit = 2
+commands = ["atool list", "atool cat", "atool diff", "atool extract", "atool extract-to", "atool repack", "atool repack-each"]
+
+[[errors]]
+code = "ATOOL_ENCRYPTED"
+exit = 2
+commands = ["atool list", "atool cat", "atool diff", "atool extract", "atool extract-to", "atool repack", "atool repack-each"]
+
+[[errors]]
+code = "ATOOL_UNSAFE_ARCHIVE"
+exit = 2
+commands = ["atool cat", "atool diff", "atool extract", "atool extract-to", "atool repack", "atool repack-each"]
+
+[[errors]]
+code = "ATOOL_UNSUPPORTED_FORMAT"
+exit = 2
+
+[[errors]]
+code = "ATOOL_UNSUPPORTED"
+exit = 2
+
+[[errors]]
+code = "ATOOL_MEMBER_NOT_FOUND"
+exit = 2
+commands = ["atool cat", "atool extract", "atool extract-to"]
+
+[[errors]]
+code = "ATOOL_NOT_PRINTABLE"
+exit = 2
+commands = ["atool cat"]
+
+[[errors]]
+code = "ATOOL_OUTPUT_EXISTS"
+exit = 2
+commands = ["atool extract", "atool extract-to"]
+
+[[errors]]
+code = "ATOOL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["atool extract", "atool extract-to", "atool create", "atool create-each", "atool repack", "atool repack-each"]
+modes = ["run"]
+
+[[commands]]
+path = "atool"
+summary = "atool.summary"
+examples = ["ncly atool list photos.zip", "ncly atool extract photos.tar.gz --dry-run", "ncly atool diff old.zip new.zip"]
+
+[[commands]]
+path = "atool list"
+summary = "atool.command.list"
+examples = ["ncly atool list photos.zip", "ncly atool list a.tar.gz b.rar --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+args = [
+  { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
+]
+flags = [
+  { name = "format", value = "format", summary = "atool.flag.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "entries", "formats", "count"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "object", required = ["archive", "name", "kind", "size"], properties = { archive = { type = "string" }, name = { type = "string" }, kind = { enum = ["file", "folder", "link", "hardlink", "special"] }, size = { type = "integer", minimum = 0 }, target = { type = "string" } } } }
+formats = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "atool cat"
+summary = "atool.command.cat"
+examples = ["ncly atool cat code.tar.gz code/README.md", "ncly atool cat notes.txt.xz --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+args = [
+  { name = "archive", required = true, summary = "atool.arg.archive" },
+  { name = "member", variadic = true, summary = "atool.arg.member" },
+]
+flags = [
+  { name = "format", value = "format", summary = "atool.flag.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "format", "text", "bytes", "lines"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+format = { type = "string" }
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "atool diff"
+summary = "atool.command.diff"
+examples = ["ncly atool diff old.tar.gz new.zip", "ncly atool diff old.zip new.zip --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar", "diff"] }
+args = [
+  { name = "first", required = true, summary = "atool.arg.first" },
+  { name = "second", required = true, summary = "atool.arg.second" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["first", "second", "identical", "diff", "changed", "only_first", "only_second", "lines_added", "lines_removed"]
+
+[commands.result.schema.properties]
+first = { type = "string" }
+second = { type = "string" }
+identical = { type = "boolean" }
+diff = { type = "string" }
+changed = { type = "integer", minimum = 0 }
+only_first = { type = "integer", minimum = 0 }
+only_second = { type = "integer", minimum = 0 }
+lines_added = { type = "integer", minimum = 0 }
+lines_removed = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "atool extract"
+summary = "atool.command.extract"
+examples = ["ncly atool extract photos.tar.gz --dry-run", "ncly atool extract a.zip b.rar --into unpacked --json", "ncly atool extract code.zip --member code/README.md"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+args = [
+  { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
+]
+flags = [
+  { name = "into", value = "folder", default = ".", summary = "atool.flag.into" },
+  { name = "member", value = "path", variadic = true, summary = "atool.flag.member" },
+  { name = "subdir", summary = "atool.flag.subdir" },
+  { name = "format", value = "format", summary = "atool.flag.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "folder", "items", "folders_made", "creates_folder"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+items = { type = "array", items = { type = "string" } }
+folders_made = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "files", "folders", "links", "bytes", "folder", "items", "folders_made", "creates_folder"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+items = { type = "array", items = { type = "string" } }
+folders_made = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+
+[[commands]]
+path = "atool extract-to"
+summary = "atool.command.extract_to"
+examples = ["ncly atool extract-to photos photos.zip --dry-run", "ncly atool extract-to . notes.tar.xz --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+args = [
+  { name = "folder", required = true, summary = "atool.arg.folder" },
+  { name = "archive", required = true, summary = "atool.arg.archive" },
+]
+flags = [
+  { name = "member", value = "path", variadic = true, summary = "atool.flag.member" },
+  { name = "format", value = "format", summary = "atool.flag.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "folder", "items", "folders_made", "creates_folder"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+items = { type = "array", items = { type = "string" } }
+folders_made = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "files", "folders", "links", "bytes", "folder", "items", "folders_made", "creates_folder"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+items = { type = "array", items = { type = "string" } }
+folders_made = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+
+[[commands]]
+path = "atool create"
+summary = "atool.command.create"
+examples = ["ncly atool create photos.tar.gz photos --dry-run", "ncly atool create code.7z project README.md --level 9 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar"] }
+args = [
+  { name = "output", required = true, summary = "atool.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "atool.arg.input" },
+]
+flags = [
+  { name = "format", value = "format", summary = "atool.flag.format" },
+  { name = "level", value = "number", type = "integer", summary = "atool.flag.level" },
+  { name = "force", shorthand = "f", summary = "atool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "output", "format", "bytes_written", "smaller", "overwritten"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+smaller = { type = "boolean" }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "folders", "links", "bytes", "output", "format", "bytes_written", "smaller"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+smaller = { type = "boolean" }
+
+[[commands]]
+path = "atool create-each"
+summary = "atool.command.create_each"
+examples = ["ncly atool create-each trip party --format zip --dry-run", "ncly atool create-each trip party --format tar.gz --into archives --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "atool.arg.input" },
+]
+flags = [
+  { name = "format", value = "format", required = true, summary = "atool.flag.format_each" },
+  { name = "into", value = "folder", default = ".", summary = "atool.flag.into" },
+  { name = "force", shorthand = "f", summary = "atool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "outputs", "count", "format", "bytes_before", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+outputs = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "folders", "links", "bytes", "outputs", "count", "format", "bytes_before", "bytes_written"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+outputs = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "atool repack"
+summary = "atool.command.repack"
+examples = ["ncly atool repack photos.rar photos.zip --dry-run", "ncly atool repack code.tar.gz code.tar.xz --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar", "unrar"] }
+args = [
+  { name = "archive", required = true, summary = "atool.arg.archive" },
+  { name = "output", required = true, summary = "atool.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "atool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "archive", "output", "from", "format", "bytes_before", "bytes_written", "bytes_saved", "overwritten"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+archive = { type = "string" }
+output = { type = "string" }
+from = { type = "string" }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "folders", "links", "bytes", "archive", "output", "from", "format", "bytes_before", "bytes_written", "bytes_saved"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+archive = { type = "string" }
+output = { type = "string" }
+from = { type = "string" }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+
+[[commands]]
+path = "atool repack-each"
+summary = "atool.command.repack_each"
+examples = ["ncly atool repack-each a.tar.gz b.tar.gz --format tar.xz --dry-run", "ncly atool repack-each a.rar b.rar --format zip --into converted --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar", "unrar"] }
+args = [
+  { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
+]
+flags = [
+  { name = "format", value = "format", required = true, summary = "atool.flag.format_each" },
+  { name = "into", value = "folder", default = ".", summary = "atool.flag.into" },
+  { name = "force", shorthand = "f", summary = "atool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "folders", "links", "bytes", "outputs", "count", "format", "bytes_before", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+outputs = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "folders", "links", "bytes", "outputs", "count", "format", "bytes_before", "bytes_written"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+outputs = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+format = { type = "string" }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }

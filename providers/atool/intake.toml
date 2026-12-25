@@ -1,0 +1,116 @@
+# Intake record for atool 0.39.0. Facts come from the installed package and free local experiments in throwaway folders.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: atool 0.39.0 is one Perl script. acat, adiff, als, apack, arepack, and aunpack are links to it that each preset one command flag. It needs no account and no key."
+source = "sources/atool-manual.txt"
+revision = "0.39.0"
+read = "DESCRIPTION and OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Helpers: atool reads and writes no format itself. It finds one program per format on PATH, such as tar, unzip, or 7z. A missing helper gives a failure of atool, not a message for the caller. The manifest declares each helper as conditional, and the client checks the ones that a call selects before any work."
+source = "sources/atool-manual.txt and sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "the path_ options, and the runs under missing"
+
+[[facts]]
+kind = "sourced"
+statement = "Configuration: atool reads /usr/etc/atool.conf and ~/.atoolrc, which can replace each helper and turn off keep_compressed, so that it deletes its input. --config=FILE replaces both. The client always passes --config=/dev/null, and turns off use_file so that the format never depends on file(1)."
+source = "sources/atool-manual.txt"
+revision = "0.39.0"
+read = "CONFIGURATION, and the option --config"
+
+[[facts]]
+kind = "sourced"
+statement = "Members as options: atool passes a member name to the helper without an end of options. The name --help printed the help of tar, and other options of tar run programs. The client refuses a member that starts with - or @, and a pattern for a helper that expands it. It gives each input that starts so a leading ./"
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "at/dash, and cat with a pattern"
+
+[[facts]]
+kind = "sourced"
+statement = "Members that leave the folder: cpio writes an absolute path outside the extraction folder, and exits 0. tar refuses a member with .. in its name. The client reads the listing first, and refuses an absolute name, a .. element, a member below a link, and a device or pipe, in every format."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "evil and special"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: atool checks only the last program of a pipe. A tar.xz cut near its end exits 0 with a message of xz on stderr. unrar exits 0 on a file that is no rar. A cut plain tar and a cut ar exit 0 in silence. zip leaves out a broken link and exits 0. A failed diff exits 0. 7z and ar exit 0 for a member that is not there. The client treats each unknown line on stderr as a failure, checks the ends of tar and ar and the first bytes of rar, and compares every result with the listing or with its sources."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "cuts, repack, diff, and cat"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: a listing is the text of the helper. The client parses tar, cpio, and ar lines, the table of unzip, the technical listing of unrar at verbosity 4, and the -slt listing of 7z through --format-option. A line of another shape gives RUNTIME."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "the runs with -l"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: 7z asks for a password on stdin and stops with Break signaled on an empty one. unzip skips the member with the message unable to get password. atool has no password option, so the client answers ATOOL_ENCRYPTED."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "encrypted"
+
+[[facts]]
+kind = "sourced"
+statement = "Extraction: -x gives one item per archive. A single file or folder at the root keeps its name. Several get one new folder named after the archive, and -D always makes that folder. -x works in the current folder only, so the client enters a private folder for the run and publishes the item itself."
+source = "sources/atool-manual.txt and sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "DESCRIPTION, and the runs under extract"
+
+[[facts]]
+kind = "sourced"
+statement = "Formats that need care: ar holds plain files without folders. A cpio extracts only when it lists the parent folder of each member first. cpio and lzop archives have no cat. zip and 7z store the content behind a link, and 7z expands a pattern in an input name unless -spd is set."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "the first runs, nested cpio, cat, and at/dash"
+
+[[facts]]
+kind = "sourced"
+statement = "--format-option reaches only 7z in this version. The manual shows it for the level -mx. The provider gives 7z a level from 0 to 9, and no free text."
+source = "sources/atool-manual.txt and sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "the option --format-option, and level"
+
+[[facts]]
+kind = "sourced"
+statement = "Repack: arepack needs two different formats and a new output, and cannot put an archive of several files in a stream format. ar fails, because atool packs the current folder."
+source = "sources/atool-manual.txt and sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "DESCRIPTION, and the runs under repack"
+
+[[facts]]
+kind = "sourced"
+statement = "Modes: unzip, cpio, and ar give a file the mode of the archive, also where the umask forbids it. The client applies the umask to each result."
+source = "sources/atool-experiments.txt"
+revision = "0.39.0"
+read = "the last run of run 3"
+
+[[facts]]
+kind = "inference"
+statement = "--each repeats one command for each argument and writes beside each source. The provider makes one run per argument into a private folder instead, checks all results, then publishes them. The results are the same files."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, formats: the provider accepts only formats whose helper was present for the live proof. atool also knows lzip, bzip, lha, arj, arc, cab, deb, rpm, ace, alz, rzip, lrzip, and rar or compress output. Their helpers are not declared here, so these files answer ATOOL_UNSUPPORTED_FORMAT."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, options: --simulate and --explain serve as --dry-run. --quiet, --verbose, --verbosity, --option, --config, and --save-outdir shape what the client reads, so it fixes them. --page opens a pager. --null and names on stdin give the same result as arguments. --force on extract would replace files without a question, so extraction never replaces a file."
+
+[[facts]]
+kind = "inference"
+statement = "No function of atool 0.39.0 downloads data or contacts a server by itself, and each live assertion passes without a network. tar reads host:file as a remote archive, so the client passes absolute archive paths. No job is excluded by the human."
+
+[[experiments]]
+command = "atool -X on each supported format, cut in half"
+result = "Exit 1 for each one, with a message of the helper that the error map holds"
+
+[[experiments]]
+command = "atool -X and atool -l on plain tar, ar, and tar.xz files cut by 20 bytes"
+result = "Exit 0 for all three, and only xz writes a message"

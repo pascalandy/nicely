@@ -2246,8 +2246,14 @@ command = "sudo pacman -S ouch"
 [tool.atool]
 kind = "cli"
 collections = ["archive"]
-evidence = "unverified"
-status = "candidate"
+evidence = "provider: `ncly atool`"
+status = "distilled"
+provider = "atool"
+access = "open"
+
+[tool.atool.install.macos]
+with = "brew"
+command = "brew install atool"
 
 [tool.atool.install.linux]
 with = "pacman"

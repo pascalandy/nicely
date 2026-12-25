@@ -1,0 +1,1502 @@
+Free local experiments with atool 0.39.0 in throwaway folders of a container. LC_ALL is C.UTF-8 and stdin is empty.
+Each call also had --config=/dev/null, which the lines below leave out. Output that repeats is as atool gave it.
+
+=== run 1 ===
+$ atool -q -a o.tar d solo.txt
+[exit 0]
+$ atool -q -a o.tar.gz d solo.txt
+[exit 0]
+$ atool -q -a o.cpio d solo.txt
+1 block
+[exit 0]
+$ atool -q -a o.7z d solo.txt
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive:
+3 folders, 6 files, 21 bytes (1 KiB)
+
+Creating archive: o.7z
+
+Add new data to archive: 3 folders, 6 files, 21 bytes (1 KiB)
+
+
+Files read from disk: 6
+Archive size: 268 bytes (1 KiB)
+Everything is Ok
+[exit 0]
+$ atool -q -a o.zip d solo.txt
+[exit 0]
+$ atool -q -a o.tar.7z d solo.txt
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Creating archive: o.tar.7z
+
+Add new data to archive: 1 file
+
+
+Files read from disk: 1
+Archive size: 344 bytes (1 KiB)
+Everything is Ok
+[exit 0]
+$ atool -q -a o.tar.lzo d solo.txt
+[exit 0]
+$ atool -q -a o.a solo.txt d/a.txt
+[exit 0]
+$ atool -l o.tar
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/sub/
+-rw-r--r-- me/me     2 2026-12-25 22:38 d/sub/x
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/empty/
+-rw-r--r-- me/me     4 2026-12-25 22:38 d/a.txt
+-rw-r--r-- me/me     5 2026-12-25 22:38 d/é b.txt
+lrwxrwxrwx me/me     0 2026-12-25 22:38 d/link -> a.txt
+-rw-r--r-- me/me     1 2026-12-25 22:38 d/n\nl
+-rw-r--r-- me/me     5 2026-12-25 22:38 solo.txt
+[exit 0]
+$ atool -l o.cpio
+1 block
+drwxr-xr-x   1 me   me          0 Dec 25 22:38 d
+drwxr-xr-x   1 me   me          0 Dec 25 22:38 d/sub
+-rw-r--r--   1 me   me          2 Dec 25 22:38 d/sub/x
+drwxr-xr-x   1 me   me          0 Dec 25 22:38 d/empty
+-rw-r--r--   1 me   me          4 Dec 25 22:38 d/a.txt
+-rw-r--r--   1 me   me          5 Dec 25 22:38 d/é b.txt
+lrwxrwxrwx   1 me   me          5 Dec 25 22:38 d/link -> a.txt
+-rw-r--r--   1 me   me          1 Dec 25 22:38 d/n
+l
+-rw-r--r--   1 me   me          5 Dec 25 22:38 solo.txt
+[exit 0]
+$ atool -l o.zip
+Archive:  o.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-25 22:38   d/
+        0  2026-12-25 22:38   d/sub/
+        2  2026-12-25 22:38   d/sub/x
+        0  2026-12-25 22:38   d/empty/
+        4  2026-12-25 22:38   d/a.txt
+        5  2026-12-25 22:38   d/é b.txt
+        4  2026-12-25 22:38   d/link
+        1  2026-12-25 22:38   d/n^Jl
+        5  2026-12-25 22:38   solo.txt
+---------                     -------
+       21                     9 files
+[exit 0]
+$ atool -l o.a
+rw-r--r-- 0/0      5 Jan  1 00:00 1970 solo.txt
+rw-r--r-- 0/0      4 Jan  1 00:00 1970 a.txt
+[exit 0]
+$ atool -l o.tar.7z
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/sub/
+-rw-r--r-- me/me     2 2026-12-25 22:38 d/sub/x
+drwxr-xr-x me/me     0 2026-12-25 22:38 d/empty/
+-rw-r--r-- me/me     4 2026-12-25 22:38 d/a.txt
+-rw-r--r-- me/me     5 2026-12-25 22:38 d/é b.txt
+lrwxrwxrwx me/me     0 2026-12-25 22:38 d/link -> a.txt
+-rw-r--r-- me/me     1 2026-12-25 22:38 d/n\nl
+-rw-r--r-- me/me     5 2026-12-25 22:38 solo.txt
+[exit 0]
+$ atool -q -q -l o.zip
+        0  2026-12-25 22:38   d/
+        0  2026-12-25 22:38   d/sub/
+        2  2026-12-25 22:38   d/sub/x
+        0  2026-12-25 22:38   d/empty/
+        4  2026-12-25 22:38   d/a.txt
+        5  2026-12-25 22:38   d/é b.txt
+        4  2026-12-25 22:38   d/link
+        1  2026-12-25 22:38   d/n^Jl
+        5  2026-12-25 22:38   solo.txt
+[exit 0]
+$ atool -l -O-slt -O-ba o.7z
+Path = d
+Size = 0
+Packed Size = 0
+Modified = 2026-12-25 22:38:21.0790352
+Attributes = D drwxr-xr-x
+CRC = 
+Encrypted = -
+Method = 
+Block = 
+
+Path = d/empty
+Size = 0
+Packed Size = 0
+Modified = 2026-12-25 22:38:21.0770352
+Attributes = D drwxr-xr-x
+CRC = 
+Encrypted = -
+Method = 
+Block = 
+
+Path = d/sub
+Size = 0
+Packed Size = 0
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = D drwxr-xr-x
+CRC = 
+Encrypted = -
+Method = 
+Block = 
+
+Path = d/a.txt
+Size = 4
+Packed Size = 25
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = A -rw-r--r--
+CRC = F817A89F
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+Path = d/link
+Size = 4
+Packed Size = 
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = A -rw-r--r--
+CRC = F817A89F
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+Path = d/n_l
+Size = 1
+Packed Size = 
+Modified = 2026-12-25 22:38:21.0790352
+Attributes = A -rw-r--r--
+CRC = 7808A3D2
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+Path = d/sub/x
+Size = 2
+Packed Size = 
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = A -rw-r--r--
+CRC = 46EA081F
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+Path = d/é b.txt
+Size = 5
+Packed Size = 
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = A -rw-r--r--
+CRC = F36191FA
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+Path = solo.txt
+Size = 5
+Packed Size = 
+Modified = 2026-12-25 22:38:21.0790352
+Attributes = A -rw-r--r--
+CRC = 58682665
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+[exit 0]
+== nested cpio
+$ atool -q -a n.cpio d/sub/x
+1 block
+[exit 0]
+$ atool -q -l n.cpio
+1 block
+d/sub/x
+[exit 0]
+$ atool -q -X nx n.cpio
+cpio: d/sub/x: Cannot open: No such file or directory
+1 block
+atool: cat ... | cpio ...: non-zero return-code
+[exit 1]
+nx:
+$ atool -q -a n.7z d/sub
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive:
+1 folder, 1 file, 2 bytes (1 KiB)
+
+Creating archive: n.7z
+
+Add new data to archive: 1 folder, 1 file, 2 bytes (1 KiB)
+
+
+Files read from disk: 1
+Archive size: 160 bytes (1 KiB)
+Everything is Ok
+[exit 0]
+$ atool -l -O-slt -O-ba n.7z
+Path = d/sub
+Size = 0
+Packed Size = 0
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = D drwxr-xr-x
+CRC = 
+Encrypted = -
+Method = 
+Block = 
+
+Path = d/sub/x
+Size = 2
+Packed Size = 6
+Modified = 2026-12-25 22:38:21.0790075
+Attributes = A -rw-r--r--
+CRC = 46EA081F
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+[exit 0]
+$ atool -q -a n.tar /tmp/q/d/sub
+tar: Removing leading `/' from member names
+[exit 0]
+$ atool -q -l n.tar
+tmp/q/d/sub/
+tmp/q/d/sub/x
+[exit 0]
+$ atool -q -a n.zip /tmp/q/d/sub
+[exit 0]
+$ atool -q -q -l n.zip
+        0  2026-12-25 22:38   tmp/q/d/sub/
+        2  2026-12-25 22:38   tmp/q/d/sub/x
+[exit 0]
+== extract
+$ atool -q -x ../o.tar
+o.tar: extracted to `o' (multiple files in root)
+[exit 0]
+o
+$ atool -q -x ../n.tar
+n.tar: extracted to `tmp'
+[exit 0]
+$ atool -x -q -o show_extracted=0 ../o.tar.gz
+o.tar.gz: extracted to `Unpack-2195' (multiple files in root)
+[exit 0]
+Unpack-2195
+o
+tmp
+$ atool -x -q ../solo.none
+atool: ../solo.none: no such file and cannot identify format from extension
+[exit 1]
+$ atool -x -D -q ../o.zip
+o.zip: extracted to `Unpack-3466' (forced)
+[exit 0]
+Unpack-2195
+Unpack-3466
+o
+tmp
+== cat
+$ atool -q -c o.tar solo.txt
+solo
+[exit 0]
+$ atool -q -c o.tar nope
+tar: nope: Not found in archive
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -q -c o.zip solo.txt
+solo
+[exit 0]
+$ atool -q -c o.zip nope
+caution: filename not matched:  nope
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -c o.7z solo.txt
+solo
+[exit 0]
+$ atool -q -c o.7z nope
+[exit 0]
+$ atool -q -c o.a solo.txt
+solo
+[exit 0]
+$ atool -q -c o.a nope
+no entry nope in archive
+[exit 0]
+$ atool -q -c o.cpio solo.txt
+atool: o.cpio: cat command not supported for cpio archives
+[exit 1]
+$ atool -q -c o.cpio nope
+atool: o.cpio: cat command not supported for cpio archives
+[exit 1]
+$ atool -q -c o.zip sol*
+solo
+[exit 0]
+== diff
+$ atool -q -a ../p.tar.gz d
+[exit 0]
+$ atool -q -a ../p1.tar.gz d
+[exit 0]
+$ atool -d -E p1.tar.gz p.tar.gz
+mkdir Unpack-1497
+mkdir Unpack-3095
+tar xzf p1.tar.gz -C Unpack-1497
+tar xzf p.tar.gz -C Unpack-3095
+diff -ru Unpack-1497/d Unpack-3095/d
+diff -ru Unpack-1497/d/a.txt Unpack-3095/d/a.txt
+--- Unpack-1497/d/a.txt	2026-12-25 22:38:21.000000000 +0000
++++ Unpack-3095/d/a.txt	2026-12-25 22:38:22.000000000 +0000
+@@ -1 +1,2 @@
+ one
++more
+Only in Unpack-3095/d: broken
+diff -ru Unpack-1497/d/link Unpack-3095/d/link
+--- Unpack-1497/d/link	2026-12-25 22:38:21.000000000 +0000
++++ Unpack-3095/d/link	2026-12-25 22:38:22.000000000 +0000
+@@ -1 +1,2 @@
+ one
++more
+Only in Unpack-3095/d: new
+rm -r Unpack-1497
+rm -r Unpack-3095
+[exit 0]
+$ atool -q -d -o args_diff=-ru --no-dereference p1.tar.gz p.tar.gz
+diff -ru --no-dereference Unpack-3201/d/a.txt Unpack-3088/d/a.txt
+--- Unpack-3201/d/a.txt	2026-12-25 22:38:21.000000000 +0000
++++ Unpack-3088/d/a.txt	2026-12-25 22:38:22.000000000 +0000
+@@ -1 +1,2 @@
+ one
++more
+Only in Unpack-3088/d: broken
+Only in Unpack-3088/d: new
+[exit 0]
+$ atool -d p.tar.gz p.tar.gz
+diff: Unpack-9669/d/broken: No such file or directory
+[exit 0]
+== repack
+$ atool -r p.tar.gz p.zip
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+d/new
+d/broken
+	zip warning: name not matched: d/broken
+  adding: d/ (stored 0%)
+  adding: d/sub/ (stored 0%)
+  adding: d/sub/x (stored 0%)
+  adding: d/empty/ (stored 0%)
+  adding: d/a.txt (stored 0%)
+  adding: d/é b.txt (stored 0%)
+  adding: d/link (stored 0%)
+  adding: d/n^Jl (stored 0%)
+  adding: d/new (stored 0%)
+p.zip: grew 981 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.tar.xz
+p1.tar.gz: extracted to `Unpack-0196/p1'
+p1.tar.xz: grew 30 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.tar
+p1.tar.gz: extracted to `p1.tar'
+p1.tar: grew 9970 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.7z
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive:
+3 folders, 5 files, 16 bytes (1 KiB)
+
+Creating archive: ../p1.7z
+
+Add new data to archive: 3 folders, 5 files, 16 bytes (1 KiB)
+
+
+Files read from disk: 5
+Archive size: 236 bytes (1 KiB)
+Everything is Ok
+p1.7z: saved 34 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.cpio
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+.
+./d
+./d/sub
+./d/sub/x
+./d/empty
+./d/a.txt
+./d/é b.txt
+./d/link
+./d/n
+l
+1 block
+p1.cpio: grew 242 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.a
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+bfd plugin: .: read: Is a directory
+bfd plugin: Is a directory
+a - .
+bfd plugin: .: read: Is a directory
+bfd plugin: Is a directory
+ar: /tmp/q/Unpack-7785/../p1.a: error reading .: Is a directory
+atool: ar ...: non-zero return-code
+[exit 1]
+$ atool -r p1.tar.gz p1.tar.7z
+p1.tar.gz: extracted to `Unpack-1871/p1'
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive:
+1 file, 10240 bytes (10 KiB)
+
+Creating archive: ../p1.tar.7z
+
+Add new data to archive: 1 file, 10240 bytes (10 KiB)
+
+
+Files read from disk: 1
+Archive size: 351 bytes (1 KiB)
+Everything is Ok
+p1.tar.7z: grew 81 bytes
+[exit 0]
+$ atool -r p1.tar.gz p1.tar.7z
+atool: p1.tar.7z: destination file exists
+[exit 255]
+$ atool -q -l p1.tar.7z
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+[exit 0]
+total 112
+drwxr-xr-x 1 me me   314 Dec 25 22:38 .
+drwxrwxrwt 1 root   root       4 Dec 25 22:38 ..
+drwx------ 1 me me     2 Dec 25 22:38 Unpack-7785
+drwxr-xr-x 1 me me    56 Dec 25 22:38 d
+drwxr-xr-x 1 me me    56 Dec 25 22:38 d2
+-rw-r--r-- 1 me me   160 Dec 25 22:38 n.7z
+-rw-r--r-- 1 me me   512 Dec 25 22:38 n.cpio
+-rw-r--r-- 1 me me 10240 Dec 25 22:38 n.tar
+-rw-r--r-- 1 me me   330 Dec 25 22:38 n.zip
+drwxr-xr-x 1 me me     0 Dec 25 22:38 nx
+-rw-r--r-- 1 me me   268 Dec 25 22:38 o.7z
+-rw-r--r-- 1 me me   138 Dec 25 22:38 o.a
+-rw-r--r-- 1 me me   512 Dec 25 22:38 o.cpio
+-rw-r--r-- 1 me me 10240 Dec 25 22:38 o.tar
+-rw-r--r-- 1 me me   344 Dec 25 22:38 o.tar.7z
+-rw-r--r-- 1 me me   289 Dec 25 22:38 o.tar.gz
+-rw-r--r-- 1 me me   480 Dec 25 22:38 o.tar.lzo
+-rw-r--r-- 1 me me  1313 Dec 25 22:38 o.zip
+-rw-r--r-- 1 me me   333 Dec 25 22:38 p.tar.gz
+-rw-r--r-- 1 me me  1314 Dec 25 22:38 p.zip
+-rw-r--r-- 1 me me   236 Dec 25 22:38 p1.7z
+-rw-r--r-- 1 me me     8 Dec 25 22:38 p1.a
+-rw-r--r-- 1 me me   512 Dec 25 22:38 p1.cpio
+-rw-r--r-- 1 me me 10240 Dec 25 22:38 p1.tar
+-rw-r--r-- 1 me me   351 Dec 25 22:38 p1.tar.7z
+-rw-r--r-- 1 me me   270 Dec 25 22:38 p1.tar.gz
+-rw-r--r-- 1 me me   300 Dec 25 22:38 p1.tar.xz
+-rw-r--r-- 1 me me     5 Dec 25 22:38 solo.txt
+drwxr-xr-x 1 me me    52 Dec 25 22:38 w
+drwxr-xr-x 1 me me     2 Dec 25 22:38 y
+drwxr-xr-x 1 me me     2 Dec 25 22:38 z
+d
+== cuts
+$ atool -q -l cut.tar
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+solo.txt
+[exit 0]
+$ atool -q -X cx cut.tar
+[exit 0]
+$ atool -q -l cut.tar.gz
+
+gzip: stdin: unexpected end of file
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+solo.txt
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -q -X cx cut.tar.gz
+
+gzip: stdin: unexpected end of file
+tar: Unexpected EOF in archive
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -q -l cut.tar.xz
+xz: cut.tar.xz: Unexpected end of input
+d/
+d/sub/
+d/sub/x
+d/empty/
+d/a.txt
+d/é b.txt
+d/link
+d/n\nl
+[exit 0]
+$ atool -q -X cx cut.tar.xz
+xz: cut.tar.xz: Unexpected end of input
+[exit 0]
+$ atool -q -l cut.zip
+[cut.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of cut.zip or
+        cut.zip.zip, and cannot find cut.zip.ZIP, period.
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -X cx cut.zip
+[cut.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of cut.zip or
+        cut.zip.zip, and cannot find cut.zip.ZIP, period.
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -l cut.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 248 bytes (1 KiB)
+
+Listing archive: cut.7z
+
+
+ERROR: cut.7z : cut.7z
+Open ERROR: Cannot open the file as [7z] archive
+
+
+ERRORS:
+Unexpected end of archive
+
+
+Errors: 1
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -X cx cut.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 248 bytes (1 KiB)
+
+Extracting archive: cut.7z
+ERROR: cut.7z
+cut.7z
+Open ERROR: Cannot open the file as [7z] archive
+
+
+ERRORS:
+Unexpected end of archive
+
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -l cut.cpio
+1 block
+d
+d/sub
+d/sub/x
+d/empty
+d/a.txt
+d/é b.txt
+d/link
+d/n
+l
+solo.txt
+[exit 0]
+$ atool -q -X cx cut.cpio
+1 block
+[exit 0]
+$ atool -q -l cut.a
+solo.txt
+[exit 0]
+$ atool -q -X cx cut.a
+[exit 0]
+$ atool -q -l e.tar
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -q -l j.tar.gz
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -l j.zip
+Archive:  j.zip
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of j.zip or
+        j.zip.zip, and cannot find j.zip.ZIP, period.
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -l j.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 5 bytes (1 KiB)
+
+Listing archive: j.7z
+
+
+ERROR: j.7z : j.7z
+Open ERROR: Cannot open the file as [7z] archive
+
+
+ERRORS:
+Is not archive
+
+
+Errors: 1
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -l j.cpio
+cpio: premature end of archive
+atool: cat ... | cpio ...: non-zero return-code
+[exit 1]
+$ atool -l j.a
+ar: /tmp/q/j.a: file format not recognized
+atool: ar ...: non-zero return-code
+[exit 1]
+$ atool -l -V3 j.rar
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+j.rar is not RAR archive
+[exit 0]
+$ atool -l nope.tar
+tar: nope.tar: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -l solo.txt
+atool: solo.txt: format not known, identifying using file
+atool: solo.txt: unsupported file format `ASCII text'
+[exit 1]
+
+=== run 2 ===
+$ atool -l pair.rar
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+Archive: pair.rar
+Details: RAR 5
+
+ Attributes       Size     Date    Time   Name
+----------- ----------  ---------- -----  ----
+ -rw-r--r--         15                    note.txt
+ -rw-r--r--          4                    memo.txt
+----------- ----------  ---------- -----  ----
+                    19                    2
+
+[exit 0]
+$ atool -l -V3 pair.rar
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+Archive: pair.rar
+Details: RAR 5
+
+        Name: note.txt
+        Type: File
+        Size: 15
+ Packed size: 15
+       Ratio: 100%
+  Attributes: -rw-r--r--
+       CRC32: DBDC12E0
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+        Name: memo.txt
+        Type: File
+        Size: 4
+ Packed size: 4
+       Ratio: 100%
+  Attributes: -rw-r--r--
+       CRC32: 96170874
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+[exit 0]
+$ atool -q -c pair.rar one.txt
+atool: unrar ...: non-zero return-code
+[exit 1]
+$ atool -q -c pair.rar nope
+atool: unrar ...: non-zero return-code
+[exit 1]
+$ atool -q -x -D pair.rar
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+Extracting from pair.rar
+
+Extracting  Unpack-1096/note.txt                                          77%  OK 
+Extracting  Unpack-1096/memo.txt                                         100%  OK 
+All OK
+pair.rar: extracted to `pair' (forced)
+[exit 0]
+memo.txt
+note.txt
+- cut 5 of 99
+$ atool -l -V3 c.rar
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+c.rar is not RAR archive
+[exit 0]
+
+ERROR: Bad archive c.rar
+atool: unrar ...: non-zero return-code
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+No files to extract
+[exit 1]
+- cut 12 of 99
+
+Unexpected end of archive
+Main archive header is corrupt
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+Archive: c.rar
+Details: RAR 5
+
+[exit 1]
+
+Unexpected end of archive
+Main archive header is corrupt
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+Extracting from c.rar
+
+No files to extract
+[exit 1]
+- cut 40 of 99
+
+Unexpected end of archive
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+
+UNRAR 7.30 freeware      Copyright (c) 1993-2026 Alexander Roshal
+
+Archive: c.rar
+Details: RAR 5
+
+[exit 1]
+
+Unexpected end of archive
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+Extracting from c.rar
+
+No files to extract
+[exit 1]
+- cut 49 of 99
+
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+       Ratio: 100%
+  Attributes: -rw-r--r--
+       CRC32: DBDC12E0
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+[exit 1]
+
+note.txt             - checksum error
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+
+Extracting  x/note.txt                                                   100%
+Total errors: 2
+[exit 1]
+- cut 90 of 99
+
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+       Ratio: 100%
+  Attributes: -rw-r--r--
+       CRC32: 96170874
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+[exit 1]
+
+memo.txt             - checksum error
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+Extracting  x/note.txt                                                    88%  OK 
+Extracting  x/memo.txt                                                   100%
+Total errors: 2
+[exit 1]
+note.txt
+- cut 96 of 99
+
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+       Ratio: 100%
+  Attributes: -rw-r--r--
+       CRC32: 96170874
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+[exit 1]
+
+Unexpected end of archiveatool: unrar ...: non-zero return-code
+Extracting  x/note.txt                                                    80%  OK 
+Extracting  x/memo.txt                                                   100%  OK 
+Total errors: 1
+[exit 1]
+memo.txt
+note.txt
+== encrypted
+$ atool -q -l -O-slt -O-ba e.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        2  2026-12-25 22:38   s.txt
+---------                     -------
+        2                     1 file
+[exit 0]
+$ atool -q -X x e.zip
+   skipping: s.txt                   unable to get password
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -c e.zip s.txt
+   skipping: s.txt                   unable to get password
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -l -O-slt -O-ba e.7z
+Path = s.txt
+Size = 2
+Packed Size = 16
+Modified = 2026-12-25 22:38:51.7449946
+Attributes = A -rw-r--r--
+CRC = A51ED1D4
+Encrypted = +
+Method = LZMA2:12 7zAES:19
+Block = 0
+
+[exit 0]
+$ atool -q -X x e.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 146 bytes (1 KiB)
+
+Extracting archive: e.7z
+--
+Path = e.7z
+Type = 7z
+Physical Size = 146
+Headers Size = 130
+Method = LZMA2:12 7zAES
+Solid = -
+Blocks = 1
+
+
+Enter password:
+
+
+
+Break signaled
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -c e.7z s.txt
+
+
+Break signaled
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -l -O-slt -O-ba h.7z
+
+Enter password:
+
+
+Break signaled
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -X x h.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 206 bytes (1 KiB)
+
+Extracting archive: h.7z
+
+Enter password:
+
+
+
+Break signaled
+atool: 7z ...: non-zero return-code
+[exit 1]
+$ atool -q -c h.7z s.txt
+
+
+Break signaled
+atool: 7z ...: non-zero return-code
+[exit 1]
+== streams
+$ atool -q -a s.gz s.txt
+[exit 0]
+$ atool -q -X x l.gz
+l.gz: extracted to `x/l'
+[exit 0]
+l
+$ atool -q -c l.gz
+s
+[exit 0]
+$ atool -q -X x k.gz
+
+gzip: k.gz: unexpected end of file
+atool: gzip ... | x/k ...: non-zero return-code
+[exit 1]
+$ atool -q -l s.gz
+atool: s.gz: list command not supported for gzip archives
+[exit 1]
+$ atool -q -a s.bz2 s.txt
+[exit 0]
+$ atool -q -X x l.bz2
+l.bz2: extracted to `x/l'
+[exit 0]
+l
+$ atool -q -c l.bz2
+s
+[exit 0]
+$ atool -q -X x k.bz2
+
+bzip2: Compressed file ends unexpectedly;
+	perhaps it is corrupted?  *Possible* reason follows.
+bzip2: Success
+	Input file = k.bz2, output file = (stdout)
+
+It is possible that the compressed file(s) have become corrupted.
+You can use the -tvv option to test integrity of such files.
+
+You can use the `bzip2recover' program to attempt to recover
+data from undamaged sections of corrupted files.
+
+atool: bzip2 ... | x/k ...: non-zero return-code
+[exit 1]
+$ atool -q -l s.bz2
+atool: s.bz2: list command not supported for bzip2 archives
+[exit 1]
+$ atool -q -a s.xz s.txt
+[exit 0]
+$ atool -q -X x l.xz
+l.xz: extracted to `x/l'
+[exit 0]
+l
+$ atool -q -c l.xz
+s
+[exit 0]
+$ atool -q -X x k.xz
+xz: k.xz: Unexpected end of input
+atool: xz ... | x/k ...: non-zero return-code
+[exit 1]
+$ atool -q -l s.xz
+atool: s.xz: list command not supported for xz archives
+[exit 1]
+$ atool -q -a s.lzma s.txt
+[exit 0]
+$ atool -q -X x l.lzma
+l.lzma: extracted to `x/l'
+[exit 0]
+l
+$ atool -q -c l.lzma
+s
+[exit 0]
+$ atool -q -X x k.lzma
+lzma: k.lzma: Unexpected end of input
+atool: lzma ... | x/k ...: non-zero return-code
+[exit 1]
+$ atool -q -l s.lzma
+atool: s.lzma: list command not supported for lzma archives
+[exit 1]
+$ atool -q -a s.lzo s.txt
+[exit 0]
+$ atool -q -X x l.lzo
+l.lzo: extracted to `x/l'
+[exit 0]
+l
+$ atool -q -c l.lzo
+atool: l.lzo: cat command not supported for lzop archives
+[exit 1]
+$ atool -q -X x k.lzo
+lzop: unexpected end of file: k.lzo
+atool: lzop ...: non-zero return-code
+[exit 1]
+$ atool -q -l s.lzo
+atool: s.lzo: list command not supported for lzop archives
+[exit 1]
+$ atool -q -c z.Z
+s
+[exit 0]
+$ atool -q -x z.Z
+z.Z: extracted to `z'
+[exit 0]
+== bad crc
+$ atool -q -a n.zip n.txt
+[exit 0]
+$ atool -q -X x b.zip
+x/n.txt                 bad CRC 172a61ab  (should be 2ee1d798)
+atool: unzip ...: non-zero return-code
+[exit 1]
+$ atool -q -X x b.7z
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 1953 bytes (2 KiB)
+
+Extracting archive: b.7z
+--
+Path = b.7z
+Type = 7z
+Physical Size = 1953
+Headers Size = 114
+Method = LZMA2:24k
+Solid = -
+Blocks = 1
+
+ERROR: Data Error : n.txt
+
+Sub items Errors: 1
+
+Archives with Errors: 1
+
+Sub items Errors: 1
+atool: 7z ...: non-zero return-code
+[exit 1]
+== evil
+$ atool -l up.tar
+tar: Removing leading `../' from member names
+-rw-r--r-- me/me     3 2026-12-25 22:38 ../evil.txt
+[exit 0]
+$ atool -q -X x up.tar
+tar: Removing leading `../' from member names
+tar: ../evil.txt: Member name contains '..'
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool -q -X x abs.cpio
+1 block
+[exit 0]
+-rw-r--r-- 1 me me 4 Dec 25 22:38 /tmp/abs.txt
+== special
+$ atool -l ../pipe.tar
+prw-r--r-- me/me     0 2026-12-25 22:38 pipe
+[exit 0]
+$ atool -q -a hard.tar s.txt hard.txt
+[exit 0]
+$ atool -l hard.tar
+-rw-r--r-- me/me     2 2026-12-25 22:38 s.txt
+hrw-r--r-- me/me     0 2026-12-25 22:38 hard.txt link to s.txt
+[exit 0]
+== at/dash
+$ atool -q -c up.tar -- --help
+[... the whole help of tar, cut here]
+[exit 0]
+$ atool -l -O-slt -O-ba at.7z
+Path = @a
+Size = 2
+Packed Size = 6
+Modified = 2026-12-25 22:38:53.1909927
+Attributes = A -rw-r--r--
+CRC = DDEAA107
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+
+[exit 0]
+$ atool -l -O-ba st.7z
+2026-12-25 22:38:53 ....A            5           11  s*.x
+2026-12-25 22:38:53 ....A            2               s1.x
+[exit 0]
+$ atool -l -O-ba st2.7z
+2026-12-25 22:38:53 ....A            5            9  s*.x
+[exit 0]
+$ atool -q -a st.zip s*.x
+[exit 0]
+$ atool -q -q -l st.zip
+        5  2026-12-25 22:38   s*.x
+[exit 0]
+$ atool -q -a br.zip q[1].t
+[exit 0]
+$ atool -q -q -l br.zip
+        2  2026-12-25 22:38   q[1].t
+[exit 0]
+== level
+-rw-r--r-- 1 me me 24007 Dec 25 22:38 l0.7z
+-rw-r--r-- 1 me me  1953 Dec 25 22:38 l9.7z
+== missing
+Can't exec "unzip": No such file or directory at /usr/bin/atool line 1869.
+unzip: cannot execute - No such file or directory
+atool: unzip ...: non-zero return-code
+[exit 1]
+Can't exec "tar": No such file or directory at /usr/bin/atool line 1869.
+tar: cannot execute - No such file or directory
+atool: tar ...: non-zero return-code
+[exit 1]
+p
+q
+/usr/bin/which: no unace in (/tmp/none)
+unace 2.5-12
+unrar 1:7.3.3-1
+
+=== run 3 ===
+$ atool -q -X x half.tar.gz
+[exit 1] stderr:
+$
+gzip: stdin: unexpected end of file$
+tar: Unexpected EOF in archive$
+tar: Unexpected EOF in archive$
+tar: Error is not recoverable: exiting now$
+atool: tar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.tar.xz
+[exit 1] stderr:
+xz: half.tar.xz: Unexpected end of input$
+tar: Unexpected EOF in archive$
+tar: Unexpected EOF in archive$
+tar: Error is not recoverable: exiting now$
+atool: xz ... | tar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.tar.bz2
+[exit 1] stderr:
+$
+bzip2: Compressed file ends unexpectedly;$
+^Iperhaps it is corrupted?  *Possible* reason follows.$
+bzip2: Inappropriate ioctl for device$
+^IInput file = (stdin), output file = (stdout)$
+$
+It is possible that the compressed file(s) have become corrupted.$
+You can use the -tvv option to test integrity of such files.$
+$
+You can use the `bzip2recover' program to attempt to recover$
+data from undamaged sections of corrupted files.$
+$
+stdout:
+$ atool -q -X x half.tar.lzma
+[exit 1] stderr:
+lzma: (stdin): Unexpected end of input$
+tar: Unexpected EOF in archive$
+tar: Unexpected EOF in archive$
+tar: Error is not recoverable: exiting now$
+atool: tar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.tar.lzo
+[exit 1] stderr:
+lzop: unexpected end of file: half.tar.lzo$
+tar: This does not look like a tar archive$
+tar: Exiting with failure status due to previous errors$
+atool: lzop ... | tar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.tar.7z
+[exit 1] stderr:
+ERROR: half.tar.7z$
+half.tar.7z$
+Open ERROR: Cannot open the file as [7z] archive$
+$
+$
+ERRORS:$
+Unexpected end of archive$
+tar: This does not look like a tar archive$
+tar: Exiting with failure status due to previous errors$
+atool: 7z ... | tar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.7z
+[exit 1] stderr:
+ERROR: half.7z$
+half.7z$
+Open ERROR: Cannot open the file as [7z] archive$
+$
+$
+ERRORS:$
+Unexpected end of archive$
+atool: 7z ...: non-zero return-code$
+stdout:
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+$ atool -q -X x half.zip
+[exit 1] stderr:
+[half.zip]$
+  End-of-central-directory signature not found.  Either this file is not$
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the$
+  latter case the central directory and zipfile comment will be found on$
+  the last disk(s) of this archive.$
+unzip:  cannot find zipfile directory in one of half.zip or$
+        half.zip.zip, and cannot find half.zip.ZIP, period.$
+atool: unzip ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.cpio
+[exit 1] stderr:
+cpio: premature end of file$
+atool: cat ... | cpio ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.a
+[exit 1] stderr:
+ar: /tmp/q/half.a is not a valid archive$
+atool: ar ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.xz
+[exit 1] stderr:
+xz: half.xz: Unexpected end of input$
+atool: xz ... | x/half ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.bz2
+[exit 1] stderr:
+$
+bzip2: Compressed file ends unexpectedly;$
+^Iperhaps it is corrupted?  *Possible* reason follows.$
+bzip2: Success$
+^IInput file = half.bz2, output file = (stdout)$
+$
+It is possible that the compressed file(s) have become corrupted.$
+You can use the -tvv option to test integrity of such files.$
+$
+You can use the `bzip2recover' program to attempt to recover$
+data from undamaged sections of corrupted files.$
+$
+stdout:
+$ atool -q -X x half.gz
+[exit 1] stderr:
+$
+gzip: half.gz: unexpected end of file$
+atool: gzip ... | x/half ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.lzo
+[exit 1] stderr:
+lzop: unexpected end of file: half.lzo$
+atool: lzop ...: non-zero return-code$
+stdout:
+$ atool -q -X x half.lzma
+[exit 1] stderr:
+lzma: half.lzma: Unexpected end of input$
+atool: lzma ... | x/half ...: non-zero return-code$
+stdout:
+$ atool -l -V3 c.rar
+[exit 1] stderr:
+$
+Unexpected end of archiveatool: unrar ...: non-zero return-code$
+stdout:
+       CRC32: DBDC12E0
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+
+$ atool -q -X x c.rar
+[exit 1] stderr:
+$
+Unexpected end of archiveatool: unrar ...: non-zero return-code$
+stdout:
+Extracting from c.rar
+
+Extracting  x/note.txt                                                   100%  OK 
+Total errors: 1
+$ atool -q -X x e.7z
+[exit 1] stderr:
+$
+$
+Break signaled$
+atool: 7z ...: non-zero return-code$
+stdout:
+
+
+Enter password:
+
+$ atool -q -c e.7z s.txt
+[exit 1] stderr:
+$
+$
+Break signaled$
+atool: 7z ...: non-zero return-code$
+stdout:
+$ atool -q -X x e.zip
+[exit 1] stderr:
+   skipping: s.txt                   unable to get password$
+atool: unzip ...: non-zero return-code$
+stdout:
+$ atool -l -q -q empty.zip
+[exit 1] stderr:
+warning [empty.zip]:  zipfile is empty$
+atool: unzip ...: non-zero return-code$
+stdout:
+$ atool -q -X x empty.zip
+[exit 1] stderr:
+warning [empty.zip]:  zipfile is empty$
+atool: unzip ...: non-zero return-code$
+stdout:
+$ atool -l em.tar
+[exit 0] stderr:
+stdout:
+$ atool -q -X x em.tar
+[exit 0] stderr:
+stdout:
+$ atool -x em.tar
+[exit 1] stderr:
+em.tar: archive is empty$
+stdout:
+c.rar
+e.7z
+e.zip
+em
+em.tar
+empty.zip
+flip.7z
+flip.a
+flip.bz2
+flip.cpio
+flip.gz
+flip.lzma
+flip.lzo
+flip.tar.7z
+flip.tar.bz2
+flip.tar.gz
+flip.tar.lzma
+flip.tar.lzo
+flip.tar.xz
+flip.xz
+flip.zip
+half.7z
+half.a
+half.bz2
+half.cpio
+half.gz
+half.lzma
+half.lzo
+half.tar.7z
+half.tar.bz2
+half.tar.gz
+half.tar.lzma
+half.tar.lzo
+half.tar.xz
+half.xz
+half.zip
+j.7z
+junk.7z
+junk.a
+junk.bz2
+junk.cpio
+junk.gz
+junk.lzma
+junk.lzo
+junk.tar.7z
+junk.tar.bz2
+junk.tar.gz
+junk.tar.lzma
+junk.tar.lzo
+junk.tar.xz
+junk.xz
+junk.zip
+n.7z
+n.a
+n.bz2
+n.cpio
+n.gz
+n.lzma
+n.lzo
+n.tar.7z
+n.tar.bz2
+n.tar.gz
+n.tar.lzma
+n.tar.lzo
+n.tar.xz
+n.txt
+n.xz
+n.zip
+pair.rar
+s.txt
+x
+$ atool -q -x ln.tar
+[exit 0] stderr:
+ln.tar: extracted to `Unpack-9703' (local file exists)$
+stdout:
+lrwxrwxrwx 1 me me 11 Dec 25 22:40 ln -> /etc/passwd
+$ atool -l z.a
+[exit 0] stderr:
+stdout:
+$ atool -q -X x z.a
+[exit 0] stderr:
+stdout:
+$ atool -q -x ../ro.tar
+[exit 0] stderr:
+ro.tar: extracted to `ro'$
+stdout:
+total 0
+drwxr-xr-x 1 me me    4 Dec 25 22:40 .
+drwxr-xr-x 1 me me 1190 Dec 25 22:40 ..
+dr-xr-xr-x 1 me me    2 Dec 25 22:40 ro
+total 0
+total 44
+-rw-r--r-- 1 me me 43893 Dec 25 22:40 n.txt
+total 44
+-rw------- 1 me me 43893 Dec 25 22:40 n.txt
+total 44
+-rw-r--r-- 1 me me 43893 Dec 25 22:40 n.txt
+total 44
+-rw-r--r-- 1 me me 43893 Dec 25 22:40 n.txt

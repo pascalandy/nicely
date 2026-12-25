@@ -1,0 +1,431 @@
+# English catalog for ncly atool.
+
+["atool.summary"]
+description = "One-line summary of the atool provider"
+other = "Make, unpack, read, compare, and convert archives of many formats"
+
+["atool.command.list"]
+description = "Summary of atool list"
+other = "List the members of one or more archives"
+
+["atool.command.cat"]
+description = "Summary of atool cat"
+other = "Show a text file inside an archive"
+
+["atool.command.diff"]
+description = "Summary of atool diff"
+other = "Compare the content of two archives"
+
+["atool.command.extract"]
+description = "Summary of atool extract"
+other = "Unpack archives, each one into a single file or folder"
+
+["atool.command.extract_to"]
+description = "Summary of atool extract-to"
+other = "Unpack one archive straight into a folder"
+
+["atool.command.create"]
+description = "Summary of atool create"
+other = "Pack files and folders into one new archive"
+
+["atool.command.create_each"]
+description = "Summary of atool create-each"
+other = "Pack each file or folder into an archive of its own"
+
+["atool.command.repack"]
+description = "Summary of atool repack"
+other = "Convert an archive to another format"
+
+["atool.command.repack_each"]
+description = "Summary of atool repack-each"
+other = "Convert each archive to another format"
+
+["atool.arg.archive"]
+description = "Summary of the archive argument"
+other = "Path to a local archive"
+
+["atool.arg.member"]
+description = "Summary of the member argument"
+other = "Path of a file inside the archive, as list shows it"
+
+["atool.arg.first"]
+description = "Summary of the first argument"
+other = "Path to the first archive"
+
+["atool.arg.second"]
+description = "Summary of the second argument"
+other = "Path to the second archive"
+
+["atool.arg.folder"]
+description = "Summary of the folder argument"
+other = "Folder that receives the content, created when it is missing"
+
+["atool.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new archive, whose extension chooses the format"
+
+["atool.arg.input"]
+description = "Summary of the input argument"
+other = "Path to a file or folder to pack"
+
+["atool.flag.format"]
+description = "Summary of --format"
+other = "Format to use instead of the file extension, such as tar.gz"
+
+["atool.flag.format_each"]
+description = "Summary of --format"
+other = "Format of the new archives, such as zip or tar.gz"
+
+["atool.flag.member"]
+description = "Summary of --member"
+other = "Take only this file or folder of the archive"
+
+["atool.flag.into"]
+description = "Summary of --into"
+other = "Folder that receives the results"
+
+["atool.flag.subdir"]
+description = "Summary of --subdir"
+other = "Make a folder for each archive, also for one with a single item"
+
+["atool.flag.level"]
+description = "Summary of --level"
+other = "Compression level of a 7z archive, from 0 to 9"
+
+["atool.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without a question"
+
+["atool.text.entry"]
+description = "One name of a listing"
+other = "{{.Name}}"
+
+["atool.text.entry_link"]
+description = "One link of a listing, with the path that it names"
+other = "{{.Name}} -> {{.Target}}"
+
+["atool.text.list_done"]
+description = "Last line of a listing"
+one = "{{.Count}} member, {{.Size}}."
+other = "{{.Count}} members, {{.Size}}."
+
+["atool.text.cat"]
+description = "The text of a member"
+one = "{{.Text}}"
+other = "{{.Text}}"
+
+["atool.text.diff_same"]
+description = "Human output for two archives with the same content"
+one = "Both archives hold the same content."
+other = "Both archives hold the same content."
+
+["atool.text.diff"]
+description = "The text of diff, then the number of names that differ"
+one = "{{.Diff}}{{.Count}} name differs."
+other = "{{.Diff}}{{.Count}} names differ."
+
+["atool.text.extract_done"]
+description = "Human output after unpacking"
+one = "Unpacked {{.Count}} file into {{.Folder}} ({{.Size}})."
+other = "Unpacked {{.Count}} files into {{.Folder}} ({{.Size}})."
+
+["atool.text.extract_plan"]
+description = "Human output for a dry run of unpacking"
+one = "Checked {{.Count}} file for {{.Folder}} ({{.Size}}). Nothing is written."
+other = "Checked {{.Count}} files for {{.Folder}} ({{.Size}}). Nothing is written."
+
+["atool.text.create_done"]
+description = "Human output after packing"
+one = "Packed {{.Count}} file into {{.Output}} ({{.Format}}, {{.Size}})."
+other = "Packed {{.Count}} files into {{.Output}} ({{.Format}}, {{.Size}})."
+
+["atool.text.create_plan"]
+description = "Human output for a dry run of packing"
+one = "Checked {{.Count}} file for {{.Output}} ({{.Format}}, {{.Size}}). Nothing is written."
+other = "Checked {{.Count}} files for {{.Output}} ({{.Format}}, {{.Size}}). Nothing is written."
+
+["atool.text.repack_done"]
+description = "Human output after converting"
+one = "Converted {{.Archive}} into {{.Output}} with {{.Count}} file ({{.Before}} to {{.Size}})."
+other = "Converted {{.Archive}} into {{.Output}} with {{.Count}} files ({{.Before}} to {{.Size}})."
+
+["atool.text.repack_plan"]
+description = "Human output for a dry run of converting"
+one = "Checked {{.Archive}} for {{.Output}} with {{.Count}} file ({{.Before}} to {{.Size}}). Nothing is written."
+other = "Checked {{.Archive}} for {{.Output}} with {{.Count}} files ({{.Before}} to {{.Size}}). Nothing is written."
+
+["atool.text.create_each_done"]
+description = "Human output after packing each input"
+one = "Made {{.Count}} archive ({{.Size}})."
+other = "Made {{.Count}} archives ({{.Size}})."
+
+["atool.text.create_each_plan"]
+description = "Human output for a dry run of packing each input"
+one = "Checked {{.Count}} archive ({{.Size}}). Nothing is written."
+other = "Checked {{.Count}} archives ({{.Size}}). Nothing is written."
+
+["atool.text.repack_each_done"]
+description = "Human output after converting each archive"
+one = "Converted {{.Count}} archive ({{.Size}})."
+other = "Converted {{.Count}} archives ({{.Size}})."
+
+["atool.text.repack_each_plan"]
+description = "Human output for a dry run of converting each archive"
+one = "Checked {{.Count}} archive ({{.Size}}). Nothing is written."
+other = "Checked {{.Count}} archives ({{.Size}}). Nothing is written."
+
+["atool.error.usage"]
+description = "Error for an invalid argument or option"
+other = "Invalid atool request: {{.Detail}}."
+
+["atool.error.system"]
+description = "Error of the system during the work"
+other = "The atool command failed: {{.Detail}}."
+
+["atool.error.runtime"]
+description = "Error: runtime"
+other = "atool failed on {{.Path}}, or gave a result that does not match the request."
+
+["atool.hint.runtime"]
+description = "Hint: runtime"
+other = "Read the output folder before you repeat the call. Nothing is published before the check of the whole result."
+
+["atool.error.file_not_found"]
+description = "Error: file not found"
+other = "File not found: {{.Path}}."
+
+["atool.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Check the path and pass an existing file."
+
+["atool.error.permission_denied"]
+description = "Error: permission denied"
+other = "Permission denied: {{.Path}}."
+
+["atool.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Give read access to the inputs, or write access to the output folder."
+
+["atool.error.invalid_archive"]
+description = "Error: invalid archive"
+other = "{{.Path}} is damaged, cut short, empty, or of another format."
+
+["atool.hint.invalid_archive"]
+description = "Hint: invalid archive"
+other = "Get a complete copy of the file. When its extension is wrong, name the real format with --format."
+
+["atool.error.encrypted"]
+description = "Error: encrypted"
+other = "{{.Path}} needs a password, which atool cannot give."
+
+["atool.hint.encrypted"]
+description = "Hint: encrypted"
+other = "Use ncly ouch or ncly sevenzip with a password file."
+
+["atool.error.unsafe_archive"]
+description = "Error: unsafe archive"
+other = "{{.Path}} holds a member that could leave the folder: {{.Detail}}."
+
+["atool.hint.unsafe_archive"]
+description = "Hint: unsafe archive"
+other = "Read the names with ncly atool list. Do not unpack an archive that you do not trust."
+
+["atool.error.unsupported_format"]
+description = "Error: unsupported format"
+other = "No supported archive extension in {{.Path}}."
+
+["atool.hint.unsupported_format"]
+description = "Hint: unsupported format"
+other = "Use an extension such as .zip, .7z, .rar, .cpio, or .tar.gz, or name the format with --format where the command has it."
+
+["atool.error.no_write"]
+description = "Error: no write"
+other = "atool cannot write the format of {{.Path}} here."
+
+["atool.hint.no_write"]
+description = "Hint: no write"
+other = "Choose another format, such as .zip or .tar.gz."
+
+["atool.error.no_list"]
+description = "Error: no list"
+other = "{{.Path}} holds one compressed file and no list of members."
+
+["atool.hint.no_list"]
+description = "Hint: no list"
+other = "Read it with ncly atool cat, or unpack it with ncly atool extract."
+
+["atool.error.no_cat"]
+description = "Error: no cat"
+other = "atool prints no member of the format of {{.Path}}."
+
+["atool.hint.no_cat"]
+description = "Hint: no cat"
+other = "Unpack it with ncly atool extract."
+
+["atool.error.no_members"]
+description = "Error: no members"
+other = "{{.Path}} holds one compressed file, so it takes no member name."
+
+["atool.hint.no_members"]
+description = "Hint: no members"
+other = "Leave out the member name."
+
+["atool.error.no_files"]
+description = "Error: no files"
+other = "{{.Path}} holds nothing to unpack."
+
+["atool.hint.no_files"]
+description = "Hint: no files"
+other = "Read the names with ncly atool list."
+
+["atool.error.no_parent"]
+description = "Error: no parent"
+other = "{{.Path}} names a file before its folder, which cpio cannot unpack here."
+
+["atool.hint.no_parent"]
+description = "Hint: no parent"
+other = "Unpack it with cpio and its option --make-directories."
+
+["atool.error.no_cpio_member"]
+description = "Error: no cpio member"
+other = "cpio takes a single member of {{.Path}} only from the root of the archive."
+
+["atool.hint.no_cpio_member"]
+description = "Hint: no cpio member"
+other = "Leave out --member and unpack the whole archive."
+
+["atool.error.member_not_found"]
+description = "Error: member not found"
+other = "{{.Path}} holds no member {{.Detail}}."
+
+["atool.hint.member_not_found"]
+description = "Hint: member not found"
+other = "Copy the name from ncly atool list."
+
+["atool.error.not_text"]
+description = "Error: not text"
+other = "The content in {{.Path}} is not UTF-8 text."
+
+["atool.hint.not_text"]
+description = "Hint: not text"
+other = "Unpack it with ncly atool extract, and --member for one file."
+
+["atool.error.too_long"]
+description = "Error: too long"
+other = "The content in {{.Path}} is longer than 1 MB."
+
+["atool.hint.too_long"]
+description = "Hint: too long"
+other = "Unpack it with ncly atool extract, and --member for one file."
+
+["atool.error.output_exists"]
+description = "Error: output exists"
+other = "{{.Path}} already exists."
+
+["atool.hint.output_exists"]
+description = "Hint: output exists"
+other = "Choose another folder, or move the existing path away."
+
+["atool.error.output_conflict"]
+description = "Error: output conflict"
+other = "{{.Path}} appeared or changed during the run."
+
+["atool.hint.output_conflict"]
+description = "Hint: output conflict"
+other = "Read the output, then run the command again."
+
+["atool.error.folder_link"]
+description = "Error: folder link"
+other = "{{.Path}} is a link to a folder, whose content would be lost."
+
+["atool.hint.folder_link"]
+description = "Hint: folder link"
+other = "Pass the folder itself, or use a tar format for a link inside an input folder."
+
+["atool.error.broken_link"]
+description = "Error: broken link"
+other = "{{.Path}} is a link to nothing, which this format cannot hold."
+
+["atool.hint.broken_link"]
+description = "Hint: broken link"
+other = "Remove the link, or use a tar format."
+
+["atool.error.links_lost"]
+description = "Error: links lost"
+other = "{{.Path}} holds links, which the new format cannot keep."
+
+["atool.hint.links_lost"]
+description = "Hint: links lost"
+other = "Choose a tar format or cpio for the output."
+
+["atool.error.folder_in_ar"]
+description = "Error: folder in ar"
+other = "The format a holds files only, and {{.Path}} needs a folder."
+
+["atool.hint.folder_in_ar"]
+description = "Hint: folder in ar"
+other = "Choose another format, such as .tar or .zip."
+
+["atool.error.special_file"]
+description = "Error: special file"
+other = "{{.Path}} is a pipe, a socket, or a device."
+
+["atool.hint.special_file"]
+description = "Hint: special file"
+other = "Remove it from the input folders."
+
+["atool.error.odd_name"]
+description = "Error: odd name"
+other = "The name of {{.Path}} holds a backslash, a line end, or bytes that are not UTF-8."
+
+["atool.hint.odd_name"]
+description = "Hint: odd name"
+other = "Rename the file, or use a tar format."
+
+["atool.hint.input"]
+description = "Hint for an invalid request: input"
+other = "Read the arguments with ncly atool --help, and pass existing files or folders."
+
+["atool.hint.one_archive"]
+description = "Hint for an invalid request: one archive"
+other = "Unpack the archives in separate calls to choose members."
+
+["atool.hint.name"]
+description = "Hint for an invalid request: name"
+other = "Rename the file, or pass its path from another folder."
+
+["atool.hint.member"]
+description = "Hint for an invalid request: member"
+other = "Pass the exact name of a file, as ncly atool list shows it. Unpack the whole archive for a name with other characters."
+
+["atool.hint.format"]
+description = "Hint for an invalid request: format"
+other = "Pass one of tar, tar.gz, tar.bz2, tar.xz, tar.lzma, tar.lzo, tar.7z, zip, jar, 7z, cpio, a, gz, bz2, xz, lzma, or lzo."
+
+["atool.hint.level"]
+description = "Hint for an invalid request: level"
+other = "Leave out --level, or use it from 0 to 9 with a .7z output."
+
+["atool.hint.bundle"]
+description = "Hint for an invalid request: bundle"
+other = "Choose a format for several files, such as .tar.gz instead of .gz."
+
+["atool.hint.same_format"]
+description = "Hint for an invalid request: same format"
+other = "Choose another format for the output."
+
+["atool.hint.parents"]
+description = "Hint for an invalid request: parents"
+other = "Run the command from a folder above all inputs, and pass paths below it."
+
+["atool.hint.output"]
+description = "Hint for an invalid request: output"
+other = "Choose an output path in an existing folder that is none of the inputs."
+
+["atool.hint.folder"]
+description = "Hint for an invalid request: folder"
+other = "Choose a folder that exists, or whose parent folder exists."
+
+["atool.hint.archives"]
+description = "Hint for an invalid request: archives"
+other = "Pass each input once, or run the command for each one in its own folder."

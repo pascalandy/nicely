@@ -1,0 +1,108 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "037bdf1f02c77a642dbcc60a2b9a285ba85c8ec70247d10da69ea1de26774636"
+
+[[jobs]]
+id = "list"
+source = "atool"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "atool list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "extract"
+source = "atool"
+flags = ["-x"]
+class = "command"
+wave = 1
+command = "atool extract"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "extract-to"
+source = "atool"
+flags = ["-X"]
+class = "command"
+wave = 1
+command = "atool extract-to"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "create"
+source = "atool"
+flags = ["-a"]
+class = "command"
+wave = 1
+command = "atool create"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "create-each"
+source = "atool"
+flags = ["-a", "-e", "-F"]
+class = "command"
+wave = 1
+command = "atool create-each"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "cat"
+source = "atool"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "atool cat"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "diff"
+source = "atool"
+flags = ["-d"]
+class = "command"
+wave = 1
+command = "atool diff"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "repack"
+source = "atool"
+flags = ["-r"]
+class = "command"
+wave = 1
+command = "atool repack"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "repack-each"
+source = "atool"
+flags = ["-r", "-e", "-F"]
+class = "command"
+wave = 1
+command = "atool repack-each"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "show-help"
+source = "atool"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "atool"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
