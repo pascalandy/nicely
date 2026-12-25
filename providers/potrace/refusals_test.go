@@ -39,6 +39,7 @@ func TestRefusals(t *testing.T) {
 		"unused compression": {"trace", "ring.pbm", "x.svg", flags{"compression": "none"}, contract.UsageInvalid},
 		"level 3 of PDF":     {"trace", "ring.pbm", "x.pdf", flags{"compression": "level3"}, contract.UsageInvalid},
 		"curves of XFig":     {"pages", "ring.pbm", "x.fig", flags{"curve-tolerance": "1"}, contract.UsageInvalid},
+		"opaque XFig":        {"pages", "ring.pbm", "x.fig", flags{"opaque": "true"}, contract.UsageInvalid},
 		"two sizes":          {"trace", "ring.pbm", "x.svg", flags{"width": "5cm", "resolution": "90"}, contract.UsageInvalid},
 		"flat and opaque":    {"trace", "ring.pbm", "x.svg", flags{"flat": "true", "opaque": "true"}, contract.UsageInvalid},
 		"flat and group":     {"trace", "ring.pbm", "x.svg", flags{"flat": "true", "group": "true"}, contract.UsageInvalid},

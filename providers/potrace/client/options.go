@@ -40,7 +40,7 @@ var formats = map[string]format{
 	"trace gimppath": {"gimppath", true, strings.Fields(curves + "scale precision color")},
 	"pages pdf":      {"pdfpage", false, strings.Fields(curves + paint + "compression")},
 	"pages ps":       {"ps", false, strings.Fields(curves + paint + "compression")},
-	"pages xfig":     {"xfig", false, strings.Fields("resolution color fill-color opaque")},
+	"pages xfig":     {"xfig", false, strings.Fields("resolution color fill-color")},
 	"smooth pgm":     {"pgm", true, []string{"scale"}},
 }
 
