@@ -123,7 +123,7 @@ func (j *job) judge(end wrap.Ended, accept []int) (wrap.Ended, error) {
 		return end, mapFailure(end.Exit, j.clean(string(end.Stderr)))
 	}
 	for line := range strings.Lines(j.clean(string(end.Stderr))) {
-		if strings.Contains(line, "input passed through unchanged") {
+		if strings.Contains(line, "input passed through unchanged") || strings.Contains(line, "failed to render") {
 			return end, &InvalidRequestError{Detail: strings.TrimSpace(line)}
 		}
 		low := strings.ToLower(line)

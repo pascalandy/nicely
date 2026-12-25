@@ -158,3 +158,25 @@ func TestScriptsNameTheFileOfTheCaller(t *testing.T) {
 		t.Fatalf("got %q, %v", text, err)
 	}
 }
+
+// TestFailureMap checks one text of each family in sources/qsv-failures.txt, and that a rule needs its exit too.
+func TestFailureMap(t *testing.T) {
+	var request *InvalidRequestError
+	var input *InvalidInputError
+	var runtime *RuntimeError
+	for text, want := range map[string]any{
+		"No numeric values found in the --x column for the histogram.": &request,
+		"No plottable rows found (is --y numeric?).":                   &request,
+		"All 2 rows were skipped for unusable geometry":                &request,
+		"Invalid column selected.":                                     &request,
+		"Shapefile component 'in0/a.shx' not found.":                   &input,
+		"qsv had a problem and crashed.":                               &runtime,
+	} {
+		if err := mapFailure(1, text+"\n"); !errors.As(err, want) {
+			t.Errorf("%s: got %T", text, err)
+		}
+	}
+	if err := mapFailure(134, "No plottable rows found"); !errors.As(err, &runtime) {
+		t.Errorf("exit 134: got %T", err)
+	}
+}

@@ -31,10 +31,10 @@ read = "The failing runs"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: qsv exits 0 when excel does not find the sheet and reads the first one, when edit names a row out of range, and when dynfmt or calcconv name an unknown column and read the first one. It also exits 0 when calcconv writes 'ERROR:' texts in cells. The client checks each case itself and refuses it."
+statement = "Gap exit-lies: qsv exits 0 when excel does not find the sheet and reads the first one, when edit names a row out of range, and when dynfmt or calcconv name an unknown column and read the first one. It also exits 0 when calcconv writes 'ERROR:' texts in cells, and when template writes 'RENDERING ERROR' texts. The client checks each case itself and refuses it."
 source = "sources/qsv-runs.txt and sources/qsv-failures.txt"
 revision = "qsv 30.0.0"
-read = "excel --sheet nope, edit row 99, and the runs of apply dynfmt and apply calcconv"
+read = "excel --sheet nope, edit row 99, and the runs of apply dynfmt, apply calcconv, and template"
 
 [[facts]]
 kind = "sourced"
