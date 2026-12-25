@@ -2246,7 +2246,9 @@ notes = []
 kind = "cli"
 collections = ["disk"]
 evidence = "brew 40,049 (#414)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "dust"
 
 [tool.dust.install.macos]
 with = "brew"

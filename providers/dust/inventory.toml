@@ -1,0 +1,383 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "dust"
+executable = "dust"
+public_name = "dust"
+version = "1.2.8"
+
+[[sources]]
+id = "dust-help"
+kind = "help"
+revision = "1.2.8"
+location = "sources/dust-help.txt"
+sha256 = "6c88b2565f04f866df7dad7f8fa1b8c7b008eac7ee9fc4a67f9cc7cb679c1410"
+items = [
+  "measure",
+  "files",
+  "folders",
+  "count",
+  "types",
+  "times",
+  "show-help",
+  "show-version",
+  "times-accessed",
+  "times-changed",
+  "measure-number-of-lines",
+  "measure-depth",
+  "measure-apparent-size",
+  "measure-min-size",
+  "measure-filter",
+  "measure-invert-filter",
+  "measure-ignore-directory",
+  "measure-ignore-all-in-file",
+  "measure-ignore-hidden",
+  "measure-dereference-links",
+  "measure-limit-filesystem",
+  "measure-collapse",
+  "measure-mtime",
+  "measure-atime",
+  "measure-ctime",
+  "measure-files-from",
+  "measure-files0-from",
+]
+
+[[sources]]
+id = "dust-man"
+kind = "manual"
+revision = "1.2.8"
+location = "sources/dust-man.txt"
+sha256 = "9253798952b92aa815546cad0b68759fc2704ae463b06b16cadde583bf634afc"
+items = []
+
+[[sources]]
+id = "dust-readme"
+kind = "docs"
+revision = "1.2.8"
+location = "sources/dust-readme.txt"
+sha256 = "8c939f506689cf8f4e44b371b9eddcd645849a9298656621454539bd8f2a14ed"
+items = []
+
+[[jobs]]
+id = "measure"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "folders"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "types"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "times"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "measure"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = []
+target = "result"
+job = "measure"
+
+[[coverage]]
+id = "files"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["-F"]
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "folders"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["-D"]
+target = "result"
+job = "folders"
+
+[[coverage]]
+id = "count"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["-f"]
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "types"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["-t"]
+target = "result"
+job = "types"
+
+[[coverage]]
+id = "times"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["-m"]
+target = "result"
+job = "times"
+
+[[coverage]]
+id = "show-help"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "dust-help"
+kind = "operation"
+source = "dust"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "times-accessed"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["-m", "a"]
+target = "variant"
+job = "times"
+name = "time-accessed"
+assertion = "times-accessed"
+
+[[coverage]]
+id = "times-changed"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["-m", "c"]
+target = "variant"
+job = "times"
+name = "time-changed"
+assertion = "times-changed"
+
+[[coverage]]
+id = "measure-number-of-lines"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--number-of-lines"]
+target = "parameter"
+job = "measure"
+name = "number-of-lines"
+assertion = "measure-number-of-lines"
+
+[[coverage]]
+id = "measure-depth"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--depth"]
+target = "parameter"
+job = "measure"
+name = "depth"
+assertion = "measure-depth"
+
+[[coverage]]
+id = "measure-apparent-size"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--apparent-size"]
+target = "parameter"
+job = "measure"
+name = "apparent-size"
+assertion = "measure-apparent-size"
+
+[[coverage]]
+id = "measure-min-size"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--min-size"]
+target = "parameter"
+job = "measure"
+name = "min-size"
+assertion = "measure-min-size"
+
+[[coverage]]
+id = "measure-filter"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--filter"]
+target = "parameter"
+job = "measure"
+name = "filter"
+assertion = "measure-filter"
+
+[[coverage]]
+id = "measure-invert-filter"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--invert-filter"]
+target = "parameter"
+job = "measure"
+name = "invert-filter"
+assertion = "measure-invert-filter"
+
+[[coverage]]
+id = "measure-ignore-directory"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--ignore-directory"]
+target = "parameter"
+job = "measure"
+name = "ignore-directory"
+assertion = "measure-ignore-directory"
+
+[[coverage]]
+id = "measure-ignore-all-in-file"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--ignore-all-in-file"]
+target = "parameter"
+job = "measure"
+name = "ignore-all-in-file"
+assertion = "measure-ignore-all-in-file"
+
+[[coverage]]
+id = "measure-ignore-hidden"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--ignore-hidden"]
+target = "parameter"
+job = "measure"
+name = "ignore-hidden"
+assertion = "measure-ignore-hidden"
+
+[[coverage]]
+id = "measure-dereference-links"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--dereference-links"]
+target = "parameter"
+job = "measure"
+name = "dereference-links"
+assertion = "measure-dereference-links"
+
+[[coverage]]
+id = "measure-limit-filesystem"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--limit-filesystem"]
+target = "parameter"
+job = "measure"
+name = "limit-filesystem"
+assertion = "measure-limit-filesystem"
+
+[[coverage]]
+id = "measure-collapse"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--collapse"]
+target = "parameter"
+job = "measure"
+name = "collapse"
+assertion = "measure-collapse"
+
+[[coverage]]
+id = "measure-mtime"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--mtime"]
+target = "parameter"
+job = "measure"
+name = "mtime"
+assertion = "measure-mtime"
+
+[[coverage]]
+id = "measure-atime"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--atime"]
+target = "parameter"
+job = "measure"
+name = "atime"
+assertion = "measure-atime"
+
+[[coverage]]
+id = "measure-ctime"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--ctime"]
+target = "parameter"
+job = "measure"
+name = "ctime"
+assertion = "measure-ctime"
+
+[[coverage]]
+id = "measure-files-from"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--files-from"]
+target = "parameter"
+job = "measure"
+name = "files-from"
+assertion = "measure-files-from"
+
+[[coverage]]
+id = "measure-files0-from"
+source_id = "dust-help"
+kind = "flag"
+source = "dust"
+flags = ["--files0-from"]
+target = "parameter"
+job = "measure"
+name = "files0-from"
+assertion = "measure-files0-from"

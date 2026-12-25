@@ -1,0 +1,275 @@
+# English catalog for ncly dust.
+
+["dust.summary"]
+description = "One-line summary of the dust provider"
+other = "Find what takes the disk space of local folders"
+
+["dust.command.measure"]
+description = "Summary of dust measure"
+other = "Show where the disk space of a folder goes"
+
+["dust.command.files"]
+description = "Summary of dust files"
+other = "Find the largest files"
+
+["dust.command.folders"]
+description = "Summary of dust folders"
+other = "Find the largest folders"
+
+["dust.command.count"]
+description = "Summary of dust count"
+other = "Count the files of each folder"
+
+["dust.command.types"]
+description = "Summary of dust types"
+other = "Add up the disk space of each file extension"
+
+["dust.command.times"]
+description = "Summary of dust times"
+other = "Show the newest file time of each folder"
+
+["dust.arg.paths"]
+description = "Summary of the paths argument"
+other = "Folders or files to measure, or the current folder when none is given"
+
+["dust.flag.number_of_lines"]
+description = "Summary of --number-of-lines"
+other = "Most entries to report, the largest first (default 50)"
+
+["dust.flag.depth"]
+description = "Summary of --depth"
+other = "Levels to report under each measured path. Totals still count what is deeper"
+
+["dust.flag.apparent_size"]
+description = "Summary of --apparent-size"
+other = "Use the length of each file instead of the disk space that it takes"
+
+["dust.flag.min_size"]
+description = "Summary of --min-size"
+other = "Leave out entries under this size, such as 500, 30MB, or 20KiB"
+
+["dust.flag.filter"]
+description = "Summary of --filter"
+other = "Measure only paths that match this regular expression"
+
+["dust.flag.invert_filter"]
+description = "Summary of --invert-filter"
+other = "Skip paths that match this regular expression"
+
+["dust.flag.ignore_directory"]
+description = "Summary of --ignore-directory"
+other = "Skip this file or folder, relative to the measured path"
+
+["dust.flag.ignore_all_in_file"]
+description = "Summary of --ignore-all-in-file"
+other = "Skip paths that match a regular expression of this file, one per line. A blank line matches every path"
+
+["dust.flag.ignore_hidden"]
+description = "Summary of --ignore-hidden"
+other = "Skip hidden files and folders"
+
+["dust.flag.dereference_links"]
+description = "Summary of --dereference-links"
+other = "Follow symbolic links to folders and files"
+
+["dust.flag.limit_filesystem"]
+description = "Summary of --limit-filesystem"
+other = "Stay on the filesystem of the measured path"
+
+["dust.flag.collapse"]
+description = "Summary of --collapse"
+other = "Report this folder without its content, relative to the measured path"
+
+["dust.flag.mtime"]
+description = "Summary of --mtime"
+other = "Measure files modified more than (+N), less than (-N), or exactly N days ago"
+
+["dust.flag.atime"]
+description = "Summary of --atime"
+other = "Measure files read more than (+N), less than (-N), or exactly N days ago"
+
+["dust.flag.ctime"]
+description = "Summary of --ctime"
+other = "Measure files whose status changed more than (+N), less than (-N), or exactly N days ago"
+
+["dust.flag.files_from"]
+description = "Summary of --files-from"
+other = "Measure the paths of this file too, one per line"
+
+["dust.flag.files0_from"]
+description = "Summary of --files0-from"
+other = "Measure the paths of this file too, separated by NUL bytes"
+
+["dust.flag.time"]
+description = "Summary of --time"
+other = "Time to read: modified (default), accessed, or changed"
+
+["dust.text.total_size"]
+description = "Last line of a size report. Size is a formatted size, Root is the measured path"
+other = "Total: {{.Size}} in {{.Root}}"
+
+["dust.text.total_files"]
+description = "Last line of dust count. Count is a number, Root is the measured path"
+one = "Files: {{.Count}} in {{.Root}}"
+other = "Files: {{.Count}} in {{.Root}}"
+
+["dust.text.total_types"]
+description = "Last line of dust types. Size is a formatted size"
+other = "Total: {{.Size}}"
+
+["dust.text.newest"]
+description = "Last line of dust times. Time is a UTC time, Root is the measured path"
+other = "Newest: {{.Time}} in {{.Root}}"
+
+["dust.text.no_time"]
+description = "Line of dust times when no file matches"
+other = "No file matches"
+
+["dust.text.limit_reached"]
+description = "Line shown when the entry limit was reached"
+other = "The entry limit was reached. Raise --number-of-lines to see smaller entries"
+
+["dust.text.non_utf8"]
+description = "Line shown when names hold bytes that are not UTF-8. Count is a number"
+one = "Names with replaced bytes: {{.Count}}"
+other = "Names with replaced bytes: {{.Count}}"
+
+["dust.text.incomplete"]
+description = "Line before the messages about what dust could not read"
+other = "The total is incomplete, because dust could not measure everything:"
+
+["dust.error.path_not_found"]
+description = "Error for a path that does not exist"
+other = "{{.Value}} does not exist"
+
+["dust.hint.path_not_found"]
+description = "Fix for the error path_not_found"
+other = "Give the path of an existing file or folder"
+
+["dust.error.path_vanished"]
+description = "Error for a path that disappeared during the measure"
+other = "A path disappeared while dust measured it"
+
+["dust.hint.path_vanished"]
+description = "Fix for the error path_vanished"
+other = "Check that the paths still exist, then run the command again"
+
+["dust.error.permission_denied"]
+description = "Error for a path that the user cannot read"
+other = "Permission denied for {{.Value}}"
+
+["dust.hint.permission_denied"]
+description = "Fix for the error permission_denied"
+other = "Ask the owner for read access, or measure another path"
+
+["dust.error.not_measurable"]
+description = "Error for a path that is neither a file nor a folder"
+other = "{{.Value}} is not a file or a folder"
+
+["dust.hint.not_measurable"]
+description = "Fix for the error not_measurable"
+other = "Give the path of a regular file or a folder"
+
+["dust.error.not_a_file"]
+description = "Error for an option file that is not a regular file"
+other = "{{.Value}} is not a regular file"
+
+["dust.hint.not_a_file"]
+description = "Fix for the error not_a_file"
+other = "Give the path of a regular text file"
+
+["dust.error.bad_path"]
+description = "Error for an empty path or path that is not UTF-8"
+other = "dust cannot take the path {{.Value}}"
+
+["dust.hint.bad_path"]
+description = "Fix for the error bad_path"
+other = "Give a path that is not empty and is valid UTF-8, such as its parent folder"
+
+["dust.error.not_utf8"]
+description = "Error for a value that is not UTF-8"
+other = "A value is not valid UTF-8"
+
+["dust.hint.not_utf8"]
+description = "Fix for the error not_utf8"
+other = "Give each value as UTF-8 text"
+
+["dust.error.list_not_utf8"]
+description = "Error for a path list that is not UTF-8"
+other = "The list {{.Value}} is not valid UTF-8"
+
+["dust.hint.list_not_utf8"]
+description = "Fix for the error list_not_utf8"
+other = "Save the list of paths as UTF-8 text"
+
+["dust.error.list_too_large"]
+description = "Error for a path list over the size limit"
+other = "The list {{.Value}} is larger than 16 MB"
+
+["dust.hint.list_too_large"]
+description = "Fix for the error list_too_large"
+other = "Split the list, or measure a parent folder"
+
+["dust.error.empty_list"]
+description = "Error for a path list without a path"
+other = "The list {{.Value}} names no path"
+
+["dust.hint.empty_list"]
+description = "Fix for the error empty_list"
+other = "Write at least one path in the list"
+
+["dust.error.empty_value"]
+description = "Error for a flag with an empty value"
+other = "{{.Value}} has an empty value"
+
+["dust.hint.empty_value"]
+description = "Fix for the error empty_value"
+other = "Give the flag a value, or leave it out"
+
+["dust.error.number_of_lines"]
+description = "Error for an invalid --number-of-lines"
+other = "{{.Value}} is not a valid number of entries"
+
+["dust.hint.number_of_lines"]
+description = "Fix for the error number_of_lines"
+other = "Set --number-of-lines from 1 to 100000"
+
+["dust.error.depth"]
+description = "Error for an invalid --depth"
+other = "{{.Value}} is not a valid depth"
+
+["dust.hint.depth"]
+description = "Fix for the error depth"
+other = "Set --depth to 0 or more"
+
+["dust.error.days"]
+description = "Error for an invalid number of days"
+other = "{{.Value}} is not a valid number of days"
+
+["dust.hint.days"]
+description = "Fix for the error days"
+other = "Use N, +N, or -N with at most six digits, such as --mtime +30"
+
+["dust.error.size"]
+description = "Error for an invalid --min-size"
+other = "dust does not accept the value of --min-size"
+
+["dust.hint.size"]
+description = "Fix for the error size"
+other = "Use a whole number with an optional unit, such as 500, 30MB, or 20KiB"
+
+["dust.error.pattern"]
+description = "Error for an invalid regular expression"
+other = "dust does not accept a regular expression"
+
+["dust.hint.pattern"]
+description = "Fix for the error pattern"
+other = "Correct the expression in --filter, --invert-filter, or the file of --ignore-all-in-file"
+
+["dust.error.runtime"]
+description = "Error for an unexpected failure of dust"
+other = "dust failed or gave an answer that Nicely cannot read"
+
+["dust.hint.runtime"]
+description = "Fix for the error runtime"
+other = "Run ncly doctor dust, then try a smaller folder"

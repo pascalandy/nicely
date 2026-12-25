@@ -1,0 +1,111 @@
+# Intake record for dust 1.2.8.
+# Facts come from the saved help, manual, and README, and from isolated experiments on local files.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: dust 1.2.8 ships the executable dust. Arch Linux provides it via sudo pacman -S dust and macOS via brew install dust. It needs no account, key, payment, or network."
+source = "sources/dust-readme.txt and docs/tool-graph/graph.toml"
+revision = "dust 1.2.8"
+read = "the Install part, and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: dust has no subcommand. Without an operation flag it measures the disk space of a tree. -F reports only files, -D only folders, -f counts files, -t adds up each file extension, and -m gives the newest modified, accessed, or changed time. No operation writes, downloads, or contacts a server. --help and --version are upkeep."
+source = "sources/dust-help.txt"
+revision = "dust 1.2.8"
+read = "full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: number-of-lines, depth, apparent-size, min-size, filter, invert-filter, ignore-directory, ignore-all-in-file, ignore-hidden, dereference-links, limit-filesystem, collapse, mtime, atime, ctime, files-from, and files0-from, each with its own live assertion on the job measure. The other commands build their call with the same client function, and leave out the flags that dust refuses or that change nothing there."
+source = "sources/dust-help.txt and isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "option list in --help, and each operation with each option"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider does not expose --threads, --stack-size, --config, or --print-errors, and does not expose --apparent-size on the file count, where it counts each hard link. Colors, bars, --reverse, --screen-reader, --skip-total, --terminal-width, --full-paths, --no-progress, and --output-format only shape text, and the client fixes the JSON form with exact bytes. --stack-size is deprecated and ignored."
+source = "sources/dust-help.txt and sources/dust-readme.txt"
+revision = "dust 1.2.8"
+read = "option list in --help, and the Usage part"
+
+[[facts]]
+kind = "sourced"
+statement = "Config: dust reads $XDG_CONFIG_HOME/dust/config.toml, ~/.config/dust/config.toml, or ~/.dust.toml, whose keys can change each result, such as depth. The client sets HOME and XDG_CONFIG_HOME to the null device, so no config applies."
+source = "sources/dust-readme.txt and isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "the Config file part"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and stderr: a missing path or an invalid pattern exits 1 with 'No such file or directory: ' or 'Ignoring bad value for regex'. An invalid day count exits 1 with 'Invalid value for time filter: '. The command line parser exits 2, such as for --filter with --invert-filter, which the manifest refuses as a flag group."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "observed stderr and exit codes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: dust exits 0 when one of several paths is missing, when it cannot read a folder, when --min-size is invalid, and when --files-from cannot be read, in which case it measures the current folder. The client checks each path, each listed path, and each option file first, refuses an invalid size from its message, and reports each other known message with complete = false. An unknown message is RUNTIME."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "observed stderr and exit codes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: --output-json with --output-format b gives exact bytes as text such as 4096B, and a plain number for a file count. The client accepts only those two forms. dust replaces bytes that are not UTF-8 in a name, and the client counts such names."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "the JSON of each operation"
+
+[[facts]]
+kind = "sourced"
+statement = "Folders: --only-dir still shows the files that sit directly under a measured folder in some trees, and symbolic links. The client drops each entry that is not a folder on disk."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "dust -D on a folder without subfolders"
+
+[[facts]]
+kind = "sourced"
+statement = "Times: --filetime with the unit b gives the seconds since 1970. dust drops the sign of a time before 1970, so 1960 reads as 1980, and the answer cannot tell. A folder without a matching file gives 0, and the client leaves its time out."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "dust -m m on files dated 1960 and 2150"
+
+[[facts]]
+kind = "sourced"
+statement = "Blocking input: dust waits without end on a named pipe given to --ignore-all-in-file. The client accepts only regular files there."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "dust -I on a named pipe"
+
+[[experiments]]
+command = "dust -j nope a"
+result = "exit 0; stderr: No such file or directory: nope; the JSON holds only a"
+
+[[experiments]]
+command = "dust -j --files-from missing"
+result = "exit 0; stderr: Failed to read file; the JSON holds the current folder"
+
+[[experiments]]
+command = "dust -j --min-size foo"
+result = "exit 0; stderr: Ignoring invalid min-size: foo"
+
+[[experiments]]
+command = "dust -j --print-errors, with a folder of mode 000"
+result = "exit 0; stderr: Did not have permissions for directories: ./b"
+
+[[experiments]]
+command = "dust -j -e '['"
+result = "exit 1; stderr: Ignoring bad value for regex Syntax("
+
+[[experiments]]
+command = "dust -j -M x"
+result = "exit 1; stderr: Invalid value for time filter: \"x\""
+
+[[experiments]]
+command = "dust -j -L on a tree with a broken link"
+result = "exit 0; stderr: No such file or directory: ./dang"
+
+[[experiments]]
+command = "dust -j -t -n 1"
+result = "exit 0; the types over the limit are added up in the row (others)"

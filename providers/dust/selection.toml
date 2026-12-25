@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "0b753f1e7f807dfc5ec1c796f11700f41941dbd563bffc64da0b5c97311879d8"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["measure", "files", "folders", "count", "types", "times"]

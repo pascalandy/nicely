@@ -1,0 +1,267 @@
+format_version = 1
+contract_version = 1
+domain = "dust"
+
+[programs.dust]
+version = "1.2.8"
+install = { brew = ["brew", "install", "dust"], pacman = ["sudo", "pacman", "-S", "dust"] }
+
+[[errors]]
+code = "DUST_PATH_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "DUST_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "DUST_INVALID_PATTERN"
+exit = 2
+
+[[commands]]
+path = "dust"
+summary = "dust.summary"
+examples = ["ncly dust measure Downloads", "ncly dust files --min-size 100MB", "ncly dust types src --json"]
+
+[[commands]]
+path = "dust measure"
+summary = "dust.command.measure"
+examples = ["ncly dust measure", "ncly dust measure Downloads --depth 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "depth", value = "levels", type = "integer", summary = "dust.flag.depth" },
+  { name = "apparent-size", summary = "dust.flag.apparent_size" },
+  { name = "min-size", value = "size", summary = "dust.flag.min_size" },
+  { name = "filter", value = "regex", variadic = true, summary = "dust.flag.filter" },
+  { name = "invert-filter", value = "regex", variadic = true, summary = "dust.flag.invert_filter" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "collapse", value = "folder", variadic = true, summary = "dust.flag.collapse" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }, { flags = ["filter", "invert-filter"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "root", "total_bytes", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["path", "depth", "size_bytes"], properties = { path = { type = "string" }, depth = { type = "integer", minimum = 0 }, size_bytes = { type = "integer", minimum = 0 } } } }
+root = { type = "string" }
+total_bytes = { type = "integer", minimum = 0 }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "dust files"
+summary = "dust.command.files"
+examples = ["ncly dust files Downloads", "ncly dust files --min-size 100MB --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "apparent-size", summary = "dust.flag.apparent_size" },
+  { name = "min-size", value = "size", summary = "dust.flag.min_size" },
+  { name = "filter", value = "regex", variadic = true, summary = "dust.flag.filter" },
+  { name = "invert-filter", value = "regex", variadic = true, summary = "dust.flag.invert_filter" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }, { flags = ["filter", "invert-filter"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "root", "total_bytes", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["path", "depth", "size_bytes"], properties = { path = { type = "string" }, depth = { type = "integer", minimum = 0 }, size_bytes = { type = "integer", minimum = 0 } } } }
+root = { type = "string" }
+total_bytes = { type = "integer", minimum = 0 }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "dust folders"
+summary = "dust.command.folders"
+examples = ["ncly dust folders src", "ncly dust folders --depth 2 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "depth", value = "levels", type = "integer", summary = "dust.flag.depth" },
+  { name = "apparent-size", summary = "dust.flag.apparent_size" },
+  { name = "min-size", value = "size", summary = "dust.flag.min_size" },
+  { name = "filter", value = "regex", variadic = true, summary = "dust.flag.filter" },
+  { name = "invert-filter", value = "regex", variadic = true, summary = "dust.flag.invert_filter" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "collapse", value = "folder", variadic = true, summary = "dust.flag.collapse" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }, { flags = ["filter", "invert-filter"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "root", "total_bytes", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["path", "depth", "size_bytes"], properties = { path = { type = "string" }, depth = { type = "integer", minimum = 0 }, size_bytes = { type = "integer", minimum = 0 } } } }
+root = { type = "string" }
+total_bytes = { type = "integer", minimum = 0 }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "dust count"
+summary = "dust.command.count"
+examples = ["ncly dust count", "ncly dust count src --depth 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "depth", value = "levels", type = "integer", summary = "dust.flag.depth" },
+  { name = "filter", value = "regex", variadic = true, summary = "dust.flag.filter" },
+  { name = "invert-filter", value = "regex", variadic = true, summary = "dust.flag.invert_filter" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "collapse", value = "folder", variadic = true, summary = "dust.flag.collapse" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }, { flags = ["filter", "invert-filter"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "root", "total_files", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["path", "depth", "files"], properties = { path = { type = "string" }, depth = { type = "integer", minimum = 0 }, files = { type = "integer", minimum = 0 } } } }
+root = { type = "string" }
+total_files = { type = "integer", minimum = 0 }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "dust types"
+summary = "dust.command.types"
+examples = ["ncly dust types", "ncly dust types src --apparent-size --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "apparent-size", summary = "dust.flag.apparent_size" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "total_bytes", "others_bytes", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["type", "size_bytes"], properties = { type = { type = "string" }, size_bytes = { type = "integer", minimum = 0 } } } }
+total_bytes = { type = "integer", minimum = 0 }
+others_bytes = { type = "integer", minimum = 0 }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "dust times"
+summary = "dust.command.times"
+examples = ["ncly dust times", "ncly dust times src --time accessed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dust"] }
+args = [{ name = "paths", variadic = true, summary = "dust.arg.paths" }]
+flags = [
+  { name = "time", value = "kind", values = ["modified", "accessed", "changed"], default = "modified", summary = "dust.flag.time" },
+  { name = "number-of-lines", value = "count", type = "integer", default = 50, summary = "dust.flag.number_of_lines" },
+  { name = "depth", value = "levels", type = "integer", summary = "dust.flag.depth" },
+  { name = "filter", value = "regex", variadic = true, summary = "dust.flag.filter" },
+  { name = "invert-filter", value = "regex", variadic = true, summary = "dust.flag.invert_filter" },
+  { name = "ignore-directory", value = "path", variadic = true, summary = "dust.flag.ignore_directory" },
+  { name = "ignore-all-in-file", value = "file", summary = "dust.flag.ignore_all_in_file" },
+  { name = "ignore-hidden", summary = "dust.flag.ignore_hidden" },
+  { name = "dereference-links", summary = "dust.flag.dereference_links" },
+  { name = "limit-filesystem", summary = "dust.flag.limit_filesystem" },
+  { name = "collapse", value = "folder", variadic = true, summary = "dust.flag.collapse" },
+  { name = "mtime", value = "days", summary = "dust.flag.mtime" },
+  { name = "atime", value = "days", summary = "dust.flag.atime" },
+  { name = "ctime", value = "days", summary = "dust.flag.ctime" },
+  { name = "files-from", value = "file", summary = "dust.flag.files_from" },
+  { name = "files0-from", value = "file", summary = "dust.flag.files0_from" },
+]
+flag_groups = [{ flags = ["files-from", "files0-from"], max = 1 }, { flags = ["filter", "invert-filter"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "root", "count", "limit_reached", "non_utf8", "complete", "problems"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["path", "depth"], properties = { path = { type = "string" }, depth = { type = "integer", minimum = 0 }, newest = { type = "string" } } } }
+root = { type = "string" }
+newest = { type = "string" }
+newest_age_days = { type = "integer" }
+count = { type = "integer", minimum = 0 }
+limit_reached = { type = "boolean" }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+problems = { type = "array", items = { type = "string" } }
