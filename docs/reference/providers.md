@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all forty-four external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all forty-five external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -48,6 +48,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `qrencode` | external | `qrencode` | none | none | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes | Distilled; verified with `just distill verify` |
 | `rsgain` | external | `rsgain` | none | none | Measure the loudness of music, and write or remove ReplayGain tags | Distilled; verified with `just distill verify` |
 | `sevenzip` | external | `7z` | none | none | Read, create, change, and check archives with 7-Zip, such as 7z, zip, rar, tar, and iso | Distilled; verified with `just distill verify` |
+| `songsee` | external | `songsee` | none | none | Draw WAV and MP3 audio as spectrograms and eight other views | Distilled; verified with `just distill verify` |
 | `sqlite` | external | `sqlite3` | none | none | Query, change, export, import, copy, repair, and inspect SQLite databases and archives | Distilled; verified with `just distill verify` |
 | `skill` | bundled | none | none | none | Find, view, and check the skills that teach agents | Established ([spec](../../providers/skill/spec.md)) |
 | `subliminal` | external | `subliminal` | `ffprobe`, `mkvmerge` | none | Download subtitles for videos and manage the subliminal cache | Distilled; live proof in [W27B](../../plan/waves/W27B-provider-distillation.md) |
