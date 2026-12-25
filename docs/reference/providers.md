@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all forty-two external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all forty-three external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `autoeditor` | external | `auto-editor` | `yt-dlp` | `autoeditor` (optional) | Cut silence or motion, export timelines, inspect media, and transcribe with Whisper | Distilled; live proof in [W27B](../../plan/waves/W27B-provider-distillation.md) |
 | `avifenc` | external | `avifenc`, `avifdec` | none | none | Encode local JPEG, PNG, and Y4M images to AVIF as a still, grid, progressive, or layered image | Distilled; verified with `just distill verify` |
 | `cjxl` | external | `cjxl`, `djxl` | none | none | Encode local images to JPEG XL, transcode a JPEG losslessly, and benchmark an encode | Distilled; verified with `just distill verify` |
+| `ddrescue` | external | `ddrescue` | none | none | Rescue data from damaged regular files, and map, resume, or fill the copy | Distilled; verified with `just distill verify` |
 | `duckdb` | external | `duckdb` | none | none | Query data files and DuckDB databases, and change, load, dump, and export them | Distilled; verified with `just distill verify` |
 | `duf` | external | `duf` | none | none | Show the space and inodes of mounted filesystems, and list mounts with their options | Distilled; verified with `just distill verify` |
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
@@ -69,7 +70,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the forty distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the forty-one distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](../tool-graph/README.md).
 
 ## Standalone providers outside Nicely
