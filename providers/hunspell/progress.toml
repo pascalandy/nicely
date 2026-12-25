@@ -10,8 +10,10 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "hunspell check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:30"
 
 [[jobs]]
 id = "list-misspelled"
@@ -20,8 +22,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "hunspell list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:33"
 
 [[jobs]]
 id = "list-accepted"
@@ -30,8 +34,10 @@ flags = ["-G"]
 class = "command"
 wave = 1
 command = "hunspell accepted"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:54"
 
 [[jobs]]
 id = "list-lines"
@@ -40,8 +46,10 @@ flags = ["-L"]
 class = "command"
 wave = 1
 command = "hunspell lines"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:55"
 
 [[jobs]]
 id = "check-entries"
@@ -50,8 +58,10 @@ flags = ["-w"]
 class = "command"
 wave = 1
 command = "hunspell entries"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:57"
 
 [[jobs]]
 id = "locate"
@@ -60,8 +70,10 @@ flags = ["-u3"]
 class = "command"
 wave = 1
 command = "hunspell locate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:59"
 
 [[jobs]]
 id = "fix"
@@ -70,8 +82,10 @@ flags = ["-U"]
 class = "command"
 wave = 1
 command = "hunspell fix"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:60"
 
 [[jobs]]
 id = "sed-script"
@@ -80,8 +94,10 @@ flags = ["-u2"]
 class = "command"
 wave = 1
 command = "hunspell sed-script"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:64"
 
 [[jobs]]
 id = "stem"
@@ -90,8 +106,10 @@ flags = ["-s"]
 class = "command"
 wave = 1
 command = "hunspell stem"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:65"
 
 [[jobs]]
 id = "analyze"
@@ -100,8 +118,10 @@ flags = ["-m"]
 class = "command"
 wave = 1
 command = "hunspell analyze"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:66"
 
 [[jobs]]
 id = "suffixes"
@@ -110,8 +130,10 @@ flags = ["-S"]
 class = "command"
 wave = 1
 command = "hunspell suffixes"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:67"
 
 [[jobs]]
 id = "trace"
@@ -120,8 +142,10 @@ flags = ["--trace"]
 class = "command"
 wave = 1
 command = "hunspell trace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:69"
 
 [[jobs]]
 id = "dictionaries"
@@ -130,8 +154,10 @@ flags = ["-D"]
 class = "command"
 wave = 1
 command = "hunspell dictionaries"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:70"
 
 [[jobs]]
 id = "learn"
@@ -140,8 +166,10 @@ flags = ["-a", "-p"]
 class = "command"
 wave = 1
 command = "hunspell learn"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.7.6"
+evidence = "providers/hunspell/live.json:72"
 
 [[jobs]]
 id = "interactive-editor"
