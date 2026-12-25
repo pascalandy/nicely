@@ -45,6 +45,9 @@ func TestToolRefusals(t *testing.T) {
 	}{
 		"color":     {drawing + `{ echo 'gm convert: Unrecognized color (x).' >&2; exit 1; }`, usage},
 		"crop":      {drawing + `{ echo 'gm convert: geometry does not contain image (unable to crop image).' >&2; exit 1; }`, usage},
+		"crop side": {drawing + `{ echo 'gm convert: geometry dimensions are zero (unable to crop image).' >&2; exit 1; }`, usage},
+		"no pixel":  {drawing + `{ echo 'gm convert: unable to resize image (Non-zero width and height required).' >&2; exit 1; }`, usage},
+		"one image": {drawing + `echo 'gm convert: Image sequence is required (unable to average image).' >&2`, usage},
 		"radius":    {drawing + `echo 'gm convert: Unable to sharpen image (image smaller than radius).' >&2`, usage},
 		"unknown":   {drawing + `{ echo 'gm convert: Out of luck.' >&2; exit 1; }`, failed},
 		"warning":   {drawing + `echo 'gm convert: Something odd.' >&2`, failed},
@@ -73,11 +76,13 @@ func TestToolRefusals(t *testing.T) {
 	}
 }
 
-func TestProfileWarning(t *testing.T) {
-	tool(t, `echo 'gm convert: iCCP: too short (x).' >&2`)
-	inputs(t)
-	if v, _ := run(t, newCall(t, "convert", nil, "a.pgm", "x.png")); v.Exit != 0 {
-		t.Errorf("%+v", v)
+func TestHarmlessWarning(t *testing.T) {
+	for _, text := range []string{"iCCP: too short (x).", "Invalid background palette index (x)."} {
+		tool(t, `echo 'gm convert: `+text+`' >&2`)
+		inputs(t)
+		if v, _ := run(t, newCall(t, "convert", nil, "a.pgm", "x.png")); v.Exit != 0 {
+			t.Errorf("%s: %+v", text, v)
+		}
 	}
 }
 

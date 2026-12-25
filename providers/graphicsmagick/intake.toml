@@ -106,6 +106,34 @@ revision = "GraphicsMagick 1.3.49"
 read = "every run"
 
 [[facts]]
+kind = "sourced"
+statement = "conjure writes the path of its script into the attribute filename, and a PNG file keeps it. The client removes the attribute from each result."
+source = "sources/gm-review-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "mogrify -format cuts the whole path at its last dot. A copy without an extension in a folder with a dot gets a result outside that folder. So each private copy has an extension."
+source = "sources/gm-review-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "gm negates, averages, and compares the ink values of a CMYK image as if they were RGB colors, with exit 0. The client turns each CMYK image into RGB first, and drops its ink profile."
+source = "sources/gm-review-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "More refusals of a value: geometry dimensions are zero, Non-zero width and height required, and Image sequence is required. Invalid background palette index is harmless: the PNG file is whole."
+source = "sources/gm-review-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope of the options: the provider exposes the options that the inventory lists. It leaves out the drawing and text options (such as -draw, -font, and -label), the effects (such as -charcoal, -swirl, and -wave), the color science options, and the debug and resource options. Several of them read other files or start other programs."
 

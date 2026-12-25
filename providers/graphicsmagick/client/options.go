@@ -23,7 +23,7 @@ const (
 )
 
 var (
-	resizeForm = regexp.MustCompile(`^([0-9]+)?(?:x([0-9]+))?[!<>]?$|^([0-9]+)(?:x([0-9]+))?%$`)
+	resizeForm = regexp.MustCompile(`^([0-9]+)?(?:x([0-9]*))?[!<>]?$|^([0-9]+)(?:x([0-9]+))?%$`)
 	boxForm    = regexp.MustCompile(`^([0-9]+)x([0-9]+)$`)
 	areaForm   = regexp.MustCompile(`^([0-9]+)x([0-9]+)(?:[+-]([0-9]+)[+-]([0-9]+))?$`)
 	offsetForm = regexp.MustCompile(`^[+-]([0-9]+)[+-]([0-9]+)$`)

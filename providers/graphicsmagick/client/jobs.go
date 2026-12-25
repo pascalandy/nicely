@@ -246,7 +246,7 @@ func mogrify(r Request) (job, error) {
 		}
 		for i, p := range list {
 			// gm names each result after its source, with the new extension.
-			files[i].ref = strings.TrimSuffix(p.path, ".miff") + ".miff"
+			files[i].ref = strings.TrimSuffix(p.path, filepath.Ext(p.path)) + ".miff"
 		}
 		_, err = s.gm(append(append([]string{"mogrify", "-format", "miff"}, pixels...), arguments(list)...)...)
 		return err

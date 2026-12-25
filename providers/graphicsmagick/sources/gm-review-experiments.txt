@@ -1,0 +1,70 @@
+Runs of GraphicsMagick 1.3.49 in a scratch folder. g.pgm is 4x2, red.ppm is 2x1 and red, ink.tiff is the same picture as CMYK, clear.miff is 40x30 with a red square on a transparent ground, and a.b/g is a copy of g.pgm.
+
+$ gm conjure script.msl
+[exit 0]
+
+$ gm convert MIFF:c.miff PNG:c.png
+[exit 0]
+
+$ gm identify -verbose PNG:c.png | grep -i filename
+  Filename: script.msl
+[exit 0]
+
+$ gm convert MIFF:c.miff +set filename PNG:d.png
+[exit 0]
+
+$ gm identify -verbose PNG:d.png | grep -i filename
+[exit 1]
+
+$ gm mogrify -format miff -flip PNM:a.b/g
+[exit 0]
+
+$ ls a.miff a.b
+a.miff
+
+a.b:
+g
+
+$ gm convert PNM:g.pgm -crop 1x1-1-1 MIFF:x.miff
+gm convert: geometry dimensions are zero (unable to crop image).
+[exit 1]
+
+$ gm convert PNM:g.pgm -resize '1%' MIFF:x.miff
+gm convert: unable to resize image (Non-zero width and height required).
+[exit 1]
+
+$ gm convert PNM:g.pgm -average MIFF:x.miff
+gm convert: Image sequence is required (unable to average image).
+[exit 0]
+
+$ gm convert MIFF:clear.miff -colors 1 MIFF:one.miff
+[exit 0]
+
+$ gm convert MIFF:one.miff PNG:x.png
+gm convert: Invalid background palette index (x.png).
+[exit 0]
+
+$ gm identify -format '%wx%h %k' PNG:x.png
+40x30 1
+[exit 0]
+
+$ gm identify -format '%r\n' TIFF:ink.tiff
+ColorSeparation
+
+[exit 0]
+
+$ gm convert TIFF:ink.tiff -negate -depth 8 PNM:n.ppm
+[exit 0]
+
+$ gm convert PNM:n.ppm txt:-
+0,0: (  0,  0,  0) #000000
+1,0: (  0,  0,  0) #000000
+[exit 0]
+
+$ gm convert TIFF:ink.tiff -colorspace RGB -negate -depth 8 PNM:n.ppm
+[exit 0]
+
+$ gm convert PNM:n.ppm txt:-
+0,0: (  0,255,255) #00FFFF
+1,0: (  0,255,255) #00FFFF
+[exit 0]

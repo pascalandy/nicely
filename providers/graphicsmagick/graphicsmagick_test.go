@@ -16,7 +16,7 @@ import (
 
 // fake writes a fixed text for each image, and describes each image from its first line.
 // A line "P2 wide" gives another size, and "P2 cut" a warning with exit 0, as the real gm does for a cut JPEG file.
-// It logs its arguments, with the private folder as @. EXTRA can act before the answer.
+// As the real one, mogrify cuts a path at its last dot. The fake logs its arguments, with the private folder as @. EXTRA can act before the answer.
 const fake = `#!/bin/sh
 if [ "$1" = -version ]; then echo 'GraphicsMagick 1.3.49 2026-10-08 Q16'; exit 0; fi
 [ "$LC_ALL$MAGICK_LIMIT_WIDTH" = C ] || exit 9
@@ -30,8 +30,8 @@ case $verb in
 identify)
   read -r first < "${last#*:}"; width=4; type=${last%%:*}
   case "$first" in *wide*) width=8;; *cut*) echo 'gm identify: Premature end of JPEG file (x).' >&2;; esac
-  row="$type|$width|2|8|8|false|75|$SIG"; echo "$row"; case "$type$first" in GIF*|*two*) echo "$row";; esac; echo;;
-mogrify) for arg; do case "$arg" in P??:*) draw "MIFF:${arg#*:}.miff";; esac; done;;
+  row="$type|$width|2|8|8|false|75|$SIG|$KIND"; echo "$row"; case "$type$first" in GIF*|*two*) echo "$row";; esac; echo;;
+mogrify) for arg; do case "$arg" in P??:*) path=${arg#*:}; draw "MIFF:${path%.*}.miff";; esac; done;;
 batch|conjure)
   while read -r text; do case "$text" in *MIFF:*) text=${text##*MIFF:}; text=${text%%[\"\']*}; draw "MIFF:$text";; esac; done < "$last";;
 compare) case "$line" in *-file*) draw "$last";; *) printf '     Red: 0.5000000000    1.0\n   Total: 0.2500000000    1.0\n';; esac;;
@@ -61,6 +61,7 @@ func tool(t *testing.T, extra string) string {
 	t.Setenv("DATA", data)
 	t.Setenv("LOG", log)
 	t.Setenv("SIG", signature)
+	t.Setenv("KIND", "TrueColor")
 	t.Setenv("MAGICK_LIMIT_WIDTH", "1")
 	return log
 }

@@ -21,7 +21,13 @@
   "used.txt": "Y29udmVydCBnLnBnbSAtZmxvcCBvbGQucGdtCg==",
   "poster.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxyZXNpemUgZ2VvbWV0cnk9IjJ4MSEiLz48d3JpdGUgZmlsZW5hbWU9InNtYWxsLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPgo=",
   "bad.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxib2d1cy8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT4K",
-  "used.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjx3cml0ZSBmaWxlbmFtZT0ib2xkLnBnbSIvPjwvaW1hZ2U+Cg=="
+  "used.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjx3cml0ZSBmaWxlbmFtZT0ib2xkLnBnbSIvPjwvaW1hZ2U+Cg==",
+  "red.ppm": "UDYKMiAxCjI1NQr/AAD/AAA=",
+  "ink.tiff": "SUkqABAAAAAA//8AAP//AA8AAAEDAAEAAAACAAAAAQEDAAEAAAABAAAAAgEDAAQAAADKAAAAAwEDAAEAAAABAAAABgEDAAEAAAAFAAAADQECAAkAAADaAAAAEQEEAAEAAAAIAAAAFQEDAAEAAAAEAAAAFgEDAAEAAAABAAAAFwEEAAEAAAAIAAAAHAEDAAEAAAABAAAAKQEDAAIAAAAAAAEAMQECAEQAAADkAAAATAEDAAEAAAABAAAAUwEDAAQAAADSAAAAAAAAAAgACAAIAAgAAQABAAEAAQBpbmsudGlmZgAAR3JhcGhpY3NNYWdpY2sgMS4zLjQ5IDIwMjYtMTAtMDggUTE2IGh0dHA6Ly93d3cuR3JhcGhpY3NNYWdpY2sub3JnLwA=",
+  "png.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wbmciLz48L2ltYWdlPgo=",
+  "both.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJmaXJzdC5wZ20iLz48L2ltYWdlPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iay5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT48L2dyb3VwPgo=",
+  "late.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48d3JpdGUgZmlsZW5hbWU9ImZpcnN0LnBnbSIvPjwvaW1hZ2U+PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxjcm9wIGdlb21ldHJ5PSIyeDIrNTArNTAiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPjwvZ3JvdXA+Cg==",
+  "late.txt": "Y29udmVydCBnLnBnbSAtZmxvcCBmaXJzdC5wZ20KY29udmVydCBnLnBnbSAtY3JvcCAyeDIrNTArNTAgb3V0LnBnbQo="
  },
  "Cases": [
   {
@@ -4979,6 +4985,227 @@
       "Exit": 0,
       "Fields": {
        "count": 196
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-png",
+     "Args": [
+      "conjure",
+      "png.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "lossless": true
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-group",
+     "Args": [
+      "conjure",
+      "both.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2
+      },
+      "Files": {
+       "first.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       },
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-late",
+     "Args": [
+      "conjure",
+      "late.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "first.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "batch",
+     "ID": "batch-late",
+     "Args": [
+      "batch",
+      "late.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "first.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-late-dry-run",
+     "Args": [
+      "conjure",
+      "late.msl",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "first.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "batch",
+     "ID": "batch-late-dry-run",
+     "Args": [
+      "batch",
+      "late.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "first.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-print-negate",
+     "Args": [
+      "convert",
+      "ink.tiff",
+      "out.ppm",
+      "--negate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a3235350a00ffff00ffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-print",
+     "Args": [
+      "compare",
+      "ink.tiff",
+      "red.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "identical": true
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-resize-width",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--resize",
+      "2x",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350a77b9"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-resize-nothing",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--resize",
+      "1%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
       }
      }
     }

@@ -21,6 +21,10 @@ GraphicsMagick is free and local. It needs no account or key. Version 1.3.49 or 
 - The flags of `convert` and `mogrify` apply in a fixed order, which `ncly describe graphicsmagick convert --json` shows. For another order, use a batch script
 - An existing output needs `--force`, so run `--dry-run` first. It makes and checks every image, but saves nothing
 - The images are PNG, JPEG, GIF, TIFF, BMP, WebP, PBM, PGM, and PPM. For HEIC and AVIF use `ncly libheif`, for SVG `ncly librsvg`, and for PDF `ncly ghostscript`
+- For a photo, add `--auto-orient`. Only a JPEG file keeps the orientation tag, so another format shows the photo on its side
+- `--strip` removes the camera data and the location of a photo. Without it, most formats keep them
+- JPEG, PBM, PGM, and PPM have no transparency, and clear parts turn dark. For a white ground, add `--background white` and `--extent` with the size of the image
+- A CMYK image comes out in RGB. An animated WebP file, and an image that `gm` warns about, give `GRAPHICSMAGICK_IMAGE_INVALID`
 - `lossless` tells whether the file holds the exact pixels of the result. It is false for a JPEG file, and for a format that drops the transparency or the colors
 
 ## Scripts

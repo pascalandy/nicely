@@ -63,16 +63,19 @@ func invalid(hint, format string, args ...any) error {
 var stderrRules = []struct{ text, hint string }{
 	{"Unrecognized color (", "color"},
 	{"geometry does not contain image", "crop"},
+	{"geometry dimensions are zero", "crop"},
+	{"Non-zero width and height required", "resize"},
+	{"Image sequence is required", "several"},
 	{"image smaller than radius", "radius"},
 	{"image widths or heights differ", "sizes"},
 }
 
-// profileWarning is the one text that gm prints for a whole image: libpng ignores a damaged color profile.
-var profileWarning = regexp.MustCompile(`(?m)^(\S*gm )?[a-z ]+: iCCP: [^\n]*\n?`)
+// harmless holds the texts that gm prints for a whole image: libpng ignores a damaged color profile, or a wrong background color.
+var harmless = regexp.MustCompile(`(?m)^(\S*gm )?[a-z ]+: (iCCP: |Invalid background palette index )[^\n]*\n?`)
 
 // complaints gives what gm printed about a failure.
 func complaints(stderr []byte) string {
-	return strings.TrimSpace(profileWarning.ReplaceAllString(string(stderr), ""))
+	return strings.TrimSpace(harmless.ReplaceAllString(string(stderr), ""))
 }
 
 func mapStderr(stderr string) error {

@@ -8,7 +8,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path/filepath"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -150,7 +149,8 @@ func (s *session) finish(f *File) error {
 		return invalid("frames", "the result has %d frames", len(want.frames))
 	}
 	f.private = s.path("")
-	args := append([]string{"convert", want.arg}, f.encode...)
+	// gm conjure puts the path of its private script into this attribute, and a PNG file would keep it.
+	args := append([]string{"convert", want.arg, "+set", "filename"}, f.encode...)
 	if _, err := s.gm(append(args, f.format+":"+f.private)...); err != nil {
 		return err
 	}
@@ -158,6 +158,13 @@ func (s *session) finish(f *File) error {
 		if err := hideName(f.private); err != nil {
 			return err
 		}
+	}
+	data, err := os.ReadFile(f.private)
+	if err != nil {
+		return err
+	}
+	if bytes.Contains(data, []byte(s.dir)) {
+		return drift("a private path in the file")
 	}
 	got, err := s.probe(f.format, f.private)
 	if err != nil {
@@ -197,20 +204,20 @@ func (f *File) readTiming() error {
 	return nil
 }
 
+// unchanged reports whether a file to replace is still the one that the caller allowed to replace.
+func (f *File) unchanged() bool {
+	if f.was == nil {
+		return true
+	}
+	now, err := os.Lstat(f.Path)
+	return err == nil && os.SameFile(f.was, now) && f.was.Mode() == now.Mode() && f.was.Size() == now.Size() && f.was.ModTime().Equal(now.ModTime())
+}
+
 // publish copies the checked file to its path. The copy must equal the checked bytes.
 func (f *File) publish() error {
-	if f.was != nil {
-		now, err := os.Lstat(f.Path)
-		if err != nil || !os.SameFile(f.was, now) || f.was.Mode() != now.Mode() || f.was.Size() != now.Size() || !f.was.ModTime().Equal(now.ModTime()) {
-			return &ConflictError{f.Path}
-		}
-	}
 	data, err := os.ReadFile(f.private)
 	if err != nil {
 		return err
-	}
-	if bytes.Contains(data, []byte(filepath.Dir(f.private))) {
-		return drift("a private path in the file")
 	}
 	_, err = platform.FileOutput{Path: f.Path, Replace: f.Replaces}.Publish(
 		func(stage string) error { return os.WriteFile(stage, data, 0o600) },
@@ -218,6 +225,10 @@ func (f *File) publish() error {
 			copied, err := io.ReadAll(r)
 			if err == nil && !bytes.Equal(copied, data) {
 				err = io.ErrUnexpectedEOF
+			}
+			// This is the last step before the replacement, so another program has the least time to write between them.
+			if err == nil && !f.unchanged() {
+				err = platform.ErrOutputChanged
 			}
 			return err
 		})

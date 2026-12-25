@@ -21,20 +21,20 @@ func TestArguments(t *testing.T) {
 		args  []string
 		want  string
 	}{
-		{"convert", flags{"resize": "50%", "flip": "true", "quality": "80"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2 -resize 50% -flip MIFF:@/f1.miff"},
-		{"convert", flags{"flip": "false", "crop": "2x1+1+0"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2 -crop 2x1+1+0 +repage MIFF:@/f1.miff"},
-		{"convert", flags{"quality": "80", "strip": "true"}, []string{"a.pgm", "x.png"}, "convert MIFF:@/f1.miff -quality 80 PNG:@/f3"},
+		{"convert", flags{"resize": "50%", "flip": "true", "quality": "80"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2.in -resize 50% -flip MIFF:@/f1.miff"},
+		{"convert", flags{"flip": "false", "crop": "2x1+1+0"}, []string{"a.pgm", "x.png"}, "convert PNM:@/f2.in -crop 2x1+1+0 +repage MIFF:@/f1.miff"},
+		{"convert", flags{"quality": "80", "strip": "true"}, []string{"a.pgm", "x.png"}, "convert MIFF:@/f1.miff +set filename -quality 80 PNG:@/f3"},
 		{"convert", flags{"frame": "1"}, []string{"two.gif", "x.png"}, "convert MIFF:@/f3.miff[1] MIFF:@/f1.miff"},
-		{"combine", flags{"mode": "row"}, []string{"x.png", "a.pgm", "b.pgm"}, "convert PNM:@/f2 PNM:@/f3 +append MIFF:@/f1.miff"},
-		{"combine", flags{"mode": "morph", "steps": "2", "delay": "5", "loop": "0"}, []string{"x.gif", "a.pgm", "b.pgm"}, "convert -delay 5 -loop 0 PNM:@/f2 PNM:@/f3 -morph 2 MIFF:@/f1.miff"},
-		{"difference", flags{"highlight-color": "red"}, []string{"a.pgm", "b.pgm", "x.png"}, "compare -highlight-color red PNM:@/f2 PNM:@/f3 -file MIFF:@/f1.miff"},
-		{"composite", flags{"offset": "+1-2", "mask": "b.pgm"}, []string{"wide.pgm", "a.pgm", "x.png"}, "composite -geometry +1-2 PNM:@/f2 PNM:@/f3 PNM:@/f4 MIFF:@/f1.miff"},
-		{"montage", flags{"tile": "2x1", "arrangement": "Concatenate"}, []string{"x.png", "a.pgm", "b.pgm"}, "montage -font @/f4.bdf +label -tile 2x1 -mode Concatenate PNM:@/f2 PNM:@/f3 MIFF:@/f1.miff"},
-		{"mogrify", flags{"output-dir": ".", "format": "png", "negate": "true"}, []string{"a.pgm", "b.pgm"}, "mogrify -format miff -negate PNM:@/f3 PNM:@/f4"},
+		{"combine", flags{"mode": "row"}, []string{"x.png", "a.pgm", "b.pgm"}, "convert PNM:@/f2.in PNM:@/f3.in +append MIFF:@/f1.miff"},
+		{"combine", flags{"mode": "morph", "steps": "2", "delay": "5", "loop": "0"}, []string{"x.gif", "a.pgm", "b.pgm"}, "convert -delay 5 -loop 0 PNM:@/f2.in PNM:@/f3.in -morph 2 MIFF:@/f1.miff"},
+		{"difference", flags{"highlight-color": "red"}, []string{"a.pgm", "b.pgm", "x.png"}, "compare -highlight-color red PNM:@/f2.in PNM:@/f3.in -file MIFF:@/f1.miff"},
+		{"composite", flags{"offset": "+1-2", "mask": "b.pgm"}, []string{"wide.pgm", "a.pgm", "x.png"}, "composite -geometry +1-2 PNM:@/f2.in PNM:@/f3.in PNM:@/f4.in MIFF:@/f1.miff"},
+		{"montage", flags{"tile": "2x1", "arrangement": "Concatenate"}, []string{"x.png", "a.pgm", "b.pgm"}, "montage -font @/f4.bdf +label -tile 2x1 -mode Concatenate PNM:@/f2.in PNM:@/f3.in MIFF:@/f1.miff"},
+		{"mogrify", flags{"output-dir": ".", "format": "png", "negate": "true"}, []string{"a.pgm", "b.pgm"}, "mogrify -format miff -negate PNM:@/f3.in PNM:@/f4.in"},
 		{"batch", nil, []string{"jobs.txt"}, "batch -stop-on-error on -escape unix @/f6"},
 		{"conjure", nil, []string{"a.msl"}, "conjure @/f3"},
-		{"benchmark", flags{"iterations": "3"}, []string{"a.pgm"}, "benchmark -iterations 3 convert PNM:@/f1 MIFF:@/f2"},
-		{"time", flags{"resize": "50%"}, []string{"a.pgm"}, "time convert PNM:@/f1 -resize 50% MIFF:@/f2"},
+		{"benchmark", flags{"iterations": "3"}, []string{"a.pgm"}, "benchmark -iterations 3 convert PNM:@/f1.in MIFF:@/f2"},
+		{"time", flags{"resize": "50%"}, []string{"a.pgm"}, "time convert PNM:@/f1.in -resize 50% MIFF:@/f2"},
 	} {
 		t.Run(tc.want, func(t *testing.T) {
 			log := tool(t, "")
@@ -50,7 +50,10 @@ func TestArguments(t *testing.T) {
 
 func TestPublication(t *testing.T) {
 	tool(t, "")
-	private := t.TempDir()
+	private := filepath.Join(t.TempDir(), "a.b", "c")
+	if err := os.MkdirAll(private, 0o700); err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("TMPDIR", private)
 	old := syscall.Umask(0o077)
 	defer syscall.Umask(old)
@@ -95,6 +98,36 @@ func TestPublication(t *testing.T) {
 	}
 	if names(t, private) != "" || names(t, dir) != before {
 		t.Errorf("left %q and %q", names(t, private), names(t, dir))
+	}
+}
+
+// TestPrintColors checks that every command works on the RGB colors of a CMYK image.
+func TestPrintColors(t *testing.T) {
+	log := tool(t, "")
+	inputs(t)
+	t.Setenv("KIND", "ColorSeparation")
+	v, _ := run(t, newCall(t, "compare", nil, "a.pgm", "b.pgm"))
+	text, _ := os.ReadFile(log)
+	for _, want := range []string{"convert PNM:@/f1.in -colorspace RGB +profile icm MIFF:@/f2.miff", "compare -metric MSE MIFF:@/f2.miff MIFF:@/f4.miff"} {
+		if v.Exit != 0 || !strings.Contains("\n"+string(text), "\n"+want+"\n") {
+			t.Errorf("%+v\n%s", v, text)
+		}
+	}
+}
+
+// TestLateFailure lets the second image of each script fail, so the first one must not be saved.
+func TestLateFailure(t *testing.T) {
+	dir := inputs(t)
+	writeFile(t, "two.txt", "convert a.pgm x.png\nconvert b.pgm y.png\n")
+	writeFile(t, "both.msl", `<group><image><read filename="a.pgm"/><write filename="x.png"/></image><image><read filename="b.pgm"/><write filename="y.png"/></image></group>`)
+	want := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	for verb, script := range map[string]string{"batch": "two.txt", "conjure": "both.msl"} {
+		tool(t, "")
+		if v, data := run(t, newCall(t, verb, flags{"dry-run": "true"}, script)); v.Exit != 0 || data["files"] != 2 {
+			t.Errorf("%s: %+v %v", verb, v, data)
+		}
+		tool(t, `case "$line" in *PNG:*f7) echo 'gm convert: Out of luck.' >&2; exit 1;; esac`)
+		refuses(t, newCall(t, verb, nil, script), want, dir)
 	}
 }
 

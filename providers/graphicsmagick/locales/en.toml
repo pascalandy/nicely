@@ -378,7 +378,7 @@ other = "Use WIDTHxHEIGHT+LEFT+TOP, such as 200x100+0+0, with a part that lies i
 
 ["graphicsmagick.hint.resize"]
 description = "Hint for a refused value: resize"
-other = "Use 50%, 800x600, 800x, x600, or 800x600!, with sides up to 32768 and percents up to 1000."
+other = "Use 50%, 800x600, 800x, x600, or 800x600!, with sides from 1 to 32768 and percents up to 1000. The result needs one pixel or more on each side."
 
 ["graphicsmagick.hint.rotate"]
 description = "Hint for a refused value: rotate"

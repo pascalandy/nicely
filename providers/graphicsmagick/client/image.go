@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -22,6 +23,7 @@ type Image struct {
 	Colors, Quality      int
 	Alpha                bool
 	Signature            string
+	print                bool
 }
 
 // picture is a private copy of an input, or a private result.
@@ -98,7 +100,8 @@ func (s *session) load(path string) (*picture, error) {
 		return nil, invalid("input", "%s", err)
 	}
 	defer func() { _ = src.Close() }()
-	private := s.path("")
+	// gm mogrify cuts the path at its last dot to name a result, so the copy needs an extension.
+	private := s.path(".in")
 	dst, err := os.OpenFile(private, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0o600)
 	if err != nil {
 		return nil, err
@@ -127,24 +130,32 @@ func (s *session) load(path string) (*picture, error) {
 	if p.bytes, err = fileSize(private); err != nil {
 		return nil, err
 	}
-	if format == "GIF" && len(p.frames) > 1 {
-		return p, s.coalesce(p)
+	switch {
+	case format == "GIF" && len(p.frames) > 1:
+		// A GIF frame can hold only the part that changed.
+		return p, s.redraw(p, "-coalesce")
+	case slices.ContainsFunc(p.frames, func(i Image) bool { return i.print }):
+		// gm negates and compares the ink values of a CMYK image as if they were RGB colors. The ink profile fits no RGB image.
+		return p, s.redraw(p, "-colorspace", "RGB", "+profile", "icm")
 	}
 	return p, nil
 }
 
-// coalesce completes the frames of an animation. A GIF frame can hold only the part that changed.
-func (s *session) coalesce(p *picture) error {
+// redraw replaces the private copy of an input by an equal picture that gm handles right.
+func (s *session) redraw(p *picture, how ...string) error {
 	whole := s.path(".miff")
-	if _, err := s.gm("convert", p.arg, "-coalesce", "MIFF:"+whole); err != nil {
+	if _, err := s.gm(append(append([]string{"convert", p.arg}, how...), "MIFF:"+whole)...); err != nil {
 		return err
 	}
 	full, err := s.probe("MIFF", whole)
 	if err != nil {
 		return err
 	}
+	if len(full.frames) != len(p.frames) {
+		return drift("another number of frames")
+	}
 	for i := range full.frames {
-		full.frames[i].Format = "gif"
+		full.frames[i].Format, full.frames[i].Quality = p.frames[i].Format, p.frames[i].Quality
 	}
 	p.path, p.arg, p.frames = full.path, full.arg, full.frames
 	return nil
@@ -161,12 +172,12 @@ func (s *session) loadAll(paths []string) ([]*picture, error) {
 	return list, nil
 }
 
-var probeLine = regexp.MustCompile(`^([A-Z]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|(true|false)\|([0-9]+)\|([0-9a-f]{64})$`)
+var probeLine = regexp.MustCompile(`^([A-Z]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|(true|false)\|([0-9]+)\|([0-9a-f]{64})\|([A-Za-z]+)$`)
 
 // probe reads every pixel of a private file, because the signature needs them all.
 func (s *session) probe(format, path string) (*picture, error) {
 	p := &picture{path: path, arg: format + ":" + path}
-	out, err := s.gm("identify", "-format", `%m|%w|%h|%q|%k|%A|%Q|%#\n`, p.arg)
+	out, err := s.gm("identify", "-format", `%m|%w|%h|%q|%k|%A|%Q|%#|%r\n`, p.arg)
 	if err != nil {
 		return nil, err
 	}
@@ -178,7 +189,7 @@ func (s *session) probe(format, path string) (*picture, error) {
 		if parts == nil {
 			return nil, drift("identify")
 		}
-		img := Image{Format: strings.ToLower(parts[1]), Alpha: parts[6] == "true", Signature: parts[8]}
+		img := Image{Format: strings.ToLower(parts[1]), Alpha: parts[6] == "true", Signature: parts[8], print: strings.HasPrefix(parts[9], "ColorSeparation")}
 		for i, to := range map[int]*int{2: &img.Width, 3: &img.Height, 4: &img.Depth, 5: &img.Colors, 7: &img.Quality} {
 			if *to, err = strconv.Atoi(parts[i]); err != nil {
 				return nil, drift("identify")
