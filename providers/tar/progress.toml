@@ -1,0 +1,176 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "fbca01b9ded5564ae575e1ceb5f01c1cc165e2290083171769b3a2944ac752d2"
+
+[[jobs]]
+id = "create"
+source = "tar"
+flags = ["-c"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar create"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "tar"
+flags = ["-t", "-v"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar list"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "tar"
+flags = ["-x"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar extract"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-file"
+source = "tar"
+flags = ["-x", "-O"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar extract-file"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append"
+source = "tar"
+flags = ["-r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar append"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "update"
+source = "tar"
+flags = ["-u"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar update"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "concatenate"
+source = "tar"
+flags = ["-A"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar concatenate"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delete"
+source = "tar"
+flags = ["--delete"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar delete"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "tar"
+flags = ["-d"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "tar compare"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compressed-forms"
+source = "tar"
+flags = ["-z"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "use-compress-program"
+source = "tar"
+flags = ["-I"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "remove-files"
+source = "tar"
+flags = ["--remove-files"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "to-command"
+source = "tar"
+flags = ["--to-command"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "test-label"
+source = "tar"
+flags = ["--test-label"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "multi-volume"
+source = "tar"
+flags = ["-M"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "tar"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-usage"
+source = "tar"
+flags = ["--usage"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "tar"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-defaults"
+source = "tar"
+flags = ["--show-defaults"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-snapshot-ranges"
+source = "tar"
+flags = ["--show-snapshot-field-ranges"]
+status = "out-of-scope"
+reason = "tool-upkeep"

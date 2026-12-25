@@ -2229,11 +2229,20 @@ with = "pacman"
 command = "sudo pacman -S libisoburn"
 
 [tool.tar]
-kind = "os"
+kind = "cli"
 collections = ["archive"]
-evidence = "unverified"
-status = "candidate"
+evidence = "provider: `ncly tar`"
+status = "distilled"
+provider = "tar"
 access = "open"
+
+[tool.tar.install.macos]
+with = "brew"
+command = "brew install gnu-tar"
+
+[tool.tar.install.linux]
+with = "pacman"
+command = "sudo pacman -S tar"
 
 [collection.disk]
 label = "Disk"

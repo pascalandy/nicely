@@ -1,0 +1,424 @@
+format_version = 1
+contract_version = 1
+domain = "tar"
+
+[programs.tar]
+version = "1.35"
+install = { brew = ["brew", "install", "gnu-tar"], pacman = ["sudo", "pacman", "-S", "tar"] }
+
+[[errors]]
+code = "TAR_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TAR_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "TAR_INVALID_ARCHIVE"
+exit = 2
+commands = ["tar append", "tar update", "tar concatenate", "tar delete", "tar extract-file", "tar extract", "tar list", "tar compare"]
+
+[[errors]]
+code = "TAR_COMPRESSED_ARCHIVE"
+exit = 2
+commands = ["tar append", "tar update", "tar concatenate", "tar delete", "tar extract-file", "tar extract", "tar list", "tar compare"]
+
+[[errors]]
+code = "TAR_UNSAFE_MEMBER"
+exit = 2
+commands = ["tar extract", "tar compare"]
+
+[[errors]]
+code = "TAR_MEMBER_NOT_FOUND"
+exit = 2
+commands = ["tar delete", "tar extract-file"]
+
+[[errors]]
+code = "TAR_MEMBER_LINKED"
+exit = 2
+commands = ["tar delete"]
+
+[[errors]]
+code = "TAR_EMPTY_OUTPUT"
+exit = 2
+commands = ["tar extract-file"]
+
+[[errors]]
+code = "TAR_OUTPUT_EXISTS"
+exit = 2
+commands = ["tar extract"]
+
+[[errors]]
+code = "TAR_UNSUPPORTED_FILE"
+exit = 2
+commands = ["tar create", "tar append", "tar update"]
+
+[[errors]]
+code = "TAR_FORMAT_LIMIT"
+exit = 2
+commands = ["tar create", "tar append", "tar update"]
+modes = ["run"]
+
+[[errors]]
+code = "TAR_INPUT_CHANGED"
+exit = 1
+commands = ["tar create", "tar append", "tar update"]
+modes = ["run"]
+
+[[errors]]
+code = "TAR_OUTPUT_CONFLICT"
+exit = 1
+commands = ["tar create", "tar append", "tar update", "tar concatenate", "tar delete", "tar extract-file", "tar extract"]
+modes = ["run"]
+
+[[commands]]
+path = "tar"
+summary = "tar.summary"
+examples = ["ncly tar create photos.tar photos --dry-run", "ncly tar list photos.tar", "ncly tar extract photos.tar restored --dry-run"]
+
+[[commands]]
+path = "tar create"
+summary = "tar.command.create"
+examples = ["ncly tar create photos.tar photos --dry-run", "ncly tar create site.tar site notes.txt --exclude node_modules --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "output", required = true, summary = "tar.arg.output" },
+  { name = "paths", required = true, variadic = true, summary = "tar.arg.paths" },
+]
+flags = [
+  { name = "format", value = "format", values = ["gnu", "pax", "ustar"], default = "gnu", summary = "tar.flag.format" },
+  { name = "exclude", value = "pattern", variadic = true, summary = "tar.flag.exclude" },
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar append"
+summary = "tar.command.append"
+examples = ["ncly tar append photos.tar more.tar new.jpg --dry-run", "ncly tar append photos.tar photos.tar new.jpg --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "output", required = true, summary = "tar.arg.changed" },
+  { name = "paths", required = true, variadic = true, summary = "tar.arg.paths" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar update"
+summary = "tar.command.update"
+examples = ["ncly tar update photos.tar more.tar new.jpg --dry-run", "ncly tar update photos.tar photos.tar new.jpg --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "output", required = true, summary = "tar.arg.changed" },
+  { name = "paths", required = true, variadic = true, summary = "tar.arg.paths" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar concatenate"
+summary = "tar.command.concatenate"
+examples = ["ncly tar concatenate january.tar february.tar winter.tar --dry-run", "ncly tar concatenate january.tar february.tar winter.tar --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "other", required = true, summary = "tar.arg.other" },
+  { name = "output", required = true, summary = "tar.arg.changed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar delete"
+summary = "tar.command.delete"
+examples = ["ncly tar delete photos.tar fewer.tar photos/blurry.jpg --dry-run", "ncly tar delete photos.tar photos.tar photos/blurry.jpg --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "output", required = true, summary = "tar.arg.changed" },
+  { name = "members", required = true, variadic = true, summary = "tar.arg.members" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar extract"
+summary = "tar.command.extract"
+examples = ["ncly tar extract photos.tar restored --dry-run", "ncly tar extract photos.tar restored --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "directory", required = true, summary = "tar.arg.directory" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["directory", "creates_directory", "entries", "bytes_written"]
+
+[commands.result.schema.properties]
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+entries = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "directory", "creates_directory", "entries", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+entries = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar extract-file"
+summary = "tar.command.extract_file"
+examples = ["ncly tar extract-file photos.tar photos/one.jpg one.jpg --dry-run", "ncly tar extract-file photos.tar photos/one.jpg one.jpg --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "member", required = true, summary = "tar.arg.member" },
+  { name = "output", required = true, summary = "tar.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "tar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tar list"
+summary = "tar.command.list"
+examples = ["ncly tar list photos.tar", "ncly tar list photos.tar --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "entries", "content_bytes", "members"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+entries = { type = "integer", minimum = 0 }
+content_bytes = { type = "integer", minimum = 0 }
+members = { type = "array", items = { "$ref" = "#/$defs/member" } }
+
+[commands.result.schema."$defs".member]
+type = "object"
+required = ["name", "type", "size", "mode", "modified"]
+
+[commands.result.schema."$defs".member.properties]
+name = { type = "string" }
+type = { enum = ["file", "directory", "symlink", "hardlink", "label", "other"] }
+size = { type = "integer", minimum = 0 }
+mode = { type = "string" }
+modified = { type = "string" }
+target = { type = "string" }
+
+[[commands]]
+path = "tar compare"
+summary = "tar.command.compare"
+examples = ["ncly tar compare photos.tar .", "ncly tar compare photos.tar restored --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tar"] }
+args = [
+  { name = "archive", required = true, summary = "tar.arg.archive" },
+  { name = "directory", required = true, summary = "tar.arg.compared" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "directory", "identical", "same_content", "difference_count", "differences"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+directory = { type = "string" }
+identical = { type = "boolean" }
+same_content = { type = "boolean" }
+difference_count = { type = "integer", minimum = 0 }
+differences = { type = "array", items = { "$ref" = "#/$defs/difference" } }
+
+[commands.result.schema."$defs".difference]
+type = "object"
+required = ["name", "kind"]
+
+[commands.result.schema."$defs".difference.properties]
+name = { type = "string" }
+kind = { enum = ["modified", "mode", "owner", "group", "size", "content", "type", "link", "missing"] }

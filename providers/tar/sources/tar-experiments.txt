@@ -1,0 +1,216 @@
+GNU tar 1.35, LC_ALL=C, throwaway files only
+
+$ tar --version
+tar (GNU tar) 1.35
+Copyright (C) 2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Written by John Gilmore and Jay Fenlason.
+exit 0
+
+$ tar --force-local --format=gnu --sort=name -cf t.tar -- a.txt d s h n
+l
+exit 0
+
+$ tar --force-local --quoting-style=c --full-time --utc --numeric-owner -tvf t.tar
+-rw-r--r-- 1000/1000         6 2026-01-02 03:04:05 "a.txt"
+drwxr-xr-x 1000/1000         0 2026-01-02 03:04:05 "d/"
+-rw-r--r-- 1000/1000         2 2026-01-02 03:04:05 "d/b c\"\303\251.txt"
+lrwxrwxrwx 1000/1000         0 2026-01-02 03:04:05 "s" -> "a.txt"
+hrw-r--r-- 1000/1000         0 2026-01-02 03:04:05 "h" link to "a.txt"
+-rw-r--r-- 1000/1000         1 2026-01-02 03:04:05 "n\nl"
+exit 0
+
+$ tar --quoting-style=c --numeric-owner --full-time --utc -tvf v.tar
+V--------- 0/0               0 2026-12-25 17:53:57 "label"--Volume Header--
+-rw-r--r-- 1000/1000         6 2026-01-02 03:04:05 "a.txt"
+exit 0
+
+$ tar --quoting-style=c --numeric-owner --full-time --utc -tvf p.tar
+prw-r--r-- 1000/1000         0 2026-12-25 17:53:57 "p"
+exit 0
+
+$ tar -tf empty.tar
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -tf junk.tar
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -tf nope.tar
+tar: nope.tar: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+exit 2
+
+$ tar -tf cut.tar
+a.txt
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+exit 2
+
+$ env PATH=/nonexistent /usr/bin/tar -tf t.tgz
+tar (child): gzip: Cannot exec: No such file or directory
+tar (child): Error is not recoverable: exiting now
+/usr/bin/tar: Child returned status 2
+/usr/bin/tar: Error is not recoverable: exiting now
+exit 2
+
+$ tar -xOf t.tar -- zzz
+tar: zzz: Not found in archive
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar --delete -f t.tar -- zzz
+tar: zzz: Not found in archive
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -cf m.tar -- missing.txt
+tar: missing.txt: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -cf m.tar secret
+tar: secret: Cannot open: Permission denied
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar --format=ustar -cf u.tar -- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+tar: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: file name is too long (cannot be split); not dumped
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -cf k.tar sk a.txt
+tar: sk: socket ignored
+exit 0
+
+$ tar -cf up.tar -- ../folder/a.txt
+tar: Removing leading `../' from member names
+tar: Removing leading `../' from hard link targets
+exit 0
+
+$ tar -df v.tar
+exit 0
+
+$ tar --quoting-style=c -df v.tar
+"a.txt": Mod time differs
+"a.txt": Size differs
+exit 1
+
+$ tar --quoting-style=c -df v.tar
+"a.txt": Mod time differs
+"a.txt": Contents differ
+exit 1
+
+$ tar --quoting-style=c -df v.tar
+tar: "a.txt": Warning: Cannot stat: No such file or directory
+exit 1
+
+$ tar -rf app.tar -- a.txt
+exit 0
+
+$ tar -tf app.tar
+a.txt
+d/
+d/b c"\303\251.txt
+s
+h
+n\nl
+a.txt
+exit 0
+
+$ tar -uf upd.tar -- a.txt
+exit 0
+
+$ tar -uf upd.tar -- a.txt
+exit 0
+
+$ tar -tf upd.tar
+a.txt
+d/
+d/b c"\303\251.txt
+s
+h
+n\nl
+a.txt
+exit 0
+
+$ tar -xOf upd.tar -- a.txt
+hello
+new
+exit 0
+
+$ tar -xOf upd.tar --occurrence=2 -- a.txt
+new
+exit 0
+
+$ tar -Af upd.tar -- v.tar
+exit 0
+
+$ tar -tf upd.tar
+a.txt
+d/
+d/b c"\303\251.txt
+s
+h
+n\nl
+a.txt
+label
+a.txt
+exit 0
+
+$ tar --delete -f upd.tar -- a.txt d
+exit 0
+
+$ tar -tf upd.tar
+s
+h
+n\nl
+label
+exit 0
+
+$ tar -tf t.tar
+-rw-r--r-- user/user     6 2026-01-02 03:04 a.txt
+drwxr-xr-x user/user     0 2026-01-02 03:04 d/
+-rw-r--r-- user/user     2 2026-01-02 03:04 d/b c"\303\251.txt
+lrwxrwxrwx user/user     0 2026-01-02 03:04 s -> a.txt
+hrw-r--r-- user/user     0 2026-01-02 03:04 h link to a.txt
+-rw-r--r-- user/user     1 2026-01-02 03:04 n\nl
+exit 0
+
+$ tar --quoting-style=c -df t.tar
+"a": Mode differs
+"h": Not linked to "a"
+"s": Symlink differs
+"d": File type differs
+exit 1
+
+$ tar --quoting-style=c -df t.tar
+"a": Mode differs
+"h": Not linked to "a"
+tar: "s": Warning: Cannot readlink: No such file or directory
+"d": File type differs
+exit 1
+
+$ tar --format=ustar -cf u.tar L
+tar: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy: link name is too long; not dumped
+tar: Exiting with failure status due to previous errors
+exit 2
+
+$ tar -cf b.tar big
+tar: big: file changed as we read it
+exit 1
+
+$ tar -tf t.tar
+a
+tar: Skipping to next header
+s
+d/
+tar: Exiting with failure status due to previous errors
+exit 2
+

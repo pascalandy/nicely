@@ -1,0 +1,102 @@
+# Intake record for GNU tar 1.35.
+# Facts come from sources/tar-help.txt, sources/tar-experiments.txt, and the package databases.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: GNU tar 1.35 ships the executable tar and prints 'tar (GNU tar) 1.35' for --version. It is free and needs no account."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "tar --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Installation: Arch ships core/tar 1.35-5. The Homebrew formula gnu-tar 1.35 installs the program as gtar, and its folder libexec/gnubin holds it as tar."
+source = "pacman -Si tar and https://formulae.brew.sh/api/formula/gnu-tar.json"
+revision = "read on 2026-12-25"
+read = "version of the package, and version and caveats of the formula"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: -c creates, -t lists, -x extracts, -x -O writes members to standard output, -r appends, -u appends newer files, -A joins archives, --delete removes members, and -d compares an archive with files."
+source = "sources/tar-help.txt"
+revision = "tar 1.35"
+read = "Main operation mode and Select output stream"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: the request leaves out the compressed forms, --remove-files, --to-command, --use-compress-program, and --test-label. -M asks for the next volume, so it is interactive. --help, --usage, --version, --show-defaults, and --show-snapshot-field-ranges are upkeep."
+source = "sources/tar-help.txt"
+revision = "tar 1.35"
+read = "Compression options, Device selection and switching, Informative output, and Other options"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: modifiers that select no operation stay unexposed, such as --directory, --strip-components, --transform, --files-from, ownership, extended attributes, sparse files, and incremental backups. The provider exposes --format and --exclude of create. The folder of extract and of compare is an argument."
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: TAR_OPTIONS adds options to each call. The help names SIMPLE_BACKUP_SUFFIX and VERSION_CONTROL for backups. The client clears these variables, TAPE, and POSIXLY_CORRECT, and sets LC_ALL=C."
+source = "sources/tar-experiments.txt and sources/tar-help.txt"
+revision = "tar 1.35"
+read = "the last experiment, and the end of the help"
+
+[[facts]]
+kind = "sourced"
+statement = "Compressed input: when tar reads a compressed archive, it starts the matching program by itself, such as gzip. The client therefore checks the first header of each archive before tar starts, and refuses a compressed one."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "tar -tf t.tgz with an empty PATH"
+
+[[facts]]
+kind = "sourced"
+statement = "Listing: with --quoting-style=c --full-time --utc --numeric-owner, -tv prints one line per member: mode, owner, size, date, time, and the name as a C string with octal escapes. A symbolic link adds ' -> ' and a hard link adds ' link to '. A volume label has the type V."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "the listings of t.tar, v.tar, and p.tar"
+
+[[facts]]
+kind = "sourced"
+statement = "Comparison: -d exits 0 without a difference and 1 with differences. Each difference is a line on stdout, such as 'Mod time differs', 'Mode differs', 'Size differs', 'Contents differ', 'File type differs', 'Symlink differs', or 'Not linked to'. A missing file is a warning on stderr that ends with 'Cannot stat: No such file or directory' or 'Cannot readlink: No such file or directory'."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "the runs of tar -df v.tar"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures exit 2 with these ends of a line on stderr: 'This does not look like a tar archive', 'Unexpected EOF in archive', 'Not found in archive', 'No such file or directory', 'Cannot open: Permission denied', 'file name is too long (cannot be split); not dumped', and 'link name is too long; not dumped'. A damaged header inside gives 'Skipping to next header'. A file that changes during the run gives exit 1 and 'file changed as we read it'."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "the failing runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: tar exits 0 when it skips a socket, and only warns with 'socket ignored'. The client refuses special files, reads each new archive back with an independent decoder, and compares every member with its source."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "tar -cf k.tar sk a.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeated names: an archive can hold one name several times. -x -O writes every copy in a row, and --occurrence=N selects one. The last copy is the current one."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "tar -xOf upd.tar with and without --occurrence=2"
+
+[[facts]]
+kind = "sourced"
+statement = "Deletion: --delete removes every copy of a name, and everything under a folder name."
+source = "sources/tar-experiments.txt"
+revision = "tar 1.35"
+read = "tar --delete -f upd.tar -- a.txt d"
+
+[[facts]]
+kind = "inference"
+statement = "Safety: extract refuses a member with an absolute path or a '..' element, a link that leaves the folder, a member below a link of the archive, and a device or FIFO. It extracts into a private folder first and never replaces an existing entry."
+
+[[facts]]
+kind = "inference"
+statement = "Gaps: no-machine-output applies to -t and -d, and the typed parsers answer RUNTIME on drift. The gaps create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+
+[[experiments]]
+command = "the commands of sources/tar-experiments.txt"
+result = "each command with its output and its exit, on throwaway files in a disposable Arch container"

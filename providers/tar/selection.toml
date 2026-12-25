@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "74c77ec4187f5d7946088e3d2654087908eef1be437172785b92e4813407cdfb"
+request = "all operations on plain tar archives. Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[waves]]
+id = 1
+chosen = "all operations on plain tar archives. Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+selected = ["create", "list", "extract", "extract-file", "append", "update", "concatenate", "delete", "compare"]

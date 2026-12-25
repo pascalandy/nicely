@@ -1,0 +1,317 @@
+# English catalog for ncly tar.
+
+["tar.summary"]
+description = "Summary of the provider"
+other = "Create, list, extract, change, and compare local tar archives"
+
+["tar.command.create"]
+description = "Summary of tar create"
+other = "Store files and folders in a new tar archive"
+
+["tar.command.append"]
+description = "Summary of tar append"
+other = "Write a copy of an archive with more files at its end"
+
+["tar.command.update"]
+description = "Summary of tar update"
+other = "Write a copy of an archive with the files that are newer than their stored copy"
+
+["tar.command.concatenate"]
+description = "Summary of tar concatenate"
+other = "Join two archives in a new archive"
+
+["tar.command.delete"]
+description = "Summary of tar delete"
+other = "Write a copy of an archive without the named members"
+
+["tar.command.extract"]
+description = "Summary of tar extract"
+other = "Extract an archive into a folder without replacing any file"
+
+["tar.command.extract_file"]
+description = "Summary of tar extract-file"
+other = "Write the content of one stored file to a file"
+
+["tar.command.list"]
+description = "Summary of tar list"
+other = "List the members of an archive"
+
+["tar.command.compare"]
+description = "Summary of tar compare"
+other = "Compare an archive with the files of a folder"
+
+["tar.arg.output"]
+description = "Summary of an output argument"
+other = "Path of the file to write"
+
+["tar.arg.changed"]
+description = "Summary of the output of a command that changes an archive"
+other = "Path of the changed copy. Give the path of the archive and --force to replace it"
+
+["tar.arg.archive"]
+description = "Summary of an archive argument"
+other = "Path of a plain tar archive"
+
+["tar.arg.other"]
+description = "Summary of the second archive"
+other = "Path of the plain tar archive to add at the end"
+
+["tar.arg.paths"]
+description = "Summary of the paths to store"
+other = "Files and folders to store"
+
+["tar.arg.members"]
+description = "Summary of the members to delete"
+other = "Exact names of members. The name of a folder also removes what it holds"
+
+["tar.arg.member"]
+description = "Summary of the member to extract"
+other = "Exact name of a stored file"
+
+["tar.arg.directory"]
+description = "Summary of the folder to extract into"
+other = "Folder for the entries. A missing folder is created when its parent exists"
+
+["tar.arg.compared"]
+description = "Summary of the folder to compare"
+other = "Folder that holds the files"
+
+["tar.flag.format"]
+description = "Summary of --format"
+other = "Archive format: gnu, pax for exact times and any name, or ustar for old programs"
+
+["tar.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out paths that match this shell pattern, such as node_modules. Repeat the flag for more patterns"
+
+["tar.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without a question"
+
+["tar.text.planned"]
+description = "Human output of a dry run that writes one file"
+other = "The run would write {{.Output}}."
+
+["tar.text.created"]
+description = "Human output of tar create"
+other = "Created {{.Output}} ({{.Size}}). Entries: {{.Entries}}."
+
+["tar.text.appended"]
+description = "Human output of tar append"
+other = "Wrote {{.Output}} ({{.Size}}). Entries: {{.Entries}}. Added: {{.Changed}}."
+
+["tar.text.updated"]
+description = "Human output of tar update"
+other = "Wrote {{.Output}} ({{.Size}}). Entries: {{.Entries}}. Newer files added: {{.Changed}}."
+
+["tar.text.concatenated"]
+description = "Human output of tar concatenate"
+other = "Wrote {{.Output}} ({{.Size}}). Entries: {{.Entries}}. From the second archive: {{.Changed}}."
+
+["tar.text.deleted"]
+description = "Human output of tar delete"
+other = "Wrote {{.Output}} ({{.Size}}). Entries: {{.Entries}}. Removed: {{.Changed}}."
+
+["tar.text.extracted_file"]
+description = "Human output of tar extract-file"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["tar.text.extract_planned"]
+description = "Human output of the dry run of tar extract"
+other = "The run would extract into {{.Folder}}. Entries: {{.Entries}}."
+
+["tar.text.extracted"]
+description = "Human output of tar extract"
+other = "Extracted into {{.Folder}} ({{.Size}}). Entries: {{.Entries}}."
+
+["tar.text.member"]
+description = "One member in the human output of tar list. Kind is an English identifier"
+other = "{{.Name}}  {{.Kind}}  {{.Size}}"
+
+["tar.text.listed"]
+description = "Last line of the human output of tar list"
+other = "Entries: {{.Entries}}. Content: {{.Size}}."
+
+["tar.text.difference"]
+description = "One difference in the human output of tar compare. Kind is an English identifier"
+other = "{{.Name}}: {{.Kind}}"
+
+["tar.text.identical"]
+description = "Result of tar compare without a difference"
+other = "The archive matches the folder."
+
+["tar.text.same_content"]
+description = "Result of tar compare when only times, modes, or owners differ"
+other = "The content matches. Differences of time, mode, or owner: {{.Total}}."
+
+["tar.text.different"]
+description = "Result of tar compare when the content differs"
+other = "The archive differs from the folder. Differences: {{.Total}}."
+
+["tar.error.not_gnu"]
+description = "Error when the tar of PATH is another program, such as bsdtar"
+other = "The program tar on PATH is not GNU tar."
+
+["tar.hint.not_gnu"]
+description = "Hint to put GNU tar on PATH"
+other = "Put GNU tar on PATH under the name tar. On macOS, install gnu-tar with Homebrew, then put its libexec/gnubin folder first on PATH."
+
+["tar.error.runtime"]
+description = "Error for a failure of tar that no rule knows"
+other = "tar did not complete the operation."
+
+["tar.hint.runtime"]
+description = "Hint for an unknown failure"
+other = "Check the files and the free space of the disk, then try again."
+
+["tar.error.file_not_found"]
+description = "Error for a missing file or folder"
+other = "{{.Subject}} does not exist."
+
+["tar.hint.file_not_found"]
+description = "Hint for a missing file or folder"
+other = "Check the path. A relative path starts at the current folder."
+
+["tar.error.permission_denied"]
+description = "Error for a path that refuses access"
+other = "Access to {{.Subject}} is denied."
+
+["tar.hint.permission_denied"]
+description = "Hint for a path that refuses access"
+other = "Check the permissions of the file and of its folder."
+
+["tar.error.invalid_archive"]
+description = "Error for a damaged archive or another kind of file"
+other = "{{.Subject}} is not a complete tar archive."
+
+["tar.hint.invalid_archive"]
+description = "Hint for a damaged archive or another kind of file"
+other = "Give a complete plain tar archive."
+
+["tar.error.compressed_archive"]
+description = "Error for a compressed archive"
+other = "{{.Subject}} is compressed, and ncly tar reads plain archives only."
+
+["tar.hint.compressed_archive"]
+description = "Hint for a compressed archive"
+other = "Decompress it first, such as with ncly gzip decompress, ncly xz decompress, or ncly zstd decompress."
+
+["tar.error.unsafe_member"]
+description = "Error for a member that could leave the folder"
+other = "The member {{.Subject}} could reach outside the folder, or is a special file."
+
+["tar.hint.unsafe_member"]
+description = "Hint for a member that could leave the folder"
+other = "Do not trust this archive. Read its members with ncly tar list, and take one file with ncly tar extract-file."
+
+["tar.error.member_not_found"]
+description = "Error for a name that the archive does not hold"
+other = "The archive holds no member {{.Subject}}."
+
+["tar.hint.member_not_found"]
+description = "Hint for a name that the archive does not hold"
+other = "Copy the exact name from ncly tar list --json."
+
+["tar.error.member_linked"]
+description = "Error for a deletion that would lose the content of a hard link"
+other = "Another member is a hard link to {{.Subject}}, so its content would be lost."
+
+["tar.hint.member_linked"]
+description = "Hint for a deletion that would lose the content of a hard link"
+other = "Name the hard link in the same call too, or keep both."
+
+["tar.error.empty_output"]
+description = "Error for a stored file without content"
+other = "The member {{.Subject}} is empty, so there is no content to write."
+
+["tar.hint.empty_output"]
+description = "Hint for a stored file without content"
+other = "Use ncly tar extract to get an empty file."
+
+["tar.error.output_exists"]
+description = "Error for an entry that the folder already holds"
+other = "{{.Subject}} already exists, and tar extract never replaces an entry."
+
+["tar.hint.output_exists"]
+description = "Hint for an entry that the folder already holds"
+other = "Extract into a new folder."
+
+["tar.error.unsupported_file"]
+description = "Error for a socket, a FIFO, or a device"
+other = "{{.Subject}} is a special file, which an archive of ncly tar cannot hold."
+
+["tar.hint.unsupported_file"]
+description = "Hint for a socket, a FIFO, or a device"
+other = "Leave it out of the paths, or give --exclude to ncly tar create."
+
+["tar.error.format_limit"]
+description = "Error for a name that is too long for the format"
+other = "The name {{.Subject}} is too long for the format of the archive."
+
+["tar.hint.format_limit"]
+description = "Hint for a name that is too long for the format"
+other = "Use --format pax or --format gnu for a new archive."
+
+["tar.error.input_changed"]
+description = "Error for a file that changed during the run"
+other = "{{.Subject}} changed while tar read it."
+
+["tar.hint.input_changed"]
+description = "Hint for a file that changed during the run"
+other = "Run the command again when no program writes to the file."
+
+["tar.error.output_conflict"]
+description = "Error for an output that another program changed during the run"
+other = "Another program changed {{.Subject}} during the run."
+
+["tar.hint.output_conflict"]
+description = "Hint for an output that another program changed during the run"
+other = "Look at the destination before you try again. An extraction may have placed some entries."
+
+["tar.error.bad_input"]
+description = "Error for an input that is not a regular file"
+other = "{{.Subject}} is not a regular file."
+
+["tar.hint.bad_input"]
+description = "Hint for an input that is not a regular file"
+other = "Give the path of an existing file."
+
+["tar.error.bad_output"]
+description = "Error for an output path that cannot hold a file"
+other = "{{.Subject}} cannot be the output."
+
+["tar.hint.bad_output"]
+description = "Hint for an output path that cannot hold a file"
+other = "Give the path of a file in an existing folder."
+
+["tar.error.bad_folder"]
+description = "Error for a folder argument that is not a folder"
+other = "{{.Subject}} is not a folder, and it cannot be created."
+
+["tar.hint.bad_folder"]
+description = "Hint for a folder argument that is not a folder"
+other = "Give an existing folder. For tar extract, a new folder needs an existing parent."
+
+["tar.error.same_path"]
+description = "Error for an output that is also an input"
+other = "The output {{.Subject}} is also an input."
+
+["tar.hint.same_path"]
+description = "Hint for an output that is also an input"
+other = "Give another output path."
+
+["tar.error.output_inside"]
+description = "Error for an output inside a folder to store"
+other = "The output {{.Subject}} is inside a folder to store."
+
+["tar.hint.output_inside"]
+description = "Hint for an output inside a folder to store"
+other = "Write the archive outside that folder."
+
+["tar.error.member_not_file"]
+description = "Error for a member that is not a regular file"
+other = "The member {{.Subject}} is a folder or a link, not a file."
+
+["tar.hint.member_not_file"]
+description = "Hint for a member that is not a regular file"
+other = "Give the name of a member of the type file, or use ncly tar extract."

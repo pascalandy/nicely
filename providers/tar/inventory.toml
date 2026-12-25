@@ -1,0 +1,437 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "tar"
+executable = "tar"
+public_name = "tar"
+version = "1.35"
+
+[[sources]]
+id = "tar-help"
+kind = "help"
+revision = "1.35"
+location = "sources/tar-help.txt"
+sha256 = "9d2a576fe654a4e174b691da582db05bc8868529fcd493da448eeaeae600be0c"
+items = [
+  "create",
+  "create-format",
+  "create-exclude",
+  "list",
+  "extract",
+  "extract-file",
+  "append",
+  "update",
+  "concatenate",
+  "delete",
+  "compare",
+  "compress-gzip",
+  "compress-xz",
+  "compress-zstd",
+  "compress-bzip2",
+  "compress-lzip",
+  "compress-lzma",
+  "compress-lzop",
+  "compress-lzw",
+  "compress-by-suffix",
+  "use-compress-program",
+  "remove-files",
+  "to-command",
+  "test-label",
+  "multi-volume",
+  "show-help",
+  "show-usage",
+  "show-version",
+  "show-defaults",
+  "show-snapshot-ranges",
+]
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "concatenate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compressed-forms"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "use-compress-program"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "remove-files"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "to-command"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "test-label"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+
+[[jobs]]
+id = "multi-volume"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-defaults"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-snapshot-ranges"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "create"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-c"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "create-format"
+source_id = "tar-help"
+kind = "flag"
+source = "tar"
+flags = ["--format=pax"]
+target = "parameter"
+job = "create"
+name = "format"
+assertion = "create-format"
+
+[[coverage]]
+id = "create-exclude"
+source_id = "tar-help"
+kind = "flag"
+source = "tar"
+flags = ["--exclude"]
+target = "parameter"
+job = "create"
+name = "exclude"
+assertion = "create-exclude"
+
+[[coverage]]
+id = "list"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-t", "-v"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "extract"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-x"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-file"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-x", "-O"]
+target = "result"
+job = "extract-file"
+
+[[coverage]]
+id = "append"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-r"]
+target = "result"
+job = "append"
+
+[[coverage]]
+id = "update"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-u"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "concatenate"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-A"]
+target = "result"
+job = "concatenate"
+
+[[coverage]]
+id = "delete"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--delete"]
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "compare"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-d"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compress-gzip"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-z"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-xz"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-J"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-zstd"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--zstd"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-bzip2"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-j"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-lzip"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--lzip"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-lzma"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--lzma"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-lzop"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--lzop"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-lzw"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-Z"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "compress-by-suffix"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-a"]
+target = "exclusion"
+job = "compressed-forms"
+
+[[coverage]]
+id = "use-compress-program"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-I"]
+target = "exclusion"
+job = "use-compress-program"
+
+[[coverage]]
+id = "remove-files"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--remove-files"]
+target = "exclusion"
+job = "remove-files"
+
+[[coverage]]
+id = "to-command"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--to-command"]
+target = "exclusion"
+job = "to-command"
+
+[[coverage]]
+id = "test-label"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--test-label"]
+target = "exclusion"
+job = "test-label"
+
+[[coverage]]
+id = "multi-volume"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["-M"]
+target = "exclusion"
+job = "multi-volume"
+
+[[coverage]]
+id = "show-help"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-usage"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--usage"]
+target = "exclusion"
+job = "show-usage"
+
+[[coverage]]
+id = "show-version"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-defaults"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--show-defaults"]
+target = "exclusion"
+job = "show-defaults"
+
+[[coverage]]
+id = "show-snapshot-ranges"
+source_id = "tar-help"
+kind = "operation"
+source = "tar"
+flags = ["--show-snapshot-field-ranges"]
+target = "exclusion"
+job = "show-snapshot-ranges"
