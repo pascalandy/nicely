@@ -87,6 +87,10 @@ const defaultTimeout = "5m"
 // errTimedOut is the cause of a context that the timeout of the call ended.
 var errTimedOut = errors.New("the call reached its timeout")
 
+// WithTimeout starts the timeout of a call. Only the test binary replaces
+// it, to end the timeout at a state that a scenario observes.
+var WithTimeout = context.WithTimeoutCause
+
 // run prepares the task, then runs it under its run ID. A dry run shows
 // what execution would do, and starts no task. The timeout covers the whole
 // call, from the start of preparation.
@@ -103,7 +107,7 @@ func run(ctx context.Context, call provider.Call) contract.Outcome {
 	// signals ends with Ctrl-C or SIGTERM alone, so it still tells a signal
 	// once the timeout has ended ctx.
 	signals := ctx
-	ctx, cancel := context.WithTimeoutCause(signals, limit, errTimedOut)
+	ctx, cancel := WithTimeout(signals, limit, errTimedOut)
 	defer cancel()
 	t, problem := prepare(call)
 	if problem != nil {

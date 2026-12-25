@@ -6,6 +6,7 @@
 # ID once it is ready, and the name of the signal that ends it, which the SIGKILL of cleanup
 # never writes. Under CODEX_HANG_PROBE, codex --version writes probe.pid and never ends.
 # exitcode passes the signal on to ncly and writes its exit code.
+# NCLY_TEST_TIMEOUT_AT ends the timeout once that file exists, whatever its duration.
 env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
 chmod 755 bin/codex
 onlyncly agent-external exitcode pgroup
@@ -61,7 +62,9 @@ grep -count=4 '(?m)^(--version|exec )' calls.log
 # The timeout while Codex runs: RUNTIME with exit 1, the run unknown, and SIGTERM stopped the
 # child of Codex
 rm child.pid child.sig
+env NCLY_TEST_TIMEOUT_AT=child.pid
 exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k3 --timeout 2s --json
+env NCLY_TEST_TIMEOUT_AT=
 answer stderr RUNTIME
 stderr '"run_id":"k3"'
 stderr '"message":"Codex did not finish within 2s for k3, so its result is unknown\.","hint":"ncly run view k3","next":\["ncly","run","view","k3"\]'
@@ -89,6 +92,7 @@ gone probe.pid
 
 # The timeout during the Codex check: RUNTIME with a hint for a longer timeout, and no record
 rm probe.pid
+env NCLY_TEST_TIMEOUT_AT=probe.pid
 exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k5 --timeout 1 --json
 answer stderr RUNTIME
 stderr '"run_id":"k5"'
@@ -102,7 +106,7 @@ exits 1 ncly agent run 'Review this branch' --tools --model m1 --timeout 1s --dr
 answer stderr RUNTIME
 ! stderr run_id
 gone probe.pid
-env CODEX_HANG_PROBE=
+env CODEX_HANG_PROBE= NCLY_TEST_TIMEOUT_AT=
 grep -count=9 '(?m)^(--version|exec )' calls.log
 
 # Ctrl-C after the intent and before Codex starts: no task ran, so the step turns failed and
@@ -122,10 +126,11 @@ stdout '"status":"interrupted","tools"'
 
 # The timeout at the same place: RUNTIME, the step failed, and the run failed
 rm paused
+env NCLY_TEST_TIMEOUT_AT=paused
 exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k7 --timeout 1s --json
 answer stderr RUNTIME
 stderr '"message":"The call reached its timeout of 1s before Codex started, so no task ran\.","hint":"ncly run view k7","next":\["ncly","run","view","k7"\]'
-env NCLY_TEST_BOUNDARY=
+env NCLY_TEST_BOUNDARY= NCLY_TEST_TIMEOUT_AT=
 exec ncly run view k7 --json
 stdout '"error":\{"code":"RUNTIME",.*"status":"failed"\}'
 stdout '"status":"failed","tools"'
@@ -141,15 +146,17 @@ grep -count=3 '(?m)^exec ' calls.log
 # Once Codex exited with its answer, a stop keeps that answer and the completion, at the pause
 # of the boundary hook after the answer file. After the timeout, the call answers the saved
 # answer
-env CODEX_QUICK=1 NCLY_TEST_BOUNDARY=pause:after-artifact
-rm paused
+env CODEX_QUICK=1 NCLY_TEST_BOUNDARY=pause:after-artifact NCLY_TEST_TIMEOUT_AT=paused
+rm paused expired
 exec ncly agent run 'Review this branch' --tools --model m1 --run-id k8 --timeout 1s --json
+exists expired
 stdout '"answer":"OK from the stub".*"run_id":"k8"'
 exec ncly run view k8 --json
 stdout '"status":"completed","tools"'
 
 # After Ctrl-C, INTERRUPTED with the keys of the answer, whose hint and next inspect the run, and
 # a repeated call answers it again
+env NCLY_TEST_TIMEOUT_AT=
 rm paused
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id k9 --json &
 waitfile paused
@@ -163,16 +170,16 @@ stderr '"message":"A signal stopped the call after the run k9 saved the answer o
 
 # Ctrl-C after the timeout ended during the save of the answer still answers the signal, with
 # the inspection of the run
-rm paused
+env NCLY_TEST_TIMEOUT_AT=paused
+rm paused expired
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id k10 --timeout 1s --json &
-waitfile paused
-exec /bin/sleep 1.5
+waitfile expired
 kill -INT
 wait
 grep '^130$' exit.txt
 answer stderr INTERRUPTED
 stderr '"message":"A signal stopped the call after the run k10 saved the answer of Codex, so the run is complete\.","hint":"ncly run view k10","next":\["ncly","run","view","k10"\]'
-env CODEX_QUICK= NCLY_TEST_BOUNDARY=
+env CODEX_QUICK= NCLY_TEST_BOUNDARY= NCLY_TEST_TIMEOUT_AT=
 exec ncly run view k9 --json
 stdout '"status":"completed","tools"'
 exec ncly agent run 'Review this branch' --tools --model m1 --run-id k9 --json

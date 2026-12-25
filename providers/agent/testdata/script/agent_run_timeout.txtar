@@ -1,0 +1,14 @@
+# The real timer of --timeout ends a call whose Codex check never ends. The answer is the same when
+# the timer ends before that check starts, so this scenario needs no fast machine. The scenario
+# agent_run_cancel proves each other state, where the test binary ends the timeout.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+chmod 755 bin/codex
+onlyncly agent-external
+
+exits 1 ncly agent run 'Review this branch' --tools --model m1 --timeout 1s --dry-run --json
+answer stderr RUNTIME
+stderr '"message":"The call reached its timeout of 1s before Codex started, so no task ran\.","hint":"Give --timeout a longer duration, then make the call again\."'
+
+-- bin/codex --
+#!/bin/sh
+while :; do /bin/sleep 0.1; done
