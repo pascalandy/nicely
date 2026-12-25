@@ -121,11 +121,12 @@ func (c Client) Search(ctx context.Context, call provider.Call, pattern, input s
 	if err := s.diagnose(input, string(ended.Stderr)); err != nil {
 		return nil, err
 	}
-	if ended.Exit == 1 && len(ended.Stdout) == 0 && len(ended.Stderr) == 0 {
+	// A warning can stand beside the empty answer of a search without a match.
+	if ended.Exit == 1 && len(ended.Stdout) == 0 && !failure.Match(ended.Stderr) {
 		return []Match{}, nil
 	}
-	if ended.Exit != 0 {
-		return nil, drifted("grep")
+	if err := s.judge(input, ended); err != nil {
+		return nil, err
 	}
 	list := []Match{}
 	for line := range strings.SplitSeq(strings.TrimSuffix(string(ended.Stdout), "\n"), "\n") {
@@ -138,6 +139,9 @@ func (c Client) Search(ctx context.Context, call provider.Call, pattern, input s
 	}
 	return list, nil
 }
+
+// failure finds an error in stderr. Each error of mutool has a class before error:, and a warning has none.
+var failure = regexp.MustCompile(`error: |^cannot `)
 
 var objectPath = regexp.MustCompile(`^(trailer|pages/[1-9][0-9]*|[1-9][0-9]*|[A-Z][A-Za-z0-9]*)([./][A-Za-z0-9_*+-]+)*$`)
 

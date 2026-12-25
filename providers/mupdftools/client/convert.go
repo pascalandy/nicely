@@ -31,6 +31,16 @@ func draw(s session, input, stage, format, pages string, options ...string) erro
 	return err
 }
 
+// readable draws the pages once in memory, at 10 dots per inch. mutool copies or skips a damaged image in a
+// conversion without a word, and only a drawing reads its data. A sloppy PDF can print an error and still be whole.
+func readable(s session, d Document, pages string) error {
+	ended, err := s.run(d.Path, append([]string{"draw", "-a", "-s", "5", "-r", "10", fileArg(d.Path)}, pageArgs(pages)...)...)
+	if err == nil && !d.PDF && inputErrors.Match(ended.Stderr) {
+		return &Error{CodeInputInvalid, d.Path}
+	}
+	return err
+}
+
 func onePage(page int) string { return strconv.Itoa(page) }
 
 // RenderPage renders one page as an image.
@@ -51,7 +61,10 @@ func (c Client) RenderPage(ctx context.Context, call provider.Call, input string
 func (c Client) DrawSVG(ctx context.Context, call provider.Call, input string, to Target, page int) (Written, error) {
 	return c.write(ctx, call, to, job{
 		inputs: []string{input}, format: "svg", need: session.readDocument, plan: selected(onePage(page)), verify: verifyXML,
-		make: func(s session, _ []Document, stage string, _ *Written) error {
+		make: func(s session, docs []Document, stage string, _ *Written) error {
+			if err := readable(s, docs[0], onePage(page)); err != nil {
+				return err
+			}
 			return draw(s, input, stage, "svg", onePage(page))
 		},
 	})
@@ -91,14 +104,13 @@ func (c Client) Convert(ctx context.Context, call provider.Call, input string, t
 	}
 	return c.write(ctx, call, to, job{
 		inputs: []string{input}, format: format, need: session.readDocument, plan: selected(pages), verify: checks[format],
-		make: func(s session, _ []Document, stage string, w *Written) error {
+		make: func(s session, docs []Document, stage string, w *Written) error {
 			count = w.Pages
-			args := []string{"convert", "-F", format, "-o", stage, fileArg(input)}
-			if _, err := s.run(input, append(args, pageArgs(pages)...)...); err != nil || format != "pdf" {
+			if err := readable(s, docs[0], pages); err != nil {
 				return err
 			}
-			// mutool copies an image into a PDF without reading it. A small render in memory finds a cut one.
-			if _, err := s.run(input, "draw", "-a", "-s", "5", "-r", "10", stage); err != nil {
+			args := []string{"convert", "-F", format, "-o", stage, fileArg(input)}
+			if _, err := s.run(input, append(args, pageArgs(pages)...)...); err != nil || format != "pdf" {
 				return err
 			}
 			return s.reopen(stage, w)

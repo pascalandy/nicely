@@ -172,3 +172,35 @@ premature end of pixel data in encoded code in bmp image
 premature end of signature certificate data
 read error; treating as end of file
 too many syntax errors; ignoring rest of page
+
+## E-BLANK: a conversion that leaves a blank page or copies a damaged image with exit 0
+$ mutool convert -F pdf -o /tmp/x.pdf bits.cbz
+err: library error: zlib error: invalid code lengths set
+err: warning: cannot render image on page
+exit 0
+
+$ mutool convert -F pdf -o /tmp/x.pdf tiff.cbz
+err: format error: invalid IFD offset 64762
+err: warning: cannot decode image on page, leaving it blank
+exit 0
+
+$ mutool draw -q -F svg -o /tmp/x.svg bits.png
+exit 0
+
+$ mutool draw -q -F svg -o /tmp/x.svg cutphoto.pdf
+exit 0
+
+$ mutool draw -a -s 5 -r 10 bits.png
+err:  d4a692563a7dd91dc48025ab063867b4
+err: page bits.png 1library error: zlib error: invalid code lengths set
+err: warning: Ignoring error during interpretation
+exit 1
+
+$ mutool grep -n x cut.tif
+err: format error: invalid IFD offset 64762
+exit 1
+
+$ mutool grep -n x whole.j2k
+err: warning: unknown JPX colorspace; assuming RGB
+exit 1
+
