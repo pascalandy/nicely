@@ -29,6 +29,7 @@ func TestDamagedImages(t *testing.T) {
 		{"image.jpg", readJPEG, Picture{64, 48, 8, false}},
 		{"image.webp", readWebP, Picture{64, 48, 8, false}},
 		{"alpha.webp", readWebP, Picture{32, 32, 8, true}},
+		{"lossless.webp", readWebP, Picture{64, 48, 8, false}},
 		{"image.y4m", readY4M, Picture{64, 48, 8, false}},
 		{"image.tif", readTIFF, Picture{64, 48, 8, false}},
 		{"deep.tif", readTIFF, Picture{64, 48, 10, false}},
@@ -47,8 +48,31 @@ func TestDamagedImages(t *testing.T) {
 			}
 		}
 		longer := append(bytes.Clone(data), 0)
-		if _, err := tc.read(section(longer)); err == nil && tc.want.Depth != 0 && tc.file[len(tc.file)-3:] != "tif" {
+		if _, err := tc.read(section(longer)); err == nil {
 			t.Errorf("%s: a byte after the end passes", tc.file)
+		}
+	}
+}
+
+// TestShortWebP keeps the sizes of the file and of its chunk right, and makes the content too short or unlike the canvas.
+func TestShortWebP(t *testing.T) {
+	file := func(chunks string) string { return "RIFF" + string(rune(4+len(chunks))) + "\x00\x00\x00WEBP" + chunks }
+	const canvas = "VP8X\x0a\x00\x00\x00\x00\x00\x00\x00\x3f\x00\x00\x2f\x00\x00"
+	for name, tc := range map[string]struct {
+		data string
+		want bool
+	}{
+		"frame":              {file("VP8 \x0a\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), true},
+		"cut head":           {file("VP8 \x09\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), false},
+		"cut partition":      {file("VP8 \x0a\x00\x00\x00\x20\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), false},
+		"part of a video":    {file("VP8 \x0a\x00\x00\x00\x01\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), false},
+		"canvas":             {file(canvas + "VP8 \x0a\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), true},
+		"other canvas":       {file(canvas + "VP8 \x0a\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x41\x00\x30\x00"), false},
+		"cut lossless":       {file("VP8L\x04\x00\x00\x00\x2f\x3f\xc0\x0b"), false},
+		"empty transparency": {file("ALPH\x00\x00\x00\x00VP8 \x0a\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x40\x00\x30\x00"), false},
+	} {
+		if _, err := readWebP(section([]byte(tc.data))); (err == nil) != tc.want {
+			t.Errorf("%s: %v", name, err)
 		}
 	}
 }

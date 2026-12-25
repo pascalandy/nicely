@@ -28,8 +28,9 @@ func TestCompetingWriter(t *testing.T) {
 		return os.Mkdir(path, 0o700)
 	}
 	call := newCall(t, "convert", nil, input, output)
-	if _, err := api.Write(t.Context(), call, r); err == nil {
-		t.Error("the call replaced a folder")
+	_, err := api.Write(t.Context(), call, r)
+	if v := registry(t).Decide(failure(call, err)); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
+		t.Errorf("a folder in place of the old file: %+v", v)
 	}
 	// A file appears after its check, before anything is saved.
 	tool(t, two)
@@ -37,7 +38,7 @@ func TestCompetingWriter(t *testing.T) {
 	writeFile(t, dir+"/x-2.png", "old")
 	r.Output = dir + "/x.png"
 	r.Confirm = func(path string) error { return os.Link(input, dir+"/x-1.png") }
-	_, err := api.Write(t.Context(), call, r)
+	_, err = api.Write(t.Context(), call, r)
 	if v := registry(t).Decide(failure(call, err)); v.Lead != contract.ConfirmationRequired || v.Exit != contract.ExitUsage {
 		t.Errorf("a new file in the way: %+v", v)
 	}
@@ -56,7 +57,7 @@ func TestConflict(t *testing.T) {
 	r := request(t.Context(), call)
 	r.Confirm = func(string) error { return os.Link(input, dir+"/x-3.png") }
 	_, err := client.Client{Manifest: manifest}.Write(t.Context(), call, r)
-	if v := registry(t).Decide(failure(call, err)); v.Lead != contract.ConfirmationRequired {
+	if v := registry(t).Decide(failure(call, err)); v.Lead != contract.ConfirmationRequired || v.Exit != contract.ExitUsage {
 		t.Errorf("a file in the way before any other is saved: %+v", v)
 	}
 	if err := os.Remove(dir + "/x-3.png"); err != nil {

@@ -142,11 +142,13 @@ func readTIFF(r *io.SectionReader) (Picture, error) {
 		return Picture{}, errShape
 	}
 	tags := map[uint16][]uint32{}
+	last := at + 2 + int64(len(entries))
 	for ; len(entries) > 4; entries = entries[12:] {
-		values, ok := tiffValues(r, entries[:12])
+		values, end, ok := tiffValues(r, entries[:12])
 		if !ok {
 			return Picture{}, errShape
 		}
+		last = max(last, end)
 		tags[order.Uint16(entries)] = values
 	}
 	one := func(tag uint16) int {
@@ -166,27 +168,36 @@ func readTIFF(r *io.SectionReader) (Picture, error) {
 		if int64(sizes[i]) != row || offsets[i] < 8 || int64(offsets[i])+row > r.Size() {
 			return p, errShape
 		}
+		last = max(last, int64(offsets[i])+row)
+	}
+	// No byte can follow the last part.
+	if last != r.Size() {
+		return p, errShape
 	}
 	return p, nil
 }
 
-// tiffValues reads the whole numbers of one entry. It gives no value for another type.
-func tiffValues(r *io.SectionReader, entry []byte) ([]uint32, bool) {
+// tiffValues reads the whole numbers of one entry, and the end of its values outside the directory.
+// It gives no number for another type.
+func tiffValues(r *io.SectionReader, entry []byte) ([]uint32, int64, bool) {
 	order := binary.LittleEndian
-	size := map[uint16]int64{3: 2, 4: 4}[order.Uint16(entry[2:])]
-	total := size * int64(order.Uint32(entry[4:]))
-	if size == 0 {
-		return nil, true
-	}
-	if total > r.Size() {
-		return nil, false
+	kind := order.Uint16(entry[2:])
+	size := map[uint16]int64{1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1}[kind]
+	total, end := size*int64(order.Uint32(entry[4:])), int64(0)
+	if size == 0 || total > r.Size() {
+		return nil, 0, false
 	}
 	data := entry[8:12]
 	if total > 4 {
 		data = make([]byte, total)
-		if n, _ := r.ReadAt(data, int64(order.Uint32(entry[8:]))); int64(n) != total {
-			return nil, false
+		at := int64(order.Uint32(entry[8:]))
+		if n, _ := r.ReadAt(data, at); int64(n) != total {
+			return nil, 0, false
 		}
+		end = at + total
+	}
+	if kind != 3 && kind != 4 {
+		return nil, end, true
 	}
 	var values []uint32
 	for ; total > 0; total -= size {
@@ -197,7 +208,7 @@ func tiffValues(r *io.SectionReader, entry []byte) ([]uint32, bool) {
 		}
 		data = data[size:]
 	}
-	return values, true
+	return values, end, true
 }
 
 // readWebP walks the chunks, whose sizes must fill the file, and reads the size of the image.
@@ -207,7 +218,7 @@ func readWebP(r *io.SectionReader) (Picture, error) {
 	if _, err := r.ReadAt(head, 0); err != nil || string(head[:4]) != "RIFF" || string(head[8:]) != "WEBP" || int64(order.Uint32(head[4:]))+8 != r.Size() {
 		return Picture{}, errShape
 	}
-	p, images := Picture{Depth: 8}, 0
+	p, images, canvas := Picture{Depth: 8}, 0, [2]int{}
 	for at := int64(12); at < r.Size(); {
 		chunk := make([]byte, 18)
 		if n, _ := r.ReadAt(chunk, at); n < 8 {
@@ -215,14 +226,19 @@ func readWebP(r *io.SectionReader) (Picture, error) {
 		}
 		size := int64(order.Uint32(chunk[4:]))
 		body := chunk[8:]
-		if at += 8 + size + size%2; at > r.Size() {
+		least := map[string]int64{"VP8 ": 10, "VP8L": 5, "VP8X": 10, "ALPH": 1}[string(chunk[:4])]
+		if at += 8 + size + size%2; at > r.Size() || size < least {
 			return p, errShape
 		}
 		switch string(chunk[:4]) {
+		case "VP8X":
+			canvas = [2]int{1 + int(order.Uint32(body[3:])>>8), 1 + int(order.Uint32(body[6:])>>8)}
 		case "ALPH":
 			p.Alpha = true
 		case "VP8 ":
-			if string(body[3:6]) != "\x9d\x01\x2a" {
+			// The first bit is 0 for a whole frame, and the size of the first partition starts at bit 5.
+			tag := int64(body[0]) | int64(body[1])<<8 | int64(body[2])<<16
+			if string(body[3:6]) != "\x9d\x01\x2a" || tag&1 != 0 || tag>>5 > size-10 {
 				return p, errShape
 			}
 			p.Width, p.Height = int(order.Uint16(body[6:])&0x3fff), int(order.Uint16(body[8:])&0x3fff)
@@ -236,7 +252,7 @@ func readWebP(r *io.SectionReader) (Picture, error) {
 			images++
 		}
 	}
-	if images != 1 || p.Width < 1 || p.Height < 1 {
+	if images != 1 || p.Width < 1 || p.Height < 1 || canvas != [2]int{} && canvas != [2]int{p.Width, p.Height} {
 		return p, errShape
 	}
 	return p, nil

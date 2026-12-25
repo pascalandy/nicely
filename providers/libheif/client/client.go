@@ -105,6 +105,9 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if _, problem := wrap.Check(ctx, call, c.program()); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
+	if err := checkBoxes(r.Input); err != nil {
+		return Result{}, err
+	}
 	dir, err := os.MkdirTemp("", "ncly-libheif-")
 	if err != nil {
 		return Result{}, err

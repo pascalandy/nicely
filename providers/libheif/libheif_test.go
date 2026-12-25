@@ -148,7 +148,11 @@ func TestDecoders(t *testing.T) {
 		var stdout bytes.Buffer
 		call := newCall(t, "decoders", nil)
 		call.JSON, call.Stdout = false, &stdout
-		if v, data := run(t, call); v.Exit != tc.exit || data["count"] != tc.count || stdout.String() != tc.text {
+		lead := contract.Code("")
+		if tc.exit != 0 {
+			lead = contract.Runtime
+		}
+		if v, data := run(t, call); v.Exit != tc.exit || v.Lead != lead || data["count"] != tc.count || stdout.String() != tc.text {
 			t.Errorf("%s: %+v %v %q", tc.script, v, data, stdout.String())
 		}
 	}

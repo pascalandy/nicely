@@ -37,6 +37,7 @@ func TestRefusals(t *testing.T) {
 		"negative quality":    {"convert", "a.png", "x.webp", flags{"quality": "-1"}, usage},
 		"quality of PNG":      {"convert", "a.png", "x.png", flags{"quality": "80"}, usage},
 		"high compression":    {"convert", "a.png", "x.png", flags{"png-compression-level": "10"}, usage},
+		"low compression":     {"convert", "a.png", "x.png", flags{"png-compression-level": "-1"}, usage},
 		"compression of JPEG": {"convert", "a.png", "x.jpg", flags{"png-compression-level": "1"}, usage},
 		"background of PNG":   {"convert", "a.png", "x.png", flags{"background": "white"}, usage},
 		"no folder":           {"convert", "a.png", "none/x.png", nil, usage},
@@ -70,6 +71,9 @@ func TestToolRefusals(t *testing.T) {
 	}{
 		"kind":               {"convert", `echo 'Input file does not appear to start with a valid box length.' >&2; exit 1`, bad},
 		"damaged":            {"convert", `echo 'Could not decode image: Invalid input: Unexpected end of file' >&2; exit 1`, bad},
+		"feature":            {"convert", `echo 'Could not decode image: Unsupported feature: Unspecified' >&2; exit 1`, bad},
+		"lost tile":          {"convert", `put "image.$ext" 'Written to'; echo 'Warning: Invalid input: Unexpected end of file: Extent in iloc box' >&2; exit 0`, bad},
+		"lost layer":         {"tiles", `put "image.$ext" 'Written to'; echo 'Warning: Decoder plugin generated an error: Unspecified' >&2; exit 0`, bad},
 		"limit":              {"convert", `echo 'Could not decode image: Memory allocation error: Security limit exceeded: Image size' >&2; exit 1`, bad},
 		"Exif stops JPEG":    {"convert", `echo 'Invalid EXIF data (offset too large)' >&2; echo 'could not write image' >&2; : > "$out"; exit 0`, bad},
 		"damaged Exif":       {"exif", `put "image.$ext" 'Written to'; echo 'Invalid EXIF metadata, offset out of range.' >&2; exit 1`, bad},

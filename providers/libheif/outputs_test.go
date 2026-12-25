@@ -157,7 +157,11 @@ func TestConfirm(t *testing.T) {
 		call.JSON, call.Mode, call.Stdin, call.Stdout = false, contract.Interactive, strings.NewReader(answer), new(bytes.Buffer)
 		v, _ := run(t, call)
 		got, _ := os.ReadFile(dir + "/x-2.png")
-		if v.Exit != want || (string(got) == "old") != (want != 0) || (names(t, dir) == "x-2.png") != (want != 0) {
+		lead := contract.Code("")
+		if want != 0 {
+			lead = contract.ConfirmationRequired
+		}
+		if v.Exit != want || v.Lead != lead || (string(got) == "old") != (want != 0) || (names(t, dir) == "x-2.png") != (want != 0) {
 			t.Errorf("%q: %+v, left %s", answer, v, names(t, dir))
 		}
 	}

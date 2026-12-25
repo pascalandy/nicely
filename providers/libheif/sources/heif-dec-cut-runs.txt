@@ -1,0 +1,28 @@
+heif-dec 1.23.7 on files that end inside their data box. The fixtures of live.json hold the same files.
+
+$ heif-dec  cut-tiles.heic x.png
+exit 0
+stderr: Warning: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 826)
+stderr: Warning: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 885)
+Written to x.png
+
+$ heif-dec  cut-open.heic x.png
+exit 0
+stderr: Warning: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 826)
+stderr: Warning: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 885)
+Written to x.png
+
+$ heif-dec  cut-meta.heic x.png
+exit 0
+Written to x.png
+
+$ heif-dec --with-xmp cut-meta.heic x.png
+exit 1
+stderr: Could not read XMP metadata: Invalid input: Unexpected end of file: Extent in iloc box references data outside of file bounds (points to file position 719)
+Written to x.png
+
+$ heif-dec  size.heic x.png
+exit 0
+Written to x.png
+
+Four bytes, or a box of another kind, after the last box of still.heic: exit 0 and the same image.

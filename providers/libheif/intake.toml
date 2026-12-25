@@ -90,6 +90,13 @@ read = "the call on flip.heic"
 
 [[facts]]
 kind = "sourced"
+statement = "Gap exit-lies on cut files: heif-dec exits 0 on a file that is cut inside its data box. It fills the lost tiles with one color, with a warning on stderr, or leaves out lost metadata without a word. The provider follows the outer boxes first, and refuses a file that ends inside a box or holds bytes outside of one. A last box can leave its size out, so the provider also refuses the image after a warning about invalid input or about the decoder."
+source = "sources/heif-dec-cut-runs.txt"
+revision = "1.23.7"
+read = "each call"
+
+[[facts]]
+kind = "sourced"
 statement = "Metadata: a PNG file loses an invalid Exif block with a line on stderr, and a JPEG file is not written. A WebP file loses it without a line. The provider counts the lines on stderr."
 source = "sources/heif-dec-runs.txt"
 revision = "1.23.7"

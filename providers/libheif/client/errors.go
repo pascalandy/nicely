@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"os"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -83,10 +84,18 @@ var stderrRows = []struct{ text, cause string }{
 // lossRows holds the lines of sources/libheif-messages.txt on metadata that the image lost. A JPEG file is then not written at all.
 var lossRows = []string{"Invalid EXIF data", "Invalid ICC profile", "XMP data too large"}
 
+// damageRows starts the warnings of an exit 0 whose image lacks a part.
+var damageRows = []string{"Warning: Invalid input: ", "Warning: Decoder plugin generated an error: "}
+
 func mapStderr(input, format string, ended wrap.Ended) (losses, error) {
 	text := string(ended.Stderr)
 	var lost losses
 	for line := range strings.Lines(text) {
+		for _, start := range damageRows {
+			if ended.Exit == 0 && strings.HasPrefix(line, start) {
+				return lost, &ImageError{input, "damaged"}
+			}
+		}
 		if strings.HasPrefix(line, "Warning: ") {
 			lost.Warnings++
 		}
@@ -128,6 +137,10 @@ func mapOutput(path string, err error, partial bool) error {
 		return &ConflictError{path}
 	case errors.Is(err, fs.ErrExist):
 		return &OverwriteRequiredError{path}
+	}
+	// The path was free or a file before the publication, so a folder there is new.
+	if info, statErr := os.Stat(path); statErr == nil && info.IsDir() {
+		return &ConflictError{path}
 	}
 	return err
 }
