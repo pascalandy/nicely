@@ -71,6 +71,14 @@ func toolAliases(name string) []string {
 	return nil
 }
 
+// publicName gives the one-word provider name of a candidate, as D071 asks. A distilled tool names its provider in the graph.
+func publicName(tool string) string {
+	if tool == "mupdf-tools" {
+		return "mupdftools"
+	}
+	return tool
+}
+
 func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 	var graph struct {
 		Tool map[string]struct {
@@ -91,7 +99,7 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 		if exe == "" {
 			exe = name
 		}
-		public := name
+		public := publicName(name)
 		if t.Provider != "" {
 			public = t.Provider
 			registeredNames[public] = true

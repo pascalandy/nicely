@@ -1,0 +1,39 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "085c729d5c4623685ac5ecf329df489d8e7c6649badde17fd4b4e4b72d754b10"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = [
+  "render-page",
+  "draw-svg",
+  "extract-text",
+  "read-scan",
+  "convert",
+  "trace-pages",
+  "audit-size",
+  "clean",
+  "merge",
+  "bake",
+  "split-poster",
+  "recolor",
+  "trim",
+  "create",
+  "encrypt",
+  "decrypt",
+  "sign",
+  "clear-signatures",
+  "extract-resource",
+  "extract-stream",
+  "run-script",
+  "list-pages",
+  "list-resources",
+  "list-layers",
+  "search",
+  "show-object",
+  "show-part",
+  "check-signatures",
+  "fingerprint-pages",
+]

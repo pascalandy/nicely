@@ -1,0 +1,242 @@
+## E-VERSION
+$ mutool -v
+err: mutool version 1.28.7
+exit 0
+
+## E-LOCKED: a PDF with a user password
+$ mutool pages enc.pdf
+out: enc.pdf:
+err: argument error: cannot authenticate password: enc.pdf
+exit 1
+
+## E-DAMAGED: a file that is no document, and a truncated PDF
+$ mutool pages junk.pdf
+out: junk.pdf:
+err: format error: cannot find version marker
+err: warning: trying to repair broken xref
+err: warning: repairing PDF document
+err: format error: no objects found
+exit 1
+
+$ mutool draw -o x.png junk.pdf
+err: format error: cannot find version marker
+err: warning: trying to repair broken xref
+err: warning: repairing PDF document
+err: format error: no objects found
+err: cannot draw 'junk.pdf'
+exit 1
+
+$ mutool draw -o x.png /dev/null
+err: unsupported error: cannot find document handler for file: /dev/null
+err: cannot draw '/dev/null'
+exit 1
+
+$ mutool pages trunc.pdf
+exit 139 (139 is a segmentation fault)
+
+## E-MERGE: mutool drops an unreadable input and still exits 0
+$ mutool merge -o mm.pdf two.pdf junk.pdf
+err: format error: cannot find version marker
+err: warning: trying to repair broken xref
+err: warning: repairing PDF document
+err: format error: no objects found
+err: Cannot merge document 'junk.pdf'.
+exit 0
+
+## E-RANGE: a page past the end selects the last page without a word
+$ mutool pages two.pdf 9
+out: two.pdf:
+out: <page pagenum="2">
+out: <MediaBox l="0" b="0" r="300" t="200" />
+out: <Rotate v="0" />
+out: </page>
+exit 0
+
+## E-PATTERN, and a search without a match, which exits 1 in silence
+$ mutool grep -n [ two.pdf
+err: argument error: regcomp failure: unterminated character class
+exit 1
+
+$ mutool grep -n nothing two.pdf
+exit 1
+
+$ mutool grep -n Nicely two.pdf
+out: 1	Hello Nicely
+exit 0
+
+## E-LANGUAGE
+$ mutool draw -q -F ocr.txt -t eng -o x.txt two.pdf
+err: Error opening data file /usr/share/tessdata/eng.traineddata
+err: Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory.
+err: Failed loading language 'eng'
+err: Tesseract couldn't load any languages!
+err: warning: dropping unclosed device
+err: library error: Tesseract language initialisation failed
+err: cannot draw 'two.pdf'
+exit 1
+
+## E-CERTIFICATE: the command line exits 0, the script exits 1
+$ mutool sign -s cert.pfx -P wrong -o x2.pdf rich.pdf
+out: Signing signature 13.
+err: library error: Failed to obtain public key
+err: error processing signatures
+exit 0
+
+$ mutool run sign.js rich.pdf x3.pdf cert.pfx pwbad.txt
+err: Error: Failed to obtain public key
+err: 	at PDFPKCS7Signer (native)
+err: 	at [string]:3
+exit 1
+
+$ mutool run sign.js rich.pdf x3.pdf p1.txt pw.txt
+err: Error: Invalid pfx file: p1.txt
+err: 	at PDFPKCS7Signer (native)
+err: 	at [string]:3
+exit 1
+
+## E-BOX
+$ mutool trim -b TrimBox -o x4.pdf two.pdf
+err: No box found for page 0
+err: No box found for page 1
+exit 0
+
+## E-UNSIGNED
+$ mutool sign -v two.pdf
+err: No signatures found!
+exit 0
+
+$ mutool sign -v rich.pdf
+out: Verifying signature 13:
+out: 	Signature is not signed.
+exit 0
+
+## E-SIGNED: an intact signature, then one changed byte
+$ mutool sign -v signed.pdf
+out: Verifying signature 13:
+out: 	Distinguished name: cn=Nicely Test, o=Example, ou=, email=, c=
+out: 	Certificate error: Self-signed certificate.
+out: 	The document is unchanged since signing.
+out: 	The fields signed by this signature are unchanged.
+exit 0
+
+$ mutool sign -v tampered.pdf
+out: Verifying signature 13:
+out: 	Distinguished name: cn=Nicely Test, o=Example, ou=, email=, c=
+out: 	Certificate error: Self-signed certificate.
+out: 	Digest error: Signature invalidated by change to document.
+out: 	The fields signed by this signature are unchanged.
+exit 0
+
+## E-OBJECT
+$ mutool show two.pdf pages/9
+err: format error: cannot find page 9 in page tree
+exit 1
+
+$ mutool show two.pdf 99
+out: 99 0 obj
+out: null
+out: endobj
+exit 0
+
+$ mutool show two.pdf Nope
+out: null
+exit 0
+
+$ mutool show -g two.pdf 5
+out: 5 0 obj <</Length 75/Filter/FlateDecode>> stream
+exit 0
+
+$ mutool show -g two.pdf 3
+out: 3 0 obj <</Type/Font/Subtype/Type1/BaseFont/Times-Roman/Encoding/WinAnsiEncoding>>
+exit 0
+
+## E-CREATE: a page file that names a missing image
+$ mutool create -o x5.pdf pbad.txt
+err: system error: cannot open nope.png: No such file or directory
+exit 1
+
+## E-MARKDOWN: this build cannot read Markdown
+$ mutool draw -o x.txt a.md
+err: library error: cmark autoheaderid extension not found
+err: cannot draw 'a.md'
+exit 1
+
+## E-SCRIPT
+$ mutool run bad.js
+err: Error: x
+err: 	at [string]:1
+exit 1
+
+## E-BARCODE: the manual documents it, this build lacks it
+$ mutool barcode -c -o x.png text
+err: mutool version 1.28.7
+err: usage: mutool <command> [options]
+err: 	run	-- run javascript
+err: 	draw	-- convert document
+err: 	convert	-- convert document (with simpler options)
+err: 	audit	-- produce usage stats from PDF files
+err: 	bake	-- bake PDF form into static content
+err: 	clean	-- rewrite PDF file
+exit 1
+
+## E-STREAMS: fingerprints and layers arrive on stderr
+$ mutool draw -a -s f5 two.pdf
+err: page two.pdf 1 color 208fae2a8c06283f924ec92b646dc1cc
+err: page two.pdf 2 grayscale 96f5ce23131b92781ec85cf4054ca1ae
+exit 0
+
+$ mutool draw -a -Y rich.pdf 1
+err: layer 1 (off): Layer B
+err: layer 2 (on): Layer A
+err: page rich.pdf 1
+exit 0
+
+## E-FORM: a PDF without form fields
+$ mutool show two.pdf form
+out: % Root/AcroForm/Fields is missing!
+out: 
+exit 0
+
+## E-INFO
+$ mutool info img.pdf
+out: img.pdf:
+out: 
+out: PDF-1.7
+out: 
+out: Pages: 1
+out: 
+out: Not a ZUGFeRD file.
+out: Retrieving info from pages 1-1...
+out: Mediaboxes (1):
+out: 	1	(7 0 R):	[ 0 0 200 100 ]
+out: 
+out: Fonts (1):
+out: 	1	(7 0 R):	Type1 "Times-Roman" WinAnsiEncoding (3 0 R)
+out: 
+out: Images (1):
+out: 	1	(7 0 R):	[ Flate ] 200x100 8bpc DevRGB (4 0 R)
+out: 
+exit 0
+
+## E-PAGES
+$ mutool pages two.pdf
+out: two.pdf:
+out: <page pagenum="1">
+out: <MediaBox l="0" b="0" r="200" t="100" />
+out: <Rotate v="0" />
+out: </page>
+out: <page pagenum="2">
+out: <MediaBox l="0" b="0" r="300" t="200" />
+out: <Rotate v="0" />
+out: </page>
+exit 0
+
+## E-EXTRACT: loadImage and saveAsPNG of a script give the bytes of mutool extract
+$ mutool run ext.js img.pdf 4 e4.png
+out: false true true /Image
+out: 200 100 [ColorSpace DeviceRGB] 3
+exit 0
+
+$ cmp e4.png ex/image-0004.png
+exit 0
+

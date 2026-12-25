@@ -1,0 +1,1233 @@
+format_version = 1
+contract_version = 1
+domain = "mupdftools"
+
+[programs.mutool]
+version = "1.28.7"
+probe = ["-v"]
+install = { brew = ["brew", "install", "mupdf-tools"], pacman = ["sudo", "pacman", "-S", "mupdf-tools"] }
+
+[[errors]]
+code = "MUPDFTOOLS_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MUPDFTOOLS_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "MUPDFTOOLS_INPUT_INVALID"
+exit = 2
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools create", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools list-pages", "mupdftools list-resources", "mupdftools list-layers", "mupdftools search", "mupdftools show-object", "mupdftools show-part", "mupdftools check-signatures", "mupdftools fingerprint-pages"]
+
+[[errors]]
+code = "MUPDFTOOLS_NOT_PDF"
+exit = 2
+commands = ["mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools list-pages", "mupdftools list-resources", "mupdftools list-layers", "mupdftools show-object", "mupdftools show-part", "mupdftools check-signatures"]
+
+[[errors]]
+code = "MUPDFTOOLS_PASSWORD_REQUIRED"
+exit = 2
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools encrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools list-pages", "mupdftools list-resources", "mupdftools list-layers", "mupdftools search", "mupdftools show-object", "mupdftools show-part", "mupdftools check-signatures", "mupdftools fingerprint-pages"]
+
+[[errors]]
+code = "MUPDFTOOLS_PASSWORD_WRONG"
+exit = 2
+commands = ["mupdftools decrypt"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_NOT_ENCRYPTED"
+exit = 2
+commands = ["mupdftools decrypt"]
+
+[[errors]]
+code = "MUPDFTOOLS_PAGE_OUT_OF_RANGE"
+exit = 2
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools clean", "mupdftools list-pages", "mupdftools list-resources", "mupdftools fingerprint-pages"]
+
+[[errors]]
+code = "MUPDFTOOLS_OBJECT_NOT_FOUND"
+exit = 2
+commands = ["mupdftools extract-resource", "mupdftools extract-stream", "mupdftools show-object"]
+
+[[errors]]
+code = "MUPDFTOOLS_PATTERN_INVALID"
+exit = 2
+commands = ["mupdftools search"]
+
+[[errors]]
+code = "MUPDFTOOLS_BOX_MISSING"
+exit = 2
+commands = ["mupdftools trim"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_SIGNATURE_MISSING"
+exit = 2
+commands = ["mupdftools sign", "mupdftools clear-signatures", "mupdftools check-signatures"]
+
+[[errors]]
+code = "MUPDFTOOLS_CERTIFICATE_INVALID"
+exit = 2
+commands = ["mupdftools sign"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_EMPTY_OUTPUT"
+exit = 2
+commands = ["mupdftools extract-text", "mupdftools read-scan"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_LANGUAGE_MISSING"
+exit = 78
+commands = ["mupdftools read-scan"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_SCRIPT_FAILED"
+exit = 1
+commands = ["mupdftools run-script"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_OUTPUT_INVALID"
+exit = 1
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools create", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools run-script"]
+modes = ["run"]
+
+[[errors]]
+code = "MUPDFTOOLS_OUTPUT_CONFLICT"
+exit = 1
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools create", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools run-script"]
+modes = ["run"]
+
+[[commands]]
+path = "mupdftools"
+summary = "mupdftools.summary"
+examples = [
+  "ncly mupdftools render-page notes.pdf page.png --dry-run",
+  "ncly mupdftools extract-text notes.pdf notes.txt",
+  "ncly mupdftools list-pages notes.pdf --json",
+]
+
+[[commands]]
+path = "mupdftools render-page"
+summary = "mupdftools.command.render_page"
+examples = [
+  "ncly mupdftools render-page notes.pdf page.png --page 2 --dry-run",
+  "ncly mupdftools render-page notes.pdf page.png --page 2 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.render_page_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.render_page_output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["png", "pnm", "pam", "pbm"], default = "png", summary = "mupdftools.flag.render_page_format" },
+  { name = "page", value = "number", type = "integer", default = 1, summary = "mupdftools.flag.render_page_page" },
+  { name = "resolution", value = "dpi", type = "integer", default = 150, summary = "mupdftools.flag.render_page_resolution" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.render_page_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools draw-svg"
+summary = "mupdftools.command.draw_svg"
+examples = [
+  "ncly mupdftools draw-svg notes.pdf page.svg --page 2 --dry-run",
+  "ncly mupdftools draw-svg notes.pdf page.svg --page 2 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.draw_svg_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.draw_svg_output" },
+]
+flags = [
+  { name = "page", value = "number", type = "integer", default = 1, summary = "mupdftools.flag.draw_svg_page" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.draw_svg_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools extract-text"
+summary = "mupdftools.command.extract_text"
+examples = [
+  "ncly mupdftools extract-text notes.pdf notes.txt --pages 1-3 --dry-run",
+  "ncly mupdftools extract-text notes.pdf notes.txt --pages 1-3 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.extract_text_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.extract_text_output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["text", "html", "xhtml", "xml", "json"], default = "text", summary = "mupdftools.flag.extract_text_format" },
+  { name = "pages", value = "range", summary = "mupdftools.flag.extract_text_pages" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.extract_text_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools read-scan"
+summary = "mupdftools.command.read_scan"
+examples = [
+  "ncly mupdftools read-scan scan.pdf scan.txt --language eng --dry-run",
+  "ncly mupdftools read-scan scan.pdf scan.txt --language eng --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.read_scan_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.read_scan_output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["text", "pdf"], default = "text", summary = "mupdftools.flag.read_scan_format" },
+  { name = "language", value = "language", default = "eng", summary = "mupdftools.flag.read_scan_language" },
+  { name = "pages", value = "range", summary = "mupdftools.flag.read_scan_pages" },
+  { name = "resolution", value = "dpi", type = "integer", default = 300, summary = "mupdftools.flag.read_scan_resolution" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.read_scan_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools convert"
+summary = "mupdftools.command.convert"
+examples = [
+  "ncly mupdftools convert book.epub book.pdf --dry-run",
+  "ncly mupdftools convert book.epub book.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.convert_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.convert_output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["pdf", "cbz", "ps", "pcl", "pclm", "pwg"], default = "pdf", summary = "mupdftools.flag.convert_format" },
+  { name = "pages", value = "range", summary = "mupdftools.flag.convert_pages" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.convert_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools trace-pages"
+summary = "mupdftools.command.trace_pages"
+examples = [
+  "ncly mupdftools trace-pages notes.pdf calls.xml --pages 1 --dry-run",
+  "ncly mupdftools trace-pages notes.pdf calls.xml --pages 1 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.trace_pages_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.trace_pages_output" },
+]
+flags = [
+  { name = "pages", value = "range", summary = "mupdftools.flag.trace_pages_pages" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.trace_pages_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools audit-size"
+summary = "mupdftools.command.audit_size"
+examples = [
+  "ncly mupdftools audit-size notes.pdf report.html --dry-run",
+  "ncly mupdftools audit-size notes.pdf report.html --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.audit_size_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.audit_size_output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.audit_size_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools clean"
+summary = "mupdftools.command.clean"
+examples = [
+  "ncly mupdftools clean notes.pdf small.pdf --garbage 4 --object-streams --dry-run",
+  "ncly mupdftools clean notes.pdf small.pdf --garbage 4 --object-streams --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.clean_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.clean_output" },
+]
+flags = [
+  { name = "pages", value = "range", summary = "mupdftools.flag.clean_pages" },
+  { name = "garbage", value = "level", type = "integer", default = 0, summary = "mupdftools.flag.clean_garbage" },
+  { name = "decompress", summary = "mupdftools.flag.clean_decompress" },
+  { name = "sanitize", summary = "mupdftools.flag.clean_sanitize" },
+  { name = "object-streams", summary = "mupdftools.flag.clean_object_streams" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.clean_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools merge"
+summary = "mupdftools.command.merge"
+examples = [
+  "ncly mupdftools merge all.pdf first.pdf second.pdf --dry-run",
+  "ncly mupdftools merge all.pdf first.pdf second.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "output", required = true, summary = "mupdftools.arg.merge_output" },
+  { name = "inputs", required = true, variadic = true, summary = "mupdftools.arg.merge_inputs" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.merge_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools bake"
+summary = "mupdftools.command.bake"
+examples = [
+  "ncly mupdftools bake form.pdf fixed.pdf --dry-run",
+  "ncly mupdftools bake form.pdf fixed.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.bake_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.bake_output" },
+]
+flags = [
+  { name = "keep-annotations", summary = "mupdftools.flag.bake_keep_annotations" },
+  { name = "keep-forms", summary = "mupdftools.flag.bake_keep_forms" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.bake_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools split-poster"
+summary = "mupdftools.command.split_poster"
+examples = [
+  "ncly mupdftools split-poster map.pdf tiles.pdf --columns 3 --rows 2 --dry-run",
+  "ncly mupdftools split-poster map.pdf tiles.pdf --columns 3 --rows 2 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.split_poster_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.split_poster_output" },
+]
+flags = [
+  { name = "columns", value = "number", type = "integer", default = 2, summary = "mupdftools.flag.split_poster_columns" },
+  { name = "rows", value = "number", type = "integer", default = 2, summary = "mupdftools.flag.split_poster_rows" },
+  { name = "margin", value = "points", default = "0", summary = "mupdftools.flag.split_poster_margin" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.split_poster_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools recolor"
+summary = "mupdftools.command.recolor"
+examples = [
+  "ncly mupdftools recolor notes.pdf gray.pdf --dry-run",
+  "ncly mupdftools recolor notes.pdf gray.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.recolor_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.recolor_output" },
+]
+flags = [
+  { name = "colorspace", value = "colorspace", values = ["gray", "rgb", "cmyk"], default = "gray", summary = "mupdftools.flag.recolor_colorspace" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.recolor_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools trim"
+summary = "mupdftools.command.trim"
+examples = [
+  "ncly mupdftools trim notes.pdf trimmed.pdf --margin 36 --dry-run",
+  "ncly mupdftools trim notes.pdf trimmed.pdf --margin 36 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.trim_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.trim_output" },
+]
+flags = [
+  { name = "box", value = "box", values = ["MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox"], default = "MediaBox", summary = "mupdftools.flag.trim_box" },
+  { name = "margin", value = "points", default = "0", summary = "mupdftools.flag.trim_margin" },
+  { name = "exclude", summary = "mupdftools.flag.trim_exclude" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.trim_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools create"
+summary = "mupdftools.command.create"
+examples = [
+  "ncly mupdftools create new.pdf page1.txt page2.txt --dry-run",
+  "ncly mupdftools create new.pdf page1.txt page2.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "output", required = true, summary = "mupdftools.arg.create_output" },
+  { name = "inputs", required = true, variadic = true, summary = "mupdftools.arg.create_inputs" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.create_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools encrypt"
+summary = "mupdftools.command.encrypt"
+examples = [
+  "ncly mupdftools encrypt notes.pdf locked.pdf --user-password-file open.txt --owner-password-file owner.txt --dry-run",
+  "ncly mupdftools encrypt notes.pdf locked.pdf --user-password-file open.txt --owner-password-file owner.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.encrypt_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.encrypt_output" },
+]
+flags = [
+  { name = "user-password-file", value = "path", required = true, summary = "mupdftools.flag.encrypt_user_password_file" },
+  { name = "owner-password-file", value = "path", required = true, summary = "mupdftools.flag.encrypt_owner_password_file" },
+  { name = "method", value = "method", values = ["rc4-40", "rc4-128", "aes-128", "aes-256"], default = "aes-256", summary = "mupdftools.flag.encrypt_method" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.encrypt_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools decrypt"
+summary = "mupdftools.command.decrypt"
+examples = [
+  "ncly mupdftools decrypt locked.pdf open.pdf --password-file open.txt --dry-run",
+  "ncly mupdftools decrypt locked.pdf open.pdf --password-file open.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.decrypt_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.decrypt_output" },
+]
+flags = [
+  { name = "password-file", value = "path", required = true, summary = "mupdftools.flag.decrypt_password_file" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.decrypt_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "bytes_written", "pages"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+pages = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "mupdftools sign"
+summary = "mupdftools.command.sign"
+examples = [
+  "ncly mupdftools sign contract.pdf signed.pdf --certificate identity.pfx --password-file secret.txt --dry-run",
+  "ncly mupdftools sign contract.pdf signed.pdf --certificate identity.pfx --password-file secret.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.sign_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.sign_output" },
+]
+flags = [
+  { name = "certificate", value = "path", required = true, summary = "mupdftools.flag.sign_certificate" },
+  { name = "password-file", value = "path", required = true, summary = "mupdftools.flag.sign_password_file" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.sign_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools clear-signatures"
+summary = "mupdftools.command.clear_signatures"
+examples = [
+  "ncly mupdftools clear-signatures signed.pdf unsigned.pdf --dry-run",
+  "ncly mupdftools clear-signatures signed.pdf unsigned.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.clear_signatures_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.clear_signatures_output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.clear_signatures_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools extract-resource"
+summary = "mupdftools.command.extract_resource"
+examples = [
+  "ncly mupdftools extract-resource notes.pdf photo.png --object 4 --dry-run",
+  "ncly mupdftools extract-resource notes.pdf photo.png --object 4 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.extract_resource_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.extract_resource_output" },
+]
+flags = [
+  { name = "object", value = "number", type = "integer", required = true, summary = "mupdftools.flag.extract_resource_object" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.extract_resource_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "kind", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+kind = { enum = ["image", "type1", "truetype", "cff"] }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "kind", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+kind = { enum = ["image", "type1", "truetype", "cff"] }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools extract-stream"
+summary = "mupdftools.command.extract_stream"
+examples = [
+  "ncly mupdftools extract-stream notes.pdf page.txt --object pages/1/Contents --dry-run",
+  "ncly mupdftools extract-stream notes.pdf page.txt --object pages/1/Contents --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.extract_stream_input" },
+  { name = "output", required = true, summary = "mupdftools.arg.extract_stream_output" },
+]
+flags = [
+  { name = "object", value = "path", required = true, summary = "mupdftools.flag.extract_stream_object" },
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.extract_stream_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+pages = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools run-script"
+summary = "mupdftools.command.run_script"
+examples = [
+  "ncly mupdftools run-script stamp.js stamped.pdf notes.pdf --dry-run",
+  "ncly mupdftools run-script stamp.js stamped.pdf notes.pdf --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "script", required = true, summary = "mupdftools.arg.run_script_script" },
+  { name = "output", required = true, summary = "mupdftools.arg.run_script_output" },
+  { name = "words", variadic = true, summary = "mupdftools.arg.run_script_words" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "mupdftools.flag.run_script_force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "format", "bytes_written", "printed"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+printed = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "mupdftools list-pages"
+summary = "mupdftools.command.list_pages"
+examples = [
+  "ncly mupdftools list-pages notes.pdf",
+  "ncly mupdftools list-pages notes.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.list_pages_input" },
+]
+flags = [
+  { name = "pages", value = "range", summary = "mupdftools.flag.list_pages_pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "pages", "count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+pages = { type = "array", items = { type = "object", required = ["page", "rotate", "boxes"], properties = { page = { type = "integer", minimum = 0 }, rotate = { type = "integer" }, boxes = { type = "array", items = { type = "object", required = ["name", "left", "bottom", "right", "top"], properties = { name = { type = "string" }, left = { type = "number" }, bottom = { type = "number" }, right = { type = "number" }, top = { type = "number" } } } } } } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "mupdftools list-resources"
+summary = "mupdftools.command.list_resources"
+examples = [
+  "ncly mupdftools list-resources notes.pdf",
+  "ncly mupdftools list-resources notes.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.list_resources_input" },
+]
+flags = [
+  { name = "pages", value = "range", summary = "mupdftools.flag.list_resources_pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "resources", "count", "fonts", "images"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+resources = { type = "array", items = { type = "object", required = ["kind", "page", "object", "detail"], properties = { kind = { type = "string" }, page = { type = "integer", minimum = 0 }, object = { type = "integer", minimum = 0 }, detail = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+fonts = { type = "integer", minimum = 0 }
+images = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "mupdftools list-layers"
+summary = "mupdftools.command.list_layers"
+examples = [
+  "ncly mupdftools list-layers plan.pdf",
+  "ncly mupdftools list-layers plan.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.list_layers_input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "layers", "count", "visible"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+layers = { type = "array", items = { type = "object", required = ["number", "visible", "name"], properties = { number = { type = "integer", minimum = 0 }, visible = { type = "boolean" }, name = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+visible = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "mupdftools search"
+summary = "mupdftools.command.search"
+examples = [
+  "ncly mupdftools search invoice notes.pdf --ignore-case",
+  "ncly mupdftools search invoice notes.pdf --ignore-case --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "pattern", required = true, summary = "mupdftools.arg.search_pattern" },
+  { name = "input", required = true, summary = "mupdftools.arg.search_input" },
+]
+flags = [
+  { name = "fixed", summary = "mupdftools.flag.search_fixed" },
+  { name = "ignore-case", summary = "mupdftools.flag.search_ignore_case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "matches", "count", "found"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+matches = { type = "array", items = { type = "object", required = ["page", "text"], properties = { page = { type = "integer", minimum = 0 }, text = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+found = { type = "boolean" }
+
+[[commands]]
+path = "mupdftools show-object"
+summary = "mupdftools.command.show_object"
+examples = [
+  "ncly mupdftools show-object notes.pdf pages/1/MediaBox",
+  "ncly mupdftools show-object notes.pdf pages/1/MediaBox --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.show_object_input" },
+  { name = "object", required = true, summary = "mupdftools.arg.show_object_object" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "text", "lines", "object"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+text = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+object = { type = "string" }
+
+[[commands]]
+path = "mupdftools show-part"
+summary = "mupdftools.command.show_part"
+examples = [
+  "ncly mupdftools show-part notes.pdf outline",
+  "ncly mupdftools show-part notes.pdf outline --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.show_part_input" },
+  { name = "part", required = true, values = ["outline", "form", "javascript", "page-objects", "xref", "objects"], summary = "mupdftools.arg.show_part_part" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "text", "lines", "part", "present"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+text = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+part = { type = "string" }
+present = { type = "boolean" }
+
+[[commands]]
+path = "mupdftools check-signatures"
+summary = "mupdftools.command.check_signatures"
+examples = [
+  "ncly mupdftools check-signatures signed.pdf",
+  "ncly mupdftools check-signatures signed.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.check_signatures_input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "signatures", "count", "signed", "all_intact", "all_trusted"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+signatures = { type = "array", items = { type = "object", required = ["object", "signed", "intact", "unchanged", "trusted", "signer", "detail"], properties = { object = { type = "integer", minimum = 0 }, signed = { type = "boolean" }, intact = { type = "boolean" }, unchanged = { type = "boolean" }, trusted = { type = "boolean" }, signer = { type = "string" }, detail = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+signed = { type = "integer", minimum = 0 }
+all_intact = { type = "boolean" }
+all_trusted = { type = "boolean" }
+
+[[commands]]
+path = "mupdftools fingerprint-pages"
+summary = "mupdftools.command.fingerprint_pages"
+examples = [
+  "ncly mupdftools fingerprint-pages notes.pdf",
+  "ncly mupdftools fingerprint-pages notes.pdf --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mutool"] }
+args = [
+  { name = "input", required = true, summary = "mupdftools.arg.fingerprint_pages_input" },
+]
+flags = [
+  { name = "pages", value = "range", summary = "mupdftools.flag.fingerprint_pages_pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "pages", "count", "color_pages"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+pages = { type = "array", items = { type = "object", required = ["page", "color", "md5"], properties = { page = { type = "integer", minimum = 0 }, color = { type = "boolean" }, md5 = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+color_pages = { type = "integer", minimum = 0 }

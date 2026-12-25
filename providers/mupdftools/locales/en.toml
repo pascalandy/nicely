@@ -1,0 +1,798 @@
+# English catalog for ncly mupdftools.
+
+["mupdftools.summary"]
+description = "One-line summary of the provider"
+other = "Render, convert, search, repair, protect, sign, and inspect PDFs and other documents with MuPDF"
+
+["mupdftools.command.render_page"]
+description = "Summary of mupdftools render-page"
+other = "Render one page of a document as a PNG, PNM, PAM, or PBM image"
+
+["mupdftools.arg.render_page_input"]
+description = "Argument input of mupdftools render-page"
+other = "The local document to read"
+
+["mupdftools.arg.render_page_output"]
+description = "Argument output of mupdftools render-page"
+other = "Path of the new file"
+
+["mupdftools.flag.render_page_format"]
+description = "Flag --format of mupdftools render-page"
+other = "Image format"
+
+["mupdftools.flag.render_page_page"]
+description = "Flag --page of mupdftools render-page"
+other = "Page number, counted from 1"
+
+["mupdftools.flag.render_page_resolution"]
+description = "Flag --resolution of mupdftools render-page"
+other = "Dots per inch, from 1 to 1200"
+
+["mupdftools.flag.render_page_force"]
+description = "Flag --force of mupdftools render-page"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.draw_svg"]
+description = "Summary of mupdftools draw-svg"
+other = "Convert one page of a document to an SVG drawing"
+
+["mupdftools.arg.draw_svg_input"]
+description = "Argument input of mupdftools draw-svg"
+other = "The local document to read"
+
+["mupdftools.arg.draw_svg_output"]
+description = "Argument output of mupdftools draw-svg"
+other = "Path of the new file"
+
+["mupdftools.flag.draw_svg_page"]
+description = "Flag --page of mupdftools draw-svg"
+other = "Page number, counted from 1"
+
+["mupdftools.flag.draw_svg_force"]
+description = "Flag --force of mupdftools draw-svg"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.extract_text"]
+description = "Summary of mupdftools extract-text"
+other = "Write the text of a document as plain text, HTML, XHTML, XML, or JSON"
+
+["mupdftools.arg.extract_text_input"]
+description = "Argument input of mupdftools extract-text"
+other = "The local document to read"
+
+["mupdftools.arg.extract_text_output"]
+description = "Argument output of mupdftools extract-text"
+other = "Path of the new file"
+
+["mupdftools.flag.extract_text_format"]
+description = "Flag --format of mupdftools extract-text"
+other = "Text format. XML and JSON give the position of each line"
+
+["mupdftools.flag.extract_text_pages"]
+description = "Flag --pages of mupdftools extract-text"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.flag.extract_text_force"]
+description = "Flag --force of mupdftools extract-text"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.read_scan"]
+description = "Summary of mupdftools read-scan"
+other = "Recognize the text of scanned pages as plain text or as a searchable PDF"
+
+["mupdftools.arg.read_scan_input"]
+description = "Argument input of mupdftools read-scan"
+other = "The local document to read"
+
+["mupdftools.arg.read_scan_output"]
+description = "Argument output of mupdftools read-scan"
+other = "Path of the new file"
+
+["mupdftools.flag.read_scan_format"]
+description = "Flag --format of mupdftools read-scan"
+other = "Result: plain text, or a PDF with an invisible text layer"
+
+["mupdftools.flag.read_scan_language"]
+description = "Flag --language of mupdftools read-scan"
+other = "Installed Tesseract language, such as eng or fra"
+
+["mupdftools.flag.read_scan_pages"]
+description = "Flag --pages of mupdftools read-scan"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.flag.read_scan_resolution"]
+description = "Flag --resolution of mupdftools read-scan"
+other = "Dots per inch of the page images, from 72 to 1200"
+
+["mupdftools.flag.read_scan_force"]
+description = "Flag --force of mupdftools read-scan"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.convert"]
+description = "Summary of mupdftools convert"
+other = "Convert a document to PDF, a CBZ comic book, or a PS, PCL, PCLm, or PWG printer file"
+
+["mupdftools.arg.convert_input"]
+description = "Argument input of mupdftools convert"
+other = "The local document to read"
+
+["mupdftools.arg.convert_output"]
+description = "Argument output of mupdftools convert"
+other = "Path of the new file"
+
+["mupdftools.flag.convert_format"]
+description = "Flag --format of mupdftools convert"
+other = "Format of the result"
+
+["mupdftools.flag.convert_pages"]
+description = "Flag --pages of mupdftools convert"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.flag.convert_force"]
+description = "Flag --force of mupdftools convert"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.trace_pages"]
+description = "Summary of mupdftools trace-pages"
+other = "Write the drawing calls of the pages of a document as XML"
+
+["mupdftools.arg.trace_pages_input"]
+description = "Argument input of mupdftools trace-pages"
+other = "The local document to read"
+
+["mupdftools.arg.trace_pages_output"]
+description = "Argument output of mupdftools trace-pages"
+other = "Path of the new file"
+
+["mupdftools.flag.trace_pages_pages"]
+description = "Flag --pages of mupdftools trace-pages"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.flag.trace_pages_force"]
+description = "Flag --force of mupdftools trace-pages"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.audit_size"]
+description = "Summary of mupdftools audit-size"
+other = "Write an HTML report of what takes space in a PDF"
+
+["mupdftools.arg.audit_size_input"]
+description = "Argument input of mupdftools audit-size"
+other = "The local PDF to read"
+
+["mupdftools.arg.audit_size_output"]
+description = "Argument output of mupdftools audit-size"
+other = "Path of the new file"
+
+["mupdftools.flag.audit_size_force"]
+description = "Flag --force of mupdftools audit-size"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.clean"]
+description = "Summary of mupdftools clean"
+other = "Rewrite or repair a PDF, keep some pages, and drop unused objects"
+
+["mupdftools.arg.clean_input"]
+description = "Argument input of mupdftools clean"
+other = "The local PDF to read"
+
+["mupdftools.arg.clean_output"]
+description = "Argument output of mupdftools clean"
+other = "Path of the new file"
+
+["mupdftools.flag.clean_pages"]
+description = "Flag --pages of mupdftools clean"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.flag.clean_garbage"]
+description = "Flag --garbage of mupdftools clean"
+other = "Cleanup level from 0 to 4: 1 drops unused objects, 4 also merges equal streams"
+
+["mupdftools.flag.clean_decompress"]
+description = "Flag --decompress of mupdftools clean"
+other = "Write the streams without compression"
+
+["mupdftools.flag.clean_sanitize"]
+description = "Flag --sanitize of mupdftools clean"
+other = "Drop redundant drawing commands"
+
+["mupdftools.flag.clean_object_streams"]
+description = "Flag --object-streams of mupdftools clean"
+other = "Pack objects in compressed object streams"
+
+["mupdftools.flag.clean_force"]
+description = "Flag --force of mupdftools clean"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.merge"]
+description = "Summary of mupdftools merge"
+other = "Join the pages of several PDFs in order"
+
+["mupdftools.arg.merge_output"]
+description = "Argument output of mupdftools merge"
+other = "Path of the new file"
+
+["mupdftools.arg.merge_inputs"]
+description = "Argument inputs of mupdftools merge"
+other = "PDFs to join, in order"
+
+["mupdftools.flag.merge_force"]
+description = "Flag --force of mupdftools merge"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.bake"]
+description = "Summary of mupdftools bake"
+other = "Turn annotations and form fields into fixed page content"
+
+["mupdftools.arg.bake_input"]
+description = "Argument input of mupdftools bake"
+other = "The local PDF to read"
+
+["mupdftools.arg.bake_output"]
+description = "Argument output of mupdftools bake"
+other = "Path of the new file"
+
+["mupdftools.flag.bake_keep_annotations"]
+description = "Flag --keep-annotations of mupdftools bake"
+other = "Leave the annotations as they are"
+
+["mupdftools.flag.bake_keep_forms"]
+description = "Flag --keep-forms of mupdftools bake"
+other = "Leave the form fields as they are"
+
+["mupdftools.flag.bake_force"]
+description = "Flag --force of mupdftools bake"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.split_poster"]
+description = "Summary of mupdftools split-poster"
+other = "Split each page of a PDF into tiles for smaller paper"
+
+["mupdftools.arg.split_poster_input"]
+description = "Argument input of mupdftools split-poster"
+other = "The local PDF to read"
+
+["mupdftools.arg.split_poster_output"]
+description = "Argument output of mupdftools split-poster"
+other = "Path of the new file"
+
+["mupdftools.flag.split_poster_columns"]
+description = "Flag --columns of mupdftools split-poster"
+other = "Tiles across each page, from 1 to 20"
+
+["mupdftools.flag.split_poster_rows"]
+description = "Flag --rows of mupdftools split-poster"
+other = "Tiles down each page, from 1 to 20"
+
+["mupdftools.flag.split_poster_margin"]
+description = "Flag --margin of mupdftools split-poster"
+other = "Overlap between tiles, in points"
+
+["mupdftools.flag.split_poster_force"]
+description = "Flag --force of mupdftools split-poster"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.recolor"]
+description = "Summary of mupdftools recolor"
+other = "Change the colors of a PDF to gray, RGB, or CMYK"
+
+["mupdftools.arg.recolor_input"]
+description = "Argument input of mupdftools recolor"
+other = "The local PDF to read"
+
+["mupdftools.arg.recolor_output"]
+description = "Argument output of mupdftools recolor"
+other = "Path of the new file"
+
+["mupdftools.flag.recolor_colorspace"]
+description = "Flag --colorspace of mupdftools recolor"
+other = "Color space of the result"
+
+["mupdftools.flag.recolor_force"]
+description = "Flag --force of mupdftools recolor"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.trim"]
+description = "Summary of mupdftools trim"
+other = "Remove the content of a PDF that lies outside a page box, or inside it"
+
+["mupdftools.arg.trim_input"]
+description = "Argument input of mupdftools trim"
+other = "The local PDF to read"
+
+["mupdftools.arg.trim_output"]
+description = "Argument output of mupdftools trim"
+other = "Path of the new file"
+
+["mupdftools.flag.trim_box"]
+description = "Flag --box of mupdftools trim"
+other = "Page box that decides"
+
+["mupdftools.flag.trim_margin"]
+description = "Flag --margin of mupdftools trim"
+other = "Move each side of the box inwards by this many points, or outwards when negative"
+
+["mupdftools.flag.trim_exclude"]
+description = "Flag --exclude of mupdftools trim"
+other = "Remove what is inside the box instead"
+
+["mupdftools.flag.trim_force"]
+description = "Flag --force of mupdftools trim"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.create"]
+description = "Summary of mupdftools create"
+other = "Make a PDF from files that hold PDF drawing commands, one page per file"
+
+["mupdftools.arg.create_output"]
+description = "Argument output of mupdftools create"
+other = "Path of the new file"
+
+["mupdftools.arg.create_inputs"]
+description = "Argument inputs of mupdftools create"
+other = "Page files with drawing commands and %% resource lines"
+
+["mupdftools.flag.create_force"]
+description = "Flag --force of mupdftools create"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.encrypt"]
+description = "Summary of mupdftools encrypt"
+other = "Protect a PDF with a password"
+
+["mupdftools.arg.encrypt_input"]
+description = "Argument input of mupdftools encrypt"
+other = "The local PDF to read"
+
+["mupdftools.arg.encrypt_output"]
+description = "Argument output of mupdftools encrypt"
+other = "Path of the new file"
+
+["mupdftools.flag.encrypt_user_password_file"]
+description = "Flag --user-password-file of mupdftools encrypt"
+other = "File that holds the password to open the PDF"
+
+["mupdftools.flag.encrypt_owner_password_file"]
+description = "Flag --owner-password-file of mupdftools encrypt"
+other = "File that holds the password to change the PDF"
+
+["mupdftools.flag.encrypt_method"]
+description = "Flag --method of mupdftools encrypt"
+other = "Encryption method"
+
+["mupdftools.flag.encrypt_force"]
+description = "Flag --force of mupdftools encrypt"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.decrypt"]
+description = "Summary of mupdftools decrypt"
+other = "Remove the password of a PDF"
+
+["mupdftools.arg.decrypt_input"]
+description = "Argument input of mupdftools decrypt"
+other = "The local PDF to read"
+
+["mupdftools.arg.decrypt_output"]
+description = "Argument output of mupdftools decrypt"
+other = "Path of the new file"
+
+["mupdftools.flag.decrypt_password_file"]
+description = "Flag --password-file of mupdftools decrypt"
+other = "File that holds the user or the owner password"
+
+["mupdftools.flag.decrypt_force"]
+description = "Flag --force of mupdftools decrypt"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.sign"]
+description = "Summary of mupdftools sign"
+other = "Sign the empty signature fields of a PDF with a PKCS 12 certificate"
+
+["mupdftools.arg.sign_input"]
+description = "Argument input of mupdftools sign"
+other = "The local PDF to read"
+
+["mupdftools.arg.sign_output"]
+description = "Argument output of mupdftools sign"
+other = "Path of the new file"
+
+["mupdftools.flag.sign_certificate"]
+description = "Flag --certificate of mupdftools sign"
+other = "PKCS 12 file, such as identity.pfx"
+
+["mupdftools.flag.sign_password_file"]
+description = "Flag --password-file of mupdftools sign"
+other = "File that holds the password of the certificate"
+
+["mupdftools.flag.sign_force"]
+description = "Flag --force of mupdftools sign"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.clear_signatures"]
+description = "Summary of mupdftools clear-signatures"
+other = "Remove the digital signatures of a PDF and keep their fields"
+
+["mupdftools.arg.clear_signatures_input"]
+description = "Argument input of mupdftools clear-signatures"
+other = "The local PDF to read"
+
+["mupdftools.arg.clear_signatures_output"]
+description = "Argument output of mupdftools clear-signatures"
+other = "Path of the new file"
+
+["mupdftools.flag.clear_signatures_force"]
+description = "Flag --force of mupdftools clear-signatures"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.extract_resource"]
+description = "Summary of mupdftools extract-resource"
+other = "Save one image of a PDF as PNG, or the file of one embedded font"
+
+["mupdftools.arg.extract_resource_input"]
+description = "Argument input of mupdftools extract-resource"
+other = "The local PDF to read"
+
+["mupdftools.arg.extract_resource_output"]
+description = "Argument output of mupdftools extract-resource"
+other = "Path of the new file"
+
+["mupdftools.flag.extract_resource_object"]
+description = "Flag --object of mupdftools extract-resource"
+other = "Object number that list-resources gives"
+
+["mupdftools.flag.extract_resource_force"]
+description = "Flag --force of mupdftools extract-resource"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.extract_stream"]
+description = "Summary of mupdftools extract-stream"
+other = "Save the decoded bytes of one stream of a PDF"
+
+["mupdftools.arg.extract_stream_input"]
+description = "Argument input of mupdftools extract-stream"
+other = "The local PDF to read"
+
+["mupdftools.arg.extract_stream_output"]
+description = "Argument output of mupdftools extract-stream"
+other = "Path of the new file"
+
+["mupdftools.flag.extract_stream_object"]
+description = "Flag --object of mupdftools extract-stream"
+other = "Object number or path, such as 5 or pages/1/Contents"
+
+["mupdftools.flag.extract_stream_force"]
+description = "Flag --force of mupdftools extract-stream"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.run_script"]
+description = "Summary of mupdftools run-script"
+other = "Run a trusted MuPDF JavaScript that writes one file"
+
+["mupdftools.arg.run_script_script"]
+description = "Argument script of mupdftools run-script"
+other = "Trusted JavaScript file. Its scriptArgs[0] is the path to write"
+
+["mupdftools.arg.run_script_output"]
+description = "Argument output of mupdftools run-script"
+other = "Path of the new file"
+
+["mupdftools.arg.run_script_words"]
+description = "Argument words of mupdftools run-script"
+other = "Words that the script reads from scriptArgs[1] on"
+
+["mupdftools.flag.run_script_force"]
+description = "Flag --force of mupdftools run-script"
+other = "Replace an existing output file without a question"
+
+["mupdftools.command.list_pages"]
+description = "Summary of mupdftools list-pages"
+other = "List the boxes and the rotation of the pages of a PDF"
+
+["mupdftools.arg.list_pages_input"]
+description = "Argument input of mupdftools list-pages"
+other = "The local PDF to read"
+
+["mupdftools.flag.list_pages_pages"]
+description = "Flag --pages of mupdftools list-pages"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.command.list_resources"]
+description = "Summary of mupdftools list-resources"
+other = "List the fonts, images, patterns, and forms of a PDF with their object numbers"
+
+["mupdftools.arg.list_resources_input"]
+description = "Argument input of mupdftools list-resources"
+other = "The local PDF to read"
+
+["mupdftools.flag.list_resources_pages"]
+description = "Flag --pages of mupdftools list-resources"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.command.list_layers"]
+description = "Summary of mupdftools list-layers"
+other = "List the layers of a PDF and tell which ones are visible"
+
+["mupdftools.arg.list_layers_input"]
+description = "Argument input of mupdftools list-layers"
+other = "The local PDF to read"
+
+["mupdftools.command.search"]
+description = "Summary of mupdftools search"
+other = "Find a text or a regular expression in a document and give the page of each match"
+
+["mupdftools.arg.search_pattern"]
+description = "Argument pattern of mupdftools search"
+other = "Regular expression, or a plain text with --fixed"
+
+["mupdftools.arg.search_input"]
+description = "Argument input of mupdftools search"
+other = "The local document to read"
+
+["mupdftools.flag.search_fixed"]
+description = "Flag --fixed of mupdftools search"
+other = "Read the pattern as plain text"
+
+["mupdftools.flag.search_ignore_case"]
+description = "Flag --ignore-case of mupdftools search"
+other = "Match upper and lower case letters alike"
+
+["mupdftools.command.show_object"]
+description = "Summary of mupdftools show-object"
+other = "Show one object of a PDF by its number or path"
+
+["mupdftools.arg.show_object_input"]
+description = "Argument input of mupdftools show-object"
+other = "The local PDF to read"
+
+["mupdftools.arg.show_object_object"]
+description = "Argument object of mupdftools show-object"
+other = "Object number or path, such as 5, trailer/Root, or pages/1/MediaBox"
+
+["mupdftools.command.show_part"]
+description = "Summary of mupdftools show-part"
+other = "Show the outline, form fields, JavaScript, page objects, cross-reference table, or objects of a PDF"
+
+["mupdftools.arg.show_part_input"]
+description = "Argument input of mupdftools show-part"
+other = "The local PDF to read"
+
+["mupdftools.arg.show_part_part"]
+description = "Argument part of mupdftools show-part"
+other = "Part to show"
+
+["mupdftools.command.check_signatures"]
+description = "Summary of mupdftools check-signatures"
+other = "Verify the digital signatures of a PDF"
+
+["mupdftools.arg.check_signatures_input"]
+description = "Argument input of mupdftools check-signatures"
+other = "The local PDF to read"
+
+["mupdftools.command.fingerprint_pages"]
+description = "Summary of mupdftools fingerprint-pages"
+other = "Tell which pages have color, and give the MD5 checksum of each rendered page"
+
+["mupdftools.arg.fingerprint_pages_input"]
+description = "Argument input of mupdftools fingerprint-pages"
+other = "The local document to read"
+
+["mupdftools.flag.fingerprint_pages_pages"]
+description = "Flag --pages of mupdftools fingerprint-pages"
+other = "Pages to use, such as 1,3-5 or 2-N, where N is the last page"
+
+["mupdftools.error.file_not_found"]
+description = "Message of MUPDFTOOLS_FILE_NOT_FOUND"
+other = "{{.Subject}} does not exist"
+
+["mupdftools.hint.file_not_found"]
+description = "Hint of MUPDFTOOLS_FILE_NOT_FOUND"
+other = "Check the path of the file"
+
+["mupdftools.error.permission_denied"]
+description = "Message of MUPDFTOOLS_PERMISSION_DENIED"
+other = "Permission denied for {{.Subject}}"
+
+["mupdftools.hint.permission_denied"]
+description = "Hint of MUPDFTOOLS_PERMISSION_DENIED"
+other = "Make the input readable and the output folder writable"
+
+["mupdftools.error.input_invalid"]
+description = "Message of MUPDFTOOLS_INPUT_INVALID"
+other = "MuPDF cannot read {{.Subject}}"
+
+["mupdftools.hint.input_invalid"]
+description = "Hint of MUPDFTOOLS_INPUT_INVALID"
+other = "Use a complete PDF, XPS, EPUB, CBZ, SVG, or image file. A page file of create must name files that exist"
+
+["mupdftools.error.not_pdf"]
+description = "Message of MUPDFTOOLS_NOT_PDF"
+other = "{{.Subject}} is a document of another format than PDF"
+
+["mupdftools.hint.not_pdf"]
+description = "Hint of MUPDFTOOLS_NOT_PDF"
+other = "Make a PDF of it first with ncly mupdftools convert"
+
+["mupdftools.error.password_required"]
+description = "Message of MUPDFTOOLS_PASSWORD_REQUIRED"
+other = "{{.Subject}} asks for a password"
+
+["mupdftools.hint.password_required"]
+description = "Hint of MUPDFTOOLS_PASSWORD_REQUIRED"
+other = "Write an open copy first with ncly mupdftools decrypt"
+
+["mupdftools.error.password_wrong"]
+description = "Message of MUPDFTOOLS_PASSWORD_WRONG"
+other = "The password does not open {{.Subject}}"
+
+["mupdftools.hint.password_wrong"]
+description = "Hint of MUPDFTOOLS_PASSWORD_WRONG"
+other = "Check the first line of the password file"
+
+["mupdftools.error.not_encrypted"]
+description = "Message of MUPDFTOOLS_NOT_ENCRYPTED"
+other = "{{.Subject}} has no encryption to remove"
+
+["mupdftools.hint.not_encrypted"]
+description = "Hint of MUPDFTOOLS_NOT_ENCRYPTED"
+other = "Use the file as it is"
+
+["mupdftools.error.page_out_of_range"]
+description = "Message of MUPDFTOOLS_PAGE_OUT_OF_RANGE"
+other = "The document has no page {{.Subject}}"
+
+["mupdftools.hint.page_out_of_range"]
+description = "Hint of MUPDFTOOLS_PAGE_OUT_OF_RANGE"
+other = "Choose pages that ncly mupdftools list-pages shows"
+
+["mupdftools.error.object_not_found"]
+description = "Message of MUPDFTOOLS_OBJECT_NOT_FOUND"
+other = "The PDF has no such object: {{.Subject}}"
+
+["mupdftools.hint.object_not_found"]
+description = "Hint of MUPDFTOOLS_OBJECT_NOT_FOUND"
+other = "For an image or a font, take the number from ncly mupdftools list-resources. A font must be embedded, and a stream must be one"
+
+["mupdftools.error.pattern_invalid"]
+description = "Message of MUPDFTOOLS_PATTERN_INVALID"
+other = "The pattern is no valid regular expression"
+
+["mupdftools.hint.pattern_invalid"]
+description = "Hint of MUPDFTOOLS_PATTERN_INVALID"
+other = "Correct the pattern, or pass --fixed to search for plain text"
+
+["mupdftools.error.box_missing"]
+description = "Message of MUPDFTOOLS_BOX_MISSING"
+other = "A page of {{.Subject}} lacks the chosen box"
+
+["mupdftools.hint.box_missing"]
+description = "Hint of MUPDFTOOLS_BOX_MISSING"
+other = "Choose a box that ncly mupdftools list-pages shows on each page"
+
+["mupdftools.error.signature_missing"]
+description = "Message of MUPDFTOOLS_SIGNATURE_MISSING"
+other = "{{.Subject}} has no signature field for this job"
+
+["mupdftools.hint.signature_missing"]
+description = "Hint of MUPDFTOOLS_SIGNATURE_MISSING"
+other = "sign needs an empty field, clear-signatures needs a signed one, and check-signatures needs either"
+
+["mupdftools.error.certificate_invalid"]
+description = "Message of MUPDFTOOLS_CERTIFICATE_INVALID"
+other = "The certificate for {{.Subject}} does not open"
+
+["mupdftools.hint.certificate_invalid"]
+description = "Hint of MUPDFTOOLS_CERTIFICATE_INVALID"
+other = "Use a PKCS 12 file, and check its password file"
+
+["mupdftools.error.empty_output"]
+description = "Message of MUPDFTOOLS_EMPTY_OUTPUT"
+other = "The pages hold no text"
+
+["mupdftools.hint.empty_output"]
+description = "Hint of MUPDFTOOLS_EMPTY_OUTPUT"
+other = "For scanned pages, use ncly mupdftools read-scan"
+
+["mupdftools.error.language_missing"]
+description = "Message of MUPDFTOOLS_LANGUAGE_MISSING"
+other = "Tesseract has no data for the language of {{.Subject}}"
+
+["mupdftools.hint.language_missing"]
+description = "Hint of MUPDFTOOLS_LANGUAGE_MISSING"
+other = "Install the Tesseract data of the language, or name an installed one"
+
+["mupdftools.error.script_failed"]
+description = "Message of MUPDFTOOLS_SCRIPT_FAILED"
+other = "The script {{.Subject}} failed"
+
+["mupdftools.hint.script_failed"]
+description = "Hint of MUPDFTOOLS_SCRIPT_FAILED"
+other = "Correct the script. Nothing was published at the output path"
+
+["mupdftools.error.output_invalid"]
+description = "Message of MUPDFTOOLS_OUTPUT_INVALID"
+other = "MuPDF wrote an incomplete or wrong file for {{.Subject}}"
+
+["mupdftools.hint.output_invalid"]
+description = "Hint of MUPDFTOOLS_OUTPUT_INVALID"
+other = "Nothing was published. Report the input if it happens again"
+
+["mupdftools.error.output_conflict"]
+description = "Message of MUPDFTOOLS_OUTPUT_CONFLICT"
+other = "The output {{.Subject}} changed during the write"
+
+["mupdftools.hint.output_conflict"]
+description = "Hint of MUPDFTOOLS_OUTPUT_CONFLICT"
+other = "Look at the file, then run the command again"
+
+["mupdftools.error.usage"]
+description = "Message of an invalid argument"
+other = "Invalid argument: {{.Detail}}"
+
+["mupdftools.error.runtime"]
+description = "Message of a failure that no rule maps"
+other = "MuPDF failed"
+
+["mupdftools.hint.runtime"]
+description = "Hint of a failure that no rule maps"
+other = "Check the input and the version of mutool, then try again"
+
+["mupdftools.hint.input"]
+description = "Hint for an invalid input"
+other = "Give the path of a regular file"
+
+["mupdftools.hint.output"]
+description = "Hint for an invalid output"
+other = "Choose an output path without %, apart from each input, in a folder that exists"
+
+["mupdftools.hint.pages"]
+description = "Hint for an invalid pages"
+other = "Give page numbers and ranges, such as 1,3-5 or 2-N"
+
+["mupdftools.hint.page"]
+description = "Hint for an invalid page"
+other = "Give a page number from 1 on"
+
+["mupdftools.hint.resolution"]
+description = "Hint for an invalid resolution"
+other = "Give a whole number of dots per inch: 1 to 1200, or 72 to 1200 for read-scan"
+
+["mupdftools.hint.garbage"]
+description = "Hint for an invalid garbage"
+other = "Give a cleanup level from 0 to 4"
+
+["mupdftools.hint.columns"]
+description = "Hint for an invalid columns"
+other = "Give 1 to 20 columns"
+
+["mupdftools.hint.rows"]
+description = "Hint for an invalid rows"
+other = "Give 1 to 20 rows"
+
+["mupdftools.hint.margin"]
+description = "Hint for an invalid margin"
+other = "Give a number of points up to 14400. Only trim accepts a negative one"
+
+["mupdftools.hint.object"]
+description = "Hint for an invalid object"
+other = "Give an object number, or a path such as trailer/Root or pages/1/Contents"
+
+["mupdftools.hint.pattern"]
+description = "Hint for an invalid pattern"
+other = "Start the pattern with a letter, or put a leading hyphen in brackets, such as [-]x"
+
+["mupdftools.hint.password"]
+description = "Hint for an invalid password"
+other = "Write one line of 1 to 127 bytes without a comma in the password file"
+
+["mupdftools.text.wrote"]
+description = "Human output after a write"
+other = "Wrote {{.Output}} from {{.Input}} ({{.Size}})."
+
+["mupdftools.text.planned"]
+description = "Human output of a dry run"
+other = "Planned {{.Output}} from {{.Input}}."
+
+["mupdftools.text.count"]
+description = "Human output after a list"
+one = "{{.Count}} result in {{.Input}}."
+other = "{{.Count}} results in {{.Input}}."

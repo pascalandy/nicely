@@ -1,0 +1,234 @@
+OUTPUT OPTIONS
+     Configuring output is done by a comma-separated list of output options.
+   Raster output options
+     These apply to output formats: cbz, png, pnm, pgm, ppm, pam, pbm, pkm.
+     rotate=N
+            Rotate rendered pagess N degrees counterclockwise.
+     resolution=N
+            Set both X and Y resolution to N pixels per inch.
+     x-resolution=N
+            Set X resolution of rendred pages in pixels per inch.
+     y-resolution=N
+            Set Y resolution of rendred pages in pixels per inch.
+     width=N
+            Render pages to fit N pixels wide (ignore resolution option).
+     height=N
+            Render pages to fit N pixels tall (ignore resolution option).
+     colorspace=(gray|rgb|cmyk)
+            Render pages using the specified colorspace.
+     alpha  Render pages with alpha channel and transparent background.
+     graphics=(aaN|cop|app) and text=(aaN|cop|app)
+            Set the rasterizer to use for graphics or text respectively:
+            aaN    Antialias with N bits (0 to 8).
+            cop    Center of pixel.
+            app    Any part of pixel.
+   PCL options
+     These apply to print-raster output formats: pcl, pclm, ps, pwg.
+     colorspace=(mono|rgb)
+            Render 1-bit black and white or a full color page.
+     preset=(generic|ljet4|dj500|fs600|lj|lj2|lj3|lj4|lj4pl|lj4d|lp2563b|oce9050)
+            Render 1-bit black and white or a full color page.
+     spacing=(0|1|2|3)
+            Set vertical spacing to none, PCL 3 (<ESC>*p+<n>Y),  PCL  5  (<ESC>*b<n>Y),  or  PCL  6
+            (<ESC>*b<n>Y and clear seed row).
+     mode2  Enable mode 2 graphics compression.
+     mode3  Enable mode 3 graphics compression.
+     eog_reset
+            End of graphics (<ESC>+rB) resets all parameters.
+     has_duplex
+            Duplex supported (<ESC>&l<duplex>S).
+     has_papersize
+            Papersize setting supported (<ESC>&l<sizecode>A).
+     has_copies
+            Number of copies supported (<ESC>&l<copies>X).
+     is_ljet4pjl
+            Disable/enable HP 4PJL model-specific output.
+     is_oce9050
+            Disable/enable Oce 9050 models-specific output.
+   PCLm options
+     These apply only to: pclm.
+     compression=(none|flate)
+            No compression (default), or enable flate compression.
+     strip-height=N
+            Strip height (default 16).
+   PWG options
+     These apply only to: pwg.
+     media_class=string
+            Set the media_class field.
+     media_color=string
+            Set the media_color field.
+     media_type=string
+            Set the media_type field.
+     output_type=string
+            Set the output_type field.
+     rendering_intent=string
+            Set the rendering_intent field.
+     page_size_name=string
+            Set the page_size_name field.
+     advance_distance=int
+            Set the advance_distance field.
+     advance_media=int
+            Set the advance_media field.
+     collate=int
+            Set the collate field.
+     cut_media=int
+            Set the cut_media field.
+     duplex=int
+            Set the duplex field.
+     insert_sheet=int
+            Set the insert_sheet field.
+     jog=int
+            Set the jog field.
+     leading_edge=int
+            Set the leading_edge field.
+     manual_feed=int
+            Set the manual_feed field.
+     media_position=int
+            Set the media_position field.
+     media_weight=int
+            Set the media_weight field.
+     mirror_print=int
+            Set the mirror_print field.
+     negative_print=int
+            Set the negative_print field.
+     num_copies=int
+            Set the num_copies field.
+     orientation=int
+            Set the orientation field.
+     output_face_up=int
+            Set the output_face_up field.
+     page_size_x=int
+            Set the page_size_x field.
+     page_size_y=int
+            Set the page_size_y field.
+     separations=int
+            Set the separations field.
+     tray_switch=int
+            Set the tray_switch field.
+     tumble=int
+            Set the tumble field.
+     media_type_num=int
+            Set the media_type_num field.
+     compression=int
+            Set the compression field.
+     row_count=int
+            Set the row_count field.
+     row_feed=int
+            Set the row_feed field.
+     row_step=int
+            Set the row_step field.
+   SVG options
+     These apply only to: svg.
+     text=text
+            Emit text as <text> elements (inaccurate fonts).
+     text=path
+            Emit text as <path> elements (accurate fonts).
+     no-reuse-images
+            Do not reuse image using <symbol> definitions.
+   Text options
+     These apply to output formats: html, xhtml, text, stext.
+     preserve-images
+            Keep imagess in output.
+     preserve-ligatures
+            Do not expand ligature into constituent characters.
+     preserve-spans
+            Do not merge spans on the same line.
+     preserve-whitespace
+            Do not convert all whitespace into space characters.
+     inhibit-spaces
+            Do not add spaces between gaps in the text.
+     paragraph-break
+            Break blocks at paragraph boundaries.
+     dehyphenate
+            Attempts to join up hyphenated words.
+     ignore-actualtext
+            Do not apply ActualText replacements.
+     use-cid-for-unknown-unicode
+            Use character code if unicode mapping fails.
+     use-gid-for-unknown-unicode
+            Use glyph index if unicode mapping fails.
+     accurate-bboxes
+            Calculate bboxes from the outlines.
+     accurate-ascenders
+            Calculate ascender/descender from font glyphs.
+     accurate-side-bearings
+            Expand character bboxes to completely include width of glyphs.
+     collect-styles
+            Attempt to detect text features (fake bold, strikeout, underlined, etc.)
+     clip   Do not include text that is completely clipped.
+     clip-rect=x0:y0:x1:y1
+            Specify clipping rectangle within which to collect content.
+     structured
+            Collect structure markup.
+     vectors
+            Include vector bboxes in output.
+     lazy-vectors
+            Delay vectors in the extraction that would otherwise split a text line.
+     fuzzy-vectors
+            Merge abutting horizontal and vertical vectors.
+     segment
+            Attempt to segment the page.
+     table-hunt
+            Hunt for tables within a (segmented) page.
+     vertically-collapse-bordered-cells (experimental)
+            If  true,  consider the contents of completely bordered super-cells as being vertically
+            collapsible.
+PDF OUTPUT OPTIONS
+     These apply only to: PDF.
+     decompress
+            Decompress all streams (except compress-fonts/images).
+     compress=(yes|flate|brotli)
+            Compress all streams, if no value is given, or the value is yes the default is  to  use
+            flate.
+     compress-fonts
+            Compress object stream for embedded fonts.
+     compress-images
+            Compress object streams for images.
+     compress-effort=(0|percentage)
+            Effort spent compressing, 0 is default, otherwise percentage of max effort.
+     ascii  Encode object streams using ASCII hex encoding.
+     pretty
+            Pretty-print objects with indentation.
+     labels
+            Print object labels.
+     linearize
+            No longer supported!  Optimize document for progressive loading in viewers.
+     clean  Pretty-print graphics commands in content streams.
+     sanitize
+            Clean up graphics command in content streams.
+     garbage
+            Garbage collect unused objects.
+     garbage=compact
+            Garbage collect unused object, and compact cross reference table.
+     garbage=deduplicate
+            Garbage  collect unused objects, compact cross reference table, and recombine duplicate
+            objects.
+     incremental
+            Write changes as incremental update.
+     objstms
+            Use object streams and cross reference streams.
+     appearance=(yes|all)
+            Synthesize just missing, or all, annotation/widget appearance streams.
+     continue-on-error
+            Continue saving the document even if there is an error.
+     decrypt
+            This option is deprecated: instead of decrypt use encrypt=none.
+     encrypt=(none|keep|rc4-40|rc4-128|aes-128|aes-256)
+            Write encrypted document using specified encryption method. The default value is keep.
+     permissions=number
+            Document permissions to grant when encrypting.
+     user-password=password
+            Password required to read document.
+     owner-password=password
+            Password required to edit document.
+     regenerate-id=(yes|no)
+            Regenerate document id (default yes).
+     reproducible=(yes|no)
+            Attempt to make produced documents reproducible (default no).
+EXIT STATUS
+     The exit status is 0 upon successful execution and non-zero upon error.
+SEE ALSO
+     mupdf(1),
+AUTHOR
+     MuPDF is Copyright 2004-2026 Artifex Software, Inc.
+                                            June 3, 2026                                  MUTOOL(1)

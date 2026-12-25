@@ -1,0 +1,90 @@
+CONVERT
+     mutool convert [options] input.pdf [pages ...]
+     The convert command is used to convert a file from one format to another.
+     -p password
+            Use the specified password if the file is encrypted.
+     -o output
+            The output format is inferred from the output filename.  Embed %d in the name to  indi‐
+            cate  the page number (for example: "page%d.png").  Printf modifiers are supported, for
+            example "%03d".  If no output is specified, the output will go to stdout.
+     -F format
+            Enforce a specific output format. Only necessary when outputting to stdout  since  nor‐
+            mally the output filename is used to infer the output format.
+     -O options
+            Comma-separated list of format specific output options, see PDF OUTPUT OPTIONS and OUT‐
+            PUT OPTIONS below.
+     -b box
+            Use named page box (MediaBox, CropBox, BleedBox, TrimBox, or ArtBox).
+     -A bits
+            Specify how many bits of anti-aliasing to use. The default is 8.
+     -W width
+            Page width in points for EPUB layout.
+     -H height
+            Page height in points for EPUB layout.
+     -S size
+            Font size in points for EPUB layout.
+     -U filename
+            User CSS stylesheet for EPUB layout.  -X Disable document styles for EPUB layout.
+     pages  Comma-separated  list  of  page numbers and ranges (for example: 1,5,10-15,20-N), where
+            the character N denotes the last page. If no pages are specified, then all  pages  will
+            be rendered.
+CREATE
+     mutool create [-o output.pdf] [options] page.txt [page2.txt ...]
+     The  create  command  creates  a new PDF file with the contents created from one or more input
+     files containing graphics commands.
+     -o output
+            If no output file is specified, it will write the created PDF to "out.pdf" in the  cur‐
+            rent directory.
+     -O options
+            Comma-separated list of format specific output options, see PDF OUTPUT OPTIONS below.
+     page.txt
+            A  page  is  created for each input file, with the contents of the file copied into the
+            content stream. Special comments in the input files are parsed to define the  page  di‐
+            mensions and font and image resources:
+            %%MediaBox LLX LLY URX URY
+                   Set the page size (default A4).
+            %%Rotate Angle
+                   Set the page rotation (default 90 degrees).
+            %%Font Name Filename Encoding
+                   Create a simple font resource using the declared Name.  Filename can be either a
+                   font  file or one of the Base-14 font names (Times-Roman, etc).  Encoding is one
+                   of Latin (for ISO-8859-1), Greek (for ISO-8859-7) or Cyrillic (for KOI-8).
+            %%Font Name Language WMode Style Language
+                   Create a CID font resource for CJK scripts using the declared Name.  Language is
+                   one of zh-Hant, zh-Hans, ja, or ko.  Wmode is one of H, or V.  Style  is  serif,
+                   or sans.
+            %%Image Im0 path/to/image.png
+                   Create an image resource.
+            COMPLETE EXAMPLE
+                   This adds an image, a triangle and some text to a page:
+                       %%MediaBox 0 0 595 842
+                       %%Font TmRm Times-Roman
+                       %%Font Helv-C Helvetica Cyrillic
+                       %%Font Helv-G Helvetica Greek
+                       %%CJKFont Song zh-Hant
+                       %%CJKFont Mincho ja
+                       %%CJKFont Batang ko
+                       %%Image I0 docs/examples/huntingofthesnark.png
+                       % Draw an image.
+                       q
+                       480 0 0 480 50 250 cm
+                       /I0 Do
+                       Q
+                       % Draw a triangle.
+                       q
+                       1 0 0 rg
+                       50 50 m
+                       100 200 l
+                       200 50 l
+                       f
+                       Q
+                       % Show some text.
+                       q
+                       0 0 1 rg
+                       BT /TmRm 24 Tf 50 760 Td (Hello, world!) Tj ET
+                       BT /Helv-C 24 Tf 50 730 Td <fac4d2c1d7d3d4d7d5cad4c521> Tj ET
+                       BT /Helv-G 24 Tf 50 700 Td <eae1ebe7ecddf1e1> Tj ET
+                       BT /Song 24 Tf 50 670 Td <4F60 597D> Tj ET
+                       BT /Mincho 24 Tf 50 640 Td <3053 3093 306b 3061 306f> Tj ET
+                       BT /Batang 24 Tf 50 610 Td <c548 b155 d558 c138 c694> Tj ET
+                       Q

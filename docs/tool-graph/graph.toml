@@ -794,9 +794,12 @@ command = "sudo pacman -S poppler"
 
 [tool.mupdf-tools]
 kind = "cli"
+executable = "mutool"
 collections = ["pdf"]
 evidence = "brew 11,268"
-status = "candidate"
+status = "distilled"
+provider = "mupdftools"
+access = "open"
 
 [tool.mupdf-tools.install.macos]
 with = "brew"
