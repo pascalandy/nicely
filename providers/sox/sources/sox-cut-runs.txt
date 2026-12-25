@@ -1,0 +1,45 @@
+Runs of SoX_ng 14.8.0.1 on files that lost their last 40 percent. full counts the samples of the whole file, declared those of the header, and read those that sox decodes.
+
+8svx: full 88200, declared 88200, read 17408, exit 0; 
+aiff: full 88200, declared 88200, read 52911, exit 0; 
+aifc: full 88200, declared 88200, read 52909, exit 0; 
+au: full 88200, declared 88200, read 52915, exit 0; sox WARN formats_i: `c.au': file header gives the total number of samples as 176400 but file length indicates the number is in fact 105831
+avr: full 88200, declared 88200, read 52907, exit 0; 
+caf: full 88200, declared , read 0, exit 2; sox FAIL formats: can't open input file `c.caf': Supported file format but file is malformed.
+dff: full 5644800, declared 5644800, read 3386672, exit 0; 
+dsf: full 5644800, declared 5644800, read 3375104, exit 0; 
+fap: full 88200, declared 52715, read 52715, exit 0; 
+flac: full 88200, declared 88200, read 49152, exit 0; sox FAIL sox_ng: `c.flac' FLAC__STREAM_DECODER_ERROR_STATUS_LOST_SYNC: Invalid argument
+gsm: full 32000, declared 0, read 19200, exit 0; 
+gsrt: full 16000, declared , read 0, exit 2; sox FAIL formats: can't open input file `c.gsrt': premature EOF
+hcom: full 44100, declared 0, read 24576, exit 0; sox FAIL sox_ng: `c.hcom' unexpected EOF in HCOM data: Unknown error -1
+htk: full 88200, declared 88200, read 52918, exit 0; sox WARN formats_i: `c.htk': file header gives the total number of samples as 88200 but file length indicates the number is in fact 52918
+ircam: full 88200, declared 52817, read 52817, exit 0; 
+lpc10: full 15840, declared 0, read 9360, exit 0; 
+mat4: full 88200, declared 52913, read 52913, exit 0; 
+mat5: full 88200, declared 52893, read 52893, exit 0; 
+maud: full 88200, declared 0, read 52911, exit 0; 
+mp2: full 87552, declared 53185, read 52992, exit 0; 
+mp3: full 88704, declared 53890, read 52992, exit 0; 
+mpc2k: full 88200, declared 52916, read 52916, exit 0; 
+ogg: full 88200, declared 0, read 0, exit 0; 
+paf: full 88200, declared 52715, read 52715, exit 0; 
+pcm: full 88200, declared 52919, read 52919, exit 0; 
+prc: full 16000, declared 16000, read 9572, exit 0; 
+pvf: full 88200, declared 52918, read 52918, exit 0; 
+sd2: full 88200, declared , read 0, exit 2; sox FAIL formats: can't open input file `c.sd2': Format not recognised.
+sln: full 16000, declared 0, read 9600, exit 0; 
+smp: full 88200, declared , read 0, exit 2; sox FAIL formats: can't open input file `c.smp': unexpected EOF in trailer
+sndr: full 88200, declared 52917, read 52917, exit 0; 
+sndt: full 88200, declared 88200, read 52871, exit 0; sox WARN formats_i: `c.sndt': file header gives the total number of samples as 88200 but file length indicates the number is in fact 52871
+sox: full 88200, declared 88200, read 52917, exit 0; sox WARN formats_i: `c.sox': file header gives the total number of samples as 176400 but file length indicates the number is in fact 105835
+sph: full 88200, declared 88200, read 52817, exit 0; sox WARN formats_i: `c.sph': file header gives the total number of samples as 176400 but file length indicates the number is in fact 105635
+txw: full 100000, declared 134982, read 59992, exit 0; 
+voc: full 88198, declared 0, read 52916, exit 0; sox WARN voc: short input file
+w64: full 88200, declared 52909, read 52909, exit 0; 
+wav: full 88200, declared 88200, read 52915, exit 0; sox WARN wav: premature EOF on input file
+wv: full 88200, declared 88200, read 44100, exit 0; 
+wve: full 16000, declared 16000, read 9588, exit 0; sox WARN formats_i: `c.wve': file header gives the total number of samples as 16000 but file length indicates the number is in fact 9588
+amr-nb: full 16000, declared 9600, read 9440, exit 0; 
+cvsd: full 32000, declared 38408, read 19204, exit 0; 
+dvms: full 16000, declared 38984, read 9506, exit 0; 

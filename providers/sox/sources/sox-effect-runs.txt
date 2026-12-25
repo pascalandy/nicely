@@ -1,0 +1,119 @@
+Runs of SoX_ng 14.8.0.1 for effects. a.wav has 2 s and two channels.
+
+$ sox -R a.wav o.wav bass
+sox FAIL bass: not enough arguments
+sox FAIL bass: usage: gain [frequency(100) [width[s|h|k|q|o]](0.5s)]
+sox FAIL bass: for help, say sox --help-effect bass
+exit 1
+
+$ sox -R a.wav o.wav bass zz
+sox FAIL bass: cannot parse gain `zz'
+exit 1
+
+$ sox -R a.wav o.wav bass 6 9 9 9 9
+sox FAIL bass: too many arguments
+sox FAIL bass: usage: gain [frequency(100) [width[s|h|k|q|o]](0.5s)]
+sox FAIL bass: for help, say sox --help-effect bass
+exit 1
+
+$ sox -R a.wav o.wav trim 9
+sox WARN trim: Start position is after expected end of audio.
+sox WARN wav: premature EOF on input file
+sox WARN trim: last 1 position(s) not reached (audio shorter than expected).
+exit 0
+
+$ sox -R a.wav o.wav trim 0.5 9
+sox WARN trim: End position is after expected end of audio.
+sox WARN trim: last 1 position(s) not reached.
+exit 0
+
+$ sox -R a.wav o.wav gain 20
+sox WARN gain: gain clipped 153963 samples; decrease volume?
+sox WARN dither: dither clipped 134633 samples; decrease volume?
+exit 0
+
+$ sox -R a.wav o.wav pad 0.1@99
+sox FAIL pad: position is after end of audio
+exit 2
+
+$ sox -R a.wav o.wav dop
+sox FAIL dop: 1-bit input required
+exit 2
+
+$ sox -R a.wav o.wav vad
+exit 0
+
+$ sox -R a.wav o.wav remix 7
+sox FAIL remix: too few input channels
+exit 2
+
+$ sox -R a.wav o.wav ladspa nofile x
+sox FAIL ladspa: could not open plugin nofile
+exit 1
+
+$ sox -R a.wav o.wav nosuch 1
+sox FAIL formats: can't open input file `o.wav': No such file or directory
+exit 2
+
+$ soxi -s o.wav
+soxi FAIL formats: can't open input file `o.wav': No such file or directory
+exit 1
+
+$ sox a.wav o.wav noisered p 0.3
+sox FAIL noisered: channel mismatch: 2 in input, 1 in profile
+exit 2
+
+$ sox m.wav o.wav noisered p 0.3
+exit 0
+
+$ soxi -s m.wav
+8000
+exit 0
+
+$ soxi -s o.wav
+6976
+exit 0
+
+$ sox a.wav -n stat -j
+{
+  "samples_read": 176400,
+  "length": 2,
+  "scaled_by": 2.14748e+09,
+  "maximum_amplitude": 0.501221,
+  "minimum_amplitude": -0.501221,
+  "midline_amplitude": 0,
+  "mean_norm": 0.319065,
+  "mean_amplitude": -5.6345e-08,
+  "rms_amplitude": 0.354393,
+exit 0
+
+$ sox q.wav -n stat -j
+{
+  "samples_read": 4000,
+  "length": 0.5,
+  "scaled_by": 2.14748e+09,
+  "maximum_amplitude": 0,
+  "minimum_amplitude": 0,
+  "midline_amplitude": 0,
+  "mean_norm": 0,
+  "mean_amplitude": 0,
+  "rms_amplitude": 0,
+  "maximum_delta": 0,
+  "minimum_delta": 0,
+  "mean_delta": 0,
+  "rms_delta": 0,
+  "rough_frequency": -2147483648,
+}
+exit 0
+
+$ sox -R a.wav m.wav o.wav
+sox FAIL sox_ng: input files must have the same sample-rate
+sox FAIL sox_ng: input files must have the same number of channels
+exit 1
+
+$ sox --combine sequence a.wav m.wav o.wav
+exit 0
+
+$ soxi -s o.wav
+8000
+exit 0

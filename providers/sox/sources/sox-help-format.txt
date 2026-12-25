@@ -1,0 +1,909 @@
+Format: aifc
+Description: AIFF-C (not compressed), defined in DAVIC 1.4 Part 9 Annex B
+Also handles: aiffc
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit u-law (14-bit precision)
+
+Format: aiff
+Description: AIFF files used on Apple IIc/IIgs and SGI
+Also handles: aif
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: al
+Description: Raw audio
+Reads: yes
+Writes:
+   8-bit A-law (13-bit precision)
+
+Format: au
+Description: PCM file format used widely on Sun systems
+Also handles: snd
+Reads: yes
+Writes:
+   8-bit u-law (14-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: avr
+Description: Audio Visual Research format; used on the Mac
+Channels restricted to: mono stereo
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  16-bit Unsigned Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: cdda
+Description: Red Book Compact Disc Digital Audio
+Also handles: cda cdr
+Channels restricted to: stereo
+Sample rate is restricted to: 44100
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: cvsd
+Description: Headerless MIL Std 188 113 Continuously Variable Slope Delta modulation
+Also handles: cvs
+Channels restricted to: mono
+Reads: yes
+Writes:
+   1-bit CVSD (16-bit precision)
+
+Format: cvu
+Description: Headerless Continuously Variable Slope Delta modulation (unfiltered)
+Channels restricted to: mono
+Reads: yes
+Writes:
+   1-bit CVSD (16-bit precision)
+
+Format: dat
+Description: Textual representation of the sampled audio
+Reads: yes
+Writes:
+  Floating Point (text) PCM (54-bit precision)
+
+Format: dff
+Description: Direct Stream Digital Interchange File Format (DSDIFF)
+Sample rate is restricted to: 2.8224e+06 5.6448e+06 1.12896e+07
+Reads: yes
+Writes:
+   1-bit Direct Stream Digital (1-bit precision)
+
+Format: dsf
+Description: Container for DSD data
+Sample rate is restricted to: 2.8224e+06 5.6448e+06 1.12896e+07
+Reads: yes
+Writes:
+   1-bit Direct Stream Digital (1-bit precision)
+
+Format: dvms
+Description: MIL Std 188 113 Continuously Variable Slope Delta modulation with header
+Also handles: vms
+Channels restricted to: mono
+Reads: yes
+Writes:
+   1-bit CVSD (16-bit precision)
+
+Format: f4
+Description: Raw audio
+Also handles: f32
+Reads: yes
+Writes:
+  32-bit Floating Point PCM (25-bit precision)
+
+Format: f8
+Description: Raw audio
+Also handles: f64
+Reads: yes
+Writes:
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: gsrt
+Description: Grandstream ring tone
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+   8-bit A-law (13-bit precision)
+   8-bit u-law (14-bit precision)
+
+Format: hcom
+Description: Mac FSSD files with Huffman compression
+Channels restricted to: mono
+Sample rate is restricted to: 22050 11025 7350 5512.5
+Reads: yes
+Writes:
+   8-bit HCOM (8-bit precision)
+
+Format: htk
+Description: PCM format used for Hidden Markov Model speech processing
+Channels restricted to: mono
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: ima
+Description: Raw IMA ADPCM
+Channels restricted to: mono
+Reads: yes
+Writes:
+   4-bit IMA ADPCM (13-bit precision)
+
+Format: la
+Description: Raw audio
+Reads: yes
+Writes:
+   8-bit A-law (13-bit precision)
+
+Format: lu
+Description: Raw audio
+Reads: yes
+Writes:
+   8-bit u-law (14-bit precision)
+
+Format: maud
+Description: Used with the ‘Toccata’ sound-card on the Amiga
+Channels restricted to: mono stereo
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+   8-bit u-law (14-bit precision)
+   8-bit A-law (13-bit precision)
+
+Format: mod
+Description: Protracker Amiga Module
+Reads: yes
+Writes: no
+
+Format: mul
+Description: Tomb Raider Multiplex Stream
+Reads: no
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: nsp
+Description: Computerized Speech Lab NSP file
+Reads: yes
+Writes: no
+
+Format: pcm
+Description: Loop file for SNES add-on Media Stream Unit version 1
+Sample rate is restricted to: 44100
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: prc
+Description: Psion Record; used in EPOC devices (Series 5, Revo and similar)
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+   8-bit A-law (13-bit precision)
+   4-bit IMA ADPCM (13-bit precision)
+
+Format: raw
+Description: Raw PCM, mu-law, or A-law
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  32-bit Unsigned Integer PCM (32-bit precision)
+  24-bit Unsigned Integer PCM (24-bit precision)
+  16-bit Unsigned Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+   8-bit u-law (14-bit precision)
+   8-bit A-law (13-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+
+Format: s1
+Description: Raw audio
+Also handles: s8 sb
+Reads: yes
+Writes:
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: s2
+Description: Raw audio
+Also handles: s16 sw
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: s3
+Description: Raw audio
+Also handles: s24
+Reads: yes
+Writes:
+  24-bit Signed Integer PCM (24-bit precision)
+
+Format: s4
+Description: Raw audio
+Also handles: s32 sl
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+
+Format: sf
+Description: Institut de Recherche et Coordination Acoustique/Musique
+Also handles: ircam
+Reads: yes
+Writes:
+   8-bit u-law (14-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: sln
+Description: Asterisk PBX headerless format
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: smp
+Description: Turtle Beach SampleVision
+Channels restricted to: mono
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: sndr
+Description: 8-bit linear audio as used by Aaron Wallace's `Sounder' of 1991
+Channels restricted to: mono
+Reads: yes
+Writes:
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: sndt
+Description: 8-bit linear audio as used by Martin Hepperle's `SoundTool' of 1991/2
+Channels restricted to: mono
+Reads: yes
+Writes:
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: sox
+Description: SoX native intermediate format
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+
+Format: sph
+Description: SPeech HEader Resources; defined by NIST
+Also handles: nist
+Reads: yes
+Writes:
+   8-bit Signed Integer PCM (8-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+   8-bit u-law (14-bit precision)
+
+Format: 8svx
+Description: Amiga audio format (a subformat of the Interchange File Format)
+Also handles: svx
+Channels restricted to: mono stereo quad
+Reads: yes
+Writes:
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: txw
+Description: Yamaha TX-16W sampler
+Channels restricted to: mono
+Sample rate is restricted to: 16666.7 33333.3 50000
+Reads: yes
+Writes:
+  12-bit Signed Integer PCM (12-bit precision)
+
+Format: u1
+Description: Raw audio
+Also handles: fssd sou u8 ub
+Reads: yes
+Writes:
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: u2
+Description: Raw audio
+Also handles: u16 uw
+Reads: yes
+Writes:
+  16-bit Unsigned Integer PCM (16-bit precision)
+
+Format: u3
+Description: Raw audio
+Also handles: u24
+Reads: yes
+Writes:
+  24-bit Unsigned Integer PCM (24-bit precision)
+
+Format: u4
+Description: Raw audio
+Also handles: u32
+Reads: yes
+Writes:
+  32-bit Unsigned Integer PCM (32-bit precision)
+
+Format: ul
+Description: Raw audio
+Reads: yes
+Writes:
+   8-bit u-law (14-bit precision)
+
+Format: voc
+Description: Creative Technology Sound Blaster format
+Channels restricted to: mono stereo
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: vox
+Description: Raw OKI/Dialogic ADPCM
+Channels restricted to: mono
+Reads: yes
+Writes:
+   4-bit OKI ADPCM (12-bit precision)
+
+Format: wav
+Description: Microsoft audio format
+Also handles: amb wavpcm
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+   8-bit u-law (14-bit precision)
+   8-bit A-law (13-bit precision)
+  GSM (16-bit precision)
+   4-bit MS ADPCM (14-bit precision)
+   4-bit IMA ADPCM (13-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: wsd
+Description: Wideband Single-bit Data (WSD)
+Reads: yes
+Writes: no
+
+Format: wve
+Description: Psion 3 audio format
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+   8-bit A-law (13-bit precision)
+
+Format: xa
+Description: 16-bit ADPCM audio files used by Maxis games
+Reads: yes
+Writes: no
+
+Format: alsa
+Description: Advanced Linux Sound Architecture device driver
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  32-bit Unsigned Integer PCM (32-bit precision)
+  24-bit Unsigned Integer PCM (24-bit precision)
+  16-bit Unsigned Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: amr-nb
+Description: 3GPP Adaptive Multi Rate Narrow-Band (AMR-NB) lossy speech compressor
+Also handles: anb
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+  AMR-NB (16-bit precision)
+
+Format: amr-wb
+Description: 3GPP Adaptive Multi Rate Wide-Band (AMR-WB) lossy speech compressor
+Also handles: awb
+Channels restricted to: mono
+Sample rate is restricted to: 16000
+Reads: yes
+Writes: no
+
+Format: ao
+Description: Xiph's libao device driver
+Reads: no
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: flac
+Description: Free Lossless Audio CODEC compressed audio
+Reads: yes
+Writes:
+   8-bit FLAC (8-bit precision)
+  16-bit FLAC (16-bit precision)
+  24-bit FLAC (24-bit precision)
+
+Format: gsm
+Description: GSM 06.10 (full-rate) lossy speech compression
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+  GSM (16-bit precision)
+
+Format: lpc10
+Description: Low bandwidth, robotic sounding speech compression
+Also handles: lpc
+Channels restricted to: mono
+Sample rate is restricted to: 8000
+Reads: yes
+Writes:
+  LPC10 (16-bit precision)
+
+Format: mp1
+Description: MPEG-1 Layer 1 lossy audio compression
+Also handles: m1a
+Reads: yes
+Writes: no
+
+Format: mp2
+Description: MPEG-1 Layer 2 lossy audio compression
+Sample rate is restricted to: 16000 22050 24000 32000 44100 48000
+Reads: yes
+Writes:
+  MPEG-1 audio layer II (16-bit precision)
+
+Format: mp3
+Description: MPEG-1 Layer 3 lossy audio compression
+Also handles: mp1 mp2
+Sample rate is restricted to: 8000 11025 12000 16000 22050 24000 32000 44100 48000
+Reads: yes
+Writes:
+  MPEG-1 audio layer III (16-bit precision)
+
+Format: hip
+Description: MPEG-1 Layer 3 lossy audio decompression
+Also handles: mp3
+Reads: yes
+Writes: no
+
+Format: opus
+Description: Xiph.org's Opus lossy compression
+Reads: yes
+Writes: no
+
+Format: ossdsp
+Description: Open Sound System device driver for unix-like systems
+Also handles: oss
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: pulseaudio
+Description: Pulse Audio client
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+
+Format: sndio
+Description: libsndio device driver
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  32-bit Unsigned Integer PCM (32-bit precision)
+  24-bit Unsigned Integer PCM (24-bit precision)
+  16-bit Unsigned Integer PCM (16-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+
+Format: vorbis
+Description: Xiph.org's ogg-vorbis lossy compression
+Also handles: ogg
+Reads: yes
+Writes:
+  Vorbis (16-bit precision)
+
+Format: wv
+Description: Lossless, lossy, and hybrid audio compression
+Reads: yes
+Writes:
+   8-bit WavPack (8-bit precision)
+  16-bit WavPack (16-bit precision)
+  24-bit WavPack (24-bit precision)
+  32-bit WavPack (32-bit precision)
+  32-bit Floating Point WavPack (25-bit precision)
+
+Format: caf
+Description: Apples's Core Audio Format
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit u-law (14-bit precision)
+
+Format: fap
+Description: Ensoniq PARIS digital audio editing system (little endian)
+Reads: yes
+Writes:
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: mat4
+Description: Gnu Octave 2.0 format
+Also handles: mat
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: mat5
+Description: Gnu Octave 2.1 format
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+
+Format: mpc2k
+Description: Akai MPC-2000 format
+Also handles: mpc
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+
+Format: paf
+Description: Ensoniq PARIS digital audio editing system (big endian)
+Reads: yes
+Writes:
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: pvf
+Description: Portable Voice Format
+Reads: yes
+Writes:
+  32-bit Signed Integer PCM (32-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: sd2
+Description: Sound Designer II
+Reads: yes
+Writes:
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: sds
+Description: MIDI Sample Dump Standard
+Reads: yes
+Writes:
+  24-bit Signed Integer PCM (24-bit precision)
+  16-bit Signed Integer PCM (16-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+
+Format: w64
+Description: Sound Forge Audio Format
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit u-law (14-bit precision)
+   4-bit IMA ADPCM (13-bit precision)
+   4-bit MS ADPCM (14-bit precision)
+  GSM (16-bit precision)
+
+Format: xi
+Description: Fasttracker 2
+Reads: yes
+Writes:
+  16-bit DPCM (16-bit precision)
+   8-bit DPCM (8-bit precision)
+
+Format: sndfile
+Description: Pseudo format to use libsndfile
+Also handles: aif au avr caf fap ircam mat4 mat5 mpc mpc2k nist paf pvf raw sd2 sds sf snd svx voc vox w64 wav wve xi
+Reads: yes
+Writes:
+  16-bit Signed Integer PCM (16-bit precision)
+  24-bit Signed Integer PCM (24-bit precision)
+  32-bit Signed Integer PCM (32-bit precision)
+   8-bit Signed Integer PCM (8-bit precision)
+   8-bit Unsigned Integer PCM (8-bit precision)
+  32-bit Floating Point PCM (25-bit precision)
+  64-bit Floating Point PCM (54-bit precision)
+   8-bit A-law (13-bit precision)
+   8-bit u-law (14-bit precision)
+   4-bit IMA ADPCM (13-bit precision)
+   4-bit MS ADPCM (14-bit precision)
+   4-bit OKI ADPCM (12-bit precision)
+  GSM (16-bit precision)
+  MPEG-1 audio layer II (16-bit precision)
+  MPEG-1 audio layer III (16-bit precision)
+
+Format: 3g2
+Description: Third Generation Partnership Project 2
+Also handles: 3gp2 3gpp2
+Reads: yes
+Writes: no
+
+Format: 3gp
+Description: Third Generation Partnership Project
+Also handles: 3gpp
+Reads: yes
+Writes: no
+
+Format: aac
+Description: Advanced Audio Coding
+Reads: yes
+Writes: no
+
+Format: ac3
+Description: Audio Codec 3 (Dolby Digital)
+Reads: yes
+Writes: no
+
+Format: adts
+Description: Audio Data Transport Stream
+Reads: yes
+Writes: no
+
+Format: adx
+Description: CRI ADX
+Reads: yes
+Writes: no
+
+Format: ape
+Description: Monkey's Audio
+Reads: yes
+Writes: no
+
+Format: apm
+Description: Ubisoft Rayman 2 APM
+Reads: yes
+Writes: no
+
+Format: aptx
+Description: Audio Processing Technology for Bluetooth
+Also handles: aptxhd
+Reads: yes
+Writes: no
+
+Format: argo_asf
+Description: Argonaut Games ASF
+Reads: yes
+Writes: no
+
+Format: asf
+Description: Advanced Systems Format
+Reads: yes
+Writes: no
+
+Format: ast
+Description: AST (Audio Stream)
+Reads: yes
+Writes: no
+
+Format: avi
+Description: Audio Video Interleaved
+Reads: yes
+Writes: no
+
+Format: dfpwm
+Description: Dynamic Filter Pulse Width Modulation
+Reads: yes
+Writes: no
+
+Format: dts
+Description: Digital Theatre Systems
+Reads: yes
+Writes: no
+
+Format: ea
+Description: Electronic Arts Multimedia
+Reads: yes
+Writes: no
+
+Format: eac3
+Description: Enhanced AC-3 Audio
+Reads: yes
+Writes: no
+
+Format: f4v
+Description: F4V MOV file
+Reads: yes
+Writes: no
+
+Format: flv
+Description: Macromedia Flash Video
+Also handles: kux
+Reads: yes
+Writes: no
+
+Format: gxf
+Description: General eXchange Format
+Reads: yes
+Writes: no
+
+Format: ism
+Description: ISM streaming video
+Reads: yes
+Writes: no
+
+Format: kvag
+Description: Simon & Schuster Interactive VAG
+Reads: yes
+Writes: no
+
+Format: m4a
+Description: MPEG-4 Audio
+Reads: yes
+Writes: no
+
+Format: m4v
+Description: MPEG-4 Video
+Reads: yes
+Writes: no
+
+Format: mkv
+Description: Matroska / WebM
+Also handles: webm
+Reads: yes
+Writes: no
+
+Format: mlp
+Description: Meridian Lossless Packing
+Reads: yes
+Writes: no
+
+Format: mov
+Description: Quicktime / ISO/IEC Base Media File
+Also handles: ism isma ismv m4b mj2 psp
+Reads: yes
+Writes: no
+
+Format: mp4
+Description: MPEG-4 video
+Reads: yes
+Writes: no
+
+Format: mpg
+Description: MPEG program stream
+Also handles: dvd mpeg svcd vcd vob
+Reads: yes
+Writes: no
+
+Format: mpegts
+Description: MPEG Transport Stream
+Reads: yes
+Writes: no
+
+Format: mxf
+Description: Material eXchange Format Operational Pattern OP1A "OP-Atom" format (SMPTE 390M)
+Also handles: mxf_opatom
+Reads: yes
+Writes: no
+
+Format: nut
+Description: NUT Container Format
+Reads: yes
+Writes: no
+
+Format: oga
+Description: Ogg Audio
+Reads: yes
+Writes: no
+
+Format: ra
+Description: RealAudio
+Reads: yes
+Writes: no
+
+Format: rm
+Description: RealMedia
+Reads: yes
+Writes: no
+
+Format: rso
+Description: Lego Mindstorms RSO
+Reads: yes
+Writes: no
+
+Format: sbc
+Description: Bluetooth SIG low-complexity subband codec audio
+Reads: yes
+Writes: no
+
+Format: smjpeg
+Description: Loki SDL MJPEG
+Reads: yes
+Writes: no
+
+Format: spdif
+Description: IEC 61937 S/PDIF
+Reads: yes
+Writes: no
+
+Format: spx
+Description: Ogg Speex
+Also handles: speex
+Reads: yes
+Writes: no
+
+Format: tta
+Description: True Audio
+Reads: yes
+Writes: no
+
+Format: vag
+Description: Sony PS2 VAG
+Reads: yes
+Writes: no
+
+Format: wma
+Description: Windows Media Audio
+Reads: yes
+Writes: no
+
+Format: wsaud
+Description: Westwood Studios audio
+Reads: yes
+Writes: no
+
+Format: wtv
+Description: Windows Television
+Reads: yes
+Writes: no
+
+Format: ffmpeg
+Description: Pseudo format to use ffmpeg
+Also handles: 3g2 3gp aa aac ac3 act adts adx ape apm aptx argo_asf asf ast avi dfpwm dts ea eac3 f4v flv gxf ism kvag m4a m4v mkv mlp mov mp4 mpeg mpegts mxf_opatom nut oga ra rm rso sbc smjpeg spdif spx tta vag wma wsaud wtv
+Reads: yes
+Writes: no

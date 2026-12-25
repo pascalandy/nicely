@@ -1,0 +1,195 @@
+# Intake record for SoX_ng 14.8.0.1.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the Arch package sox 14.8.0.1-2 installs SoX_ng, a continuation of SoX 14.4.2. One program answers to sox, soxi, play, and rec. The package needs the library libebur128, which its dependencies do not name."
+source = "sources/sox-help.txt, sources/sox-manual.txt, and docs/tool-graph/graph.toml"
+revision = "SoX_ng 14.8.0.1"
+read = "the version line, and the sections SYNOPSIS and DESCRIPTION"
+
+[[facts]]
+kind = "sourced"
+statement = "play is sox with the default device as its output, and rec is sox with that device as its input. soxi is sox --i."
+source = "sources/sox-manual.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the sections Introduction and Playing & Recording Audio"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 without an error, 1 for a problem with the parameters, and 2 for an error during the work. --plot exits 2 after a success, and exits 0 without output for an effect that has no plot."
+source = "sources/sox-manual.txt and sources/sox-plot-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the section EXIT STATUS, and every run"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: sox exits 0 for most cut files, for clipped samples, for a position after the end, for a result without a sample, and for a rate or a number of bits that it replaced. The client decodes each input and each result, and reads the messages FAIL and WARN on stderr."
+source = "sources/sox-cut-runs.txt, sources/sox-effect-runs.txt, and sources/sox-special-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the rows with exit 0"
+
+[[facts]]
+kind = "sourced"
+statement = "A header that declares more samples than the file holds shows a cut file for the types that the client counts. fap, ircam, mat4, mat5, mpc2k, paf, pcm, pvf, sndr, and w64 hide it, because sox declares what it finds."
+source = "sources/sox-cut-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the numbers declared and read of each type"
+
+[[facts]]
+kind = "sourced"
+statement = "A type without a header, and gsm, lpc10, cvsd, dvms, maud, sln, txw, and voc, cannot prove its length. The answer says so in length_verified."
+source = "sources/sox-cut-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the rows whose declared number is 0 or differs for a whole file"
+
+[[facts]]
+kind = "sourced"
+statement = "A file name can be an address that sox gets over the network, a program after a |, a device, a playlist, a pattern, or an effect. So the client gives sox private names only, and always names the type."
+source = "sources/sox-manual.txt and sources/sox-special-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the sections FILENAMES and Special Filenames, and the first runs"
+
+[[facts]]
+kind = "sourced"
+statement = "SOX_OPTS holds default options. AUDIODRIVER, AUDIODEV, OSS_AUDIODEV, and MIXERDEV choose a device, and LADSPA_PATH the folder of the plugins. The client clears them, and points LADSPA_PATH to its private folder."
+source = "sources/sox-manual.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the section ENVIRONMENT"
+
+[[facts]]
+kind = "sourced"
+statement = "A refused value names its effect, such as FAIL bass: cannot parse gain. A position after the end gives a WARN of trim, with exit 0."
+source = "sources/sox-effect-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the runs of bass, trim, pad, dop, remix, and ladspa"
+
+[[facts]]
+kind = "sourced"
+statement = "noisered drops the last window of the audio, 1024 samples, and fades its first one in. The client surrounds the audio with silence, and takes it off again."
+source = "sources/sox-effect-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the number of samples of m.wav and of its result"
+
+[[facts]]
+kind = "sourced"
+statement = "repeat - never ends, and synth 0 goes on for ever. The client refuses both."
+source = "sources/sox-help-effect.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the entries repeat and synth"
+
+[[facts]]
+kind = "sourced"
+statement = "Inputs with different rates or numbers of channels fail with exit 1. With --combine sequence, sox exits 0 and keeps the last input only. The client checks both before the run."
+source = "sources/sox-effect-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the last three runs"
+
+[[facts]]
+kind = "sourced"
+statement = "stat -j leaves a comma before the last brace for silence, and gives a frequency below zero. The client reads the text without that comma, and drops the frequency."
+source = "sources/sox-effect-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the run of stat on q.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "-X, -N, and --endian do nothing for several types, without a message. The client refuses them there."
+source = "sources/sox-order-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "every row"
+
+[[facts]]
+kind = "sourced"
+statement = "sox writes the bytes of an MP3 comment as Latin-1 letters. The client gives it Latin-1 bytes, and refuses letters outside Latin-1."
+source = "sources/sox-special-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the two runs of --comment on o.mp3"
+
+[[facts]]
+kind = "sourced"
+statement = "Excluded by the rule of the human: a URL input starts curl or wget and contacts a server, and the pulseaudio driver contacts a sound server."
+source = "sources/sox-special-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the runs on port 8765 and with -t pulseaudio"
+
+[[facts]]
+kind = "sourced"
+statement = "play and record use the alsa driver on Linux and the coreaudio driver on macOS. The ALSA device null takes any sound and gives silence, so it proves both without a sound card."
+source = "sources/sox-manual.txt and sources/sox-special-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the text of AUDIODRIVER, and the runs with -t alsa null"
+
+[[facts]]
+kind = "sourced"
+statement = "The effects, their values, and their ranges."
+source = "sources/sox-help-effect.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "every entry"
+
+[[facts]]
+kind = "sourced"
+statement = "The types that sox reads and writes itself, and those that it reads through the program ffmpeg."
+source = "sources/sox-help-format.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "every entry"
+
+[[facts]]
+kind = "sourced"
+statement = "The fields of soxi stand in one text: channels, rate, duration with the number of samples, encoding, and comments. For a whole HCOM file, sox --i prints them and exits 1."
+source = "sources/soxi-manual.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the section OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "gsm, cvs, cvsd, and pcm files cannot name their channels or rate. sox writes two channels into a gsm file, 44100 Hz into a cvsd file, and one channel into a pcm file, with exit 0, and the file then has another length. The client fixes both values, and compares the length of each conversion."
+source = "sources/sox-length-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "sox writes an sd2 file whose rate stands in a second file, and cannot read the first one alone. The provider leaves the type out."
+source = "sources/sox-length-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the runs on o.sd2"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the types: the provider leaves out the types that sox reads through ffmpeg, such as M4A, WMA, and video. ffmpeg can open other files and addresses that a media file names, and ncly ffmpeg extracts such audio. It also leaves out mul, which sox writes but cannot read back."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the options: the inventory lists the options that the provider exposes. It leaves out buffers, threads, temporary folders, progress, --clobber, --no-glob, --magic, --dft-min, --play-rate-arg, -A, the scale and dump options of stat and stats, and the color options -h, -p, -A, -q, and -Z of spectrogram. -a of stat changed nothing in the experiment below."
+
+[[facts]]
+kind = "inference"
+statement = "Exposed as an effect instead of an option: --norm and --guard stand next to the effects norm and gain. --comment-file and --add-comment give what a repeated --comment gives."
+
+[[facts]]
+kind = "inference"
+statement = "Duplicates: a pipe, a program after |, the standard streams, -p, a playlist, and an effects file give the same audio as the files and the effects that they name."
+
+[[facts]]
+kind = "inference"
+statement = "Homebrew: the formula sox stays at 14.4.2, without -j of stat and with other effects. The formula sox_ng installs the same program under the name sox. No run on macOS stands behind this record."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply to a local program that writes files."
+
+[[experiments]]
+command = "sox a.wav -n stat -freq -a"
+result = "exit 0, and the same table as without -a: 2048 rows for each block of 4096 samples"
+
+[[experiments]]
+command = "sox s.wav x.wav ladspa -r half.so half"
+result = "exit 0, and half the level. half.so comes from the C source of a plugin with one input and one output, built with gcc -shared -nostdlib"
+
+[[experiments]]
+command = "sox http://127.0.0.1:8765/a.wav o.wav"
+result = "exit 2, and the local server received GET /a.wav from curl"
+
+[[experiments]]
+command = "random damage of 13 types, about 80 files"
+result = "each cut file was refused. A changed byte in bare PCM stays unseen, because the types hold no checksum"

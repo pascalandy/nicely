@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "b8540bf11d6204c65d9a89ee79ad4584e2fa26d08cc77831f9f4d4e6a39104d8"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["inspect", "convert", "combine-concatenate", "combine-sequence", "combine-mix", "combine-mix-power", "combine-merge", "combine-multiply", "effect-allpass", "effect-band", "effect-bandpass", "effect-bandreject", "effect-bass", "effect-bend", "effect-biquad", "effect-centercut", "effect-channels", "effect-chorus", "effect-compand", "effect-contrast", "effect-dcshift", "effect-deemph", "effect-delay", "effect-dither", "effect-dolbyb", "effect-dop", "effect-downsample", "effect-earwax", "effect-echo", "effect-echos", "effect-equalizer", "effect-fade", "effect-fir", "effect-firfit", "effect-flanger", "effect-gain", "effect-highpass", "effect-hilbert", "effect-ladspa", "effect-loudness", "effect-lowpass", "effect-mcompand", "effect-norm", "effect-oops", "effect-overdrive", "effect-pad", "effect-phaser", "effect-pitch", "effect-rate", "effect-remix", "effect-repeat", "effect-reverb", "effect-reverse", "effect-riaa", "effect-saturation", "effect-sdm", "effect-silence", "effect-sinc", "effect-softvol", "effect-speed", "effect-speexdsp", "effect-splice", "effect-stretch", "effect-swap", "effect-synth", "effect-tempo", "effect-treble", "effect-tremolo", "effect-trim", "effect-upsample", "effect-vad", "effect-vol", "split-every", "split-silence", "generate", "play", "record", "noise-profile", "noise-reduce", "spectrogram", "spectrum", "plot", "measure-stat", "measure-stats", "list-formats", "list-effects"]

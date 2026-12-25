@@ -1,0 +1,82 @@
+Runs of SoX_ng 14.8.0.1 for special names, devices, and types.
+
+$ sox http://127.0.0.1:8765/a.wav o.wav
+
+A local server on port 8765 received: b'GET /a.wav HTTP/1.1\r\nHost: 127.0.0.1:876'
+sox WARN formats: couldn't set pipe size to 1048576 bytes: Operation not permitted
+
+sox FAIL formats: Failure receiving network data
+exit 2
+
+$ sox a.wav -t pulseaudio default
+sox FAIL formats: can't open output file `default': can not open audio device: Connection refused
+exit 2
+
+$ sox a.wav -t alsa nosuch
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM nosuch
+sox FAIL formats: can't open output file `nosuch': snd_pcm_open error: No such file or directory
+exit 2
+
+$ sox a.wav -q -t alsa null
+exit 0
+
+$ sox -q -t alsa null o.wav trim 0 0.5
+exit 0
+
+$ soxi -s o.wav
+24000
+exit 0
+
+$ sox l.m3u o.wav
+exit 0
+
+$ sox |sox a.wav -p o.wav
+sox WARN formats: couldn't set pipe size to 1048576 bytes: Operation not permitted
+
+exit 0
+
+$ sox a.wav o.xyz
+sox FAIL formats: no handler for file extension `xyz'
+exit 2
+
+$ sox a.wav o.m4a
+sox FAIL formats: file type `m4a' isn't writable
+exit 2
+
+$ sox a.wav -b 12 o.wav
+sox WARN formats: wav can't encode to 12-bit
+exit 0
+
+$ sox a.wav -b 16 o.mp3
+sox WARN formats: mp3 can't encode to 16-bit
+exit 0
+
+$ sox a.wav -r 12345 o.mp3
+sox WARN formats: mp3 can't encode at 12345Hz; using 16000Hz
+exit 0
+
+$ sox a.wav o.gsm
+sox WARN formats: gsm can't encode at 44100Hz; using 8000Hz
+exit 0
+
+$ sox a.wav -C 12 o.flac
+sox FAIL formats: can't open output file `o.flac': compression level must be a whole number from 0 to 8
+exit 2
+
+$ sox -t flac b.flac o.wav
+sox FAIL formats: can't open input file `b.flac': error whilst decoding metadata
+exit 2
+
+$ sox a.wav --comment Title=Été o.mp3
+exit 0
+
+$ soxi -a o.mp3
+Title=ÃtÃ©
+exit 0
+
+$ sox a.wav --comment Title=<C9>t<E9> o.mp3
+exit 0
+
+$ soxi -a o.mp3
+Title=Été
+exit 0

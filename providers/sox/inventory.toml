@@ -1,0 +1,2521 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "sox"
+executable = "sox"
+public_name = "sox"
+version = "14.8.0.1"
+
+[[sources]]
+id = "sox-help"
+kind = "help"
+revision = "14.8.0.1"
+location = "sources/sox-help.txt"
+sha256 = "1801b697ef153c3ca3ad587e8de14a27359c89b96e3600a833b3f5563fe6a252"
+items = [
+  "convert",
+  "combine-concatenate",
+  "combine-sequence",
+  "combine-mix",
+  "combine-mix-power",
+  "combine-merge",
+  "combine-multiply",
+  "combine-mix-short",
+  "combine-merge-short",
+  "combine-multiply-short",
+  "generate",
+  "play-default-device",
+  "url-input",
+  "play-pulseaudio",
+  "pipe-command",
+  "standard-streams",
+  "sox-pipe",
+  "playlist-input",
+  "effects-file",
+  "play-other-drivers",
+  "interactive-keys",
+  "keymap",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "sox-help-effect"
+kind = "help"
+revision = "14.8.0.1"
+location = "sources/sox-help-effect.txt"
+sha256 = "b27ef5fdb9e9eaf7c7c38ed2ae164a45018e2c5db8ef5377a7c7529a037cc18c"
+items = [
+  "effect-allpass",
+  "effect-band",
+  "effect-bandpass",
+  "effect-bandreject",
+  "effect-bass",
+  "effect-bend",
+  "effect-biquad",
+  "effect-centercut",
+  "effect-channels",
+  "effect-chorus",
+  "effect-compand",
+  "effect-contrast",
+  "effect-dcshift",
+  "effect-deemph",
+  "effect-delay",
+  "effect-dither",
+  "effect-dolbyb",
+  "effect-dop",
+  "effect-downsample",
+  "effect-earwax",
+  "effect-echo",
+  "effect-echos",
+  "effect-equalizer",
+  "effect-fade",
+  "effect-fir",
+  "effect-firfit",
+  "effect-flanger",
+  "effect-gain",
+  "effect-highpass",
+  "effect-hilbert",
+  "effect-ladspa",
+  "effect-loudness",
+  "effect-lowpass",
+  "effect-mcompand",
+  "effect-norm",
+  "effect-oops",
+  "effect-overdrive",
+  "effect-pad",
+  "effect-phaser",
+  "effect-pitch",
+  "effect-rate",
+  "effect-remix",
+  "effect-repeat",
+  "effect-reverb",
+  "effect-reverse",
+  "effect-riaa",
+  "effect-saturation",
+  "effect-sdm",
+  "effect-silence",
+  "effect-sinc",
+  "effect-softvol",
+  "effect-speed",
+  "effect-speexdsp",
+  "effect-splice",
+  "effect-stretch",
+  "effect-swap",
+  "effect-synth",
+  "effect-tempo",
+  "effect-treble",
+  "effect-tremolo",
+  "effect-trim",
+  "effect-upsample",
+  "effect-vad",
+  "effect-vol",
+  "noise-profile",
+  "noise-reduce",
+  "noise-reduce-amount",
+  "spectrogram",
+  "spectrogram-width",
+  "spectrogram-height",
+  "spectrogram-range",
+  "spectrogram-start",
+  "spectrogram-seconds",
+  "spectrogram-window",
+  "spectrogram-title",
+  "spectrogram-monochrome",
+  "spectrogram-light",
+  "spectrogram-raw",
+  "spectrogram-logarithmic",
+  "spectrum",
+  "spectrum-start",
+  "spectrum-blocks",
+  "measure-stat",
+  "measure-stats",
+  "measure-stat-loudness",
+  "measure-stats-window",
+  "hexadecimal-dump",
+]
+
+[[sources]]
+id = "sox-manual"
+kind = "manual"
+revision = "14.8.0.1"
+location = "sources/sox-manual.txt"
+sha256 = "272a2c0d44474fa96b518f3632f6eefd7492e8a30f3e8751e979a375d33fc42f"
+items = [
+  "convert-type",
+  "convert-rate",
+  "convert-channels",
+  "convert-bits",
+  "convert-encoding",
+  "convert-endian",
+  "convert-reverse-bits",
+  "convert-reverse-nibbles",
+  "convert-compression",
+  "convert-volume",
+  "convert-no-dither",
+  "convert-guard",
+  "convert-norm",
+  "convert-replay-gain",
+  "convert-comment",
+  "convert-input-type",
+  "convert-input-rate",
+  "convert-input-channels",
+  "convert-input-bits",
+  "convert-input-encoding",
+  "convert-input-endian",
+  "convert-input-reverse-bits",
+  "convert-input-reverse-nibbles",
+  "convert-ignore-length",
+  "combine-mix-volume",
+  "combine-concatenate-bits",
+  "effect-chain",
+  "effect-fir-file",
+  "effect-firfit-file",
+  "effect-downsample-rate",
+  "effect-gain-bits",
+  "effect-gain-compression",
+  "effect-gain-guard",
+  "effect-gain-no-dither",
+  "split-every",
+  "split-silence",
+  "split-silence-threshold",
+  "generate-silence",
+  "generate-rate",
+  "generate-channels",
+  "generate-bits",
+  "play",
+  "play-effect",
+  "play-device",
+  "record",
+  "record-rate",
+  "record-channels",
+  "record-bits",
+  "record-device",
+  "plot",
+  "plot-octave",
+  "plot-data",
+  "plot-rate",
+  "list-effects",
+  "list-effects-name",
+  "level-meter",
+]
+
+[[sources]]
+id = "soxi-manual"
+kind = "manual"
+revision = "14.8.0.1"
+location = "sources/soxi-manual.txt"
+sha256 = "4573c4106c99044ec5416351ef560d2d00c464446476eda5c67fe85c93ee6d11"
+items = [
+  "inspect",
+  "inspect-field-type",
+  "inspect-field-rate",
+  "inspect-field-channels",
+  "inspect-field-samples",
+  "inspect-field-duration",
+  "inspect-field-seconds-upper",
+  "inspect-field-bits",
+  "inspect-field-bitrate-upper",
+  "inspect-field-precision",
+  "inspect-field-encoding",
+  "inspect-field-comments",
+  "inspect-total",
+]
+
+[[sources]]
+id = "sox-help-format"
+kind = "help"
+revision = "14.8.0.1"
+location = "sources/sox-help-format.txt"
+sha256 = "80e7f5dc054cd982a60b82724c143b8df39e6ed1366c2905bcc6143cabd03782"
+items = [
+  "list-formats",
+  "list-formats-name",
+]
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-concatenate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-sequence"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-mix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-mix-power"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-multiply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-allpass"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-band"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-bandpass"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-bandreject"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-bass"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-bend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-biquad"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-centercut"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-channels"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-chorus"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-compand"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-contrast"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-dcshift"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-deemph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-delay"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-dither"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-dolbyb"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-dop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-downsample"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-earwax"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-echo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-echos"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-equalizer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-fade"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-fir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-firfit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-flanger"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-gain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-highpass"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-hilbert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-ladspa"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-loudness"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-lowpass"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-mcompand"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-norm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-oops"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-overdrive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-pad"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-phaser"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-pitch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-rate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-remix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-repeat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-reverb"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-reverse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-riaa"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-saturation"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-sdm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-silence"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-sinc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-softvol"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-speed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-speexdsp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-splice"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-stretch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-swap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-synth"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-tempo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-treble"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-tremolo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-trim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-upsample"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-vad"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "effect-vol"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-every"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-silence"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "play"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "record"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "noise-profile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "noise-reduce"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "spectrogram"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "spectrum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "plot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "measure-stat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "measure-stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-formats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-effects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "url-input"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "play-pulseaudio"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pipe-command"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "standard-streams"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "sox-pipe"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "playlist-input"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "effects-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "hexadecimal-dump"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "play-other-drivers"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "interactive-keys"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "keymap"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "level-meter"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "inspect"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = []
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-type"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-t"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-rate"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-r"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-channels"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-c"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-samples"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-s"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-duration"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-d"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-seconds-upper"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-D"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-bits"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-b"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-bitrate-upper"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-B"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-precision"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-p"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-encoding"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-e"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-field-comments"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-a"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-total"
+source_id = "soxi-manual"
+kind = "operation"
+source = "soxi"
+flags = ["-T"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "convert"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "convert-type"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-t"]
+target = "parameter"
+job = "convert"
+name = "type"
+assertion = "convert-type"
+
+[[coverage]]
+id = "convert-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-r"]
+target = "parameter"
+job = "convert"
+name = "rate"
+assertion = "convert-rate"
+
+[[coverage]]
+id = "convert-channels"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-c"]
+target = "parameter"
+job = "convert"
+name = "channels"
+assertion = "convert-channels"
+
+[[coverage]]
+id = "convert-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-b"]
+target = "parameter"
+job = "convert"
+name = "bits"
+assertion = "convert-bits"
+
+[[coverage]]
+id = "convert-encoding"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-e"]
+target = "parameter"
+job = "convert"
+name = "encoding"
+assertion = "convert-encoding"
+
+[[coverage]]
+id = "convert-endian"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--endian"]
+target = "parameter"
+job = "convert"
+name = "endian"
+assertion = "convert-endian"
+
+[[coverage]]
+id = "convert-reverse-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-X"]
+target = "parameter"
+job = "convert"
+name = "reverse-bits"
+assertion = "convert-reverse-bits"
+
+[[coverage]]
+id = "convert-reverse-nibbles"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-N"]
+target = "parameter"
+job = "convert"
+name = "reverse-nibbles"
+assertion = "convert-reverse-nibbles"
+
+[[coverage]]
+id = "convert-compression"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-C"]
+target = "parameter"
+job = "convert"
+name = "compression"
+assertion = "convert-compression"
+
+[[coverage]]
+id = "convert-volume"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-v"]
+target = "parameter"
+job = "convert"
+name = "volume"
+assertion = "convert-volume"
+
+[[coverage]]
+id = "convert-no-dither"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-D"]
+target = "parameter"
+job = "convert"
+name = "no-dither"
+assertion = "convert-no-dither"
+
+[[coverage]]
+id = "convert-guard"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-G"]
+target = "parameter"
+job = "convert"
+name = "guard"
+assertion = "convert-guard"
+
+[[coverage]]
+id = "convert-norm"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--norm"]
+target = "parameter"
+job = "convert"
+name = "norm"
+assertion = "convert-norm"
+
+[[coverage]]
+id = "convert-replay-gain"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--replay-gain"]
+target = "parameter"
+job = "convert"
+name = "replay-gain"
+assertion = "convert-replay-gain"
+
+[[coverage]]
+id = "convert-comment"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--comment"]
+target = "parameter"
+job = "convert"
+name = "comment"
+assertion = "convert-comment"
+
+[[coverage]]
+id = "convert-input-type"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-t"]
+target = "parameter"
+job = "convert"
+name = "input-type"
+assertion = "convert-input-type"
+
+[[coverage]]
+id = "convert-input-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-r"]
+target = "parameter"
+job = "convert"
+name = "input-rate"
+assertion = "convert-input-rate"
+
+[[coverage]]
+id = "convert-input-channels"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-c"]
+target = "parameter"
+job = "convert"
+name = "input-channels"
+assertion = "convert-input-channels"
+
+[[coverage]]
+id = "convert-input-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-b"]
+target = "parameter"
+job = "convert"
+name = "input-bits"
+assertion = "convert-input-bits"
+
+[[coverage]]
+id = "convert-input-encoding"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-e"]
+target = "parameter"
+job = "convert"
+name = "input-encoding"
+assertion = "convert-input-encoding"
+
+[[coverage]]
+id = "convert-input-endian"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--endian"]
+target = "parameter"
+job = "convert"
+name = "input-endian"
+assertion = "convert-input-endian"
+
+[[coverage]]
+id = "convert-input-reverse-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-X"]
+target = "parameter"
+job = "convert"
+name = "input-reverse-bits"
+assertion = "convert-input-reverse-bits"
+
+[[coverage]]
+id = "convert-input-reverse-nibbles"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-N"]
+target = "parameter"
+job = "convert"
+name = "input-reverse-nibbles"
+assertion = "convert-input-reverse-nibbles"
+
+[[coverage]]
+id = "convert-ignore-length"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--ignore-length"]
+target = "parameter"
+job = "convert"
+name = "ignore-length"
+assertion = "convert-ignore-length"
+
+[[coverage]]
+id = "combine-concatenate"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "concatenate"]
+target = "result"
+job = "combine-concatenate"
+
+[[coverage]]
+id = "combine-sequence"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "sequence"]
+target = "result"
+job = "combine-sequence"
+
+[[coverage]]
+id = "combine-mix"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "mix"]
+target = "result"
+job = "combine-mix"
+
+[[coverage]]
+id = "combine-mix-power"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "mix-power"]
+target = "result"
+job = "combine-mix-power"
+
+[[coverage]]
+id = "combine-merge"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "merge"]
+target = "result"
+job = "combine-merge"
+
+[[coverage]]
+id = "combine-multiply"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--combine", "multiply"]
+target = "result"
+job = "combine-multiply"
+
+[[coverage]]
+id = "combine-mix-short"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-m"]
+target = "result"
+job = "combine-mix"
+
+[[coverage]]
+id = "combine-merge-short"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-M"]
+target = "result"
+job = "combine-merge"
+
+[[coverage]]
+id = "combine-multiply-short"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-T"]
+target = "result"
+job = "combine-multiply"
+
+[[coverage]]
+id = "combine-mix-volume"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--combine", "mix", "-v"]
+target = "parameter"
+job = "combine-mix"
+name = "volume"
+assertion = "combine-mix-volume"
+
+[[coverage]]
+id = "combine-concatenate-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--combine", "concatenate", "-b"]
+target = "parameter"
+job = "combine-concatenate"
+name = "bits"
+assertion = "combine-concatenate-bits"
+
+[[coverage]]
+id = "effect-allpass"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["allpass"]
+target = "result"
+job = "effect-allpass"
+
+[[coverage]]
+id = "effect-band"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["band"]
+target = "result"
+job = "effect-band"
+
+[[coverage]]
+id = "effect-bandpass"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["bandpass"]
+target = "result"
+job = "effect-bandpass"
+
+[[coverage]]
+id = "effect-bandreject"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["bandreject"]
+target = "result"
+job = "effect-bandreject"
+
+[[coverage]]
+id = "effect-bass"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["bass"]
+target = "result"
+job = "effect-bass"
+
+[[coverage]]
+id = "effect-bend"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["bend"]
+target = "result"
+job = "effect-bend"
+
+[[coverage]]
+id = "effect-biquad"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["biquad"]
+target = "result"
+job = "effect-biquad"
+
+[[coverage]]
+id = "effect-centercut"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["centercut"]
+target = "result"
+job = "effect-centercut"
+
+[[coverage]]
+id = "effect-channels"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["channels"]
+target = "result"
+job = "effect-channels"
+
+[[coverage]]
+id = "effect-chorus"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["chorus"]
+target = "result"
+job = "effect-chorus"
+
+[[coverage]]
+id = "effect-compand"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["compand"]
+target = "result"
+job = "effect-compand"
+
+[[coverage]]
+id = "effect-contrast"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["contrast"]
+target = "result"
+job = "effect-contrast"
+
+[[coverage]]
+id = "effect-dcshift"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["dcshift"]
+target = "result"
+job = "effect-dcshift"
+
+[[coverage]]
+id = "effect-deemph"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["deemph"]
+target = "result"
+job = "effect-deemph"
+
+[[coverage]]
+id = "effect-delay"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["delay"]
+target = "result"
+job = "effect-delay"
+
+[[coverage]]
+id = "effect-dither"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["dither"]
+target = "result"
+job = "effect-dither"
+
+[[coverage]]
+id = "effect-dolbyb"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["dolbyb"]
+target = "result"
+job = "effect-dolbyb"
+
+[[coverage]]
+id = "effect-dop"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["dop"]
+target = "result"
+job = "effect-dop"
+
+[[coverage]]
+id = "effect-downsample"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["downsample"]
+target = "result"
+job = "effect-downsample"
+
+[[coverage]]
+id = "effect-earwax"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["earwax"]
+target = "result"
+job = "effect-earwax"
+
+[[coverage]]
+id = "effect-echo"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["echo"]
+target = "result"
+job = "effect-echo"
+
+[[coverage]]
+id = "effect-echos"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["echos"]
+target = "result"
+job = "effect-echos"
+
+[[coverage]]
+id = "effect-equalizer"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["equalizer"]
+target = "result"
+job = "effect-equalizer"
+
+[[coverage]]
+id = "effect-fade"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["fade"]
+target = "result"
+job = "effect-fade"
+
+[[coverage]]
+id = "effect-fir"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["fir"]
+target = "result"
+job = "effect-fir"
+
+[[coverage]]
+id = "effect-firfit"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["firfit"]
+target = "result"
+job = "effect-firfit"
+
+[[coverage]]
+id = "effect-flanger"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["flanger"]
+target = "result"
+job = "effect-flanger"
+
+[[coverage]]
+id = "effect-gain"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["gain"]
+target = "result"
+job = "effect-gain"
+
+[[coverage]]
+id = "effect-highpass"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["highpass"]
+target = "result"
+job = "effect-highpass"
+
+[[coverage]]
+id = "effect-hilbert"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["hilbert"]
+target = "result"
+job = "effect-hilbert"
+
+[[coverage]]
+id = "effect-ladspa"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["ladspa"]
+target = "result"
+job = "effect-ladspa"
+
+[[coverage]]
+id = "effect-loudness"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["loudness"]
+target = "result"
+job = "effect-loudness"
+
+[[coverage]]
+id = "effect-lowpass"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["lowpass"]
+target = "result"
+job = "effect-lowpass"
+
+[[coverage]]
+id = "effect-mcompand"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["mcompand"]
+target = "result"
+job = "effect-mcompand"
+
+[[coverage]]
+id = "effect-norm"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["norm"]
+target = "result"
+job = "effect-norm"
+
+[[coverage]]
+id = "effect-oops"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["oops"]
+target = "result"
+job = "effect-oops"
+
+[[coverage]]
+id = "effect-overdrive"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["overdrive"]
+target = "result"
+job = "effect-overdrive"
+
+[[coverage]]
+id = "effect-pad"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["pad"]
+target = "result"
+job = "effect-pad"
+
+[[coverage]]
+id = "effect-phaser"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["phaser"]
+target = "result"
+job = "effect-phaser"
+
+[[coverage]]
+id = "effect-pitch"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["pitch"]
+target = "result"
+job = "effect-pitch"
+
+[[coverage]]
+id = "effect-rate"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["rate"]
+target = "result"
+job = "effect-rate"
+
+[[coverage]]
+id = "effect-remix"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["remix"]
+target = "result"
+job = "effect-remix"
+
+[[coverage]]
+id = "effect-repeat"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["repeat"]
+target = "result"
+job = "effect-repeat"
+
+[[coverage]]
+id = "effect-reverb"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["reverb"]
+target = "result"
+job = "effect-reverb"
+
+[[coverage]]
+id = "effect-reverse"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["reverse"]
+target = "result"
+job = "effect-reverse"
+
+[[coverage]]
+id = "effect-riaa"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["riaa"]
+target = "result"
+job = "effect-riaa"
+
+[[coverage]]
+id = "effect-saturation"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["saturation"]
+target = "result"
+job = "effect-saturation"
+
+[[coverage]]
+id = "effect-sdm"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["sdm"]
+target = "result"
+job = "effect-sdm"
+
+[[coverage]]
+id = "effect-silence"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["silence"]
+target = "result"
+job = "effect-silence"
+
+[[coverage]]
+id = "effect-sinc"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["sinc"]
+target = "result"
+job = "effect-sinc"
+
+[[coverage]]
+id = "effect-softvol"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["softvol"]
+target = "result"
+job = "effect-softvol"
+
+[[coverage]]
+id = "effect-speed"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["speed"]
+target = "result"
+job = "effect-speed"
+
+[[coverage]]
+id = "effect-speexdsp"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["speexdsp"]
+target = "result"
+job = "effect-speexdsp"
+
+[[coverage]]
+id = "effect-splice"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["splice"]
+target = "result"
+job = "effect-splice"
+
+[[coverage]]
+id = "effect-stretch"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["stretch"]
+target = "result"
+job = "effect-stretch"
+
+[[coverage]]
+id = "effect-swap"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["swap"]
+target = "result"
+job = "effect-swap"
+
+[[coverage]]
+id = "effect-synth"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["synth"]
+target = "result"
+job = "effect-synth"
+
+[[coverage]]
+id = "effect-tempo"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["tempo"]
+target = "result"
+job = "effect-tempo"
+
+[[coverage]]
+id = "effect-treble"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["treble"]
+target = "result"
+job = "effect-treble"
+
+[[coverage]]
+id = "effect-tremolo"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["tremolo"]
+target = "result"
+job = "effect-tremolo"
+
+[[coverage]]
+id = "effect-trim"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["trim"]
+target = "result"
+job = "effect-trim"
+
+[[coverage]]
+id = "effect-upsample"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["upsample"]
+target = "result"
+job = "effect-upsample"
+
+[[coverage]]
+id = "effect-vad"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["vad"]
+target = "result"
+job = "effect-vad"
+
+[[coverage]]
+id = "effect-vol"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["vol"]
+target = "result"
+job = "effect-vol"
+
+[[coverage]]
+id = "effect-chain"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["bass", "bass 6 trim 0 0.2"]
+target = "parameter"
+job = "effect-bass"
+name = "chain"
+assertion = "effect-chain"
+
+[[coverage]]
+id = "effect-fir-file"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["fir", "coefs-file"]
+target = "parameter"
+job = "effect-fir"
+name = "file"
+assertion = "effect-fir-file"
+
+[[coverage]]
+id = "effect-firfit-file"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["firfit", "knots-file"]
+target = "parameter"
+job = "effect-firfit"
+name = "file"
+assertion = "effect-firfit-file"
+
+[[coverage]]
+id = "effect-downsample-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["downsample", "-r"]
+target = "parameter"
+job = "effect-downsample"
+name = "rate"
+assertion = "effect-downsample-rate"
+
+[[coverage]]
+id = "effect-gain-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["gain", "-b"]
+target = "parameter"
+job = "effect-gain"
+name = "bits"
+assertion = "effect-gain-bits"
+
+[[coverage]]
+id = "effect-gain-compression"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["gain", "-C"]
+target = "parameter"
+job = "effect-gain"
+name = "compression"
+assertion = "effect-gain-compression"
+
+[[coverage]]
+id = "effect-gain-guard"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["gain", "-G"]
+target = "parameter"
+job = "effect-gain"
+name = "guard"
+assertion = "effect-gain-guard"
+
+[[coverage]]
+id = "effect-gain-no-dither"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["gain", "-D"]
+target = "parameter"
+job = "effect-gain"
+name = "no-dither"
+assertion = "effect-gain-no-dither"
+
+[[coverage]]
+id = "split-every"
+source_id = "sox-manual"
+kind = "operation"
+source = "sox"
+flags = ["trim", "newfile", "restart"]
+target = "result"
+job = "split-every"
+
+[[coverage]]
+id = "split-silence"
+source_id = "sox-manual"
+kind = "operation"
+source = "sox"
+flags = ["silence", "newfile", "restart"]
+target = "result"
+job = "split-silence"
+
+[[coverage]]
+id = "split-silence-threshold"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["silence", "newfile", "restart", "threshold"]
+target = "parameter"
+job = "split-silence"
+name = "threshold"
+assertion = "split-silence-threshold"
+
+[[coverage]]
+id = "generate"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-n", "synth"]
+target = "result"
+job = "generate"
+
+[[coverage]]
+id = "generate-silence"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-n", "synth", "-n"]
+target = "variant"
+job = "generate"
+name = "silence"
+assertion = "generate-silence"
+
+[[coverage]]
+id = "generate-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-n", "synth", "-r"]
+target = "parameter"
+job = "generate"
+name = "rate"
+assertion = "generate-rate"
+
+[[coverage]]
+id = "generate-channels"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-n", "synth", "-c"]
+target = "parameter"
+job = "generate"
+name = "channels"
+assertion = "generate-channels"
+
+[[coverage]]
+id = "generate-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["-n", "synth", "-b"]
+target = "parameter"
+job = "generate"
+name = "bits"
+assertion = "generate-bits"
+
+[[coverage]]
+id = "play"
+source_id = "sox-manual"
+kind = "operation"
+source = "play"
+flags = []
+target = "result"
+job = "play"
+
+[[coverage]]
+id = "play-default-device"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-d"]
+target = "result"
+job = "play"
+
+[[coverage]]
+id = "play-effect"
+source_id = "sox-manual"
+kind = "flag"
+source = "play"
+flags = ["gain 12"]
+target = "parameter"
+job = "play"
+name = "effect"
+assertion = "play-effect"
+
+[[coverage]]
+id = "play-device"
+source_id = "sox-manual"
+kind = "flag"
+source = "play"
+flags = ["AUDIODEV"]
+target = "parameter"
+job = "play"
+name = "device"
+assertion = "play-device"
+
+[[coverage]]
+id = "record"
+source_id = "sox-manual"
+kind = "operation"
+source = "rec"
+flags = []
+target = "result"
+job = "record"
+
+[[coverage]]
+id = "record-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "rec"
+flags = ["-r"]
+target = "parameter"
+job = "record"
+name = "rate"
+assertion = "record-rate"
+
+[[coverage]]
+id = "record-channels"
+source_id = "sox-manual"
+kind = "flag"
+source = "rec"
+flags = ["-c"]
+target = "parameter"
+job = "record"
+name = "channels"
+assertion = "record-channels"
+
+[[coverage]]
+id = "record-bits"
+source_id = "sox-manual"
+kind = "flag"
+source = "rec"
+flags = ["-b"]
+target = "parameter"
+job = "record"
+name = "bits"
+assertion = "record-bits"
+
+[[coverage]]
+id = "record-device"
+source_id = "sox-manual"
+kind = "flag"
+source = "rec"
+flags = ["AUDIODEV"]
+target = "parameter"
+job = "record"
+name = "device"
+assertion = "record-device"
+
+[[coverage]]
+id = "noise-profile"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["noiseprof"]
+target = "result"
+job = "noise-profile"
+
+[[coverage]]
+id = "noise-reduce"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["noisered"]
+target = "result"
+job = "noise-reduce"
+
+[[coverage]]
+id = "noise-reduce-amount"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["noisered", "amount"]
+target = "parameter"
+job = "noise-reduce"
+name = "amount"
+assertion = "noise-reduce-amount"
+
+[[coverage]]
+id = "spectrogram"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["spectrogram"]
+target = "result"
+job = "spectrogram"
+
+[[coverage]]
+id = "spectrogram-width"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-x"]
+target = "parameter"
+job = "spectrogram"
+name = "width"
+assertion = "spectrogram-width"
+
+[[coverage]]
+id = "spectrogram-height"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-y"]
+target = "parameter"
+job = "spectrogram"
+name = "height"
+assertion = "spectrogram-height"
+
+[[coverage]]
+id = "spectrogram-range"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-z"]
+target = "parameter"
+job = "spectrogram"
+name = "range"
+assertion = "spectrogram-range"
+
+[[coverage]]
+id = "spectrogram-start"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-S"]
+target = "parameter"
+job = "spectrogram"
+name = "start"
+assertion = "spectrogram-start"
+
+[[coverage]]
+id = "spectrogram-seconds"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-d"]
+target = "parameter"
+job = "spectrogram"
+name = "seconds"
+assertion = "spectrogram-seconds"
+
+[[coverage]]
+id = "spectrogram-window"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-w"]
+target = "parameter"
+job = "spectrogram"
+name = "window"
+assertion = "spectrogram-window"
+
+[[coverage]]
+id = "spectrogram-title"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-t"]
+target = "parameter"
+job = "spectrogram"
+name = "title"
+assertion = "spectrogram-title"
+
+[[coverage]]
+id = "spectrogram-monochrome"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-m"]
+target = "parameter"
+job = "spectrogram"
+name = "monochrome"
+assertion = "spectrogram-monochrome"
+
+[[coverage]]
+id = "spectrogram-light"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-l"]
+target = "parameter"
+job = "spectrogram"
+name = "light"
+assertion = "spectrogram-light"
+
+[[coverage]]
+id = "spectrogram-raw"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-r"]
+target = "parameter"
+job = "spectrogram"
+name = "raw"
+assertion = "spectrogram-raw"
+
+[[coverage]]
+id = "spectrogram-logarithmic"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["spectrogram", "-L"]
+target = "parameter"
+job = "spectrogram"
+name = "logarithmic"
+assertion = "spectrogram-logarithmic"
+
+[[coverage]]
+id = "spectrum"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["stat", "-freq"]
+target = "result"
+job = "spectrum"
+
+[[coverage]]
+id = "spectrum-start"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["stat", "-freq", "trim"]
+target = "parameter"
+job = "spectrum"
+name = "start"
+assertion = "spectrum-start"
+
+[[coverage]]
+id = "spectrum-blocks"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["stat", "-freq", "-freq"]
+target = "parameter"
+job = "spectrum"
+name = "blocks"
+assertion = "spectrum-blocks"
+
+[[coverage]]
+id = "plot"
+source_id = "sox-manual"
+kind = "operation"
+source = "sox"
+flags = ["--plot", "gnuplot"]
+target = "result"
+job = "plot"
+
+[[coverage]]
+id = "plot-octave"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--plot", "gnuplot", "--plot octave"]
+target = "variant"
+job = "plot"
+name = "octave"
+assertion = "plot-octave"
+
+[[coverage]]
+id = "plot-data"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--plot", "gnuplot", "--plot data"]
+target = "variant"
+job = "plot"
+name = "data"
+assertion = "plot-data"
+
+[[coverage]]
+id = "plot-rate"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--plot", "gnuplot", "-r"]
+target = "parameter"
+job = "plot"
+name = "rate"
+assertion = "plot-rate"
+
+[[coverage]]
+id = "measure-stat"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["stat"]
+target = "result"
+job = "measure-stat"
+
+[[coverage]]
+id = "measure-stats"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["stats"]
+target = "result"
+job = "measure-stats"
+
+[[coverage]]
+id = "measure-stat-loudness"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["stat", "-e"]
+target = "parameter"
+job = "measure-stat"
+name = "loudness"
+assertion = "measure-stat-loudness"
+
+[[coverage]]
+id = "measure-stats-window"
+source_id = "sox-help-effect"
+kind = "flag"
+source = "sox"
+flags = ["stats", "-w"]
+target = "parameter"
+job = "measure-stats"
+name = "window"
+assertion = "measure-stats-window"
+
+[[coverage]]
+id = "list-formats"
+source_id = "sox-help-format"
+kind = "operation"
+source = "sox"
+flags = ["--help-format", "all"]
+target = "result"
+job = "list-formats"
+
+[[coverage]]
+id = "list-effects"
+source_id = "sox-manual"
+kind = "operation"
+source = "sox"
+flags = ["--help-effect", "all"]
+target = "result"
+job = "list-effects"
+
+[[coverage]]
+id = "list-effects-name"
+source_id = "sox-manual"
+kind = "flag"
+source = "sox"
+flags = ["--help-effect", "all", "--help-effect NAME"]
+target = "parameter"
+job = "list-effects"
+name = "name"
+assertion = "list-effects-name"
+
+[[coverage]]
+id = "list-formats-name"
+source_id = "sox-help-format"
+kind = "flag"
+source = "sox"
+flags = ["--help-format", "all", "--help-format NAME"]
+target = "parameter"
+job = "list-formats"
+name = "name"
+assertion = "list-formats-name"
+
+[[coverage]]
+id = "url-input"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["http://server/file"]
+target = "exclusion"
+job = "url-input"
+
+[[coverage]]
+id = "play-pulseaudio"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-t pulseaudio"]
+target = "exclusion"
+job = "play-pulseaudio"
+
+[[coverage]]
+id = "pipe-command"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["|program"]
+target = "exclusion"
+job = "pipe-command"
+
+[[coverage]]
+id = "standard-streams"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-"]
+target = "exclusion"
+job = "standard-streams"
+
+[[coverage]]
+id = "sox-pipe"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-p"]
+target = "exclusion"
+job = "sox-pipe"
+
+[[coverage]]
+id = "playlist-input"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["m3u"]
+target = "exclusion"
+job = "playlist-input"
+
+[[coverage]]
+id = "effects-file"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--effects-file"]
+target = "exclusion"
+job = "effects-file"
+
+[[coverage]]
+id = "hexadecimal-dump"
+source_id = "sox-help-effect"
+kind = "operation"
+source = "sox"
+flags = ["stat -d"]
+target = "exclusion"
+job = "hexadecimal-dump"
+
+[[coverage]]
+id = "play-other-drivers"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["-t ao"]
+target = "exclusion"
+job = "play-other-drivers"
+
+[[coverage]]
+id = "interactive-keys"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--interactive"]
+target = "exclusion"
+job = "interactive-keys"
+
+[[coverage]]
+id = "keymap"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--keymap"]
+target = "exclusion"
+job = "keymap"
+
+[[coverage]]
+id = "level-meter"
+source_id = "sox-manual"
+kind = "operation"
+source = "sox"
+flags = ["rec -n"]
+target = "exclusion"
+job = "level-meter"
+
+[[coverage]]
+id = "show-help"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "sox-help"
+kind = "operation"
+source = "sox"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

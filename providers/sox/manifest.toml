@@ -1,0 +1,993 @@
+format_version = 1
+contract_version = 1
+domain = "sox"
+
+[programs.sox]
+version = "14.8.0.1"
+install = { brew = ["brew", "install", "sox_ng"], pacman = ["sudo", "pacman", "-S", "sox"] }
+
+[[errors]]
+code = "SOX_OUTPUT_CONFLICT"
+exit = 1
+commands = ["sox convert", "sox combine", "sox effect", "sox split", "sox generate", "sox record", "sox noise profile", "sox noise reduce", "sox spectrogram", "sox spectrum", "sox plot"]
+modes = ["run"]
+
+[[errors]]
+code = "SOX_AUDIO_INVALID"
+exit = 2
+commands = ["sox convert", "sox combine", "sox effect", "sox split", "sox noise profile", "sox noise reduce", "sox spectrogram", "sox spectrum", "sox inspect", "sox stats", "sox play"]
+
+[[errors]]
+code = "SOX_EFFECT_INVALID"
+exit = 2
+commands = ["sox effect", "sox play", "sox plot", "sox noise reduce"]
+
+[[errors]]
+code = "SOX_INPUT_MISMATCH"
+exit = 2
+commands = ["sox combine"]
+
+[[errors]]
+code = "SOX_NO_AUDIO"
+exit = 2
+commands = ["sox convert", "sox effect", "sox split"]
+
+[[errors]]
+code = "SOX_DEVICE_UNAVAILABLE"
+exit = 78
+commands = ["sox record", "sox play"]
+modes = ["run"]
+
+[[commands]]
+path = "sox"
+summary = "sox.summary"
+
+[[commands]]
+path = "sox convert"
+summary = "sox.convert"
+examples = [
+  "ncly sox convert take.wav take.flac --dry-run",
+  "ncly sox convert song.flac song.mp3 --compression 192",
+  "ncly sox convert voice.raw voice.wav --input-rate 16000 --input-bits 16 --input-encoding signed-integer",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.output" },
+]
+flags = [
+  { name = "type", value = "type", summary = "sox.flag.type" },
+  { name = "rate", value = "hertz", type = "number", summary = "sox.flag.rate" },
+  { name = "channels", value = "number", type = "integer", summary = "sox.flag.channels" },
+  { name = "bits", value = "bits", type = "integer", summary = "sox.flag.bits" },
+  { name = "encoding", value = "name", values = ["signed-integer", "unsigned-integer", "floating-point", "a-law", "mu-law", "ima-adpcm", "ms-adpcm", "oki-adpcm", "gsm-full-rate"], summary = "sox.flag.encoding" },
+  { name = "endian", value = "order", values = ["little", "big"], summary = "sox.flag.endian" },
+  { name = "reverse-bits", summary = "sox.flag.reverse-bits" },
+  { name = "reverse-nibbles", summary = "sox.flag.reverse-nibbles" },
+  { name = "compression", value = "factor", type = "number", summary = "sox.flag.compression" },
+  { name = "volume", value = "factor", type = "number", summary = "sox.flag.volume" },
+  { name = "no-dither", summary = "sox.flag.no-dither" },
+  { name = "guard", summary = "sox.flag.guard" },
+  { name = "norm", value = "decibels", type = "number", summary = "sox.flag.norm" },
+  { name = "replay-gain", value = "kind", values = ["track", "album"], summary = "sox.flag.replay-gain" },
+  { name = "comment", value = "text", variadic = true, summary = "sox.flag.comment" },
+  { name = "input-type", value = "type", summary = "sox.flag.input-type" },
+  { name = "input-rate", value = "hertz", type = "number", summary = "sox.flag.input-rate" },
+  { name = "input-channels", value = "number", type = "integer", summary = "sox.flag.input-channels" },
+  { name = "input-bits", value = "bits", type = "integer", summary = "sox.flag.input-bits" },
+  { name = "input-encoding", value = "name", values = ["signed-integer", "unsigned-integer", "floating-point", "a-law", "mu-law", "ima-adpcm", "ms-adpcm", "oki-adpcm", "gsm-full-rate"], summary = "sox.flag.input-encoding" },
+  { name = "input-endian", value = "order", values = ["little", "big"], summary = "sox.flag.input-endian" },
+  { name = "input-reverse-bits", summary = "sox.flag.input-reverse-bits" },
+  { name = "input-reverse-nibbles", summary = "sox.flag.input-reverse-nibbles" },
+  { name = "ignore-length", summary = "sox.flag.ignore-length" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox combine"
+summary = "sox.combine"
+examples = [
+  "ncly sox combine all.wav one.wav two.wav --dry-run",
+  "ncly sox combine mixed.flac music.wav voice.wav --mode mix --volume 0.4 --volume 1",
+  "ncly sox combine stereo.wav left.wav right.wav --mode merge",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "output", required = true, summary = "sox.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "sox.arg.inputs" },
+]
+flags = [
+  { name = "mode", value = "mode", values = ["concatenate", "sequence", "mix", "mix-power", "merge", "multiply"], summary = "sox.flag.mode" },
+  { name = "volume", value = "factor", variadic = true, type = "number", summary = "sox.flag.volumes" },
+  { name = "bits", value = "bits", type = "integer", summary = "sox.flag.bits" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox effect"
+summary = "sox.effect"
+examples = [
+  "ncly sox effect talk.wav clean.wav --effect \"highpass 80\" --effect \"norm -1\" --dry-run",
+  "ncly sox effect song.wav slow.wav --effect \"tempo 0.8\"",
+  "ncly sox effect song.wav part.wav --effect \"trim 30 15\" --effect \"fade 0.5 0 0.5\"",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.output" },
+]
+flags = [
+  { name = "effect", value = "effect", variadic = true, required = true, summary = "sox.flag.effect" },
+  { name = "rate", value = "hertz", type = "number", summary = "sox.flag.rate" },
+  { name = "bits", value = "bits", type = "integer", summary = "sox.flag.bits" },
+  { name = "compression", value = "factor", type = "number", summary = "sox.flag.compression" },
+  { name = "guard", summary = "sox.flag.guard" },
+  { name = "no-dither", summary = "sox.flag.no-dither" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox split"
+summary = "sox.split"
+examples = [
+  "ncly sox split tape.wav part%3n.wav --every 600 --dry-run",
+  "ncly sox split tape.wav song%2n.flac --silence 2 --threshold 0.5",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.parts" },
+]
+flags = [
+  { name = "every", value = "seconds", type = "number", summary = "sox.flag.every" },
+  { name = "silence", value = "seconds", type = "number", summary = "sox.flag.silence" },
+  { name = "threshold", value = "percent", type = "number", summary = "sox.flag.threshold" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox generate"
+summary = "sox.generate"
+examples = [
+  "ncly sox generate beep.wav --length 0.5 --tone \"sine 880\" --dry-run",
+  "ncly sox generate chord.flac --length 2 --tone \"pluck C4\" --tone \"pluck E4\"",
+  "ncly sox generate quiet.wav --length 10 --rate 44100",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "output", required = true, summary = "sox.arg.output" },
+]
+flags = [
+  { name = "length", value = "seconds", type = "number", required = true, summary = "sox.flag.length" },
+  { name = "tone", value = "wave", variadic = true, summary = "sox.flag.tone" },
+  { name = "rate", value = "hertz", type = "number", summary = "sox.flag.rate" },
+  { name = "channels", value = "number", type = "integer", summary = "sox.flag.channels" },
+  { name = "bits", value = "bits", type = "integer", summary = "sox.flag.bits" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox record"
+summary = "sox.record"
+examples = [
+  "ncly sox record note.wav --seconds 10 --dry-run",
+  "ncly sox record note.flac --seconds 60 --rate 48000 --channels 1",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "output", required = true, summary = "sox.arg.output" },
+]
+flags = [
+  { name = "seconds", value = "seconds", type = "number", required = true, summary = "sox.flag.seconds" },
+  { name = "device", value = "name", summary = "sox.flag.device" },
+  { name = "rate", value = "hertz", type = "number", summary = "sox.flag.rate" },
+  { name = "channels", value = "number", type = "integer", summary = "sox.flag.channels" },
+  { name = "bits", value = "bits", type = "integer", summary = "sox.flag.bits" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox noise"
+summary = "sox.noise"
+
+[[commands]]
+path = "sox noise profile"
+summary = "sox.noise-profile"
+examples = [
+  "ncly sox noise profile hiss.wav hiss.prof --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.profile" },
+]
+flags = [
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "channels", "bands"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+channels = { type = "integer", minimum = 1 }
+bands = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "channels", "bands"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+channels = { type = "integer", minimum = 1 }
+bands = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox noise reduce"
+summary = "sox.noise-reduce"
+examples = [
+  "ncly sox noise reduce talk.wav clean.wav --profile hiss.prof --amount 0.3 --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.output" },
+]
+flags = [
+  { name = "profile", value = "path", required = true, summary = "sox.flag.profile" },
+  { name = "amount", value = "number", type = "number", summary = "sox.flag.amount" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "files", "outputs", "clipped_samples", "messages", "comments_kept", "same_audio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+comments_kept = { type = "boolean" }
+same_audio = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["path", "bytes", "samples", "seconds"]
+properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, samples = { type = "integer", minimum = 0 }, seconds = { type = "number", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox spectrogram"
+summary = "sox.spectrogram"
+examples = [
+  "ncly sox spectrogram song.wav song.png --dry-run",
+  "ncly sox spectrogram song.wav part.png --start 30 --seconds 10 --width 1000",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.picture" },
+]
+flags = [
+  { name = "width", value = "pixels", type = "integer", summary = "sox.flag.width" },
+  { name = "height", value = "pixels", type = "integer", summary = "sox.flag.height" },
+  { name = "range", value = "decibels", type = "integer", summary = "sox.flag.range" },
+  { name = "start", value = "seconds", type = "number", summary = "sox.flag.start" },
+  { name = "seconds", value = "seconds", type = "number", summary = "sox.flag.span" },
+  { name = "window", value = "name", values = ["Hann", "Hamming", "Bartlett", "Rectangular", "Kaiser", "Dolph"], summary = "sox.flag.window" },
+  { name = "title", value = "text", summary = "sox.flag.title" },
+  { name = "monochrome", summary = "sox.flag.monochrome" },
+  { name = "light", summary = "sox.flag.light" },
+  { name = "raw", summary = "sox.flag.raw" },
+  { name = "logarithmic", summary = "sox.flag.logarithmic" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "width", "height", "colors", "brightness"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+width = { type = "integer", minimum = 0 }
+height = { type = "integer", minimum = 0 }
+colors = { type = "integer", minimum = 0 }
+brightness = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "width", "height", "colors", "brightness"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+width = { type = "integer", minimum = 0 }
+height = { type = "integer", minimum = 0 }
+colors = { type = "integer", minimum = 0 }
+brightness = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox spectrum"
+summary = "sox.spectrum"
+examples = [
+  "ncly sox spectrum tone.wav tone.tsv --dry-run",
+  "ncly sox spectrum tone.wav tone.tsv --start 1.5 --blocks 4",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+  { name = "output", required = true, summary = "sox.arg.table" },
+]
+flags = [
+  { name = "start", value = "seconds", type = "number", summary = "sox.flag.start" },
+  { name = "blocks", value = "number", type = "integer", summary = "sox.flag.blocks" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "rows", "blocks", "peak_frequency"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+rows = { type = "integer", minimum = 0 }
+blocks = { type = "integer", minimum = 0 }
+peak_frequency = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "rows", "blocks", "peak_frequency"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+rows = { type = "integer", minimum = 0 }
+blocks = { type = "integer", minimum = 0 }
+peak_frequency = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox plot"
+summary = "sox.plot"
+examples = [
+  "ncly sox plot filter.plt --effect \"highpass 1320\" --dry-run",
+  "ncly sox plot filter.txt --effect \"sinc 300-3k\" --program data",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sox"] }
+args = [
+  { name = "output", required = true, summary = "sox.arg.script" },
+]
+flags = [
+  { name = "effect", value = "effect", required = true, summary = "sox.flag.filter" },
+  { name = "program", value = "program", values = ["gnuplot", "octave", "data"], summary = "sox.flag.program" },
+  { name = "rate", value = "hertz", type = "number", summary = "sox.flag.plot-rate" },
+  { name = "force", shorthand = "f", summary = "sox.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "rate", "lines"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+rate = { type = "number", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "rate", "lines"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+rate = { type = "number", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sox inspect"
+summary = "sox.inspect"
+examples = [
+  "ncly sox inspect song.flac",
+  "ncly sox inspect one.wav two.mp3 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "sox.arg.inputs" },
+]
+flags = [
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "bytes", "damaged", "length_verified", "files", "total_seconds", "sounds"]
+
+[commands.result.schema.properties]
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+bytes = { type = "integer", minimum = 0 }
+damaged = { type = "boolean" }
+length_verified = { type = "boolean" }
+files = { type = "integer", minimum = 1 }
+total_seconds = { type = "number", minimum = 0 }
+sounds = { type = "array", minItems = 1, items = { type = "object" } }
+
+[[commands]]
+path = "sox stats"
+summary = "sox.stats"
+examples = [
+  "ncly sox stats song.wav",
+  "ncly sox stats song.wav --loudness --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, summary = "sox.arg.input" },
+]
+flags = [
+  { name = "loudness", summary = "sox.flag.loudness" },
+  { name = "window", value = "seconds", type = "number", summary = "sox.flag.level-window" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "format", "encoding", "rate", "channels", "bits", "samples", "seconds", "peak", "rms", "comments", "damaged", "amplitude", "overall", "per_channel"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+format = { type = "string" }
+encoding = { type = "string" }
+rate = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 0 }
+samples = { type = "integer", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+peak = { type = "number", minimum = 0 }
+rms = { type = "number", minimum = 0 }
+comments = { type = "array", items = { type = "string" } }
+damaged = { type = "boolean" }
+amplitude = { type = "object" }
+overall = { type = "object" }
+per_channel = { type = "array", minItems = 1, items = { type = "object" } }
+
+[[commands]]
+path = "sox play"
+summary = "sox.play"
+examples = [
+  "ncly sox play song.flac",
+  "ncly sox play song.flac --effect \"trim 30 10\"",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sox"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "sox.arg.inputs" },
+]
+flags = [
+  { name = "effect", value = "effect", variadic = true, summary = "sox.flag.effect" },
+  { name = "device", value = "name", summary = "sox.flag.device" },
+  { name = "allow-damaged", summary = "sox.flag.allow-damaged" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "input_seconds", "clipped_samples", "messages"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+input_seconds = { type = "number", minimum = 0 }
+clipped_samples = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "sox list"
+summary = "sox.list"
+examples = [
+  "ncly sox list effects",
+  "ncly sox list effects compand --json",
+  "ncly sox list formats wav",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sox"] }
+args = [
+  { name = "kind", required = true, values = ["formats", "effects"], summary = "sox.arg.kind" },
+  { name = "name", summary = "sox.arg.name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "count", "entries"]
+
+[commands.result.schema.properties]
+kind = { type = "string" }
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", minItems = 1, items = { type = "object" } }

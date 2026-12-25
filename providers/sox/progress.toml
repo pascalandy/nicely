@@ -1,0 +1,964 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "88e77028356b7e266f66dca7f2d5b3881366c47070e071932b57ea888abeb3c5"
+
+[[jobs]]
+id = "inspect"
+source = "soxi"
+flags = []
+class = "command"
+wave = 1
+command = "sox inspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert"
+source = "sox"
+flags = []
+class = "command"
+wave = 1
+command = "sox convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-concatenate"
+source = "sox"
+flags = ["--combine", "concatenate"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-sequence"
+source = "sox"
+flags = ["--combine", "sequence"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-mix"
+source = "sox"
+flags = ["--combine", "mix"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-mix-power"
+source = "sox"
+flags = ["--combine", "mix-power"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-merge"
+source = "sox"
+flags = ["--combine", "merge"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-multiply"
+source = "sox"
+flags = ["--combine", "multiply"]
+class = "command"
+wave = 1
+command = "sox combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-allpass"
+source = "sox"
+flags = ["allpass"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-band"
+source = "sox"
+flags = ["band"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-bandpass"
+source = "sox"
+flags = ["bandpass"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-bandreject"
+source = "sox"
+flags = ["bandreject"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-bass"
+source = "sox"
+flags = ["bass"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-bend"
+source = "sox"
+flags = ["bend"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-biquad"
+source = "sox"
+flags = ["biquad"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-centercut"
+source = "sox"
+flags = ["centercut"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-channels"
+source = "sox"
+flags = ["channels"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-chorus"
+source = "sox"
+flags = ["chorus"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-compand"
+source = "sox"
+flags = ["compand"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-contrast"
+source = "sox"
+flags = ["contrast"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-dcshift"
+source = "sox"
+flags = ["dcshift"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-deemph"
+source = "sox"
+flags = ["deemph"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-delay"
+source = "sox"
+flags = ["delay"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-dither"
+source = "sox"
+flags = ["dither"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-dolbyb"
+source = "sox"
+flags = ["dolbyb"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-dop"
+source = "sox"
+flags = ["dop"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-downsample"
+source = "sox"
+flags = ["downsample"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-earwax"
+source = "sox"
+flags = ["earwax"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-echo"
+source = "sox"
+flags = ["echo"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-echos"
+source = "sox"
+flags = ["echos"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-equalizer"
+source = "sox"
+flags = ["equalizer"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-fade"
+source = "sox"
+flags = ["fade"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-fir"
+source = "sox"
+flags = ["fir"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-firfit"
+source = "sox"
+flags = ["firfit"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-flanger"
+source = "sox"
+flags = ["flanger"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-gain"
+source = "sox"
+flags = ["gain"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-highpass"
+source = "sox"
+flags = ["highpass"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-hilbert"
+source = "sox"
+flags = ["hilbert"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-ladspa"
+source = "sox"
+flags = ["ladspa"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-loudness"
+source = "sox"
+flags = ["loudness"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-lowpass"
+source = "sox"
+flags = ["lowpass"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-mcompand"
+source = "sox"
+flags = ["mcompand"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-norm"
+source = "sox"
+flags = ["norm"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-oops"
+source = "sox"
+flags = ["oops"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-overdrive"
+source = "sox"
+flags = ["overdrive"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-pad"
+source = "sox"
+flags = ["pad"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-phaser"
+source = "sox"
+flags = ["phaser"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-pitch"
+source = "sox"
+flags = ["pitch"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-rate"
+source = "sox"
+flags = ["rate"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-remix"
+source = "sox"
+flags = ["remix"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-repeat"
+source = "sox"
+flags = ["repeat"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-reverb"
+source = "sox"
+flags = ["reverb"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-reverse"
+source = "sox"
+flags = ["reverse"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-riaa"
+source = "sox"
+flags = ["riaa"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-saturation"
+source = "sox"
+flags = ["saturation"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-sdm"
+source = "sox"
+flags = ["sdm"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-silence"
+source = "sox"
+flags = ["silence"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-sinc"
+source = "sox"
+flags = ["sinc"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-softvol"
+source = "sox"
+flags = ["softvol"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-speed"
+source = "sox"
+flags = ["speed"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-speexdsp"
+source = "sox"
+flags = ["speexdsp"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-splice"
+source = "sox"
+flags = ["splice"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-stretch"
+source = "sox"
+flags = ["stretch"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-swap"
+source = "sox"
+flags = ["swap"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-synth"
+source = "sox"
+flags = ["synth"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-tempo"
+source = "sox"
+flags = ["tempo"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-treble"
+source = "sox"
+flags = ["treble"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-tremolo"
+source = "sox"
+flags = ["tremolo"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-trim"
+source = "sox"
+flags = ["trim"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-upsample"
+source = "sox"
+flags = ["upsample"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-vad"
+source = "sox"
+flags = ["vad"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "effect-vol"
+source = "sox"
+flags = ["vol"]
+class = "command"
+wave = 1
+command = "sox effect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-every"
+source = "sox"
+flags = ["trim", "newfile", "restart"]
+class = "command"
+wave = 1
+command = "sox split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-silence"
+source = "sox"
+flags = ["silence", "newfile", "restart"]
+class = "command"
+wave = 1
+command = "sox split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "generate"
+source = "sox"
+flags = ["-n", "synth"]
+class = "command"
+wave = 1
+command = "sox generate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "play"
+source = "play"
+flags = []
+class = "command"
+wave = 1
+command = "sox play"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "record"
+source = "rec"
+flags = []
+class = "command"
+wave = 1
+command = "sox record"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "noise-profile"
+source = "sox"
+flags = ["noiseprof"]
+class = "command"
+wave = 1
+command = "sox noise profile"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "noise-reduce"
+source = "sox"
+flags = ["noisered"]
+class = "command"
+wave = 1
+command = "sox noise reduce"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "spectrogram"
+source = "sox"
+flags = ["spectrogram"]
+class = "command"
+wave = 1
+command = "sox spectrogram"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "spectrum"
+source = "sox"
+flags = ["stat", "-freq"]
+class = "command"
+wave = 1
+command = "sox spectrum"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "plot"
+source = "sox"
+flags = ["--plot", "gnuplot"]
+class = "command"
+wave = 1
+command = "sox plot"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "measure-stat"
+source = "sox"
+flags = ["stat"]
+class = "command"
+wave = 1
+command = "sox stats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "measure-stats"
+source = "sox"
+flags = ["stats"]
+class = "command"
+wave = 1
+command = "sox stats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-formats"
+source = "sox"
+flags = ["--help-format", "all"]
+class = "command"
+wave = 1
+command = "sox list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-effects"
+source = "sox"
+flags = ["--help-effect", "all"]
+class = "command"
+wave = 1
+command = "sox list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "url-input"
+source = "sox"
+flags = ["http://server/file"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "play-pulseaudio"
+source = "sox"
+flags = ["-t pulseaudio"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pipe-command"
+source = "sox"
+flags = ["|program"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "standard-streams"
+source = "sox"
+flags = ["-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "sox-pipe"
+source = "sox"
+flags = ["-p"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "playlist-input"
+source = "sox"
+flags = ["m3u"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "effects-file"
+source = "sox"
+flags = ["--effects-file"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "hexadecimal-dump"
+source = "sox"
+flags = ["stat -d"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "play-other-drivers"
+source = "sox"
+flags = ["-t ao"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "interactive-keys"
+source = "sox"
+flags = ["--interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "keymap"
+source = "sox"
+flags = ["--keymap"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "level-meter"
+source = "sox"
+flags = ["rec -n"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "sox"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "sox"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

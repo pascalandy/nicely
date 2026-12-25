@@ -1,0 +1,69 @@
+Runs of SoX_ng 14.8.0.1 for the length of a result. Each input lasts 0.6 s.
+
+$ sox two.wav o.gsm
+exit 0
+
+$ sox o.gsm s.wav
+exit 0
+
+$ soxi -D s.wav
+1.200000
+exit 0
+
+$ sox fast.wav o.cvsd
+exit 0
+
+$ sox o.cvsd s.wav
+exit 0
+
+$ soxi -D s.wav
+1.200000
+exit 0
+
+$ sox mono.wav o.pcm
+sox WARN formats: pcm can't encode at 8000Hz; using 44100Hz
+exit 0
+
+$ soxi -D o.pcm
+0.300000
+exit 0
+
+$ sox mono.wav o.hcom
+sox WARN formats: hcom can't encode at 8000Hz; using 11025Hz
+exit 0
+
+$ sox --i o.hcom
+
+Input File     : 'o.hcom'
+Channels       : 1
+Sample Rate    : 11025
+Precision      : 8-bit
+Sample Encoding: 8-bit HCOM
+
+exit 1
+
+$ sox mono.wav o.sd2
+exit 0
+
+$ soxi d/o.sd2
+soxi FAIL formats: can't open input file `d/o.sd2': Format not recognised.
+exit 1
+
+$ ls -a d
+.
+..
+o.sd2
+exit 0
+
+$ ls -A
+._o.sd2
+d
+fast.wav
+mono.wav
+o.cvsd
+o.gsm
+o.hcom
+o.pcm
+s.wav
+two.wav
+exit 0

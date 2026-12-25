@@ -1,0 +1,557 @@
+# English catalog for ncly sox.
+
+["sox.summary"]
+description = "Summary of the sox provider"
+other = "Convert, edit, combine, measure, and record audio with SoX"
+
+["sox.convert"]
+description = "Summary of sox convert"
+other = "Convert one audio file to another type, rate, or encoding"
+
+["sox.arg.input"]
+description = "Summary of the argument input"
+other = "Audio file to read, such as a WAV, FLAC, MP3, Ogg, or AIFF file"
+
+["sox.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the audio file to write. Its extension picks the type"
+
+["sox.flag.type"]
+description = "Summary of --type"
+other = "Type of the output, when its extension does not say it, such as wav"
+
+["sox.flag.rate"]
+description = "Summary of --rate"
+other = "Sample rate of the output, such as 44100"
+
+["sox.flag.channels"]
+description = "Summary of --channels"
+other = "Number of channels of the output"
+
+["sox.flag.bits"]
+description = "Summary of --bits"
+other = "Bits per sample of the output, such as 16 or 24"
+
+["sox.flag.encoding"]
+description = "Summary of --encoding"
+other = "How the output stores each sample"
+
+["sox.flag.endian"]
+description = "Summary of --endian"
+other = "Byte order of the output"
+
+["sox.flag.reverse-bits"]
+description = "Summary of --reverse-bits"
+other = "Write the bits of each byte in reverse order"
+
+["sox.flag.reverse-nibbles"]
+description = "Summary of --reverse-nibbles"
+other = "Write the two halves of each byte in reverse order"
+
+["sox.flag.compression"]
+description = "Summary of --compression"
+other = "Compression of the output: the bit rate of an MP3, such as 192, the level 0 to 8 of a FLAC, or the quality -1 to 10 of an Ogg file"
+
+["sox.flag.volume"]
+description = "Summary of --volume"
+other = "Factor for the level of the input. A negative one also inverts the signal"
+
+["sox.flag.no-dither"]
+description = "Summary of --no-dither"
+other = "Do not add the soft noise that hides rounding"
+
+["sox.flag.guard"]
+description = "Summary of --guard"
+other = "Lower the level when a filter or a change of rate would clip. It does not hold back gain, vol, or --volume"
+
+["sox.flag.norm"]
+description = "Summary of --norm"
+other = "Bring the peak to this level, such as -1"
+
+["sox.flag.replay-gain"]
+description = "Summary of --replay-gain"
+other = "Apply the replay gain in the tags of the input"
+
+["sox.flag.comment"]
+description = "Summary of --comment"
+other = "Comment for the output, such as Title=Song. Repeat it for more lines. An empty text removes the comments"
+
+["sox.flag.input-type"]
+description = "Summary of --input-type"
+other = "Type of the input, when its extension does not say it, such as raw"
+
+["sox.flag.input-rate"]
+description = "Summary of --input-rate"
+other = "Sample rate of an input without a header"
+
+["sox.flag.input-channels"]
+description = "Summary of --input-channels"
+other = "Number of channels of an input without a header"
+
+["sox.flag.input-bits"]
+description = "Summary of --input-bits"
+other = "Bits per sample of an input without a header"
+
+["sox.flag.input-encoding"]
+description = "Summary of --input-encoding"
+other = "How an input without a header stores each sample"
+
+["sox.flag.input-endian"]
+description = "Summary of --input-endian"
+other = "Byte order of an input without a header"
+
+["sox.flag.input-reverse-bits"]
+description = "Summary of --input-reverse-bits"
+other = "The input holds the bits of each byte in reverse order"
+
+["sox.flag.input-reverse-nibbles"]
+description = "Summary of --input-reverse-nibbles"
+other = "The input holds the two halves of each byte in reverse order"
+
+["sox.flag.ignore-length"]
+description = "Summary of --ignore-length"
+other = "Read to the end of the input, whatever length its header declares"
+
+["sox.flag.allow-damaged"]
+description = "Summary of --allow-damaged"
+other = "Keep what sox can read from a cut or damaged input"
+
+["sox.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output"
+
+["sox.combine"]
+description = "Summary of sox combine"
+other = "Join, mix, merge, or multiply several audio files"
+
+["sox.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Audio files to read, in order"
+
+["sox.flag.mode"]
+description = "Summary of --mode"
+other = "How to combine: concatenate or sequence one after the other, mix or mix-power together, merge as channels, or multiply"
+
+["sox.flag.volumes"]
+description = "Summary of --volume"
+other = "Factor for the level of one input. Give one per input, in their order"
+
+["sox.effect"]
+description = "Summary of sox effect"
+other = "Apply effects to one audio file"
+
+["sox.flag.effect"]
+description = "Summary of --effect"
+other = "Effect with its values, such as \"bass 6\". Repeat it to build a chain, in order"
+
+["sox.split"]
+description = "Summary of sox split"
+other = "Cut one audio file into parts"
+
+["sox.arg.parts"]
+description = "Summary of the argument parts"
+other = "Path of the parts, such as part%3n.wav, where %3n stands for the number. Without it, the number comes before the extension"
+
+["sox.flag.every"]
+description = "Summary of --every"
+other = "Length of each part"
+
+["sox.flag.silence"]
+description = "Summary of --silence"
+other = "Cut at each silence that lasts this long"
+
+["sox.flag.threshold"]
+description = "Summary of --threshold"
+other = "Level under which a sound counts as silence. The default is 1"
+
+["sox.generate"]
+description = "Summary of sox generate"
+other = "Make a tone, a noise, or a silent file"
+
+["sox.flag.length"]
+description = "Summary of --length"
+other = "Length of the sound"
+
+["sox.flag.tone"]
+description = "Summary of --tone"
+other = "Wave with its frequency, such as \"sine 440\" or \"pluck C4\". Each one makes a channel. Without it, the file is silent"
+
+["sox.record"]
+description = "Summary of sox record"
+other = "Record from an audio device for a given time"
+
+["sox.flag.seconds"]
+description = "Summary of --seconds"
+other = "Length of the recording"
+
+["sox.flag.device"]
+description = "Summary of --device"
+other = "Audio device, such as an ALSA name on Linux. The default is the default device"
+
+["sox.noise"]
+description = "Summary of the group sox noise"
+other = "Measure background noise, and reduce it"
+
+["sox.noise-profile"]
+description = "Summary of sox noise profile"
+other = "Measure the noise of a part without speech or music"
+
+["sox.arg.profile"]
+description = "Summary of the argument profile"
+other = "Path of the noise profile to write"
+
+["sox.noise-reduce"]
+description = "Summary of sox noise reduce"
+other = "Reduce the noise of a profile in an audio file"
+
+["sox.flag.profile"]
+description = "Summary of --profile"
+other = "Noise profile that ncly sox noise profile wrote"
+
+["sox.flag.amount"]
+description = "Summary of --amount"
+other = "Strength from 0 to 1. The default is 0.5"
+
+["sox.spectrogram"]
+description = "Summary of sox spectrogram"
+other = "Draw the frequencies of an audio file over time"
+
+["sox.arg.picture"]
+description = "Summary of the argument picture"
+other = "Path of the PNG picture to write"
+
+["sox.flag.width"]
+description = "Summary of --width"
+other = "Width of the graph, from 100"
+
+["sox.flag.height"]
+description = "Summary of --height"
+other = "Height of the graph of each channel, from 64. One more than a power of two is fastest"
+
+["sox.flag.range"]
+description = "Summary of --range"
+other = "Range of the colors, from 20 to 180"
+
+["sox.flag.start"]
+description = "Summary of --start"
+other = "Place in the audio where the measure starts"
+
+["sox.flag.span"]
+description = "Summary of --seconds"
+other = "Length of audio to show"
+
+["sox.flag.window"]
+description = "Summary of --window"
+other = "Window function of the transform"
+
+["sox.flag.title"]
+description = "Summary of --title"
+other = "Title above the graph"
+
+["sox.flag.monochrome"]
+description = "Summary of --monochrome"
+other = "Use shades of gray"
+
+["sox.flag.light"]
+description = "Summary of --light"
+other = "Use a light background"
+
+["sox.flag.raw"]
+description = "Summary of --raw"
+other = "Leave out the axes and the legend"
+
+["sox.flag.logarithmic"]
+description = "Summary of --logarithmic"
+other = "Use a logarithmic axis for the frequency"
+
+["sox.spectrum"]
+description = "Summary of sox spectrum"
+other = "Save the power of each frequency as a table"
+
+["sox.arg.table"]
+description = "Summary of the argument table"
+other = "Path of the TSV table to write"
+
+["sox.flag.blocks"]
+description = "Summary of --blocks"
+other = "Number of blocks of 4096 samples to measure, from 1 to 100"
+
+["sox.plot"]
+description = "Summary of sox plot"
+other = "Save a script that draws the response of a filter"
+
+["sox.arg.script"]
+description = "Summary of the argument script"
+other = "Path of the script to write"
+
+["sox.flag.filter"]
+description = "Summary of --effect"
+other = "Filter with its values, such as \"highpass 1320\""
+
+["sox.flag.program"]
+description = "Summary of --program"
+other = "Kind of script. The default is gnuplot"
+
+["sox.flag.plot-rate"]
+description = "Summary of --rate"
+other = "Sample rate of the filter. The default is 44100"
+
+["sox.inspect"]
+description = "Summary of sox inspect"
+other = "Check audio files, and show their type, length, and levels"
+
+["sox.stats"]
+description = "Summary of sox stats"
+other = "Measure the levels and the loudness of an audio file"
+
+["sox.flag.loudness"]
+description = "Summary of --loudness"
+other = "Add the loudness of EBU R 128, in LUFS"
+
+["sox.flag.level-window"]
+description = "Summary of --window"
+other = "Length of the window for the RMS levels. The default is 0.05"
+
+["sox.play"]
+description = "Summary of sox play"
+other = "Play audio files on an audio device"
+
+["sox.list"]
+description = "Summary of sox list"
+other = "List the formats or the effects of the installed sox"
+
+["sox.arg.kind"]
+description = "Summary of the argument kind"
+other = "What to list"
+
+["sox.arg.name"]
+description = "Summary of the argument name"
+other = "Only this format or effect, with its details"
+
+["sox.error.conflict"]
+description = "Error: conflict"
+other = "{{.Path}} changed while the new file was made"
+
+["sox.hint.conflict"]
+description = "Hint of the error conflict"
+other = "Check the file that came in between, then run the command again"
+
+["sox.error.audio"]
+description = "Error: audio"
+other = "sox cannot read {{.Path}} whole: {{.Detail}}"
+
+["sox.hint.audio"]
+description = "Hint of the error audio"
+other = "Check that the file is complete and that its extension matches its type. Add --allow-damaged to keep what sox can read of a cut file"
+
+["sox.error.effect"]
+description = "Error: effect"
+other = "Effect refused: {{.Detail}}"
+
+["sox.hint.effect"]
+description = "Hint of the error effect"
+other = "Read the values of the effect with ncly sox list effects <name>"
+
+["sox.error.mismatch"]
+description = "Error: mismatch"
+other = "{{.Path}} does not fit the first input: {{.Detail}}"
+
+["sox.hint.mismatch"]
+description = "Hint of the error mismatch"
+other = "Bring the inputs to one rate and one number of channels first, with ncly sox convert --rate and --channels"
+
+["sox.error.empty"]
+description = "Error: empty"
+other = "The result would hold no audio"
+
+["sox.hint.empty"]
+description = "Hint of the error empty"
+other = "Choose a part or a threshold that leaves some sound"
+
+["sox.error.device"]
+description = "Error: device"
+other = "The audio device {{.Name}} does not work: {{.Detail}}"
+
+["sox.hint.device"]
+description = "Hint of the error device"
+other = "Connect or free the device, or name another one with --device"
+
+["sox.error.runtime"]
+description = "Error: runtime"
+other = "sox did not do the work: {{.Detail}}"
+
+["sox.hint.runtime"]
+description = "Hint of the error runtime"
+other = "Check the free disk space, then run ncly doctor sox"
+
+["sox.error.invalid"]
+description = "Error: refused value"
+other = "Invalid call: {{.Detail}}"
+
+["sox.hint.input"]
+description = "Hint of a refused value: input"
+other = "Name a readable file. A pipe, a folder, and an address are no input"
+
+["sox.hint.input-format"]
+description = "Hint of a refused value: input-format"
+other = "Run ncly sox list formats to see the types. For M4A, WMA, or a video, extract the audio with ncly ffmpeg first"
+
+["sox.hint.output-format"]
+description = "Hint of a refused value: output-format"
+other = "Give the output an extension that sox writes, such as wav, flac, mp3, ogg, or aiff"
+
+["sox.hint.bare"]
+description = "Hint of a refused value: bare"
+other = "Convert it with ncly sox convert, and give --input-rate, --input-channels, --input-bits, and --input-encoding"
+
+["sox.hint.bare-only"]
+description = "Hint of a refused value: bare-only"
+other = "Leave out the --input flags. They are for a file without a header, such as raw"
+
+["sox.hint.bare-output"]
+description = "Hint of a refused value: bare-output"
+other = "Use ncly sox convert with --rate, --channels, --bits, and --encoding, because the file cannot name them"
+
+["sox.hint.output"]
+description = "Hint of a refused value: output"
+other = "Choose another path for the output, in a folder that exists"
+
+["sox.hint.rate"]
+description = "Hint of a refused value: rate"
+other = "Give a rate in hertz, such as 44100"
+
+["sox.hint.channels"]
+description = "Hint of a refused value: channels"
+other = "Give a number of channels from 1 to 256. For generate, repeat --tone instead"
+
+["sox.hint.encoding"]
+description = "Hint of a refused value: encoding"
+other = "Choose values that the type of the output can hold. ncly sox list formats <type> shows them"
+
+["sox.hint.order"]
+description = "Hint of a refused value: order"
+other = "Leave out the flag. The bit flags are for bare types up to 8 bits, such as al or s8, and the byte order is for bare types from 16 bits, WAV, AIFF, AU, and SPH"
+
+["sox.hint.volume"]
+description = "Hint of a refused value: volume"
+other = "Give a factor such as 0.5"
+
+["sox.hint.volumes"]
+description = "Hint of a refused value: volumes"
+other = "Repeat --volume once per input, or leave it out"
+
+["sox.hint.norm"]
+description = "Hint of a refused value: norm"
+other = "Give --norm a level from -200 to 0 decibels, and --replay-gain the word track or album"
+
+["sox.hint.comment"]
+description = "Hint of a refused value: comment"
+other = "Use another type of file, such as FLAC or Ogg, or set the tags with ncly ffmpeg metadata"
+
+["sox.hint.mode"]
+description = "Hint of a refused value: mode"
+other = "Use concatenate, sequence, mix, mix-power, merge, or multiply"
+
+["sox.hint.several"]
+description = "Hint of a refused value: several"
+other = "Name two inputs or more after the output"
+
+["sox.hint.length"]
+description = "Hint of a refused value: length"
+other = "Give a number of seconds up to 86400"
+
+["sox.hint.tone"]
+description = "Hint of a refused value: tone"
+other = "Start with a wave, such as sine, square, triangle, sawtooth, pluck, or whitenoise, then give a frequency such as 440 or C4"
+
+["sox.hint.device-name"]
+description = "Hint of a refused value: device-name"
+other = "Give the name of a device, such as default or hw:0,0. An address is no device"
+
+["sox.hint.amount"]
+description = "Hint of a refused value: amount"
+other = "Give a number from 0 to 1"
+
+["sox.hint.split"]
+description = "Hint of a refused value: split"
+other = "Give either --every or --silence, up to 86400 seconds and 999 parts. --threshold goes with --silence, from 0 to 100"
+
+["sox.hint.picture"]
+description = "Hint of a refused value: picture"
+other = "Read the limits with ncly describe sox spectrogram"
+
+["sox.hint.start"]
+description = "Hint of a refused value: start"
+other = "Choose a start before the end of the audio"
+
+["sox.hint.spectrum"]
+description = "Hint of a refused value: spectrum"
+other = "Choose an earlier --start or fewer --blocks. Each block needs 4096 samples"
+
+["sox.hint.plot"]
+description = "Hint of a refused value: plot"
+other = "Use gnuplot, octave, or data"
+
+["sox.hint.window"]
+description = "Hint of a refused value: window"
+other = "Give a length from 0.01 to 10 seconds"
+
+["sox.hint.list"]
+description = "Hint of a refused value: list"
+other = "Run ncly sox list formats or ncly sox list effects without a name"
+
+["sox.text.audio.done"]
+description = "Line of a written audio file"
+other = "Wrote {{.Output}}: {{.Seconds}} s, {{.Rate}} Hz, channels {{.Channels}}, {{.Size}}."
+
+["sox.text.audio.plan"]
+description = "Line of a planned audio file"
+other = "Would write {{.Output}}: {{.Seconds}} s, {{.Rate}} Hz, channels {{.Channels}}, {{.Size}}."
+
+["sox.text.file.done"]
+description = "Line of another written file"
+other = "Wrote {{.Output}}: {{.Size}}."
+
+["sox.text.file.plan"]
+description = "Line of another planned file"
+other = "Would write {{.Output}}: {{.Size}}."
+
+["sox.text.record.plan"]
+description = "Line of a planned recording"
+other = "Would record {{.Output}}."
+
+["sox.text.clipped"]
+description = "Line about clipped samples"
+other = "Clipped samples: {{.Number}}. Lower the level of the input."
+
+["sox.text.warning"]
+description = "Line about a warning of sox"
+other = "sox says: {{.Text}}"
+
+["sox.text.sound"]
+description = "Line of an inspected file"
+other = "{{.Path}}: {{.Encoding}}, {{.Seconds}} s, {{.Rate}} Hz, channels {{.Channels}}, {{.Size}}."
+
+["sox.text.damaged"]
+description = "Line about a damaged file"
+other = "The file is cut or damaged. The numbers describe the part that sox can read."
+
+["sox.text.stats"]
+description = "Line of the levels"
+other = "{{.Path}}: {{.Seconds}} s, peak {{.Peak}}, RMS {{.RMS}}."
+
+["sox.text.loudness"]
+description = "Line of the loudness"
+other = "Integrated loudness: {{.Loudness}} LUFS."
+
+["sox.text.played"]
+description = "Line after playing"
+other = "Played files: {{.Files}}, {{.Seconds}} s of input."
+
+["sox.text.entry"]
+description = "Line of a format or an effect"
+other = "{{.Name}}: {{.Detail}}"
+
+["sox.pending.device"]
+description = "Check that only a recording can make"
+other = "The device must open and give sound"

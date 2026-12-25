@@ -1,0 +1,564 @@
+allpass [-1|-2] frequency [width[h|k|q|o]]
+  -1/-2  Use a 1-pole or 2-pole filter instead of width
+
+band [-n] frequency [width[h|k|q|o]](frequency/2)
+  -n  Use alternate mode for unpitched audio, with 11dB gain
+
+bandpass [-c] frequency width[h|k|q|o]
+  -c  Use a constant skirt gain instead of a constant 0dB peak gain
+
+bandreject frequency width[h|k|q|o]
+
+bass gain [frequency(100) [width[s|h|k|q|o]](0.5s)]
+
+bend [-f frame-rate] [-o over-sample] {start(+),cents,end(+)}
+  OPTION   RANGE  DEFAULT  DESCRIPTION
+  -f rate  10-80    25     Frame rate
+  -o ratio  4-32    16     Oversampling
+
+biquad b0 b1 b2 a0 a1 a2
+
+centercut [-a gain-out] [-b] [-w size]
+  -a  Multiply all output channels by gain-out
+  -b  Move the bass out of the center for better karaoke
+  -w  Set the window size (default: 8192 samples)
+  Keymap: centercut.gain for the -a parameter
+
+channels number
+
+chorus [-n|-l|-q] [-s|-t] [gain-in [gain-out {delay [decay [speed [depth [-s|-t]]]]}]]
+                                                ___
+  In---+-------------------------------------->|   |
+       |     _________              * gain-in  |   |
+       |    |         |                        |   |
+       +--->| delay 1 |----------------------->|   |
+       |    |_________|             * decay 1  |   |
+       |         ^                             |   |
+       :         | * depth 1                   |   |
+       : +---------------+                     | + |------------>Out
+       : | sine/triangle |<--speed 1           |   | * gain-out
+       : +---------------+                     |   |
+       |     _________                         |   |
+       |    |         |                        |   |
+       +--->| delay n |----------------------->|   |
+            |_________|              * decay n |   |
+                 ^                             |___|
+                 | * depth n
+         +---------------+
+         | sine/triangle |<--speed n
+         +---------------+
+  
+  OPTION   RANGE DEFAULT DESCRIPTION
+  interp -n|-l|-q  -n    Interpolation type: none, linear or quadratic
+  gain-in  -1-1    0.5   Proportion of input delivered clean to the adder
+  gain-out -1-1     1    Final volume adjustment
+  delay   0-1000   50    Fixed delay in milliseconds
+  decay    -1-1    0.5   Proportion of delay's output delivered to the adder
+  speed   0-192k   0.25  Modulation frequency (no more than the sample rate)
+  depth   0-1000    2    Additional variable delay in milliseconds
+  wave     -s|-t   -s    Modulate with a sinusoidal or a triangular wave
+  Hint: gain-out <= 1 / ( gain-in + decay 1 + ... + decay n )
+  Keymaps: chorus.(gain_in|gain_out)
+
+compand attack,decay{,attack,decay} [soft-knee-dB:]in-dB1[,out-dB1]{,in-dB2,out-dB2} [gain [initial-volume-dB [delay]]]
+  dB values are floating point or -inf; times are in seconds.
+  
+  Flow diagram for one channel:
+           ____________      _______________
+          |            |    |               |     ___
+  In--+-->| integrator |--->| transfer func |--->|   |
+      |   |____________|    |_______________|    |   | * gain
+      |       _______                            | * |-------->Out
+      |      |       |                           |   |
+      +----->| delay |-------------------------->|___|
+             |_______|
+  
+  Clipping can occur if the transfer function pushes things too close to 0 dB.
+  In that case, use negative gain or reduce the level of the transfer function.
+
+contrast [amount]
+  OPTION  RANGE  DEFAULT  DESCRIPTION
+  amount  0-100    75     How much to make it sound louder
+  Keymap: contrast.amount
+
+dcshift shift [limiter-gain(none)]
+  shift is in the range -2 to +2;
+  limitergain should be much less than 1.0 (ie 0.05 or 0.02)
+  and is only used on peaks to prevent clipping.
+
+deemph 
+
+delay {position(=)}
+  {positions} give delays for the first channel, the second and so on in seconds.
+
+dither [-S|-s|-f filter] [-a] [-p precision]
+  (none)   Use TPDF
+  -S       Use sloped TPDF (without noise shaping)
+  -s       Shape noise (with a Shibata filter)
+  -f name  Set shaping filter to one of: lipshitz, f-weighted,
+           modified-e-weighted, improved-e-weighted, gesemann,
+           shibata, low-shibata, high-shibata, shibata-A0 to shibata-B6
+  -a       Automatically turn dithering on & off as needed (use with caution!)
+  -p bits  Override the target sample precision
+
+dolbyb [-e|-d] [-u upsamp] [-h] [-t gain] [-a precision] [-f{1|2|3|4}]
+  OPTION    RANGE  DEFAULT  DESCRIPTION
+  -e                        Encode instead of decoding
+  -d                        Decode (the default)
+  -u upsamp  1-100          Upsample the sliding filter
+                            (default: right for >= 200kHz)
+  -h                        Upsample everything
+  -t gain -100-100    0     Adjust the sliding filter's threshold in dB
+  -a prec -100-0     -5     Adjust the accuracy in dB when decoding
+  -f n       1-4      4     Filter type: 1=original 2=better 3=worse 4=best
+  Keymap: dolbyb.gain
+
+dop 
+
+downsample [factor(2)]
+
+earwax 
+                           Input
+                     Left         Right
+                  __________   __________
+                 |          | |          |
+             .---|  Hh,0(f) | |  Hh,0(f) |---.
+            /    |__________| |__________|    \
+           /                \ /                \
+          /                  X                  \
+         /                  / \                  \
+    ____V_____   __________V   V__________   _____V____
+   |          | |          |   |          | |          |
+   | Hh,30(f) | | Hh,330(f)|   | Hh,330(f)| | Hh,30(f) |
+   |__________| |__________|   |__________| |__________|
+        \     ___      /           \      ___     /
+         \   /   \    /    _____    \    /   \   /
+          `->| + |<--'    /     \    `-->| + |<-'
+             \___/      _/       \_      \___/
+                 \     / \       / \     /
+                  `--->| |       | |<---'
+                       \_/       \_/
+  
+                         Headphones
+
+echo gain-in gain-out <delay decay>
+                                 ___
+  In--+------------------------>|   |
+      |    _________  * gain-in |   |
+      |   |         |           |   |
+      +-->| delay 1 |---------->|   |
+      |   |_________| * decay 1 |   |
+      |    _________            | + |------------>Out
+      |   |         |           |   | * gain-out
+      +-->| delay 2 |---------->|   |
+      |   |_________| * decay 2 |   |
+      :    _________            |   |
+      |   |         |           |   |
+      +-->| delay n |---------->|___|
+          |_________| * decay n
+  
+             RANGE   DESCRIPTION
+  gain-in  -inf-inf  Proportion of input signal delivered clean to adder
+  gain-out -inf-inf  Final volume adjustment
+  delay       0-inf  Delay in milliseconds
+  decay    -inf-inf  Proportion of delayed signal delivered to adder
+  Keymaps: echo.(gain_in|gain_out)
+
+echos gain-in gain-out <delay decay>
+                                                           ___
+   In--+--------+-------------------+-------------------->|   |
+       |        |                   |           * gain-in |   |
+   ____v___    _v_     ________    _v_     ________       |   |
+  |        |  |   |   |        |  |   |   |        |      |   |
+  | delay1 |  | + |-->| delay2 |  | + |-->| delayN |      |   |
+  |________|  |___|   |________|  |___|   |________|      |   | * gain-out
+       |        ^          |        ^          |          | + |------------>
+       |        |          |        |          |          |   |         Out
+       |        |          |        |          +--------->|   |
+       |        |          |        |           * decay N |   |
+       |        |          +--------+-------------------->|   |
+       |        |                               * decay 2 |   |
+       +--------+---------------------------------------->|   |
+                                                * decay 1 |___|
+             RANGE   DESCRIPTION
+  gain-in  -inf-inf  Proportion of input signal delivered clean to adder
+  gain-out -inf-inf  Final volume adjustment
+  delay       0-     Delay in milliseconds
+  decay       0-1    Proportion of delayed signal delivered to adder
+  
+  When decay is close to 1.0, samples can clip and the output can saturate.
+  Hint: gain-out < 1 / (gain-in + decay1 + ... + decayN)
+  Keymaps: echos.(gain_in|gain_out)
+
+equalizer frequency width[q|o|h|k] gain
+
+fade [type] fade-in-length [stop-position [fade-out-length]]
+  TYPE  DESCRIPTION
+  q     Quarter sine wave
+  h     Half sine wave
+  t     Linear (`triangular')
+  l     Logarithmic
+  p     Inverted parabola
+  s     Square law
+  Times are in hh:mm:ss.frac format.
+
+fir [coefs-file | coef <coef>]
+
+firfit [knots-file|<freq gain>]
+  No argument or `-' reads freq gain pairs from stdin
+
+flanger [-n|l|q|s|t] [delay [depth [regen [width [speed [shape] [[phase [interp]]]]]]]
+              +---------------+
+      speed-->| sine/triangle |
+              +---------------+
+                      | * depth    gain-out = width/100 * (1 - regen/100)
+           ___     ___v___
+  In      |   |   |       |    * gain-out     ___
+  ----+-->| + |-->| DELAY |--+-------------->|   |
+      |   |___|   |_______|  |               |   | / (1 + gain_out)
+      |     ^                |               | + |------------------>
+      |     |  * regen/100   |               |   |                Out
+      |     +----------------+               |   |
+      +------------------------------------->|___|
+  OPTION RANGE DEFAULT DESCRIPTION
+  delay  0-1000    0    Base delay in milliseconds
+  depth  0-1000    2    Added swept delay in milliseconds
+  regen -100-100   0    Percentage regeneration (delayed signal feedback)
+  width   0-inf   71    Percentage of delayed signal mixed with original
+  speed   0-192k  0.5   Sweeps per second (no more than the sample rate)
+  shape    s|t   sine   Swept wave shape: sine|triangle
+  phase   0-100   25    Percent phase shift of swept wave in multichannel flange
+  interp  n|l|q linear  Delay-line interpolation: none|linear|quadratic
+
+gain [-e|-b|-B|-r] [-n] [-l|-h] [gain]
+  -e   Equalize channels: peak to that with max peak
+  -B   Balance channels' RMS to that with max RMS; no clip protection
+  -b   Balance channels' RMS to that with max RMS; clip protection
+  -r   Reclaim headroom (as much as possible without clipping); see -h
+  -n   Normalize file to 0dBfs output precision; gain, if present, usually < 0
+       Note: -Bn is the same as -bn
+  -l   Use a simple limiter
+  -h   Apply attenuation for headroom for subsequent effects;
+       gain, if present, is subject to reclaim by a subsequent gain -r
+  gain Apply gain in dB
+
+highpass [-1|-2] frequency [width[q|o|h|k](0.707q)]
+  -1/-2  Use a 1-pole or 2-pole filter instead of width
+
+hilbert [-n taps]
+  The default number of taps is chosen for a cutoff frequency of about 75Hz.
+  For a cutoff frequency of about N Hz, use the sample rate divided by N.
+
+ladspa [-l] [-r] module [plugin] {argument}
+  -l  Compensate for the plugin's latency from its "latency" output port
+  -r  Replicate a mono plugin to handle multichannel input
+
+loudness [gain [reference [n]]]
+  OPTION     RANGE  DEFAULT  DESCRIPTION
+  gain      -50-15    -10    Input gain
+  reference  50-75     65    Equalize w.r.t. this reference level
+  n         127-2047  1023   Half the number of points in the FIR filter
+
+lowpass [-1|-2] frequency [width[q|o|h|k]](0.707q)
+  -1/-2  Use a 1-pole or 2-pole filter instead of width
+
+mcompand quoted_compand_args {crossover_frequency quoted_compand_args}
+  quoted_compand_args are as for the compand effect:
+  "<attack,decay> <in-dB,out-dB> [gain [initial-volume [delay]]]"
+
+noiseprof [profile-file(-)]
+
+noisered [profile-file(-) [amount(0.5)]]
+
+norm [level(0)]
+  level is in dB with respect to 0dB, usually negative
+
+oops 
+
+overdrive [gain(20) [color(20)]]
+  OPTION  RANGE  DEFAULT  DESCRIPTION
+  gain    0-100    20     Decibels of gain to apply
+  color   0-100    20     Amount of even harmonic content in the output
+  Keymaps: overdrive.(gain|color)
+
+pad {[%]length[@position]}
+
+phaser [-n|l|q] [-s|t] [gain-in [gain-out [delay [regen [speed [-s|t]]]]]]
+                 ___
+  In ---------->|   |------------> Out
+      * gain-in | + | * gain-out
+           +--->|___|
+           |      |
+   * regen |   ___v___
+           |  |       |   +---------------+
+           +--| delay |<--| sine/triangle |<-- speed
+              |_______|   +---------------+
+  
+  OPTION   RANGE  DEFAULT  DESCRIPTION
+  interp -n|-l|-q   -n     Interpolation type: none, linear or quadratic
+  gain-in  -1-1     0.4    Proportion of input delivered to output and delay
+  gain-out -1-1     0.74   Final output volume adjustment
+  delay     0-1000   3     Delay in milliseconds
+  regen    -1-1     0.4    Proportion of delay that is fed back
+  speed     0-192k  0.5    Modulation speed (no more than the sample rate)
+  -s|-t             sine   Sinusoidal or triangular modulation
+  
+  Hint: gain-in  < (1 - regen * regen)
+        gain-out < (1 - regen) / gain-in
+  Keymaps: phaser.(gain_in|gain_out|regen)
+
+pitch [-q] shift [segment [search [overlap]]]
+  -q      Use tree searches instead of linear ones
+  OPTION  RANGE  DFLT  DESCRIPTION
+  shift    any         Pitch shift in cents; >0 is higher, <0 is lower
+  segment .1-100 82    Segment size in milliseconds
+  search   0-30  14.68 Audio length in ms in which to search for overlap point
+  overlap  0-30  12    Segment overlap length in milliseconds
+
+rate [-q|-l|-m|-h|-v] [override-options] [frequency]
+    -Q QUALITY BANDWIDTH REJ dB   TYPICAL USE
+  -q 0 quick      n/a  ~30 @ Fs/4 Playback on ancient hardware
+  -l 1 low        80%     100     Playback on old hardware (default for play)
+  -m 2 medium     95%     100     Audio playback
+  -g 3 generic    95%     100     16-bit
+  -h 4 high       95%     125     20-bit for 16-bit mastering (default for sox)
+  -e 5 extreme    95%     150     24-bit
+  -v 6 very high  95%     175     28-bit for 24-bit mastering
+  -u 7 ultra      95%     200     32-bit
+  OPTION RANGE  TYPICAL  DESCRIPTION
+  -Q n    0-7      4     Set the quality level to one of -[qlmghevu]
+  -i n   -1-2     -1     Force a particular interpolator coefficient
+  -c n   100-     400    Kbytes of coefficients to try to stay below
+  -B n  53-95     91.3   Pass-band % (0dB pt.) to preserve
+  -A n  85-100    100    % bandwidth without aliasing
+  -f                     Set no pass-band roll-off instead of 0.01dB for -Q 0-2
+  -n                     Disable small integer optimizations
+  -t                     Increase irrational ratio accuracy
+  OVERRIDE OPTIONS (only with -m or higher)
+  -M/-I/-L     Phase response = minimum/intermediate/linear(default)
+  -p 0-100     Any phase response (0 = minimum, 25 = intermediate,
+                                  50 = linear, 100 = maximum)
+  -s           Steep filter (band-width = 99%)
+  -b 74-99.7   Any band-width %
+  -a           Allow aliasing above the pass-band
+  -d 15-33     Required bit-accuracy (pass + stop)
+  -R 90-200    Set bit-accuracy to obtain R dB rejection
+
+remix [-a|-m] [-p] <0|in-chan[(v|p|i)[volume]]{,in-chan[(v|p|i)[volume]]}>
+  -a  Automatically adjust channel levels
+  -m  Disable all automatic level adjustments
+  -p  Use power (1/sqrt(n)) scaling
+  0   A silent channel
+  p   Power adjustment in dB (0 is no change)
+  i   Power adjustment in dB, inverted
+  v   Voltage multiplier (1 is no change)
+
+repeat [count(1)|-]
+  -   Repeat indefinitely
+
+reverb [-w] [reverberance(50%) [HF-damping(50%) [room-scale(100%) [stereo-depth(100%) [pre-delay(0ms) [wet-gain(0dB)]]]]]]
+  -w  Output only the `wet' signal
+
+reverse 
+
+riaa 
+
+saturation [type [blend [offset [drive|color|threshold]]]]
+  
+             RANGE            DEFAULT  DESCRIPTION
+  type       tanh|sqrt|diode  tanh     saturation type
+  blend      0-1              1        mixture of dry and wet signals
+  offset     0-1              0        DC offset for asymmetric distortion
+  drive      1-inf            1        input gain (tanh)
+  color      0-1              0.5      mixture of two saturation colors (sqrt)
+  threshold  0-1              0.5      level at which clipping starts (diode)
+  Keymaps: saturation.(blend|offset|drive|color|threshold)
+
+sdm [-f filter] [-t order] [-n num] [-l latency]
+  OPTION      RANGE    DESCRIPTION
+  -f filter            Noise-shaping filter: {clans|sdm}-[45678]
+  -t order     3-32    Trellis order
+  -n num       4-32    Number of trellis paths
+  -l latency 100-2048  Output latency
+
+silence [-l] above_periods [duration threshold[d|%]] [below_periods duration threshold[d|%]]
+  -l  Leave below_periods of silence at the start of each silent period
+
+sinc [-a att|-b beta] [-p phase|-M|-I|-L] [-t tbw|-n taps] [freqHP][-freqLP [-t tbw|-n taps]] [-r] [-d]
+  OPTION   RANGE    DEFAULT  DESCRIPTION
+  -a att   40-180     120    Stop band attentuation in dB
+  -b beta   0-256    varies  Kaiser window's `beta' parameter
+  -p phase  0-100      50    Phase response: 0=minimum, 25=intermediate
+                                            50=linear, 100=maximum
+  -M/-I/-L                   Phase response: minimum/intermediate/linear
+  -t tbw    1-      5% band  Transition bandwidth
+  -n taps  11-1e9    varies  Number of filter taps
+  freq(s): 3k=high-pass; -4k=low-pass; 3k-4k=band-pass; 4k-3k=band-reject
+  -t or -n before frequency range applies to both; after only affects freqLP
+  -r  Round `taps' to the closest integer instead of the next lower one
+  -d  If a low-pass filter's frequency is Nyquist or above, copy, don't fail
+
+softvol [volume [double-time [headroom]]]
+  OPTION  RANGE  DEFAULT  DESCRIPTION
+  volume    0-     1.0    Set the initial volume multiplier
+  2bl-time  0-      0     In how many seconds the volume should double
+  headroom  0-      0     Limit the maximum output in dB below full range
+  Keymaps: softvol.(volume|double_time|headroom)
+
+spectrogram [options]
+  -x num  X-axis size in pixels; default: derived from -X and -d, or 800
+  -X num  X-axis pixels/second; default: derived from -x and -d, or 100
+  -d time Time to fit to the X-axis (default: all of it unless -X and -x)
+  -y num  Y-axis size in pixels per channel; default: -Y num / nchannels, 
+  -Y num  Total height; default 550
+  -z num  Z-axis range in dB; default 120
+  -Z num  Z-axis maximum in dBFS; default 0
+  -L      Plot the frequency on a logarithmic axis
+  -R L:H  Specify the frequency range (from L to H)
+  -i      Interpolate between or average frequency bins
+  -n      normalize: Set Z-axis maximum to the brightest pixel
+  -q num  Z-axis quantization (0-249); default 249
+  -w name Window: Hann(default)/Hamming/Bartlett/Rectangular/Kaiser/Dolph
+  -W num  Window adjust parameter (-10-10); applies only to Kaiser/Dolph
+  -s      Slack overlap of windows
+  -a      Suppress axis lines
+  -r      Raw spectrogram: no axes or legends
+  -g      Show many seconds in hh:mm:ss format
+  -l      Light background
+  -m      Monochrome
+  -h      High color
+  -p num  Permute colors (1-6); default 1
+  -A      Alternative, inferior, fixed color-set
+  -t text Title text
+  -c text Comment text
+  -o text Output file name; default `spectrogram.png'
+  -S pos  Start the spectrogram at the given input time
+
+speed factor[c]
+
+speexdsp [options]
+  Use the Speex DSP library to improve perceived sound quality
+  OPTION         RANGE DEFAULT DESCRIPTION
+  -agc [target]  1-100  100    Enable automatic gain control and optionally
+                               specify a target volume level
+  -denoise [max] 1-100   15    Enable noise reduction and optionally specify
+                               the maximum attenuation in dB
+  -dereverb                    Enable reverb reduction
+  -fps N         1-100   20    Specify the number of frames per second
+  -spf N         1-    sr/fps  Specify the number of samples per frame
+  If no options are specified, the -agc and -denoise features are enabled
+
+splice [-h|-t|-q] {position(=)[,excess[,leeway]]}
+  -h        Half sine fade (default); constant gain
+  -t        Triangular (linear) fade; constant gain
+  -q        Quarter sine fade; constant power
+  position  The length of part 1, including the excess
+  excess    At the end of part 1 and the start of part2 (default 0.005)
+  leeway    Before part2 (default 0.005; set to 0 for cross-fade)
+
+stat [-s scale] [-rms] [-freq] [-v] [-d] [-a] [-e] [-h] [-j]
+  -s     Scale the input data by a factor
+  -rms   Convert all average values to root mean square
+  -freq  Output the input's power spectrum (a 4096-point DFT)
+  -v     Output only the `Volume Adjustment' value
+  -d     Output a hex dump of the 32-bit signed PCM audio data
+  -a     Output the average power spectrum
+  -e     Include EBU R 128 loudness figures
+  -h     Use the histogram algorithm for integrated EBU R 128 loudness
+  -j     Output the statistics in JSON format instead of plain text
+
+stats [-b bits|-x bits|-s scale] [-w window-time] [-j]
+  -b N     Scale DC offset and Min/Max levels to signed value of N bits
+  -x N     The same, but display them as signed hexadecimal
+  -s N     The same, but scale them by a floating-point value
+  -w time  Show Pk/RMS levels for a window of N seconds (default: 0.05)
+  -j       Output the statistics in JSON format instead of plain text
+
+stretch [factor [window [fade [shift [fading]]]]]
+  OPTION RANGE DEFAULT DESCRIPTION
+  factor  0-      1    Change in length; >1 lengthens, <1 shortens
+  window  1-     20    Length of the crossfading window in milliseconds
+  fade  l|s|q|h   l    Crossfading type: linear and half-cosine are equal-gain;
+                       sqrt and quarter-cosine are equal-power
+  shift   0-1   1/0.8  Shift ratio, (1 when shortening, 0.8 when lengthening)
+  fading  0-.5    ?    Fading ratio: how much of each window is cross-faded:
+                       The default value is 1 - factor * shift when shortening
+                       1 - shift when lengthening, with a maximum of 0.5
+
+swap 
+
+synth [-j key] [-n] [length [offset [phase [p1 [p2 [p3]]]]]] {type [combine [fixed[,extra[,mix]]]] [freq[:|+|/|-freq2] [offset [phase [p1 [p2 [p3]]]]]]}
+  -j key  Use just intonation in the given key (semitones above A or a note)
+  -p key  Use Pythagorean intonation in the given key
+  -n      Don't normalize the output volume
+  length  How many seconds of audio to make. Default: input length, 0=infinite
+  offset  DC offset -100-100; the amplitude is adjusted to give a max of +/-1
+  type:        phase  p1                  p2                 p3
+    sine       0-100  -                   -                  -
+    square     0-100  High % (50)         -                  -
+    triangle   0-100  Rising % (50)       -                  -
+    sawtooth   0-100  -                   -                  -
+    trapezium  0-100  Start high (10)     End high (50)      Start low (60)
+    exp        0-100  Peak position (50)  Range in 2dB (50)  -
+    pluck       (*)   sustain (40)        Tone ctrl 1 (20)   Tone ctrl 2 (90)
+    white, tpdf, pink and brown noises ignore all parameters
+  combine:   (*) If non-zero, uses a different kind of random number generator
+    create  Add a new channel (the default)
+    mix     Mix 50:50 with the input
+    amod    Multiply input by synth wave considered as being 0 to 1
+    fmod    Multiply input by synth wave considered as being -1 to 1
+    vdelay fixed[,extra(0)[,mix(50)]]  Synth wave offsets into a delay from
+            fixed to fixed+extra ms. mix=0: all input; mix=100: all delay
+  freq?freq2  : = linear sweep; + = frequency is proportional to time squared;
+              / = exponential;  - = stepped exponential starting at phase 0
+
+tempo [-q] [-m|-s|-l] factor [segment [search [overlap]]]
+  -q      Use tree searches instead of linear ones
+  -m      Optimize segment, search and overlap for music
+  -s      Optimize segment, search and overlap for speech
+  -l      Optimize segment, search and overlap for linear processing
+  OPTION  RANGE DEFAULT DESCRIPTION
+  factor  .1-100        Ratio of new tempo to old; >1 speeds up, <1 slows down
+  segment 10-120 82     Segment size in milliseconds
+  search   0-30  14.68  Audio length over which to search for overlap point
+  overlap  0-30  12     Segment overlap length in milliseconds
+
+treble gain [frequency(3000) [width[s|h|k|q|o]](0.5s)]
+
+tremolo speed [depth]
+  OPTION  RANGE  DEFAULT  DESCRIPTION
+  speed   0-      none    Frequency of the tremolo
+  depth   0-100    40     Depth of the tremolo as a percentage
+
+trim {position(+)}
+
+upsample [factor(2)]
+
+vad [options]
+  FLAG RANGE   DEFAULT  DESCRIPTION
+  -t   0.1-20    7      Trigger level
+  -T   0.01-1    0.25   Trigger time constant
+  -s   0.1-4     1      Search time
+  -g   0.1-1     0.25   Allowed gap
+  -p   0-4       0      Pre-trigger time
+  Advanced options:
+  -b   0.1-10    0.35   Noise estimate boot time
+  -N   0.1-10    0.1    Noise estimate time constant up
+  -n   0.001-0.1 0.01   Noise estimate time constant down
+  -r   0-2       1.35   Noise reduction amount
+  -f   5-50      20     Measurement frequency
+  -m   0.01-1    0.1    Measurement duration
+  -M   0.1-1     0.4    Measurement time constant
+  -h   10-       50     High-pass filter frequency
+  -l   1000-     6000   Low-pass filter frequency
+  -H   10-       150    High-pass lifter frequency
+  -L   1000-     2000   Low-pass lifter frequency
+  Keymaps: vad.(trigger_level|trigger_time|gap)
+
+vol gain [a|p|d(a) [limitergain]]
+  gain  amplitude  <1 attenuates, >1 amplifies, negative inverts
+        power      <1 attenuates, >1 amplifies, negative inverts
+        dB         <0 attenuates, >0 amplifies
+  limitergain      Used on peaks to prevent clipping; its value should be
+                   much less than 1 (e.g. 0.02 or 0.05). The default is none.
+  Keymap: vol.gain adjusted by the gain type you specified

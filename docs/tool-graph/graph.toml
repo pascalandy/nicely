@@ -929,12 +929,14 @@ notes = [
 [tool.sox]
 kind = "cli"
 collections = ["audio"]
-evidence = "brew 28,381 (#517)"
-status = "candidate"
+evidence = "brew 28,381 (#517); provider: `ncly sox`"
+status = "distilled"
+provider = "sox"
+access = "open"
 
 [tool.sox.install.macos]
 with = "brew"
-command = "brew install sox"
+command = "brew install sox_ng"
 
 [tool.sox.install.linux]
 with = "pacman"

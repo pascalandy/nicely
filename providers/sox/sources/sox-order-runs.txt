@@ -1,0 +1,50 @@
+Runs of SoX_ng 14.8.0.1. Each row shows a type, one flag, what sox writes with it, and what it reads with it.
+
+s8 -X write: swapped read: swapped
+s8 -N write: swapped read: swapped
+s8 --endian write: swapped read: swapped
+u8 -X write: swapped read: swapped
+u8 -N write: swapped read: swapped
+u8 --endian write: swapped read: swapped
+al -X write: swapped read: swapped
+al -N write: swapped read: swapped
+al --endian write: swapped read: swapped
+la -X write: ignored read: ignored
+la -N write: swapped read: swapped
+la --endian write: swapped read: swapped
+ul -X write: swapped read: swapped
+ul -N write: swapped read: swapped
+ul --endian write: swapped read: swapped
+lu -X write: ignored read: ignored
+lu -N write: swapped read: swapped
+lu --endian write: swapped read: swapped
+ima -X write: ignored read: swapped
+ima -N write: ignored read: swapped
+ima --endian write: swapped read: swapped
+vox -X write: ignored read: swapped
+vox -N write: ignored read: swapped
+vox --endian write: swapped read: swapped
+cvu -X write: swapped read: swapped
+cvu -N write: swapped read: swapped
+cvu --endian write: swapped read: swapped
+s16 -X write: ignored read: ignored
+s16 -N write: ignored read: ignored
+s16 --endian write: swapped read: swapped
+u16 -X write: ignored read: ignored
+u16 -N write: ignored read: ignored
+u16 --endian write: swapped read: swapped
+s24 -X write: ignored read: ignored
+s24 -N write: ignored read: ignored
+s24 --endian write: swapped read: swapped
+f32 -X write: ignored read: ignored
+f32 -N write: ignored read: ignored
+f32 --endian write: swapped read: swapped
+wav --endian kept
+aiff --endian kept
+aifc --endian kept
+au --endian kept
+w64 --endian ignored
+flac --endian ignored
+caf --endian ignored
+sph --endian kept
+raw --endian kept
