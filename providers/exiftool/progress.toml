@@ -10,8 +10,10 @@ flags = ["-j", "-G1"]
 class = "command"
 wave = 1
 command = "exiftool read"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:32"
 
 [[jobs]]
 id = "export"
@@ -20,8 +22,10 @@ flags = ["-csv"]
 class = "command"
 wave = 1
 command = "exiftool export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:193"
 
 [[jobs]]
 id = "dump"
@@ -30,8 +34,10 @@ flags = ["-htmlDump"]
 class = "command"
 wave = 1
 command = "exiftool dump"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:458"
 
 [[jobs]]
 id = "plot"
@@ -40,8 +46,10 @@ flags = ["-plot"]
 class = "command"
 wave = 1
 command = "exiftool plot"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:510"
 
 [[jobs]]
 id = "format"
@@ -50,8 +58,10 @@ flags = ["-p"]
 class = "command"
 wave = 1
 command = "exiftool format"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:548"
 
 [[jobs]]
 id = "extract"
@@ -60,8 +70,10 @@ flags = ["-b"]
 class = "command"
 wave = 1
 command = "exiftool extract"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:608"
 
 [[jobs]]
 id = "compare"
@@ -70,8 +82,10 @@ flags = ["-diff"]
 class = "command"
 wave = 1
 command = "exiftool compare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:645"
 
 [[jobs]]
 id = "set"
@@ -80,8 +94,10 @@ flags = ["-TAG=VALUE", "-o"]
 class = "command"
 wave = 1
 command = "exiftool set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:695"
 
 [[jobs]]
 id = "strip"
@@ -90,8 +106,10 @@ flags = ["-all=", "-o"]
 class = "command"
 wave = 1
 command = "exiftool strip"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1082"
 
 [[jobs]]
 id = "copy"
@@ -100,8 +118,10 @@ flags = ["-tagsFromFile", "-all:all", "-o"]
 class = "command"
 wave = 1
 command = "exiftool copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1219"
 
 [[jobs]]
 id = "shift"
@@ -110,8 +130,10 @@ flags = ["-AllDates+=SHIFT", "-o"]
 class = "command"
 wave = 1
 command = "exiftool shift"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1305"
 
 [[jobs]]
 id = "geotag"
@@ -120,8 +142,10 @@ flags = ["-geotag", "-o"]
 class = "command"
 wave = 1
 command = "exiftool geotag"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1371"
 
 [[jobs]]
 id = "import"
@@ -130,8 +154,10 @@ flags = ["-json=JSONFILE", "-o"]
 class = "command"
 wave = 1
 command = "exiftool import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1506"
 
 [[jobs]]
 id = "sidecar"
@@ -140,8 +166,10 @@ flags = ["-o", "FILE.xmp"]
 class = "command"
 wave = 1
 command = "exiftool sidecar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1630"
 
 [[jobs]]
 id = "create"
@@ -150,8 +178,10 @@ flags = ["-o", "NEW.xmp", "-TAG=VALUE"]
 class = "command"
 wave = 1
 command = "exiftool create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1662"
 
 [[jobs]]
 id = "rename"
@@ -160,8 +190,10 @@ flags = ["-FileName<TAG", "-d"]
 class = "command"
 wave = 1
 command = "exiftool rename"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1681"
 
 [[jobs]]
 id = "list"
@@ -170,8 +202,10 @@ flags = ["-list"]
 class = "command"
 wave = 1
 command = "exiftool list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1719"
 
 [[jobs]]
 id = "database"
@@ -180,8 +214,10 @@ flags = ["-listx"]
 class = "command"
 wave = 1
 command = "exiftool database"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1902"
 
 [[jobs]]
 id = "restore"
@@ -190,8 +226,10 @@ flags = ["-restore_original"]
 class = "command"
 wave = 1
 command = "exiftool restore"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "13.68"
+evidence = "providers/exiftool/live.json:1938"
 
 [[jobs]]
 id = "delete-backups"
