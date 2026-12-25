@@ -3,24 +3,23 @@ package client
 var scripts = map[string]Op{
 	"sqlp": {
 		Call: "sqlp --quiet $inputs $sql", Args: "sql inputs", Kind: Rows,
-		Flags: "try-parsedates rnull-values= ignore-errors infer-len=",
+		Flags: "try-parsedates",
 	},
 	"sqlp export": {
-		Call: "sqlp --quiet $inputs $sql", Args: "sql out inputs", Kind: SQL,
-		Flags: "format= try-parsedates date-format= float-precision= wnull-value= compression= statistics",
+		Call: "sqlp --quiet --format=$format $inputs $sql", Args: "sql format out inputs", Kind: SQL,
+		Flags: "compression=",
 	},
 	"luau map": {
 		Call: "luau map $columns $script $in", Args: "columns script in out", Kind: CSV,
-		Flags: "begin= remap colindex no-globals",
+		Flags: "begin= remap",
 		Keep:  true,
 	},
 	"luau filter": {
 		Call: "luau filter $script $in", Args: "script in out", Kind: CSV,
-		Flags: "begin= colindex no-globals",
 	},
 	"foreach": {
 		Call: "foreach --dry-run=false $column $command $in", Args: "column command in out", Kind: Text,
-		Flags:   "unify new-column=",
+		Flags:   "unify",
 		NoTrial: true,
 	},
 	"foreach plan": {
@@ -32,22 +31,22 @@ var scripts = map[string]Op{
 	},
 	"template files": {
 		Call: "template --outsubdir-size=65535 $in $dir", Args: "in folder", Kind: Folder,
-		Flags: "template= template-file@ globals-json@ outfilename=",
+		Flags: "template= template-file@ outfilename=",
 	},
 	"pivotp": {
-		Call: "pivotp --quiet $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "index= values= agg= sort-columns grand-total subtotal total-label=",
+		Call: "pivotp --quiet --index=$index --values=$values --agg=$agg $columns $in", Args: "columns in index values agg out", Kind: CSV,
+		Flags: "grand-total",
 	},
 	"pivotp group": {
-		Call: "pivotp --quiet $in", Args: "in out", Kind: CSV,
-		Flags: "index= values= agg= grand-total",
+		Call: "pivotp --quiet --index=$index $in", Args: "in index out", Kind: CSV,
+		Flags: "values= agg=",
 	},
 	"timebucketp": {
-		Call: "timebucketp --quiet $in", Args: "in out", Kind: CSV,
-		Flags: "index= every= period= offset= by= agg= label= closed= fill-gaps boundaries",
+		Call: "timebucketp --quiet --index=$index --every=$every $in", Args: "in index every out", Kind: CSV,
+		Flags: "by= agg= fill-gaps",
 	},
 	"timebucketp rolling": {
-		Call: "timebucketp --quiet --rolling $in", Args: "in out", Kind: CSV,
-		Flags: "index= period= by= agg=",
+		Call: "timebucketp --quiet --rolling --index=$index --period=$period $in", Args: "in index period out", Kind: CSV,
+		Flags: "agg=",
 	},
 }

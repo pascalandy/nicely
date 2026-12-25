@@ -79,11 +79,6 @@ func (j *job) fill(res *Result) ([]output, error) {
 	if j.op.Kind == ValidSplit {
 		return j.splitValid(res)
 	}
-	if j.req.Flags["kb-size"] != "" {
-		if _, err := j.exec(j.program([]string{"index", "--", j.req.Args["in"]})); err != nil {
-			return nil, err
-		}
-	}
 	if _, err := j.start(); err != nil {
 		return nil, err
 	}

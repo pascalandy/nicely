@@ -18,7 +18,7 @@ type facts = map[string]any
 // measure reads a private result whole in its format, and returns the numbers that describe it.
 func (j *job) measure(path string) (facts, error) {
 	switch j.op.Kind {
-	case CSV, Excel:
+	case CSV, Excel, Synth:
 		return j.csvFile(path, true)
 	case Headless:
 		return j.csvFile(path, false)
@@ -30,11 +30,6 @@ func (j *job) measure(path string) (facts, error) {
 		return jsonFile(path)
 	case JSONL:
 		return jsonLines(path)
-	case Synth:
-		if j.req.Flags["format"] == "jsonl" {
-			return jsonLines(path)
-		}
-		return j.csvFile(path, true)
 	case Geo:
 		return j.geoFile(path)
 	case SQL:
@@ -84,8 +79,6 @@ func (j *job) csvFile(path string, header bool) (facts, error) {
 	tail := &tailReader{r: f}
 	r := csv.NewReader(bufio.NewReader(tail))
 	r.Comma, r.FieldsPerRecord, r.ReuseRecord = delimiter(path), -1, true
-	// The caller asked for text that breaks the quoting rules.
-	r.LazyQuotes = j.req.Flags["quote-style"] == "never"
 	rows, columns := 0, 0
 	for ; ; rows++ {
 		record, err := r.Read()

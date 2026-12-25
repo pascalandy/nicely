@@ -32,7 +32,7 @@ func (j *job) checkTemplate() error {
 			return '_'
 		}, name))
 	}
-	for _, found := range placeholder.FindAllStringSubmatch(j.req.Flags["formatstr"], -1) {
+	for _, found := range placeholder.FindAllStringSubmatch(j.req.Args["formatstr"], -1) {
 		if !slices.Contains(names, found[1]) {
 			return &InvalidRequestError{Detail: "no column has the name " + found[0]}
 		}

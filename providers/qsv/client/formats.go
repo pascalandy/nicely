@@ -36,7 +36,7 @@ func (j *job) geoFile(path string) (facts, error) {
 }
 
 func (j *job) sqlFile(path string) (facts, error) {
-	switch j.req.Flags["format"] {
+	switch j.req.Args["format"] {
 	case "csv":
 		return j.csvFile(path, true)
 	case "json":
@@ -162,13 +162,6 @@ func (j *job) checkSheet() error {
 
 // statFile converts the written file back to CSV, which reads it whole.
 func (j *job) statFile(path string) (facts, error) {
-	if ext := j.req.Flags["format"]; ext != "" {
-		copied := j.ws.path("tmp", "back."+strings.TrimRight(ext, "58"))
-		if err := copyFile(path, copied); err != nil {
-			return nil, &RuntimeError{Detail: err.Error()}
-		}
-		path = copied
-	}
 	back := j.ws.path("tmp", "back.csv")
 	if _, err := j.exec(j.program([]string{"readstat", "--output=" + back, "--", path})); err != nil {
 		return nil, malformed("statistics file")

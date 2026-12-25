@@ -3,27 +3,24 @@ package client
 var change = map[string]Op{
 	"apply operations": {
 		Call: "apply operations $operations $columns $in", Args: "operations columns in out", Kind: CSV,
-		Flags: "new-column= rename= comparand= replacement= formatstr=",
+		Flags: "new-column= comparand= replacement= formatstr=",
 		Keep:  true,
 	},
 	"apply emptyreplace": {
-		Call: "apply emptyreplace $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "replacement=",
-		Keep:  true,
+		Call: "apply emptyreplace --replacement=$replacement $columns $in", Args: "columns in replacement out", Kind: CSV,
+		Keep: true,
 	},
 	"apply dynfmt": {
-		Call: "apply dynfmt $in", Args: "in out", Kind: CSV,
-		Flags: "formatstr= new-column=",
-		Keep:  true,
+		Call: "apply dynfmt --formatstr=$formatstr --new-column=$new-column $in", Args: "in formatstr new-column out", Kind: CSV,
+		Keep: true,
 	},
 	"apply calcconv": {
-		Call: "apply calcconv $in", Args: "in out", Kind: CSV,
-		Flags: "formatstr= new-column=",
-		Keep:  true,
+		Call: "apply calcconv --formatstr=$formatstr --new-column=$new-column $in", Args: "in formatstr new-column out", Kind: CSV,
+		Keep: true,
 	},
 	"datefmt": {
 		Call: "datefmt $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "formatstr= new-column= rename= prefer-dmy input-tz= output-tz= keep-zero-time ts-resolution=",
+		Flags: "formatstr= new-column= prefer-dmy",
 		Keep:  true,
 	},
 	"edit": {
@@ -32,27 +29,27 @@ var change = map[string]Op{
 	},
 	"enum": {
 		Call: "enum $in", Args: "in out", Kind: CSV,
-		Flags: "new-column= start= increment= constant= copy= uuid4 uuid7 hash=",
+		Flags: "constant= copy= uuid4 hash=",
 		Keep:  true,
 	},
 	"fill": {
 		Call: "fill $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "default= first backfill groupby=",
+		Flags: "default= groupby=",
 		Keep:  true,
 	},
 	"pseudo": {
 		Call: "pseudo $column $in", Args: "column in out", Kind: CSV,
-		Flags: "start= increment= formatstr=",
+		Flags: "formatstr=",
 		Keep:  true,
 	},
 	"replace": {
 		Call: "replace --not-one $pattern $replacement $in", Args: "pattern replacement in out", Kind: CSV,
-		Flags: "ignore-case literal exact select= unicode",
+		Flags: "ignore-case literal select=",
 		Keep:  true,
 	},
 	"safenames rename": {
 		Call: "safenames $in", Args: "in out", Kind: CSV,
-		Flags: "mode= reserved= prefix= collapse unicode",
+		Flags: "mode=",
 		Keep:  true,
 	},
 	"safenames check": {
@@ -64,7 +61,6 @@ var change = map[string]Op{
 	},
 	"select": {
 		Call: "select $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "sort random seed=",
-		Keep:  true,
+		Keep: true,
 	},
 }
