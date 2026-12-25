@@ -33,8 +33,8 @@ func (e Export) inputs() ([]string, error) {
 }
 
 // staged runs one export into the private folder.
-func (c Client) staged(ctx context.Context, call provider.Call, e Export, stage string) (*book, string, []Entry, error) {
-	b, args, found, err := c.selected(ctx, call, e.From, e.Filter)
+func (c Client) staged(ctx context.Context, e Export, stage string) (*book, string, []Entry, error) {
+	b, args, found, err := c.selected(ctx, e.From, e.Filter)
 	if err != nil {
 		return nil, "", nil, err
 	}
@@ -68,7 +68,8 @@ func (c Client) staged(ctx context.Context, call provider.Call, e Export, stage 
 
 // Export writes the selected entries to one file.
 func (c Client) Export(ctx context.Context, call provider.Call, e Export, w WriteRequest) (Exported, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
+	c, err := c.checked(ctx, call)
+	if err != nil {
 		return Exported{}, err
 	}
 	inputs, err := e.inputs()
@@ -82,7 +83,7 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export, w Writ
 	if err != nil {
 		return Exported{}, err
 	}
-	b, path, found, err := c.staged(ctx, call, e, "export")
+	b, path, found, err := c.staged(ctx, e, "export")
 	if err != nil {
 		return Exported{}, err
 	}
@@ -105,7 +106,8 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export, w Writ
 // Split writes one file per selected entry to an existing folder.
 // After an error, Files names the files that the call wrote before it stopped.
 func (c Client) Split(ctx context.Context, call provider.Call, e Export, w WriteRequest) (Exported, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
+	c, err := c.checked(ctx, call)
+	if err != nil {
 		return Exported{}, err
 	}
 	if info, err := os.Stat(e.Output); err != nil || !info.IsDir() {
@@ -115,7 +117,7 @@ func (c Client) Split(ctx context.Context, call provider.Call, e Export, w Write
 	if err != nil {
 		return Exported{}, err
 	}
-	b, path, found, err := c.staged(ctx, call, e, "files")
+	b, path, found, err := c.staged(ctx, e, "files")
 	if err != nil {
 		return Exported{}, err
 	}

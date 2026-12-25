@@ -17,11 +17,8 @@ import (
 // Source names one journal of one config.
 type Source struct{ Config, Journal string }
 
-// load opens a private copy of an existing journal.
-func (c Client) load(ctx context.Context, call provider.Call, from Source) (*book, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
-		return nil, err
-	}
+// load opens a private copy of an existing journal. The caller checked the program.
+func (c Client) load(ctx context.Context, from Source) (*book, error) {
 	j, err := pick(from.Config, from.Journal)
 	if err != nil {
 		return nil, err
@@ -30,7 +27,7 @@ func (c Client) load(ctx context.Context, call provider.Call, from Source) (*boo
 	if err != nil {
 		return nil, err
 	}
-	s, err := c.session(ctx, call, j.Path)
+	s, err := c.session(j.Path)
 	if err != nil {
 		return nil, err
 	}
@@ -62,6 +59,9 @@ func (b *book) choose(ctx context.Context, f Filter) ([]string, []Entry, error) 
 	if err != nil {
 		return nil, nil, err
 	}
+	if len(args) == 0 || len(b.entries) == 0 {
+		return args, b.entries, nil
+	}
 	found, err := b.read(ctx, args...)
 	if err != nil {
 		return nil, nil, err
@@ -79,8 +79,8 @@ type Found struct {
 }
 
 // selected opens a journal and selects entries. The caller closes the book.
-func (c Client) selected(ctx context.Context, call provider.Call, from Source, f Filter) (*book, []string, []Entry, error) {
-	b, err := c.load(ctx, call, from)
+func (c Client) selected(ctx context.Context, from Source, f Filter) (*book, []string, []Entry, error) {
+	b, err := c.load(ctx, from)
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -94,7 +94,11 @@ func (c Client) selected(ctx context.Context, call provider.Call, from Source, f
 
 // Search returns the entries that the filters select.
 func (c Client) Search(ctx context.Context, call provider.Call, from Source, f Filter) (Found, error) {
-	b, _, found, err := c.selected(ctx, call, from, f)
+	c, err := c.checked(ctx, call)
+	if err != nil {
+		return Found{}, err
+	}
+	b, _, found, err := c.selected(ctx, from, f)
 	if err != nil {
 		return Found{}, err
 	}
@@ -125,7 +129,11 @@ func (c Client) Dates(ctx context.Context, call provider.Call, from Source, f Fi
 
 // count parses a table of jrnl and compares its sum with the selected entries.
 func (c Client) count(ctx context.Context, call provider.Call, from Source, f Filter, line *regexp.Regexp, names func(Entry) []string, mode ...string) ([]Count, error) {
-	b, args, found, err := c.selected(ctx, call, from, f)
+	c, err := c.checked(ctx, call)
+	if err != nil {
+		return nil, err
+	}
+	b, args, found, err := c.selected(ctx, from, f)
 	if err != nil {
 		return nil, err
 	}
@@ -139,7 +147,7 @@ func (c Client) count(ctx context.Context, call provider.Call, from Source, f Fi
 		want += len(names(e))
 	}
 	counts := []Count{}
-	text := strings.TrimRight(string(ended.Stdout), "\n")
+	text := strings.TrimRight(ended.stdout, "\n")
 	if none(ended) || text == "[No tags found in journal.]" {
 		text = ""
 	}
@@ -170,14 +178,15 @@ func (c Client) count(ctx context.Context, call provider.Call, from Source, f Fi
 
 // Journals lists the journals of a config, as jrnl reads them.
 func (c Client) Journals(ctx context.Context, call provider.Call, config string) ([]Journal, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
+	c, err := c.checked(ctx, call)
+	if err != nil {
 		return nil, err
 	}
 	found, err := readConfig(config)
 	if err != nil {
 		return nil, err
 	}
-	s, err := c.session(ctx, call, config)
+	s, err := c.session(config)
 	if err != nil {
 		return nil, err
 	}
@@ -194,8 +203,8 @@ func (c Client) Journals(ctx context.Context, call provider.Call, config string)
 	if err != nil {
 		return nil, err
 	}
-	var answer struct{ Journals map[string]any }
-	if json.Unmarshal(ended.Stdout, &answer) != nil || !sameJSON(answer.Journals, named) {
+	var parsed struct{ Journals map[string]any }
+	if json.Unmarshal([]byte(ended.stdout), &parsed) != nil || !sameJSON(parsed.Journals, named) {
 		return nil, errShape
 	}
 	return found, nil

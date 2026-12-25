@@ -15,14 +15,20 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 const sizeLimit = 64_000_000
 
-// Client runs jrnl through sdk/wrap.
-type Client struct{ Manifest []byte }
+// Client runs jrnl through sdk/runner, because one call runs it several times after a single check.
+type Client struct {
+	Manifest []byte
+
+	path string
+}
 
 // Entry is one entry of a journal.
 type Entry struct {
@@ -40,35 +46,30 @@ func (e Entry) key() string {
 	return string(text)
 }
 
-func (c Client) program(input string, env map[string]string, args []string) wrap.Program {
-	return wrap.Program{Name: "jrnl", Args: args, Env: env, OutputLimit: sizeLimit, Manifest: c.Manifest, Input: input}
-}
-
-// prerequisite finds jrnl and checks its version.
-func (c Client) prerequisite(ctx context.Context, call provider.Call) error {
-	if _, problem := wrap.Check(ctx, call, c.program("", nil, nil)); problem != nil {
-		return &WrapOutcomeError{Outcome: *problem}
+// checked finds jrnl, checks its version once, and keeps its path for every run of the call.
+func (c Client) checked(ctx context.Context, call provider.Call) (Client, error) {
+	found, problem := wrap.Check(ctx, call, wrap.Program{Name: "jrnl", Manifest: c.Manifest})
+	if problem != nil {
+		return c, &WrapOutcomeError{Outcome: *problem}
 	}
-	return nil
+	c.path = found.Path
+	return c, nil
 }
 
 // session is the private folder of one call.
 type session struct {
 	client Client
-	call   provider.Call
 	dir    string
 	input  string
 }
 
-func (c Client) session(ctx context.Context, call provider.Call, input string) (*session, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
-		return nil, err
-	}
+// session makes the private folder. The caller checked the program before it read any file.
+func (c Client) session(input string) (*session, error) {
 	dir, err := os.MkdirTemp("", "ncly-jrnl-")
 	if err != nil {
 		return nil, &RuntimeError{Err: err}
 	}
-	return &session{client: c, call: call, dir: dir, input: input}, nil
+	return &session{client: c, dir: dir, input: input}, nil
 }
 
 func (s *session) close() { _ = os.RemoveAll(s.dir) }
@@ -102,21 +103,31 @@ func yamlText(top map[string]any) ([]byte, error) {
 	return text, nil
 }
 
+// answer is what one run of jrnl printed.
+type answer struct{ stdout, stderr string }
+
 // run starts jrnl with a private config. Every exit other than 0 is a failure.
-func (s *session) run(ctx context.Context, config string, args ...string) (wrap.Ended, error) {
-	env := map[string]string{
-		"HOME": s.dir, "XDG_CONFIG_HOME": s.dir + "/config", "XDG_DATA_HOME": s.dir + "/data",
-		"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONHASHSEED": "0", "PYTHONPATH": "",
-		"COLUMNS": "200", "NO_COLOR": "1", "FORCE_COLOR": "",
+func (s *session) run(ctx context.Context, config string, args ...string) (answer, error) {
+	stdout, stderr := runner.Capture{Limit: sizeLimit}, runner.Capture{Limit: sizeLimit}
+	result, err := runner.Run(ctx, runner.Program{
+		Path: s.client.path, Args: append([]string{"--config-file", config}, args...), Stdout: &stdout, Stderr: &stderr,
+		Env: runner.Environ(os.Environ(), map[string]string{
+			"HOME": s.dir, "XDG_CONFIG_HOME": s.dir + "/config", "XDG_DATA_HOME": s.dir + "/data",
+			"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONHASHSEED": "0", "PYTHONPATH": "",
+			"COLUMNS": "200", "NO_COLOR": "1", "FORCE_COLOR": "",
+		}),
+	})
+	switch {
+	case ctx.Err() != nil:
+		return answer{}, &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}}
+	case err != nil:
+		return answer{}, &RuntimeError{Err: err}
+	case stdout.Over():
+		return answer{}, errShape
+	case result.Exit != 0:
+		return answer{}, &RuntimeError{Err: fmt.Errorf("exit %d", result.Exit)}
 	}
-	ended, problem := wrap.Exec(ctx, s.call, s.client.program(s.input, env, append([]string{"--config-file", config}, args...)))
-	if problem != nil {
-		return ended, &WrapOutcomeError{Outcome: *problem}
-	}
-	if ended.Exit != 0 {
-		return ended, &RuntimeError{Err: fmt.Errorf("exit %d", ended.Exit)}
-	}
-	return ended, nil
+	return answer{stdout: string(stdout.Bytes()), stderr: string(stderr.Bytes())}, nil
 }
 
 // book is a private copy of one journal.
@@ -144,7 +155,7 @@ func (s *session) open(ctx context.Context, name, subject string, set settings, 
 	if !blank && first == nil {
 		return nil, invalid
 	}
-	b := &book{session: s, set: set, file: filepath.Join(s.dir, name+".txt")}
+	b := &book{session: s, set: set, file: filepath.Join(s.dir, name+".txt"), entries: []Entry{}}
 	if err := os.WriteFile(b.file, text, 0o600); err != nil {
 		return nil, &RuntimeError{Err: err}
 	}
@@ -152,11 +163,14 @@ func (s *session) open(ctx context.Context, name, subject string, set settings, 
 	if b.config, err = s.config(name, set, map[string]any{"default": b.file}); err != nil {
 		return nil, err
 	}
+	if blank {
+		return b, nil
+	}
 	if b.entries, err = b.read(ctx); err != nil {
 		return nil, err
 	}
 	// jrnl drops the text before the first date that it can read, so that date must be the first one.
-	if !blank && !slices.ContainsFunc(b.entries, func(e Entry) bool {
+	if !slices.ContainsFunc(b.entries, func(e Entry) bool {
 		return strings.HasPrefix(strings.Trim(string(first[1]), " \t\r*"), strings.Trim(e.Title, " \t\r*"))
 	}) {
 		return nil, invalid
@@ -173,12 +187,12 @@ func (b *book) read(ctx context.Context, filters ...string) ([]Entry, error) {
 	if none(ended) {
 		return []Entry{}, nil
 	}
-	return decodeEntries(ended.Stdout)
+	return decodeEntries([]byte(ended.stdout))
 }
 
 // none reports a search without a result, which jrnl tells only on stderr.
-func none(ended wrap.Ended) bool {
-	return strings.TrimSpace(string(ended.Stdout)) == "" && strings.Contains(string(ended.Stderr), "no entries found")
+func none(got answer) bool {
+	return strings.TrimSpace(got.stdout) == "" && strings.Contains(got.stderr, "no entries found")
 }
 
 type rawEntry struct {
@@ -197,12 +211,12 @@ func (r rawEntry) entry() (Entry, bool) {
 }
 
 func decodeEntries(raw []byte) ([]Entry, error) {
-	var answer struct{ Entries *[]rawEntry }
-	if json.Unmarshal(raw, &answer) != nil || answer.Entries == nil {
+	var parsed struct{ Entries *[]rawEntry }
+	if json.Unmarshal(raw, &parsed) != nil || parsed.Entries == nil {
 		return nil, errShape
 	}
-	found := make([]Entry, 0, len(*answer.Entries))
-	for _, r := range *answer.Entries {
+	found := make([]Entry, 0, len(*parsed.Entries))
+	for _, r := range *parsed.Entries {
 		e, ok := r.entry()
 		if !ok {
 			return nil, errShape

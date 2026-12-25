@@ -76,7 +76,8 @@ type ledger struct {
 }
 
 func (c Client) ledger(ctx context.Context, call provider.Call, from Source) (*ledger, error) {
-	if err := c.prerequisite(ctx, call); err != nil {
+	c, err := c.checked(ctx, call)
+	if err != nil {
 		return nil, err
 	}
 	j, err := pick(from.Config, from.Journal)
@@ -100,7 +101,7 @@ func (c Client) ledger(ctx context.Context, call provider.Call, from Source) (*l
 			return nil, err
 		}
 	}
-	s, err := c.session(ctx, call, j.Path)
+	s, err := c.session(j.Path)
 	if err != nil {
 		return nil, err
 	}
