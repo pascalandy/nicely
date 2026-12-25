@@ -10,9 +10,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip create"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "split"
@@ -21,9 +19,7 @@ flags = ["-v"]
 class = "command"
 wave = 1
 command = "sevenzip split"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "sfx"
@@ -32,9 +28,7 @@ flags = ["-sfx"]
 class = "command"
 wave = 1
 command = "sevenzip sfx"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "update"
@@ -43,9 +37,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip update"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "delete"
@@ -54,9 +46,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip delete"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "rename"
@@ -65,9 +55,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip rename"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "extract"
@@ -76,9 +64,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip extract"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "extract-flat"
@@ -87,9 +73,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip extract"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "entry"
@@ -98,9 +82,7 @@ flags = ["-so"]
 class = "command"
 wave = 1
 command = "sevenzip entry"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "list"
@@ -109,9 +91,7 @@ flags = ["-slt"]
 class = "command"
 wave = 1
 command = "sevenzip list"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "test"
@@ -120,9 +100,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip test"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "hash"
@@ -131,9 +109,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip hash"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "write-checksums"
@@ -142,9 +118,7 @@ flags = ["-thash"]
 class = "command"
 wave = 1
 command = "sevenzip checksums"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "verify-checksums"
@@ -153,9 +127,7 @@ flags = ["-thash"]
 class = "command"
 wave = 1
 command = "sevenzip verify"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "formats"
@@ -164,9 +136,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip formats"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "benchmark"
@@ -175,9 +145,7 @@ flags = []
 class = "command"
 wave = 1
 command = "sevenzip benchmark"
-status = "blocked"
-owner = "Pascal"
-last_failure = "just distill verify: live binding requires the approved selection, tool, version, and assertions. The verifier refuses the executable name 7z, because it starts with a digit."
+status = "implemented"
 
 [[jobs]]
 id = "show-help"

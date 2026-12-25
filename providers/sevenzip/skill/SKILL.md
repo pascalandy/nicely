@@ -26,6 +26,9 @@ For one gzip, xz, or zstd file, prefer `ncly gzip`, `ncly xz`, or `ncly zstd`.
 - A `.tar.gz`, `.tgz`, or `.tar.xz` holds one tar. Extract it, then extract that tar
 - For a split archive, give the file that ends with `.001`
 - A password never goes in an argument. Write it on the first line of a private file, and pass `--password-file`
+- `tool_warnings: true` means that 7-Zip read everything and still found a fault, such as data after the end. Get the file again if you can
+- `test` proves the content. `list` proves it only for a single compressed stream, such as gz, bz2, or xz
+- 7-Zip shows a line break in a file name as an underscore
 - Only 7z and zip take a password. `--encrypt-names` hides the names too, for 7z only
 - `update` skips a file that is older than its entry. Pass `--replace-older` to take the file from the disk
 - `verify` looks for each file from the folder of the checksum file, so keep them together

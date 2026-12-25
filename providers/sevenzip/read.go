@@ -7,7 +7,7 @@ import (
 )
 
 func list(r request) (answer, error) {
-	l, err := r.client.List(r.Args[0])
+	l, err := r.client.Show(r.Args[0])
 	if err != nil {
 		return answer{}, err
 	}
@@ -30,7 +30,7 @@ func list(r request) (answer, error) {
 	return answer{
 		fields{
 			"archive": r.Args[0], "format": l.Type, "files": n.Files, "folders": n.Folders, "total_bytes": n.Bytes,
-			"encrypted": l.Encrypted(), "volume_count": max(l.Volumes, 1), "entries": entries,
+			"encrypted": l.Encrypted(), "volume_count": max(l.Volumes, 1), "tool_warnings": l.Warnings, "entries": entries,
 		},
 		fields{"Archive": show(r.Args[0]), "Files": n.Files, "Format": l.Type, "Size": r.size(n.Bytes), "Entries": strings.Join(names, "")},
 	}, nil

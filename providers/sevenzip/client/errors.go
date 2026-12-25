@@ -52,18 +52,30 @@ func usage(hint, value string) error {
 func broken(what string) error { return &Error{Code: contract.Runtime, Path: what} }
 
 // failures maps the messages of 7z 26.06, in the order that decides. The first match wins.
-// Each pattern is a line of sources/7z-failures.txt, or of an experiment in intake.toml.
+// Each pattern is a line of sources/7z-failures.txt or of sources/7z-review-runs.txt.
 var failures = []struct {
 	pattern *regexp.Regexp
 	code    contract.Code
 }{
 	{regexp.MustCompile(`(?m)^ERROR: (Wrong password|Data Error in encrypted file\. Wrong password\?) : |Cannot open encrypted archive\. Wrong password\?$`), CodePasswordWrong},
-	{regexp.MustCompile(`(?m)^ERROR: (Dangerous link path was ignored|Cannot create hard link) : `), CodeUnsafeLink},
+	{unsafeEntry, CodeUnsafeLink},
 	{regexp.MustCompile(`(?m)^Duplicate filename on disk:$`), contract.UsageInvalid},
-	{regexp.MustCompile(`(?m)Cannot open the file as (\[[^\]]+\] )?archive$|^(Unexpected end of archive|Is not archive|Headers Error)$|^ERROR: (CRC Failed|Data Error|Unexpected end of data|Unavailable data) : `), CodeInvalidArchive},
+	{regexp.MustCompile(`(?m)Cannot open the file as (\[[^\]]+\] )?archive$|^(Unexpected end of archive|Is not archive|Headers Error)$|^ERROR: (CRC Failed|Data Error|Unexpected end of data|There are some data after the end of the payload data) : `), CodeInvalidArchive},
 	{regexp.MustCompile(`(?m)^(WARNING|ERROR): (Cannot open input file : )?errno=2 : `), CodeFileNotFound},
 	{regexp.MustCompile(`(?m)^(WARNING|ERROR): (Cannot open input file : )?errno=13 : `), CodePermissionDenied},
 }
+
+// unsafeEntry names a link that 7z refuses, or an entry below a link that 7z wrote before.
+var unsafeEntry = regexp.MustCompile(`(?m)^ERROR: (?:Dangerous link path was ignored|Cannot create hard link : errno=\d+ : [^:]+|Cannot open output file : errno=20 : [^:]+) : ([^\n]+?)(?: : [^\n]*)?$`)
+
+// The lines of a check of a checksum file: a file that differs, and a listed file that is gone.
+var (
+	mismatch = regexp.MustCompile(`(?m)^ERROR: CRC Failed : (.+)$`)
+	missing  = regexp.MustCompile(`(?m)^ERROR: Cannot open input file : errno=2 : [^:]+ : (.+)$`)
+)
+
+// warning is the line about an input that 7z skips.
+var warning = regexp.MustCompile(`(?m)^WARNING: errno=(\d+) : `)
 
 // named reads the file that 7z names on the line after its message.
 var named = regexp.MustCompile(`(?m)^(?:WARNING|ERROR): errno=\d+ : [^\n]*\n([^\n]+)$`)

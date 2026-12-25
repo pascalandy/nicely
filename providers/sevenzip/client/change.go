@@ -5,7 +5,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strings"
 )
@@ -30,10 +29,12 @@ type Changed struct {
 	Added         Counts
 }
 
-var warning = regexp.MustCompile(`(?m)^WARNING: errno=(\d+) : `)
-
 // Change edits a private copy, checks the copy, then publishes it. The archive keeps its bytes until then.
 func (c *Client) Change(req ChangeRequest) (Changed, error) {
+	if req.Path == "" {
+		req.Path = req.Archive
+	}
+	was := look(req.Path)
 	before, err := c.List(req.Archive)
 	if err != nil {
 		return Changed{}, err
@@ -45,17 +46,23 @@ func (c *Client) Change(req ChangeRequest) (Changed, error) {
 	if before.Encrypted() && c.password == "" {
 		return Changed{}, fail(CodePasswordRequired, req.Archive)
 	}
+	if c.password != "" && len(req.Inputs) > 0 {
+		if before.clear() {
+			return Changed{}, usage("clear_files", req.Archive)
+		}
+		if before.Type == "zip" && !c.zipPassword() {
+			return Changed{}, usage("zip_password", "--password-file")
+		}
+	}
 	args, want, gone, err := req.plan(before)
 	if err != nil {
 		return Changed{}, err
 	}
 	protected := slices.Clone(req.Inputs)
-	if req.Path == "" {
-		req.Path = req.Archive
-	} else {
+	if req.Path != req.Archive {
 		protected = append(protected, req.Archive)
 	}
-	out, overwrite, err := req.check(protected...)
+	out, overwrite, err := req.check(was, protected...)
 	done := Changed{Written: Written{Output: req.Path, Overwrite: overwrite, Format: before.Type}, Before: len(before.Entries), After: len(want)}
 	if err != nil || req.DryRun {
 		return done, err
@@ -104,6 +111,9 @@ func (c *Client) Change(req ChangeRequest) (Changed, error) {
 // 7z exits 0 when a name matches no entry, so the listing refuses that name here.
 func (req ChangeRequest) plan(before Listing) (args, want []string, gone int, err error) {
 	switch {
+	case slices.ContainsFunc(append([]string{req.From}, req.Delete...), func(name string) bool { return strings.HasPrefix(name, "./") }):
+		// 7z exits 0 and changes nothing for such a name, which tar gives to the files of the current folder.
+		return nil, nil, 0, fail(CodeUnsupportedChange, req.Archive)
 	case len(req.Delete) > 0:
 		picked, err := before.selected(req.Delete)
 		if err != nil {

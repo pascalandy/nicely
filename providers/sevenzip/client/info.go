@@ -1,6 +1,7 @@
 package client
 
 import (
+	"errors"
 	"fmt"
 	"regexp"
 	"slices"
@@ -10,21 +11,23 @@ import (
 
 // Archive checks one archive and counts its content.
 func (c *Client) Archive(path string) (Counts, error) {
-	if err := checkInput(path, false); err != nil {
+	l, err := c.Show(path)
+	if err != nil {
 		return Counts{}, err
 	}
-	return c.Test(path)
+	n, err := c.Test(path)
+	if slices.Contains(streams, l.Type) {
+		n.Bytes = l.Counts().Bytes
+	}
+	return n, err
 }
-
-// mismatch is the line of a file that differs from its checksum.
-var mismatch = regexp.MustCompile(`(?m)^ERROR: CRC Failed : (.+)$`)
 
 // VerifyChecksums reads each file that a checksum file names, from the folder of that checksum file.
 func (c *Client) VerifyChecksums(path string) (Counts, error) {
 	if err := checkInput(path, false); err != nil {
 		return Counts{}, err
 	}
-	r, err := c.run(nil, "t", "-thash", "-spd", "--", path)
+	r, err := c.run(nil, "t", "-thash", "-spd", "--", native(path))
 	if err != nil {
 		return Counts{}, err
 	}
@@ -35,13 +38,15 @@ func (c *Client) VerifyChecksums(path string) (Counts, error) {
 		return Counts{}, fail(CodeFileNotFound, m[1])
 	}
 	if r.exit != 0 {
-		return Counts{}, mapFailure(path, r)
+		err := mapFailure(path, r)
+		var own *Error
+		if errors.As(err, &own) && own.Code == CodeInvalidArchive {
+			err = usage("checksum_file", path)
+		}
+		return Counts{}, err
 	}
 	return summary(r.stdout)
 }
-
-// missing is the line of a listed file that is gone.
-var missing = regexp.MustCompile(`(?m)^ERROR: Cannot open input file : errno=2 : [^:]+ : (.+)$`)
 
 // Hashed is one file with its hash.
 type Hashed struct {

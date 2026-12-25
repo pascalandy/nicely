@@ -358,7 +358,7 @@ other = "Extract the archive, then create a new one. Only a 7z, zip, tar, or wim
 
 ["sevenzip.error.unsafe_link"]
 description = "Error of the code SEVENZIP_UNSAFE_LINK"
-other = "The link {{.Path}} points outside the folder."
+other = "{{.Path}} is a link that leaves the folder, or lies below a link."
 
 ["sevenzip.hint.unsafe_link"]
 description = "Hint of the code SEVENZIP_UNSAFE_LINK"
@@ -447,6 +447,18 @@ other = "End the output with .7z. 7-Zip adds .001 and the next numbers."
 ["sevenzip.hint.volume_size"]
 description = "Hint for an invalid value: volume size"
 other = "Pass a number with an optional unit, such as 100m."
+
+["sevenzip.hint.zip_password"]
+description = "Hint for an invalid value: zip password"
+other = "A zip takes a password of 1 to 99 printable ASCII characters. For any other password, use 7z."
+
+["sevenzip.hint.clear_files"]
+description = "Hint for an invalid value: clear files"
+other = "The archive holds files without a password. Create a new archive with --password-file instead."
+
+["sevenzip.hint.checksum_file"]
+description = "Hint for an invalid value: checksum file"
+other = "Give a checksum file with one hash and one file name per line, and nothing else."
 
 ["sevenzip.hint.algorithm"]
 description = "Hint for an invalid value: algorithm"

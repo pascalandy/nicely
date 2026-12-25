@@ -25,6 +25,8 @@ type Listing struct {
 	Volumes int64
 	// Prefixed is set when the archive starts after other data, as in a self-extracting program.
 	Prefixed bool
+	// Warnings is set when 7z reads the archive and still warns, such as about data after its end.
+	Warnings bool
 	Entries  []Entry
 }
 
@@ -36,8 +38,33 @@ func (c *Client) List(path string) (Listing, error) {
 	return c.list(path)
 }
 
+// streams holds the formats of one compressed stream. Their header proves neither the end of the file nor its size.
+var streams = []string{"gzip", "bzip2", "xz", "lzma", "lzma86", "zstd", "Z"}
+
+type counter int64
+
+func (n *counter) Write(p []byte) (int, error) {
+	*n += counter(len(p))
+	return len(p), nil
+}
+
+// Show lists an archive for an answer. It decodes a compressed stream, so a cut file fails, and its size is the real one.
+func (c *Client) Show(path string) (Listing, error) {
+	l, err := c.List(path)
+	if err != nil || len(l.Entries) != 1 || !slices.Contains(streams, l.Type) {
+		return l, err
+	}
+	var size counter
+	r, err := c.run(&size, "x", "-so", "-spd", noHash, "--", native(path))
+	if err == nil && r.exit != 0 {
+		err = mapFailure(path, r)
+	}
+	l.Entries[0].Size, l.Entries[0].CRC = int64(size), ""
+	return l, err
+}
+
 func (c *Client) list(path string) (Listing, error) {
-	r, err := c.must(path, "l", "-slt", noHash, "-spd", "--", path)
+	r, err := c.must(path, "l", "-slt", noHash, "-spd", "--", native(path))
 	if err != nil {
 		return Listing{}, err
 	}
@@ -95,6 +122,7 @@ func parseListing(text string) (Listing, error) {
 			}
 			fields[key] = value
 		case strings.HasPrefix(line, "Warnings: "), strings.HasPrefix(line, "Archives with Warnings: "):
+			l.Warnings = true
 		default:
 			return Listing{}, broken("7z listing line")
 		}
@@ -106,9 +134,11 @@ func entryOf(fields map[string]string) (Entry, error) {
 	if _, ok := fields["Size"]; !ok {
 		return Entry{}, broken("7z listing entry")
 	}
+	// The first word holds one letter per attribute, such as RD for a folder that refuses writes.
+	attributes, _, _ := strings.Cut(fields["Attributes"], " ")
 	e := Entry{
 		Path: fields["Path"], Modified: fields["Modified"], CRC: fields["CRC"], Encrypted: fields["Encrypted"] == "+",
-		Folder: fields["Folder"] == "+" || strings.HasPrefix(fields["Attributes"], "D"),
+		Folder: fields["Folder"] == "+" || strings.Contains(attributes, "D"),
 	}
 	for _, n := range []struct {
 		key string
@@ -138,6 +168,11 @@ func (l Listing) Counts() Counts {
 		n.Bytes += max(e.Size, 0)
 	}
 	return n
+}
+
+// clear reports whether a file with content is stored without a password.
+func (l Listing) clear() bool {
+	return slices.ContainsFunc(l.Entries, func(e Entry) bool { return !e.Folder && e.Size > 0 && !e.Encrypted })
 }
 
 // Encrypted reports whether an entry needs a password.

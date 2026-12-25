@@ -10,7 +10,7 @@ read = "the banner and the command list"
 
 [[facts]]
 kind = "inference"
-statement = "Homebrew's sevenzip formula names its program 7zz, so brew install sevenzip gives no 7z. The manifest therefore names only the pacman install. Nobody ran this formula in this attempt."
+statement = "Homebrew's sevenzip formula, version 26.06, installs 7z, 7za, 7zr, and 7zz, and its own test runs 7z. The formula was read on 2026-12-25 at https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/sevenzip.rb. Nobody ran it on macOS."
 
 [[facts]]
 kind = "sourced"
@@ -101,8 +101,43 @@ kind = "inference"
 statement = "Access: the tool runs on local files without an account, a key, a download, or a server. No selected job needs the exclusion that the human approved."
 
 [[facts]]
+kind = "sourced"
+statement = "Review patterns: Cannot create hard link, and Cannot open output file with errno=20, mark an entry that would leave the folder through a link. Unexpected end of data and There are some data after the end of the payload data mark a bad compressed stream. Is not archive marks a wrong format. errno=13 marks an unreadable input."
+source = "sources/7z-review-runs.txt"
+revision = "26.06"
+read = "each ERROR and WARNING line"
+
+[[facts]]
+kind = "sourced"
+statement = "Streams: the listing of a cut gzip, bzip2, or xz file exits 0, and the size of a gzip file with two members is the size of the last one. So list, test, and a dry run of extract decode a single stream and count its bytes."
+source = "sources/7z-review-runs.txt"
+revision = "26.06"
+read = "the cut.gz and two.gz runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Links in a path: 7z drops link/.. as text when it opens an archive, but the system follows the link first. The client gives 7z the resolved folder."
+source = "sources/7z-review-runs.txt"
+revision = "26.06"
+read = "the link/../in.7z runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Zip password: 7z refuses a password with a character outside printable ASCII, or with 100 characters, with E_INVALIDARG. The 7z format accepts both."
+source = "sources/7z-review-runs.txt"
+revision = "26.06"
+read = "the zip password runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Keep links: with -snl a tar holds the link itself, even one that points nowhere. Without it 7z stores the content of the target. A folder of live.json holds no link, so this run is the evidence of the effect, and TestFlagsReachTheTool proves the argument."
+source = "sources/7z-review-runs.txt"
+revision = "26.06"
+read = "the -snl runs"
+
+[[facts]]
 kind = "inference"
-statement = "Blocker of the live proof: tools/cmd/distill/live/types.go accepts only an executable name that starts with a letter, and version.go accepts five version probes, which all exit 7 on 7z. The proof needs both rules to accept 7z and the probe i. The rules of the skill forbid this attempt to change a check."
+statement = "Live proof: the program name 7z and the probe i needed a change of the verifier, which a separate pull request made."
 
 [[experiments]]
 command = "7z --version, -version, -V, -v, and version"
@@ -126,4 +161,4 @@ result = "exit 2; stderr: ERROR: Data Error : #0, which the client maps with the
 
 [[experiments]]
 command = "the 102 assertions of live.json, run outside the verifier with the installed 7z 26.06"
-result = "102 passed; this run is no receipt, because just distill verify refuses the program name 7z"
+result = "102 passed on the first candidate; this run is no receipt, because the verifier of that day refused the program name 7z"

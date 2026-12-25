@@ -5,11 +5,14 @@ import (
 	"context"
 	"io"
 	"os"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
@@ -31,6 +34,22 @@ type Client struct {
 	path     string
 	env      []string
 	password string
+}
+
+// zipPassword reports whether 7z can use the password for a zip. It refuses any other one with E_INVALIDARG.
+func (c *Client) zipPassword() bool {
+	return len(c.password) <= 99 && !strings.ContainsFunc(c.password, func(r rune) bool { return r < ' ' || r > '~' })
+}
+
+// native returns a path that 7z reads as the system does. 7z drops "link/.." as text, but the system follows the link first.
+func native(path string) string {
+	dir, name := filepath.Split(path)
+	if slices.Contains(strings.Split(dir, "/"), "..") {
+		if real, err := filepath.EvalSymlinks(dir); err == nil {
+			path = filepath.Join(real, name)
+		}
+	}
+	return platform.FileArg(path)
 }
 
 type result struct {
@@ -131,7 +150,7 @@ func number(re *regexp.Regexp, text []byte, absent int64) int64 {
 
 // Test decodes the whole archive. noHash keeps a checksum file from passing for an archive.
 func (c *Client) Test(path string) (Counts, error) {
-	r, err := c.must(path, "t", noHash, "-spd", "--", path)
+	r, err := c.must(path, "t", noHash, "-spd", "--", native(path))
 	if err != nil {
 		return Counts{}, err
 	}

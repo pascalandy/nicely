@@ -103,7 +103,7 @@ func extract(r request) (answer, error) {
 	}
 	data := fields{
 		"archive": req.Archive, "folder": req.Folder, "format": done.Format, "flat": req.Flat,
-		"files": done.Counts.Files, "folders": done.Counts.Folders, "total_bytes": done.Counts.Bytes,
+		"files": done.Counts.Files, "folders": done.Counts.Folders, "total_bytes": done.Counts.Bytes, "tool_warnings": done.Warnings,
 	}
 	if r.dry() {
 		data["pending_checks"] = provider.PendingWrite(r.Printer, false)
@@ -116,7 +116,7 @@ func entry(r request) (answer, error) {
 	if err != nil {
 		return answer{}, err
 	}
-	data := fields{"archive": r.Args[0], "entry": r.Args[1], "output": w.Output, "format": w.Format, "encrypted": w.Encrypted}
+	data := fields{"archive": r.Args[0], "entry": r.Args[1], "output": w.Output, "format": w.Format, "encrypted": w.Encrypted, "tool_warnings": w.Counts.Warnings}
 	if r.dry() {
 		data["overwrite"], data["pending_checks"] = w.Overwrite, provider.PendingWrite(r.Printer, w.Overwrite)
 	} else {

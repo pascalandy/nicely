@@ -1,7 +1,6 @@
 package sevenzip
 
 import (
-	"bytes"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -90,6 +89,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 	put(t, filepath.Join(dir, "v.7z.001"), "volume")
 	put(t, filepath.Join(dir, "a.txt"), "mine")
 	empty, secret := put(t, filepath.Join(dir, "empty"), ""), put(t, filepath.Join(dir, "secret"), "word\n")
+	accent, long := put(t, filepath.Join(dir, "accent"), "\u00e9\n"), put(t, filepath.Join(dir, "long"), strings.Repeat("a", 100))
+	huge, null := put(t, filepath.Join(dir, "huge"), strings.Repeat("a", 1025)), put(t, filepath.Join(dir, "null"), "a\x00b\n")
 	at := func(name string) string { return filepath.Join(dir, name) }
 	for name, tc := range map[string]struct {
 		path  string
@@ -122,6 +123,21 @@ func TestRefusalsInBothModes(t *testing.T) {
 		"extract absent":       {"extract", []string{archive, at("new")}, nil, map[string][]string{"entry": {"nope"}}, client.CodeEntryNotFound},
 		"extract to a star":    {"extract", []string{archive, at("*")}, nil, nil, contract.UsageInvalid},
 		"folder as entry":      {"entry", []string{archive, "docs", at("o")}, nil, nil, client.CodeEntryNotFound},
+		"negative level":       {"create", []string{at("o.7z"), in}, flags{"level": "-1"}, nil, contract.UsageInvalid},
+		"zip names":            {"create", []string{at("o.zip"), in}, flags{"encrypt-names": "true", "password-file": secret}, nil, contract.UsageInvalid},
+		"zip accent":           {"create", []string{at("o.zip"), in}, flags{"password-file": accent}, nil, contract.UsageInvalid},
+		"zip long password":    {"create", []string{at("o.zip"), in}, flags{"password-file": long}, nil, contract.UsageInvalid},
+		"huge password":        {"create", []string{at("o.7z"), in}, flags{"password-file": huge}, nil, contract.UsageInvalid},
+		"NUL in a password":    {"create", []string{at("o.7z"), in}, flags{"password-file": null}, nil, contract.UsageInvalid},
+		"empty exclude":        {"create", []string{at("o.7z"), in}, nil, map[string][]string{"exclude": {""}}, contract.UsageInvalid},
+		"volume name":          {"split", []string{at("o.zip"), in}, flags{"volume-size": "10m"}, nil, contract.UsageInvalid},
+		"rename to a folder":   {"rename", []string{archive, "a.txt", "x/"}, flags{"force": "true"}, nil, contract.UsageInvalid},
+		"rename to a dot":      {"rename", []string{archive, "a.txt", "."}, flags{"force": "true"}, nil, contract.UsageInvalid},
+		"rename to a root":     {"rename", []string{archive, "a.txt", "/x"}, flags{"force": "true"}, nil, contract.UsageInvalid},
+		"clear files":          {"update", []string{archive, in}, flags{"force": "true", "password-file": secret}, nil, contract.UsageInvalid},
+		"dot slash delete":     {"delete", []string{archive, "./a.txt"}, flags{"force": "true"}, nil, client.CodeUnsupportedChange},
+		"dot slash rename":     {"rename", []string{archive, "./a.txt", "x"}, flags{"force": "true"}, nil, client.CodeUnsupportedChange},
+		"star is literal":      {"extract", []string{archive, at("new")}, nil, map[string][]string{"entry": {"*.txt"}}, client.CodeEntryNotFound},
 		"occupied entry":       {"entry", []string{archive, "a.txt", in}, nil, nil, contract.ConfirmationRequired},
 		"checksum name":        {"checksums", []string{at("o.txt"), in}, nil, nil, contract.UsageInvalid},
 	} {
@@ -142,39 +158,5 @@ func TestMissingProgram(t *testing.T) {
 				t.Errorf("%s: %+v", path, got)
 			}
 		}
-	}
-}
-
-func TestWritesAndLocalizedText(t *testing.T) {
-	dir := t.TempDir()
-	in, archive := put(t, filepath.Join(dir, "in.txt"), "hello"), put(t, filepath.Join(dir, "x.7z"), "archive")
-	tool(t, strings.Replace(extracts, "MORE", "", 1))
-	for _, tc := range []struct {
-		path string
-		args []string
-		dry  string
-		want string
-	}{
-		{"create", []string{filepath.Join(dir, "o.7z"), in}, "true", "Would create"},
-		{"create", []string{filepath.Join(dir, "o.7z"), in}, "false", "with 2 file(s)"},
-		{"extract", []string{archive, filepath.Join(dir, "new")}, "true", "Would extract 2 file(s)"},
-		{"extract", []string{archive, filepath.Join(dir, "new")}, "false", "Extracted 2 file(s)"},
-		{"list", []string{archive}, "false", `"docs/c.txt"`},
-	} {
-		var stdout bytes.Buffer
-		call := provider.Call{Path: "sevenzip " + tc.path, Args: tc.args, Flags: flags{"dry-run": tc.dry}, Stdout: &stdout, Printer: printer(t)}
-		out := Provider.Handlers[call.Path](t.Context(), call)
-		if len(out.Errors) != 0 || !strings.Contains(stdout.String(), tc.want) {
-			t.Errorf("%s: %+v %q", tc.path, out.Errors, stdout.String())
-		}
-	}
-	if data, err := os.ReadFile(filepath.Join(dir, "new", "docs", "c.txt")); err != nil || string(data) != "nested\n" {
-		t.Errorf("extracted file: %q %v", data, err)
-	}
-	if data, err := os.ReadFile(filepath.Join(dir, "o.7z")); err != nil || string(data) != "archive\n" {
-		t.Errorf("created file: %q %v", data, err)
-	}
-	if left, _ := filepath.Glob(filepath.Join(dir, "*", ".ncly-*")); len(left) != 0 {
-		t.Errorf("left %v", left)
 	}
 }

@@ -3,11 +3,10 @@ contract_version = 1
 domain = "sevenzip"
 
 # 7z has no version flag that exits 0. The command i prints the version and exits 0.
-# Homebrew names its program 7zz, so no brew command installs 7z.
 [programs.7z]
 version = "26.06"
 probe = ["i"]
-install = { pacman = ["sudo", "pacman", "-S", "7zip"] }
+install = { brew = ["brew", "install", "sevenzip"], pacman = ["sudo", "pacman", "-S", "7zip"] }
 
 [[errors]]
 code = "SEVENZIP_FILE_NOT_FOUND"
@@ -22,7 +21,7 @@ commands = ["sevenzip create", "sevenzip split", "sevenzip sfx", "sevenzip updat
 [[errors]]
 code = "SEVENZIP_INVALID_ARCHIVE"
 exit = 2
-commands = ["sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test", "sevenzip verify"]
+commands = ["sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test"]
 
 [[errors]]
 code = "SEVENZIP_PASSWORD_REQUIRED"
@@ -385,20 +384,21 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["archive", "folder", "format", "flat", "files", "folders", "total_bytes"]
+required = ["archive", "folder", "format", "flat", "files", "folders", "total_bytes", "tool_warnings"]
 
 [commands.result.schema.properties]
 archive = { type = "string" }
 folder = { type = "string" }
 format = { type = "string" }
 flat = { type = "boolean" }
+tool_warnings = { type = "boolean" }
 files = { type = "integer", minimum = 0 }
 folders = { type = "integer", minimum = 0 }
 total_bytes = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "archive", "folder", "format", "flat", "files", "folders", "total_bytes", "pending_checks"]
+required = ["dry_run", "archive", "folder", "format", "flat", "files", "folders", "total_bytes", "pending_checks", "tool_warnings"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -406,6 +406,7 @@ archive = { type = "string" }
 folder = { type = "string" }
 format = { type = "string" }
 flat = { type = "boolean" }
+tool_warnings = { type = "boolean" }
 files = { type = "integer", minimum = 0 }
 folders = { type = "integer", minimum = 0 }
 total_bytes = { type = "integer", minimum = 0 }
@@ -430,7 +431,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["archive", "entry", "output", "format", "encrypted", "bytes_written"]
+required = ["archive", "entry", "output", "format", "encrypted", "bytes_written", "tool_warnings"]
 
 [commands.result.schema.properties]
 archive = { type = "string" }
@@ -438,11 +439,12 @@ entry = { type = "string" }
 output = { type = "string" }
 format = { type = "string" }
 encrypted = { type = "boolean" }
+tool_warnings = { type = "boolean" }
 bytes_written = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "archive", "entry", "output", "format", "encrypted", "overwrite", "pending_checks"]
+required = ["dry_run", "archive", "entry", "output", "format", "encrypted", "overwrite", "pending_checks", "tool_warnings"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -451,6 +453,7 @@ entry = { type = "string" }
 output = { type = "string" }
 format = { type = "string" }
 encrypted = { type = "boolean" }
+tool_warnings = { type = "boolean" }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -469,7 +472,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["archive", "format", "files", "folders", "total_bytes", "encrypted", "volume_count", "entries"]
+required = ["archive", "format", "files", "folders", "total_bytes", "encrypted", "volume_count", "entries", "tool_warnings"]
 
 [commands.result.schema.properties]
 archive = { type = "string" }
@@ -478,6 +481,7 @@ files = { type = "integer", minimum = 0 }
 folders = { type = "integer", minimum = 0 }
 total_bytes = { type = "integer", minimum = 0 }
 encrypted = { type = "boolean" }
+tool_warnings = { type = "boolean" }
 volume_count = { type = "integer", minimum = 0 }
 entries = { type = "array", items = { type = "object", required = ["path", "folder", "encrypted"], properties = { path = { type = "string" }, folder = { type = "boolean" }, encrypted = { type = "boolean" }, size = { type = "integer", minimum = 0 }, packed = { type = "integer", minimum = 0 }, modified = { type = "string" }, crc = { type = "string" } } } }
 

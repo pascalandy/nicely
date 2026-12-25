@@ -1,0 +1,195 @@
+# Runs of 7-Zip 26.06 in a throwaway folder, made for the corrections after the first review. Empty lines and banners are left out.
+
+$ 7z x -y -oa hard.tar
+1 file, 10240 bytes (10 KiB)
+Extracting archive: hard.tar
+--
+Path = hard.tar
+Type = tar
+Physical Size = 10240
+Headers Size = 10240
+Code Page = UTF-8
+Characteristics = POSIX ASCII
+ERROR: Cannot create hard link : errno=2 : No such file or directory : a/h : /tmp/src/a/etc/hostname
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z x -y -ob below.tar
+1 file, 10240 bytes (10 KiB)
+Extracting archive: below.tar
+--
+Path = below.tar
+Type = tar
+Physical Size = 10240
+Headers Size = 10240
+Code Page = UTF-8
+Characteristics = POSIX ASCII
+ERROR: Cannot open output file : errno=20 : Not a directory : b/l/pwn
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z l -ba -slt cut.gz
+Path = n
+Size = 3901809736
+Packed Size = 3000
+Modified = 2026-12-25 18:51:40
+Host OS = Unix
+CRC = 6A243112
+exit 0
+
+$ 7z t cut.gz
+1 file, 3000 bytes (3 KiB)
+Testing archive: cut.gz
+--
+Path = cut.gz
+Type = gzip
+Headers Size = 12
+ERROR: Unexpected end of data : n
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z l -ba -slt two.gz
+Path = n
+Size = 3
+Packed Size = 6509
+Modified = 2026-12-25 18:51:40
+Host OS = Unix
+CRC = ED6F7A7A
+exit 0
+
+$ 7z t junk.gz
+1 file, 6489 bytes (7 KiB)
+Testing archive: junk.gz
+--
+Path = junk.gz
+Type = gzip
+Headers Size = 12
+ERROR: There are some data after the end of the payload data : n
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z t -tzip n
+1 file, 13893 bytes (14 KiB)
+Testing archive: n
+ERROR: n
+n
+Open ERROR: Cannot open the file as [zip] archive
+ERRORS:
+Is not archive
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ 7z a u.7z f
+1 file, 3 bytes (1 KiB)
+Creating archive: u.7z
+Add new data to archive: 1 file, 3 bytes (1 KiB)
+WARNING: errno=13 : Permission denied
+f
+Files read from disk: 0
+Archive size: 59 bytes (1 KiB)
+WARNINGS for files:
+f : errno=13 : Permission denied
+----------------
+WARNING: Cannot open 1 file
+exit 1
+
+$ ls link/../in.7z
+link/../in.7z
+exit 0
+
+$ 7z l link/../in.7z
+1 file, 1313 bytes (2 KiB)
+Listing archive: link/../in.7z
+ERROR: link/../in.7z : opening : errno=2 : No such file or directory
+Errors: 1
+System ERROR:
+errno=2 : No such file or directory
+exit 2
+
+$ 7z t link/../in.7z
+1 file, 1313 bytes (2 KiB)
+Testing archive: link/../in.7z
+ERROR: link/../in.7z
+Cannot open the file as archive
+errno=2 : No such file or directory
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ printf '%s\n' 'é' | 7z a -tzip -mem=AES256 -p out.zip n
+1 file, 13893 bytes (14 KiB)
+Creating archive: out.zip
+Add new data to archive: 1 file, 13893 bytes (14 KiB)
+Enter password:
+System ERROR:
+E_INVALIDARG : One or more arguments are invalid
+exit 2
+
+$ printf '%s\n' 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' | 7z a -tzip -mem=AES256 -p out.zip n
+1 file, 13893 bytes (14 KiB)
+Creating archive: out.zip
+Add new data to archive: 1 file, 13893 bytes (14 KiB)
+Enter password:
+System ERROR:
+E_INVALIDARG : One or more arguments are invalid
+exit 2
+
+$ printf '%s\n' 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' | 7z a -tzip -mem=AES256 -p out.zip n
+1 file, 13893 bytes (14 KiB)
+Creating archive: out.zip
+Add new data to archive: 1 file, 13893 bytes (14 KiB)
+Enter password:
+Files read from disk: 1
+Archive size: 3736 bytes (4 KiB)
+Everything is Ok
+exit 0
+
+$ printf '%s\n' 'é' | 7z a -t7z  -p out.7z n
+1 file, 13893 bytes (14 KiB)
+Creating archive: out.7z
+Add new data to archive: 1 file, 13893 bytes (14 KiB)
+Enter password:
+Files read from disk: 1
+Archive size: 1338 bytes (2 KiB)
+Everything is Ok
+exit 0
+
+$ 7z a -ttar -snl k.tar gone good
+2 files, 0 bytes
+Creating archive: k.tar
+Add new data to archive: 2 files, 8 bytes (1 KiB)
+Files read from disk: 2
+Archive size: 2048 bytes (2 KiB)
+Everything is Ok
+exit 0
+
+$ tar tvf k.tar
+lrwxrwxrwx 0/0               0 2026-12-25 18:51 gone -> nowhere
+lrwxrwxrwx 0/0               0 2026-12-25 18:51 good -> n
+exit 0
+
+$ 7z a -ttar d.tar good
+1 file, 13893 bytes (14 KiB)
+Creating archive: d.tar
+Add new data to archive: 1 file, 13893 bytes (14 KiB)
+Files read from disk: 1
+Archive size: 15872 bytes (16 KiB)
+Everything is Ok
+exit 0
+
+$ tar tvf d.tar
+-rw-r--r-- 0/0           13893 2026-12-25 18:51 good
+exit 0

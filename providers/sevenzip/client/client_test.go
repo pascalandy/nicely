@@ -71,6 +71,10 @@ func TestListingRefusesDrift(t *testing.T) {
 	if err != nil || len(l.Entries) != 1 || l.Entries[0].Path != "a_Path = b" || l.Entries[0].Packed != -1 || !l.Encrypted() {
 		t.Errorf("%+v %v", l, err)
 	}
+	l, err = parseListing(head + "Path = a\nSize = 0\nAttributes = RD dr-x------\n\nPath = D\nSize = 0\nAttributes = RA -r--------\n\n")
+	if err != nil || !l.Entries[0].Folder || l.Entries[1].Folder {
+		t.Errorf("a folder that refuses writes: %+v %v", l, err)
+	}
 	for _, body := range []string{"Path = a\n\n", "Path = a\nSize = x\n\n", "Path = a\nSize = 1\nnoise\n\n"} {
 		if _, err := parseListing(head + body); code(err) != contract.Runtime {
 			t.Errorf("%q gave %v", body, err)
@@ -95,7 +99,7 @@ func TestStagedRefusesALinkThatLeaves(t *testing.T) {
 		if err := errors.Join(os.Mkdir(stage+"/d", 0o700), os.Symlink(to, stage+"/d/l")); err != nil {
 			t.Fatal(err)
 		}
-		if _, _, err := staged(stage, false); (err == nil) != safe {
+		if _, err := staged(stage, false); (err == nil) != safe {
 			t.Errorf("%s: %v", to, err)
 		}
 	}
@@ -106,8 +110,8 @@ func TestInFolderTakesBackAPartialWrite(t *testing.T) {
 	if err := os.WriteFile(folder+"/b", []byte("mine"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	err := inFolder(folder, func(stage string) ([]string, error) {
-		return []string{"a", "b"}, errors.Join(os.WriteFile(stage+"/a", nil, 0o600), os.WriteFile(stage+"/b", nil, 0o600))
+	err := inFolder(folder, func(stage string) (content, error) {
+		return content{names: []string{"a", "b"}}, errors.Join(os.WriteFile(stage+"/a", nil, 0o600), os.WriteFile(stage+"/b", nil, 0o600))
 	})
 	entries, _ := os.ReadDir(folder)
 	if code(err) != CodeOutputExists || len(entries) != 1 {
@@ -120,8 +124,8 @@ func TestExistingLinkCannotMoveAWrite(t *testing.T) {
 	if err := os.Symlink(outside, folder+"/d"); err != nil {
 		t.Fatal(err)
 	}
-	err := inFolder(folder, func(stage string) ([]string, error) {
-		return []string{"d", "d/x"}, errors.Join(os.Mkdir(stage+"/d", 0o700), os.WriteFile(stage+"/d/x", nil, 0o600))
+	err := inFolder(folder, func(stage string) (content, error) {
+		return content{names: []string{"d", "d/x"}}, errors.Join(os.Mkdir(stage+"/d", 0o700), os.WriteFile(stage+"/d/x", nil, 0o600))
 	})
 	if entries, _ := os.ReadDir(outside); err == nil || len(entries) != 0 {
 		t.Errorf("%v wrote %v", err, entries)
@@ -136,5 +140,17 @@ func TestStoredName(t *testing.T) {
 	}
 	if strings.Contains((ChangeRequest{}).rules(), "q0") {
 		t.Error("an update without --sync deletes")
+	}
+}
+
+func TestUnsafeEntryNamesTheEntry(t *testing.T) {
+	for line, want := range map[string]string{
+		"ERROR: Dangerous link path was ignored : l : ..":                                          "l",
+		"ERROR: Cannot create hard link : errno=2 : No such file or directory : s/h : /etc/passwd": "s/h",
+		"ERROR: Cannot open output file : errno=20 : Not a directory : s/l/pwn":                    "s/l/pwn",
+	} {
+		if m := unsafeEntry.FindStringSubmatch("x\n" + line + "\n"); m == nil || m[1] != want {
+			t.Errorf("%s: %q", line, m)
+		}
 	}
 }

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -66,8 +67,34 @@ func checkInputs(paths []string, links bool) error {
 	return nil
 }
 
-func (t Target) check(protected ...string) (platform.FileOutput, bool, error) {
-	out := platform.FileOutput{Path: t.Path, Replace: t.Force}
+// destination is an output, with the file that the caller allowed to replace, if any.
+type destination struct {
+	platform.FileOutput
+	force bool
+	was   fs.FileInfo
+}
+
+// look returns the state of a file before the work, and nil without a file.
+func look(path string) fs.FileInfo {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return nil
+	}
+	return info
+}
+
+// unchanged reports whether the output is still the one that look saw.
+func (d destination) unchanged() bool {
+	if d.was == nil {
+		return true
+	}
+	now := look(d.Path)
+	return now != nil && os.SameFile(d.was, now) && d.was.Mode() == now.Mode() && d.was.Size() == now.Size() && d.was.ModTime().Equal(now.ModTime())
+}
+
+// check refuses an output before the work. A file that another program makes later is not the one that --force allows.
+func (t Target) check(was fs.FileInfo, protected ...string) (destination, bool, error) {
+	out := destination{platform.FileOutput{Path: t.Path, Replace: t.Force}, t.Force, was}
 	for _, path := range protected {
 		if err := platform.CheckDistinctPaths(path, t.Path); err != nil {
 			return out, false, outputError(t.Path, err)
@@ -76,14 +103,15 @@ func (t Target) check(protected ...string) (platform.FileOutput, bool, error) {
 	if err := out.Check(); err != nil {
 		return out, false, outputError(t.Path, err)
 	}
-	_, err := os.Lstat(t.Path)
-	return out, err == nil, nil
+	out.Replace = was != nil
+	return out, was != nil, nil
 }
 
 // publish runs produce on a private file, then publishes the bytes that produce checked.
-func publish(out platform.FileOutput, produce func(stage string) error) (int64, error) {
+func publish(out destination, produce func(stage string) error) (int64, error) {
 	var want []byte
 	n, err := out.Publish(func(stage string) error {
+		stage = native(stage)
 		if err := produce(stage); err != nil {
 			// The private file is gone when the user reads the error, so the error names the output.
 			var own *Error
@@ -104,8 +132,15 @@ func publish(out platform.FileOutput, produce func(stage string) error) (int64, 
 		if err == nil && !bytes.Equal(got, want) {
 			err = broken("copy of the output")
 		}
+		// This is the last step before the replacement, so another program has the least time to write between them.
+		if err == nil && !out.unchanged() {
+			err = platform.ErrOutputChanged
+		}
 		return err
 	})
+	if out.force && errors.Is(err, fs.ErrExist) {
+		err = platform.ErrOutputChanged
+	}
 	if err != nil {
 		return 0, outputError(out.Path, err)
 	}
@@ -157,6 +192,8 @@ func (c *Client) prepare(req *CreateRequest) error {
 		return usage("level", fmt.Sprint(req.Level))
 	case c.password != "" && req.Format != "7z" && req.Format != "zip":
 		return usage("encrypt", req.Format)
+	case req.Format == "zip" && !c.zipPassword():
+		return usage("zip_password", "--password-file")
 	case req.EncryptNames && (c.password == "" || req.Format != "7z"):
 		return usage("encrypt_names", req.Format)
 	case single && (len(req.Inputs) != 1 || isFolder(req.Inputs[0])):
@@ -175,7 +212,7 @@ func (c *Client) Create(req CreateRequest) (Written, error) {
 	if err := c.prepare(&req); err != nil {
 		return Written{}, err
 	}
-	out, overwrite, err := req.check(req.Inputs...)
+	out, overwrite, err := req.check(look(req.Path), req.Inputs...)
 	w := Written{Output: req.Path, Overwrite: overwrite, Format: req.Format}
 	if err != nil || req.DryRun {
 		return w, err
@@ -234,12 +271,13 @@ func (c *Client) WriteChecksums(t Target, inputs []string) (Written, error) {
 	if err := checkInputs(inputs, false); err != nil {
 		return Written{}, err
 	}
-	out, overwrite, err := t.check(inputs...)
+	out, overwrite, err := t.check(look(t.Path), inputs...)
 	w := Written{Output: t.Path, Overwrite: overwrite, Format: filepath.Ext(t.Path)[1:]}
 	if err != nil || t.DryRun {
 		return w, err
 	}
-	line := regexp.MustCompile(fmt.Sprintf(`(?m)^[0-9A-Fa-f]{%d}  .+$`, digits))
+	// A backslash before the hash says that the name holds an escape, such as \n for a line break.
+	line := regexp.MustCompile(fmt.Sprintf(`(?m)^\\?[0-9A-Fa-f]{%d}  .+$`, digits))
 	w.Bytes, err = publish(out, func(stage string) error {
 		args := []string{"a", "-sae", "-spd", "-thash", without(stage), stage, "--"}
 		r, err := c.must(t.Path, append(args, inputs...)...)

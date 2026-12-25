@@ -10,6 +10,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 // ExtractRequest describes an extraction. Flat drops the folders of the archive.
@@ -21,8 +23,9 @@ type ExtractRequest struct {
 
 // Extracted says what an extraction wrote, or would write in a dry run.
 type Extracted struct {
-	Counts Counts
-	Format string
+	Counts   Counts
+	Format   string
+	Warnings bool
 }
 
 // Extract writes into a private folder first, and publishes only new files. It never replaces a file.
@@ -31,7 +34,11 @@ func (c *Client) Extract(req ExtractRequest) (Extracted, error) {
 	if req.Folder == "" || strings.Contains(req.Folder, "*") {
 		return Extracted{}, usage("folder", req.Folder)
 	}
-	l, err := c.List(req.Archive)
+	read := c.List
+	if req.DryRun {
+		read = c.Show // The run decodes the content, so a dry run of a cut stream must fail too.
+	}
+	l, err := read(req.Archive)
 	if err != nil {
 		return Extracted{}, err
 	}
@@ -39,7 +46,7 @@ func (c *Client) Extract(req ExtractRequest) (Extracted, error) {
 	if err != nil {
 		return Extracted{}, err
 	}
-	done := Extracted{Counts: Listing{Entries: picked}.Counts(), Format: l.Type}
+	done := Extracted{Counts: Listing{Entries: picked}.Counts(), Format: l.Type, Warnings: l.Warnings}
 	files := done.Counts.Files
 	if req.Flat {
 		done.Counts.Folders = 0
@@ -72,24 +79,34 @@ func (c *Client) Extract(req ExtractRequest) (Extracted, error) {
 	if req.DryRun {
 		return done, nil
 	}
-	err = inFolder(req.Folder, func(stage string) ([]string, error) {
+	err = inFolder(req.Folder, func(stage string) (content, error) {
+		if strings.Contains(stage, "*") {
+			return content{}, usage("folder", req.Folder)
+		}
 		verb := "x"
 		if req.Flat {
 			verb = "e"
 		}
 		// -aou renames the second of two entries with one name, so no content is lost.
-		args := append([]string{verb, "-spd", "-aou", noHash, "-o" + stage, "--", req.Archive}, req.Entries...)
-		if _, err := c.must(req.Archive, args...); err != nil {
-			return nil, err
+		args := append([]string{verb, "-spd", "-aou", noHash, "-o" + stage, "--", native(req.Archive)}, req.Entries...)
+		if r, err := c.must(req.Archive, args...); err != nil {
+			var own *Error
+			if m := unsafeEntry.FindStringSubmatch(r.stderr); m != nil && errors.As(err, &own) && own.Code == CodeUnsafeLink {
+				own.Path = strings.TrimPrefix(m[1], stage+"/")
+			}
+			return content{}, err
 		}
-		names, wrote, err := staged(stage, req.Flat)
+		got, err := staged(stage, req.Flat)
 		if err != nil {
-			return nil, err
+			return content{}, err
 		}
-		if slices.Contains([]string{"7z", "zip", "tar", "wim"}, l.Type) && wrote != files || files > 0 && wrote == 0 {
-			return nil, broken("number of extracted files")
+		if slices.Contains([]string{"7z", "zip", "tar", "wim"}, l.Type) && got.files != files || files > 0 && got.files == 0 {
+			return content{}, broken("number of extracted files")
 		}
-		return names, nil
+		if slices.Contains(streams, l.Type) {
+			done.Counts.Bytes = got.bytes
+		}
+		return got, nil
 	})
 	return done, err
 }
@@ -102,10 +119,19 @@ func parentOf(folder string) string {
 	return dir
 }
 
-// staged lists the private folder, parents first, and refuses a link that leaves it.
+// content is what a call wrote into its private folder. The names come parents first.
+type content struct {
+	names   []string
+	folders map[string]fs.FileInfo
+	files   int64
+	bytes   int64
+}
+
+// staged lists the private folder, and refuses a link that leaves it.
 // 7z refuses most of these links, and moves an absolute one below the private folder, where it would point nowhere later.
-func staged(stage string, flat bool) (names []string, files int64, err error) {
-	err = fs.WalkDir(os.DirFS(stage), ".", func(rel string, d fs.DirEntry, err error) error {
+func staged(stage string, flat bool) (content, error) {
+	got := content{folders: unlock(stage)}
+	err := fs.WalkDir(os.DirFS(stage), ".", func(rel string, d fs.DirEntry, err error) error {
 		if err != nil || rel == "." {
 			return err
 		}
@@ -127,20 +153,25 @@ func staged(stage string, flat bool) (names []string, files int64, err error) {
 			if rest != ".." && slices.Contains(strings.Split(rest, "/"), "..") || filepath.IsAbs(to) || !filepath.IsLocal(path.Join(path.Dir(rel), to)) {
 				return fail(CodeUnsafeLink, rel)
 			}
-			files++
+			got.files++
 		case 0:
-			files++
+			info, err := d.Info()
+			if err != nil {
+				return err
+			}
+			got.files++
+			got.bytes += info.Size()
 		default:
 			return fail(CodeUnsafeLink, rel)
 		}
-		names = append(names, rel)
+		got.names = append(got.names, rel)
 		return nil
 	})
 	var own *Error
 	if err != nil && !errors.As(err, &own) {
 		err = broken(err.Error())
 	}
-	return names, files, err
+	return got, err
 }
 
 // Entry writes one file of an archive to a new file.
@@ -163,8 +194,8 @@ func (c *Client) Entry(archive, name string, t Target) (Written, error) {
 	case found[0].Size == 0:
 		return Written{}, fail(CodeEmptyOutput, name)
 	}
-	out, overwrite, err := t.check(archive)
-	w := Written{Output: t.Path, Overwrite: overwrite, Format: l.Type, Encrypted: found[0].Encrypted}
+	out, overwrite, err := t.check(look(t.Path), archive)
+	w := Written{Output: t.Path, Overwrite: overwrite, Format: l.Type, Encrypted: found[0].Encrypted, Counts: Counts{Warnings: l.Warnings}}
 	if err != nil || t.DryRun {
 		return w, err
 	}
@@ -173,7 +204,7 @@ func (c *Client) Entry(archive, name string, t Target) (Written, error) {
 		if err != nil {
 			return broken(err.Error())
 		}
-		r, err := c.run(f, "x", "-so", "-spd", noHash, "--", archive, name)
+		r, err := c.run(f, "x", "-so", "-spd", noHash, "--", native(archive), name)
 		info, statErr := f.Stat()
 		if closeErr := f.Close(); statErr == nil {
 			statErr = closeErr
@@ -234,30 +265,35 @@ func (c *Client) Split(req SplitRequest) (Written, []string, error) {
 		return w, nil, nil
 	}
 	var volumes []string
-	err = inFolder(dir, func(stage string) ([]string, error) {
+	err = inFolder(dir, func(stage string) (content, error) {
 		first := stage + "/" + name
 		args := append(c.createArgs(req.CreateRequest), "-v"+req.VolumeSize, "-xr!"+filepath.Base(stage), first, "--")
 		r, err := c.must(req.Path, append(args, req.Inputs...)...)
 		if err != nil {
-			return nil, err
+			return content{}, err
 		}
-		names, _, err := staged(stage, false)
+		got, err := staged(stage, false)
 		if err != nil {
-			return nil, err
+			return content{}, err
 		}
-		for i, volume := range names {
-			info, err := os.Stat(stage + "/" + volume)
-			if err != nil || volume != fmt.Sprintf("%s.%03d", name, i+1) {
-				return nil, broken("names of the volumes")
+		// The names go by number: as text, .1000 comes before .101.
+		for i := range got.names {
+			volume := fmt.Sprintf("%s.%03d", name, i+1)
+			if !slices.Contains(got.names, volume) {
+				return content{}, broken("names of the volumes")
 			}
-			w.Bytes += info.Size()
 			volumes = append(volumes, filepath.Join(dir, volume))
 		}
 		if len(volumes) == 0 {
-			return nil, broken("names of the volumes")
+			return content{}, broken("names of the volumes")
 		}
+		w.Bytes = got.bytes
 		w.Counts, w.Encrypted, err = c.compare(first+".001", r, req.CreateRequest)
-		return names, err
+		var own *Error
+		if errors.As(err, &own) && own.Code != contract.UsageInvalid {
+			own.Path = req.Path // The private folder is gone when the user reads the error.
+		}
+		return got, err
 	})
 	return w, volumes, err
 }
