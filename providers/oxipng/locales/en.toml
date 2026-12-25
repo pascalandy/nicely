@@ -1,0 +1,253 @@
+# English catalog for ncly oxipng.
+
+["oxipng.summary"]
+description = "Summary of the oxipng provider"
+other = "Make PNG images smaller without a change to their pixels"
+
+["oxipng.command.optimize"]
+description = "Summary of oxipng optimize"
+other = "Write a smaller copy of one PNG image"
+
+["oxipng.command.replace"]
+description = "Summary of oxipng replace"
+other = "Replace PNG images with smaller versions of themselves"
+
+["oxipng.command.export"]
+description = "Summary of oxipng export"
+other = "Write smaller copies of many PNG images into one folder"
+
+["oxipng.command.estimate"]
+description = "Summary of oxipng estimate"
+other = "Show how many bytes PNG images would lose, and write nothing"
+
+["oxipng.arg.input"]
+description = "Summary of the input argument"
+other = "The PNG image to read"
+
+["oxipng.arg.output"]
+description = "Summary of the output argument"
+other = "The path of the smaller copy"
+
+["oxipng.arg.inputs"]
+description = "Summary of the input arguments of a batch"
+other = "PNG images, or folders with --recursive"
+
+["oxipng.flag.level"]
+description = "Summary of --level"
+other = "Effort from 0, the fastest, to 6, usually the smallest"
+
+["oxipng.flag.strip"]
+description = "Summary of --strip"
+other = "Remove metadata: safe, all, or chunk names such as tEXt,eXIf. all also removes an animation"
+
+["oxipng.flag.keep"]
+description = "Summary of --keep"
+other = "Remove all metadata but these chunk names. display adds the ones that change how the image looks"
+
+["oxipng.flag.alpha"]
+description = "Summary of --alpha"
+other = "Change the hidden colors of fully transparent pixels when that helps"
+
+["oxipng.flag.scale16"]
+description = "Summary of --scale16"
+other = "Reduce 16 bits per channel to 8, which loses precision"
+
+["oxipng.flag.interlace"]
+description = "Summary of --interlace"
+other = "Turn Adam7 interlacing on or off, or keep it. Without this flag, it is removed"
+
+["oxipng.flag.fix"]
+description = "Summary of --fix"
+other = "Accept wrong chunk checksums, and write correct ones"
+
+["oxipng.flag.zopfli"]
+description = "Summary of --zopfli"
+other = "Use the much slower Zopfli compressor"
+
+["oxipng.flag.iterations"]
+description = "Summary of --iterations"
+other = "Zopfli iterations, from 1 to 1000. Needs --zopfli"
+
+["oxipng.flag.max-raw-size"]
+description = "Summary of --max-raw-size"
+other = "Refuse an image whose file or decoded pixels pass this size"
+
+["oxipng.flag.recursive"]
+description = "Summary of --recursive"
+other = "Read every .png and .apng file of the folders, without following links"
+
+["oxipng.flag.output-dir"]
+description = "Summary of --output-dir"
+other = "The existing folder that takes the copies"
+
+["oxipng.flag.suffix"]
+description = "Summary of --suffix"
+other = "Text to add to each name before its extension"
+
+["oxipng.flag.force"]
+description = "Summary of --force"
+other = "Replace existing files without a question"
+
+["oxipng.text.done"]
+description = "One written file"
+other = "{{.Output}}: {{.Before}} to {{.After}}"
+
+["oxipng.text.plan"]
+description = "One planned file"
+other = "Would write {{.Output}}: {{.Before}} to {{.After}}"
+
+["oxipng.text.same"]
+description = "A file that oxipng could not make smaller"
+other = "{{.Output}}: already optimized, left unchanged"
+
+["oxipng.text.estimate"]
+description = "One estimated file"
+other = "{{.Input}}: {{.Before}} would become {{.After}}"
+
+["oxipng.text.failed"]
+description = "A file of a batch that could not be published"
+other = "{{.Output}}: not written"
+
+["oxipng.error.file_not_found"]
+description = "Error for a missing file or folder"
+other = "File not found: {{.Path}}."
+
+["oxipng.hint.file_not_found"]
+description = "Hint for a missing file or folder"
+other = "Check the path of the image or the folder."
+
+["oxipng.error.permission_denied"]
+description = "Error for a file or folder without access"
+other = "Permission denied: {{.Path}}."
+
+["oxipng.hint.permission_denied"]
+description = "Hint for a file or folder without access"
+other = "Check the permissions of the file and of its folder."
+
+["oxipng.error.invalid_png"]
+description = "Error for a file that is no complete PNG image"
+other = "{{.Path}} is not a complete PNG image."
+
+["oxipng.hint.invalid_png"]
+description = "Hint for a file that is no complete PNG image"
+other = "Give a complete PNG or APNG file. Convert another format to PNG first."
+
+["oxipng.error.bad_checksum"]
+description = "Error for a wrong chunk checksum"
+other = "{{.Path}} has a chunk with a wrong checksum."
+
+["oxipng.hint.bad_checksum"]
+description = "Hint for a wrong chunk checksum"
+other = "Get a clean copy of the file, or pass --fix to accept the content and write a correct checksum."
+
+["oxipng.error.too_large"]
+description = "Error for an image over the size limit"
+other = "{{.Path}} passes the size limit of this call."
+
+["oxipng.hint.too_large"]
+description = "Hint for an image over the size limit"
+other = "Give a larger --max-raw-size in bytes when enough memory is free."
+
+["oxipng.error.output_conflict"]
+description = "Error for an output that another program changed"
+other = "{{.Path}} changed while this command ran."
+
+["oxipng.hint.output_conflict"]
+description = "Hint for an output that another program changed"
+other = "Look at the file, and run the command again once no other program writes it."
+
+["oxipng.error.invalid"]
+description = "Error for an invalid value"
+other = "Invalid call: {{.Detail}}."
+
+["oxipng.error.batch"]
+description = "Error of a batch with a failed file"
+other = "Some files were not written."
+
+["oxipng.hint.batch"]
+description = "Hint of a batch with a failed file"
+other = "Read the errors of each entry of results."
+
+["oxipng.error.damage"]
+description = "Error for a result that shows another image"
+other = "oxipng would change how {{.Path}} looks, so nothing was written."
+
+["oxipng.hint.damage"]
+description = "Hint for a result that shows another image"
+other = "Leave this file as it is. Without --scale16, some 16-bit images with one transparent color still have this problem."
+
+["oxipng.error.runtime"]
+description = "Error for an unknown failure"
+other = "oxipng did not give a correct result."
+
+["oxipng.hint.runtime"]
+description = "Hint for an unknown failure"
+other = "Check the free disk space and the version of oxipng with ncly doctor oxipng."
+
+["oxipng.hint.level"]
+description = "Hint for --level"
+other = "Pass a whole number from 0 to 6."
+
+["oxipng.hint.iterations"]
+description = "Hint for --iterations"
+other = "Pass a whole number from 1 to 1000, together with --zopfli."
+
+["oxipng.hint.max-raw-size"]
+description = "Hint for --max-raw-size"
+other = "Pass a number of bytes from 1 to 4294967296."
+
+["oxipng.hint.strip"]
+description = "Hint for --strip"
+other = "Pass safe, all, or metadata chunk names of four letters, such as tEXt,eXIf, without --keep."
+
+["oxipng.hint.keep"]
+description = "Hint for --keep"
+other = "Pass metadata chunk names of four letters, such as eXIf, and display for the ones that change how the image looks."
+
+["oxipng.hint.interlace"]
+description = "Hint for --interlace"
+other = "Pass on, off, or keep."
+
+["oxipng.hint.animated"]
+description = "Hint for a setting that an animation does not support"
+other = "Leave out --scale16 and --interlace, and add display to --keep. To make a still image, pass --strip all."
+
+["oxipng.hint.fragile"]
+description = "Hint for a chunk that cannot stay"
+other = "Leave caBX and iDOT out of --keep. The result then lacks that chunk."
+
+["oxipng.hint.folder"]
+description = "Hint for a folder without --recursive"
+other = "Pass --recursive to read the images of a folder."
+
+["oxipng.hint.empty"]
+description = "Hint for a folder without images"
+other = "Pass a folder that holds .png or .apng files."
+
+["oxipng.hint.many"]
+description = "Hint for too many files"
+other = "Split the work into calls of at most 1000 files."
+
+["oxipng.hint.twice"]
+description = "Hint for a repeated input"
+other = "Name each file once."
+
+["oxipng.hint.collision"]
+description = "Hint for two results with one name"
+other = "Give files with distinct names, or use one folder per call."
+
+["oxipng.hint.same"]
+description = "Hint for an output that is an input"
+other = "Choose another path, or use ncly oxipng replace."
+
+["oxipng.hint.suffix"]
+description = "Hint for --suffix"
+other = "Pass a short text without a slash, such as --suffix=-min."
+
+["oxipng.hint.input"]
+description = "Hint for an invalid input"
+other = "Pass a regular file."
+
+["oxipng.hint.output"]
+description = "Hint for an invalid output"
+other = "Pass a file path inside an existing folder. The path cannot be a link or a folder."

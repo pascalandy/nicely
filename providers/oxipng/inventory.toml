@@ -1,0 +1,665 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "oxipng"
+executable = "oxipng"
+public_name = "oxipng"
+version = "10.2.1"
+
+[[sources]]
+id = "oxipng-help"
+kind = "help"
+revision = "10.2.1"
+location = "sources/oxipng-help.txt"
+sha256 = "c7867fa9c7d44235e62d4eabd46ed4d72d1c47a308840b2886cf7987e5b17177"
+items = [
+  "optimize",
+  "optimize-level",
+  "optimize-strip",
+  "optimize-keep",
+  "optimize-alpha",
+  "optimize-scale16",
+  "optimize-interlace",
+  "optimize-fix",
+  "optimize-zopfli",
+  "optimize-iterations",
+  "optimize-max-raw-size",
+  "replace",
+  "replace-level",
+  "replace-strip",
+  "replace-keep",
+  "replace-alpha",
+  "replace-scale16",
+  "replace-interlace",
+  "replace-fix",
+  "replace-zopfli",
+  "replace-iterations",
+  "replace-max-raw-size",
+  "replace-recursive",
+  "export",
+  "export-level",
+  "export-strip",
+  "export-keep",
+  "export-alpha",
+  "export-scale16",
+  "export-interlace",
+  "export-fix",
+  "export-zopfli",
+  "export-iterations",
+  "export-max-raw-size",
+  "export-recursive",
+  "estimate",
+  "estimate-level",
+  "estimate-strip",
+  "estimate-keep",
+  "estimate-alpha",
+  "estimate-scale16",
+  "estimate-interlace",
+  "estimate-fix",
+  "estimate-zopfli",
+  "estimate-iterations",
+  "estimate-max-raw-size",
+  "estimate-recursive",
+  "write-stdout",
+  "read-stdin",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "oxipng-experiments"
+kind = "docs"
+revision = "10.2.1"
+location = "sources/oxipng-experiments.txt"
+sha256 = "8e957d4c3b2d683d82e08477db64d714d755c54b0a13206badf994aa43865e3d"
+items = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "estimate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "write-stdout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "read-stdin"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "optimize"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--out"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "optimize-level"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--opt"]
+target = "parameter"
+job = "optimize"
+name = "level"
+assertion = "optimize-level"
+
+[[coverage]]
+id = "optimize-strip"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--strip"]
+target = "parameter"
+job = "optimize"
+name = "strip"
+assertion = "optimize-strip"
+
+[[coverage]]
+id = "optimize-keep"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--keep"]
+target = "parameter"
+job = "optimize"
+name = "keep"
+assertion = "optimize-keep"
+
+[[coverage]]
+id = "optimize-alpha"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--alpha"]
+target = "parameter"
+job = "optimize"
+name = "alpha"
+assertion = "optimize-alpha"
+
+[[coverage]]
+id = "optimize-scale16"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--scale16"]
+target = "parameter"
+job = "optimize"
+name = "scale16"
+assertion = "optimize-scale16"
+
+[[coverage]]
+id = "optimize-interlace"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--interlace"]
+target = "parameter"
+job = "optimize"
+name = "interlace"
+assertion = "optimize-interlace"
+
+[[coverage]]
+id = "optimize-fix"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--fix"]
+target = "parameter"
+job = "optimize"
+name = "fix"
+assertion = "optimize-fix"
+
+[[coverage]]
+id = "optimize-zopfli"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--zopfli"]
+target = "parameter"
+job = "optimize"
+name = "zopfli"
+assertion = "optimize-zopfli"
+
+[[coverage]]
+id = "optimize-iterations"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--zi"]
+target = "parameter"
+job = "optimize"
+name = "iterations"
+assertion = "optimize-iterations"
+
+[[coverage]]
+id = "optimize-max-raw-size"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--out", "--max-raw-size"]
+target = "parameter"
+job = "optimize"
+name = "max-raw-size"
+assertion = "optimize-max-raw-size"
+
+[[coverage]]
+id = "replace"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = []
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "replace-level"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--opt"]
+target = "parameter"
+job = "replace"
+name = "level"
+assertion = "replace-level"
+
+[[coverage]]
+id = "replace-strip"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--strip"]
+target = "parameter"
+job = "replace"
+name = "strip"
+assertion = "replace-strip"
+
+[[coverage]]
+id = "replace-keep"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--keep"]
+target = "parameter"
+job = "replace"
+name = "keep"
+assertion = "replace-keep"
+
+[[coverage]]
+id = "replace-alpha"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--alpha"]
+target = "parameter"
+job = "replace"
+name = "alpha"
+assertion = "replace-alpha"
+
+[[coverage]]
+id = "replace-scale16"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--scale16"]
+target = "parameter"
+job = "replace"
+name = "scale16"
+assertion = "replace-scale16"
+
+[[coverage]]
+id = "replace-interlace"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--interlace"]
+target = "parameter"
+job = "replace"
+name = "interlace"
+assertion = "replace-interlace"
+
+[[coverage]]
+id = "replace-fix"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--fix"]
+target = "parameter"
+job = "replace"
+name = "fix"
+assertion = "replace-fix"
+
+[[coverage]]
+id = "replace-zopfli"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--zopfli"]
+target = "parameter"
+job = "replace"
+name = "zopfli"
+assertion = "replace-zopfli"
+
+[[coverage]]
+id = "replace-iterations"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--zi"]
+target = "parameter"
+job = "replace"
+name = "iterations"
+assertion = "replace-iterations"
+
+[[coverage]]
+id = "replace-max-raw-size"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--max-raw-size"]
+target = "parameter"
+job = "replace"
+name = "max-raw-size"
+assertion = "replace-max-raw-size"
+
+[[coverage]]
+id = "replace-recursive"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--recursive"]
+target = "parameter"
+job = "replace"
+name = "recursive"
+assertion = "replace-recursive"
+
+[[coverage]]
+id = "export"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--dir"]
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "export-level"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--opt"]
+target = "parameter"
+job = "export"
+name = "level"
+assertion = "export-level"
+
+[[coverage]]
+id = "export-strip"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--strip"]
+target = "parameter"
+job = "export"
+name = "strip"
+assertion = "export-strip"
+
+[[coverage]]
+id = "export-keep"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--keep"]
+target = "parameter"
+job = "export"
+name = "keep"
+assertion = "export-keep"
+
+[[coverage]]
+id = "export-alpha"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--alpha"]
+target = "parameter"
+job = "export"
+name = "alpha"
+assertion = "export-alpha"
+
+[[coverage]]
+id = "export-scale16"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--scale16"]
+target = "parameter"
+job = "export"
+name = "scale16"
+assertion = "export-scale16"
+
+[[coverage]]
+id = "export-interlace"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--interlace"]
+target = "parameter"
+job = "export"
+name = "interlace"
+assertion = "export-interlace"
+
+[[coverage]]
+id = "export-fix"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--fix"]
+target = "parameter"
+job = "export"
+name = "fix"
+assertion = "export-fix"
+
+[[coverage]]
+id = "export-zopfli"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--zopfli"]
+target = "parameter"
+job = "export"
+name = "zopfli"
+assertion = "export-zopfli"
+
+[[coverage]]
+id = "export-iterations"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--zi"]
+target = "parameter"
+job = "export"
+name = "iterations"
+assertion = "export-iterations"
+
+[[coverage]]
+id = "export-max-raw-size"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--max-raw-size"]
+target = "parameter"
+job = "export"
+name = "max-raw-size"
+assertion = "export-max-raw-size"
+
+[[coverage]]
+id = "export-recursive"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dir", "--recursive"]
+target = "parameter"
+job = "export"
+name = "recursive"
+assertion = "export-recursive"
+
+[[coverage]]
+id = "estimate"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--dry-run"]
+target = "result"
+job = "estimate"
+
+[[coverage]]
+id = "estimate-level"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--opt"]
+target = "parameter"
+job = "estimate"
+name = "level"
+assertion = "estimate-level"
+
+[[coverage]]
+id = "estimate-strip"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--strip"]
+target = "parameter"
+job = "estimate"
+name = "strip"
+assertion = "estimate-strip"
+
+[[coverage]]
+id = "estimate-keep"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--keep"]
+target = "parameter"
+job = "estimate"
+name = "keep"
+assertion = "estimate-keep"
+
+[[coverage]]
+id = "estimate-alpha"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--alpha"]
+target = "parameter"
+job = "estimate"
+name = "alpha"
+assertion = "estimate-alpha"
+
+[[coverage]]
+id = "estimate-scale16"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--scale16"]
+target = "parameter"
+job = "estimate"
+name = "scale16"
+assertion = "estimate-scale16"
+
+[[coverage]]
+id = "estimate-interlace"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--interlace"]
+target = "parameter"
+job = "estimate"
+name = "interlace"
+assertion = "estimate-interlace"
+
+[[coverage]]
+id = "estimate-fix"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--fix"]
+target = "parameter"
+job = "estimate"
+name = "fix"
+assertion = "estimate-fix"
+
+[[coverage]]
+id = "estimate-zopfli"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--zopfli"]
+target = "parameter"
+job = "estimate"
+name = "zopfli"
+assertion = "estimate-zopfli"
+
+[[coverage]]
+id = "estimate-iterations"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--zi"]
+target = "parameter"
+job = "estimate"
+name = "iterations"
+assertion = "estimate-iterations"
+
+[[coverage]]
+id = "estimate-max-raw-size"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--max-raw-size"]
+target = "parameter"
+job = "estimate"
+name = "max-raw-size"
+assertion = "estimate-max-raw-size"
+
+[[coverage]]
+id = "estimate-recursive"
+source_id = "oxipng-help"
+kind = "flag"
+source = "oxipng"
+flags = ["--dry-run", "--recursive"]
+target = "parameter"
+job = "estimate"
+name = "recursive"
+assertion = "estimate-recursive"
+
+[[coverage]]
+id = "write-stdout"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--stdout"]
+target = "exclusion"
+job = "write-stdout"
+
+[[coverage]]
+id = "read-stdin"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["-"]
+target = "exclusion"
+job = "read-stdin"
+
+[[coverage]]
+id = "show-help"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "oxipng-help"
+kind = "operation"
+source = "oxipng"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

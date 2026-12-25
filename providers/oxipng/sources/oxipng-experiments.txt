@@ -1,0 +1,167 @@
+$ oxipng --version
+oxipng 10.2.1
+
+[exit 0]
+$ oxipng --json --out o.png sample.png
+{"results":[{"input":"sample.png","status":"success","output":"o.png","insize":921,"outsize":229}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND
+$ oxipng --json --dry-run sample.png alpha.png
+{"results":[{"input":"sample.png","status":"success","output":null,"insize":921,"outsize":229},{"input":"alpha.png","status":"success","output":null,"insize":1108,"outsize":211}]}
+[exit 0]
+$ oxipng --json --out o.png invalid.img
+invalid.img: Invalid header detected; Not a PNG file
+{"results":[{"input":"invalid.img","status":"error","error":"Invalid header detected; Not a PNG file"}]}
+[exit 1]
+$ oxipng --json --out o.png cut.img
+cut.img: Missing data in the file; the file is truncated
+{"results":[{"input":"cut.img","status":"error","error":"Missing data in the file; the file is truncated"}]}
+[exit 1]
+$ oxipng --json --out o.png adler.img
+adler.img: Invalid data found; unable to read PNG file
+{"results":[{"input":"adler.img","status":"error","error":"Invalid data found; unable to read PNG file"}]}
+[exit 1]
+$ oxipng --json --out o.png checksum.img
+checksum.img: CRC mismatch in gAMA chunk; May be recoverable by using --fix
+{"results":[{"input":"checksum.img","status":"error","error":"CRC mismatch in gAMA chunk; May be recoverable by using --fix"}]}
+[exit 1]
+$ oxipng --json --fix --out o.png checksum.img
+{"results":[{"input":"checksum.img","status":"success","output":"o.png","insize":921,"outsize":229}]}
+[exit 0]
+$ oxipng --json --out o.png long.img
+long.img: Skipped: Inflated data would exceed the maximum size (784 bytes)
+{"results":[{"input":"long.img","status":"error","error":"Inflated data would exceed the maximum size (784 bytes)"}]}
+[exit 3]
+$ oxipng --json --max-raw-size 768 --out o.png sample.png
+sample.png: Skipped: File exceeds the maximum size (768 bytes)
+{"results":[{"input":"sample.png","status":"error","error":"Inflated data would exceed the maximum size (768 bytes)"}]}
+[exit 3]
+$ oxipng --json --out o.png none.png
+none.png: Failed to read from none.png: No such file or directory (os error 2)
+{"results":[{"input":"none.png","status":"error","error":"Failed to read from none.png: No such file or directory (os error 2)"}]}
+[exit 1]
+$ oxipng --json --dry-run invalid.img sample.png
+invalid.img: Invalid header detected; Not a PNG file
+{"results":[{"input":"invalid.img","status":"error","error":"Invalid header detected; Not a PNG file"},{"input":"sample.png","status":"success","output":null,"insize":921,"outsize":229}]}
+[exit 0]
+$ oxipng --json --out o.png credential.img
+Stripping caBX chunk which will be invalidated by file changes
+{"results":[{"input":"credential.img","status":"success","output":"o.png","insize":867,"outsize":160}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR IDAT IEND
+$ oxipng --json --keep caBX --out o.png credential.img
+credential.img: Skipped: The image contains a caBX chunk that would be invalidated by any file changes
+{"results":[{"input":"credential.img","status":"error","error":"The image contains a caBX chunk that would be invalidated by any file changes"}]}
+[exit 3]
+$ oxipng --json --interlace on --out o.png tiny.img
+Interlacing was not enabled as it would result in a larger file. To override this, use `--force`.
+{"results":[{"input":"tiny.img","status":"success","output":"o.png","insize":229,"outsize":229}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND
+$ oxipng --json --interlace on --force --out o.png tiny.img
+{"results":[{"input":"tiny.img","status":"success","output":"o.png","insize":229,"outsize":308}]}
+[exit 0]
+o.png: interlace 1 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND
+$ oxipng --json --out o.png laced.img
+{"results":[{"input":"laced.img","status":"success","output":"o.png","insize":308,"outsize":229}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND
+$ oxipng --json --interlace keep --out o.png laced.img
+{"results":[{"input":"laced.img","status":"success","output":"o.png","insize":308,"outsize":308}]}
+[exit 0]
+o.png: interlace 1 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND
+$ oxipng --json --fix --out o.png tiny-checksum.img
+{"results":[{"input":"tiny-checksum.img","status":"success","output":"o.png","insize":229,"outsize":229}]}
+[exit 0]
+the wrong checksum stays
+$ oxipng --json --fix --force --out o.png tiny-checksum.img
+{"results":[{"input":"tiny-checksum.img","status":"success","output":"o.png","insize":229,"outsize":229}]}
+[exit 0]
+$ oxipng --json --dry-run o.png
+{"results":[{"input":"o.png","status":"success","output":null,"insize":229,"outsize":229}]}
+[exit 0]
+$ oxipng --json --scale16 --out o.png deep.img
+{"results":[{"input":"deep.img","status":"success","output":"o.png","insize":1620,"outsize":190}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR IDAT IEND
+$ oxipng --json --out o.png anim.img
+APNG detected, disabling all reductions
+{"results":[{"input":"anim.img","status":"success","output":"o.png","insize":1759,"outsize":375}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR acTL fcTL IDAT fcTL fdAT IEND
+$ oxipng --json --scale16 --interlace on --force --out o.png anim.img
+APNG detected, disabling all reductions
+{"results":[{"input":"anim.img","status":"success","output":"o.png","insize":1759,"outsize":375}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR acTL fcTL IDAT fcTL fdAT IEND
+$ oxipng --json --keep tEXt --out o.png anim.img
+Stripping animation data from APNG - image will become standard PNG
+{"results":[{"input":"anim.img","status":"success","output":"o.png","insize":1759,"outsize":160}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR IDAT IEND
+$ oxipng --json --strip acTL --out o.png anim.img
+Stripping animation data from APNG - image will become standard PNG
+{"results":[{"input":"anim.img","status":"success","output":"o.png","insize":1759,"outsize":355}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR fcTL IDAT fcTL fdAT IEND
+$ oxipng --json --strip all --out o.png anim.img
+Stripping animation data from APNG - image will become standard PNG
+{"results":[{"input":"anim.img","status":"success","output":"o.png","insize":1759,"outsize":160}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR IDAT IEND
+$ oxipng --json --strip safe --out o.png sample.png
+{"results":[{"input":"sample.png","status":"success","output":"o.png","insize":921,"outsize":181}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR pHYs IDAT IEND
+$ oxipng --json --keep tEXt,display --out o.png sample.png
+{"results":[{"input":"sample.png","status":"success","output":"o.png","insize":921,"outsize":213}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR pHYs tEXt IDAT IEND
+$ oxipng --json --strip safe --out o.png profile.img
+{"results":[{"input":"profile.img","status":"success","output":"o.png","insize":1091,"outsize":173}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR sRGB IDAT IEND
+$ oxipng --json --out o.png profile.img
+{"results":[{"input":"profile.img","status":"success","output":"o.png","insize":1091,"outsize":201}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR iCCP sRGB IDAT IEND
+$ oxipng --json --strip safe --out o.png icc.img
+{"results":[{"input":"icc.img","status":"success","output":"o.png","insize":1078,"outsize":188}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR iCCP IDAT IEND
+$ oxipng --json --out o.png text.img
+{"results":[{"input":"text.img","status":"success","output":"o.png","insize":1212,"outsize":520}]}
+[exit 0]
+o.png: interlace 0 depth 8 color type 2 chunks IHDR zTXt tEXt tEXt IDAT IEND
+$ oxipng --strip IDAT --out o.png sample.png
+IDAT chunk is not allowed to be stripped
+
+[exit 1]
+$ oxipng --keep tRNS --out o.png sample.png
+tRNS chunk is controlled internally and may not be explicitly kept
+
+[exit 1]
+$ oxipng --strip bogus --out o.png sample.png
+Invalid chunk name bogus
+
+[exit 1]
+$ oxipng --json --out o.png sample.png alpha.png
+{"results":[{"input":"sample.png","status":"success","output":"o.png","insize":921,"outsize":229},{"input":"alpha.png","status":"success","output":"o.png","insize":1108,"outsize":211}]}
+[exit 0]
+$ oxipng --json --stdout sample.png
+error: the argument '--json' cannot be used with '--stdout'
+
+Usage: oxipng --json <files>...
+
+For more information, try '--help'.
+
+[exit 2]
+$ oxipng --json --out o.png key.img
+Removing bKGD chunk as it no longer matches the image data
+Removing sBIT chunk as it no longer matches the image data
+{"results":[{"input":"key.img","status":"success","output":"o.png","insize":334,"outsize":85}]}
+[exit 0]
+key.img: interlace 0 depth 16 color type 2 chunks IHDR tRNS bKGD sBIT IDAT IEND
+key.img: transparent color 005500550055 pixel bytes 00 55
+o.png: interlace 0 depth 8 color type 0 chunks IHDR tRNS IDAT IEND
+o.png: transparent color 0055 pixel bytes 00 55

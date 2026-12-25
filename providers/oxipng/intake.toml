@@ -1,0 +1,142 @@
+# Intake record for oxipng 10.2.1.
+
+[[facts]]
+kind = "sourced"
+statement = "oxipng is one executable without a subcommand. Its default call replaces each input. --out writes one file, --dir writes into a folder, and --dry-run only reports the sizes. These four results are the jobs."
+source = "sources/oxipng-help.txt"
+revision = "oxipng 10.2.1"
+read = "the usage and the options --out, --dir, and --dry-run"
+
+[[facts]]
+kind = "sourced"
+statement = "--stdout and the input - move the same optimization through a stream. Both are duplicates of --out for a command that reads and writes named files. --json cannot go with --stdout."
+source = "sources/oxipng-help.txt and sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the options and the last call"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed settings: --opt, --strip, --keep, --alpha, --scale16, --interlace, --fix, --zopfli, --zi, --max-raw-size, and --recursive. Without --max-raw-size, oxipng has no size limit, so the provider passes 256 MiB."
+source = "sources/oxipng-help.txt"
+revision = "oxipng 10.2.1"
+read = "the option list"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the low-level tuning flags --filters, --fast, --zc, --nb, --nc, --np, --ng, --nx, --nz, --ziwi, --brute-level, --brute-lines, --timeout, --threads, and --sequential stay out, because --opt sets the effort. --quiet and --verbose change only messages. --preserve stays out: a replacement keeps the permission bits through the SDK, and gets a new time. --force is no provider setting: the provider passes it only as the facts below say."
+source = "sources/oxipng-help.txt"
+revision = "oxipng 10.2.1"
+read = "the option list"
+
+[[facts]]
+kind = "sourced"
+statement = "--json prints one object with results. Each entry holds input, status, and either output, insize, and outsize, or error."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: a call exits 0 when at least one file worked, even when another failed. A failed file has the status error. The exit is 1 for a failure and 3 for a skipped file, when no file worked. The client reads each entry, and never trusts exit 0."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "Error texts: Not a PNG file, the file is truncated, unable to read PNG file, CRC mismatch, would exceed the maximum size, and would be invalidated by any file changes. Any other text gives RUNTIME."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "Without --force, --interlace on leaves a file without interlacing when it would grow, and exits 0. With --force it interlaces. The provider adds --force for --interlace on and off, and checks the result."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "Without --force, --fix copies a file with its wrong checksum when it cannot make the file smaller, although the help promises correct checksums. With --force it writes correct ones. The provider adds --force for --fix."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "oxipng ignores --scale16 and --interlace on an animation, and exits 0. --keep without display, or --strip acTL, drops or breaks the animation. The provider refuses these calls. --strip all makes a still image."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls of the statement"
+
+[[facts]]
+kind = "sourced"
+statement = "caBX and iDOT are removed by default. --keep caBX makes oxipng skip the file. bKGD, sBIT, and hIST go when the color type or the depth changes."
+source = "sources/oxipng-help.txt and sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the option --strip, and the calls on credential.img"
+
+[[facts]]
+kind = "sourced"
+statement = "With --strip safe, an iCCP chunk goes when an sRGB chunk is there too. Alone, it stays. Compressed text stays byte for byte."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the calls on profile.img, icc.img, and text.img"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: a 16-bit image can name one transparent color in tRNS. When oxipng reduces it to 8 bits, it compares only the low byte, so opaque pixels can become transparent, and it reports success. The provider compares every pixel, answers RUNTIME, and writes nothing. estimate cannot see this, because a dry run of oxipng gives only sizes."
+source = "sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the call on key.img"
+
+[[facts]]
+kind = "sourced"
+statement = "With --out and several inputs, each result replaces the one before. With --dir and --recursive, two files with one name take the same path. The provider refuses both."
+source = "sources/oxipng-help.txt and sources/oxipng-experiments.txt"
+revision = "oxipng 10.2.1"
+read = "the option --dir, and the call with two inputs"
+
+[[facts]]
+kind = "sourced"
+statement = "Other gaps: no-machine-output does not apply, because --json exists. partial-batch is compensated: every result is made and checked privately before the first publication, and each entry then has its own ok. create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, and out-of-credit do not apply to a local program without network."
+source = "sources/oxipng-help.txt"
+revision = "oxipng 10.2.1"
+read = "the option list"
+
+[[facts]]
+kind = "inference"
+statement = "The variables RUST_LOG and RAYON_NUM_THREADS are names in the binary. The provider clears them, so the log and the threads do not depend on the shell of the caller."
+
+[[facts]]
+kind = "inference"
+statement = "--scale16 rounds each channel to the nearest 8-bit value, so a channel moves by at most 129 of 65535. The provider accepts no larger change."
+
+[[experiments]]
+command = "oxipng --json --out o.png invalid.img"
+result = "invalid.img: Invalid header detected; Not a PNG file | {\"results\":[{\"input\":\"invalid.img\",\"status\":\"error\",\"error\":\"Invalid header detected; Not a PNG file\"}]} | [exit 1]"
+
+[[experiments]]
+command = "oxipng --json --out o.png cut.img"
+result = "cut.img: Missing data in the file; the file is truncated | {\"results\":[{\"input\":\"cut.img\",\"status\":\"error\",\"error\":\"Missing data in the file; the file is truncated\"}]} | [exit 1]"
+
+[[experiments]]
+command = "oxipng --json --out o.png checksum.img"
+result = "checksum.img: CRC mismatch in gAMA chunk; May be recoverable by using --fix | {\"results\":[{\"input\":\"checksum.img\",\"status\":\"error\",\"error\":\"CRC mismatch in gAMA chunk; May be recoverable by using --fix\"}]} | [exit 1]"
+
+[[experiments]]
+command = "oxipng --json --dry-run invalid.img sample.png"
+result = "invalid.img: Invalid header detected; Not a PNG file | {\"results\":[{\"input\":\"invalid.img\",\"status\":\"error\",\"error\":\"Invalid header detected; Not a PNG file\"},{\"input\":\"sample.png\",\"status\":\"success\",\"output\":null,\"insize\":921,\"outsize\":229}]} | [exit 0]"
+
+[[experiments]]
+command = "oxipng --json --keep caBX --out o.png credential.img"
+result = "credential.img: Skipped: The image contains a caBX chunk that would be invalidated by any file changes | {\"results\":[{\"input\":\"credential.img\",\"status\":\"error\",\"error\":\"The image contains a caBX chunk that would be invalidated by any file changes\"}]} | [exit 3]"
+
+[[experiments]]
+command = "oxipng --json --interlace on --out o.png tiny.img"
+result = "Interlacing was not enabled as it would result in a larger file. To override this, use `--force`. | {\"results\":[{\"input\":\"tiny.img\",\"status\":\"success\",\"output\":\"o.png\",\"insize\":229,\"outsize\":229}]} | [exit 0] | o.png: interlace 0 depth 8 color type 2 chunks IHDR gAMA pHYs tEXt IDAT IEND"
+
+[[experiments]]
+command = "oxipng --json --scale16 --interlace on --force --out o.png anim.img"
+result = "APNG detected, disabling all reductions | {\"results\":[{\"input\":\"anim.img\",\"status\":\"success\",\"output\":\"o.png\",\"insize\":1759,\"outsize\":375}]} | [exit 0] | o.png: interlace 0 depth 8 color type 2 chunks IHDR acTL fcTL IDAT fcTL fdAT IEND"

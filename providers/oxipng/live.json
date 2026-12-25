@@ -1,0 +1,1865 @@
+{
+ "Fixtures": {
+  "sample.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEwAACxMBAJqcGAAAABR0RVh0Q29tbWVudABoZWxsbyBuaWNlbHlSh5WYAAADG0lEQVR4AQEQA+/8AAAAABAAACAAADAAAEAAAFAAAGAAAHAAAIAAAJAAAKAAALAAAMAAANAAAOAAAPAAAAAAEAAQEAEgEAIwEANAEARQEAVgEAZwEAeAEAiQEAmgEAqwEAvAEAzQEA3gEA7wEA8AACAAECACICAEMCAGQCAIUCAKYCAMcCAOgCAQkCASoCAUsCAWwCAY0CAa4CAc8CAeAAAwABAwAyAwBjAwCUAwDFAwD2AwEnAwFYAwGJAwG6AwHrAwIcAwJNAwJ+AwKvAwLQAAQAAQQAQgQAgwQAxAQBBQQBRgQBhwQByAQCCQQCSgQCiwQCzAQDDQQDTgQDjwQDwAAFAAEFAFIFAKMFAPQFAUUFAZYFAecFAjgFAokFAtoFAysFA3wFA80FBB4FBG8FBLAABgABBgBiBgDDBgEkBgGFBgHmBgJHBgKoBgMJBgNqBgPLBgQsBgSNBgTuBgVPBgWgAAcAAQcAcgcA4wcBVAcBxQcCNgcCpwcDGAcDiQcD+gcEawcE3AcFTQcFvgcGLwcGkAAIAAEIAIIIAQMIAYQIAgUIAoYIAwcIA4gIBAkIBIoIBQsIBYwIBg0IBo4IBw8IB4AACQABCQCSCQEjCQG0CQJFCQLWCQNnCQP4CQSJCQUaCQWrCQY8CQbNCQdeCQfvCQhwAAoAAQoAogoBQwoB5AoChQoDJgoDxwoEaAoFCQoFqgoGSwoG7AoHjQoILgoIzwoJYAALAAELALILAWMLAhQLAsULA3YLBCcLBNgLBYkLBjoLBusLB5wLCE0LCP4LCa8LClAADAABDADCDAGDDAJEDAMFDAPGDASHDAVIDAYJDAbKDAeLDAhMDAkNDAnODAqPDAtAAA0AAQ0A0g0Bow0CdA0DRQ0EFg0E5w0FuA0GiQ0HWg0IKw0I/A0JzQ0Kng0Lbw0MMAAOAAEOAOIOAcMOAqQOA4UOBGYOBUcOBigOBwkOB+oOCMsOCawOCo0OC24ODE8ODSAADwABDwDyDwHjDwLUDwPFDwS2DwWnDwaYDweJDwh6DwlrDwpcDwtNDww+Dw0vDw4YnwKFDZooaaAAAAAElFTkSuQmCC",
+  "alpha.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAEG0lEQVR4AQEQBO/7AAAAAP8QAAAAIAAA/zAAAABAAAD/UAAAAGAAAP9wAAAAgAAA/5AAAACgAAD/sAAAAMAAAP/QAAAA4AAA//AAAAAAABAAABAQB/8gEA4AMBAV/0AQHABQECP/YBAqAHAQMf+AEDgAkBA//6AQRgCwEE3/wBBUANAQW//gEGIA8BBp/wAAIAD/ECAOACAgHP8wICoAQCA4/1AgRgBgIFT/cCBiAIAgcP+QIH4AoCCM/7AgmgDAIKj/0CC2AOAgxP/wINIAAAAwAAAQMBX/IDAqADAwP/9AMFQAUDBp/2AwfgBwMJP/gDCoAJAwvf+gMNIAsDDn/8Aw/ADQMBH/4DAmAPAwO/8AAEAA/xBAHAAgQDj/MEBUAEBAcP9QQIwAYECo/3BAxACAQOD/kED8AKBAGP+wQDQAwEBQ/9BAbADgQIj/8ECkAAAAUAAAEFAj/yBQRgAwUGn/QFCMAFBQr/9gUNIAcFD1/4BQGACQUDv/oFBeALBQgf/AUKQA0FDH/+BQ6gDwUA3/AABgAP8QYCoAIGBU/zBgfgBAYKj/UGDSAGBg/P9wYCYAgGBQ/5BgegCgYKT/sGDOAMBg+P/QYCIA4GBM//BgdgAAAHAAABBwMf8gcGIAMHCT/0BwxABQcPX/YHAmAHBwV/+AcIgAkHC5/6Bw6gCwcBv/wHBMANBwff/gcK4A8HDf/wAAgAD/EIA4ACCAcP8wgKgAQIDg/1CAGABggFD/cICIAICAwP+QgPgAoIAw/7CAaADAgKD/0IDYAOCAEP/wgEgAAACQAAAQkD//IJB+ADCQvf9AkPwAUJA7/2CQegBwkLn/gJD4AJCQN/+gkHYAsJC1/8CQ9ADQkDP/4JByAPCQsf8AAKAA/xCgRgAgoIz/MKDSAECgGP9QoF4AYKCk/3Cg6gCAoDD/kKB2AKCgvP+woAIAwKBI/9CgjgDgoNT/8KAaAAAAsAAAELBN/yCwmgAwsOf/QLA0AFCwgf9gsM4AcLAb/4CwaACQsLX/oLACALCwT//AsJwA0LDp/+CwNgDwsIP/AADAAP8QwFQAIMCo/zDA/ABAwFD/UMCkAGDA+P9wwEwAgMCg/5DA9ACgwEj/sMCcAMDA8P/QwEQA4MCY//DA7AAAANAAABDQW/8g0LYAMNAR/0DQbABQ0Mf/YNAiAHDQff+A0NgAkNAz/6DQjgCw0On/wNBEANDQn//g0PoA8NBV/wAA4AD/EOBiACDgxP8w4CYAQOCI/1Dg6gBg4Ez/cOCuAIDgEP+Q4HIAoODU/7DgNgDA4Jj/0OD6AODgXP/w4L4AAADwAAAQ8Gn/IPDSADDwO/9A8KQAUPAN/2DwdgBw8N//gPBIAJDwsf+g8BoAsPCD/8Dw7ADQ8FX/4PC+APDwJ/+sgNxQJ5mBmQAAAABJRU5ErkJggg==",
+  "deep.img": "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",
+  "anim.img": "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",
+  "credential.img": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAA2NhQlhhYmMCdeFNAAADG0lEQVR4AQEQA+/8AAAAABAAACAAADAAAEAAAFAAAGAAAHAAAIAAAJAAAKAAALAAAMAAANAAAOAAAPAAAAAAEAAQEAEgEAIwEANAEARQEAVgEAZwEAeAEAiQEAmgEAqwEAvAEAzQEA3gEA7wEA8AACAAECACICAEMCAGQCAIUCAKYCAMcCAOgCAQkCASoCAUsCAWwCAY0CAa4CAc8CAeAAAwABAwAyAwBjAwCUAwDFAwD2AwEnAwFYAwGJAwG6AwHrAwIcAwJNAwJ+AwKvAwLQAAQAAQQAQgQAgwQAxAQBBQQBRgQBhwQByAQCCQQCSgQCiwQCzAQDDQQDTgQDjwQDwAAFAAEFAFIFAKMFAPQFAUUFAZYFAecFAjgFAokFAtoFAysFA3wFA80FBB4FBG8FBLAABgABBgBiBgDDBgEkBgGFBgHmBgJHBgKoBgMJBgNqBgPLBgQsBgSNBgTuBgVPBgWgAAcAAQcAcgcA4wcBVAcBxQcCNgcCpwcDGAcDiQcD+gcEawcE3AcFTQcFvgcGLwcGkAAIAAEIAIIIAQMIAYQIAgUIAoYIAwcIA4gIBAkIBIoIBQsIBYwIBg0IBo4IBw8IB4AACQABCQCSCQEjCQG0CQJFCQLWCQNnCQP4CQSJCQUaCQWrCQY8CQbNCQdeCQfvCQhwAAoAAQoAogoBQwoB5AoChQoDJgoDxwoEaAoFCQoFqgoGSwoG7AoHjQoILgoIzwoJYAALAAELALILAWMLAhQLAsULA3YLBCcLBNgLBYkLBjoLBusLB5wLCE0LCP4LCa8LClAADAABDADCDAGDDAJEDAMFDAPGDASHDAVIDAYJDAbKDAeLDAhMDAkNDAnODAqPDAtAAA0AAQ0A0g0Bow0CdA0DRQ0EFg0E5w0FuA0GiQ0HWg0IKw0I/A0JzQ0Kng0Lbw0MMAAOAAEOAOIOAcMOAqQOA4UOBGYOBUcOBigOBwkOB+oOCMsOCawOCo0OC24ODE8ODSAADwABDwDyDwHjDwLUDwPFDwS2DwWnDwaYDweJDwh6DwlrDwpcDwtNDww+Dw0vDw4YnwKFDZooaaAAAAAElFTkSuQmCC",
+  "checksum.img": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAABGdBTUEAALGPCvxhBQAAAAlwSFlzAAALEwAACxMBAJqcGAAAABR0RVh0Q29tbWVudABoZWxsbyBuaWNlbHlSh5WYAAADG0lEQVR4AQEQA+/8AAAAABAAACAAADAAAEAAAFAAAGAAAHAAAIAAAJAAAKAAALAAAMAAANAAAOAAAPAAAAAAEAAQEAEgEAIwEANAEARQEAVgEAZwEAeAEAiQEAmgEAqwEAvAEAzQEA3gEA7wEA8AACAAECACICAEMCAGQCAIUCAKYCAMcCAOgCAQkCASoCAUsCAWwCAY0CAa4CAc8CAeAAAwABAwAyAwBjAwCUAwDFAwD2AwEnAwFYAwGJAwG6AwHrAwIcAwJNAwJ+AwKvAwLQAAQAAQQAQgQAgwQAxAQBBQQBRgQBhwQByAQCCQQCSgQCiwQCzAQDDQQDTgQDjwQDwAAFAAEFAFIFAKMFAPQFAUUFAZYFAecFAjgFAokFAtoFAysFA3wFA80FBB4FBG8FBLAABgABBgBiBgDDBgEkBgGFBgHmBgJHBgKoBgMJBgNqBgPLBgQsBgSNBgTuBgVPBgWgAAcAAQcAcgcA4wcBVAcBxQcCNgcCpwcDGAcDiQcD+gcEawcE3AcFTQcFvgcGLwcGkAAIAAEIAIIIAQMIAYQIAgUIAoYIAwcIA4gIBAkIBIoIBQsIBYwIBg0IBo4IBw8IB4AACQABCQCSCQEjCQG0CQJFCQLWCQNnCQP4CQSJCQUaCQWrCQY8CQbNCQdeCQfvCQhwAAoAAQoAogoBQwoB5AoChQoDJgoDxwoEaAoFCQoFqgoGSwoG7AoHjQoILgoIzwoJYAALAAELALILAWMLAhQLAsULA3YLBCcLBNgLBYkLBjoLBusLB5wLCE0LCP4LCa8LClAADAABDADCDAGDDAJEDAMFDAPGDASHDAVIDAYJDAbKDAeLDAhMDAkNDAnODAqPDAtAAA0AAQ0A0g0Bow0CdA0DRQ0EFg0E5w0FuA0GiQ0HWg0IKw0I/A0JzQ0Kng0Lbw0MMAAOAAEOAOIOAcMOAqQOA4UOBGYOBUcOBigOBwkOB+oOCMsOCawOCo0OC24ODE8ODSAADwABDwDyDwHjDwLUDwPFDwS2DwWnDwaYDweJDwh6DwlrDwpcDwtNDww+Dw0vDw4YnwKFDZooaaAAAAAElFTkSuQmCC",
+  "cut.img": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEwAACxMBAJqcGAAAABR0RVh0Q29tbWVudABoZWxsbyBuaWNlbHlSh5WYAAADG0lEQVR4AQEQA+/8AAAAABAAACAAADAAAEAAAFAAAGAAAHAAAIAAAJAAAKAAALAAAMAAANAAAOAAAPAAAAAAEAAQEAEgEAIwEANAEARQEAVgEAZwEAeAEAiQEAmgEAo=",
+  "invalid.img": "bm90IGEgcG5nIGZpbGUK",
+  "laced.img": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAAHnlligAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEwAACxMBAJqcGAAAABR0RVh0Q29tbWVudABoZWxsbyBuaWNlbHlSh5WYAAAAtklEQVR42o3Py40CMRCE4b/Y2V32SR04cODQIRDChEAIEwIhOARCIARCmBAIgRAIgRYjxMFzsOuTLT9aapOjgCiZPsMIC0pQBj0OPBFjbnYTBfRPin75ehYll5goxs2rhsh0NTEQ/NbEiWBdE1eCbU2GmNMRi5xrct8Fy5o8fMx35ZL3rsmn7/l2PWbhpiZf/+f/gTNqJ3aYt3Zij3lvJw6Yz3biiPlqJ86Yn3bigvlrJ26YVbs7D7YxybPsfywAAAAASUVORK5CYII=",
+  "kept.img": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
+  "key.img": "iVBORw0KGgoAAAANSUhEUgAAAAcAAAAFEAIAAABWaL3MAAAABnRSTlMAVQBVAFXvIw4KAAAABmJLR0QAAAAAAAD5Q7t/AAAAA3NCSVQBAQF8LneCAAAA4klEQVR4AQHXACj/AFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVKJUW7F8dlJwAAAABJRU5ErkJggg=="
+ },
+ "Cases": [
+  {
+   "ID": "oxipng",
+   "Assertions": [
+    {
+     "Job": "optimize",
+     "ID": "optimize",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "lossless": true,
+       "metadata_count": 3,
+       "changed": true,
+       "width": 16,
+       "height": 16,
+       "bit_depth": 8
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-level",
+     "Args": [
+      "optimize",
+      "deep.img",
+      "new.png",
+      "--level",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 192,
+       "bytes_saved": 1428
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-strip",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--strip",
+      "all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 160,
+       "bytes_saved": 761,
+       "metadata_count": 0
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-keep",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--keep",
+      "tEXt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 192,
+       "bytes_saved": 729,
+       "metadata_count": 1
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-alpha",
+     "Args": [
+      "optimize",
+      "alpha.png",
+      "new.png",
+      "--alpha",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 485,
+       "bytes_saved": 623,
+       "lossless": false
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-scale16",
+     "Args": [
+      "optimize",
+      "deep.img",
+      "new.png",
+      "--scale16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 190,
+       "bytes_saved": 1430,
+       "lossless": false
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-interlace",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--interlace",
+      "on",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 308,
+       "bytes_saved": 613,
+       "interlaced": true
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-fix",
+     "Args": [
+      "optimize",
+      "checksum.img",
+      "new.png",
+      "--fix",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "metadata_count": 3
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-zopfli",
+     "Args": [
+      "optimize",
+      "alpha.png",
+      "new.png",
+      "--zopfli",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 200,
+       "bytes_saved": 908
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-iterations",
+     "Args": [
+      "optimize",
+      "deep.img",
+      "new.png",
+      "--zopfli",
+      "--iterations",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 212,
+       "bytes_saved": 1408
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-max-raw-size",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--max-raw-size",
+      "768",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_TOO_LARGE",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-invalid",
+     "Args": [
+      "optimize",
+      "invalid.img",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-cut",
+     "Args": [
+      "optimize",
+      "cut.img",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-checksum",
+     "Args": [
+      "optimize",
+      "checksum.img",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_BAD_CHECKSUM",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-dry-run",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "new.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace",
+     "Args": [
+      "replace",
+      "sample.png",
+      "alpha.png",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2,
+       "lossless": true,
+       "metadata_count": 3,
+       "changed_files": 2
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       },
+       "alpha.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-level",
+     "Args": [
+      "replace",
+      "deep.img",
+      "--force",
+      "--level",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 192,
+       "bytes_saved": 1428,
+       "files": 1
+      },
+      "Files": {
+       "deep.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-strip",
+     "Args": [
+      "replace",
+      "sample.png",
+      "--force",
+      "--strip",
+      "all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 160,
+       "bytes_saved": 761,
+       "files": 1,
+       "metadata_count": 0
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-keep",
+     "Args": [
+      "replace",
+      "sample.png",
+      "--force",
+      "--keep",
+      "tEXt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 192,
+       "bytes_saved": 729,
+       "files": 1,
+       "metadata_count": 1
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-alpha",
+     "Args": [
+      "replace",
+      "alpha.png",
+      "--force",
+      "--alpha",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 485,
+       "bytes_saved": 623,
+       "files": 1,
+       "lossless": false
+      },
+      "Files": {
+       "alpha.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-scale16",
+     "Args": [
+      "replace",
+      "deep.img",
+      "--force",
+      "--scale16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 190,
+       "bytes_saved": 1430,
+       "files": 1,
+       "lossless": false
+      },
+      "Files": {
+       "deep.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-interlace",
+     "Args": [
+      "replace",
+      "sample.png",
+      "--force",
+      "--interlace",
+      "on",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 308,
+       "bytes_saved": 613,
+       "files": 1,
+       "interlaced_files": 1
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-fix",
+     "Args": [
+      "replace",
+      "checksum.img",
+      "--force",
+      "--fix",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "files": 1,
+       "metadata_count": 3
+      },
+      "Files": {
+       "checksum.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-zopfli",
+     "Args": [
+      "replace",
+      "alpha.png",
+      "--force",
+      "--zopfli",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 200,
+       "bytes_saved": 908,
+       "files": 1
+      },
+      "Files": {
+       "alpha.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-iterations",
+     "Args": [
+      "replace",
+      "deep.img",
+      "--force",
+      "--zopfli",
+      "--iterations",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 212,
+       "bytes_saved": 1408,
+       "files": 1
+      },
+      "Files": {
+       "deep.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-max-raw-size",
+     "Args": [
+      "replace",
+      "sample.png",
+      "--force",
+      "--max-raw-size",
+      "768",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_TOO_LARGE",
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-recursive",
+     "Args": [
+      "replace",
+      ".",
+      "--force",
+      "--recursive",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       },
+       "alpha.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-invalid",
+     "Args": [
+      "replace",
+      "invalid.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "invalid.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-cut",
+     "Args": [
+      "replace",
+      "cut.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "cut.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-checksum",
+     "Args": [
+      "replace",
+      "checksum.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_BAD_CHECKSUM",
+      "Files": {
+       "checksum.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-dry-run",
+     "Args": [
+      "replace",
+      "sample.png",
+      "alpha.png",
+      "--force",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2,
+       "dry_run": true,
+       "overwrite": true
+      },
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       },
+       "alpha.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export",
+     "Args": [
+      "export",
+      "sample.png",
+      "alpha.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2,
+       "lossless": true,
+       "metadata_count": 3,
+       "changed_files": 2
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       },
+       "alpha-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-level",
+     "Args": [
+      "export",
+      "deep.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--level",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 192,
+       "bytes_saved": 1428,
+       "files": 1
+      },
+      "Files": {
+       "deep-min.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-strip",
+     "Args": [
+      "export",
+      "sample.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--strip",
+      "all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 160,
+       "bytes_saved": 761,
+       "files": 1,
+       "metadata_count": 0
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-keep",
+     "Args": [
+      "export",
+      "sample.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--keep",
+      "tEXt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 192,
+       "bytes_saved": 729,
+       "files": 1,
+       "metadata_count": 1
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-alpha",
+     "Args": [
+      "export",
+      "alpha.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--alpha",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 485,
+       "bytes_saved": 623,
+       "files": 1,
+       "lossless": false
+      },
+      "Files": {
+       "alpha-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-scale16",
+     "Args": [
+      "export",
+      "deep.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--scale16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 190,
+       "bytes_saved": 1430,
+       "files": 1,
+       "lossless": false
+      },
+      "Files": {
+       "deep-min.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-interlace",
+     "Args": [
+      "export",
+      "sample.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--interlace",
+      "on",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 308,
+       "bytes_saved": 613,
+       "files": 1,
+       "interlaced_files": 1
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-fix",
+     "Args": [
+      "export",
+      "checksum.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--fix",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "files": 1,
+       "metadata_count": 3
+      },
+      "Files": {
+       "checksum-min.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-zopfli",
+     "Args": [
+      "export",
+      "alpha.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--zopfli",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 200,
+       "bytes_saved": 908,
+       "files": 1
+      },
+      "Files": {
+       "alpha-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-iterations",
+     "Args": [
+      "export",
+      "deep.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--zopfli",
+      "--iterations",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 212,
+       "bytes_saved": 1408,
+       "files": 1
+      },
+      "Files": {
+       "deep-min.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-max-raw-size",
+     "Args": [
+      "export",
+      "sample.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--max-raw-size",
+      "768",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_TOO_LARGE",
+      "Files": {
+       "sample-min.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-recursive",
+     "Args": [
+      "export",
+      ".",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--recursive",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       },
+       "alpha-min.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-invalid",
+     "Args": [
+      "export",
+      "invalid.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "invalid-min.img": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-cut",
+     "Args": [
+      "export",
+      "cut.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "cut-min.img": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-checksum",
+     "Args": [
+      "export",
+      "checksum.img",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_BAD_CHECKSUM",
+      "Files": {
+       "checksum-min.img": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-dry-run",
+     "Args": [
+      "export",
+      "sample.png",
+      "alpha.png",
+      "--output-dir",
+      ".",
+      "--suffix=-min",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "sample-min.png": {
+        "Exists": false
+       },
+       "alpha-min.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate",
+     "Args": [
+      "estimate",
+      "sample.png",
+      "alpha.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-level",
+     "Args": [
+      "estimate",
+      "deep.img",
+      "--level",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 192,
+       "bytes_saved": 1428,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-strip",
+     "Args": [
+      "estimate",
+      "sample.png",
+      "--strip",
+      "all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 160,
+       "bytes_saved": 761,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-keep",
+     "Args": [
+      "estimate",
+      "sample.png",
+      "--keep",
+      "tEXt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 192,
+       "bytes_saved": 729,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-alpha",
+     "Args": [
+      "estimate",
+      "alpha.png",
+      "--alpha",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 485,
+       "bytes_saved": 623,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-scale16",
+     "Args": [
+      "estimate",
+      "deep.img",
+      "--scale16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 190,
+       "bytes_saved": 1430,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-interlace",
+     "Args": [
+      "estimate",
+      "sample.png",
+      "--interlace",
+      "on",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 308,
+       "bytes_saved": 613,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-fix",
+     "Args": [
+      "estimate",
+      "checksum.img",
+      "--fix",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 921,
+       "bytes_after": 229,
+       "bytes_saved": 692,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-zopfli",
+     "Args": [
+      "estimate",
+      "alpha.png",
+      "--zopfli",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1108,
+       "bytes_after": 200,
+       "bytes_saved": 908,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-iterations",
+     "Args": [
+      "estimate",
+      "deep.img",
+      "--zopfli",
+      "--iterations",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 1620,
+       "bytes_after": 212,
+       "bytes_saved": 1408,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-max-raw-size",
+     "Args": [
+      "estimate",
+      "sample.png",
+      "--max-raw-size",
+      "768",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_TOO_LARGE",
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-recursive",
+     "Args": [
+      "estimate",
+      ".",
+      "--recursive",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_before": 2029,
+       "bytes_after": 440,
+       "bytes_saved": 1589,
+       "files": 2
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-invalid",
+     "Args": [
+      "estimate",
+      "invalid.img",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "invalid.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-cut",
+     "Args": [
+      "estimate",
+      "cut.img",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "cut.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "estimate",
+     "ID": "estimate-checksum",
+     "Args": [
+      "estimate",
+      "checksum.img",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_BAD_CHECKSUM",
+      "Files": {
+       "checksum.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-occupied",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "kept.img",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-missing",
+     "Args": [
+      "optimize",
+      "none.png",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_FILE_NOT_FOUND",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-force",
+     "Args": [
+      "optimize",
+      "sample.png",
+      "kept.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "changed": true
+      },
+      "Files": {
+       "kept.img": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-animation",
+     "Args": [
+      "optimize",
+      "anim.img",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "animated": true,
+       "frames": 2,
+       "lossless": true,
+       "bytes_after": 375
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-animation-strip",
+     "Args": [
+      "optimize",
+      "anim.img",
+      "new.png",
+      "--strip",
+      "all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "animated": false,
+       "frames": 1,
+       "lossless": false
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-animation-depth",
+     "Args": [
+      "optimize",
+      "anim.img",
+      "new.png",
+      "--scale16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-interlace-keep",
+     "Args": [
+      "optimize",
+      "laced.img",
+      "new.png",
+      "--interlace",
+      "keep",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "interlaced": true,
+       "lossless": true
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-interlace-off",
+     "Args": [
+      "optimize",
+      "laced.img",
+      "new.png",
+      "--interlace",
+      "off",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "interlaced": false,
+       "lossless": true
+      },
+      "Files": {
+       "new.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452"
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-credential",
+     "Args": [
+      "optimize",
+      "credential.img",
+      "new.png",
+      "--keep",
+      "caBX",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "optimize",
+     "ID": "optimize-color-key",
+     "Args": [
+      "optimize",
+      "key.img",
+      "new.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 1,
+      "Code": "RUNTIME",
+      "Files": {
+       "new.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-color-key",
+     "Args": [
+      "replace",
+      "key.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 1,
+      "Code": "RUNTIME",
+      "Files": {
+       "key.img": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-occupied",
+     "Args": [
+      "replace",
+      "sample.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace",
+     "ID": "replace-one-bad",
+     "Args": [
+      "replace",
+      "sample.png",
+      "invalid.img",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "OXIPNG_INVALID_PNG",
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-itself",
+     "Args": [
+      "export",
+      "sample.png",
+      "--output-dir",
+      ".",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "sample.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

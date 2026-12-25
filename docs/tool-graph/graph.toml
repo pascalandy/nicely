@@ -361,7 +361,9 @@ command = "sudo pacman -S pngquant"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 9,021"
-status = "candidate"
+status = "distilled"
+provider = "oxipng"
+access = "open"
 
 [tool.oxipng.install.macos]
 with = "brew"

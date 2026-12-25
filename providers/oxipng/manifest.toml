@@ -1,0 +1,330 @@
+format_version = 1
+contract_version = 1
+domain = "oxipng"
+
+[programs.oxipng]
+version = "10.2.1"
+install = { brew = ["brew", "install", "oxipng"], pacman = ["sudo", "pacman", "-S", "oxipng"] }
+
+[[errors]]
+code = "OXIPNG_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "OXIPNG_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "OXIPNG_INVALID_PNG"
+exit = 2
+
+[[errors]]
+code = "OXIPNG_BAD_CHECKSUM"
+exit = 2
+
+[[errors]]
+code = "OXIPNG_TOO_LARGE"
+exit = 2
+
+[[errors]]
+code = "OXIPNG_OUTPUT_CONFLICT"
+exit = 1
+commands = ["oxipng optimize", "oxipng replace", "oxipng export"]
+modes = ["run"]
+
+[[commands]]
+path = "oxipng"
+summary = "oxipng.summary"
+examples = [
+  "ncly oxipng optimize photo.png photo-small.png --dry-run",
+  "ncly oxipng estimate images --recursive",
+]
+
+[[commands]]
+path = "oxipng optimize"
+summary = "oxipng.command.optimize"
+examples = [
+  "ncly oxipng optimize photo.png photo-small.png --dry-run",
+  "ncly oxipng optimize photo.png photo-small.png --level 6 --strip safe --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["oxipng"] }
+args = [
+  { name = "input", required = true, summary = "oxipng.arg.input" },
+  { name = "output", required = true, summary = "oxipng.arg.output" },
+]
+flag_groups = [{ flags = ["strip", "keep"], max = 1 }]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 2, summary = "oxipng.flag.level" },
+  { name = "strip", value = "chunks", summary = "oxipng.flag.strip" },
+  { name = "keep", value = "chunks", summary = "oxipng.flag.keep" },
+  { name = "alpha", summary = "oxipng.flag.alpha" },
+  { name = "scale16", summary = "oxipng.flag.scale16" },
+  { name = "interlace", value = "mode", values = ["off", "on", "keep"], summary = "oxipng.flag.interlace" },
+  { name = "fix", summary = "oxipng.flag.fix" },
+  { name = "zopfli", summary = "oxipng.flag.zopfli" },
+  { name = "iterations", value = "count", type = "integer", default = 15, summary = "oxipng.flag.iterations" },
+  { name = "max-raw-size", value = "bytes", type = "integer", default = 268435456, summary = "oxipng.flag.max-raw-size" },
+  { name = "force", shorthand = "f", summary = "oxipng.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "changed", "bytes_before", "bytes_after", "bytes_saved", "width", "height", "bit_depth", "interlaced", "animated", "frames", "lossless", "metadata", "metadata_count", "removed"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+changed = { type = "boolean" }
+bytes_before = { type = "integer", minimum = 1 }
+bytes_after = { type = "integer", minimum = 1 }
+bytes_saved = { type = "integer" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 1 }
+interlaced = { type = "boolean" }
+animated = { type = "boolean" }
+frames = { type = "integer", minimum = 1 }
+lossless = { type = "boolean" }
+metadata = { type = "array", items = { type = "string" } }
+metadata_count = { type = "integer", minimum = 0 }
+removed = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "input", "output", "changed", "bytes_before", "bytes_after", "bytes_saved", "width", "height", "bit_depth", "interlaced", "animated", "frames", "lossless", "metadata", "metadata_count", "removed"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+input = { type = "string" }
+output = { type = "string" }
+changed = { type = "boolean" }
+bytes_before = { type = "integer", minimum = 1 }
+bytes_after = { type = "integer", minimum = 1 }
+bytes_saved = { type = "integer" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bit_depth = { type = "integer", minimum = 1 }
+interlaced = { type = "boolean" }
+animated = { type = "boolean" }
+frames = { type = "integer", minimum = 1 }
+lossless = { type = "boolean" }
+metadata = { type = "array", items = { type = "string" } }
+metadata_count = { type = "integer", minimum = 0 }
+removed = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "oxipng replace"
+summary = "oxipng.command.replace"
+examples = [
+  "ncly oxipng replace a.png b.png --force --dry-run",
+  "ncly oxipng replace images --recursive --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["oxipng"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "oxipng.arg.inputs" },
+]
+flag_groups = [{ flags = ["strip", "keep"], max = 1 }]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 2, summary = "oxipng.flag.level" },
+  { name = "strip", value = "chunks", summary = "oxipng.flag.strip" },
+  { name = "keep", value = "chunks", summary = "oxipng.flag.keep" },
+  { name = "alpha", summary = "oxipng.flag.alpha" },
+  { name = "scale16", summary = "oxipng.flag.scale16" },
+  { name = "interlace", value = "mode", values = ["off", "on", "keep"], summary = "oxipng.flag.interlace" },
+  { name = "fix", summary = "oxipng.flag.fix" },
+  { name = "zopfli", summary = "oxipng.flag.zopfli" },
+  { name = "iterations", value = "count", type = "integer", default = 15, summary = "oxipng.flag.iterations" },
+  { name = "max-raw-size", value = "bytes", type = "integer", default = 268435456, summary = "oxipng.flag.max-raw-size" },
+  { name = "recursive", shorthand = "r", summary = "oxipng.flag.recursive" },
+  { name = "force", shorthand = "f", summary = "oxipng.flag.force" },
+]
+
+[commands.result]
+kind = "batch"
+
+[commands.result.schema]
+type = "object"
+required = ["files", "changed_files", "bytes_before", "bytes_after", "bytes_saved", "interlaced_files", "lossless", "metadata_count"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+changed_files = { type = "integer", minimum = 0 }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_after = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+interlaced_files = { type = "integer", minimum = 0 }
+lossless = { type = "boolean" }
+metadata_count = { type = "integer", minimum = 0 }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, output = { type = "string" }, changed = { type = "boolean" }, bytes_before = { type = "integer", minimum = 1 }, bytes_after = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 1 }, interlaced = { type = "boolean" }, animated = { type = "boolean" }, frames = { type = "integer", minimum = 1 }, lossless = { type = "boolean" }, metadata = { type = "array", items = { type = "string" } }, metadata_count = { type = "integer", minimum = 0 }, removed = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "changed_files", "bytes_before", "bytes_after", "bytes_saved", "interlaced_files", "lossless", "metadata_count"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 0 }
+changed_files = { type = "integer", minimum = 0 }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_after = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+interlaced_files = { type = "integer", minimum = 0 }
+lossless = { type = "boolean" }
+metadata_count = { type = "integer", minimum = 0 }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.dry_run_schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, output = { type = "string" }, changed = { type = "boolean" }, bytes_before = { type = "integer", minimum = 1 }, bytes_after = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 1 }, interlaced = { type = "boolean" }, animated = { type = "boolean" }, frames = { type = "integer", minimum = 1 }, lossless = { type = "boolean" }, metadata = { type = "array", items = { type = "string" } }, metadata_count = { type = "integer", minimum = 0 }, removed = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "oxipng export"
+summary = "oxipng.command.export"
+examples = [
+  "ncly oxipng export a.png b.png --output-dir small --dry-run",
+  "ncly oxipng export images --recursive --output-dir images --suffix=-min --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["oxipng"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "oxipng.arg.inputs" },
+]
+flag_groups = [{ flags = ["strip", "keep"], max = 1 }]
+flags = [
+  { name = "output-dir", value = "folder", required = true, summary = "oxipng.flag.output-dir" },
+  { name = "suffix", value = "text", summary = "oxipng.flag.suffix" },
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 2, summary = "oxipng.flag.level" },
+  { name = "strip", value = "chunks", summary = "oxipng.flag.strip" },
+  { name = "keep", value = "chunks", summary = "oxipng.flag.keep" },
+  { name = "alpha", summary = "oxipng.flag.alpha" },
+  { name = "scale16", summary = "oxipng.flag.scale16" },
+  { name = "interlace", value = "mode", values = ["off", "on", "keep"], summary = "oxipng.flag.interlace" },
+  { name = "fix", summary = "oxipng.flag.fix" },
+  { name = "zopfli", summary = "oxipng.flag.zopfli" },
+  { name = "iterations", value = "count", type = "integer", default = 15, summary = "oxipng.flag.iterations" },
+  { name = "max-raw-size", value = "bytes", type = "integer", default = 268435456, summary = "oxipng.flag.max-raw-size" },
+  { name = "recursive", shorthand = "r", summary = "oxipng.flag.recursive" },
+  { name = "force", shorthand = "f", summary = "oxipng.flag.force" },
+]
+
+[commands.result]
+kind = "batch"
+
+[commands.result.schema]
+type = "object"
+required = ["files", "changed_files", "bytes_before", "bytes_after", "bytes_saved", "interlaced_files", "lossless", "metadata_count"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+changed_files = { type = "integer", minimum = 0 }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_after = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+interlaced_files = { type = "integer", minimum = 0 }
+lossless = { type = "boolean" }
+metadata_count = { type = "integer", minimum = 0 }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, output = { type = "string" }, changed = { type = "boolean" }, bytes_before = { type = "integer", minimum = 1 }, bytes_after = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 1 }, interlaced = { type = "boolean" }, animated = { type = "boolean" }, frames = { type = "integer", minimum = 1 }, lossless = { type = "boolean" }, metadata = { type = "array", items = { type = "string" } }, metadata_count = { type = "integer", minimum = 0 }, removed = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "files", "changed_files", "bytes_before", "bytes_after", "bytes_saved", "interlaced_files", "lossless", "metadata_count"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+files = { type = "integer", minimum = 0 }
+changed_files = { type = "integer", minimum = 0 }
+bytes_before = { type = "integer", minimum = 0 }
+bytes_after = { type = "integer", minimum = 0 }
+bytes_saved = { type = "integer" }
+interlaced_files = { type = "integer", minimum = 0 }
+lossless = { type = "boolean" }
+metadata_count = { type = "integer", minimum = 0 }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.dry_run_schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, output = { type = "string" }, changed = { type = "boolean" }, bytes_before = { type = "integer", minimum = 1 }, bytes_after = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bit_depth = { type = "integer", minimum = 1 }, interlaced = { type = "boolean" }, animated = { type = "boolean" }, frames = { type = "integer", minimum = 1 }, lossless = { type = "boolean" }, metadata = { type = "array", items = { type = "string" } }, metadata_count = { type = "integer", minimum = 0 }, removed = { type = "array", items = { type = "string" } } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "oxipng estimate"
+summary = "oxipng.command.estimate"
+examples = [
+  "ncly oxipng estimate a.png b.png",
+  "ncly oxipng estimate images --recursive --level 4 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["oxipng"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "oxipng.arg.inputs" },
+]
+flag_groups = [{ flags = ["strip", "keep"], max = 1 }]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 2, summary = "oxipng.flag.level" },
+  { name = "strip", value = "chunks", summary = "oxipng.flag.strip" },
+  { name = "keep", value = "chunks", summary = "oxipng.flag.keep" },
+  { name = "alpha", summary = "oxipng.flag.alpha" },
+  { name = "scale16", summary = "oxipng.flag.scale16" },
+  { name = "interlace", value = "mode", values = ["off", "on", "keep"], summary = "oxipng.flag.interlace" },
+  { name = "fix", summary = "oxipng.flag.fix" },
+  { name = "zopfli", summary = "oxipng.flag.zopfli" },
+  { name = "iterations", value = "count", type = "integer", default = 15, summary = "oxipng.flag.iterations" },
+  { name = "max-raw-size", value = "bytes", type = "integer", default = 268435456, summary = "oxipng.flag.max-raw-size" },
+  { name = "recursive", shorthand = "r", summary = "oxipng.flag.recursive" },
+]
+
+[commands.result]
+kind = "batch"
+
+[commands.result.schema]
+type = "object"
+required = ["files", "bytes_before", "bytes_after", "bytes_saved"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 1 }
+bytes_before = { type = "integer", minimum = 1 }
+bytes_after = { type = "integer", minimum = 1 }
+bytes_saved = { type = "integer" }
+results = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_after = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" } }

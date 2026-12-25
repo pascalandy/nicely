@@ -1,0 +1,72 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "18d05fe5a67203b1aa10e4bf2136b764edd33d4745efd5fe847c14988ec612ef"
+
+[[jobs]]
+id = "optimize"
+source = "oxipng"
+flags = ["--out"]
+class = "command"
+wave = 1
+command = "oxipng optimize"
+status = "implemented"
+owner = "claude-opus"
+
+[[jobs]]
+id = "replace"
+source = "oxipng"
+flags = []
+class = "command"
+wave = 1
+command = "oxipng replace"
+status = "implemented"
+owner = "claude-opus"
+
+[[jobs]]
+id = "export"
+source = "oxipng"
+flags = ["--dir"]
+class = "command"
+wave = 1
+command = "oxipng export"
+status = "implemented"
+owner = "claude-opus"
+
+[[jobs]]
+id = "estimate"
+source = "oxipng"
+flags = ["--dry-run"]
+class = "command"
+wave = 1
+command = "oxipng estimate"
+status = "implemented"
+owner = "claude-opus"
+
+[[jobs]]
+id = "write-stdout"
+source = "oxipng"
+flags = ["--stdout"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "read-stdin"
+source = "oxipng"
+flags = ["-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "oxipng"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "oxipng"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

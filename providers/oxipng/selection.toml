@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "c1e0fc51948c57c4af531775b3389f6b681dff9d5b1a668e240bbdb21a69585a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["optimize", "replace", "export", "estimate"]
