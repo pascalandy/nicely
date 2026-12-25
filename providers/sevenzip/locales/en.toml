@@ -1,0 +1,473 @@
+# English catalog for ncly sevenzip.
+
+["sevenzip.summary"]
+description = "One-line summary of the sevenzip provider"
+other = "Read, create, change, and check archives with 7-Zip, such as 7z, zip, rar, tar, and iso"
+
+["sevenzip.command.create"]
+description = "Summary of sevenzip create"
+other = "Create an archive from files and folders"
+
+["sevenzip.command.split"]
+description = "Summary of sevenzip split"
+other = "Create a 7z archive in volumes of a fixed size"
+
+["sevenzip.command.sfx"]
+description = "Summary of sevenzip sfx"
+other = "Create a Linux program that extracts its own archive"
+
+["sevenzip.command.update"]
+description = "Summary of sevenzip update"
+other = "Add new files to an archive, and replace the older ones"
+
+["sevenzip.command.delete"]
+description = "Summary of sevenzip delete"
+other = "Take entries out of an archive"
+
+["sevenzip.command.rename"]
+description = "Summary of sevenzip rename"
+other = "Rename one entry or folder inside an archive"
+
+["sevenzip.command.extract"]
+description = "Summary of sevenzip extract"
+other = "Extract an archive into a folder without replacing any file"
+
+["sevenzip.command.entry"]
+description = "Summary of sevenzip entry"
+other = "Save one file of an archive to a path"
+
+["sevenzip.command.list"]
+description = "Summary of sevenzip list"
+other = "List the entries of an archive with their size, time, and checksum"
+
+["sevenzip.command.test"]
+description = "Summary of sevenzip test"
+other = "Decode an archive to check that it is intact"
+
+["sevenzip.command.hash"]
+description = "Summary of sevenzip hash"
+other = "Hash files and the content of folders"
+
+["sevenzip.command.checksums"]
+description = "Summary of sevenzip checksums"
+other = "Write a checksum file for files and folders"
+
+["sevenzip.command.verify"]
+description = "Summary of sevenzip verify"
+other = "Compare files with a checksum file"
+
+["sevenzip.command.formats"]
+description = "Summary of sevenzip formats"
+other = "List the formats, codecs, and hashes of the installed 7-Zip"
+
+["sevenzip.command.benchmark"]
+description = "Summary of sevenzip benchmark"
+other = "Measure the LZMA speed of this machine in memory"
+
+["sevenzip.arg.archive"]
+description = "Summary of the argument archive"
+other = "Path to the local archive"
+
+["sevenzip.arg.new"]
+description = "Summary of the argument output"
+other = "Path for the new archive"
+
+["sevenzip.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Files and folders to read"
+
+["sevenzip.arg.file"]
+description = "Summary of the argument output"
+other = "Path for the new or replaced file"
+
+["sevenzip.arg.entries"]
+description = "Summary of the argument entries"
+other = "Exact paths of entries, as the list command shows them. A folder includes its content"
+
+["sevenzip.arg.from"]
+description = "Summary of the argument from"
+other = "Exact path of the entry or folder to rename"
+
+["sevenzip.arg.to"]
+description = "Summary of the argument to"
+other = "New path inside the archive"
+
+["sevenzip.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder to extract into. The command creates it when it is missing"
+
+["sevenzip.arg.entry"]
+description = "Summary of the argument entry"
+other = "Exact path of one file inside the archive"
+
+["sevenzip.arg.sums"]
+description = "Summary of the argument output"
+other = "Path for the checksum file. The end of its name selects the algorithm, such as .sha256 or .md5"
+
+["sevenzip.arg.sumfile"]
+description = "Summary of the argument input"
+other = "Path to the checksum file"
+
+["sevenzip.arg.program"]
+description = "Summary of the argument output"
+other = "Path for the new self-extracting program"
+
+["sevenzip.flag.format"]
+description = "Summary of --format"
+other = "Format of the archive. Without it, the end of the output name decides"
+
+["sevenzip.flag.level"]
+description = "Summary of --level"
+other = "Compression level from 0 (store) to 9 (smallest)"
+
+["sevenzip.flag.password_file"]
+description = "Summary of --password-file"
+other = "File whose first line holds the password of the archive"
+
+["sevenzip.flag.encrypt_names"]
+description = "Summary of --encrypt-names"
+other = "Encrypt the entry names too. Needs --password-file and the format 7z"
+
+["sevenzip.flag.keep_links"]
+description = "Summary of --keep-links"
+other = "Store a symbolic link as a link instead of the file it points to"
+
+["sevenzip.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out each file or folder with this exact name. Repeat it for more names"
+
+["sevenzip.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing file without a question"
+
+["sevenzip.flag.output"]
+description = "Summary of --output"
+other = "Write the changed archive here, and keep the original"
+
+["sevenzip.flag.volume_size"]
+description = "Summary of --volume-size"
+other = "Size of each volume in bytes, or with the unit b, k, m, or g, such as 100m"
+
+["sevenzip.flag.sync"]
+description = "Summary of --sync"
+other = "Also take out each entry of these inputs that is gone from the disk"
+
+["sevenzip.flag.replace_older"]
+description = "Summary of --replace-older"
+other = "Also replace an entry that is newer than the file on the disk"
+
+["sevenzip.flag.entry"]
+description = "Summary of --entry"
+other = "Extract only this entry or folder. Repeat it for more entries"
+
+["sevenzip.flag.flat"]
+description = "Summary of --flat"
+other = "Drop the folders of the archive, and give a repeated name a number"
+
+["sevenzip.flag.algorithm"]
+description = "Summary of --algorithm"
+other = "Hash algorithm"
+
+["sevenzip.flag.passes"]
+description = "Summary of --passes"
+other = "Number of passes, from 1 to 10"
+
+["sevenzip.flag.threads"]
+description = "Summary of --threads"
+other = "Number of threads, from 1 to 64"
+
+["sevenzip.flag.dictionary"]
+description = "Summary of --dictionary"
+other = "Dictionary size as a power of two, from 18 (256 KiB) to 27 (128 MiB)"
+
+["sevenzip.text.create"]
+description = "Human output of sevenzip create"
+other = "Created {{.Output}} with {{.Files}} file(s) ({{.Size}})."
+
+["sevenzip.text.create_plan"]
+description = "Human output of sevenzip create in a dry run"
+other = "Would create {{.Output}}."
+
+["sevenzip.text.split"]
+description = "Human output of sevenzip split"
+other = "Created {{.Output}} in {{.Volumes}} volume(s) ({{.Size}})."
+
+["sevenzip.text.split_plan"]
+description = "Human output of sevenzip split in a dry run"
+other = "Would create the volumes of {{.Output}}."
+
+["sevenzip.text.sfx"]
+description = "Human output of sevenzip sfx"
+other = "Created the program {{.Output}} with {{.Files}} file(s) ({{.Size}}). Run chmod +x on it before you start it."
+
+["sevenzip.text.sfx_plan"]
+description = "Human output of sevenzip sfx in a dry run"
+other = "Would create the program {{.Output}}."
+
+["sevenzip.text.update"]
+description = "Human output of sevenzip update"
+other = "Wrote {{.Added}} file(s) into {{.Output}}, which now holds {{.After}} entries."
+
+["sevenzip.text.update_plan"]
+description = "Human output of sevenzip update in a dry run"
+other = "Would update {{.Archive}} into {{.Output}}."
+
+["sevenzip.text.delete"]
+description = "Human output of sevenzip delete"
+other = "Wrote {{.Output}} with {{.After}} of {{.Before}} entries."
+
+["sevenzip.text.delete_plan"]
+description = "Human output of sevenzip delete in a dry run"
+other = "Would write {{.Output}} with {{.After}} of {{.Before}} entries."
+
+["sevenzip.text.rename"]
+description = "Human output of sevenzip rename"
+other = "Renamed the entry in {{.Output}}."
+
+["sevenzip.text.rename_plan"]
+description = "Human output of sevenzip rename in a dry run"
+other = "Would rename the entry in {{.Output}}."
+
+["sevenzip.text.extract"]
+description = "Human output of sevenzip extract"
+other = "Extracted {{.Files}} file(s) of {{.Archive}} into {{.Folder}}."
+
+["sevenzip.text.extract_plan"]
+description = "Human output of sevenzip extract in a dry run"
+other = "Would extract {{.Files}} file(s) of {{.Archive}} into {{.Folder}}."
+
+["sevenzip.text.entry"]
+description = "Human output of sevenzip entry"
+other = "Saved {{.Entry}} to {{.Output}} ({{.Size}})."
+
+["sevenzip.text.entry_plan"]
+description = "Human output of sevenzip entry in a dry run"
+other = "Would save {{.Entry}} to {{.Output}}."
+
+["sevenzip.text.list"]
+description = "Human output of sevenzip list"
+other = "{{.Archive}}: {{.Files}} file(s), {{.Size}}, {{.Format}}{{.Entries}}"
+
+["sevenzip.text.test"]
+description = "Human output of sevenzip test"
+other = "{{.Input}} is intact: {{.Files}} file(s)."
+
+["sevenzip.text.hash"]
+description = "Human output of sevenzip hash"
+other = "{{.Lines}}"
+
+["sevenzip.text.checksums"]
+description = "Human output of sevenzip checksums"
+other = "Wrote {{.Files}} checksum(s) to {{.Output}}."
+
+["sevenzip.text.checksums_plan"]
+description = "Human output of sevenzip checksums in a dry run"
+other = "Would write checksums to {{.Output}}."
+
+["sevenzip.text.verify"]
+description = "Human output of sevenzip verify"
+other = "{{.Files}} file(s) match {{.Input}}."
+
+["sevenzip.text.formats"]
+description = "Human output of sevenzip formats"
+other = "{{.Formats}} formats: {{.Names}}. 7-Zip creates {{.Creates}} of them."
+
+["sevenzip.text.benchmark"]
+description = "Human output of sevenzip benchmark"
+other = "{{.Rating}} MIPS: compresses {{.Compress}}/s, decompresses {{.Decompress}}/s."
+
+["sevenzip.error.file_not_found"]
+description = "Error of the code SEVENZIP_FILE_NOT_FOUND"
+other = "File not found: {{.Path}}."
+
+["sevenzip.hint.file_not_found"]
+description = "Hint of the code SEVENZIP_FILE_NOT_FOUND"
+other = "Check the path. A folder may also hold a link that points nowhere."
+
+["sevenzip.error.permission_denied"]
+description = "Error of the code SEVENZIP_PERMISSION_DENIED"
+other = "Permission denied for {{.Path}}."
+
+["sevenzip.hint.permission_denied"]
+description = "Hint of the code SEVENZIP_PERMISSION_DENIED"
+other = "Check the permissions of the file and its folder."
+
+["sevenzip.error.invalid_archive"]
+description = "Error of the code SEVENZIP_INVALID_ARCHIVE"
+other = "{{.Path}} is not a complete archive that 7-Zip can read."
+
+["sevenzip.hint.invalid_archive"]
+description = "Hint of the code SEVENZIP_INVALID_ARCHIVE"
+other = "Get the file again. Give the first volume of a split archive, which ends with .001."
+
+["sevenzip.error.password_required"]
+description = "Error of the code SEVENZIP_PASSWORD_REQUIRED"
+other = "The archive {{.Path}} needs a password."
+
+["sevenzip.hint.password_required"]
+description = "Hint of the code SEVENZIP_PASSWORD_REQUIRED"
+other = "Write the password on the first line of a private file, and pass --password-file."
+
+["sevenzip.error.password_wrong"]
+description = "Error of the code SEVENZIP_PASSWORD_WRONG"
+other = "The password does not open {{.Path}}."
+
+["sevenzip.hint.password_wrong"]
+description = "Hint of the code SEVENZIP_PASSWORD_WRONG"
+other = "Check the first line of the password file. A damaged archive gives this error too."
+
+["sevenzip.error.entry_not_found"]
+description = "Error of the code SEVENZIP_ENTRY_NOT_FOUND"
+other = "The archive holds no entry {{.Path}}."
+
+["sevenzip.hint.entry_not_found"]
+description = "Hint of the code SEVENZIP_ENTRY_NOT_FOUND"
+other = "Run ncly sevenzip list, and copy the exact path of the entry."
+
+["sevenzip.error.entry_exists"]
+description = "Error of the code SEVENZIP_ENTRY_EXISTS"
+other = "The archive already holds {{.Path}}."
+
+["sevenzip.hint.entry_exists"]
+description = "Hint of the code SEVENZIP_ENTRY_EXISTS"
+other = "Choose another name, or delete that entry first."
+
+["sevenzip.error.output_exists"]
+description = "Error of the code SEVENZIP_OUTPUT_EXISTS"
+other = "{{.Path}} already exists."
+
+["sevenzip.hint.output_exists"]
+description = "Hint of the code SEVENZIP_OUTPUT_EXISTS"
+other = "Choose another name or an empty folder. This command replaces no file."
+
+["sevenzip.error.empty_output"]
+description = "Error of the code SEVENZIP_EMPTY_OUTPUT"
+other = "{{.Path}} gives no content to write."
+
+["sevenzip.hint.empty_output"]
+description = "Hint of the code SEVENZIP_EMPTY_OUTPUT"
+other = "Run ncly sevenzip list to see the content. Use extract for an empty file."
+
+["sevenzip.error.unsupported_change"]
+description = "Error of the code SEVENZIP_UNSUPPORTED_CHANGE"
+other = "7-Zip cannot change {{.Path}} safely."
+
+["sevenzip.hint.unsupported_change"]
+description = "Hint of the code SEVENZIP_UNSUPPORTED_CHANGE"
+other = "Extract the archive, then create a new one. Only a 7z, zip, tar, or wim archive in one file can change."
+
+["sevenzip.error.unsafe_link"]
+description = "Error of the code SEVENZIP_UNSAFE_LINK"
+other = "The link {{.Path}} points outside the folder."
+
+["sevenzip.hint.unsafe_link"]
+description = "Hint of the code SEVENZIP_UNSAFE_LINK"
+other = "Use --entry to extract only the files that you trust."
+
+["sevenzip.error.checksum_mismatch"]
+description = "Error of the code SEVENZIP_CHECKSUM_MISMATCH"
+other = "{{.Path}} differs from its checksum."
+
+["sevenzip.hint.checksum_mismatch"]
+description = "Hint of the code SEVENZIP_CHECKSUM_MISMATCH"
+other = "Get the file again, or write a new checksum file if the change is yours."
+
+["sevenzip.error.output_conflict"]
+description = "Error of the code SEVENZIP_OUTPUT_CONFLICT"
+other = "{{.Path}} changed during the write."
+
+["sevenzip.hint.output_conflict"]
+description = "Hint of the code SEVENZIP_OUTPUT_CONFLICT"
+other = "Look at the file, and retry when nothing else writes it."
+
+["sevenzip.error.usage"]
+description = "Error of an invalid value"
+other = "Invalid value: {{.Value}}."
+
+["sevenzip.hint.input"]
+description = "Hint for an invalid value: input"
+other = "Give a regular file or a folder."
+
+["sevenzip.hint.output"]
+description = "Hint for an invalid value: output"
+other = "Give a new file name in an existing folder, different from each input."
+
+["sevenzip.hint.password"]
+description = "Hint for an invalid value: password"
+other = "Put a password of 1 to 1024 bytes on the first line of the file."
+
+["sevenzip.hint.format"]
+description = "Hint for an invalid value: format"
+other = "End the output with .7z, .zip, .tar, .wim, .gz, .bz2, or .xz, or pass --format."
+
+["sevenzip.hint.level"]
+description = "Hint for an invalid value: level"
+other = "Pass a level from 0 to 9."
+
+["sevenzip.hint.encrypt"]
+description = "Hint for an invalid value: encrypt"
+other = "Use the format 7z or zip with a password."
+
+["sevenzip.hint.encrypt_names"]
+description = "Hint for an invalid value: encrypt names"
+other = "Pass --password-file, and use the format 7z."
+
+["sevenzip.hint.single"]
+description = "Hint for an invalid value: single"
+other = "Give one file. For more files, create a tar first."
+
+["sevenzip.hint.exclude"]
+description = "Hint for an invalid value: exclude"
+other = "Give a file or folder name without a slash, and leave at least one input."
+
+["sevenzip.hint.duplicate"]
+description = "Hint for an invalid value: duplicate"
+other = "Two inputs get one name in the archive. Archive their common folder instead."
+
+["sevenzip.hint.checksum"]
+description = "Hint for an invalid value: checksum"
+other = "End the name with .sha256, .sha512, .sha384, .sha3-256, .sha1, .md5, .crc32, .crc64, .xxh64, or .blake2sp."
+
+["sevenzip.hint.entry_name"]
+description = "Hint for an invalid value: entry name"
+other = "Give a relative path without .. or a final slash."
+
+["sevenzip.hint.folder"]
+description = "Hint for an invalid value: folder"
+other = "Give a folder without a star in its path, inside an existing folder."
+
+["sevenzip.hint.ambiguous"]
+description = "Hint for an invalid value: ambiguous"
+other = "The archive holds this path twice. Use extract to get both."
+
+["sevenzip.hint.split_name"]
+description = "Hint for an invalid value: split name"
+other = "End the output with .7z. 7-Zip adds .001 and the next numbers."
+
+["sevenzip.hint.volume_size"]
+description = "Hint for an invalid value: volume size"
+other = "Pass a number with an optional unit, such as 100m."
+
+["sevenzip.hint.algorithm"]
+description = "Hint for an invalid value: algorithm"
+other = "Pass a listed algorithm."
+
+["sevenzip.hint.passes"]
+description = "Hint for an invalid value: passes"
+other = "Pass 1 to 10 passes."
+
+["sevenzip.hint.threads"]
+description = "Hint for an invalid value: threads"
+other = "Pass 1 to 64 threads."
+
+["sevenzip.hint.dictionary"]
+description = "Hint for an invalid value: dictionary"
+other = "Pass a power from 18 to 27."
+
+["sevenzip.error.runtime"]
+description = "Error of a failure that has no code of its own"
+other = "7-Zip failed to complete the operation."
+
+["sevenzip.hint.runtime"]
+description = "Hint of a failure that has no code of its own"
+other = "Check the files, the free disk space, and the output of 7z itself."

@@ -1,0 +1,125 @@
+# Intake record for 7-Zip 26.06.
+# Facts come from the saved outputs of the installed 7z in sources/, and from isolated experiments in one throwaway container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: 7-Zip 26.06 is a flag-driven CLI. The Arch package 7zip installs the executable 7z. A provider name starts with a letter, so the public name is sevenzip and the requested name is 7zip."
+source = "sources/7z-help.txt"
+revision = "26.06"
+read = "the banner and the command list"
+
+[[facts]]
+kind = "inference"
+statement = "Homebrew's sevenzip formula names its program 7zz, so brew install sevenzip gives no 7z. The manifest therefore names only the pacman install. Nobody ran this formula in this attempt."
+
+[[facts]]
+kind = "sourced"
+statement = "Version: no version flag exits 0. Each of --version, -version, -V, -v, and version prints an error and exits 7. The command i exits 0 and prints the same banner, so the manifest probes with i."
+source = "sources/7z-runs.txt"
+revision = "26.06"
+read = "the --version and version runs, and the exit 0 of 7z i in sources/7z-formats.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: a creates or adds, u updates, d deletes, rn renames, x extracts with paths, e extracts flat, l lists, t tests, h hashes, i lists formats, and b benchmarks. The flags -v, -sfx, -so, and -thash select volumes, a self-extracting archive, one entry on stdout, and a checksum file."
+source = "sources/7z-help.txt"
+revision = "26.06"
+read = "the commands and switches"
+
+[[facts]]
+kind = "sourced"
+statement = "Email: on this Linux build -seml only writes the archive, with the same bytes as a run without it. Neither binary imports a network or process call. So the job repeats create, and its reason is duplicate. The human exclusion for a server does not apply, because no server is contacted."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "the -seml run, the cmp, and the nm search"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 is a success, 1 a warning such as a missing input, 2 a fatal error, 7 a command line error, and 255 a stop at a password prompt with an empty stdin."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "each exit line"
+
+[[facts]]
+kind = "sourced"
+statement = "Error patterns on stderr: Cannot open the file as archive, Unexpected end of archive, Is not archive, Headers Error, CRC Failed, and Data Error mark a bad archive. Wrong password marks a wrong password. Dangerous link path was ignored marks a link that leaves the folder. Duplicate filename on disk marks two inputs with one stored name."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "each ERROR line"
+
+[[facts]]
+kind = "sourced"
+statement = "Password: a program argument is visible to other processes. 7z also reads the password from stdin at its prompt, and -p without a value asks for it. The client sends the content of --password-file on stdin, twice, because an update of hidden names asks twice."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "the runs that pipe a password"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: d and rn of an absent entry, x of an absent entry, d on a bzip2 file, and -p on a tar file all exit 0 and do nothing. The client lists the archive before and after, refuses these cases, and answers from the new list."
+source = "sources/7z-runs.txt"
+revision = "26.06"
+read = "the missing.txt runs and the bzip2 delete, and the tar password run in sources/7z-failures.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: every answer is text. The client parses l -slt blocks, h tables, i tables, and b averages with LC_ALL=C, and answers RUNTIME when the shape drifts. 7z replaces control characters in entry names with an underscore, so a name cannot forge a line."
+source = "sources/7z-runs.txt"
+revision = "26.06"
+read = "the l -ba -slt, h, and b runs. The control character run is an experiment below"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: 7z asks for a password on stdin and never opens another prompt in the exposed commands. With an empty stdin it stops with exit 255."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "the runs of hidden.7z and secret.7z without a password"
+
+[[facts]]
+kind = "sourced"
+statement = "Links: x rewrites an absolute link target into the extraction folder. After a move that link would dangle, so extract refuses an archive with an absolute link."
+source = "sources/7z-failures.txt"
+revision = "26.06"
+read = "the abs.7z run and its readlink"
+
+[[facts]]
+kind = "sourced"
+statement = "Names: -spd turns off wildcards, and -- turns off switches and @listfile. The client passes both, so an operand is always a literal name. -sae keeps the archive name exact."
+source = "sources/7z-help.txt"
+revision = "26.06"
+read = "the --, -spd, and -sa lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider does not expose -ai, -ax, -an, -ao, -bb, -bd, -bs, -bt, -i, -m beyond level, threads, dictionary, and names, -r, -sa, -scc, -scs, -si, -slp, -snh, -sni, -sns, -spe, -spf, -ssc, -sse, -ssp, -ssw, -stl, -stm, -stx, -w, and -y. They tune a run, wire its streams, or need Windows. -sdel deletes the sources, so it stays unexposed."
+source = "sources/7z-help.txt"
+revision = "26.06"
+read = "the full switch list"
+
+[[facts]]
+kind = "inference"
+statement = "Access: the tool runs on local files without an account, a key, a download, or a server. No selected job needs the exclusion that the human approved."
+
+[[experiments]]
+command = "7z --version, -version, -V, -v, and version"
+result = "exit 7 each. Only -version and version also print the banner"
+
+[[experiments]]
+command = "7z l -ba -slt on a tar and a 7z that hold the name n, newline, Path = evil"
+result = "exit 0; one line: Path = n_Path = evil"
+
+[[experiments]]
+command = "the operation runs"
+result = "sources/7z-runs.txt holds each output and exit"
+
+[[experiments]]
+command = "the failure, password, link, and email runs"
+result = "sources/7z-failures.txt holds each output and exit"
+
+[[experiments]]
+command = "7z t on a 7z archive with one changed data byte"
+result = "exit 2; stderr: ERROR: Data Error : #0, which the client maps with the other archive errors"
+
+[[experiments]]
+command = "the 102 assertions of live.json, run outside the verifier with the installed 7z 26.06"
+result = "102 passed; this run is no receipt, because just distill verify refuses the program name 7z"

@@ -2098,9 +2098,12 @@ notes = [
 
 [tool.7zip]
 kind = "cli"
+executable = "7z"
 collections = ["archive"]
 evidence = "brew 131,505 (#148, `sevenzip`) and 110,499 (#172, `p7zip`); menu: archive converter (Convertio, FreeConvert, 123apps)"
-status = "candidate"
+status = "distilled"
+provider = "sevenzip"
+access = "open"
 
 [tool.7zip.install.macos]
 with = "brew"

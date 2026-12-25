@@ -1,0 +1,344 @@
+$ 7z --version
+Command Line Error:
+Unknown switch:
+--version
+exit 7
+
+$ 7z version
+Command Line Error:
+Unsupported command:
+version
+exit 7
+
+$ 7z a -sae -spd arc.7z -- a.txt b.txt sub
+Scanning the drive:
+1 folder, 3 files, 25 bytes (1 KiB)
+Creating archive: arc.7z
+Add new data to archive: 1 folder, 3 files, 25 bytes (1 KiB)
+Files read from disk: 3
+Archive size: 209 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z l -ba -slt arc.7z
+Path = sub
+Size = 0
+Packed Size = 0
+Modified = 2026-12-25 18:09:34.9321636
+Attributes = D drwxr-xr-x
+CRC = 
+Encrypted = -
+Method = 
+Block = 
+Path = a.txt
+Size = 6
+Packed Size = 29
+Modified = 2026-12-25 18:09:34.9321636
+Attributes = A -rw-r--r--
+CRC = 363A3020
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+Path = b.txt
+Size = 12
+Packed Size = 
+Modified = 2026-12-25 18:09:34.9321636
+Attributes = A -rw-r--r--
+CRC = E472FF82
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+Path = sub/c.txt
+Size = 7
+Packed Size = 
+Modified = 2026-12-25 18:09:34.9321636
+Attributes = A -rw-r--r--
+CRC = EBAB958D
+Encrypted = -
+Method = LZMA2:12
+Block = 0
+exit 0
+
+$ 7z t -spd -- arc.7z
+Scanning the drive for archives:
+1 file, 209 bytes (1 KiB)
+Testing archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 209
+Headers Size = 180
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Everything is Ok
+Folders: 1
+Files: 3
+Size:       25
+Compressed: 209
+exit 0
+
+$ 7z rn -sae -spd arc.7z -- a.txt z.txt
+Open archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 209
+Headers Size = 180
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Updating archive: arc.7z
+Keep old data in archive: 1 folder, 3 files, 25 bytes (1 KiB)
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 208 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z d -sae -spd arc.7z -- b.txt
+Open archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 208
+Headers Size = 179
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Updating archive: arc.7z
+Delete data from archive: 1 file, 12 bytes (1 KiB)
+Keep old data in archive: 1 folder, 2 files, 13 bytes (1 KiB)
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 188 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z d -sae -spd arc.7z -- missing.txt
+Open archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 188
+Headers Size = 171
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Updating archive: arc.7z
+Keep old data in archive: 1 folder, 2 files, 13 bytes (1 KiB)
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 188 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z u -sae -spd arc.7z -- b.txt
+Open archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 188
+Headers Size = 171
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Scanning the drive:
+1 file, 12 bytes (1 KiB)
+Updating archive: arc.7z
+Keep old data in archive: 1 folder, 2 files, 13 bytes (1 KiB)
+Add new data to archive: 1 file, 12 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 214 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z u -sae -spd -uq0 arc.7z -- b.txt
+Open archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 214
+Headers Size = 181
+Method = LZMA2:12
+Solid = +
+Blocks = 2
+Scanning the drive:
+WARNING: errno=2 : No such file or directory
+b.txt
+0 files, 0 bytes
+Updating archive: arc.7z
+Delete data from archive: 1 file, 12 bytes (1 KiB)
+Keep old data in archive: 1 folder, 2 files, 13 bytes (1 KiB)
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 188 bytes (1 KiB)
+Scan WARNINGS for files and folders:
+b.txt : errno=2 : No such file or directory
+----------------
+Scan WARNINGS: 1
+exit 1
+
+$ 7z e -spd -aou -oflat -- arc.7z
+Scanning the drive for archives:
+1 file, 188 bytes (1 KiB)
+Extracting archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 188
+Headers Size = 171
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Everything is Ok
+Folders: 1
+Files: 2
+Size:       13
+Compressed: 188
+exit 0
+
+$ 7z x -spd -so -- arc.7z z.txt
+hello
+exit 0
+
+$ 7z x -spd -oout -- arc.7z missing.txt
+Scanning the drive for archives:
+1 file, 188 bytes (1 KiB)
+Extracting archive: arc.7z
+--
+Path = arc.7z
+Type = 7z
+Physical Size = 188
+Headers Size = 171
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+No files to process
+Everything is Ok
+Files: 0
+Size:       0
+Compressed: 188
+exit 0
+
+$ 7z a -sae -spd -v100b vol.7z -- a.txt b.txt
+Scanning the drive:
+2 files, 18 bytes (1 KiB)
+Creating archive: vol.7z
+Add new data to archive: 2 files, 18 bytes (1 KiB)
+Files read from disk: 2
+Archive size: 179 bytes (1 KiB)
+Volumes: 2
+Everything is Ok
+exit 0
+
+$ ls vol.7z.001 vol.7z.002
+vol.7z.001
+vol.7z.002
+exit 0
+
+$ 7z d -sae -spd vol.7z.001 -- a.txt
+System ERROR:
+E_NOTIMPL : Not implemented
+exit 2
+
+$ 7z a -sae -spd -sfx tool.run -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: tool.run
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Write SFX: /usr/lib/7zip/7zCon.sfx : 403912 bytes (395 KiB)
+Files read from disk: 1
+Archive size: 404036 bytes (395 KiB)
+Everything is Ok
+exit 0
+
+$ 7z h -scrcSHA256 -spd -- a.txt sub
+Scanning
+1 folder, 2 files, 13 bytes (1 KiB)
+SHA256                                                                    Size  Name
+---------------------------------------------------------------- -------------  ------------
+5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03             6  a.txt
+                                                                                sub/
+370a8c04b8a65bb4494275eec227f1b694db04c76da6b0b8ae88ed1ab19790a3             7  sub/c.txt
+---------------------------------------------------------------- -------------  ------------
+8f9b41bada7b3bbdb65165a0d322cb89b08f0139d155e588310f9003f88d4fa7-00000000            13  
+Folders: 1
+Files: 2
+Size: 13
+SHA256 for data:              8f9b41bada7b3bbdb65165a0d322cb89b08f0139d155e588310f9003f88d4fa7-00000000
+SHA256 for data and names:    e8a3f816a781c5966e2bdd186c59224c47ecbcc3f71be2eeaa2db5da3fdc052f-00000002
+Everything is Ok
+exit 0
+
+$ 7z a -sae -spd -thash sums.sha256 -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: sums.sha256
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 72 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ cat sums.sha256
+5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  a.txt
+exit 0
+
+$ 7z t -spd -thash -- sums.sha256
+Scanning the drive for archives:
+1 file, 72 bytes (1 KiB)
+Testing archive: sums.sha256
+--
+Path = sums.sha256
+Type = Hash
+Physical Size = 72
+Characteristics = 256-bit filename_method:sha256
+H a.txt
+Everything is Ok
+Size:       6
+Compressed: 72
+exit 0
+
+$ 7z b 1 -mmt1 -md18
+ mt1 d18
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : SSE2
+Linux : 7.3.6-17-omarchy : #1 SMP PREEMPT_DYNAMIC Wed, 09 Dec 2026 04:34:39 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:madvise hwcap:2 hwcap2:2
+Intel(R) Core(TM) Ultra 7 265T
+(C0662)  (LP)
+1T CPU Freq (MHz):  3908  3912  4383  4371  4162  4341  4291
+RAM size:   31525 MB (LP),  # CPU hardware threads:  20
+RAM usage:      6 MB (LP),  # Benchmark threads:      1
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+18:      10627   100   9503   9468  |      99751   100   8093   8067
+----------------------------------  | ------------------------------
+Avr:     10627   100   9503   9468  |      99751   100   8093   8067
+Tot:             100   8798   8767
+exit 0
+
+$ 7z a -sae -spd -tbzip2 one.bz2 -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: one.bz2
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 42 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z d -sae -spd one.bz2 -- a.txt
+Open archive: one.bz2
+--
+Path = one.bz2
+Type = bzip2
+Updating archive: one.bz2
+Keep old data in archive: 1 file, 0 bytes
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 42 bytes (1 KiB)
+Everything is Ok
+exit 0
+

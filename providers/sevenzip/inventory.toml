@@ -1,0 +1,601 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "7zip"
+executable = "7z"
+public_name = "sevenzip"
+version = "26.06"
+
+[[sources]]
+id = "sevenzip-help"
+kind = "help"
+revision = "26.06"
+location = "sources/7z-help.txt"
+sha256 = "15c4ea8b069ad2e139bd121d033c01c90153c40c337bf6349b9acb00eb032a53"
+items = [
+  "create",
+  "split",
+  "sfx",
+  "update",
+  "delete",
+  "rename",
+  "extract",
+  "extract-flat",
+  "entry",
+  "list",
+  "test",
+  "hash",
+  "write-checksums",
+  "verify-checksums",
+  "formats",
+  "benchmark",
+  "create-format",
+  "create-level",
+  "create-password",
+  "create-encrypt-names",
+  "create-keep-links",
+  "create-exclude",
+  "split-level",
+  "split-password",
+  "sfx-level",
+  "sfx-password",
+  "update-sync",
+  "update-replace-older",
+  "update-password",
+  "delete-password",
+  "rename-password",
+  "extract-select",
+  "extract-password",
+  "entry-password",
+  "list-password",
+  "test-password",
+  "hash-algorithm",
+  "benchmark-passes",
+  "benchmark-threads",
+  "benchmark-dictionary",
+  "show-help",
+  "email",
+]
+
+[[sources]]
+id = "sevenzip-formats"
+kind = "docs"
+revision = "26.06"
+location = "sources/7z-formats.txt"
+sha256 = "81e75d36743ffac5c0621fb2166131b2ab39443f49010166107b31d0f8c39102"
+items = []
+
+[[sources]]
+id = "sevenzip-runs"
+kind = "docs"
+revision = "26.06"
+location = "sources/7z-runs.txt"
+sha256 = "666b5486cd3d36f1a8872837c91620e922ac598c1f5f24fffb25b35bd74dd6bf"
+items = []
+
+[[sources]]
+id = "sevenzip-failures"
+kind = "docs"
+revision = "26.06"
+location = "sources/7z-failures.txt"
+sha256 = "92e7bf443adc9c09549a8e2ba2f578150a151fa3c7174d1f8eceb4e1659f4c9b"
+items = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sfx"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-flat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "entry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "write-checksums"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "verify-checksums"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "formats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "email"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "create"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "a"
+flags = []
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "split"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "a"
+flags = ["-v"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "sfx"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "a"
+flags = ["-sfx"]
+target = "result"
+job = "sfx"
+
+[[coverage]]
+id = "update"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "u"
+flags = []
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "delete"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "d"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "rename"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "rn"
+flags = []
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "extract"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "x"
+flags = []
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-flat"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "e"
+flags = []
+target = "result"
+job = "extract-flat"
+
+[[coverage]]
+id = "entry"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "x"
+flags = ["-so"]
+target = "result"
+job = "entry"
+
+[[coverage]]
+id = "list"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "l"
+flags = ["-slt"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "test"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "t"
+flags = []
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "hash"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "h"
+flags = []
+target = "result"
+job = "hash"
+
+[[coverage]]
+id = "write-checksums"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "a"
+flags = ["-thash"]
+target = "result"
+job = "write-checksums"
+
+[[coverage]]
+id = "verify-checksums"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "t"
+flags = ["-thash"]
+target = "result"
+job = "verify-checksums"
+
+[[coverage]]
+id = "formats"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "i"
+flags = []
+target = "result"
+job = "formats"
+
+[[coverage]]
+id = "benchmark"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "b"
+flags = []
+target = "result"
+job = "benchmark"
+
+[[coverage]]
+id = "create-format"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-t"]
+target = "parameter"
+job = "create"
+name = "format"
+assertion = "create-format"
+
+[[coverage]]
+id = "create-level"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-mx"]
+target = "parameter"
+job = "create"
+name = "level"
+assertion = "create-level"
+
+[[coverage]]
+id = "create-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-p"]
+target = "parameter"
+job = "create"
+name = "password"
+assertion = "create-password"
+
+[[coverage]]
+id = "create-encrypt-names"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-mhe=on"]
+target = "parameter"
+job = "create"
+name = "encrypt-names"
+assertion = "create-encrypt-names"
+
+[[coverage]]
+id = "create-keep-links"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-snl"]
+target = "parameter"
+job = "create"
+name = "keep-links"
+assertion = "create-keep-links"
+
+[[coverage]]
+id = "create-exclude"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-xr"]
+target = "parameter"
+job = "create"
+name = "exclude"
+assertion = "create-exclude"
+
+[[coverage]]
+id = "split-level"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-v", "-mx"]
+target = "parameter"
+job = "split"
+name = "level"
+assertion = "split-level"
+
+[[coverage]]
+id = "split-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-v", "-p"]
+target = "parameter"
+job = "split"
+name = "password"
+assertion = "split-password"
+
+[[coverage]]
+id = "sfx-level"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-sfx", "-mx"]
+target = "parameter"
+job = "sfx"
+name = "level"
+assertion = "sfx-level"
+
+[[coverage]]
+id = "sfx-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "a"
+flags = ["-sfx", "-p"]
+target = "parameter"
+job = "sfx"
+name = "password"
+assertion = "sfx-password"
+
+[[coverage]]
+id = "update-sync"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "u"
+flags = ["-uq0"]
+target = "parameter"
+job = "update"
+name = "sync"
+assertion = "update-sync"
+
+[[coverage]]
+id = "update-replace-older"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "u"
+flags = ["-up1q1r2x2y2z2w2"]
+target = "parameter"
+job = "update"
+name = "replace-older"
+assertion = "update-replace-older"
+
+[[coverage]]
+id = "update-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "u"
+flags = ["-p"]
+target = "parameter"
+job = "update"
+name = "password"
+assertion = "update-password"
+
+[[coverage]]
+id = "delete-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "d"
+flags = ["-p"]
+target = "parameter"
+job = "delete"
+name = "password"
+assertion = "delete-password"
+
+[[coverage]]
+id = "rename-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "rn"
+flags = ["-p"]
+target = "parameter"
+job = "rename"
+name = "password"
+assertion = "rename-password"
+
+[[coverage]]
+id = "extract-select"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "x"
+flags = ["--", "file_names"]
+target = "parameter"
+job = "extract"
+name = "select"
+assertion = "extract-select"
+
+[[coverage]]
+id = "extract-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "x"
+flags = ["-p"]
+target = "parameter"
+job = "extract"
+name = "password"
+assertion = "extract-password"
+
+[[coverage]]
+id = "entry-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "x"
+flags = ["-so", "-p"]
+target = "parameter"
+job = "entry"
+name = "password"
+assertion = "entry-password"
+
+[[coverage]]
+id = "list-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "l"
+flags = ["-slt", "-p"]
+target = "parameter"
+job = "list"
+name = "password"
+assertion = "list-password"
+
+[[coverage]]
+id = "test-password"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "t"
+flags = ["-p"]
+target = "parameter"
+job = "test"
+name = "password"
+assertion = "test-password"
+
+[[coverage]]
+id = "hash-algorithm"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "h"
+flags = ["-scrc"]
+target = "parameter"
+job = "hash"
+name = "algorithm"
+assertion = "hash-algorithm"
+
+[[coverage]]
+id = "benchmark-passes"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "b"
+flags = ["N"]
+target = "parameter"
+job = "benchmark"
+name = "passes"
+assertion = "benchmark-passes"
+
+[[coverage]]
+id = "benchmark-threads"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "b"
+flags = ["-mmt"]
+target = "parameter"
+job = "benchmark"
+name = "threads"
+assertion = "benchmark-threads"
+
+[[coverage]]
+id = "benchmark-dictionary"
+source_id = "sevenzip-help"
+kind = "flag"
+source = "b"
+flags = ["-md"]
+target = "parameter"
+job = "benchmark"
+name = "dictionary"
+assertion = "benchmark-dictionary"
+
+[[coverage]]
+id = "show-help"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "7z"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "email"
+source_id = "sevenzip-help"
+kind = "operation"
+source = "a"
+flags = ["-seml"]
+target = "exclusion"
+job = "email"

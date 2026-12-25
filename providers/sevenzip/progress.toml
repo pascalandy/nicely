@@ -1,0 +1,178 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "83c41092ea2b4e1c44b42d18eda5311c4dad7b3f9ed6cff967a65c1de21709c6"
+
+[[jobs]]
+id = "create"
+source = "a"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "a"
+flags = ["-v"]
+class = "command"
+wave = 1
+command = "sevenzip split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sfx"
+source = "a"
+flags = ["-sfx"]
+class = "command"
+wave = 1
+command = "sevenzip sfx"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "update"
+source = "u"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delete"
+source = "d"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip delete"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rename"
+source = "rn"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "x"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-flat"
+source = "e"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "entry"
+source = "x"
+flags = ["-so"]
+class = "command"
+wave = 1
+command = "sevenzip entry"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "l"
+flags = ["-slt"]
+class = "command"
+wave = 1
+command = "sevenzip list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "test"
+source = "t"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip test"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hash"
+source = "h"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip hash"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "write-checksums"
+source = "a"
+flags = ["-thash"]
+class = "command"
+wave = 1
+command = "sevenzip checksums"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "verify-checksums"
+source = "t"
+flags = ["-thash"]
+class = "command"
+wave = 1
+command = "sevenzip verify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "formats"
+source = "i"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip formats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "benchmark"
+source = "b"
+flags = []
+class = "command"
+wave = 1
+command = "sevenzip benchmark"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "7z"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "email"
+source = "a"
+flags = ["-seml"]
+status = "out-of-scope"
+reason = "duplicate"

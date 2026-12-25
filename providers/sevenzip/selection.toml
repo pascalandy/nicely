@@ -1,0 +1,26 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "87db1271f3b551fc4bd2fc4f9d76f5792e32e9479b91d4c3cdc0c3dc6194b71c"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = [
+  "create",
+  "split",
+  "sfx",
+  "update",
+  "delete",
+  "rename",
+  "extract",
+  "extract-flat",
+  "entry",
+  "list",
+  "test",
+  "hash",
+  "write-checksums",
+  "verify-checksums",
+  "formats",
+  "benchmark",
+]

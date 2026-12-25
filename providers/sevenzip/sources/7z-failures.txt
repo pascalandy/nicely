@@ -1,0 +1,345 @@
+$ 7z t -spd -- nope.7z
+Scanning the drive for archives:
+ERROR: errno=2 : No such file or directory
+nope.7z
+System ERROR:
+errno=2 : No such file or directory
+exit 2
+
+$ 7z t -spd -- a.txt
+Scanning the drive for archives:
+1 file, 6 bytes (1 KiB)
+Testing archive: a.txt
+ERROR: a.txt
+Cannot open the file as archive
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ 7z t -spd -- trunc.7z
+Scanning the drive for archives:
+1 file, 100 bytes (1 KiB)
+Testing archive: trunc.7z
+ERROR: trunc.7z
+trunc.7z
+Open ERROR: Cannot open the file as [7z] archive
+ERRORS:
+Unexpected end of archive
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ printf 'secret\n' | 7z a -sae -spd -p -mhe=on hidden.7z -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: hidden.7z
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Enter password:
+Files read from disk: 1
+Archive size: 206 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z l -slt -spd -- hidden.7z
+Scanning the drive for archives:
+1 file, 206 bytes (1 KiB)
+Listing archive: hidden.7z
+Enter password:
+Break signaled
+exit 255
+
+$ printf 'secret\n' | 7z t -spd -- hidden.7z
+Scanning the drive for archives:
+1 file, 206 bytes (1 KiB)
+Testing archive: hidden.7z
+Enter password:
+--
+Path = hidden.7z
+Type = 7z
+Physical Size = 206
+Headers Size = 190
+Method = LZMA2:12 7zAES
+Solid = -
+Blocks = 1
+Everything is Ok
+Size:       6
+Compressed: 206
+exit 0
+
+$ 7z t -pwrong -spd -- hidden.7z
+Scanning the drive for archives:
+1 file, 206 bytes (1 KiB)
+Testing archive: hidden.7z
+ERROR: hidden.7z
+Cannot open encrypted archive. Wrong password?
+ERRORS:
+Headers Error
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ printf 'secret\n' | 7z a -sae -spd -p secret.7z -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: secret.7z
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Enter password:
+Files read from disk: 1
+Archive size: 146 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z t -spd -- secret.7z
+Scanning the drive for archives:
+1 file, 146 bytes (1 KiB)
+Testing archive: secret.7z
+--
+Path = secret.7z
+Type = 7z
+Physical Size = 146
+Headers Size = 130
+Method = LZMA2:12 7zAES
+Solid = -
+Blocks = 1
+Enter password:
+Break signaled
+exit 255
+
+$ 7z t -pwrong -spd -- secret.7z
+Scanning the drive for archives:
+1 file, 146 bytes (1 KiB)
+Testing archive: secret.7z
+--
+Path = secret.7z
+Type = 7z
+Physical Size = 146
+Headers Size = 130
+Method = LZMA2:12 7zAES
+Solid = -
+Blocks = 1
+ERROR: Data Error in encrypted file. Wrong password? : a.txt
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ printf 'secret\n' | 7z a -sae -spd -tzip -mem=AES256 -p secret.zip -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: secret.zip
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Enter password:
+Files read from disk: 1
+Archive size: 200 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z t -pwrong -spd -- secret.zip
+Scanning the drive for archives:
+1 file, 200 bytes (1 KiB)
+Testing archive: secret.zip
+--
+Path = secret.zip
+Type = zip
+Physical Size = 200
+ERROR: Wrong password : a.txt
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ printf 'secret\n' | 7z a -sae -spd -ttar -p secret.tar -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: secret.tar
+Add new data to archive: 1 file, 6 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 2048 bytes (2 KiB)
+Everything is Ok
+exit 0
+
+$ 7z l -ba -spd -- secret.tar
+2026-12-25 18:09:34 .....            6          512  a.txt
+exit 0
+
+$ 7z a -sae -spd miss.7z -- nope.txt
+Scanning the drive:
+WARNING: errno=2 : No such file or directory
+nope.txt
+0 files, 0 bytes
+Creating archive: miss.7z
+Add new data to archive: 0 files, 0 bytes
+Files read from disk: 0
+Archive size: 32 bytes (1 KiB)
+Scan WARNINGS for files and folders:
+nope.txt : errno=2 : No such file or directory
+----------------
+Scan WARNINGS: 1
+exit 1
+
+$ 7z a -sae -spd dup.7z -- a.txt /tmp/tmp.SzroODQG8m/w/a.txt
+Scanning the drive:
+2 files, 12 bytes (1 KiB)
+Creating archive: dup.7z
+ERROR:
+Duplicate filename on disk:
+a.txt
+a.txt
+exit 2
+
+$ 7z a -sae -spd -mhe=on -tzip mhe.zip -- a.txt
+Scanning the drive:
+1 file, 6 bytes (1 KiB)
+Creating archive: mhe.zip
+System ERROR:
+E_INVALIDARG : One or more arguments are invalid
+exit 2
+
+$ 7z t -spd -thash -- sums.sha256
+Scanning the drive for archives:
+1 file, 72 bytes (1 KiB)
+Testing archive: sums.sha256
+--
+Path = sums.sha256
+Type = Hash
+Physical Size = 72
+Characteristics = 256-bit filename_method:sha256
+H a.txt
+ERROR: CRC Failed : a.txt
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z t -spd -thash -- sums.sha256
+Scanning the drive for archives:
+1 file, 72 bytes (1 KiB)
+Testing archive: sums.sha256
+--
+Path = sums.sha256
+Type = Hash
+Physical Size = 72
+Characteristics = 256-bit filename_method:sha256
+ERROR: Cannot open input file : errno=2 : No such file or directory : /tmp/w/a.txt
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z t -spd -thash -- b.txt
+Scanning the drive for archives:
+1 file, 12 bytes (1 KiB)
+Testing archive: b.txt
+ERROR: b.txt
+b.txt
+Open ERROR: Cannot open the file as [Hash] archive
+Can't open as archive: 1
+Files: 0
+Size:       0
+Compressed: 0
+exit 2
+
+$ 7z a -sae -spd -snl up.tar -- up
+Scanning the drive:
+1 file, 0 bytes
+Creating archive: up.tar
+Add new data to archive: 1 file, 12 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 1536 bytes (2 KiB)
+Everything is Ok
+exit 0
+
+$ 7z x -spd -oupx -- up.tar
+Scanning the drive for archives:
+1 file, 1536 bytes (2 KiB)
+Extracting archive: up.tar
+--
+Path = up.tar
+Type = tar
+Physical Size = 1536
+Headers Size = 1536
+Code Page = UTF-8
+Characteristics = GNU ASCII
+ERROR: Dangerous link path was ignored : up : ../../../etc
+Sub items Errors: 1
+Archives with Errors: 1
+Sub items Errors: 1
+exit 2
+
+$ 7z a -sae -spd -snl abs.7z -- abs
+Scanning the drive:
+1 file, 0 bytes
+Creating archive: abs.7z
+Add new data to archive: 1 file, 11 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 129 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ 7z x -spd -oabsx -- abs.7z
+Scanning the drive for archives:
+1 file, 129 bytes (1 KiB)
+Extracting archive: abs.7z
+--
+Path = abs.7z
+Type = 7z
+Physical Size = 129
+Headers Size = 114
+Method = LZMA2:12
+Solid = -
+Blocks = 1
+Everything is Ok
+Size:       11
+Compressed: 129
+exit 0
+
+$ readlink absx/abs
+/tmp/w/absx/etc/passwd
+exit 0
+
+$ 7z t -spd -- whole.7z
+Scanning the drive for archives:
+1 file, 184 bytes (1 KiB)
+Testing archive: whole.7z
+WARNINGS:
+There are data after the end of archive
+--
+Path = whole.7z
+Type = 7z
+WARNINGS:
+There are data after the end of archive
+Physical Size = 179
+Tail Size = 5
+Headers Size = 157
+Method = LZMA2:12
+Solid = +
+Blocks = 1
+Everything is Ok
+Archives with Warnings: 1
+Warnings: 1
+Files: 2
+Size:       18
+Compressed: 184
+exit 0
+
+$ 7z a -mtm- -seml. m2.7z b.txt
+Scanning the drive:
+1 file, 12 bytes (1 KiB)
+Creating archive: m2.7z
+Add new data to archive: 1 file, 12 bytes (1 KiB)
+Files read from disk: 1
+Archive size: 118 bytes (1 KiB)
+Everything is Ok
+exit 0
+
+$ cmp m1.7z m2.7z
+exit 0
+
+$ nm -D 7z 7z.so | grep -E " U (socket|connect|getaddrinfo|execv|execve|execvp|fork|posix_spawn|system|popen)"
+exit 1

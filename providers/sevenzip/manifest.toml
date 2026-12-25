@@ -1,0 +1,637 @@
+format_version = 1
+contract_version = 1
+domain = "sevenzip"
+
+# 7z has no version flag that exits 0. The command i prints the version and exits 0.
+# Homebrew names its program 7zz, so no brew command installs 7z.
+[programs.7z]
+version = "26.06"
+probe = ["i"]
+install = { pacman = ["sudo", "pacman", "-S", "7zip"] }
+
+[[errors]]
+code = "SEVENZIP_FILE_NOT_FOUND"
+exit = 2
+commands = ["sevenzip create", "sevenzip split", "sevenzip sfx", "sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test", "sevenzip hash", "sevenzip checksums", "sevenzip verify"]
+
+[[errors]]
+code = "SEVENZIP_PERMISSION_DENIED"
+exit = 2
+commands = ["sevenzip create", "sevenzip split", "sevenzip sfx", "sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test", "sevenzip hash", "sevenzip checksums", "sevenzip verify"]
+
+[[errors]]
+code = "SEVENZIP_INVALID_ARCHIVE"
+exit = 2
+commands = ["sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test", "sevenzip verify"]
+
+[[errors]]
+code = "SEVENZIP_PASSWORD_REQUIRED"
+exit = 2
+commands = ["sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test"]
+
+[[errors]]
+code = "SEVENZIP_PASSWORD_WRONG"
+exit = 2
+commands = ["sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry", "sevenzip list", "sevenzip test"]
+
+[[errors]]
+code = "SEVENZIP_ENTRY_NOT_FOUND"
+exit = 2
+commands = ["sevenzip delete", "sevenzip rename", "sevenzip extract", "sevenzip entry"]
+
+[[errors]]
+code = "SEVENZIP_ENTRY_EXISTS"
+exit = 2
+commands = ["sevenzip rename"]
+
+[[errors]]
+code = "SEVENZIP_OUTPUT_EXISTS"
+exit = 2
+commands = ["sevenzip split", "sevenzip extract"]
+
+[[errors]]
+code = "SEVENZIP_EMPTY_OUTPUT"
+exit = 2
+commands = ["sevenzip extract", "sevenzip entry", "sevenzip checksums"]
+
+[[errors]]
+code = "SEVENZIP_UNSUPPORTED_CHANGE"
+exit = 2
+commands = ["sevenzip update", "sevenzip delete", "sevenzip rename"]
+
+[[errors]]
+code = "SEVENZIP_UNSAFE_LINK"
+exit = 2
+commands = ["sevenzip extract"]
+modes = ["run"]
+
+[[errors]]
+code = "SEVENZIP_CHECKSUM_MISMATCH"
+exit = 1
+commands = ["sevenzip verify"]
+
+[[errors]]
+code = "SEVENZIP_OUTPUT_CONFLICT"
+exit = 1
+commands = ["sevenzip create", "sevenzip sfx", "sevenzip update", "sevenzip delete", "sevenzip rename", "sevenzip entry", "sevenzip checksums"]
+modes = ["run"]
+
+[[commands]]
+path = "sevenzip"
+summary = "sevenzip.summary"
+examples = ["ncly sevenzip list notes.7z", "ncly sevenzip extract notes.7z notes --dry-run"]
+
+[[commands]]
+path = "sevenzip create"
+summary = "sevenzip.command.create"
+examples = ["ncly sevenzip create notes.7z notes.txt --dry-run", "ncly sevenzip create site.zip site --exclude node_modules --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "output", required = true, summary = "sevenzip.arg.new" },
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "format", shorthand = "t", value = "value", values = ["7z", "zip", "tar", "wim", "gzip", "bzip2", "xz"], summary = "sevenzip.flag.format" },
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 5, summary = "sevenzip.flag.level" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "encrypt-names", summary = "sevenzip.flag.encrypt_names" },
+  { name = "keep-links", summary = "sevenzip.flag.keep_links" },
+  { name = "exclude", shorthand = "x", value = "name", variadic = true, summary = "sevenzip.flag.exclude" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "level", "names_encrypted", "keep_links"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+level = { type = "integer", minimum = 0 }
+names_encrypted = { type = "boolean" }
+keep_links = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "level", "names_encrypted", "keep_links"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+level = { type = "integer", minimum = 0 }
+names_encrypted = { type = "boolean" }
+keep_links = { type = "boolean" }
+
+[[commands]]
+path = "sevenzip split"
+summary = "sevenzip.command.split"
+examples = ["ncly sevenzip split photos.7z photos --volume-size 100m --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "output", required = true, summary = "sevenzip.arg.new" },
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "volume-size", shorthand = "s", value = "size", required = true, summary = "sevenzip.flag.volume_size" },
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 5, summary = "sevenzip.flag.level" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "level", "volume_size", "volume_count", "volumes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+level = { type = "integer", minimum = 0 }
+volume_size = { type = "string" }
+volume_count = { type = "integer", minimum = 0 }
+volumes = { type = "array", minItems = 1, items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "level", "volume_size"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+level = { type = "integer", minimum = 0 }
+volume_size = { type = "string" }
+
+[[commands]]
+path = "sevenzip sfx"
+summary = "sevenzip.command.sfx"
+examples = ["ncly sevenzip sfx setup.run site --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "output", required = true, summary = "sevenzip.arg.program" },
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "level", shorthand = "l", value = "number", type = "integer", default = 5, summary = "sevenzip.flag.level" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "level"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+level = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "level"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+level = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "sevenzip update"
+summary = "sevenzip.command.update"
+examples = ["ncly sevenzip update notes.7z notes.txt --output new.7z --dry-run", "ncly sevenzip update notes.7z notes.txt --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "sync", summary = "sevenzip.flag.sync" },
+  { name = "replace-older", summary = "sevenzip.flag.replace_older" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "output", shorthand = "o", value = "file", summary = "sevenzip.flag.output" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "archive", "entries_before", "entries_after", "added_files"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+entries_after = { type = "integer", minimum = 0 }
+added_files = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "archive", "entries_before"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "sevenzip delete"
+summary = "sevenzip.command.delete"
+examples = ["ncly sevenzip delete notes.7z old.txt --output new.7z --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+  { name = "entries", required = true, variadic = true, summary = "sevenzip.arg.entries" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "output", shorthand = "o", value = "file", summary = "sevenzip.flag.output" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "archive", "entries_before", "entries_after"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+entries_after = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "archive", "entries_before", "entries_after"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+entries_after = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "sevenzip rename"
+summary = "sevenzip.command.rename"
+examples = ["ncly sevenzip rename notes.7z old.txt new.txt --output new.7z --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+  { name = "from", required = true, summary = "sevenzip.arg.from" },
+  { name = "to", required = true, summary = "sevenzip.arg.to" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "output", shorthand = "o", value = "file", summary = "sevenzip.flag.output" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "files", "folders", "total_bytes", "encrypted", "archive", "entries_before", "entries_after"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+entries_after = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "format", "overwrite", "pending_checks", "archive", "entries_before", "entries_after"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+format = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+archive = { type = "string" }
+entries_before = { type = "integer", minimum = 0 }
+entries_after = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "sevenzip extract"
+summary = "sevenzip.command.extract"
+examples = ["ncly sevenzip extract notes.7z notes --dry-run", "ncly sevenzip extract disc.iso disc --entry docs --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+  { name = "folder", required = true, summary = "sevenzip.arg.folder" },
+]
+flags = [
+  { name = "entry", shorthand = "e", value = "path", variadic = true, summary = "sevenzip.flag.entry" },
+  { name = "flat", summary = "sevenzip.flag.flat" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "folder", "format", "flat", "files", "folders", "total_bytes"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+folder = { type = "string" }
+format = { type = "string" }
+flat = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "archive", "folder", "format", "flat", "files", "folders", "total_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+archive = { type = "string" }
+folder = { type = "string" }
+format = { type = "string" }
+flat = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sevenzip entry"
+summary = "sevenzip.command.entry"
+examples = ["ncly sevenzip entry notes.7z docs/a.txt a.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+  { name = "entry", required = true, summary = "sevenzip.arg.entry" },
+  { name = "output", required = true, summary = "sevenzip.arg.file" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "entry", "output", "format", "encrypted", "bytes_written"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+entry = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+encrypted = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "archive", "entry", "output", "format", "encrypted", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+archive = { type = "string" }
+entry = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+encrypted = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sevenzip list"
+summary = "sevenzip.command.list"
+examples = ["ncly sevenzip list notes.7z --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "format", "files", "folders", "total_bytes", "encrypted", "volume_count", "entries"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+format = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+volume_count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "object", required = ["path", "folder", "encrypted"], properties = { path = { type = "string" }, folder = { type = "boolean" }, encrypted = { type = "boolean" }, size = { type = "integer", minimum = 0 }, packed = { type = "integer", minimum = 0 }, modified = { type = "string" }, crc = { type = "string" } } } }
+
+[[commands]]
+path = "sevenzip test"
+summary = "sevenzip.command.test"
+examples = ["ncly sevenzip test notes.7z --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+args = [
+  { name = "archive", required = true, summary = "sevenzip.arg.archive" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "sevenzip.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid", "files", "folders", "total_bytes", "tool_warnings"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+tool_warnings = { type = "boolean" }
+
+[[commands]]
+path = "sevenzip hash"
+summary = "sevenzip.command.hash"
+examples = ["ncly sevenzip hash notes.txt --algorithm sha256 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+args = [
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "algorithm", shorthand = "a", value = "name", default = "sha256", values = ["crc32", "crc64", "xxh64", "md5", "sha1", "sha256", "sha384", "sha512", "sha3-256", "blake2sp"], summary = "sevenzip.flag.algorithm" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["algorithm", "file_count", "total_bytes", "digest_bits", "files"]
+
+[commands.result.schema.properties]
+algorithm = { type = "string" }
+file_count = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+digest_bits = { type = "integer", minimum = 0 }
+files = { type = "array", items = { type = "object", required = ["path", "size", "hash"], properties = { path = { type = "string" }, size = { type = "integer", minimum = 0 }, hash = { type = "string" } } } }
+
+[[commands]]
+path = "sevenzip checksums"
+summary = "sevenzip.command.checksums"
+examples = ["ncly sevenzip checksums notes.sha256 notes.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["7z"] }
+args = [
+  { name = "output", required = true, summary = "sevenzip.arg.sums" },
+  { name = "inputs", required = true, variadic = true, summary = "sevenzip.arg.inputs" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sevenzip.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "algorithm", "bytes_written", "files", "folders", "total_bytes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+algorithm = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "algorithm", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+algorithm = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sevenzip verify"
+summary = "sevenzip.command.verify"
+examples = ["ncly sevenzip verify notes.sha256 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+args = [
+  { name = "input", required = true, summary = "sevenzip.arg.sumfile" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid", "files", "folders", "total_bytes", "tool_warnings"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+tool_warnings = { type = "boolean" }
+
+[[commands]]
+path = "sevenzip formats"
+summary = "sevenzip.command.formats"
+examples = ["ncly sevenzip formats --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+
+[commands.result.schema]
+type = "object"
+required = ["formats", "codecs", "hashes", "format_count", "create_count", "codec_count", "hash_count"]
+
+[commands.result.schema.properties]
+formats = { type = "array", minItems = 1, items = { type = "object", required = ["name", "read", "create"], properties = { name = { type = "string" }, read = { type = "boolean" }, create = { type = "boolean" } } } }
+codecs = { type = "array", minItems = 1, items = { type = "object", required = ["name", "read", "create"], properties = { name = { type = "string" }, read = { type = "boolean" }, create = { type = "boolean" } } } }
+hashes = { type = "array", minItems = 1, items = { type = "object", required = ["name", "read", "create"], properties = { name = { type = "string" }, read = { type = "boolean" }, create = { type = "boolean" } } } }
+format_count = { type = "integer", minimum = 0 }
+create_count = { type = "integer", minimum = 0 }
+codec_count = { type = "integer", minimum = 0 }
+hash_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "sevenzip benchmark"
+summary = "sevenzip.command.benchmark"
+examples = ["ncly sevenzip benchmark --threads 2 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["7z"] }
+flags = [
+  { name = "passes", value = "number", type = "integer", default = 1, summary = "sevenzip.flag.passes" },
+  { name = "threads", value = "number", type = "integer", default = 1, summary = "sevenzip.flag.threads" },
+  { name = "dictionary", value = "number", type = "integer", default = 22, summary = "sevenzip.flag.dictionary" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passes", "threads", "dictionary", "rating_mips", "compress_kib_per_second", "compress_mips", "decompress_kib_per_second", "decompress_mips"]
+
+[commands.result.schema.properties]
+passes = { type = "integer", minimum = 0 }
+threads = { type = "integer", minimum = 0 }
+dictionary = { type = "integer", minimum = 0 }
+rating_mips = { type = "integer", minimum = 0 }
+compress_kib_per_second = { type = "integer", minimum = 0 }
+compress_mips = { type = "integer", minimum = 0 }
+decompress_kib_per_second = { type = "integer", minimum = 0 }
+decompress_mips = { type = "integer", minimum = 0 }

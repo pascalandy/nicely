@@ -1,0 +1,2156 @@
+{
+ "Fixtures": {
+  "a.txt": "aGVsbG8K",
+  "abslink.tar": "YWJzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAwMDA3NzcAMDAwMDAwMAAwMDAwMDAwADAwMDAwMDAwMDAwADE1MzEzNTMyMzA2ADAwNzIwNwAgMi9ldGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1c3RhciAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "b.txt": "c2Vjb25kIGZpbGUK",
+  "bad.sha256": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAgYS50eHQK",
+  "cut.7z": "N3q8ryccAARS0q2TbwAAAAAAAAAgAAAAAAAAAJq6rhoBABFoZWxsbwpzZWNvbmQgZmlsZQoAAACBMweuD89dLwwHyEN/QbH6/eXHfeltPKYSy+nt804yB0JQRlRjQ90MnS/zMg==",
+  "damaged.7z": "N3q8ryccAARS0q2TbwAAAAAAAAAgAAAAAAAAAJq6rhoBAO5oZWxsbwpzZWNvbmQgZmlsZQoAAACBMweuD89dLwwHyEN/QbH6/eXHfeltPKYSy+nt804yB0JQRlRjQ90MnS/zMkMDWMpd2Q8oy+nL9dqR9rNQZnCK5zRg4RpJaCZ8TNkDA8dWfgnMQ/lgAAAXBhYBCVkABwsBAAEjAwEBBV0AEAAADG4KAezdpgcAAA==",
+  "empty.txt": "",
+  "flat.tar": "b25lLnR4dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAwMDA2NDQAMDAwMDAwMAAwMDAwMDAwADAwMDAwMDAwMDAyADE1MzEzNTMyMzA2ADAwNzI1NwAgMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1c3RhciAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHR3by50eHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwMDAwNjQ0ADAwMDAwMDAAMDAwMDAwMAAwMDAwMDAwMDAwMwAxNTMxMzUzMjMwNgAwMDczMTAAIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdXN0YXIgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjIKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "future.7z": "N3q8ryccAATnjXQZCgAAAAAAAABSAAAAAAAAAMQId0UBAAVoZWxsbwoAAQQGAAEJCgAHCwEAASEhAQAMBgAICgEgMDo2AAAFARkMAAAAAAAAAAAAAAAAEQ0AYQAuAHQAeAB0AAAAFAoBAACAQpSozSsCFQYBACCApIEAAA==",
+  "gone.sha256": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAgZ29uZS50eHQK",
+  "hello.tar": "YS50eHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAwMDA2NDQAMDAwMDAwMAAwMDAwMDAwADAwMDAwMDAwMDA2ADA3MzQ2NTQ1MDAwADAwNjcyNAAgMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1c3RhciAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoZWxsbwoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "hidden.7z": "N3q8ryccAARCDFIVgAAAAAAAAAAuAAAAAAAAAIBDeUv7HAbjPgXaLgD59aElMGvkhrC4Y+7BNp9BlS6Yp8g5DDNkGUzL7SmhZnTJe7+aZDW9A/F0TpzTW/om49aAhRPNKprOCi02/o/ifzwxunjiKujyiHXEdQP0yZB/SKdtNfVR8G4axMMk0NwMjhXIjwyw+EpqXcil4pvk9vbKEXDTXhcGEAEJcAAHCwEAASQG8QcBElMPvM+7FNtK3aoWYR2dHBcybAxiCgElhRJeAAA=",
+  "kept.7z": "a2VlcCBtZQo=",
+  "kept.txt": "a2VlcCBtZQo=",
+  "pass.txt": "c2VjcmV0Cg==",
+  "past.7z": "N3q8ryccAASu6jphCgAAAAAAAABSAAAAAAAAAA7dDlkBAAVoZWxsbwoAAQQGAAEJCgAHCwEAASEhAQAMBgAICgEgMDo2AAAFARkMAAAAAAAAAAAAAAAAEQ0AYQAuAHQAeAB0AAAAFAoBAACA/0TROMEBFQYBACCApIEAAA==",
+  "secret.7z": "N3q8ryccAATpH3XhEAAAAAAAAABiAAAAAAAAAHmu7YztxYmtljen7W/6QeYez59qAQQGAAEJEAAHCwEAAiQG8QcBElMP9GZOlpa5Iw+b8d0OB7Rx0SEhAQABAAwKBgAICgEgMDo2AAAFARkBABENAGEALgB0AHgAdAAAABQKAQAAAG3GRxfaARUGAQAggKSBAAA=",
+  "secretentry.7z": "N3q8ryccAAQ9QFJUEAAAAAAAAABqAAAAAAAAACkRxN8Jaot3rfxi8XowmJkXZGwkAQQGAAEJEAAHCwEAAiQG8QcBElMPmGO46Ph5o8Sly3p7RAhdWCEhAQABAAwGAgAICgFT/FFnAAAFARkBABERAG8AbgBlAC4AdAB4AHQAAAAZAgAAFAoBALM6nCCdlN0BFQYBACCApIEAAA==",
+  "single.gz": "H4sICMa0LmsEA29uZS50eHQAAQIA/f8xClP8UWcCAAAA",
+  "sums.sha256": "NTg5MWI1YjUyMmQ1ZGYwODZkMGZmMGIxMTBmYmQ5ZDIxYmI0ZmM3MTYzYWYzNGQwODI4NmEyZTg0NmY2YmUwMyAgYS50eHQKZjk1N2IxOTUyOTkwNjk2MTkzM2M1YzMwZjg3MTNjNTAwYTliYjVkOWQwNjk1YzQwZDQ4Yzk3YTI2YTM1OTRlYyAgYi50eHQK",
+  "text.txt": "dGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCnRoZSBzYW1lIHdvcmRzIGFnYWluIGFuZCBhZ2Fpbgp0aGUgc2FtZSB3b3JkcyBhZ2FpbiBhbmQgYWdhaW4KdGhlIHNhbWUgd29yZHMgYWdhaW4gYW5kIGFnYWluCg==",
+  "tree.zip": "UEsDBAoAAAAAAASTmV0gMDo2BgAAAAYAAAAFAAAAYS50eHRoZWxsbwpQSwMEFAAAAAAABJOZXQAAAAAAAAAAAAAAAAUAAABkb2NzL1BLAwQKAAAAAAAEk5ldjZWr6wcAAAAHAAAACgAAAGRvY3MvYy50eHRuZXN0ZWQKUEsBAj8DCgAAAAAABJOZXSAwOjYGAAAABgAAAAUAJAAAAAAAAAAggKSBAAAAAGEudHh0CgAgAAAAAAABABgA6zmcIJ2U3QEAAAAAAAAAAAAAAAAAAAAAUEsBAj8DFAAAAAAABJOZXQAAAAAAAAAAAAAAAAUAJAAAAAAAAAAQgO1BKQAAAGRvY3MvCgAgAAAAAAABABgASzWcIJ2U3QEAAAAAAAAAAAAAAAAAAAAAUEsBAj8DCgAAAAAABJOZXY2Vq+sHAAAABwAAAAoAJAAAAAAAAAAggKSBTAAAAGRvY3MvYy50eHQKACAAAAAAAAEAGAC3N5wgnZTdAQAAAAAAAAAAAAAAAAAAAABQSwUGAAAAAAMAAwAKAQAAewAAAAAA",
+  "two.7z": "N3q8ryccAARS0q2TbwAAAAAAAAAgAAAAAAAAAJq6rhoBABFoZWxsbwpzZWNvbmQgZmlsZQoAAACBMweuD89dLwwHyEN/QbH6/eXHfeltPKYSy+nt804yB0JQRlRjQ90MnS/zMkMDWMpd2Q8oy+nL9dqR9rNQZnCK5zRg4RpJaCZ8TNkDA8dWfgnMQ/lgAAAXBhYBCVkABwsBAAEjAwEBBV0AEAAADG4KAezdpgcAAA==",
+  "vol.7z.001": "N3q8ryccAARS0q2TbwAAAAAAAAAgAAAAAAAAAJq6rhoBABFoZWxsbwpzZWNvbmQgZmlsZQoAAACBMweuD89dLwwHyEN/QbH6/eXHfeltPKYSy+nt804yB0JQRlRjQ90MnS/zMg==",
+  "vol.7z.002": "QwNYyl3ZDyjL6cv12pH2s1BmcIrnNGDhGkloJnxM2QMDx1Z+CcxD+WAAABcGFgEJWQAHCwEAASMDAQEFXQAQAAAMbgoB7N2mBwAA",
+  "wrong.txt": "b3RoZXIK"
+ },
+ "Cases": [
+  {
+   "ID": "create",
+   "Assertions": [
+    {
+     "Job": "create",
+     "ID": "create",
+     "Args": [
+      "create",
+      "out.7z",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "total_bytes": 18,
+       "level": 5,
+       "encrypted": false
+      },
+      "Files": {
+       "out.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-format",
+     "Args": [
+      "create",
+      "out.bin",
+      "a.txt",
+      "--format",
+      "zip",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.bin": {
+        "Exists": true,
+        "Prefix": "504b0304"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-gzip",
+     "Args": [
+      "create",
+      "out.bin",
+      "a.txt",
+      "--format",
+      "gzip",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.bin": {
+        "Exists": true,
+        "Prefix": "1f8b08"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-bzip2",
+     "Args": [
+      "create",
+      "out.bin",
+      "a.txt",
+      "--format",
+      "bzip2",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.bin": {
+        "Exists": true,
+        "Prefix": "425a68"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-xz",
+     "Args": [
+      "create",
+      "out.bin",
+      "a.txt",
+      "--format",
+      "xz",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.bin": {
+        "Exists": true,
+        "Prefix": "fd377a585a00"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-wim",
+     "Args": [
+      "create",
+      "out.bin",
+      "a.txt",
+      "--format",
+      "wim",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.bin": {
+        "Exists": true,
+        "Prefix": "4d5357494d000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-tar",
+     "Args": [
+      "create",
+      "out.tar",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "total_bytes": 18
+      },
+      "Files": {
+       "out.tar": {
+        "Exists": true,
+        "Prefix": "612e747874"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-level",
+     "Args": [
+      "create",
+      "out.7z",
+      "text.txt",
+      "--level",
+      "0",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "level": 0,
+       "bytes_written": 1362,
+       "total_bytes": 1240
+      },
+      "Files": {
+       "out.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-password",
+     "Args": [
+      "create",
+      "out.zip",
+      "a.txt",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "encrypted": true,
+       "names_encrypted": false
+      },
+      "Files": {
+       "out.zip": {
+        "Exists": true,
+        "Prefix": "504b0304"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-encrypt-names",
+     "Args": [
+      "create",
+      "out.7z",
+      "a.txt",
+      "--password-file",
+      "pass.txt",
+      "--encrypt-names",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "encrypted": true,
+       "names_encrypted": true
+      },
+      "Files": {
+       "out.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-keep-links",
+     "Args": [
+      "create",
+      "out.tar",
+      "a.txt",
+      "--keep-links",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "keep_links": true,
+       "files": 1
+      },
+      "Files": {
+       "out.tar": {
+        "Exists": true,
+        "Prefix": "612e747874"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-exclude",
+     "Args": [
+      "create",
+      "out.7z",
+      "a.txt",
+      "b.txt",
+      "--exclude",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-force",
+     "Args": [
+      "create",
+      "kept.7z",
+      "a.txt",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1
+      },
+      "Files": {
+       "kept.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-dry-run",
+     "Args": [
+      "create",
+      "out.7z",
+      "a.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.7z": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-occupied",
+     "Args": [
+      "create",
+      "kept.7z",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.7z": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-missing",
+     "Args": [
+      "create",
+      "out.7z",
+      "nope.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_FILE_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-tar-password",
+     "Args": [
+      "create",
+      "out.tar",
+      "a.txt",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-single",
+     "Args": [
+      "create",
+      "out.xz",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "split",
+   "Assertions": [
+    {
+     "Job": "split",
+     "ID": "split",
+     "Args": [
+      "split",
+      "parts.7z",
+      "a.txt",
+      "b.txt",
+      "--volume-size",
+      "100b",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "volume_count": 2,
+       "files": 2,
+       "total_bytes": 18
+      },
+      "Files": {
+       "parts.7z.001": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       },
+       "parts.7z.002": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "split",
+     "ID": "split-level",
+     "Args": [
+      "split",
+      "parts.7z",
+      "text.txt",
+      "--volume-size",
+      "1000b",
+      "--level",
+      "0",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "volume_count": 2,
+       "level": 0
+      },
+      "Files": {
+       "parts.7z.001": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       },
+       "parts.7z.002": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "split",
+     "ID": "split-password",
+     "Args": [
+      "split",
+      "parts.7z",
+      "a.txt",
+      "--volume-size",
+      "100b",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "encrypted": true,
+       "volume_count": 2
+      },
+      "Files": {
+       "parts.7z.001": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       },
+       "parts.7z.002": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "split",
+     "ID": "split-dry-run",
+     "Args": [
+      "split",
+      "parts.7z",
+      "a.txt",
+      "--volume-size",
+      "100b",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true
+      },
+      "Files": {
+       "parts.7z.001": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "split",
+     "ID": "split-occupied",
+     "Args": [
+      "split",
+      "vol.7z",
+      "a.txt",
+      "--volume-size",
+      "100b",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_OUTPUT_EXISTS",
+      "Files": {
+       "vol.7z.001": {
+        "Exists": true,
+        "Same": true
+       },
+       "vol.7z.002": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "sfx",
+   "Assertions": [
+    {
+     "Job": "sfx",
+     "ID": "sfx",
+     "Args": [
+      "sfx",
+      "setup.run",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "total_bytes": 18,
+       "encrypted": false
+      },
+      "Files": {
+       "setup.run": {
+        "Exists": true,
+        "Prefix": "7f454c46"
+       }
+      }
+     }
+    },
+    {
+     "Job": "sfx",
+     "ID": "sfx-level",
+     "Args": [
+      "sfx",
+      "setup.run",
+      "text.txt",
+      "--level",
+      "0",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "level": 0,
+       "bytes_written": 405274
+      },
+      "Files": {
+       "setup.run": {
+        "Exists": true,
+        "Prefix": "7f454c46"
+       }
+      }
+     }
+    },
+    {
+     "Job": "sfx",
+     "ID": "sfx-password",
+     "Args": [
+      "sfx",
+      "setup.run",
+      "a.txt",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "encrypted": true
+      },
+      "Files": {
+       "setup.run": {
+        "Exists": true,
+        "Prefix": "7f454c46"
+       }
+      }
+     }
+    },
+    {
+     "Job": "sfx",
+     "ID": "sfx-dry-run",
+     "Args": [
+      "sfx",
+      "setup.run",
+      "a.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true
+      },
+      "Files": {
+       "setup.run": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "sfx",
+     "ID": "sfx-occupied",
+     "Args": [
+      "sfx",
+      "kept.txt",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "update",
+   "Assertions": [
+    {
+     "Job": "update",
+     "ID": "update",
+     "Args": [
+      "update",
+      "past.7z",
+      "a.txt",
+      "b.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 1,
+       "entries_after": 2,
+       "added_files": 2
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-newer-entry",
+     "Args": [
+      "update",
+      "future.7z",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_after": 1,
+       "added_files": 0
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-replace-older",
+     "Args": [
+      "update",
+      "future.7z",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--replace-older",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_after": 1,
+       "added_files": 1
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-sync",
+     "Args": [
+      "update",
+      "flat.tar",
+      "one.txt",
+      "a.txt",
+      "--output",
+      "new.tar",
+      "--sync",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 2,
+       "entries_after": 2,
+       "added_files": 1
+      },
+      "Files": {
+       "new.tar": {
+        "Exists": true,
+        "Prefix": "612e747874"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-password",
+     "Args": [
+      "update",
+      "hidden.7z",
+      "b.txt",
+      "--output",
+      "new.7z",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 1,
+       "entries_after": 2,
+       "encrypted": true
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-in-place",
+     "Args": [
+      "update",
+      "past.7z",
+      "b.txt",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_after": 2
+      },
+      "Files": {
+       "past.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-dry-run",
+     "Args": [
+      "update",
+      "past.7z",
+      "b.txt",
+      "--output",
+      "new.7z",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "entries_before": 1
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-unconfirmed",
+     "Args": [
+      "update",
+      "past.7z",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "past.7z": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "update",
+     "ID": "update-volumes",
+     "Args": [
+      "update",
+      "vol.7z.001",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_UNSUPPORTED_CHANGE"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "delete",
+   "Assertions": [
+    {
+     "Job": "delete",
+     "ID": "delete",
+     "Args": [
+      "delete",
+      "two.7z",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 2,
+       "entries_after": 1,
+       "files": 1,
+       "total_bytes": 12
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "delete",
+     "ID": "delete-folder",
+     "Args": [
+      "delete",
+      "tree.zip",
+      "docs",
+      "--output",
+      "new.zip",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 3,
+       "entries_after": 1
+      },
+      "Files": {
+       "new.zip": {
+        "Exists": true,
+        "Prefix": "504b0304"
+       }
+      }
+     }
+    },
+    {
+     "Job": "delete",
+     "ID": "delete-password",
+     "Args": [
+      "delete",
+      "hidden.7z",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 1,
+       "entries_after": 0
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "delete",
+     "ID": "delete-dry-run",
+     "Args": [
+      "delete",
+      "two.7z",
+      "a.txt",
+      "--output",
+      "new.7z",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "entries_after": 1
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "delete",
+     "ID": "delete-missing",
+     "Args": [
+      "delete",
+      "two.7z",
+      "nope.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_ENTRY_NOT_FOUND",
+      "Files": {
+       "two.7z": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "rename",
+   "Assertions": [
+    {
+     "Job": "rename",
+     "ID": "rename",
+     "Args": [
+      "rename",
+      "flat.tar",
+      "one.txt",
+      "uno.txt",
+      "--output",
+      "new.tar",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_before": 2,
+       "entries_after": 2
+      },
+      "Files": {
+       "new.tar": {
+        "Exists": true,
+        "Prefix": "756e6f2e747874"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rename",
+     "ID": "rename-password",
+     "Args": [
+      "rename",
+      "hidden.7z",
+      "a.txt",
+      "z.txt",
+      "--output",
+      "new.7z",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "entries_after": 1,
+       "encrypted": true
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": true,
+        "Prefix": "377abcaf271c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rename",
+     "ID": "rename-dry-run",
+     "Args": [
+      "rename",
+      "two.7z",
+      "a.txt",
+      "z.txt",
+      "--output",
+      "new.7z",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true
+      },
+      "Files": {
+       "new.7z": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "rename",
+     "ID": "rename-occupied",
+     "Args": [
+      "rename",
+      "two.7z",
+      "a.txt",
+      "b.txt",
+      "--output",
+      "new.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_ENTRY_EXISTS",
+      "Files": {
+       "two.7z": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "extract",
+   "Assertions": [
+    {
+     "Job": "extract",
+     "ID": "extract",
+     "Args": [
+      "extract",
+      "flat.tar",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "total_bytes": 5,
+       "flat": false
+      },
+      "Files": {
+       "one.txt": {
+        "Exists": true,
+        "Prefix": "310a"
+       },
+       "two.txt": {
+        "Exists": true,
+        "Prefix": "32320a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-select",
+     "Args": [
+      "extract",
+      "flat.tar",
+      ".",
+      "--entry",
+      "two.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "total_bytes": 3
+      },
+      "Files": {
+       "two.txt": {
+        "Exists": true,
+        "Prefix": "32320a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-password",
+     "Args": [
+      "extract",
+      "secretentry.7z",
+      ".",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1
+      },
+      "Files": {
+       "one.txt": {
+        "Exists": true,
+        "Prefix": "310a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-dry-run",
+     "Args": [
+      "extract",
+      "flat.tar",
+      ".",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "files": 2
+      },
+      "Files": {
+       "one.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-occupied",
+     "Args": [
+      "extract",
+      "two.7z",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_OUTPUT_EXISTS",
+      "Files": {
+       "a.txt": {
+        "Exists": true,
+        "Same": true
+       },
+       "b.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-link",
+     "Args": [
+      "extract",
+      "abslink.tar",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_UNSAFE_LINK"
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-no-password",
+     "Args": [
+      "extract",
+      "secretentry.7z",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_REQUIRED"
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-wrong-password",
+     "Args": [
+      "extract",
+      "secretentry.7z",
+      ".",
+      "--password-file",
+      "wrong.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_WRONG"
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-damaged",
+     "Args": [
+      "extract",
+      "damaged.7z",
+      "new",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "extract-flat",
+   "Assertions": [
+    {
+     "Job": "extract-flat",
+     "ID": "extract-flat",
+     "Args": [
+      "extract",
+      "tree.zip",
+      ".",
+      "--flat",
+      "--entry",
+      "docs",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "flat": true,
+       "files": 1
+      },
+      "Files": {
+       "c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "entry",
+   "Assertions": [
+    {
+     "Job": "entry",
+     "ID": "entry",
+     "Args": [
+      "entry",
+      "tree.zip",
+      "docs/c.txt",
+      "out.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "bytes_written": 7,
+       "encrypted": false
+      },
+      "Files": {
+       "out.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-password",
+     "Args": [
+      "entry",
+      "secret.7z",
+      "a.txt",
+      "out.txt",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "bytes_written": 6,
+       "encrypted": true
+      },
+      "Files": {
+       "out.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-dry-run",
+     "Args": [
+      "entry",
+      "tree.zip",
+      "docs/c.txt",
+      "out.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true
+      },
+      "Files": {
+       "out.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-missing",
+     "Args": [
+      "entry",
+      "tree.zip",
+      "docs/x.txt",
+      "out.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_ENTRY_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-folder",
+     "Args": [
+      "entry",
+      "tree.zip",
+      "docs",
+      "out.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_ENTRY_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-occupied",
+     "Args": [
+      "entry",
+      "two.7z",
+      "a.txt",
+      "kept.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-no-password",
+     "Args": [
+      "entry",
+      "secret.7z",
+      "a.txt",
+      "out.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_REQUIRED"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "list",
+   "Assertions": [
+    {
+     "Job": "list",
+     "ID": "list",
+     "Args": [
+      "list",
+      "tree.zip",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "folders": 1,
+       "total_bytes": 13,
+       "encrypted": false,
+       "volume_count": 1
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-volumes",
+     "Args": [
+      "list",
+      "vol.7z.001",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "volume_count": 2
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-password",
+     "Args": [
+      "list",
+      "hidden.7z",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "encrypted": true
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-no-password",
+     "Args": [
+      "list",
+      "hidden.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_REQUIRED"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-wrong-password",
+     "Args": [
+      "list",
+      "hidden.7z",
+      "--password-file",
+      "wrong.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_WRONG"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-text",
+     "Args": [
+      "list",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-checksums",
+     "Args": [
+      "list",
+      "sums.sha256",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "test",
+   "Assertions": [
+    {
+     "Job": "test",
+     "ID": "test",
+     "Args": [
+      "test",
+      "two.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "valid": true,
+       "files": 2,
+       "total_bytes": 18,
+       "tool_warnings": false
+      }
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-password",
+     "Args": [
+      "test",
+      "secret.7z",
+      "--password-file",
+      "pass.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "valid": true,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-cut",
+     "Args": [
+      "test",
+      "cut.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-damaged",
+     "Args": [
+      "test",
+      "damaged.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-wrong-password",
+     "Args": [
+      "test",
+      "secret.7z",
+      "--password-file",
+      "wrong.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_PASSWORD_WRONG"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-missing",
+     "Args": [
+      "test",
+      "nope.7z",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_FILE_NOT_FOUND"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "hash",
+   "Assertions": [
+    {
+     "Job": "hash",
+     "ID": "hash",
+     "Args": [
+      "hash",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 2,
+       "total_bytes": 18,
+       "digest_bits": 256
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-algorithm",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "sha512",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 512
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-crc32",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "crc32",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 32
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-crc64",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "crc64",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 64
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-xxh64",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "xxh64",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 64
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-md5",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "md5",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 128
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-sha1",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "sha1",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 160
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-sha384",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "sha384",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 384
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-sha3-256",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "sha3-256",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 256
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-blake2sp",
+     "Args": [
+      "hash",
+      "a.txt",
+      "--algorithm",
+      "blake2sp",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "digest_bits": 256
+      }
+     }
+    },
+    {
+     "Job": "hash",
+     "ID": "hash-missing",
+     "Args": [
+      "hash",
+      "nope.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_FILE_NOT_FOUND"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "write-checksums",
+   "Assertions": [
+    {
+     "Job": "write-checksums",
+     "ID": "write-checksums",
+     "Args": [
+      "checksums",
+      "out.sha256",
+      "a.txt",
+      "b.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 2,
+       "bytes_written": 144
+      },
+      "Files": {
+       "out.sha256": {
+        "Exists": true,
+        "Prefix": "35383931623562353232643564663038"
+       }
+      }
+     }
+    },
+    {
+     "Job": "write-checksums",
+     "ID": "write-checksums-md5",
+     "Args": [
+      "checksums",
+      "out.md5",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "files": 1,
+       "bytes_written": 40
+      },
+      "Files": {
+       "out.md5": {
+        "Exists": true,
+        "Prefix": "62313934366163393234393264323334"
+       }
+      }
+     }
+    },
+    {
+     "Job": "write-checksums",
+     "ID": "write-checksums-dry-run",
+     "Args": [
+      "checksums",
+      "out.sha256",
+      "a.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true
+      },
+      "Files": {
+       "out.sha256": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "write-checksums",
+     "ID": "write-checksums-name",
+     "Args": [
+      "checksums",
+      "out.txt",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "write-checksums",
+     "ID": "write-checksums-occupied",
+     "Args": [
+      "checksums",
+      "sums.sha256",
+      "a.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "sums.sha256": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "verify-checksums",
+   "Assertions": [
+    {
+     "Job": "verify-checksums",
+     "ID": "verify-checksums",
+     "Args": [
+      "verify",
+      "sums.sha256",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "valid": true,
+       "files": 2,
+       "total_bytes": 18
+      }
+     }
+    },
+    {
+     "Job": "verify-checksums",
+     "ID": "verify-checksums-changed",
+     "Args": [
+      "verify",
+      "bad.sha256",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 1,
+      "Code": "SEVENZIP_CHECKSUM_MISMATCH"
+     }
+    },
+    {
+     "Job": "verify-checksums",
+     "ID": "verify-checksums-gone",
+     "Args": [
+      "verify",
+      "gone.sha256",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_FILE_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "verify-checksums",
+     "ID": "verify-checksums-text",
+     "Args": [
+      "verify",
+      "kept.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "SEVENZIP_INVALID_ARCHIVE"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "formats",
+   "Assertions": [
+    {
+     "Job": "formats",
+     "ID": "formats",
+     "Args": [
+      "formats",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "format_count": 61,
+       "create_count": 8,
+       "codec_count": 25,
+       "hash_count": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "benchmark",
+   "Assertions": [
+    {
+     "Job": "benchmark",
+     "ID": "benchmark",
+     "Args": [
+      "benchmark",
+      "--dictionary",
+      "18",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "passes": 1,
+       "threads": 1,
+       "dictionary": 18
+      }
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark-passes",
+     "Args": [
+      "benchmark",
+      "--passes",
+      "2",
+      "--dictionary",
+      "18",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "passes": 2
+      }
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark-threads",
+     "Args": [
+      "benchmark",
+      "--threads",
+      "2",
+      "--dictionary",
+      "18",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "threads": 2
+      }
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark-dictionary",
+     "Args": [
+      "benchmark",
+      "--dictionary",
+      "19",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dictionary": 19
+      }
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark-range",
+     "Args": [
+      "benchmark",
+      "--dictionary",
+      "40",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    }
+   ]
+  }
+ ]
+}
