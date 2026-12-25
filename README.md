@@ -59,12 +59,12 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled drawing and barcode providers in `providers/`: `librsvg`, `potrace`, `qrencode`, and `zbar`
 - Distilled PDF providers in `providers/`: `ghostscript`, `poppler`, and `qpdf`
 - Distilled document and language providers in `providers/`: `hunspell` and `tesseract`
-- Distilled data and calculation providers in `providers/`: `jq`, `qalculate`, and `sqlite`
+- Distilled data and calculation providers in `providers/`: `duckdb`, `jq`, `qalculate`, and `sqlite`
 - Distilled archive providers in `providers/`: `gzip`, `xz`, and `zstd`
 - Distilled file and disk provider in `providers/`: `fd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The thirty distilled CLI providers build with `just install` and pass offline Go tests.
+The thirty-one distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/reference/providers.md) for prerequisites, keys, and verification details.
 
