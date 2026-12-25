@@ -69,8 +69,10 @@ func TestCheckImage(t *testing.T) {
 					t.Errorf("an image cut to %d bytes passed", cut)
 				}
 			}
-			if s.checkImage(append(bytes.Clone(raw), "<x/>"...), m) == nil {
-				t.Error("trailing bytes passed")
+			for _, tail := range []string{"<x/>", "text", "<!-- x -->", "</svg>"} {
+				if s.checkImage(append(bytes.Clone(raw), tail...), m) == nil {
+					t.Errorf("a trailing %s passed", tail)
+				}
 			}
 			wrong := s
 			wrong.margin++
@@ -128,6 +130,15 @@ func TestParseMatrixRefusesDrift(t *testing.T) {
 	}
 	if v, err := modules(t, "show.txt").version(false); err != nil || v != 1 {
 		t.Errorf("QR version: %d, %v", v, err)
+	}
+}
+
+// The wanted values are those of sources/qrencode-limits.txt.
+func TestShareRoundsLikeQrencode(t *testing.T) {
+	for channel, want := range map[uint8]string{0: "0.000000", 0x50: "0.313726", 0x80: "0.501961", 0x83: "0.513726", 0xb6: "0.713726", 0xff: "1.000000"} {
+		if got := share(channel); got != want {
+			t.Errorf("%#x: got %s, want %s", channel, got, want)
+		}
 	}
 }
 

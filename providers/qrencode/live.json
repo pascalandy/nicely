@@ -468,6 +468,54 @@
         },
         {
           "Job": "encode",
+          "ID": "encode-eps-rounded-color",
+          "Args": [
+            "encode",
+            "out.eps",
+            "--text",
+            "hello",
+            "--foreground",
+            "5083b6",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "out.eps": {
+                "Exists": true,
+                "Prefix": "252150532d41646f62652d322e3020455053462d312e320a2525426f756e6469"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-svg-rounded-opacity",
+          "Args": [
+            "encode",
+            "out.svg",
+            "--text",
+            "hello",
+            "--foreground",
+            "00000050",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
           "ID": "encode-xpm",
           "Args": [
             "encode",
@@ -1102,6 +1150,45 @@
               "color": true,
               "ink_marks_dark": true
             }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-largest",
+          "Args": [
+            "show",
+            "--style",
+            "ansi256",
+            "--text",
+            "hello",
+            "--symbol-version",
+            "40",
+            "--margin",
+            "100",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 377,
+              "columns": 754,
+              "symbol_version": 40
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-wide-margin",
+          "Args": [
+            "show",
+            "--text",
+            "hello",
+            "--margin",
+            "101",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         },
         {

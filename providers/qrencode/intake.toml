@@ -51,6 +51,13 @@ read = "the three digests of nul.bin"
 
 [[facts]]
 kind = "sourced"
+statement = "EPS colors and the SVG opacity are a channel divided by 255 in 32 bits, so 50, 83, and b6 end in another digit than a 64-bit division. The largest symbol with a margin of 100 draws at most 456022 bytes, or 539092 bytes as JSON, so show takes a margin up to 100."
+source = "sources/qrencode-limits.txt"
+revision = "qrencode 4.1.1"
+read = "the setrgbcolor and fill-opacity lines, and the size of each style"
+
+[[facts]]
+kind = "sourced"
 statement = "Gap exit-lies: an XPM image closes its array after each pixel row of the lower margin, and never with margin 0. The exit is 0. The provider closes the array once, then compares the whole file with the symbol."
 source = "sources/qrencode-experiments.txt"
 revision = "4.1.1"

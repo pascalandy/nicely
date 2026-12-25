@@ -28,6 +28,9 @@ func (c Client) Show(ctx context.Context, call provider.Call, o Options, style s
 	if styles[style] == "" {
 		return Drawing{}, invalid("style", "unknown --style")
 	}
+	if _, err := number("margin", o.Margin, 0, maxShowMargin, 0); err != nil {
+		return Drawing{}, err
+	}
 	s, err := o.prepare()
 	if err != nil {
 		return Drawing{}, err

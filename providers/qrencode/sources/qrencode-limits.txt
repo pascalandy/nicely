@@ -1,0 +1,24 @@
+$ qrencode -t EPS --foreground=505050 -o - -- hello | grep setrgbcolor | tail -1
+0.313726 0.313726 0.313726 setrgbcolor
+$ qrencode -t SVG --foreground=00000050 -o - -- hello | grep -o 'fill-opacity="[^"]*"' | head -1
+fill-opacity="0.313726"
+$ qrencode -t EPS --foreground=808080 -o - -- hello | grep setrgbcolor | tail -1
+0.501961 0.501961 0.501961 setrgbcolor
+$ qrencode -t SVG --foreground=00000080 -o - -- hello | grep -o 'fill-opacity="[^"]*"' | head -1
+fill-opacity="0.501961"
+$ qrencode -t EPS --foreground=838383 -o - -- hello | grep setrgbcolor | tail -1
+0.513726 0.513726 0.513726 setrgbcolor
+$ qrencode -t SVG --foreground=00000083 -o - -- hello | grep -o 'fill-opacity="[^"]*"' | head -1
+fill-opacity="0.513726"
+$ qrencode -t EPS --foreground=b6b6b6 -o - -- hello | grep setrgbcolor | tail -1
+0.713726 0.713726 0.713726 setrgbcolor
+$ qrencode -t SVG --foreground=000000b6 -o - -- hello | grep -o 'fill-opacity="[^"]*"' | head -1
+fill-opacity="0.713726"
+
+Bytes of a version 40 symbol of 1270 random base64 characters with -l H -m 100, raw and as one JSON string:
+ASCII 284635 285015
+UTF8 206048 206240
+ANSI 366948 450018
+ANSI256 456022 539092
+ANSIUTF8 208694 210776
+ANSI256UTF8 210773 213800

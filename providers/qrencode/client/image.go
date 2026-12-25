@@ -93,10 +93,13 @@ type svgImage struct {
 	} `xml:"g"`
 }
 
+// share writes a channel as qrencode does. It divides in 32 bits, which changes the last digit of 50, 83, and b6.
+func share(channel uint8) string { return fmt.Sprintf("%f", float32(channel)/255) }
+
 func (r svgRect) has(c color.NRGBA) bool {
 	opacity := ""
 	if c.A != 0xff {
-		opacity = fmt.Sprintf("%f", float64(c.A)/255)
+		opacity = share(c.A)
 	}
 	return r.Fill == fmt.Sprintf("#%02x%02x%02x", c.R, c.G, c.B) && r.Opacity == opacity
 }
@@ -114,8 +117,14 @@ func (s symbol) checkSVG(raw []byte, m matrix) error {
 	if err := d.Decode(&img); err != nil {
 		return err
 	}
-	if _, err := d.Token(); !errors.Is(err, io.EOF) && len(bytes.TrimSpace(raw[d.InputOffset():])) != 0 {
-		return errImage
+	for {
+		token, err := d.Token()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if text, ok := token.(xml.CharData); err != nil || !ok || len(bytes.TrimSpace(text)) != 0 {
+			return errImage
+		}
 	}
 	side := len(m) + 2*s.margin
 	edge := float64(side*s.size) / float64(s.dpi) * 2.54
@@ -149,7 +158,7 @@ func (s symbol) eps(m matrix) string {
 	side := len(m) + 2*s.margin
 	edge := side * s.size
 	paint := func(c color.NRGBA) {
-		fmt.Fprintf(&b, "%f %f %f setrgbcolor\n", float64(c.R)/255, float64(c.G)/255, float64(c.B)/255)
+		fmt.Fprintf(&b, "%s %s %s setrgbcolor\n", share(c.R), share(c.G), share(c.B))
 	}
 	fmt.Fprintf(&b, "%%!PS-Adobe-2.0 EPSF-1.2\n%%%%BoundingBox: 0 0 %d %d\n%%%%Pages: 1 1\n%%%%EndComments\n", edge, edge)
 	b.WriteString("/p { moveto 0 1 rlineto 1 0 rlineto 0 -1 rlineto fill } bind def\ngsave\n")

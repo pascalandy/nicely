@@ -20,6 +20,8 @@ const (
 	maxData = 113_440
 	// maxEdge bounds the memory that the check of a decoded image takes.
 	maxEdge = 8192
+	// maxShowMargin keeps the largest drawing under the output limit of sdk/wrap, as sources/qrencode-limits.txt shows.
+	maxShowMargin = 100
 )
 
 // types maps each format and style of the provider to the -t value of qrencode.

@@ -48,6 +48,10 @@ other = "Side of one module in pixels, from 1 to 1000"
 description = "Summary of --margin"
 other = "Width of the light border in modules, from 0 to 1000"
 
+["qrencode.flag.show-margin"]
+description = "Summary of --margin of the show command"
+other = "Width of the light border in modules, from 0 to 100"
+
 ["qrencode.flag.dpi"]
 description = "Summary of --dpi"
 other = "Print resolution to store in a PNG or SVG image"

@@ -64,7 +64,7 @@ func TestRefusals(t *testing.T) {
 			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.code, Exit: contract.ExitUsage}, dir)
 		})
 	}
-	for name, f := range map[string]flags{"style": {"text": "a", "style": "x"}, "no data": {}, "margin": {"text": "a", "margin": "x"}} {
+	for name, f := range map[string]flags{"style": {"text": "a", "style": "x"}, "no data": {}, "margin": {"text": "a", "margin": "x"}, "wide margin": {"text": "a", "margin": "101"}} {
 		if v, _ := run(t, newCall(t, "show", f)); v.Lead != contract.UsageInvalid || v.Exit != contract.ExitUsage {
 			t.Errorf("show %s: %+v", name, v)
 		}

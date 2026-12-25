@@ -10,10 +10,8 @@ flags = ["-t", "PNG", "-o"]
 class = "command"
 wave = 1
 command = "qrencode encode"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.1.1"
-evidence = "providers/qrencode/live.json:16"
 
 [[jobs]]
 id = "micro"
@@ -22,10 +20,8 @@ flags = ["-M"]
 class = "command"
 wave = 1
 command = "qrencode micro"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.1.1"
-evidence = "providers/qrencode/live.json:692"
 
 [[jobs]]
 id = "split"
@@ -34,10 +30,8 @@ flags = ["-S"]
 class = "command"
 wave = 1
 command = "qrencode split"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.1.1"
-evidence = "providers/qrencode/live.json:806"
 
 [[jobs]]
 id = "show"
@@ -46,10 +40,8 @@ flags = ["-t", "UTF8"]
 class = "command"
 wave = 1
 command = "qrencode show"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.1.1"
-evidence = "providers/qrencode/live.json:1025"
 
 [[jobs]]
 id = "show-help"

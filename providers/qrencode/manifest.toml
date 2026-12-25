@@ -251,7 +251,7 @@ flags = [
   { name = "text", shorthand = "t", value = "text", summary = "qrencode.flag.text" },
   { name = "input", shorthand = "i", value = "path", summary = "qrencode.flag.input" },
   { name = "style", value = "style", values = ["utf8", "utf8-inverted", "ascii", "ascii-inverted", "ansi", "ansi256", "ansiutf8", "ansiutf8-inverted", "ansi256utf8"], default = "utf8", summary = "qrencode.flag.style" },
-  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 4, summary = "qrencode.flag.margin" },
+  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 4, summary = "qrencode.flag.show-margin" },
   { name = "level", shorthand = "l", value = "level", values = ["L", "M", "Q", "H"], default = "L", summary = "qrencode.flag.level" },
   { name = "symbol-version", value = "number", type = "integer", summary = "qrencode.flag.symbol-version" },
   { name = "ignore-case", summary = "qrencode.flag.ignore-case" },
