@@ -23,22 +23,12 @@ func TestWebPLoop(t *testing.T) {
 	}
 }
 
-func TestJoined(t *testing.T) {
-	list := func(ticks ...int) (all []Image) {
-		for _, n := range ticks {
-			all = append(all, Image{ticks: n})
-		}
-		return all
-	}
-	for name, tc := range map[string]struct {
-		file, want []Image
-		ok         bool
-	}{
-		"joined": {list(200, 100), list(10, 10, 10), true}, "no time": {list(200, 100), list(0, 0, 0), true}, "one left": {list(0), list(10, 10), true},
-		"lost": {list(100, 100), list(10, 10, 10), false}, "same number": {list(100, 100), list(10, 10), false}, "more": {list(100, 100), list(20), false}, "none": {nil, list(10), false},
+func TestLasting(t *testing.T) {
+	for answer, want := range map[string]int{
+		"": 300, "  Delay: 10x100\n  Delay: 20x100\n  Delay: 30x100\n": 600, "  Delay: 33x1000\n  Delay: 10x100\n": 233, "  Delay: 0x100\n": 300, "    Delay: 9x100\n": 300,
 	} {
-		if got := joined(tc.file, tc.want); got != tc.ok {
-			t.Errorf("%s: %v", name, got)
+		if got := lasting(answer, 3); got != want {
+			t.Errorf("%q: %d", answer, got)
 		}
 	}
 }

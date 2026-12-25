@@ -178,6 +178,12 @@ func (s *session) finish(f *File) error {
 	if len(want.frames) > 1 && !slices.Contains(several, f.format) {
 		return invalid("frames", "the result has %d frames", len(want.frames))
 	}
+	if len(want.frames) > 1 && f.format != "TIFF" {
+		// An animation has one size. The pages of a TIFF file can have several.
+		if err := sameFrames([]*picture{want}); err != nil {
+			return err
+		}
+	}
 	f.private = s.path("")
 	// magick conjure puts the path of its private script into this attribute, and a PNG file would keep it.
 	args := append([]string{want.arg, "+set", "filename", "+repage"}, f.encode...)
@@ -201,7 +207,12 @@ func (s *session) finish(f *File) error {
 			return err
 		}
 	}
-	fewer := f.format == "WEBP" && joined(got.frames, want.frames)
+	fewer := false
+	if f.format == "WEBP" {
+		if fewer, err = s.joined(got, want); err != nil {
+			return err
+		}
+	}
 	if len(got.frames) != len(want.frames) && !fewer {
 		return drift("another number of frames")
 	}

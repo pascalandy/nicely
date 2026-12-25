@@ -87,9 +87,9 @@ read = "the run of stream"
 [[facts]]
 kind = "sourced"
 statement = "A warning of libpng is harmless: it names a damaged color profile (iCCP) or another part that it leaves out, and still decodes every pixel."
-source = "sources/magick-experiments.txt"
+source = "sources/magick-experiments.txt and sources/magick-review-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
-read = "the run on icc.png"
+read = "the run on icc.png, and the run on twice.png"
 
 [[facts]]
 kind = "sourced"
@@ -121,7 +121,7 @@ read = "the runs on parts.webp"
 
 [[facts]]
 kind = "sourced"
-statement = "The WebP library joins neighbor frames that look alike, and adds their times. A frame without a time gets a tenth of a second, and one frame that is left has no time. The client accepts fewer frames when the total time stays. A color profile stands before the ANIM chunk."
+statement = "The WebP library joins neighbor frames that look alike, and adds their times. A frame without a time gets a tenth of a second, and one frame that is left has no time. A frame from a WebP file counts in thousandths of a second, and any other frame in hundredths. identify -verbose names the unit. The client accepts fewer frames when the total time stays. A color profile stands before the ANIM chunk."
 source = "sources/magick-review-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
 read = "every run"
