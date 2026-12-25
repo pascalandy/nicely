@@ -1326,7 +1326,7 @@
           }
         },
         {
-          "Job": "add",
+          "Job": "calc",
           "ID": "calculate-secret",
           "Args": [
             "calculate",
