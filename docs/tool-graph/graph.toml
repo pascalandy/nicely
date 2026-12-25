@@ -211,7 +211,7 @@ command = "brew install --cask vlc"
 
 [tool.vlc.install.linux]
 with = "pacman"
-command = "sudo pacman -S vlc"
+command = "sudo pacman -S vlc vlc-plugin-ffmpeg"
 
 [collection.image]
 label = "Image"
@@ -1069,11 +1069,11 @@ access = "open"
 
 [tool.demucs.install.macos]
 with = "uv"
-command = "uv tool install demucs"
+command = "uv tool install --with numpy demucs"
 
 [tool.demucs.install.linux]
 with = "uv"
-command = "uv tool install demucs"
+command = "uv tool install --with numpy demucs"
 
 [tool.songsee]
 kind = "cli"
