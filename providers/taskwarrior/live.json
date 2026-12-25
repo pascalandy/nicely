@@ -803,8 +803,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "TASKWARRIOR_DATA_NOT_FOUND",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         },
         {
@@ -822,8 +821,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
@@ -1342,8 +1340,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
@@ -1764,8 +1761,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
@@ -2736,8 +2732,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
@@ -3620,8 +3615,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
@@ -3737,8 +3731,7 @@
           "Expected": {
             "Exit": 2,
             "Code": "TASKWARRIOR_IMPORT_INVALID",
-            "Fields": {},
-            "Files": {}
+            "Fields": {}
           }
         }
       ]
