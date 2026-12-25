@@ -76,12 +76,18 @@ var optionErrors = []struct{ start, within, hint string }{
 	{"Error rendering SVG ", ": rendering error: InvalidSize", "scale"},
 	{"Error rendering SVG ", ": rendering error: InvalidMatrix", "scale"},
 	{"Error rendering SVG ", ": No Memory", "scale"},
+	{"Error rendering SVG ", ": The resulting image would be larger than 32767 pixels", "scale"},
 }
 
-// fontLoss is the warning before a file that shows a placeholder instead of the text, or before another error.
-const fontLoss = "failed to create cairo scaled font"
+// textLost reports the warning before a file that shows a placeholder instead of the text, or before another error.
+func textLost(stderr []byte) bool {
+	return bytes.Contains(stderr, []byte("failed to create cairo scaled font"))
+}
 
 func mapStderr(inputs []string, stderr []byte) error {
+	if textLost(stderr) {
+		return invalid("scale", "the text cannot be drawn at this size")
+	}
 	text := string(stderr)
 	for _, row := range fileErrors {
 		for _, path := range inputs {

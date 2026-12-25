@@ -2,7 +2,6 @@
 package client
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"io"
@@ -162,10 +161,7 @@ func (c Client) draw(ctx context.Context, call provider.Call, r Request, l layou
 	if problem != nil {
 		return losses{}, &WrapError{*problem}
 	}
-	if bytes.Contains(ended.Stderr, []byte(fontLoss)) {
-		return losses{}, invalid("scale", "the text cannot be drawn at this size")
-	}
-	if ended.Exit != 0 {
+	if ended.Exit != 0 || textLost(ended.Stderr) {
 		return losses{}, mapStderr(r.Inputs, ended.Stderr)
 	}
 	if log.Missing > 0 && !r.AllowMissing {

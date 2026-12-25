@@ -209,6 +209,7 @@ pi.svg, a file without read permission, or not in UTF-8:
 could not create stylesheet from bad8.css in XML processing instruction
 im.svg, a file without read permission, or not in UTF-8:
 Could not load stylesheet from "bad8.css": invalid CSS
+Could not load stylesheet from "no.css": I/O error: Error opening file /in/no.css: Permission denied
 A use element inside its own target:
 circular reference for use id=None
 An xi:include element whose XML file has no read permission: no line at all
@@ -225,3 +226,7 @@ Error rendering SVG emoji-and-text.svg: No Memory
 $ rsvg-convert -f pdf -w 1000000 text.svg
 exit 0, a PDF file without a font, which shows boxes instead of the text
 (process:2373956): Pango-WARNING **: failed to create cairo scaled font, expect ugly output. the offending font is 'Liberation Serif 75000'
+
+$ rsvg-convert -f pdf -w 400000 text16.svg
+exit 1
+Error rendering SVG text16.svg: The resulting image would be larger than 32767 pixels on either dimension.

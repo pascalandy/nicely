@@ -154,22 +154,24 @@ func TestLocalPaths(t *testing.T) {
 
 func TestStderr(t *testing.T) {
 	for text, want := range map[string]string{
-		"Error reading SVG ./a.svg: XML parse error: Input file is too short\n":                        "read",
-		"Error reading SVG ./b.svg: I/O error: Need more input\n":                                      "read",
-		"Error reading SVG ./a.svg: Excessive depth in document: 257 use XML_PARSE_HUGE option\n":      "huge",
-		"Error rendering SVG ./a.svg: exceeded more than 500000 referenced elements\n":                 "limit",
-		"The SVG ./a.svg has no dimensions\n":                                                          "size",
-		"File ./a.svg does not have an object with id \"#nope\")\n":                                    "object",
-		"error: Invalid value: The argument 'x' can not be parsed as a CSS color value: parse error\n": "color",
-		"error: invalid language tag: the given language subtag is invalid\n":                          "language",
-		"Error reading stylesheet: stream did not contain valid UTF-8\n":                               "stylesheet",
-		"The resulting image would be larger than 32767 pixels on either dimension.\n":                 "side",
-		"Error rendering SVG ./a.svg: rendering error: InvalidMatrix\n":                                "scale",
-		"Error rendering SVG ./a.svg: rendering error: InvalidSize\n":                                  "scale",
-		"Error rendering SVG ./a.svg: No Memory\n":                                                     "scale",
-		"Error rendering SVG ./a.svg: other\n":                                                         "",
-		"Error reading SVG ./c.svg: XML parse error\n":                                                 "",
-		"Error saving output stdout: No space left on device\n":                                        "",
+		"Error reading SVG ./a.svg: XML parse error: Input file is too short\n":                                     "read",
+		"Error reading SVG ./b.svg: I/O error: Need more input\n":                                                   "read",
+		"Error reading SVG ./a.svg: Excessive depth in document: 257 use XML_PARSE_HUGE option\n":                   "huge",
+		"Error rendering SVG ./a.svg: exceeded more than 500000 referenced elements\n":                              "limit",
+		"The SVG ./a.svg has no dimensions\n":                                                                       "size",
+		"File ./a.svg does not have an object with id \"#nope\")\n":                                                 "object",
+		"error: Invalid value: The argument 'x' can not be parsed as a CSS color value: parse error\n":              "color",
+		"error: invalid language tag: the given language subtag is invalid\n":                                       "language",
+		"Error reading stylesheet: stream did not contain valid UTF-8\n":                                            "stylesheet",
+		"The resulting image would be larger than 32767 pixels on either dimension.\n":                              "side",
+		"Error rendering SVG ./a.svg: rendering error: InvalidMatrix\n":                                             "scale",
+		"Error rendering SVG ./a.svg: rendering error: InvalidSize\n":                                               "scale",
+		"Error rendering SVG ./a.svg: No Memory\n":                                                                  "scale",
+		"Error rendering SVG ./a.svg: The resulting image would be larger than 32767 pixels on either dimension.\n": "scale",
+		"Pango-WARNING: failed to create cairo scaled font\nError rendering SVG ./a.svg: other\n":                   "scale",
+		"Error rendering SVG ./a.svg: other\n":                                                                      "",
+		"Error reading SVG ./c.svg: XML parse error\n":                                                              "",
+		"Error saving output stdout: No space left on device\n":                                                     "",
 		"": "",
 	} {
 		err := mapStderr([]string{"a.svg", "b.svg"}, []byte(text))
@@ -197,6 +199,7 @@ func TestLog(t *testing.T) {
 		"Not loading stylesheet from \"c.css\": gone\nreference \"#d\" does not exist\n could not load image \"e\"\nInvalid rule; ignoring: (x)\n" +
 		"f.css not allowed for xml-stylesheet in XML processing instruction\n" + strings.Repeat("g", 5000) + ".css not allowed for xml-stylesheet in XML processing instruction\n" +
 		"could not create stylesheet from h.css in XML processing instruction\nCould not load stylesheet from \"i.css\": invalid CSS\n" +
+		"Could not load stylesheet from \"j.css\": I/O error: Error opening file /j.css: Permission denied\n" +
 		" not allowed for xml-stylesheet in XML processing instruction, not at the end\ncircular reference for use id=None\n"
 	for size := 1; size < 100; size++ {
 		var r logReader
@@ -207,7 +210,7 @@ func TestLog(t *testing.T) {
 			}
 			rest = rest[n:]
 		}
-		if r.losses != (losses{Missing: 7, Broken: 2, Ignored: 1}) || cap(r.line)+cap(r.end) > 1000 {
+		if r.losses != (losses{Missing: 8, Broken: 2, Ignored: 1}) || cap(r.line)+cap(r.end) > 1000 {
 			t.Fatalf("pieces of %d: %+v", size, r.losses)
 		}
 	}
