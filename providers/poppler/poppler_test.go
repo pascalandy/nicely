@@ -177,11 +177,11 @@ func TestText(t *testing.T) {
 	input := writeFile(t, filepath.Join(dir, "a.pdf"), "x")
 	for dry, want := range map[string]string{"true": "Would write", "false": "Wrote"} {
 		var stdout bytes.Buffer
-		call := newCall(t, "text", flags{"dry-run": dry, "encoding": "ASCII7"}, input, dir+"/x")
+		call := newCall(t, "text", flags{"dry-run": dry, "encoding": "ASCII7"}, input, dir+"/"+dry)
 		call.JSON, call.Stdout = false, &stdout
 		v, data := run(t, call)
 		text := stdout.String()
-		if v.Exit != 0 || data["document_warnings"] != 1 || !strings.HasPrefix(text, want+` "`+dir+`/x": `) ||
+		if v.Exit != 0 || data["document_warnings"] != 1 || !strings.HasPrefix(text, want+` "`+dir+"/"+dry+`": `) ||
 			!strings.Contains(text, "Pages: 1. Words: 2.") || !strings.Contains(text, "Warnings about the document: 1.") || !strings.Contains(text, "by the encoding: 1.") {
 			t.Errorf("%+v %q", v, text)
 		}
