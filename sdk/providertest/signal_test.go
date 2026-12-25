@@ -53,9 +53,15 @@ func checkSignalStreams(t *testing.T, afterStart, problem string, limit time.Dur
 			}
 		}
 	})
-	start := time.Now()
 	out, err := pairedFixture(t, host, "signal TERM started ncly-video-convert clip.mov\n")
-	took := time.Since(start)
+	returned := time.Now()
+	// The fixture first builds and links, for as long as the machine is busy. The limit is for the
+	// kit alone, so the clock starts when the child writes its ID.
+	child, statErr := os.Stat(pidfile)
+	if statErr != nil {
+		t.Fatalf("the child never started: %v\n%s", statErr, out)
+	}
+	took := returned.Sub(child.ModTime())
 	t.Logf("timeout returned after %v: %v\n%s", took, err, out)
 	if err == nil || !strings.Contains(out, problem) {
 		t.Errorf("want %q, got %v\n%s", problem, err, out)
