@@ -41,14 +41,14 @@ read = "the calls that end with exit 2"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies, cut inputs: for a Matroska file that ends too early, mkvmerge exits 0 without a warning. It writes a file without a track or without a frame. A cut IVF or WAV file gives a shorter file. The provider refuses a Matroska, RIFF, or MP4 file whose declared sizes pass its end. A cut AAC, AC-3, MP3, or MPEG file declares no such size, so it stays unseen."
+statement = "Gap exit-lies, cut inputs: for a Matroska file that ends too early, mkvmerge exits 0 without a warning. It writes a file without a track or without a frame. A cut IVF or WAV file gives a shorter file. The provider refuses a Matroska, RIFF, or MP4 file whose declared sizes pass its end. A cut AAC, AC-3, MP3, or MPEG file declares no such size, so it stays unseen. So does a live Matroska recording that ends between two clusters. The check reads the structure, so a changed value inside a table or a frame stays unseen too."
 source = "sources/mkvmerge-merge-runs.txt"
 revision = "103.0"
 read = "the part that starts with cut"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies, damaged inputs: mkvmerge drops the frames of a Matroska file around a damaged block. It ends a cut FLAC file early with exit 0. The provider asks that each element, chunk, box, and Ogg page fits the one around it, and compares the length of a FLAC track with the one that the file declares."
+statement = "Gap exit-lies, damaged inputs: mkvmerge drops the frames of a Matroska file around a damaged block. It ends a cut FLAC file early with exit 0. The provider asks that each element, chunk, box, FLV tag, and Ogg page fits the one around it. It checks the numbers and the checksums of the Ogg pages, and compares the length of a FLAC track with the one that the file declares."
 source = "sources/mkvmerge-damage-runs.txt"
 revision = "103.0"
 read = "the calls on damaged.mkv, cut.flac, and box.mp4"

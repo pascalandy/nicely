@@ -41,8 +41,10 @@ func TestRefusals(t *testing.T) {
 	if err := os.Symlink(s.dir+"/a.mkv", s.dir+"/alias"); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Mkdir(s.dir+"/%d", 0o700); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"/%d", "/dir-002"} {
+		if err := os.Mkdir(s.dir+name, 0o700); err != nil {
+			t.Fatal(err)
+		}
 	}
 	usage := contract.UsageInvalid
 	for name, tc := range map[string]struct {
@@ -65,7 +67,7 @@ func TestRefusals(t *testing.T) {
 		"no boxes":           {"merge x box.mp4", nil, client.CodeDamagedInput},
 		"file in late tags":  {"merge x a.mkv", flags{"global-tags": s.dir + "/late.xml"}, usage},
 		"split sound":        {"split a.flac x", flags{"size": "1k"}, client.CodeIncompatible},
-		"split late frame":   {"split a.mkv x", flags{"frame-parts": "1-9"}, client.CodeNoContent},
+		"split late frame":   {"split a.mkv x", flags{"frame-parts": "2-9"}, client.CodeNoContent},
 		"occupied":           {"merge old a.mkv", nil, contract.ConfirmationRequired},
 		"cut":                {"merge x cut.mkv", nil, client.CodeDamagedInput},
 		"cut head":           {"merge x empty.mkv", nil, client.CodeDamagedInput},
@@ -111,6 +113,7 @@ func TestRefusals(t *testing.T) {
 		"append unknown":     {"append x a.mkv odd.txt", nil, client.CodeNotRecognized},
 		"join headers":       {"join x a.mkv a.mkv", nil, client.CodeIncompatible},
 		"join mixed":         {"join x a.ts a.mkv", nil, client.CodeIncompatible},
+		"split over folder":  {"split a.mkv dir", flags{"duration": "1s", "force": "true"}, usage},
 		"split occupied":     {"split a.mkv old", flags{"duration": "1s"}, contract.ConfirmationRequired},
 		"split nowhere":      {"split a.mkv x", nil, usage},
 		"split two ways":     {"split a.mkv x", flags{"duration": "1s", "size": "1k"}, usage},

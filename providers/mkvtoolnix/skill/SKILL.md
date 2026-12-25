@@ -7,7 +7,7 @@ description: Put video, audio, and subtitle files in one MKV or WebM file withou
 
 mkvmerge is free and local. It needs no account or key. Version 103.0 or newer is required.
 
-- Use `ncly mkvtoolnix inspect` first. It gives the ID of each track. `truncated` shows a file that is cut or damaged. Only Matroska, WAV, AVI, MP4, and Ogg files show it, so `false` proves nothing for the other types
+- Use `ncly mkvtoolnix inspect` first. It gives the ID of each track. `truncated` shows a file that is cut or damaged. Only Matroska, WAV, AVI, FLV, MP4, and Ogg files show it, so `false` proves nothing for the other types. It is about the structure, and does not prove that each frame plays
 - Use `ncly mkvtoolnix merge` to add a subtitle or an audio track, or to turn a file into MKV. It also keeps only one language, and changes the name, the language, and the flags of a track. The options count the files from 0, so `1:0:fr` is track 0 of the second file. The output comes first
 - Use `ncly mkvtoolnix append` for files that follow each other in time, such as two clips of one camera. Each file needs the same tracks
 - Use `ncly mkvtoolnix join` only for the pieces of one DVD or TV recording. Other files need `append`

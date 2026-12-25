@@ -16,6 +16,7 @@ const (
 	idSegment     = 0x18538067
 	idCluster     = 0x1F43B675
 	idChapters    = 0x1043A770
+	idVoid        = 0xEC
 	idBlockGroup  = 0xA0
 	idBlock       = 0xA1
 	idSimpleBlock = 0xA3
@@ -104,11 +105,17 @@ func (w *walker) walk(size int64) (matroska, error) {
 	m := matroska{frames: map[uint64]int64{}, content: map[uint64]int64{}}
 	// Each end is -1 while no element of that kind with a known size is open.
 	segments, segment, cluster, group := 0, int64(-1), int64(-1), int64(-1)
+	// An open element with an unknown size has no end, so these tell where the walk stands.
+	inSegment, inCluster := false, false
 	for {
-		for _, end := range []*int64{&group, &cluster, &segment} {
-			if *end == w.pos {
-				*end = -1
-			}
+		if group == w.pos {
+			group = -1
+		}
+		if cluster == w.pos {
+			cluster, inCluster = -1, false
+		}
+		if segment == w.pos {
+			segment, inSegment, inCluster = -1, false, false
 		}
 		id, _, err := w.vint(true)
 		if errors.Is(err, io.EOF) && segments > 0 && segment < 0 && cluster < 0 && group < 0 {
@@ -133,6 +140,11 @@ func (w *walker) walk(size int64) (matroska, error) {
 		} else if next > limit {
 			return m, errCut
 		}
+		top := id == idHeader || id == idSegment
+		framed := id == idBlockGroup || id == idBlock || id == idSimpleBlock
+		if top && segment >= 0 || !top && !inSegment && id != idVoid || framed && !inCluster {
+			return m, errCut
+		}
 		switch {
 		case id == idHeader && !unknown:
 			head, err := w.take(length)
@@ -142,10 +154,10 @@ func (w *walker) walk(size int64) (matroska, error) {
 			m.docType = docType(head)
 		case id == idSegment:
 			segments++
-			segment = next
+			segment, inSegment, inCluster = next, true, false
 		case id == idCluster && cluster < 0 && group < 0:
 			m.clusters++
-			cluster = next
+			cluster, inCluster = next, true
 		case unknown || id == idCluster:
 			return m, errCut
 		case id == idChapters:
