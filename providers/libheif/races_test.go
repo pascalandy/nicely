@@ -94,23 +94,30 @@ func TestCancel(t *testing.T) {
 	}
 }
 
-// TestForcedConflict lets another program write a numbered output during the decoding, although the caller passed --force.
+// TestForcedConflict lets another program change a numbered output during the decoding, although the caller passed --force.
 func TestForcedConflict(t *testing.T) {
 	input := writeFile(t, filepath.Join(t.TempDir(), "a.heic"), "x")
-	for _, old := range []string{"", "old"} {
+	for name, tc := range map[string]struct{ old, script, left string }{
+		"new file":       {"", `echo other > "$x"`, "x-1.png x-2.png"},
+		"new folder":     {"", `/bin/mkdir "$x"`, "x-1.png x-2.png"},
+		"new link":       {"", `/bin/ln -s none "$x"`, "x-1.png x-2.png"},
+		"other file":     {"old", `echo other > "$x.new"; /bin/mv "$x.new" "$x"`, "x-1.png x-2.png"},
+		"folder instead": {"old", `/bin/rm "$x"; /bin/mkdir "$x"`, "x-1.png x-2.png"},
+		"link instead":   {"old", `/bin/rm "$x"; /bin/ln -s none "$x"`, "x-1.png x-2.png"},
+		"removed file":   {"old", `/bin/rm "$x"`, "x-1.png"},
+		"other mode":     {"old", `/bin/chmod 640 "$x"`, "x-1.png x-2.png"},
+	} {
 		dir := t.TempDir()
 		writeFile(t, dir+"/x-1.png", "first")
-		if old != "" {
-			writeFile(t, dir+"/x-2.png", old)
+		if tc.old != "" {
+			writeFile(t, dir+"/x-2.png", tc.old)
 		}
-		tool(t, `echo other > '`+dir+`/new'; /bin/mv '`+dir+`/new' '`+dir+`/x-2.png'; `+two)
+		tool(t, "x='"+dir+"/x-2.png'; "+tc.script+"; "+two)
 		if v, _ := run(t, newCall(t, "convert", flags{"force": "true"}, input, dir+"/x.png")); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
-			t.Errorf("%q: %+v", old, v)
+			t.Errorf("%s: %+v", name, v)
 		}
-		first, _ := os.ReadFile(dir + "/x-1.png")
-		second, _ := os.ReadFile(dir + "/x-2.png")
-		if string(first) != "first" || string(second) != "other\n" || names(t, dir) != "x-1.png x-2.png" {
-			t.Errorf("%q: a file is lost: %q %q %s", old, first, second, names(t, dir))
+		if first, _ := os.ReadFile(dir + "/x-1.png"); string(first) != "first" || names(t, dir) != tc.left {
+			t.Errorf("%s: a file is lost: %q %s", name, first, names(t, dir))
 		}
 	}
 }

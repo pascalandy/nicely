@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"os"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -130,17 +129,14 @@ func mapStderr(input, format string, ended wrap.Ended) (losses, error) {
 	return lost, errors.New("heif-dec failed")
 }
 
-// mapOutput reads an error of the publication. After a first published file, only a conflict tells the truth.
-func mapOutput(path string, err error, partial bool) error {
+// mapOutput reads an error of the publication. After a first published file or with --force, only a conflict tells the truth.
+func mapOutput(path string, err error, late bool) error {
 	switch {
-	case errors.Is(err, platform.ErrOutputChanged), partial && errors.Is(err, fs.ErrExist):
+	case errors.Is(err, platform.ErrOutputChanged), late && errors.Is(err, fs.ErrExist), errors.Is(err, fs.ErrInvalid):
+		// The path was free or a regular file before the publication, so an invalid one is new.
 		return &ConflictError{path}
 	case errors.Is(err, fs.ErrExist):
 		return &OverwriteRequiredError{path}
-	}
-	// The path was free or a file before the publication, so a folder there is new.
-	if info, statErr := os.Stat(path); statErr == nil && info.IsDir() {
-		return &ConflictError{path}
 	}
 	return err
 }

@@ -82,7 +82,8 @@ func sumOf(r io.Reader) (sum [32]byte, err error) {
 }
 
 // publish copies the checked file to its place, and refuses a copy that differs from it.
-func (f File) publish(replace bool) error {
+// Files before it can take a while, so it compares the path again with the file that the caller allowed to replace.
+func (f File) publish() error {
 	produce := func(stage string) error {
 		from, err := os.Open(f.staged)
 		if err != nil {
@@ -93,7 +94,9 @@ func (f File) publish(replace bool) error {
 		if err != nil {
 			return err
 		}
-		_, err = io.Copy(to, from)
+		if _, err = io.Copy(to, from); err == nil && f.replaces && !unchanged(f.Path, f.was) {
+			err = platform.ErrOutputChanged
+		}
 		return errors.Join(err, to.Close())
 	}
 	verify := func(r io.Reader) error {
@@ -102,7 +105,7 @@ func (f File) publish(replace bool) error {
 		}
 		return nil
 	}
-	_, err := platform.FileOutput{Path: f.Path, Replace: replace}.Publish(produce, verify)
+	_, err := platform.FileOutput{Path: f.Path, Replace: f.replaces}.Publish(produce, verify)
 	return err
 }
 

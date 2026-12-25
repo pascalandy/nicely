@@ -44,6 +44,8 @@ type File struct {
 	staged   string
 	sum      [32]byte
 	replaces bool
+	// was describes the file to replace, as the caller could know it.
+	was fs.FileInfo
 }
 
 // Result describes the published files, or the plan of a dry run.
@@ -133,8 +135,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		return res, nil
 	}
 	for i, f := range res.Files {
-		if err := f.publish(r.Force || f.replaces); err != nil {
-			return res, mapOutput(f.Path, err, i > 0)
+		if err := f.publish(); err != nil {
+			return res, mapOutput(f.Path, err, i > 0 || r.Force)
 		}
 	}
 	return res, nil
@@ -183,54 +185,6 @@ func (c Client) decode(ctx context.Context, call provider.Call, r Request, l lay
 		}
 	}
 	return files, lost, nil
-}
-
-// neighbors gives the files that stand beside the output before the decoding, whose numbered names are unknown then.
-func (r Request) neighbors() (map[string]fs.FileInfo, error) {
-	dir, name := filepath.Split(r.Output)
-	if dir == "" {
-		dir = "."
-	}
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		return nil, err
-	}
-	found := map[string]fs.FileInfo{}
-	for _, e := range entries {
-		if !strings.HasPrefix(e.Name(), strings.TrimSuffix(name, filepath.Ext(name))) {
-			continue
-		}
-		// A file that vanished meanwhile is no neighbor.
-		if info, err := e.Info(); err == nil {
-			found[e.Name()] = info
-		}
-	}
-	return found, nil
-}
-
-// allow stops at an occupied path that the caller did not allow to replace, and at a file that came during the decoding.
-func (r Request) allow(f *File, before map[string]fs.FileInfo) error {
-	if err := platform.CheckDistinctPaths(r.Input, f.Path); err != nil {
-		return invalid("output", "%s", err)
-	}
-	err := platform.FileOutput{Path: f.Path}.Check()
-	switch {
-	case err == nil:
-		return nil
-	case !errors.Is(err, fs.ErrExist):
-		return invalid("output", "%s", err)
-	case !r.Force && (r.DryRun || r.Confirm == nil):
-		return &OverwriteRequiredError{f.Path}
-	case !r.Force:
-		if err := r.Confirm(f.Path); err != nil {
-			return err
-		}
-	}
-	if info, err := os.Lstat(f.Path); r.Force && (err != nil || before[filepath.Base(f.Path)] == nil || !os.SameFile(info, before[filepath.Base(f.Path)])) {
-		return &ConflictError{f.Path}
-	}
-	f.replaces = true
-	return nil
 }
 
 var folder sync.Mutex
