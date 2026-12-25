@@ -80,8 +80,8 @@ func parseClassicXref(data []byte, xrefOff, sxIdx int) (map[objKey]int, objKey, 
 
 type compRef struct{ stmNum, idx int }
 
-func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[objKey]int, map[int]compRef, objKey, error) {
-	chunk := data[xrefOff:sxIdx]
+func (f *file) parseXRefStream(xrefOff, sxIdx int) (map[objKey]int, map[int]compRef, objKey, error) {
+	chunk := f.data[xrefOff:sxIdx]
 	hm := objHeader.FindSubmatch(chunk)
 	if len(hm) != 3 {
 		return nil, nil, objKey{}, fmt.Errorf("PDF XRef stream header missing")
@@ -120,7 +120,7 @@ func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[objKey]int, map[int]c
 		return nil, nil, objKey{}, err
 	}
 	if strings.Contains(dict, "/FlateDecode") {
-		decoded, err := inflate(rawStream)
+		decoded, err := f.inflate(rawStream)
 		if err != nil {
 			return nil, nil, objKey{}, fmt.Errorf("PDF XRef flate decode failed: %w", err)
 		}

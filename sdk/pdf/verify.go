@@ -34,7 +34,7 @@ type objKey struct{ num, gen int }
 // Verify returns an error when data is no complete PDF. It checks these parts:
 //
 //   - the header, the end marker, and the cross-reference table or stream
-//   - each object of that table, with the length of its stream
+//   - each object of that table up to the next one, with the length of its stream
 //   - the bytes of a Flate stream, without the meaning of its decode parameters
 //   - the page tree, from the root to at least one page with a media box
 //
@@ -57,39 +57,38 @@ func Verify(data []byte) error {
 		return fmt.Errorf("PDF startxref offset is out of bounds")
 	}
 	var (
-		objs     map[objKey]int
 		objStms  map[int]compRef
 		rootKey  objKey
 		bodyStop = xrefOff
 	)
+	f := &file{data: data, compressed: make(map[int][]byte), left: maxInflated}
 	if bytes.HasPrefix(data[xrefOff:], []byte("xref")) {
-		objs, rootKey, err = parseClassicXref(data, xrefOff, sxIdx)
-		if err != nil {
-			return err
-		}
+		f.objs, rootKey, err = parseClassicXref(data, xrefOff, sxIdx)
 	} else {
-		objs, objStms, rootKey, err = parseXRefStream(data, xrefOff, sxIdx)
-		if err != nil {
-			return err
-		}
+		f.objs, objStms, rootKey, err = f.parseXRefStream(xrefOff, sxIdx)
 		bodyStop = sxIdx
 	}
-	compressed := make(map[int][]byte)
+	if err != nil {
+		return err
+	}
+	if err := f.bound(bodyStop); err != nil {
+		return err
+	}
 	stmEntries := make(map[int][]stmEntry)
 	for _, ref := range objStms {
 		if _, done := stmEntries[ref.stmNum]; done {
 			continue
 		}
 		stmKey := objKey{num: ref.stmNum, gen: 0}
-		off, ok := objs[stmKey]
+		off, ok := f.objs[stmKey]
 		if !ok {
 			return fmt.Errorf("PDF object stream %d missing from xref", ref.stmNum)
 		}
-		body, err := readObjectBody(data, bodyStop, stmKey, off)
+		body, err := f.object(stmKey, off)
 		if err != nil || !typeObjStm.Match(body) {
 			return fmt.Errorf("PDF object %d is not a valid ObjStm", ref.stmNum)
 		}
-		entries, err := extractObjStmObjects(data, bodyStop, objs, body)
+		entries, err := f.objectStream(body)
 		if err != nil {
 			return err
 		}
@@ -100,18 +99,18 @@ func Verify(data []byte) error {
 		if ref.idx < 0 || ref.idx >= len(entries) || entries[ref.idx].num != objNum {
 			return fmt.Errorf("PDF compressed object %d index %d mismatch in ObjStm %d", objNum, ref.idx, ref.stmNum)
 		}
-		compressed[objNum] = entries[ref.idx].body
+		f.compressed[objNum] = entries[ref.idx].body
 	}
-	for key, off := range objs {
-		body, err := readObjectBody(data, bodyStop, key, off)
+	for key, off := range f.objs {
+		body, err := f.object(key, off)
 		if err != nil {
 			return err
 		}
-		if err := verifyStream(data, bodyStop, objs, compressed, key, body); err != nil {
+		if err := f.verifyStream(key, body); err != nil {
 			return err
 		}
 	}
-	return verifyPageTree(data, bodyStop, objs, rootKey)
+	return f.verifyPageTree(rootKey)
 }
 
 func checkSize(dict string, totalEntries int) error {
@@ -151,12 +150,12 @@ func hasValidMediaBox(objStr string) bool {
 	return e0 == nil && e1 == nil && e2 == nil && e3 == nil && x1 > x0 && y1 > y0
 }
 
-func verifyPageTree(data []byte, stop int, objs map[objKey]int, rootKey objKey) error {
-	rootOff, ok := objs[rootKey]
+func (f *file) verifyPageTree(rootKey objKey) error {
+	rootOff, ok := f.objs[rootKey]
 	if !ok {
 		return fmt.Errorf("PDF /Root missing from xref")
 	}
-	rootBody, err := readObjectBody(data, stop, rootKey, rootOff)
+	rootBody, err := f.object(rootKey, rootOff)
 	if err != nil {
 		return err
 	}
@@ -169,7 +168,7 @@ func verifyPageTree(data []byte, stop int, objs map[objKey]int, rootKey objKey) 
 		return err
 	}
 	visited := make(map[objKey]bool)
-	leafCount, err := walkPages(data, stop, objs, pagesKey, false, visited)
+	leafCount, err := f.walkPages(pagesKey, false, visited)
 	if err != nil {
 		return err
 	}
@@ -179,16 +178,16 @@ func verifyPageTree(data []byte, stop int, objs map[objKey]int, rootKey objKey) 
 	return nil
 }
 
-func walkPages(data []byte, stop int, objs map[objKey]int, key objKey, inheritedBox bool, visited map[objKey]bool) (int, error) {
+func (f *file) walkPages(key objKey, inheritedBox bool, visited map[objKey]bool) (int, error) {
 	if visited[key] {
 		return 0, fmt.Errorf("PDF page tree contains a cycle")
 	}
 	visited[key] = true
-	off, ok := objs[key]
+	off, ok := f.objs[key]
 	if !ok {
 		return 0, fmt.Errorf("PDF page-tree object %d missing from xref", key.num)
 	}
-	body, err := readObjectBody(data, stop, key, off)
+	body, err := f.object(key, off)
 	if err != nil {
 		return 0, err
 	}
@@ -216,7 +215,7 @@ func walkPages(data []byte, stop int, objs map[objKey]int, key objKey, inherited
 		for _, ref := range kidRefs {
 			num, _ := strconv.Atoi(ref[1])
 			gen, _ := strconv.Atoi(ref[2])
-			n, err := walkPages(data, stop, objs, objKey{num: num, gen: gen}, hasBox, visited)
+			n, err := f.walkPages(objKey{num: num, gen: gen}, hasBox, visited)
 			if err != nil {
 				return 0, err
 			}
@@ -231,7 +230,7 @@ func walkPages(data []byte, stop int, objs map[objKey]int, key objKey, inherited
 			return 0, fmt.Errorf("PDF /Page missing valid /MediaBox")
 		}
 		if cKey, err := parseRef(refContents, s, "/Contents"); err == nil {
-			if _, ok := objs[cKey]; !ok {
+			if _, ok := f.objs[cKey]; !ok {
 				return 0, fmt.Errorf("PDF /Page /Contents missing from xref")
 			}
 		}

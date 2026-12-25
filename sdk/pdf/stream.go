@@ -6,7 +6,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -14,17 +16,49 @@ import (
 var (
 	refLengthInd = regexp.MustCompile(`/Length\s+(\d+)\s+(\d+)\s+R`)
 	refLengthDir = regexp.MustCompile(`/Length\s+(\d+)(?:\s|/|>|$)`)
+	streamLine   = regexp.MustCompile(`(?m)(?:^stream|endstream)[ \t\r]*$`)
 	filterFlate  = regexp.MustCompile(`/Filter\s*/FlateDecode(?:\s|/|>|$)`)
 	refObjStmN   = regexp.MustCompile(`/N\s+(\d+)`)
 	refObjStmFst = regexp.MustCompile(`/First\s+(\d+)`)
 )
 
-// maxInflated bounds a stream whose bytes the check keeps: an object stream or a cross-reference stream.
-const maxInflated = 256 << 20
+// maxInflated bounds what one file may inflate into memory, in its object streams and its
+// cross-reference stream together. A small file can declare a huge one.
+const maxInflated = 64 << 20
 
-func readObjectBody(data []byte, stop int, key objKey, off int) ([]byte, error) {
+// file holds the bytes of a PDF, and what its cross-reference says about them.
+type file struct {
+	data []byte
+	// objs gives the offset of each object, and ends the offset where the next one starts.
+	objs map[objKey]int
+	ends map[int]int
+	// compressed holds the objects of the object streams.
+	compressed map[int][]byte
+	// left is what the file may still inflate into memory.
+	left int
+}
+
+// bound ends each object where the next one starts, so no byte belongs to two objects.
+func (f *file) bound(stop int) error {
+	offsets := slices.Sorted(maps.Values(f.objs))
+	f.ends = make(map[int]int, len(offsets))
+	for i, off := range offsets {
+		end := stop
+		if i+1 < len(offsets) {
+			end = offsets[i+1]
+		}
+		if off >= end {
+			return fmt.Errorf("PDF objects overlap at offset %d", off)
+		}
+		f.ends[off] = end
+	}
+	return nil
+}
+
+// object returns the body of an object. A stream or a title may hold the text endobj, so the last one counts.
+func (f *file) object(key objKey, off int) ([]byte, error) {
 	prefix := fmt.Sprintf("%d %d obj", key.num, key.gen)
-	chunk := data[off:stop]
+	chunk := f.data[off:f.ends[off]]
 	if !bytes.HasPrefix(chunk, []byte(prefix)) {
 		return nil, fmt.Errorf("PDF object %d %d missing header", key.num, key.gen)
 	}
@@ -32,7 +66,7 @@ func readObjectBody(data []byte, stop int, key objKey, off int) ([]byte, error) 
 	if len(afterHdr) == 0 || (afterHdr[0] != '\n' && afterHdr[0] != '\r' && afterHdr[0] != ' ' && afterHdr[0] != '\t' && afterHdr[0] != '<') {
 		return nil, fmt.Errorf("PDF object %d %d malformed delimiter", key.num, key.gen)
 	}
-	endIdx := bytes.Index(afterHdr, []byte("endobj"))
+	endIdx := bytes.LastIndex(afterHdr, []byte("endobj"))
 	if endIdx < 0 {
 		return nil, fmt.Errorf("PDF object %d %d missing endobj", key.num, key.gen)
 	}
@@ -68,7 +102,7 @@ type stmEntry struct {
 	body []byte
 }
 
-func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byte) ([]stmEntry, error) {
+func (f *file) objectStream(body []byte) ([]stmEntry, error) {
 	dictEnd, payloadStart, hasStream := findStreamStart(body)
 	if !hasStream {
 		return nil, fmt.Errorf("PDF ObjStm missing stream")
@@ -80,7 +114,7 @@ func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byt
 	}
 	dict := string(body[:dictEnd])
 	raw := afterStream[:endStream]
-	wantLen, err := resolveLength(data, stop, objs, nil, dict)
+	wantLen, err := f.length(dict)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +123,7 @@ func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byt
 	}
 	payload := raw[:wantLen]
 	if filterFlate.MatchString(dict) {
-		decoded, err := inflate(payload)
+		decoded, err := f.inflate(payload)
 		if err != nil {
 			return nil, fmt.Errorf("PDF ObjStm flate invalid: %w", err)
 		}
@@ -135,25 +169,26 @@ func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byt
 	return out, nil
 }
 
-// inflate returns the bytes of a Flate stream, up to maxInflated: a small file can declare a huge one.
-func inflate(payload []byte) ([]byte, error) {
+// inflate returns the bytes of a Flate stream, and takes them from what the file may still inflate.
+func (f *file) inflate(payload []byte) ([]byte, error) {
 	zr, err := zlib.NewReader(bytes.NewReader(payload))
 	if err != nil {
 		return nil, err
 	}
-	decoded, err := io.ReadAll(io.LimitReader(zr, maxInflated+1))
-	if err == nil && len(decoded) > maxInflated {
-		err = fmt.Errorf("it holds more than %d bytes", maxInflated)
+	decoded, err := io.ReadAll(io.LimitReader(zr, int64(f.left)+1))
+	if err == nil && len(decoded) > f.left {
+		err = fmt.Errorf("the file inflates more than %d bytes of objects", maxInflated)
 	}
+	f.left -= len(decoded)
 	return decoded, errors.Join(err, zr.Close())
 }
 
-func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int][]byte, key objKey, body []byte) error {
+func (f *file) verifyStream(key objKey, body []byte) error {
 	dictEnd, payloadStart, hasStream := findStreamStart(body)
 	if !hasStream {
-		// Damage to the keyword "stream", or to the dictionary before it, hides the stream.
-		if bytes.HasSuffix(bytes.TrimSpace(body), []byte("endstream")) {
-			return fmt.Errorf("PDF object %d has endstream without a stream", key.num)
+		// Damage to one keyword, or to the dictionary before it, hides the stream.
+		if streamLine.Match(body) {
+			return fmt.Errorf("PDF object %d holds a damaged stream", key.num)
 		}
 		return nil
 	}
@@ -164,7 +199,7 @@ func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int
 	}
 	raw := afterStream[:endStream]
 	dict := string(body[:dictEnd])
-	declaredLen, err := resolveLength(data, stop, objs, compressed, dict)
+	declaredLen, err := f.length(dict)
 	if err != nil {
 		return err
 	}
@@ -187,17 +222,17 @@ func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int
 	return nil
 }
 
-func resolveLength(data []byte, stop int, objs map[objKey]int, compressed map[int][]byte, dict string) (int, error) {
+func (f *file) length(dict string) (int, error) {
 	if ind, err := parseRef(refLengthInd, dict, "/Length"); err == nil {
 		var lenBody []byte
-		if off, ok := objs[ind]; ok {
-			b, err := readObjectBody(data, stop, ind, off)
+		if off, ok := f.objs[ind]; ok {
+			b, err := f.object(ind, off)
 			if err != nil {
 				return 0, err
 			}
 			lenBody = b
 		} else if ind.gen == 0 {
-			b, ok := compressed[ind.num]
+			b, ok := f.compressed[ind.num]
 			if !ok {
 				return 0, fmt.Errorf("PDF indirect /Length %d not found", ind.num)
 			}
