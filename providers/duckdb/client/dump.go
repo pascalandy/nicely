@@ -48,7 +48,7 @@ func (c Client) Dump(ctx context.Context, call provider.Call, db, like string, t
 			return ownFailure(err)
 		}
 		again := filepath.Join(dir, filepath.Base(db))
-		if err := c.rebuild(ctx, call, Script{File: file}, again); err != nil {
+		if err := c.rebuild(ctx, call, Script{File: file}, again, db); err != nil {
 			var refused *CodeError
 			if errors.As(err, &refused) {
 				return fail(CodeDumpIncomplete, "dump_incomplete", db)

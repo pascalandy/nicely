@@ -2,8 +2,11 @@ package duckdb
 
 import (
 	"context"
+	"encoding/json"
 	"os"
+	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -49,7 +52,7 @@ func TestReadOnlyDatabase(t *testing.T) {
 }
 
 func TestCancel(t *testing.T) {
-	for signal, want := range map[os.Signal]contract.Verdict{
+	for sig, want := range map[os.Signal]contract.Verdict{
 		syscall.SIGINT:  {Lead: contract.Interrupted, Exit: contract.ExitInterrupted},
 		syscall.SIGTERM: {Lead: contract.Terminated, Exit: contract.ExitTerminated},
 	} {
@@ -57,8 +60,21 @@ func TestCancel(t *testing.T) {
 			dir, marker := folder(t), filepath.Join(t.TempDir(), "started")
 			tool(t, `: > '`+marker+`'; exec /bin/sleep 60`)
 			call := find(t, path).call(t, dir)
-			c := providertest.CancelCase{Marker: marker, Signal: signal, Want: want, Paths: []string{dir}}
+			c := providertest.CancelCase{Marker: marker, Signal: sig, Want: want, Paths: []string{dir}}
 			providertest.Cancels(t, registry(t), c, func(ctx context.Context) contract.Outcome { return Provider.Handlers[call.Path](ctx, call) })
 		}
+	}
+}
+
+// TestCancelledReload stops the check of a dump. The answer names the database, not the private script.
+func TestCancelledReload(t *testing.T) {
+	dir := folder(t)
+	tool(t, `case "$all" in *' -f '*) kill -TERM $PPID; exec /bin/sleep 60;; esac`)
+	ctx, stop := signal.NotifyContext(t.Context(), syscall.SIGTERM)
+	defer stop()
+	call := find(t, "dump").call(t, dir)
+	raw, err := json.Marshal(Provider.Handlers[call.Path](ctx, call))
+	if err != nil || !strings.Contains(string(raw), dir+"/a.db") || strings.Contains(string(raw), "result/x") {
+		t.Errorf("%s %v", raw, err)
 	}
 }

@@ -33,6 +33,7 @@ The provider needs `duckdb` 2.0.1 or later, and no account.
 
 - `dump` writes a SQL script, and `build` makes a database from one
 - `duckdb` cannot dump every database, such as one with a sequence or a `NaN`. The command refuses these instead of writing a broken script
+- Each dump loads once more as a check, so a table with many rows takes minutes. Export such a table to Parquet instead
 - With `--like`, a dump leaves out the indexes
 
 SQL of the caller never reaches the network, an extension, or a file that `--file` does not name. One program at a time can write to a database, and none can read it meanwhile.

@@ -80,7 +80,7 @@ func (c Client) Build(ctx context.Context, call provider.Call, s Script, t Targe
 	}
 	var err error
 	res.Written, err = c.publish(t, []string{s.File}, func(_, file string) error {
-		if err := c.rebuild(ctx, call, s, file); err != nil {
+		if err := c.rebuild(ctx, call, s, file, s.File); err != nil {
 			return err
 		}
 		sum, err := c.tally(ctx, call, file, s.File)
@@ -94,9 +94,9 @@ func (c Client) Build(ctx context.Context, call provider.Call, s Script, t Targe
 }
 
 // rebuild runs a script on a new database. The empty transaction fails when the script leaves its own one open.
-func (c Client) rebuild(ctx context.Context, call provider.Call, s Script, file string) error {
+func (c Client) rebuild(ctx context.Context, call provider.Call, s Script, file, input string) error {
 	return s.saved(func(script, end string) error {
-		_, err := c.script(ctx, call, session{db: file, input: s.File, guarded: []string{"-f", script, "-c", "BEGIN", "-c", "COMMIT"}}, end)
+		_, err := c.script(ctx, call, session{db: file, input: input, guarded: []string{"-f", script, "-c", "BEGIN", "-c", "COMMIT"}}, end)
 		return err
 	})
 }

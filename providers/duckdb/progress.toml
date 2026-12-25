@@ -109,9 +109,10 @@ source = "duckdb"
 flags = ["-format-file"]
 class = "command"
 wave = 1
+command = "duckdb format"
 status = "blocked"
 owner = "the human"
-last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete. The Arch package leaves it out, and the attempt has no dependencies grant"
+last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
 
 [[jobs]]
 id = "serve"
@@ -119,9 +120,10 @@ source = "duckdb"
 flags = ["-serve"]
 class = "command"
 wave = 1
+command = "duckdb serve"
 status = "blocked"
 owner = "the human"
-last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'quack. The Arch package leaves it out, and the attempt has no dependencies grant"
+last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'quack. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
 
 [[jobs]]
 id = "connect"
@@ -129,9 +131,10 @@ source = "duckdb"
 flags = ["-connect"]
 class = "command"
 wave = 1
+command = "duckdb connect"
 status = "blocked"
 owner = "the human"
-last_failure = "IO Error: Extension \"quack.duckdb_extension\" not found. The Arch package leaves it out, and the attempt has no dependencies grant"
+last_failure = "IO Error: Extension \"quack.duckdb_extension\" not found. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
 
 [[jobs]]
 id = "show-help"
