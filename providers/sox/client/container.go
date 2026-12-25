@@ -37,18 +37,76 @@ func checkContainer(path, format string) (state, error) {
 		}
 		return checkCAF(r, info.Size()), nil
 	case "w64":
-		const header = 24
 		info, err := f.Stat()
-		head := make([]byte, header)
-		if _, readErr := io.ReadFull(r, head); err != nil || readErr != nil {
-			return damaged, err
+		if err != nil {
+			return unknown, err
 		}
-		if binary.LittleEndian.Uint64(head[16:]) > uint64(info.Size()) {
-			return damaged, nil
-		}
-		return whole, nil
+		return checkW64(r, info.Size()), nil
 	}
 	return unknown, nil
+}
+
+// checkW64 walks the chunks. A size counts the 24 bytes of its own header, and each chunk starts at a multiple of 8.
+func checkW64(r *bufio.Reader, size int64) state {
+	const name, header, form, step = 16, 24, 40, 8
+	head := make([]byte, form)
+	if _, err := io.ReadFull(r, head); err != nil {
+		return damaged
+	}
+	declared := int64(binary.LittleEndian.Uint64(head[name:]))
+	if declared < form || declared > size {
+		return damaged
+	}
+	for at := int64(form); at < declared; {
+		if _, err := io.ReadFull(r, head[:header]); err != nil {
+			return damaged
+		}
+		length := int64(binary.LittleEndian.Uint64(head[name:]))
+		if length < header || length > declared-at {
+			return damaged
+		}
+		length = (length + step - 1) / step * step
+		if string(head[:4]) == "data" {
+			// A longer file can hold sound that the header does not count.
+			if at+length+step < size && declared != size {
+				return unknown
+			}
+			return whole
+		}
+		if _, err := io.CopyN(io.Discard, r, length-header); err != nil {
+			return damaged
+		}
+		at += length
+	}
+	return damaged
+}
+
+// aiffSamples reads the number of samples that a plain AIFF file declares. sox takes it from the size of the sound instead.
+func aiffSamples(path string) (int64, bool) {
+	f, err := os.Open(path)
+	if err != nil {
+		return 0, false
+	}
+	defer func() { _ = f.Close() }()
+	r := bufio.NewReader(f)
+	const form, header = 12, 8
+	head := make([]byte, form)
+	if _, err := io.ReadFull(r, head); err != nil || string(head[:4]) != "FORM" || string(head[8:]) != "AIFF" {
+		return 0, false
+	}
+	for {
+		if _, err := io.ReadFull(r, head[:header]); err != nil {
+			return 0, false
+		}
+		length := int64(binary.BigEndian.Uint32(head[4:]))
+		if string(head[:4]) == "COMM" {
+			_, err := io.ReadFull(r, head[:header-2])
+			return int64(binary.BigEndian.Uint32(head[2:])), err == nil
+		}
+		if _, err := io.CopyN(io.Discard, r, length+length&1); err != nil {
+			return 0, false
+		}
+	}
 }
 
 // wavpackSamples reads the number of samples from the first block. sox skips a damaged first block and then declares fewer.

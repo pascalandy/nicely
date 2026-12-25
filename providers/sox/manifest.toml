@@ -20,7 +20,7 @@ commands = ["sox convert", "sox combine", "sox effect", "sox split", "sox noise 
 [[errors]]
 code = "SOX_EFFECT_INVALID"
 exit = 2
-commands = ["sox effect", "sox play", "sox plot", "sox noise reduce"]
+commands = ["sox effect", "sox play", "sox plot", "sox noise reduce", "sox generate"]
 
 [[errors]]
 code = "SOX_INPUT_MISMATCH"
@@ -30,7 +30,7 @@ commands = ["sox combine"]
 [[errors]]
 code = "SOX_NO_AUDIO"
 exit = 2
-commands = ["sox convert", "sox effect", "sox split"]
+commands = ["sox convert", "sox effect", "sox split", "sox combine", "sox generate", "sox record", "sox noise reduce"]
 
 [[errors]]
 code = "SOX_DEVICE_UNAVAILABLE"

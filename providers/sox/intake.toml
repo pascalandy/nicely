@@ -157,9 +157,27 @@ read = "the runs on o.sd2"
 [[facts]]
 kind = "sourced"
 statement = "8svx, sndr, sndt, and mpc2k files have no room for a high rate. sox stores another one with exit 0. -V3 prints the rate and the channels that sox meant to write, and the client compares them with the file."
-source = "sources/sox-length-runs.txt and sources/sox-manual.txt"
+source = "sources/sox-message-runs.txt and sources/sox-manual.txt"
 revision = "SoX_ng 14.8.0.1"
-read = "the last four runs, and the option -V"
+read = "the runs on high.wav, and the option -V"
+
+[[facts]]
+kind = "sourced"
+statement = "Messages: a FAIL line names the effect that refused its values. A file or a device that does not open gives FAIL formats with can't open output file. When a type cannot hold a rate, a number of channels, or an encoding, sox warns, picks another one, and exits 0."
+source = "sources/sox-message-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the runs on two.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "The fixture half.so of the live plan is a LADSPA plugin that halves its input. It comes from the source sources/sox-ladspa-half.c, with cc -shared -fPIC."
+source = "sources/sox-ladspa-half.c"
+revision = "1"
+read = "the whole file"
+
+[[facts]]
+kind = "inference"
+statement = "Long results: repeat, pad, delay, speed, and stretch can ask for months of audio, and sox writes them until the disk is full. The provider estimates the length from the input, and refuses more than one day."
 
 [[facts]]
 kind = "sourced"

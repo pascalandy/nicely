@@ -167,15 +167,14 @@ func (c Client) Play(ctx context.Context, call provider.Call, r Request) (Played
 	}
 	res := Played{Warnings: []string{}}
 	for _, in := range list {
+		if name := tooLong(effects, in.Rate, in.Seconds()); name != "" {
+			return res, &EffectError{name + ": the result would last longer than a day"}
+		}
 		rep, err := s.sox(slices.Concat([]string{"-q"}, in.args(in.name), []string{"-t", driver, device}, words)...)
 		if err != nil {
 			return res, err
 		}
-		if len(rep.fails) > 0 && strings.HasPrefix(rep.fails[0].text, "can't open output file") || rep.exit != 0 && len(rep.fails) == 0 {
-			detail := "sox stopped"
-			if len(rep.fails) > 0 {
-				detail = rep.fails[0].text
-			}
+		if detail := noDevice(rep); detail != "" {
 			return res, &DeviceError{device, detail}
 		}
 		if err := mapRun(rep); err != nil {

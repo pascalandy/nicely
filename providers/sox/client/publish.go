@@ -38,7 +38,7 @@ func (s *session) reserve(r Request, read []string, files []File) error {
 			return err
 		}
 		// The parts of a split are known only after the work. The caller allowed the old file, not one that came since.
-		if s != nil && f.was != nil && f.was.ModTime().After(s.started) {
+		if s != nil && f.was != nil && !same(s.before[f.Path], f.was) {
 			return &ConflictError{f.Path}
 		}
 	}
@@ -81,7 +81,23 @@ func (f *File) unchanged() bool {
 		return true
 	}
 	now, err := os.Lstat(f.Path)
-	return err == nil && os.SameFile(f.was, now) && f.was.Mode() == now.Mode() && f.was.Size() == now.Size() && f.was.ModTime().Equal(now.ModTime())
+	return err == nil && same(f.was, now)
+}
+
+func same(a, b fs.FileInfo) bool {
+	return a != nil && os.SameFile(a, b) && a.Mode() == b.Mode() && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
+}
+
+// parts lists the files that stand at the names of a split.
+func parts(pattern string) map[string]fs.FileInfo {
+	list := map[string]fs.FileInfo{}
+	for n := range maxParts {
+		path := partPath(pattern, n+1)
+		if info, err := os.Lstat(path); err == nil {
+			list[path] = info
+		}
+	}
+	return list
 }
 
 func digest(r io.Reader) (string, error) {

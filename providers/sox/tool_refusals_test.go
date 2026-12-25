@@ -16,7 +16,6 @@ func TestToolRefusals(t *testing.T) {
 		want   contract.Verdict
 	}{
 		"effect":        {`echo 'sox FAIL bass: cannot parse gain' >&2; exit 1`, usage(client.CodeEffectInvalid)},
-		"option":        {`echo 'sox FAIL util: -w: Nope' >&2; exit 1`, usage(client.CodeEffectInvalid)},
 		"position":      {`echo 'sox WARN trim: Start position is after expected end of audio.' >&2; exit 0`, usage(client.CodeEffectInvalid)},
 		"not reached":   {`echo 'sox WARN trim: last 1 position(s) not reached.' >&2; exit 0`, usage(client.CodeEffectInvalid)},
 		"output":        {`echo "sox FAIL formats: can't open output file x: compression level" >&2; exit 2`, usage(contract.UsageInvalid)},

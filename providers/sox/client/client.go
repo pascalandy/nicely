@@ -4,12 +4,12 @@ package client
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
@@ -27,8 +27,9 @@ type session struct {
 	call     provider.Call
 	manifest []byte
 	dir      string
-	started  time.Time
-	count    int
+	// before holds the parts of a split that stood there before the work.
+	before map[string]fs.FileInfo
+	count  int
 	// names gives the path of the caller behind each private name, for the messages of sox.
 	names []string
 }
@@ -38,7 +39,7 @@ var plainDir = regexp.MustCompile(`^/[A-Za-z0-9/._+-]*$`)
 
 // open checks sox, then makes the private folder. The caller runs the returned function at the end.
 func (c Client) open(ctx context.Context, call provider.Call) (*session, func(), error) {
-	s := &session{ctx: ctx, call: call, manifest: c.Manifest, started: time.Now()}
+	s := &session{ctx: ctx, call: call, manifest: c.Manifest}
 	if _, problem := wrap.Check(ctx, call, s.program(nil)); problem != nil {
 		return nil, nil, &WrapError{*problem}
 	}

@@ -27,6 +27,7 @@ SoX is free and local. It needs no account or key. Version 14.8.0.1 or newer is 
 - A WAV output keeps the encoding of its input when it can. So a GSM or A-law input gives a WAV file that few players open. Add `--bits 16` for a plain one
 - The files of one `combine` need the same sample rate, and the same number of channels unless you mix, merge, or multiply them
 - A cut or damaged file gives `SOX_AUDIO_INVALID`. `--allow-damaged` keeps what sox can read. `--ignore-length` is for a WAV file whose header declares too few samples
+- A result longer than one day is refused, because it would fill the disk
 - `ladspa` runs the code of a plugin file. Use only a plugin that the user trusts
 
 ## Reading the answer

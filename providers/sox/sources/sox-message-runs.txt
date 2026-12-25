@@ -1,0 +1,97 @@
+Runs of SoX_ng 14.8.0.1 for the messages that the client reads. high.wav has 96 kHz and one channel, two.wav has 8 kHz and two channels.
+
+$ sox two.wav o.sndt
+sox WARN formats: sndt can't encode 2 channels; setting to 1
+exit 0
+
+$ sox two.wav o.sln
+sox WARN formats: sln can't encode 2 channels; setting to 1
+exit 0
+
+$ sox two.wav -r 11025 o.sln
+sox WARN formats: sln can't encode at 11025Hz; using 8000Hz
+sox WARN formats: sln can't encode 2 channels; setting to 1
+exit 0
+
+$ sox two.wav -b 3 o.wav
+sox WARN formats: wav can't encode to 3-bit
+exit 0
+
+$ sox two.wav -e gsm-full-rate o.flac
+sox WARN formats: flac can't encode GSM
+exit 0
+
+$ sox two.wav nope/o.wav
+sox FAIL formats: can't open output file `nope/o.wav': No such file or directory
+exit 2
+
+$ sox two.wav -t alsa nope
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM nope
+sox FAIL formats: can't open output file `nope': snd_pcm_open error: No such file or directory
+exit 2
+
+$ sox pipe.wav o.wav
+exit 0
+
+$ sox two.wav -n spectrogram -o s.png
+sox WARN spectrogram: -y 276 would be faster than 275
+exit 0
+
+$ sox two.wav -n spectrogram -y 100 -o s.png
+exit 0
+
+$ sox two.wav -n repeat -z
+sox FAIL repeat: usage: [count(1)|-]
+sox FAIL repeat: for help, say sox --help-effect repeat
+exit 1
+
+$ sox high.wav o.sndt
+exit 0
+
+$ soxi -r o.sndt
+65535
+exit 0
+
+$ sox high.wav o.mpc2k
+exit 0
+
+$ soxi -r o.mpc2k
+30464
+exit 0
+
+$ sox high.wav o.sndr
+exit 0
+
+$ soxi -r o.sndr
+65535
+exit 0
+
+$ sox high.wav o.8svx
+exit 0
+
+$ soxi -r o.8svx
+65535
+exit 0
+
+$ sox -V3 high.wav o.8svx
+sox:      SoX_ng v14.8.0.1
+sox INFO formats: detected file format type `wav'
+
+Input File     : 'high.wav'
+Channels       : 1
+Sample Rate    : 96000
+Precision      : 16-bit
+Duration       : 00:00:00.50 = 48000 samples ~ 37.5 CDDA sectors
+File Size      : 96.0k
+Bit Rate       : 1.54M
+Sample Encoding: 16-bit Signed Integer PCM
+Endian Type    : little
+Reverse Nibbles: no
+Reverse Bits   : no
+
+sox INFO sox_ng: overwriting `o.8svx'
+
+Output File    : 'o.8svx'
+Channels       : 1
+Sample Rate    : 96000
+exit 0

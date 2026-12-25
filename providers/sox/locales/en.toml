@@ -446,7 +446,7 @@ other = "Give --norm a level from -200 to 0 decibels, and --replay-gain the word
 
 ["sox.hint.comment"]
 description = "Hint of a refused value: comment"
-other = "Use another type of file, such as FLAC or Ogg, or set the tags with ncly ffmpeg metadata"
+other = "Use another type of file, such as FLAC or Ogg, or set the tags with ncly ffmpeg metadata set. Give each text as KEY=value, such as Artist=Name"
 
 ["sox.hint.mode"]
 description = "Hint of a refused value: mode"

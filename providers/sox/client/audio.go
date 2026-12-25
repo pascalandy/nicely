@@ -130,6 +130,11 @@ func (s *session) decode(in source, name string) (Sound, []string, error) {
 			declared = total
 		}
 	}
+	if strings.HasPrefix(in.format.name, "aif") {
+		if total, ok := aiffSamples(name); ok {
+			declared = total
+		}
+	}
 	counted := in.format.counted && declared > 0 && !in.ignoreLength
 	a.LengthVerified = counted || container == whole
 	problem := r.find(damage...)
@@ -209,9 +214,12 @@ func (s *session) header(in source, name string, a *Sound) (int64, error) {
 	return declared, nil
 }
 
-// sameComments compares two comment texts. An MP3 file keeps them on one line.
+// sameComments compares two comment texts. An MP3 file keeps them on one line, and sox writes a text without a key as Comment=text.
 func sameComments(want, got string) bool {
-	return strings.Join(strings.Fields(want), " ") == strings.Join(strings.Fields(got), " ")
+	plain := func(text string) string {
+		return strings.TrimPrefix(strings.Join(strings.Fields(text), " "), "Comment=")
+	}
+	return plain(want) == plain(got)
 }
 
 // capture runs a chain whose answer is on stdout or stderr.

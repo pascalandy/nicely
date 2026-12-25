@@ -92,8 +92,8 @@ var (
 	clippedText = regexp.MustCompile(`clipped (\d+) samples`)
 )
 
-// harmless holds the starts of messages that say nothing about the audio: a streamed file without a length, and the speed of a picture.
-var harmless = []string{"data length is unspecified; taking it from the file length", "-y "}
+// harmless holds the start of the message about the speed of a picture, in sources/sox-message-runs.txt.
+var harmless = []string{"-y "}
 
 func (s *session) report(ended wrap.Ended) report {
 	r := report{exit: ended.Exit}
@@ -142,7 +142,39 @@ func (r report) find(texts ...string) string {
 }
 
 // damage holds the warnings of an input that ends early or whose checksum is wrong. They stand in sources/sox-cut-runs.txt.
-var damage = []string{"premature EOF", "file header gives the total number of samples", "short input file", "MD5 checksum mismatch"}
+var damage = []string{"premature EOF", "file header gives the total number of samples", "short input file"}
+
+// The next texts stand in sources/sox-message-runs.txt. noOutput starts the message about a file or a device that does not open.
+const (
+	noOutput      = "can't open output file"
+	otherRate     = "can't encode at "
+	otherChannels = " channels; setting to "
+	otherEncoding = "can't encode"
+)
+
+// refused finds the warning that sox gives when it replaces what the caller asked for with another value.
+func (l layout) refused(r report) string {
+	switch {
+	case l.rate > 0 && r.find(otherRate) != "":
+		return r.find(otherRate)
+	case l.channels > 0 && r.find(otherChannels) != "":
+		return r.find(otherChannels)
+	case l.bits > 0 || l.encoding != "":
+		return r.find(otherEncoding)
+	}
+	return ""
+}
+
+// noDevice gives the reason when sox could not open or use the device, or an empty text.
+func noDevice(r report) string {
+	switch {
+	case len(r.fails) > 0 && strings.HasPrefix(r.fails[0].text, noOutput):
+		return r.fails[0].text
+	case r.exit != 0 && len(r.fails) == 0:
+		return "sox stopped"
+	}
+	return ""
+}
 
 // missed holds the warnings of a position after the end of the audio, in sources/sox-effect-runs.txt.
 var missed = []string{"after expected end of audio", "not reached"}
@@ -160,9 +192,9 @@ func mapRun(r report) error {
 	}
 	first := r.fails[0]
 	switch {
-	case isEffect(first.source), first.source == "util", first.source == "effects", first.source == "getopt":
+	case isEffect(first.source):
 		return &EffectError{first.source + ": " + first.text}
-	case strings.HasPrefix(first.text, "can't open output file"):
+	case strings.HasPrefix(first.text, noOutput):
 		return invalid("encoding", "%s", first.text)
 	}
 	return fmt.Errorf("sox failed: %s", first.text)

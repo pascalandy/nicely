@@ -91,6 +91,9 @@ func parseFormat(block string) (Entry, bool) {
 			e.Writes = true
 		}
 	}
-	_, e.Usable = pickFormat("", e.Name)
+	for _, name := range append([]string{e.Name}, e.Aliases...) {
+		_, ok := pickFormat("", name)
+		e.Usable = e.Usable || ok
+	}
 	return e, reads
 }

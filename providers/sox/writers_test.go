@@ -84,6 +84,20 @@ func TestPartialSplit(t *testing.T) {
 	}
 }
 
+// TestLateSplit lets another program replace a part during the work, also by a copy that keeps its old time.
+func TestLateSplit(t *testing.T) {
+	conflict := contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}
+	for name, late := range map[string]string{"new": "echo late > p02.wav", "old time": "echo late > p02.wav; /usr/bin/touch -d 2001-01-01 p02.wav"} {
+		tool(t, late)
+		inputs(t)
+		writeFile(t, "p02.wav", "old")
+		v, _ := run(t, newCall(t, "split", flags{"silence": "1", "force": "true"}, nil, "tone.wav", "p%2n.wav"))
+		if raw, _ := os.ReadFile("p02.wav"); v != conflict || string(raw) != "late\n" {
+			t.Errorf("%s: %+v %q", name, v, raw)
+		}
+	}
+}
+
 func TestNames(t *testing.T) {
 	tool(t, "")
 	dir := inputs(t)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"math"
 	"os"
 	"slices"
@@ -88,11 +89,16 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 			return Result{}, err
 		}
 	}
+	var before map[string]fs.FileInfo
+	if t.parts {
+		before = parts(r.Output)
+	}
 	s, done, err := c.open(ctx, call)
 	if err != nil {
 		return Result{}, err
 	}
 	defer done()
+	s.before = before
 	if t.live != "" && r.DryRun {
 		return res, nil
 	}
@@ -127,6 +133,11 @@ func (s *session) produce(r Request, t task, res *Result) error {
 	list, err := s.loadAll(t, res)
 	if err != nil {
 		return err
+	}
+	if len(list) > 0 {
+		if name := tooLong(t.effects, list[0].Rate, float64(list[0].Samples)/list[0].Rate); name != "" {
+			return &EffectError{name + ": the result would last longer than a day"}
+		}
 	}
 	want := -1.0
 	if t.match != nil {
@@ -248,19 +259,6 @@ func (s *session) render(t task, list []loaded, private string, res *Result) (re
 		}
 	}
 	return rep, nil
-}
-
-// refused finds the warning that sox gives when it replaces what the caller asked for with another value.
-func (l layout) refused(r report) string {
-	switch {
-	case l.rate > 0 && r.find("can't encode at ") != "":
-		return r.find("can't encode at ")
-	case l.channels > 0 && r.find(" channels; setting to ") != "":
-		return r.find(" channels; setting to ")
-	case (l.bits > 0 || l.encoding != "") && r.find("can't encode") != "":
-		return r.find("can't encode")
-	}
-	return ""
 }
 
 // finish decodes the private file, and compares it with the request.
