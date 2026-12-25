@@ -715,6 +715,25 @@
               }
             }
           }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-other-type",
+          "Args": [
+            "compress",
+            "photo.png",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     }

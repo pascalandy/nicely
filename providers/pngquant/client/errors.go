@@ -23,8 +23,11 @@ type WrapError struct{ Outcome contract.Outcome }
 
 func (e *WrapError) Error() string { return "pngquant prerequisite or process outcome" }
 
-// InvalidError reports a path or a parameter that the caller must change.
-type InvalidError struct{ Cause error }
+// InvalidError reports what the caller must change: the "input", the "output" or the "settings".
+type InvalidError struct {
+	Part, Path string
+	Cause      error
+}
 
 func (e *InvalidError) Error() string { return e.Cause.Error() }
 

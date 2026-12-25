@@ -9,8 +9,10 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -97,11 +99,11 @@ func (c Client) program(input string, args []string, stdout io.Writer) wrap.Prog
 
 func readInput(path string) (picture, int64, error) {
 	if err := platform.CheckRegularInput(path); err != nil {
-		return picture{}, 0, &InvalidError{err}
+		return picture{}, 0, &InvalidError{Part: "input", Path: path, Cause: err}
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return picture{}, 0, &InvalidError{err}
+		return picture{}, 0, &InvalidError{Part: "input", Path: path, Cause: err}
 	}
 	in, _, err := scan(raw)
 	switch {
@@ -116,8 +118,9 @@ func readInput(path string) (picture, int64, error) {
 // qualityLine is the line of sources/pngquant-experiments.txt, section Reported quality.
 var qualityLine = regexp.MustCompile(`(?m)^  mapped image to new colors\.\.\.MSE=[0-9.]+ \(Q=([0-9]+)\)$`)
 
-// readQuality takes the last line, because the name of the input comes first and can hold any text.
-func readQuality(messages []byte) (*int, error) {
+// readQuality drops the first line, which repeats the name of the input, because a name can hold any text.
+func readQuality(input string, messages []byte) (*int, error) {
+	messages = bytes.TrimPrefix(messages, []byte(input+":\n"))
 	found := qualityLine.FindAllSubmatch(messages, -1)
 	if len(found) == 0 {
 		return nil, nil
@@ -143,24 +146,27 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r Request) (Re
 	}
 	args, colors, err := r.args()
 	if err != nil {
-		return Result{}, &InvalidError{err}
+		return Result{}, &InvalidError{Part: "settings", Cause: err}
+	}
+	if ext := filepath.Ext(r.Output); ext != "" && !strings.EqualFold(ext, ".png") {
+		return Result{}, &InvalidError{Part: "output", Path: r.Output, Cause: errors.New("the result is a PNG")}
 	}
 	if err := platform.CheckDistinctPaths(r.Input, r.Output); err != nil {
-		return Result{}, &InvalidError{err}
+		return Result{}, &InvalidError{Part: "output", Path: r.Output, Cause: err}
 	}
 	out := platform.FileOutput{Path: r.Output, Replace: r.Force}
 	if err := out.Check(); err != nil {
 		if errors.Is(err, fs.ErrExist) {
 			return Result{}, mapOutput(r.Output, err)
 		}
-		return Result{}, &InvalidError{err}
+		return Result{}, &InvalidError{Part: "output", Path: r.Output, Cause: err}
 	}
 	res := Result{Input: r.Input, Output: r.Output, InputBytes: size}
 	if _, err := os.Lstat(r.Output); err == nil {
 		res.Overwrite = true
 	}
 	run := func(stdout io.Writer, output ...string) ([]byte, error) {
-		words := append(append(append([]string{}, args...), output...), strconv.Itoa(colors), "--", r.Input)
+		words := append(append(append([]string{}, args...), output...), strconv.Itoa(colors), "--", platform.FileArg(r.Input))
 		ended, problem := wrap.Exec(ctx, call, c.program(r.Input, words, stdout))
 		if problem != nil {
 			return nil, &WrapError{Outcome: *problem}
@@ -186,7 +192,7 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r Request) (Re
 		if err != nil {
 			return err
 		}
-		res.Quality, err = readQuality(messages)
+		res.Quality, err = readQuality(platform.FileArg(r.Input), messages)
 		return err
 	}, func(content io.Reader) error {
 		raw, err := io.ReadAll(content)

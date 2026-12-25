@@ -53,7 +53,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	case errors.As(err, &size):
 		return provider.Fail(call, client.CodeNotSmaller, "pngquant.error.size", "pngquant.hint.size", path(size.Path))
 	case errors.As(err, &invalid):
-		return provider.Fail(call, contract.UsageInvalid, "pngquant.error.invalid", "pngquant.hint.invalid", nil)
+		return provider.Fail(call, contract.UsageInvalid, "pngquant.error."+invalid.Part, "pngquant.hint."+invalid.Part, path(invalid.Path))
 	}
 	return provider.Fail(call, contract.Runtime, "pngquant.error.runtime", "pngquant.hint.runtime", nil)
 }

@@ -22,7 +22,7 @@ const (
 	// save copies the image of the variable MADE to the value of --output.
 	save = "while [ \"$1\" != --output ]; do shift; done\nif [ \"$2\" = - ]; then /bin/cat \"$MADE\"; else /bin/cat \"$MADE\" > \"$2\"; fi\n"
 	// grade prints on stdout under --verbose, as pngquant does, also in front of an image there.
-	grade = "case \"$*\" in *--verbose*) echo '  mapped image to new colors...MSE=30.867 (Q=22)';; esac\n"
+	grade = "case \"$*\" in *--verbose*) last=; for last; do :; done; printf '%s:\n' \"$last\"; echo '  mapped image to new colors...MSE=30.867 (Q=22)';; esac\n"
 )
 
 func printer(t *testing.T) *i18n.Printer {

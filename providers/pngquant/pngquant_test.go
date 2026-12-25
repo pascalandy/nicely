@@ -51,7 +51,7 @@ func TestPublishes(t *testing.T) {
 		t.Fatal("published other bytes")
 	}
 	args, _ := os.ReadFile("log")
-	if text := string(args); !strings.HasPrefix(text, "--speed 3 --quality 10-100 --floyd=0.5 --posterize 2 --skip-if-larger --verbose --output ./") || !strings.HasSuffix(text, " 4 -- -in.png\n") {
+	if text := string(args); !strings.HasPrefix(text, "--speed 3 --quality 10-100 --floyd=0.5 --posterize 2 --skip-if-larger --verbose --output ./") || !strings.HasSuffix(text, " 4 -- ./-in.png\n") {
 		t.Fatalf("got %q", text)
 	}
 	if v, _ := run(t, call(t, nil, "link/../up.png", "link/../new.png")); v.Exit != 0 {
@@ -73,6 +73,42 @@ func TestInvalidQualityIsNoSuccess(t *testing.T) {
 	tool(t, strings.Replace(grade, "22", "220", 1)+save, small(t, 3, 4))
 	if v, _ := run(t, call(t, nil, in, filepath.Join(dir, "out.png"))); v.Lead != contract.Runtime || v.Exit != contract.ExitRuntime {
 		t.Fatalf("got %+v", v)
+	}
+}
+
+// TestInputNames gives pngquant a file, never its stdin, and takes no quality from a name.
+func TestInputNames(t *testing.T) {
+	t.Chdir(t.TempDir())
+	silent := "last=; for last; do :; done; printf '%s:\\n' \"$last\"; [ \"$last\" != - ] || exit 25\n"
+	for _, name := range []string{"-", "a\n  mapped image to new colors...MSE=0.000 (Q=99)\nb.png", "a\n  mapped image to new colors...MSE=0.000 (Q=999)\nb.png"} {
+		write(t, name, source(t, 3))
+		for _, dry := range []string{"true", "false"} {
+			script := silent + save
+			if dry == "true" {
+				script = "last=; for last; do :; done; [ \"$last\" != - ] || exit 25\n" + save
+			}
+			tool(t, script, small(t, 3, 4))
+			v, data := run(t, call(t, map[string]string{"dry-run": dry, "speed": "10", "force": "true"}, name, "out.png"))
+			if _, measured := data["quality"]; v.Exit != 0 || measured {
+				t.Fatalf("%q, dry run %s: got %+v, %v", name, dry, v, data)
+			}
+		}
+	}
+}
+
+// TestMessages names the part of the request that is wrong.
+func TestMessages(t *testing.T) {
+	dir := t.TempDir()
+	in, out := write(t, filepath.Join(dir, "in.png"), source(t, 3)), filepath.Join(dir, "out.png")
+	tool(t, save, small(t, 3, 4))
+	for want, c := range map[string]provider.Call{
+		"The input is not a readable file":          call(t, nil, filepath.Join(dir, "none.png"), out),
+		"The output path cannot be used":            call(t, nil, in, filepath.Join(dir, "none", "out.png")),
+		"A compression setting is out of its range": call(t, map[string]string{"colors": "1"}, in, out),
+	} {
+		if got := compress(t.Context(), c); len(got.Errors) != 1 || !strings.HasPrefix(got.Errors[0].Message, want) {
+			t.Errorf("got %+v, want %q", got.Errors, want)
+		}
 	}
 }
 

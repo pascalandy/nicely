@@ -67,12 +67,24 @@ other = "The result would not be small enough to be worth its loss: {{.Path}}"
 ["pngquant.hint.size"]
 description = "Keep the input or loosen the request"
 other = "Keep the original image, lower --max-quality or --colors, or leave out --only-if-smaller"
-["pngquant.error.invalid"]
-description = "Invalid request"
-other = "The input, output, or compression parameters are invalid"
-["pngquant.hint.invalid"]
-description = "Correct the request"
-other = "Use distinct regular files in existing folders, --colors from 2 to 256, --min-quality and --max-quality from 0 to 100 in that order, --speed from 1 to 11, --dither from 0 to 1, and --posterize from 0 to 4"
+["pngquant.error.input"]
+description = "The input cannot be opened. Path is the input"
+other = "The input is not a readable file: {{.Path}}"
+["pngquant.hint.input"]
+description = "Correct the input"
+other = "Check the path, and choose one regular file"
+["pngquant.error.output"]
+description = "The output cannot be used. Path is the output"
+other = "The output path cannot be used: {{.Path}}"
+["pngquant.hint.output"]
+description = "Correct the output"
+other = "Choose a .png file in an existing folder, which is not the input, a folder, or a link"
+["pngquant.error.settings"]
+description = "A setting is out of its range"
+other = "A compression setting is out of its range"
+["pngquant.hint.settings"]
+description = "Correct the settings"
+other = "Use --colors from 2 to 256, --min-quality and --max-quality from 0 to 100 in that order, --speed from 1 to 11, --dither from 0 to 1, and --posterize from 0 to 4"
 ["pngquant.error.runtime"]
 description = "PNG compression failed"
 other = "pngquant could not complete the operation"

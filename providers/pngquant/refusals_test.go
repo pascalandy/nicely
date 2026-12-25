@@ -48,6 +48,7 @@ func TestRefusesInBothModes(t *testing.T) {
 		{"missing parent", save, good, nil, []string{in, dir + "/none/../out.png"}, usage},
 		{"folder output", save, good, force, []string{in, at("folder")}, usage},
 		{"link output", save, good, force, []string{in, at("link.png")}, usage},
+		{"output of another type", save, good, nil, []string{in, at("out.jpg")}, usage},
 		{"few colors", save, good, map[string]string{"colors": "1"}, []string{in, out}, usage},
 		{"many colors", save, good, map[string]string{"colors": "257"}, []string{in, out}, usage},
 		{"low quality", save, good, map[string]string{"min-quality": "-1"}, []string{in, out}, usage},
