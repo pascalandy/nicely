@@ -35,7 +35,8 @@ func TestReviewRefusals(t *testing.T) {
 		{"lost value in place", `a: 1\nb: ~\0`, "case \"$*\" in *' -i '*) echo 'a = 1' > \"$TMPDIR/edit\";; *) echo 'a = 1';; esac", "edit", []string{".", "in.toml"}, force, client.CodeUnsupportedOutput, 2},
 		{"empty map as shell", `{}\0`, "exit 0", "build", []string{"{}", "out.sh"}, nil, client.CodeEmptyOutput, 2},
 		{"message of -e in another command", "", fail1("Error: Error: no matches found"), "text", []string{".", "in.yaml", "out"}, nil, client.CodeExpressionFailed, 2},
-		{"changed HCL reference", one, `case "$*" in *same.hcl*) echo '[2]';; *json*) echo '[1]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
+		{"HCL reference", one, `case "$*" in *json*) echo '[{"p":"a","t":"!!str","s":"","v":"var.a"}]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
+		{"changed HCL text", one, `case "$*" in *same.hcl*) echo '[]';; *json*) echo '[{"p":"a","t":"!!int","s":"","v":"1"}]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
 		{"cut shell text", `a: hello world\0`, "printf \"a='hel\"", "transform", []string{".", "in.yaml", "out.sh"}, nil, contract.Runtime, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

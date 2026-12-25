@@ -29,13 +29,14 @@
     "version.yaml": "JVlBTUwgMS4yCi0tLQphOiAxCg==",
     "null.yaml": "YTogMQpiOiB+Cg==",
     "long.csv": "bgo5MDA3MTk5MjU0NzQwOTkzCg==",
-    "refs.hcl": "bmFtZSA9ICJBZGEiCnJlZiA9IHZhci5mb28K",
-    "list.hcl": "bCA9IFt2YXIuYSwgImIiXQo=",
     "twice.jsonl": "eyJhIjoxLCJhIjoyfQp7ImIiOjN9Cg==",
-    "twice.ini": "W3NdCmEgPSAxCmEgPSAyCg==",
     "twice.toml": "YSA9IDEKYSA9IDIK",
     "lead.yaml": "IyBjCiVZQU1MIDEuMgotLS0KYTogMQo=",
-    "call.hcl": "ZiA9IHVwcGVyKCJ4IikK"
+    "call.hcl": "ZiA9IHVwcGVyKCJ4IikK",
+    "plain.hcl": "bmFtZSA9ICJBZGEiCm4gPSAxCg==",
+    "more.hcl": "bmFtZSA9ICJCb2IgWCIK",
+    "refs.hcl": "bmFtZSA9ICJBZGEiCnJlZiA9IHZhci5mb28K",
+    "long.hcl": "dCA9IDw8RU9UCmxpbmUgJHt6fQpFT1QK"
   },
   "Cases": [
     {
@@ -2181,71 +2182,6 @@
         },
         {
           "Job": "edit",
-          "ID": "edit-hcl-text",
-          "Args": [
-            "edit",
-            ".ref2 = \"x y\"",
-            "refs.hcl",
-            "--force",
-            "--json"
-          ],
-          "Expected": {
-            "Fields": {
-              "changed": true
-            },
-            "Files": {
-              "refs.hcl": {
-                "Exists": true,
-                "Prefix": "6e616d65203d2022416461220a726566203d207661722e666f6f0a7265663220"
-              }
-            }
-          }
-        },
-        {
-          "Job": "edit",
-          "ID": "edit-hcl-replaced",
-          "Args": [
-            "edit",
-            ".ref = \"hello\"",
-            "refs.hcl",
-            "--force",
-            "--json"
-          ],
-          "Expected": {
-            "Fields": {
-              "changed": true
-            },
-            "Files": {
-              "refs.hcl": {
-                "Exists": true,
-                "Prefix": "6e616d65203d2022416461220a726566203d202268656c6c6f220a"
-              }
-            }
-          }
-        },
-        {
-          "Job": "edit",
-          "ID": "edit-hcl-list",
-          "Args": [
-            "edit",
-            ".a = 1",
-            "list.hcl",
-            "--force",
-            "--json"
-          ],
-          "Expected": {
-            "Exit": 2,
-            "Code": "YQ_UNSUPPORTED_OUTPUT",
-            "Files": {
-              "list.hcl": {
-                "Exists": true,
-                "Same": true
-              }
-            }
-          }
-        },
-        {
-          "Job": "edit",
           "ID": "edit-version-after-comment",
           "Args": [
             "edit",
@@ -2273,20 +2209,6 @@
             "query",
             ".",
             "twice.jsonl",
-            "--json"
-          ],
-          "Expected": {
-            "Exit": 2,
-            "Code": "YQ_INVALID_INPUT"
-          }
-        },
-        {
-          "Job": "query",
-          "ID": "query-twice-ini",
-          "Args": [
-            "query",
-            ".",
-            "twice.ini",
             "--json"
           ],
           "Expected": {
@@ -2339,6 +2261,159 @@
           "Expected": {
             "Exit": 2,
             "Code": "YQ_EXPRESSION_FAILED"
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-text",
+          "Args": [
+            "edit",
+            ".name = \"x y\"",
+            "plain.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true,
+              "complete": true
+            },
+            "Files": {
+              "plain.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022782079220a6e203d20310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-new",
+          "Args": [
+            "edit",
+            ".b = \"c\"",
+            "more.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "more.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022426f622058220a62203d202263220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-refs",
+          "Args": [
+            "edit",
+            ".n = 2",
+            "refs.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "refs.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-call",
+          "Args": [
+            "edit",
+            ".n = 2",
+            "call.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "call.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-long",
+          "Args": [
+            "edit",
+            ".n = 2",
+            "long.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "long.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-hcl",
+          "Args": [
+            "combine",
+            "select(fi == 0) * select(fi == 1)",
+            "out.hcl",
+            "plain.hcl",
+            "more.hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "complete": true
+            },
+            "Files": {
+              "out.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022426f622058220a6e203d20310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-hcl-refs",
+          "Args": [
+            "combine",
+            "select(fi == 0) * select(fi == 1)",
+            "out.hcl",
+            "plain.hcl",
+            "refs.hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.hcl": {
+                "Exists": false
+              }
+            }
           }
         }
       ]

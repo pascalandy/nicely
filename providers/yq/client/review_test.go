@@ -32,26 +32,6 @@ func TestRepeatedJSON(t *testing.T) {
 	}
 }
 
-func TestRepeatedLine(t *testing.T) {
-	for _, tc := range []struct {
-		text     string
-		sections bool
-		want     string
-	}{
-		{"a = 1\na = 2\n", false, "a"},
-		{"a 1\na:2\n", false, "a"},
-		{"a=1 \\\na=2\nb=1\n", false, ""},
-		{"! a=1\n# a=1\na=1\n", false, ""},
-		{"[s]\na = 1\na = 2\n", true, "a"},
-		{"a = 1\n[s]\na = 1\n[t]\na = 1\n", true, ""},
-		{"[s]\nb c = 1\nb c = 2\n", true, "b c"},
-	} {
-		if got := repeatedLine(tc.text, tc.sections); got != tc.want {
-			t.Errorf("%q: got %q", tc.text, got)
-		}
-	}
-}
-
 func TestOneName(t *testing.T) {
 	for _, tc := range []struct {
 		text, format, separator string

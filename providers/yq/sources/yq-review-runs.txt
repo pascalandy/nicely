@@ -245,3 +245,29 @@ $ yq -n -e false
 false
 Error: no matches found
 [exit 1]
+
+## Merged HCL files
+
+$ cat a.hcl
+a = "lit"
+
+$ cat b.hcl
+a = var.b
+
+$ yq eval-all -p hcl -o hcl select\(fi\ ==\ 0\)\ \*\ select\(fi\ ==\ 1\) a.hcl b.hcl
+a = "var.b"
+[exit 0]
+
+$ yq eval-all -p hcl -o hcl select\(fi\ ==\ 0\)\ \*\ select\(fi\ ==\ 1\) b.hcl a.hcl
+a = "lit"
+[exit 0]
+
+$ cat t.hcl
+t = <<EOT
+line ${z}
+EOT
+
+$ yq -p hcl -o hcl . t.hcl
+t = "line ${z}
+"
+[exit 0]

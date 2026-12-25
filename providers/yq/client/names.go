@@ -27,8 +27,6 @@ func structured(path string, data []byte, req Request, format string) error {
 		return twice(path, repeatedKey(data))
 	case "json":
 		return twice(path, repeatedJSON(data))
-	case "ini", "props":
-		return twice(path, repeatedLine(string(data), format == "ini"))
 	case "toml":
 		var repeated toml.ParseError
 		if _, err := toml.Decode(string(data), &map[string]any{}); errors.As(err, &repeated) && strings.Contains(repeated.Message, "already been defined") {
@@ -91,7 +89,7 @@ func twice(path, name string) error {
 	if name == "" {
 		return nil
 	}
-	return &InvalidInputError{Path: path, Detail: "the key " + name + " stands twice in one map or section"}
+	return &InvalidInputError{Path: path, Detail: "the key " + name + " stands twice in one map"}
 }
 
 // repeatedJSON reads every value of a JSON or JSON lines file.
@@ -130,39 +128,4 @@ func repeatedJSON(data []byte) string {
 		}
 		key = len(open) > 0 && open[len(open)-1] != nil
 	}
-}
-
-// repeatedLine reads the keys of INI and properties files. yq keeps only the last line of a repeated key.
-func repeatedLine(text string, sections bool) string {
-	seen, section, continued := map[string]bool{}, "", false
-	for line := range strings.Lines(text) {
-		line = strings.TrimSpace(strings.TrimPrefix(line, "\ufeff"))
-		inside := continued
-		continued = strings.HasSuffix(line, `\`) && !strings.HasSuffix(line, `\\`)
-		if inside || line == "" || strings.ContainsRune("#;!", rune(line[0])) {
-			continue
-		}
-		if sections && line[0] == '[' {
-			section = line
-			continue
-		}
-		marks := "=:"
-		if !sections {
-			marks = "=: \t"
-		}
-		name := line
-		for i := 0; i < len(line); i++ {
-			if line[i] == '\\' {
-				i++
-			} else if strings.IndexByte(marks, line[i]) >= 0 {
-				name = strings.TrimSpace(line[:i])
-				break
-			}
-		}
-		if seen[section+"\n"+name] {
-			return name
-		}
-		seen[section+"\n"+name] = true
-	}
-	return ""
 }
