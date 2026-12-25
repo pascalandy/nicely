@@ -51,6 +51,17 @@ func TestFileOutputKeepsTheWorkOfAnotherWriter(t *testing.T) {
 				t.Fatal(err)
 			}
 		},
+		// These two write no byte, but the guard cannot tell them from a write. It refuses rather than lose one.
+		"touch": func(t *testing.T, path string) {
+			if err := os.Chtimes(path, past, past); err != nil {
+				t.Fatal(err)
+			}
+		},
+		"hard link": func(t *testing.T, path string) {
+			if err := os.Link(path, path+".link"); err != nil {
+				t.Fatal(err)
+			}
+		},
 		// The second new file can get the inode that the first rename freed, as on ext4.
 		"replaced twice": func(t *testing.T, path string) {
 			before := inode(t, path)

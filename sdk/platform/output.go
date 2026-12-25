@@ -68,7 +68,9 @@ func (o FileOutput) parent() (*os.Root, fs.FileInfo, error) {
 // before it returns. Verify must check the complete content, including its format.
 // Verify must consume every byte and reject unexpected trailing content.
 // A competing create returns fs.ErrExist unless Replace is set. A conflict
-// with an authorized replacement returns ErrOutputChanged.
+// with an authorized replacement returns ErrOutputChanged: any change of the
+// old file since the start of Publish, its metadata included. Another program
+// can still change it between that last look and the rename.
 func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) error) (int64, error) {
 	if produce == nil || verify == nil {
 		return 0, fs.ErrInvalid
@@ -100,7 +102,7 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 		if statErr != nil && !errors.Is(statErr, fs.ErrNotExist) {
 			return 0, statErr
 		}
-		if statErr != nil || !os.SameFile(old, current) || old.Mode() != current.Mode() {
+		if statErr != nil || !unchanged(old, current) {
 			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: ErrOutputChanged}
 		}
 		err = root.Rename(copyName, name)
@@ -114,6 +116,14 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 		return 0, err
 	}
 	return size, nil
+}
+
+// unchanged reports whether a file is still as it was at an earlier look. The inode alone misses a
+// write in place, and a new file that got the inode of the old one. The change time alone catches both,
+// even with the same size and modification time. The other fields serve a file system without it.
+func unchanged(old, current fs.FileInfo) bool {
+	return os.SameFile(old, current) && old.Mode() == current.Mode() && old.Size() == current.Size() &&
+		old.ModTime().Equal(current.ModTime()) && changeTime(old) == changeTime(current)
 }
 
 func verifiedCopy(root *os.Root, stage, dst string, old fs.FileInfo, verify func(io.Reader) error) (int64, error) {
