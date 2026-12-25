@@ -41,13 +41,14 @@ fct_main() {
 	api="repos/${GITHUB_REPOSITORY}/actions"
 
 	runs="$(gh api "${api}/workflows/check.yml/runs?head_sha=${sha}&per_page=100")" || fct_answer false "the API gave no list of runs"
-	# One line per earlier run that ended, with its ID and conclusion. The latest start comes
-	# first, because a second attempt of an old run is newer than its number.
+	# One line per earlier run of this repository that ended, with its ID and conclusion. A fork
+	# chooses its own caches, so its run proves nothing. The latest start comes first, because a
+	# second attempt of an old run is newer than its number.
 	# shellcheck disable=SC2016
-	runs="$(jq -er --arg sha "${sha}" --arg self "${GITHUB_RUN_ID}" '
+	runs="$(jq -er --arg sha "${sha}" --arg self "${GITHUB_RUN_ID}" --arg repo "${GITHUB_REPOSITORY}" '
 		if .total_count > (.workflow_runs | length) then error("more runs than one page") else . end
-		| [.workflow_runs[] | select(.head_sha == $sha and (.id | tostring) != $self and .status == "completed")]
-		| sort_by(.run_started_at) | reverse
+		| [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $repo and (.id | tostring) != $self and .status == "completed")]
+		| sort_by([.run_started_at // .created_at, .id]) | reverse
 		| map("\(.id) \(.conclusion)") | join("\n")' <<<"${runs}")" || fct_answer false "no readable list of runs"
 
 	while read -r id conclusion; do

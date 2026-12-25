@@ -22,10 +22,10 @@ fct_pull() {
 	export GITHUB_EVENT_NAME=pull_request
 }
 
-# fct_run prints one run of the API: its ID, status, conclusion, start, and commit.
+# fct_run prints one run of the API: its ID, status, conclusion, start, commit, and the repository of its branch.
 fct_run() {
-	jq -nc --argjson id "${1}" --arg status "${2}" --arg conclusion "${3}" --arg start "2026-12-24T10:${4:-${1}}:00Z" --arg sha "${5:-${sha}}" \
-		'{id: $id, run_started_at: $start, head_sha: $sha, status: $status, conclusion: $conclusion}'
+	jq -nc --argjson id "${1}" --arg status "${2}" --arg conclusion "${3}" --arg start "2026-12-24T10:${4:-${1}}:00Z" --arg sha "${5:-${sha}}" --arg repo "${6:-owner/repo}" \
+		'{id: $id, run_started_at: $start, created_at: $start, head_repository: {full_name: $repo}, head_sha: $sha, status: $status, conclusion: $conclusion}'
 }
 
 # fct_runs writes the list of runs that the fake gh answers, in the given order.
@@ -105,6 +105,11 @@ fct_proofs() {
 	fct_job 10 success 'Proved full on main'
 	fct_runs "$(fct_run 10 completed success 10 "${other}")"
 	fct_expect false 'no earlier run proved'
+	# A run of a fork proves nothing, and its red verdict blocks nothing.
+	fct_runs "$(fct_run 10 completed success 10 "${sha}" fork/repo)"
+	fct_expect false 'no earlier run proved'
+	fct_runs "$(fct_run 11 completed failure 11 "${sha}" fork/repo)" "$(fct_run 10 completed success)"
+	fct_expect true 'run 10 proved'
 	# A run never proves itself.
 	fct_runs "$(fct_run 99 completed success)"
 	fct_job 99 success 'Proved full on main'
@@ -118,6 +123,11 @@ fct_proofs() {
 	fct_runs "$(fct_run 11 completed success)" "$(fct_run 10 completed failure 12)"
 	fct_job 11 success 'Proved full on main'
 	fct_expect false 'run 10 ended with failure'
+	# The API counts in seconds, and a run that failed to start has no start.
+	fct_runs "$(fct_run 11 completed failure 10)" "$(fct_run 10 completed success)"
+	fct_expect false 'run 11 ended with failure'
+	fct_runs "$(fct_run 11 completed startup_failure | jq -c '.run_started_at = null')" "$(fct_run 10 completed success)"
+	fct_expect false 'run 11 ended with startup_failure'
 	# A run that reused the proof, a cancelled run, and a run that waits leave it in place.
 	fct_runs "$(fct_run 13 in_progress null)" "$(fct_run 12 completed cancelled)" "$(fct_run 11 completed success)" "$(fct_run 10 completed success)"
 	fct_job 11 success 'Look for an earlier proof'

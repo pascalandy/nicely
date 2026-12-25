@@ -14,7 +14,7 @@ GitHub runs no check again for a commit that an earlier run proved in the needed
 
 A green check never says which tier it ran. The workflow therefore ends with a step that names the tier and the base, such as `Proved full on main`.
 [check-proof.sh](../../../scripts/check-proof.sh) reads that step, and accepts only a positive proof.
-These answers prove nothing: a run in the affected tier for `main`, a later red run, and an API error. The checks then run.
+These answers prove nothing: a run in the affected tier for `main`, a run of a fork, a later red run, and an API error. The checks then run.
 The step names the base branch, not its commit. After a force push of a parent branch, a text edit of the child keeps the older proof.
 This reuse never replaces `just signoff`, which repeats its checks on each call.
 
