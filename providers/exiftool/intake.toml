@@ -1,0 +1,88 @@
+# Intake record for ExifTool 13.68, from its manual and isolated experiments.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: ExifTool 13.68 is one Perl program, exiftool. Arch ships it as perl-image-exiftool, which installs /usr/bin/vendor_perl/exiftool and nothing in /usr/bin. Homebrew ships it as exiftool. Only -ver prints the version alone. --version prints the manual."
+source = "sources/exiftool-manual.txt and pacman -Ql perl-image-exiftool"
+revision = "13.68"
+read = "Other options, and each version probe"
+
+[[facts]]
+kind = "sourced"
+statement = "Active content: -if and the braces of -p can hold a Perl expression that ExifTool evaluates, as in ${TAG;EXPR}. The default file .ExifTool_config is Perl code too, and -config with an empty name as the first argument disables it. The provider always disables it, never exposes -if, and refuses an expression in a template."
+source = "sources/exiftool-manual.txt"
+revision = "13.68"
+read = "-if, -config, and Advanced formatting feature"
+
+[[facts]]
+kind = "sourced"
+statement = "Percent codes such as %d and %f expand in the paths of -o, -tagsFromFile, -diff, and TAG<=. The path of -geotag accepts wildcards. The provider gives these options links with fixed names in a private folder."
+source = "sources/exiftool-manual.txt"
+revision = "13.68"
+read = "-w, -o, -tagsFromFile, -diff, -geotag"
+
+[[facts]]
+kind = "sourced"
+statement = "Writing the tags FileName and Directory renames or moves the file. HardLink, SymLink, and TestName name other paths. The provider refuses each of them, and the other tags of the file system, in an assignment or an import."
+source = "sources/exiftool-manual.txt and isolated experiments"
+revision = "13.68"
+read = "-csv, -args, -o, and the renaming examples"
+
+[[facts]]
+kind = "sourced"
+statement = "Changes to a PDF are reversible, because the original data stays in the file. So strip refuses a PDF."
+source = "sources/exiftool-manual.txt"
+revision = "13.68"
+read = "-TAG=, note 3"
+
+[[facts]]
+kind = "sourced"
+statement = "Deleting all metadata removes color space data, so colors may change. Strip copies back ColorSpaceTags and Orientation unless --everything is set."
+source = "sources/exiftool-manual.txt"
+revision = "13.68"
+read = "-TAG=, the paragraph on -All="
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: a write exits 0 with a warning and an unchanged copy for an undefined tag, a value that does not convert, an invalid shift, a missing time, or an unusable track. Stdout then counts 'image files copied', not 'created'. The client maps each warning, and refuses an unchanged copy."
+source = "isolated experiments"
+revision = "13.68"
+read = "stdout, stderr, and exit of each case"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 1 patterns on stderr: 'File is empty', 'Unknown file type', 'File format error', 'Not a valid', 'Corrupted', and 'Format error in file' mean a damaged input. 'Can't write TXT files' means a format that is read only. 'Nothing to write' and 'Nothing to plot' mean that no tag matched."
+source = "isolated experiments"
+revision = "13.68"
+read = "stderr and exit of each case"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: no-machine-output applies to -diff and the -list options, whose text the client parses. prompt applies to -k, which is out of scope, and to -delete_original without an exclamation mark. create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply to a local program."
+source = "sources/exiftool-manual.txt"
+revision = "13.68"
+read = "-diff, -list, -k, -delete_original"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these flags tune other jobs and have no command: -a, -api, -c, -charset for values, -common_args, -config, -csvDelim, -D, -e, -E, -echo, -efile, -F, -f, -fast, -fileNUM, -fileOrder, -globalTimeShift, -H, -i, -if, -L, -l, -lang for values, -listItem, -list_dir, -m, -overwrite_original, -P, -password, -progress, -q, -scanForXMP, -sep, -sort, -srcfile, -struct, -u, -U, -use, -userParam, -w, -wm, -z. The password of a PDF would appear in the process list. An in-place write gives way to a separate output with --force."
+
+[[experiments]]
+command = "exiftool -Nope=1 -o c.jpg -- min.jpg"
+result = "exit 0; stdout: 1 image files copied; stderr: Warning: Tag 'Nope' is not defined"
+
+[[experiments]]
+command = "exiftool -all= -o e.jpg -- a.jpg, then exiftool -j -ImageDataHash a.jpg e.jpg"
+result = "exit 0; the hash of the image data is the same in both files"
+
+[[experiments]]
+command = "exiftool -s --system:all -diff min.jpg -- a.jpg"
+result = "exit 0; one line per side of each difference, or (no metadata differences)"
+
+[[experiments]]
+command = "exiftool --version"
+result = "exit 0; prints the whole manual, whose first dotted number is 22.80 and not the version"
+
+[[experiments]]
+command = "MANWIDTH=80 man exiftool | col -bx > sources/exiftool-manual.txt"
+result = "the manual of 13.68. One example path of a home folder was replaced with /Users/me, as RULES.md asks. No other byte changed"

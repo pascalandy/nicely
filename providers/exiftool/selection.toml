@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "ea0cab9251578a5d7e18f067f76bf16b354290dbacec531d8eb3718048105635"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["read", "export", "dump", "plot", "format", "extract", "compare", "set", "strip", "copy", "shift", "geotag", "import", "sidecar", "create", "rename", "list", "database", "restore", "delete-backups"]

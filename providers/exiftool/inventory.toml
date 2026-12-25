@@ -1,0 +1,885 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "exiftool"
+executable = "exiftool"
+public_name = "exiftool"
+version = "13.68"
+
+[[sources]]
+id = "exiftool-manual"
+kind = "manual"
+revision = "13.68"
+location = "sources/exiftool-manual.txt"
+sha256 = "17c7aa284802660d6af61c5d183cbdb69316e03830247766ea3e0fff96a5b18f"
+items = [
+  "read",
+  "read-tag",
+  "read-numeric",
+  "read-recurse",
+  "read-extension",
+  "read-embedded",
+  "read-date-format",
+  "export",
+  "export-json",
+  "export-xml",
+  "export-html",
+  "export-php",
+  "export-args",
+  "export-tab",
+  "export-text",
+  "dump",
+  "dump-text",
+  "plot",
+  "format",
+  "format-date-format",
+  "extract",
+  "compare",
+  "compare-tag",
+  "set",
+  "set-add",
+  "set-remove",
+  "set-from-file",
+  "strip",
+  "strip-group",
+  "strip-keep",
+  "strip-everything",
+  "copy",
+  "copy-tag",
+  "shift",
+  "shift-tag",
+  "geotag",
+  "geotag-utc-offset",
+  "geotag-sync",
+  "import",
+  "import-csv",
+  "sidecar",
+  "create",
+  "rename",
+  "list",
+  "list-group",
+  "list-family",
+  "list-writable-tags",
+  "list-groups",
+  "list-deletable-groups",
+  "list-supported-extensions",
+  "list-recognized-extensions",
+  "list-writable-extensions",
+  "list-languages",
+  "list-charsets",
+  "database",
+  "database-places",
+  "restore",
+  "delete-backups",
+  "show-help",
+  "show-version",
+  "pause",
+  "tag-files",
+  "stay-open",
+  "execute-many",
+  "read-argfile",
+]
+
+[[jobs]]
+id = "read"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "plot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "strip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "shift"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "geotag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sidecar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "database"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "restore"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete-backups"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "pause"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "tag-files"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "stay-open"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "execute-many"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "read-argfile"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "read"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-j", "-G1"]
+target = "result"
+job = "read"
+
+[[coverage]]
+id = "read-tag"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-Artist"]
+target = "parameter"
+job = "read"
+name = "tag"
+assertion = "read-tag"
+
+[[coverage]]
+id = "read-numeric"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-n"]
+target = "parameter"
+job = "read"
+name = "numeric"
+assertion = "read-numeric"
+
+[[coverage]]
+id = "read-recurse"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-r"]
+target = "parameter"
+job = "read"
+name = "recurse"
+assertion = "read-recurse"
+
+[[coverage]]
+id = "read-extension"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-r", "-ext"]
+target = "parameter"
+job = "read"
+name = "extension"
+assertion = "read-extension"
+
+[[coverage]]
+id = "read-embedded"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-ee"]
+target = "parameter"
+job = "read"
+name = "embedded"
+assertion = "read-embedded"
+
+[[coverage]]
+id = "read-date-format"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-d"]
+target = "parameter"
+job = "read"
+name = "date-format"
+assertion = "read-date-format"
+
+[[coverage]]
+id = "export"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-csv"]
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "export-json"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-json"]
+target = "variant"
+job = "export"
+name = "json"
+assertion = "export-json"
+
+[[coverage]]
+id = "export-xml"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-X"]
+target = "variant"
+job = "export"
+name = "xml"
+assertion = "export-xml"
+
+[[coverage]]
+id = "export-html"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-h"]
+target = "variant"
+job = "export"
+name = "html"
+assertion = "export-html"
+
+[[coverage]]
+id = "export-php"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-php"]
+target = "variant"
+job = "export"
+name = "php"
+assertion = "export-php"
+
+[[coverage]]
+id = "export-args"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-args"]
+target = "variant"
+job = "export"
+name = "args"
+assertion = "export-args"
+
+[[coverage]]
+id = "export-tab"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-t"]
+target = "variant"
+job = "export"
+name = "tab"
+assertion = "export-tab"
+
+[[coverage]]
+id = "export-text"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-s"]
+target = "variant"
+job = "export"
+name = "text"
+assertion = "export-text"
+
+[[coverage]]
+id = "dump"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-htmlDump"]
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "dump-text"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-v3"]
+target = "variant"
+job = "dump"
+name = "text"
+assertion = "dump-text"
+
+[[coverage]]
+id = "plot"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-plot"]
+target = "result"
+job = "plot"
+
+[[coverage]]
+id = "format"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-p"]
+target = "result"
+job = "format"
+
+[[coverage]]
+id = "format-date-format"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-p", "-d"]
+target = "parameter"
+job = "format"
+name = "date-format"
+assertion = "format-date-format"
+
+[[coverage]]
+id = "extract"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-b"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "compare"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-diff"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compare-tag"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-diff", "-Artist"]
+target = "parameter"
+job = "compare"
+name = "tag"
+assertion = "compare-tag"
+
+[[coverage]]
+id = "set"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-TAG=VALUE", "-o"]
+target = "result"
+job = "set"
+
+[[coverage]]
+id = "set-add"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-TAG+=VALUE"]
+target = "parameter"
+job = "set"
+name = "add"
+assertion = "set-add"
+
+[[coverage]]
+id = "set-remove"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-TAG-=VALUE"]
+target = "parameter"
+job = "set"
+name = "remove"
+assertion = "set-remove"
+
+[[coverage]]
+id = "set-from-file"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-TAG<=DATFILE"]
+target = "parameter"
+job = "set"
+name = "from-file"
+assertion = "set-from-file"
+
+[[coverage]]
+id = "strip"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-all=", "-o"]
+target = "result"
+job = "strip"
+
+[[coverage]]
+id = "strip-group"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-GROUP:all="]
+target = "parameter"
+job = "strip"
+name = "group"
+assertion = "strip-group"
+
+[[coverage]]
+id = "strip-keep"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-all=", "-tagsFromFile", "@"]
+target = "parameter"
+job = "strip"
+name = "keep"
+assertion = "strip-keep"
+
+[[coverage]]
+id = "strip-everything"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-all="]
+target = "parameter"
+job = "strip"
+name = "everything"
+assertion = "strip-everything"
+
+[[coverage]]
+id = "copy"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-tagsFromFile", "-all:all", "-o"]
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "copy-tag"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-tagsFromFile", "-TAG"]
+target = "parameter"
+job = "copy"
+name = "tag"
+assertion = "copy-tag"
+
+[[coverage]]
+id = "shift"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-AllDates+=SHIFT", "-o"]
+target = "result"
+job = "shift"
+
+[[coverage]]
+id = "shift-tag"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-TAG+=SHIFT"]
+target = "parameter"
+job = "shift"
+name = "tag"
+assertion = "shift-tag"
+
+[[coverage]]
+id = "geotag"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-geotag", "-o"]
+target = "result"
+job = "geotag"
+
+[[coverage]]
+id = "geotag-utc-offset"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-geotag", "-Geotime<"]
+target = "parameter"
+job = "geotag"
+name = "utc-offset"
+assertion = "geotag-utc-offset"
+
+[[coverage]]
+id = "geotag-sync"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-geotag", "-Geosync="]
+target = "parameter"
+job = "geotag"
+name = "sync"
+assertion = "geotag-sync"
+
+[[coverage]]
+id = "import"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-json=JSONFILE", "-o"]
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "import-csv"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-csv=CSVFILE"]
+target = "variant"
+job = "import"
+name = "csv"
+assertion = "import-csv"
+
+[[coverage]]
+id = "sidecar"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-o", "FILE.xmp"]
+target = "result"
+job = "sidecar"
+
+[[coverage]]
+id = "create"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-o", "NEW.xmp", "-TAG=VALUE"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "rename"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-FileName<TAG", "-d"]
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "list"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-list"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "list-group"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-list", "-GROUP:All"]
+target = "parameter"
+job = "list"
+name = "group"
+assertion = "list-group"
+
+[[coverage]]
+id = "list-family"
+source_id = "exiftool-manual"
+kind = "flag"
+source = "exiftool"
+flags = ["-listg", "NUM"]
+target = "parameter"
+job = "list"
+name = "family"
+assertion = "list-family"
+
+[[coverage]]
+id = "list-writable-tags"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listw"]
+target = "variant"
+job = "list"
+name = "writable-tags"
+assertion = "list-writable-tags"
+
+[[coverage]]
+id = "list-groups"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listg"]
+target = "variant"
+job = "list"
+name = "groups"
+assertion = "list-groups"
+
+[[coverage]]
+id = "list-deletable-groups"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listd"]
+target = "variant"
+job = "list"
+name = "deletable-groups"
+assertion = "list-deletable-groups"
+
+[[coverage]]
+id = "list-supported-extensions"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listf"]
+target = "variant"
+job = "list"
+name = "supported-extensions"
+assertion = "list-supported-extensions"
+
+[[coverage]]
+id = "list-recognized-extensions"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listr"]
+target = "variant"
+job = "list"
+name = "recognized-extensions"
+assertion = "list-recognized-extensions"
+
+[[coverage]]
+id = "list-writable-extensions"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listwf"]
+target = "variant"
+job = "list"
+name = "writable-extensions"
+assertion = "list-writable-extensions"
+
+[[coverage]]
+id = "list-languages"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-lang"]
+target = "variant"
+job = "list"
+name = "languages"
+assertion = "list-languages"
+
+[[coverage]]
+id = "list-charsets"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-charset"]
+target = "variant"
+job = "list"
+name = "charsets"
+assertion = "list-charsets"
+
+[[coverage]]
+id = "database"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listx"]
+target = "result"
+job = "database"
+
+[[coverage]]
+id = "database-places"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-listgeo"]
+target = "variant"
+job = "database"
+name = "places"
+assertion = "database-places"
+
+[[coverage]]
+id = "restore"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-restore_original"]
+target = "result"
+job = "restore"
+
+[[coverage]]
+id = "delete-backups"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-delete_original"]
+target = "result"
+job = "delete-backups"
+
+[[coverage]]
+id = "show-help"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-ver"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "pause"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-k"]
+target = "exclusion"
+job = "pause"
+
+[[coverage]]
+id = "tag-files"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-W"]
+target = "exclusion"
+job = "tag-files"
+
+[[coverage]]
+id = "stay-open"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-stay_open"]
+target = "exclusion"
+job = "stay-open"
+
+[[coverage]]
+id = "execute-many"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-execute"]
+target = "exclusion"
+job = "execute-many"
+
+[[coverage]]
+id = "read-argfile"
+source_id = "exiftool-manual"
+kind = "operation"
+source = "exiftool"
+flags = ["-@"]
+target = "exclusion"
+job = "read-argfile"

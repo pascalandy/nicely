@@ -1,0 +1,1618 @@
+{
+ "Fixtures": {
+  "plain.jpg": "/9j/2wCEACgcHiMeGSgjISMtKygwPGRBPDc3PHtYXUlkkYCZlo+AjIqgtObDoKrarYqMyP/L2u71////m8H////6/+b9//gBKy0tPDU8dkFBdviljKX4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+P/AABEIAAgACAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AGCH2pfJ9qmFLW/MzoVGJ//Z",
+  "tagged.jpg": "/9j/4QCERXhpZgAATU0AKgAAAAgAAwE7AAIAAAAEQWRhAAITAAMAAAABAAEAAIdpAAQAAAABAAAAMgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAaJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI0OjAxOjAyIDAzOjA0OjA1AP/tADBQaG90b3Nob3AgMy4wADhCSU0EBAAAAAAAExwCGQABYRwCGQABYhwCAAACAAQA/+ELRWh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8APD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLycgeDp4bXB0az0nSW1hZ2U6OkV4aWZUb29sIDEzLjY4Jz4KPHJkZjpSREYgeG1sbnM6cmRmPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjJz4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOmRjPSdodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyc+CiAgPGRjOnRpdGxlPgogICA8cmRmOkFsdD4KICAgIDxyZGY6bGkgeG1sOmxhbmc9J3gtZGVmYXVsdCc+SGk8L3JkZjpsaT4KICAgPC9yZGY6QWx0PgogIDwvZGM6dGl0bGU+CiA8L3JkZjpEZXNjcmlwdGlvbj4KPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0ndyc/Pv/bAIQAKBweIx4ZKCMhIy0rKDA8ZEE8Nzc8e1hdSWSRgJmWj4CMiqC05sOgqtqtiozI/8va7vX///+bwf////r/5v3/+AErLS08NTx2QUF2+KWMpfj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4/8AAEQgACAAIAwEiAAIRAQMRAf/EAaIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6AQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgsRAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8AYIfal8n2qYUtb8zOhUYn/9k=",
+  "small.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAGElEQVR4nGJhiDrBwsCABSlgFR2sEoABAJwbAwMDeyoMAAAAAElFTkSuQmCC",
+  "thumb.jpg": "/9j/4QLeRXhpZgAATU0AKgAAAAgAAQITAAMAAAABAAEAAAAAABoABgEDAAMAAAABAAYAAAEaAAUAAAABAAAAaAEbAAUAAAABAAAAcAEoAAMAAAABAAIAAAIBAAQAAAABAAAAeAICAAQAAAABAAACXgAAAAAAAABIAAAAAQAAAEgAAAAB/9j/2wCEACgcHiMeGSgjISMtKygwPGRBPDc3PHtYXUlkkYCZlo+AjIqgtObDoKrarYqMyP/L2u71////m8H////6/+b9//gBKy0tPDU8dkFBdviljKX4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+P/AABEIAAgACAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AGCH2pfJ9qmFLW/MzoVGJ//Z/9sAhAAoHB4jHhkoIyEjLSsoMDxkQTw3Nzx7WF1JZJGAmZaPgIyKoLTmw6Cq2q2KjMj/y9ru9f///5vB////+v/m/f/4ASstLTw1PHZBQXb4pYyl+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj/wAARCAAIAAgDASIAAhEBAxEB/8QBogAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoLEAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+foBAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKCxEAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBgh9qXyfaphS1vzM6FRif/2Q==",
+  "edited.jpg": "/9j/4QA0RXhpZgAATU0AKgAAAAgAAgE7AAIAAAAGAAAAJgITAAMAAAABAAEAAAAAAABPdGhlcgD/2wCEACgcHiMeGSgjISMtKygwPGRBPDc3PHtYXUlkkYCZlo+AjIqgtObDoKrarYqMyP/L2u71////m8H////6/+b9//gBKy0tPDU8dkFBdviljKX4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+P/AABEIAAgACAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AGCH2pfJ9qmFLW/MzoVGJ//Z",
+  "edited.jpg_original": "/9j/2wCEACgcHiMeGSgjISMtKygwPGRBPDc3PHtYXUlkkYCZlo+AjIqgtObDoKrarYqMyP/L2u71////m8H////6/+b9//gBKy0tPDU8dkFBdviljKX4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+P/AABEIAAgACAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AGCH2pfJ9qmFLW/MzoVGJ//Z",
+  "walk.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PGdweCB2ZXJzaW9uPSIxLjAiPjx0cms+PHRya3NlZz48dHJrcHQgbGF0PSI0NS41IiBsb249Ii03My41Ij48ZWxlPjEwPC9lbGU+PHRpbWU+MjAyNC0wMS0wMlQwMzowNDowMFo8L3RpbWU+PC90cmtwdD48dHJrcHQgbGF0PSI0NS42IiBsb249Ii03My42Ij48ZWxlPjIwPC9lbGU+PHRpbWU+MjAyNC0wMS0wMlQwMzowNTowMFo8L3RpbWU+PC90cmtwdD48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+  "row.json": "W3siU291cmNlRmlsZSI6IioiLCJBcnRpc3QiOiJCb2IiLCJYTVAtZGM6U3ViamVjdCI6WyJ4IiwieSJdfV0K",
+  "row.csv": "U291cmNlRmlsZSxBcnRpc3QKKixaZWQK",
+  "bad.json": "W3siU291cmNlRmlsZSI6IioiLCJIYXJkTGluayI6InN0b2xlbi5qcGcifV0K",
+  "kept.jpg": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
+  "artist.txt": "QWRh",
+  "notes.txt": "cGxhaW4gdGV4dAo=",
+  "broken.dat": ""
+ },
+ "Cases": [
+  {
+   "ID": "exiftool",
+   "Assertions": [
+    {
+     "Job": "read",
+     "ID": "read",
+     "Args": [
+      "read",
+      "tagged.jpg",
+      "--tag",
+      "XMP:All",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "tag_count": 2
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-tag",
+     "Args": [
+      "read",
+      "tagged.jpg",
+      "--tag",
+      "Artist",
+      "--tag",
+      "Keywords",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "tag_count": 2,
+       "file_count": 1
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-numeric",
+     "Args": [
+      "read",
+      "tagged.jpg",
+      "--numeric",
+      "--tag",
+      "Orientation",
+      "--tag",
+      "YCbCrPositioning",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "tag_count": 1,
+       "file_count": 1
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-recurse",
+     "Args": [
+      "read",
+      ".",
+      "--recurse",
+      "--extension",
+      "jpg",
+      "--tag",
+      "Artist",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 5,
+       "tag_count": 2
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-extension",
+     "Args": [
+      "read",
+      ".",
+      "--recurse",
+      "--extension",
+      "png",
+      "--tag",
+      "FileType",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "file_count": 1,
+       "tag_count": 1
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-embedded",
+     "Args": [
+      "read",
+      "tagged.jpg",
+      "--embedded",
+      "--tag",
+      "Artist",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "tag_count": 1,
+       "file_count": 1
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-date-format",
+     "Args": [
+      "read",
+      "tagged.jpg",
+      "--date-format",
+      "%Y",
+      "--tag",
+      "DateTimeOriginal",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "tag_count": 1,
+       "file_count": 1
+      }
+     }
+    },
+    {
+     "Job": "read",
+     "ID": "read-invalid",
+     "Args": [
+      "read",
+      "broken.dat",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_INVALID_FILE"
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "csv",
+      "--output",
+      "out.csv",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "536f7572636546696c65"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-json",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "json",
+      "--output",
+      "out.json",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.json": {
+        "Exists": true,
+        "Prefix": "5b7b"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-xml",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "xml",
+      "--output",
+      "out.xml",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.xml": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-html",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "html",
+      "--output",
+      "out.html",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-php",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "php",
+      "--output",
+      "out.php",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.php": {
+        "Exists": true,
+        "Prefix": "417272617928"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-args",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "args",
+      "--output",
+      "out.args",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.args": {
+        "Exists": true,
+        "Prefix": "2d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-tab",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "tab",
+      "--output",
+      "out.tab",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.tab": {
+        "Exists": true,
+        "Prefix": "49464430"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-text",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--format",
+      "text",
+      "--output",
+      "out.text",
+      "--tag",
+      "Artist",
+      "--tag",
+      "XMP:Title",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.text": {
+        "Exists": true,
+        "Prefix": "5b"
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-dry-run",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--output",
+      "out.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "export",
+     "ID": "export-occupied",
+     "Args": [
+      "export",
+      "tagged.jpg",
+      "--output",
+      "kept.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.jpg": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "dump",
+     "ID": "dump",
+     "Args": [
+      "dump",
+      "tagged.jpg",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c21444f4354595045"
+       }
+      }
+     }
+    },
+    {
+     "Job": "dump",
+     "ID": "dump-text",
+     "Args": [
+      "dump",
+      "tagged.jpg",
+      "out.txt",
+      "--format",
+      "text",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.txt": {
+        "Exists": true,
+        "Prefix": "2020"
+       }
+      }
+     }
+    },
+    {
+     "Job": "dump",
+     "ID": "dump-no-exif",
+     "Args": [
+      "dump",
+      "small.png",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "plot",
+     "ID": "plot",
+     "Args": [
+      "plot",
+      "plain.jpg",
+      "--tag",
+      "ImageWidth",
+      "--output",
+      "out.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "plot",
+     "ID": "plot-text",
+     "Args": [
+      "plot",
+      "tagged.jpg",
+      "--tag",
+      "Artist",
+      "--output",
+      "out.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "format",
+     "ID": "format",
+     "Args": [
+      "format",
+      "$FileName $Artist",
+      "tagged.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "line_count": 1
+      }
+     }
+    },
+    {
+     "Job": "format",
+     "ID": "format-date-format",
+     "Args": [
+      "format",
+      "$DateTimeOriginal",
+      "tagged.jpg",
+      "--date-format",
+      "%Y",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "line_count": 1
+      }
+     }
+    },
+    {
+     "Job": "format",
+     "ID": "format-code",
+     "Args": [
+      "format",
+      "${Artist;$_=1}",
+      "tagged.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "format",
+     "ID": "format-missing",
+     "Args": [
+      "format",
+      "$Artist",
+      "plain.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract",
+     "Args": [
+      "extract",
+      "thumb.jpg",
+      "ThumbnailImage",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "bytes_written": 606
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-missing",
+     "Args": [
+      "extract",
+      "plain.jpg",
+      "ThumbnailImage",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare",
+     "Args": [
+      "compare",
+      "plain.jpg",
+      "tagged.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "identical": false,
+       "difference_count": 12
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-tag",
+     "Args": [
+      "compare",
+      "plain.jpg",
+      "tagged.jpg",
+      "--tag",
+      "Artist",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "identical": false,
+       "difference_count": 1
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-identical",
+     "Args": [
+      "compare",
+      "edited.jpg_original",
+      "plain.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "identical": true,
+       "difference_count": 0
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--assign",
+      "Artist=Ada <3 = yes",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-add",
+     "Args": [
+      "set",
+      "tagged.jpg",
+      "out.jpg",
+      "--add",
+      "Keywords=c",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-remove",
+     "Args": [
+      "set",
+      "tagged.jpg",
+      "out.jpg",
+      "--remove",
+      "Keywords=a",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-from-file",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--from-file",
+      "Artist=artist.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-unknown-tag",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--assign",
+      "Nope=1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_INVALID"
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-bad-value",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--assign",
+      "Orientation=sideways",
+      "--assign",
+      "Artist=Ada",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_INVALID"
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-file-tag",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--assign",
+      "FileName=moved.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_INVALID"
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-text-file",
+     "Args": [
+      "set",
+      "notes.txt",
+      "out.txt",
+      "--assign",
+      "Artist=Ada",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_UNSUPPORTED_FORMAT"
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-occupied",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "kept.jpg",
+      "--assign",
+      "Artist=Ada",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.jpg": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-force",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "kept.jpg",
+      "--assign",
+      "Artist=Ada",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "kept.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "set",
+     "ID": "set-dry-run",
+     "Args": [
+      "set",
+      "plain.jpg",
+      "out.jpg",
+      "--assign",
+      "Artist=Ada",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "strip",
+     "ID": "strip",
+     "Args": [
+      "strip",
+      "tagged.jpg",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "strip",
+     "ID": "strip-group",
+     "Args": [
+      "strip",
+      "tagged.jpg",
+      "out.jpg",
+      "--group",
+      "EXIF",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffed"
+       }
+      }
+     }
+    },
+    {
+     "Job": "strip",
+     "ID": "strip-keep",
+     "Args": [
+      "strip",
+      "tagged.jpg",
+      "out.jpg",
+      "--keep",
+      "Artist",
+      "--everything",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "strip",
+     "ID": "strip-everything",
+     "Args": [
+      "strip",
+      "tagged.jpg",
+      "out.jpg",
+      "--everything",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "bytes_written": 606
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffdb"
+       }
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "copy",
+     "Args": [
+      "copy",
+      "tagged.jpg",
+      "plain.jpg",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "copy-tag",
+     "Args": [
+      "copy",
+      "tagged.jpg",
+      "plain.jpg",
+      "out.jpg",
+      "--tag",
+      "Keywords",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffed"
+       }
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "copy-nothing",
+     "Args": [
+      "copy",
+      "plain.jpg",
+      "plain.jpg",
+      "out.jpg",
+      "--tag",
+      "Artist",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_NO_CHANGE"
+     }
+    },
+    {
+     "Job": "shift",
+     "ID": "shift",
+     "Args": [
+      "shift",
+      "tagged.jpg",
+      "out.jpg",
+      "--by",
+      "1:0:0",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "shift",
+     "ID": "shift-tag",
+     "Args": [
+      "shift",
+      "tagged.jpg",
+      "out.jpg",
+      "--by",
+      "0:0:1 0:0:0",
+      "--tag",
+      "DateTimeOriginal",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "shift",
+     "ID": "shift-no-date",
+     "Args": [
+      "shift",
+      "plain.jpg",
+      "out.jpg",
+      "--by",
+      "1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_NO_CHANGE"
+     }
+    },
+    {
+     "Job": "geotag",
+     "ID": "geotag",
+     "Args": [
+      "geotag",
+      "tagged.jpg",
+      "walk.gpx",
+      "out.jpg",
+      "--utc-offset",
+      "Z",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "geotag",
+     "ID": "geotag-utc-offset",
+     "Args": [
+      "geotag",
+      "tagged.jpg",
+      "walk.gpx",
+      "out.jpg",
+      "--utc-offset",
+      "+00:00",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "geotag",
+     "ID": "geotag-sync",
+     "Args": [
+      "geotag",
+      "tagged.jpg",
+      "walk.gpx",
+      "out.jpg",
+      "--utc-offset",
+      "Z",
+      "--sync",
+      "+0:20",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "geotag",
+     "ID": "geotag-far",
+     "Args": [
+      "geotag",
+      "tagged.jpg",
+      "walk.gpx",
+      "out.jpg",
+      "--utc-offset",
+      "-05:00",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TRACK_INVALID"
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import",
+     "Args": [
+      "import",
+      "plain.jpg",
+      "row.json",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import-csv",
+     "Args": [
+      "import",
+      "plain.jpg",
+      "row.csv",
+      "out.jpg",
+      "--format",
+      "csv",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import-file-tag",
+     "Args": [
+      "import",
+      "plain.jpg",
+      "bad.json",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_INVALID"
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import-invalid",
+     "Args": [
+      "import",
+      "plain.jpg",
+      "notes.txt",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_IMPORT_INVALID"
+     }
+    },
+    {
+     "Job": "sidecar",
+     "ID": "sidecar",
+     "Args": [
+      "sidecar",
+      "tagged.jpg",
+      "out.xmp",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.xmp": {
+        "Exists": true,
+        "Prefix": "3c3f787061636b6574"
+       }
+      }
+     }
+    },
+    {
+     "Job": "sidecar",
+     "ID": "sidecar-nothing",
+     "Args": [
+      "sidecar",
+      "plain.jpg",
+      "out.icc",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create",
+     "Args": [
+      "create",
+      "out.xmp",
+      "--assign",
+      "XMP-dc:Title=Lake",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.xmp": {
+        "Exists": true,
+        "Prefix": "3c3f787061636b6574"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rename",
+     "ID": "rename",
+     "Args": [
+      "rename",
+      "tagged.jpg",
+      ".",
+      "--name-format",
+      "%Y-%m-%d",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "warning_count": 0
+      },
+      "Files": {
+       "2024-01-02.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe1"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rename",
+     "ID": "rename-no-date",
+     "Args": [
+      "rename",
+      "plain.jpg",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list",
+     "Args": [
+      "list",
+      "--group",
+      "XMP-dc",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 15
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-group",
+     "Args": [
+      "list",
+      "--kind",
+      "writable-tags",
+      "--group",
+      "XMP-dc",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 15
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-family",
+     "Args": [
+      "list",
+      "--kind",
+      "groups",
+      "--family",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 14
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-writable-tags",
+     "Args": [
+      "list",
+      "--kind",
+      "writable-tags",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 7287
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-groups",
+     "Args": [
+      "list",
+      "--kind",
+      "groups",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 115
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-deletable-groups",
+     "Args": [
+      "list",
+      "--kind",
+      "deletable-groups",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 83
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-supported-extensions",
+     "Args": [
+      "list",
+      "--kind",
+      "supported-extensions",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 334
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-recognized-extensions",
+     "Args": [
+      "list",
+      "--kind",
+      "recognized-extensions",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 352
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-writable-extensions",
+     "Args": [
+      "list",
+      "--kind",
+      "writable-extensions",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 112
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-languages",
+     "Args": [
+      "list",
+      "--kind",
+      "languages",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 19
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-charsets",
+     "Args": [
+      "list",
+      "--kind",
+      "charsets",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "value_count": 22
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-unknown-group",
+     "Args": [
+      "list",
+      "--group",
+      "Bogus",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_TAG_NOT_FOUND"
+     }
+    },
+    {
+     "Job": "database",
+     "ID": "database",
+     "Args": [
+      "database",
+      "out.xml",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.xml": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "database",
+     "ID": "database-places",
+     "Args": [
+      "database",
+      "out.csv",
+      "--kind",
+      "places",
+      "--json"
+     ],
+     "Expected": {
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "436974792c526567696f6e"
+       }
+      }
+     }
+    },
+    {
+     "Job": "restore",
+     "ID": "restore",
+     "Args": [
+      "restore",
+      "edited.jpg",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "content_verified": true,
+       "bytes_written": 606
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffdb"
+       }
+      }
+     }
+    },
+    {
+     "Job": "restore",
+     "ID": "restore-no-backup",
+     "Args": [
+      "restore",
+      "plain.jpg",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "EXIFTOOL_FILE_NOT_FOUND"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "46fe954fbff7627abe9e998c0e5d3d2eaff1a1ce6934b0871b56763446beaad6"
+
+[[jobs]]
+id = "read"
+source = "exiftool"
+flags = ["-j", "-G1"]
+class = "command"
+wave = 1
+command = "exiftool read"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export"
+source = "exiftool"
+flags = ["-csv"]
+class = "command"
+wave = 1
+command = "exiftool export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump"
+source = "exiftool"
+flags = ["-htmlDump"]
+class = "command"
+wave = 1
+command = "exiftool dump"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "plot"
+source = "exiftool"
+flags = ["-plot"]
+class = "command"
+wave = 1
+command = "exiftool plot"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "format"
+source = "exiftool"
+flags = ["-p"]
+class = "command"
+wave = 1
+command = "exiftool format"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "exiftool"
+flags = ["-b"]
+class = "command"
+wave = 1
+command = "exiftool extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "exiftool"
+flags = ["-diff"]
+class = "command"
+wave = 1
+command = "exiftool compare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "set"
+source = "exiftool"
+flags = ["-TAG=VALUE", "-o"]
+class = "command"
+wave = 1
+command = "exiftool set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "strip"
+source = "exiftool"
+flags = ["-all=", "-o"]
+class = "command"
+wave = 1
+command = "exiftool strip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "copy"
+source = "exiftool"
+flags = ["-tagsFromFile", "-all:all", "-o"]
+class = "command"
+wave = 1
+command = "exiftool copy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "shift"
+source = "exiftool"
+flags = ["-AllDates+=SHIFT", "-o"]
+class = "command"
+wave = 1
+command = "exiftool shift"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "geotag"
+source = "exiftool"
+flags = ["-geotag", "-o"]
+class = "command"
+wave = 1
+command = "exiftool geotag"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import"
+source = "exiftool"
+flags = ["-json=JSONFILE", "-o"]
+class = "command"
+wave = 1
+command = "exiftool import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sidecar"
+source = "exiftool"
+flags = ["-o", "FILE.xmp"]
+class = "command"
+wave = 1
+command = "exiftool sidecar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "create"
+source = "exiftool"
+flags = ["-o", "NEW.xmp", "-TAG=VALUE"]
+class = "command"
+wave = 1
+command = "exiftool create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rename"
+source = "exiftool"
+flags = ["-FileName<TAG", "-d"]
+class = "command"
+wave = 1
+command = "exiftool rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "exiftool"
+flags = ["-list"]
+class = "command"
+wave = 1
+command = "exiftool list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "database"
+source = "exiftool"
+flags = ["-listx"]
+class = "command"
+wave = 1
+command = "exiftool database"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "restore"
+source = "exiftool"
+flags = ["-restore_original"]
+class = "command"
+wave = 1
+command = "exiftool restore"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delete-backups"
+source = "exiftool"
+flags = ["-delete_original"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the maintainer of the SDK (COR-629)"
+last_failure = "The command deletes user files. Principle 4 requires the OS trash through the SDK, and the SDK has no trash helper yet (COR-629)."
+
+[[jobs]]
+id = "show-help"
+source = "exiftool"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "exiftool"
+flags = ["-ver"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "pause"
+source = "exiftool"
+flags = ["-k"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "tag-files"
+source = "exiftool"
+flags = ["-W"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "stay-open"
+source = "exiftool"
+flags = ["-stay_open"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "execute-many"
+source = "exiftool"
+flags = ["-execute"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "read-argfile"
+source = "exiftool"
+flags = ["-@"]
+status = "out-of-scope"
+reason = "duplicate"

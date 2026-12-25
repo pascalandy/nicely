@@ -1,0 +1,719 @@
+format_version = 1
+contract_version = 1
+domain = "exiftool"
+
+[programs.exiftool]
+version = "13.68"
+probe = ["-ver"]
+install = { brew = ["brew", "install", "exiftool"], pacman = ["sudo", "pacman", "-S", "perl-image-exiftool"] }
+
+[[errors]]
+code = "EXIFTOOL_FILE_NOT_FOUND"
+exit = 2
+commands = ["exiftool read", "exiftool format", "exiftool compare", "exiftool export", "exiftool plot", "exiftool dump", "exiftool extract", "exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import", "exiftool sidecar", "exiftool rename", "exiftool restore"]
+
+[[errors]]
+code = "EXIFTOOL_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "EXIFTOOL_INVALID_FILE"
+exit = 2
+commands = ["exiftool read", "exiftool format", "exiftool compare", "exiftool export", "exiftool plot", "exiftool dump", "exiftool extract", "exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import", "exiftool sidecar", "exiftool rename", "exiftool restore"]
+
+[[errors]]
+code = "EXIFTOOL_UNSUPPORTED_FORMAT"
+exit = 2
+commands = ["exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import"]
+
+[[errors]]
+code = "EXIFTOOL_TAG_INVALID"
+exit = 2
+commands = ["exiftool read", "exiftool format", "exiftool compare", "exiftool export", "exiftool plot", "exiftool extract", "exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import", "exiftool create", "exiftool rename"]
+
+[[errors]]
+code = "EXIFTOOL_TAG_NOT_FOUND"
+exit = 2
+commands = ["exiftool format", "exiftool list", "exiftool plot", "exiftool dump", "exiftool extract", "exiftool sidecar", "exiftool create", "exiftool rename"]
+
+[[errors]]
+code = "EXIFTOOL_NO_CHANGE"
+exit = 2
+commands = ["exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import"]
+modes = ["run"]
+
+[[errors]]
+code = "EXIFTOOL_TRACK_INVALID"
+exit = 2
+commands = ["exiftool geotag"]
+modes = ["run"]
+
+[[errors]]
+code = "EXIFTOOL_IMPORT_INVALID"
+exit = 2
+commands = ["exiftool import"]
+
+[[errors]]
+code = "EXIFTOOL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["exiftool export", "exiftool plot", "exiftool dump", "exiftool extract", "exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import", "exiftool sidecar", "exiftool create", "exiftool rename", "exiftool database", "exiftool restore"]
+modes = ["run"]
+
+[[commands]]
+path = "exiftool"
+summary = "exiftool.summary"
+examples = [
+  "ncly exiftool read photo.jpg",
+  "ncly exiftool strip photo.jpg clean.jpg --dry-run",
+]
+
+[[commands]]
+path = "exiftool read"
+summary = "exiftool.command.read"
+examples = ["ncly exiftool read photo.jpg --tag Artist --tag GPS:All --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
+]
+flags = [
+  { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.tag" },
+  { name = "numeric", summary = "exiftool.flag.numeric" },
+  { name = "recurse", shorthand = "r", summary = "exiftool.flag.recurse" },
+  { name = "extension", value = "extension", variadic = true, summary = "exiftool.flag.extension" },
+  { name = "embedded", summary = "exiftool.flag.embedded" },
+  { name = "date-format", value = "format", summary = "exiftool.flag.date_format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "file_count", "tag_count"]
+
+[commands.result.schema.properties]
+files = { type = "array", items = { type = "object", required = ["path", "tags"], properties = { path = { type = "string" }, tags = { type = "object" } } } }
+file_count = { type = "integer", minimum = 0 }
+tag_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "exiftool format"
+summary = "exiftool.command.format"
+examples = ["ncly exiftool format '$FileName $DateTimeOriginal' photo.jpg --date-format %Y-%m-%d"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "template", required = true, summary = "exiftool.arg.template" },
+  { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
+]
+flags = [
+  { name = "date-format", value = "format", summary = "exiftool.flag.date_format" },
+  { name = "recurse", shorthand = "r", summary = "exiftool.flag.recurse" },
+  { name = "extension", value = "extension", variadic = true, summary = "exiftool.flag.extension" },
+  { name = "numeric", summary = "exiftool.flag.numeric" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "line_count"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "string" } }
+line_count = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "exiftool compare"
+summary = "exiftool.command.compare"
+examples = ["ncly exiftool compare before.jpg after.jpg --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "left", required = true, summary = "exiftool.arg.left" },
+  { name = "right", required = true, summary = "exiftool.arg.right" },
+]
+flags = [
+  { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["identical", "difference_count", "differences"]
+
+[commands.result.schema.properties]
+identical = { type = "boolean" }
+difference_count = { type = "integer", minimum = 0 }
+differences = { type = "array", items = { type = "object", required = ["group", "tag", "left", "right"], properties = { group = { type = "string" }, tag = { type = "string" }, left = { type = ["string", "null"] }, right = { type = ["string", "null"] } } } }
+
+[[commands]]
+path = "exiftool list"
+summary = "exiftool.command.list"
+examples = ["ncly exiftool list --kind writable-tags --group XMP-dc"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["exiftool"] }
+flags = [
+  { name = "kind", value = "kind", values = ["tags", "writable-tags", "groups", "deletable-groups", "supported-extensions", "recognized-extensions", "writable-extensions", "languages", "charsets"], default = "tags", summary = "exiftool.flag.list_kind" },
+  { name = "group", value = "group", summary = "exiftool.flag.list_group" },
+  { name = "family", value = "number", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8"], summary = "exiftool.flag.family" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "values", "value_count"]
+
+[commands.result.schema.properties]
+kind = { type = "string" }
+values = { type = "array", items = { type = "string" } }
+value_count = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "exiftool export"
+summary = "exiftool.command.export"
+examples = ["ncly exiftool export photo.jpg --output photo.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
+]
+flags = [
+  { name = "format", value = "format", values = ["csv", "json", "xml", "html", "php", "args", "tab", "text"], default = "csv", summary = "exiftool.flag.export_format" },
+  { name = "output", shorthand = "o", value = "path", required = true, summary = "exiftool.flag.output" },
+  { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.tag" },
+  { name = "numeric", summary = "exiftool.flag.numeric" },
+  { name = "recurse", shorthand = "r", summary = "exiftool.flag.recurse" },
+  { name = "extension", value = "extension", variadic = true, summary = "exiftool.flag.extension" },
+  { name = "date-format", value = "format", summary = "exiftool.flag.date_format" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool plot"
+summary = "exiftool.command.plot"
+examples = ["ncly exiftool plot photo.jpg --tag ISO --output iso.svg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
+]
+flags = [
+  { name = "tag", shorthand = "t", value = "tag", required = true, variadic = true, summary = "exiftool.flag.tag" },
+  { name = "output", shorthand = "o", value = "path", required = true, summary = "exiftool.flag.output" },
+  { name = "recurse", shorthand = "r", summary = "exiftool.flag.recurse" },
+  { name = "extension", value = "extension", variadic = true, summary = "exiftool.flag.extension" },
+  { name = "embedded", summary = "exiftool.flag.embedded" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool dump"
+summary = "exiftool.command.dump"
+examples = ["ncly exiftool dump photo.jpg photo.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["html", "text"], default = "html", summary = "exiftool.flag.dump_format" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool extract"
+summary = "exiftool.command.extract"
+examples = ["ncly exiftool extract photo.jpg ThumbnailImage thumbnail.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "tag", required = true, summary = "exiftool.arg.tag_one" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool set"
+summary = "exiftool.command.set"
+examples = ["ncly exiftool set photo.jpg tagged.jpg --assign Artist=Ada --add Keywords=lake --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "assign", shorthand = "a", value = "tag-value", variadic = true, summary = "exiftool.flag.assign" },
+  { name = "add", value = "tag-value", variadic = true, summary = "exiftool.flag.add" },
+  { name = "remove", value = "tag-value", variadic = true, summary = "exiftool.flag.remove" },
+  { name = "from-file", value = "tag-path", variadic = true, summary = "exiftool.flag.from_file" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool strip"
+summary = "exiftool.command.strip"
+examples = ["ncly exiftool strip photo.jpg clean.jpg --keep Copyright --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "group", value = "group", variadic = true, summary = "exiftool.flag.group_remove" },
+  { name = "keep", value = "tag", variadic = true, summary = "exiftool.flag.keep" },
+  { name = "everything", summary = "exiftool.flag.everything" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool copy"
+summary = "exiftool.command.copy"
+examples = ["ncly exiftool copy original.jpg edited.jpg result.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "source", required = true, summary = "exiftool.arg.source" },
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.tag" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool shift"
+summary = "exiftool.command.shift"
+examples = ["ncly exiftool shift photo.jpg fixed.jpg --by 1:0:0 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "by", value = "amount", required = true, summary = "exiftool.flag.by" },
+  { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.shift_tag" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool geotag"
+summary = "exiftool.command.geotag"
+examples = ["ncly exiftool geotag photo.jpg walk.gpx placed.jpg --utc-offset -05:00 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "track", required = true, summary = "exiftool.arg.track" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "utc-offset", value = "offset", summary = "exiftool.flag.utc_offset" },
+  { name = "sync", value = "amount", summary = "exiftool.flag.sync" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool import"
+summary = "exiftool.command.import"
+examples = ["ncly exiftool import photo.jpg tags.json tagged.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "table", required = true, summary = "exiftool.arg.table" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["json", "csv"], default = "json", summary = "exiftool.flag.import_format" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool sidecar"
+summary = "exiftool.command.sidecar"
+examples = ["ncly exiftool sidecar photo.jpg photo.xmp --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.sidecar_output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool create"
+summary = "exiftool.command.create"
+examples = ["ncly exiftool create new.xmp --assign XMP-dc:Title=Lake --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "output", required = true, summary = "exiftool.arg.sidecar_output" },
+]
+flags = [
+  { name = "assign", shorthand = "a", value = "tag-value", required = true, variadic = true, summary = "exiftool.flag.assign" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool rename"
+summary = "exiftool.command.rename"
+examples = ["ncly exiftool rename photo.jpg . --name-format %Y-%m-%d --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "folder", required = true, summary = "exiftool.arg.folder" },
+]
+flags = [
+  { name = "tag", shorthand = "t", value = "tag", default = "DateTimeOriginal", summary = "exiftool.flag.rename_tag" },
+  { name = "name-format", value = "format", default = "%Y%m%d_%H%M%S", summary = "exiftool.flag.name_format" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool database"
+summary = "exiftool.command.database"
+examples = ["ncly exiftool database places.csv --kind places --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "kind", value = "kind", values = ["tags", "places"], default = "tags", summary = "exiftool.flag.database_kind" },
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "exiftool restore"
+summary = "exiftool.command.restore"
+examples = ["ncly exiftool restore photo.jpg original.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["exiftool"] }
+args = [
+  { name = "input", required = true, summary = "exiftool.arg.input" },
+  { name = "output", required = true, summary = "exiftool.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "warning_count", "content_verified"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+warning_count = { type = "integer", minimum = 0 }
+content_verified = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

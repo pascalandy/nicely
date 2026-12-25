@@ -1,0 +1,503 @@
+# English catalog for ncly exiftool.
+
+["exiftool.summary"]
+description = "One-line summary of the exiftool provider"
+other = "Read, write, copy, and remove the metadata of photos, videos, and documents"
+
+["exiftool.command.read"]
+description = "Summary of exiftool read"
+other = "Show the metadata of files"
+
+["exiftool.command.format"]
+description = "Summary of exiftool format"
+other = "Print a line of text for each file from a template of tags"
+
+["exiftool.command.compare"]
+description = "Summary of exiftool compare"
+other = "List the metadata that differs between two files"
+
+["exiftool.command.list"]
+description = "Summary of exiftool list"
+other = "List the tags, groups, file types, languages, or character sets that ExifTool knows"
+
+["exiftool.command.export"]
+description = "Summary of exiftool export"
+other = "Save the metadata of files as one CSV, JSON, XML, HTML, PHP, or text report"
+
+["exiftool.command.plot"]
+description = "Summary of exiftool plot"
+other = "Draw the numbers of chosen tags as an SVG chart"
+
+["exiftool.command.dump"]
+description = "Summary of exiftool dump"
+other = "Save the internal structure of the metadata of one file"
+
+["exiftool.command.extract"]
+description = "Summary of exiftool extract"
+other = "Save the raw content of one tag, such as an embedded preview"
+
+["exiftool.command.set"]
+description = "Summary of exiftool set"
+other = "Write tags into a copy of a file"
+
+["exiftool.command.strip"]
+description = "Summary of exiftool strip"
+other = "Remove metadata from a copy of a file"
+
+["exiftool.command.copy"]
+description = "Summary of exiftool copy"
+other = "Copy tags from one file into a copy of another file"
+
+["exiftool.command.shift"]
+description = "Summary of exiftool shift"
+other = "Move the dates of a photo in a copy of the file"
+
+["exiftool.command.geotag"]
+description = "Summary of exiftool geotag"
+other = "Write the position of a GPS track into a copy of a photo"
+
+["exiftool.command.import"]
+description = "Summary of exiftool import"
+other = "Write the tags of a JSON or CSV table into a copy of a file"
+
+["exiftool.command.sidecar"]
+description = "Summary of exiftool sidecar"
+other = "Save the metadata of a file as a separate metadata file"
+
+["exiftool.command.create"]
+description = "Summary of exiftool create"
+other = "Make a new metadata file from tags alone"
+
+["exiftool.command.rename"]
+description = "Summary of exiftool rename"
+other = "Copy a file under a name made from its date"
+
+["exiftool.command.database"]
+description = "Summary of exiftool database"
+other = "Save the details of every tag, or the known places"
+
+["exiftool.command.restore"]
+description = "Summary of exiftool restore"
+other = "Save the original that ExifTool kept beside an edited file"
+
+["exiftool.arg.input"]
+description = "Summary of the argument input"
+other = "Path of the local file to read"
+
+["exiftool.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Paths of the local files to read, or folders with --recurse"
+
+["exiftool.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the new or replaced file"
+
+["exiftool.arg.sidecar_output"]
+description = "Summary of the argument sidecar_output"
+other = "Path of the new metadata file, whose extension is xmp, exif, exv, mie, icc, icm, or vrd"
+
+["exiftool.arg.template"]
+description = "Summary of the argument template"
+other = "Text with tag names after a dollar sign, such as '$FileName $DateTimeOriginal'"
+
+["exiftool.arg.left"]
+description = "Summary of the argument left"
+other = "Path of the first file"
+
+["exiftool.arg.right"]
+description = "Summary of the argument right"
+other = "Path of the second file"
+
+["exiftool.arg.tag_one"]
+description = "Summary of the argument tag_one"
+other = "Name of one tag, such as ThumbnailImage or IFD0:Artist"
+
+["exiftool.arg.source"]
+description = "Summary of the argument source"
+other = "Path of the file to take the tags from"
+
+["exiftool.arg.track"]
+description = "Summary of the argument track"
+other = "Path of the GPS track, such as a GPX, KML, or NMEA file"
+
+["exiftool.arg.table"]
+description = "Summary of the argument table"
+other = "Path of the JSON or CSV table, as exiftool export writes it"
+
+["exiftool.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder of the new file"
+
+["exiftool.flag.tag"]
+description = "Summary of the flag text tag"
+other = "Tag to select, such as Artist or EXIF:All. Repeat it for more tags"
+
+["exiftool.flag.numeric"]
+description = "Summary of the flag text numeric"
+other = "Give raw values, such as decimal coordinates, instead of readable text"
+
+["exiftool.flag.recurse"]
+description = "Summary of the flag text recurse"
+other = "Read each supported file under a folder"
+
+["exiftool.flag.extension"]
+description = "Summary of the flag text extension"
+other = "With --recurse, read only the files with this extension"
+
+["exiftool.flag.embedded"]
+description = "Summary of the flag text embedded"
+other = "Also read the documents and timed data inside the file"
+
+["exiftool.flag.date_format"]
+description = "Summary of the flag text date_format"
+other = "Format of each date, such as %Y-%m-%d"
+
+["exiftool.flag.export_format"]
+description = "Summary of the flag text export_format"
+other = "Format of the report"
+
+["exiftool.flag.dump_format"]
+description = "Summary of the flag text dump_format"
+other = "Web page or plain text"
+
+["exiftool.flag.output"]
+description = "Summary of the flag text output"
+other = "Path of the new or replaced report"
+
+["exiftool.flag.assign"]
+description = "Summary of the flag text assign"
+other = "TAG=VALUE to write, or TAG= to delete the tag"
+
+["exiftool.flag.add"]
+description = "Summary of the flag text add"
+other = "TAG=VALUE to add to a list, or an amount to add to a number"
+
+["exiftool.flag.remove"]
+description = "Summary of the flag text remove"
+other = "TAG=VALUE to remove from a list"
+
+["exiftool.flag.from_file"]
+description = "Summary of the flag text from_file"
+other = "TAG=PATH to write the content of a file, such as a thumbnail"
+
+["exiftool.flag.group_remove"]
+description = "Summary of the flag text group_remove"
+other = "Remove only this group, such as GPS or XMP"
+
+["exiftool.flag.keep"]
+description = "Summary of the flag text keep"
+other = "Tag to keep, such as Copyright"
+
+["exiftool.flag.everything"]
+description = "Summary of the flag text everything"
+other = "Also remove the orientation and the color profile"
+
+["exiftool.flag.by"]
+description = "Summary of the flag text by"
+other = "Amount as [-][Y:M:D ]H:M:S, such as '-1:30:0' or '0:0:1 0:0:0'"
+
+["exiftool.flag.shift_tag"]
+description = "Summary of the flag text shift_tag"
+other = "Date tag to move, instead of the three dates of a photo"
+
+["exiftool.flag.utc_offset"]
+description = "Summary of the flag text utc_offset"
+other = "Time zone of the photo, such as -05:00 or Z, instead of the zone of this machine"
+
+["exiftool.flag.sync"]
+description = "Summary of the flag text sync"
+other = "Correction to add to the time of the photo, such as '+1:20'"
+
+["exiftool.flag.import_format"]
+description = "Summary of the flag text import_format"
+other = "Format of the table"
+
+["exiftool.flag.list_kind"]
+description = "Summary of the flag text list_kind"
+other = "Kind of names to list"
+
+["exiftool.flag.list_group"]
+description = "Summary of the flag text list_group"
+other = "With tags or writable-tags, only this group"
+
+["exiftool.flag.family"]
+description = "Summary of the flag text family"
+other = "With groups, the family of groups from 0 to 8"
+
+["exiftool.flag.database_kind"]
+description = "Summary of the flag text database_kind"
+other = "Details of each tag as XML, or known places as CSV"
+
+["exiftool.flag.rename_tag"]
+description = "Summary of the flag text rename_tag"
+other = "Date tag that gives the name"
+
+["exiftool.flag.name_format"]
+description = "Summary of the flag text name_format"
+other = "Name without extension, with date codes"
+
+["exiftool.flag.force"]
+description = "Summary of the flag text force"
+other = "Replace an existing output file without asking"
+
+["exiftool.error.file_not_found"]
+description = "Error for the reason file_not_found"
+other = "File not found: {{.Value}}."
+
+["exiftool.hint.file_not_found"]
+description = "Hint for the reason file_not_found"
+other = "Check the path and pass an existing regular file."
+
+["exiftool.error.permission_denied"]
+description = "Error for the reason permission_denied"
+other = "Permission denied for {{.Value}}."
+
+["exiftool.hint.permission_denied"]
+description = "Hint for the reason permission_denied"
+other = "Check the permissions of the file and of its folder."
+
+["exiftool.error.invalid_file"]
+description = "Error for the reason invalid_file"
+other = "ExifTool cannot read {{.Value}}, because it is empty, damaged, or of an unknown type."
+
+["exiftool.hint.invalid_file"]
+description = "Hint for the reason invalid_file"
+other = "Pass a complete file of a supported type. With --recurse, limit the files with --extension."
+
+["exiftool.error.unsupported_format"]
+description = "Error for the reason unsupported_format"
+other = "ExifTool cannot write the format of {{.Value}}."
+
+["exiftool.hint.unsupported_format"]
+description = "Hint for the reason unsupported_format"
+other = "List the formats with ncly exiftool list --kind writable-extensions, or save the tags with ncly exiftool sidecar."
+
+["exiftool.error.pdf_strip"]
+description = "Error for the reason pdf_strip"
+other = "ExifTool cannot remove metadata from the PDF {{.Value}} for good, because the old data stays in the file."
+
+["exiftool.hint.pdf_strip"]
+description = "Hint for the reason pdf_strip"
+other = "Use a tool that rewrites the PDF, such as qpdf."
+
+["exiftool.error.tag_invalid"]
+description = "Error for the reason tag_invalid"
+other = "ExifTool cannot use this tag or value: {{.Value}}."
+
+["exiftool.hint.tag_invalid"]
+description = "Hint for the reason tag_invalid"
+other = "Check the name with ncly exiftool list --kind writable-tags, and the value with ncly exiftool read."
+
+["exiftool.error.tag_ambiguous"]
+description = "Error for the reason tag_ambiguous"
+other = "More than one group holds the tag {{.Value}}."
+
+["exiftool.hint.tag_ambiguous"]
+description = "Hint for the reason tag_ambiguous"
+other = "Name one group, such as IFD0:Artist. Find it with ncly exiftool read --tag."
+
+["exiftool.error.tag_not_found"]
+description = "Error for the reason tag_not_found"
+other = "No file holds a value for {{.Value}}."
+
+["exiftool.hint.tag_not_found"]
+description = "Hint for the reason tag_not_found"
+other = "See the tags of the file with ncly exiftool read."
+
+["exiftool.error.no_change"]
+description = "Error for the reason no_change"
+other = "Nothing to change in {{.Value}}, so no file was written."
+
+["exiftool.hint.no_change"]
+description = "Hint for the reason no_change"
+other = "Check that the file holds the tags to change, with ncly exiftool read."
+
+["exiftool.error.track_invalid"]
+description = "Error for the reason track_invalid"
+other = "The GPS track gives no position for the time of {{.Value}}."
+
+["exiftool.hint.track_invalid"]
+description = "Hint for the reason track_invalid"
+other = "Check the track, and set --utc-offset to the time zone of the photo."
+
+["exiftool.error.import_invalid"]
+description = "Error for the reason import_invalid"
+other = "The table {{.Value}} has no usable row for this file."
+
+["exiftool.hint.import_invalid"]
+description = "Hint for the reason import_invalid"
+other = "Give a table with a SourceFile column that names the file as you pass it, or an asterisk."
+
+["exiftool.error.output_conflict"]
+description = "Error for the reason output_conflict"
+other = "The output {{.Value}} changed during the run."
+
+["exiftool.hint.output_conflict"]
+description = "Hint for the reason output_conflict"
+other = "Inspect the file, and try again when no other program writes it."
+
+["exiftool.error.runtime"]
+description = "Error for the reason runtime"
+other = "ExifTool did not complete the work on {{.Value}}."
+
+["exiftool.hint.runtime"]
+description = "Hint for the reason runtime"
+other = "Check the input, the output folder, and the free disk space."
+
+["exiftool.error.input"]
+description = "Error for the reason input"
+other = "Not a regular file: {{.Value}}."
+
+["exiftool.hint.input"]
+description = "Hint for the reason input"
+other = "Pass a regular file. To read a folder, use --recurse with a command that has it."
+
+["exiftool.error.output"]
+description = "Error for the reason output"
+other = "Unusable output path: {{.Value}}."
+
+["exiftool.hint.output"]
+description = "Hint for the reason output"
+other = "Pass a path in an existing folder that differs from each input."
+
+["exiftool.error.same_file"]
+description = "Error for the reason same_file"
+other = "Both paths name the same file: {{.Value}}."
+
+["exiftool.hint.same_file"]
+description = "Hint for the reason same_file"
+other = "Pass two different files."
+
+["exiftool.error.extension"]
+description = "Error for the reason extension"
+other = "Unusable extension filter: {{.Value}}."
+
+["exiftool.hint.extension"]
+description = "Hint for the reason extension"
+other = "Use --recurse with an extension such as jpg."
+
+["exiftool.error.template"]
+description = "Error for the reason template"
+other = "Unusable template: {{.Value}}."
+
+["exiftool.hint.template"]
+description = "Hint for the reason template"
+other = "Write text with tags such as $DateTimeOriginal. Code inside braces is refused."
+
+["exiftool.error.kind"]
+description = "Error for the reason kind"
+other = "Unknown kind: {{.Value}}."
+
+["exiftool.hint.kind"]
+description = "Hint for the reason kind"
+other = "Choose a value that --help lists."
+
+["exiftool.error.group"]
+description = "Error for the reason group"
+other = "Unusable group: {{.Value}}."
+
+["exiftool.hint.group"]
+description = "Hint for the reason group"
+other = "Give one group name, such as XMP. When listing, use it only with tags or writable-tags."
+
+["exiftool.error.family"]
+description = "Error for the reason family"
+other = "Unusable group family: {{.Value}}."
+
+["exiftool.hint.family"]
+description = "Hint for the reason family"
+other = "Use a number from 0 to 8 with --kind groups."
+
+["exiftool.error.format"]
+description = "Error for the reason format"
+other = "Unknown format: {{.Value}}."
+
+["exiftool.hint.format"]
+description = "Hint for the reason format"
+other = "Choose a value that --help lists."
+
+["exiftool.error.assignment"]
+description = "Error for the reason assignment"
+other = "Not a TAG=VALUE pair: {{.Value}}."
+
+["exiftool.hint.assignment"]
+description = "Hint for the reason assignment"
+other = "Write the tag, an equal sign, and the value, such as Artist=Ada."
+
+["exiftool.error.no_assignment"]
+description = "Error for the reason no_assignment"
+other = "Nothing to write to {{.Value}}."
+
+["exiftool.hint.no_assignment"]
+description = "Hint for the reason no_assignment"
+other = "Give at least one TAG=VALUE pair, such as --assign Artist=Ada."
+
+["exiftool.error.shift"]
+description = "Error for the reason shift"
+other = "Unusable time shift: {{.Value}}."
+
+["exiftool.hint.shift"]
+description = "Hint for the reason shift"
+other = "Write hours, minutes, and seconds, such as 1:30:0, or add days first, such as '0:0:1 0:0:0'."
+
+["exiftool.error.sync"]
+description = "Error for the reason sync"
+other = "Unusable time correction: {{.Value}}."
+
+["exiftool.hint.sync"]
+description = "Hint for the reason sync"
+other = "Write minutes and seconds, such as +1:20."
+
+["exiftool.error.offset"]
+description = "Error for the reason offset"
+other = "Unusable time zone: {{.Value}}."
+
+["exiftool.hint.offset"]
+description = "Hint for the reason offset"
+other = "Write Z or a signed offset, such as -05:00."
+
+["exiftool.error.output_extension"]
+description = "Error for the reason output_extension"
+other = "The extension of {{.Value}} differs from the extension of the input."
+
+["exiftool.hint.output_extension"]
+description = "Hint for the reason output_extension"
+other = "Use the extension of the input, because this command keeps the format."
+
+["exiftool.error.sidecar"]
+description = "Error for the reason sidecar"
+other = "Unusable metadata file name: {{.Value}}."
+
+["exiftool.hint.sidecar"]
+description = "Hint for the reason sidecar"
+other = "Use the extension xmp, exif, exv, mie, icc, icm, or vrd."
+
+["exiftool.error.name_format"]
+description = "Error for the reason name_format"
+other = "Unusable name format: {{.Value}}."
+
+["exiftool.hint.name_format"]
+description = "Hint for the reason name_format"
+other = "Use date codes such as %Y%m%d, without a slash or a leading dot."
+
+["exiftool.text.file"]
+description = "Heading above the tags of one file"
+one = "{{.Path}} ({{.Count}} tag)"
+other = "{{.Path}} ({{.Count}} tags)"
+
+["exiftool.text.differences"]
+description = "Heading above the differences of two files"
+one = "{{.Count}} difference"
+other = "{{.Count}} differences"
+
+["exiftool.text.planned"]
+description = "Human output of a dry run"
+other = "Planned output: {{.Path}}"
+
+["exiftool.text.saved"]
+description = "Human output after a file is saved"
+other = "Saved {{.Path}} ({{.Size}})."
+
+["exiftool.pending.result"]
+description = "Dry-run check that only a run can make"
+other = "ExifTool accepts the tags and values, and the result passes its checks."

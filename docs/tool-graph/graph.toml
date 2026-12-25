@@ -279,11 +279,17 @@ command = "sudo pacman -S libvips"
 kind = "cli"
 collections = ["image", "photo", "video", "pdf"]
 evidence = "brew 144,844 (#139)"
-status = "candidate"
+status = "distilled"
+provider = "exiftool"
+access = "open"
 
 [tool.exiftool.install.macos]
 with = "brew"
 command = "brew install exiftool"
+
+[tool.exiftool.install.linux]
+with = "pacman"
+command = "sudo pacman -S perl-image-exiftool"
 
 [tool.libheif]
 kind = "cli"
