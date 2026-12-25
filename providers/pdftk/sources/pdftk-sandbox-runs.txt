@@ -1,0 +1,57 @@
+# Runs of pdftk 3.3.3 with OpenJDK 27 in bubblewrap, with the mounts of the live runner. Stack frames are removed.
+
+$ sandbox without /etc: pdftk a.pdf output z.pdf
+exit 0
+
+$ sandbox without /etc: pdftk a.pdf b.pdf cat output z.pdf
+Unhandled Java Exception in create_output():
+java.lang.InternalError: Error loading java.security file
+Caused by: java.nio.file.NoSuchFileException: /usr/lib/jvm/java-27-openjdk/conf/security/java.security
+	... 20 more
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2
+
+$ sandbox without /etc: pdftk a.pdf b.pdf shuffle output z.pdf
+Unhandled Java Exception in create_output():
+java.lang.InternalError: Error loading java.security file
+Caused by: java.nio.file.NoSuchFileException: /usr/lib/jvm/java-27-openjdk/conf/security/java.security
+	... 20 more
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2
+
+$ sandbox without /etc: pdftk a.pdf burst output t2/p%d.pdf
+Unhandled Java Exception in create_output():
+java.lang.InternalError: Error loading java.security file
+Caused by: java.nio.file.NoSuchFileException: /usr/lib/jvm/java-27-openjdk/conf/security/java.security
+	... 20 more
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2
+
+$ sandbox without /etc: pdftk a.pdf output z.pdf encrypt_aes128
+Unhandled Java Exception in create_output():
+java.lang.InternalError: Error loading java.security file
+Caused by: java.nio.file.NoSuchFileException: /usr/lib/jvm/java-27-openjdk/conf/security/java.security
+	... 18 more
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2
+
+$ sandbox without /etc: pdftk enc.pdf input_pw own output z.pdf
+Warning: Using a password on the command line interface can be insecure.
+Use the keyword PROMPT to supply a password via standard input instead.
+Error: Unexpected Exception in open_reader()
+Unhandled Java Exception in main():
+java.lang.InternalError: Error loading java.security file
+Caused by: java.nio.file.NoSuchFileException: /usr/lib/jvm/java-27-openjdk/conf/security/java.security
+	... 24 more
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2

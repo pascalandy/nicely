@@ -1,0 +1,789 @@
+format_version = 1
+contract_version = 1
+domain = "pdftk"
+
+[programs.pdftk]
+version = "3.3.3"
+install = { brew = ["brew", "install", "pdftk-java"], pacman = ["sudo", "pacman", "-S", "pdftk"] }
+
+[[errors]]
+code = "PDFTK_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "PDFTK_PASSWORD_REQUIRED"
+exit = 2
+
+[[errors]]
+code = "PDFTK_PASSWORD_WRONG"
+exit = 2
+
+[[errors]]
+code = "PDFTK_NO_FORM"
+exit = 2
+
+[[errors]]
+code = "PDFTK_DATA_INVALID"
+exit = 2
+
+[[errors]]
+code = "PDFTK_ATTACHMENT_CONFLICT"
+exit = 2
+
+[[errors]]
+code = "PDFTK_OUTPUT_EXISTS"
+exit = 2
+
+[[errors]]
+code = "PDFTK_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "pdftk"
+summary = "pdftk.summary"
+
+[[commands]]
+path = "pdftk rewrite"
+summary = "pdftk.rewrite"
+examples = [
+  "ncly pdftk rewrite broken.pdf fixed.pdf --dry-run",
+  "ncly pdftk rewrite form.pdf flat.pdf --flatten",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flag_groups = [{ flags = ["compress", "uncompress"], max = 1 }, { flags = ["flatten", "need-appearances"], max = 1 }]
+flags = [
+  { name = "compress", summary = "pdftk.flag.compress" },
+  { name = "uncompress", summary = "pdftk.flag.uncompress" },
+  { name = "flatten", summary = "pdftk.flag.flatten" },
+  { name = "need-appearances", summary = "pdftk.flag.need-appearances" },
+  { name = "drop-xfa", summary = "pdftk.flag.drop-xfa" },
+  { name = "drop-xmp", summary = "pdftk.flag.drop-xmp" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "compressed_streams", "fields", "xfa", "xmp", "need_appearances"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+compressed_streams = { type = "integer", minimum = 0 }
+fields = { type = "integer", minimum = 0 }
+xfa = { type = "boolean" }
+xmp = { type = "boolean" }
+need_appearances = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "compressed_streams", "fields", "xfa", "xmp", "need_appearances"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+compressed_streams = { type = "integer", minimum = 0 }
+fields = { type = "integer", minimum = 0 }
+xfa = { type = "boolean" }
+xmp = { type = "boolean" }
+need_appearances = { type = "boolean" }
+
+[[commands]]
+path = "pdftk cat"
+summary = "pdftk.cat"
+examples = [
+  "ncly pdftk cat all.pdf one.pdf two.pdf --dry-run",
+  "ncly pdftk cat part.pdf book.pdf --range 1-12 --range 14-end",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "pdftk.arg.inputs" },
+]
+flags = [
+  { name = "range", value = "range", variadic = true, summary = "pdftk.flag.range" },
+  { name = "keep-id", value = "input", values = ["first", "final"], summary = "pdftk.flag.keep-id" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "inputs"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+inputs = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "inputs"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+inputs = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk shuffle"
+summary = "pdftk.shuffle"
+examples = [
+  "ncly pdftk shuffle scan.pdf odd.pdf even.pdf --range A --range Bend-1 --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "pdftk.arg.inputs" },
+]
+flags = [
+  { name = "range", value = "range", variadic = true, summary = "pdftk.flag.range" },
+  { name = "keep-id", value = "input", values = ["first", "final"], summary = "pdftk.flag.keep-id" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "inputs"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+inputs = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "inputs"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+inputs = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk rotate"
+summary = "pdftk.rotate"
+examples = [
+  "ncly pdftk rotate scan.pdf turned.pdf 1-endeast --dry-run",
+  "ncly pdftk rotate scan.pdf turned.pdf 2left 5down",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+  { name = "range", required = true, variadic = true, summary = "pdftk.arg.ranges" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "rotated_pages"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+rotated_pages = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "rotated_pages"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+rotated_pages = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk background"
+summary = "pdftk.background"
+examples = [
+  "ncly pdftk background letter.pdf paper.pdf final.pdf --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "layer", required = true, summary = "pdftk.arg.layer" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flags = [
+  { name = "each-page", summary = "pdftk.flag.each-page" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "layer_pages"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+layer_pages = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "layer_pages"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+layer_pages = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk stamp"
+summary = "pdftk.stamp"
+examples = [
+  "ncly pdftk stamp contract.pdf seal.pdf stamped.pdf --dry-run",
+  "ncly pdftk stamp text.pdf notes.pdf final.pdf --each-page",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "layer", required = true, summary = "pdftk.arg.layer" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flags = [
+  { name = "each-page", summary = "pdftk.flag.each-page" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "layer_pages"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+layer_pages = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "layer_pages"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+layer_pages = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk encrypt"
+summary = "pdftk.encrypt"
+examples = [
+  "ncly pdftk encrypt plan.pdf locked.pdf --owner-password-file owner.txt --dry-run",
+  "ncly pdftk encrypt plan.pdf locked.pdf --owner-password-file owner.txt --user-password-file user.txt --allow Printing",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flags = [
+  { name = "owner-password-file", value = "path", required = true, summary = "pdftk.flag.owner-password-file" },
+  { name = "user-password-file", value = "path", summary = "pdftk.flag.user-password-file" },
+  { name = "strength", value = "algorithm", values = ["aes128", "128bit", "40bit"], default = "aes128", summary = "pdftk.flag.strength" },
+  { name = "allow", value = "permission", variadic = true, values = ["Printing", "DegradedPrinting", "ModifyContents", "Assembly", "CopyContents", "ScreenReaders", "ModifyAnnotations", "FillIn", "AllFeatures"], summary = "pdftk.flag.allow" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "revision", "permissions"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+revision = { type = "integer", minimum = 0 }
+permissions = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "revision", "permissions"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+revision = { type = "integer", minimum = 0 }
+permissions = { type = "integer" }
+
+[[commands]]
+path = "pdftk decrypt"
+summary = "pdftk.decrypt"
+examples = [
+  "ncly pdftk decrypt locked.pdf open.pdf --password-file password.txt --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flags = [
+  { name = "password-file", value = "path", required = true, summary = "pdftk.flag.password-file" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+
+[[commands]]
+path = "pdftk fill-form"
+summary = "pdftk.fill-form"
+examples = [
+  "ncly pdftk fill-form form.pdf values.fdf filled.pdf --dry-run",
+  "ncly pdftk fill-form form.pdf values.fdf final.pdf --flatten",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "data", required = true, summary = "pdftk.arg.data" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flag_groups = [{ flags = ["flatten", "need-appearances"], max = 1 }]
+flags = [
+  { name = "flatten", summary = "pdftk.flag.flatten" },
+  { name = "need-appearances", summary = "pdftk.flag.need-appearances" },
+  { name = "drop-xfa", summary = "pdftk.flag.drop-xfa" },
+  { name = "replacement-font", value = "font", summary = "pdftk.flag.replacement-font" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "fields", "changed_fields", "embedded_fonts", "xfa", "need_appearances"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+fields = { type = "integer", minimum = 0 }
+changed_fields = { type = "integer", minimum = 0 }
+embedded_fonts = { type = "integer", minimum = 0 }
+xfa = { type = "boolean" }
+need_appearances = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "fields", "changed_fields", "embedded_fonts", "xfa", "need_appearances"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+fields = { type = "integer", minimum = 0 }
+changed_fields = { type = "integer", minimum = 0 }
+embedded_fonts = { type = "integer", minimum = 0 }
+xfa = { type = "boolean" }
+need_appearances = { type = "boolean" }
+
+[[commands]]
+path = "pdftk generate-fdf"
+summary = "pdftk.generate-fdf"
+examples = [
+  "ncly pdftk generate-fdf form.pdf values.fdf --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.fdf" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "fields"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+fields = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "fields"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+fields = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk export-info"
+summary = "pdftk.export-info"
+examples = [
+  "ncly pdftk export-info book.pdf book.txt --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.report" },
+]
+flags = [
+  { name = "entities", summary = "pdftk.flag.entities" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "bookmark_count"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+bookmark_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "bookmark_count"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+bookmark_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk update-info"
+summary = "pdftk.update-info"
+examples = [
+  "ncly pdftk update-info book.pdf book.txt new.pdf --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "info", required = true, summary = "pdftk.arg.info" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+]
+flags = [
+  { name = "entities", summary = "pdftk.flag.entities" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "changed_parts"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+changed_parts = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "changed_parts"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+changed_parts = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk attach"
+summary = "pdftk.attach"
+examples = [
+  "ncly pdftk attach report.pdf full.pdf table.csv notes.txt --dry-run",
+  "ncly pdftk attach paper.pdf full.pdf paper.tex --relation Source",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "output", required = true, summary = "pdftk.arg.output" },
+  { name = "file", required = true, variadic = true, summary = "pdftk.arg.files" },
+]
+flag_groups = [{ flags = ["page", "relation"], max = 1 }]
+flags = [
+  { name = "page", value = "page", summary = "pdftk.flag.page" },
+  { name = "relation", value = "relation", values = ["Source", "Data", "Alternative", "Supplement", "Unspecified"], summary = "pdftk.flag.relation" },
+  { name = "force", shorthand = "f", summary = "pdftk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "restricted_input", "attachments"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+attachments = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "restricted_input", "attachments"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+attachments = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk burst"
+summary = "pdftk.burst"
+examples = [
+  "ncly pdftk burst book.pdf pages --dry-run",
+  "ncly pdftk burst book.pdf pages --pattern page_%03d.pdf",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "folder", required = true, summary = "pdftk.arg.folder" },
+]
+flags = [
+  { name = "pattern", value = "name", default = "pg_%04d.pdf", summary = "pdftk.flag.pattern" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "folder", "files", "count", "pages", "restricted_input"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "folder", "files", "count", "pages", "restricted_input"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+
+[[commands]]
+path = "pdftk unpack"
+summary = "pdftk.unpack"
+examples = [
+  "ncly pdftk unpack report.pdf files --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+  { name = "folder", required = true, summary = "pdftk.arg.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "folder", "files", "count", "pages", "restricted_input", "lost_files"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+lost_files = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "folder", "files", "count", "pages", "restricted_input", "lost_files"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+restricted_input = { type = "boolean" }
+lost_files = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdftk info"
+summary = "pdftk.info"
+examples = [
+  "ncly pdftk info book.pdf",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["pages", "page_sizes", "info", "info_count", "bookmarks", "bookmark_count", "labels", "ids", "restricted_input"]
+
+[commands.result.schema.properties]
+pages = { type = "integer", minimum = 1 }
+page_sizes = { type = "array", items = { type = "object", required = ["page", "rotation", "width", "height"], properties = { page = { type = "integer" }, rotation = { type = "integer" }, width = { type = "number" }, height = { type = "number" } } } }
+info = { type = "array", items = { type = "object", required = ["key", "value"], properties = { key = { type = "string" }, value = { type = "string" } } } }
+info_count = { type = "integer", minimum = 0 }
+bookmarks = { type = "array", items = { type = "object", required = ["title", "level", "page"], properties = { title = { type = "string" }, level = { type = "integer" }, page = { type = "integer" } } } }
+bookmark_count = { type = "integer", minimum = 0 }
+labels = { type = "array", items = { type = "object", required = ["page", "start", "prefix", "style"], properties = { page = { type = "integer" }, start = { type = "integer" }, prefix = { type = "string" }, style = { type = "string" } } } }
+ids = { type = "array", items = { type = "string" } }
+restricted_input = { type = "boolean" }
+
+[[commands]]
+path = "pdftk fields"
+summary = "pdftk.fields"
+examples = [
+  "ncly pdftk fields form.pdf",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["fields", "count", "filled", "restricted_input"]
+
+[commands.result.schema.properties]
+fields = { type = "array", items = { type = "object", required = ["name", "type", "value", "label", "flags", "max_length", "options"], properties = { name = { type = "string" }, type = { type = "string" }, value = { type = "string" }, label = { type = "string" }, flags = { type = "integer" }, max_length = { type = "integer" }, options = { type = "array", items = { type = "string" } } } } }
+count = { type = "integer", minimum = 0 }
+filled = { type = "integer", minimum = 0 }
+restricted_input = { type = "boolean" }
+
+[[commands]]
+path = "pdftk annotations"
+summary = "pdftk.annotations"
+examples = [
+  "ncly pdftk annotations book.pdf",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdftk"] }
+args = [
+  { name = "input", required = true, summary = "pdftk.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["annotations", "count", "links", "restricted_input"]
+
+[commands.result.schema.properties]
+annotations = { type = "array", items = { type = "object", required = ["page", "type", "rect", "action", "uri"], properties = { page = { type = "integer" }, type = { type = "string" }, rect = { type = "array", items = { type = "number" } }, action = { type = "string" }, uri = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+restricted_input = { type = "boolean" }

@@ -1,0 +1,373 @@
+# English catalog for ncly pdftk.
+
+["pdftk.summary"]
+description = "Summary of the pdftk provider"
+other = "Join, split, turn, stamp, protect, and fill PDF files with pdftk"
+
+["pdftk.rewrite"]
+description = "Summary of pdftk rewrite"
+other = "Copy a PDF through pdftk to repair, compress, or flatten it"
+
+["pdftk.cat"]
+description = "Summary of pdftk cat"
+other = "Join PDF files, or take, reorder, and turn their pages"
+
+["pdftk.shuffle"]
+description = "Summary of pdftk shuffle"
+other = "Take one page from each range in turn, to join two scanned sides"
+
+["pdftk.rotate"]
+description = "Summary of pdftk rotate"
+other = "Turn some pages of a PDF, and keep the others"
+
+["pdftk.background"]
+description = "Summary of pdftk background"
+other = "Put a page behind the pages of a PDF, such as a watermark"
+
+["pdftk.stamp"]
+description = "Summary of pdftk stamp"
+other = "Put a page on top of the pages of a PDF, such as a seal"
+
+["pdftk.encrypt"]
+description = "Summary of pdftk encrypt"
+other = "Protect a PDF with passwords and permissions"
+
+["pdftk.decrypt"]
+description = "Summary of pdftk decrypt"
+other = "Save a PDF without its password"
+
+["pdftk.fill-form"]
+description = "Summary of pdftk fill-form"
+other = "Fill the form of a PDF from an FDF or XFDF file"
+
+["pdftk.generate-fdf"]
+description = "Summary of pdftk generate-fdf"
+other = "Save the values of a form as an FDF file to edit"
+
+["pdftk.export-info"]
+description = "Summary of pdftk export-info"
+other = "Save the metadata, bookmarks, and page data of a PDF as a text report to edit"
+
+["pdftk.update-info"]
+description = "Summary of pdftk update-info"
+other = "Change the metadata, bookmarks, page labels, or page boxes of a PDF from a report"
+
+["pdftk.attach"]
+description = "Summary of pdftk attach"
+other = "Attach files to a PDF or to one of its pages"
+
+["pdftk.burst"]
+description = "Summary of pdftk burst"
+other = "Save each page of a PDF as its own file"
+
+["pdftk.unpack"]
+description = "Summary of pdftk unpack"
+other = "Save the attachments of a PDF in a folder"
+
+["pdftk.info"]
+description = "Summary of pdftk info"
+other = "Show the pages, metadata, and bookmarks of a PDF"
+
+["pdftk.fields"]
+description = "Summary of pdftk fields"
+other = "List the form fields of a PDF with their values"
+
+["pdftk.annotations"]
+description = "Summary of pdftk annotations"
+other = "List the annotations and links of a PDF"
+
+["pdftk.arg.input"]
+description = "Summary of an argument: input"
+other = "PDF file"
+
+["pdftk.arg.output"]
+description = "Summary of an argument: output"
+other = "PDF file to write"
+
+["pdftk.arg.report"]
+description = "Summary of an argument: report"
+other = "Text file to write"
+
+["pdftk.arg.fdf"]
+description = "Summary of an argument: fdf"
+other = "FDF file to write"
+
+["pdftk.arg.inputs"]
+description = "Summary of an argument: inputs"
+other = "PDF files, named A, B, C, and so on in --range"
+
+["pdftk.arg.layer"]
+description = "Summary of an argument: layer"
+other = "PDF file with the layer"
+
+["pdftk.arg.data"]
+description = "Summary of an argument: data"
+other = "FDF or XFDF file with the values"
+
+["pdftk.arg.info"]
+description = "Summary of an argument: info"
+other = "Report file with the changes, in the form of export-info"
+
+["pdftk.arg.ranges"]
+description = "Summary of an argument: ranges"
+other = "Pages with their rotation, such as 1-endeast, 2left, or 1-10evendown"
+
+["pdftk.arg.files"]
+description = "Summary of an argument: files"
+other = "Files to attach"
+
+["pdftk.arg.folder"]
+description = "Summary of an argument: folder"
+other = "Existing folder for the files"
+
+["pdftk.flag.compress"]
+description = "Summary of --compress"
+other = "Compress the page streams"
+
+["pdftk.flag.uncompress"]
+description = "Summary of --uncompress"
+other = "Write the page streams in the clear, to edit them in a text editor"
+
+["pdftk.flag.flatten"]
+description = "Summary of --flatten"
+other = "Turn the form fields into page content, which nobody can fill again"
+
+["pdftk.flag.need-appearances"]
+description = "Summary of --need-appearances"
+other = "Ask the PDF viewer to draw the fields again, for text outside ASCII"
+
+["pdftk.flag.drop-xfa"]
+description = "Summary of --drop-xfa"
+other = "Remove the XFA form data, which can hide filled values in Acrobat"
+
+["pdftk.flag.drop-xmp"]
+description = "Summary of --drop-xmp"
+other = "Remove the XMP metadata of the document"
+
+["pdftk.flag.range"]
+description = "Summary of --range"
+other = "Pages to take, such as A1-3, Bend-1, A2east, or 1-end~5. A is the first input. Repeat it for more ranges"
+
+["pdftk.flag.keep-id"]
+description = "Summary of --keep-id"
+other = "Keep the document ID of the first or the final input"
+
+["pdftk.flag.each-page"]
+description = "Summary of --each-page"
+other = "Pair the pages of both files, and repeat the last page of the layer. Without it, the first page goes on every page"
+
+["pdftk.flag.owner-password-file"]
+description = "Summary of --owner-password-file"
+other = "File whose first line is the password to change the document, up to 32 ASCII characters"
+
+["pdftk.flag.user-password-file"]
+description = "Summary of --user-password-file"
+other = "File whose first line is the password to open the document"
+
+["pdftk.flag.password-file"]
+description = "Summary of --password-file"
+other = "File whose first line is the owner or user password"
+
+["pdftk.flag.strength"]
+description = "Summary of --strength"
+other = "Encryption. The two RC4 ones are weak"
+
+["pdftk.flag.allow"]
+description = "Summary of --allow"
+other = "Permit an action without the owner password. Without it, everything is denied"
+
+["pdftk.flag.replacement-font"]
+description = "Summary of --replacement-font"
+other = "TrueType font for the field text, as a file or a family name"
+
+["pdftk.flag.entities"]
+description = "Summary of --entities"
+other = "Use XML entities for characters outside ASCII, instead of UTF-8"
+
+["pdftk.flag.page"]
+description = "Summary of --page"
+other = "Attach to this page number, or to end, instead of the document"
+
+["pdftk.flag.relation"]
+description = "Summary of --relation"
+other = "How the files relate to the document"
+
+["pdftk.flag.pattern"]
+description = "Summary of --pattern"
+other = "Name of each file, with one %d or %03d for the page number"
+
+["pdftk.flag.force"]
+description = "Summary of --force"
+other = "Replace the output without a question"
+
+["pdftk.error.PDFTK_INPUT_INVALID"]
+description = "Message of PDFTK_INPUT_INVALID. Path is a quoted file"
+other = "pdftk cannot read {{.Path}} as a PDF"
+
+["pdftk.hint.PDFTK_INPUT_INVALID"]
+description = "Hint of PDFTK_INPUT_INVALID"
+other = "Give a complete PDF file. pdftk repairs only a file that still has its trailer"
+
+["pdftk.error.PDFTK_PASSWORD_REQUIRED"]
+description = "Message of PDFTK_PASSWORD_REQUIRED. Path is a quoted file"
+other = "{{.Path}} needs a password"
+
+["pdftk.hint.PDFTK_PASSWORD_REQUIRED"]
+description = "Hint of PDFTK_PASSWORD_REQUIRED"
+other = "Save an open copy with ncly pdftk decrypt, then use that copy"
+
+["pdftk.error.PDFTK_PASSWORD_WRONG"]
+description = "Message of PDFTK_PASSWORD_WRONG. Path is a quoted file"
+other = "The password does not open {{.Path}}"
+
+["pdftk.hint.PDFTK_PASSWORD_WRONG"]
+description = "Hint of PDFTK_PASSWORD_WRONG"
+other = "Put the owner or user password on the first line of the password file"
+
+["pdftk.error.PDFTK_NO_FORM"]
+description = "Message of PDFTK_NO_FORM. Path is a quoted file"
+other = "{{.Path}} has no form fields"
+
+["pdftk.hint.PDFTK_NO_FORM"]
+description = "Hint of PDFTK_NO_FORM"
+other = "Give a PDF with a form. ncly pdftk fields lists the fields of a file"
+
+["pdftk.error.PDFTK_DATA_INVALID"]
+description = "Message of PDFTK_DATA_INVALID. Path is a quoted file"
+other = "pdftk cannot use all of the data in {{.Path}}"
+
+["pdftk.hint.PDFTK_DATA_INVALID"]
+description = "Hint of PDFTK_DATA_INVALID"
+other = "For a form, give an FDF or XFDF file. For update-info, complete each record, and keep its pages inside the document"
+
+["pdftk.error.PDFTK_ATTACHMENT_CONFLICT"]
+description = "Message of PDFTK_ATTACHMENT_CONFLICT. Path is a quoted file"
+other = "Another attachment has the name of {{.Path}}"
+
+["pdftk.hint.PDFTK_ATTACHMENT_CONFLICT"]
+description = "Hint of PDFTK_ATTACHMENT_CONFLICT"
+other = "Rename the file, because a PDF viewer cannot tell two equal names apart"
+
+["pdftk.error.PDFTK_OUTPUT_EXISTS"]
+description = "Message of PDFTK_OUTPUT_EXISTS. Path is a quoted file"
+other = "The file {{.Path}} already exists"
+
+["pdftk.hint.PDFTK_OUTPUT_EXISTS"]
+description = "Hint of PDFTK_OUTPUT_EXISTS"
+other = "Choose an empty folder or another pattern. This command never replaces a file"
+
+["pdftk.error.PDFTK_OUTPUT_CONFLICT"]
+description = "Message of PDFTK_OUTPUT_CONFLICT. Path is a quoted file"
+other = "The output {{.Path}} changed during the work"
+
+["pdftk.hint.PDFTK_OUTPUT_CONFLICT"]
+description = "Hint of PDFTK_OUTPUT_CONFLICT"
+other = "Look at the new file, then run the command again"
+
+["pdftk.error.usage"]
+description = "Message of a refused option or path. Detail is its value"
+other = "This value does not fit: {{.Detail}}"
+
+["pdftk.error.runtime"]
+description = "Message of a failure that nobody expected"
+other = "pdftk gave no result that ncly can trust"
+
+["pdftk.hint.runtime"]
+description = "Hint of a refusal: runtime"
+other = "Check the input with ncly pdftk info. No output was saved"
+
+["pdftk.hint.input"]
+description = "Hint of a refusal: input"
+other = "Give an existing regular file that you can read"
+
+["pdftk.hint.same"]
+description = "Hint of a refusal: same"
+other = "Choose an output that is not one of the inputs"
+
+["pdftk.hint.output"]
+description = "Hint of a refusal: output"
+other = "Choose a file path in an existing folder that you can write in"
+
+["pdftk.hint.folder"]
+description = "Hint of a refusal: folder"
+other = "Give an existing folder that you can write in"
+
+["pdftk.hint.password"]
+description = "Hint of a refusal: password"
+other = "The first line of the password file must hold 1 to 32 printable ASCII characters"
+
+["pdftk.hint.font"]
+description = "Hint of a refusal: font"
+other = "Give a TrueType font file, or the family name of an installed font"
+
+["pdftk.hint.range"]
+description = "Hint of a refusal: range"
+other = "Write a range as A1-3, r2, 2-end, 1-10even, 1-end~5, or 3east. Give the pages after ~ from low to high"
+
+["pdftk.hint.handle"]
+description = "Hint of a refusal: handle"
+other = "Name the inputs A, B, C, and so on, in the order of the command"
+
+["pdftk.hint.page"]
+description = "Hint of a refusal: page"
+other = "Use a page that the document has. The first page is 1, and the last one is end"
+
+["pdftk.hint.empty"]
+description = "Hint of a refusal: empty"
+other = "This range selects no page. Change its bounds, or remove even, odd, or ~"
+
+["pdftk.hint.rotation"]
+description = "Hint of a refusal: rotation"
+other = "End each range with north, east, south, west, left, right, or down, and use no input letter"
+
+["pdftk.hint.percent"]
+description = "Hint of a refusal: percent"
+other = "Choose a folder without a percent sign in its path, because pdftk cannot write there"
+
+["pdftk.hint.plain"]
+description = "Hint of a refusal: plain"
+other = "This file needs no password. Use it as it is"
+
+["pdftk.hint.pattern"]
+description = "Hint of a refusal: pattern"
+other = "Give a file name with one %d or %03d, without a slash or a leading dot"
+
+["pdftk.text.done"]
+description = "Result of a command. Output is a quoted path"
+other = "Wrote {{.Output}}. Pages: {{.Pages}}."
+
+["pdftk.text.plan"]
+description = "Result of a dry run. Output is a quoted path"
+other = "Would write {{.Output}}. Pages: {{.Pages}}."
+
+["pdftk.text.files"]
+description = "Result of burst or unpack. Folder is a quoted path"
+other = "Files saved in {{.Folder}}: {{.Total}}."
+
+["pdftk.text.files.plan"]
+description = "Dry run of burst or unpack. Folder is a quoted path"
+other = "Files to save in {{.Folder}}: {{.Total}}."
+
+["pdftk.text.changed"]
+description = "Fields that fill-form changed"
+other = "Fields with a new value: {{.Total}}."
+
+["pdftk.text.restricted"]
+description = "Notice about an input with an owner password"
+other = "The author set an owner password on the input, and the result has no such limits. Respect the rights of the author."
+
+["pdftk.text.lost"]
+description = "Attachments that pdftk did not save"
+other = "Attachments that pdftk did not save: {{.Total}}. Two of them may have the same name."
+
+["pdftk.text.info"]
+description = "First line of info"
+other = "Pages: {{.Pages}}. Bookmarks: {{.Bookmarks}}."
+
+["pdftk.text.fields"]
+description = "First line of fields"
+other = "Form fields: {{.Total}}."
+
+["pdftk.text.annotations"]
+description = "First line of annotations"
+other = "Annotations: {{.Total}}."

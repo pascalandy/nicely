@@ -1,0 +1,1009 @@
+{
+ "Fixtures": {
+  "a.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAzIC9LaWRzIFs0IDAgUiA2IDAgUiA4IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMjAwIDMwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMzMgPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEExKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMzAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCAzMyA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQTIpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKOCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDIwMCAzMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA5IDAgUiA+PgplbmRvYmoKOSAwIG9iago8PCAvTGVuZ3RoIDMzID4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMykgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMTk3IDAwMDAwIG4gCjAwMDAwMDAzMjMgMDAwMDAgbiAKMDAwMDAwMDQwNiAwMDAwMCBuIAowMDAwMDAwNTMyIDAwMDAwIG4gCjAwMDAwMDA2MTUgMDAwMDAgbiAKMDAwMDAwMDc0MSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDEwIC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo4MjQKJSVFT0YK",
+  "b.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAyIC9LaWRzIFs0IDAgUiA2IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMjAwIDMwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMzMgPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEIxKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMzAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCAzMyA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQjIpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCjAwMDAwMDAzMTcgMDAwMDAgbiAKMDAwMDAwMDQwMCAwMDAwMCBuIAowMDAwMDAwNTI2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNjA5CiUlRU9GCg==",
+  "form.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL0Fjcm9Gb3JtIDw8IC9GaWVsZHMgWzUgMCBSIDYgMCBSIDcgMCBSXSAvRFIgPDwgL0ZvbnQgPDwgL0hlbHYgNCAwIFIgPj4gPj4gL0RBICgvSGVsdiAxMiBUZiAwIGcpIC9YRkEgKHhmYSkgPj4gL01ldGFkYXRhIDggMCBSIC9PdXRsaW5lcyAxMCAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAxIC9LaWRzIFszIDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMzAwXSAvQW5ub3RzIFs1IDAgUiA2IDAgUiA3IDAgUiAxMiAwIFJdID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL1dpZGdldCAvRlQgL1R4IC9UIChuYW1lKSAvVFUgKFlvdXIgbmFtZSkgL1YgKG9sZCkgL1JlY3QgWzEwIDIwMCAxNTAgMjIwXSAvREEgKC9IZWx2IDEyIFRmIDAgZykgL1AgMyAwIFIgL0YgNCAvTWF4TGVuIDIwID4+CmVuZG9iago2IDAgb2JqCjw8IC9UeXBlIC9Bbm5vdCAvU3VidHlwZSAvV2lkZ2V0IC9GVCAvQ2ggL0ZmIDEzMTA3MiAvVCAoY29sb3IpIC9PcHQgWyhyZWQpIChibHVlKV0gL1YgKHJlZCkgL1JlY3QgWzEwIDE1MCAxNTAgMTcwXSAvREEgKC9IZWx2IDEyIFRmIDAgZykgL1AgMyAwIFIgL0YgNCA+PgplbmRvYmoKNyAwIG9iago8PCAvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL1dpZGdldCAvRlQgL0J0biAvVCAob2spIC9WIC9PZmYgL0FTIC9PZmYgL1JlY3QgWzEwIDEwMCAzMCAxMjBdIC9QIDMgMCBSIC9GIDQgL0FQIDw8IC9OIDw8IC9ZZXMgMTMgMCBSIC9PZmYgMTMgMCBSID4+ID4+ID4+CmVuZG9iago4IDAgb2JqCjw8IC9UeXBlIC9NZXRhZGF0YSAvU3VidHlwZSAvWE1MIC9MZW5ndGggNDggPj4Kc3RyZWFtCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjwveDp4bXBtZXRhPgplbmRzdHJlYW0KZW5kb2JqCjkgMCBvYmoKPDwgL1RpdGxlIChUXDM1MXN0ICYgY28pIC9BdXRob3IgKE1lKSA+PgplbmRvYmoKMTAgMCBvYmoKPDwgL1R5cGUgL091dGxpbmVzIC9GaXJzdCAxMSAwIFIgL0xhc3QgMTEgMCBSIC9Db3VudCAxID4+CmVuZG9iagoxMSAwIG9iago8PCAvVGl0bGUgKENoYXB0ZXIgMSkgL1BhcmVudCAxMCAwIFIgL0Rlc3QgWzMgMCBSIC9GaXRdID4+CmVuZG9iagoxMiAwIG9iago8PCAvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL0xpbmsgL1JlY3QgWzEwIDEwIDYwIDMwXSAvQSA8PCAvUyAvVVJJIC9VUkkgKGh0dHBzOi8vZXhhbXBsZS5jb20vKSA+PiA+PgplbmRvYmoKMTMgMCBvYmoKPDwgL1R5cGUgL1hPYmplY3QgL1N1YnR5cGUgL0Zvcm0gL0JCb3ggWzAgMCAyMCAyMF0gL0xlbmd0aCAwID4+CnN0cmVhbQoKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAyMDIgMDAwMDAgbiAKMDAwMDAwMDI1OSAwMDAwMCBuIAowMDAwMDAwMzY1IDAwMDAwIG4gCjAwMDAwMDA0MzUgMDAwMDAgbiAKMDAwMDAwMDU5OSAwMDAwMCBuIAowMDAwMDAwNzY4IDAwMDAwIG4gCjAwMDAwMDA5MzIgMDAwMDAgbiAKMDAwMDAwMTA2MCAwMDAwMCBuIAowMDAwMDAxMTE2IDAwMDAwIG4gCjAwMDAwMDExOTAgMDAwMDAgbiAKMDAwMDAwMTI2NSAwMDAwMCBuIAowMDAwMDAxMzgwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgMTQgL1Jvb3QgMSAwIFIgL0luZm8gOSAwIFIgL0lEIFs8MDAxMTIyMzM0NDU1NjY3Nzg4OTlhYWJiY2NkZGVlZmY+PDAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmPl0gPj4Kc3RhcnR4cmVmCjE0NzgKJSVFT0YK",
+  "junk.pdf": "anVuawo=",
+  "box.ttf": "AAEAAAAKAIAAAwAgT1MvMlWjVLwAAACsAAAAVmNtYXAAXwGfAAABBAAAAOpnbHlmA74FtAAAAfAAAAAkaGVhZGEHQ6IAAAIUAAAANmhoZWEFFgGTAAACTAAAACRobXR4BLAAAAAAAnAAAAAIbG9jYQAAACQAAAJ4AAAADG1heHAABAAGAAAChAAAACBuYW1lA6oTcgAAAqQAAABWcG9zdP+fADIAAAL8AAAAIAABAlgBkAAFAAAAZABkAAAAAABkAGQAAAAAADIA+gAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABOT05FAEAAIAB+AyD/OAAAAyAAyAAAAAEAAAAAAAAAAAABAAMAAQAAAAwABADeAAAABAAEAAIAAAB+//8AAAAg//8AAAABAAQAAAABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAAABAAAAAAH0ArwAAwAAAQEBAQAAAfQAAP4MAAAAAAK8AAAAAAABAAAAAQAAAAAAAF8PPPUAAAPoAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AK8AAAACAACAAEAAAAAAAEAAAMg/zgAAAJYAAAAAAH0AAEAAAAAAAAAAAAAAAAAAAACAlgAAAJYAAAAAAAAAAAAAAAAACQAAQAAAAIABAABAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAQANgADAAEECQABAAYAAAADAAEECQACAA4ABgADAAEECQAEAAYAFAADAAEECQAGAAYAGgBCAG8AeABSAGUAZwB1AGwAYQByAEIAbwB4AEIAbwB4AAAAAwAAAAAAAP+cADIAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "one.txt": "b25lCg==",
+  "two.txt": "dHdvCg==",
+  "values.fdf": "JUZERi0xLjIKJeLjz9MKMSAwIG9iagoKPDwKL0ZERiAKPDwKL0ZpZWxkcyBbCjw8Ci9UIChjb2xvcikKL1YgKHJlZCkKPj4gCjw8Ci9UIChuYW1lKQovViAobmV3KQo+PiAKPDwKL1QgKG9rKQovViAvWWVzCj4+XQo+Pgo+PgplbmRvYmoKCnRyYWlsZXIKCjw8Ci9Sb290IDEgMCBSCj4+CiUlRU9GCg==",
+  "twin.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL05hbWVzIDw8IC9FbWJlZGRlZEZpbGVzIDw8IC9OYW1lcyBbKGswKSA0IDAgUiAoazEpIDYgMCBSXSA+PiA+PiA+PgplbmRvYmoKMiAwIG9iago8PCAvVHlwZSAvUGFnZXMgL0NvdW50IDEgL0tpZHMgWzMgMCBSXSA+PgplbmRvYmoKMyAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDIwMCAzMDBdID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9GaWxlc3BlYyAvRiAoc2FtZS50eHQpIC9FRiA8PCAvRiA1IDAgUiA+PiA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRW1iZWRkZWRGaWxlIC9MZW5ndGggMiA+PgpzdHJlYW0KeDAKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UeXBlIC9GaWxlc3BlYyAvRiAoc2FtZS50eHQpIC9FRiA8PCAvRiA3IDAgUiA+PiA+PgplbmRvYmoKNyAwIG9iago8PCAvVHlwZSAvRW1iZWRkZWRGaWxlIC9MZW5ndGggMiA+PgpzdHJlYW0KeDEKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDEyMyAwMDAwMCBuIAowMDAwMDAwMTgwIDAwMDAwIG4gCjAwMDAwMDAyNTEgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwMzkyIDAwMDAwIG4gCjAwMDAwMDA0NjIgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSICA+PgpzdGFydHhyZWYKNTMzCiUlRU9GCg==",
+  "plain.pdf": "JVBERi0xLjQKJeLjz9MKMSAwIG9iagoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDIgMCBSCj4+CmVuZG9iagoKMiAwIG9iagoKPDwKL0tpZHMgWzMgMCBSIDQgMCBSIDUgMCBSXQovVHlwZSAvUGFnZXMKL0NvdW50IDMKPj4KZW5kb2JqCgozIDAgb2JqCgo8PAovcGRmdGtfUGFnZU51bSAxCi9Db250ZW50cyA2IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDcgMCBSCj4+Cj4+Ci9QYXJlbnQgMiAwIFIKL01lZGlhQm94IFswIDAgMjAwIDMwMF0KPj4KZW5kb2JqCgo0IDAgb2JqCgo8PAovcGRmdGtfUGFnZU51bSAyCi9Db250ZW50cyA4IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDcgMCBSCj4+Cj4+Ci9QYXJlbnQgMiAwIFIKL01lZGlhQm94IFswIDAgMjAwIDMwMF0KPj4KZW5kb2JqCgo1IDAgb2JqCgo8PAovcGRmdGtfUGFnZU51bSAzCi9Db250ZW50cyA5IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDcgMCBSCj4+Cj4+Ci9QYXJlbnQgMiAwIFIKL01lZGlhQm94IFswIDAgMjAwIDMwMF0KPj4KZW5kb2JqCgo3IDAgb2JqCgo8PAovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EKPj4KZW5kb2JqCgo2IDAgb2JqCgo8PAovTGVuZ3RoIDMzCj4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMSkgVGogRVQKZW5kc3RyZWFtIAplbmRvYmoKCjggMCBvYmoKCjw8Ci9MZW5ndGggMzMKPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEEyKSBUaiBFVAplbmRzdHJlYW0gCmVuZG9iagoKOSAwIG9iagoKPDwKL0xlbmd0aCAzMwo+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQTMpIFRqIEVUCmVuZHN0cmVhbSAKZW5kb2JqCnhyZWYKMCAxMAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NiAwMDAwMCBuIAowMDAwMDAwMTM3IDAwMDAwIG4gCjAwMDAwMDAyODQgMDAwMDAgbiAKMDAwMDAwMDQzMSAwMDAwMCBuIAowMDAwMDAwNjUwIDAwMDAwIG4gCjAwMDAwMDA1NzggMDAwMDAgbiAKMDAwMDAwMDczNiAwMDAwMCBuIAowMDAwMDAwODIyIDAwMDAwIG4gCnRyYWlsZXIKCjw8Ci9Sb290IDEgMCBSCi9TaXplIDEwCj4+CnN0YXJ0eHJlZgo5MDcKJSVFT0YK",
+  "packed.pdf": "JVBERi0xLjQKJeLjz9MKMSAwIG9iagoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDIgMCBSCj4+CmVuZG9iagoKMiAwIG9iagoKPDwKL0tpZHMgWzMgMCBSIDQgMCBSIDUgMCBSXQovVHlwZSAvUGFnZXMKL0NvdW50IDMKPj4KZW5kb2JqCgozIDAgb2JqCgo8PAovQ29udGVudHMgNiAwIFIKL1R5cGUgL1BhZ2UKL1Jlc291cmNlcyAKPDwKL0ZvbnQgCjw8Ci9GMSA3IDAgUgo+Pgo+PgovUGFyZW50IDIgMCBSCi9NZWRpYUJveCBbMCAwIDIwMCAzMDBdCj4+CmVuZG9iagoKNCAwIG9iagoKPDwKL0NvbnRlbnRzIDggMCBSCi9UeXBlIC9QYWdlCi9SZXNvdXJjZXMgCjw8Ci9Gb250IAo8PAovRjEgNyAwIFIKPj4KPj4KL1BhcmVudCAyIDAgUgovTWVkaWFCb3ggWzAgMCAyMDAgMzAwXQo+PgplbmRvYmoKCjUgMCBvYmoKCjw8Ci9Db250ZW50cyA5IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDcgMCBSCj4+Cj4+Ci9QYXJlbnQgMiAwIFIKL01lZGlhQm94IFswIDAgMjAwIDMwMF0KPj4KZW5kb2JqCgo2IDAgb2JqCgo8PAovTGVuZ3RoIDQxCi9GaWx0ZXIgL0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nHMKUdB3M1QwMlEISVMwMlAwNDBQCElR0HA01FQIyVJwDQEAd+4HQgplbmRzdHJlYW0gCmVuZG9iagoKNyAwIG9iagoKPDwKL1N1YnR5cGUgL1R5cGUxCi9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKOCAwIG9iagoKPDwKL0xlbmd0aCA0MQovRmlsdGVyIC9GbGF0ZURlY29kZQo+PgpzdHJlYW0KeJxzClHQdzNUMDJRCElTMDJQMDQwUAhJUdBwNNJUCMlScA0BAHf2B0MKZW5kc3RyZWFtIAplbmRvYmoKCjkgMCBvYmoKCjw8Ci9MZW5ndGggNDEKL0ZpbHRlciAvRmxhdGVEZWNvZGUKPj4Kc3RyZWFtCniccwpR0HczVDAyUQhJUzAyUDA0MFAISVHQcDTWVAjJUnANAQB3/gdECmVuZHN0cmVhbSAKZW5kb2JqCnhyZWYKMCAxMAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NiAwMDAwMCBuIAowMDAwMDAwMTM3IDAwMDAwIG4gCjAwMDAwMDAyNjcgMDAwMDAgbiAKMDAwMDAwMDM5NyAwMDAwMCBuIAowMDAwMDAwNTI3IDAwMDAwIG4gCjAwMDAwMDA2NDIgMDAwMDAgbiAKMDAwMDAwMDcxNCAwMDAwMCBuIAowMDAwMDAwODI5IDAwMDAwIG4gCnRyYWlsZXIKCjw8Ci9Sb290IDEgMCBSCi9TaXplIDEwCj4+CnN0YXJ0eHJlZgo5NDMKJSVFT0YK",
+  "full.pdf": "JVBERi0xLjQKJeLjz9MKMyAwIG9iagoKPDwKL1BhcmFtcyAxIDAgUgovU3VidHlwZSAvYXBwbGljYXRpb24jMmZvY3RldC1zdHJlYW0KL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL0VtYmVkZGVkRmlsZQovTGVuZ3RoIDIgMCBSCj4+CnN0cmVhbQp4nMvPS+UCAAPeAU0KZW5kc3RyZWFtIAplbmRvYmoKCjIgMCBvYmoKMTIKZW5kb2JqCgoxIDAgb2JqCgo8PAovTW9kRGF0ZSAoRDoyMDI2MTIyNTIxMzA0NlopCi9TaXplIDQKPj4KZW5kb2JqCgo0IDAgb2JqCgo8PAovVUYgKP7/AG8AbgBlAC4AdAB4AHQpCi9FRiAKPDwKL0YgMyAwIFIKPj4KL0FGUmVsYXRpb25zaGlwIC9VbnNwZWNpZmllZAovVHlwZSAvRmlsZXNwZWMKL0YgKG9uZS50eHQpCj4+CmVuZG9iagoKNyAwIG9iagoKPDwKL1BhcmFtcyA1IDAgUgovU3VidHlwZSAvYXBwbGljYXRpb24jMmZvY3RldC1zdHJlYW0KL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL0VtYmVkZGVkRmlsZQovTGVuZ3RoIDYgMCBSCj4+CnN0cmVhbQp4nCspz+cCAAQhAWUKZW5kc3RyZWFtIAplbmRvYmoKCjYgMCBvYmoKMTIKZW5kb2JqCgo1IDAgb2JqCgo8PAovTW9kRGF0ZSAoRDoyMDI2MTIyNTIxMzA0NlopCi9TaXplIDQKPj4KZW5kb2JqCgo4IDAgb2JqCgo8PAovVUYgKP7/AHQAdwBvAC4AdAB4AHQpCi9FRiAKPDwKL0YgNyAwIFIKPj4KL0FGUmVsYXRpb25zaGlwIC9VbnNwZWNpZmllZAovVHlwZSAvRmlsZXNwZWMKL0YgKHR3by50eHQpCj4+CmVuZG9iagoKOSAwIG9iagoKPDwKL05hbWVzIFso/v8ALgAvAG8AbgBlAC4AdAB4AHQpIDQgMCBSICj+/wAuAC8AdAB3AG8ALgB0AHgAdCkgOCAwIFJdCj4+CmVuZG9iagoKMTAgMCBvYmoKCjw8Ci9FbWJlZGRlZEZpbGVzIDkgMCBSCj4+CmVuZG9iagoKMTEgMCBvYmoKCjw8Ci9BRiBbNCAwIFIgOCAwIFJdCi9OYW1lcyAxMCAwIFIKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEyIDAgUgo+PgplbmRvYmoKCjEyIDAgb2JqCgo8PAovS2lkcyBbMTMgMCBSIDE0IDAgUiAxNSAwIFJdCi9UeXBlIC9QYWdlcwovQ291bnQgMwo+PgplbmRvYmoKCjE2IDAgb2JqCgo8PAovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EKPj4KZW5kb2JqCgoxMyAwIG9iagoKPDwKL0NvbnRlbnRzIDE3IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDE2IDAgUgo+Pgo+PgovUGFyZW50IDEyIDAgUgovTWVkaWFCb3ggWzAgMCAyMDAgMzAwXQo+PgplbmRvYmoKCjE3IDAgb2JqCgo8PAovTGVuZ3RoIDMzCj4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMSkgVGogRVQKZW5kc3RyZWFtIAplbmRvYmoKCjE0IDAgb2JqCgo8PAovQ29udGVudHMgMTggMCBSCi9UeXBlIC9QYWdlCi9SZXNvdXJjZXMgCjw8Ci9Gb250IAo8PAovRjEgMTYgMCBSCj4+Cj4+Ci9QYXJlbnQgMTIgMCBSCi9NZWRpYUJveCBbMCAwIDIwMCAzMDBdCj4+CmVuZG9iagoKMTggMCBvYmoKCjw8Ci9MZW5ndGggMzMKPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEEyKSBUaiBFVAplbmRzdHJlYW0gCmVuZG9iagoKMTUgMCBvYmoKCjw8Ci9Db250ZW50cyAxOSAwIFIKL1R5cGUgL1BhZ2UKL1Jlc291cmNlcyAKPDwKL0ZvbnQgCjw8Ci9GMSAxNiAwIFIKPj4KPj4KL1BhcmVudCAxMiAwIFIKL01lZGlhQm94IFswIDAgMjAwIDMwMF0KPj4KZW5kb2JqCgoxOSAwIG9iagoKPDwKL0xlbmd0aCAzMwo+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQTMpIFRqIEVUCmVuZHN0cmVhbSAKZW5kb2JqCnhyZWYKMCAyMAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAxOTQgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAyNTQgMDAwMDAgbiAKMDAwMDAwMDU1NyAwMDAwMCBuIAowMDAwMDAwNTM4IDAwMDAwIG4gCjAwMDAwMDAzNzggMDAwMDAgbiAKMDAwMDAwMDYxNyAwMDAwMCBuIAowMDAwMDAwNzQxIDAwMDAwIG4gCjAwMDAwMDA4MzEgMDAwMDAgbiAKMDAwMDAwMDg3NiAwMDAwMCBuIAowMDAwMDAwOTYxIDAwMDAwIG4gCjAwMDAwMDExMDkgMDAwMDAgbiAKMDAwMDAwMTMzMCAwMDAwMCBuIAowMDAwMDAxNTUxIDAwMDAwIG4gCjAwMDAwMDEwMzYgMDAwMDAgbiAKMDAwMDAwMTI0MyAwMDAwMCBuIAowMDAwMDAxNDY0IDAwMDAwIG4gCjAwMDAwMDE2ODUgMDAwMDAgbiAKdHJhaWxlcgoKPDwKL1Jvb3QgMTEgMCBSCi9TaXplIDIwCj4+CnN0YXJ0eHJlZgoxNzcxCiUlRU9GCg==",
+  "utf8.txt": "SW5mb0JlZ2luCkluZm9LZXk6IFRpdGxlCkluZm9WYWx1ZTogw6kK",
+  "entities.txt": "SW5mb0JlZ2luCkluZm9LZXk6IFRpdGxlCkluZm9WYWx1ZTogJiMyMzM7Cg==",
+  "skipped.txt": "SW5mb0JlZ2luCkluZm9LZXk6IFRpdGxlCg==",
+  "lost.txt": "SW5mb0JlZ2luCkluZm9LZXk6IFRpdGxlCkluZm9WYWx1ZTogb2sKQm9va21hcmtCZWdpbgpCb29rbWFya1RpdGxlOiB4CkJvb2ttYXJrTGV2ZWw6IDEKQm9va21hcmtQYWdlTnVtYmVyOiA5OQo=",
+  "kept.pdf": "a2VwdAo=",
+  "att.pdf": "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ZHN0cmVhbSAKZW5kb2JqCgoxNSAwIG9iagoKPDwKL0NvbnRlbnRzIDE5IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDE2IDAgUgo+Pgo+PgovUGFyZW50IDEyIDAgUgovTWVkaWFCb3ggWzAgMCAyMDAgMzAwXQo+PgplbmRvYmoKCjE5IDAgb2JqCgo8PAovTGVuZ3RoIDMzCj4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMykgVGogRVQKZW5kc3RyZWFtIAplbmRvYmoKeHJlZgowIDIwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDE5NCAwMDAwMCBuIAowMDAwMDAwMTc1IDAwMDAwIG4gCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDI1NCAwMDAwMCBuIAowMDAwMDAwNTU4IDAwMDAwIG4gCjAwMDAwMDA1MzkgMDAwMDAgbiAKMDAwMDAwMDM3OCAwMDAwMCBuIAowMDAwMDAwNjE4IDAwMDAwIG4gCjAwMDAwMDA3NDUgMDAwMDAgbiAKMDAwMDAwMTA5NyAwMDAwMCBuIAowMDAwMDAxMTQyIDAwMDAwIG4gCjAwMDAwMDEyMjcgMDAwMDAgbiAKMDAwMDAwMTM3NSAwMDAwMCBuIAowMDAwMDAxNTk2IDAwMDAwIG4gCjAwMDAwMDE4MTcgMDAwMDAgbiAKMDAwMDAwMTMwMiAwMDAwMCBuIAowMDAwMDAxNTA5IDAwMDAwIG4gCjAwMDAwMDE3MzAgMDAwMDAgbiAKMDAwMDAwMTk1MSAwMDAwMCBuIAp0cmFpbGVyCgo8PAovUm9vdCAxMSAwIFIKL1NpemUgMjAKPj4Kc3RhcnR4cmVmCjIwMzcKJSVFT0YK"
+ },
+ "Cases": [
+  {
+   "ID": "pdftk",
+   "Assertions": [
+    {
+     "Job": "filter",
+     "ID": "filter",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "fields": 3,
+       "xfa": true,
+       "xmp": true,
+       "need_appearances": false,
+       "pages": 1,
+       "bytes_written": 1948
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-uncompress",
+     "Args": [
+      "rewrite",
+      "packed.pdf",
+      "x.pdf",
+      "--uncompress",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "compressed_streams": 0,
+       "pages": 3,
+       "bytes_written": 1173
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-compress",
+     "Args": [
+      "rewrite",
+      "plain.pdf",
+      "x.pdf",
+      "--compress",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "compressed_streams": 3,
+       "pages": 3,
+       "bytes_written": 1209
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-flatten",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--flatten",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "fields": 0,
+       "xfa": true,
+       "bytes_written": 1703
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-need-appearances",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--need-appearances",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "need_appearances": true,
+       "fields": 3,
+       "bytes_written": 1970
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-drop-xfa",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--drop-xfa",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "xfa": false,
+       "xmp": true,
+       "fields": 3
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-drop-xmp",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--drop-xmp",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "xfa": true,
+       "xmp": false,
+       "fields": 3
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-dry-run",
+     "Args": [
+      "rewrite",
+      "form.pdf",
+      "x.pdf",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false,
+       "pages": 1
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-replace",
+     "Args": [
+      "rewrite",
+      "a.pdf",
+      "kept.pdf",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "bytes_written": 1122
+      },
+      "Files": {
+       "kept.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e34"
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-occupied",
+     "Args": [
+      "rewrite",
+      "a.pdf",
+      "kept.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.pdf": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "filter",
+     "ID": "filter-not-a-pdf",
+     "Args": [
+      "rewrite",
+      "junk.pdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_INPUT_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "cat",
+     "ID": "cat-keep-id",
+     "Args": [
+      "cat",
+      "x.pdf",
+      "form.pdf",
+      "b.pdf",
+      "--keep-id",
+      "first",
+      "--range",
+      "Bend-1",
+      "--range",
+      "A",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a34"
+       }
+      }
+     }
+    },
+    {
+     "Job": "cat",
+     "ID": "cat-page-after-end",
+     "Args": [
+      "cat",
+      "x.pdf",
+      "a.pdf",
+      "--range",
+      "9",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "shuffle",
+     "ID": "shuffle-keep-id",
+     "Args": [
+      "shuffle",
+      "x.pdf",
+      "a.pdf",
+      "form.pdf",
+      "--keep-id",
+      "final",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 4,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a34"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rotate",
+     "ID": "rotate",
+     "Args": [
+      "rotate",
+      "a.pdf",
+      "x.pdf",
+      "1-2left",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "rotated_pages": 2,
+       "pages": 3,
+       "bytes_written": 1146
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "rotate",
+     "ID": "rotate-no-rotation",
+     "Args": [
+      "rotate",
+      "a.pdf",
+      "x.pdf",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "generate-fdf",
+     "ID": "generate-fdf",
+     "Args": [
+      "generate-fdf",
+      "form.pdf",
+      "x.fdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "fields": 3,
+       "bytes_written": 169
+      },
+      "Files": {
+       "x.fdf": {
+        "Exists": true,
+        "Prefix": "254644462d312e320a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "generate-fdf",
+     "ID": "generate-fdf-no-form",
+     "Args": [
+      "generate-fdf",
+      "a.pdf",
+      "x.fdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_NO_FORM",
+      "Files": {
+       "x.fdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "values.fdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "changed_fields": 2,
+       "fields": 3,
+       "embedded_fonts": 0,
+       "xfa": true,
+       "bytes_written": 3085
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form-flatten",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "values.fdf",
+      "x.pdf",
+      "--flatten",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "changed_fields": 2,
+       "bytes_written": 2814
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form-need-appearances",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "values.fdf",
+      "x.pdf",
+      "--need-appearances",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "need_appearances": true,
+       "changed_fields": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form-drop-xfa",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "values.fdf",
+      "x.pdf",
+      "--drop-xfa",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "xfa": false,
+       "changed_fields": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form-replacement-font",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "values.fdf",
+      "x.pdf",
+      "--replacement-font",
+      "box.ttf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "embedded_fonts": 1,
+       "changed_fields": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "fill-form",
+     "ID": "fill-form-bad-data",
+     "Args": [
+      "fill-form",
+      "form.pdf",
+      "junk.pdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_DATA_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "background",
+     "ID": "background",
+     "Args": [
+      "background",
+      "a.pdf",
+      "b.pdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "layer_pages": 1,
+       "pages": 3,
+       "bytes_written": 2082
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "multibackground",
+     "ID": "multibackground",
+     "Args": [
+      "background",
+      "a.pdf",
+      "b.pdf",
+      "x.pdf",
+      "--each-page",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "layer_pages": 2,
+       "pages": 3,
+       "bytes_written": 2315
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stamp",
+     "ID": "stamp",
+     "Args": [
+      "stamp",
+      "a.pdf",
+      "b.pdf",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "layer_pages": 1,
+       "pages": 3,
+       "bytes_written": 2430
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "multistamp",
+     "ID": "multistamp",
+     "Args": [
+      "stamp",
+      "a.pdf",
+      "b.pdf",
+      "x.pdf",
+      "--each-page",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "layer_pages": 2,
+       "pages": 3,
+       "bytes_written": 2663
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "dump-data",
+     "ID": "dump-data",
+     "Args": [
+      "export-info",
+      "form.pdf",
+      "x.txt",
+      "--entities",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 1,
+       "bookmark_count": 1,
+       "bytes_written": 383
+      },
+      "Files": {
+       "x.txt": {
+        "Exists": true,
+        "Prefix": "496e666f426567696e0a496e666f4b65"
+       }
+      }
+     }
+    },
+    {
+     "Job": "dump-data-utf8",
+     "ID": "dump-data-utf8",
+     "Args": [
+      "info",
+      "form.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 1,
+       "info_count": 2,
+       "bookmark_count": 1,
+       "restricted_input": false
+      }
+     }
+    },
+    {
+     "Job": "dump-data-fields-utf8",
+     "ID": "dump-data-fields-utf8",
+     "Args": [
+      "fields",
+      "form.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 3,
+       "filled": 3
+      }
+     }
+    },
+    {
+     "Job": "dump-data-annots",
+     "ID": "dump-data-annots",
+     "Args": [
+      "annotations",
+      "form.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 4,
+       "links": 1
+      }
+     }
+    },
+    {
+     "Job": "update-info",
+     "ID": "update-info",
+     "Args": [
+      "update-info",
+      "a.pdf",
+      "entities.txt",
+      "x.pdf",
+      "--entities",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "changed_parts": 1,
+       "pages": 3,
+       "bytes_written": 1193
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-info-utf8",
+     "ID": "update-info-utf8",
+     "Args": [
+      "update-info",
+      "a.pdf",
+      "utf8.txt",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "changed_parts": 1,
+       "pages": 3,
+       "bytes_written": 1193
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a31"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-info-utf8",
+     "ID": "update-info-skipped-record",
+     "Args": [
+      "update-info",
+      "a.pdf",
+      "skipped.txt",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_DATA_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-info-utf8",
+     "ID": "update-info-lost-bookmark",
+     "Args": [
+      "update-info",
+      "a.pdf",
+      "lost.txt",
+      "x.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_DATA_INVALID",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "attach-files",
+     "ID": "attach-files",
+     "Args": [
+      "attach",
+      "a.pdf",
+      "x.pdf",
+      "one.txt",
+      "two.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "attachments": 2,
+       "pages": 3,
+       "bytes_written": 2239
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a33"
+       }
+      }
+     }
+    },
+    {
+     "Job": "attach-files",
+     "ID": "attach-files-page",
+     "Args": [
+      "attach",
+      "a.pdf",
+      "x.pdf",
+      "one.txt",
+      "--page",
+      "end",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "attachments": 1,
+       "bytes_written": 1738
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a33"
+       }
+      }
+     }
+    },
+    {
+     "Job": "attach-files",
+     "ID": "attach-files-relation",
+     "Args": [
+      "attach",
+      "a.pdf",
+      "x.pdf",
+      "one.txt",
+      "--relation",
+      "Data",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "attachments": 1,
+       "bytes_written": 1743
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e340a25e2e3cfd30a33"
+       }
+      }
+     }
+    },
+    {
+     "Job": "attach-files",
+     "ID": "attach-files-conflict",
+     "Args": [
+      "attach",
+      "full.pdf",
+      "x.pdf",
+      "one.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_ATTACHMENT_CONFLICT",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "unpack-files",
+     "ID": "unpack-files",
+     "Args": [
+      "unpack",
+      "att.pdf",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 2,
+       "lost_files": 0,
+       "bytes_written": 9
+      },
+      "Files": {
+       "blue.txt": {
+        "Exists": true,
+        "Prefix": "626c75650a"
+       },
+       "red.txt": {
+        "Exists": true,
+        "Prefix": "7265640a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "unpack-files",
+     "ID": "unpack-files-lost",
+     "Args": [
+      "unpack",
+      "twin.pdf",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 1,
+       "lost_files": 1
+      },
+      "Files": {
+       "same.txt": {
+        "Exists": true,
+        "Prefix": "7831"
+       }
+      }
+     }
+    },
+    {
+     "Job": "unpack-files",
+     "ID": "unpack-files-occupied",
+     "Args": [
+      "unpack",
+      "full.pdf",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_OUTPUT_EXISTS",
+      "Files": {
+       "one.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

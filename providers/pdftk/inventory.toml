@@ -1,0 +1,636 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pdftk"
+executable = "pdftk"
+public_name = "pdftk"
+version = "3.3.3"
+
+[[sources]]
+id = "pdftk-help"
+kind = "help"
+revision = "3.3.3"
+location = "sources/pdftk-help.txt"
+sha256 = "a09667919058d389327c34df72533943de7c90485882ef80ff3aac6b9c1c38d6"
+items = [
+  "filter",
+  "encrypt",
+  "decrypt",
+  "cat",
+  "shuffle",
+  "burst",
+  "rotate",
+  "generate-fdf",
+  "fill-form",
+  "background",
+  "multibackground",
+  "stamp",
+  "multistamp",
+  "dump-data",
+  "dump-data-utf8",
+  "dump-data-fields-utf8",
+  "dump-data-annots",
+  "update-info",
+  "update-info-utf8",
+  "attach-files",
+  "unpack-files",
+  "filter-uncompress",
+  "filter-compress",
+  "filter-flatten",
+  "filter-need-appearances",
+  "filter-drop-xfa",
+  "filter-drop-xmp",
+  "cat-range",
+  "cat-keep-id",
+  "shuffle-range",
+  "shuffle-keep-id",
+  "burst-pattern",
+  "fill-form-flatten",
+  "fill-form-need-appearances",
+  "fill-form-drop-xfa",
+  "fill-form-replacement-font",
+  "encrypt-strength",
+  "encrypt-allow",
+  "encrypt-user-password-file",
+  "attach-files-page",
+  "attach-files-relation",
+  "dump-data-fields",
+  "do-ask",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "filter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "shuffle"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "burst"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate-fdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill-form"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "background"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "multibackground"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stamp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "multistamp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump-data"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump-data-utf8"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump-data-fields-utf8"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump-data-annots"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update-info-utf8"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attach-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unpack-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump-data-fields"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "do-ask"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "filter"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = []
+target = "result"
+job = "filter"
+
+[[coverage]]
+id = "encrypt"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["owner_pw"]
+target = "result"
+job = "encrypt"
+
+[[coverage]]
+id = "decrypt"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["input_pw"]
+target = "result"
+job = "decrypt"
+
+[[coverage]]
+id = "cat"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["cat"]
+target = "result"
+job = "cat"
+
+[[coverage]]
+id = "shuffle"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["shuffle"]
+target = "result"
+job = "shuffle"
+
+[[coverage]]
+id = "burst"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["burst"]
+target = "result"
+job = "burst"
+
+[[coverage]]
+id = "rotate"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["rotate"]
+target = "result"
+job = "rotate"
+
+[[coverage]]
+id = "generate-fdf"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["generate_fdf"]
+target = "result"
+job = "generate-fdf"
+
+[[coverage]]
+id = "fill-form"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["fill_form"]
+target = "result"
+job = "fill-form"
+
+[[coverage]]
+id = "background"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["background"]
+target = "result"
+job = "background"
+
+[[coverage]]
+id = "multibackground"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["multibackground"]
+target = "result"
+job = "multibackground"
+
+[[coverage]]
+id = "stamp"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["stamp"]
+target = "result"
+job = "stamp"
+
+[[coverage]]
+id = "multistamp"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["multistamp"]
+target = "result"
+job = "multistamp"
+
+[[coverage]]
+id = "dump-data"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["dump_data"]
+target = "result"
+job = "dump-data"
+
+[[coverage]]
+id = "dump-data-utf8"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["dump_data_utf8"]
+target = "result"
+job = "dump-data-utf8"
+
+[[coverage]]
+id = "dump-data-fields-utf8"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["dump_data_fields_utf8"]
+target = "result"
+job = "dump-data-fields-utf8"
+
+[[coverage]]
+id = "dump-data-annots"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["dump_data_annots"]
+target = "result"
+job = "dump-data-annots"
+
+[[coverage]]
+id = "update-info"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["update_info"]
+target = "result"
+job = "update-info"
+
+[[coverage]]
+id = "update-info-utf8"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["update_info_utf8"]
+target = "result"
+job = "update-info-utf8"
+
+[[coverage]]
+id = "attach-files"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["attach_files"]
+target = "result"
+job = "attach-files"
+
+[[coverage]]
+id = "unpack-files"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["unpack_files"]
+target = "result"
+job = "unpack-files"
+
+[[coverage]]
+id = "filter-uncompress"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["uncompress"]
+target = "parameter"
+job = "filter"
+name = "uncompress"
+assertion = "filter-uncompress"
+
+[[coverage]]
+id = "filter-compress"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["compress"]
+target = "parameter"
+job = "filter"
+name = "compress"
+assertion = "filter-compress"
+
+[[coverage]]
+id = "filter-flatten"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["flatten"]
+target = "parameter"
+job = "filter"
+name = "flatten"
+assertion = "filter-flatten"
+
+[[coverage]]
+id = "filter-need-appearances"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["need_appearances"]
+target = "parameter"
+job = "filter"
+name = "need-appearances"
+assertion = "filter-need-appearances"
+
+[[coverage]]
+id = "filter-drop-xfa"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["drop_xfa"]
+target = "parameter"
+job = "filter"
+name = "drop-xfa"
+assertion = "filter-drop-xfa"
+
+[[coverage]]
+id = "filter-drop-xmp"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["drop_xmp"]
+target = "parameter"
+job = "filter"
+name = "drop-xmp"
+assertion = "filter-drop-xmp"
+
+[[coverage]]
+id = "cat-range"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["cat"]
+target = "parameter"
+job = "cat"
+name = "range"
+assertion = "cat-range"
+
+[[coverage]]
+id = "cat-keep-id"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["cat", "keep_first_id"]
+target = "parameter"
+job = "cat"
+name = "keep-id"
+assertion = "cat-keep-id"
+
+[[coverage]]
+id = "shuffle-range"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["shuffle"]
+target = "parameter"
+job = "shuffle"
+name = "range"
+assertion = "shuffle-range"
+
+[[coverage]]
+id = "shuffle-keep-id"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["shuffle", "keep_final_id"]
+target = "parameter"
+job = "shuffle"
+name = "keep-id"
+assertion = "shuffle-keep-id"
+
+[[coverage]]
+id = "burst-pattern"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["burst", "output"]
+target = "parameter"
+job = "burst"
+name = "pattern"
+assertion = "burst-pattern"
+
+[[coverage]]
+id = "fill-form-flatten"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["fill_form", "flatten"]
+target = "parameter"
+job = "fill-form"
+name = "flatten"
+assertion = "fill-form-flatten"
+
+[[coverage]]
+id = "fill-form-need-appearances"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["fill_form", "need_appearances"]
+target = "parameter"
+job = "fill-form"
+name = "need-appearances"
+assertion = "fill-form-need-appearances"
+
+[[coverage]]
+id = "fill-form-drop-xfa"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["fill_form", "drop_xfa"]
+target = "parameter"
+job = "fill-form"
+name = "drop-xfa"
+assertion = "fill-form-drop-xfa"
+
+[[coverage]]
+id = "fill-form-replacement-font"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["fill_form", "replacement_font"]
+target = "parameter"
+job = "fill-form"
+name = "replacement-font"
+assertion = "fill-form-replacement-font"
+
+[[coverage]]
+id = "encrypt-strength"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["owner_pw", "encrypt_128bit"]
+target = "parameter"
+job = "encrypt"
+name = "strength"
+assertion = "encrypt-strength"
+
+[[coverage]]
+id = "encrypt-allow"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["owner_pw", "allow"]
+target = "parameter"
+job = "encrypt"
+name = "allow"
+assertion = "encrypt-allow"
+
+[[coverage]]
+id = "encrypt-user-password-file"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["owner_pw", "user_pw"]
+target = "parameter"
+job = "encrypt"
+name = "user-password-file"
+assertion = "encrypt-user-password-file"
+
+[[coverage]]
+id = "attach-files-page"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["attach_files", "to_page"]
+target = "parameter"
+job = "attach-files"
+name = "page"
+assertion = "attach-files-page"
+
+[[coverage]]
+id = "attach-files-relation"
+source_id = "pdftk-help"
+kind = "flag"
+source = "pdftk"
+flags = ["attach_files", "relation"]
+target = "parameter"
+job = "attach-files"
+name = "relation"
+assertion = "attach-files-relation"
+
+[[coverage]]
+id = "dump-data-fields"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["dump_data_fields"]
+target = "exclusion"
+job = "dump-data-fields"
+
+[[coverage]]
+id = "do-ask"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["do_ask"]
+target = "exclusion"
+job = "do-ask"
+
+[[coverage]]
+id = "show-help"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "pdftk-help"
+kind = "operation"
+source = "pdftk"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

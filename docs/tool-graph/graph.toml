@@ -822,7 +822,13 @@ command = "brew install pdfcpu"
 kind = "cli"
 collections = ["pdf"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "pdftk"
+access = "open"
+
+[tool.pdftk.install.macos]
+with = "brew"
+command = "brew install pdftk-java"
 
 [tool.pdftk.install.linux]
 with = "pacman"

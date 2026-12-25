@@ -1,0 +1,334 @@
+# Runs of pdftk 3.3.3 on Arch Linux with OpenJDK 27, LC_ALL=C.UTF-8. Stack frames are removed.
+
+$ pdftk missing.pdf dump_data
+Error: Unable to find file.
+Error: Failed to open input PDF file: 
+   missing.pdf
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk junk.pdf dump_data
+Error: Invalid PDF: PDF header signature not found.
+Error: Failed to open input PDF file: 
+   junk.pdf
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk w/cut.pdf dump_data
+Error: Invalid PDF: Rebuild failed: trailer not found.; Original message: PDF startxref not found.
+Error: Failed to open input PDF file: 
+   w/cut.pdf
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk enc.pdf dump_data
+Error: Failed to open input PDF file: 
+   enc.pdf
+   OWNER OR USER PASSWORD REQUIRED, but not given
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk enc.pdf input_pw bad dump_data
+Warning: Using a password on the command line interface can be insecure.
+Use the keyword PROMPT to supply a password via standard input instead.
+Error: Failed to open input PDF file: 
+   enc.pdf
+   OWNER OR USER PASSWORD REQUIRED, but incorrect
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk own.pdf output z.pdf
+WARNING: The creator of the input PDF:
+   own.pdf
+   has set an owner password (which is not required to handle this PDF).
+   You did not supply this password. Please respect any copyright.
+exit 0
+
+$ pdftk a.pdf stamp junk.pdf output z.pdf
+Error: Invalid PDF: PDF header signature not found.
+Error: Failed to open stamp PDF file: 
+   junk.pdf
+   No output created.
+exit 1
+
+$ pdftk a.pdf stamp enc.pdf output z.pdf
+Error: Failed to open stamp PDF file: 
+   enc.pdf
+   OWNER OR USER PASSWORD REQUIRED, but not given
+   No output created.
+exit 1
+
+$ pdftk a.pdf cat 9 output z.pdf
+Error: Range start page number exceeds size of PDF
+   here: 9
+   input PDF has: 3 pages.
+   Exiting.
+Errors encountered.  No output created.
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk a.pdf cat foo output z.pdf
+Error: Unexpected text in page range end, here: 
+   foo
+   Exiting.
+   Acceptable keywords, for example: "even" or "odd".
+   To rotate pages, use: "north" "south" "east"
+       "west" "left" "right" or "down"
+Errors encountered.  No output created.
+Done.  Input errors, so no output created.
+exit 1
+
+$ pdftk a.pdf cat 1even output z.pdf
+Unhandled Java Exception in create_output():
+ExceptionConverter: java.io.IOException: The document has no pages.
+There was a problem with pdftk-java. Please report it at
+https://gitlab.com/pdftk-java/pdftk/issues
+including the message above, the version of pdftk-java (3.3.3), and if possible steps to reproduce the error.
+exit 2
+
+$ pdftk a.pdf fill_form w/n.fdf output z.pdf
+Warning: input PDF is not an acroform, so its fields were not filled.
+exit 3
+
+$ pdftk form.pdf fill_form junk.pdf output z.pdf
+Error: Failed to open form data file: 
+   junk.pdf
+   No output created.
+exit 1
+
+$ pdftk form.pdf fill_form w/n.fdf output z.pdf replacement_font nofont
+Warning: could not find replacement font.
+exit 3
+
+$ pdftk a.pdf update_info junk.pdf output z.pdf
+pdftk Warning: unexpected case 1 in LoadDataFile(); continuing
+exit 0
+
+u1:
+InfoBegin
+InfoKey: Title
+$ pdftk a.pdf update_info u1.txt output z1.pdf
+pdftk Warning: data info record not valid -- skipped; data:
+InfoBegin
+InfoKey: Title
+InfoValue: null
+exit 0
+
+u2:
+BookmarkBegin
+BookmarkTitle: x
+$ pdftk a.pdf update_info u2.txt output z2.pdf
+pdftk Warning: data bookmark record not valid -- skipped; data:
+BookmarkBegin
+BookmarkTitle: x
+BookmarkLevel: -1
+BookmarkPageNumber: -1
+exit 0
+
+u3:
+InfoBegin
+InfoKey: Title
+InfoValue: ok
+BookmarkBegin
+BookmarkTitle: x
+BookmarkLevel: 1
+BookmarkPageNumber: 99
+$ pdftk a.pdf update_info u3.txt output z3.pdf
+exit 0
+
+u4:
+PageMediaBegin
+PageMediaNumber: 9
+PageMediaRotation: 90
+$ pdftk a.pdf update_info u4.txt output z4.pdf
+pdftk Error in UpdateInfo(): page 9 not found;
+Warning: no Info added to output PDF.
+exit 3
+
+u5:
+$ pdftk a.pdf update_info u5.txt output z5.pdf
+exit 0
+
+u6:
+PageMediaBegin
+PageMediaNumber: 1
+PageMediaRotation: 90
+PageMediaRect: 0 0 100 100
+$ pdftk a.pdf update_info u6.txt output z6.pdf
+exit 0
+
+u7:
+InfoBegin
+InfoKey: Title
+InfoValue: &#233;
+$ pdftk a.pdf update_info u7.txt output z7.pdf
+exit 0
+
+u8:
+NumberOfPages: 3
+hello
+$ pdftk a.pdf update_info u8.txt output z8.pdf
+pdftk Warning: unexpected case 1 in LoadDataFile(); continuing
+exit 0
+
+$ pdftk z3.pdf dump_data
+InfoBegin
+InfoKey: Title
+InfoValue: ok
+NumberOfPages: 3
+BookmarkBegin
+BookmarkTitle: x
+BookmarkLevel: 1
+BookmarkPageNumber: 0
+PageMediaBegin
+PageMediaNumber: 1
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+PageMediaBegin
+PageMediaNumber: 2
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+PageMediaBegin
+PageMediaNumber: 3
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+exit 0
+
+$ pdftk z6.pdf dump_data
+Warning: no info dictionary found
+NumberOfPages: 3
+PageMediaBegin
+PageMediaNumber: 1
+PageMediaRotation: 90
+PageMediaRect: 0 0 100 100
+PageMediaDimensions: 100 100
+PageMediaBegin
+PageMediaNumber: 2
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+PageMediaBegin
+PageMediaNumber: 3
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+exit 0
+
+$ pdftk z7.pdf dump_data_utf8
+InfoBegin
+InfoKey: Title
+InfoValue: é
+NumberOfPages: 3
+PageMediaBegin
+PageMediaNumber: 1
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+PageMediaBegin
+PageMediaNumber: 2
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+PageMediaBegin
+PageMediaNumber: 3
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+exit 0
+
+$ pdftk a.pdf attach_files junk.pdf to_page 9 output z.pdf
+Error: page number 9 is not present in the input PDF.
+exit 0
+
+$ pdftk a.pdf attach_files nofile output z.pdf
+Error: Failed to open attachment file: 
+   nofile
+   Skipping this file.
+exit 0
+
+$ pdftk dup.pdf unpack_files output t2
+exit 0
+
+same.txt
+$ pdftk form.pdf dump_data
+InfoBegin
+InfoKey: Author
+InfoValue: Me
+InfoBegin
+InfoKey: Title
+InfoValue: T&#233;st &amp; co
+PdfID0: 00112233445566778899aabbccddeeff
+PdfID1: 00112233445566778899aabbccddeeff
+NumberOfPages: 1
+BookmarkBegin
+BookmarkTitle: Chapter 1
+BookmarkLevel: 1
+BookmarkPageNumber: 1
+PageMediaBegin
+PageMediaNumber: 1
+PageMediaRotation: 0
+PageMediaRect: 0 0 200 300
+PageMediaDimensions: 200 300
+exit 0
+
+$ pdftk form.pdf dump_data_fields
+---
+FieldType: Text
+FieldName: name
+FieldNameAlt: Your name
+FieldFlags: 0
+FieldValue: old
+FieldJustification: Left
+FieldMaxLength: 20
+---
+FieldType: Choice
+FieldName: color
+FieldFlags: 131072
+FieldValue: red
+FieldJustification: Left
+FieldStateOption: red
+FieldStateOption: blue
+---
+FieldType: Button
+FieldName: ok
+FieldFlags: 0
+FieldValue: Off
+FieldJustification: Left
+FieldStateOption: Off
+FieldStateOption: Yes
+exit 0
+
+$ pdftk form.pdf dump_data_annots
+NumberOfPages: 1
+---
+AnnotSubtype: Widget
+AnnotRect: 10.0 200.0 150.0 220.0
+AnnotPageNumber: 1
+---
+AnnotSubtype: Widget
+AnnotRect: 10.0 150.0 150.0 170.0
+AnnotPageNumber: 1
+---
+AnnotSubtype: Widget
+AnnotRect: 10.0 100.0 30.0 120.0
+AnnotPageNumber: 1
+---
+AnnotSubtype: Link
+AnnotRect: 10.0 10.0 60.0 30.0
+AnnotPageNumber: 1
+AnnotActionSubtype: URI
+AnnotActionURI: https://example.com/
+exit 0
+
+$ pdftk a.pdf rotate 2east output z.pdf
+exit 0
+
+$ pdftk a.pdf output z.pdf uncompress
+exit 0
+
+$ pdftk a.pdf output z.pdf
+Picked up JAVA_TOOL_OPTIONS: -Dx=y
+exit 0

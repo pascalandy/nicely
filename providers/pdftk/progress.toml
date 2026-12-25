@@ -1,0 +1,247 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "5687ebe97c1d88f3c5c9f7d795aa5bf0c4329bc7c7654d26641324054a95a154"
+
+[[jobs]]
+id = "filter"
+source = "pdftk"
+flags = []
+class = "command"
+wave = 1
+command = "pdftk rewrite"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "encrypt"
+source = "pdftk"
+flags = ["owner_pw"]
+class = "command"
+wave = 1
+command = "pdftk encrypt"
+status = "blocked"
+owner = "the maintainer of the live runner"
+last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+
+[[jobs]]
+id = "decrypt"
+source = "pdftk"
+flags = ["input_pw"]
+class = "command"
+wave = 1
+command = "pdftk decrypt"
+status = "blocked"
+owner = "the maintainer of the live runner"
+last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+
+[[jobs]]
+id = "cat"
+source = "pdftk"
+flags = ["cat"]
+class = "command"
+wave = 1
+command = "pdftk cat"
+status = "blocked"
+owner = "the maintainer of the live runner"
+last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+
+[[jobs]]
+id = "shuffle"
+source = "pdftk"
+flags = ["shuffle"]
+class = "command"
+wave = 1
+command = "pdftk shuffle"
+status = "blocked"
+owner = "the maintainer of the live runner"
+last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+
+[[jobs]]
+id = "burst"
+source = "pdftk"
+flags = ["burst"]
+class = "command"
+wave = 1
+command = "pdftk burst"
+status = "blocked"
+owner = "the maintainer of the live runner"
+last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+
+[[jobs]]
+id = "rotate"
+source = "pdftk"
+flags = ["rotate"]
+class = "command"
+wave = 1
+command = "pdftk rotate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "generate-fdf"
+source = "pdftk"
+flags = ["generate_fdf"]
+class = "command"
+wave = 1
+command = "pdftk generate-fdf"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fill-form"
+source = "pdftk"
+flags = ["fill_form"]
+class = "command"
+wave = 1
+command = "pdftk fill-form"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "background"
+source = "pdftk"
+flags = ["background"]
+class = "command"
+wave = 1
+command = "pdftk background"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "multibackground"
+source = "pdftk"
+flags = ["multibackground"]
+class = "command"
+wave = 1
+command = "pdftk background"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stamp"
+source = "pdftk"
+flags = ["stamp"]
+class = "command"
+wave = 1
+command = "pdftk stamp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "multistamp"
+source = "pdftk"
+flags = ["multistamp"]
+class = "command"
+wave = 1
+command = "pdftk stamp"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump-data"
+source = "pdftk"
+flags = ["dump_data"]
+class = "command"
+wave = 1
+command = "pdftk export-info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump-data-utf8"
+source = "pdftk"
+flags = ["dump_data_utf8"]
+class = "command"
+wave = 1
+command = "pdftk info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump-data-fields-utf8"
+source = "pdftk"
+flags = ["dump_data_fields_utf8"]
+class = "command"
+wave = 1
+command = "pdftk fields"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump-data-annots"
+source = "pdftk"
+flags = ["dump_data_annots"]
+class = "command"
+wave = 1
+command = "pdftk annotations"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "update-info"
+source = "pdftk"
+flags = ["update_info"]
+class = "command"
+wave = 1
+command = "pdftk update-info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "update-info-utf8"
+source = "pdftk"
+flags = ["update_info_utf8"]
+class = "command"
+wave = 1
+command = "pdftk update-info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attach-files"
+source = "pdftk"
+flags = ["attach_files"]
+class = "command"
+wave = 1
+command = "pdftk attach"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unpack-files"
+source = "pdftk"
+flags = ["unpack_files"]
+class = "command"
+wave = 1
+command = "pdftk unpack"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump-data-fields"
+source = "pdftk"
+flags = ["dump_data_fields"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "do-ask"
+source = "pdftk"
+flags = ["do_ask"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "pdftk"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "pdftk"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

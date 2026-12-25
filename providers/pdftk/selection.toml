@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "11b52fc35caa5220f4813ae16afae43a3d656980d6e59aff0af4b874f121bf2a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["filter", "encrypt", "decrypt", "cat", "shuffle", "burst", "rotate", "generate-fdf", "fill-form", "background", "multibackground", "stamp", "multistamp", "dump-data", "dump-data-utf8", "dump-data-fields-utf8", "dump-data-annots", "update-info", "update-info-utf8", "attach-files", "unpack-files"]
