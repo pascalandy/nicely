@@ -100,6 +100,10 @@ read = "the full switch list"
 kind = "inference"
 statement = "Access: the tool runs on local files without an account, a key, a download, or a server. No selected job needs the exclusion that the human approved."
 
+[[facts]]
+kind = "inference"
+statement = "Blocker of the live proof: tools/cmd/distill/live/types.go accepts only an executable name that starts with a letter, and version.go accepts five version probes, which all exit 7 on 7z. The proof needs both rules to accept 7z and the probe i. The rules of the skill forbid this attempt to change a check."
+
 [[experiments]]
 command = "7z --version, -version, -V, -v, and version"
 result = "exit 7 each. Only -version and version also print the banner"
