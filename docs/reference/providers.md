@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all thirty-eight external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all thirty-nine external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `librsvg` | external | `rsvg-convert` | none | none | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG | Distilled; verified with `just distill verify` |
 | `mediainfo` | external | `mediainfo` | none | none | Read the technical details and tags of local media files with MediaInfo | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../../plan/waves/W27B-provider-distillation.md) |
+| `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `oathtool` | external | `oathtool` | none | none | Generate and check HOTP and TOTP one-time passwords from a key file | Distilled; verified with `just distill verify` |
 | `poppler` | external | `pdftotext` | none | none | Extract the text of PDF files, with its layout or the position of each word | Distilled; verified with `just distill verify` |
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |
@@ -65,7 +66,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the thirty-six distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the thirty-seven distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](../tool-graph/README.md).
 
 ## Standalone providers outside Nicely
