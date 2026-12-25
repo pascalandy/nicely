@@ -22,7 +22,7 @@ Explicit `--full` overrides both `code` and `test` and runs every original check
 The graph includes production, test, and external-test imports across the four module contexts of `justfile`.
 Root fixture providers have explicit package patterns because `./...` omits `testdata`.
 Known documentation paths add every tools command test to the Go selection.
-These paths are Markdown under `docs/`, Markdown and JSON under `plan/`, exact `README.md`, and provider specs.
+These paths are Markdown under `docs/`, Markdown and JSON under `plan/`, JSON under `docs/qa/`, exact `README.md`, and provider specs.
 Provider specs match `providers/*/spec.md` and `providers/*/spec/*.md`.
 Contract Markdown also selects uncached assertions in `internal/cli`, `sdk/contract`, and `providers/skill`.
 Exact architecture and core-spec Markdown select uncached `internal/cli` assertions.
@@ -37,13 +37,24 @@ A `.gitattributes` file that git lists in the working tree selects full checks i
 Test data under a provider selects the Go package of its folder, with the same readers.
 The tool graph and the tool guide select the tools tests, which hold the offline record tests.
 A provider file without that Go package selects full checks.
-Other unknown inputs, embedded assets, skills, template files, configuration, and checker edits select full checks.
+A scenario of core and a Markdown, TOML, or scenario file of the bundled skill select every Go package and the tools tests.
+A Markdown file of `.agents/skills/` selects the tests of `providers/skill` and the tools tests, which read it.
+A file that a package of `sdk/` or `internal/` embeds selects that package, as its Go files do.
+A Go file for the other system, Linux or macOS, selects its package, and `go vet` for that system.
+Other unknown inputs, scripts, template files, configuration, and checker edits select full checks.
 Missing required owners select full checks.
 Discovery errors and modules outside full-tier coverage fail the command.
 Pure Go tests keep Go's test cache.
 Selected tools, standalone, `cmd/ncly`, and `sdk/providertest` tests run uncached because they read external inputs.
 Live provider tests run uncached when `NCLY_TEST_TARGET` selects external binaries.
 The checker keeps standard Go and golangci caches. It stores no passing-result cache.
+
+### Shared code
+
+`just signoff` uses the affected tier, so that tier proves shared code as the full tier does.
+A package that changed, or that imports what changed, runs under the race detector when the full tier races it.
+A change of `sdk/`, `internal/`, `cmd/ncly/`, or the `nicely-providers` skill runs `just template`, after the other phases. A test file or test data of these folders does not.
+Only the whole check does both. `just test-fast` and the hooks run neither.
 
 ## Hooks and signoff
 

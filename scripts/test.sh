@@ -7,6 +7,7 @@
 #   test.sh tools [go test flags]   the tools module outside race
 #   test.sh shell                   the tests of the scripts
 #   test.sh all [go test flags]     every part above
+#   test.sh packages race           prints the packages of race, for the affected tier of just check
 #
 # The flags come after the packages, because -args ends the list of packages.
 # It runs on macOS and Linux, with bash 3.2.
@@ -83,6 +84,11 @@ fct_shell() {
 	done
 }
 
+fct_usage() {
+	echo "usage: test.sh go|race|kit|tools|shell|all [go test flags], or test.sh packages race" >&2
+	exit 2
+}
+
 fct_main() {
 	local part="${1:-}" git_variable
 	cd "${BASH_SOURCE[0]%/*}/.."
@@ -97,9 +103,13 @@ fct_main() {
 		shift
 		for part in "${parts[@]}"; do "fct_${part}" "$@"; done
 		;;
+	packages)
+		[[ "${2:-}" == race && $# == 2 ]] || fct_usage
+		go list "${root_race[@]}"
+		go -C tools list "${tools_race[@]}"
+		;;
 	*)
-		echo "usage: test.sh go|race|kit|tools|shell|all [go test flags]" >&2
-		exit 2
+		fct_usage
 		;;
 	esac
 }

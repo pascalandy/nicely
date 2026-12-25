@@ -61,13 +61,19 @@ func TestProviderFilesStayAffected(t *testing.T) {
 			t.Errorf("%s of a provider with scenarios skipped the core tests: %+v", name, p)
 		}
 	}
-	// Any other file of a provider, the files of the skill package and files without a Go package stay external.
+	// The bundled skill and the core scenarios have readers in many packages, so they select every one too.
+	for _, name := range []string{"providers/skill/skill/SKILL.md", "providers/skill/manifest.toml", "testdata/script/new.txtar"} {
+		if p := change(name); p.Tier != "affected" || !hasTarget(p, "cmd/ncly") || !hasTarget(p, "providers/other") || !hasTarget(p, "tools/cmd/plan") {
+			t.Errorf("%s skipped a reader: %+v", name, p)
+		}
+	}
+	// Any other file of a provider, other files of the skill package and files without a Go package stay external.
 	external := []string{
 		".gitattributes", "providers/.gitattributes", "providers/leaf/.gitattributes", "providers/leaf/client/.gitattributes",
 		"providers/leaf/sources/.gitattributes", "providers/leaf/testdata/.gitattributes", "providers/skill/.gitattributes",
 		"providers/leaf/justfile", "providers/leaf/other/en.toml", "providers/leaf/manifest.toml/x", "providers/leaf/locales",
 		"providers/leaf/testdata", "providers/leaf/client/manifest.toml", "providers/leaf/client/locales/en.toml",
-		"providers/skill/skill/SKILL.md", "providers/skill/manifest.toml", "providers/skill/testdata/case.txt",
+		"providers/skill/skill/run.sh", "providers/skill/testdata/case.txt",
 		"providers/records/intake.toml", "providers/records/testdata/case.txt", "providers/manifest.toml",
 		"docs/tool-graph/other.toml", "skills/other/SKILL.md", "testdata/providers/sample/manifest.toml",
 	}

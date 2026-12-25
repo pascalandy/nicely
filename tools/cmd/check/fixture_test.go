@@ -67,6 +67,7 @@ func fixture(t *testing.T) string {
 		"tools/cmd/read/main.go":               "package main\nfunc main() {}\n",
 		"tools/cmd/plan/main.go":               "package main\nfunc main() {}\n",
 		"tools/cmd/toolgraph/main.go":          "package main\nfunc main() {}\n",
+		"scripts/test.sh":                      "[[ \"$*\" == 'packages race' ]] && go list ./sdk/... ./internal/...\n",
 	}
 	for _, name := range []string{"standalone", "standalone-named"} {
 		base := "testdata/providers/" + name + "/"

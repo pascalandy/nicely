@@ -11,6 +11,7 @@ This part of the [core rule index](README.md) holds the verification rules for c
 | V06 | `distill verify` requires regular candidate records and sources, validates progress against the selection and tool version, and compares statuses | [Distillation verdict](../contract/distillation-verdict.md#final-result) | [Finish](../../../tools/cmd/distill/finish/progress.go), [finish test](../../../tools/cmd/distill/finish/finish_test.go), [check](../../../tools/cmd/distill/check.go), [check test](../../../tools/cmd/distill/check_test.go) |
 | V07 | CI skips the checks of a commit only on a positive proof that names the needed tier and base. `main` never accepts the affected tier | [D016](../decisions/D016-local-ci.md) | [check-proof.sh](../../../scripts/check-proof.sh), [its test](../../../scripts/check-proof-test.sh) |
 | V08 | The CI job `check` passes only when each job that the plan chose passed, and each other job was skipped. The parts of the full tier hold each check once | [D016](../decisions/D016-local-ci.md#split-the-full-tier-into-jobs) | [check-verdict.sh](../../../scripts/check-verdict.sh), [its test](../../../scripts/check-jobs-test.sh) |
+| V09 | Shared code that changed gets the race detector and the template test in the affected tier too, because `just signoff` uses it | [Check tiers](check-tiers.md#shared-code) | [select.go](../../../tools/cmd/check/select.go), [its test](../../../tools/cmd/check/shared_test.go) |
 
 [verify]: ../../../.agents/skills/verify-nicely/SKILL.md
 [test]: ../../../cmd/ncly/keyring_linux_test.go

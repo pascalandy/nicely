@@ -96,6 +96,8 @@ func execute(ctx context.Context, o options, p plan) error {
 			vettool = strings.TrimSpace(string(data))
 		}
 	}
+	// Only the whole check runs the race detector and the template test. The hooks run --phase code and test.
+	whole := o.phase == "all"
 	runPhase := func(phase string) error {
 		start := time.Now()
 		var err error
@@ -104,13 +106,23 @@ func execute(ctx context.Context, o options, p plan) error {
 			err = security(ctx, o.root, p)
 		case "limits":
 			err = recipe(ctx, o.root, "limits", "--base", p.Base)
+		case "template":
+			err = recipe(ctx, o.root, "template")
+		case "test":
+			err = testPhase(ctx, o, p, whole)
 		default:
 			err = packagePhase(ctx, o, p, phase, toolchain, vettool)
 		}
 		timing(phase, start, err)
 		return err
 	}
+	// The template test builds and starts programs for minutes, so it runs alone, after the others.
+	last := []string{}
+	if whole && p.Template {
+		last = append(last, "template")
+	}
 	if o.jobs == 1 {
+		phases = append(phases, last...)
 		var failures []error
 		for _, phase := range phases {
 			err := runPhase(phase)
@@ -139,17 +151,21 @@ func execute(ctx context.Context, o options, p plan) error {
 		}()
 	}
 	wg.Wait()
+	for _, phase := range last {
+		if ctx.Err() == nil {
+			results = append(results, runPhase(phase))
+		}
+	}
 	return errors.Join(results...)
 }
 
 func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vettool string) error {
 	root := o.root
-	var failures []error
 	for _, m := range modules() {
 		var selected []string
 		var formatFiles []string
 		for _, target := range p.Targets {
-			if target.Module == m.dir && (phase == "test" || !target.TestsOnly) {
+			if target.Module == m.dir && !target.TestsOnly {
 				pattern := target.Package
 				if phase == "lint" {
 					rel, err := filepath.Rel(repositoryPath(root, m.dir), repositoryPath(root, target.Dir))
@@ -180,39 +196,6 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 			continue
 		}
 		dir := repositoryPath(root, m.dir)
-		if phase == "test" {
-			// The parallel cases of sdk/providertest load every core, and the pty scenarios of
-			// cmd/ncly time out beside them. So that package runs alone, after the others.
-			batches := make([][]string, 3)
-			for _, target := range p.Targets {
-				switch {
-				case target.Module != m.dir:
-				case target.Dir == "sdk/providertest":
-					batches[2] = append(batches[2], target.Package)
-				case target.Fresh:
-					batches[1] = append(batches[1], target.Package)
-				default:
-					batches[0] = append(batches[0], target.Package)
-				}
-			}
-			for i, batch := range batches {
-				if len(batch) == 0 {
-					continue
-				}
-				args := []string{"go", "test"}
-				if i > 0 {
-					args = append(args, "-count=1")
-				}
-				if err := command(ctx, dir, nil, append(args, batch...)...); err != nil {
-					// A red batch never hides the result of the next one.
-					failures = append(failures, err)
-					if !o.keep || ctx.Err() != nil {
-						return errors.Join(failures...)
-					}
-				}
-			}
-			continue
-		}
 		var args, env []string
 		switch phase {
 		case "build":
@@ -235,6 +218,57 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 		err := command(ctx, dir, env, append(args, selected...)...)
 		if err != nil {
 			return err
+		}
+	}
+	if phase == "vet" {
+		for goos, names := range p.Foreign {
+			if err := command(ctx, root, []string{"GOOS=" + goos, "CGO_ENABLED=0"}, append([]string{"go", "vet"}, names...)...); err != nil {
+				return fmt.Errorf("the files for %s: %w", goos, err)
+			}
+		}
+	}
+	return nil
+}
+
+// testPhase runs the selected tests in batches. race runs the marked packages under the race detector.
+func testPhase(ctx context.Context, o options, p plan, race bool) error {
+	var failures []error
+	for _, m := range modules() {
+		// The parallel cases of sdk/providertest load every core, and the pty scenarios of
+		// cmd/ncly time out beside them. So that package runs alone, after the others.
+		batches := []struct {
+			flags    []string
+			packages []string
+		}{{}, {flags: []string{"-count=1"}}, {flags: []string{"-race"}}, {flags: []string{"-race", "-count=1"}}, {}}
+		for _, target := range p.Targets {
+			if target.Module != m.dir {
+				continue
+			}
+			i := 0
+			if target.Fresh {
+				i = 1
+			}
+			if race && target.Race {
+				i += 2
+			}
+			if target.Dir == "sdk/providertest" {
+				batches[4].flags = batches[i].flags
+				i = 4
+			}
+			batches[i].packages = append(batches[i].packages, target.Package)
+		}
+		for _, batch := range batches {
+			if len(batch.packages) == 0 {
+				continue
+			}
+			args := append(append([]string{"go", "test"}, batch.flags...), batch.packages...)
+			if err := command(ctx, repositoryPath(o.root, m.dir), nil, args...); err != nil {
+				// A red batch never hides the result of the next one.
+				failures = append(failures, err)
+				if !o.keep || ctx.Err() != nil {
+					return errors.Join(failures...)
+				}
+			}
 		}
 	}
 	return errors.Join(failures...)

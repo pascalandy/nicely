@@ -32,6 +32,8 @@ type metadata struct {
 	Dir, ImportPath, ForTest                     string
 	Imports, TestImports, XTestImports           []string
 	GoFiles, CgoFiles, TestGoFiles, XTestGoFiles []string
+	EmbedFiles, TestEmbedFiles, XTestEmbedFiles  []string
+	IgnoredGoFiles                               []string
 	Error                                        *struct{ Err string }
 }
 
@@ -39,6 +41,8 @@ type pkg struct {
 	dir, name, module string
 	imports           []string
 	files             []string
+	// embeds are the files that the package compiles in, and ignored its Go files for other systems.
+	embeds, ignored []string
 }
 
 func checkModules(ctx context.Context, root string) error {
@@ -96,7 +100,7 @@ func packages(ctx context.Context, root string) ([]pkg, error) {
 			dir := repositoryPath(root, m.dir)
 			args := append([]string{
 				"go", "list", "-deps", "-test",
-				"-json=Dir,ImportPath,ForTest,Imports,TestImports,XTestImports,GoFiles,CgoFiles,TestGoFiles,XTestGoFiles,Error",
+				"-json=Dir,ImportPath,ForTest,Imports,TestImports,XTestImports,GoFiles,CgoFiles,TestGoFiles,XTestGoFiles,EmbedFiles,TestEmbedFiles,XTestEmbedFiles,IgnoredGoFiles,Error",
 			}, m.patterns...)
 			data, err := output(ctx, dir, args...)
 			results[i] = result{data, err}
@@ -146,7 +150,8 @@ func packages(ctx context.Context, root string) ([]pkg, error) {
 			files := append(slices.Clone(p.GoFiles), p.CgoFiles...)
 			files = append(files, p.TestGoFiles...)
 			files = append(files, p.XTestGoFiles...)
-			all = append(all, pkg{p.Dir, p.ImportPath, m.dir, imports, files})
+			embeds := slices.Concat(p.EmbedFiles, p.TestEmbedFiles, p.XTestEmbedFiles)
+			all = append(all, pkg{p.Dir, p.ImportPath, m.dir, imports, files, embeds, p.IgnoredGoFiles})
 		}
 	}
 	return all, nil

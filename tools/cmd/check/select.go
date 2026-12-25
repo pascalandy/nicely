@@ -16,6 +16,8 @@ type target struct {
 	Dir       string `json:"dir"`
 	Fresh     bool   `json:"uncached"`
 	TestsOnly bool   `json:"tests_only,omitempty"`
+	// Race marks a package that changed, or that imports what changed, when the full tier races it.
+	Race bool `json:"race,omitempty"`
 }
 
 type plan struct {
@@ -26,6 +28,9 @@ type plan struct {
 	Reasons     []string `json:"reasons"`
 	Targets     []target `json:"targets"`
 	Integration bool     `json:"integration"`
+	// Template runs the template test. Foreign lists the packages with a changed file for the other system.
+	Template bool                `json:"template,omitempty"`
+	Foreign  map[string][]string `json:"foreign,omitempty"`
 }
 
 func makePlan(ctx context.Context, root string, c changes, full bool) (plan, error) {
@@ -36,14 +41,17 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	fallback := func(reason string) (plan, error) {
 		p.Tier, p.Reasons, p.Targets = "full", []string{reason}, []target{}
 		p.Integration = true
+		p.Template, p.Foreign = false, nil
 		return p, nil
 	}
 	if full {
 		return fallback("explicit full tier")
 	}
-	docs, distill := false, false
+	docs, distill, broad := false, false, false
 	assertions, providers := map[string]bool{}, map[string]bool{}
+	var compiled []string
 	for _, name := range c.Paths {
+		p.Template = p.Template || product(name)
 		parts := strings.Split(name, "/")
 		if len(parts) == 3 && parts[0] == "providers" {
 			switch parts[2] {
@@ -66,11 +74,20 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			docs, distill = true, true
 			continue
 		}
+		if owner, known := scenarioFile(name); known {
+			providers[owner] = true
+			docs, broad = true, true
+			continue
+		}
 		if name == "docs/tool-graph/graph.toml" || name == "skills/use-nicely/SKILL.md" {
 			docs, distill = true, true
 			continue
 		}
 		if filepath.Ext(name) != ".go" {
+			if strings.HasPrefix(name, "sdk/") || strings.HasPrefix(name, "internal/") {
+				compiled = append(compiled, name)
+				continue
+			}
 			return fallback(fmt.Sprintf("external input or configuration: %q", name))
 		}
 		if strings.HasPrefix(name, "tools/cmd/check/") {
@@ -105,6 +122,13 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		}
 		return ok
 	}
+	for _, name := range compiled {
+		owner, ok := embedded(all, root, name)
+		if !ok {
+			return fallback(fmt.Sprintf("external input or configuration: %q", name))
+		}
+		selected[owner.name] = true
+	}
 	// A provider with scenarios then selects every Go package below, as its Go files do.
 	for dir := range providers {
 		if !require(dir) {
@@ -127,6 +151,20 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			}
 			docs = docs || os.IsNotExist(statErr)
 			if !slices.Contains(pkg.files, filepath.Base(name)) && !os.IsNotExist(statErr) {
+				goos, err := otherSystem(ctx, root, pkg, filepath.Base(name))
+				if err != nil {
+					return p, err
+				}
+				if goos != "" {
+					if p.Foreign == nil {
+						p.Foreign = map[string][]string{}
+					}
+					if !slices.Contains(p.Foreign[goos], pkg.name) {
+						p.Foreign[goos] = append(p.Foreign[goos], pkg.name)
+					}
+					selected[pkg.name], found = true, true
+					continue
+				}
 				return fallback(fmt.Sprintf("Go input absent from active metadata: %q", name))
 			}
 			selected[pkg.name], found = true, true
@@ -154,7 +192,16 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			}
 		}
 	}
-	broad := false
+	raced := map[string]bool{}
+	if len(selected) > 0 {
+		names, err := raceTests(ctx, root)
+		if err != nil {
+			return p, err
+		}
+		for name := range selected {
+			raced[name] = names[name]
+		}
+	}
 	for _, pkg := range all {
 		if !selected[pkg.name] {
 			continue
@@ -199,7 +246,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			fresh = fresh || previous.Fresh
 			testsOnly = testsOnly && previous.TestsOnly
 		}
-		merged[key] = target{Module: pkg.module, Package: pkg.name, Dir: rel, Fresh: fresh, TestsOnly: testsOnly}
+		merged[key] = target{Module: pkg.module, Package: pkg.name, Dir: rel, Fresh: fresh, TestsOnly: testsOnly, Race: raced[pkg.name]}
 		// Only the proven qpdf leaf graph skips the conservative integration prerequisites.
 		p.Integration = p.Integration || rel != "providers/qpdf" && rel != "providers/qpdf/cmd/ncly-qpdf"
 	}
@@ -235,6 +282,9 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		}
 		add(pkg, true, true)
 	}
+	if p.Template {
+		p.Reasons = append(p.Reasons, "the SDK, core, or the providers skill changed, so the template test runs")
+	}
 	if docs {
 		p.Reasons = append(p.Reasons, "documentation readers unioned with Go impact; assertions run uncached")
 	}
@@ -245,41 +295,4 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		return strings.Compare(a.Module+"\x00"+a.Package, b.Module+"\x00"+b.Package)
 	})
 	return p, nil
-}
-
-// providerFile names the provider package that tests a file which the provider reads when it runs or is proven.
-// Test data belongs to the package of its folder, as Go reads it.
-func providerFile(parts []string) (string, bool) {
-	if len(parts) < 3 || parts[0] != "providers" || parts[1] == "skill" {
-		return "", false
-	}
-	// An attributes file changes how git reads other files, so no provider package answers for it.
-	if parts[len(parts)-1] == ".gitattributes" {
-		return "", false
-	}
-	if i := slices.Index(parts, "testdata"); i >= 2 && i < len(parts)-1 {
-		return strings.Join(parts[:i], "/"), true
-	}
-	root := len(parts) == 3 && slices.Contains([]string{"manifest.toml", "intake.toml", "live.json"}, parts[2])
-	folder := len(parts) > 3 && slices.Contains([]string{"locales", "skill", "sources"}, parts[2])
-	return "providers/" + parts[1], root || folder
-}
-
-func documentOwners(name string) ([]string, bool) {
-	if filepath.Ext(name) == ".md" {
-		if strings.HasPrefix(name, "docs/north-star/contract/") {
-			return []string{"internal/cli", "sdk/contract", "providers/skill"}, true
-		}
-		if name == "docs/north-star/architecture.md" || name == "docs/north-star/core-spec.md" {
-			return []string{"internal/cli"}, true
-		}
-		if name == "README.md" || strings.HasPrefix(name, "docs/") || strings.HasPrefix(name, "plan/") {
-			return nil, true
-		}
-		parts := strings.Split(name, "/")
-		if parts[0] == "providers" && (len(parts) == 3 && parts[2] == "spec.md" || len(parts) == 4 && parts[2] == "spec") {
-			return nil, true
-		}
-	}
-	return nil, strings.HasPrefix(name, "plan/") && filepath.Ext(name) == ".json"
 }

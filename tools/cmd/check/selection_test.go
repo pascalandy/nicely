@@ -83,7 +83,7 @@ func TestOwnershipAndModuleBoundaries(t *testing.T) {
 		{"external input", "providers/leaf/testdata/input.txt", "changed\n", "full", ""},
 		{"docs data", "docs/data.json", "{}\n", "full", ""},
 		{"plan script", "plan/script.sh", "exit 0\n", "full", ""},
-		{"embedded skill", "providers/skill/nicely/SKILL.md", "changed\n", "full", ""},
+		{"embedded skill", "providers/skill/nicely/SKILL.md", "changed\n", "affected", ""},
 		{"template", "template/spec.md.jinja", "changed\n", "full", ""},
 		{"manifest", "providers/leaf/manifest.toml", "changed\n", "full", ""},
 		{"workflow", ".github/workflows/check.yml", "changed\n", "full", ""},

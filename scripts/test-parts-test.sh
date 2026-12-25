@@ -67,6 +67,8 @@ SCRIPT
 	for part in sdk/runner sdk/providertest internal/cli providers/mpv/client providers/transcript tools/cmd/check; do
 		grep -qx "race github.com/pascalandy/nicely/${part}" "${test_root}/ran"
 	done
+	# The affected tier of just check reads the raced packages from this list.
+	diff -u <(sed -n 's/^race //p' "${test_root}/ran" | sort) <(bash "${root}/scripts/test.sh" packages race | sort)
 	# No other package runs beside the kit.
 	: >"${test_root}/ran"
 	PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/test.sh" kit
