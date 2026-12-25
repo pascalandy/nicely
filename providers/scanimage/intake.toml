@@ -101,6 +101,13 @@ read = "the counts of hangs, and finish_pass and reader_process"
 
 [[facts]]
 kind = "sourced"
+statement = "Defaults of the simulated scanner: its first resolution comes from test.conf, which gives 50 dpi. Without that file, as in the sandbox of the live proof, it starts at 1 dpi. The live plan sets the resolution."
+source = "sources/scanimage-test-options.txt and the receipts of just distill verify"
+revision = "sane-backends 1.4.0"
+read = "--resolution in the options, and a scan of 1 x 1 pixel in the sandbox"
+
+[[facts]]
+kind = "sourced"
 statement = "Bounded scope: the provider does not expose --icc-profile, --progress, --verbose, --buffer-size, --batch-print, or --accept-md5-only. --batch-double equals --batch-increment=2."
 source = "sources/scanimage-help.txt"
 revision = "sane-backends 1.4.0"
