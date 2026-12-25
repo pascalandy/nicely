@@ -24,7 +24,7 @@ func (l layout) parseSVG(raw []byte) (page, marks, error) {
 	var m marks
 	bad := errors.New("malformed SVG file")
 	d := xml.NewDecoder(bytes.NewReader(raw))
-	elements, inherited := 0, ""
+	elements, inherited, empty := 0, "", false
 	for {
 		token, err := d.Token()
 		if errors.Is(err, io.EOF) {
@@ -61,9 +61,10 @@ func (l layout) parseSVG(raw []byte) (page, marks, error) {
 			m.groups++
 		case name == "path":
 			m.paths++
-			shapes := strings.Count(attr["d"], "M") + strings.Count(attr["d"], "m")
-			// A drawing without shapes keeps one empty path with --flat and in a GIMP path.
-			if shapes == 0 && attr["d"] != "" || strings.Count(attr["d"], "z") != shapes {
+			data, given := attr["d"]
+			shapes := strings.Count(data, "M") + strings.Count(data, "m")
+			empty = empty || data == ""
+			if !given || shapes == 0 && data != "" || strings.Count(data, "z") != shapes {
 				return p, m, bad
 			}
 			if fill := attr["fill"]; l.fill != "" && fill != l.color && fill != l.fill {
@@ -71,6 +72,10 @@ func (l layout) parseSVG(raw []byte) (page, marks, error) {
 			}
 			p.shapes += shapes
 		}
+	}
+	// Only --flat and a GIMP path write an empty path, alone and for a drawing without shapes.
+	if empty && (!l.Flat && l.backend != "gimppath" || m.paths != 1 || p.shapes != 0) {
+		return p, m, bad
 	}
 	if inherited == "" || !bytes.HasSuffix(raw, []byte("</svg>\n")) {
 		return p, m, bad

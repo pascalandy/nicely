@@ -46,6 +46,28 @@ func TestMeasure(t *testing.T) {
 	}
 }
 
+// Only --flat and a GIMP path write an empty path, alone and for a drawing without shapes.
+func TestVerifyRefusesAStrayEmptyPath(t *testing.T) {
+	flat, svg := Options{Format: "svg", Flat: true}, Options{Format: "svg"}
+	empty := `<path d=""/>`
+	for name, tc := range map[string]struct {
+		source, file, old, new string
+		options                Options
+	}{
+		"no data":            {"white", "white.flat", empty, "<path/>", flat},
+		"no GIMP data":       {"white", "white.gimppath", empty, "<path/>", Options{Format: "gimppath"}},
+		"two empty paths":    {"white", "white.flat", empty, empty + empty, flat},
+		"without --flat":     {"white", "white.flat", "", "", svg},
+		"beside the shapes":  {"ring", "ring.svg", "</g>", empty + "</g>", svg},
+		"beside a GIMP path": {"ring", "ring.gimppath", "</g>", empty + "</g>", Options{Format: "gimppath"}},
+	} {
+		raw := bytes.Replace(data(t, tc.file), []byte(tc.old), []byte(tc.new), 1)
+		if _, _, err := prepared(t, "trace", tc.options).verify(raw, plain(t, tc.source)); err == nil {
+			t.Errorf("%s passed", name)
+		}
+	}
+}
+
 func TestXFigTakesThePapersThatItNames(t *testing.T) {
 	refused := 0
 	for size := range pageSizes {
