@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 )
 
@@ -38,33 +39,41 @@ func (l *lexer) next(b byte) bool {
 	return l.end == 0
 }
 
-// oneStatement gives the only statement of a text without its semicolon. Comments and empty statements do not count.
+// tclVariable matches a variable of SQLite such as $name(any text), whose parentheses can hold a quote or a semicolon.
+var tclVariable = regexp.MustCompile(`^[$@#:][\w$:\x80-\xff]*\(`)
+
+// oneStatement gives the only statement of a text without its semicolon and the comments before it. Empty statements do not count.
 func oneStatement(sql string) (string, error) {
+	refused := invalid("sql", "the text is not one SQL statement")
+	sql = strings.TrimPrefix(sql, "\ufeff")
+	if strings.ContainsRune(sql, 0) {
+		return "", refused
+	}
 	var l lexer
 	var found []string
-	start, content := 0, false
-	finish := func(end int) {
-		if content {
-			found = append(found, sql[start:end])
+	start := -1
+	for at := 0; at <= len(sql); at++ {
+		if at == len(sql) || l.end == 0 && sql[at] == ';' {
+			if start >= 0 {
+				found = append(found, sql[start:at])
+			}
+			start, l = -1, lexer{}
+			continue
 		}
-		start, content = end+1, false
-	}
-	for at := range len(sql) {
-		plain := l.next(sql[at])
-		switch {
-		case plain && sql[at] == ';':
-			finish(at)
-		case l.end == '\n' || l.end == '*' || !plain && l.end == 0 && l.last == 0 && sql[at] == '/' || sql[at] == '\n':
-			// A comment, or its last byte.
-		case plain && (strings.HasPrefix(sql[at:], "--") || strings.HasPrefix(sql[at:], "/*")) || strings.IndexByte(" \t\r", sql[at]) >= 0:
-			// The first byte of a comment, or white space.
-		default:
-			content = true
+		outside := l.end == 0
+		if outside && tclVariable.MatchString(sql[at:min(len(sql), at+200)]) {
+			return "", refused
 		}
+		// Both bytes that open a comment belong to it.
+		pair := sql[max(0, at-1):min(len(sql), at+2)]
+		comment := l.end == '\n' || l.end == '*' || strings.Contains(pair, "--") || strings.Contains(pair, "/*")
+		if start < 0 && !comment && strings.IndexByte(" \t\r\n\f", sql[at]) < 0 {
+			start = at
+		}
+		l.next(sql[at])
 	}
-	finish(len(sql))
-	if len(found) != 1 || strings.TrimSpace(found[0])[0] == '.' || strings.ContainsRune(sql, 0) {
-		return "", invalid("sql", "the text is not one SQL statement")
+	if len(found) != 1 || found[0][0] == '.' {
+		return "", refused
 	}
 	return found[0], nil
 }

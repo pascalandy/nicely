@@ -9,11 +9,9 @@ source = "sqlite3"
 flags = ["-readonly", "-json"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite query"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:30"
 
 [[jobs]]
 id = "export"
@@ -21,11 +19,9 @@ source = ".once"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite export"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:321"
 
 [[jobs]]
 id = "execute"
@@ -33,11 +29,9 @@ source = "sqlite3"
 flags = ["-bail"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite execute"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:619"
 
 [[jobs]]
 id = "build"
@@ -45,11 +39,9 @@ source = ".read"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite build"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:948"
 
 [[jobs]]
 id = "explain"
@@ -57,11 +49,9 @@ source = ".eqp"
 flags = ["on"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite explain"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1036"
 
 [[jobs]]
 id = "advise"
@@ -69,11 +59,9 @@ source = ".expert"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite advise"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1070"
 
 [[jobs]]
 id = "import"
@@ -81,11 +69,9 @@ source = ".import"
 flags = ["--csv"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite import"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1105"
 
 [[jobs]]
 id = "dump"
@@ -93,11 +79,9 @@ source = ".dump"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite dump"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1298"
 
 [[jobs]]
 id = "recover"
@@ -105,11 +89,9 @@ source = ".recover"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite recover"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1429"
 
 [[jobs]]
 id = "backup"
@@ -117,11 +99,9 @@ source = ".backup"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite backup"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1495"
 
 [[jobs]]
 id = "restore"
@@ -129,11 +109,9 @@ source = ".restore"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite restore"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1796"
 
 [[jobs]]
 id = "clone"
@@ -141,11 +119,9 @@ source = ".clone"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite clone"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1643"
 
 [[jobs]]
 id = "changeset"
@@ -153,11 +129,9 @@ source = ".session"
 flags = ["changeset"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite changeset"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1891"
 
 [[jobs]]
 id = "hexdump"
@@ -165,11 +139,9 @@ source = ".dbtotxt"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite hexdump"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:1730"
 
 [[jobs]]
 id = "schema"
@@ -177,11 +149,9 @@ source = ".schema"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite schema"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2016"
 
 [[jobs]]
 id = "tables"
@@ -189,11 +159,9 @@ source = ".tables"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite tables"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2097"
 
 [[jobs]]
 id = "indexes"
@@ -201,11 +169,9 @@ source = ".indexes"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite indexes"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2129"
 
 [[jobs]]
 id = "info"
@@ -213,11 +179,9 @@ source = ".dbinfo"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite info"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2148"
 
 [[jobs]]
 id = "usage"
@@ -225,11 +189,9 @@ source = ".diskused"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite usage"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2196"
 
 [[jobs]]
 id = "check"
@@ -237,11 +199,9 @@ source = ".intck"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite check"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2230"
 
 [[jobs]]
 id = "lint"
@@ -249,11 +209,9 @@ source = ".lint"
 flags = ["fkey-indexes"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite lint"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2275"
 
 [[jobs]]
 id = "hash"
@@ -261,11 +219,9 @@ source = ".sha3sum"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite hash"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2294"
 
 [[jobs]]
 id = "archive-create"
@@ -273,11 +229,9 @@ source = ".archive"
 flags = ["--create"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite archive create"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2376"
 
 [[jobs]]
 id = "archive-list"
@@ -285,11 +239,9 @@ source = ".archive"
 flags = ["--list"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite archive list"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2468"
 
 [[jobs]]
 id = "archive-extract"
@@ -297,11 +249,9 @@ source = ".archive"
 flags = ["--extract"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite archive extract"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2502"
 
 [[jobs]]
 id = "archive-add"
@@ -309,11 +259,9 @@ source = ".archive"
 flags = ["--insert"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite archive add"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2574"
 
 [[jobs]]
 id = "archive-remove"
@@ -321,11 +269,9 @@ source = ".archive"
 flags = ["--remove"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "sqlite archive remove"
 owner = "claude-opus-5-6"
-tool_version = "3.54.1"
-evidence = "providers/sqlite/live.json:2696"
 
 [[jobs]]
 id = "show-help"

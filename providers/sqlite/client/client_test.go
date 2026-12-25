@@ -70,18 +70,22 @@ func TestScriptLine(t *testing.T) {
 
 func TestOneStatement(t *testing.T) {
 	for sql, want := range map[string]string{
-		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "; /* a; */ SELECT ';' ;;": " /* a; */ SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
-		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "SELECT 4-1/2 -- ;": "SELECT 4-1/2 -- ;",
+		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "; /* a; */ SELECT ';' ;;": "SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
+		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "-- a\nSELECT 4-1/2 -- ;": "SELECT 4-1/2 -- ;", "\ufeffSELECT 5": "SELECT 5", "SELECT :a, @b, $c, '$d(;)'": "SELECT :a, @b, $c, '$d(;)'",
 		"": "", ";": "", "-- c": "", "/* c */ ;": "", "SELECT 1; SELECT 2": "", ".tables": "", " .tables": "", "SELECT 1 WHERE 0; SELECT 2": "", "SELECT '\x00'": "", "SELECT 1; '": "",
+		"SELECT $a('); SELECT $b(')": "", "SELECT @a::b(;)": "", "SELECT :é(\"": "",
 	} {
 		if got, err := oneStatement(sql); got != want || (err != nil) != (want == "") {
 			t.Errorf("%q: %q %v", sql, got, err)
 		}
 	}
-	for sql, want := range map[string]bool{"/* PRAGMA */ select 1": true, "-- x\nWITH a AS (SELECT 1) SELECT 1": true, "(VALUES(1))": true, "PRAGMA table_info(t)": false, "EXPLAIN SELECT 1": false} {
-		if selects(sql) != want {
+	for sql, want := range map[string]bool{"pragma table_info(t)": true, "PRAGMA a; SELECT 1": false, "PRAGMA": false, "SELECT 1": false, "EXPLAIN SELECT 1": false, "\ufeffPRAGMA a": false} {
+		if setting(sql) != want {
 			t.Errorf("%q: %v", sql, !want)
 		}
+	}
+	if a, b := newRowTable(1), newRowTable(1); a.name == b.name {
+		t.Error("two tables have one name")
 	}
 }
 

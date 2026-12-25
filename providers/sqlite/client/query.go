@@ -69,10 +69,11 @@ func (c Client) Query(ctx context.Context, call provider.Call, db, sql string, p
 		return Rows{}, err
 	}
 	res, texts, err := readRows(out)
-	if err != nil || !texts || !selects(sql) {
+	if err != nil || !texts || setting(sql) {
 		return res, err
 	}
-	s.steps = append(bound(store("TEMP TABLE", sql, len(res.Columns)), params), own(cutRows(len(res.Columns))), own(stored(res.Columns)))
+	rows := newRowTable(len(res.Columns))
+	s.steps = append(bound(rows.store("TEMP TABLE", sql), params), own(rows.cut()), own(rows.stored(res.Columns)))
 	if out, err = c.run(ctx, call, s); err != nil {
 		return Rows{}, err
 	}
@@ -210,11 +211,12 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 		if err != nil {
 			return err
 		}
-		if count > 0 && selects(sql) {
-			if count, err = c.storeRows(ctx, call, copied, e, sql, len(columns)); err != nil {
+		if count > 0 && !setting(sql) {
+			table := newRowTable(len(columns))
+			if count, err = c.storeRows(ctx, call, copied, e, sql, table); err != nil {
 				return err
 			}
-			sql, e.Params = stored(columns), nil
+			sql, e.Params = table.stored(columns), nil
 		}
 		if res.Count = count; count == 0 {
 			return fail(CodeNoResult, "no_result", e.Output)
@@ -237,9 +239,9 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 }
 
 // storeRows saves the rows in the private copy, and counts them.
-func (c Client) storeRows(ctx context.Context, call provider.Call, copied string, e Export, sql string, columns int) (int, error) {
-	steps := bound(store("TABLE", sql, columns), e.Params)
-	result := "CASE WHEN (" + cutRows(columns) + ") > 0 THEN -1 ELSE (SELECT count(*) FROM " + rowTable + ") END"
+func (c Client) storeRows(ctx context.Context, call provider.Call, copied string, e Export, sql string, table rowTable) (int, error) {
+	steps := bound(table.store("TABLE", sql), e.Params)
+	result := "CASE WHEN (" + table.cut() + ") > 0 THEN -1 ELSE (SELECT count(*) FROM \"" + table.name + "\") END"
 	out, err := c.run(ctx, call, session{db: copied, input: e.DB, write: true, steps: valued(steps, result)})
 	if err != nil {
 		return 0, err
