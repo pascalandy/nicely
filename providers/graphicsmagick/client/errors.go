@@ -65,6 +65,7 @@ var stderrRules = []struct{ text, hint string }{
 	{"geometry does not contain image", "crop"},
 	{"geometry dimensions are zero", "crop"},
 	{"Non-zero width and height required", "resize"},
+	{"Negative or zero image size", "resize"},
 	{"Image sequence is required", "several"},
 	{"image smaller than radius", "radius"},
 	{"image widths or heights differ", "sizes"},

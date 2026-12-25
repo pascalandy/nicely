@@ -47,6 +47,7 @@ func TestToolRefusals(t *testing.T) {
 		"crop":      {drawing + `{ echo 'gm convert: geometry does not contain image (unable to crop image).' >&2; exit 1; }`, usage},
 		"crop side": {drawing + `{ echo 'gm convert: geometry dimensions are zero (unable to crop image).' >&2; exit 1; }`, usage},
 		"no pixel":  {drawing + `{ echo 'gm convert: unable to resize image (Non-zero width and height required).' >&2; exit 1; }`, usage},
+		"no sample": {drawing + `{ echo 'gm conjure: unable to resize image (Negative or zero image size).' >&2; exit 1; }`, usage},
 		"one image": {drawing + `echo 'gm convert: Image sequence is required (unable to average image).' >&2`, usage},
 		"radius":    {drawing + `echo 'gm convert: Unable to sharpen image (image smaller than radius).' >&2`, usage},
 		"unknown":   {drawing + `{ echo 'gm convert: Out of luck.' >&2; exit 1; }`, failed},

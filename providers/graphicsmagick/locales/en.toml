@@ -78,7 +78,7 @@ other = "Turn the colors into shades of gray"
 
 ["graphicsmagick.flag.monochrome"]
 description = "Summary of --monochrome"
-other = "Turn the image into black and white dots"
+other = "Reduce the image to black and white. An image of two colors can keep two grays"
 
 ["graphicsmagick.flag.colors"]
 description = "Summary of --colors"

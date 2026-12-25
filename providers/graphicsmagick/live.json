@@ -27,7 +27,8 @@
   "png.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wbmciLz48L2ltYWdlPgo=",
   "both.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJmaXJzdC5wZ20iLz48L2ltYWdlPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iay5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT48L2dyb3VwPgo=",
   "late.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48d3JpdGUgZmlsZW5hbWU9ImZpcnN0LnBnbSIvPjwvaW1hZ2U+PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxjcm9wIGdlb21ldHJ5PSIyeDIrNTArNTAiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPjwvZ3JvdXA+Cg==",
-  "late.txt": "Y29udmVydCBnLnBnbSAtZmxvcCBmaXJzdC5wZ20KY29udmVydCBnLnBnbSAtY3JvcCAyeDIrNTArNTAgb3V0LnBnbQo="
+  "late.txt": "Y29udmVydCBnLnBnbSAtZmxvcCBmaXJzdC5wZ20KY29udmVydCBnLnBnbSAtY3JvcCAyeDIrNTArNTAgb3V0LnBnbQo=",
+  "moving.webp": "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAQAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQA="
  },
  "Cases": [
   {
@@ -5207,6 +5208,58 @@
         "Exists": false
        }
       }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-moving-webp",
+     "Args": [
+      "convert",
+      "moving.webp",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "GRAPHICSMAGICK_IMAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-moving-webp-dry-run",
+     "Args": [
+      "convert",
+      "moving.webp",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "GRAPHICSMAGICK_IMAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "identify",
+     "ID": "identify-moving-webp",
+     "Args": [
+      "identify",
+      "moving.webp",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "GRAPHICSMAGICK_IMAGE_INVALID"
      }
     }
    ]
