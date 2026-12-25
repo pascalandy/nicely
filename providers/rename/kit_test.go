@@ -52,6 +52,7 @@ for f; do
     done
     if [ -n "$plan" ]; then echo "backup: $new -> $old"; else mv "$new" "$old"; fi
   fi
+  case "$new" in */*) [ -z "$plan" ] || [ -d "${new%/*}" ] || echo "mkdir: ${new%/*}" ;; esac
   echo "$f $arrow $new"
   [ -n "$plan" ] && continue
   if [ "$mode" = cp ] && [ "$FAKE" = truncate ]; then printf x > "$new"; else $mode "$f" "$new"; fi

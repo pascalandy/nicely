@@ -44,6 +44,10 @@ func parse(listing []byte, inputs []Change, mode Mode) ([]Change, error) {
 				found = i
 			}
 		}
+		if found < 0 && strings.HasPrefix(line, "mkdir: ") {
+			// The next line gives the name with a slash, which checkTargets refuses.
+			continue
+		}
 		if found < 0 {
 			return nil, &RuntimeError{Detail: "unexpected line of perl-rename: " + line}
 		}

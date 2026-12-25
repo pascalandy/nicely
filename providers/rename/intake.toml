@@ -86,3 +86,7 @@ result = "exit 0; the file same holds only b.jpeg, and the content of a.jpeg is 
 [[experiments]]
 command = "perl-rename -v -b -V numbered -f 's/\\.jpeg$/.jpg/' a.jpeg, with a.jpg present"
 result = "exit 0; a.jpg.~1~ holds the old a.jpg"
+
+[[experiments]]
+command = "perl-rename -n -v 's/a/new\\/a/' a.jpeg"
+result = "exit 0; the line 'mkdir: new' comes before 'a.jpeg -> new/a.jpeg'. The provider refuses such a name"

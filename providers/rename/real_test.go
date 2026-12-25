@@ -46,6 +46,7 @@ func TestReal(t *testing.T) {
 	done(t, "replace", flags{"find": "x", "replace": "é", "force": "true"}, "x")
 	refuses(t, newCall(t, "replace", flags{"find": "z", "replace": "y", "force": "true"}, "z"), client.CodeTargetExists, contract.ExitUsage)
 	holds(t, map[string]string{"é": "new", "é.~3~": "old", "é.~2~": "older", "y": "Y", "y.~x~": "odd", "z": "Z"})
+	refuses(t, newCall(t, "apply", flags{"find": "z", "replace": "new/z"}, "z"), client.CodeInvalidName, contract.ExitUsage)
 	for _, find := range []string{"(", "[", "*", "a{2,1}{", `\p{IsNope}`, `(?{ system "touch pwned" })`, `(??{ "z" })`, "z(?<n>", `(?<=z+)`, `\1`} {
 		f := flags{"find": find, "replace": "q", "regex": "true"}
 		if find == "a{2,1}{" {
