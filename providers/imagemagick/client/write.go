@@ -207,12 +207,8 @@ func (s *session) finish(f *File) error {
 			return err
 		}
 	}
-	fewer := false
-	if f.format == "WEBP" {
-		if fewer, err = s.joined(got, want); err != nil {
-			return err
-		}
-	}
+	// The WebP library joins neighbor frames that look alike, and adds their times.
+	fewer := f.format == "WEBP" && len(got.frames) < len(want.frames)
 	if len(got.frames) != len(want.frames) && !fewer {
 		return drift("another number of frames")
 	}

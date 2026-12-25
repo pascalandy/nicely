@@ -88,6 +88,17 @@ func TestToolRefusals(t *testing.T) {
 	refuses(t, newCall(t, "stream", nil, "a.pgm", "x.raw"), failed, dir)
 }
 
+// TestPageSizes gives a result with two pages of different sizes, which only a TIFF file can hold.
+func TestPageSizes(t *testing.T) {
+	tool(t, `case "$line" in identify*MIFF:*) for w in 4 8; do echo "MIFF|$w|2|8|8|Undefined|75|$SIG|sRGB|0"; done; exit 0;; esac`)
+	dir := inputs(t)
+	writeFile(t, "pages.txt", "a.pgm b.pgm -write x.gif\n")
+	want := contract.Verdict{Lead: client.CodeSizeMismatch, Exit: contract.ExitUsage}
+	refuses(t, newCall(t, "convert", nil, "a.pgm", "x.webp"), want, dir)
+	refuses(t, newCall(t, "mogrify", flags{"output-dir": ".", "format": "gif"}, "a.pgm"), want, dir)
+	refuses(t, newCall(t, "script", nil, "pages.txt"), want, dir)
+}
+
 func TestHarmlessWarning(t *testing.T) {
 	const missing = "unable to access configure file `colors.xml' @ warning/configure.c/GetConfigureOptions/722."
 	inputs(t)

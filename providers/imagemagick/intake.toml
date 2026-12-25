@@ -121,7 +121,7 @@ read = "the runs on parts.webp"
 
 [[facts]]
 kind = "sourced"
-statement = "The WebP library joins neighbor frames that look alike, and adds their times. A frame without a time gets a tenth of a second, and one frame that is left has no time. A frame from a WebP file counts in thousandths of a second, and any other frame in hundredths. identify -verbose names the unit. The client accepts fewer frames when the total time stays. A color profile stands before the ANIM chunk."
+statement = "The WebP library joins neighbor frames that look alike, and adds their times. A frame without a time gets a tenth of a second, and one frame that is left has no time. The client accepts fewer frames for this format only. A color profile stands before the ANIM chunk."
 source = "sources/magick-review-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
 read = "every run"

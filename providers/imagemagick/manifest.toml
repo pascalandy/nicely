@@ -21,7 +21,7 @@ commands = ["imagemagick convert", "imagemagick combine", "imagemagick split", "
 [[errors]]
 code = "IMAGEMAGICK_SIZE_MISMATCH"
 exit = 2
-commands = ["imagemagick combine", "imagemagick difference", "imagemagick composite", "imagemagick compare", "imagemagick find"]
+commands = ["imagemagick convert", "imagemagick mogrify", "imagemagick script", "imagemagick combine", "imagemagick difference", "imagemagick composite", "imagemagick compare", "imagemagick find"]
 
 [[errors]]
 code = "IMAGEMAGICK_SCRIPT_INVALID"

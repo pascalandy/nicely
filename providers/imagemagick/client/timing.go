@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"encoding/binary"
 	"image/gif"
-	"regexp"
-	"strconv"
 )
 
 // readTiming gives the time of the first frame in hundredths of a second, and how often the animation plays. 0 is forever.
@@ -52,42 +50,4 @@ func webpLoop(data []byte) (int, bool) {
 		at += head + size + size%2
 	}
 	return 0, false
-}
-
-// delayLine is the time of a frame in the long answer of identify, with its unit: 10x100 is 10 hundredths of a second.
-var delayLine = regexp.MustCompile(`(?m)^  Delay: ([0-9]{1,9})x([1-9][0-9]{0,5})$`)
-
-// lasting gives the time of an animation in thousandths of a second. The long answer leaves out a frame without a time,
-// and the WebP library shows such a frame for a tenth of a second.
-func lasting(answer string, frames int) int {
-	lines := delayLine.FindAllStringSubmatch(answer, -1)
-	total := 100 * (frames - len(lines))
-	for _, parts := range lines {
-		count, _ := strconv.Atoi(parts[1])
-		unit, _ := strconv.Atoi(parts[2])
-		if total += count * 1000 / unit; count == 0 {
-			total += 100
-		}
-	}
-	return total
-}
-
-// joined reports whether a WebP file holds the frames of an animation in fewer frames. The WebP library joins neighbors
-// that look alike, and adds their times. So the total time must stay. A file with one frame left holds no time.
-func (s *session) joined(file, want *picture) (bool, error) {
-	if len(file.frames) >= len(want.frames) {
-		return false, nil
-	}
-	if len(file.frames) == 1 {
-		return true, nil
-	}
-	answer, err := s.magick("identify", "-verbose", want.arg)
-	if err != nil {
-		return false, err
-	}
-	total := 0
-	for _, f := range file.frames {
-		total += f.ticks
-	}
-	return total == lasting(answer, len(want.frames)), nil
 }

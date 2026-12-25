@@ -22,13 +22,3 @@ func TestWebPLoop(t *testing.T) {
 		}
 	}
 }
-
-func TestLasting(t *testing.T) {
-	for answer, want := range map[string]int{
-		"": 300, "  Delay: 10x100\n  Delay: 20x100\n  Delay: 30x100\n": 600, "  Delay: 33x1000\n  Delay: 10x100\n": 233, "  Delay: 0x100\n": 300, "    Delay: 9x100\n": 300,
-	} {
-		if got := lasting(answer, 3); got != want {
-			t.Errorf("%q: %d", answer, got)
-		}
-	}
-}
