@@ -91,7 +91,8 @@ func Required(coverage []inventory.Coverage, selected []string) (map[string][]st
 
 var (
 	// A program name may start with a digit, such as 7z. A provider name may not.
-	programName = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
+	// One dot, underscore or hyphen can join two parts, as in todo.sh. So the name is never a path or a hidden file.
+	programName = regexp.MustCompile("^[a-z0-9]+([._-][a-z0-9]+)*$")
 	digest      = regexp.MustCompile("^[0-9a-f]{64}$")
 	fixtureName = regexp.MustCompile("^[.]?[A-Za-z0-9][A-Za-z0-9._-]*$")
 )
