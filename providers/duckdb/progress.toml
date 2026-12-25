@@ -10,8 +10,10 @@ flags = ["-readonly", "-json"]
 class = "command"
 wave = 1
 command = "duckdb query"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:32"
 
 [[jobs]]
 id = "export"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:470"
 
 [[jobs]]
 id = "execute"
@@ -30,8 +34,10 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "duckdb execute"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:923"
 
 [[jobs]]
 id = "build"
@@ -40,8 +46,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "duckdb build"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1154"
 
 [[jobs]]
 id = "import"
@@ -50,8 +58,10 @@ flags = ["--csv"]
 class = "command"
 wave = 1
 command = "duckdb import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1302"
 
 [[jobs]]
 id = "dump"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb dump"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1635"
 
 [[jobs]]
 id = "schema"
@@ -70,8 +82,10 @@ flags = ["--no-indent"]
 class = "command"
 wave = 1
 command = "duckdb schema"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1787"
 
 [[jobs]]
 id = "tables"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb tables"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1837"
 
 [[jobs]]
 id = "indexes"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb indexes"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1875"
 
 [[jobs]]
 id = "manual"
@@ -100,8 +118,10 @@ flags = ["-manual"]
 class = "command"
 wave = 1
 command = "duckdb manual"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.0.1"
+evidence = "providers/duckdb/live.json:1923"
 
 [[jobs]]
 id = "format"
