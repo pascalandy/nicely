@@ -65,7 +65,7 @@ func writeFormula(version, dist string) error {
 		return err
 	}
 	data := fmt.Sprintf(`class Ncly < Formula
-  desc "Curated multilingual CLI toolbox for humans and agents"
+  desc "Curated CLI toolbox for humans and agents"
   homepage "https://github.com/pascalandy/nicely"
   url "https://github.com/pascalandy/nicely/releases/download/%s/%s"
   sha256 "%x"

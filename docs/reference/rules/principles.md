@@ -20,7 +20,7 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 | P14 | On a missing key, relay the hint and leave login to the human | [principles.md][principles] | Prose only |
 | P15 | A provider gets a key only after a grant by a human | [principles.md][principles] | [Grant scenario][grant], [wrap scenario][wrap], partial: a grant file proves no author |
 | P16 | Doctor checks tools and keys, installs nothing, and gives a fix for each failed check | [principles.md][principles] | [Doctor core][doctor-core], [doctor probe][doctor-probe], [doctor auth][doctor-auth] |
-| P17 | Each human string comes from a catalog, English first, and a provider owns its translations | [principles.md][principles], [i18n.go][i18n] | [Catalog rules test][i18n-rules], [declarations test][provider-test], partial: no scan of literals |
+| P17 | Each human string comes from a catalog, in English for Nicely, and a custom provider owns its translations | [principles.md][principles], [i18n.go][i18n] | [Catalog rules test][i18n-rules], [declarations test][provider-test], partial: no scan of literals |
 | P18 | Ship the pseudo-locale, and pass `NCLY_LANG` to providers | [principles.md][principles] | [Pseudo test][pseudo], [language scenario][language], [dispatch scenario][dispatch] |
 | P19 | Core is Go, and a provider is Go with the SDK or TypeScript with Effect v4 | [principles.md][principles] | [Template test][template-test], partial: fixtures can be shell |
 | P20 | Embedded Python speaks only JSON to Go, and Go renders and translates human output | [principles.md][principles] | [Protocol scenario][protocol], [protocol errors][protocol-errors], partial: the existing worker |

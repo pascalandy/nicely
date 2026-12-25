@@ -10,7 +10,7 @@ An agent gets the same plain text and JSON in every look.
 3. A look has a name. The working set is `quiet`, `rich`, and `fancy`
 4. Pascal chose `terminal`, `charm`, `dracula`, and `catppuccin` as the themes to start with. The themes of T3 Code, an app for coding agents, join them where Nicely can reuse their color values. COR-106-T1 confirms which of them ship first
 5. A human in a terminal gets the look. An agent asks for JSON with `--json` or `NCLY_JSON=1`, and gets no look. JSON stays off by default, so a human needs no flag. Nicely adds nothing for an agent that forgets the variable
-6. The look work comes before Canadian French, so COR-106 comes before [COR-102](../../../plan/waves/W29-i18n.md) in the queue. [Principle 7](../principles.md) covers several languages, not French alone, and does not change
+6. The look work never waits for a translation, because [D086](D086-translate-the-docs.md) keeps `ncly` in English
 7. Each option of the configuration has clear reference documentation
 
 ## The looks
@@ -36,7 +36,7 @@ The card that builds each point confirms it or changes it.
 - The status colors of pass, warn, fail, and hint stay the ANSI colors of the terminal in every theme. A word or a mark always carries the meaning
 - A theme with fixed colors needs the key `appearance`, `dark` or `light`, because `ncly` never queries the terminal for its background
 - A stream that gets no style today gets the same bytes in every look and theme: a pipe without `CLICOLOR_FORCE`, `--no-color`, and each JSON answer. An answer that reports the two keys differs only in their values and their sources
-- `fancy` costs the most. Its frames must reflow at each width and in each language, and they contradict D060. Nicely builds it last, if at all
+- `fancy` costs the most. Its frames must reflow at each width, and they contradict D060. Nicely builds it last, if at all
 - A generator writes the reference of the keys from their declaration, so the two cannot differ
 - A contrast check runs for every theme with fixed colors, so a new theme costs one table
 

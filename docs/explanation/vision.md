@@ -4,7 +4,7 @@ This file says what Nicely is and how agents work with it.
 
 ## What Nicely is
 
-Nicely is a curated, multilingual CLI toolbox that humans and AI agents operate equally well. Its command is `ncly`.
+Nicely is a curated CLI toolbox that humans and AI agents operate equally well. Its command is `ncly`.
 
 Pascal builds it for his own work first and publishes it for anyone. The repository is public, MIT licensed, and current builds send no telemetry. [D085](decisions/D085-logging-and-telemetry.md) plans opt-out pseudonymous telemetry before v1.0.0.
 

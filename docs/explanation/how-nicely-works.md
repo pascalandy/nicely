@@ -1,5 +1,7 @@
 # How Nicely works
 
+**English** · [Français (Canada)](../translations/fr-CA/comment-fonctionne-nicely.md) · [Español](../translations/es-419/como-funciona-nicely.md)
+
 Why does Nicely pair a small core with external providers, a shared wire contract, and layered verification?
 
 ## Minimal core and additive providers
@@ -8,7 +10,8 @@ Nicely follows the spirit of Pi v1: a minimal host that stays domain-free while 
 Core handles discovery, argument validation, help, shell completion, `describe`, `doctor`, `auth`, and `run`.
 Only `skill` compiles into `ncly`, because agents need the bundled `nicely` skills before calling anything else.
 
-External providers are executables named `ncly-<slug>` placed beside their `manifest.toml`, locale catalogs, and `SKILL.md`.
+External providers are executables named `ncly-<slug>`.
+Each one sits beside its manifest (`ncly-<slug>.toml`), its catalogs (`ncly-<slug>.locales/`), and its skill (`ncly-<slug>.skill/`).
 Core discovers them in `~/.local/share/nicely/extensions/` and on `PATH`.
 Adding a new tool never edits core.
 Providers only add commands and never alter how core or another provider behaves.
@@ -21,7 +24,7 @@ In a terminal, a missing required argument opens a short keyboard form and print
 In a pipe or with `NCLY_NO_INPUT=1`, the same call exits 2 with `USAGE_INVALID` and a hint showing the full command.
 With `--json` or `NCLY_JSON=1`, runnable commands emit one JSON line on stdout or a structured error on stderr.
 `--help`, `--version`, and `ncly completion` always emit text.
-Agents branch on exit codes, stable error codes, and `next` command arrays rather than translated prose.
+Agents branch on exit codes, stable error codes, and `next` command arrays rather than prose.
 
 ## Provider naming and shared domains
 
@@ -42,5 +45,5 @@ Three mechanisms keep providers truthful across builds:
 - **Typed finish gate.** Standalone providers record intake and independent reviews in `intake.toml` and `review.toml`. `just finish` rejects open findings or drifted views, and `just update VERSION` updates older repositories cleanly. See [Finish gate](../reference/contract/finish-gate.md) and [Provider repository](../reference/contract/provider-repository.md).
 - **Formal models and analyzers.** `just lint` runs custom `nicelyvet` analyzers such as `sharedstream` and `callerenv`. `just verify-models` checks TLA+ models in `verification/tlc.json` with a SHA-256-verified TLC binary, while `just check` reads their committed record offline. See [Analyzers](../reference/contract/analyzers.md) and [Formal models](../reference/contract/formal-models.md).
 
-Official providers inside `providers/` follow the eight-step distillation flow in [Add an official provider](../how-to/official-provider.md).
+Official providers inside `providers/` follow the distillation steps in [Add an official provider](../how-to/official-provider.md).
 Active roadmap work lives in the [rolling-wave plan](../../plan/01-project.md); deferred ideas live in [Deferred ideas](../reference/ideas.md).

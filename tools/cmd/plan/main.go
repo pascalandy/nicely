@@ -4,6 +4,7 @@
 //
 // plan status|check|audit <repository root>
 // plan limits <repository root> [--base <ref>]
+// plan translations <repository root> [--stamp <page>...]
 package main
 
 import (
@@ -71,6 +72,9 @@ func run(args []string, out io.Writer) error {
 	}
 	if len(args) > 0 && args[0] == "audit" {
 		return runAudit(args[1:], out)
+	}
+	if len(args) > 0 && args[0] == "translations" {
+		return runTranslations(args[1:], out)
 	}
 	if len(args) != 2 || !slices.Contains([]string{"status", "check"}, args[0]) {
 		return errors.New("usage: plan status|check|audit <repository root>")

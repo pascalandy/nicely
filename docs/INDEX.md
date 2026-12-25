@@ -9,6 +9,7 @@ Which document should you read for your task?
 | [Install Nicely](how-to/installation.md) | How to install `ncly`, shell completions, and providers on macOS or Linux |
 | [Manage keys and grants](how-to/keys.md) | How to store API keys, grant them to providers, or pass them through `fnox exec` |
 | [Add an official provider](how-to/official-provider.md) | How to propose or distill an official provider with `distill-a-provider` and `just distill` |
+| [Translate the docs](how-to/translations.md) | How to update a translated page or add a language |
 
 ## Reference
 
@@ -71,5 +72,6 @@ Each page has one type, and its folder shows that type. Choose the type by what 
 - Create `tutorial/` with its first page
 - Keep this index as the only content page at the root of `docs/`
 - Put a decision in `explanation/decisions/`, a term in `glossary/`, and a UAT record in `qa/`
+- Put a [translated page](how-to/translations.md) in `translations/<language>/`, without a folder per type
 
 A short page stays at an old address only when a released text links there. [D087](explanation/decisions/D087-page-type-folders.md) records why.

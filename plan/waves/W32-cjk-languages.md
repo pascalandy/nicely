@@ -1,13 +1,15 @@
 ---
 id: W32
 project: NCLY
-status: proposed
+status: dropped
 label: wave:W32
 skill_version: "4.5.0"
 executor: agent
 ---
 
 # W32: cjk-languages
+
+Abandonnée le 2026-12-24 par [D012](../decisions.md#d012-translate-the-docs-and-keep-the-cli-in-english) : `ncly` reste en anglais.
 
 ## Goal
 

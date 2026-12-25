@@ -111,3 +111,15 @@ Ce journal consigne les décisions de structure du plan sous `plan/` (espace `D0
   3. Enchaîner directement sur trois livrables ciblés avant de réactiver `W26` (`ncly log`) : (a) absorber la plomberie répétée dans `sdk/wrap`, `sdk/platform` et `sdk/providertest`, (b) simplifier `tools/cmd/distill` en trois verbes techniques (`start`, `status`, `verify`, avec `--offline`, `--jobs all` par défaut, sans `--request` ni `review`/D007) et réunir le skill dans `.agents/skills/distill-a-provider/`, (c) basculer `nicely-research` en couche d'observation optionnelle sur des distillations conservées menant à des PR officielles
 - Why: Brûler jusqu'à 3 000 000 de jetons sur 15 essais synthétiques avec l'ancien SDK mesurerait une architecture déjà condamnée. Les règles de workflow et de revue (`--request`, compteur de rondes D007) relèvent de l'utilisateur, pas de Nicely
 - Affects: [Projet](01-project.md#waves), [W27B](waves/W27B-provider-distillation.md), [D007](#d007-bound-the-review-of-one-distillation-attempt), [D010](#d010-qualify-haiku-with-terra-on-five-tools) et `W26` (qui reste suspendue le temps de la refonte)
+
+## D012: Translate the docs and keep the CLI in English
+
+- Date: 2026-12-24
+- Trigger: Après avoir vu la traduction complète du CLI en 12 langues (PR #760 à #765), Pascal juge le chantier trop gros pour ce qu'il apporte
+- Decision:
+  1. Garder `ncly`, le SDK et les providers officiels en anglais. Fermer les PR #760 à #765 sans les fusionner et conserver leurs branches
+  2. Refaire `W29` : quatre pages de documentation traduites en `fr-CA` et en `es-419`, selon [D086](../docs/explanation/decisions/D086-translate-the-docs.md)
+  3. Abandonner `W31` et `W32`. Une autre langue attend que Pascal ait lu les deux premières
+  4. Reprendre à part ce qui sert aussi en anglais : les réponses `y` et `yes` des providers, et l'aide plus rapide quand plusieurs providers sont installés
+- Why: Les providers représentent environ 80 % du texte du CLI, donc chaque nouveau provider ajouterait du travail dans chaque langue. Un core traduit à côté de providers en anglais mélangerait deux langues dans la même aide
+- Affects: [Projet](01-project.md#waves), [W29](waves/W29-i18n.md), [W31](waves/W31-more-languages.md), [W32](waves/W32-cjk-languages.md). Remplace [D004](#d004-douze-langues-en-trois-vagues-w29-w31-w32)

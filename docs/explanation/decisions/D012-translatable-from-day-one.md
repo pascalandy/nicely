@@ -1,11 +1,9 @@
 # D012 Make every word of core translatable from day one
 
-Decided 2026-10-05. Core uses go-i18n catalogs with descriptions. Extensions own their catalogs. English ships first; Canadian French follows in [COR-102](../../../plan/waves/W29-i18n.md). The package comment of [sdk/i18n](../../../sdk/i18n/i18n.go) owns catalog use, and [the scenario rules](../../../testdata/script/README.md) own pseudo-locale scenarios from M00.
+Decided 2026-10-05. Core uses go-i18n catalogs with descriptions. Extensions own their catalogs. English is the only language that Nicely ships, as [D086](D086-translate-the-docs.md) says. The package comment of [sdk/i18n](../../../sdk/i18n/i18n.go) owns catalog use, and [the scenario rules](../../../testdata/script/README.md) own pseudo-locale scenarios from M00.
 
-[plan/01-project.md](../../../plan/01-project.md) expands translation to 12 languages across `W29` (`fr-CA`), `W31` (7 Latin and Cyrillic languages), and `W32` (4 CJK languages).
+A catalog test compares entries with `en`. Today it requires `one` beside `other` when `other` reads `Count` or `N`.
 
-A catalog test compares entries with `en`. Today it requires `one` beside `other` when `other` reads `Count` or `N`. `W29` upgrades that check to per-language CLDR plural rules, placeholder parity on the union of forms, and untranslated detection. In `go-i18n` v2, `W29` accepts omitted Romance `many` forms through the `other` fallback. Russian requires `one`, `few`, `many`, and `other`; CJK and Indonesian use `other` only.
-
-**Why.** Early translation avoids revisiting every string and format. A pseudo-locale exposes missing strings and truncated layouts. Per-language CLDR plural checks catch missing forms such as Russian `few` and `many`, and accept `other`-only languages such as Japanese.
+**Why.** Early translation avoids revisiting every string and format. A pseudo-locale exposes missing strings and truncated layouts.
 
 **Rejected.** A string-literal check alone cannot prove layout.

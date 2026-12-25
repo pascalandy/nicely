@@ -18,10 +18,8 @@ default:
 status:
     @go -C tools run ./cmd/plan status "{{ justfile_directory() }}"
 
-# Print the documentation inventory, startup budget, and doc-truth status
-[group('checks')]
-docs-audit:
-    @go -C tools run ./cmd/plan audit "{{ justfile_directory() }}"
+# Optional, because some tests copy this file alone
+import? 'scripts/docs.just'
 
 # Build ncly into $XDG_BIN_HOME or ~/.local/bin and the first-party providers into Nicely's data folder, or only the given names, such as ncly agent
 [positional-arguments]

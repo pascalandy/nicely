@@ -1,5 +1,7 @@
 # Manage keys and grants
 
+**English** · [Français (Canada)](../translations/fr-CA/cles-et-acces.md) · [Español](../translations/es-419/claves-y-accesos.md)
+
 How do you store API keys, inject them from a secret broker, and grant them to providers?
 
 Nicely keeps keys with the human operator.
@@ -14,7 +16,7 @@ Run `ncly auth login` with the service name:
 ncly auth login deepgram
 ```
 
-In a terminal, Nicely prompts with a masked input field and asks `[y/N]` before replacing an existing key.
+In a terminal, Nicely asks `[y/N]` before it replaces an existing key, then reads the new key in a masked field.
 To read a key from a file or pipe without echoing it, pass `--stdin`:
 
 ```bash

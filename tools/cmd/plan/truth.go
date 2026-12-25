@@ -27,7 +27,8 @@ type providerEntry struct {
 	page                string // the page that documents it
 }
 
-// checkDocTruth enforces parity, layout, reachability, and the startup budget.
+// checkDocTruth enforces parity, layout, reachability, the startup budget, and
+// translations.
 func checkDocTruth(root string) ([]string, error) {
 	var problems []string
 	for _, fn := range []func(string) ([]string, error){
@@ -36,6 +37,7 @@ func checkDocTruth(root string) ([]string, error) {
 		checkLayout,
 		checkReachability,
 		checkStartupBudget,
+		checkTranslations,
 	} {
 		p, err := fn(root)
 		if err != nil {

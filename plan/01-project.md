@@ -27,7 +27,7 @@ For epic closure, follow [verification.md](../docs/reference/rules/verification.
 - QA : QA intermédiaire lorsqu'une épopée dépasse 5 tâches ou s'étend sur plus de 2 lots avec une tranche visible; ≤ 8 scénarios QA par tâche QA.
 - Recalibrated : décomposition initiale (`W26`)
 
-Next IDs: E14, D012
+Next IDs: E14, D013
 
 ## Waves
 
@@ -37,8 +37,8 @@ Next IDs: E14, D012
 | W26 | local-logging-foundation | Livrer le journal local structuré, le filtrage fail-closed, le nettoyeur RE2, les commandes `ncly log` et la mise à jour de `verify-nicely` | planned | [W26](waves/W26-local-logging-foundation.md) |
 | W27 | outbound-telemetry-worker | Livrer la télémétrie sortante pseudonyme, le flusher détaché, les commandes `ncly telemetry`, le Worker Cloudflare Alchemy v2 et la documentation publique | proposed | [W27](waves/W27-outbound-telemetry-worker.md) |
 | W28 | looks-and-themes | Choisir et livrer les apparences (`look`), thèmes (`theme`) et la référence générée des clés de configuration pour humains sans altérer le contrat agent | proposed | [W28](waves/W28-looks-and-themes.md) |
-| W29 | i18n | Établir la base i18n multilingue et les contrôles CLDR mécaniques, puis livrer `fr-CA` dans core, le SDK et les providers officiels livrés sans altérer le contrat agent | proposed | [W29](waves/W29-i18n.md) |
+| W29 | i18n | Traduire quatre pages de la documentation en `fr-CA` et en `es-419`, et garder `ncly` en anglais ([D012](decisions.md#d012-translate-the-docs-and-keep-the-cli-in-english)) | active | [W29](waves/W29-i18n.md) |
 | W30 | aur-package | Publier le paquet AUR `ncly-bin` à chaque release GoReleaser et vérifier son installation et sa complétion bash sur Omarchy | proposed | [W30](waves/W30-aur-package.md) |
-| W31 | more-languages | Livrer les sept langues latines et cyrilliques (`es`, `pt-BR`, `de`, `it`, `tr`, `id`, `ru`) sur la base i18n de `W29` sans altérer le contrat agent | proposed | [W31](waves/W31-more-languages.md) |
-| W32 | cjk-languages | Livrer les quatre langues CJK (`zh-Hans`, `zh-Hant`, `ja`, `ko`) sur la base i18n de `W29` avec rendu double largeur vérifié et contrat agent inchangé | proposed | [W32](waves/W32-cjk-languages.md) |
+| W31 | more-languages | Livrer les sept langues latines et cyrilliques (`es`, `pt-BR`, `de`, `it`, `tr`, `id`, `ru`) sur la base i18n de `W29` sans altérer le contrat agent | dropped | [W31](waves/W31-more-languages.md) |
+| W32 | cjk-languages | Livrer les quatre langues CJK (`zh-Hans`, `zh-Hant`, `ja`, `ko`) sur la base i18n de `W29` avec rendu double largeur vérifié et contrat agent inchangé | dropped | [W32](waves/W32-cjk-languages.md) |
 | W801 | custom-providers | Concevoir et livrer les providers personnalisés dans `~/.config/nicely/providers/<name>/` (bande de stationnement `W8xx`) | proposed | [W801](waves/W801-custom-providers.md) |

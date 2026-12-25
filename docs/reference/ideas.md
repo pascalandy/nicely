@@ -3,7 +3,7 @@
 Which deferred ideas, revisit conditions, and parked items sit outside the active rolling-wave plan?
 
 Active planning lives in [plan/01-project.md](../../plan/01-project.md).
-Future waves track looks and themes ([W28](../../plan/waves/W28-looks-and-themes.md)), i18n ([W29](../../plan/waves/W29-i18n.md), [W31](../../plan/waves/W31-more-languages.md), [W32](../../plan/waves/W32-cjk-languages.md)), AUR ([W30](../../plan/waves/W30-aur-package.md)), and custom providers ([W801](../../plan/waves/W801-custom-providers.md)).
+Other waves track looks and themes ([W28](../../plan/waves/W28-looks-and-themes.md)), translated docs ([W29](../../plan/waves/W29-i18n.md)), AUR ([W30](../../plan/waves/W30-aur-package.md)), and custom providers ([W801](../../plan/waves/W801-custom-providers.md)).
 This single page replaces the legacy `docs/backlog/` folder and keeps each revisit condition without promising delivery.
 
 ## Core ideas
@@ -76,7 +76,7 @@ Each item below keeps its revisit conditions from the retired `docs/backlog/` fi
 - **`COR-102` (catalog folders).** Split per-language catalogs into folders such as `locales/en/` when a catalog grows too large to read whole; needs a contract decision.
 - **`COR-104` (unprivileged scratch runs).** Revisit when a review stalls on a recursive delete or mounts a file system again, as in #425.
 - **`COR-104` (runner process lifetime).** Revisit on a new correction of exit, signal, drain, or cleanup (class K04).
-- **`XT-102` (Go port and Omarchy).** Port Python to Go if Python blocks a release or a translation. Run `transcript` on Omarchy (#23) when Pascal needs transcripts there.
+- **`XT-102` (Go port and Omarchy).** Port Python to Go if Python blocks a release. Run `transcript` on Omarchy (#23) when Pascal needs transcripts there.
 - **`XT-102` (summaries).** Add transcript summaries only for a concrete need with a proven tools-off path ([D028](../explanation/decisions/D028-outside-text.md)). Add structured JSON summaries when Pascal wants to search decisions or actions across summaries.
 - **`XT-102` (extras, live check, recovery).** Add inputs or browsers for a real need, and retire the old CLI only at parity. Add `--live` when Deepgram documents `GET /v1/auth/token` bills nothing. Add recovery if a lost final message strands a paid run ([D038](../explanation/decisions/D038-python-protocol.md)).
 - **`XT-105` (`skill` pack, index, run).** Revisit `skill pack` when an app cannot read GitHub. Revisit `skill index` when the skills repo moves its tooling into Nicely, and `skill run` when agents struggle with script paths.

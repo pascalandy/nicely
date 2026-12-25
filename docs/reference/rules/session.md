@@ -30,7 +30,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | [Runtime rules][runtime] S50, S69, and S70, partial: how a child ends, a discarded stream, and two writers on one child |
 | G24 | Apply the provider size exception only to an inventory, to the saved sources that it declares, and to the verified historical progress files | [D081](../../explanation/decisions/D081-distillation-first-runs.md) | [limits][limits] and [migration checks](../../../tools/cmd/plan/limits_migration_test.go) |
 | G25 | Put each page in the `docs/` folder of its type | [AGENTS.md][agents], [dev-preferences.md][dev] | [Layout check][layout], [layout test][layout-test], partial: a page at the root of `docs/` or in `docs/north-star/`. A reviewer judges the type |
-| W01 | Write public code, comments, docs, and commit messages in English; `plan/` may use French or English | [RULES.md][rules] | Prose only |
+| W01 | Write public code, comments, docs, and commit messages in English; `plan/` may use French or English, and `docs/translations/` holds the translated docs | [RULES.md][rules] | Prose only |
 | W02 | Use placeholders for personal paths and private addresses | [RULES.md][rules] | [Gitleaks rules][gitleaks], partial: known patterns |
 | W03 | Keep keys out of every log | [RULES.md][rules] | [Auth login scenario][auth-login], partial: tested outputs |
 | W04 | Write each commit message as `<emoji> <type>: <scope>: <summary>` | [RULES.md][rules] | Prose only |

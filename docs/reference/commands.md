@@ -26,7 +26,7 @@ Every command accepts the global flags listed by `ncly --help` and defined in [G
 
 - `--json` or `NCLY_JSON=1`: write one JSON answer line to stdout and errors to stderr (`--help`, `--version`, and `ncly completion` emit text)
 - `--no-input` or `NCLY_NO_INPUT=1`: disable interactive terminal forms, including inside a pseudo-terminal
-- `--lang <tag>` or `NCLY_LANG`: select the human-text language tag, such as `fr-CA`
+- `--lang <tag>` or `NCLY_LANG`: select the human-text language tag, such as `fr-CA`. Nicely ships English only, but a custom provider can ship its own translations
 - `--no-color` or `NO_COLOR`: print plain text without terminal styling
 - `-v` or `--verbose`: print step details on stderr
 - `-h` / `--help` and `--version`: show help text or the running binary version

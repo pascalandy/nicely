@@ -25,7 +25,7 @@ Both commands still require `--dry-run` support and either `--force` or `[y/N]` 
 ## Rolling-wave planning convergence
 
 Active planning converged into Rolling Wave Planning under `plan/` starting at `W26`, after frozen history in `docs/milestones/`.
-Waves `W28` to `W32` hold parked and proposed roadmap items, and the `W8xx` band (`W801`) holds deferred ideas.
+Waves from `W28` hold the other roadmap items, with their status in [the plan](../../../plan/01-project.md). The `W8xx` band (`W801`) holds deferred ideas.
 On 2026-12-18, the legacy 62-file `docs/backlog/` folder and `just next` were retired into [docs/reference/ideas.md](../../reference/ideas.md), and GitHub milestones remain retired.
 `tools/cmd/plan/limits.go` skips `plan/`, and `tools/cmd/plan/docs.go` runs link checks only on `plan/`.
 `scripts/check.sh` includes `plan/` Markdown and JSON files in its docs fast path.
