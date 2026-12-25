@@ -1,12 +1,15 @@
 package miller
 
 import (
+	"errors"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
 	"syscall"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/miller/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
@@ -26,39 +29,60 @@ func TestArguments(t *testing.T) {
 		{"cat", flags{"from": "csv"}, nil, []string{"link/../a.csv"}, start + "--icsv --ojsonl --from link/../a.csv cat"},
 		{"sort", nil, map[string][]string{"by": {"b:numeric-desc", "a"}}, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv sort -nr b -f a"},
 		{"step", flags{"steppers": "ewma", "fields": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv step -a ewma -f a -d 0.5"},
-		{"gsub", flags{"field-pattern": "^a"}, nil, []string{"-x", "-y", "a.csv"}, start + `--icsv --ojsonl --from a.csv gsub -r -f ^a \x2dx -y`},
+		{"gsub", flags{"field-pattern": "^a"}, nil, []string{"-x", "-y", "a.csv"}, start + `--icsv --ojsonl --from a.csv gsub -r -f ^a \x2dx \x2dy`},
 		{"tail", flags{"start": "3"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv tail -n +3"},
 		{"sec2gmt", flags{"fields": "a", "decimals": "3", "unit": "millis"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv sec2gmt -3 --millis a"},
 		{"join", flags{"left": "l.json", "on": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv join -f l.json -j a --ijson"},
-		{"put", flags{"timezone": "UTC"}, map[string][]string{"define": {"k=1"}}, []string{"$b = @k", "a.csv"}, start + "--icsv --ojsonl --tz UTC --from a.csv put -s k=1 -e $b = @k"},
+		{"put", flags{"timezone": "UTC"}, map[string][]string{"define": {"k=1"}}, []string{"$b = @k", "a.csv"}, start + "--icsv --ojsonl --tz=UTC --from a.csv put -s k=1 -e $b = @k"},
+		{"cat", flags{"nesting-separator": "-xI"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --flatsep=-xI --from a.csv cat"},
+		{"put", nil, nil, []string{"-ab", "a.csv"}, start + "--icsv --ojsonl --from a.csv put -e  -ab"},
+		{"tee", flags{"output": "o.jsonl"}, nil, []string{"a.csv"}, "START put " + client.KeepText + " then tee --ojsonl"},
+		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee --ocsvlite"},
 		{"seqgen", flags{"stop": "3"}, nil, nil, start + "--icsv --ojsonl -n seqgen --stop 3"},
 		{"lecat", nil, nil, []string{"-a.csv"}, "lecat --mono ./-a.csv"},
 	} {
-		t.Run(tc.verb+" "+tc.want, func(t *testing.T) {
-			dir := t.TempDir()
-			t.Chdir(dir)
-			log := filepath.Join(t.TempDir(), "log")
-			fake(t, `echo "$*" > '`+log+`'; echo "$MLRRC $MLR_NO_SHELL" >> '`+log+`'; echo '{}'`)
-			for _, name := range []string{"a.csv", "-a.csv", "b.csv", "l.json"} {
-				put(t, dir, name, "a\n1\n")
-			}
-			put(t, dir, "packed.csv", "\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00")
-			// The file beside the target of the link proves that the path keeps its meaning.
-			other := t.TempDir()
-			put(t, other, "a.csv", "a\n2\n")
-			if err := os.Mkdir(filepath.Join(other, "sub"), 0o700); err != nil {
-				t.Fatal(err)
-			}
-			if err := os.Symlink(filepath.Join(other, "sub"), filepath.Join(dir, "link")); err != nil {
-				t.Fatal(err)
-			}
-			call := newCall(t, tc.verb, tc.flags, tc.args...)
-			call.Lists = tc.lists
-			run(t, call)
-			if text, _ := os.ReadFile(log); string(text) != tc.want+"\n__none__ 1\n" {
-				t.Errorf("got  %s\nwant %s", text, tc.want)
-			}
-		})
+		for _, dry := range []string{"false", "true"} {
+			t.Run(tc.verb+" "+tc.want+" dry "+dry, func(t *testing.T) {
+				dir := t.TempDir()
+				t.Chdir(dir)
+				log := filepath.Join(t.TempDir(), "log")
+				fake(t, `echo "$*" > '`+log+`'; echo "$MLRRC $MLR_NO_SHELL" >> '`+log+`'; echo '{}'`)
+				for _, name := range []string{"a.csv", "-a.csv", "b.csv", "l.json"} {
+					put(t, dir, name, "a\n1\n")
+				}
+				put(t, dir, "packed.csv", "\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00")
+				// The file beside the target of the link proves that the path keeps its meaning.
+				other := t.TempDir()
+				put(t, other, "a.csv", "a\n2\n")
+				if err := os.Mkdir(filepath.Join(other, "sub"), 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink(filepath.Join(other, "sub"), filepath.Join(dir, "link")); err != nil {
+					t.Fatal(err)
+				}
+				call := newCall(t, tc.verb, maps.Clone(tc.flags), tc.args...)
+				if call.Flags == nil {
+					call.Flags = flags{}
+				}
+				call.Flags["dry-run"] = dry
+				call.Lists = tc.lists
+				run(t, call)
+				want := tc.want
+				text, _ := os.ReadFile(log)
+				if rest, part := strings.CutPrefix(want, "START "); part {
+					if !strings.Contains(string(text), " "+rest+" ") {
+						t.Errorf("got  %s\nwant %s", text, rest)
+					}
+					return
+				}
+				if strings.Contains(want, "--ojson") {
+					want += " then put " + client.KeepText
+				}
+				if string(text) != want+"\n__none__ 1\n" {
+					t.Errorf("got  %s\nwant %s", text, want)
+				}
+			})
+		}
 	}
 }
 
@@ -122,5 +146,19 @@ func TestNewFilesFollowTheUmask(t *testing.T) {
 		if err != nil || info.Mode().Perm()&0o077 != 0 {
 			t.Errorf("%s: %v, %v", name, info, err)
 		}
+	}
+}
+
+// TestPartialSplit reports the file that reached its path before a later one failed.
+func TestPartialSplit(t *testing.T) {
+	res := client.SplitResult{Files: []client.File{{Path: "a", Bytes: 2}, {Path: "b", Bytes: 3}}, Published: 1}
+	out := splitAnswer(newCall(t, "split", nil), client.Request{}, res, &client.Error{Code: client.CodeOutputConflict, Path: "b"})
+	data, _ := out.Data.(map[string]any)
+	if len(out.Errors) != 1 || data["files"] != 1 || data["bytes_written"] != int64(2) {
+		t.Errorf("%+v", out)
+	}
+	res.Published = 0
+	if out := splitAnswer(newCall(t, "split", nil), client.Request{}, res, errors.New("x")); out.Data != nil {
+		t.Errorf("no file was written: %+v", out)
 	}
 }

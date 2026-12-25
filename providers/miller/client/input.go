@@ -50,9 +50,17 @@ func checkFile(path, compression string) error {
 	if ext == ".zst" || ext == ".zstd" {
 		return usage("zstd", path)
 	}
+	if open := opener(path, compression); open != nil {
+		return checkCompressed(path, open)
+	}
+	return nil
+}
+
+// opener returns the reader of a compressed file, or nil for a plain file.
+func opener(path, compression string) func(io.Reader) (io.Reader, error) {
 	for name, c := range compressions {
-		if compression == name || compression == "" && ext == c.ext {
-			return checkCompressed(path, c.open)
+		if compression == name || compression == "" && compressedExt(path) == c.ext {
+			return c.open
 		}
 	}
 	return nil
@@ -90,11 +98,13 @@ func checkLastLine(path, mode string) error {
 		return drift(err.Error())
 	}
 	tail := make([]byte, len(want))
-	if info.Size() < int64(len(want)) {
+	if info.Size() == 0 {
 		return &Error{Code: CodeEmptyOutput}
 	}
-	if _, err := f.ReadAt(tail, info.Size()-int64(len(want))); err != nil {
-		return drift(err.Error())
+	if start := info.Size() - int64(len(want)); start >= 0 {
+		if _, err := f.ReadAt(tail, start); err != nil {
+			return drift(err.Error())
+		}
 	}
 	if string(tail) != want {
 		return &Error{Code: CodeInvalidInput, Path: path, Detail: "the last line has another line ending", Hint: "line_end"}

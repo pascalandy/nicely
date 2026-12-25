@@ -82,19 +82,30 @@ func (c Client) prepare(ctx context.Context, call provider.Call, r Request) (pla
 	if c := r.Flags["decompress"]; c != "" {
 		p.words.main = append(p.words.main, compressions[c].option)
 	}
+	for i, path := range r.files() {
+		from, compression := p.from, r.Flags["decompress"]
+		if i >= len(r.Inputs) {
+			from, compression = format(path), ""
+			if own := r.Flags["left-format"]; own != "" && path == r.Flags["left"] {
+				from = own
+			}
+		}
+		if from == "json" || from == "jsonl" {
+			if err := checkKeys(path, compression); err != nil {
+				return p, err
+			}
+		}
+	}
 	switch r.Verb.Name {
 	case "put", "filter":
 		if err := c.checkExpression(ctx, call, r); err != nil {
 			return p, err
 		}
-		p.words.verb = append(p.words.verb, "-e", r.Args[0])
+		p.words.verb = append(p.words.verb, "-e", expression(r.Args[0]))
 	case "grep", "gsub", "sub", "ssub":
-		// Miller reads \x2d as a hyphen, and a first hyphen as an option.
-		first := r.Args[0]
-		if strings.HasPrefix(first, "-") {
-			first = `\x2d` + first[1:]
+		for _, arg := range r.Args {
+			p.words.last = append(p.words.last, hyphen(arg))
 		}
-		p.words.last = append([]string{first}, r.Args[1:]...)
 	}
 	return p, nil
 }
@@ -133,7 +144,15 @@ func (p plan) args(to string, own []string) []string {
 		}
 		args = append(args, verb, "then")
 	}
-	return slices.Concat(args, []string{p.Verb.Name}, p.words.verb, own, p.words.last)
+	return append(args, p.keepText(to, own, slices.Concat([]string{p.Verb.Name}, p.words.verb, own, p.words.last))...)
+}
+
+// expression keeps mlr from reading an expression such as -ab as options.
+func expression(text string) string {
+	if strings.HasPrefix(text, "-") {
+		return " " + text
+	}
+	return text
 }
 
 func (p plan) input() string {
@@ -157,13 +176,17 @@ var effects = regexp.MustCompile(`"(system|exec)" \[tt:non_sigil_name\]|\[nt:(?:
 
 // checkExpression parses the expression without a record, and refuses one that writes files, prints, or runs programs.
 func (c Client) checkExpression(ctx context.Context, call provider.Call, r Request) error {
-	end, err := c.exec(ctx, call, c.program([]string{"--norc", "-M", "--no-shell", "-n", r.Verb.Name, "-X", "-v", "-e", r.Args[0]}, "", nil))
+	end, err := c.exec(ctx, call, c.program([]string{"--norc", "-M", "--no-shell", "-n", r.Verb.Name, "-X", "-v", "-e", expression(r.Args[0])}, "", nil))
 	if err != nil {
 		return err
 	}
 	// mlr 6.25.0 exits 0 after a syntax error with -X, so its stderr decides.
 	if end.Exit != 0 || len(end.Stderr) > 0 {
-		return &Error{Code: CodeInvalidExpression, Detail: detail(string(end.Stderr))}
+		reason := detail(string(end.Stderr))
+		if reason == "" {
+			reason = "it does not parse"
+		}
+		return &Error{Code: CodeInvalidExpression, Detail: reason}
 	}
 	_, tree, found := strings.Cut(string(end.Stdout), "\nAST:\n")
 	if !found {

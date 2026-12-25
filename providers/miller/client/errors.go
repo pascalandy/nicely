@@ -19,6 +19,7 @@ const (
 	CodeDataError         contract.Code = "MILLER_DATA_ERROR"
 	CodeMixedFields       contract.Code = "MILLER_MIXED_FIELDS"
 	CodeEmptyOutput       contract.Code = "MILLER_EMPTY_OUTPUT"
+	CodeUnsupportedValue  contract.Code = "MILLER_UNSUPPORTED_VALUE"
 	CodeAnswerTooLarge    contract.Code = "MILLER_ANSWER_TOO_LARGE"
 	CodeOutputConflict    contract.Code = "MILLER_OUTPUT_CONFLICT"
 )
@@ -43,7 +44,7 @@ func usage(hint, detail string) error {
 
 func drift(detail string) error { return &Error{Code: contract.Runtime, Detail: detail} }
 
-// rule maps one stderr pattern of mlr 6.25.0 to a code. sources/miller-experiments.txt holds each message.
+// rule maps one stderr pattern of mlr 6.25.0 to a code. The runs in sources hold a message for each part of a pattern.
 type rule struct {
 	pattern string
 	code    contract.Code
@@ -58,16 +59,15 @@ var rules = []rule{
 	{`(?m)^mlr: data error at `, CodeDataError, nil},
 	{`cannot parse DSL expression`, CodeInvalidExpression, language},
 	{`function name not found|invoked with \d+ argument|must not override a built-in`, CodeInvalidExpression, language},
-	{`filter expression did not evaluate|filter statement|couldn't assign variable|type-assertion failed`, CodeInvalidExpression, language},
-	{`node types must be|unhandled AST node|is not valid (for|on)|has already been defined|subroutine name not found|has arity|returned non-boolean`, CodeInvalidExpression, language},
-	{`only valid within|blocks cannot refer to|begin/end blocks|blocks can only be`, CodeInvalidExpression, language},
-	{`header/data length mismatch|data length`, CodeInvalidInput, nil},
-	{`JSON parser|unexpected end of JSON|JSON input|invalid character|valid but unmillerable JSON`, CodeInvalidInput, nil},
-	{`mlr: yaml:|mlr: recutils:|mlr: dcf|mlr: gzip:|mlr: zlib:|bzip2 data`, CodeInvalidInput, nil},
-	{`parse error on line|bare " in non-quoted|imbalanced double-quote|unmatched double quote|extraneous or missing "`, CodeInvalidInput, nil},
+	{`expression did not evaluate|filter statement|couldn't assign variable|type-assertion failed`, CodeInvalidExpression, language},
+	{`node types must be|is not valid (?:for|on)|has already been defined|subroutine name not found`, CodeInvalidExpression, language},
+	{`only valid within|blocks cannot refer to|blocks can only be`, CodeInvalidExpression, language},
+	{`header/data length mismatch`, CodeInvalidInput, nil},
+	{`JSON parser|unexpected end of JSON|unexpected EOF|invalid character|valid but unmillerable`, CodeInvalidInput, nil},
+	{`mlr: yaml:|mlr: recutils:|mlr: Bad line:|mlr: gzip:`, CodeInvalidInput, nil},
 	{`unhex: expected integer`, CodeInvalidInput, []string{"unhex"}},
-	{`unhandled format string|TZ environment variable|unknown time zone`, contract.UsageInvalid, nil},
-	{`(?m)^Usage: mlr |^mlr:? [a-z0-9-]+: |must have a verb after it|option ".*" not recognized`, contract.UsageInvalid, nil},
+	{`unhandled format string|TZ environment variable|IFS can only be a single character|option ".*" not recognized`, contract.UsageInvalid, nil},
+	{`(?m)^Usage: mlr |^mlr:? [a-z0-9-]+: `, contract.UsageInvalid, nil},
 }
 
 var compiled = func() []*regexp.Regexp {

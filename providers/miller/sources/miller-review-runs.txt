@@ -1,0 +1,404 @@
+# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the first review, in a folder of disposable files. Each block has the command, its output and its exit.
+
+## A value that mlr splits into options
+
+$ cat t.csv
+a,b
+1,bar
+2,
+
+$ mlr --icsv --ojsonl --flatsep -xI --from t.csv cat
+[exit 0]
+
+$ cat t.csv
+{"a": 1, "b": "bar"}
+{"a": 2, "b": ""}
+
+$ mlr --icsv --ojsonl --flatsep=-xI --from t.csv cat
+{"a": 1, "b": "bar"}
+{"a": 2, "b": ""}
+[exit 0]
+
+$ cat t.csv
+a,b
+1,bar
+2,
+
+$ mlr --icsv --ojsonl --from t.csv fill-empty -v -ab
+mlr fill-empty: option "-b" not recognized
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv fill-empty -v -9x
+{"a": 1, "b": "bar"}
+{"a": 2, "b": "9x"}
+[exit 0]
+
+$ mlr --icsv --ojsonl --from t.csv fill-empty -v -12
+{"a": 1, "b": "bar"}
+{"a": 2, "b": -12}
+[exit 0]
+
+$ mlr --icsv --ojsonl --from t.csv fill-empty -v -a\ b
+{"a": 1, "b": "bar"}
+{"a": 2, "b": "-a b"}
+[exit 0]
+
+$ mlr --icsv --ojsonl --from t.csv sub -a bar -zz
+mlr: option "-z" not recognized. Please run "mlr --help" for usage information.
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv sub -a bar \\x2dzz
+{"a": 1, "b": "-zz"}
+{"a": 2, "b": ""}
+[exit 0]
+
+$ mlr --icsv --ojsonl --from t.csv put -e \ -ab
+{"a": 1, "b": "bar"}
+{"a": 2, "b": ""}
+[exit 0]
+
+## Numbers that change in JSON
+
+$ cat n.csv
+t
++14185551234
+0xff
+0b101
+0o17
+1.500
+1e5
+007
+
+$ mlr --icsv --ojsonl --from n.csv cat
+{"t": 14185551234}
+{"t": 255}
+{"t": 5}
+{"t": 15}
+{"t": 1.500}
+{"t": 1e5}
+{"t": "007"}
+[exit 0]
+
+$ mlr --icsv --oyaml --from n.csv cat
+- t: 14185551234
+- t: 255
+- t: 5
+- t: 15
+- t: 1.5
+- t: 100000
+- t: "007"
+[exit 0]
+
+$ mlr --icsv --ojsonl --from n.csv cat then put for\ \(k\,v\ in\ \$\*\)\ \{\ if\ \(is_numeric\(v\)\ \&\&\ \(v\ .\ \"\"\)\ =\~\ \"\^\(\[+\]\|-\?0\[xXbBoO\]\)\"\)\ \{\ \$\[k\]\ =\ v\ .\ \"\"\ \}\ \}
+{"t": "+14185551234"}
+{"t": "0xff"}
+{"t": "0b101"}
+{"t": "0o17"}
+{"t": 1.500}
+{"t": 1e5}
+{"t": "007"}
+[exit 0]
+
+## Values that a format writes without quotes
+
+$ cat v.csv
+k,v
+1,"a,b"
+2,"c
+d"
+
+$ mlr --icsv --ocsvlite --from v.csv cat
+k,v
+1,a,b
+2,c
+d
+[exit 0]
+
+$ mlr --icsv --odkvp --from v.csv cat
+k=1,v=a,b
+k=2,v=c
+d
+[exit 0]
+
+$ mlr --icsv --onidx --from v.csv cat
+1 a,b
+2 c
+d
+[exit 0]
+
+$ mlr --icsv --oxtab --from v.csv cat
+k 1
+v a,b
+
+k 2
+v c
+d
+[exit 0]
+
+$ mlr --icsv --opprint --from v.csv cat
+k v
+1 a,b
+2 c
+d
+[exit 0]
+
+$ mlr --icsv --omarkdown --from v.csv cat
+| k | v |
+| --- | --- |
+| 1 | a,b |
+| 2 | c
+d |
+[exit 0]
+
+## Repeated keys of JSON
+
+$ cat d.json
+{"a":1,"a":2}
+
+$ mlr --json --from d.json cat
+[
+{
+  "a": 2
+}
+]
+[exit 0]
+
+## Messages
+
+$ cat c.json
+[
+$ mlr --ijson --ojsonl --from c.json cat
+mlr: unexpected end of JSON input
+[exit 1]
+
+$ cat c.json
+[{"
+$ mlr --ijson --ojsonl --from c.json cat
+mlr: unexpected EOF
+[exit 1]
+
+$ cat c.json
+[{"a"
+$ mlr --ijson --ojsonl --from c.json cat
+mlr: JSON parser: unexpected premature EOF
+[exit 1]
+
+$ cat c.json
+[1]
+$ mlr --ijson --ojsonl --from c.json cat
+mlr: valid but unmillerable JSON. Expected map (JSON object); got int
+[exit 1]
+
+$ cat c.json
+[{"a":x}]
+$ mlr --ijson --ojsonl --from c.json cat
+mlr: invalid character 'x' looking for beginning of value
+[exit 1]
+
+$ cat c.json
+{"a":1}]
+$ mlr --ijson --ojsonl --from c.json cat
+{"a": 1}
+mlr: invalid character ']' looking for beginning of value
+[exit 1]
+
+$ cat c.yaml
+
+$ mlr --iyaml --ojsonl --from c.yaml cat
+[exit 0]
+
+$ cat c.yaml
+- a
+
+$ mlr --iyaml --ojsonl --from c.yaml cat
+mlr: valid but unmillerable YAML: expected map (object); got string
+[exit 1]
+
+$ cat c.yaml
+- a: 1
+  b: "
+
+$ mlr --iyaml --ojsonl --from c.yaml cat
+mlr: yaml: line 2: found unexpected end of stream
+[exit 1]
+
+$ cat c.yaml
+a: 1
+ b
+
+$ mlr --iyaml --ojsonl --from c.yaml cat
+{"a": "1 b"}
+[exit 0]
+
+$ cat q.csv
+a,b
+1,"x
+
+$ mlr --icsv --ojsonl --from q.csv cat
+mlr: CSV header/data length mismatch 2 != 1 at filename q.csv row 2
+[exit 1]
+
+$ cat q2.csv
+a,b
+1,x"y
+
+$ mlr --icsv --ojsonl --from q2.csv cat
+mlr: CSV header/data length mismatch 2 != 1 at filename q2.csv row 2
+[exit 1]
+
+$ cat q3.csv
+a,b
+1,"x"y
+
+$ mlr --icsv --ojsonl --from q3.csv cat
+mlr: CSV header/data length mismatch 2 != 1 at filename q3.csv row 2
+[exit 1]
+
+$ cat q.tsv
+a	b
+1
+
+$ mlr --itsv --ojsonl --from q.tsv cat
+mlr: TSV header/data length mismatch 2 != 1 at filename q.tsv line 2
+[exit 1]
+
+$ mlr --icsvlite --ojsonl --from q.csv cat
+{"a": 1, "b": "\"x"}
+[exit 0]
+
+$ cat c.rec
+x
+
+$ mlr --irecutils --ojsonl --from c.rec cat
+mlr: recutils: missing ":" field separator in line "x"
+[exit 1]
+
+$ cat c.dcf
+x
+
+$ mlr --idcf --ojsonl --from c.dcf cat
+mlr: Bad line: 'x
+' has no ':'
+[exit 1]
+
+$ mlr --icsv --ojsonl --ifs=\|\| --from t.csv cat
+mlr: for CSV, IFS can only be a single character
+[exit 1]
+
+$ mlr --icsv --ojsonl --tz=Nope/Zone --from t.csv put \$c\ =\ sec2gmt\(1\)
+mlr: TZ environment variable appears malformed: "Nope/Zone"
+[exit 1]
+
+$ mlr --icsv --ojsonl --tz=Nope/Zone --from t.csv put \$c\ =\ strftime_local\(1\,\"%H\"\,\"Nope/Zone\"\)
+mlr: TZ environment variable appears malformed: "Nope/Zone"
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put \$c\ =\ 1\ +
+mlr: cannot parse DSL expression.
+mlr: parse error: unexpected EOF ("")
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put func\ f\(x\)\ \{\ return\ 1\ \}\ \$c\ =\ f\(1\,2\)
+mlr: function f invoked with 2 arguments; expected 1
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv filter 1
+mlr: filter expression did not evaluate to boolean: got 1 value int
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put if\ \(1\)\ \{\$c=2\}
+mlr: conditional expression did not evaluate to boolean at DSL expression line 1 column 5
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put \$c\ =\ 1\;\ begin\{\$d=1\}
+mlr: begin/end blocks cannot refer to records via $x, $*, etc
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put func\ f\(\)\ \{\ func\ g\(\)\ \{return\ 1\}\ \}
+mlr: func blocks can only be at top level
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put if\ \(true\)\ \{\ begin\{\}\ \}
+mlr: begin blocks can only be at top level
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put break
+mlr: break statements are only valid within for/do/while loops
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put func\ f\(x\)\ \{return\ 1\}\ func\ f\(x\)\ \{return\ 2\}
+mlr: function named "f" has already been defined
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put call\ g\(1\)
+mlr: subroutine name not found: g
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put num\ x\ =\ \"a\"
+mlr: couldn't assign variable num x from value string a
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put 1=2
+mlr: int_literal is not valid on the left-hand side of an assignment
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv put M_PI\ =\ 3
+mlr: Constant is not valid on the left-hand side of an assignment
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv cat then
+mlr: 'then' must have a verb after it.
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv nest
+Usage: mlr nest [options]
+Explodes specified field values into separate fields/records, or reverses this.
+Options:
+--explode            Explode field values into separate fields/records. One of
+                     --explode or --implode is required.
+--implode            Reverse of --explode. One of --explode or --implode is
+                     required.
+--values             Operate on field values. One of --values or --pairs is
+                     required.
+--pairs              Operate on field key-value pairs. One of --values or
+                     --pairs is required.
+--across-records     Explode/implode across records. One of --across-records or
+[exit 141]
+
+$ mlr --icsv --ojsonl --from t.csv grep \[
+mlr grep: invalid regex "[": error parsing regexp: missing closing ]: `[`
+[exit 1]
+
+$ mlr --icsv --ojsonl --from t.csv format-values -i %z
+{"a": "%!z(string=1)", "b": "bar"}
+{"a": "%!z(string=2)", "b": ""}
+[exit 0]
+
+$ mlr --icsv --ojsonl --from t.csv histogram -f a
+mlr histogram: lo and hi must differ, or use --auto
+[exit 1]
+
+$ mlr --icsv --ojsonl --ofmt=-xI --from f.csv put \$b\ =\ \$a\ \*\ 1
+mlr: unhandled format string "-xI": no leading "%"
+mlr: unhandled format string "-xI": no leading "%"
+[exit 1]
+
+$ mlr --icsv --ojsonl --ofmt=%z --from f.csv put \$b\ =\ \$a\ \*\ 1
+{"a": 1.5, "b": 1.5}
+[exit 0]
+
+$ mlr --icsv --ojsonl --ofmt=%d --from f.csv put \$b\ =\ \$a\ \*\ 1
+{"a": 1, "b": 1}
+[exit 0]
+
+$ mlr --icsv --ojsonl --ofmt=%.3lf --from f.csv put \$b\ =\ \$a\ \*\ 1
+{"a": 1.500, "b": 1.500}
+[exit 0]
+
+$ mlr --icsv --ojsonl --ifs= --from f.csv cat
+mlr: option "--ifs=" not recognized. Please run "mlr --help" for usage information.
+[exit 1]
+
+$ mlr --icsv --ojsonl --from f.csv sec2gmt -9 a
+{"a": "1970-01-01T00:00:01.500000000Z"}
+[exit 0]

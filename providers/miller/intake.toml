@@ -86,6 +86,34 @@ statement = "Scope: one command runs one verb. Chains with then stay out, becaus
 kind = "inference"
 statement = "Gap no-machine-output does not apply, because every verb writes JSON Lines. The gaps create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, and out-of-credit do not apply to local files. split publishes several files, and reports those that reached their path when a later one fails."
 
+[[facts]]
+kind = "sourced"
+statement = "Split options: mlr splits a word such as -xI into -x and -I before it reads its options, also when the word is a value. -I writes over the input. A value after an equals sign, a number, and a word with another character stay whole"
+source = "sources/miller-review-runs.txt"
+revision = "6.25.0"
+read = "the part A value that mlr splits into options"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON numbers: mlr writes +1418 as 1418 and 0xff as 255 in JSON and YAML. A joined empty text keeps the first form"
+source = "sources/miller-review-runs.txt"
+revision = "6.25.0"
+read = "the part Numbers that change in JSON"
+
+[[facts]]
+kind = "sourced"
+statement = "Formats without quotes: csvlite, dkvp, nidx, xtab, pprint and markdown write a separator or a line break of a value as it is, with exit 0"
+source = "sources/miller-review-runs.txt"
+revision = "6.25.0"
+read = "the part Values that a format writes without quotes"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeated JSON keys: mlr keeps the last value, with exit 0"
+source = "sources/miller-review-runs.txt"
+revision = "6.25.0"
+read = "the part Repeated keys of JSON"
+
 [[experiments]]
 command = "bash experiments.sh <empty folder>"
 result = "Every command, its output, and its exit are saved in sources/miller-experiments.txt"

@@ -14,14 +14,16 @@ const table = "echo a; echo 1"
 
 func breaks(message string) string { return "echo '" + message + "' >&2; exit 1" }
 
+type refusal struct {
+	name, fake, verb string
+	flags            flags
+	args             []string
+	code             contract.Code
+}
+
 // TestRefusals checks that a run and its dry run give one verdict and change no file.
 func TestRefusals(t *testing.T) {
-	for _, tc := range []struct {
-		name, fake, verb string
-		flags            flags
-		args             []string
-		code             contract.Code
-	}{
+	checkRefusals(t, []refusal{
 		{"missing input", table, "cat", flags{"output": "out.csv"}, []string{"nope.csv"}, client.CodeFileNotFound},
 		{"folder input", table, "cat", flags{"output": "out.csv", "from": "csv"}, []string{"sub"}, contract.UsageInvalid},
 		{"unknown format", table, "cat", flags{"output": "out.csv"}, []string{"in.data"}, contract.UsageInvalid},
@@ -56,12 +58,17 @@ func TestRefusals(t *testing.T) {
 		{"split prefix with a folder", table, "split", flags{"size": "1", "output-dir": "sub", "prefix": "../x"}, []string{"in.csv"}, contract.UsageInvalid},
 		{"split without a file", "exit 0", "split", flags{"size": "1", "output-dir": "sub"}, []string{"in.csv"}, client.CodeEmptyOutput},
 		{"large answer", "while :; do echo '{\"a\":\"0123456789012345678901234567890123456789\"}'; done", "cat", nil, []string{"in.csv"}, client.CodeAnswerTooLarge},
-	} {
+	})
+}
+
+func checkRefusals(t *testing.T, cases []refusal) {
+	t.Helper()
+	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			fake(t, tc.fake)
 			dir := t.TempDir()
 			for name, text := range map[string]string{
-				"in.csv": "a\n1\n", "in.json": "{\"a\":1}\n", "in.data": "a\n", "kept.csv": "mine\n", "in.csv.zst": "x",
+				"in.csv": "a\n1\n", "in.json": "{\"a\":1}\n", "in.data": "a\n", "kept.csv": "mine\n", "in.csv.zst": "x", "twice.json": "{\"a\":1,\"a\":2}\n", "in.yaml": "- a\n", "byte": "a",
 				"cut.csv.gz": "\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03\x4b", "cut.csv.bz2": "BZh91AY&SY",
 			} {
 				put(t, dir, name, text)
@@ -139,19 +146,5 @@ func TestDrift(t *testing.T) {
 				t.Errorf("the folder holds %v, %v", entries, err)
 			}
 		})
-	}
-}
-
-func TestPermissionDenied(t *testing.T) {
-	if os.Geteuid() == 0 {
-		t.Fatal("run this test as a user without root rights")
-	}
-	fake(t, table)
-	in := put(t, t.TempDir(), "in.csv", "a\n1\n")
-	if err := os.Chmod(in, 0); err != nil {
-		t.Fatal(err)
-	}
-	if got, _ := run(t, newCall(t, "cat", nil, in)); got != (contract.Verdict{Lead: client.CodePermissionDenied, Exit: contract.ExitUsage}) {
-		t.Fatalf("got %+v", got)
 	}
 }

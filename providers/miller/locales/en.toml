@@ -1235,3 +1235,15 @@ other = "Run ncly doctor miller, then run the command again"
 ["miller.error.runtime"]
 description = "Error for an unexpected failure of Miller"
 other = "Miller failed in an unexpected way"
+
+["miller.error.unsupported_value"]
+description = "Error when a value holds the separator or the line break of an output format without quotes"
+other = "The format {{.Detail}} cannot hold a value of the result"
+
+["miller.hint.unsupported_value"]
+description = "Hint for a value that a format cannot hold"
+other = "Write csv, tsv, json, or jsonl instead. For a table without quotes, replace the separator or the line break first with ncly miller gsub"
+
+["miller.hint.split"]
+description = "Hint for a value that Miller would read as several options"
+other = "Miller reads a value such as -ab as options. Use another value, or set it with ncly miller put"

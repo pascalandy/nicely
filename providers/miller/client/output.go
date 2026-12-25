@@ -75,7 +75,12 @@ func (c Client) read(ctx context.Context, call provider.Call, p plan, own []stri
 
 // produce makes the whole file at stage, which nobody else can read.
 func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage string, res *Result) error {
-	if p.Verb.Name == "tee" {
+	misfit, needed := p.misfit()
+	switch {
+	case p.Verb.Name == "tee":
+		if err := c.checkValues(ctx, call, p); err != nil {
+			return err
+		}
 		// mlr opens the file itself, so it must exist with private permissions first.
 		if err := os.WriteFile(stage, nil, 0o600); err != nil {
 			return err
@@ -83,7 +88,11 @@ func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage s
 		if err := c.read(ctx, call, p, []string{"--o" + p.to, stage}, res); err != nil {
 			return err
 		}
-	} else {
+	case needed:
+		if err := c.guarded(ctx, call, p, stage, misfit); err != nil {
+			return err
+		}
+	default:
 		end, problem, err := wrap.StreamFile(ctx, call, c.program(p.args(p.to, nil), p.input(), nil), stage)
 		if problem != nil {
 			return &WrapError{*problem}

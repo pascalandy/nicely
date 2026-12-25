@@ -65,6 +65,9 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 	if err != nil {
 		return res, err
 	}
+	if err := c.checkValues(ctx, call, p); err != nil {
+		return res, err
+	}
 	private, err := os.MkdirTemp("", "ncly-miller-")
 	if err != nil {
 		return res, drift(err.Error())
@@ -86,13 +89,18 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 	if r.DryRun {
 		return res, nil
 	}
-	for i, f := range res.Files {
+	return res, res.publish(private, forced)
+}
+
+// publish stops at the first failure. Published then tells how many files reached their path.
+func (s *SplitResult) publish(private string, forced []bool) error {
+	for i, f := range s.Files {
 		if err := publish(filepath.Join(private, filepath.Base(f.Path)), f.Path, forced[i]); err != nil {
-			return res, err
+			return err
 		}
-		res.Published++
+		s.Published++
 	}
-	return res, nil
+	return nil
 }
 
 // collect checks each private file, and gives it a path in the folder of the caller.

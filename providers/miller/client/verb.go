@@ -90,10 +90,14 @@ func (w *words) add(name string, tokens []string, value string) error {
 		return nil
 	case "sort":
 		key, err := sortKey(value)
+		if err == nil && splits.MatchString(key[1]) {
+			err = usage("split", value)
+		}
 		w.verb = append(w.verb, key...)
 		return err
 	case "main":
-		target, tokens = &w.main, tokens[1:]
+		// mlr never splits a value after an equals sign.
+		target, tokens = &w.main, []string{strings.Join(tokens[1:], "=")}
 	case "last":
 		if strings.HasPrefix(value, "-") {
 			return usage("dash", value)
@@ -115,7 +119,11 @@ func (w *words) add(name string, tokens []string, value string) error {
 		value = fileArg(value)
 	}
 	for _, token := range tokens {
-		*target = append(*target, strings.ReplaceAll(token, "%s", value))
+		word := strings.ReplaceAll(token, "%s", value)
+		if word != token && splits.MatchString(word) {
+			return usage("split", value)
+		}
+		*target = append(*target, word)
 	}
 	return nil
 }

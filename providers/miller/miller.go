@@ -157,6 +157,11 @@ func split(ctx context.Context, call provider.Call, req client.Request) contract
 		}
 		return nil
 	})
+	return splitAnswer(call, req, res, err)
+}
+
+// splitAnswer reports each file that reached its path, also after a failure.
+func splitAnswer(call provider.Call, req client.Request, res client.SplitResult, err error) contract.Outcome {
 	done := res.Files
 	if err != nil {
 		done = res.Files[:res.Published]
