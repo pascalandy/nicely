@@ -53,7 +53,7 @@ func TestPreflight(t *testing.T) {
 	for _, name := range []struct {
 		tool, executable string
 		want             bool
-	}{{"sevenzip", "7z", true}, {"7z", "7z", false}, {"sevenzip", "../7z", false}, {"sevenzip", "7z/x", false}, {"sevenzip", "..", false}, {"sevenzip", ".", false}, {"sevenzip", "-7z", false}, {"sevenzip", "", false}} {
+	}{{"sevenzip", "7z", true}, {"sevenzip", "7zip-tool", true}, {"sevenzip", "7Z", false}, {"7z", "7z", false}, {"sevenzip", "../7z", false}, {"sevenzip", "7z/x", false}, {"sevenzip", "..", false}, {"sevenzip", ".", false}, {"sevenzip", "-7z", false}, {"sevenzip", "", false}} {
 		b, p := setup()
 		b.Tool, b.Executable = name.tool, name.executable
 		if err := validate(w, b, p); (err == nil) != name.want {
