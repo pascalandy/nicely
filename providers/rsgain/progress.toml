@@ -10,8 +10,10 @@ flags = ["-s", "s"]
 class = "command"
 wave = 1
 command = "rsgain scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "3.8"
+evidence = "providers/rsgain/live.json:32"
 
 [[jobs]]
 id = "write-tags"
@@ -20,8 +22,10 @@ flags = ["-s", "i"]
 class = "command"
 wave = 1
 command = "rsgain tag"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "3.8"
+evidence = "providers/rsgain/live.json:326"
 
 [[jobs]]
 id = "delete-tags"
@@ -30,8 +34,10 @@ flags = ["-s", "d"]
 class = "command"
 wave = 1
 command = "rsgain untag"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "3.8"
+evidence = "providers/rsgain/live.json:844"
 
 [[jobs]]
 id = "album-scan"
@@ -40,8 +46,10 @@ flags = ["-a", "-s", "s"]
 class = "command"
 wave = 1
 command = "rsgain album scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "3.8"
+evidence = "providers/rsgain/live.json:1113"
 
 [[jobs]]
 id = "album-tags"
@@ -50,8 +58,10 @@ flags = ["-a", "-s", "i"]
 class = "command"
 wave = 1
 command = "rsgain album tag"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "3.8"
+evidence = "providers/rsgain/live.json:1186"
 
 [[jobs]]
 id = "easy-mode"
