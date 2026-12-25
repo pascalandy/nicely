@@ -11,6 +11,7 @@ class = "command"
 wave = 1
 command = "sevenzip create"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "split"
@@ -20,6 +21,7 @@ class = "command"
 wave = 1
 command = "sevenzip split"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "sfx"
@@ -29,6 +31,7 @@ class = "command"
 wave = 1
 command = "sevenzip sfx"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "update"
@@ -38,6 +41,7 @@ class = "command"
 wave = 1
 command = "sevenzip update"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "delete"
@@ -47,6 +51,7 @@ class = "command"
 wave = 1
 command = "sevenzip delete"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "rename"
@@ -56,6 +61,7 @@ class = "command"
 wave = 1
 command = "sevenzip rename"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "extract"
@@ -65,6 +71,7 @@ class = "command"
 wave = 1
 command = "sevenzip extract"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "extract-flat"
@@ -74,6 +81,7 @@ class = "command"
 wave = 1
 command = "sevenzip extract"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "entry"
@@ -83,6 +91,7 @@ class = "command"
 wave = 1
 command = "sevenzip entry"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "list"
@@ -92,6 +101,7 @@ class = "command"
 wave = 1
 command = "sevenzip list"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "test"
@@ -101,6 +111,7 @@ class = "command"
 wave = 1
 command = "sevenzip test"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "hash"
@@ -110,6 +121,7 @@ class = "command"
 wave = 1
 command = "sevenzip hash"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "write-checksums"
@@ -119,6 +131,7 @@ class = "command"
 wave = 1
 command = "sevenzip checksums"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "verify-checksums"
@@ -128,6 +141,7 @@ class = "command"
 wave = 1
 command = "sevenzip verify"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "formats"
@@ -137,6 +151,7 @@ class = "command"
 wave = 1
 command = "sevenzip formats"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "benchmark"
@@ -146,6 +161,7 @@ class = "command"
 wave = 1
 command = "sevenzip benchmark"
 status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "show-help"
