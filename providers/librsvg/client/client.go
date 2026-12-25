@@ -162,11 +162,11 @@ func (c Client) draw(ctx context.Context, call provider.Call, r Request, l layou
 	if problem != nil {
 		return losses{}, &WrapError{*problem}
 	}
-	if ended.Exit != 0 {
-		return losses{}, mapStderr(r.Inputs, ended.Stderr)
-	}
 	if bytes.Contains(ended.Stderr, []byte(fontLoss)) {
 		return losses{}, invalid("scale", "the text cannot be drawn at this size")
+	}
+	if ended.Exit != 0 {
+		return losses{}, mapStderr(r.Inputs, ended.Stderr)
 	}
 	if log.Missing > 0 && !r.AllowMissing {
 		return log.losses, &MissingError{log.Missing}

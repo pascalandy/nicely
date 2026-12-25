@@ -78,7 +78,7 @@ var optionErrors = []struct{ start, within, hint string }{
 	{"Error rendering SVG ", ": No Memory", "scale"},
 }
 
-// fontLoss is the warning of an exit 0 whose file shows a placeholder instead of the text.
+// fontLoss is the warning before a file that shows a placeholder instead of the text, or before another error.
 const fontLoss = "failed to create cairo scaled font"
 
 func mapStderr(inputs []string, stderr []byte) error {
