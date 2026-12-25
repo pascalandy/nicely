@@ -4423,7 +4423,8 @@ command = "pnpm add -g nb.sh"
 kind = "cli"
 collections = ["notes"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "jrnl"
 access = "open"
 
 [tool.jrnl.install.macos]

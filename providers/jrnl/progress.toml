@@ -1,0 +1,188 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "ddc973938286f884faab3d9e0f4e149db4e9efe19cdf5ce2ae08ceb57199cabd"
+
+[[jobs]]
+id = "add-entry"
+source = "jrnl"
+flags = []
+class = "command"
+wave = 1
+command = "jrnl add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "search-entries"
+source = "jrnl"
+flags = ["--format", "json"]
+class = "command"
+wave = 1
+command = "jrnl search"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export-journal"
+source = "jrnl"
+flags = ["--format", "markdown", "--file"]
+class = "command"
+wave = 1
+command = "jrnl export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-entries"
+source = "jrnl"
+flags = ["--format", "yaml", "--file", "folder"]
+class = "command"
+wave = 1
+command = "jrnl split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count-tags"
+source = "jrnl"
+flags = ["--tags"]
+class = "command"
+wave = 1
+command = "jrnl tags"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count-dates"
+source = "jrnl"
+flags = ["--format", "dates"]
+class = "command"
+wave = 1
+command = "jrnl dates"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import-entries"
+source = "jrnl"
+flags = ["--import", "--file"]
+class = "command"
+wave = 1
+command = "jrnl import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-journals"
+source = "jrnl"
+flags = ["--list"]
+class = "command"
+wave = 1
+command = "jrnl list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "edit-entries"
+source = "jrnl"
+flags = ["--edit"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "delete-entries"
+source = "jrnl"
+flags = ["--delete"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "change-time"
+source = "jrnl"
+flags = ["--change-time"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "encrypt-journal"
+source = "jrnl"
+flags = ["--encrypt"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "decrypt-journal"
+source = "jrnl"
+flags = ["--decrypt"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "write-from-template"
+source = "jrnl"
+flags = ["--template"]
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-pretty"
+source = "jrnl"
+flags = ["--format", "pretty"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-short"
+source = "jrnl"
+flags = ["--short"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-fancy"
+source = "jrnl"
+flags = ["--format", "fancy"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-calendar"
+source = "jrnl"
+flags = ["--format", "calendar"]
+class = "command"
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "jrnl"
+flags = ["--help"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "jrnl"
+flags = ["--version"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-debug"
+source = "jrnl"
+flags = ["--debug"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"

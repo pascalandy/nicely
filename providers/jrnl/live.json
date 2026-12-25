@@ -1,0 +1,2043 @@
+{
+  "Fixtures": {
+    "jrnl.yaml": "dmVyc2lvbjogJzQuNicKdGltZWZvcm1hdDogJyVZLSVtLSVkICVIOiVNJwp0YWdzeW1ib2xzOiAnQCcKZW5jcnlwdDogZmFsc2UKam91cm5hbHM6CiAgZGVmYXVsdDogam91cm5hbC50eHQKICB3b3JrOiB3b3JrLnR4dAogIG5ldzogbmV3LnR4dAogIGVtcHR5OiBlbXB0eS50eHQKICBkb3VibGU6IGRvdWJsZS50eHQKICB0d2luczogdHdpbnMudHh0CiAgdGFnbGluZTogdGFnbGluZS50eHQKICBub3Rlczogbm90ZXMudHh0CiAgcHJlYW1ibGU6IHByZWFtYmxlLnR4dAogIGRhdGVvbmx5OgogICAgam91cm5hbDogam91cm5hbC50eHQKICAgIHRpbWVmb3JtYXQ6ICclWS0lbS0lZCcKICBzZWNyZXQ6CiAgICBqb3VybmFsOiBqb3VybmFsLnR4dAogICAgZW5jcnlwdDogdHJ1ZQogIGZvbGRlcjogLgo=",
+    "other.yaml": "dGltZWZvcm1hdDogJyVZLSVtLSVkICVIOiVNJwpqb3VybmFsczoKICBkZWZhdWx0OiB3b3JrLnR4dAo=",
+    "old.yaml": "eyJqb3VybmFscyI6IHsiZGVmYXVsdCI6ICJqb3VybmFsLnR4dCJ9fQo=",
+    "journal.txt": "WzIwMjUtMTItMzEgMjI6MTVdIFllYXIgcmV2aWV3ICoKR29vZCB5ZWFyIEBob21lCgpbMjAyNi0wMS0wMiAwOTowMF0gRml4dHVyZSBlbnRyeS4KQm9keSBAdGFnCgpbMjAyNi0wMi0yOCAwOTowMF0gUGxhbgphbHBoYSBAdGFnIEBob21lCgpbMjAyNi0wMi0yOCAxMDozMF0gTm8gbGFiZWwgaGVyZQpiZXRhIHBsYWluCg==",
+    "work.txt": "WzIwMjYtMDEtMDUgMTA6MDBdIFN0YW5kdXAgQHRlYW0KClsyMDI2LTAxLTA2IDEwOjAwXSBSZXZpZXcK",
+    "input.txt": "WzIwMjYtMDEtMDIgMDk6MDBdIEZpeHR1cmUgZW50cnkuCkJvZHkgQHRhZwoKWzIwMjYtMDEtMDQgMDg6MDBdIEltcG9ydGVkCmZyb20gYSBmaWxlCg==",
+    "empty.txt": "",
+    "double.txt": "WzIwMjYtMDEtMDIgMDk6MDBdIEEKClsyMDI2LTAxLTAyIDA5OjAwXSBBCg==",
+    "twins.txt": "WzIwMjYtMDEtMDIgMDk6MDBdIEEKeAoKWzIwMjYtMDEtMDIgMTA6MDBdIEEKeQo=",
+    "tagline.txt": "WzIwMjYtMDEtMDIgMDk6MDBdIEEKa2VwdCBsaW5lCkB0YWcKbGFzdAo=",
+    "notes.txt": "U2hvcHBpbmcgbGlzdAo=",
+    "preamble.txt": "UmVhZCBtZSBmaXJzdApbMjAyNi0wMS0wMiAwOTowMF0gQQo=",
+    "kept.md": "a2VwdAo=",
+    "2026-01-02_a.txt": "a2VwdAo="
+  },
+  "Cases": [
+    {
+      "ID": "jrnl",
+      "Assertions": [
+        {
+          "Job": "add-entry",
+          "ID": "add-entry",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 5,
+              "created": false
+            },
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Prefix": "5b323032352d31322d33312032323a31355d205965617220726576696577202a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "date",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--date",
+            "2026-03-04",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1,
+              "created": true,
+              "bytes_written": 40
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030393a30305d2048656c6c6f20776f726c642e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-date-time",
+          "Args": [
+            "add",
+            "Hello",
+            "--date",
+            "2026-03-04 14:30",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342031343a33305d2048656c6c6f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-starred",
+          "Args": [
+            "add",
+            "Hello",
+            "--starred",
+            "--date",
+            "2026-03-04",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030393a30305d2048656c6c6f202a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-starred-now",
+          "Args": [
+            "add",
+            "Hello",
+            "--starred",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1,
+              "bytes_written": 27
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b3230"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-midnight",
+          "Args": [
+            "add",
+            "Hello",
+            "--date",
+            "2026-03-04 00:00",
+            "--starred",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030303a30305d2048656c6c6f202a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-bad-date-star",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--date",
+            "someday",
+            "--starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_DATE_NOT_READ",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-word-before-colon",
+          "Args": [
+            "add",
+            "May: a month",
+            "--date",
+            "2026-03-04",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030393a30305d204d61793a2061206d6f6e74680a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-first",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--date",
+            "2026-03-04",
+            "--journal",
+            "empty",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1,
+              "created": false
+            },
+            "Files": {
+              "empty.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030393a30305d2048656c6c6f20776f726c642e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-dry-run",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "new",
+            "--dry-run",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-dry-run-existing",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--dry-run",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true,
+              "entry_count": 5
+            },
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-bad-date",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--date",
+            "someday",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_DATE_NOT_READ",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-impossible-date",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--date",
+            "2026-13-45",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_DATE_NOT_READ",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-backslash",
+          "Args": [
+            "add",
+            "C:\\new folder",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_TEXT_CHANGED",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-asterisk",
+          "Args": [
+            "add",
+            "*bold* text",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_TEXT_CHANGED",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-dated-line",
+          "Args": [
+            "add",
+            "Title\n[2020-01-01 10:00] inner",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_TEXT_CHANGED",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-filter-word",
+          "Args": [
+            "add",
+            "Text x-not-starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_TEXT_CHANGED",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-unsafe",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "dateonly",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_UNSAFE_REWRITE",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-preamble",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "preamble",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL",
+            "Files": {
+              "preamble.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-encrypted",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "secret",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_UNSUPPORTED_JOURNAL",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-blank",
+          "Args": [
+            "add",
+            " ",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-entries",
+          "Args": [
+            "search",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "from",
+          "Args": [
+            "search",
+            "--from",
+            "2026-01-02",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "to",
+          "Args": [
+            "search",
+            "--to",
+            "2026-01-02",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "on",
+          "Args": [
+            "search",
+            "--on",
+            "2026-01-02",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "month",
+          "Args": [
+            "search",
+            "--month",
+            "1",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "day",
+          "Args": [
+            "search",
+            "--day",
+            "31",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "year",
+          "Args": [
+            "search",
+            "--year",
+            "2025",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "contains",
+          "Args": [
+            "search",
+            "--contains",
+            "ALPHA",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "contains-either",
+          "Args": [
+            "search",
+            "--contains",
+            "alpha",
+            "--contains",
+            "beta",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "contains-dash",
+          "Args": [
+            "search",
+            "--contains",
+            "-",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "tag",
+          "Args": [
+            "search",
+            "--tag",
+            "@tag",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "tag-either",
+          "Args": [
+            "search",
+            "--tag",
+            "@tag",
+            "--tag",
+            "@home",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "match-all",
+          "Args": [
+            "search",
+            "--tag",
+            "@tag",
+            "--tag",
+            "@home",
+            "--match-all",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "starred",
+          "Args": [
+            "search",
+            "--starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "not-starred",
+          "Args": [
+            "search",
+            "--not-starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "tagged",
+          "Args": [
+            "search",
+            "--tagged",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "not-tagged",
+          "Args": [
+            "search",
+            "--not-tagged",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "exclude-tag",
+          "Args": [
+            "search",
+            "--exclude-tag",
+            "@tag",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "limit",
+          "Args": [
+            "search",
+            "--limit",
+            "2",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "combined",
+          "Args": [
+            "search",
+            "--from",
+            "2026-01-01",
+            "--tag",
+            "@home",
+            "--not-starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "total": 4
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "config",
+          "Args": [
+            "search",
+            "--config",
+            "other.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 2
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "journal",
+          "Args": [
+            "search",
+            "--journal",
+            "work",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "total": 2
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-empty",
+          "Args": [
+            "search",
+            "--journal",
+            "empty",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0,
+              "total": 0
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-missing",
+          "Args": [
+            "search",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_FILE_NOT_FOUND",
+            "Files": {
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-no-config",
+          "Args": [
+            "search",
+            "--config",
+            "absent.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-old-config",
+          "Args": [
+            "search",
+            "--config",
+            "old.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_CONFIG"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-unknown",
+          "Args": [
+            "search",
+            "--journal",
+            "nope",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_UNKNOWN_JOURNAL"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-encrypted",
+          "Args": [
+            "search",
+            "--journal",
+            "secret",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_UNSUPPORTED_JOURNAL"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-folder",
+          "Args": [
+            "search",
+            "--journal",
+            "folder",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_UNSUPPORTED_JOURNAL"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-notes",
+          "Args": [
+            "search",
+            "--journal",
+            "notes",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-bad-date",
+          "Args": [
+            "search",
+            "--from",
+            "garbage",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-bad-day",
+          "Args": [
+            "search",
+            "--month",
+            "2",
+            "--day",
+            "30",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search-entries",
+          "ID": "search-bad-tag",
+          "Args": [
+            "search",
+            "--tag",
+            "home",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-journal",
+          "Args": [
+            "export",
+            "out.md",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4
+            },
+            "Files": {
+              "out.md": {
+                "Exists": true,
+                "Prefix": "2320323032350a0a232320446563656d6265720a0a23232320323032352d3132"
+              },
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-text",
+          "Args": [
+            "export",
+            "out.txt",
+            "--format",
+            "text",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4,
+              "bytes_written": 181
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5b323032352d31322d33312032323a31355d205965617220726576696577202a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-json",
+          "Args": [
+            "export",
+            "out.json",
+            "--format",
+            "json",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b0a20202274616773223a207b0a202020202240"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-xml",
+          "Args": [
+            "export",
+            "out.xml",
+            "--format",
+            "xml",
+            "--not-starred",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 3
+            },
+            "Files": {
+              "out.xml": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022203f3e0a3c6a6f75726e616c3e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-filter",
+          "Args": [
+            "export",
+            "out.txt",
+            "--format",
+            "text",
+            "--on",
+            "2026-01-02",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1,
+              "bytes_written": 44
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d204669787475726520656e747279"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-force",
+          "Args": [
+            "export",
+            "kept.md",
+            "--force",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4
+            },
+            "Files": {
+              "kept.md": {
+                "Exists": true,
+                "Prefix": "2320323032350a0a232320446563656d6265720a0a23232320323032352d3132"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-dry-run",
+          "Args": [
+            "export",
+            "out.md",
+            "--dry-run",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "entry_count": 4
+            },
+            "Files": {
+              "out.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-occupied",
+          "Args": [
+            "export",
+            "kept.md",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.md": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-over-journal",
+          "Args": [
+            "export",
+            "journal.txt",
+            "--force",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-none",
+          "Args": [
+            "export",
+            "out.md",
+            "--year",
+            "1999",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_NO_ENTRIES",
+            "Files": {
+              "out.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-starred-xml",
+          "Args": [
+            "export",
+            "out.xml",
+            "--format",
+            "xml",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_STARRED_XML",
+            "Files": {
+              "out.xml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-entries",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "yaml",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4,
+              "file_count": 4
+            },
+            "Files": {
+              "2025-12-31_year-review.md": {
+                "Exists": true,
+                "Prefix": "2d2d2d0a7469746c653a2059656172207265766965770a646174653a20"
+              },
+              "2026-01-02_fixture-entry.md": {
+                "Exists": true,
+                "Prefix": "2d2d2d0a7469746c653a204669787475726520656e7472792e0a646174653a20"
+              },
+              "2026-02-28_plan.md": {
+                "Exists": true,
+                "Prefix": "2d2d2d0a7469746c653a20506c616e0a646174653a20"
+              },
+              "2026-02-28_no-label-here.md": {
+                "Exists": true,
+                "Prefix": "2d2d2d0a7469746c653a204e6f206c6162656c20686572650a646174653a20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-markdown",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "markdown",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4,
+              "file_count": 4
+            },
+            "Files": {
+              "2025-12-31_year-review.md": {
+                "Exists": true,
+                "Prefix": "2320323032352d31322d33312032323a3135205965617220726576696577"
+              },
+              "2026-01-02_fixture-entry.md": {
+                "Exists": true,
+                "Prefix": "2320323032362d30312d30322030393a3030204669787475726520656e747279"
+              },
+              "2026-02-28_plan.md": {
+                "Exists": true,
+                "Prefix": "2320323032362d30322d32382030393a303020506c616e"
+              },
+              "2026-02-28_no-label-here.md": {
+                "Exists": true,
+                "Prefix": "2320323032362d30322d32382031303a3330204e6f206c6162656c2068657265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-text",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "text",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4,
+              "file_count": 4
+            },
+            "Files": {
+              "2025-12-31_year-review.txt": {
+                "Exists": true,
+                "Prefix": "5b323032352d31322d33312032323a31355d205965617220726576696577"
+              },
+              "2026-01-02_fixture-entry.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d204669787475726520656e747279"
+              },
+              "2026-02-28_plan.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30322d32382030393a30305d20506c616e"
+              },
+              "2026-02-28_no-label-here.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30322d32382031303a33305d204e6f206c6162656c2068657265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-json",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "json",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 4,
+              "file_count": 4
+            },
+            "Files": {
+              "2025-12-31_year-review.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020227469746c65223a20225965617220726576696577"
+              },
+              "2026-01-02_fixture-entry.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020227469746c65223a20224669787475726520656e7472792e"
+              },
+              "2026-02-28_plan.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020227469746c65223a2022506c616e"
+              },
+              "2026-02-28_no-label-here.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020227469746c65223a20224e6f206c6162656c2068657265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-dry-run",
+          "Args": [
+            "split",
+            ".",
+            "--dry-run",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "file_count": 4
+            },
+            "Files": {
+              "2025-12-31_year-review.md": {
+                "Exists": false
+              },
+              "2026-01-02_fixture-entry.md": {
+                "Exists": false
+              },
+              "2026-02-28_plan.md": {
+                "Exists": false
+              },
+              "2026-02-28_no-label-here.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-occupied",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "text",
+            "--journal",
+            "tagline",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "2026-01-02_a.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-force",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "text",
+            "--journal",
+            "tagline",
+            "--force",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "file_count": 1
+            },
+            "Files": {
+              "2026-01-02_a.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d20410a6b657074206c696e650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-twins",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "markdown",
+            "--journal",
+            "twins",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_LOSSY_FORMAT",
+            "Files": {
+              "2026-01-02_a.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-lost-line",
+          "Args": [
+            "split",
+            ".",
+            "--journal",
+            "tagline",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_LOSSY_FORMAT",
+            "Files": {
+              "2026-01-02_a.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-no-folder",
+          "Args": [
+            "split",
+            "absent",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "absent": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "count-tags",
+          "ID": "count-tags",
+          "Args": [
+            "tags",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "count-tags",
+          "ID": "count-tags-filter",
+          "Args": [
+            "tags",
+            "--on",
+            "2026-01-02",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "count-tags",
+          "ID": "count-tags-none",
+          "Args": [
+            "tags",
+            "--not-tagged",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "count-tags",
+          "ID": "count-tags-notes",
+          "Args": [
+            "tags",
+            "--journal",
+            "notes",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL"
+          }
+        },
+        {
+          "Job": "count-dates",
+          "ID": "count-dates",
+          "Args": [
+            "dates",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "count-dates",
+          "ID": "count-dates-filter",
+          "Args": [
+            "dates",
+            "--tag",
+            "@tag",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "count-dates",
+          "ID": "count-dates-bad",
+          "Args": [
+            "dates",
+            "--to",
+            "2026-02-30",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-entries",
+          "Args": [
+            "import",
+            "input.txt",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "imported_count": 1,
+              "skipped_count": 1,
+              "removed_duplicate_count": 0,
+              "entry_count": 5
+            },
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Prefix": "5b323032352d31322d33312032323a31355d205965617220726576696577202a"
+              },
+              "input.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-new",
+          "Args": [
+            "import",
+            "input.txt",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "imported_count": 2,
+              "created": true,
+              "entry_count": 2,
+              "bytes_written": 85
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d204669787475726520656e747279"
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-duplicates",
+          "Args": [
+            "import",
+            "input.txt",
+            "--journal",
+            "double",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "double.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-force",
+          "Args": [
+            "import",
+            "input.txt",
+            "--journal",
+            "double",
+            "--force",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "imported_count": 2,
+              "removed_duplicate_count": 1,
+              "entry_count": 3
+            },
+            "Files": {
+              "double.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-dry-run",
+          "Args": [
+            "import",
+            "input.txt",
+            "--dry-run",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true,
+              "imported_count": 1
+            },
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-notes",
+          "Args": [
+            "import",
+            "notes.txt",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-preamble",
+          "Args": [
+            "import",
+            "preamble.txt",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-missing",
+          "Args": [
+            "import",
+            "absent.txt",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_FILE_NOT_FOUND",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import-entries",
+          "ID": "import-empty",
+          "Args": [
+            "import",
+            "empty.txt",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_NO_ENTRIES",
+            "Files": {
+              "journal.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "list-journals",
+          "ID": "list-journals",
+          "Args": [
+            "list",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 12
+            }
+          }
+        },
+        {
+          "Job": "list-journals",
+          "ID": "list-other",
+          "Args": [
+            "list",
+            "--config",
+            "other.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-journals",
+          "ID": "list-bad-config",
+          "Args": [
+            "list",
+            "--config",
+            "journal.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_CONFIG"
+          }
+        }
+      ]
+    }
+  ]
+}

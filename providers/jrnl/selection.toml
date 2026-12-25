@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "c1eaf0df4a1bbb6f65170b820178c70adc83d3e0daafee3dbfb178f7e6a8aac3"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["add-entry", "search-entries", "export-journal", "split-entries", "count-tags", "count-dates", "import-entries", "list-journals"]

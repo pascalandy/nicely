@@ -1,0 +1,345 @@
+# English catalog for ncly jrnl.
+
+["jrnl.summary"]
+description = "One-line summary of the jrnl provider"
+other = "Write, search, count, export, and import the entries of plain-text jrnl journals"
+
+["jrnl.command.add"]
+description = "Summary of jrnl add"
+other = "Add an entry to a journal"
+
+["jrnl.command.dates"]
+description = "Summary of jrnl dates"
+other = "Count the entries of each date"
+
+["jrnl.command.export"]
+description = "Summary of jrnl export"
+other = "Write selected entries to one Markdown, text, XML, or JSON file"
+
+["jrnl.command.import"]
+description = "Summary of jrnl import"
+other = "Add the entries of another jrnl text file to a journal"
+
+["jrnl.command.list"]
+description = "Summary of jrnl list"
+other = "List the journals of a config file"
+
+["jrnl.command.search"]
+description = "Summary of jrnl search"
+other = "Find entries by date, tag, text, or star"
+
+["jrnl.command.split"]
+description = "Summary of jrnl split"
+other = "Write each selected entry to its own file in a folder"
+
+["jrnl.command.tags"]
+description = "Summary of jrnl tags"
+other = "Count the entries of each tag"
+
+["jrnl.arg.text"]
+description = "Summary of the text argument"
+other = "Text of the entry. The first sentence or line becomes the title"
+
+["jrnl.arg.input"]
+description = "Summary of the input argument"
+other = "Path of the jrnl text file to read"
+
+["jrnl.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced file"
+
+["jrnl.arg.folder"]
+description = "Summary of the folder argument"
+other = "Existing folder for the files"
+
+["jrnl.flag.config"]
+description = "Summary of --config"
+other = "The jrnl config file, usually ~/.config/jrnl/jrnl.yaml"
+
+["jrnl.flag.journal"]
+description = "Summary of --journal"
+other = "Name of the journal in the config"
+
+["jrnl.flag.date"]
+description = "Summary of --date"
+other = "Date of the entry, such as 2026-01-02 14:30 or yesterday at 3pm. The default is now"
+
+["jrnl.flag.star"]
+description = "Summary of --starred of jrnl add"
+other = "Mark the entry with a star"
+
+["jrnl.flag.format"]
+description = "Summary of --format"
+other = "Format of the output"
+
+["jrnl.flag.from"]
+description = "Summary of --from"
+other = "First date, as YYYY-MM-DD"
+
+["jrnl.flag.to"]
+description = "Summary of --to"
+other = "Last date, as YYYY-MM-DD"
+
+["jrnl.flag.on"]
+description = "Summary of --on"
+other = "Only this date, as YYYY-MM-DD"
+
+["jrnl.flag.month"]
+description = "Summary of --month"
+other = "Only this month of any year, from 1 to 12"
+
+["jrnl.flag.day"]
+description = "Summary of --day"
+other = "Only this day of any month, from 1 to 31"
+
+["jrnl.flag.year"]
+description = "Summary of --year"
+other = "Only this year"
+
+["jrnl.flag.tag"]
+description = "Summary of --tag"
+other = "Only entries with this tag, such as @garden. Repeat it for more tags"
+
+["jrnl.flag.exclude_tag"]
+description = "Summary of --exclude-tag"
+other = "Leave out entries with this tag. Repeat it for more tags"
+
+["jrnl.flag.contains"]
+description = "Summary of --contains"
+other = "Only entries with this text, in any case. Repeat it for more texts"
+
+["jrnl.flag.match_all"]
+description = "Summary of --match-all"
+other = "Require every tag and every text instead of one of them"
+
+["jrnl.flag.starred"]
+description = "Summary of --starred"
+other = "Only entries with a star"
+
+["jrnl.flag.not_starred"]
+description = "Summary of --not-starred"
+other = "Only entries without a star"
+
+["jrnl.flag.tagged"]
+description = "Summary of --tagged"
+other = "Only entries with a tag"
+
+["jrnl.flag.not_tagged"]
+description = "Summary of --not-tagged"
+other = "Only entries without a tag"
+
+["jrnl.flag.limit"]
+description = "Summary of --limit"
+other = "Only the newest entries, at most this many"
+
+["jrnl.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without a question"
+
+["jrnl.flag.force_import"]
+description = "Summary of --force of jrnl import"
+other = "Let jrnl also remove exact duplicates that the journal already holds"
+
+["jrnl.text.found"]
+description = "Totals after a search"
+other = "Entries found: {{.Number}} of {{.Total}}."
+
+["jrnl.text.count"]
+description = "One tag or date with its number of entries"
+other = "{{.Name}}: {{.Number}}"
+
+["jrnl.text.nothing"]
+description = "Shown when there is nothing to count"
+other = "Nothing to count."
+
+["jrnl.text.journal"]
+description = "One journal of a config"
+other = "{{.Name}}: {{.Path}}"
+
+["jrnl.text.journal_encrypted"]
+description = "One encrypted journal of a config"
+other = "{{.Name}}: {{.Path}} (encrypted)"
+
+["jrnl.text.planned"]
+description = "Last line of a dry run"
+other = "Dry run: nothing was written."
+
+["jrnl.text.added"]
+description = "After an entry"
+other = "Entries in {{.Path}}: {{.Total}}."
+
+["jrnl.text.imported"]
+description = "After an import"
+other = "{{.Path}}: imported {{.Added}}, already there {{.Skipped}}, duplicates removed {{.Removed}}."
+
+["jrnl.text.exported"]
+description = "After an export"
+other = "Entries in {{.Path}}: {{.Number}}."
+
+["jrnl.text.split"]
+description = "After a split"
+other = "Files in {{.Path}}: {{.Number}}."
+
+["jrnl.error.runtime"]
+description = "Error: runtime"
+other = "jrnl failed to complete the operation."
+
+["jrnl.hint.runtime"]
+description = "Hint: runtime"
+other = "Check the journal, the config, and the free disk space."
+
+["jrnl.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["jrnl.hint.config"]
+description = "Hint for an invalid config path"
+other = "Pass the jrnl config file, such as ~/.config/jrnl/jrnl.yaml."
+
+["jrnl.hint.journal"]
+description = "Hint for an invalid journal path"
+other = "The config must name a regular text file of at most 64 MB."
+
+["jrnl.hint.input"]
+description = "Hint for an invalid input"
+other = "Pass a regular jrnl text file of at most 64 MB."
+
+["jrnl.hint.output"]
+description = "Hint for an invalid output"
+other = "Pass a file path in an existing folder, other than the journal, the input, and the config."
+
+["jrnl.hint.folder"]
+description = "Hint for an invalid folder"
+other = "Create the folder first, then pass its path."
+
+["jrnl.hint.text"]
+description = "Hint for an invalid text"
+other = "Pass a text of 1 to 100,000 bytes."
+
+["jrnl.hint.date"]
+description = "Hint for an invalid date"
+other = "Pass a date such as 2026-01-02, 2026-01-02 14:30, or yesterday at 3pm."
+
+["jrnl.hint.date_filter"]
+description = "Hint for an invalid date of a filter"
+other = "Pass a date that exists, as YYYY-MM-DD, such as 2026-01-31."
+
+["jrnl.hint.number_filter"]
+description = "Hint for an invalid number of a filter"
+other = "Pass a whole number inside the range."
+
+["jrnl.hint.day_filter"]
+description = "Hint for a month and day that do not exist"
+other = "Use --from and --to with full dates, or add --year for February 29."
+
+["jrnl.hint.contains"]
+description = "Hint for an invalid search text"
+other = "Pass a text that is not blank and does not hold -not-starred or -not-tagged."
+
+["jrnl.hint.tag"]
+description = "Hint for an invalid tag"
+other = "Pass one tag with its first character, such as @garden."
+
+["jrnl.error.file_not_found"]
+description = "Error: file not found"
+other = "File not found: {{.Subject}}."
+
+["jrnl.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Check the path. ncly jrnl list shows the journal files. Only add and import create a missing journal."
+
+["jrnl.error.permission_denied"]
+description = "Error: permission denied"
+other = "Permission denied for {{.Subject}}."
+
+["jrnl.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Check the permissions of the file and its folder."
+
+["jrnl.error.invalid_config"]
+description = "Error: invalid config"
+other = "{{.Subject}} is not a jrnl config that this command can read."
+
+["jrnl.hint.invalid_config"]
+description = "Hint: invalid config"
+other = "Fix the YAML. It needs a journals table. A config of jrnl 1 needs an upgrade by jrnl first."
+
+["jrnl.error.unknown_journal"]
+description = "Error: unknown journal"
+other = "The config has no journal {{.Subject}}."
+
+["jrnl.hint.unknown_journal"]
+description = "Hint: unknown journal"
+other = "Run ncly jrnl list with the same config, then pass one of its names with --journal."
+
+["jrnl.error.unsupported_journal"]
+description = "Error: unsupported journal"
+other = "The journal {{.Subject}} is encrypted or is a folder."
+
+["jrnl.hint.unsupported_journal"]
+description = "Hint: unsupported journal"
+other = "Pick a plain-text journal in one file. A human opens the others with jrnl."
+
+["jrnl.error.invalid_journal"]
+description = "Error: invalid journal"
+other = "{{.Subject}} is not a jrnl text file."
+
+["jrnl.hint.invalid_journal"]
+description = "Hint: invalid journal"
+other = "The file must be UTF-8 text that starts with a date in brackets, such as [2026-01-02 09:00]."
+
+["jrnl.error.date_not_read"]
+description = "Error: date not read"
+other = "jrnl does not understand the date {{.Subject}}."
+
+["jrnl.hint.date_not_read"]
+description = "Hint: date not read"
+other = "Pass a date such as 2026-01-02, 2026-01-02 14:30, or yesterday at 3pm."
+
+["jrnl.error.text_changed"]
+description = "Error: text changed"
+other = "jrnl would not keep this text as it is: {{.Subject}}."
+
+["jrnl.hint.text_changed"]
+description = "Hint: text changed"
+other = "Remove a backslash before n, an asterisk at the start or end of the first line, and a line that starts with a date in brackets. Use --starred for a star."
+
+["jrnl.error.unsafe_rewrite"]
+description = "Error: unsafe rewrite"
+other = "jrnl would change other entries of {{.Subject}}."
+
+["jrnl.hint.unsafe_rewrite"]
+description = "Hint: unsafe rewrite"
+other = "Compare the timeformat of the config with the dates in the file. jrnl saves every date again in that format."
+
+["jrnl.error.no_entries"]
+description = "Error: no entries"
+other = "No entry to write from {{.Subject}}."
+
+["jrnl.hint.no_entries"]
+description = "Hint: no entries"
+other = "Check the filters with ncly jrnl search."
+
+["jrnl.error.starred_xml"]
+description = "Error: starred xml"
+other = "jrnl cannot write a starred entry of {{.Subject}} as XML."
+
+["jrnl.hint.starred_xml"]
+description = "Hint: starred xml"
+other = "Add --not-starred, or use --format json."
+
+["jrnl.error.lossy_format"]
+description = "Error: lossy format"
+other = "jrnl would lose an entry or a line in separate {{.Subject}} files."
+
+["jrnl.hint.lossy_format"]
+description = "Hint: lossy format"
+other = "Use another --format, or ncly jrnl export for one file. Two entries with one date and title always need one file."
+
+["jrnl.error.output_conflict"]
+description = "Error: output conflict"
+other = "{{.Subject}} changed during the write."
+
+["jrnl.hint.output_conflict"]
+description = "Hint: output conflict"
+other = "Read the file, then try again when no other program writes it."

@@ -1,0 +1,131 @@
+# Intake record for jrnl 4.6.
+# Facts come from jrnl --help, isolated runs with throwaway journals, and the Python source that the Arch package installs.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package jrnl ships one executable, jrnl. Install with sudo pacman -S jrnl or brew install jrnl. No account, key, network, or payment. jrnl --version prints jrnl v4.6."
+source = "pacman -Ql jrnl, docs/tool-graph/graph.toml, and sources/jrnl-experiments.txt"
+revision = "jrnl 4.6-1"
+read = "the list of files, the install commands, and the part Version and config rewrite"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: jrnl has no subcommand. Text without a filter adds an entry. A filter or --format selects entries. --tags, --format dates, --import, and --list each give another result. --file with a file name writes one export, and with a folder one file per entry."
+source = "sources/jrnl-help.txt"
+revision = "4.6"
+read = "Standalone Commands, Writing, Searching, and Searching Options"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: --edit opens an editor, --template fills that editor, --delete and --change-time ask about each entry, and --encrypt and --decrypt ask for a password, so they are interactive. pretty, short, fancy, and boxed show the entries of --format json for a human. calendar and heatmap draw the counts of --format dates."
+source = "sources/jrnl-help.txt"
+revision = "4.6"
+read = "Standalone Commands, Writing, and Searching Options"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: -today-in-history equals -month and -day of today. --config-override and the hidden --diagnostic, --ls, --export, -o, -s, --co, and --cf are tuning, upkeep, or aliases. Colors, line wrap, editor, and display format change only what a human sees. jrnl also suggests similar tags on stderr after an add. All of these stay unexposed."
+source = "sources/jrnl-help.txt and jrnl/args.py of the package"
+revision = "4.6"
+read = "the whole help, and parse_args"
+
+[[facts]]
+kind = "sourced"
+statement = "Config: jrnl writes a config file again when a key is missing or the version differs, also for a call that only reads. A JSON config starts an upgrade that asks a question. So the client reads the config itself and gives jrnl a private copy with only the keys that change a result: timeformat, tagsymbols, default_hour, and default_minute. A journal can override them."
+source = "sources/jrnl-experiments.txt and jrnl/install.py, jrnl/config.py of the package"
+revision = "4.6"
+read = "the part Version and config rewrite, upgrade_config, and scope_config"
+
+[[facts]]
+kind = "sourced"
+statement = "Journal paths: jrnl expands ~ and variables, and reads a relative path from the current folder, not from the folder of the config. A call that only reads creates a missing journal. A folder, and a path that ends with a slash, are other journal types."
+source = "sources/jrnl-experiments.txt and jrnl/journals/Journal.py, jrnl/path.py of the package"
+revision = "4.6"
+read = "the part Missing journal, open_journal, and expand_path"
+
+[[facts]]
+kind = "sourced"
+statement = "Encrypted journals: with encrypt set, jrnl asks for a password on the terminal. The client refuses such a journal before it starts jrnl."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the part Encrypted setting"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies on reading: jrnl ignores a date filter that it cannot read, and exits 0 with every entry. So the client accepts only YYYY-MM-DD. -month 2 with -day 29 and no year fails with AttributeError, so the client refuses a month and day that do not exist. The text -not-starred or -not-tagged inside any argument turns that filter on."
+source = "sources/jrnl-experiments.txt and jrnl/args.py of the package"
+revision = "4.6"
+read = "the part Reading, and parse_not_arg"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies on adding: jrnl exits 0 when it does not read the date, and then keeps it in the title. It turns a backslash and n into a line end, takes an asterisk at the start or end of the first line as a star, and splits a text line that starts with a date in brackets into another entry. The client adds to a private copy, reads the entry back, and refuses a difference."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the part Adding"
+
+[[facts]]
+kind = "sourced"
+statement = "Each write saves the whole journal again. Text before the first dated entry goes away without a message. A timeformat without a time removes the time of every entry. So the client refuses a journal that starts with other text, and compares all entries before and after."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the part Rewriting"
+
+[[facts]]
+kind = "sourced"
+statement = "Import: jrnl keeps one of several exact duplicates, also when the journal itself held them, and its count then lies. The client counts entries before and after, and asks for --force before it drops a duplicate of the journal."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the part Import"
+
+[[facts]]
+kind = "sourced"
+statement = "Export: --file replaces an existing file without a question. --format yaml refuses a single file and needs a folder. --format xml fails with TypeError as soon as one entry has a star, and writes an empty starred attribute for the others."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the part Export"
+
+[[facts]]
+kind = "sourced"
+statement = "Split: two entries with one date and title get one file name, and the last one wins. A title that is too long for a file name is cut. The yaml form drops a line of tags and the line before it. The client reads every file back and refuses a lost entry or line."
+source = "sources/jrnl-experiments.txt and jrnl/plugins/text_exporter.py of the package"
+revision = "4.6"
+read = "the part Export, and write_files"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures: jrnl exits 1 with a box on stderr for a damaged text or an internal error, and exits 0 with no entries found and an empty stdout for a search without a result."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "the parts Reading and Damaged text"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: exit-lies and partial-batch apply as the facts above say. create-repeats applies to add: a repeat adds a second entry. The journal is a local file that one call replaces, so no record is needed, and the skill tells an agent to search before a repeat. prompt applies only to the excluded jobs and to encrypted journals."
+source = "sources/jrnl-experiments.txt"
+revision = "4.6"
+read = "all runs"
+
+[[facts]]
+kind = "inference"
+statement = "jrnl keeps tags in a Python set, so their order changes between runs. The client fixes PYTHONHASHSEED and sorts the tags."
+
+[[facts]]
+kind = "inference"
+statement = "No older release was tested, so the client asks for 4.6 or newer."
+
+[[experiments]]
+command = "jrnl --config-file j.yaml -from=garbage --format dates"
+result = "exit 0 with the dates of every entry"
+
+[[experiments]]
+command = "jrnl --config-file j.yaml 'garbage: Hello world'"
+result = "exit 0. The new entry has the time of the run and the title garbage: Hello world"
+
+[[experiments]]
+command = "jrnl --config-file j.yaml --import --file i.txt"
+result = "exit 0 with 0 imported, although one entry was added and one duplicate removed"
+
+[[experiments]]
+command = "jrnl --config-file j.yaml --format yaml --file tags"
+result = "exit 0. The file lacks the line of tags and the line before it"

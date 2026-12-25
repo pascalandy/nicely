@@ -1,0 +1,653 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "jrnl"
+executable = "jrnl"
+public_name = "jrnl"
+version = "4.6"
+
+[[sources]]
+id = "jrnl-help"
+kind = "help"
+revision = "4.6"
+location = "sources/jrnl-help.txt"
+sha256 = "5af60f2413acf3fa57fd40a953dc8125207de343e5cd2c7f756c513bdeed7260"
+items = [
+  "add-entry",
+  "search-entries",
+  "export-journal",
+  "split-entries",
+  "count-tags",
+  "count-dates",
+  "import-entries",
+  "list-journals",
+  "edit-entries",
+  "delete-entries",
+  "change-time",
+  "encrypt-journal",
+  "decrypt-journal",
+  "write-from-template",
+  "show-pretty",
+  "show-short",
+  "show-fancy",
+  "show-calendar",
+  "show-help",
+  "show-version",
+  "show-debug",
+  "param-from",
+  "param-to",
+  "param-on",
+  "param-month",
+  "param-day",
+  "param-year",
+  "param-contains",
+  "param-match-all",
+  "param-starred",
+  "param-not-starred",
+  "param-tagged",
+  "param-not-tagged",
+  "param-exclude-tag",
+  "param-limit",
+  "param-config",
+  "example-date",
+  "example-star",
+  "filter-tag",
+  "choose-journal",
+  "format-text",
+  "format-xml",
+  "format-json",
+  "split-markdown",
+  "split-text",
+  "split-json",
+]
+
+[[sources]]
+id = "jrnl-experiments"
+kind = "docs"
+revision = "4.6"
+location = "sources/jrnl-experiments.txt"
+sha256 = "d1f9d9f8be1c6f073e148811de5cde06967d28e3fac013689c91430316fb3643"
+items = []
+
+[[jobs]]
+id = "add-entry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search-entries"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-journal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-entries"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count-dates"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import-entries"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-journals"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit-entries"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "delete-entries"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "change-time"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "encrypt-journal"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "decrypt-journal"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "write-from-template"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-pretty"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-short"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-fancy"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-calendar"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-debug"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "add-entry"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = []
+target = "result"
+job = "add-entry"
+
+[[coverage]]
+id = "search-entries"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "json"]
+target = "result"
+job = "search-entries"
+
+[[coverage]]
+id = "export-journal"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "markdown", "--file"]
+target = "result"
+job = "export-journal"
+
+[[coverage]]
+id = "split-entries"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "yaml", "--file", "folder"]
+target = "result"
+job = "split-entries"
+
+[[coverage]]
+id = "count-tags"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--tags"]
+target = "result"
+job = "count-tags"
+
+[[coverage]]
+id = "count-dates"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "dates"]
+target = "result"
+job = "count-dates"
+
+[[coverage]]
+id = "import-entries"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--import", "--file"]
+target = "result"
+job = "import-entries"
+
+[[coverage]]
+id = "list-journals"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--list"]
+target = "result"
+job = "list-journals"
+
+[[coverage]]
+id = "edit-entries"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--edit"]
+target = "exclusion"
+job = "edit-entries"
+
+[[coverage]]
+id = "delete-entries"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--delete"]
+target = "exclusion"
+job = "delete-entries"
+
+[[coverage]]
+id = "change-time"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--change-time"]
+target = "exclusion"
+job = "change-time"
+
+[[coverage]]
+id = "encrypt-journal"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--encrypt"]
+target = "exclusion"
+job = "encrypt-journal"
+
+[[coverage]]
+id = "decrypt-journal"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--decrypt"]
+target = "exclusion"
+job = "decrypt-journal"
+
+[[coverage]]
+id = "write-from-template"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--template"]
+target = "exclusion"
+job = "write-from-template"
+
+[[coverage]]
+id = "show-pretty"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "pretty"]
+target = "exclusion"
+job = "show-pretty"
+
+[[coverage]]
+id = "show-short"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--short"]
+target = "exclusion"
+job = "show-short"
+
+[[coverage]]
+id = "show-fancy"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "fancy"]
+target = "exclusion"
+job = "show-fancy"
+
+[[coverage]]
+id = "show-calendar"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--format", "calendar"]
+target = "exclusion"
+job = "show-calendar"
+
+[[coverage]]
+id = "show-help"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-debug"
+source_id = "jrnl-help"
+kind = "operation"
+source = "jrnl"
+flags = ["--debug"]
+target = "exclusion"
+job = "show-debug"
+
+[[coverage]]
+id = "param-from"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-from"]
+target = "parameter"
+job = "search-entries"
+name = "from"
+assertion = "from"
+
+[[coverage]]
+id = "param-to"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-to"]
+target = "parameter"
+job = "search-entries"
+name = "to"
+assertion = "to"
+
+[[coverage]]
+id = "param-on"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-on"]
+target = "parameter"
+job = "search-entries"
+name = "on"
+assertion = "on"
+
+[[coverage]]
+id = "param-month"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-month"]
+target = "parameter"
+job = "search-entries"
+name = "month"
+assertion = "month"
+
+[[coverage]]
+id = "param-day"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-day"]
+target = "parameter"
+job = "search-entries"
+name = "day"
+assertion = "day"
+
+[[coverage]]
+id = "param-year"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-year"]
+target = "parameter"
+job = "search-entries"
+name = "year"
+assertion = "year"
+
+[[coverage]]
+id = "param-contains"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-contains"]
+target = "parameter"
+job = "search-entries"
+name = "contains"
+assertion = "contains"
+
+[[coverage]]
+id = "param-match-all"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-and"]
+target = "parameter"
+job = "search-entries"
+name = "match-all"
+assertion = "match-all"
+
+[[coverage]]
+id = "param-starred"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-starred"]
+target = "parameter"
+job = "search-entries"
+name = "starred"
+assertion = "starred"
+
+[[coverage]]
+id = "param-not-starred"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-not", "-starred"]
+target = "parameter"
+job = "search-entries"
+name = "not-starred"
+assertion = "not-starred"
+
+[[coverage]]
+id = "param-tagged"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-tagged"]
+target = "parameter"
+job = "search-entries"
+name = "tagged"
+assertion = "tagged"
+
+[[coverage]]
+id = "param-not-tagged"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-not", "-tagged"]
+target = "parameter"
+job = "search-entries"
+name = "not-tagged"
+assertion = "not-tagged"
+
+[[coverage]]
+id = "param-exclude-tag"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-not"]
+target = "parameter"
+job = "search-entries"
+name = "exclude-tag"
+assertion = "exclude-tag"
+
+[[coverage]]
+id = "param-limit"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["-n"]
+target = "parameter"
+job = "search-entries"
+name = "limit"
+assertion = "limit"
+
+[[coverage]]
+id = "param-config"
+source_id = "jrnl-help"
+kind = "flag"
+source = "jrnl"
+flags = ["--config-file"]
+target = "parameter"
+job = "search-entries"
+name = "config"
+assertion = "config"
+
+[[coverage]]
+id = "example-date"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = []
+target = "parameter"
+job = "add-entry"
+name = "date"
+assertion = "date"
+
+[[coverage]]
+id = "example-star"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = []
+target = "parameter"
+job = "add-entry"
+name = "starred"
+assertion = "add-starred"
+
+[[coverage]]
+id = "filter-tag"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["@tag"]
+target = "parameter"
+job = "search-entries"
+name = "tag"
+assertion = "tag"
+
+[[coverage]]
+id = "choose-journal"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["name"]
+target = "parameter"
+job = "search-entries"
+name = "journal"
+assertion = "journal"
+
+[[coverage]]
+id = "format-text"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "text", "--file"]
+target = "variant"
+job = "export-journal"
+name = "format"
+assertion = "export-text"
+
+[[coverage]]
+id = "format-xml"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "xml", "--file"]
+target = "variant"
+job = "export-journal"
+name = "format"
+assertion = "export-xml"
+
+[[coverage]]
+id = "format-json"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "json", "--file"]
+target = "variant"
+job = "export-journal"
+name = "format"
+assertion = "export-json"
+
+[[coverage]]
+id = "split-markdown"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "markdown", "--file", "folder"]
+target = "variant"
+job = "split-entries"
+name = "format"
+assertion = "split-markdown"
+
+[[coverage]]
+id = "split-text"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "text", "--file", "folder"]
+target = "variant"
+job = "split-entries"
+name = "format"
+assertion = "split-text"
+
+[[coverage]]
+id = "split-json"
+source_id = "jrnl-help"
+kind = "example"
+source = "jrnl"
+flags = ["--format", "json", "--file", "folder"]
+target = "variant"
+job = "split-entries"
+name = "format"
+assertion = "split-json"

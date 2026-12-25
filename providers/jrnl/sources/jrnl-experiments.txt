@@ -1,0 +1,490 @@
+== Version and config rewrite
+$ jrnl --version
+jrnl v4.6
+$ cat j.yaml
+version: "4.6"
+journals:
+  default:
+    journal: "DIR/j.txt"
+timeformat: "%Y-%m-%d %H:%M"
+tagsymbols: "@"
+encrypt: false
+[end]
+$ jrnl --config-file j.yaml --list --format json
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Configuration updated to newest version at j.yaml  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+{"config_path": "HOME/c/jrnl/jrnl.yaml", "journals": {"default": {"journal": "DIR/j.txt"}}}
+[exit 0]
+$ cat j.yaml
+colors:
+  body: none
+  date: none
+  tags: none
+  title: none
+default_hour: 9
+default_minute: 0
+editor: ''
+encrypt: false
+highlight: true
+indent_character: '|'
+journals:
+  default:
+    journal: DIR/j.txt
+linewrap: 79
+tagsymbols: '@'
+template: false
+timeformat: '%Y-%m-%d %H:%M'
+version: '4.6'
+[end]
+$ jrnl --config-file old.json --format json
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Welcome to jrnl 4.6!                                                        ┃
+┃                                                                              ┃
+┃  It looks like you've been using an older version of jrnl until now. That's  ┃
+┃  okay - jrnl will now upgrade your configuration and journal files.          ┃
+┃  Afterwards                                                                  ┃
+┃  you can enjoy all of the great new features that come with jrnl 2:          ┃
+┃                                                                              ┃
+┃  - Support for storing your journal in multiple files                        ┃
+┃  - Faster reading and writing for large journals                             ┃
+┃  - New encryption back-end that makes installing jrnl much easier            ┃
+┃  - Tons of bug fixes                                                         ┃
+┃                                                                              ┃
+┃  Please note that jrnl 1.x is NOT forward compatible with this version of    ┃
+┃  jrnl.                                                                       ┃
+┃  If you choose to proceed, you will not be able to use your journals with    ┃
+┃  older versions of jrnl anymore.                                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  The following journals will be upgraded to jrnl 4.6:  ┃
+┃  default -> j.txt                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+Continue upgrading jrnl? [y/N] ┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  EOFError                                            ┃
+┃  EOF when reading a line                             ┃
+┃                                                      ┃
+┃  This is probably a bug. Please file an issue at:    ┃
+┃  https://github.com/jrnl-org/jrnl/issues/new/choose  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
+== Reading
+$ jrnl --config-file j.yaml --format json
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+{
+  "tags": {
+    "@tag": 2,
+    "@home": 2
+  },
+  "entries": [
+    {
+      "title": "Year review",
+      "body": "Good year @home",
+      "date": "2025-12-31",
+      "time": "22:15",
+      "tags": [
+        "@home"
+      ],
+      "starred": true
+    },
+    {
+      "title": "Fixture entry.",
+      "body": "Body @tag",
+      "date": "2026-01-02",
+      "time": "09:00",
+      "tags": [
+        "@tag"
+      ],
+      "starred": false
+    },
+    {
+      "title": "Plan",
+      "body": "alpha @tag @home",
+      "date": "2026-02-28",
+      "time": "09:00",
+      "tags": [
+        "@tag",
+        "@home"
+      ],
+      "starred": false
+    }
+  ]
+}
+[exit 0]
+$ jrnl --config-file j.yaml --tags
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+@tag                 : 2
+@home                : 2
+[exit 0]
+$ jrnl --config-file j.yaml --format dates
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+2025-12-31, 1
+2026-01-02, 1
+2026-02-28, 1
+[exit 0]
+$ jrnl --config-file j.yaml -from=garbage --format dates
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+2025-12-31, 1
+2026-01-02, 1
+2026-02-28, 1
+[exit 0]
+$ jrnl --config-file j.yaml -month=2 -day=29 --format json
+┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  AttributeError                                      ┃
+┃  'NoneType' object has no attribute 'month'          ┃
+┃                                                      ┃
+┃  This is probably a bug. Please file an issue at:    ┃
+┃  https://github.com/jrnl-org/jrnl/issues/new/choose  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
+$ jrnl --config-file j.yaml -contains=zzz --format json
+┏━━━━━━━━━━━━━━━━━━━━┓
+┃  no entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+$ jrnl --config-file j.yaml -not -starred --format dates
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  2 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+2026-01-02, 1
+2026-02-28, 1
+[exit 0]
+$ jrnl --config-file j.yaml -and --format dates @tag @home
+┏━━━━━━━━━━━━━━━━━┓
+┃  1 entry found  ┃
+┗━━━━━━━━━━━━━━━━━┛
+2026-02-28, 1
+[exit 0]
+$ jrnl --config-file j.yaml -not=@tag --format dates
+┏━━━━━━━━━━━━━━━━━┓
+┃  1 entry found  ┃
+┗━━━━━━━━━━━━━━━━━┛
+2025-12-31, 1
+[exit 0]
+$ jrnl --config-file j.yaml -starred -contains=x-not-starred --format dates
+┏━━━━━━━━━━━━━━━━━━━━┓
+┃  no entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+== Missing journal
+$ jrnl --config-file j.yaml --format json
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal 'default' created at DIR/j.txt  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━┓
+┃  no entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+j.txt
+j.yaml
+old.json
+== Export
+$ jrnl --config-file j.yaml --format markdown --file out.markdown
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to out.markdown  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+$ cat out.markdown
+# 2025
+
+## December
+
+### 2025-12-31 22:15 Year review
+
+Good year @home
+ 
+# 2026
+
+## January
+
+### 2026-01-02 09:00 Fixture entry.
+
+Body @tag
+ 
+## February
+
+### 2026-02-28 09:00 Plan
+
+alpha @tag @home
+ [end]
+$ jrnl --config-file j.yaml --format text --file out.text
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to out.text  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+$ cat out.text
+[2025-12-31 22:15] Year review *
+Good year @home
+
+[2026-01-02 09:00] Fixture entry.
+Body @tag
+
+[2026-02-28 09:00] Plan
+alpha @tag @home
+[end]
+$ jrnl --config-file j.yaml --format json --file out.json
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to out.json  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+$ cat out.json
+{
+  "tags": {
+    "@tag": 2,
+    "@home": 2
+  },
+  "entries": [
+    {
+      "title": "Year review",
+      "body": "Good year @home",
+      "date": "2025-12-31",
+      "time": "22:15",
+      "tags": [
+        "@home"
+      ],
+      "starred": true
+    },
+    {
+      "title": "Fixture entry.",
+      "body": "Body @tag",
+      "date": "2026-01-02",
+      "time": "09:00",
+      "tags": [
+        "@tag"
+      ],
+      "starred": false
+    },
+    {
+      "title": "Plan",
+      "body": "alpha @tag @home",
+      "date": "2026-02-28",
+      "time": "09:00",
+      "tags": [
+        "@tag",
+        "@home"
+      ],
+      "starred": false
+    }
+  ]
+}[end]
+$ jrnl --config-file j.yaml --format text --file out.text
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to out.text  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+[2025-12-31 22:15] Year review *
+$ jrnl --config-file j.yaml --format xml --file out.xml
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  TypeError                                               ┃
+┃  argument of type 'bool' is not a container or iterable  ┃
+┃                                                          ┃
+┃  This is probably a bug. Please file an issue at:        ┃
+┃  https://github.com/jrnl-org/jrnl/issues/new/choose      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
+$ jrnl --config-file j.yaml -not -starred --format xml --file out.xml
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  2 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to out.xml  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+$ cat out.xml
+<?xml version="1.0" ?>
+<journal>
+	<entries>
+		<entry date="2026-01-02T09:00:00" starred="">
+			<tag name="@tag"/>
+			Fixture entry. Body @tag
+		</entry>
+		<entry date="2026-02-28T09:00:00" starred="">
+			<tag name="@tag"/>
+			<tag name="@home"/>
+			Plan alpha @tag @home
+		</entry>
+	</entries>
+	<tags>
+		<tag name="@home">1</tag>
+		<tag name="@tag">2</tag>
+	</tags>
+</journal>
+[end]
+$ jrnl --config-file j.yaml --format yaml --file out.yaml
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  YAML export must be to a directory, not a single file  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
+$ jrnl --config-file j.yaml --format yaml --file many
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  3 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to many  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+2025-12-31_year-review.md
+2026-01-02_fixture-entry.md
+2026-02-28_plan.md
+$ cat many/2026-01-02_fixture-entry.md
+---
+title: Fixture entry.
+date: 2026-01-02 09:00
+starred: False
+tags: tag
+body: |		
+	Body @tag
+...[end]
+$ jrnl --config-file j.yaml --format text --file twins
+┏━━━━━━━━━━━━━━━━━━━┓
+┃  2 entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to twins  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+2026-01-02_a.txt
+$ cat twins/2026-01-02_a.txt
+[2026-01-02 10:00] A
+y
+[end]
+$ jrnl --config-file j.yaml --format yaml --file tags
+┏━━━━━━━━━━━━━━━━━┓
+┃  1 entry found  ┃
+┗━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Journal exported to tags  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[exit 0]
+$ cat tags/2026-01-02_a.md
+---
+title: A
+date: 2026-01-02 09:00
+starred: False
+tags: tag
+body: |		
+	last
+...[end]
+== Adding
+$ jrnl --config-file j.yaml '2026-03-04: Hello world. Body text'
+[exit 0]
+[DATE] Hello world.
+Body text
+[2026-03-04 09:00] Hello world.
+$ jrnl --config-file j.yaml '2026-03-04 14:30: *Hello world'
+[exit 0]
+[DATE] *Hello world *
+[2026-03-04 14:30] *Hello world *
+$ jrnl --config-file j.yaml 'garbage: Hello world'
+[exit 0]
+[DATE] garbage: Hello world
+$ jrnl --config-file j.yaml '2026-13-45: Hello world'
+[exit 0]
+[DATE] 2026-13-45: Hello world
+$ jrnl --config-file j.yaml 'now: C:\new folder'
+[exit 0]
+[DATE] C:
+ew folder
+$ jrnl --config-file j.yaml 'now: *bold* text'
+[exit 0]
+[DATE] *bold* text *
+$ jrnl --config-file j.yaml 'now: Text x-not-starred'
+┏━━━━━━━━━━━━━━━━━━━━┓
+┃  no entries found  ┃
+┗━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+$ jrnl --config-file j.yaml 'now: Title
+[2020-01-01 10:00] inner'
+[exit 0]
+[DATE] Title
+[DATE] inner
+== Rewriting
+$ jrnl --config-file j.yaml 2026-01-03: B
+[exit 0]
+$ cat j.txt
+[2026-01-02 09:00] A
+
+[2026-01-03 09:00] B
+[end]
+$ jrnl --config-file j.yaml 2026-01-03: B
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Configuration updated to newest version at j.yaml  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+$ cat j.txt
+[2026-01-02] A
+
+[2026-01-03] B
+[end]
+== Import
+$ jrnl --config-file j.yaml --import --file i.txt
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Configuration updated to newest version at j.yaml  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  0 imported to default journal  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 0]
+$ cat j.txt
+[2026-01-02 09:00] A
+
+[2026-01-04 09:00] C
+[end]
+== Damaged text
+$ jrnl --config-file j.yaml --format json
+┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  UnicodeDecodeError                                                          ┃
+┃  'utf-8' codec can't decode byte 0xe9 in position 22: invalid continuation   ┃
+┃  byte                                                                        ┃
+┃                                                                              ┃
+┃  This is probably a bug. Please file an issue at:                            ┃
+┃  https://github.com/jrnl-org/jrnl/issues/new/choose                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
+== Encrypted setting
+$ jrnl --config-file j.yaml --format json
+Password: /usr/lib/python3.14/getpass.py:99: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+┏━ Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  EOFError                                            ┃
+┃                                                      ┃
+┃                                                      ┃
+┃  This is probably a bug. Please file an issue at:    ┃
+┃  https://github.com/jrnl-org/jrnl/issues/new/choose  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+[exit 1]
