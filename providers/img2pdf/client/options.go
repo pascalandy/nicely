@@ -206,6 +206,16 @@ func parseDate(value string) (time.Time, bool) {
 	return time.Time{}, false
 }
 
+// sizeFlag names the flag that can shrink a page or an image to nothing.
+func (l layout) sizeFlag() string {
+	for _, name := range []string{"border", "imgsize", "pagesize"} {
+		if l.flags[name] != "" {
+			return name
+		}
+	}
+	return ""
+}
+
 func near(a, b float64) bool { return math.Abs(a-b) <= slack }
 
 // comparePages refuses a page whose size, rotation, box, or color differs from the request.

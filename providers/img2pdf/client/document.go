@@ -27,6 +27,9 @@ type Facts struct {
 	badColor      bool
 }
 
+// errNoRoom reports a page or an image with a side of 0 points.
+var errNoRoom = errors.New("the page or its image has no size")
+
 type page struct {
 	object      int
 	size, image [2]float64
@@ -165,7 +168,7 @@ func (d *Facts) readPage(all objects, kid string, sources map[[32]byte]bool) (pa
 	p := page{object: number, unit: 1, rotation: o.number("Rotate"), boxes: map[string][2]float64{}}
 	size, ok := readBox(o.get("MediaBox"))
 	if !ok || size[0] <= 0 || size[1] <= 0 {
-		return p, errors.New("the page has no size")
+		return p, errNoRoom
 	}
 	if unit := o.get("UserUnit"); unit != "" {
 		var err error
@@ -188,7 +191,7 @@ func (d *Facts) readPage(all objects, kid string, sources map[[32]byte]bool) (pa
 	width, errWidth := strconv.ParseFloat(matrix[0], 64)
 	height, errHeight := strconv.ParseFloat(matrix[3], 64)
 	if errWidth != nil || errHeight != nil || width <= 0 || height <= 0 {
-		return p, errors.New("the image has no size")
+		return p, errNoRoom
 	}
 	p.size = [2]float64{size[0] * p.unit, size[1] * p.unit}
 	p.image = [2]float64{width * p.unit, height * p.unit}

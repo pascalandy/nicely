@@ -138,3 +138,49 @@ exit 0, PDF 1.3;/DeviceCMYK;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];40
 $ --colorspace=1 photo.jpg
 exit 1
 stderr: error: jpeg can't be monochrome
+## More damaged and unusual images
+cutpages.tif lacks its last 36 bytes, which hold values of its second page. hole.jpg ends in the middle of its scan, with an end marker.
+hole.png has one changed byte in its image data. badpart.jp2 declares a tile part that is 500 bytes too long.
+The first image of cutthumb.mpo is whole, and its thumbnail is cut. alpha.webp is whole and transparent.
+flipped.jpg is whole, with the EXIF orientation 2. frames.mpo is whole and holds four photos of one size.
+$ hole.tif
+exit 1
+stderr: error: decoder error -2
+$ hole.tga
+exit 1
+stderr: error: buffer overrun when reading image file
+$ cut.dds
+exit 1
+stderr: error: not enough image data
+$ hole.webp
+exit 1
+stderr: error: failed to read next frame
+$ cut.avif
+exit 1
+stderr: error: Failed to decode frame 0: Truncated data
+$ frames.mpo
+exit 1
+stderr: error: cannot identify image file <_io.BytesIO object
+$ badpart.jp2
+exit 0
+$ hole.jpg
+exit 0
+$ hole.png
+exit 0
+$ cutpages.tif
+exit 0
+stderr: a UserWarning of Pillow: Corrupt EXIF data
+$ --include-thumbnails cutthumb.mpo
+exit 0
+$ alpha.webp
+exit 1
+stderr: error: This function must not be called on images with alpha
+$ flipped.jpg
+exit 1
+stderr: error: Unsupported flipped rotation mode (2): use --rotation=ifvalid or rotation=img2pdf.Rotation.ifvalid to ignore
+$ --rotation=ifvalid flipped.jpg
+exit 0
+stderr: Unsupported flipped rotation mode (2): use --rotation=ifvalid or rotation=img2pdf.Rotation.ifvalid to ignore
+$ --pagesize=10x10 --border=5 wide.png
+exit 0
+pdf: 0.0000 0 0 0.0000 5.0000 5.0000 cm

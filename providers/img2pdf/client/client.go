@@ -89,7 +89,7 @@ func (r *Request) prepare() (layout, error) {
 		}
 		l.args = append(l.args, "--pdfa="+r.Flags["profile"])
 	}
-	return l, r.readImages(l.on("first-frame-only"))
+	return l, r.readImages(l)
 }
 
 // Write makes one PDF. A dry run makes and checks the same PDF in a private temporary folder.
@@ -185,6 +185,9 @@ func (r Request) verify(raw []byte, l layout) (Facts, error) {
 	if err != nil {
 		if d.badColor && l.flags["colorspace"] != "" {
 			return d, invalid("colorspace", "an image has other color channels than %s", l.flags["colorspace"])
+		}
+		if hint := l.sizeFlag(); errors.Is(err, errNoRoom) && hint != "" {
+			return d, invalid(hint, "--%s leaves no room for the image", hint)
 		}
 		return d, err
 	}

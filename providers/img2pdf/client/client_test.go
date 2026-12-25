@@ -107,6 +107,15 @@ func TestReadPDF(t *testing.T) {
 	}
 }
 
+// TestFalseAsText gives the word false to a text flag. Only a switch treats it as absent.
+func TestFalseAsText(t *testing.T) {
+	d := Facts{info: object{dict: "<<\n    /Title (false)\n"}}
+	set, err := layout{flags: map[string]string{"title": "false", "viewer-fullscreen": "false"}}.applied(d)
+	if err != nil || !set["title"] || len(set) != 1 {
+		t.Errorf("settings %v, %v", set, err)
+	}
+}
+
 func TestArchive(t *testing.T) {
 	for name, want := range map[string]string{"archive.pdf.real": "", "jp2.pdf.real": "jpeg2000"} {
 		raw := load(t, name)
@@ -127,33 +136,18 @@ func TestArchive(t *testing.T) {
 	if err := d.checkArchive(raw); err == nil {
 		t.Error("a plain PDF passed as PDF/A")
 	}
-	if checkProfile("testdata/srgb.icc") != nil || checkProfile("testdata/v4.icc") == nil || checkProfile("testdata/wide.png") == nil {
-		t.Error("a profile got the wrong answer")
-	}
-}
-
-// TestCutImages cuts each image at every byte. No cut image can pass.
-func TestCutImages(t *testing.T) {
-	for name, complete := range map[string]func([]byte) bool{
-		"photo.jpg": func(b []byte) bool { return readJPEG(b).complete },
-		"gray.jp2":  func(b []byte) bool { return readJPEG2000(b) > 0 },
-		"three.gif": completeGIF,
-	} {
-		data := load(t, name)
-		if !complete(data) {
-			t.Errorf("%s is refused", name)
-		}
-		for cut := range len(data) {
-			if complete(data[:cut]) {
-				t.Fatalf("%s passes with %d of %d bytes", name, cut, len(data))
-			}
+	for name, want := range map[string]bool{"srgb.icc": true, "v4.icc": false, "wide.png": false, "short.icc": false} {
+		if err := checkProfile("testdata/" + name); (err == nil) != want {
+			t.Errorf("%s gave %v", name, err)
 		}
 	}
-	if !readJPEG(append(load(t, "photo.jpg"), "trailing data"...)).complete {
-		t.Error("data after the end of a JPEG is refused")
-	}
-	if !animated(load(t, "moving.png")) || animated(load(t, "wide.png")) {
-		t.Error("the animation is misread")
+	profile := load(t, "srgb.icc")
+	for at, value := range map[int]uint32{128: 0, 129: 9999, 136: 1, 140: 1 << 20} {
+		wrong := bytes.Clone(profile)
+		binary.BigEndian.PutUint32(wrong[at&^3:], value)
+		if completeProfile(wrong) {
+			t.Errorf("a profile with %d at byte %d passed", value, at&^3)
+		}
 	}
 }
 

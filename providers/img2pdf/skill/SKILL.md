@@ -14,6 +14,7 @@ img2pdf is free and local. It needs no account or key. Version 0.6.3 or newer is
 - Without a size, a page is as large as its image. For print, give a page size, a border, and automatic orientation
 - An animation or a multipage TIFF image gives one page per frame. An animated PNG gives only its first frame, so the command asks you to accept that
 - `width` and `height` describe the first page in points, as a viewer shows it. A page size applies before the rotation, so a turned photo on an A4 page can show a landscape page
-- A cut or damaged image gives `IMG2PDF_IMAGE_INVALID` and names the file. img2pdf alone would report success for a cut JPEG file
+- A cut or damaged image gives `IMG2PDF_IMAGE_INVALID` and names the file. img2pdf alone would report success for many of them. A few changed bytes can still pass when the image decodes, so look at the PDF of a doubtful file
+- Transparency works only from a PNG file. Save a transparent or animated WebP image, or an icon, as PNG first
 - The PDF holds no searchable text. For that, use `ncly tesseract pdf`. To merge existing PDF files, use `ncly qpdf`
 - An existing output needs `--force`, so run `--dry-run` first. It makes and checks the whole PDF, but saves nothing

@@ -162,15 +162,19 @@ other = "Cannot use the image {{.Path}}."
 
 ["img2pdf.hint.image.read"]
 description = "Hint for a damaged or unknown image"
-other = "Give a complete image, such as a JPEG, PNG, TIFF, GIF, WebP, or JPEG 2000 file. If the file is cut, copy or download it again."
+other = "Give a complete image, such as a JPEG, PNG, TIFF, GIF, WebP, or JPEG 2000 file. If the file is cut or damaged, copy or download it again. Otherwise, save it as PNG first."
 
 ["img2pdf.hint.image.animated"]
 description = "Hint for an animated PNG image"
 other = "img2pdf reads only the first frame of an animated PNG image. Add --first-frame-only to accept that."
 
 ["img2pdf.hint.image.rotation"]
-description = "Hint for a wrong EXIF orientation"
-other = "The photo holds a wrong EXIF orientation. Add --rotation ifvalid to ignore it."
+description = "Hint for a wrong or mirrored EXIF orientation"
+other = "The photo holds a wrong or mirrored EXIF orientation. Add --rotation ifvalid to ignore it."
+
+["img2pdf.hint.image.alpha"]
+description = "Hint for a transparent image in a format other than PNG"
+other = "img2pdf reads transparency only from a PNG image. Save the image, or each frame, as PNG first."
 
 ["img2pdf.hint.image.depth"]
 description = "Hint for a TIFF image of 16 bits per channel"

@@ -10,10 +10,8 @@ flags = ["-o"]
 class = "command"
 wave = 1
 command = "img2pdf convert"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.6.3"
-evidence = "providers/img2pdf/live.json:33"
 
 [[jobs]]
 id = "archive"
@@ -22,10 +20,8 @@ flags = ["--pdfa", "-o"]
 class = "command"
 wave = 1
 command = "img2pdf archive"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.6.3"
-evidence = "providers/img2pdf/live.json:111"
 
 [[jobs]]
 id = "read-file-list"

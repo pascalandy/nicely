@@ -37,6 +37,13 @@ read = "the part Damaged images: cut.jpg, cut.jp2, and cut.gif"
 
 [[facts]]
 kind = "sourced"
+statement = "Gap exit-lies: a JPEG with half of its scan, a PNG with a wrong checksum, a JPEG 2000 file with a wrong part length, a cut TIFF page, and a cut MPO thumbnail pass with exit 0. The provider decodes each JPEG and follows the structure of the others first. Damage that keeps the structure valid stays unseen."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the part More damaged and unusual images"
+
+[[facts]]
+kind = "sourced"
 statement = "Gap exit-lies: an animated PNG gives its first frame only, with exit 0. The provider asks for --first-frame-only."
 source = "sources/img2pdf-experiments.txt"
 revision = "0.6.3"

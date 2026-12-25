@@ -8,7 +8,8 @@ import (
 )
 
 // img2pdf copies a JPEG, a JPEG 2000, or the frames of a GIF without a look at the end of the file.
-// So a cut file passes it with exit 0, as sources/img2pdf-experiments.txt shows. These readers find the end marker.
+// Pillow also accepts some damage in a PNG or a TIFF. So a damaged file can pass with exit 0, as
+// sources/img2pdf-experiments.txt shows. The readers of this package look for that damage first.
 
 var (
 	pngMagic = []byte("\x89PNG\r\n\x1a\n")
@@ -16,14 +17,14 @@ var (
 	j2kMagic = []byte{0xff, 0x4f, 0xff, 0x51}
 )
 
-// jpeg is what the markers of a JPEG say. MPO reports that other images can follow the first one.
-type jpeg struct {
-	channels      int
+// jpegMarkers is what the markers of a JPEG say. The image stops at end. MPO reports that other images can follow the first one.
+type jpegMarkers struct {
+	channels, end int
 	mpo, complete bool
 }
 
-func readJPEG(b []byte) jpeg {
-	var j jpeg
+func readJPEG(b []byte) jpegMarkers {
+	var j jpegMarkers
 	scanned := false
 	for i := 2; i+1 < len(b); {
 		if b[i] != 0xff || b[i+1] == 0xff {
@@ -33,7 +34,7 @@ func readJPEG(b []byte) jpeg {
 		marker := b[i+1]
 		i += 2
 		if marker == 0xd9 {
-			j.complete = scanned && j.channels > 0
+			j.end, j.complete = i, scanned && j.channels > 0
 			return j
 		}
 		if marker <= 0x01 || marker >= 0xd0 && marker <= 0xd8 {
@@ -60,41 +61,6 @@ func readJPEG(b []byte) jpeg {
 		i += size
 	}
 	return j
-}
-
-// readCodestream gives the channels of a raw JPEG 2000 codestream, or 0 for a cut one.
-func readCodestream(b []byte) int {
-	if len(b) < 44 || !bytes.HasPrefix(b, j2kMagic) || !bytes.HasSuffix(b, []byte{0xff, 0xd9}) {
-		return 0
-	}
-	return int(binary.BigEndian.Uint16(b[40:]))
-}
-
-// readJPEG2000 gives the channels of a JPEG 2000 file, or 0 for a cut one.
-func readJPEG2000(b []byte) int {
-	if bytes.HasPrefix(b, j2kMagic) {
-		return readCodestream(b)
-	}
-	channels := 0
-	for len(b) >= 8 {
-		size, head := uint64(binary.BigEndian.Uint32(b)), uint64(8)
-		switch {
-		case size == 0:
-			size = uint64(len(b))
-		case size == 1 && len(b) >= 16:
-			size, head = binary.BigEndian.Uint64(b[8:]), 16
-		}
-		if size < head || size > uint64(len(b)) {
-			return 0
-		}
-		if string(b[4:8]) == "jp2c" {
-			if channels = readCodestream(b[head:size]); channels == 0 {
-				return 0
-			}
-		}
-		b = b[size:]
-	}
-	return channels
 }
 
 // completeGIF walks the blocks of a GIF up to its trailer.
@@ -133,23 +99,8 @@ func completeGIF(b []byte) bool {
 	return false
 }
 
-// animated reports a PNG with more frames than the first one.
-func animated(b []byte) bool {
-	for b = b[len(pngMagic):]; len(b) >= 12; {
-		size := int(binary.BigEndian.Uint32(b))
-		switch kind := string(b[4:8]); {
-		case kind == "IDAT" || size > len(b)-12:
-			return false
-		case kind == "acTL" && size >= 4:
-			return binary.BigEndian.Uint32(b[8:]) > 1
-		}
-		b = b[size+12:]
-	}
-	return false
-}
-
-// readImages refuses each input that img2pdf would shorten without a word.
-func (r *Request) readImages(firstFrame bool) error {
+// readImages refuses each input that img2pdf would shorten or copy damaged without a word.
+func (r *Request) readImages(l layout) error {
 	r.sources, r.copied = map[[32]byte]bool{}, 0
 	for _, path := range r.Inputs {
 		data, err := os.ReadFile(path)
@@ -159,14 +110,20 @@ func (r *Request) readImages(firstFrame bool) error {
 		good, copied := len(data) > 0, false
 		switch {
 		case bytes.HasPrefix(data, []byte{0xff, 0xd8, 0xff}):
-			j := readJPEG(data)
-			good, copied = j.complete, !j.mpo
+			var j jpegMarkers
+			j, good = intactJPEG(data, l.on("include-thumbnails"))
+			copied = !j.mpo
 		case bytes.HasPrefix(data, jp2Magic), bytes.HasPrefix(data, j2kMagic):
 			good, copied = readJPEG2000(data) > 0, true
 		case bytes.HasPrefix(data, []byte("GIF8")):
 			good = completeGIF(data)
-		case bytes.HasPrefix(data, pngMagic) && !firstFrame && animated(data):
-			return &ImageError{path, "animated"}
+		case bytes.HasPrefix(data, pngMagic):
+			var moving bool
+			if good, moving = readPNG(data); good && moving && !l.on("first-frame-only") {
+				return &ImageError{path, "animated"}
+			}
+		case tiffOrder(data) != nil:
+			good = completeTIFF(data)
 		}
 		if !good {
 			return &ImageError{path, "read"}
@@ -189,8 +146,30 @@ func checkProfile(path string) error {
 	if len(b) < 128 || string(b[36:40]) != "acsp" || int(binary.BigEndian.Uint32(b)) != len(b) {
 		return invalid("profile", "--profile is no complete ICC profile")
 	}
+	if !completeProfile(b) {
+		return invalid("profile", "--profile has a damaged tag table")
+	}
 	if class := string(b[12:16]); b[8] != 2 || string(b[16:20]) != "RGB " || class != "mntr" && class != "prtr" {
 		return invalid("profile", "--profile is no RGB output profile of ICC version 2")
 	}
 	return nil
+}
+
+// completeProfile expects each tag of an ICC profile inside the file, after the table.
+func completeProfile(b []byte) bool {
+	if len(b) < 132 {
+		return false
+	}
+	size, count := uint64(len(b)), uint64(binary.BigEndian.Uint32(b[128:]))
+	table := 132 + 12*count
+	if count == 0 || table > size {
+		return false
+	}
+	for at := uint64(132); at < table; at += 12 {
+		offset, length := uint64(binary.BigEndian.Uint32(b[at+4:])), uint64(binary.BigEndian.Uint32(b[at+8:]))
+		if offset < table || length < 8 || offset+length > size {
+			return false
+		}
+	}
+	return true
 }

@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf16"
@@ -54,7 +55,7 @@ func (l layout) applied(d Facts) (map[string]bool, error) {
 	found := map[string]bool{}
 	for _, name := range Settings {
 		value := l.flags[name]
-		if value == "" || value == "false" {
+		if value == "" || value == "false" && slices.Contains(switches, name) {
 			continue
 		}
 		if found[name] = l.holds(d, name, value); !found[name] {

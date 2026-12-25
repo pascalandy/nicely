@@ -43,6 +43,11 @@ func TestRefusals(t *testing.T) {
 		"photo declared gray": {"x.pdf", "photo.jpg", flags{"colorspace": "L"}, usage},
 		"empty image":         {"x.pdf", "empty.png", nil, image},
 		"cut photo":           {"x.pdf", "cut.jpg", nil, image},
+		"half photo":          {"x.pdf", "hole.jpg", nil, image},
+		"damaged PNG":         {"x.pdf", "hole.png", nil, image},
+		"damaged JPEG 2000":   {"x.pdf", "badpart.jp2", nil, image},
+		"cut TIFF":            {"x.pdf", "cut.tif", nil, image},
+		"cut thumbnail":       {"x.pdf", "cutthumb.mpo", flags{"include-thumbnails": "true"}, image},
 		"animation":           {"x.pdf", "moving.png", nil, image},
 		"occupied":            {"old.pdf", "wide.png", nil, contract.ConfirmationRequired},
 	} {
@@ -56,6 +61,7 @@ func TestRefusals(t *testing.T) {
 		code            contract.Code
 	}{
 		"new profile":       {"x.pdf", "v4.icc", usage},
+		"cut profile":       {"x.pdf", "short.icc", usage},
 		"image as profile":  {"x.pdf", "wide.png", usage},
 		"no profile":        {"x.pdf", "none.icc", usage},
 		"occupied document": {"old.pdf", "srgb.icc", contract.ConfirmationRequired},
@@ -77,6 +83,8 @@ func TestToolRefusals(t *testing.T) {
 		want   contract.Verdict
 	}{
 		"truncated":     {`echo "error: image file is truncated" >&2; exit 1`, nil, bad},
+		"transparent":   {`echo "error: This function must not be called on images with alpha" >&2; exit 1`, nil, bad},
+		"mirrored":      {`echo "error: Unsupported flipped rotation mode (2): use" >&2; exit 1`, nil, bad},
 		"huge":          {`echo "error: Image size (9 pixels) exceeds limit" >&2; exit 1`, nil, bad},
 		"border":        {`echo "error: one border dimension is larger than half of it" >&2; exit 1`, nil, usage},
 		"unknown":       {`echo "error: division by zero" >&2; exit 1`, nil, failed},

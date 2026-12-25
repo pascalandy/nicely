@@ -53,12 +53,18 @@ func data(t *testing.T, name string) string {
 func folder(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	for _, name := range []string{"wide.png", "photo.jpg", "cut.jpg", "gray.jp2", "moving.png", "srgb.icc", "v4.icc"} {
+	for _, name := range []string{
+		"wide.png", "photo.jpg", "cut.jpg", "gray.jp2", "moving.png", "srgb.icc", "v4.icc",
+		"hole.jpg", "hole.png", "badpart.jp2", "cutthumb.mpo", "short.icc", "pages.tif",
+	} {
 		raw, err := os.ReadFile(data(t, name))
 		if err != nil {
 			t.Fatal(err)
 		}
 		writeFile(t, filepath.Join(dir, name), string(raw))
+		if name == "pages.tif" {
+			writeFile(t, filepath.Join(dir, "cut.tif"), string(raw[:len(raw)-1]))
+		}
 	}
 	writeFile(t, filepath.Join(dir, "old.pdf"), "old")
 	writeFile(t, filepath.Join(dir, "empty.png"), "")
