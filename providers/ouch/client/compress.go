@@ -150,7 +150,7 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequ
 		args = append(args, platform.FileArg(input))
 	}
 	if _, err := c.run(ctx, call, r.Inputs[0], Reading{}, append(args, platform.FileArg(stage))...); err != nil {
-		return res, err
+		return res, packing(r.Output, err)
 	}
 	if err := c.compare(ctx, call, s, stage, work, &res); err != nil {
 		return res, err
@@ -185,6 +185,15 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequ
 	return res, nil
 }
 
+// packing keeps only the refusals of an input. The caller gave no archive, so a bad one is a failure of the run.
+func packing(output string, err error) error {
+	refusal, ok := errors.AsType[*CodeError](err)
+	if !ok || refusal.Code == CodePermissionDenied || refusal.Code == CodeUnsupportedInput {
+		return err
+	}
+	return errShape(output, "%s", refusal)
+}
+
 // compare extracts the new file and checks each member against its source.
 func (c Client) compare(ctx context.Context, call provider.Call, s *sources, stage, work string, res *CompressResult) error {
 	single := ""
@@ -198,12 +207,8 @@ func (c Client) compare(ctx context.Context, call provider.Call, s *sources, sta
 		return err
 	}
 	t, err := c.unpack(ctx, call, s.r.Output, stage, single, s.f, Reading{}, check)
-	if refusal, ok := errors.AsType[*CodeError](err); ok {
-		// The caller gave no archive, so a bad one is a failure of the run.
-		return errShape(s.r.Output, "%s", refusal)
-	}
 	if err != nil {
-		return err
+		return packing(s.r.Output, err)
 	}
 	for _, m := range t.members {
 		from, known := s.members[m.name]

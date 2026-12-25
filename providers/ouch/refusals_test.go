@@ -147,6 +147,14 @@ func TestMessages(t *testing.T) {
 	useFake(t, "panic:")
 	refuses(t, "decompress out a.zip", nil, client.CodeInvalidArchive, contract.ExitUsage)
 	refuses(t, "list a.zip", nil, client.CodeInvalidArchive, contract.ExitUsage)
+	write(t, map[string]string{"in.txt": "x"})
+	// Without an archive of the caller, the same messages are a failure of the run, while ouch packs and in the check after it.
+	for _, behavior := range []string{"panic:", "fail:bzip3 error", "fail:Unexpected error in zip archive", "fail:Password required to decrypt file", "fail-decompress:Invalid zip archive", "fail-list:7z error"} {
+		useFake(t, behavior)
+		refuses(t, "compress out.tar in.txt", nil, contract.Runtime, contract.ExitRuntime)
+	}
+	useFake(t, "fail:failed to open file `in.txt`: Permission denied (os error 13)")
+	refuses(t, "compress out.tar in.txt", nil, client.CodePermissionDenied, contract.ExitUsage)
 	for _, behavior := range []string{"fail:Something new", "silent:", "fail:Failed to decompress a.zip\n - No space left on device (os error 28)"} {
 		useFake(t, behavior)
 		refuses(t, "decompress out a.zip", nil, contract.Runtime, contract.ExitRuntime)
