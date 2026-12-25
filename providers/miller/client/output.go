@@ -36,12 +36,12 @@ func (c Client) Run(ctx context.Context, call provider.Call, r Request) (Result,
 	}
 	for _, path := range r.files() {
 		if platform.CheckDistinctPaths(path, r.Output) != nil {
-			return res, usage("output", r.Output)
+			return res, c.refuse(ctx, call, usage("output", r.Output))
 		}
 	}
 	out := platform.FileOutput{Path: r.Output, Replace: r.Force}
 	if err := out.Check(); err != nil {
-		return res, outputError(r.Output, err, usage("output", r.Output))
+		return res, c.refuse(ctx, call, outputError(r.Output, err, usage("output", r.Output)))
 	}
 	_, statErr := os.Lstat(r.Output)
 	res.Overwrite = statErr == nil

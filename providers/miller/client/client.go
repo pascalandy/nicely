@@ -51,12 +51,26 @@ type plan struct {
 	words    words
 }
 
-// prepare checks the program, each file, and the options. A run and its dry run share it.
-func (c Client) prepare(ctx context.Context, call provider.Call, r Request) (plan, error) {
-	p := plan{Request: r}
+// refuse gives the reason why no work starts. A missing or old mlr comes before any other reason.
+// A call that goes on needs no such check, because wrap checks mlr before each run.
+func (c Client) refuse(ctx context.Context, call provider.Call, reason error) error {
 	if _, problem := wrap.Check(ctx, call, c.program(nil, "", nil)); problem != nil {
-		return p, &WrapError{*problem}
+		return &WrapError{*problem}
 	}
+	return reason
+}
+
+// prepare checks each file and the options. A run and its dry run share it.
+func (c Client) prepare(ctx context.Context, call provider.Call, r Request) (plan, error) {
+	p, err := c.resolve(ctx, call, r)
+	if err != nil {
+		return p, c.refuse(ctx, call, err)
+	}
+	return p, nil
+}
+
+func (c Client) resolve(ctx context.Context, call provider.Call, r Request) (plan, error) {
+	p := plan{Request: r}
 	for i, path := range r.files() {
 		compression := ""
 		if i < len(r.Inputs) {

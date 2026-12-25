@@ -3,6 +3,7 @@ package miller
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -121,19 +122,35 @@ func TestMissingProgram(t *testing.T) {
 	if got, _ := run(t, newCall(t, "check", nil, in)); got != want {
 		t.Errorf("check: %+v", got)
 	}
+	// Another reason to refuse the call never hides the missing program.
+	for name, c := range map[string]struct {
+		f    flags
+		path string
+	}{
+		"no input": {flags{}, filepath.Join(dir, "none.csv")},
+		"occupied": {flags{"output": put(t, dir, "old.csv", "a\n1\n")}, in},
+		"input":    {flags{"output": in, "force": "true"}, in},
+		"format":   {flags{"output": filepath.Join(dir, "out.nope")}, in},
+	} {
+		if got, _ := run(t, newCall(t, "cat", c.f, c.path)); got != want {
+			t.Errorf("%s: %+v", name, got)
+		}
+	}
 }
 
-// TestOutputConflict replaces the destination while the authorized run works.
+// TestOutputConflict changes the destination while the authorized run works, by a new file or in place.
 func TestOutputConflict(t *testing.T) {
-	dir := t.TempDir()
-	in, out, other := put(t, dir, "in.csv", "a\n1\n"), put(t, dir, "out.csv", "old\n"), put(t, dir, "other", "other writer\n")
-	fake(t, "/bin/mv '"+other+"' '"+out+"'; echo a; echo 1")
-	got, _ := run(t, newCall(t, "cat", flags{"output": out, "force": "true"}, in))
-	if got != (contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}) {
-		t.Fatalf("got %+v", got)
-	}
-	if text, err := os.ReadFile(out); err != nil || string(text) != "other writer\n" {
-		t.Fatalf("destination changed: %q, %v", text, err)
+	for _, change := range []string{"/bin/mv '%s' '%s'", "/bin/cat '%s' > '%s'"} {
+		dir := t.TempDir()
+		in, out, other := put(t, dir, "in.csv", "a\n1\n"), put(t, dir, "out.csv", "old\n"), put(t, dir, "other", "other writer\n")
+		fake(t, fmt.Sprintf(change, other, out)+"; echo a; echo 1")
+		got, _ := run(t, newCall(t, "cat", flags{"output": out, "force": "true"}, in))
+		if got != (contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}) {
+			t.Fatalf("%s: got %+v", change, got)
+		}
+		if text, err := os.ReadFile(out); err != nil || string(text) != "other writer\n" {
+			t.Fatalf("destination changed: %q, %v", text, err)
+		}
 	}
 }
 
