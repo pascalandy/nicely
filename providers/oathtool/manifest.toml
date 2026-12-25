@@ -1,0 +1,169 @@
+format_version = 1
+contract_version = 1
+domain = "oathtool"
+
+[programs.oathtool]
+version = "2.6.15"
+probe = ["--version"]
+install = { brew = ["brew", "install", "oath-toolkit"], pacman = ["sudo", "pacman", "-S", "oath-toolkit"] }
+
+[[errors]]
+code = "OATHTOOL_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "OATHTOOL_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "OATHTOOL_INVALID_KEY"
+exit = 2
+
+[[errors]]
+code = "OATHTOOL_NO_MATCH"
+exit = 2
+commands = ["oathtool hotp check", "oathtool totp check"]
+
+[[commands]]
+path = "oathtool"
+summary = "oathtool.summary"
+examples = [
+  "ncly oathtool totp generate key.txt --base32",
+  "ncly oathtool totp check key.txt 050471 --window 1 --json",
+  "ncly oathtool hotp generate key.txt --counter 5",
+]
+
+[[commands]]
+path = "oathtool hotp"
+summary = "oathtool.command.hotp"
+
+[[commands]]
+path = "oathtool totp"
+summary = "oathtool.command.totp"
+
+[[commands]]
+path = "oathtool hotp check"
+summary = "oathtool.command.hotp_check"
+examples = ["ncly oathtool hotp check key.txt 969429 --window 10", "ncly oathtool hotp check key.txt 969429 --window 10 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["oathtool"] }
+args = [
+  { name = "key-file", required = true, summary = "oathtool.arg.key_file" },
+  { name = "code", required = true, summary = "oathtool.arg.code" },
+]
+flags = [
+  { name = "counter", shorthand = "c", value = "number", type = "integer", default = 0, summary = "oathtool.flag.counter" },
+  { name = "window", shorthand = "w", value = "number", type = "integer", default = 0, summary = "oathtool.flag.hotp_window" },
+  { name = "base32", shorthand = "b", summary = "oathtool.flag.base32" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["key_file", "valid", "counter", "matched_counter", "next_counter"]
+
+[commands.result.schema.properties]
+key_file = { type = "string" }
+valid = { const = true }
+counter = { type = "integer", minimum = 0 }
+matched_counter = { type = "integer", minimum = 0 }
+next_counter = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "oathtool hotp generate"
+summary = "oathtool.command.hotp_generate"
+examples = ["ncly oathtool hotp generate key.txt --counter 5", "ncly oathtool hotp generate key.txt --counter 5 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["oathtool"] }
+args = [
+  { name = "key-file", required = true, summary = "oathtool.arg.key_file" },
+]
+flags = [
+  { name = "counter", shorthand = "c", value = "number", type = "integer", default = 0, summary = "oathtool.flag.counter" },
+  { name = "count", value = "number", type = "integer", default = 1, summary = "oathtool.flag.count" },
+  { name = "digits", shorthand = "d", value = "number", type = "integer", values = ["6", "7", "8"], default = 6, summary = "oathtool.flag.digits" },
+  { name = "base32", shorthand = "b", summary = "oathtool.flag.base32" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["key_file", "counter", "code", "code_number", "digits", "count", "codes"]
+
+[commands.result.schema.properties]
+key_file = { type = "string" }
+counter = { type = "integer", minimum = 0 }
+code = { type = "string" }
+code_number = { type = "integer", minimum = 0 }
+digits = { type = "integer", minimum = 6, maximum = 8 }
+count = { type = "integer", minimum = 1 }
+codes = { type = "array", items = { type = "object", required = ["counter", "code"], properties = { counter = { type = "integer", minimum = 0 }, code = { type = "string" } } } }
+
+[[commands]]
+path = "oathtool totp check"
+summary = "oathtool.command.totp_check"
+examples = ["ncly oathtool totp check key.txt 050471 --window 1", "ncly oathtool totp check key.txt 050471 --window 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["oathtool"] }
+args = [
+  { name = "key-file", required = true, summary = "oathtool.arg.key_file" },
+  { name = "code", required = true, summary = "oathtool.arg.code" },
+]
+flags = [
+  { name = "window", shorthand = "w", value = "number", type = "integer", default = 0, summary = "oathtool.flag.totp_window" },
+  { name = "algorithm", value = "name", values = ["sha1", "sha256", "sha512"], default = "sha1", summary = "oathtool.flag.algorithm" },
+  { name = "now", value = "time", summary = "oathtool.flag.now" },
+  { name = "start-time", value = "time", default = "1970-01-01T00:00:00Z", summary = "oathtool.flag.start_time" },
+  { name = "step", shorthand = "s", value = "seconds", type = "integer", default = 30, summary = "oathtool.flag.step" },
+  { name = "base32", shorthand = "b", summary = "oathtool.flag.base32" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["key_file", "valid", "counter", "steps_away", "algorithm", "time", "start_time", "step_seconds", "seconds_left"]
+
+[commands.result.schema.properties]
+key_file = { type = "string" }
+valid = { const = true }
+counter = { type = "integer", minimum = 0 }
+steps_away = { type = "integer", minimum = 0 }
+algorithm = { type = "string" }
+time = { type = "string" }
+start_time = { type = "string" }
+step_seconds = { type = "integer", minimum = 1 }
+seconds_left = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "oathtool totp generate"
+summary = "oathtool.command.totp_generate"
+examples = ["ncly oathtool totp generate key.txt --base32", "ncly oathtool totp generate key.txt --base32 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["oathtool"] }
+args = [
+  { name = "key-file", required = true, summary = "oathtool.arg.key_file" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", default = 1, summary = "oathtool.flag.count" },
+  { name = "digits", shorthand = "d", value = "number", type = "integer", values = ["6", "7", "8"], default = 6, summary = "oathtool.flag.digits" },
+  { name = "algorithm", value = "name", values = ["sha1", "sha256", "sha512"], default = "sha1", summary = "oathtool.flag.algorithm" },
+  { name = "now", value = "time", summary = "oathtool.flag.now" },
+  { name = "start-time", value = "time", default = "1970-01-01T00:00:00Z", summary = "oathtool.flag.start_time" },
+  { name = "step", shorthand = "s", value = "seconds", type = "integer", default = 30, summary = "oathtool.flag.step" },
+  { name = "base32", shorthand = "b", summary = "oathtool.flag.base32" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["key_file", "counter", "code", "code_number", "digits", "count", "codes", "algorithm", "time", "start_time", "step_seconds", "seconds_left"]
+
+[commands.result.schema.properties]
+key_file = { type = "string" }
+counter = { type = "integer", minimum = 0 }
+code = { type = "string" }
+code_number = { type = "integer", minimum = 0 }
+digits = { type = "integer", minimum = 6, maximum = 8 }
+count = { type = "integer", minimum = 1 }
+codes = { type = "array", items = { type = "object", required = ["counter", "code"], properties = { counter = { type = "integer", minimum = 0 }, code = { type = "string" } } } }
+algorithm = { type = "string" }
+time = { type = "string" }
+start_time = { type = "string" }
+step_seconds = { type = "integer", minimum = 1 }
+seconds_left = { type = "integer", minimum = 1 }

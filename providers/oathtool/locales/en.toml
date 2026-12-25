@@ -1,0 +1,173 @@
+# English catalog for ncly oathtool.
+
+["oathtool.summary"]
+description = "Summary of the provider"
+other = "Generate and check HOTP and TOTP one-time passwords from a key file"
+
+["oathtool.command.hotp"]
+description = "Summary of the hotp group"
+other = "Work with one-time passwords that follow a counter"
+
+["oathtool.command.totp"]
+description = "Summary of the totp group"
+other = "Work with one-time passwords that follow the time"
+
+["oathtool.command.hotp_check"]
+description = "Summary of hotp check"
+other = "Check a counter-based code and tell which counter it matches"
+
+["oathtool.command.hotp_generate"]
+description = "Summary of hotp generate"
+other = "Give the code of a counter, or several codes in a row"
+
+["oathtool.command.totp_check"]
+description = "Summary of totp check"
+other = "Check a time-based code and tell how many time steps away it is"
+
+["oathtool.command.totp_generate"]
+description = "Summary of totp generate"
+other = "Give the code of the current time or of a given time, or several codes in a row"
+
+["oathtool.arg.key_file"]
+description = "Summary of the key file argument"
+other = "File that holds only the secret key, on one line"
+
+["oathtool.arg.code"]
+description = "Summary of the code argument"
+other = "One-time password to check, with 6 to 8 digits"
+
+["oathtool.flag.counter"]
+description = "Summary of --counter"
+other = "First counter, from 0"
+
+["oathtool.flag.count"]
+description = "Summary of --count"
+other = "How many codes to give in a row, up to 1000"
+
+["oathtool.flag.digits"]
+description = "Summary of --digits"
+other = "Number of digits of each code"
+
+["oathtool.flag.hotp_window"]
+description = "Summary of --window for HOTP"
+other = "How many counters after the first one also match, up to 1000000"
+
+["oathtool.flag.totp_window"]
+description = "Summary of --window for TOTP"
+other = "How many time steps before and after the time also match, up to 1000000"
+
+["oathtool.flag.base32"]
+description = "Summary of --base32"
+other = "Read the key as base32 instead of hexadecimal"
+
+["oathtool.flag.algorithm"]
+description = "Summary of --algorithm"
+other = "Hash function of the codes"
+
+["oathtool.flag.now"]
+description = "Summary of --now"
+other = "Time to use instead of the current time, such as 2026-01-31T12:00:00Z or @1769860800"
+
+["oathtool.flag.start_time"]
+description = "Summary of --start-time"
+other = "Time when the time steps start, in the same form as --now"
+
+["oathtool.flag.step"]
+description = "Summary of --step"
+other = "Seconds that each code lasts, from 1 to 86400"
+
+["oathtool.text.hotp_valid"]
+description = "Human output of a valid HOTP code"
+other = "The code is valid. It matches counter {{.Counter}}."
+
+["oathtool.text.totp_valid"]
+description = "Human output of a valid TOTP code. Steps is 0 or more"
+other = "The code is valid. Time steps away: {{.Steps}}."
+
+["oathtool.error.file_not_found"]
+description = "Error for a missing key file"
+other = "Key file not found: {{.Path}}."
+
+["oathtool.hint.file_not_found"]
+description = "Hint for a missing key file"
+other = "Check the path of the key file."
+
+["oathtool.error.permission_denied"]
+description = "Error for an unreadable key file"
+other = "Permission denied for the key file {{.Path}}."
+
+["oathtool.hint.permission_denied"]
+description = "Hint for an unreadable key file"
+other = "Give your user the right to read the file."
+
+["oathtool.error.invalid_key"]
+description = "Error for a file that holds no usable key"
+other = "No valid key in {{.Path}}."
+
+["oathtool.hint.invalid_key"]
+description = "Hint for a file that holds no usable key"
+other = "Put only the key on one line, with a Unix line end. Add --base32 for a base32 key, such as the secret of a website, and leave it out for a hexadecimal key."
+
+["oathtool.error.no_match"]
+description = "Error for a code that does not match. Window is a number"
+other = "The code matches nothing in a window of {{.Window}}."
+
+["oathtool.hint.no_match"]
+description = "Hint for a code that does not match"
+other = "The code is wrong or outside the window. Ask for a new code, or check the key, the counter or clock, and --window."
+
+["oathtool.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["oathtool.hint.key_file"]
+description = "Hint for a key file that is no regular file"
+other = "Pass the path of a regular file."
+
+["oathtool.hint.code"]
+description = "Hint for a malformed code"
+other = "Pass 6, 7, or 8 digits without spaces, and keep the leading zeros."
+
+["oathtool.hint.counter"]
+description = "Hint for an invalid counter"
+other = "Pass a counter from 0 to 9007199254740991."
+
+["oathtool.hint.count"]
+description = "Hint for an invalid count"
+other = "Pass a count from 1 to 1000."
+
+["oathtool.hint.digits"]
+description = "Hint for an invalid number of digits"
+other = "Pass 6, 7, or 8."
+
+["oathtool.hint.window"]
+description = "Hint for an invalid window"
+other = "Pass a window from 0 to 1000000."
+
+["oathtool.hint.window_start"]
+description = "Hint for a TOTP window that begins before the start time"
+other = "Pass a smaller --window, or check --now and --start-time."
+
+["oathtool.hint.algorithm"]
+description = "Hint for an unknown hash function"
+other = "Pass sha1, sha256, or sha512."
+
+["oathtool.hint.time"]
+description = "Hint for an invalid time"
+other = "Pass an RFC 3339 time such as 2026-01-31T12:00:00Z, or @ and Unix seconds."
+
+["oathtool.hint.start_time"]
+description = "Hint for a time before the start time"
+other = "Pass a --now that is not before --start-time."
+
+["oathtool.hint.step"]
+description = "Hint for an invalid time step"
+other = "Pass a number of seconds from 1 to 86400."
+
+["oathtool.error.runtime"]
+description = "Error for an unexpected failure of oathtool"
+other = "oathtool did not give a usable answer."
+
+["oathtool.hint.runtime"]
+description = "Hint for an unexpected failure of oathtool"
+other = "Run ncly doctor oathtool, then try again."

@@ -1,0 +1,88 @@
+# Intake record for oathtool 2.6.15 of OATH Toolkit.
+# The experiments use only the public test keys of RFC 4226 and RFC 6238.
+
+[[facts]]
+kind = "sourced"
+statement = "oathtool is one executable without a subcommand. It is free, works offline, and needs no account. Arch Linux ships it in oath-toolkit 2.6.15-2, and Homebrew ships it in oath-toolkit 2.6.15"
+source = "sources/oathtool-help.txt, https://archlinux.org/packages/extra/x86_64/oath-toolkit/, and https://formulae.brew.sh/formula/oath-toolkit"
+revision = "2.6.15"
+read = "the version, the option list, and the package pages on 2026-12-25"
+
+[[facts]]
+kind = "sourced"
+statement = "The mode is HOTP by default, and --totp selects TOTP. A second argument, OTP, makes oathtool check that code instead of printing codes. So there are four jobs: generate and check, for HOTP and for TOTP"
+source = "sources/oathtool-manual.txt"
+revision = "2.6.15"
+read = "DESCRIPTION and EXAMPLES"
+
+[[facts]]
+kind = "sourced"
+statement = "KEY is a value, - for standard input, or @FILE for a file. The manual advises against a key on the command line, because other users can see it. The provider accepts only a file"
+source = "sources/oathtool-manual.txt"
+revision = "2.6.15"
+read = "DESCRIPTION, and the note about the command line in EXAMPLES"
+
+[[facts]]
+kind = "sourced"
+statement = "Without OTP, --window gives the number of additional codes, one per line. With OTP, it gives how far the check looks: after the counter for HOTP, and before and after the time for TOTP. The check prints the distance, which has no sign for TOTP"
+source = "sources/oathtool-manual.txt and sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the examples of --window, and the calls with the codes of the steps -2 to 3"
+
+[[facts]]
+kind = "sourced"
+statement = "Only 6, 7, and 8 digits are supported. A check takes the number of digits from the code itself"
+source = "sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the calls with -d 9, and with the code 84755224 with and without -d"
+
+[[facts]]
+kind = "sourced"
+statement = "A key file that oathtool cannot decode exits 1 with 'hex decoding of secret key failed' or 'base32 decoding failed'. This includes a CR LF end and a space in a hex key. A code outside the window exits 2 with 'not found in range'"
+source = "sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the calls with bad.txt, crlf.txt, trail.txt, and the code 306183"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: oathtool exits 0 with a code of another key or mode for a blank key line, a file with several key lines, an unknown TOTP mode, a step of 0, a counter over 64 bits, a negative counter, and a time before the start time. The provider refuses each one before the run"
+source = "sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the calls with nl.txt, blanks.txt, two.txt, --totp=MD5, -s 0s, -c, and -S after --now"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: oathtool prints only text. The provider sets LC_ALL=C, accepts only the expected number of lines of digits, and answers RUNTIME for any other output"
+source = "sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the output of every successful call"
+
+[[facts]]
+kind = "sourced"
+statement = "--now and --start-time take free text that depends on the time zone, such as next Thursday. The provider accepts an RFC 3339 time or @ and Unix seconds, and always passes Unix seconds"
+source = "sources/oathtool-manual.txt"
+revision = "2.6.15"
+read = "the paragraphs about --now and --start-time"
+
+[[facts]]
+kind = "sourced"
+statement = "--verbose prints the secret key in hex and in base32. The provider never uses it. The saved copies of the manual and of the experiments mask this value, because the secret scan of the repository refuses it"
+source = "sources/oathtool-experiments.txt"
+revision = "2.6.15"
+read = "the call with -v"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --verbose, --hex, a key on the command line or on standard input, a code in a file, and free text times are not exposed. --hex is the default encoding. pskctool is another executable of the package, so it is another tool"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: oathtool writes no file, opens no network connection, bills nothing, asks no question, and has no later job"
+
+[[experiments]]
+command = "bash run.sh, whose calls and answers are in sources/oathtool-experiments.txt"
+result = "HOTP gives the codes of RFC 4226, such as 755224 for the counter 0. TOTP gives 07081804 at the Unix time 1111111109, as RFC 6238 says"
+
+[[experiments]]
+command = "oathtool -w 10000000 @hex.txt 000000x"
+result = "exit 2 after 9 seconds. With SHA512 and a TOTP window of 10000000, no answer after 37 seconds. A window of 1000000 answers in 2 seconds. So the provider stops at 1000000"

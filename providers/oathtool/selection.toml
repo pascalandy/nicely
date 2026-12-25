@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "7f46bddad3d3905a2ae6d4066790841701a440e7aa9f668137e4a826c7c74dc4"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["hotp-generate", "hotp-validate", "totp-generate", "totp-validate"]

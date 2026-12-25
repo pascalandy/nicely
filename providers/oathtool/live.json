@@ -1,0 +1,892 @@
+{
+  "Fixtures": {
+    "key.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMAo=",
+    "key32.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMDMxMzIzMzM0MzUzNjM3MzgzOTMwMzEzMgo=",
+    "key64.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMDMxMzIzMzM0MzUzNjM3MzgzOTMwMzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMDMxMzIzMzM0MzUzNjM3MzgzOTMwMzEzMjMzMzQK",
+    "base32.txt": "R0VaREdOQlZHWTNUUU9KUUdFWkRHTkJWR1kzVFFPSlEK",
+    "app.txt": "Z2V6ZCBnbmJ2IGd5M3QgcW9qcSBnZXpkIGduYnYgZ3kzdCBxb2pxCg==",
+    "bad.txt": "enogbm90IGEga2V5Cg==",
+    "blank.txt": "Cg==",
+    "two.txt": "MzEzMgozMzM0Cg==",
+    "windows.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMA0K"
+  },
+  "Cases": [
+    {
+      "ID": "oathtool",
+      "Assertions": [
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 755224,
+              "counter": 0,
+              "count": 1,
+              "digits": 6
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-counter",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--counter",
+            "5",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 254676,
+              "counter": 5
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-window",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--count",
+            "10",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 755224,
+              "count": 10
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-digits",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--digits",
+            "8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 84755224,
+              "digits": 8
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-base32",
+          "Args": [
+            "hotp",
+            "generate",
+            "base32.txt",
+            "--base32",
+            "--counter",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 287082
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-grouped",
+          "Args": [
+            "hotp",
+            "generate",
+            "app.txt",
+            "--base32",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 755224
+            }
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-missing",
+          "Args": [
+            "hotp",
+            "generate",
+            "none.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-bad",
+          "Args": [
+            "hotp",
+            "generate",
+            "bad.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-blank",
+          "Args": [
+            "hotp",
+            "generate",
+            "blank.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-two",
+          "Args": [
+            "hotp",
+            "generate",
+            "two.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-windows",
+          "Args": [
+            "hotp",
+            "generate",
+            "windows.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-not-base32",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--base32",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-large-counter",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--counter",
+            "9007199254740992",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "755224",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "matched_counter": 0,
+              "next_counter": 1
+            }
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-counter",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "969429",
+            "--counter",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "counter": 3,
+              "matched_counter": 3
+            }
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-window",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "969429",
+            "--window",
+            "10",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "matched_counter": 3,
+              "next_counter": 4
+            }
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-base32",
+          "Args": [
+            "hotp",
+            "check",
+            "base32.txt",
+            "287082",
+            "--base32",
+            "--counter",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "matched_counter": 1
+            }
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-eight-digits",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "84755224",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "matched_counter": 0
+            }
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-outside",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "969429",
+            "--window",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_NO_MATCH"
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-passed",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "755224",
+            "--counter",
+            "1",
+            "--window",
+            "5",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_NO_MATCH"
+          }
+        },
+        {
+          "Job": "hotp-validate",
+          "ID": "hotp-validate-malformed",
+          "Args": [
+            "hotp",
+            "check",
+            "key.txt",
+            "75522x",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "digits": 6,
+              "step_seconds": 30
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-now",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 81804,
+              "counter": 37037036,
+              "seconds_left": 1
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-now-text",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "2005-03-18T01:58:29Z",
+            "--digits",
+            "8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 7081804,
+              "counter": 37037036
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-mode",
+          "Args": [
+            "totp",
+            "generate",
+            "key32.txt",
+            "--algorithm",
+            "sha256",
+            "--digits",
+            "8",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 68084774
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-sha512",
+          "Args": [
+            "totp",
+            "generate",
+            "key64.txt",
+            "--algorithm",
+            "sha512",
+            "--digits",
+            "8",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 25091201
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-time-step-size",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@59",
+            "--step",
+            "60",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 755224,
+              "counter": 0,
+              "step_seconds": 60
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-start-time",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@89",
+            "--start-time",
+            "@30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 287082,
+              "counter": 1
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-window",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@1111111109",
+            "--count",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 81804,
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-digits",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@59",
+            "--digits",
+            "8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 94287082,
+              "digits": 8
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-base32",
+          "Args": [
+            "totp",
+            "generate",
+            "base32.txt",
+            "--base32",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 81804
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-bad",
+          "Args": [
+            "totp",
+            "generate",
+            "bad.txt",
+            "--base32",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-free-time",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "tomorrow",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-algorithm-unknown",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--algorithm",
+            "md5",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-zero-step",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--step",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-before-start",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "@10",
+            "--start-time",
+            "@11",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "081804",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 0,
+              "counter": 37037036
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-now",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "287082",
+            "--now",
+            "@59",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 0,
+              "counter": 1
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-window",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "266759",
+            "--now",
+            "@1111111109",
+            "--window",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 2
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-window-past",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "731029",
+            "--now",
+            "@1111111109",
+            "--window",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 1
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-mode",
+          "Args": [
+            "totp",
+            "check",
+            "key32.txt",
+            "68084774",
+            "--algorithm",
+            "sha256",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 0
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-sha512",
+          "Args": [
+            "totp",
+            "check",
+            "key64.txt",
+            "25091201",
+            "--algorithm",
+            "sha512",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 0
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-time-step-size",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "755224",
+            "--now",
+            "@59",
+            "--step",
+            "60",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "counter": 0,
+              "steps_away": 0
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-start-time",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "287082",
+            "--now",
+            "@89",
+            "--start-time",
+            "@30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "counter": 1,
+              "steps_away": 0
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-base32",
+          "Args": [
+            "totp",
+            "check",
+            "base32.txt",
+            "081804",
+            "--base32",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "steps_away": 0
+            }
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-outside",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "306183",
+            "--now",
+            "@1111111109",
+            "--window",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_NO_MATCH"
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-default-window",
+          "Args": [
+            "totp",
+            "check",
+            "key.txt",
+            "050471",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_NO_MATCH"
+          }
+        },
+        {
+          "Job": "totp-validate",
+          "ID": "totp-validate-wrong-mode",
+          "Args": [
+            "totp",
+            "check",
+            "key32.txt",
+            "68084774",
+            "--now",
+            "@1111111109",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_NO_MATCH"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+# oathtool 2.6.15 on Arch Linux, stdin empty, LC_ALL=C, at most 12 lines per call.
+# hex.txt holds the public test key of RFC 4226 in hex. b32.txt holds the same key in base32.
+# bad.txt: 'zz not a key'. empty.txt: no byte. nl.txt: one line end. blanks.txt: spaces and a line end. two.txt: 3132, then 3334.
+# crlf.txt: the hex key with a CR LF end. trail.txt: 3132 and a space. spaced.txt: the base32 key in lower case, in groups of four.
+$ oathtool -w 9 @hex.txt
+755224
+287082
+359152
+969429
+338314
+254676
+287922
+162583
+399871
+520489
+[exit 0]
+$ oathtool -c 5 @hex.txt
+254676
+[exit 0]
+$ oathtool -b -w 1 @b32.txt
+755224
+287082
+[exit 0]
+$ oathtool -b @spaced.txt
+755224
+[exit 0]
+$ oathtool -d 7 @hex.txt
+4755224
+[exit 0]
+$ oathtool -d 8 @hex.txt
+84755224
+[exit 0]
+$ oathtool -d 9 @hex.txt
+oathtool: only digits 6, 7 and 8 are supported
+[exit 1]
+$ oathtool @bad.txt
+oathtool: hex decoding of secret key failed
+[exit 1]
+$ oathtool -b @hex.txt
+oathtool: base32 decoding failed: Base32 string is invalid
+[exit 1]
+$ oathtool @crlf.txt
+oathtool: hex decoding of secret key failed
+[exit 1]
+$ oathtool @trail.txt
+oathtool: hex decoding of secret key failed
+[exit 1]
+$ oathtool @empty.txt
+oathtool: read file for KEY/OTP
+[exit 1]
+$ oathtool @nl.txt
+328482
+[exit 0]
+$ oathtool -b @blanks.txt
+328482
+[exit 0]
+$ oathtool @two.txt
+594270
+[exit 0]
+$ oathtool @none.txt
+oathtool: open file for KEY/OTP: No such file or directory
+[exit 1]
+$ oathtool @.
+oathtool: read file for KEY/OTP: Is a directory
+[exit 1]
+$ oathtool -c 18446744073709551616 @hex.txt
+094451
+[exit 0]
+$ oathtool -c -1 @hex.txt
+094451
+[exit 0]
+$ oathtool -c 9007199254740991 @hex.txt
+891307
+[exit 0]
+$ oathtool -w 10 @hex.txt 969429
+3
+[exit 0]
+$ oathtool -w 10 -c 2 @hex.txt 969429
+1
+[exit 0]
+$ oathtool -w 2 @hex.txt 969429
+oathtool: password "969429" not found in range 0 .. 2
+[exit 2]
+$ oathtool -w 5 @hex.txt 12345
+oathtool: validating one-time password failed (-2)
+[exit 1]
+$ oathtool -w 5 @hex.txt 123456789
+oathtool: validating one-time password failed (-2)
+[exit 1]
+$ oathtool -d 8 @hex.txt 84755224
+0
+[exit 0]
+$ oathtool @hex.txt 84755224
+0
+[exit 0]
+$ oathtool --totp --now @1111111109 -d 8 @hex.txt
+07081804
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt
+081804
+050471
+266759
+[exit 0]
+$ oathtool --totp --now bogus @hex.txt
+oathtool: cannot parse time `bogus'
+[exit 1]
+$ oathtool --totp=MD5 --now @1111111109 @hex.txt
+081804
+[exit 0]
+$ oathtool --totp=SHA256 --now @1111111109 @hex.txt
+756375
+[exit 0]
+$ oathtool --totp=SHA512 --now @1111111109 @hex.txt
+049338
+[exit 0]
+$ oathtool --totp --now @59 -s 60s @hex.txt
+755224
+[exit 0]
+$ oathtool --totp --now @1111111109 -s 0s @hex.txt
+081804
+[exit 0]
+$ oathtool --totp --now @89 -S @30 @hex.txt
+287082
+[exit 0]
+$ oathtool --totp --now @10 -S @1111111109 @hex.txt
+369619
+[exit 0]
+# 150727, 731029, 081804, 050471, 266759, and 306183 are the codes of the steps -2 to 3 around @1111111109.
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 150727
+2
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 731029
+1
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 081804
+0
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 050471
+1
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 266759
+2
+[exit 0]
+$ oathtool --totp --now @1111111109 -w 2 @hex.txt 306183
+oathtool: password "306183" not found in range 37037035 .. 37037037
+[exit 2]
+$ oathtool --totp --now @0 -w 2 @hex.txt 000000
+oathtool: password "000000" not found in range -1 .. 1
+[exit 2]
+$ oathtool --totp --now @1111111109 -v @hex.txt
+Hex secret: <value of the public RFC 4226 key, masked in this copy>
+Base32 secret: <value of the public RFC 4226 key, masked in this copy>
+Digits: 6
+Window size: 0
+TOTP mode: SHA1
+Step size (seconds): 30
+Start time: 1970-01-01 00:00:00 UTC (0)
+Current time: 2005-03-18 01:58:29 UTC (1111111109)
+Counter: 0x23523EC (37037036)
+
+081804
+[exit 0]

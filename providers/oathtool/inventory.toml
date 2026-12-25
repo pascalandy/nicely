@@ -1,0 +1,365 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "oathtool"
+executable = "oathtool"
+public_name = "oathtool"
+version = "2.6.15"
+
+[[sources]]
+id = "oathtool-help"
+kind = "help"
+revision = "2.6.15"
+location = "sources/oathtool-help.txt"
+sha256 = "8974589febbdbcaf41c3746e046b16bbb562dacbcf8f6eaf050bef604ce283ce"
+items = [
+  "hotp-generate",
+  "hotp-validate",
+  "totp-generate",
+  "totp-validate",
+  "hotp-generate-counter",
+  "hotp-generate-window",
+  "hotp-generate-digits",
+  "hotp-generate-base32",
+  "hotp-validate-counter",
+  "hotp-validate-window",
+  "hotp-validate-base32",
+  "totp-generate-mode",
+  "totp-generate-now",
+  "totp-generate-time-step-size",
+  "totp-generate-start-time",
+  "totp-generate-window",
+  "totp-generate-digits",
+  "totp-generate-base32",
+  "totp-validate-mode",
+  "totp-validate-now",
+  "totp-validate-time-step-size",
+  "totp-validate-start-time",
+  "totp-validate-window",
+  "totp-validate-base32",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "oathtool-manual"
+kind = "manual"
+revision = "2.6.15"
+location = "sources/oathtool-manual.txt"
+sha256 = "68b0d4df714b63471620cfa834ccb2014f9367a2c61294e391e19d78f84b018d"
+items = []
+
+[[sources]]
+id = "oathtool-experiments"
+kind = "docs"
+revision = "2.6.15"
+location = "sources/oathtool-experiments.txt"
+sha256 = "d345e9a54daa4ed9fdceba4ed27e93bac9b026e8f851bce113b9341c9fb215d6"
+items = []
+
+[[jobs]]
+id = "hotp-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hotp-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "totp-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "totp-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "hotp-generate"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--hotp"]
+target = "result"
+job = "hotp-generate"
+
+[[coverage]]
+id = "hotp-generate-counter"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-c"]
+target = "parameter"
+job = "hotp-generate"
+name = "counter"
+assertion = "hotp-generate-counter"
+
+[[coverage]]
+id = "hotp-generate-window"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-w"]
+target = "parameter"
+job = "hotp-generate"
+name = "count"
+assertion = "hotp-generate-window"
+
+[[coverage]]
+id = "hotp-generate-digits"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-d"]
+target = "parameter"
+job = "hotp-generate"
+name = "digits"
+assertion = "hotp-generate-digits"
+
+[[coverage]]
+id = "hotp-generate-base32"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-b"]
+target = "parameter"
+job = "hotp-generate"
+name = "base32"
+assertion = "hotp-generate-base32"
+
+[[coverage]]
+id = "hotp-validate"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--hotp", "OTP"]
+target = "result"
+job = "hotp-validate"
+
+[[coverage]]
+id = "hotp-validate-counter"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-c", "OTP"]
+target = "parameter"
+job = "hotp-validate"
+name = "counter"
+assertion = "hotp-validate-counter"
+
+[[coverage]]
+id = "hotp-validate-window"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-w", "OTP"]
+target = "parameter"
+job = "hotp-validate"
+name = "window"
+assertion = "hotp-validate-window"
+
+[[coverage]]
+id = "hotp-validate-base32"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--hotp", "-b", "OTP"]
+target = "parameter"
+job = "hotp-validate"
+name = "base32"
+assertion = "hotp-validate-base32"
+
+[[coverage]]
+id = "totp-generate"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--totp"]
+target = "result"
+job = "totp-generate"
+
+[[coverage]]
+id = "totp-generate-mode"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp=SHA256"]
+target = "parameter"
+job = "totp-generate"
+name = "algorithm"
+assertion = "totp-generate-mode"
+
+[[coverage]]
+id = "totp-generate-now"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-N"]
+target = "parameter"
+job = "totp-generate"
+name = "now"
+assertion = "totp-generate-now"
+
+[[coverage]]
+id = "totp-generate-time-step-size"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-s"]
+target = "parameter"
+job = "totp-generate"
+name = "step"
+assertion = "totp-generate-time-step-size"
+
+[[coverage]]
+id = "totp-generate-start-time"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-S"]
+target = "parameter"
+job = "totp-generate"
+name = "start-time"
+assertion = "totp-generate-start-time"
+
+[[coverage]]
+id = "totp-generate-window"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-w"]
+target = "parameter"
+job = "totp-generate"
+name = "count"
+assertion = "totp-generate-window"
+
+[[coverage]]
+id = "totp-generate-digits"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-d"]
+target = "parameter"
+job = "totp-generate"
+name = "digits"
+assertion = "totp-generate-digits"
+
+[[coverage]]
+id = "totp-generate-base32"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-b"]
+target = "parameter"
+job = "totp-generate"
+name = "base32"
+assertion = "totp-generate-base32"
+
+[[coverage]]
+id = "totp-validate"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--totp", "OTP"]
+target = "result"
+job = "totp-validate"
+
+[[coverage]]
+id = "totp-validate-mode"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp=SHA256", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "algorithm"
+assertion = "totp-validate-mode"
+
+[[coverage]]
+id = "totp-validate-now"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-N", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "now"
+assertion = "totp-validate-now"
+
+[[coverage]]
+id = "totp-validate-time-step-size"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-s", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "step"
+assertion = "totp-validate-time-step-size"
+
+[[coverage]]
+id = "totp-validate-start-time"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-S", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "start-time"
+assertion = "totp-validate-start-time"
+
+[[coverage]]
+id = "totp-validate-window"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-w", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "window"
+assertion = "totp-validate-window"
+
+[[coverage]]
+id = "totp-validate-base32"
+source_id = "oathtool-help"
+kind = "flag"
+source = "oathtool"
+flags = ["--totp", "-b", "OTP"]
+target = "parameter"
+job = "totp-validate"
+name = "base32"
+assertion = "totp-validate-base32"
+
+[[coverage]]
+id = "show-help"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "oathtool-help"
+kind = "operation"
+source = "oathtool"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
