@@ -1,0 +1,93 @@
+["jpegoptim.summary"]
+description = "Summary of the provider"
+other = "Optimize local JPEG files with jpegoptim"
+["jpegoptim.optimize"]
+description = "Summary of jpegoptim optimize"
+other = "Make one local JPEG smaller without changing its pixels"
+["jpegoptim.compress"]
+description = "Summary of jpegoptim compress"
+other = "Make one local JPEG smaller with a lower quality or a target size"
+["jpegoptim.strip"]
+description = "Summary of jpegoptim strip"
+other = "Remove the metadata of one local JPEG"
+["jpegoptim.convert"]
+description = "Summary of jpegoptim convert"
+other = "Make one local JPEG progressive or baseline"
+["jpegoptim.estimate"]
+description = "Summary of jpegoptim estimate"
+other = "Show what a lossless pass would save, without writing a file"
+["jpegoptim.input"]
+description = "Input path"
+other = "Path to a local JPEG file"
+["jpegoptim.output"]
+description = "Output path"
+other = "Path for the new JPEG file"
+["jpegoptim.threshold"]
+description = "Smallest gain to accept"
+other = "Smallest gain in percent, from 0 to 100, below which the output is a copy"
+["jpegoptim.auto-mode"]
+description = "Pick the smaller layout"
+other = "Use the progressive or baseline layout, whichever is smaller"
+["jpegoptim.quality"]
+description = "Highest quality"
+other = "Highest quality from 0 to 100"
+["jpegoptim.size"]
+description = "Target file size"
+other = "Target size in kilobytes, such as 200, or in percent, such as 50%"
+["jpegoptim.retry"]
+description = "Repeat the compression"
+other = "Repeat the compression until the size stops shrinking"
+["jpegoptim.keep"]
+description = "Metadata to keep"
+other = "Metadata to keep: com, exif, icc, iptc, or xmp, given once per kind"
+["jpegoptim.to"]
+description = "Target layout"
+other = "Layout of the output: progressive or baseline"
+["jpegoptim.force"]
+description = "Replace the output"
+other = "Replace an existing regular output file"
+["jpegoptim.error.input"]
+description = "Input is not a valid JPEG"
+other = "The input is not a JPEG, or it is damaged: {{.Path}}"
+["jpegoptim.hint.input"]
+description = "Give a valid JPEG"
+other = "Give a complete JPEG file, such as a new copy from its source"
+["jpegoptim.error.large"]
+description = "Input is over the limit"
+other = "The input is too large: {{.Path}}"
+["jpegoptim.hint.large"]
+description = "Give a smaller image"
+other = "Give a JPEG of at most 100 megapixels and 256 MB"
+["jpegoptim.error.conflict"]
+description = "Output changed during the run"
+other = "The output changed during the run: {{.Path}}"
+["jpegoptim.hint.conflict"]
+description = "Choose another output"
+other = "Check the file at the output path, or choose another output path"
+["jpegoptim.error.invalid"]
+description = "Invalid request"
+other = "The paths or options are not valid for {{.Path}}"
+["jpegoptim.hint.invalid"]
+description = "Correct the request"
+other = "Give a readable input file, a different output path in an existing folder, and option values in range"
+["jpegoptim.error.runtime"]
+description = "jpegoptim or the check of its output failed"
+other = "jpegoptim gave no valid result for {{.Path}}"
+["jpegoptim.hint.runtime"]
+description = "Check the output folder"
+other = "Check that the output folder is writable and has free space"
+["jpegoptim.warning.appearance"]
+description = "Removed metadata that viewers use"
+other = "The output of {{.Path}} loses its rotation, color profile, or HDR data, so it can look different"
+["jpegoptim.hint.appearance"]
+description = "How to keep the appearance"
+other = "Keep the rotation with --keep exif and the colors with --keep icc. No option of strip keeps HDR data"
+["jpegoptim.text.done"]
+description = "Result line of a written file"
+other = "Wrote {{.Output}} ({{.Before}} to {{.After}})"
+["jpegoptim.text.estimate"]
+description = "Result line of estimate"
+other = "{{.Input}}: {{.Before}} to {{.After}} with a lossless pass"
+["jpegoptim.text.plan"]
+description = "Result line of a dry run"
+other = "Would write {{.Output}} from {{.Input}}"

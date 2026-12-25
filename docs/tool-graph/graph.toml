@@ -377,7 +377,9 @@ command = "sudo pacman -S oxipng"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 4,748"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "jpegoptim"
 
 [tool.jpegoptim.install.macos]
 with = "brew"

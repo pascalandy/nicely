@@ -1,0 +1,55 @@
+$ jpegoptim --csv --noaction --nofix photo.jpg
+photo.jpg,96x64,24bit,N,3942,3537,10.27,optimized
+exit 0
+$ jpegoptim --csv --noaction --nofix optimal.jpg
+optimal.jpg,96x64,24bit,N,3537,3537,0.00,skipped
+exit 0
+$ jpegoptim --csv --noaction --nofix truncated.jpg
+truncated.jpg,96x64,24bit,N,,,,,,"error: skipped due to decoding errors"
+exit 1
+$ jpegoptim --csv --noaction --nofix hdr.jpg
+hdr.jpg,96x64,24bit,N,,,,,,"error: skipped due to decoding errors"
+exit 1
+$ jpegoptim --csv --noaction --nofix text.jpg
+text.jpg,,,,,,"error: Not a JPEG file: starts with 0x6e 0x6f"
+exit 1
+$ jpegoptim --csv --noaction missing.jpg
+exit 0
+$ jpegoptim --csv --noaction --max-pixels=1 huge.jpg
+huge.jpg,65280x65280,24bit,N,,,,,,"error: too large input image"
+exit 1
+$ jpegoptim --csv --noaction --max=70 photo.jpg
+photo.jpg,96x64,24bit,N,3942,1745,55.73,optimized
+exit 0
+$ jpegoptim --csv --noaction --max=70 --retry photo.jpg
+photo.jpg,96x64,24bit,N,3942,1728,56.16,optimized
+exit 0
+$ jpegoptim --csv --noaction --size=50% photo.jpg
+photo.jpg,96x64,24bit,N,3942,1292,67.22,optimized
+exit 0
+$ jpegoptim --csv --noaction --size=2 photo.jpg
+photo.jpg,96x64,24bit,N,3942,2895,26.56,optimized
+exit 0
+$ jpegoptim --csv --noaction --threshold=50 photo.jpg
+photo.jpg,96x64,24bit,N,3942,3537,10.27,skipped
+exit 0
+$ jpegoptim --csv --noaction --auto-mode progressive.jpg
+progressive.jpg,96x64,24bit,P,3654,3537,3.20,optimized
+exit 0
+$ jpegoptim --csv --noaction --max=101 photo.jpg
+jpegoptim: invalid value for -m, --max specified (valid range 0..100)
+exit 3
+$ jpegoptim --csv --noaction --size=0 photo.jpg
+jpegoptim: invalid argument for -S, --size: 0
+exit 3
+$ jpegoptim --csv --noaction --size=300% photo.jpg
+jpegoptim: invalid percentage for -S, --size: 300%
+exit 3
+$ jpegoptim --csv --noaction --threshold=200 photo.jpg
+jpegoptim: invalid value for -T, --threshold specified (valid range 0..100)
+exit 3
+$ jpegoptim --csv --noaction --all-arith photo.jpg
+jpegoptim: unrecognized option '--all-arith'
+exit 1
+$ jpegoptim --csv --noaction link.jpg   (a symlink to photo.jpg)
+exit 0

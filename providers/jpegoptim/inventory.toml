@@ -1,0 +1,251 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "jpegoptim"
+executable = "jpegoptim"
+public_name = "jpegoptim"
+version = "1.5.7"
+
+[[sources]]
+id = "jpegoptim-help"
+kind = "help"
+revision = "1.5.7"
+sha256 = "c6c3917d3692c6937b7c7d29b3e34eb6e0d72de03b7a8679c674b59a7a338a8f"
+location = "sources/jpegoptim-help.txt"
+items = ["optimize", "compress-max", "compress-size", "strip-all", "all-normal", "all-progressive", "noaction", "auto-mode", "threshold", "retry", "keep-com", "keep-exif", "keep-icc", "keep-iptc", "keep-xmp", "show-help", "show-version"]
+
+[[sources]]
+id = "jpegoptim-manual"
+kind = "manual"
+revision = "1.5.7"
+sha256 = "7c86783ce4facfe812dff71d8050c7a009e821ed3ad8e1c24cdc29d9a10d9805"
+location = "sources/jpegoptim-manual.txt"
+items = ["strip-all-example"]
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compress-quality"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compress-size"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "strip-metadata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-baseline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-progressive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "estimate-savings"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "optimize"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = []
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "compress-max"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--max"]
+target = "result"
+job = "compress-quality"
+
+[[coverage]]
+id = "compress-size"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--size"]
+target = "result"
+job = "compress-size"
+
+[[coverage]]
+id = "strip-all"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--strip-all"]
+target = "result"
+job = "strip-metadata"
+
+[[coverage]]
+id = "all-normal"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--all-normal"]
+target = "result"
+job = "convert-baseline"
+
+[[coverage]]
+id = "all-progressive"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--all-progressive"]
+target = "result"
+job = "convert-progressive"
+
+[[coverage]]
+id = "noaction"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--noaction"]
+target = "result"
+job = "estimate-savings"
+
+[[coverage]]
+id = "auto-mode"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--auto-mode"]
+target = "parameter"
+job = "optimize"
+name = "auto-mode"
+assertion = "optimize-auto-mode"
+
+[[coverage]]
+id = "threshold"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--threshold"]
+target = "parameter"
+job = "optimize"
+name = "threshold"
+assertion = "optimize-threshold"
+
+[[coverage]]
+id = "retry"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--retry"]
+target = "parameter"
+job = "compress-quality"
+name = "retry"
+assertion = "compress-retry"
+
+[[coverage]]
+id = "keep-com"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--keep-com"]
+target = "parameter"
+job = "strip-metadata"
+name = "keep-com"
+assertion = "strip-keep-com"
+
+[[coverage]]
+id = "keep-exif"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--keep-exif"]
+target = "parameter"
+job = "strip-metadata"
+name = "keep-exif"
+assertion = "strip-keep-exif"
+
+[[coverage]]
+id = "keep-icc"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--keep-icc"]
+target = "parameter"
+job = "strip-metadata"
+name = "keep-icc"
+assertion = "strip-keep-icc"
+
+[[coverage]]
+id = "keep-iptc"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--keep-iptc"]
+target = "parameter"
+job = "strip-metadata"
+name = "keep-iptc"
+assertion = "strip-keep-iptc"
+
+[[coverage]]
+id = "keep-xmp"
+source_id = "jpegoptim-help"
+kind = "flag"
+source = "jpegoptim"
+flags = ["--keep-xmp"]
+target = "parameter"
+job = "strip-metadata"
+name = "keep-xmp"
+assertion = "strip-keep-xmp"
+
+[[coverage]]
+id = "show-help"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "jpegoptim-help"
+kind = "operation"
+source = "jpegoptim"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "strip-all-example"
+source_id = "jpegoptim-manual"
+kind = "example"
+source = "jpegoptim"
+flags = ["--strip-all", "--keep-exif", "--keep-iptc"]
+target = "variant"
+job = "strip-metadata"
+name = "keep-several"
+assertion = "strip-keep-several"

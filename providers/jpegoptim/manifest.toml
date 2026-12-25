@@ -1,0 +1,148 @@
+format_version = 1
+contract_version = 1
+domain = "jpegoptim"
+
+[programs.jpegoptim]
+version = "1.5.7"
+probe = ["--version"]
+install = { brew = ["brew", "install", "jpegoptim"], pacman = ["sudo", "pacman", "-S", "jpegoptim"] }
+
+[[errors]]
+code = "JPEGOPTIM_OUTPUT_CONFLICT"
+exit = 1
+commands = ["jpegoptim optimize", "jpegoptim compress", "jpegoptim strip", "jpegoptim convert"]
+modes = ["run"]
+
+[[errors]]
+code = "JPEGOPTIM_INVALID_INPUT"
+exit = 2
+commands = ["jpegoptim optimize", "jpegoptim compress", "jpegoptim strip", "jpegoptim convert", "jpegoptim estimate"]
+
+[[errors]]
+code = "JPEGOPTIM_TOO_LARGE"
+exit = 2
+commands = ["jpegoptim optimize", "jpegoptim compress", "jpegoptim strip", "jpegoptim convert", "jpegoptim estimate"]
+
+[[warnings]]
+code = "JPEGOPTIM_APPEARANCE_CHANGED"
+commands = ["jpegoptim strip"]
+
+[[commands]]
+path = "jpegoptim"
+summary = "jpegoptim.summary"
+
+[[commands]]
+path = "jpegoptim optimize"
+summary = "jpegoptim.optimize"
+examples = ["ncly jpegoptim optimize photo.jpg smaller.jpg --dry-run", "ncly jpegoptim optimize photo.jpg smaller.jpg", "ncly jpegoptim optimize photo.jpg smaller.jpg --auto-mode --threshold 5"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jpegoptim"] }
+args = [{ name = "input", required = true, summary = "jpegoptim.input" }, { name = "output", required = true, summary = "jpegoptim.output" }]
+flags = [
+  { name = "threshold", value = "percent", type = "integer", summary = "jpegoptim.threshold" },
+  { name = "auto-mode", summary = "jpegoptim.auto-mode" },
+  { name = "force", summary = "jpegoptim.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_before", "bytes_written", "bytes_saved", "width", "height", "progressive", "optimized", "pixels_verified"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, progressive = { type = "boolean" }, optimized = { type = "boolean" }, pixels_verified = { type = "boolean" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "bytes_before", "overwrite", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, bytes_estimated = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jpegoptim compress"
+summary = "jpegoptim.compress"
+examples = ["ncly jpegoptim compress photo.jpg web.jpg --quality 80 --dry-run", "ncly jpegoptim compress photo.jpg web.jpg --quality 80", "ncly jpegoptim compress photo.jpg mail.jpg --size 200"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jpegoptim"] }
+args = [{ name = "input", required = true, summary = "jpegoptim.input" }, { name = "output", required = true, summary = "jpegoptim.output" }]
+flags = [
+  { name = "quality", shorthand = "q", value = "number", type = "integer", summary = "jpegoptim.quality" },
+  { name = "size", shorthand = "s", value = "size", summary = "jpegoptim.size" },
+  { name = "retry", summary = "jpegoptim.retry" },
+  { name = "force", summary = "jpegoptim.force" },
+]
+flag_groups = [{ flags = ["quality", "size"], min = 1, max = 1 }]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_before", "bytes_written", "bytes_saved", "width", "height", "progressive", "optimized"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, progressive = { type = "boolean" }, optimized = { type = "boolean" }, target_met = { type = "boolean" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "bytes_before", "overwrite", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, bytes_estimated = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jpegoptim strip"
+summary = "jpegoptim.strip"
+examples = ["ncly jpegoptim strip photo.jpg public.jpg --keep icc --dry-run", "ncly jpegoptim strip photo.jpg public.jpg"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jpegoptim"] }
+args = [{ name = "input", required = true, summary = "jpegoptim.input" }, { name = "output", required = true, summary = "jpegoptim.output" }]
+flags = [
+  { name = "keep", value = "kind", values = ["com", "exif", "icc", "iptc", "xmp"], variadic = true, summary = "jpegoptim.keep" },
+  { name = "force", summary = "jpegoptim.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_before", "bytes_written", "bytes_saved", "width", "height", "progressive", "optimized", "pixels_verified", "segments_removed", "rotation_lost", "color_profile_lost", "extra_data_lost"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, progressive = { type = "boolean" }, optimized = { type = "boolean" }, pixels_verified = { type = "boolean" }, segments_removed = { type = "integer", minimum = 0 }, rotation_lost = { type = "boolean" }, color_profile_lost = { type = "boolean" }, extra_data_lost = { type = "boolean" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "bytes_before", "overwrite", "pending_checks", "rotation_lost", "color_profile_lost", "extra_data_lost"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, rotation_lost = { type = "boolean" }, color_profile_lost = { type = "boolean" }, extra_data_lost = { type = "boolean" }, bytes_estimated = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jpegoptim convert"
+summary = "jpegoptim.convert"
+examples = ["ncly jpegoptim convert photo.jpg web.jpg --to progressive --dry-run", "ncly jpegoptim convert photo.jpg web.jpg --to progressive"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["jpegoptim"] }
+args = [{ name = "input", required = true, summary = "jpegoptim.input" }, { name = "output", required = true, summary = "jpegoptim.output" }]
+flags = [
+  { name = "to", value = "layout", values = ["progressive", "baseline"], required = true, summary = "jpegoptim.to" },
+  { name = "force", summary = "jpegoptim.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_before", "bytes_written", "bytes_saved", "width", "height", "progressive", "optimized", "pixels_verified"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, progressive = { type = "boolean" }, optimized = { type = "boolean" }, pixels_verified = { type = "boolean" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "bytes_before", "overwrite", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }, bytes_estimated = { type = "integer", minimum = 1 } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "jpegoptim estimate"
+summary = "jpegoptim.estimate"
+examples = ["ncly jpegoptim estimate photo.jpg"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["jpegoptim"] }
+args = [{ name = "input", required = true, summary = "jpegoptim.input" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "bytes_before", "bytes_estimated", "bytes_saved", "width", "height", "progressive"]
+properties = { input = { type = "string" }, bytes_before = { type = "integer", minimum = 1 }, bytes_estimated = { type = "integer", minimum = 1 }, bytes_saved = { type = "integer", minimum = 0 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, progressive = { type = "boolean" } }

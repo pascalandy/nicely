@@ -1,0 +1,128 @@
+format_version = 1
+contract_version = 1
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the public tool and its executable are jpegoptim, version 1.5.7 (Arch package jpegoptim 1.5.7-1). It works on local files and needs no account or key."
+source = "sources/jpegoptim-version.txt and sources/jpegoptim-help.txt"
+revision = "jpegoptim 1.5.7"
+read = "the version line and the whole help"
+
+[[facts]]
+kind = "sourced"
+statement = "Install: brew install jpegoptim on macOS, and sudo pacman -S jpegoptim on Arch Linux."
+source = "docs/tool-graph/graph.toml"
+revision = "8495d682718b6bdef0fd465f8d5f8e960c336676"
+read = "the tables tool.jpegoptim.install.macos and tool.jpegoptim.install.linux"
+
+[[facts]]
+kind = "sourced"
+statement = "Without an option, jpegoptim optimizes the Huffman tables without loss. --max and --size select a lossy result, --strip-all removes metadata, --all-normal and --all-progressive change the layout, and --noaction only reports. These are the seven selected jobs."
+source = "sources/jpegoptim-manual.txt"
+revision = "jpegoptim 1.5.7"
+read = "DESCRIPTION, OPTIONS, and METADATA OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: --threshold and --auto-mode for optimize, --retry for compress, and --keep-com, --keep-exif, --keep-icc, --keep-iptc, and --keep-xmp for strip. Quality and threshold take 0 to 100. A size takes kilobytes from 1, or 1% to 99%."
+source = "sources/jpegoptim-help.txt and sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the option list, and the exit 3 of each value out of range"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, set by the provider and not exposed: --csv, --stdout, --nofix, --force, --strip-none, and --save-extra. The provider needs them for a machine report, a staged output, a refusal of damage, and complete metadata."
+source = "sources/jpegoptim-manual.txt"
+revision = "jpegoptim 1.5.7"
+read = "the entry of each option"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, not exposed: several files in one call with --files-from, --files-stdin, --workers, and --totals (a caller repeats the command), --stdin, --dest and --overwrite (the output argument replaces them), changes in place with --preserve and --preserve-perms, --quiet and --verbose, --max-pixels (the provider has a fixed limit), --strip-ai, each other --strip option (name the kinds to keep instead), and --keep-all, --keep-adobe, --keep-jfif, --keep-jfxx, --keep-mpf, --keep-iso21496, and --keep-hdr."
+source = "sources/jpegoptim-help.txt"
+revision = "jpegoptim 1.5.7"
+read = "every option that the manifest does not expose"
+
+[[facts]]
+kind = "sourced"
+statement = "The manual names --all-arith and --all-huffman for builds with arithmetic coding. The Arch build refuses --all-arith as an unknown option, so the provider does not expose them."
+source = "sources/jpegoptim-manual.txt and sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the two entries, and the exit 1 of --all-arith"
+
+[[facts]]
+kind = "sourced"
+statement = "A --csv report has eight fields: name, dimensions, color depth, layout, size before, size after, gain, and optimized or skipped. It goes to stdout, or to stderr with --stdout. A rejected input ends its line with a quoted field that starts with 'error: ', and the exit is 1."
+source = "sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the report and the exit of each call"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: jpegoptim exits 0 without a report for a missing file and for a symlink. The provider checks the input first, resolves symlinks, and answers RUNTIME when a report is missing."
+source = "sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the calls on missing.jpg and link.jpg"
+
+[[facts]]
+kind = "sourced"
+statement = "By default, jpegoptim repairs a damaged image without an error. With --nofix it rejects the image with 'skipped due to decoding errors'. The provider refuses damage as JPEGOPTIM_INVALID_INPUT, because a repaired image can miss content."
+source = "sources/jpegoptim-manual.txt and sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the --nofix entry, and the call on truncated.jpg"
+
+[[facts]]
+kind = "sourced"
+statement = "Data after the image, such as an HDR gain map, also counts as an error for --nofix. The provider probes a copy that ends at the end marker of the first image."
+source = "sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the call on hdr.jpg"
+
+[[facts]]
+kind = "sourced"
+statement = "By default, jpegoptim keeps Exif, IPTC, ICC, XMP, and comments, and discards unknown markers and the data after the image. --strip-none with --save-extra keeps all of it. The JFIF and Adobe segments come from libjpeg."
+source = "sources/jpegoptim-manual.txt"
+revision = "jpegoptim 1.5.7"
+read = "METADATA OPTIONS and --save-extra"
+
+[[facts]]
+kind = "sourced"
+statement = "With --stdout, jpegoptim passes the original image through when it finds no gain. Strip therefore uses --force, so the original metadata never passes through."
+source = "sources/jpegoptim-manual.txt"
+revision = "jpegoptim 1.5.7"
+read = "the --stdout and --force entries"
+
+[[facts]]
+kind = "sourced"
+statement = "The result of --size is not always the requested size. The provider compares the published size with the request and reports target_met."
+source = "sources/jpegoptim-manual.txt and sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "BUGS, and the call with --size=2"
+
+[[facts]]
+kind = "inference"
+statement = "The provider refuses an input over 100 megapixels or 256 MB as JPEGOPTIM_TOO_LARGE. A small file can declare 65280 by 65280 pixels, and jpegoptim then used all the memory of the test container."
+
+[[facts]]
+kind = "inference"
+statement = "Exif holds the rotation of a photo and ICC holds its color profile. Strip warns when it removes a rotation, a profile, or the data after the image, because a viewer can then show another picture."
+
+[[facts]]
+kind = "inference"
+statement = "Go decodes both files and compares each visible sample for the lossless jobs. When Go cannot decode the input, such as one with arithmetic coding, pixels_verified is false and only the structure and metadata are checked."
+
+[[experiments]]
+command = "jpegoptim --stdout --strip-none --save-extra on a JPEG with an MPF index and a second image"
+result = "exit 0; the second image is unchanged, and both offsets of the index match its new position"
+
+[[experiments]]
+command = "jpegoptim --stdout --force --strip-all on a JPEG with Exif, XMP, ICC, IPTC, JFXX, comment, and unknown segments"
+result = "exit 0; no application or comment segment remains"
+
+[[experiments]]
+command = "jpegoptim --stdout --force --all-normal on a JPEG with arithmetic coding"
+result = "exit 0; the output has Huffman coding"
+
+[[experiments]]
+command = "jpegoptim --csv --noaction on a JPEG that declares 65280 by 65280 pixels, without --max-pixels"
+result = "the container stopped the process with exit 137"

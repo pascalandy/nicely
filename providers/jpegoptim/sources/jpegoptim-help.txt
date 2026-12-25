@@ -1,0 +1,76 @@
+jpegoptim v1.5.7  Copyright (C) 1996-2026, Timo Kokkonen
+Usage: jpegoptim [options] <filenames> 
+
+  -d<path>, --dest=<path>
+                    Specify alternative destination directory for 
+                    optimized files (default is to overwrite originals)
+  -f, --force       Force optimization
+  -h, --help        Display this help and exit
+  -m<quality>, --max=<quality>
+                    Set maximum image quality factor (disables lossless
+                    optimization mode, which is by default on)
+                    Valid quality values: 0 - 100
+  -n, --noaction    Don't really optimize files, just print results
+  -S<size>, --size=<size>
+                    Try to optimize file to given size (disables lossless
+                    optimization mode). Target size is specified either in
+                    kilo bytes (1 - n) or as percentage (1% - 99%)
+  -T<threshold>, --threshold=<threshold>
+                    Keep old file if the gain is below a threshold (%)
+  -w<max>, --workers=<max>
+                    Set maximum number of parallel threads (default is 1)
+  -b, --csv         Print progress info in CSV format
+  -o, --overwrite   Overwrite target file even if it exists (meaningful
+                    only when used with -d, --dest option)
+  -p, --preserve    Preserve file timestamps
+  -P, --preserve-perms
+                    Preserve original file permissions by overwriting it
+  -q, --quiet       Quiet mode
+  -r, --retry       Try (recursively) optimize until file size does not change anymore
+  -t, --totals      Print totals after processing all files
+  -v, --verbose     Enable verbose mode (positively chatty)
+  -V, --version     Print program version
+
+  -s, --strip-all   Strip all markers from output file
+  --strip-none      Do not strip any markers
+  --strip-adobe     Strip Adobe (APP14) markers from output file
+  --strip-com       Strip Comment markers from output file
+  --strip-exif      Strip Exif markers from output file
+  --strip-icc       Strip ICC profile markers from output file
+  --strip-iptc      Strip IPTC/Photoshop (APP13) markers from output file
+  --strip-iso21496  Strip ISO 21496-1 markers (Active HDR)
+  --strip-jfif      Strip JFIF markers from output file
+  --strip-jfxx      Strip JFXX (JFIF Extension) markers from output file
+  --strip-mpf       Strip MPF (Multi-Picture Format) markers
+  --strip-xmp       Strip XMP markers markers from output file
+  --strip-ai        Strip metadata telling the image was generated or edited
+                    with AI: C2PA manifests (Content Credentials), IPTC
+                    digital source type and generation parameters
+
+  --keep-all        Do not strip any markers (same as --strip-none)
+  --keep-adobe      Preserve Adobe (APP14) markers
+  --keep-com        Preserve Comment markers
+  --keep-exif       Preserve Exif markers
+  --keep-icc        Preserve ICC profile markers
+  --keep-iptc       Preserve IPTC/Photoshop (APP13) markers
+  --keep-iso21496   Preserve ISO 21496-1 markers (Active HDR)
+  --keep-jfif       Preserve JFIF markers
+  --keep-jfxx       Preserve JFXX (JFIF Extension) markers
+  --keep-mpf        Preserve MPF (Multi-Picture Format) markers
+  --keep-xmp        Preserve XMP markers markers
+  --keep-hdr        Preserve HDR (UltraHDR and Active HDR) markers
+
+  --all-normal      Force all output files to be non-progressive
+  --all-progressive Force all output files to be progressive
+  --auto-mode       Select normal or progressive based on which produces
+                    smaller output file
+  --stdout          Send output to standard output (instead of a file)
+  --stdin           Read input from standard input (instead of a file)
+  --files-stdin     Read names of files to process from stdin
+  --files-from=FILE Read names of files to process from a file
+  --max-pixels=<megapixels>
+                    Set maximum allowed input image size (in megapixels)
+  --nofix           Skip processing of input files if they contain any errors
+  --save-extra      Preserve extraneous data after the end of image
+
+

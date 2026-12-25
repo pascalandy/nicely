@@ -1,0 +1,1 @@
+jpegoptim v1.5.7  x86_64-pc-linux-gnu (Dec 22 2026)

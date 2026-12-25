@@ -1,0 +1,88 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "d44c6f5d1ffb4c0e290f8bfb13c66acea4c4581df63374e9914217d1e9c4c72d"
+
+[[jobs]]
+id = "optimize"
+source = "jpegoptim"
+flags = []
+class = "command"
+wave = 1
+command = "jpegoptim optimize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compress-quality"
+source = "jpegoptim"
+flags = ["--max"]
+class = "command"
+wave = 1
+command = "jpegoptim compress"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compress-size"
+source = "jpegoptim"
+flags = ["--size"]
+class = "command"
+wave = 1
+command = "jpegoptim compress"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "strip-metadata"
+source = "jpegoptim"
+flags = ["--strip-all"]
+class = "command"
+wave = 1
+command = "jpegoptim strip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert-baseline"
+source = "jpegoptim"
+flags = ["--all-normal"]
+class = "command"
+wave = 1
+command = "jpegoptim convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert-progressive"
+source = "jpegoptim"
+flags = ["--all-progressive"]
+class = "command"
+wave = 1
+command = "jpegoptim convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "estimate-savings"
+source = "jpegoptim"
+flags = ["--noaction"]
+class = "command"
+wave = 1
+command = "jpegoptim estimate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "jpegoptim"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "jpegoptim"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
