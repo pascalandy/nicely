@@ -51,7 +51,9 @@ fct_parts() {
 shift 4
 printf '%s\n' "$*" >>"${NCLY_CHECK_JOBS_LOG}"
 SCRIPT
-	chmod 755 "${test_root}/bin/just"
+	# check.sh refuses an old python3 before any check, and macOS ships one.
+	printf '#!/bin/sh\necho 3.12.7\n' >"${test_root}/bin/python3"
+	chmod 755 "${test_root}/bin/just" "${test_root}/bin/python3"
 	NCLY_CHECK_JOBS_LOG="${test_root}/whole" PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/check.sh" 2>/dev/null
 	for part in ${matrix}; do
 		NCLY_CHECK_JOBS_LOG="${test_root}/split" PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/check.sh" --part "${part}" 2>/dev/null
