@@ -706,6 +706,7 @@ kind = "cli"
 collections = ["pdf"]
 evidence = "brew 4,848"
 status = "candidate"
+access = "open"
 
 [tool.pdfcpu.install.macos]
 with = "brew"
@@ -726,6 +727,7 @@ kind = "cli"
 collections = ["pdf"]
 evidence = "brew 65,678 (#286)"
 status = "candidate"
+access = "open"
 
 [tool.ocrmypdf.install.macos]
 with = "brew"
@@ -750,22 +752,45 @@ kind = "cli"
 collections = ["pdf"]
 evidence = "brew 21,875 (#620)"
 status = "candidate"
+access = "open"
 
 [tool.weasyprint.install.macos]
 with = "brew"
 command = "brew install weasyprint"
+
+[tool.weasyprint.install.linux]
+with = "pacman"
+command = "sudo pacman -S python-weasyprint"
 
 [tool.pdf2docx]
 kind = "cli"
 collections = ["pdf"]
 evidence = "unverified; menu: PDF to Word (iLovePDF, Smallpdf, FreeConvert)"
 status = "candidate"
+access = "open"
+
+[tool.pdf2docx.install.macos]
+with = "uv"
+command = "uv tool install pdf2docx"
+
+[tool.pdf2docx.install.linux]
+with = "uv"
+command = "uv tool install pdf2docx"
 
 [tool.pyhanko]
 kind = "cli"
 collections = ["pdf"]
 evidence = "unverified; menu: sign PDF (iLovePDF)"
 status = "candidate"
+access = "open"
+
+[tool.pyhanko.install.macos]
+with = "uv"
+command = "uv tool install pyhanko-cli"
+
+[tool.pyhanko.install.linux]
+with = "uv"
+command = "uv tool install pyhanko-cli"
 
 [tool.pdfgrep]
 kind = "cli"
@@ -1100,9 +1125,19 @@ notes = [
 
 [tool.LibreOffice]
 kind = "cli"
+executable = "soffice"
 collections = ["document", "pdf", "spreadsheet"]
 evidence = "menu: Office to PDF leads the conversions of iLovePDF and Smallpdf; no Homebrew count (cask)"
 status = "candidate"
+access = "open"
+
+[tool.LibreOffice.install.macos]
+with = "brew"
+command = "brew install --cask libreoffice"
+
+[tool.LibreOffice.install.linux]
+with = "pacman"
+command = "sudo pacman -S libreoffice-fresh"
 
 [tool.pandoc]
 kind = "cli"
@@ -1119,18 +1154,38 @@ kind = "cli"
 collections = ["document"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.markitdown.install.macos]
+with = "uv"
+command = "uv tool install 'markitdown[all]'"
+
+[tool.markitdown.install.linux]
+with = "uv"
+command = "uv tool install 'markitdown[all]'"
 
 [tool.docling]
 kind = "cli"
 collections = ["document"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.docling.install.macos]
+with = "uv"
+command = "uv tool install docling"
+
+[tool.docling.install.linux]
+with = "uv"
+command = "uv tool install docling"
 
 [tool.marp-cli]
 kind = "cli"
+executable = "marp"
 collections = ["document"]
 evidence = "brew 9,000"
 status = "candidate"
+access = "open"
 
 [tool.marp-cli.install.macos]
 with = "brew"
@@ -1167,6 +1222,7 @@ kind = "os"
 collections = ["document"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.ebook]
 label = "E-book"
@@ -1190,6 +1246,7 @@ kind = "cli"
 collections = ["ebook"]
 evidence = "brew 492"
 status = "candidate"
+access = "open"
 
 [tool.kepubify.install.macos]
 with = "brew"
@@ -1197,21 +1254,38 @@ command = "brew install kepubify"
 
 [tool.kcc]
 kind = "cli"
+executable = "kcc-c2e"
 collections = ["ebook"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.m4b-tool]
 kind = "cli"
 collections = ["ebook"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.m4b-tool.install.macos]
+with = "brew"
+command = "brew install sandreas/tap/m4b-tool"
 
 [tool.audible-cli]
 kind = "cli"
+executable = "audible"
 collections = ["ebook"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
+
+[tool.audible-cli.install.macos]
+with = "uv"
+command = "uv tool install audible-cli"
+
+[tool.audible-cli.install.linux]
+with = "uv"
+command = "uv tool install audible-cli"
 
 [collection.spreadsheet]
 label = "Spreadsheet"
@@ -1258,6 +1332,15 @@ kind = "cli"
 collections = ["spreadsheet"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.sqlite-utils.install.macos]
+with = "brew"
+command = "brew install sqlite-utils"
+
+[tool.sqlite-utils.install.linux]
+with = "uv"
+command = "uv tool install sqlite-utils"
 
 [tool.miller]
 kind = "cli"
@@ -1306,6 +1389,15 @@ kind = "cli"
 collections = ["spreadsheet"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.xlsx2csv.install.macos]
+with = "uv"
+command = "uv tool install xlsx2csv"
+
+[tool.xlsx2csv.install.linux]
+with = "uv"
+command = "uv tool install xlsx2csv"
 
 [tool.visidata]
 kind = "cli"
@@ -1326,6 +1418,15 @@ kind = "cli"
 collections = ["spreadsheet"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.daff.install.macos]
+with = "uv"
+command = "uv tool install daff"
+
+[tool.daff.install.linux]
+with = "uv"
+command = "uv tool install daff"
 
 [tool.gnuplot]
 kind = "cli"
@@ -1385,9 +1486,11 @@ notes = [
 
 [tool.translate-shell]
 kind = "cli"
+executable = "trans"
 collections = ["text"]
 evidence = "brew 1,472"
 status = "candidate"
+access = "open"
 
 [tool.translate-shell.install.macos]
 with = "brew"
@@ -1402,12 +1505,30 @@ kind = "cli"
 collections = ["text"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.argos-translate.install.macos]
+with = "uv"
+command = "uv tool install argostranslate"
+
+[tool.argos-translate.install.linux]
+with = "uv"
+command = "uv tool install argostranslate"
 
 [tool.piper]
 kind = "cli"
 collections = ["text"]
 evidence = "unverified (not a Homebrew formula)"
 status = "candidate"
+access = "open"
+
+[tool.piper.install.macos]
+with = "uv"
+command = "uv tool install piper-tts"
+
+[tool.piper.install.linux]
+with = "uv"
+command = "uv tool install piper-tts"
 
 [tool.espeak-ng]
 kind = "cli"
@@ -1428,10 +1549,15 @@ kind = "cli"
 collections = ["text"]
 evidence = "brew 61,052 (#305)"
 status = "candidate"
+access = "open"
 
 [tool.summarize.install.macos]
 with = "brew"
 command = "brew install summarize"
+
+[tool.summarize.install.linux]
+with = "pnpm"
+command = "pnpm add -g @steipete/summarize"
 
 [tool.sdcv]
 kind = "cli"
@@ -1469,6 +1595,7 @@ kind = "os"
 collections = ["text"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.calc]
 label = "Calculation"
@@ -1528,6 +1655,7 @@ kind = "os"
 collections = ["calc"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.file]
 label = "File"
@@ -3520,33 +3648,64 @@ notes = []
 
 [tool.obsidian-cli]
 kind = "cli"
+executable = "notesmd-cli"
 collections = ["notes"]
 evidence = "brew 103,982 (#180); raycast 190,868 (Obsidian)"
 status = "candidate"
+access = "open"
+
+[tool.obsidian-cli.install.macos]
+with = "brew"
+command = "brew install yakitrak/yakitrak/notesmd-cli"
 
 [tool.memo]
 kind = "cli"
 collections = ["notes"]
 evidence = "brew 100,306 (#186); raycast 166,146 (Apple Notes)"
 status = "candidate"
+access = "open"
+
+[tool.memo.install.macos]
+with = "brew"
+command = "brew install antoniorodr/memo/memo"
 
 [tool."Joplin CLI"]
 kind = "cli"
+executable = "joplin"
 collections = ["notes"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool."Joplin CLI".install.macos]
+with = "brew"
+command = "brew install joplin-cli"
 
 [tool.nb]
 kind = "cli"
 collections = ["notes"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.nb.install.macos]
+with = "brew"
+command = "brew install nb"
+
+[tool.nb.install.linux]
+with = "pnpm"
+command = "pnpm add -g nb.sh"
 
 [tool.jrnl]
 kind = "cli"
 collections = ["notes"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.jrnl.install.macos]
+with = "brew"
+command = "brew install jrnl"
 
 [tool.jrnl.install.linux]
 with = "pacman"
@@ -3557,6 +3716,11 @@ kind = "cli"
 collections = ["notes"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.zk.install.macos]
+with = "brew"
+command = "brew install zk"
 
 [tool.zk.install.linux]
 with = "pacman"
@@ -3837,15 +4001,34 @@ command = "sudo pacman -S ledger"
 
 [tool.beancount]
 kind = "cli"
+executable = "bean-check"
 collections = ["money"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.beancount.install.macos]
+with = "brew"
+command = "brew install beancount"
+
+[tool.beancount.install.linux]
+with = "uv"
+command = "uv tool install beancount"
 
 [tool.invoice]
 kind = "cli"
 collections = ["money"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.invoice.install.macos]
+with = "brew"
+command = "brew install invoice"
+
+[tool.invoice.install.linux]
+with = "go"
+command = "go install github.com/maaslalani/invoice@main"
 
 [tool."Alpha Vantage"]
 kind = "api"
