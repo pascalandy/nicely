@@ -1,0 +1,721 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "qalculate"
+executable = "qalc"
+public_name = "qalculate"
+version = "5.13.1"
+
+[[sources]]
+id = "qalc-manual"
+kind = "manual"
+revision = "5.13.1"
+location = "sources/qalc-manual.txt"
+sha256 = "96be6f4bcafc5c60fe4b3241d175fc5ce00e999fc77240265ef31157e9054a62"
+items = [
+  "calculate",
+  "latex",
+  "bases",
+  "run-script",
+  "search",
+  "list-functions",
+  "list-units",
+  "list-variables",
+  "list-prefixes",
+  "info",
+  "param-base",
+  "param-precision",
+  "param-approximation",
+  "param-angle",
+  "param-input-base",
+  "param-time-limit",
+  "param-program-base",
+  "command-approximate",
+  "command-assume",
+  "command-base",
+  "command-exact",
+  "command-expand",
+  "command-factor",
+  "command-find",
+  "command-function",
+  "command-memory",
+  "command-partial-fraction",
+  "command-set",
+  "command-store",
+  "command-to",
+  "command-variable",
+  "command-rpn",
+  "command-stack",
+  "command-clear-stack",
+  "command-copy",
+  "command-move",
+  "command-pop",
+  "command-rotate",
+  "command-swap",
+  "interactive-session",
+  "command-clear",
+  "command-clear-history",
+  "command-delete",
+  "command-help",
+  "command-history",
+  "command-keep",
+  "command-mode",
+  "command-quit",
+  "command-save-definitions",
+  "command-save-mode",
+  "plot-window",
+  "update-exchange-rates",
+  "command-exrates",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "qalc-help"
+kind = "help"
+revision = "5.13.1"
+location = "sources/qalc-help.txt"
+sha256 = "ea1b3ceeadaec5342d04d80346c7997995219bcc8d53afa7bfb40df9a5d55fa7"
+items = []
+
+[[sources]]
+id = "qalc-experiments"
+kind = "docs"
+revision = "5.13.1"
+location = "sources/qalc-experiments.txt"
+sha256 = "16447b16ff601f7ef632743c6b4aa8f050a270fe376e22141cb9d132fe27fbbf"
+items = []
+
+[[jobs]]
+id = "calculate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "latex"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bases"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-functions"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-units"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-variables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-prefixes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interactive-session"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "plot-window"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "update-exchange-rates"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "calculate"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = []
+target = "result"
+job = "calculate"
+
+[[coverage]]
+id = "latex"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--latex"]
+target = "result"
+job = "latex"
+
+[[coverage]]
+id = "bases"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["-p"]
+target = "result"
+job = "bases"
+
+[[coverage]]
+id = "run-script"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["-f"]
+target = "result"
+job = "run-script"
+
+[[coverage]]
+id = "search"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["-l"]
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "list-functions"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--list-functions"]
+target = "result"
+job = "list-functions"
+
+[[coverage]]
+id = "list-units"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--list-units"]
+target = "result"
+job = "list-units"
+
+[[coverage]]
+id = "list-variables"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--list-variables"]
+target = "result"
+job = "list-variables"
+
+[[coverage]]
+id = "list-prefixes"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--list-prefixes"]
+target = "result"
+job = "list-prefixes"
+
+[[coverage]]
+id = "info"
+source_id = "qalc-manual"
+kind = "operation"
+source = "info"
+flags = []
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "param-base"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-b"]
+target = "parameter"
+job = "calculate"
+name = "base"
+assertion = "base"
+
+[[coverage]]
+id = "param-precision"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-s", "precision"]
+target = "parameter"
+job = "calculate"
+name = "precision"
+assertion = "precision"
+
+[[coverage]]
+id = "param-approximation"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-s", "approximation"]
+target = "parameter"
+job = "calculate"
+name = "approximation"
+assertion = "approximation"
+
+[[coverage]]
+id = "param-angle"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-s", "angle unit"]
+target = "parameter"
+job = "calculate"
+name = "angle"
+assertion = "angle"
+
+[[coverage]]
+id = "param-input-base"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-s", "input base"]
+target = "parameter"
+job = "calculate"
+name = "input-base"
+assertion = "input-base"
+
+[[coverage]]
+id = "param-time-limit"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-m"]
+target = "parameter"
+job = "calculate"
+name = "time-limit"
+assertion = "time-limit"
+
+[[coverage]]
+id = "param-program-base"
+source_id = "qalc-manual"
+kind = "flag"
+source = "qalc"
+flags = ["-p", "BASE"]
+target = "parameter"
+job = "bases"
+name = "input-base"
+assertion = "program-base"
+
+[[coverage]]
+id = "command-approximate"
+source_id = "qalc-manual"
+kind = "operation"
+source = "approximate"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-approximate"
+
+[[coverage]]
+id = "command-assume"
+source_id = "qalc-manual"
+kind = "operation"
+source = "assume"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-assume"
+
+[[coverage]]
+id = "command-base"
+source_id = "qalc-manual"
+kind = "operation"
+source = "base"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-base"
+
+[[coverage]]
+id = "command-exact"
+source_id = "qalc-manual"
+kind = "operation"
+source = "exact"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-exact"
+
+[[coverage]]
+id = "command-expand"
+source_id = "qalc-manual"
+kind = "operation"
+source = "expand"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-expand"
+
+[[coverage]]
+id = "command-factor"
+source_id = "qalc-manual"
+kind = "operation"
+source = "factor"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-factor"
+
+[[coverage]]
+id = "command-find"
+source_id = "qalc-manual"
+kind = "operation"
+source = "find"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-find"
+
+[[coverage]]
+id = "command-function"
+source_id = "qalc-manual"
+kind = "operation"
+source = "function"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-function"
+
+[[coverage]]
+id = "command-memory"
+source_id = "qalc-manual"
+kind = "operation"
+source = "memory"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-memory"
+
+[[coverage]]
+id = "command-partial-fraction"
+source_id = "qalc-manual"
+kind = "operation"
+source = "partial fraction"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-partial-fraction"
+
+[[coverage]]
+id = "command-set"
+source_id = "qalc-manual"
+kind = "operation"
+source = "set"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-set"
+
+[[coverage]]
+id = "command-store"
+source_id = "qalc-manual"
+kind = "operation"
+source = "store"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-store"
+
+[[coverage]]
+id = "command-to"
+source_id = "qalc-manual"
+kind = "operation"
+source = "to"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-to"
+
+[[coverage]]
+id = "command-variable"
+source_id = "qalc-manual"
+kind = "operation"
+source = "variable"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-variable"
+
+[[coverage]]
+id = "command-rpn"
+source_id = "qalc-manual"
+kind = "operation"
+source = "rpn"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-rpn"
+
+[[coverage]]
+id = "command-stack"
+source_id = "qalc-manual"
+kind = "operation"
+source = "stack"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-stack"
+
+[[coverage]]
+id = "command-clear-stack"
+source_id = "qalc-manual"
+kind = "operation"
+source = "clear stack"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-clear-stack"
+
+[[coverage]]
+id = "command-copy"
+source_id = "qalc-manual"
+kind = "operation"
+source = "copy"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-copy"
+
+[[coverage]]
+id = "command-move"
+source_id = "qalc-manual"
+kind = "operation"
+source = "move"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-move"
+
+[[coverage]]
+id = "command-pop"
+source_id = "qalc-manual"
+kind = "operation"
+source = "pop"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-pop"
+
+[[coverage]]
+id = "command-rotate"
+source_id = "qalc-manual"
+kind = "operation"
+source = "rotate"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-rotate"
+
+[[coverage]]
+id = "command-swap"
+source_id = "qalc-manual"
+kind = "operation"
+source = "swap"
+flags = []
+target = "variant"
+job = "run-script"
+name = "command"
+assertion = "command-swap"
+
+[[coverage]]
+id = "interactive-session"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["-i"]
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-clear"
+source_id = "qalc-manual"
+kind = "operation"
+source = "clear"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-clear-history"
+source_id = "qalc-manual"
+kind = "operation"
+source = "clear history"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-delete"
+source_id = "qalc-manual"
+kind = "operation"
+source = "delete"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-help"
+source_id = "qalc-manual"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-history"
+source_id = "qalc-manual"
+kind = "operation"
+source = "history"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-keep"
+source_id = "qalc-manual"
+kind = "operation"
+source = "keep"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-mode"
+source_id = "qalc-manual"
+kind = "operation"
+source = "mode"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-quit"
+source_id = "qalc-manual"
+kind = "operation"
+source = "quit"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-save-definitions"
+source_id = "qalc-manual"
+kind = "operation"
+source = "save definitions"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "command-save-mode"
+source_id = "qalc-manual"
+kind = "operation"
+source = "save mode"
+flags = []
+target = "exclusion"
+job = "interactive-session"
+
+[[coverage]]
+id = "plot-window"
+source_id = "qalc-manual"
+kind = "operation"
+source = "plot"
+flags = []
+target = "exclusion"
+job = "plot-window"
+
+[[coverage]]
+id = "update-exchange-rates"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["-e"]
+target = "exclusion"
+job = "update-exchange-rates"
+
+[[coverage]]
+id = "command-exrates"
+source_id = "qalc-manual"
+kind = "operation"
+source = "exrates"
+flags = []
+target = "exclusion"
+job = "update-exchange-rates"
+
+[[coverage]]
+id = "show-help"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "qalc-manual"
+kind = "operation"
+source = "qalc"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

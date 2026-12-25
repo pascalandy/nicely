@@ -1,0 +1,980 @@
+{
+  "Fixtures": {
+    "table.csv": "MSwyCjMsNAo=",
+    "run-script.qalc": "IyBidWRnZXQKMyAqIDQKCmFucyArIDEK",
+    "command-approximate.qalc": "c2V0IGFwcHJveGltYXRpb24gZXhhY3QKc3FydCgyKQphcHByb3hpbWF0ZQo=",
+    "command-assume.qalc": "YXNzdW1lIHBvc2l0aXZlCmFicyh4KSAvIHgK",
+    "command-base.qalc": "MjU1CmJhc2UgMTYKMjU1CmJhc2UgMTAK",
+    "command-exact.qalc": "c2V0IGFwcHJveGltYXRpb24gYXBwcm94aW1hdGUKMS80ICsgc3FydCgyKQpleGFjdAooYW5zIC0gMS80KV4yCg==",
+    "command-expand.qalc": "KHgrMSkoeC0xKSAtIHheMgpmYWN0b3IKZXhwYW5kCg==",
+    "command-factor.qalc": "MTIKZmFjdG9yCmV4cGFuZAo=",
+    "command-find.qalc": "ZmluZCBwbGFuY2sK",
+    "command-function.qalc": "ZnVuY3Rpb24gdHJpcGxlIFx4KjMKdHJpcGxlKDQpCg==",
+    "command-memory.qalc": "MTIKTVMKTSsKTS0KTSsKTVIK",
+    "command-partial-fraction.qalc": "MS8oeF4yKzJ4LTMpCnBhcnRpYWwgZnJhY3Rpb24K",
+    "command-set.qalc": "c2V0IGFuZ2xlIGRlZ3JlZXMKc2luKDkwKQo=",
+    "command-store.qalc": "NSArIDEKc3RvcmUgc2l4CnNpeCAqIDcK",
+    "command-to.qalc": "NSBtIC8gKDEgY20pCjcgdG8gaGV4CjEwMCBjbQp0byBtCmFucyAvICgxIG0pCg==",
+    "command-variable.qalc": "dmFyaWFibGUgcHJpY2UgNgpwcmljZSAqIDcK",
+    "command-rpn.qalc": "cnBuIG9uCjEKMgorCg==",
+    "command-stack.qalc": "cnBuIG9uCjgKc3RhY2sK",
+    "command-clear-stack.qalc": "cnBuIG9uCjgKY2xlYXIgc3RhY2sKMworCg==",
+    "command-copy.qalc": "cnBuIG9uCjQKY29weQorCg==",
+    "command-move.qalc": "cnBuIG9uCjEwCjcKMgptb3ZlIDMgMQotCg==",
+    "command-pop.qalc": "cnBuIG9uCjQKNQo5CnBvcAorCg==",
+    "command-rotate.qalc": "cnBuIG9uCjEwCjcKMgpyb3RhdGUKLQo=",
+    "command-swap.qalc": "cnBuIG9uCjEwCjQKc3dhcAotCg==",
+    "run-invalid.qalc": "MQpzaW4oKQo=",
+    "run-bad-command.qalc": "YmFzZSB6ego=",
+    "run-bad-index.qalc": "cnBuIG9uCjUKc3dhcCAxIDkK",
+    "run-refused.qalc": "MQpleHJhdGVzCg==",
+    "run-unsafe.qalc": "Y29tbWFuZCgiaWQiKQo=",
+    "latin.qalc": "Y2Fm6Qo=",
+    "slow.qalc": "c3VtKHg7IDE7IDFlOSkKMQo="
+  },
+  "Cases": [
+    {
+      "ID": "qalculate",
+      "Assertions": [
+        {
+          "Job": "calculate",
+          "ID": "calculate",
+          "Args": [
+            "calculate",
+            "sqrt(16) + 2 * 3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 10,
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-convert",
+          "Args": [
+            "calculate",
+            "20 miles / 2h to km/h",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-approximate",
+          "Args": [
+            "calculate",
+            "1/3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 0.3333333333,
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-negative",
+          "Args": [
+            "calculate",
+            "5 - 8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": -3
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-currency",
+          "Args": [
+            "calculate",
+            "10 EUR / (1 EUR)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 10
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-integral",
+          "Args": [
+            "calculate",
+            "integrate(6x^2; 1; 5)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 248
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-load",
+          "Args": [
+            "calculate",
+            "total(total(load(table.csv)))",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 10
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-exact-fraction",
+          "Args": [
+            "calculate",
+            "1/3",
+            "--approximation",
+            "exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-both-forms",
+          "Args": [
+            "calculate",
+            "sqrt(32) / 3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 1.885618083,
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "base",
+          "Args": [
+            "calculate",
+            "255",
+            "--base",
+            "16",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 255
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "base-negative",
+          "Args": [
+            "calculate",
+            "5 - 305",
+            "--base",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": -300
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "precision",
+          "Args": [
+            "calculate",
+            "1/3",
+            "--precision",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 0.333
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "approximation",
+          "Args": [
+            "calculate",
+            "sqrt(32) / 3",
+            "--approximation",
+            "exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "angle",
+          "Args": [
+            "calculate",
+            "sin(90)",
+            "--angle",
+            "degrees",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 1
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "input-base",
+          "Args": [
+            "calculate",
+            "ff",
+            "--input-base",
+            "16",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 255
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "time-limit",
+          "Args": [
+            "calculate",
+            "sum(x; 1; 1e9)",
+            "--time-limit",
+            "200",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "QALCULATE_TIME_LIMIT"
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-invalid",
+          "Args": [
+            "calculate",
+            "sin()",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-command",
+          "Args": [
+            "calculate",
+            "command(\"touch\"; \"made.txt\")",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_FUNCTION_REFUSED"
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-export",
+          "Args": [
+            "calculate",
+            "export([1 2 3]; out.csv)",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_FUNCTION_REFUSED"
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-empty",
+          "Args": [
+            "calculate",
+            " ",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "latex",
+          "ID": "latex",
+          "Args": [
+            "latex",
+            "1/3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "latex",
+          "ID": "latex-exact",
+          "Args": [
+            "latex",
+            "sqrt(x)/2",
+            "--approximation",
+            "exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "latex",
+          "ID": "latex-invalid",
+          "Args": [
+            "latex",
+            "sin()",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "bases",
+          "ID": "bases",
+          "Args": [
+            "bases",
+            "0xff + 1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 256
+            }
+          }
+        },
+        {
+          "Job": "bases",
+          "ID": "program-base",
+          "Args": [
+            "bases",
+            "ff",
+            "--input-base",
+            "16",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 255
+            }
+          }
+        },
+        {
+          "Job": "bases",
+          "ID": "bases-xor",
+          "Args": [
+            "bases",
+            "5^3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 6
+            }
+          }
+        },
+        {
+          "Job": "bases",
+          "ID": "bases-unit",
+          "Args": [
+            "bases",
+            "5 m",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_NOT_A_NUMBER"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-script",
+          "Args": [
+            "run",
+            "run-script.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "line_count": 2,
+              "result_count": 2,
+              "last_number": 13
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-approximate",
+          "Args": [
+            "run",
+            "command-approximate.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 1.414213562,
+              "result_count": 2
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-assume",
+          "Args": [
+            "run",
+            "command-assume.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 1
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-base",
+          "Args": [
+            "run",
+            "command-base.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 255,
+              "result_count": 4
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-exact",
+          "Args": [
+            "run",
+            "command-exact.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 2,
+              "result_count": 3
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-expand",
+          "Args": [
+            "run",
+            "command-expand.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": -1
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-factor",
+          "Args": [
+            "run",
+            "command-factor.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_count": 3
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-find",
+          "Args": [
+            "run",
+            "command-find.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_count": 1,
+              "line_count": 1
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-function",
+          "Args": [
+            "run",
+            "command-function.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 12
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-memory",
+          "Args": [
+            "run",
+            "command-memory.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 24
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-partial-fraction",
+          "Args": [
+            "run",
+            "command-partial-fraction.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_count": 2
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-set",
+          "Args": [
+            "run",
+            "command-set.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 1
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-store",
+          "Args": [
+            "run",
+            "command-store.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 42
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-to",
+          "Args": [
+            "run",
+            "command-to.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 1
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-variable",
+          "Args": [
+            "run",
+            "command-variable.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 42
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-rpn",
+          "Args": [
+            "run",
+            "command-rpn.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 3
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-stack",
+          "Args": [
+            "run",
+            "command-stack.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_count": 2
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-clear-stack",
+          "Args": [
+            "run",
+            "command-clear-stack.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 6
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-copy",
+          "Args": [
+            "run",
+            "command-copy.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 8
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-move",
+          "Args": [
+            "run",
+            "command-move.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": -8
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-pop",
+          "Args": [
+            "run",
+            "command-pop.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 9
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-rotate",
+          "Args": [
+            "run",
+            "command-rotate.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 3
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "command-swap",
+          "Args": [
+            "run",
+            "command-swap.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": -6
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-invalid",
+          "Args": [
+            "run",
+            "run-invalid.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-bad-command",
+          "Args": [
+            "run",
+            "run-bad-command.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-bad-index",
+          "Args": [
+            "run",
+            "run-bad-index.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-refused",
+          "Args": [
+            "run",
+            "run-refused.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_COMMAND_REFUSED"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-unsafe",
+          "Args": [
+            "run",
+            "run-unsafe.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_FUNCTION_REFUSED"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-missing",
+          "Args": [
+            "run",
+            "absent.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-latin",
+          "Args": [
+            "run",
+            "latin.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_TEXT"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-time-limit",
+          "Args": [
+            "run",
+            "slow.qalc",
+            "--time-limit",
+            "200",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "QALCULATE_TIME_LIMIT"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search",
+          "Args": [
+            "search",
+            "planck",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 9
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-nothing",
+          "Args": [
+            "search",
+            "zorg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "list-functions",
+          "ID": "list-functions",
+          "Args": [
+            "functions",
+            "sin",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7
+            }
+          }
+        },
+        {
+          "Job": "list-units",
+          "ID": "list-units",
+          "Args": [
+            "units",
+            "dinar",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 8
+            }
+          }
+        },
+        {
+          "Job": "list-variables",
+          "ID": "list-variables",
+          "Args": [
+            "variables",
+            "planck",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "list-prefixes",
+          "ID": "list-prefixes",
+          "Args": [
+            "prefixes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 34
+            }
+          }
+        },
+        {
+          "Job": "info",
+          "ID": "info",
+          "Args": [
+            "info",
+            "m",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "info",
+          "ID": "info-missing",
+          "Args": [
+            "info",
+            "zorg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_NAME_NOT_FOUND"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "c1c69cbcdf9360dca58f794b7ea12e603f3bd03204fc08cccbdbe1948afaec68"
+
+[[jobs]]
+id = "calculate"
+source = "qalc"
+flags = []
+class = "command"
+wave = 1
+command = "qalculate calculate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "latex"
+source = "qalc"
+flags = ["--latex"]
+class = "command"
+wave = 1
+command = "qalculate latex"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bases"
+source = "qalc"
+flags = ["-p"]
+class = "command"
+wave = 1
+command = "qalculate bases"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "run-script"
+source = "qalc"
+flags = ["-f"]
+class = "command"
+wave = 1
+command = "qalculate run"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "search"
+source = "qalc"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "qalculate search"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-functions"
+source = "qalc"
+flags = ["--list-functions"]
+class = "command"
+wave = 1
+command = "qalculate functions"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-units"
+source = "qalc"
+flags = ["--list-units"]
+class = "command"
+wave = 1
+command = "qalculate units"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-variables"
+source = "qalc"
+flags = ["--list-variables"]
+class = "command"
+wave = 1
+command = "qalculate variables"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-prefixes"
+source = "qalc"
+flags = ["--list-prefixes"]
+class = "command"
+wave = 1
+command = "qalculate prefixes"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "info"
+source = "info"
+flags = []
+class = "command"
+wave = 1
+command = "qalculate info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "interactive-session"
+source = "qalc"
+flags = ["-i"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "plot-window"
+source = "plot"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "update-exchange-rates"
+source = "qalc"
+flags = ["-e"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "qalc"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "qalc"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

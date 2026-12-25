@@ -1,0 +1,289 @@
+format_version = 1
+contract_version = 1
+domain = "qalculate"
+
+[programs.qalc]
+version = "5.13.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "libqalculate"], pacman = ["sudo", "pacman", "-S", "libqalculate"] }
+
+[[errors]]
+code = "QALCULATE_INVALID_EXPRESSION"
+exit = 2
+commands = ["qalculate bases", "qalculate calculate", "qalculate latex", "qalculate run"]
+
+[[errors]]
+code = "QALCULATE_FUNCTION_REFUSED"
+exit = 2
+commands = ["qalculate bases", "qalculate calculate", "qalculate latex", "qalculate run"]
+
+[[errors]]
+code = "QALCULATE_COMMAND_REFUSED"
+exit = 2
+commands = ["qalculate run"]
+
+[[errors]]
+code = "QALCULATE_NOT_A_NUMBER"
+exit = 2
+commands = ["qalculate bases"]
+
+[[errors]]
+code = "QALCULATE_NAME_NOT_FOUND"
+exit = 2
+commands = ["qalculate info"]
+
+[[errors]]
+code = "QALCULATE_FILE_NOT_FOUND"
+exit = 2
+commands = ["qalculate run"]
+
+[[errors]]
+code = "QALCULATE_PERMISSION_DENIED"
+exit = 2
+commands = ["qalculate run"]
+
+[[errors]]
+code = "QALCULATE_INVALID_TEXT"
+exit = 2
+commands = ["qalculate run"]
+
+[[errors]]
+code = "QALCULATE_TIME_LIMIT"
+exit = 1
+commands = ["qalculate bases", "qalculate calculate", "qalculate latex", "qalculate run"]
+
+[[warnings]]
+code = "QALCULATE_NOTICE"
+commands = ["qalculate bases", "qalculate calculate", "qalculate latex", "qalculate run"]
+modes = ["run"]
+
+[[warnings]]
+code = "QALCULATE_OLD_RATES"
+commands = ["qalculate bases", "qalculate calculate", "qalculate latex", "qalculate run"]
+modes = ["run"]
+
+[[commands]]
+path = "qalculate"
+summary = "qalculate.summary"
+examples = [
+  "ncly qalculate calculate '20 miles / 2h to km/h'",
+  "ncly qalculate bases 255 --json",
+  "ncly qalculate search planck",
+]
+
+[[commands]]
+path = "qalculate bases"
+summary = "qalculate.command.bases"
+examples = ["ncly qalculate bases 0xff", "ncly qalculate bases 0xff --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "expression", required = true, summary = "qalculate.arg.expression" },
+]
+flags = [
+  { name = "input-base", value = "number", summary = "qalculate.flag.input_base" },
+  { name = "time-limit", value = "milliseconds", default = "10000", summary = "qalculate.flag.time_limit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["expression", "binary", "octal", "decimal", "hexadecimal", "approximate", "number"]
+
+[commands.result.schema.properties]
+expression = { type = "string" }
+binary = { type = "string" }
+octal = { type = "string" }
+decimal = { type = "string" }
+hexadecimal = { type = "string" }
+approximate = { type = "boolean" }
+reading = { type = "string" }
+number = { type = "number" }
+
+[[commands]]
+path = "qalculate calculate"
+summary = "qalculate.command.calculate"
+examples = ["ncly qalculate calculate 'sqrt(32) + 1/3'", "ncly qalculate calculate 'sqrt(32) + 1/3' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "expression", required = true, summary = "qalculate.arg.expression" },
+]
+flags = [
+  { name = "base", shorthand = "b", value = "number", summary = "qalculate.flag.base" },
+  { name = "input-base", value = "number", summary = "qalculate.flag.input_base" },
+  { name = "precision", shorthand = "p", value = "digits", summary = "qalculate.flag.precision" },
+  { name = "approximation", value = "mode", values = ["auto", "exact", "approximate"], default = "auto", summary = "qalculate.flag.approximation" },
+  { name = "angle", value = "unit", values = ["radians", "degrees", "gradians"], default = "radians", summary = "qalculate.flag.angle" },
+  { name = "time-limit", value = "milliseconds", default = "10000", summary = "qalculate.flag.time_limit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["expression", "result", "approximate"]
+
+[commands.result.schema.properties]
+expression = { type = "string" }
+result = { type = "string" }
+approximate = { type = "boolean" }
+reading = { type = "string" }
+number = { type = "number" }
+
+[[commands]]
+path = "qalculate functions"
+summary = "qalculate.command.functions"
+examples = ["ncly qalculate functions sin", "ncly qalculate functions sin --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "term", required = false, summary = "qalculate.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object", required = ["names"], properties = { names = { type = "array", items = { type = "string" } }, title = { type = "string" } } } }
+
+[[commands]]
+path = "qalculate info"
+summary = "qalculate.command.info"
+examples = ["ncly qalculate info sin", "ncly qalculate info sin --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "name", required = true, summary = "qalculate.arg.name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "count", "entries"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "object", required = ["kind", "text"], properties = { kind = { type = "string" }, title = { type = "string" }, text = { type = "string" } } } }
+
+[[commands]]
+path = "qalculate latex"
+summary = "qalculate.command.latex"
+examples = ["ncly qalculate latex 'sqrt(x)/2'", "ncly qalculate latex 'sqrt(x)/2' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "expression", required = true, summary = "qalculate.arg.expression" },
+]
+flags = [
+  { name = "precision", shorthand = "p", value = "digits", summary = "qalculate.flag.precision" },
+  { name = "approximation", value = "mode", values = ["auto", "exact", "approximate"], default = "auto", summary = "qalculate.flag.approximation" },
+  { name = "angle", value = "unit", values = ["radians", "degrees", "gradians"], default = "radians", summary = "qalculate.flag.angle" },
+  { name = "time-limit", value = "milliseconds", default = "10000", summary = "qalculate.flag.time_limit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["expression", "latex", "approximate"]
+
+[commands.result.schema.properties]
+expression = { type = "string" }
+latex = { type = "string" }
+approximate = { type = "boolean" }
+reading = { type = "string" }
+number = { type = "number" }
+
+[[commands]]
+path = "qalculate prefixes"
+summary = "qalculate.command.prefixes"
+examples = ["ncly qalculate prefixes kilo", "ncly qalculate prefixes kilo --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "term", required = false, summary = "qalculate.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object", required = ["names"], properties = { names = { type = "array", items = { type = "string" } }, title = { type = "string" } } } }
+
+[[commands]]
+path = "qalculate run"
+summary = "qalculate.command.run"
+examples = ["ncly qalculate run budget.qalc", "ncly qalculate run budget.qalc --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "script", required = true, summary = "qalculate.arg.script" },
+]
+flags = [
+  { name = "time-limit", value = "milliseconds", default = "10000", summary = "qalculate.flag.time_limit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["script", "line_count", "result_count", "lines"]
+
+[commands.result.schema.properties]
+script = { type = "string" }
+line_count = { type = "integer", minimum = 0 }
+result_count = { type = "integer", minimum = 0 }
+last_number = { type = "number" }
+lines = { type = "array", items = { type = "object", required = ["line", "input", "result", "approximate"], properties = { line = { type = "integer", minimum = 1 }, input = { type = "string" }, result = { type = "string" }, approximate = { type = "boolean" }, reading = { type = "string" }, number = { type = "number" } } } }
+
+[[commands]]
+path = "qalculate search"
+summary = "qalculate.command.search"
+examples = ["ncly qalculate search planck", "ncly qalculate search planck --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "term", required = true, summary = "qalculate.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object", required = ["names"], properties = { names = { type = "array", items = { type = "string" } }, title = { type = "string" } } } }
+
+[[commands]]
+path = "qalculate units"
+summary = "qalculate.command.units"
+examples = ["ncly qalculate units dinar", "ncly qalculate units dinar --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "term", required = false, summary = "qalculate.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object", required = ["names"], properties = { names = { type = "array", items = { type = "string" } }, title = { type = "string" } } } }
+
+[[commands]]
+path = "qalculate variables"
+summary = "qalculate.command.variables"
+examples = ["ncly qalculate variables planck", "ncly qalculate variables planck --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qalc"] }
+args = [
+  { name = "term", required = false, summary = "qalculate.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "object", required = ["names"], properties = { names = { type = "array", items = { type = "string" } }, title = { type = "string" } } } }

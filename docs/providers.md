@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all thirty external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all thirty-one external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `poppler` | external | `pdftotext` | none | none | Extract the text of PDF files, with its layout or the position of each word | Distilled; verified with `just distill verify` |
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |
+| `qalculate` | external | `qalc` | none | none | Calculate, convert units and number bases, solve equations, and look up functions, units, and constants | Distilled; verified with `just distill verify` |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `qrencode` | external | `qrencode` | none | none | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes | Distilled; verified with `just distill verify` |
 | `sqlite` | external | `sqlite3` | none | none | Query, change, export, import, copy, repair, and inspect SQLite databases and archives | Distilled; verified with `just distill verify` |

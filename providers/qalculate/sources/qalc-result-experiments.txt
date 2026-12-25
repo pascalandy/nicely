@@ -1,0 +1,79 @@
+qalc 5.13.1. Each pair shows the full mode, then the terse mode, for one expression.
+
+$ qalc '+u8' '-s' 'approximation exact' '1/3'
+out: 1 / 3 = 1/3
+
+$ qalc '+u8' '-t' '-s' 'approximation exact' '1/3'
+out: 0.3333333333
+
+$ qalc '+u8' '-s' 'approximation exact' 'sqrt(32)/3'
+out: sqrt(32) / 3 = (4/3) * sqrt(2)
+
+$ qalc '+u8' '-t' '-s' 'approximation exact' 'sqrt(32)/3'
+out: 1.333333333 * sqrt(2)
+
+$ qalc '+u8' 'sqrt(x)/2'
+out: sqrt(x) / 2 = sqrt(x) / 2
+
+$ qalc '+u8' '-t' 'sqrt(x)/2'
+out: 0.5 * sqrt(x)
+
+$ qalc '+u8' 'sqrt(32)/3'
+out: sqrt(32) / 3 = (4/3) * sqrt(2) = approx. 1.885618083
+
+$ qalc '+u8' '-t' 'sqrt(32)/3'
+out: 1.885618083
+
+$ qalc '+u8' 'rand()'
+out: rand() = approx. 0.6803646292
+
+$ qalc '+u8' '-t' 'rand()'
+out: 0.7972054432
+
+$ qalc '+u8' 'x^2=2'
+out: warning: Unknown variables (e.g. x, y, z) are by default assumed real. Assumptions can be changed using the "assume" command.
+out: (x^2) = 2
+out: x = sqrt(2) = approx. 1.414213562 or x = -sqrt(2) = approx. -1.414213562
+
+$ qalc '+u8' '-t' 'x^2=2'
+out: x = approx. 1.414213562 or x = approx. -1.414213562
+
+$ qalc '+u8' '-s' 'approximation approximate' 'x^2=2'
+out: warning: Unknown variables (e.g. x, y, z) are by default assumed real. Assumptions can be changed using the "assume" command.
+out: (x^2) = 2 =
+out: approx. x = approx. 1.414213562 or x = approx. -1.414213562
+
+$ qalc '+u8' '-t' '-s' 'approximation approximate' 'x^2=2'
+out: x = approx. 1.414213562 or x = approx. -1.414213562
+
+$ qalc '+u8' '--latex' '-s' 'approximation exact' '1/3'
+out: $\displaystyle \frac{1}{3} = \frac{1}{3}$
+
+$ qalc '+u8' '-t' '--latex' '-s' 'approximation exact' '1/3'
+out: $\displaystyle \num{0.3333333333}$
+
+## Failed commands of a script
+script holds:
+store 5
+$ qalc '+u8' '-f' 'script'
+out: Illegal name.
+
+script holds:
+swap
+$ qalc '+u8' '-f' 'script'
+out: The RPN stack is empty.
+
+script holds:
+rpn on
+5
+swap 1 9
+$ qalc '+u8' '-f' 'script'
+out: 5 = 5
+out: The RPN stack only contains one value.
+
+script holds:
+rpn on
+stack
+$ qalc '+u8' '-f' 'script'
+out: The RPN stack is empty.
+

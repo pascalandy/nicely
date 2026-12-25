@@ -1,0 +1,134 @@
+# Intake record for qalc 5.13.1, the command line program of Qalculate.
+# Facts come from qalc --help, its manual page, and isolated runs without a network.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the tool qalculate is the package libqalculate, which ships one executable, qalc. Install with sudo pacman -S libqalculate or brew install libqalculate. No account, key, or payment."
+source = "pacman -Ql libqalculate and docs/tool-graph/graph.toml"
+revision = "libqalculate 5.13.2-1"
+read = "the list of /usr/bin files and the install commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Version: qalc --version prints 5.13.1, although the Arch package is 5.13.2-1. The records use the version that the program prints, because the doctor and the live runner read it."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the --version run"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: without a flag that selects another result, qalc evaluates one expression. -p gives a number in four bases, --latex gives LaTeX, -f runs a file of commands, and each list flag gives another list. The command info, reached through -f, describes one name. The commands of a session that change a result also work in a file, so they are variants of run-script."
+source = "sources/qalc-manual.txt"
+revision = "5.13.1"
+read = "OPTIONS and COMMANDS"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: -b, -m, the BASE of -p, and the settings precision, approximation, angle unit, and input base."
+source = "sources/qalc-manual.txt"
+revision = "5.13.1"
+read = "OPTIONS and SETTINGS"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the other settings stay without a flag. A script reaches them with set, except the settings of the interactive session. -c, -u8, --defaults, -n, and the --no flags stay unexposed, because the client fixes the form of the output and always loads the definitions of the package. -l without a term lists saved definitions, which the client never loads."
+source = "sources/qalc-manual.txt"
+revision = "5.13.1"
+read = "OPTIONS and SETTINGS"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: -i and the commands clear, clear history, delete, help, history, keep, mode, quit, save definitions, and save mode only serve an interactive session or its saved state. plot opens a window through gnuplot. -e and exrates refresh the exchange rate files of the installation and give no result."
+source = "sources/qalc-manual.txt"
+revision = "5.13.1"
+read = "OPTIONS, COMMANDS, and the plot example"
+
+[[facts]]
+kind = "sourced"
+statement = "Unsafe functions: inside an expression, command() starts any program, export() writes a file without a question, and plot() starts gnuplot. A user function with the same name replaces each one, also behind a where replacement. The client defines those three before each run, and refuses an expression that names one."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the part Effects of functions"
+
+[[facts]]
+kind = "sourced"
+statement = "Saved state: qalc writes its settings, its history, and definitions from a file into the user folder. QALCULATE_USER_DIR selects that folder, and it also holds downloaded exchange rates. The client gives each run a private folder with a copy of those rate files only."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the parts Lists and User folder"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: with -f, qalc exits 0 after an error. An aborted calculation also exits 0. The client reads the messages of each run and never trusts exit 0."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the parts Script file and Time limit"
+
+[[facts]]
+kind = "sourced"
+statement = "Messages: errors and warnings go to stdout with the prefix error: or warning:. The terse mode hides both. A failed command prints a line without a prefix, such as Illegal base. So the client runs the full mode for messages and the terse mode for the result."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the parts Version and exits, and Script file"
+
+[[facts]]
+kind = "sourced"
+statement = "Guesses: qalc repairs a broken expression with only a warning, and reads an unknown word as a product of units without any message. So each answer holds the warnings and the expression as qalc read it."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the runs of (1+ and foobarx"
+
+[[facts]]
+kind = "sourced"
+statement = "Exchange rates: a conversion uses saved rates, and qalc tells their age once they are old. It asks to update them, and an empty stdin answers no."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the part Currency"
+
+[[facts]]
+kind = "sourced"
+statement = "Programming mode: -p reads the caret as exclusive or. It prints the binary, octal, decimal, and hexadecimal forms with an equals sign between them. A comparison prints true four times, so the client refuses a result that is no number."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the part Number bases"
+
+[[facts]]
+kind = "sourced"
+statement = "Script lines: delete with an unknown name prints one fixed line and changes nothing. The client puts it after each line of a script, so each answer belongs to its line."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "the run of cmd"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: no-machine-output applies, so the client parses text and answers RUNTIME on another shape. exit-lies applies as above. prompt applies to an empty expression and to old exchange rates, so the client refuses the first and gives an empty stdin to the second."
+source = "sources/qalc-experiments.txt"
+revision = "5.13.1"
+read = "all runs"
+
+[[facts]]
+kind = "inference"
+statement = "No older release was tested, so the client asks for 5.13.1 or newer."
+
+[[facts]]
+kind = "sourced"
+statement = "Hidden rounding: with an exact approximation, the terse mode prints 0.3333333333 for 1/3, while the full mode prints 1/3. A random function gives each run another value. So the client uses the full mode for the result whenever the two modes differ."
+source = "sources/qalc-result-experiments.txt"
+revision = "5.13.1"
+read = "all runs"
+
+[[experiments]]
+command = "qalc +u8 -t 'command(\"touch\"; \"made.txt\")'"
+result = "exit 0, and the file made.txt exists"
+
+[[experiments]]
+command = "qalc +u8 -f bad"
+result = "exit 0 with a line that starts with error:"
+
+[[experiments]]
+command = "qalc +u8 -m 200 'sum(x;1;1e9)'"
+result = "exit 0 with the single line aborted"
+
+[[experiments]]
+command = "qalc +u8 '(1+'"
+result = "exit 0 with the result 1 and a warning about an ignored operator"

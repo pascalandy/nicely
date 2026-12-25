@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "393aff6a6ed4b820515b317ce129879cbd8e21616ebdc647355de5a7a3635fe0"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["calculate", "latex", "bases", "run-script", "search", "list-functions", "list-units", "list-variables", "list-prefixes", "info"]

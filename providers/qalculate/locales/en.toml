@@ -1,0 +1,245 @@
+# English catalog for ncly qalculate.
+
+["qalculate.summary"]
+description = "One-line summary of the qalculate provider"
+other = "Calculate, convert units and number bases, solve equations, and look up functions, units, and constants"
+
+["qalculate.command.bases"]
+description = "Summary of qalculate bases"
+other = "Show a number in binary, octal, decimal, and hexadecimal"
+
+["qalculate.command.calculate"]
+description = "Summary of qalculate calculate"
+other = "Evaluate an expression, convert units, or solve an equation"
+
+["qalculate.command.functions"]
+description = "Summary of qalculate functions"
+other = "List the functions, or those that match a term"
+
+["qalculate.command.info"]
+description = "Summary of qalculate info"
+other = "Describe a function, unit, variable, or prefix"
+
+["qalculate.command.latex"]
+description = "Summary of qalculate latex"
+other = "Show the result of an expression as LaTeX"
+
+["qalculate.command.prefixes"]
+description = "Summary of qalculate prefixes"
+other = "List the unit prefixes, or those that match a term"
+
+["qalculate.command.run"]
+description = "Summary of qalculate run"
+other = "Evaluate a file of expressions and commands in one session"
+
+["qalculate.command.search"]
+description = "Summary of qalculate search"
+other = "Find functions, units, variables, and prefixes by a term"
+
+["qalculate.command.units"]
+description = "Summary of qalculate units"
+other = "List the units, or those that match a term"
+
+["qalculate.command.variables"]
+description = "Summary of qalculate variables"
+other = "List the variables and constants, or those that match a term"
+
+["qalculate.arg.expression"]
+description = "Summary of the expression argument"
+other = "Expression to evaluate, such as '5 ft to cm'"
+
+["qalculate.arg.script"]
+description = "Summary of the script argument"
+other = "Path of the local text file with one expression or command per line"
+
+["qalculate.arg.term"]
+description = "Summary of the term argument"
+other = "Text to look for in names and titles"
+
+["qalculate.arg.name"]
+description = "Summary of the name argument"
+other = "Exact name, such as sin, meter, or pi"
+
+["qalculate.flag.base"]
+description = "Summary of --base"
+other = "Base of the result, from 2 to 36"
+
+["qalculate.flag.input_base"]
+description = "Summary of --input-base"
+other = "Base of the numbers in the expression, from 2 to 36"
+
+["qalculate.flag.precision"]
+description = "Summary of --precision"
+other = "Number of significant digits, from 1 to 10000. The default is 10"
+
+["qalculate.flag.approximation"]
+description = "Summary of --approximation"
+other = "Whether the result can be approximate"
+
+["qalculate.flag.angle"]
+description = "Summary of --angle"
+other = "Unit of an angle without a unit"
+
+["qalculate.flag.time_limit"]
+description = "Summary of --time-limit"
+other = "Time for one expression, from 1 to 600000 milliseconds"
+
+["qalculate.text.bases"]
+description = "One number in four bases"
+other = "Binary: {{.Binary}}\nOctal: {{.Octal}}\nDecimal: {{.Decimal}}\nHexadecimal: {{.Hexadecimal}}"
+
+["qalculate.text.nothing"]
+description = "Shown when a list is empty"
+other = "Nothing matches."
+
+["qalculate.error.invalid_expression"]
+description = "Error: invalid expression"
+other = "qalc cannot evaluate {{.Subject}}: {{.Detail}}."
+
+["qalculate.error.invalid_expression_line"]
+description = "Error in a script line: invalid expression"
+other = "Line {{.Line}}: qalc cannot evaluate {{.Subject}}: {{.Detail}}."
+
+["qalculate.hint.invalid_expression"]
+description = "Hint: invalid expression"
+other = "Correct the expression. Run ncly qalculate info with the name of a function to see its arguments."
+
+["qalculate.error.function_refused"]
+description = "Error: function refused"
+other = "The function {{.Subject}} is refused, because it starts a program or writes a file."
+
+["qalculate.error.function_refused_line"]
+description = "Error in a script line: function refused"
+other = "Line {{.Line}}: the function {{.Subject}} is refused, because it starts a program or writes a file."
+
+["qalculate.hint.function_refused"]
+description = "Hint: function refused"
+other = "Remove that name from the expression, also from its text and comments."
+
+["qalculate.error.command_refused"]
+description = "Error: command refused"
+other = "The command {{.Subject}} is refused in a script."
+
+["qalculate.error.command_refused_line"]
+description = "Error in a script line: command refused"
+other = "Line {{.Line}}: the command {{.Subject}} is refused in a script."
+
+["qalculate.hint.command_refused"]
+description = "Hint: command refused"
+other = "Remove the line. Such a command only serves an interactive session or its saved state."
+
+["qalculate.error.not_a_number"]
+description = "Error: not a number"
+other = "The result of {{.Subject}} is not one plain number."
+
+["qalculate.hint.not_a_number"]
+description = "Hint: not a number"
+other = "Pass an expression without a unit, an unknown, or a comparison."
+
+["qalculate.error.name_not_found"]
+description = "Error: name not found"
+other = "No function, unit, variable, or prefix is named {{.Subject}}."
+
+["qalculate.hint.name_not_found"]
+description = "Hint: name not found"
+other = "Find the exact name with ncly qalculate search."
+
+["qalculate.error.file_not_found"]
+description = "Error: file not found"
+other = "File not found: {{.Subject}}."
+
+["qalculate.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Check the path and pass an existing file."
+
+["qalculate.error.permission_denied"]
+description = "Error: permission denied"
+other = "Permission denied for {{.Subject}}."
+
+["qalculate.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Check the permissions of the file and its folder."
+
+["qalculate.error.invalid_text"]
+description = "Error: invalid text"
+other = "{{.Subject}} is not UTF-8 text."
+
+["qalculate.hint.invalid_text"]
+description = "Hint: invalid text"
+other = "Convert the file to UTF-8 text first."
+
+["qalculate.error.time_limit"]
+description = "Error: time limit"
+other = "qalc did not finish {{.Subject}} within the time limit."
+
+["qalculate.hint.time_limit"]
+description = "Hint: time limit"
+other = "Simplify the expression, or raise --time-limit."
+
+["qalculate.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["qalculate.error.runtime"]
+description = "Error: runtime"
+other = "qalc failed to complete the operation."
+
+["qalculate.hint.runtime"]
+description = "Hint: runtime"
+other = "Run ncly doctor qalculate, then check the free disk space of the temporary folder."
+
+["qalculate.hint.expression"]
+description = "Hint for an invalid expression"
+other = "Pass one expression on one line, such as '5 ft to cm'."
+
+["qalculate.hint.base"]
+description = "Hint for an invalid base"
+other = "Pass a whole number from 2 to 36."
+
+["qalculate.hint.precision"]
+description = "Hint for an invalid precision"
+other = "Pass a whole number from 1 to 10000."
+
+["qalculate.hint.approximation"]
+description = "Hint for an invalid approximation"
+other = "Use auto, exact, or approximate."
+
+["qalculate.hint.angle"]
+description = "Hint for an invalid angle"
+other = "Use radians, degrees, or gradians."
+
+["qalculate.hint.time_range"]
+description = "Hint for an invalid time range"
+other = "Pass a whole number of milliseconds from 1 to 600000."
+
+["qalculate.hint.term"]
+description = "Hint for an invalid term"
+other = "Pass a word that does not start with a hyphen."
+
+["qalculate.hint.name"]
+description = "Hint for an invalid name"
+other = "Pass one name that does not start with a hyphen."
+
+["qalculate.hint.script"]
+description = "Hint for an invalid script"
+other = "Pass a regular text file of at most 1 MB with 1 to 1000 lines to evaluate."
+
+["qalculate.warning.notice"]
+description = "Warning of qalc about one expression"
+other = "qalc warns: {{.Detail}}"
+
+["qalculate.warning.notice_line"]
+description = "Warning of qalc about a script line"
+other = "Line {{.Line}}: qalc warns: {{.Detail}}"
+
+["qalculate.hint.notice"]
+description = "Hint for a warning of qalc"
+other = "Compare the reading in the answer with the expression that you meant."
+
+["qalculate.warning.old_rates"]
+description = "Warning about old exchange rates"
+other = "The exchange rates are {{.Days}} days old."
+
+["qalculate.hint.old_rates"]
+description = "Hint for old exchange rates"
+other = "Run qalc -e to download new rates, then repeat the command."

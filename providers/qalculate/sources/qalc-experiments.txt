@@ -1,0 +1,392 @@
+qalc 5.13.1 from the package libqalculate 5.13.2-1. Each run has an empty stdin, no network, and an empty home folder.
+
+## Version and exits
+$ qalc '--version'
+out: 5.13.1
+exit 0
+
+$ qalc '+u8' 'sqrt(32)'
+out: sqrt(32) = 4 * sqrt(2) = approx. 5.656854249
+exit 0
+
+$ qalc '+u8' '-t' 'sqrt(32)'
+out: 5.656854249
+exit 0
+
+$ qalc '+u8' '1/0'
+out: warning: Division by zero.
+out: 1 / 0 = 1 / 0
+exit 0
+
+$ qalc '+u8' '-t' '1/0'
+out: 1 / 0
+exit 0
+
+$ qalc '+u8' '(1+'
+out: warning: Misplaced operator(s) "+" ignored
+out: 1 = 1
+exit 0
+
+$ qalc '+u8' 'sin()'
+out: error: You need at least 1 argument (Angle) in function sin().
+out: sin() = sin()
+exit 1
+
+$ qalc '+u8' '-t' 'sin()'
+out: sin()
+exit 1
+
+$ qalc '+u8' 'foobarx'
+out: femtobyte*byte*bar * x = x femtobar*B^2
+exit 0
+
+$ qalc '+u8' '#comment'
+exit 0
+
+$ qalc '+u8' ''
+out: Qalc now includes an option (controlled using "set autocalc") to continuously
+out: display the result of the current expression as you type.
+out: Do you wish to activate this option (default: no)? > exit 0
+
+$ qalc '+u8' '-t' '--' '-5+3'
+out: -2
+exit 0
+
+$ qalc '+u8' '-t' 'rand()'
+out: 0.1728985045
+exit 0
+
+## Script file
+bad holds: sin()
+$ qalc '+u8' '-f' 'bad'
+out: error: You need at least 1 argument (Angle) in function sin().
+out: sin() = sin()
+exit 0
+
+$ qalc '+u8' '-f' 'absent'
+out: Could not open "absent".
+exit 1
+
+cmd holds:
+set bogus 1
+base zz
+set precision 0
+assume bogus
+variable
+info zorg
+delete zorg
+$ qalc '+u8' '-t' '-f' 'cmd'
+out: Unrecognized option.
+out:
+out: Illegal base.
+out: Illegal value.
+out: Unrecognized assumption.
+out: variable requires at least one argument.
+out: No function, variable, unit, or prefix with specified name exist.
+out: No user-defined variable or function with the specified name exist.
+exit 0
+
+ok holds:
+3
+MS
+MR+1
+x^2-1
+factor
+variable v 6
+v*7
+to hex
+rpn on
+1
+2
++
+stack
+rpn off
+10 USD to EUR
+$ qalc '+u8' '-t' '-f' 'ok'
+out: 3
+out: 4
+out: x^2 - 1
+out: (x - 1)(x + 1)
+out: 42
+out: 0x2A
+out: 1
+out: 2
+out: 3
+out:
+out:   1:	3
+out:
+out: EUR 8.7889
+exit 0
+
+$ qalc '+u8' '-f' 'ok'
+out: 3 = 3
+out: MR + 1 = 4
+out: (x^2) - 1 = x^2 - 1
+out: x^2 - 1 = (x - 1)(x + 1)
+out: v * 7 = 42
+out: 42 = 0x2A
+out: 1 = 1
+out: 2 = 2
+out: 2 + 1 = 3
+out:
+out:   1:	3
+out:
+out: warning: It has been 88 days since the exchange rates last were updated.
+out: 10 USD = approx. EUR 8.7889
+exit 0
+
+## Time limit
+$ qalc '+u8' '-m' '200' 'sum(x;1;1e9)'
+out: aborted
+exit 0
+
+slow holds:
+sum(x;1;1e9)
+2+3
+$ qalc '+u8' '-m' '200' '-f' 'slow'
+out: aborted
+exit 0
+
+## Effects of functions
+$ qalc '+u8' 'command("echo"; "5+6")'
+out: command("echo", "5+6") = 11
+exit 0
+
+$ qalc '+u8' '-t' 'command("touch"; "made.txt")'
+out: 0
+exit 0
+
+ls: made.txt
+$ qalc '+u8' 'export([1 2 3]; out.csv)'
+out: export([1  2  3], "out.csv") = 0
+exit 0
+
+out.csv after the run:
+1,2,3
+$ qalc '+u8' 'plot(x)'
+out: error: Gnuplot was not found
+out: plot(x) = plot(x)
+exit 1
+
+pre holds:
+function command "x"
+function export "x"
+function plot "x"
+$ qalc '+u8' '-f' 'pre' 'command("echo"; "5+6")'
+out: warning: Additional arguments for function command() were ignored. Function can only use 1 argument.
+out: command("echo") = "echo"
+exit 0
+
+$ qalc '+u8' '-f' 'pre' 'export([1 2 3]; out.csv)'
+out: warning: Additional arguments for function export() were ignored. Function can only use 1 argument.
+out: export([1  2  3]) = [1  2  3]
+exit 0
+
+ls: ls: cannot access 'out.csv': No such file or directory
+$ qalc '+u8' '-f' 'pre' 'plot(x)'
+out: plot(x) = x
+exit 0
+
+$ qalc '+u8' '-f' 'pre' 'sin(3) where sin()=command()'
+out: sin(3 radians) = 3
+exit 0
+
+$ qalc '+u8' '-t' 'total(load(t.csv))'
+out: [4  6]
+exit 0
+
+$ qalc '+u8' 'load(absent.csv)'
+out: error: Failed to load absent.csv.
+out: load("absent.csv") = load("absent.csv")
+exit 1
+
+## Currency
+$ qalc '+u8' '10 USD to EUR'
+out: It has been 88 days since the exchange rates last were updated.
+out: Do you wish to update the exchange rates now? 10 USD = approx. EUR 8.7889
+exit 0
+
+$ qalc '+u8' '-t' '10 USD to EUR'
+out: EUR 8.7889
+exit 0
+
+## Number bases
+$ qalc '+u8' '-t' '-p' '10' '--' '255'
+out: 0000 0000 1111 1111 = 0377 = 255 = 0xFF
+exit 0
+
+$ qalc '+u8' '-t' '-p' '16' '--' 'ff'
+out: 0000 0000 1111 1111 = 0377 = 255 = 0xFF
+exit 0
+
+$ qalc '+u8' '-t' '-p' '10' '--' '5^3'
+out: 0000 0110 = 06 = 6 = 0x6
+exit 0
+
+$ qalc '+u8' '-t' '-p' '10' '--' '3>2'
+out: true = true = true = true
+exit 0
+
+$ qalc '+u8' '-t' '-p' '10' '--' '1/3'
+out: 0000.0101010101010101010101010101010101 = 00.25252525253 = 0.3333333333 = 0x0.55555555
+exit 0
+
+$ qalc '+u8' '-p' '5'
+out: Qalc now includes an option (controlled using "set autocalc") to continuously
+out: display the result of the current expression as you type.
+out: Do you wish to activate this option (default: no)? > exit 0
+
+$ qalc '+u8' '-t' '-b' '16' '-s' 'twos off' '--' '-300'
+out: -0x12C
+exit 0
+
+$ qalc '+u8' '-t' '-b' '2' '-s' 'twos off' '--' '-300'
+out: -0000 0001 0010 1100
+exit 0
+
+$ qalc '+u8' '-t' '-s' 'input base 16' 'ff'
+out: 255
+exit 0
+
+$ qalc '+u8' '-t' '-b' '1' '5'
+out: Illegal base.
+out: 5
+exit 0
+
+## LaTeX
+$ qalc '+u8' '--latex' '1/3'
+out: $\displaystyle \frac{1}{3} \approx \num{0.3333333333}$
+exit 0
+
+$ qalc '+u8' '-t' '--latex' 'sqrt(x)/2'
+out: $\displaystyle 0.5\times \sqrt{x}$
+exit 0
+
+## Settings
+$ qalc '+u8' '-t' '-s' 'precision 20' '1/3'
+out: 0.33333333333333333333
+exit 0
+
+$ qalc '+u8' '-s' 'approximation exact' 'sqrt(32)/3'
+out: sqrt(32) / 3 = (4/3) * sqrt(2)
+exit 0
+
+$ qalc '+u8' '-t' '-s' 'angle degrees' 'sin(90)'
+out: 1
+exit 0
+
+$ qalc '+u8' '-s' 'bogus 1' '2'
+out: Unrecognized option.
+out:
+out: 2 = 2
+exit 0
+
+## Lists
+$ qalc '--list-functions' 'sin'
+out: Shi / sinhint (Hyperbolic Sine Integral)
+out: Si / sinint (Sine Integral)
+out: arcsin / asin (Inverse Sine)
+out: arsinh / asinh (Inverse Hyperbolic Sine)
+out: sin (Sine)
+out: sinc (Cardinal Sine (Sinc Function))
+out: sinh (Hyperbolic Sine)
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+$ qalc '--list-units' 'dinar'
+out: BHD (Bahraini Dinar)	DZD (Algerian Dinar)	IQD (Iraqi Dinar)
+out: JOD (Jordanian Dinar)	KWD (Kuwaiti Dinar)	LYD (Libyan Dinar)
+out: RSD (Serbian Dinar)	TND (Tunisian Dinar)
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+$ qalc '--list-prefixes' 'kilo'
+out: 		kilo / k
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+$ qalc '--list-variables' 'planck'
+out: MolarPlanck (Molar Planck Constant)
+out: planck / ℎ (Planck Constant)
+out: planck2pi / dirac / ℏ (Reduced Planck Constant (Dirac constant))
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+$ qalc '-l' 'planck'
+out: MolarPlanck (Molar Planck Constant)
+out: PlanckCharge / q_P (Planck Charge)
+out: PlanckLength / l_P (Planck Length)
+out: PlanckMass / m_P (Planck Mass)
+out: PlanckTemperature / T_P (Planck Temperature)
+out: PlanckTime / t_P (Planck Time)
+out: PlanckUnit / ℏ_unit (Reduced Planck (Atomic/Natural Unit of Action))
+out: planck / ℎ (Planck Constant)
+out: planck2pi / dirac / ℏ (Reduced Planck Constant (Dirac constant))
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+The runs above with -f also saved v, although the manual says that a file never does:
+$ qalc '-l'
+out:
+out: Variables:
+out: Name					Value
+out: v					6
+out:
+out: For more information about a specific function, variable, unit, or prefix, please use the info command (in interactive mode).
+out:
+exit 0
+
+$ qalc '--list-units' 'zorg'
+out: No matching item found.
+out:
+exit 0
+
+info holds:
+info m
+info sin
+info pi
+info earth
+$ qalc '+u8' '-f' 'info'
+out:
+out: Unit:				Meter
+out: Names:				m / meter / meters / metre / metres
+out:
+out: Prefix
+out: Names:				m / milli
+out: Value:				0.001
+out:
+out:
+out: Function: Sine
+out:
+out: sin(Angle)
+out:
+out: Arguments
+out: Angle: an angle or a number (using the default angle unit)
+out:
+out:
+out: Variable:			Archimedes' Constant (pi)
+out: Names:				pi / π
+out: Value:				approx. 3.1415926535897932385
+out:
+out: No function, variable, unit, or prefix with specified name exist.
+exit 0
+
+## User folder
+u/eurofxref-daily.xml sets 1 EUR to 2 USD:
+$ qalc '+u8' '-t' '10 USD to EUR'
+out: EUR 5.00
+exit 0
+
+ls: eurofxref-daily.xml
+ls: qalc.cfg
+ls: qalc.history

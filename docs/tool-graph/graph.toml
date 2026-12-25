@@ -1481,9 +1481,12 @@ notes = [
 
 [tool.qalculate]
 kind = "cli"
+executable = "qalc"
 collections = ["calc"]
 evidence = "brew 1,763 (formula `libqalculate`); list"
-status = "candidate"
+status = "distilled"
+provider = "qalculate"
+access = "open"
 
 [tool.qalculate.install.macos]
 with = "brew"
