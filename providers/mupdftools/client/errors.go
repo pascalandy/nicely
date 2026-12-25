@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -75,21 +76,27 @@ var diagnostics = []struct {
 	{"cannot find page", CodeObjectNotFound},                          // E-OBJECT
 	{"no objects found", CodeInputInvalid},                            // E-DAMAGED
 	{repairNote, CodeDamaged},                                         // E-BROKEN-DATA, after exit 0
-	{"ignoring zlib error", CodeInputInvalid},                         // E-BROKEN-DATA, after exit 0
-	{"padding truncated image", CodeInputInvalid},                     // E-BROKEN-DATA, after exit 0
-	{"cannot decode image on page", CodeInputInvalid},                 // E-BROKEN-DATA, after exit 0
-	{"in png image", CodeInputInvalid},                                // E-BROKEN-DATA
-	{"not a png image", CodeInputInvalid},                             // E-BROKEN-DATA
-	{"jpeg error:", CodeInputInvalid},                                 // E-BROKEN-DATA
-	{"cannot find end of central directory", CodeInputInvalid},        // E-BROKEN-DATA
-	{"cannot find document handler", CodeInputInvalid},                // E-DAMAGED
-	{"cmark autoheaderid extension not found", CodeInputInvalid},      // E-MARKDOWN
+	{"premature end", CodeInputInvalid},                               // E-BROKEN-DATA, this row and the next ones after exit 0 too
+	{"possibly truncated", CodeInputInvalid},                          // E-BROKEN-DATA
+	{"treating as end of file", CodeInputInvalid},                     // E-BROKEN-DATA
+	{"ignoring zlib error", CodeInputInvalid},                         // E-BROKEN-DATA
+	{"ignoring compression error", CodeInputInvalid},                  // E-BROKEN-DATA
+	{"padding truncated image", CodeInputInvalid},                     // E-BROKEN-DATA
+	{"cannot decode image on page", CodeInputInvalid},                 // E-BROKEN-DATA
+	{"cannot decode jbig2", CodeInputInvalid},                         // E-BROKEN-DATA
+	{"corrupt object stream", CodeInputInvalid},                       // E-BROKEN-DATA
+	{"error during interpretation", CodeInputInvalid},                 // E-BROKEN-DATA
+	{"ignoring rest of page", CodeInputInvalid},                       // E-BROKEN-DATA
 	{"cannot draw '", CodeInputInvalid},                               // E-DAMAGED
 	{"No such file or directory", CodeInputInvalid},                   // E-CREATE, a file that a page names
 }
 
 // repairNote is the line of mutool when it rebuilds the object list of a cut or damaged PDF.
 const repairNote = "warning: repairing PDF document"
+
+// inputErrors holds the classes of MuPDF errors that blame the data of a file. After a failed run, such a line
+// names a damaged or unknown input. System and argument errors stay unmapped. Source: E-CLASSES.
+var inputErrors = regexp.MustCompile(`(?m)^(format|syntax|library|limit|unsupported) error: `)
 
 // diagnose returns the typed error of the first pattern in the text of a run, or nil.
 // Only a session that repairs accepts a damaged PDF.

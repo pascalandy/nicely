@@ -79,6 +79,9 @@ func (s session) judge(input string, ended wrap.Ended) error {
 	if err := s.diagnose(input, string(ended.Stderr)); err != nil {
 		return err
 	}
+	if ended.Exit != 0 && inputErrors.Match(ended.Stderr) {
+		return &Error{CodeInputInvalid, input}
+	}
 	if ended.Exit != 0 {
 		return &RuntimeError{fmt.Errorf("mutool exited with %d", ended.Exit)}
 	}
@@ -147,6 +150,9 @@ func (s session) readPDF(path string) (Document, error) {
 func (s session) readDocument(path string) (Document, error) {
 	if err := checkFile(path); err != nil {
 		return Document{}, err
+	}
+	if !intactJPEG(path) {
+		return Document{}, &Error{CodeInputInvalid, path}
 	}
 	d, err := s.probe(path)
 	if err == nil && d.Locked {

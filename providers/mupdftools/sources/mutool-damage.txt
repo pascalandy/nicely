@@ -64,3 +64,111 @@ exit 0
 $ mutool clean two.pdf /tmp/n.out
 err: warning: skipping invalid page range
 exit 0
+
+## E-BROKEN-DATA, more damaged images. convert copies a cut JPEG without a word, and a later draw finds it
+$ mutool draw -q -F png -o /tmp/x.png cut.jpg 1
+err: warning: premature end of file in jpeg
+exit 0
+
+$ mutool convert -F pdf -o /tmp/x.pdf cut.jpg
+exit 0
+
+$ mutool draw -a -s 5 -r 10 /tmp/x.pdf
+err:  b16d0accf9f6908cc32ab76a7601e40a
+err: page /tmp/x.pdf 1warning: premature end of file in jpeg
+exit 0
+
+$ mutool convert -F pdf -o /tmp/y.pdf cut.jp2
+exit 0
+
+$ mutool draw -a -s 5 -r 10 /tmp/y.pdf
+err:  89bbacb2a567f4d5cd6ddfaec1c1ebb0
+err: library error: Failed to decode JPX image
+err: page /tmp/y.pdf 1warning: openjpeg error: Tile part length size inconsistent with stream length
+err: warning: Ignoring error during interpretation
+err: warning: openjpeg error: Failed to decode the codestream in the JP2 file
+exit 1
+
+## E-CLASSES: the class of an error stands first on its line
+$ mutool convert -F pdf -o /tmp/x.pdf bits.png
+err: library error: zlib error: invalid code lengths set
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool convert -F pdf -o /tmp/x.pdf head.png
+err: format error: unknown image file format
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool convert -F pdf -o /tmp/x.pdf cut.gif
+err: format error: premature end in data subblock in gif image
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool draw -q -o /tmp/x.png none.pdf
+err: cannot draw 'none.pdf'
+err: system error: cannot open none.pdf: No such file or directory
+exit 1
+
+## E-MESSAGES: other lines of libmupdf 1.28.7 about data that it skips or fills, from strings
+Ignoring error during interpretation
+cannot decode image on page, leaving it blank
+cannot decode jbig2 globals
+cannot decode jbig2 image
+corrupt object stream %d
+corrupt object stream (%d 0 R)
+ignoring compression error %d
+ignoring zlib error: %s
+missing IEND chunk in png image; possibly truncated
+missing pixel data in png image; possibly truncated
+premature end in aes filter
+premature end in application extension in gif image
+premature end in bitmap data in bmp image
+premature end in compressed table based image data in gif image
+premature end in data
+premature end in data subblock in gif image
+premature end in data subblocks in gif image
+premature end in extension label in gif image
+premature end in file header in bmp image
+premature end in global color table in gif image
+premature end in graphic control extension in gif image
+premature end in header in gif image
+premature end in image descriptor in gif image
+premature end in info header in bmp image
+premature end in jpeg image embedded in bmp image
+premature end in local color table in gif image
+premature end in logical screen descriptor in gif image
+premature end in lzw decode
+premature end in mask header in bmp image
+premature end in mobi palmdoc data
+premature end in mobi uncompressed text data
+premature end in plain text extension in gif image
+premature end in png image embedded in bmp image
+premature end in table based image data in gif image
+premature end of block indicator in gif image
+premature end of compressed data for compressed archive entry
+premature end of data in compressed archive entry
+premature end of data in decoded strip
+premature end of data in flate filter
+premature end of data in jpeg
+premature end of data in png image
+premature end of data in run length decode
+premature end of data in stored zip archive entry
+premature end of data in tar long name entry name
+premature end of data in tar record
+premature end of data in zip entry name
+premature end of data in zip unicode file name
+premature end of file in int16
+premature end of file in int24
+premature end of file in int32
+premature end of file in int64
+premature end of file in jpeg
+premature end of padding in absolute code in bmp image
+premature end of pixel data in absolute code in bmp image
+premature end of pixel data in encoded code in bmp image
+premature end of signature certificate data
+read error; treating as end of file
+too many syntax errors; ignoring rest of page
