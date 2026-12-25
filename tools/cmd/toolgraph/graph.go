@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io/fs"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -19,6 +20,9 @@ var (
 	accesses  = []string{"open", "account", "paid"} // a tool may leave its access out, and a count names it unknown
 	platforms = []string{"macos", "linux"}
 )
+
+// executableName is the name of a program as a PATH search takes it.
+var executableName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._+-]*$`)
 
 // graph is the tool graph: its collections and its tools, in the order of the file.
 type graph struct {
@@ -43,9 +47,10 @@ type tool struct {
 	Collections []string           `toml:"collections"`
 	Evidence    string             `toml:"evidence"`
 	Status      string             `toml:"status"`
-	Provider    string             `toml:"provider"` // the provider of a distilled tool
-	Access      string             `toml:"access"`   // empty while nobody verified what the tool asks of its user
-	Install     map[string]install `toml:"install"`  // by platform
+	Provider    string             `toml:"provider"`   // the provider of a distilled tool
+	Executable  string             `toml:"executable"` // empty when the program has the name of the tool
+	Access      string             `toml:"access"`     // empty while nobody verified what the tool asks of its user
+	Install     map[string]install `toml:"install"`    // by platform
 }
 
 // install says how a tool gets onto a machine of one platform.
@@ -130,6 +135,9 @@ func loadGraph(fsys fs.FS) (graph, []string, error) {
 		if meta.IsDefined("tool", t.name, "install") && len(t.Install) == 0 {
 			problem("the tool %q has an install that holds no platform. Write [tool.%s.install.macos] or [tool.%s.install.linux]", t.name, t.name, t.name)
 		}
+		if meta.IsDefined("tool", t.name, "executable") && t.Executable == "" {
+			problem("the tool %q has an empty executable. Name the program, or leave the key out", t.name)
+		}
 		problems = append(problems, g.toolProblems(t)...)
 	}
 	return g, problems, nil
@@ -153,6 +161,15 @@ func (g graph) toolProblems(t tool) []string {
 	oneOf("status", t.Status, statuses)
 	if t.Access != "" {
 		oneOf("access", t.Access, accesses)
+	}
+	switch {
+	case t.Executable == "":
+	case t.Kind != "cli":
+		problem("names the executable %q, and its kind is not cli", t.Executable)
+	case t.Executable == t.name:
+		problem("names the executable %q, which is its own name. Leave the key out", t.Executable)
+	case !executableName.MatchString(t.Executable):
+		problem("has the executable %q, which must be one name without a path or arguments", t.Executable)
 	}
 	if t.Evidence == "" {
 		problem("lacks the required key %q", "evidence")

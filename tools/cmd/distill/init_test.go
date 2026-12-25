@@ -41,10 +41,12 @@ kind="cli"
 provider="qpdf"
 [tool.imagemagick]
 kind="cli"
+executable="magick"
 [tool.curl]
 kind="cli"
 [tool.ripgrep-all]
 kind="cli"
+executable="rga"
 `)
 	putInit(t, filepath.Join(repo, "providers/qpdf/manifest.toml"), "[[commands]]\npath='qpdf'\n")
 	source := "inspect\nlocal\n"

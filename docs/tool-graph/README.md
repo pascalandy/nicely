@@ -71,6 +71,7 @@ It passes the test "I have a ___ and I want to ...".
 | Key of a tool | Value |
 |---|---|
 | `kind` | `cli`, `api`, or `os` |
+| `executable` | Optional, for a `cli` only. The name of the program, when it differs from the name of the tool, such as `magick` for `imagemagick`. `just distill start` reads it, so write it before the start |
 | `collections` | The IDs of the collections that the tool serves, the main one first |
 | `evidence` | Why the tool is here, in the marks below |
 | `status` | `candidate` while no provider distills the tool, then `distilled` |

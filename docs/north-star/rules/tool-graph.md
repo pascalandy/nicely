@@ -6,7 +6,7 @@ This part of the [core rule index](README.md) holds the rules of the [tool graph
 |---|---|---|---|
 | T01 | The graph file parses, and holds no unknown key and no collection or tool twice | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
 | T02 | A collection holds its required keys, and no two collections name one issue | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
-| T03 | A tool has a kind of `cli`, `api`, or `os`, its evidence, and a status of `candidate` or `distilled`. Its access, when it has one, is `open`, `account`, or `paid` | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
+| T03 | A tool has a kind of `cli`, `api`, or `os`, its evidence, and a status of `candidate` or `distilled`. Its access, when it has one, is `open`, `account`, or `paid`. Only a `cli` can have an `executable`, one name that differs from the name of the tool | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
 | T04 | A tool names at least one collection, and each entry of `collections` names a collection of the graph | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
 | T05 | A distilled tool names its provider, and a candidate names none | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
 | T06 | An install is for `macos` or `linux` and holds a command. Its `with` names a tool, and no chain of `with` loops | [D079][d079] | [Graph check][graph], [graph test][graph-test] |

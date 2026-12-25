@@ -91,22 +91,6 @@ func resolveTool(repo, request string) (inventory.Identity, bool, error) {
 		if exe == "" {
 			exe = name
 		}
-		switch name {
-		case "imagemagick":
-			exe = "magick"
-		case "ripgrep-all":
-			exe = "rga"
-		case "ripgrep":
-			exe = "rg"
-		case "ghostscript":
-			exe = "gs"
-		case "libheif":
-			exe = "heif-dec"
-		case "librsvg":
-			exe = "rsvg-convert"
-		case "zbar":
-			exe = "zbarimg"
-		}
 		public := name
 		if t.Provider != "" {
 			public = t.Provider

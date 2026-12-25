@@ -206,6 +206,7 @@ notes = [
 
 [tool.imagemagick]
 kind = "cli"
+executable = "magick"
 collections = ["image"]
 evidence = "brew 770,557 (#15)"
 status = "candidate"
@@ -259,6 +260,7 @@ command = "brew install exiftool"
 
 [tool.libheif]
 kind = "cli"
+executable = "heif-dec"
 collections = ["image"]
 evidence = "brew 91,491 (#212); HEIC is 17.3% of sources in one 320,000-request report"
 status = "distilled"
@@ -431,6 +433,7 @@ command = "sudo pacman -S resvg"
 
 [tool.librsvg]
 kind = "cli"
+executable = "rsvg-convert"
 collections = ["image"]
 evidence = "brew 204,167 (#99)"
 status = "distilled"
@@ -507,6 +510,7 @@ command = "sudo pacman -S qrencode"
 
 [tool.zbar]
 kind = "cli"
+executable = "zbarimg"
 collections = ["image"]
 evidence = "brew 24,934 (#568); raycast 20,070 (QR Code Scanner)"
 status = "distilled"
@@ -646,6 +650,7 @@ command = "sudo pacman -S qpdf"
 
 [tool.ghostscript]
 kind = "cli"
+executable = "gs"
 collections = ["pdf"]
 evidence = "brew 180,708 (#111); menu: compress is the third iLovePDF tool"
 status = "distilled"
@@ -1549,6 +1554,7 @@ command = "sudo pacman -S fd"
 
 [tool.ripgrep-all]
 kind = "cli"
+executable = "rga"
 collections = ["file"]
 evidence = "brew 3,786"
 status = "candidate"
