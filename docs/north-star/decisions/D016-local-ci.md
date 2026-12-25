@@ -8,13 +8,14 @@ Decided 2026-10-05. Changed 2026-10-29 by [#373](https://github.com/pascalandy/n
 
 GitHub runs no check again for a commit that an earlier run proved in the needed tier:
 
-- A push to `main` needs the full tier. The fast-forward merge keeps the SHA of the pull request, so its full run covers that commit
-- An edit of the text or of a label of a pull request needs any tier, on the same base. With `epic-close`, it needs the full tier
-- A new commit, a new base, or a change of the `epic-close` label always runs the checks
+- A push to `main` needs the full tier, on the base `main`. The fast-forward merge keeps the SHA of the pull request, so its full run covers that commit
+- An edit of the text or of a label of a pull request needs any tier, on the same base branch. With `epic-close`, it needs the full tier
+- Every other event runs the checks, such as a new commit, a new base, or a change of the `epic-close` label
 
 A green check never says which tier it ran. The workflow therefore ends with a step that names the tier and the base, such as `Proved full on main`.
 [check-proof.sh](../../../scripts/check-proof.sh) reads that step, and accepts only a positive proof.
-Without that proof, `main` runs its checks in full. These answers prove nothing: a run in the affected tier, a later red run, a run in progress, and an API error.
+These answers prove nothing: a run in the affected tier for `main`, a later red run, and an API error. The checks then run.
+The step names the base branch, not its commit. After a force push of a parent branch, a text edit of the child keeps the older proof.
 This reuse never replaces `just signoff`, which repeats its checks on each call.
 
 ## Sign off a commit

@@ -26,8 +26,6 @@ jobs:
       EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
       CHECK_FULL: ${{ github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'epic-close') }}
-      # A push to main, or an edit that changes neither the commit, the base, nor epic-close.
-      CHECK_REUSE: ${{ github.event_name == 'push' || github.event.action == 'edited' && !github.event.changes.base || contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) && github.event.label.name != 'epic-close' }}
     steps:
       - name: Check out
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -39,16 +37,11 @@ jobs:
 
       - name: Look for an earlier proof
         id: proof
-        if: env.CHECK_REUSE == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PULL: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          tier=any
-          if [[ "${CHECK_FULL}" == true ]]; then tier=full; fi
-          bash scripts/check-proof.sh "${CHECK_HEAD}" "${tier}" "${PULL}" "${BASE_REF}" | tee -a "${GITHUB_OUTPUT}" ||
+          bash scripts/check-proof.sh | tee -a "${GITHUB_OUTPUT}" ||
             echo 'no answer, such as from a commit older than the script: run the checks'
 
       - name: Set up Go
@@ -184,7 +177,7 @@ jobs:
         run: just check-full --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --keep-going
 
       # check-proof.sh reads this name. The conclusion of a run never names its tier.
-      - name: Proved ${{ steps.scope.outputs.full == 'true' && 'full' || 'affected' }} on ${{ github.event.pull_request.base.ref || 'main' }}
+      - name: Proved ${{ steps.scope.outputs.full == 'true' && 'full' || 'affected' }} on ${{ github.event.pull_request.base.ref || github.ref_name }}
         if: steps.proof.outputs.reuse != 'true'
         shell: bash
         run: printf 'checked %s against %s\n' "${CHECK_HEAD}" "${CHECK_BASE}"

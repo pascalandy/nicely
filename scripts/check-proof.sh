@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # check-proof.sh tells the Check workflow whether an earlier run already proved this commit.
 #
-#   check-proof.sh <sha> <needed tier: any|full> [<pull request> <base branch>]
-#
+# It reads the event of the workflow from GITHUB_EVENT_NAME and GITHUB_EVENT_PATH.
 # It prints reuse=<true|false> and reason=<text> for GITHUB_OUTPUT, and always exits 0.
-# Only a positive proof gives true. An API error, a red run, a run in progress, or an
-# unknown answer gives false, so the workflow runs its checks.
+# Only a positive proof gives true. Every other answer runs the checks, also an API error.
 #
-# The proof is a step of the job "check" that ran and passed, named
-# "Proved <tier> on <base branch>". The conclusion of a run never names its tier.
-# With a pull request, the proof must come from that pull request and that base.
+# These events may reuse a proof. Any other event runs the checks:
+#   - a push to main, which needs the full tier
+#   - an edit of the text or of a label of a pull request, but of neither its base nor epic-close
+#
+# The proof is a step of the job "check" that ran and passed, named "Proved <tier> on <base>".
+# The conclusion of a run never names its tier.
 set -Eeuo pipefail
 
 fct_answer() {
@@ -17,43 +18,54 @@ fct_answer() {
 	exit 0
 }
 
+# fct_need prints the commit, the needed tier, and the base branch of the event, or nothing when the event reuses no proof.
+fct_need() {
+	jq -r --arg event "${GITHUB_EVENT_NAME:-}" '
+		if $event == "push" and .ref == "refs/heads/main" then "\(.after) full main"
+		elif $event == "pull_request" and (
+			(.action == "edited" and .changes.base == null)
+			or ((.action == "labeled" or .action == "unlabeled") and .label.name != "epic-close"))
+		then .pull_request
+			| (if any(.labels[]; .name == "epic-close") then "full" else "any" end) as $tier
+			| "\(.head.sha) \($tier) \(.base.ref)"
+		else empty end' "${GITHUB_EVENT_PATH:-}"
+}
+
 fct_main() {
-	local sha="${1:-}" tier="${2:-}" pull="${3:-}" base="${4:-}" api runs jobs verdict
-	[[ "${sha}" =~ ^[0-9a-f]{40}$ ]] || fct_answer false "no full commit SHA"
-	[[ "${tier}" == any || "${tier}" == full ]] || fct_answer false "unknown tier"
-	[[ -z "${pull}" || ("${pull}" =~ ^[0-9]+$ && -n "${base}") ]] || fct_answer false "incomplete pull request"
+	local need sha tier base api runs jobs proved id conclusion
+	need="$(fct_need)" || fct_answer false "no readable event"
+	[[ -n "${need}" ]] || fct_answer false "this event always runs the checks"
+	read -r sha tier base <<<"${need}"
+	[[ "${sha}" =~ ^[0-9a-f]{40}$ && -n "${base}" ]] || fct_answer false "no commit or base in the event"
 	[[ "${GITHUB_RUN_ID:-}" =~ ^[0-9]+$ && -n "${GITHUB_REPOSITORY:-}" ]] || fct_answer false "no run identity"
 	api="repos/${GITHUB_REPOSITORY}/actions"
 
 	runs="$(gh api "${api}/workflows/check.yml/runs?head_sha=${sha}&per_page=100")" || fct_answer false "the API gave no list of runs"
-	# One line per earlier run, newest first: its ID, status, and conclusion.
+	# One line per earlier run that ended, with its ID and conclusion. The latest start comes
+	# first, because a second attempt of an old run is newer than its number.
 	# shellcheck disable=SC2016
-	runs="$(jq -er --arg sha "${sha}" --arg self "${GITHUB_RUN_ID}" --arg pull "${pull}" '
+	runs="$(jq -er --arg sha "${sha}" --arg self "${GITHUB_RUN_ID}" '
 		if .total_count > (.workflow_runs | length) then error("more runs than one page") else . end
-		| [.workflow_runs[]
-			| select(.head_sha == $sha and (.id | tostring) != $self)
-			| select($pull == "" or any(.pull_requests[]?; (.number | tostring) == $pull))]
-		| sort_by(.run_number) | reverse
-		| map("\(.id) \(.status) \(.conclusion)") | join("\n")' <<<"${runs}")" || fct_answer false "no readable list of runs"
+		| [.workflow_runs[] | select(.head_sha == $sha and (.id | tostring) != $self and .status == "completed")]
+		| sort_by(.run_started_at) | reverse
+		| map("\(.id) \(.conclusion)") | join("\n")' <<<"${runs}")" || fct_answer false "no readable list of runs"
 
-	while read -r id status conclusion; do
+	while read -r id conclusion; do
 		[[ -n "${id}" ]] || continue
-		[[ "${status}" == completed ]] || fct_answer false "run ${id} still runs"
-		# A cancelled run gives no verdict. The base in the name of the proof keeps
-		# an older proof of another base from replacing it.
+		# A cancelled run gives no verdict, and the base in the name of a proof keeps an
+		# older proof of another base from standing in for it.
 		[[ "${conclusion}" != cancelled ]] || continue
 		[[ "${conclusion}" == success ]] || fct_answer false "run ${id} ended with ${conclusion}"
 		jobs="$(gh api "${api}/runs/${id}/jobs?per_page=100")" || fct_answer false "the API gave no jobs of run ${id}"
 		# shellcheck disable=SC2016
-		verdict="$(jq -er --arg tier "${tier}" --arg pull "${pull}" --arg base "${base}" '
-			[.jobs[] | select(.name == "check" and .conclusion == "success") | .steps[]
-				| select(.conclusion == "success") | .name | capture("^Proved (?<tier>affected|full) on (?<base>.+)$")
-				| select(.tier == "full" or $tier == "any")
-				| select($pull == "" or .base == $base)]
+		proved="$(jq -er --arg tier "${tier}" --arg base "${base}" '
+			[.jobs[] | select(.name == "check" and .conclusion == "success")
+				| .steps[] | select(.conclusion == "success") | .name
+				| select(. == "Proved full on \($base)" or ($tier == "any" and . == "Proved affected on \($base)"))]
 			| if length > 0 then "yes" else "no" end' <<<"${jobs}")" || fct_answer false "no readable jobs of run ${id}"
-		[[ "${verdict}" != yes ]] || fct_answer true "run ${id} proved ${sha} in the needed tier"
+		[[ "${proved}" != yes ]] || fct_answer true "run ${id} proved ${sha} on ${base}, tier ${tier}"
 	done <<<"${runs}"
-	fct_answer false "no earlier run proved ${sha} in the needed tier"
+	fct_answer false "no earlier run proved ${sha} on ${base}, tier ${tier}"
 }
 
-fct_main "$@"
+fct_main
