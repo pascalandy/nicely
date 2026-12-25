@@ -1,0 +1,4042 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "miller"
+executable = "mlr"
+public_name = "miller"
+version = "6.25.0"
+
+[[sources]]
+id = "miller-verbs"
+kind = "manual"
+revision = "6.25.0"
+location = "sources/miller-verbs.txt"
+sha256 = "d0c43ffbc38ce24230b9b145392d0b1a32ef04b3c4efe813fea98bcae3fa2da6"
+items = [
+  "altkv",
+  "bar",
+  "bar-fields",
+  "bar-low",
+  "bar-high",
+  "bootstrap",
+  "bootstrap-count",
+  "bootstrap-ci",
+  "bootstrap-ci-fields",
+  "bootstrap-ci-statistics",
+  "bootstrap-ci-group-by",
+  "bootstrap-ci-confidence",
+  "case",
+  "case-fields",
+  "case-keys-only",
+  "case-values-only",
+  "case-upper",
+  "case-lower",
+  "case-title",
+  "cat",
+  "cat-number",
+  "cat-number-name",
+  "cat-start",
+  "cat-group-by",
+  "cat-file-name",
+  "cat-decompress",
+  "check",
+  "check-max-errors",
+  "clean-whitespace",
+  "clean-whitespace-keys-only",
+  "clean-whitespace-values-only",
+  "count",
+  "count-group-by",
+  "count-distinct-only",
+  "count-count-name",
+  "count-distinct",
+  "count-distinct-fields",
+  "count-distinct-exclude",
+  "count-distinct-distinct-only",
+  "count-distinct-separate",
+  "count-similar",
+  "count-similar-group-by",
+  "cut",
+  "cut-fields",
+  "cut-ordered",
+  "cut-complement",
+  "cut-regex",
+  "decimate",
+  "decimate-every",
+  "decimate-group-by",
+  "describe",
+  "describe-max-values",
+  "fill-down",
+  "fill-down-fields",
+  "fill-down-all",
+  "fill-down-only-if-absent",
+  "fill-empty",
+  "fill-empty-value",
+  "filter",
+  "filter-invert",
+  "filter-define",
+  "flatten",
+  "flatten-fields",
+  "format-values",
+  "format-values-integer-format",
+  "format-values-float-format",
+  "format-values-text-format",
+  "fraction",
+  "fraction-fields",
+  "fraction-group-by",
+  "fraction-percent",
+  "fraction-cumulative",
+  "gap",
+  "gap-every",
+  "gap-group-by",
+  "grep",
+  "grep-ignore-case",
+  "grep-invert",
+  "grep-values-only",
+  "group-by",
+  "group-by-fields",
+  "group-like",
+  "gsub",
+  "gsub-fields",
+  "gsub-field-pattern",
+  "gsub-all",
+  "having-fields",
+  "having-fields-at-least",
+  "having-fields-which-are",
+  "having-fields-at-most",
+  "having-fields-any-matching",
+  "head",
+  "head-count",
+  "head-group-by",
+  "histogram",
+  "histogram-fields",
+  "histogram-low",
+  "histogram-high",
+  "histogram-bins",
+  "histogram-auto",
+  "histogram-sparkline",
+  "join",
+  "join-left",
+  "join-left-format",
+  "join-on",
+  "join-left-on",
+  "join-right-on",
+  "join-left-keep",
+  "join-unpaired-only",
+  "join-unpaired-left",
+  "join-unpaired-right",
+  "json-parse",
+  "json-parse-fields",
+  "json-parse-keep-invalid",
+  "json-stringify",
+  "json-stringify-fields",
+  "label",
+  "label-names",
+  "latin1-to-utf8",
+  "least-frequent",
+  "least-frequent-fields",
+  "least-frequent-count",
+  "merge-fields",
+  "merge-fields-statistics",
+  "merge-fields-fields",
+  "merge-fields-collapse",
+  "merge-fields-name",
+  "merge-fields-keep-inputs",
+  "most-frequent",
+  "most-frequent-fields",
+  "most-frequent-count",
+  "nest",
+  "nest-explode",
+  "nest-implode",
+  "nest-values",
+  "nest-pairs",
+  "nest-across-records",
+  "nest-across-fields",
+  "nest-field",
+  "nest-separator",
+  "nothing",
+  "put",
+  "put-quiet",
+  "put-define",
+  "rank",
+  "rank-fields",
+  "rank-group-by",
+  "regularize",
+  "remove-empty-columns",
+  "rename",
+  "rename-names",
+  "rename-regex",
+  "rename-global",
+  "reorder",
+  "reorder-fields",
+  "reorder-end",
+  "reorder-before",
+  "reorder-after",
+  "repeat",
+  "repeat-count",
+  "repeat-field",
+  "reshape",
+  "reshape-fields",
+  "reshape-field-pattern",
+  "reshape-into",
+  "reshape-split",
+  "reshape-sort-new",
+  "sample",
+  "sample-count",
+  "sample-group-by",
+  "sec2gmt",
+  "sec2gmt-fields",
+  "sec2gmt-decimals",
+  "sec2gmt-unit",
+  "sec2gmtdate",
+  "sec2gmtdate-fields",
+  "seqgen",
+  "seqgen-name",
+  "seqgen-start",
+  "seqgen-stop",
+  "seqgen-step",
+  "shuffle",
+  "skip-trivial-records",
+  "sort",
+  "sort-by",
+  "sort-sort-fields-first",
+  "sort-lexical-desc",
+  "sort-casefold",
+  "sort-casefold-desc",
+  "sort-numeric",
+  "sort-numeric-desc",
+  "sort-natural",
+  "sort-natural-desc",
+  "sort-within-records",
+  "sort-within-records-field-pattern",
+  "sort-within-records-recursive",
+  "sparkline",
+  "sparkline-fields",
+  "sparsify",
+  "sparsify-value",
+  "split",
+  "split-size",
+  "split-parts",
+  "split-group-by",
+  "split-output-dir",
+  "split-prefix",
+  "ssub",
+  "ssub-fields",
+  "ssub-field-pattern",
+  "ssub-all",
+  "stats1",
+  "stats1-statistics",
+  "stats1-fields",
+  "stats1-field-pattern",
+  "stats1-group-by",
+  "stats1-window",
+  "stats2",
+  "stats2-statistics",
+  "stats2-fields",
+  "stats2-group-by",
+  "stats2-fit",
+  "step",
+  "step-steppers",
+  "step-fields",
+  "step-group-by",
+  "step-weights",
+  "sub",
+  "sub-fields",
+  "sub-field-pattern",
+  "sub-all",
+  "summary",
+  "summary-statistics",
+  "summary-exclude",
+  "summary-all",
+  "summary-transpose",
+  "surv",
+  "surv-duration",
+  "surv-status",
+  "tac",
+  "tail",
+  "tail-count",
+  "tail-start",
+  "tail-group-by",
+  "tee",
+  "template",
+  "template-fields",
+  "template-template-file",
+  "template-fill",
+  "top",
+  "top-fields",
+  "top-count",
+  "top-group-by",
+  "top-smallest",
+  "top-whole-records",
+  "unflatten",
+  "unflatten-separator",
+  "uniq",
+  "uniq-fields",
+  "uniq-exclude",
+  "uniq-all",
+  "uniq-counts",
+  "uniq-distinct-only",
+  "unspace",
+  "unspace-fill",
+  "unsparsify",
+  "unsparsify-fields",
+  "unsparsify-fill",
+  "unsparsify-from-header",
+  "utf8-to-latin1",
+]
+
+[[sources]]
+id = "miller-flags"
+kind = "manual"
+revision = "6.25.0"
+location = "sources/miller-flags.txt"
+sha256 = "34bdc53cad506d9609ed18ea6ddbb1e4063b6befdc8a55ba3bd50f1673ea996a"
+items = [
+  "bootstrap-seed",
+  "bootstrap-ci-seed",
+  "cat-delimiter",
+  "cat-implicit-header",
+  "cat-output-delimiter",
+  "cat-pair-separator",
+  "cat-output-pair-separator",
+  "cat-repeat-delimiter",
+  "cat-line-ending",
+  "cat-headerless-output",
+  "cat-ragged",
+  "cat-lazy-quotes",
+  "cat-quote-all",
+  "cat-skip-comments",
+  "cat-text-values",
+  "cat-octal",
+  "cat-number-format",
+  "cat-nesting-separator",
+  "cat-no-flatten",
+  "cat-no-unflatten",
+  "cat-from",
+  "cat-to",
+  "filter-seed",
+  "put-timezone",
+  "put-seed",
+  "sample-seed",
+  "shuffle-seed",
+  "unsparsify-ragged",
+  "in-place",
+  "generated-input",
+]
+
+[[sources]]
+id = "miller-help"
+kind = "help"
+revision = "6.25.0"
+location = "sources/miller-help.txt"
+sha256 = "3d10b92e98f7692bd54b90e49e4c6ce64487bcffd6f147d821c856456cc1c829"
+items = [
+  "hex",
+  "hex-raw",
+  "lecat",
+  "termcvt",
+  "termcvt-mode",
+  "unhex",
+  "version",
+  "help",
+  "aux-list",
+  "regtest",
+  "repl",
+  "mcp-server",
+]
+
+[[sources]]
+id = "miller-experiments"
+kind = "docs"
+revision = "6.25.0"
+location = "sources/miller-experiments.txt"
+sha256 = "d39186b87610a2b8f3183be936d38ce7312b68bc879848f72c55034703a5d057"
+items = [
+]
+
+[[jobs]]
+id = "altkv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bootstrap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bootstrap-ci"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "case"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-whitespace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count-distinct"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count-similar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cut"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decimate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "describe"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill-down"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill-empty"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format-values"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fraction"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "grep"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "group-by"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "group-like"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gsub"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "having-fields"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "head"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hex"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "histogram"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "json-parse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "json-stringify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "label"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "latin1-to-utf8"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "least-frequent"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lecat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-fields"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "most-frequent"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "nest"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "nothing"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "put"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rank"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "regularize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-empty-columns"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reorder"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repeat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reshape"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sample"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sec2gmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sec2gmtdate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "seqgen"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "shuffle"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "skip-trivial-records"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sort"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sort-within-records"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sparkline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sparsify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ssub"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats1"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats2"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "step"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sub"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "summary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "surv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tac"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tail"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tee"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "termcvt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "top"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unflatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unhex"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "uniq"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unspace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unsparsify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "utf8-to-latin1"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "aux-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "regtest"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "repl"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "mcp-server"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "in-place"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "generated-input"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "altkv"
+source_id = "miller-verbs"
+kind = "operation"
+source = "altkv"
+flags = []
+target = "result"
+job = "altkv"
+
+[[coverage]]
+id = "bar"
+source_id = "miller-verbs"
+kind = "operation"
+source = "bar"
+flags = []
+target = "result"
+job = "bar"
+
+[[coverage]]
+id = "bar-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bar"
+flags = ["-f"]
+target = "parameter"
+job = "bar"
+name = "fields"
+assertion = "bar-fields"
+
+[[coverage]]
+id = "bar-low"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bar"
+flags = ["--lo"]
+target = "parameter"
+job = "bar"
+name = "low"
+assertion = "bar-low"
+
+[[coverage]]
+id = "bar-high"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bar"
+flags = ["--hi"]
+target = "parameter"
+job = "bar"
+name = "high"
+assertion = "bar-high"
+
+[[coverage]]
+id = "bootstrap"
+source_id = "miller-verbs"
+kind = "operation"
+source = "bootstrap"
+flags = []
+target = "result"
+job = "bootstrap"
+
+[[coverage]]
+id = "bootstrap-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bootstrap"
+flags = ["-n"]
+target = "parameter"
+job = "bootstrap"
+name = "count"
+assertion = "bootstrap-count"
+
+[[coverage]]
+id = "bootstrap-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "bootstrap"
+flags = ["--seed"]
+target = "parameter"
+job = "bootstrap"
+name = "seed"
+assertion = "bootstrap-seed"
+
+[[coverage]]
+id = "bootstrap-ci"
+source_id = "miller-verbs"
+kind = "operation"
+source = "bootstrap-ci"
+flags = []
+target = "result"
+job = "bootstrap-ci"
+
+[[coverage]]
+id = "bootstrap-ci-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bootstrap-ci"
+flags = ["-f"]
+target = "parameter"
+job = "bootstrap-ci"
+name = "fields"
+assertion = "bootstrap-ci-fields"
+
+[[coverage]]
+id = "bootstrap-ci-statistics"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bootstrap-ci"
+flags = ["-a"]
+target = "parameter"
+job = "bootstrap-ci"
+name = "statistics"
+assertion = "bootstrap-ci-statistics"
+
+[[coverage]]
+id = "bootstrap-ci-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bootstrap-ci"
+flags = ["-g"]
+target = "parameter"
+job = "bootstrap-ci"
+name = "group-by"
+assertion = "bootstrap-ci-group-by"
+
+[[coverage]]
+id = "bootstrap-ci-confidence"
+source_id = "miller-verbs"
+kind = "flag"
+source = "bootstrap-ci"
+flags = ["-c"]
+target = "parameter"
+job = "bootstrap-ci"
+name = "confidence"
+assertion = "bootstrap-ci-confidence"
+
+[[coverage]]
+id = "bootstrap-ci-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "bootstrap-ci"
+flags = ["--seed"]
+target = "parameter"
+job = "bootstrap-ci"
+name = "seed"
+assertion = "bootstrap-ci-seed"
+
+[[coverage]]
+id = "case"
+source_id = "miller-verbs"
+kind = "operation"
+source = "case"
+flags = []
+target = "result"
+job = "case"
+
+[[coverage]]
+id = "case-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-f"]
+target = "parameter"
+job = "case"
+name = "fields"
+assertion = "case-fields"
+
+[[coverage]]
+id = "case-keys-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-k"]
+target = "parameter"
+job = "case"
+name = "keys-only"
+assertion = "case-keys-only"
+
+[[coverage]]
+id = "case-values-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-v"]
+target = "parameter"
+job = "case"
+name = "values-only"
+assertion = "case-values-only"
+
+[[coverage]]
+id = "case-upper"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-u"]
+target = "parameter"
+job = "case"
+name = "upper"
+assertion = "case-upper"
+
+[[coverage]]
+id = "case-lower"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-l"]
+target = "parameter"
+job = "case"
+name = "lower"
+assertion = "case-lower"
+
+[[coverage]]
+id = "case-title"
+source_id = "miller-verbs"
+kind = "flag"
+source = "case"
+flags = ["-t"]
+target = "parameter"
+job = "case"
+name = "title"
+assertion = "case-title"
+
+[[coverage]]
+id = "cat"
+source_id = "miller-verbs"
+kind = "operation"
+source = "cat"
+flags = []
+target = "result"
+job = "cat"
+
+[[coverage]]
+id = "cat-number"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["-n"]
+target = "parameter"
+job = "cat"
+name = "number"
+assertion = "cat-number"
+
+[[coverage]]
+id = "cat-number-name"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["-N"]
+target = "parameter"
+job = "cat"
+name = "number-name"
+assertion = "cat-number-name"
+
+[[coverage]]
+id = "cat-start"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["--start"]
+target = "parameter"
+job = "cat"
+name = "start"
+assertion = "cat-start"
+
+[[coverage]]
+id = "cat-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["-g"]
+target = "parameter"
+job = "cat"
+name = "group-by"
+assertion = "cat-group-by"
+
+[[coverage]]
+id = "cat-file-name"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["--filename"]
+target = "parameter"
+job = "cat"
+name = "file-name"
+assertion = "cat-file-name"
+
+[[coverage]]
+id = "cat-delimiter"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ifs"]
+target = "parameter"
+job = "cat"
+name = "delimiter"
+assertion = "cat-delimiter"
+
+[[coverage]]
+id = "cat-implicit-header"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--implicit-csv-header"]
+target = "parameter"
+job = "cat"
+name = "implicit-header"
+assertion = "cat-implicit-header"
+
+[[coverage]]
+id = "cat-decompress"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cat"
+flags = ["--gzin"]
+target = "parameter"
+job = "cat"
+name = "decompress"
+assertion = "cat-decompress"
+
+[[coverage]]
+id = "cat-output-delimiter"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ofs"]
+target = "parameter"
+job = "cat"
+name = "output-delimiter"
+assertion = "cat-output-delimiter"
+
+[[coverage]]
+id = "cat-pair-separator"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ips"]
+target = "parameter"
+job = "cat"
+name = "pair-separator"
+assertion = "cat-pair-separator"
+
+[[coverage]]
+id = "cat-output-pair-separator"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ops"]
+target = "parameter"
+job = "cat"
+name = "output-pair-separator"
+assertion = "cat-output-pair-separator"
+
+[[coverage]]
+id = "cat-repeat-delimiter"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--repifs"]
+target = "parameter"
+job = "cat"
+name = "repeat-delimiter"
+assertion = "cat-repeat-delimiter"
+
+[[coverage]]
+id = "cat-line-ending"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ors"]
+target = "parameter"
+job = "cat"
+name = "line-ending"
+assertion = "cat-line-ending"
+
+[[coverage]]
+id = "cat-headerless-output"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--headerless-csv-output"]
+target = "parameter"
+job = "cat"
+name = "headerless-output"
+assertion = "cat-headerless-output"
+
+[[coverage]]
+id = "cat-ragged"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--allow-ragged-csv-input"]
+target = "parameter"
+job = "cat"
+name = "ragged"
+assertion = "cat-ragged"
+
+[[coverage]]
+id = "cat-lazy-quotes"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--lazy-quotes"]
+target = "parameter"
+job = "cat"
+name = "lazy-quotes"
+assertion = "cat-lazy-quotes"
+
+[[coverage]]
+id = "cat-quote-all"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--quote-all"]
+target = "parameter"
+job = "cat"
+name = "quote-all"
+assertion = "cat-quote-all"
+
+[[coverage]]
+id = "cat-skip-comments"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--skip-comments"]
+target = "parameter"
+job = "cat"
+name = "skip-comments"
+assertion = "cat-skip-comments"
+
+[[coverage]]
+id = "cat-text-values"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["-S"]
+target = "parameter"
+job = "cat"
+name = "text-values"
+assertion = "cat-text-values"
+
+[[coverage]]
+id = "cat-octal"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["-O"]
+target = "parameter"
+job = "cat"
+name = "octal"
+assertion = "cat-octal"
+
+[[coverage]]
+id = "cat-number-format"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--ofmt"]
+target = "parameter"
+job = "cat"
+name = "number-format"
+assertion = "cat-number-format"
+
+[[coverage]]
+id = "cat-nesting-separator"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--flatsep"]
+target = "parameter"
+job = "cat"
+name = "nesting-separator"
+assertion = "cat-nesting-separator"
+
+[[coverage]]
+id = "cat-no-flatten"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--no-auto-flatten"]
+target = "parameter"
+job = "cat"
+name = "no-flatten"
+assertion = "cat-no-flatten"
+
+[[coverage]]
+id = "cat-no-unflatten"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["--no-auto-unflatten"]
+target = "parameter"
+job = "cat"
+name = "no-unflatten"
+assertion = "cat-no-unflatten"
+
+[[coverage]]
+id = "cat-from"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["-i"]
+target = "parameter"
+job = "cat"
+name = "from"
+assertion = "cat-from"
+
+[[coverage]]
+id = "cat-to"
+source_id = "miller-flags"
+kind = "flag"
+source = "cat"
+flags = ["-o"]
+target = "parameter"
+job = "cat"
+name = "to"
+assertion = "cat-to"
+
+[[coverage]]
+id = "check"
+source_id = "miller-verbs"
+kind = "operation"
+source = "check"
+flags = []
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "check-max-errors"
+source_id = "miller-verbs"
+kind = "flag"
+source = "check"
+flags = ["-n"]
+target = "parameter"
+job = "check"
+name = "max-errors"
+assertion = "check-max-errors"
+
+[[coverage]]
+id = "clean-whitespace"
+source_id = "miller-verbs"
+kind = "operation"
+source = "clean-whitespace"
+flags = []
+target = "result"
+job = "clean-whitespace"
+
+[[coverage]]
+id = "clean-whitespace-keys-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "clean-whitespace"
+flags = ["-k"]
+target = "parameter"
+job = "clean-whitespace"
+name = "keys-only"
+assertion = "clean-whitespace-keys-only"
+
+[[coverage]]
+id = "clean-whitespace-values-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "clean-whitespace"
+flags = ["-v"]
+target = "parameter"
+job = "clean-whitespace"
+name = "values-only"
+assertion = "clean-whitespace-values-only"
+
+[[coverage]]
+id = "count"
+source_id = "miller-verbs"
+kind = "operation"
+source = "count"
+flags = []
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "count-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count"
+flags = ["-g"]
+target = "parameter"
+job = "count"
+name = "group-by"
+assertion = "count-group-by"
+
+[[coverage]]
+id = "count-distinct-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count"
+flags = ["-n"]
+target = "parameter"
+job = "count"
+name = "distinct-only"
+assertion = "count-distinct-only"
+
+[[coverage]]
+id = "count-count-name"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count"
+flags = ["-o"]
+target = "parameter"
+job = "count"
+name = "count-name"
+assertion = "count-count-name"
+
+[[coverage]]
+id = "count-distinct"
+source_id = "miller-verbs"
+kind = "operation"
+source = "count-distinct"
+flags = []
+target = "result"
+job = "count-distinct"
+
+[[coverage]]
+id = "count-distinct-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count-distinct"
+flags = ["-f"]
+target = "parameter"
+job = "count-distinct"
+name = "fields"
+assertion = "count-distinct-fields"
+
+[[coverage]]
+id = "count-distinct-exclude"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count-distinct"
+flags = ["-x"]
+target = "parameter"
+job = "count-distinct"
+name = "exclude"
+assertion = "count-distinct-exclude"
+
+[[coverage]]
+id = "count-distinct-distinct-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count-distinct"
+flags = ["-n"]
+target = "parameter"
+job = "count-distinct"
+name = "distinct-only"
+assertion = "count-distinct-distinct-only"
+
+[[coverage]]
+id = "count-distinct-separate"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count-distinct"
+flags = ["-u"]
+target = "parameter"
+job = "count-distinct"
+name = "separate"
+assertion = "count-distinct-separate"
+
+[[coverage]]
+id = "count-similar"
+source_id = "miller-verbs"
+kind = "operation"
+source = "count-similar"
+flags = []
+target = "result"
+job = "count-similar"
+
+[[coverage]]
+id = "count-similar-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "count-similar"
+flags = ["-g"]
+target = "parameter"
+job = "count-similar"
+name = "group-by"
+assertion = "count-similar-group-by"
+
+[[coverage]]
+id = "cut"
+source_id = "miller-verbs"
+kind = "operation"
+source = "cut"
+flags = []
+target = "result"
+job = "cut"
+
+[[coverage]]
+id = "cut-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cut"
+flags = ["-f"]
+target = "parameter"
+job = "cut"
+name = "fields"
+assertion = "cut-fields"
+
+[[coverage]]
+id = "cut-ordered"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cut"
+flags = ["-o"]
+target = "parameter"
+job = "cut"
+name = "ordered"
+assertion = "cut-ordered"
+
+[[coverage]]
+id = "cut-complement"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cut"
+flags = ["-x"]
+target = "parameter"
+job = "cut"
+name = "complement"
+assertion = "cut-complement"
+
+[[coverage]]
+id = "cut-regex"
+source_id = "miller-verbs"
+kind = "flag"
+source = "cut"
+flags = ["-r"]
+target = "parameter"
+job = "cut"
+name = "regex"
+assertion = "cut-regex"
+
+[[coverage]]
+id = "decimate"
+source_id = "miller-verbs"
+kind = "operation"
+source = "decimate"
+flags = []
+target = "result"
+job = "decimate"
+
+[[coverage]]
+id = "decimate-every"
+source_id = "miller-verbs"
+kind = "flag"
+source = "decimate"
+flags = ["-n"]
+target = "parameter"
+job = "decimate"
+name = "every"
+assertion = "decimate-every"
+
+[[coverage]]
+id = "decimate-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "decimate"
+flags = ["-g"]
+target = "parameter"
+job = "decimate"
+name = "group-by"
+assertion = "decimate-group-by"
+
+[[coverage]]
+id = "describe"
+source_id = "miller-verbs"
+kind = "operation"
+source = "describe"
+flags = []
+target = "result"
+job = "describe"
+
+[[coverage]]
+id = "describe-max-values"
+source_id = "miller-verbs"
+kind = "flag"
+source = "describe"
+flags = ["-n"]
+target = "parameter"
+job = "describe"
+name = "max-values"
+assertion = "describe-max-values"
+
+[[coverage]]
+id = "fill-down"
+source_id = "miller-verbs"
+kind = "operation"
+source = "fill-down"
+flags = []
+target = "result"
+job = "fill-down"
+
+[[coverage]]
+id = "fill-down-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fill-down"
+flags = ["-f"]
+target = "parameter"
+job = "fill-down"
+name = "fields"
+assertion = "fill-down-fields"
+
+[[coverage]]
+id = "fill-down-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fill-down"
+flags = ["--all"]
+target = "parameter"
+job = "fill-down"
+name = "all"
+assertion = "fill-down-all"
+
+[[coverage]]
+id = "fill-down-only-if-absent"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fill-down"
+flags = ["-a"]
+target = "parameter"
+job = "fill-down"
+name = "only-if-absent"
+assertion = "fill-down-only-if-absent"
+
+[[coverage]]
+id = "fill-empty"
+source_id = "miller-verbs"
+kind = "operation"
+source = "fill-empty"
+flags = []
+target = "result"
+job = "fill-empty"
+
+[[coverage]]
+id = "fill-empty-value"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fill-empty"
+flags = ["-v"]
+target = "parameter"
+job = "fill-empty"
+name = "value"
+assertion = "fill-empty-value"
+
+[[coverage]]
+id = "filter"
+source_id = "miller-verbs"
+kind = "operation"
+source = "filter"
+flags = []
+target = "result"
+job = "filter"
+
+[[coverage]]
+id = "filter-invert"
+source_id = "miller-verbs"
+kind = "flag"
+source = "filter"
+flags = ["-x"]
+target = "parameter"
+job = "filter"
+name = "invert"
+assertion = "filter-invert"
+
+[[coverage]]
+id = "filter-define"
+source_id = "miller-verbs"
+kind = "flag"
+source = "filter"
+flags = ["-s"]
+target = "parameter"
+job = "filter"
+name = "define"
+assertion = "filter-define"
+
+[[coverage]]
+id = "filter-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "filter"
+flags = ["--seed"]
+target = "parameter"
+job = "filter"
+name = "seed"
+assertion = "filter-seed"
+
+[[coverage]]
+id = "flatten"
+source_id = "miller-verbs"
+kind = "operation"
+source = "flatten"
+flags = []
+target = "result"
+job = "flatten"
+
+[[coverage]]
+id = "flatten-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "flatten"
+flags = ["-f"]
+target = "parameter"
+job = "flatten"
+name = "fields"
+assertion = "flatten-fields"
+
+[[coverage]]
+id = "format-values"
+source_id = "miller-verbs"
+kind = "operation"
+source = "format-values"
+flags = []
+target = "result"
+job = "format-values"
+
+[[coverage]]
+id = "format-values-integer-format"
+source_id = "miller-verbs"
+kind = "flag"
+source = "format-values"
+flags = ["-i"]
+target = "parameter"
+job = "format-values"
+name = "integer-format"
+assertion = "format-values-integer-format"
+
+[[coverage]]
+id = "format-values-float-format"
+source_id = "miller-verbs"
+kind = "flag"
+source = "format-values"
+flags = ["-f"]
+target = "parameter"
+job = "format-values"
+name = "float-format"
+assertion = "format-values-float-format"
+
+[[coverage]]
+id = "format-values-text-format"
+source_id = "miller-verbs"
+kind = "flag"
+source = "format-values"
+flags = ["-s"]
+target = "parameter"
+job = "format-values"
+name = "text-format"
+assertion = "format-values-text-format"
+
+[[coverage]]
+id = "fraction"
+source_id = "miller-verbs"
+kind = "operation"
+source = "fraction"
+flags = []
+target = "result"
+job = "fraction"
+
+[[coverage]]
+id = "fraction-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fraction"
+flags = ["-f"]
+target = "parameter"
+job = "fraction"
+name = "fields"
+assertion = "fraction-fields"
+
+[[coverage]]
+id = "fraction-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fraction"
+flags = ["-g"]
+target = "parameter"
+job = "fraction"
+name = "group-by"
+assertion = "fraction-group-by"
+
+[[coverage]]
+id = "fraction-percent"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fraction"
+flags = ["-p"]
+target = "parameter"
+job = "fraction"
+name = "percent"
+assertion = "fraction-percent"
+
+[[coverage]]
+id = "fraction-cumulative"
+source_id = "miller-verbs"
+kind = "flag"
+source = "fraction"
+flags = ["-c"]
+target = "parameter"
+job = "fraction"
+name = "cumulative"
+assertion = "fraction-cumulative"
+
+[[coverage]]
+id = "gap"
+source_id = "miller-verbs"
+kind = "operation"
+source = "gap"
+flags = []
+target = "result"
+job = "gap"
+
+[[coverage]]
+id = "gap-every"
+source_id = "miller-verbs"
+kind = "flag"
+source = "gap"
+flags = ["-n"]
+target = "parameter"
+job = "gap"
+name = "every"
+assertion = "gap-every"
+
+[[coverage]]
+id = "gap-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "gap"
+flags = ["-g"]
+target = "parameter"
+job = "gap"
+name = "group-by"
+assertion = "gap-group-by"
+
+[[coverage]]
+id = "grep"
+source_id = "miller-verbs"
+kind = "operation"
+source = "grep"
+flags = []
+target = "result"
+job = "grep"
+
+[[coverage]]
+id = "grep-ignore-case"
+source_id = "miller-verbs"
+kind = "flag"
+source = "grep"
+flags = ["-i"]
+target = "parameter"
+job = "grep"
+name = "ignore-case"
+assertion = "grep-ignore-case"
+
+[[coverage]]
+id = "grep-invert"
+source_id = "miller-verbs"
+kind = "flag"
+source = "grep"
+flags = ["-v"]
+target = "parameter"
+job = "grep"
+name = "invert"
+assertion = "grep-invert"
+
+[[coverage]]
+id = "grep-values-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "grep"
+flags = ["-a"]
+target = "parameter"
+job = "grep"
+name = "values-only"
+assertion = "grep-values-only"
+
+[[coverage]]
+id = "group-by"
+source_id = "miller-verbs"
+kind = "operation"
+source = "group-by"
+flags = []
+target = "result"
+job = "group-by"
+
+[[coverage]]
+id = "group-by-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "group-by"
+flags = []
+target = "parameter"
+job = "group-by"
+name = "fields"
+assertion = "group-by-fields"
+
+[[coverage]]
+id = "group-like"
+source_id = "miller-verbs"
+kind = "operation"
+source = "group-like"
+flags = []
+target = "result"
+job = "group-like"
+
+[[coverage]]
+id = "gsub"
+source_id = "miller-verbs"
+kind = "operation"
+source = "gsub"
+flags = []
+target = "result"
+job = "gsub"
+
+[[coverage]]
+id = "gsub-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "gsub"
+flags = ["-f"]
+target = "parameter"
+job = "gsub"
+name = "fields"
+assertion = "gsub-fields"
+
+[[coverage]]
+id = "gsub-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "gsub"
+flags = ["-r", "-f"]
+target = "parameter"
+job = "gsub"
+name = "field-pattern"
+assertion = "gsub-field-pattern"
+
+[[coverage]]
+id = "gsub-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "gsub"
+flags = ["-a"]
+target = "parameter"
+job = "gsub"
+name = "all"
+assertion = "gsub-all"
+
+[[coverage]]
+id = "having-fields"
+source_id = "miller-verbs"
+kind = "operation"
+source = "having-fields"
+flags = []
+target = "result"
+job = "having-fields"
+
+[[coverage]]
+id = "having-fields-at-least"
+source_id = "miller-verbs"
+kind = "flag"
+source = "having-fields"
+flags = ["--at-least"]
+target = "parameter"
+job = "having-fields"
+name = "at-least"
+assertion = "having-fields-at-least"
+
+[[coverage]]
+id = "having-fields-which-are"
+source_id = "miller-verbs"
+kind = "flag"
+source = "having-fields"
+flags = ["--which-are"]
+target = "parameter"
+job = "having-fields"
+name = "which-are"
+assertion = "having-fields-which-are"
+
+[[coverage]]
+id = "having-fields-at-most"
+source_id = "miller-verbs"
+kind = "flag"
+source = "having-fields"
+flags = ["--at-most"]
+target = "parameter"
+job = "having-fields"
+name = "at-most"
+assertion = "having-fields-at-most"
+
+[[coverage]]
+id = "having-fields-any-matching"
+source_id = "miller-verbs"
+kind = "flag"
+source = "having-fields"
+flags = ["--any-matching"]
+target = "parameter"
+job = "having-fields"
+name = "any-matching"
+assertion = "having-fields-any-matching"
+
+[[coverage]]
+id = "head"
+source_id = "miller-verbs"
+kind = "operation"
+source = "head"
+flags = []
+target = "result"
+job = "head"
+
+[[coverage]]
+id = "head-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "head"
+flags = ["-n"]
+target = "parameter"
+job = "head"
+name = "count"
+assertion = "head-count"
+
+[[coverage]]
+id = "head-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "head"
+flags = ["-g"]
+target = "parameter"
+job = "head"
+name = "group-by"
+assertion = "head-group-by"
+
+[[coverage]]
+id = "hex"
+source_id = "miller-help"
+kind = "operation"
+source = "hex"
+flags = []
+target = "result"
+job = "hex"
+
+[[coverage]]
+id = "hex-raw"
+source_id = "miller-help"
+kind = "flag"
+source = "hex"
+flags = ["-r"]
+target = "parameter"
+job = "hex"
+name = "raw"
+assertion = "hex-raw"
+
+[[coverage]]
+id = "histogram"
+source_id = "miller-verbs"
+kind = "operation"
+source = "histogram"
+flags = []
+target = "result"
+job = "histogram"
+
+[[coverage]]
+id = "histogram-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["-f"]
+target = "parameter"
+job = "histogram"
+name = "fields"
+assertion = "histogram-fields"
+
+[[coverage]]
+id = "histogram-low"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["--lo"]
+target = "parameter"
+job = "histogram"
+name = "low"
+assertion = "histogram-low"
+
+[[coverage]]
+id = "histogram-high"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["--hi"]
+target = "parameter"
+job = "histogram"
+name = "high"
+assertion = "histogram-high"
+
+[[coverage]]
+id = "histogram-bins"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["--nbins"]
+target = "parameter"
+job = "histogram"
+name = "bins"
+assertion = "histogram-bins"
+
+[[coverage]]
+id = "histogram-auto"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["--auto"]
+target = "parameter"
+job = "histogram"
+name = "auto"
+assertion = "histogram-auto"
+
+[[coverage]]
+id = "histogram-sparkline"
+source_id = "miller-verbs"
+kind = "flag"
+source = "histogram"
+flags = ["-s"]
+target = "parameter"
+job = "histogram"
+name = "sparkline"
+assertion = "histogram-sparkline"
+
+[[coverage]]
+id = "join"
+source_id = "miller-verbs"
+kind = "operation"
+source = "join"
+flags = []
+target = "result"
+job = "join"
+
+[[coverage]]
+id = "join-left"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["-f"]
+target = "parameter"
+job = "join"
+name = "left"
+assertion = "join-left"
+
+[[coverage]]
+id = "join-left-format"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["-i"]
+target = "parameter"
+job = "join"
+name = "left-format"
+assertion = "join-left-format"
+
+[[coverage]]
+id = "join-on"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["-j"]
+target = "parameter"
+job = "join"
+name = "on"
+assertion = "join-on"
+
+[[coverage]]
+id = "join-left-on"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["-l"]
+target = "parameter"
+job = "join"
+name = "left-on"
+assertion = "join-left-on"
+
+[[coverage]]
+id = "join-right-on"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["-r"]
+target = "parameter"
+job = "join"
+name = "right-on"
+assertion = "join-right-on"
+
+[[coverage]]
+id = "join-left-keep"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["--lk"]
+target = "parameter"
+job = "join"
+name = "left-keep"
+assertion = "join-left-keep"
+
+[[coverage]]
+id = "join-unpaired-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["--np"]
+target = "parameter"
+job = "join"
+name = "unpaired-only"
+assertion = "join-unpaired-only"
+
+[[coverage]]
+id = "join-unpaired-left"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["--ul"]
+target = "parameter"
+job = "join"
+name = "unpaired-left"
+assertion = "join-unpaired-left"
+
+[[coverage]]
+id = "join-unpaired-right"
+source_id = "miller-verbs"
+kind = "flag"
+source = "join"
+flags = ["--ur"]
+target = "parameter"
+job = "join"
+name = "unpaired-right"
+assertion = "join-unpaired-right"
+
+[[coverage]]
+id = "json-parse"
+source_id = "miller-verbs"
+kind = "operation"
+source = "json-parse"
+flags = []
+target = "result"
+job = "json-parse"
+
+[[coverage]]
+id = "json-parse-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "json-parse"
+flags = ["-f"]
+target = "parameter"
+job = "json-parse"
+name = "fields"
+assertion = "json-parse-fields"
+
+[[coverage]]
+id = "json-parse-keep-invalid"
+source_id = "miller-verbs"
+kind = "flag"
+source = "json-parse"
+flags = ["-k"]
+target = "parameter"
+job = "json-parse"
+name = "keep-invalid"
+assertion = "json-parse-keep-invalid"
+
+[[coverage]]
+id = "json-stringify"
+source_id = "miller-verbs"
+kind = "operation"
+source = "json-stringify"
+flags = []
+target = "result"
+job = "json-stringify"
+
+[[coverage]]
+id = "json-stringify-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "json-stringify"
+flags = ["-f"]
+target = "parameter"
+job = "json-stringify"
+name = "fields"
+assertion = "json-stringify-fields"
+
+[[coverage]]
+id = "label"
+source_id = "miller-verbs"
+kind = "operation"
+source = "label"
+flags = []
+target = "result"
+job = "label"
+
+[[coverage]]
+id = "label-names"
+source_id = "miller-verbs"
+kind = "flag"
+source = "label"
+flags = []
+target = "parameter"
+job = "label"
+name = "names"
+assertion = "label-names"
+
+[[coverage]]
+id = "latin1-to-utf8"
+source_id = "miller-verbs"
+kind = "operation"
+source = "latin1-to-utf8"
+flags = []
+target = "result"
+job = "latin1-to-utf8"
+
+[[coverage]]
+id = "least-frequent"
+source_id = "miller-verbs"
+kind = "operation"
+source = "least-frequent"
+flags = []
+target = "result"
+job = "least-frequent"
+
+[[coverage]]
+id = "least-frequent-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "least-frequent"
+flags = ["-f"]
+target = "parameter"
+job = "least-frequent"
+name = "fields"
+assertion = "least-frequent-fields"
+
+[[coverage]]
+id = "least-frequent-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "least-frequent"
+flags = ["-n"]
+target = "parameter"
+job = "least-frequent"
+name = "count"
+assertion = "least-frequent-count"
+
+[[coverage]]
+id = "lecat"
+source_id = "miller-help"
+kind = "operation"
+source = "lecat"
+flags = []
+target = "result"
+job = "lecat"
+
+[[coverage]]
+id = "merge-fields"
+source_id = "miller-verbs"
+kind = "operation"
+source = "merge-fields"
+flags = []
+target = "result"
+job = "merge-fields"
+
+[[coverage]]
+id = "merge-fields-statistics"
+source_id = "miller-verbs"
+kind = "flag"
+source = "merge-fields"
+flags = ["-a"]
+target = "parameter"
+job = "merge-fields"
+name = "statistics"
+assertion = "merge-fields-statistics"
+
+[[coverage]]
+id = "merge-fields-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "merge-fields"
+flags = ["-f"]
+target = "parameter"
+job = "merge-fields"
+name = "fields"
+assertion = "merge-fields-fields"
+
+[[coverage]]
+id = "merge-fields-collapse"
+source_id = "miller-verbs"
+kind = "flag"
+source = "merge-fields"
+flags = ["-c"]
+target = "parameter"
+job = "merge-fields"
+name = "collapse"
+assertion = "merge-fields-collapse"
+
+[[coverage]]
+id = "merge-fields-name"
+source_id = "miller-verbs"
+kind = "flag"
+source = "merge-fields"
+flags = ["-o"]
+target = "parameter"
+job = "merge-fields"
+name = "name"
+assertion = "merge-fields-name"
+
+[[coverage]]
+id = "merge-fields-keep-inputs"
+source_id = "miller-verbs"
+kind = "flag"
+source = "merge-fields"
+flags = ["-k"]
+target = "parameter"
+job = "merge-fields"
+name = "keep-inputs"
+assertion = "merge-fields-keep-inputs"
+
+[[coverage]]
+id = "most-frequent"
+source_id = "miller-verbs"
+kind = "operation"
+source = "most-frequent"
+flags = []
+target = "result"
+job = "most-frequent"
+
+[[coverage]]
+id = "most-frequent-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "most-frequent"
+flags = ["-f"]
+target = "parameter"
+job = "most-frequent"
+name = "fields"
+assertion = "most-frequent-fields"
+
+[[coverage]]
+id = "most-frequent-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "most-frequent"
+flags = ["-n"]
+target = "parameter"
+job = "most-frequent"
+name = "count"
+assertion = "most-frequent-count"
+
+[[coverage]]
+id = "nest"
+source_id = "miller-verbs"
+kind = "operation"
+source = "nest"
+flags = []
+target = "result"
+job = "nest"
+
+[[coverage]]
+id = "nest-explode"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--explode"]
+target = "parameter"
+job = "nest"
+name = "explode"
+assertion = "nest-explode"
+
+[[coverage]]
+id = "nest-implode"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--implode"]
+target = "parameter"
+job = "nest"
+name = "implode"
+assertion = "nest-implode"
+
+[[coverage]]
+id = "nest-values"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--values"]
+target = "parameter"
+job = "nest"
+name = "values"
+assertion = "nest-values"
+
+[[coverage]]
+id = "nest-pairs"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--pairs"]
+target = "parameter"
+job = "nest"
+name = "pairs"
+assertion = "nest-pairs"
+
+[[coverage]]
+id = "nest-across-records"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--across-records"]
+target = "parameter"
+job = "nest"
+name = "across-records"
+assertion = "nest-across-records"
+
+[[coverage]]
+id = "nest-across-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--across-fields"]
+target = "parameter"
+job = "nest"
+name = "across-fields"
+assertion = "nest-across-fields"
+
+[[coverage]]
+id = "nest-field"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["-f"]
+target = "parameter"
+job = "nest"
+name = "field"
+assertion = "nest-field"
+
+[[coverage]]
+id = "nest-separator"
+source_id = "miller-verbs"
+kind = "flag"
+source = "nest"
+flags = ["--nested-fs"]
+target = "parameter"
+job = "nest"
+name = "separator"
+assertion = "nest-separator"
+
+[[coverage]]
+id = "nothing"
+source_id = "miller-verbs"
+kind = "operation"
+source = "nothing"
+flags = []
+target = "result"
+job = "nothing"
+
+[[coverage]]
+id = "put"
+source_id = "miller-verbs"
+kind = "operation"
+source = "put"
+flags = []
+target = "result"
+job = "put"
+
+[[coverage]]
+id = "put-quiet"
+source_id = "miller-verbs"
+kind = "flag"
+source = "put"
+flags = ["-q"]
+target = "parameter"
+job = "put"
+name = "quiet"
+assertion = "put-quiet"
+
+[[coverage]]
+id = "put-define"
+source_id = "miller-verbs"
+kind = "flag"
+source = "put"
+flags = ["-s"]
+target = "parameter"
+job = "put"
+name = "define"
+assertion = "put-define"
+
+[[coverage]]
+id = "put-timezone"
+source_id = "miller-flags"
+kind = "flag"
+source = "put"
+flags = ["--tz"]
+target = "parameter"
+job = "put"
+name = "timezone"
+assertion = "put-timezone"
+
+[[coverage]]
+id = "put-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "put"
+flags = ["--seed"]
+target = "parameter"
+job = "put"
+name = "seed"
+assertion = "put-seed"
+
+[[coverage]]
+id = "rank"
+source_id = "miller-verbs"
+kind = "operation"
+source = "rank"
+flags = []
+target = "result"
+job = "rank"
+
+[[coverage]]
+id = "rank-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "rank"
+flags = ["-f"]
+target = "parameter"
+job = "rank"
+name = "fields"
+assertion = "rank-fields"
+
+[[coverage]]
+id = "rank-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "rank"
+flags = ["-g"]
+target = "parameter"
+job = "rank"
+name = "group-by"
+assertion = "rank-group-by"
+
+[[coverage]]
+id = "regularize"
+source_id = "miller-verbs"
+kind = "operation"
+source = "regularize"
+flags = []
+target = "result"
+job = "regularize"
+
+[[coverage]]
+id = "remove-empty-columns"
+source_id = "miller-verbs"
+kind = "operation"
+source = "remove-empty-columns"
+flags = []
+target = "result"
+job = "remove-empty-columns"
+
+[[coverage]]
+id = "rename"
+source_id = "miller-verbs"
+kind = "operation"
+source = "rename"
+flags = []
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "rename-names"
+source_id = "miller-verbs"
+kind = "flag"
+source = "rename"
+flags = []
+target = "parameter"
+job = "rename"
+name = "names"
+assertion = "rename-names"
+
+[[coverage]]
+id = "rename-regex"
+source_id = "miller-verbs"
+kind = "flag"
+source = "rename"
+flags = ["-r"]
+target = "parameter"
+job = "rename"
+name = "regex"
+assertion = "rename-regex"
+
+[[coverage]]
+id = "rename-global"
+source_id = "miller-verbs"
+kind = "flag"
+source = "rename"
+flags = ["-g"]
+target = "parameter"
+job = "rename"
+name = "global"
+assertion = "rename-global"
+
+[[coverage]]
+id = "reorder"
+source_id = "miller-verbs"
+kind = "operation"
+source = "reorder"
+flags = []
+target = "result"
+job = "reorder"
+
+[[coverage]]
+id = "reorder-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reorder"
+flags = ["-f"]
+target = "parameter"
+job = "reorder"
+name = "fields"
+assertion = "reorder-fields"
+
+[[coverage]]
+id = "reorder-end"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reorder"
+flags = ["-e"]
+target = "parameter"
+job = "reorder"
+name = "end"
+assertion = "reorder-end"
+
+[[coverage]]
+id = "reorder-before"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reorder"
+flags = ["-b"]
+target = "parameter"
+job = "reorder"
+name = "before"
+assertion = "reorder-before"
+
+[[coverage]]
+id = "reorder-after"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reorder"
+flags = ["-a"]
+target = "parameter"
+job = "reorder"
+name = "after"
+assertion = "reorder-after"
+
+[[coverage]]
+id = "repeat"
+source_id = "miller-verbs"
+kind = "operation"
+source = "repeat"
+flags = []
+target = "result"
+job = "repeat"
+
+[[coverage]]
+id = "repeat-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "repeat"
+flags = ["-n"]
+target = "parameter"
+job = "repeat"
+name = "count"
+assertion = "repeat-count"
+
+[[coverage]]
+id = "repeat-field"
+source_id = "miller-verbs"
+kind = "flag"
+source = "repeat"
+flags = ["-f"]
+target = "parameter"
+job = "repeat"
+name = "field"
+assertion = "repeat-field"
+
+[[coverage]]
+id = "reshape"
+source_id = "miller-verbs"
+kind = "operation"
+source = "reshape"
+flags = []
+target = "result"
+job = "reshape"
+
+[[coverage]]
+id = "reshape-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reshape"
+flags = ["-i"]
+target = "parameter"
+job = "reshape"
+name = "fields"
+assertion = "reshape-fields"
+
+[[coverage]]
+id = "reshape-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reshape"
+flags = ["-r"]
+target = "parameter"
+job = "reshape"
+name = "field-pattern"
+assertion = "reshape-field-pattern"
+
+[[coverage]]
+id = "reshape-into"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reshape"
+flags = ["-o"]
+target = "parameter"
+job = "reshape"
+name = "into"
+assertion = "reshape-into"
+
+[[coverage]]
+id = "reshape-split"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reshape"
+flags = ["-s"]
+target = "parameter"
+job = "reshape"
+name = "split"
+assertion = "reshape-split"
+
+[[coverage]]
+id = "reshape-sort-new"
+source_id = "miller-verbs"
+kind = "flag"
+source = "reshape"
+flags = ["-S"]
+target = "parameter"
+job = "reshape"
+name = "sort-new"
+assertion = "reshape-sort-new"
+
+[[coverage]]
+id = "sample"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sample"
+flags = []
+target = "result"
+job = "sample"
+
+[[coverage]]
+id = "sample-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sample"
+flags = ["-k"]
+target = "parameter"
+job = "sample"
+name = "count"
+assertion = "sample-count"
+
+[[coverage]]
+id = "sample-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sample"
+flags = ["-g"]
+target = "parameter"
+job = "sample"
+name = "group-by"
+assertion = "sample-group-by"
+
+[[coverage]]
+id = "sample-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "sample"
+flags = ["--seed"]
+target = "parameter"
+job = "sample"
+name = "seed"
+assertion = "sample-seed"
+
+[[coverage]]
+id = "sec2gmt"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sec2gmt"
+flags = []
+target = "result"
+job = "sec2gmt"
+
+[[coverage]]
+id = "sec2gmt-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sec2gmt"
+flags = []
+target = "parameter"
+job = "sec2gmt"
+name = "fields"
+assertion = "sec2gmt-fields"
+
+[[coverage]]
+id = "sec2gmt-decimals"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sec2gmt"
+flags = ["-3"]
+target = "parameter"
+job = "sec2gmt"
+name = "decimals"
+assertion = "sec2gmt-decimals"
+
+[[coverage]]
+id = "sec2gmt-unit"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sec2gmt"
+flags = ["--millis"]
+target = "parameter"
+job = "sec2gmt"
+name = "unit"
+assertion = "sec2gmt-unit"
+
+[[coverage]]
+id = "sec2gmtdate"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sec2gmtdate"
+flags = []
+target = "result"
+job = "sec2gmtdate"
+
+[[coverage]]
+id = "sec2gmtdate-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sec2gmtdate"
+flags = []
+target = "parameter"
+job = "sec2gmtdate"
+name = "fields"
+assertion = "sec2gmtdate-fields"
+
+[[coverage]]
+id = "seqgen"
+source_id = "miller-verbs"
+kind = "operation"
+source = "seqgen"
+flags = []
+target = "result"
+job = "seqgen"
+
+[[coverage]]
+id = "seqgen-name"
+source_id = "miller-verbs"
+kind = "flag"
+source = "seqgen"
+flags = ["-f"]
+target = "parameter"
+job = "seqgen"
+name = "name"
+assertion = "seqgen-name"
+
+[[coverage]]
+id = "seqgen-start"
+source_id = "miller-verbs"
+kind = "flag"
+source = "seqgen"
+flags = ["--start"]
+target = "parameter"
+job = "seqgen"
+name = "start"
+assertion = "seqgen-start"
+
+[[coverage]]
+id = "seqgen-stop"
+source_id = "miller-verbs"
+kind = "flag"
+source = "seqgen"
+flags = ["--stop"]
+target = "parameter"
+job = "seqgen"
+name = "stop"
+assertion = "seqgen-stop"
+
+[[coverage]]
+id = "seqgen-step"
+source_id = "miller-verbs"
+kind = "flag"
+source = "seqgen"
+flags = ["--step"]
+target = "parameter"
+job = "seqgen"
+name = "step"
+assertion = "seqgen-step"
+
+[[coverage]]
+id = "shuffle"
+source_id = "miller-verbs"
+kind = "operation"
+source = "shuffle"
+flags = []
+target = "result"
+job = "shuffle"
+
+[[coverage]]
+id = "shuffle-seed"
+source_id = "miller-flags"
+kind = "flag"
+source = "shuffle"
+flags = ["--seed"]
+target = "parameter"
+job = "shuffle"
+name = "seed"
+assertion = "shuffle-seed"
+
+[[coverage]]
+id = "skip-trivial-records"
+source_id = "miller-verbs"
+kind = "operation"
+source = "skip-trivial-records"
+flags = []
+target = "result"
+job = "skip-trivial-records"
+
+[[coverage]]
+id = "sort"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sort"
+flags = []
+target = "result"
+job = "sort"
+
+[[coverage]]
+id = "sort-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-f"]
+target = "parameter"
+job = "sort"
+name = "by"
+assertion = "sort-by"
+
+[[coverage]]
+id = "sort-sort-fields-first"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-b"]
+target = "parameter"
+job = "sort"
+name = "sort-fields-first"
+assertion = "sort-sort-fields-first"
+
+[[coverage]]
+id = "sort-lexical-desc"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-r"]
+target = "variant"
+job = "sort"
+name = "lexical-desc"
+assertion = "sort-lexical-desc"
+
+[[coverage]]
+id = "sort-casefold"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-c"]
+target = "variant"
+job = "sort"
+name = "casefold"
+assertion = "sort-casefold"
+
+[[coverage]]
+id = "sort-casefold-desc"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-cr"]
+target = "variant"
+job = "sort"
+name = "casefold-desc"
+assertion = "sort-casefold-desc"
+
+[[coverage]]
+id = "sort-numeric"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-n"]
+target = "variant"
+job = "sort"
+name = "numeric"
+assertion = "sort-numeric"
+
+[[coverage]]
+id = "sort-numeric-desc"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-nr"]
+target = "variant"
+job = "sort"
+name = "numeric-desc"
+assertion = "sort-numeric-desc"
+
+[[coverage]]
+id = "sort-natural"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-t"]
+target = "variant"
+job = "sort"
+name = "natural"
+assertion = "sort-natural"
+
+[[coverage]]
+id = "sort-natural-desc"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort"
+flags = ["-tr"]
+target = "variant"
+job = "sort"
+name = "natural-desc"
+assertion = "sort-natural-desc"
+
+[[coverage]]
+id = "sort-within-records"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sort-within-records"
+flags = []
+target = "result"
+job = "sort-within-records"
+
+[[coverage]]
+id = "sort-within-records-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort-within-records"
+flags = ["-r"]
+target = "parameter"
+job = "sort-within-records"
+name = "field-pattern"
+assertion = "sort-within-records-field-pattern"
+
+[[coverage]]
+id = "sort-within-records-recursive"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sort-within-records"
+flags = ["-r"]
+target = "parameter"
+job = "sort-within-records"
+name = "recursive"
+assertion = "sort-within-records-recursive"
+
+[[coverage]]
+id = "sparkline"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sparkline"
+flags = []
+target = "result"
+job = "sparkline"
+
+[[coverage]]
+id = "sparkline-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sparkline"
+flags = ["-f"]
+target = "parameter"
+job = "sparkline"
+name = "fields"
+assertion = "sparkline-fields"
+
+[[coverage]]
+id = "sparsify"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sparsify"
+flags = []
+target = "result"
+job = "sparsify"
+
+[[coverage]]
+id = "sparsify-value"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sparsify"
+flags = ["-s"]
+target = "parameter"
+job = "sparsify"
+name = "value"
+assertion = "sparsify-value"
+
+[[coverage]]
+id = "split"
+source_id = "miller-verbs"
+kind = "operation"
+source = "split"
+flags = []
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "split-size"
+source_id = "miller-verbs"
+kind = "flag"
+source = "split"
+flags = ["-n"]
+target = "parameter"
+job = "split"
+name = "size"
+assertion = "split-size"
+
+[[coverage]]
+id = "split-parts"
+source_id = "miller-verbs"
+kind = "flag"
+source = "split"
+flags = ["-m"]
+target = "parameter"
+job = "split"
+name = "parts"
+assertion = "split-parts"
+
+[[coverage]]
+id = "split-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "split"
+flags = ["-g"]
+target = "parameter"
+job = "split"
+name = "group-by"
+assertion = "split-group-by"
+
+[[coverage]]
+id = "split-output-dir"
+source_id = "miller-verbs"
+kind = "flag"
+source = "split"
+flags = ["--folder"]
+target = "parameter"
+job = "split"
+name = "output-dir"
+assertion = "split-output-dir"
+
+[[coverage]]
+id = "split-prefix"
+source_id = "miller-verbs"
+kind = "flag"
+source = "split"
+flags = ["--prefix"]
+target = "parameter"
+job = "split"
+name = "prefix"
+assertion = "split-prefix"
+
+[[coverage]]
+id = "ssub"
+source_id = "miller-verbs"
+kind = "operation"
+source = "ssub"
+flags = []
+target = "result"
+job = "ssub"
+
+[[coverage]]
+id = "ssub-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "ssub"
+flags = ["-f"]
+target = "parameter"
+job = "ssub"
+name = "fields"
+assertion = "ssub-fields"
+
+[[coverage]]
+id = "ssub-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "ssub"
+flags = ["-r", "-f"]
+target = "parameter"
+job = "ssub"
+name = "field-pattern"
+assertion = "ssub-field-pattern"
+
+[[coverage]]
+id = "ssub-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "ssub"
+flags = ["-a"]
+target = "parameter"
+job = "ssub"
+name = "all"
+assertion = "ssub-all"
+
+[[coverage]]
+id = "stats1"
+source_id = "miller-verbs"
+kind = "operation"
+source = "stats1"
+flags = []
+target = "result"
+job = "stats1"
+
+[[coverage]]
+id = "stats1-statistics"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats1"
+flags = ["-a"]
+target = "parameter"
+job = "stats1"
+name = "statistics"
+assertion = "stats1-statistics"
+
+[[coverage]]
+id = "stats1-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats1"
+flags = ["-f"]
+target = "parameter"
+job = "stats1"
+name = "fields"
+assertion = "stats1-fields"
+
+[[coverage]]
+id = "stats1-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats1"
+flags = ["--fr"]
+target = "parameter"
+job = "stats1"
+name = "field-pattern"
+assertion = "stats1-field-pattern"
+
+[[coverage]]
+id = "stats1-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats1"
+flags = ["-g"]
+target = "parameter"
+job = "stats1"
+name = "group-by"
+assertion = "stats1-group-by"
+
+[[coverage]]
+id = "stats1-window"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats1"
+flags = ["-w"]
+target = "parameter"
+job = "stats1"
+name = "window"
+assertion = "stats1-window"
+
+[[coverage]]
+id = "stats2"
+source_id = "miller-verbs"
+kind = "operation"
+source = "stats2"
+flags = []
+target = "result"
+job = "stats2"
+
+[[coverage]]
+id = "stats2-statistics"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats2"
+flags = ["-a"]
+target = "parameter"
+job = "stats2"
+name = "statistics"
+assertion = "stats2-statistics"
+
+[[coverage]]
+id = "stats2-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats2"
+flags = ["-f"]
+target = "parameter"
+job = "stats2"
+name = "fields"
+assertion = "stats2-fields"
+
+[[coverage]]
+id = "stats2-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats2"
+flags = ["-g"]
+target = "parameter"
+job = "stats2"
+name = "group-by"
+assertion = "stats2-group-by"
+
+[[coverage]]
+id = "stats2-fit"
+source_id = "miller-verbs"
+kind = "flag"
+source = "stats2"
+flags = ["--fit"]
+target = "parameter"
+job = "stats2"
+name = "fit"
+assertion = "stats2-fit"
+
+[[coverage]]
+id = "step"
+source_id = "miller-verbs"
+kind = "operation"
+source = "step"
+flags = []
+target = "result"
+job = "step"
+
+[[coverage]]
+id = "step-steppers"
+source_id = "miller-verbs"
+kind = "flag"
+source = "step"
+flags = ["-a"]
+target = "parameter"
+job = "step"
+name = "steppers"
+assertion = "step-steppers"
+
+[[coverage]]
+id = "step-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "step"
+flags = ["-f"]
+target = "parameter"
+job = "step"
+name = "fields"
+assertion = "step-fields"
+
+[[coverage]]
+id = "step-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "step"
+flags = ["-g"]
+target = "parameter"
+job = "step"
+name = "group-by"
+assertion = "step-group-by"
+
+[[coverage]]
+id = "step-weights"
+source_id = "miller-verbs"
+kind = "flag"
+source = "step"
+flags = ["-d"]
+target = "parameter"
+job = "step"
+name = "weights"
+assertion = "step-weights"
+
+[[coverage]]
+id = "sub"
+source_id = "miller-verbs"
+kind = "operation"
+source = "sub"
+flags = []
+target = "result"
+job = "sub"
+
+[[coverage]]
+id = "sub-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sub"
+flags = ["-f"]
+target = "parameter"
+job = "sub"
+name = "fields"
+assertion = "sub-fields"
+
+[[coverage]]
+id = "sub-field-pattern"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sub"
+flags = ["-r", "-f"]
+target = "parameter"
+job = "sub"
+name = "field-pattern"
+assertion = "sub-field-pattern"
+
+[[coverage]]
+id = "sub-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "sub"
+flags = ["-a"]
+target = "parameter"
+job = "sub"
+name = "all"
+assertion = "sub-all"
+
+[[coverage]]
+id = "summary"
+source_id = "miller-verbs"
+kind = "operation"
+source = "summary"
+flags = []
+target = "result"
+job = "summary"
+
+[[coverage]]
+id = "summary-statistics"
+source_id = "miller-verbs"
+kind = "flag"
+source = "summary"
+flags = ["-a"]
+target = "parameter"
+job = "summary"
+name = "statistics"
+assertion = "summary-statistics"
+
+[[coverage]]
+id = "summary-exclude"
+source_id = "miller-verbs"
+kind = "flag"
+source = "summary"
+flags = ["-x"]
+target = "parameter"
+job = "summary"
+name = "exclude"
+assertion = "summary-exclude"
+
+[[coverage]]
+id = "summary-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "summary"
+flags = ["--all"]
+target = "parameter"
+job = "summary"
+name = "all"
+assertion = "summary-all"
+
+[[coverage]]
+id = "summary-transpose"
+source_id = "miller-verbs"
+kind = "flag"
+source = "summary"
+flags = ["--transpose"]
+target = "parameter"
+job = "summary"
+name = "transpose"
+assertion = "summary-transpose"
+
+[[coverage]]
+id = "surv"
+source_id = "miller-verbs"
+kind = "operation"
+source = "surv"
+flags = []
+target = "result"
+job = "surv"
+
+[[coverage]]
+id = "surv-duration"
+source_id = "miller-verbs"
+kind = "flag"
+source = "surv"
+flags = ["-d"]
+target = "parameter"
+job = "surv"
+name = "duration"
+assertion = "surv-duration"
+
+[[coverage]]
+id = "surv-status"
+source_id = "miller-verbs"
+kind = "flag"
+source = "surv"
+flags = ["-s"]
+target = "parameter"
+job = "surv"
+name = "status"
+assertion = "surv-status"
+
+[[coverage]]
+id = "tac"
+source_id = "miller-verbs"
+kind = "operation"
+source = "tac"
+flags = []
+target = "result"
+job = "tac"
+
+[[coverage]]
+id = "tail"
+source_id = "miller-verbs"
+kind = "operation"
+source = "tail"
+flags = []
+target = "result"
+job = "tail"
+
+[[coverage]]
+id = "tail-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "tail"
+flags = ["-n"]
+target = "parameter"
+job = "tail"
+name = "count"
+assertion = "tail-count"
+
+[[coverage]]
+id = "tail-start"
+source_id = "miller-verbs"
+kind = "flag"
+source = "tail"
+flags = ["-n"]
+target = "parameter"
+job = "tail"
+name = "start"
+assertion = "tail-start"
+
+[[coverage]]
+id = "tail-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "tail"
+flags = ["-g"]
+target = "parameter"
+job = "tail"
+name = "group-by"
+assertion = "tail-group-by"
+
+[[coverage]]
+id = "tee"
+source_id = "miller-verbs"
+kind = "operation"
+source = "tee"
+flags = []
+target = "result"
+job = "tee"
+
+[[coverage]]
+id = "template"
+source_id = "miller-verbs"
+kind = "operation"
+source = "template"
+flags = []
+target = "result"
+job = "template"
+
+[[coverage]]
+id = "template-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "template"
+flags = ["-f"]
+target = "parameter"
+job = "template"
+name = "fields"
+assertion = "template-fields"
+
+[[coverage]]
+id = "template-template-file"
+source_id = "miller-verbs"
+kind = "flag"
+source = "template"
+flags = ["-t"]
+target = "parameter"
+job = "template"
+name = "template-file"
+assertion = "template-template-file"
+
+[[coverage]]
+id = "template-fill"
+source_id = "miller-verbs"
+kind = "flag"
+source = "template"
+flags = ["--fill-with"]
+target = "parameter"
+job = "template"
+name = "fill"
+assertion = "template-fill"
+
+[[coverage]]
+id = "termcvt"
+source_id = "miller-help"
+kind = "operation"
+source = "termcvt"
+flags = []
+target = "result"
+job = "termcvt"
+
+[[coverage]]
+id = "termcvt-mode"
+source_id = "miller-help"
+kind = "flag"
+source = "termcvt"
+flags = ["--lf2cr"]
+target = "parameter"
+job = "termcvt"
+name = "mode"
+assertion = "termcvt-mode"
+
+[[coverage]]
+id = "top"
+source_id = "miller-verbs"
+kind = "operation"
+source = "top"
+flags = []
+target = "result"
+job = "top"
+
+[[coverage]]
+id = "top-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "top"
+flags = ["-f"]
+target = "parameter"
+job = "top"
+name = "fields"
+assertion = "top-fields"
+
+[[coverage]]
+id = "top-count"
+source_id = "miller-verbs"
+kind = "flag"
+source = "top"
+flags = ["-n"]
+target = "parameter"
+job = "top"
+name = "count"
+assertion = "top-count"
+
+[[coverage]]
+id = "top-group-by"
+source_id = "miller-verbs"
+kind = "flag"
+source = "top"
+flags = ["-g"]
+target = "parameter"
+job = "top"
+name = "group-by"
+assertion = "top-group-by"
+
+[[coverage]]
+id = "top-smallest"
+source_id = "miller-verbs"
+kind = "flag"
+source = "top"
+flags = ["--min"]
+target = "parameter"
+job = "top"
+name = "smallest"
+assertion = "top-smallest"
+
+[[coverage]]
+id = "top-whole-records"
+source_id = "miller-verbs"
+kind = "flag"
+source = "top"
+flags = ["-a"]
+target = "parameter"
+job = "top"
+name = "whole-records"
+assertion = "top-whole-records"
+
+[[coverage]]
+id = "unflatten"
+source_id = "miller-verbs"
+kind = "operation"
+source = "unflatten"
+flags = []
+target = "result"
+job = "unflatten"
+
+[[coverage]]
+id = "unflatten-separator"
+source_id = "miller-verbs"
+kind = "flag"
+source = "unflatten"
+flags = ["-s"]
+target = "parameter"
+job = "unflatten"
+name = "separator"
+assertion = "unflatten-separator"
+
+[[coverage]]
+id = "unhex"
+source_id = "miller-help"
+kind = "operation"
+source = "unhex"
+flags = []
+target = "result"
+job = "unhex"
+
+[[coverage]]
+id = "uniq"
+source_id = "miller-verbs"
+kind = "operation"
+source = "uniq"
+flags = []
+target = "result"
+job = "uniq"
+
+[[coverage]]
+id = "uniq-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "uniq"
+flags = ["-g"]
+target = "parameter"
+job = "uniq"
+name = "fields"
+assertion = "uniq-fields"
+
+[[coverage]]
+id = "uniq-exclude"
+source_id = "miller-verbs"
+kind = "flag"
+source = "uniq"
+flags = ["-x"]
+target = "parameter"
+job = "uniq"
+name = "exclude"
+assertion = "uniq-exclude"
+
+[[coverage]]
+id = "uniq-all"
+source_id = "miller-verbs"
+kind = "flag"
+source = "uniq"
+flags = ["-a"]
+target = "parameter"
+job = "uniq"
+name = "all"
+assertion = "uniq-all"
+
+[[coverage]]
+id = "uniq-counts"
+source_id = "miller-verbs"
+kind = "flag"
+source = "uniq"
+flags = ["-c"]
+target = "parameter"
+job = "uniq"
+name = "counts"
+assertion = "uniq-counts"
+
+[[coverage]]
+id = "uniq-distinct-only"
+source_id = "miller-verbs"
+kind = "flag"
+source = "uniq"
+flags = ["-n"]
+target = "parameter"
+job = "uniq"
+name = "distinct-only"
+assertion = "uniq-distinct-only"
+
+[[coverage]]
+id = "unspace"
+source_id = "miller-verbs"
+kind = "operation"
+source = "unspace"
+flags = []
+target = "result"
+job = "unspace"
+
+[[coverage]]
+id = "unspace-fill"
+source_id = "miller-verbs"
+kind = "flag"
+source = "unspace"
+flags = ["-f"]
+target = "parameter"
+job = "unspace"
+name = "fill"
+assertion = "unspace-fill"
+
+[[coverage]]
+id = "unsparsify"
+source_id = "miller-verbs"
+kind = "operation"
+source = "unsparsify"
+flags = []
+target = "result"
+job = "unsparsify"
+
+[[coverage]]
+id = "unsparsify-fields"
+source_id = "miller-verbs"
+kind = "flag"
+source = "unsparsify"
+flags = ["-f"]
+target = "parameter"
+job = "unsparsify"
+name = "fields"
+assertion = "unsparsify-fields"
+
+[[coverage]]
+id = "unsparsify-fill"
+source_id = "miller-verbs"
+kind = "flag"
+source = "unsparsify"
+flags = ["--fill-with"]
+target = "parameter"
+job = "unsparsify"
+name = "fill"
+assertion = "unsparsify-fill"
+
+[[coverage]]
+id = "unsparsify-from-header"
+source_id = "miller-verbs"
+kind = "flag"
+source = "unsparsify"
+flags = ["--from-header"]
+target = "parameter"
+job = "unsparsify"
+name = "from-header"
+assertion = "unsparsify-from-header"
+
+[[coverage]]
+id = "unsparsify-ragged"
+source_id = "miller-flags"
+kind = "flag"
+source = "unsparsify"
+flags = ["--allow-ragged-csv-input"]
+target = "parameter"
+job = "unsparsify"
+name = "ragged"
+assertion = "unsparsify-ragged"
+
+[[coverage]]
+id = "utf8-to-latin1"
+source_id = "miller-verbs"
+kind = "operation"
+source = "utf8-to-latin1"
+flags = []
+target = "result"
+job = "utf8-to-latin1"
+
+[[coverage]]
+id = "version"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr version"
+flags = []
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "help"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "aux-list"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr aux-list"
+flags = []
+target = "exclusion"
+job = "aux-list"
+
+[[coverage]]
+id = "regtest"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr regtest"
+flags = []
+target = "exclusion"
+job = "regtest"
+
+[[coverage]]
+id = "repl"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr repl"
+flags = []
+target = "exclusion"
+job = "repl"
+
+[[coverage]]
+id = "mcp-server"
+source_id = "miller-help"
+kind = "operation"
+source = "mlr mcp"
+flags = []
+target = "exclusion"
+job = "mcp-server"
+
+[[coverage]]
+id = "in-place"
+source_id = "miller-flags"
+kind = "operation"
+source = "mlr -I"
+flags = []
+target = "exclusion"
+job = "in-place"
+
+[[coverage]]
+id = "generated-input"
+source_id = "miller-flags"
+kind = "operation"
+source = "mlr --igen"
+flags = []
+target = "exclusion"
+job = "generated-input"

@@ -1,0 +1,1305 @@
+# English catalog for ncly miller.
+
+["miller.summary"]
+description = "One-line summary of the Miller provider"
+other = "Convert, filter, sort, join, reshape, and summarize CSV, TSV, JSON, and other record files with Miller"
+
+["miller.command.altkv"]
+description = "Summary of miller altkv"
+other = "Turn each pair of neighbor values into one field"
+
+["miller.arg.input"]
+description = "Summary of the input files"
+other = "Paths of the local files to read, one after another"
+
+["miller.flag.from"]
+description = "Summary of the --from flag"
+other = "Format of the input, such as csv, tsv, json, or yaml, read from the file extension by default"
+
+["miller.flag.to"]
+description = "Summary of the --to flag"
+other = "Format of the output file, such as csv or json, read from its extension or the input by default"
+
+["miller.flag.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file. Without it, the records come back in the answer"
+
+["miller.flag.force"]
+description = "Summary of the --force flag"
+other = "Replace an existing output file"
+
+["miller.command.bar"]
+description = "Summary of miller bar"
+other = "Replace numbers with bars of asterisks"
+
+["miller.flag.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields to turn into bars, separated by commas"
+
+["miller.flag.low"]
+description = "Summary of the --low flag"
+other = "Value of the shortest bar, 0 by default"
+
+["miller.flag.high"]
+description = "Summary of the --high flag"
+other = "Value of the longest bar, 100 by default"
+
+["miller.command.bootstrap"]
+description = "Summary of miller bootstrap"
+other = "Draw records at random with replacement"
+
+["miller.flag.count"]
+description = "Summary of the --count flag"
+other = "Records to draw, as many as the input by default"
+
+["miller.flag.seed"]
+description = "Summary of the --seed flag"
+other = "Seed of the random numbers, for a result that repeats"
+
+["miller.command.bootstrap_ci"]
+description = "Summary of miller bootstrap-ci"
+other = "Estimate confidence intervals of statistics by resampling"
+
+["miller.flag.bootstrap_ci.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields to measure, separated by commas"
+
+["miller.flag.statistics"]
+description = "Summary of the --statistics flag"
+other = "Statistics to estimate, such as mean,p90"
+
+["miller.flag.group_by"]
+description = "Summary of the --group-by flag"
+other = "Group by these fields, separated by commas"
+
+["miller.flag.confidence"]
+description = "Summary of the --confidence flag"
+other = "Confidence level between 0 and 1, 0.95 by default"
+
+["miller.command.case"]
+description = "Summary of miller case"
+other = "Change the letter case of field names and values"
+
+["miller.flag.case.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, all by default"
+
+["miller.flag.keys_only"]
+description = "Summary of the --keys-only flag"
+other = "Change only the field names"
+
+["miller.flag.values_only"]
+description = "Summary of the --values-only flag"
+other = "Change only the values"
+
+["miller.flag.upper"]
+description = "Summary of the --upper flag"
+other = "Write uppercase"
+
+["miller.flag.lower"]
+description = "Summary of the --lower flag"
+other = "Write lowercase"
+
+["miller.flag.title"]
+description = "Summary of the --title flag"
+other = "Write the first letter of each word in uppercase"
+
+["miller.command.cat"]
+description = "Summary of miller cat"
+other = "Convert files to another format, or join files, and number the records"
+
+["miller.flag.number"]
+description = "Summary of the --number flag"
+other = "Add the field n with the number of the record"
+
+["miller.flag.number_name"]
+description = "Summary of the --number-name flag"
+other = "Add this field with the number of the record"
+
+["miller.flag.start"]
+description = "Summary of the --start flag"
+other = "Number of the first record, 1 by default"
+
+["miller.flag.cat.group_by"]
+description = "Summary of the --group-by flag"
+other = "Number the records of each group apart"
+
+["miller.flag.file_name"]
+description = "Summary of the --file-name flag"
+other = "Add the name of the input file"
+
+["miller.flag.delimiter"]
+description = "Summary of the --delimiter flag"
+other = "Field separator of the input, a character or a name such as tab"
+
+["miller.flag.implicit_header"]
+description = "Summary of the --implicit-header flag"
+other = "Read the first line as data, and name the fields 1, 2, 3"
+
+["miller.flag.decompress"]
+description = "Summary of the --decompress flag"
+other = "Compression of the input, read from .gz, .bz2, or .z by default"
+
+["miller.flag.output_delimiter"]
+description = "Summary of the --output-delimiter flag"
+other = "Field separator of the output, a character or a name such as tab"
+
+["miller.flag.pair_separator"]
+description = "Summary of the --pair-separator flag"
+other = "Separator of a name and its value in the input"
+
+["miller.flag.output_pair_separator"]
+description = "Summary of the --output-pair-separator flag"
+other = "Separator of a name and its value in the output"
+
+["miller.flag.repeat_delimiter"]
+description = "Summary of the --repeat-delimiter flag"
+other = "Read repeated field separators as one"
+
+["miller.flag.line_ending"]
+description = "Summary of the --line-ending flag"
+other = "Line ending of a CSV or TSV output"
+
+["miller.flag.headerless_output"]
+description = "Summary of the --headerless-output flag"
+other = "Write no header line"
+
+["miller.flag.ragged"]
+description = "Summary of the --ragged flag"
+other = "Accept lines with fewer or more fields than the header"
+
+["miller.flag.lazy_quotes"]
+description = "Summary of the --lazy-quotes flag"
+other = "Accept quotes inside a field without quotes"
+
+["miller.flag.quote_all"]
+description = "Summary of the --quote-all flag"
+other = "Put each CSV value in double quotes"
+
+["miller.flag.skip_comments"]
+description = "Summary of the --skip-comments flag"
+other = "Ignore the lines that start with a number sign"
+
+["miller.flag.text_values"]
+description = "Summary of the --text-values flag"
+other = "Keep each number as text"
+
+["miller.flag.octal"]
+description = "Summary of the --octal flag"
+other = "Read a number with a leading zero as octal"
+
+["miller.flag.number_format"]
+description = "Summary of the --number-format flag"
+other = "Format of the decimal numbers, such as %.2f"
+
+["miller.flag.nesting_separator"]
+description = "Summary of the --nesting-separator flag"
+other = "Separator in the names of nested fields, a period by default"
+
+["miller.flag.no_flatten"]
+description = "Summary of the --no-flatten flag"
+other = "Keep nested values as JSON text in a flat format"
+
+["miller.flag.no_unflatten"]
+description = "Summary of the --no-unflatten flag"
+other = "Keep names with periods flat in a JSON output"
+
+["miller.command.check"]
+description = "Summary of miller check"
+other = "Check that files parse, and find empty field names"
+
+["miller.flag.max_errors"]
+description = "Summary of the --max-errors flag"
+other = "Errors to report before the check stops, 1 by default and 0 for all"
+
+["miller.command.clean_whitespace"]
+description = "Summary of miller clean-whitespace"
+other = "Trim spaces and join repeated spaces in field names and values"
+
+["miller.command.count"]
+description = "Summary of miller count"
+other = "Count records, in total or by group"
+
+["miller.flag.distinct_only"]
+description = "Summary of the --distinct-only flag"
+other = "Return only the number of groups"
+
+["miller.flag.count_name"]
+description = "Summary of the --count-name flag"
+other = "Name of the count field"
+
+["miller.command.count_distinct"]
+description = "Summary of miller count-distinct"
+other = "Count the records of each distinct value"
+
+["miller.flag.count_distinct.fields"]
+description = "Summary of the --fields flag"
+other = "Fields whose values to count, separated by commas"
+
+["miller.flag.exclude"]
+description = "Summary of the --exclude flag"
+other = "Count the values of all fields but these"
+
+["miller.flag.count_distinct.distinct_only"]
+description = "Summary of the --distinct-only flag"
+other = "Return only the number of distinct values"
+
+["miller.flag.separate"]
+description = "Summary of the --separate flag"
+other = "Count the values of each field apart"
+
+["miller.command.count_similar"]
+description = "Summary of miller count-similar"
+other = "Add to each record the size of its group"
+
+["miller.command.cut"]
+description = "Summary of miller cut"
+other = "Keep or drop fields"
+
+["miller.flag.cut.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to keep, separated by commas"
+
+["miller.flag.ordered"]
+description = "Summary of the --ordered flag"
+other = "Write the fields in the order of the list"
+
+["miller.flag.complement"]
+description = "Summary of the --complement flag"
+other = "Drop the listed fields, and keep the others"
+
+["miller.flag.regex"]
+description = "Summary of the --regex flag"
+other = "Read each name as a regular expression"
+
+["miller.command.decimate"]
+description = "Summary of miller decimate"
+other = "Keep one record in each run of several"
+
+["miller.flag.every"]
+description = "Summary of the --every flag"
+other = "Size of a run, 10 by default"
+
+["miller.command.describe"]
+description = "Summary of miller describe"
+other = "Show the type, range, and values of each field"
+
+["miller.flag.max_values"]
+description = "Summary of the --max-values flag"
+other = "List the values of a field only up to this many, 20 by default"
+
+["miller.command.fill_down"]
+description = "Summary of miller fill-down"
+other = "Fill a missing value from the record before it"
+
+["miller.flag.fill_down.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to fill, separated by commas"
+
+["miller.flag.all"]
+description = "Summary of the --all flag"
+other = "Fill each field"
+
+["miller.flag.only_if_absent"]
+description = "Summary of the --only-if-absent flag"
+other = "Fill only a field that is absent, not an empty one"
+
+["miller.command.fill_empty"]
+description = "Summary of miller fill-empty"
+other = "Fill empty values"
+
+["miller.flag.value"]
+description = "Summary of the --value flag"
+other = "Value to write, N/A by default"
+
+["miller.command.filter"]
+description = "Summary of miller filter"
+other = "Keep the records that match a condition"
+
+["miller.arg.expression"]
+description = "Summary of the expression argument"
+other = "Expression in the Miller language, such as $total = $price * 2"
+
+["miller.flag.invert"]
+description = "Summary of the --invert flag"
+other = "Keep the records that do not match"
+
+["miller.flag.define"]
+description = "Summary of the --define flag"
+other = "Set the variable @name, as name=value"
+
+["miller.command.flatten"]
+description = "Summary of miller flatten"
+other = "Turn nested values into fields with joined names"
+
+["miller.flag.flatten.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to flatten, all by default"
+
+["miller.command.format_values"]
+description = "Summary of miller format-values"
+other = "Format numbers and text"
+
+["miller.flag.integer_format"]
+description = "Summary of the --integer-format flag"
+other = "Format of integers, such as %05d"
+
+["miller.flag.float_format"]
+description = "Summary of the --float-format flag"
+other = "Format of decimal numbers, such as %.2f"
+
+["miller.flag.text_format"]
+description = "Summary of the --text-format flag"
+other = "Format of text, such as [%s]"
+
+["miller.command.fraction"]
+description = "Summary of miller fraction"
+other = "Compute the share of each value in the total"
+
+["miller.flag.fraction.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields, separated by commas"
+
+["miller.flag.percent"]
+description = "Summary of the --percent flag"
+other = "Write percents, not fractions"
+
+["miller.flag.cumulative"]
+description = "Summary of the --cumulative flag"
+other = "Write running totals"
+
+["miller.command.gap"]
+description = "Summary of miller gap"
+other = "Put an empty record between groups of records"
+
+["miller.flag.gap.every"]
+description = "Summary of the --every flag"
+other = "Records between two gaps"
+
+["miller.flag.gap.group_by"]
+description = "Summary of the --group-by flag"
+other = "Put a gap where these fields change"
+
+["miller.command.grep"]
+description = "Summary of miller grep"
+other = "Keep the records that match a regular expression"
+
+["miller.arg.pattern"]
+description = "Summary of the pattern argument"
+other = "Regular expression to search in each record"
+
+["miller.flag.ignore_case"]
+description = "Summary of the --ignore-case flag"
+other = "Ignore the letter case"
+
+["miller.flag.grep.values_only"]
+description = "Summary of the --values-only flag"
+other = "Search the values, not the field names"
+
+["miller.command.group_by"]
+description = "Summary of miller group-by"
+other = "Put the records of each group together"
+
+["miller.flag.group_by.fields"]
+description = "Summary of the --fields flag"
+other = "Fields whose equal values make a group"
+
+["miller.command.group_like"]
+description = "Summary of miller group-like"
+other = "Put the records with the same field names together"
+
+["miller.command.gsub"]
+description = "Summary of miller gsub"
+other = "Replace each match of a regular expression"
+
+["miller.arg.match"]
+description = "Summary of the match argument"
+other = "Text or regular expression to find"
+
+["miller.arg.replacement"]
+description = "Summary of the replacement argument"
+other = "Text to write in its place"
+
+["miller.flag.gsub.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, separated by commas"
+
+["miller.flag.field_pattern"]
+description = "Summary of the --field-pattern flag"
+other = "Change the fields whose names match this regular expression"
+
+["miller.flag.gsub.all"]
+description = "Summary of the --all flag"
+other = "Change all fields"
+
+["miller.command.having_fields"]
+description = "Summary of miller having-fields"
+other = "Keep the records that have given field names"
+
+["miller.flag.at_least"]
+description = "Summary of the --at-least flag"
+other = "Names that a record must have, separated by commas"
+
+["miller.flag.which_are"]
+description = "Summary of the --which-are flag"
+other = "Names that a record must have, and no other"
+
+["miller.flag.at_most"]
+description = "Summary of the --at-most flag"
+other = "Names that a record can have"
+
+["miller.flag.any_matching"]
+description = "Summary of the --any-matching flag"
+other = "Regular expression that one name matches"
+
+["miller.command.head"]
+description = "Summary of miller head"
+other = "Keep the first records"
+
+["miller.flag.head.count"]
+description = "Summary of the --count flag"
+other = "Records to keep, 10 by default. A negative number drops that many from the end"
+
+["miller.command.hex"]
+description = "Summary of miller hex"
+other = "Show the bytes of a file in hexadecimal"
+
+["miller.arg.file"]
+description = "Summary of the argument of one input file"
+other = "Path of one local file"
+
+["miller.flag.raw"]
+description = "Summary of the --raw flag"
+other = "Leave out the offsets and the text column"
+
+["miller.flag.hex.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file. Without it, the lines come back in the answer"
+
+["miller.command.histogram"]
+description = "Summary of miller histogram"
+other = "Count the values in ranges of equal size"
+
+["miller.flag.histogram.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields, separated by commas"
+
+["miller.flag.histogram.low"]
+description = "Summary of the --low flag"
+other = "Start of the first range"
+
+["miller.flag.histogram.high"]
+description = "Summary of the --high flag"
+other = "End of the last range"
+
+["miller.flag.bins"]
+description = "Summary of the --bins flag"
+other = "Number of ranges, 20 by default"
+
+["miller.flag.auto"]
+description = "Summary of the --auto flag"
+other = "Take the limits from the data"
+
+["miller.flag.sparkline"]
+description = "Summary of the --sparkline flag"
+other = "Draw one line of blocks per field"
+
+["miller.command.join"]
+description = "Summary of miller join"
+other = "Join the records of two files on equal fields"
+
+["miller.flag.left"]
+description = "Summary of the --left flag"
+other = "Path of the left file"
+
+["miller.flag.left_format"]
+description = "Summary of the --left-format flag"
+other = "Format of the left file"
+
+["miller.flag.on"]
+description = "Summary of the --on flag"
+other = "Join fields, and their names in the output"
+
+["miller.flag.left_on"]
+description = "Summary of the --left-on flag"
+other = "Join fields of the left file, when their names differ"
+
+["miller.flag.right_on"]
+description = "Summary of the --right-on flag"
+other = "Join fields of the input, when their names differ"
+
+["miller.flag.left_keep"]
+description = "Summary of the --left-keep flag"
+other = "Fields to keep from the left file"
+
+["miller.flag.unpaired_only"]
+description = "Summary of the --unpaired-only flag"
+other = "Leave out the joined records"
+
+["miller.flag.unpaired_left"]
+description = "Summary of the --unpaired-left flag"
+other = "Add the left records without a match"
+
+["miller.flag.unpaired_right"]
+description = "Summary of the --unpaired-right flag"
+other = "Add the input records without a match"
+
+["miller.command.json_parse"]
+description = "Summary of miller json-parse"
+other = "Turn JSON text in a field into values"
+
+["miller.flag.json_parse.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to parse, all by default"
+
+["miller.flag.keep_invalid"]
+description = "Summary of the --keep-invalid flag"
+other = "Keep a text that is not JSON"
+
+["miller.command.json_stringify"]
+description = "Summary of miller json-stringify"
+other = "Turn values into JSON text"
+
+["miller.flag.json_stringify.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to turn into text, all by default"
+
+["miller.command.label"]
+description = "Summary of miller label"
+other = "Rename the first fields in order"
+
+["miller.flag.names"]
+description = "Summary of the --names flag"
+other = "New names, separated by commas"
+
+["miller.command.latin1_to_utf8"]
+description = "Summary of miller latin1-to-utf8"
+other = "Convert Latin-1 text to UTF-8"
+
+["miller.command.least_frequent"]
+description = "Summary of miller least-frequent"
+other = "List the rarest values"
+
+["miller.flag.least_frequent.fields"]
+description = "Summary of the --fields flag"
+other = "Fields whose values to count, separated by commas"
+
+["miller.flag.least_frequent.count"]
+description = "Summary of the --count flag"
+other = "Values to list, 10 by default"
+
+["miller.command.lecat"]
+description = "Summary of miller lecat"
+other = "Show the line endings of a text file"
+
+["miller.flag.lecat.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file. Without it, the lines come back in the answer"
+
+["miller.command.merge_fields"]
+description = "Summary of miller merge-fields"
+other = "Compute statistics across the fields of each record"
+
+["miller.flag.merge_fields.statistics"]
+description = "Summary of the --statistics flag"
+other = "Statistics, such as sum,mean,p90"
+
+["miller.flag.merge_fields.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to read, separated by commas"
+
+["miller.flag.collapse"]
+description = "Summary of the --collapse flag"
+other = "Text to drop from the names, so equal names merge"
+
+["miller.flag.name"]
+description = "Summary of the --name flag"
+other = "Start of the output names"
+
+["miller.flag.keep_inputs"]
+description = "Summary of the --keep-inputs flag"
+other = "Keep the fields that were read"
+
+["miller.command.most_frequent"]
+description = "Summary of miller most-frequent"
+other = "List the most common values"
+
+["miller.flag.most_frequent.fields"]
+description = "Summary of the --fields flag"
+other = "Fields whose values to count, separated by commas"
+
+["miller.flag.most_frequent.count"]
+description = "Summary of the --count flag"
+other = "Values to list, 10 by default"
+
+["miller.command.nest"]
+description = "Summary of miller nest"
+other = "Split a field with several values, or join it again"
+
+["miller.flag.explode"]
+description = "Summary of the --explode flag"
+other = "Split the values"
+
+["miller.flag.implode"]
+description = "Summary of the --implode flag"
+other = "Join the values of equal records"
+
+["miller.flag.values"]
+description = "Summary of the --values flag"
+other = "Read a list of values"
+
+["miller.flag.pairs"]
+description = "Summary of the --pairs flag"
+other = "Read a list of names and values"
+
+["miller.flag.across_records"]
+description = "Summary of the --across-records flag"
+other = "Write each part to its own record"
+
+["miller.flag.across_fields"]
+description = "Summary of the --across-fields flag"
+other = "Write each part to its own field"
+
+["miller.flag.field"]
+description = "Summary of the --field flag"
+other = "Field to split or join"
+
+["miller.flag.separator"]
+description = "Summary of the --separator flag"
+other = "Separator of the values, a semicolon by default"
+
+["miller.command.nothing"]
+description = "Summary of miller nothing"
+other = "Read the files and return no record"
+
+["miller.command.put"]
+description = "Summary of miller put"
+other = "Compute or change fields with an expression"
+
+["miller.flag.quiet"]
+description = "Summary of the --quiet flag"
+other = "Return only the records that the expression emits"
+
+["miller.flag.timezone"]
+description = "Summary of the --timezone flag"
+other = "Timezone of the local time functions, such as America/Toronto"
+
+["miller.command.rank"]
+description = "Summary of miller rank"
+other = "Add the rank of each value"
+
+["miller.flag.rank.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields to rank, separated by commas"
+
+["miller.command.regularize"]
+description = "Summary of miller regularize"
+other = "Give records with the same field names one field order"
+
+["miller.command.remove_empty_columns"]
+description = "Summary of miller remove-empty-columns"
+other = "Drop the fields that are empty in every record"
+
+["miller.command.rename"]
+description = "Summary of miller rename"
+other = "Rename fields"
+
+["miller.flag.rename.names"]
+description = "Summary of the --names flag"
+other = "Old and new names in turn, such as old1,new1,old2,new2"
+
+["miller.flag.rename.regex"]
+description = "Summary of the --regex flag"
+other = "Read each old name as a regular expression"
+
+["miller.flag.global"]
+description = "Summary of the --global flag"
+other = "Replace each match in a name, not only the first"
+
+["miller.command.reorder"]
+description = "Summary of miller reorder"
+other = "Move fields to the start, the end, or next to a field"
+
+["miller.flag.reorder.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to move, separated by commas"
+
+["miller.flag.end"]
+description = "Summary of the --end flag"
+other = "Move the fields to the end"
+
+["miller.flag.before"]
+description = "Summary of the --before flag"
+other = "Move the fields before this field"
+
+["miller.flag.after"]
+description = "Summary of the --after flag"
+other = "Move the fields after this field"
+
+["miller.command.repeat"]
+description = "Summary of miller repeat"
+other = "Repeat each record"
+
+["miller.flag.repeat.count"]
+description = "Summary of the --count flag"
+other = "Copies of each record"
+
+["miller.flag.repeat.field"]
+description = "Summary of the --field flag"
+other = "Field that holds the number of copies"
+
+["miller.command.reshape"]
+description = "Summary of miller reshape"
+other = "Turn columns into rows, or rows into columns"
+
+["miller.flag.reshape.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to turn into rows, separated by commas"
+
+["miller.flag.reshape.field_pattern"]
+description = "Summary of the --field-pattern flag"
+other = "Regular expression of the fields to turn into rows"
+
+["miller.flag.into"]
+description = "Summary of the --into flag"
+other = "Names of the new key field and value field"
+
+["miller.flag.split"]
+description = "Summary of the --split flag"
+other = "Key field and value field to turn into columns"
+
+["miller.flag.sort_new"]
+description = "Summary of the --sort-new flag"
+other = "Sort the new columns by name"
+
+["miller.command.sample"]
+description = "Summary of miller sample"
+other = "Draw records at random without replacement"
+
+["miller.flag.sample.count"]
+description = "Summary of the --count flag"
+other = "Records to draw, in total or by group"
+
+["miller.command.sec2gmt"]
+description = "Summary of miller sec2gmt"
+other = "Turn seconds since 1970 into UTC times"
+
+["miller.flag.sec2gmt.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, separated by commas"
+
+["miller.flag.decimals"]
+description = "Summary of the --decimals flag"
+other = "Decimal places of the seconds"
+
+["miller.flag.unit"]
+description = "Summary of the --unit flag"
+other = "Unit of the input, seconds by default"
+
+["miller.command.sec2gmtdate"]
+description = "Summary of miller sec2gmtdate"
+other = "Turn seconds since 1970 into dates"
+
+["miller.flag.sec2gmtdate.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, separated by commas"
+
+["miller.command.seqgen"]
+description = "Summary of miller seqgen"
+other = "Make records with a sequence of numbers"
+
+["miller.flag.seqgen.name"]
+description = "Summary of the --name flag"
+other = "Name of the field, i by default"
+
+["miller.flag.seqgen.start"]
+description = "Summary of the --start flag"
+other = "First number, 1 by default"
+
+["miller.flag.stop"]
+description = "Summary of the --stop flag"
+other = "Last number"
+
+["miller.flag.step"]
+description = "Summary of the --step flag"
+other = "Distance between two numbers, 1 by default"
+
+["miller.command.shuffle"]
+description = "Summary of miller shuffle"
+other = "Put the records in a random order"
+
+["miller.command.skip_trivial_records"]
+description = "Summary of miller skip-trivial-records"
+other = "Drop the records without a value"
+
+["miller.command.sort"]
+description = "Summary of miller sort"
+other = "Sort records by one field or more"
+
+["miller.flag.by"]
+description = "Summary of the --by flag"
+other = "Field to sort by, with an optional order such as price:numeric-desc. Repeat it for the next field"
+
+["miller.flag.sort_fields_first"]
+description = "Summary of the --sort-fields-first flag"
+other = "Move the sort fields to the start of the record"
+
+["miller.command.sort_within_records"]
+description = "Summary of miller sort-within-records"
+other = "Sort the fields of each record by name"
+
+["miller.flag.sort_within_records.field_pattern"]
+description = "Summary of the --field-pattern flag"
+other = "Sort only the fields whose names match this regular expression"
+
+["miller.flag.recursive"]
+description = "Summary of the --recursive flag"
+other = "Sort the fields of nested values too"
+
+["miller.command.sparkline"]
+description = "Summary of miller sparkline"
+other = "Draw the trend of a field as one line of blocks"
+
+["miller.flag.sparkline.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields to draw, separated by commas"
+
+["miller.command.sparsify"]
+description = "Summary of miller sparsify"
+other = "Drop the fields without a value"
+
+["miller.flag.sparsify.value"]
+description = "Summary of the --value flag"
+other = "Value to drop, empty by default"
+
+["miller.command.split"]
+description = "Summary of miller split"
+other = "Write records to several files, by group or by size"
+
+["miller.flag.size"]
+description = "Summary of the --size flag"
+other = "Records of each file"
+
+["miller.flag.parts"]
+description = "Summary of the --parts flag"
+other = "Number of files to fill in turn"
+
+["miller.flag.split.group_by"]
+description = "Summary of the --group-by flag"
+other = "Write one file for each value of these fields"
+
+["miller.flag.output_dir"]
+description = "Summary of the --output-dir flag"
+other = "Existing folder of the new files"
+
+["miller.flag.prefix"]
+description = "Summary of the --prefix flag"
+other = "Start of the file names, split by default"
+
+["miller.flag.split.force"]
+description = "Summary of the --force flag"
+other = "Replace existing output files"
+
+["miller.command.ssub"]
+description = "Summary of miller ssub"
+other = "Replace text without regular expressions"
+
+["miller.flag.ssub.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, separated by commas"
+
+["miller.flag.ssub.all"]
+description = "Summary of the --all flag"
+other = "Change all fields"
+
+["miller.command.stats1"]
+description = "Summary of miller stats1"
+other = "Compute statistics of fields, in total or by group"
+
+["miller.flag.stats1.statistics"]
+description = "Summary of the --statistics flag"
+other = "Statistics, such as count,sum,mean,min,max,p90"
+
+["miller.flag.stats1.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields, separated by commas"
+
+["miller.flag.stats1.field_pattern"]
+description = "Summary of the --field-pattern flag"
+other = "Regular expression of the fields to read"
+
+["miller.flag.window"]
+description = "Summary of the --window flag"
+other = "Add to each record the statistics of the last records, up to this many"
+
+["miller.command.stats2"]
+description = "Summary of miller stats2"
+other = "Fit lines and compute correlations of field pairs"
+
+["miller.flag.stats2.statistics"]
+description = "Summary of the --statistics flag"
+other = "Statistics, such as linreg-ols,r2,corr,cov"
+
+["miller.flag.stats2.fields"]
+description = "Summary of the --fields flag"
+other = "Pairs of number fields, such as x,y"
+
+["miller.flag.fit"]
+description = "Summary of the --fit flag"
+other = "Add the fitted value to each record, not the parameters"
+
+["miller.command.step"]
+description = "Summary of miller step"
+other = "Compute differences, running totals, and moving averages"
+
+["miller.flag.steppers"]
+description = "Summary of the --steppers flag"
+other = "Values to compute, such as delta,rsum,shift,ratio,ewma"
+
+["miller.flag.step.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields, separated by commas"
+
+["miller.flag.weights"]
+description = "Summary of the --weights flag"
+other = "Weights of ewma, 0.5 by default"
+
+["miller.command.sub"]
+description = "Summary of miller sub"
+other = "Replace the first match of a regular expression"
+
+["miller.flag.sub.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to change, separated by commas"
+
+["miller.flag.sub.all"]
+description = "Summary of the --all flag"
+other = "Change all fields"
+
+["miller.command.summary"]
+description = "Summary of miller summary"
+other = "Summarize each field, with its type, count, mean, and range"
+
+["miller.flag.summary.statistics"]
+description = "Summary of the --statistics flag"
+other = "Only these statistics, such as mean,median,null_count"
+
+["miller.flag.summary.exclude"]
+description = "Summary of the --exclude flag"
+other = "All statistics but these"
+
+["miller.flag.summary.all"]
+description = "Summary of the --all flag"
+other = "All statistics"
+
+["miller.flag.transpose"]
+description = "Summary of the --transpose flag"
+other = "Give each input field its own column"
+
+["miller.command.surv"]
+description = "Summary of miller surv"
+other = "Estimate a Kaplan-Meier survival curve"
+
+["miller.flag.duration"]
+description = "Summary of the --duration flag"
+other = "Field with the time of each case"
+
+["miller.flag.status"]
+description = "Summary of the --status flag"
+other = "Field with 1 for an event and 0 for a censored case"
+
+["miller.command.tac"]
+description = "Summary of miller tac"
+other = "Reverse the order of the records"
+
+["miller.command.tail"]
+description = "Summary of miller tail"
+other = "Keep the last records"
+
+["miller.flag.tail.count"]
+description = "Summary of the --count flag"
+other = "Records to keep, 10 by default"
+
+["miller.flag.tail.start"]
+description = "Summary of the --start flag"
+other = "Keep the records from this one to the end"
+
+["miller.command.tee"]
+description = "Summary of miller tee"
+other = "Write a copy of the records to a file, and return them too"
+
+["miller.flag.tee.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file"
+
+["miller.command.template"]
+description = "Summary of miller template"
+other = "Give each record the same fields in one order"
+
+["miller.flag.template.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to write, separated by commas"
+
+["miller.flag.template_file"]
+description = "Summary of the --template-file flag"
+other = "CSV file whose header line gives the fields"
+
+["miller.flag.fill"]
+description = "Summary of the --fill flag"
+other = "Value of a field that a record lacks"
+
+["miller.command.termcvt"]
+description = "Summary of miller termcvt"
+other = "Convert the line endings of a text file"
+
+["miller.flag.mode"]
+description = "Summary of the --mode flag"
+other = "Line ending of the input, then of the output"
+
+["miller.flag.termcvt.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file"
+
+["miller.command.top"]
+description = "Summary of miller top"
+other = "Find the largest or smallest values"
+
+["miller.flag.top.fields"]
+description = "Summary of the --fields flag"
+other = "Number fields to compare, separated by commas"
+
+["miller.flag.top.count"]
+description = "Summary of the --count flag"
+other = "Records of each group, 1 by default"
+
+["miller.flag.smallest"]
+description = "Summary of the --smallest flag"
+other = "Find the smallest values"
+
+["miller.flag.whole_records"]
+description = "Summary of the --whole-records flag"
+other = "Return all fields of the records found"
+
+["miller.command.unflatten"]
+description = "Summary of miller unflatten"
+other = "Turn fields with joined names into nested values"
+
+["miller.flag.unflatten.separator"]
+description = "Summary of the --separator flag"
+other = "Separator of the joined names, a period by default"
+
+["miller.command.unhex"]
+description = "Summary of miller unhex"
+other = "Turn hexadecimal text into a file of bytes"
+
+["miller.flag.unhex.output"]
+description = "Summary of the --output flag"
+other = "Path of the new file"
+
+["miller.command.uniq"]
+description = "Summary of miller uniq"
+other = "Keep one of each distinct value or record"
+
+["miller.flag.uniq.fields"]
+description = "Summary of the --fields flag"
+other = "Fields to compare, and to return"
+
+["miller.flag.uniq.exclude"]
+description = "Summary of the --exclude flag"
+other = "Compare all fields but these"
+
+["miller.flag.uniq.all"]
+description = "Summary of the --all flag"
+other = "Compare whole records"
+
+["miller.flag.counts"]
+description = "Summary of the --counts flag"
+other = "Add the number of equal records"
+
+["miller.flag.uniq.distinct_only"]
+description = "Summary of the --distinct-only flag"
+other = "Return only the number of distinct values"
+
+["miller.command.unspace"]
+description = "Summary of miller unspace"
+other = "Replace spaces in field names and values"
+
+["miller.flag.unspace.fill"]
+description = "Summary of the --fill flag"
+other = "Text to write for a space, an underscore by default"
+
+["miller.command.unsparsify"]
+description = "Summary of miller unsparsify"
+other = "Give each record all field names of the input"
+
+["miller.flag.unsparsify.fields"]
+description = "Summary of the --fields flag"
+other = "Add only these fields"
+
+["miller.flag.from_header"]
+description = "Summary of the --from-header flag"
+other = "Add only the names of the header line"
+
+["miller.command.utf8_to_latin1"]
+description = "Summary of miller utf8-to-latin1"
+other = "Convert UTF-8 text to Latin-1"
+
+["miller.text.none"]
+description = "Text of an answer without a record"
+other = "No record matches"
+
+["miller.text.done"]
+description = "Text after a file is written. Output is its path, Size its size"
+other = "Wrote {{.Output}} ({{.Size}})"
+
+["miller.text.plan"]
+description = "Text of a dry run that would write a file. Output is its path"
+other = "Would write {{.Output}}"
+
+["miller.text.plan_answer"]
+description = "Text of a dry run that would only answer"
+other = "Would return the result without writing a file"
+
+["miller.text.valid"]
+description = "Text when all files parse"
+other = "The files parse"
+
+["miller.error.file_not_found"]
+description = "Error when an input file is missing. Path is the file"
+other = "There is no file {{.Path}}"
+
+["miller.hint.file_not_found"]
+description = "Hint for a missing input file"
+other = "Check the path, then run the command again"
+
+["miller.error.permission_denied"]
+description = "Error when a path cannot be read or written. Path is the file"
+other = "The permissions of {{.Path}} do not allow this"
+
+["miller.hint.permission_denied"]
+description = "Hint for a permission error"
+other = "Change the permissions, or choose another path"
+
+["miller.error.invalid_input"]
+description = "Error when a file does not parse. Path is the file, Detail the cause"
+other = "Miller cannot read {{.Path}}: {{.Detail}}"
+
+["miller.hint.invalid_input"]
+description = "Hint for a file that does not parse"
+other = "Repair the file, or name its real format with --from. For CSV lines of unequal length, use ncly miller cat with --ragged"
+
+["miller.error.not_utf8"]
+description = "Error when a result is not UTF-8 text, which JSON needs"
+other = "The result is not UTF-8 text, so it cannot be JSON"
+
+["miller.hint.not_utf8"]
+description = "Hint for a result that is not UTF-8"
+other = "Convert the input first with ncly miller latin1-to-utf8, or write a CSV file with --output"
+
+["miller.error.invalid_expression"]
+description = "Error when an expression is wrong. Detail is the cause"
+other = "Miller refuses the expression: {{.Detail}}"
+
+["miller.hint.invalid_expression"]
+description = "Hint for a wrong expression"
+other = "Correct the expression. Write fields as $name, and text in double quotes"
+
+["miller.error.unsafe_expression"]
+description = "Error when an expression writes outside the records or runs a program. Detail is the statement"
+other = "The expression uses {{.Detail}}, which acts outside the records"
+
+["miller.hint.unsafe_expression"]
+description = "Hint for an expression with an effect outside the records"
+other = "Return results as fields or with emit. This command never prints, writes other files, or runs programs"
+
+["miller.error.data_error"]
+description = "Error when a value does not fit a computation. Path is the file, Detail the cause"
+other = "A value of {{.Path}} does not fit the computation: {{.Detail}}"
+
+["miller.hint.data_error"]
+description = "Hint for a value that does not fit"
+other = "Correct the value, or leave out its records with ncly miller filter"
+
+["miller.error.mixed_fields"]
+description = "Error when the records have different fields, which the output format cannot hold"
+other = "The records have different fields, so they do not fit one table"
+
+["miller.hint.mixed_fields"]
+description = "Hint for records with different fields"
+other = "Give all records the same fields with ncly miller unsparsify, or write a JSON Lines file with --to jsonl"
+
+["miller.error.empty_output"]
+description = "Error when the result has no content"
+other = "The result is empty, so there is no file to write"
+
+["miller.hint.empty_output"]
+description = "Hint for an empty result"
+other = "Check the input and the conditions, or run the command without --output"
+
+["miller.error.answer_too_large"]
+description = "Error when the answer passes the limit"
+other = "The result passes the limit of 1 MB for an answer"
+
+["miller.hint.answer_too_large"]
+description = "Hint for a large answer"
+other = "Write it to a file with --output, or keep fewer records with ncly miller head"
+
+["miller.error.output_conflict"]
+description = "Error when another program changed the output. Path is the file"
+other = "Another program changed {{.Path}} during the run"
+
+["miller.hint.output_conflict"]
+description = "Hint for a changed output"
+other = "Look at the file, then run the command again"
+
+["miller.error.usage"]
+description = "Error for a wrong argument or option. Detail is the cause"
+other = "The command cannot use this value: {{.Detail}}"
+
+["miller.hint.input"]
+description = "Hint for an input that is no regular file"
+other = "Give the path of one local file, not a folder or a pipe"
+
+["miller.hint.output"]
+description = "Hint for an output path that cannot be used"
+other = "Choose an output path in an existing folder, and not one of the input files"
+
+["miller.hint.format"]
+description = "Hint for an unknown format"
+other = "Name the format with --from and --to, such as --from csv. ncly describe miller cat lists all formats"
+
+["miller.hint.option"]
+description = "Hint for an option that Miller refuses"
+other = "Correct the value. ncly describe lists the options of the command"
+
+["miller.hint.sort"]
+description = "Hint for a wrong sort field"
+other = "Write a field name, with an optional order: lexical, casefold, numeric, or natural, each with an optional -desc"
+
+["miller.hint.define"]
+description = "Hint for a wrong variable"
+other = "Write --define as name=value, such as --define low=5"
+
+["miller.hint.dash"]
+description = "Hint for a list of names that starts with a hyphen"
+other = "Rename that field first with ncly miller put, because Miller reads the hyphen as an option"
+
+["miller.hint.zstd"]
+description = "Hint for a Zstandard input"
+other = "Decompress the file first with ncly zstd decompress"
+
+["miller.hint.line_end"]
+description = "Hint for a file whose last line has another ending than the mode reads"
+other = "End the last line with the line ending that --mode reads, or choose another mode"
+
+["miller.hint.hex"]
+description = "Hint for text that is not hexadecimal"
+other = "Write each byte as one or two hexadecimal digits, separated by spaces"
+
+["miller.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Run ncly doctor miller, then run the command again"
+
+["miller.error.runtime"]
+description = "Error for an unexpected failure of Miller"
+other = "Miller failed in an unexpected way"

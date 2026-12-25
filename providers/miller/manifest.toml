@@ -1,0 +1,1938 @@
+format_version = 1
+contract_version = 1
+domain = "miller"
+
+[programs.mlr]
+version = "6.25.0"
+install = { brew = ["brew", "install", "miller"], pacman = ["sudo", "pacman", "-S", "miller"] }
+
+[[errors]]
+code = "MILLER_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MILLER_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "MILLER_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "MILLER_NOT_UTF8"
+exit = 2
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller hex", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller lecat", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller split", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller termcvt", "miller top", "miller unflatten", "miller unhex", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+
+[[errors]]
+code = "MILLER_INVALID_EXPRESSION"
+exit = 2
+commands = ["miller filter", "miller put"]
+
+[[errors]]
+code = "MILLER_UNSAFE_EXPRESSION"
+exit = 2
+commands = ["miller filter", "miller put"]
+
+[[errors]]
+code = "MILLER_DATA_ERROR"
+exit = 2
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller split", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller top", "miller unflatten", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+
+[[errors]]
+code = "MILLER_MIXED_FIELDS"
+exit = 2
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller split", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller top", "miller unflatten", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+
+[[errors]]
+code = "MILLER_EMPTY_OUTPUT"
+exit = 2
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller hex", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller lecat", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller split", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller termcvt", "miller top", "miller unflatten", "miller unhex", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+
+[[errors]]
+code = "MILLER_ANSWER_TOO_LARGE"
+exit = 2
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller hex", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller lecat", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller top", "miller unflatten", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+
+[[errors]]
+code = "MILLER_OUTPUT_CONFLICT"
+exit = 1
+commands = ["miller altkv", "miller bar", "miller bootstrap", "miller bootstrap-ci", "miller case", "miller cat", "miller clean-whitespace", "miller count", "miller count-distinct", "miller count-similar", "miller cut", "miller decimate", "miller describe", "miller fill-down", "miller fill-empty", "miller filter", "miller flatten", "miller format-values", "miller fraction", "miller gap", "miller grep", "miller group-by", "miller group-like", "miller gsub", "miller having-fields", "miller head", "miller hex", "miller histogram", "miller join", "miller json-parse", "miller json-stringify", "miller label", "miller latin1-to-utf8", "miller least-frequent", "miller lecat", "miller merge-fields", "miller most-frequent", "miller nest", "miller nothing", "miller put", "miller rank", "miller regularize", "miller remove-empty-columns", "miller rename", "miller reorder", "miller repeat", "miller reshape", "miller sample", "miller sec2gmt", "miller sec2gmtdate", "miller seqgen", "miller shuffle", "miller skip-trivial-records", "miller sort", "miller sort-within-records", "miller sparkline", "miller sparsify", "miller split", "miller ssub", "miller stats1", "miller stats2", "miller step", "miller sub", "miller summary", "miller surv", "miller tac", "miller tail", "miller tee", "miller template", "miller termcvt", "miller top", "miller unflatten", "miller unhex", "miller uniq", "miller unspace", "miller unsparsify", "miller utf8-to-latin1"]
+modes = ["run"]
+
+[[commands]]
+path = "miller"
+summary = "miller.summary"
+examples = ["ncly miller describe sales.csv", "ncly miller cat sales.csv --output sales.json --dry-run", "ncly miller sort sales.csv --by price:numeric-desc --json"]
+
+[[commands]]
+path = "miller altkv"
+summary = "miller.command.altkv"
+examples = ["ncly miller altkv sales.csv --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller bar"
+summary = "miller.command.bar"
+examples = ["ncly miller bar sales.csv --fields qty --high 20 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.fields" },
+  { name = "low", value = "number", type = "number", summary = "miller.flag.low" },
+  { name = "high", value = "number", type = "number", summary = "miller.flag.high" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller bootstrap"
+summary = "miller.command.bootstrap"
+examples = ["ncly miller bootstrap sales.csv --seed 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.count" },
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller bootstrap-ci"
+summary = "miller.command.bootstrap_ci"
+examples = ["ncly miller bootstrap-ci sales.csv --fields qty --seed 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.bootstrap_ci.fields" },
+  { name = "statistics", value = "text", summary = "miller.flag.statistics" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "confidence", value = "number", type = "number", summary = "miller.flag.confidence" },
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller case"
+summary = "miller.command.case"
+examples = ["ncly miller case sales.csv --upper --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.case.fields" },
+  { name = "keys-only", summary = "miller.flag.keys_only" },
+  { name = "values-only", summary = "miller.flag.values_only" },
+  { name = "upper", summary = "miller.flag.upper" },
+  { name = "lower", summary = "miller.flag.lower" },
+  { name = "title", summary = "miller.flag.title" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["upper", "lower", "title"], min = 1, max = 1 }, { flags = ["keys-only", "values-only"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller cat"
+summary = "miller.command.cat"
+examples = ["ncly miller cat sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "number", summary = "miller.flag.number" },
+  { name = "number-name", value = "text", summary = "miller.flag.number_name" },
+  { name = "start", value = "number", type = "integer", summary = "miller.flag.start" },
+  { name = "group-by", value = "fields", summary = "miller.flag.cat.group_by" },
+  { name = "file-name", summary = "miller.flag.file_name" },
+  { name = "delimiter", value = "text", summary = "miller.flag.delimiter" },
+  { name = "implicit-header", summary = "miller.flag.implicit_header" },
+  { name = "decompress", value = "choice", values = ["gzip", "bzip2", "zlib"], summary = "miller.flag.decompress" },
+  { name = "output-delimiter", value = "text", summary = "miller.flag.output_delimiter" },
+  { name = "pair-separator", value = "text", summary = "miller.flag.pair_separator" },
+  { name = "output-pair-separator", value = "text", summary = "miller.flag.output_pair_separator" },
+  { name = "repeat-delimiter", summary = "miller.flag.repeat_delimiter" },
+  { name = "line-ending", value = "choice", values = ["lf", "crlf"], summary = "miller.flag.line_ending" },
+  { name = "headerless-output", summary = "miller.flag.headerless_output" },
+  { name = "ragged", summary = "miller.flag.ragged" },
+  { name = "lazy-quotes", summary = "miller.flag.lazy_quotes" },
+  { name = "quote-all", summary = "miller.flag.quote_all" },
+  { name = "skip-comments", summary = "miller.flag.skip_comments" },
+  { name = "text-values", summary = "miller.flag.text_values" },
+  { name = "octal", summary = "miller.flag.octal" },
+  { name = "number-format", value = "text", summary = "miller.flag.number_format" },
+  { name = "nesting-separator", value = "text", summary = "miller.flag.nesting_separator" },
+  { name = "no-flatten", summary = "miller.flag.no_flatten" },
+  { name = "no-unflatten", summary = "miller.flag.no_unflatten" },
+  { name = "from", value = "format", values = ["csv", "csvlite", "tsv", "tsvlite", "json", "jsonl", "yaml", "dkvp", "dkvpx", "nidx", "xtab", "pprint", "box", "markdown", "dcf", "recutils", "asv", "usv"], summary = "miller.flag.from" },
+  { name = "to", value = "format", values = ["csv", "csvlite", "tsv", "tsvlite", "json", "jsonl", "yaml", "dkvp", "dkvpx", "nidx", "xtab", "pprint", "box", "markdown", "dcf", "recutils", "asv", "usv"], summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller check"
+summary = "miller.command.check"
+examples = ["ncly miller check sales.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "max-errors", value = "number", type = "integer", summary = "miller.flag.max_errors" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "valid", "finding_count", "findings"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+valid = { const = true }
+finding_count = { type = "integer", minimum = 0 }
+findings = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "miller clean-whitespace"
+summary = "miller.command.clean_whitespace"
+examples = ["ncly miller clean-whitespace spaced.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "keys-only", summary = "miller.flag.keys_only" },
+  { name = "values-only", summary = "miller.flag.values_only" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["keys-only", "values-only"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller count"
+summary = "miller.command.count"
+examples = ["ncly miller count sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "distinct-only", summary = "miller.flag.distinct_only" },
+  { name = "count-name", value = "text", summary = "miller.flag.count_name" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller count-distinct"
+summary = "miller.command.count_distinct"
+examples = ["ncly miller count-distinct sales.csv --fields name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.count_distinct.fields" },
+  { name = "exclude", value = "fields", summary = "miller.flag.exclude" },
+  { name = "distinct-only", summary = "miller.flag.count_distinct.distinct_only" },
+  { name = "separate", summary = "miller.flag.separate" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "exclude"], min = 1, max = 1 }, { flags = ["distinct-only", "separate"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller count-similar"
+summary = "miller.command.count_similar"
+examples = ["ncly miller count-similar sales.csv --group-by name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "group-by", value = "fields", required = true, summary = "miller.flag.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller cut"
+summary = "miller.command.cut"
+examples = ["ncly miller cut sales.csv --fields qty,name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.cut.fields" },
+  { name = "ordered", summary = "miller.flag.ordered" },
+  { name = "complement", summary = "miller.flag.complement" },
+  { name = "regex", summary = "miller.flag.regex" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller decimate"
+summary = "miller.command.decimate"
+examples = ["ncly miller decimate sales.csv --every 2 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "every", value = "number", type = "integer", summary = "miller.flag.every" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller describe"
+summary = "miller.command.describe"
+examples = ["ncly miller describe sales.csv --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "max-values", value = "number", type = "integer", summary = "miller.flag.max_values" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller fill-down"
+summary = "miller.command.fill_down"
+examples = ["ncly miller fill-down sales.csv --fields price --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.fill_down.fields" },
+  { name = "all", summary = "miller.flag.all" },
+  { name = "only-if-absent", summary = "miller.flag.only_if_absent" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "all"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller fill-empty"
+summary = "miller.command.fill_empty"
+examples = ["ncly miller fill-empty sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "value", value = "text", summary = "miller.flag.value" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller filter"
+summary = "miller.command.filter"
+examples = ["ncly miller filter '$qty > 4' sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "expression", required = true, summary = "miller.arg.expression" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "invert", summary = "miller.flag.invert" },
+  { name = "define", value = "name-value", variadic = true, summary = "miller.flag.define" },
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller flatten"
+summary = "miller.command.flatten"
+examples = ["ncly miller flatten nested.json --output out.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.flatten.fields" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller format-values"
+summary = "miller.command.format_values"
+examples = ["ncly miller format-values sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "integer-format", value = "text", summary = "miller.flag.integer_format" },
+  { name = "float-format", value = "text", summary = "miller.flag.float_format" },
+  { name = "text-format", value = "text", summary = "miller.flag.text_format" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller fraction"
+summary = "miller.command.fraction"
+examples = ["ncly miller fraction sales.csv --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.fraction.fields" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "percent", summary = "miller.flag.percent" },
+  { name = "cumulative", summary = "miller.flag.cumulative" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller gap"
+summary = "miller.command.gap"
+examples = ["ncly miller gap sales.csv --every 2 --output out.dkvp --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "every", value = "number", type = "integer", summary = "miller.flag.gap.every" },
+  { name = "group-by", value = "fields", summary = "miller.flag.gap.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["every", "group-by"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller grep"
+summary = "miller.command.grep"
+examples = ["ncly miller grep pear sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "pattern", required = true, summary = "miller.arg.pattern" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "ignore-case", summary = "miller.flag.ignore_case" },
+  { name = "invert", summary = "miller.flag.invert" },
+  { name = "values-only", summary = "miller.flag.grep.values_only" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller group-by"
+summary = "miller.command.group_by"
+examples = ["ncly miller group-by sales.csv --fields name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.group_by.fields" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller group-like"
+summary = "miller.command.group_like"
+examples = ["ncly miller group-like sparse.json --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller gsub"
+summary = "miller.command.gsub"
+examples = ["ncly miller gsub a A sales.csv --all --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "match", required = true, summary = "miller.arg.match" },
+  { name = "replacement", required = true, summary = "miller.arg.replacement" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.gsub.fields" },
+  { name = "field-pattern", value = "text", summary = "miller.flag.field_pattern" },
+  { name = "all", summary = "miller.flag.gsub.all" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller having-fields"
+summary = "miller.command.having_fields"
+examples = ["ncly miller having-fields sparse.json --at-least a --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "at-least", value = "text", summary = "miller.flag.at_least" },
+  { name = "which-are", value = "text", summary = "miller.flag.which_are" },
+  { name = "at-most", value = "text", summary = "miller.flag.at_most" },
+  { name = "any-matching", value = "text", summary = "miller.flag.any_matching" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["at-least", "which-are", "at-most", "any-matching"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller head"
+summary = "miller.command.head"
+examples = ["ncly miller head sales.csv --count 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.head.count" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller hex"
+summary = "miller.command.hex"
+examples = ["ncly miller hex lines.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, summary = "miller.arg.file" },
+]
+flags = [
+  { name = "raw", summary = "miller.flag.raw" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.hex.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, lines = { type = "array", items = { type = "string" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller histogram"
+summary = "miller.command.histogram"
+examples = ["ncly miller histogram sales.csv --fields qty --low 0 --high 20 --bins 4 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.histogram.fields" },
+  { name = "low", value = "number", type = "number", summary = "miller.flag.histogram.low" },
+  { name = "high", value = "number", type = "number", summary = "miller.flag.histogram.high" },
+  { name = "bins", value = "number", type = "integer", summary = "miller.flag.bins" },
+  { name = "auto", summary = "miller.flag.auto" },
+  { name = "sparkline", summary = "miller.flag.sparkline" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller join"
+summary = "miller.command.join"
+examples = ["ncly miller join sales.csv --left colors.csv --on name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "left", value = "file", required = true, summary = "miller.flag.left" },
+  { name = "left-format", value = "format", values = ["csv", "csvlite", "tsv", "tsvlite", "json", "jsonl", "yaml", "dkvp", "dkvpx", "nidx", "xtab", "pprint", "box", "markdown", "dcf", "recutils", "asv", "usv"], summary = "miller.flag.left_format" },
+  { name = "on", value = "fields", required = true, summary = "miller.flag.on" },
+  { name = "left-on", value = "fields", summary = "miller.flag.left_on" },
+  { name = "right-on", value = "fields", summary = "miller.flag.right_on" },
+  { name = "left-keep", value = "fields", summary = "miller.flag.left_keep" },
+  { name = "unpaired-only", summary = "miller.flag.unpaired_only" },
+  { name = "unpaired-left", summary = "miller.flag.unpaired_left" },
+  { name = "unpaired-right", summary = "miller.flag.unpaired_right" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller json-parse"
+summary = "miller.command.json_parse"
+examples = ["ncly miller json-parse nested.json --fields s --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.json_parse.fields" },
+  { name = "keep-invalid", summary = "miller.flag.keep_invalid" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller json-stringify"
+summary = "miller.command.json_stringify"
+examples = ["ncly miller json-stringify nested.json --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.json_stringify.fields" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller label"
+summary = "miller.command.label"
+examples = ["ncly miller label sales.csv --names first,second --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "names", value = "names", required = true, summary = "miller.flag.names" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller latin1-to-utf8"
+summary = "miller.command.latin1_to_utf8"
+examples = ["ncly miller latin1-to-utf8 latin.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller least-frequent"
+summary = "miller.command.least_frequent"
+examples = ["ncly miller least-frequent sales.csv --fields name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.least_frequent.fields" },
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.least_frequent.count" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller lecat"
+summary = "miller.command.lecat"
+examples = ["ncly miller lecat dos.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, summary = "miller.arg.file" },
+]
+flags = [
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.lecat.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, lines = { type = "array", items = { type = "string" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller merge-fields"
+summary = "miller.command.merge_fields"
+examples = ["ncly miller merge-fields sales.csv --statistics sum --fields qty,price --name total --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "statistics", value = "text", required = true, summary = "miller.flag.merge_fields.statistics" },
+  { name = "fields", value = "fields", summary = "miller.flag.merge_fields.fields" },
+  { name = "collapse", value = "text", summary = "miller.flag.collapse" },
+  { name = "name", value = "text", summary = "miller.flag.name" },
+  { name = "keep-inputs", summary = "miller.flag.keep_inputs" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "collapse"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller most-frequent"
+summary = "miller.command.most_frequent"
+examples = ["ncly miller most-frequent sales.csv --fields name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.most_frequent.fields" },
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.most_frequent.count" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller nest"
+summary = "miller.command.nest"
+examples = ["ncly miller nest sales.csv --explode --values --across-records --field tags --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "explode", summary = "miller.flag.explode" },
+  { name = "implode", summary = "miller.flag.implode" },
+  { name = "values", summary = "miller.flag.values" },
+  { name = "pairs", summary = "miller.flag.pairs" },
+  { name = "across-records", summary = "miller.flag.across_records" },
+  { name = "across-fields", summary = "miller.flag.across_fields" },
+  { name = "field", value = "text", required = true, summary = "miller.flag.field" },
+  { name = "separator", value = "text", summary = "miller.flag.separator" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["explode", "implode"], min = 1, max = 1 }, { flags = ["values", "pairs"], min = 1, max = 1 }, { flags = ["across-records", "across-fields"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller nothing"
+summary = "miller.command.nothing"
+examples = ["ncly miller nothing sales.csv --output out.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller put"
+summary = "miller.command.put"
+examples = ["ncly miller put '$total = $qty * 2' sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "expression", required = true, summary = "miller.arg.expression" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "quiet", summary = "miller.flag.quiet" },
+  { name = "define", value = "name-value", variadic = true, summary = "miller.flag.define" },
+  { name = "timezone", value = "text", summary = "miller.flag.timezone" },
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller rank"
+summary = "miller.command.rank"
+examples = ["ncly miller rank sales.csv --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.rank.fields" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller regularize"
+summary = "miller.command.regularize"
+examples = ["ncly miller regularize order.jsonl --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller remove-empty-columns"
+summary = "miller.command.remove_empty_columns"
+examples = ["ncly miller remove-empty-columns empty-col.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller rename"
+summary = "miller.command.rename"
+examples = ["ncly miller rename sales.csv --names qty,count --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "names", value = "names", required = true, summary = "miller.flag.rename.names" },
+  { name = "regex", summary = "miller.flag.rename.regex" },
+  { name = "global", summary = "miller.flag.global" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller reorder"
+summary = "miller.command.reorder"
+examples = ["ncly miller reorder sales.csv --fields price --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.reorder.fields" },
+  { name = "end", summary = "miller.flag.end" },
+  { name = "before", value = "text", summary = "miller.flag.before" },
+  { name = "after", value = "text", summary = "miller.flag.after" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["end", "before", "after"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller repeat"
+summary = "miller.command.repeat"
+examples = ["ncly miller repeat sales.csv --count 2 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.repeat.count" },
+  { name = "field", value = "text", summary = "miller.flag.repeat.field" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["count", "field"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller reshape"
+summary = "miller.command.reshape"
+examples = ["ncly miller reshape sales.csv --fields qty,price --into key,value --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.reshape.fields" },
+  { name = "field-pattern", value = "text", variadic = true, summary = "miller.flag.reshape.field_pattern" },
+  { name = "into", value = "text", summary = "miller.flag.into" },
+  { name = "split", value = "text", summary = "miller.flag.split" },
+  { name = "sort-new", summary = "miller.flag.sort_new" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "field-pattern", "split"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sample"
+summary = "miller.command.sample"
+examples = ["ncly miller sample sales.csv --count 2 --seed 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", required = true, summary = "miller.flag.sample.count" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sec2gmt"
+summary = "miller.command.sec2gmt"
+examples = ["ncly miller sec2gmt times.csv --fields sec --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.sec2gmt.fields" },
+  { name = "decimals", value = "number", type = "integer", values = ["1", "2", "3", "4", "5", "6", "7", "8", "9"], summary = "miller.flag.decimals" },
+  { name = "unit", value = "choice", values = ["millis", "micros", "nanos"], summary = "miller.flag.unit" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sec2gmtdate"
+summary = "miller.command.sec2gmtdate"
+examples = ["ncly miller sec2gmtdate times.csv --fields sec --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.sec2gmtdate.fields" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller seqgen"
+summary = "miller.command.seqgen"
+examples = ["ncly miller seqgen --stop 5 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+flags = [
+  { name = "name", value = "text", summary = "miller.flag.seqgen.name" },
+  { name = "start", value = "number", type = "number", summary = "miller.flag.seqgen.start" },
+  { name = "stop", value = "number", type = "number", required = true, summary = "miller.flag.stop" },
+  { name = "step", value = "number", type = "number", summary = "miller.flag.step" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller shuffle"
+summary = "miller.command.shuffle"
+examples = ["ncly miller shuffle sales.csv --seed 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller skip-trivial-records"
+summary = "miller.command.skip_trivial_records"
+examples = ["ncly miller skip-trivial-records trivial.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sort"
+summary = "miller.command.sort"
+examples = ["ncly miller sort sales.csv --by name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "by", value = "field", variadic = true, required = true, summary = "miller.flag.by" },
+  { name = "sort-fields-first", summary = "miller.flag.sort_fields_first" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sort-within-records"
+summary = "miller.command.sort_within_records"
+examples = ["ncly miller sort-within-records sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "field-pattern", value = "text", summary = "miller.flag.sort_within_records.field_pattern" },
+  { name = "recursive", summary = "miller.flag.recursive" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["field-pattern", "recursive"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sparkline"
+summary = "miller.command.sparkline"
+examples = ["ncly miller sparkline sales.csv --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.sparkline.fields" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sparsify"
+summary = "miller.command.sparsify"
+examples = ["ncly miller sparsify sales.csv --output out.jsonl --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "value", value = "text", summary = "miller.flag.sparsify.value" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller split"
+summary = "miller.command.split"
+examples = ["ncly miller split sales.csv --group-by name --output-dir parts --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "size", value = "number", type = "integer", summary = "miller.flag.size" },
+  { name = "parts", value = "number", type = "integer", summary = "miller.flag.parts" },
+  { name = "group-by", value = "fields", summary = "miller.flag.split.group_by" },
+  { name = "output-dir", value = "folder", required = true, summary = "miller.flag.output_dir" },
+  { name = "prefix", value = "text", summary = "miller.flag.prefix" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "force", shorthand = "f", summary = "miller.flag.split.force" },
+]
+flag_groups = [{ flags = ["size", "parts", "group-by"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "outputs", "files", "bytes_written"], properties = { inputs = { type = "array", items = { type = "string" } }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes_written"], properties = { path = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } } } }, files = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "outputs", "files", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, outputs = { type = "array" }, files = { type = "integer" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller ssub"
+summary = "miller.command.ssub"
+examples = ["ncly miller ssub .b X dots.csv --all --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "match", required = true, summary = "miller.arg.match" },
+  { name = "replacement", required = true, summary = "miller.arg.replacement" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.ssub.fields" },
+  { name = "field-pattern", value = "text", summary = "miller.flag.field_pattern" },
+  { name = "all", summary = "miller.flag.ssub.all" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller stats1"
+summary = "miller.command.stats1"
+examples = ["ncly miller stats1 sales.csv --statistics mean,sum --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "statistics", value = "text", required = true, summary = "miller.flag.stats1.statistics" },
+  { name = "fields", value = "fields", summary = "miller.flag.stats1.fields" },
+  { name = "field-pattern", value = "text", summary = "miller.flag.stats1.field_pattern" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "window", value = "number", type = "integer", summary = "miller.flag.window" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "field-pattern"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller stats2"
+summary = "miller.command.stats2"
+examples = ["ncly miller stats2 points.csv --statistics linreg-ols --fields x,y --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "statistics", value = "text", required = true, summary = "miller.flag.stats2.statistics" },
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.stats2.fields" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "fit", summary = "miller.flag.fit" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller step"
+summary = "miller.command.step"
+examples = ["ncly miller step sales.csv --steppers delta --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "steppers", value = "text", required = true, summary = "miller.flag.steppers" },
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.step.fields" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "weights", value = "text", summary = "miller.flag.weights" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller sub"
+summary = "miller.command.sub"
+examples = ["ncly miller sub e E sales.csv --all --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "match", required = true, summary = "miller.arg.match" },
+  { name = "replacement", required = true, summary = "miller.arg.replacement" },
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.sub.fields" },
+  { name = "field-pattern", value = "text", summary = "miller.flag.field_pattern" },
+  { name = "all", summary = "miller.flag.sub.all" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller summary"
+summary = "miller.command.summary"
+examples = ["ncly miller summary sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "statistics", value = "text", summary = "miller.flag.summary.statistics" },
+  { name = "exclude", value = "fields", summary = "miller.flag.summary.exclude" },
+  { name = "all", summary = "miller.flag.summary.all" },
+  { name = "transpose", summary = "miller.flag.transpose" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["statistics", "exclude", "all"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller surv"
+summary = "miller.command.surv"
+examples = ["ncly miller surv points.csv --duration x --status e --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "duration", value = "text", required = true, summary = "miller.flag.duration" },
+  { name = "status", value = "text", required = true, summary = "miller.flag.status" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller tac"
+summary = "miller.command.tac"
+examples = ["ncly miller tac sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller tail"
+summary = "miller.command.tail"
+examples = ["ncly miller tail sales.csv --count 1 --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.tail.count" },
+  { name = "start", value = "number", type = "integer", summary = "miller.flag.tail.start" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["count", "start"], min = 0, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller tee"
+summary = "miller.command.tee"
+examples = ["ncly miller tee sales.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", required = true, summary = "miller.flag.tee.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written", "output", "bytes_written", "records", "count"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller template"
+summary = "miller.command.template"
+examples = ["ncly miller template sales.csv --fields qty,kind,name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.template.fields" },
+  { name = "template-file", value = "file", summary = "miller.flag.template_file" },
+  { name = "fill", value = "text", summary = "miller.flag.fill" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "template-file"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller termcvt"
+summary = "miller.command.termcvt"
+examples = ["ncly miller termcvt lines.txt --mode lf2crlf --output out.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, summary = "miller.arg.file" },
+]
+flags = [
+  { name = "mode", value = "choice", required = true, values = ["lf2crlf", "crlf2lf", "lf2cr", "cr2lf", "crlf2cr", "cr2crlf"], summary = "miller.flag.mode" },
+  { name = "output", shorthand = "o", value = "file", required = true, summary = "miller.flag.termcvt.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written", "output", "bytes_written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller top"
+summary = "miller.command.top"
+examples = ["ncly miller top sales.csv --fields qty --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.top.fields" },
+  { name = "count", value = "number", type = "integer", summary = "miller.flag.top.count" },
+  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
+  { name = "smallest", summary = "miller.flag.smallest" },
+  { name = "whole-records", summary = "miller.flag.whole_records" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller unflatten"
+summary = "miller.command.unflatten"
+examples = ["ncly miller unflatten dotted.json --output out.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "separator", value = "text", summary = "miller.flag.unflatten.separator" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller unhex"
+summary = "miller.command.unhex"
+examples = ["ncly miller unhex bytes.hex --output out.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, summary = "miller.arg.file" },
+]
+flags = [
+  { name = "output", shorthand = "o", value = "file", required = true, summary = "miller.flag.unhex.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written", "output", "bytes_written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller uniq"
+summary = "miller.command.uniq"
+examples = ["ncly miller uniq sales.csv --fields name --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.uniq.fields" },
+  { name = "exclude", value = "fields", summary = "miller.flag.uniq.exclude" },
+  { name = "all", summary = "miller.flag.uniq.all" },
+  { name = "counts", summary = "miller.flag.counts" },
+  { name = "distinct-only", summary = "miller.flag.uniq.distinct_only" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+flag_groups = [{ flags = ["fields", "exclude", "all"], min = 1, max = 1 }]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller unspace"
+summary = "miller.command.unspace"
+examples = ["ncly miller unspace spaced.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fill", value = "text", summary = "miller.flag.unspace.fill" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller unsparsify"
+summary = "miller.command.unsparsify"
+examples = ["ncly miller unsparsify sparse.json --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "fields", value = "fields", summary = "miller.flag.unsparsify.fields" },
+  { name = "fill", value = "text", summary = "miller.flag.fill" },
+  { name = "from-header", summary = "miller.flag.from_header" },
+  { name = "ragged", summary = "miller.flag.ragged" },
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+
+[[commands]]
+path = "miller utf8-to-latin1"
+summary = "miller.command.utf8_to_latin1"
+examples = ["ncly miller utf8-to-latin1 accent.csv --output out.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["mlr"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", summary = "miller.flag.from" },
+  { name = "to", value = "format", summary = "miller.flag.to" },
+  { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
+  { name = "force", shorthand = "f", summary = "miller.flag.force" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }

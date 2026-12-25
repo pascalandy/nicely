@@ -1,0 +1,103 @@
+# Intake record for Miller 6.25.0.
+# Facts come from the saved help and verb manual, and from experiments on /usr/bin/mlr.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the tool is Miller, its executable is mlr, and its probe mlr --version prints mlr 6.25.0. It needs no account and no network for local files. Arch installs it with sudo pacman -S miller, and macOS with brew install miller."
+source = "sources/miller-experiments.txt and docs/tool-graph/graph.toml"
+revision = "mlr 6.25.0"
+read = "mlr --version, and the entry miller of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: mlr runs one verb or a chain of verbs on record files. mlr help list-verbs names 74 verbs, and each one is a job. The auxiliary tools hex, lecat, termcvt, and unhex are four more jobs."
+source = "sources/miller-verbs.txt and sources/miller-help.txt"
+revision = "mlr 6.25.0"
+read = "the usage of every verb, and mlr help auxents"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: mlr version, mlr help, mlr aux-list, and mlr regtest maintain or describe the tool itself. mlr repl is interactive. mlr mcp serves the same operations to an agent. mlr -I repeats cat with an output file, and --igen repeats seqgen, as its help says."
+source = "sources/miller-help.txt and sources/miller-flags.txt"
+revision = "mlr 6.25.0"
+read = "mlr help terminals, mlr mcp --help, -I, and --igen"
+
+[[facts]]
+kind = "sourced"
+statement = "Settings: mlr reads .mlrrc from the home and the current folder, unless MLRRC is __none__ or --norc is given. MLR_NO_COLOR stops colors, and MLR_NO_SHELL stops system, exec, piped redirects, and prepipe commands."
+source = "sources/miller-help.txt and sources/miller-flags.txt"
+revision = "mlr 6.25.0"
+read = "mlr help mlrrc, the color flags, and --no-shell"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 on success and 1 on every failure, so only stderr tells the cause. The messages of a damaged input, a wrong expression, a wrong option, a data error, and a change of fields differ."
+source = "sources/miller-experiments.txt"
+revision = "mlr 6.25.0"
+read = "each run with exit 1"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: without -x, a computation on a wrong value writes (error) and exits 0. put -X exits 0 after a syntax error. The client always passes -x, and treats any stderr as a failure. check alone writes warnings with exit 0, and the client returns them as findings."
+source = "sources/miller-experiments.txt and sources/miller-flags.txt"
+revision = "mlr 6.25.0"
+read = "$z = $name * 2 with and without -x, put -X with a syntax error, and check on an empty field name"
+
+[[facts]]
+kind = "sourced"
+statement = "Damaged compressed input: mlr never ends on a truncated bzip2 or Zstandard file. The client reads gzip, bzip2, and zlib files to their end first, and refuses a damaged one. Go has no Zstandard reader in its library, so the client refuses such a file and names ncly zstd decompress."
+source = "sources/miller-experiments.txt"
+revision = "mlr 6.25.0"
+read = "count on cut.csv.bz2 and on c2.csv.zst, both stopped by timeout"
+
+[[facts]]
+kind = "sourced"
+statement = "Expressions can write files with tee, emit, print, and dump redirects, print to the output, and run programs. put -n -X -v prints the syntax tree without reading a record. The client refuses each node of such a statement before the run."
+source = "sources/miller-experiments.txt"
+revision = "mlr 6.25.0"
+read = "each run of put -X -v"
+
+[[facts]]
+kind = "sourced"
+statement = "Two options differ from their help. step -a ewma without -d adds no field, although the help promises -d 0.5, so the client passes it. The option -r of sub, gsub, and ssub takes no value, and turns the names of -f into regular expressions."
+source = "sources/miller-experiments.txt and sources/miller-verbs.txt"
+revision = "mlr 6.25.0"
+read = "the runs of step -a ewma, and of gsub -r"
+
+[[facts]]
+kind = "sourced"
+statement = "The verbs tee and split write nested values as JSON text in a flat format, although the main output flattens them. The client puts the verb flatten or unflatten before them when the two formats differ."
+source = "sources/miller-experiments.txt"
+revision = "mlr 6.25.0"
+read = "tee --ocsv on a nested record"
+
+[[facts]]
+kind = "sourced"
+statement = "mlr termcvt drops a last line without the line ending that it reads, and exits 0. The client refuses such a file. mlr unhex reads words of hexadecimal digits, and the client checks each word first."
+source = "sources/miller-experiments.txt"
+revision = "mlr 6.25.0"
+read = "termcvt --lf2crlf on a file without a last line feed, and unhex on a wrong word"
+
+[[facts]]
+kind = "inference"
+statement = "Scope: one command runs one verb. Chains with then stay out, because a caller can pass the output file of one command to the next. Special reading and writing options belong to ncly miller cat alone. These options stay out as low-level tuning: colors, profiling, batches, legacy flags, regular expression separators, prepipe commands, and variants of a verb that another command or put covers."
+
+[[facts]]
+kind = "inference"
+statement = "Gap no-machine-output does not apply, because every verb writes JSON Lines. The gaps create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, and out-of-credit do not apply to local files. split publishes several files, and reports those that reached their path when a later one fails."
+
+[[experiments]]
+command = "bash experiments.sh <empty folder>"
+result = "Every command, its output, and its exit are saved in sources/miller-experiments.txt"
+
+[[experiments]]
+command = "mlr -i <format> for each format name"
+result = "-i refuses jsonl, tsvlite, asv, and usv, but --ijsonl, --itsvlite, --iasv, and --iusv work. The client uses the long flags"
+
+[[experiments]]
+command = "mlr --icsv --ojson cat <file with 02134, 0xff, +5, .5, and NaN>"
+result = "Valid JSON: 02134 and NaN stay text, and the others become plain numbers"
+
+[[experiments]]
+command = "Each option of ncly miller, run by mlr with and without the option on one fixture"
+result = "The output differs in its first 32 bytes or its size for each option of live.json"

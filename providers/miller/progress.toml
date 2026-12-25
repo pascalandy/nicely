@@ -1,0 +1,840 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "184e187c4ca8c2f8c5414b525ba5fd0398097724ab4d3c146afa1ca677ebfd02"
+
+[[jobs]]
+id = "altkv"
+source = "altkv"
+flags = []
+class = "command"
+wave = 1
+command = "miller altkv"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bar"
+source = "bar"
+flags = []
+class = "command"
+wave = 1
+command = "miller bar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bootstrap"
+source = "bootstrap"
+flags = []
+class = "command"
+wave = 1
+command = "miller bootstrap"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bootstrap-ci"
+source = "bootstrap-ci"
+flags = []
+class = "command"
+wave = 1
+command = "miller bootstrap-ci"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "case"
+source = "case"
+flags = []
+class = "command"
+wave = 1
+command = "miller case"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cat"
+source = "cat"
+flags = []
+class = "command"
+wave = 1
+command = "miller cat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check"
+source = "check"
+flags = []
+class = "command"
+wave = 1
+command = "miller check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clean-whitespace"
+source = "clean-whitespace"
+flags = []
+class = "command"
+wave = 1
+command = "miller clean-whitespace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count"
+source = "count"
+flags = []
+class = "command"
+wave = 1
+command = "miller count"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count-distinct"
+source = "count-distinct"
+flags = []
+class = "command"
+wave = 1
+command = "miller count-distinct"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count-similar"
+source = "count-similar"
+flags = []
+class = "command"
+wave = 1
+command = "miller count-similar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cut"
+source = "cut"
+flags = []
+class = "command"
+wave = 1
+command = "miller cut"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "decimate"
+source = "decimate"
+flags = []
+class = "command"
+wave = 1
+command = "miller decimate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "describe"
+source = "describe"
+flags = []
+class = "command"
+wave = 1
+command = "miller describe"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fill-down"
+source = "fill-down"
+flags = []
+class = "command"
+wave = 1
+command = "miller fill-down"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fill-empty"
+source = "fill-empty"
+flags = []
+class = "command"
+wave = 1
+command = "miller fill-empty"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "filter"
+source = "filter"
+flags = []
+class = "command"
+wave = 1
+command = "miller filter"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "flatten"
+source = "flatten"
+flags = []
+class = "command"
+wave = 1
+command = "miller flatten"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "format-values"
+source = "format-values"
+flags = []
+class = "command"
+wave = 1
+command = "miller format-values"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fraction"
+source = "fraction"
+flags = []
+class = "command"
+wave = 1
+command = "miller fraction"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "gap"
+source = "gap"
+flags = []
+class = "command"
+wave = 1
+command = "miller gap"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "grep"
+source = "grep"
+flags = []
+class = "command"
+wave = 1
+command = "miller grep"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "group-by"
+source = "group-by"
+flags = []
+class = "command"
+wave = 1
+command = "miller group-by"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "group-like"
+source = "group-like"
+flags = []
+class = "command"
+wave = 1
+command = "miller group-like"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "gsub"
+source = "gsub"
+flags = []
+class = "command"
+wave = 1
+command = "miller gsub"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "having-fields"
+source = "having-fields"
+flags = []
+class = "command"
+wave = 1
+command = "miller having-fields"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "head"
+source = "head"
+flags = []
+class = "command"
+wave = 1
+command = "miller head"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hex"
+source = "hex"
+flags = []
+class = "command"
+wave = 1
+command = "miller hex"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "histogram"
+source = "histogram"
+flags = []
+class = "command"
+wave = 1
+command = "miller histogram"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "join"
+source = "join"
+flags = []
+class = "command"
+wave = 1
+command = "miller join"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "json-parse"
+source = "json-parse"
+flags = []
+class = "command"
+wave = 1
+command = "miller json-parse"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "json-stringify"
+source = "json-stringify"
+flags = []
+class = "command"
+wave = 1
+command = "miller json-stringify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "label"
+source = "label"
+flags = []
+class = "command"
+wave = 1
+command = "miller label"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "latin1-to-utf8"
+source = "latin1-to-utf8"
+flags = []
+class = "command"
+wave = 1
+command = "miller latin1-to-utf8"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "least-frequent"
+source = "least-frequent"
+flags = []
+class = "command"
+wave = 1
+command = "miller least-frequent"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "lecat"
+source = "lecat"
+flags = []
+class = "command"
+wave = 1
+command = "miller lecat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "merge-fields"
+source = "merge-fields"
+flags = []
+class = "command"
+wave = 1
+command = "miller merge-fields"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "most-frequent"
+source = "most-frequent"
+flags = []
+class = "command"
+wave = 1
+command = "miller most-frequent"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "nest"
+source = "nest"
+flags = []
+class = "command"
+wave = 1
+command = "miller nest"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "nothing"
+source = "nothing"
+flags = []
+class = "command"
+wave = 1
+command = "miller nothing"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "put"
+source = "put"
+flags = []
+class = "command"
+wave = 1
+command = "miller put"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rank"
+source = "rank"
+flags = []
+class = "command"
+wave = 1
+command = "miller rank"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "regularize"
+source = "regularize"
+flags = []
+class = "command"
+wave = 1
+command = "miller regularize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "remove-empty-columns"
+source = "remove-empty-columns"
+flags = []
+class = "command"
+wave = 1
+command = "miller remove-empty-columns"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rename"
+source = "rename"
+flags = []
+class = "command"
+wave = 1
+command = "miller rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "reorder"
+source = "reorder"
+flags = []
+class = "command"
+wave = 1
+command = "miller reorder"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "repeat"
+source = "repeat"
+flags = []
+class = "command"
+wave = 1
+command = "miller repeat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "reshape"
+source = "reshape"
+flags = []
+class = "command"
+wave = 1
+command = "miller reshape"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sample"
+source = "sample"
+flags = []
+class = "command"
+wave = 1
+command = "miller sample"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sec2gmt"
+source = "sec2gmt"
+flags = []
+class = "command"
+wave = 1
+command = "miller sec2gmt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sec2gmtdate"
+source = "sec2gmtdate"
+flags = []
+class = "command"
+wave = 1
+command = "miller sec2gmtdate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "seqgen"
+source = "seqgen"
+flags = []
+class = "command"
+wave = 1
+command = "miller seqgen"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "shuffle"
+source = "shuffle"
+flags = []
+class = "command"
+wave = 1
+command = "miller shuffle"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "skip-trivial-records"
+source = "skip-trivial-records"
+flags = []
+class = "command"
+wave = 1
+command = "miller skip-trivial-records"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sort"
+source = "sort"
+flags = []
+class = "command"
+wave = 1
+command = "miller sort"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sort-within-records"
+source = "sort-within-records"
+flags = []
+class = "command"
+wave = 1
+command = "miller sort-within-records"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sparkline"
+source = "sparkline"
+flags = []
+class = "command"
+wave = 1
+command = "miller sparkline"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sparsify"
+source = "sparsify"
+flags = []
+class = "command"
+wave = 1
+command = "miller sparsify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "split"
+flags = []
+class = "command"
+wave = 1
+command = "miller split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ssub"
+source = "ssub"
+flags = []
+class = "command"
+wave = 1
+command = "miller ssub"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stats1"
+source = "stats1"
+flags = []
+class = "command"
+wave = 1
+command = "miller stats1"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stats2"
+source = "stats2"
+flags = []
+class = "command"
+wave = 1
+command = "miller stats2"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "step"
+source = "step"
+flags = []
+class = "command"
+wave = 1
+command = "miller step"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sub"
+source = "sub"
+flags = []
+class = "command"
+wave = 1
+command = "miller sub"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "summary"
+source = "summary"
+flags = []
+class = "command"
+wave = 1
+command = "miller summary"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "surv"
+source = "surv"
+flags = []
+class = "command"
+wave = 1
+command = "miller surv"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tac"
+source = "tac"
+flags = []
+class = "command"
+wave = 1
+command = "miller tac"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tail"
+source = "tail"
+flags = []
+class = "command"
+wave = 1
+command = "miller tail"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tee"
+source = "tee"
+flags = []
+class = "command"
+wave = 1
+command = "miller tee"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "template"
+source = "template"
+flags = []
+class = "command"
+wave = 1
+command = "miller template"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "termcvt"
+source = "termcvt"
+flags = []
+class = "command"
+wave = 1
+command = "miller termcvt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "top"
+source = "top"
+flags = []
+class = "command"
+wave = 1
+command = "miller top"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unflatten"
+source = "unflatten"
+flags = []
+class = "command"
+wave = 1
+command = "miller unflatten"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unhex"
+source = "unhex"
+flags = []
+class = "command"
+wave = 1
+command = "miller unhex"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "uniq"
+source = "uniq"
+flags = []
+class = "command"
+wave = 1
+command = "miller uniq"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unspace"
+source = "unspace"
+flags = []
+class = "command"
+wave = 1
+command = "miller unspace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unsparsify"
+source = "unsparsify"
+flags = []
+class = "command"
+wave = 1
+command = "miller unsparsify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "utf8-to-latin1"
+source = "utf8-to-latin1"
+flags = []
+class = "command"
+wave = 1
+command = "miller utf8-to-latin1"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "version"
+source = "mlr version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "mlr help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "aux-list"
+source = "mlr aux-list"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "regtest"
+source = "mlr regtest"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "repl"
+source = "mlr repl"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "mcp-server"
+source = "mlr mcp"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "in-place"
+source = "mlr -I"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "generated-input"
+source = "mlr --igen"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"

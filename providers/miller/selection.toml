@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "7f936e4c6f52f3cd070a1d0531b4359032240e9eff0a308d82fec88b7022b688"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["altkv", "bar", "bootstrap", "bootstrap-ci", "case", "cat", "check", "clean-whitespace", "count", "count-distinct", "count-similar", "cut", "decimate", "describe", "fill-down", "fill-empty", "filter", "flatten", "format-values", "fraction", "gap", "grep", "group-by", "group-like", "gsub", "having-fields", "head", "hex", "histogram", "join", "json-parse", "json-stringify", "label", "latin1-to-utf8", "least-frequent", "lecat", "merge-fields", "most-frequent", "nest", "nothing", "put", "rank", "regularize", "remove-empty-columns", "rename", "reorder", "repeat", "reshape", "sample", "sec2gmt", "sec2gmtdate", "seqgen", "shuffle", "skip-trivial-records", "sort", "sort-within-records", "sparkline", "sparsify", "split", "ssub", "stats1", "stats2", "step", "sub", "summary", "surv", "tac", "tail", "tee", "template", "termcvt", "top", "unflatten", "unhex", "uniq", "unspace", "unsparsify", "utf8-to-latin1"]

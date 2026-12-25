@@ -1,0 +1,176 @@
+mlr 6.25.0
+Usage: mlr [flags] [verb] [verb-dependent options ...] {zero or more file names}
+
+If no verb is given, "cat" is used, which is handy for format conversions, e.g.
+  mlr --c2j < example.csv
+
+If zero file names are provided, standard input is read, e.g.
+  mlr --csv sort -f shape example.csv
+
+Output of one verb may be chained as input to another using "then", e.g.
+  mlr --csv stats1 -a min,mean,max -f quantity then sort -f color example.csv
+
+Please see 'mlr help topics' for more information.
+Please also see https://miller.readthedocs.io
+Type 'mlr help {topic}' for any of the following:
+Essentials:
+  mlr help topics
+  mlr help basic-examples
+  mlr help file-formats
+Flags:
+  mlr help flags
+  mlr help flag
+  mlr help list-separator-aliases
+  mlr help list-separator-regex-aliases
+  mlr help comments-in-data-flags
+  mlr help compressed-data-flags
+  mlr help csv/tsv-only-flags
+  mlr help dkvp-only-flags
+  mlr help file-format-flags
+  mlr help flatten-unflatten-flags
+  mlr help format-conversion-keystroke-saver-flags
+  mlr help json-only-flags
+  mlr help legacy-flags
+  mlr help markdown-only-flags
+  mlr help miscellaneous-flags
+  mlr help output-colorization-flags
+  mlr help pprint-only-flags
+  mlr help profiling-flags
+  mlr help separator-flags
+Verbs:
+  mlr help list-verbs
+  mlr help usage-verbs
+  mlr help verb
+Functions:
+  mlr help list-functions
+  mlr help list-function-classes
+  mlr help list-functions-in-class
+  mlr help usage-functions
+  mlr help usage-functions-by-class
+  mlr help function
+Keywords:
+  mlr help list-keywords
+  mlr help usage-keywords
+  mlr help keyword
+Other:
+  mlr help auxents
+  mlr help terminals
+  mlr help mlrrc
+  mlr help output-colorization
+  mlr help type-arithmetic-info
+  mlr help type-arithmetic-info-extended
+Shorthands:
+  mlr -g = mlr help flags
+  mlr -l = mlr help list-verbs
+  mlr -L = mlr help usage-verbs
+  mlr -f = mlr help list-functions
+  mlr -F = mlr help usage-functions
+  mlr -k = mlr help list-keywords
+  mlr -K = mlr help usage-keywords
+Lastly, 'mlr help ...' will search for your exact text '...' using the sources of
+'mlr help flag', 'mlr help verb', 'mlr help function', and 'mlr help keyword'.
+Use 'mlr help find ...' for approximate (substring) matches, e.g. 'mlr help find map'
+for all things with "map" in their names.
+Miller has a few otherwise-standalone executables packaged within it.
+They do not participate in any other parts of Miller.
+
+Available entries:
+  mlr aux-list
+  mlr hex
+  mlr lecat
+  mlr termcvt
+  mlr unhex
+For more information, please invoke mlr {subcommand} --help.
+Terminals include mlr help, the regression-test entry point mlr regtest, and the REPL mlr repl.
+You can set up personal defaults via a $HOME/.mlrrc and/or ./.mlrrc.
+For example, if you usually process CSV, then you can put "--csv" in your .mlrrc file
+and that will be the default input/output format unless otherwise specified on the command line.
+
+The .mlrrc file format is one "--flag" or "--option value" per line, with the leading "--" optional.
+Hash-style comments and blank lines are ignored.
+
+Sample .mlrrc:
+# Input and output formats are CSV by default (unless otherwise specified
+# on the mlr command line):
+csv
+# These are no-ops for CSV, but when I do use JSON output, I want these
+# pretty-printing options to be used:
+jvstack
+jlistwrap
+
+How to specify location of .mlrrc:
+* If $MLRRC is set:
+  o If its value is "__none__" then no .mlrrc files are processed.
+  o Otherwise, its value (as a filename) is loaded and processed. If there are syntax
+    errors, they abort mlr with a usage message (as if you had mistyped something on the
+    command line). If the file can't be loaded at all, though, it is silently skipped.
+  o Any .mlrrc in your home directory or current directory is ignored whenever $MLRRC is
+    set in the environment.
+* Otherwise:
+  o If $HOME/.mlrrc exists, it's then processed as above.
+  o If ./.mlrrc exists, it's then also processed as above.
+  (I.e. current-directory .mlrrc defaults are stacked over home-directory .mlrrc defaults.)
+* The command-line flag "--norc" can be used to suppress loading the .mlrrc file even when other
+  conditions are met.
+See also:
+https://miller.readthedocs.io/en/latest/customization.html
+Usage: mlr hex [options] {zero or more file names}
+Simple hex-dump.
+If zero file names are supplied, standard input is read.
+Options:
+-r: print only raw hex without leading offset indicators or trailing ASCII dump.
+-h or --help: print this message
+Usage: mlr unhex [option] {zero or more file names}
+Options:
+-h or --help: print this message
+Zero file names means read from standard input.
+Output is always to standard output; files are not written in-place.
+Usage: mlr lecat [options] {zero or more file names}
+Simply echoes input, but flags CR characters in red and LF characters in green.
+If zero file names are supplied, standard input is read.
+Options:
+--mono: don't try to colorize the output
+-h or --help: print this message
+Usage: mlr termcvt [option] {zero or more file names}
+Option (exactly one is required):
+--cr2crlf
+--lf2crlf
+--crlf2cr
+--crlf2lf
+--cr2lf
+--lf2cr
+-I in-place processing (default is to write to stdout)
+-h or --help: print this message
+Zero file names means read from standard input.
+Output is always to standard output; files are not written in-place.
+Usage: mlr mcp [options]
+Runs a Model Context Protocol (MCP) server exposing Miller to AI agents.
+
+The server speaks JSON-RPC over stdin/stdout (MCP "stdio" transport); it is
+meant to be spawned by an MCP client rather than run interactively. Example
+registration, for Claude Code:
+
+  claude mcp add miller -- mlr mcp
+
+Tools exposed:
+  list_capabilities  the mlr help --as-json catalog/index, filterable
+  which              intent -> ranked matching verbs/functions/flags/keywords
+  validate_dsl       parse/type-check a put/filter expression without running it
+  describe_data      field names/types/cardinality/values of input data
+  run                run an mlr command line
+
+Also exposed: an agent playbook, as MCP prompt "miller-playbook" and MCP
+resource "miller://playbook", encoding the discover -> constrain -> validate
+-> run loop.
+
+Commands started by the run/validate_dsl/describe_data tools are run with
+MLR_NO_SHELL=1 -- the DSL system/exec functions, piped redirects, and
+--prepipe/--prepipex fail cleanly -- and with MLR_ERRORS_JSON=1 so errors
+come back structured.
+
+Options:
+ --allow-shell           Do not set MLR_NO_SHELL=1 on subprocesses, re-enabling
+                         the DSL system/exec functions for agent-run commands.
+ --timeout {seconds}     Default wall-clock limit for the run tool (default 60).
+ --max-output-bytes {n}  Cap captured stdout/stderr per command (default 1048576).
+ -h or --help            Show this message.
