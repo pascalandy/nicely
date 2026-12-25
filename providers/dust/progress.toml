@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "dust measure"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:22"
 
 [[jobs]]
 id = "files"
@@ -20,8 +22,10 @@ flags = ["-F"]
 class = "command"
 wave = 1
 command = "dust files"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:56"
 
 [[jobs]]
 id = "folders"
@@ -30,8 +34,10 @@ flags = ["-D"]
 class = "command"
 wave = 1
 command = "dust folders"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:59"
 
 [[jobs]]
 id = "count"
@@ -40,8 +46,10 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "dust count"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:62"
 
 [[jobs]]
 id = "types"
@@ -50,8 +58,10 @@ flags = ["-t"]
 class = "command"
 wave = 1
 command = "dust types"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:65"
 
 [[jobs]]
 id = "times"
@@ -60,8 +70,10 @@ flags = ["-m"]
 class = "command"
 wave = 1
 command = "dust times"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.2.8"
+evidence = "providers/dust/live.json:68"
 
 [[jobs]]
 id = "show-help"
