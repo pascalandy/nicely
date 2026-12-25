@@ -9,9 +9,11 @@ source = "xorriso"
 flags = ["-pvd_info"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso info"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "list"
@@ -19,9 +21,11 @@ source = "xorriso"
 flags = ["-find", "-exec", "lsdl"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso list"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "usage"
@@ -29,9 +33,11 @@ source = "xorriso"
 flags = ["-du"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso usage"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "boot-records"
@@ -39,9 +45,11 @@ source = "xorriso"
 flags = ["-report_el_torito", "plain"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso boot-records"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "system-area"
@@ -49,9 +57,11 @@ source = "xorriso"
 flags = ["-report_system_area", "plain"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso system-area"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "check"
@@ -59,9 +69,11 @@ source = "xorriso"
 flags = ["-check_media"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso check"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "verify-files"
@@ -69,9 +81,11 @@ source = "xorriso"
 flags = ["-check_md5_r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso verify-files"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "compare"
@@ -79,9 +93,11 @@ source = "xorriso"
 flags = ["-compare_r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso compare"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "attributes"
@@ -89,9 +105,11 @@ source = "xorriso"
 flags = ["-getfacl"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso attributes"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "mount-command"
@@ -99,9 +117,11 @@ source = "xorriso"
 flags = ["-mount_cmd"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso mount-command"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "create"
@@ -109,9 +129,11 @@ source = "xorriso"
 flags = ["-outdev", "-map", "-commit"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso create"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "mkisofs"
@@ -119,9 +141,11 @@ source = "xorriso"
 flags = ["-as", "mkisofs", "-o"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso mkisofs"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "add"
@@ -129,9 +153,11 @@ source = "xorriso"
 flags = ["-indev", "-map"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso add"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "add-bytes"
@@ -139,9 +165,11 @@ source = "xorriso"
 flags = ["-cut_out"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso add-bytes"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "update"
@@ -149,9 +177,11 @@ source = "xorriso"
 flags = ["-update_r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso update"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "remove"
@@ -159,9 +189,11 @@ source = "xorriso"
 flags = ["-rm_r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso remove"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "move"
@@ -169,9 +201,11 @@ source = "xorriso"
 flags = ["-move"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso move"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "mkdir"
@@ -179,9 +213,11 @@ source = "xorriso"
 flags = ["-mkdir"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso mkdir"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "link"
@@ -189,9 +225,11 @@ source = "xorriso"
 flags = ["-lns"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso link"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "clone"
@@ -199,9 +237,11 @@ source = "xorriso"
 flags = ["-clone"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso clone"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "set"
@@ -209,9 +249,11 @@ source = "xorriso"
 flags = ["-chmod"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso set"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "hide"
@@ -219,9 +261,11 @@ source = "xorriso"
 flags = ["-hide"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso hide"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "filter"
@@ -229,9 +273,11 @@ source = "xorriso"
 flags = ["-set_filter_r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso filter"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "label"
@@ -239,9 +285,11 @@ source = "xorriso"
 flags = ["-publisher"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso label"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "set-boot"
@@ -249,9 +297,11 @@ source = "xorriso"
 flags = ["-boot_image", "any", "bin_path="]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso set-boot"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "remove-boot"
@@ -259,9 +309,11 @@ source = "xorriso"
 flags = ["-boot_image", "any", "discard"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso remove-boot"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "append-partition"
@@ -269,9 +321,11 @@ source = "xorriso"
 flags = ["-append_partition"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso append-partition"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "append-session"
@@ -279,9 +333,11 @@ source = "xorriso"
 flags = ["-dev", "-map", "-commit"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso append-session"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "revert-session"
@@ -289,9 +345,11 @@ source = "xorriso"
 flags = ["-truncate_overwritable"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso revert-session"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "blank"
@@ -299,9 +357,11 @@ source = "xorriso"
 flags = ["-blank"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso blank"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "extract"
@@ -309,9 +369,11 @@ source = "xorriso"
 flags = ["-extract"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso extract"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "extract-file"
@@ -319,9 +381,11 @@ source = "xorriso"
 flags = ["-extract_single"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso extract-file"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "extract-bytes"
@@ -329,9 +393,11 @@ source = "xorriso"
 flags = ["-extract_cut"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso extract-bytes"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "extract-boot"
@@ -339,9 +405,11 @@ source = "xorriso"
 flags = ["-extract_boot_images"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso extract-boot"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "join"
@@ -349,9 +417,11 @@ source = "xorriso"
 flags = ["-concat"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso join"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "paste"
@@ -359,9 +429,11 @@ source = "xorriso"
 flags = ["-paste_in"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xorriso paste"
 owner = "claude-opus-5-6"
+tool_version = "1.5.8.pl02"
+evidence = "providers/xorriso/live.json"
 
 [[jobs]]
 id = "mount-image"
