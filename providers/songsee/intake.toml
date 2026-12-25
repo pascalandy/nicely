@@ -78,6 +78,10 @@ statement = "Bounded scope: --format, --quiet, --verbose, --sample-rate, --ffmpe
 kind = "inference"
 statement = "The other gaps do not apply: songsee opens no network connection, bills nothing, asks no question, reads no option from the environment, and has no later job"
 
+[[facts]]
+kind = "inference"
+statement = "Stated limit: an MP3 that is cut exactly between two frames is refused only when its first frame lists the number of frames, as LAME and ffmpeg write it. Without this Xing or Info list, nothing in the file shows the cut"
+
 [[experiments]]
 command = "bash run.sh, whose calls and answers are in sources/songsee-experiments.txt"
 result = "Each of the nine views gives another image of the same file"
