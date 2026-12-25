@@ -1,0 +1,88 @@
+# Intake record for perl-rename 1.16.3. Facts come from the installed package and free local experiments in throwaway folders.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the Arch package perl-rename 1.16.3 (App::rename by Peder Stray) installs the executable perl-rename. It needs no account. The program rename of util-linux and the Homebrew formula rename are other programs, so the provider never calls them and has no macOS install."
+source = "sources/perl-rename-help.txt and sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "The usage line and the output of --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the default renames each file, -c copies it, and -l makes a hard link. -n prints the plan and changes nothing. -b keeps the file that a new name replaces, under a name that -V and -S choose. The argument perlexpr is Perl code that changes the name in $_."
+source = "sources/perl-rename-manual.txt"
+revision = "1.16.3"
+read = "DESCRIPTION and OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Output: -v prints '<old> -> <new>' for a rename or a copy and '<old> => <new>' for a link. With -n, -b also prints 'backup: <name> -> <backup>'. A file whose name stays the same gives no line. The provider matches each line against the names that it passed, and answers RUNTIME for any other line."
+source = "sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "Every run with -n or -v"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: perl-rename exits 0 when a source is missing or a link target exists, with only a message on stderr. It also replaces an existing target, and gives several files one name, without a message. The provider plans first, refuses these cases, and checks each file after the run."
+source = "sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "The runs with an existing a.jpg, the name same, and missing.jpeg"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: the listing is text for humans. The provider refuses control characters in names, so one line is one file."
+source = "sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "Every run with -n or -v"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: -i asks before each overwrite, and a read-only target asks on a terminal. The provider gives an empty stdin and never passes -i."
+source = "sources/perl-rename-manual.txt"
+revision = "1.16.3"
+read = "DESCRIPTION and -i"
+
+[[facts]]
+kind = "sourced"
+statement = "Patterns: a pattern in a variable cannot run code. Perl refuses it with 'Eval-group not allowed at runtime'. A broken pattern gives a message with 'in regex' or 'Unknown user-defined property name', and exit 2."
+source = "sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "The runs with (, (?{ 1 }), and IsNope"
+
+[[facts]]
+kind = "sourced"
+statement = "Backups: -V numbered uses the next free number, and -S gives a suffix. A suffix backup replaces an older backup. In a UTF-8 locale, the numbered backup of a name with an accent gets a damaged name. With LC_ALL=C, and an expression that decodes the name itself, the backup name is correct."
+source = "sources/perl-rename-experiments.txt"
+revision = "1.16.3"
+read = "The runs with -b"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: VERSION_CONTROL, RENAME_VERSION_CONTROL, and SIMPLE_BACKUP_SUFFIX change the backup names. The provider clears them, with the variables PERL5OPT, PERL5LIB, and PERLLIB of Perl."
+source = "sources/perl-rename-manual.txt"
+revision = "1.16.3"
+read = "-V method and ENVIRONMENT"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the provider builds the expression from typed fields, so it runs no Perl code of the caller. The examples with -B and chop, the sprintf forms, and a new name in another folder stay out. The tuning flags -B, -Y, and the method existing only choose other backup names. An overwrite without a backup is not offered. --no-stdin has no use, because the provider always passes the files."
+
+[[facts]]
+kind = "inference"
+statement = "The request leaves out -g and -C. Their jobs stay in the inventory outside the wave, because that request is a scope and not an exclusion."
+
+[[experiments]]
+command = "perl-rename -n -v 's/\\.jpeg$/.jpg/' a.jpeg b.jpeg"
+result = "exit 0; two lines '<old> -> <new>', no change"
+
+[[experiments]]
+command = "perl-rename -v -l 's/\\.jpeg$/.jpg/' a.jpeg, with a.jpg present"
+result = "exit 0; stderr: cannot create `a.jpg': File exists"
+
+[[experiments]]
+command = "perl-rename -v 's/.*/same/' a.jpeg b.jpeg"
+result = "exit 0; the file same holds only b.jpeg, and the content of a.jpeg is lost"
+
+[[experiments]]
+command = "perl-rename -v -b -V numbered -f 's/\\.jpeg$/.jpg/' a.jpeg, with a.jpg present"
+result = "exit 0; a.jpg.~1~ holds the old a.jpg"

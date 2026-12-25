@@ -1,0 +1,320 @@
+format_version = 1
+contract_version = 1
+domain = "rename"
+
+[programs.perl-rename]
+version = "1.16.3"
+install = { pacman = ["sudo", "pacman", "-S", "perl-rename"] }
+
+[[errors]]
+code = "RENAME_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "RENAME_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "RENAME_INVALID_PATTERN"
+exit = 2
+
+[[errors]]
+code = "RENAME_INVALID_NAME"
+exit = 2
+
+[[errors]]
+code = "RENAME_NAME_COLLISION"
+exit = 2
+
+[[errors]]
+code = "RENAME_TARGET_EXISTS"
+exit = 2
+
+[[errors]]
+code = "RENAME_OUTPUT_CONFLICT"
+exit = 1
+commands = ["rename apply", "rename copy", "rename link", "rename replace"]
+
+[[commands]]
+path = "rename"
+summary = "rename.summary"
+examples = [
+  "ncly rename preview --find .jpeg --replace .jpg a.jpeg b.jpeg",
+  "ncly rename apply --case lower README.TXT --dry-run",
+  "ncly rename copy --find draft --replace final draft.md --dry-run",
+  "ncly rename replace --find new- --replace '' new-notes.md --dry-run",
+]
+
+[[commands]]
+path = "rename preview"
+summary = "rename.command.preview"
+examples = [
+  "ncly rename preview --find .jpeg --replace .jpg a.jpeg b.jpeg",
+  "ncly rename preview --regex --find '^(\\d+)-(.*)' --replace '$2-$1' 01-intro.md --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["perl-rename"] }
+args = [
+  { name = "file", required = true, variadic = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes", "occupied"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+occupied = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[[commands]]
+path = "rename apply"
+summary = "rename.command.apply"
+examples = [
+  "ncly rename apply --find .jpeg --replace .jpg a.jpeg b.jpeg --dry-run",
+  "ncly rename apply --find ' ' --replace _ --all 'my long name.txt' --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["perl-rename"] }
+args = [
+  { name = "file", required = true, variadic = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "changed", "unchanged", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rename copy"
+summary = "rename.command.copy"
+examples = [
+  "ncly rename copy --regex --find '$' --replace .orig main.c util.c --dry-run",
+  "ncly rename copy --find draft --replace final draft.md --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["perl-rename"] }
+args = [
+  { name = "file", required = true, variadic = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "changed", "unchanged", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rename link"
+summary = "rename.command.link"
+examples = [
+  "ncly rename link --find .jpeg --replace .jpg a.jpeg --dry-run",
+  "ncly rename link --find .jpeg --replace .jpg a.jpeg --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["perl-rename"] }
+args = [
+  { name = "file", required = true, variadic = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "changed", "unchanged", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rename replace"
+summary = "rename.command.replace"
+examples = [
+  "ncly rename replace --find new- --replace '' new-notes.md --dry-run --force",
+  "ncly rename replace --find new- --replace '' new-notes.md --backup-suffix .bak --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["perl-rename"] }
+args = [
+  { name = "file", required = true, variadic = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+  { name = "backup-suffix", shorthand = "s", value = "suffix", summary = "rename.flag.backup_suffix" },
+  { name = "force", summary = "rename.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes", "backups", "numbered"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+backups = { type = "integer", minimum = 0 }
+numbered = { type = "boolean" }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "changed", "unchanged", "changes", "backups", "numbered", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+backups = { type = "integer", minimum = 0 }
+numbered = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

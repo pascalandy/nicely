@@ -1,0 +1,761 @@
+{
+  "Fixtures": {
+    "a.jpeg": "YWxwaGEK",
+    "b.jpeg": "YmV0YQo=",
+    "c.jpeg": "bmV3Cg==",
+    "c.jpg": "b2xkCg==",
+    "01-intro.md": "aW50cm8K",
+    "README.TXT": "cmVhZG1lCg=="
+  },
+  "Cases": [
+    {
+      "ID": "rename",
+      "Assertions": [
+        {
+          "Job": "preview",
+          "ID": "preview",
+          "Args": [
+            "preview",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "b.jpeg",
+            "c.jpeg",
+            "README.TXT",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 3,
+              "unchanged": 1,
+              "occupied": 1
+            },
+            "Files": {
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "b.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              "README.TXT": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "preview-collision",
+          "Args": [
+            "preview",
+            "--regex",
+            "--find",
+            "^.*$",
+            "--replace",
+            "same",
+            "a.jpeg",
+            "b.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_NAME_COLLISION",
+            "Files": {
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "b.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply",
+          "Args": [
+            "apply",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "b.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 2,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpeg": {
+                "Exists": false
+              },
+              "b.jpeg": {
+                "Exists": false
+              },
+              "a.jpg": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              },
+              "b.jpg": {
+                "Exists": true,
+                "Prefix": "626574610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-regex",
+          "Args": [
+            "apply",
+            "--regex",
+            "--find",
+            "\\.jpeg$",
+            "--replace",
+            "",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpeg": {
+                "Exists": false
+              },
+              "a": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-capture",
+          "Args": [
+            "apply",
+            "--regex",
+            "--find",
+            "^(\\d+)-(.*)\\.md$",
+            "--replace",
+            "$2-$1.md",
+            "01-intro.md",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "01-intro.md": {
+                "Exists": false
+              },
+              "intro-01.md": {
+                "Exists": true,
+                "Prefix": "696e74726f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-append",
+          "Args": [
+            "apply",
+            "--regex",
+            "--find",
+            "$",
+            "--replace",
+            ".orig",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpeg": {
+                "Exists": false
+              },
+              "a.jpeg.orig": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-case",
+          "Args": [
+            "apply",
+            "--case",
+            "lower",
+            "README.TXT",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "README.TXT": {
+                "Exists": false
+              },
+              "readme.txt": {
+                "Exists": true,
+                "Prefix": "726561646d650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-all",
+          "Args": [
+            "apply",
+            "--find",
+            "e",
+            "--replace",
+            "E",
+            "--all",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpeg": {
+                "Exists": false
+              },
+              "a.jpEg": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-ignore-case",
+          "Args": [
+            "apply",
+            "--find",
+            "readme",
+            "--replace",
+            "notes",
+            "--ignore-case",
+            "README.TXT",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            },
+            "Files": {
+              "README.TXT": {
+                "Exists": false
+              },
+              "notes.TXT": {
+                "Exists": true,
+                "Prefix": "726561646d650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-dry-run",
+          "Args": [
+            "apply",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "changed": 1,
+              "overwrite": false
+            },
+            "Files": {
+              "a.jpg": {
+                "Exists": false
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-taken",
+          "Args": [
+            "apply",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "c.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_TARGET_EXISTS",
+            "Files": {
+              "a.jpg": {
+                "Exists": false
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-missing",
+          "Args": [
+            "apply",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "none.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_FILE_NOT_FOUND",
+            "Files": {
+              "a.jpg": {
+                "Exists": false
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-invalid-pattern",
+          "Args": [
+            "apply",
+            "--regex",
+            "--find",
+            "(",
+            "--replace",
+            "x",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_INVALID_PATTERN",
+            "Files": {
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply-invalid-name",
+          "Args": [
+            "apply",
+            "--find",
+            "a",
+            "--replace",
+            "b/c",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_INVALID_NAME",
+            "Files": {
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "b.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 2,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpg": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              },
+              "b.jpg": {
+                "Exists": true,
+                "Prefix": "626574610a"
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "b.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-dry-run",
+          "Args": [
+            "copy",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "changed": 1
+            },
+            "Files": {
+              "a.jpg": {
+                "Exists": false
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-taken",
+          "Args": [
+            "copy",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_TARGET_EXISTS",
+            "Files": {
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "link",
+          "ID": "link",
+          "Args": [
+            "link",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "b.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 2,
+              "unchanged": 0
+            },
+            "Files": {
+              "a.jpg": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              },
+              "b.jpg": {
+                "Exists": true,
+                "Prefix": "626574610a"
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "b.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "link",
+          "ID": "link-dry-run",
+          "Args": [
+            "link",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "a.jpeg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "changed": 1
+            },
+            "Files": {
+              "a.jpg": {
+                "Exists": false
+              },
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "link",
+          "ID": "link-taken",
+          "Args": [
+            "link",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RENAME_TARGET_EXISTS",
+            "Files": {
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace",
+          "Args": [
+            "replace",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--backup-suffix",
+            ".bak",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0,
+              "backups": 1,
+              "numbered": false
+            },
+            "Files": {
+              "c.jpeg": {
+                "Exists": false
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Prefix": "6e65770a"
+              },
+              "c.jpg.bak": {
+                "Exists": true,
+                "Prefix": "6f6c640a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-suffix",
+          "Args": [
+            "replace",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--backup-suffix",
+            ".old",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0,
+              "backups": 1,
+              "numbered": false
+            },
+            "Files": {
+              "c.jpeg": {
+                "Exists": false
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Prefix": "6e65770a"
+              },
+              "c.jpg.old": {
+                "Exists": true,
+                "Prefix": "6f6c640a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-numbered",
+          "Args": [
+            "replace",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0,
+              "dry_run": true,
+              "overwrite": true,
+              "backups": 1,
+              "numbered": true
+            },
+            "Files": {
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-consent",
+          "Args": [
+            "replace",
+            "--find",
+            ".jpeg",
+            "--replace",
+            ".jpg",
+            "c.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

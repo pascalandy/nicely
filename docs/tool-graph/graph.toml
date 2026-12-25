@@ -1928,7 +1928,8 @@ kind = "cli"
 executable = "perl-rename"
 collections = ["file"]
 evidence = "brew 7,649"
-status = "candidate"
+status = "distilled"
+provider = "rename"
 access = "open"
 
 [tool.rename.install.linux]

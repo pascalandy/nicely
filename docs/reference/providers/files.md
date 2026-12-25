@@ -13,4 +13,5 @@ This page is part of [First-party providers](../providers.md).
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
+| `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |

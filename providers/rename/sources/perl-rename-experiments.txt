@@ -1,0 +1,152 @@
+Experiments with perl-rename 1.16.3 in a new folder with a.jpeg=A and b.jpeg=B, stdin empty, LC_ALL=C.UTF-8.
+perl-rename 1.16.3
+
+$ perl-rename -n -v s/\.jpeg$/.jpg/ a.jpeg b.jpeg
+a.jpeg -> a.jpg
+b.jpeg -> b.jpg
+exit=0
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v s/\.jpeg$/.jpg/ a.jpeg b.jpeg
+a.jpeg -> a.jpg
+b.jpeg -> b.jpg
+exit=0
+a.jpg=A links=1
+b.jpg=B links=1
+
+$ perl-rename -v -c s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpeg=A links=1
+a.jpg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -l s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg => a.jpg
+exit=0
+a.jpeg=A links=2
+a.jpg=A links=2
+b.jpeg=B links=1
+
+$ perl-rename -v s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -l s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg => a.jpg
+perl-rename: cannot create `a.jpg': File exists
+exit=0
+a.jpeg=A links=1
+a.jpg=OLD links=1
+b.jpeg=B links=1
+
+$ perl-rename -n -v -b -V numbered -f s/\.jpeg$/.jpg/ a.jpeg
+backup: a.jpg -> a.jpg.~1~
+a.jpeg -> a.jpg
+exit=0
+a.jpeg=A links=1
+a.jpg=OLD links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -b -V numbered -f s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpg=A links=1
+a.jpg.~1~=OLD links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -b -V numbered -f s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpg=A links=1
+a.jpg.~10~=Y links=1
+a.jpg.~11~=OLD links=1
+a.jpg.~9~=X links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -b -V numbered -f s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpg=A links=1
+a.jpg.~x~=OLD links=1
+b.jpeg=B links=1
+
+$ perl-rename -v -b --suffix=.bak -f s/\.jpeg$/.jpg/ a.jpeg
+a.jpeg -> a.jpg
+exit=0
+a.jpg=A links=1
+a.jpg.bak=OLD links=1
+b.jpeg=B links=1
+
+$ perl-rename -n -v -b -V numbered -f s/^a.*/é.jpg/ a.jpeg
+backup: é.jpg -> Ã©.jpg.~2~
+a.jpeg -> é.jpg
+exit=0
+a.jpeg=A links=1
+b.jpeg=B links=1
+é.jpg=OLD links=1
+é.jpg.~1~=X links=1
+
+$ perl-rename -v s/.*/same/ a.jpeg b.jpeg
+a.jpeg -> same
+b.jpeg -> same
+exit=0
+same=B links=1
+
+$ perl-rename -v s/\.jpeg$/.jpg/ missing.jpeg
+missing.jpeg -> missing.jpg
+perl-rename: cannot create `missing.jpg': No such file or directory
+exit=0
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v s/(/x/ a.jpeg
+Unmatched ( in regex; marked by <-- HERE in m/( <-- HERE / at (eval 3) line 1.
+exit=2
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v my $f=q((?{ 1 })); s/$f/x/ a.jpeg
+Eval-group not allowed at runtime, use re 'eval' in regex m/(?{ 1 })/ at (eval 3) line 1.
+exit=2
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v my $f=q(\p{IsNope}); s/$f/x/ a.jpeg
+Unknown user-defined property name \p{main::IsNope} at (eval 3) line 1.
+exit=2
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -v s/zzz/x/ a.jpeg
+exit=0
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+$ perl-rename -V
+Option V requires an argument
+perl-rename: missing arguments
+Try `perl-rename --help' for more information.
+exit=1
+a.jpeg=A links=1
+b.jpeg=B links=1
+
+The same tool with LC_ALL=C, where the expression decodes and encodes the name itself.
+
+$ perl-rename -n -v -b -V numbered -f <expression> a.jpeg
+backup: é.jpg -> é.jpg.~2~
+a.jpeg -> é.jpg
+exit=0
+a.jpeg=A
+é.jpg=OLD
+é.jpg.~1~=X
+
+$ perl-rename -v -b -V numbered -f <expression> a.jpeg
+a.jpeg -> é.jpg
+exit=0
+é.jpg=A
+é.jpg.~1~=X
+é.jpg.~2~=OLD

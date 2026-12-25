@@ -1,0 +1,199 @@
+# English catalog for ncly rename.
+
+["rename.summary"]
+description = "One-line summary of the rename provider"
+other = "Rename, copy, or link many local files by one rule for their names"
+
+["rename.command.preview"]
+description = "Summary of rename preview"
+other = "Show the new name of each file without changing anything"
+
+["rename.command.apply"]
+description = "Summary of rename apply"
+other = "Give each file its new name, and never replace another file"
+
+["rename.command.copy"]
+description = "Summary of rename copy"
+other = "Copy each file to its new name, and keep the original"
+
+["rename.command.link"]
+description = "Summary of rename link"
+other = "Add the new name to each file as a hard link, and keep the old name"
+
+["rename.command.replace"]
+description = "Summary of rename replace"
+other = "Rename files over existing ones, and keep a backup of each replaced file"
+
+["rename.arg.file"]
+description = "Summary of the file argument"
+other = "Regular files whose names change. Their folder stays the same"
+
+["rename.flag.find"]
+description = "Summary of --find"
+other = "Text to find in the name, or a Perl pattern with --regex"
+
+["rename.flag.replace"]
+description = "Summary of --replace"
+other = "Text to put in its place. With --regex, $1 to $9 give a group and $$ gives a dollar"
+
+["rename.flag.regex"]
+description = "Summary of --regex"
+other = "Read --find as a Perl regular expression"
+
+["rename.flag.all"]
+description = "Summary of --all"
+other = "Change every match in a name, not only the first one"
+
+["rename.flag.ignore_case"]
+description = "Summary of --ignore-case"
+other = "Match uppercase and lowercase letters alike"
+
+["rename.flag.case"]
+description = "Summary of --case"
+other = "Change the whole name to lowercase or uppercase, after --find and --replace"
+
+["rename.flag.backup_suffix"]
+description = "Summary of --backup-suffix"
+other = "End of each backup name, such as .bak. Without it, backups are numbered, such as a.txt.~1~"
+
+["rename.flag.force"]
+description = "Summary of --force"
+other = "Replace existing files without a question. Each one keeps its backup"
+
+["rename.text.change"]
+description = "One planned or finished change"
+other = "{{.From}} -> {{.To}}"
+
+["rename.text.change_occupied"]
+description = "One planned change whose new name is taken"
+other = "{{.From}} -> {{.To}} (this file exists)"
+
+["rename.text.change_backup"]
+description = "One change that keeps a backup of the replaced file"
+other = "{{.From}} -> {{.To}} (backup: {{.Backup}})"
+
+["rename.error.usage"]
+description = "Invalid arguments"
+other = "Invalid arguments: {{.Detail}}."
+
+["rename.hint.rule"]
+description = "Hint for an invalid rule"
+other = "Give --find and --replace, or --case lower or upper, or both. Use --replace '' to remove text."
+
+["rename.hint.replace"]
+description = "Hint for a bad replacement with --regex"
+other = "Write $1 to $9 for a group, and $$ for a dollar sign."
+
+["rename.hint.suffix"]
+description = "Hint for an invalid backup suffix"
+other = "Give a short ending without a slash or a control character, such as .bak."
+
+["rename.hint.input"]
+description = "Hint for an invalid input"
+other = "Give each regular file once. Folders, symbolic links, and names with control characters are refused."
+
+["rename.hint.arrow"]
+description = "Hint for a file name that holds an arrow"
+other = "Rename that file in a call of its own."
+
+["rename.error.file_not_found"]
+description = "A file does not exist"
+other = "File not found: {{.Path}}."
+
+["rename.hint.file_not_found"]
+description = "Hint for a missing file"
+other = "Check the path and pass an existing file."
+
+["rename.error.permission_denied"]
+description = "The system refuses an access"
+other = "Permission denied for {{.Path}}."
+
+["rename.hint.permission_denied"]
+description = "Hint for a refused access"
+other = "Check the permissions of the file and of its folder. The file system must also support hard links."
+
+["rename.error.invalid_pattern"]
+description = "Perl refuses the pattern"
+other = "Invalid pattern {{.Path}}: {{.Detail}}."
+
+["rename.hint.invalid_pattern"]
+description = "Hint for an invalid pattern"
+other = "Correct the Perl pattern of --find, or remove --regex to find plain text."
+
+["rename.error.invalid_name"]
+description = "The rule gives a name that no file can have"
+other = "The rule gives {{.Path}} the unusable name {{.Detail}}."
+
+["rename.hint.invalid_name"]
+description = "Hint for an unusable new name"
+other = "Change the rule so that each name has 1 to 255 bytes, no slash, and no control character."
+
+["rename.error.name_collision"]
+description = "Several files would share one name"
+other = "Several files would get the name {{.Path}}."
+
+["rename.hint.name_collision"]
+description = "Hint for a shared name"
+other = "Change the rule so that each new name is unique, then run rename preview."
+
+["rename.error.target_exists"]
+description = "A new name is taken"
+other = "The name {{.Path}} is taken."
+
+["rename.hint.target_exists"]
+description = "Hint for a taken name"
+other = "Change the rule, or use rename replace to keep a backup of a regular file. To swap names in one set, use two calls."
+
+["rename.error.backup_exists"]
+description = "The name of a backup is taken"
+other = "The backup name {{.Path}} is taken."
+
+["rename.hint.backup_exists"]
+description = "Hint for a taken backup name"
+other = "Give another --backup-suffix, or move the old backup."
+
+["rename.error.output_conflict"]
+description = "Another program changed a file during the run"
+other = "{{.Path}} changed during the run."
+
+["rename.hint.output_conflict"]
+description = "Hint for a file that changed during the run"
+other = "No content is lost. Look at the files, because some can have both names, then run rename preview."
+
+["rename.error.runtime"]
+description = "Generic runtime error"
+other = "The files could not get their new names: {{.Detail}}."
+
+["rename.hint.runtime"]
+description = "Generic runtime hint"
+other = "Run rename preview, and check the free space and the folder."
+
+["rename.text.preview"]
+description = "Last line of rename preview"
+one = "{{.Count}} file would change, {{.Unchanged}} unchanged."
+other = "{{.Count}} files would change, {{.Unchanged}} unchanged."
+
+["rename.text.plan"]
+description = "Last line of a dry run"
+one = "Planned change of {{.Count}} file, {{.Unchanged}} unchanged."
+other = "Planned change of {{.Count}} files, {{.Unchanged}} unchanged."
+
+["rename.text.apply"]
+description = "Last line of rename apply"
+one = "Renamed {{.Count}} file, {{.Unchanged}} unchanged."
+other = "Renamed {{.Count}} files, {{.Unchanged}} unchanged."
+
+["rename.text.copy"]
+description = "Last line of rename copy"
+one = "Copied {{.Count}} file, {{.Unchanged}} unchanged."
+other = "Copied {{.Count}} files, {{.Unchanged}} unchanged."
+
+["rename.text.link"]
+description = "Last line of rename link"
+one = "Linked {{.Count}} file, {{.Unchanged}} unchanged."
+other = "Linked {{.Count}} files, {{.Unchanged}} unchanged."
+
+["rename.text.replace"]
+description = "Last line of rename replace"
+one = "Renamed {{.Count}} file with a backup of each replaced one, {{.Unchanged}} unchanged."
+other = "Renamed {{.Count}} files with a backup of each replaced one, {{.Unchanged}} unchanged."

@@ -1,0 +1,277 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "rename"
+executable = "perl-rename"
+public_name = "rename"
+version = "1.16.3"
+
+[[sources]]
+id = "rename-help"
+kind = "help"
+revision = "1.16.3"
+location = "sources/perl-rename-help.txt"
+sha256 = "5b2a241a09110d386d076f59fdc7d27a7a5d7876316accd10f2e40e1ea6d042d"
+items = [
+  "rename-files",
+  "just-print",
+  "copy",
+  "link-only",
+  "backup",
+  "version-control",
+  "suffix",
+  "interactive",
+  "command",
+  "git",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "rename-manual"
+kind = "manual"
+revision = "1.16.3"
+location = "sources/perl-rename-manual.txt"
+sha256 = "759d67409da9a375ddb3a4810884cf84096f3ad10310ab9d8001ed2a4299e4bf"
+items = [
+  "example-strip-bak",
+  "example-flip-flop",
+  "example-sccs-capture",
+  "example-append-orig",
+  "example-lowercase",
+  "shell-completion",
+]
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "link"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "command"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "git"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "shell-completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "rename-files"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = []
+target = "result"
+job = "apply"
+
+[[coverage]]
+id = "just-print"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-n", "-v"]
+target = "result"
+job = "preview"
+
+[[coverage]]
+id = "copy"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-c"]
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "link-only"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-l"]
+target = "result"
+job = "link"
+
+[[coverage]]
+id = "backup"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-b", "-f"]
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "version-control"
+source_id = "rename-help"
+kind = "flag"
+source = "perl-rename"
+flags = ["-V", "numbered"]
+target = "parameter"
+job = "replace"
+name = "numbered"
+assertion = "replace-numbered"
+
+[[coverage]]
+id = "suffix"
+source_id = "rename-help"
+kind = "flag"
+source = "perl-rename"
+flags = ["-S"]
+target = "parameter"
+job = "replace"
+name = "suffix"
+assertion = "replace-suffix"
+
+[[coverage]]
+id = "interactive"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-i"]
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "command"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-C"]
+target = "result"
+job = "command"
+
+[[coverage]]
+id = "git"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["-g"]
+target = "result"
+job = "git"
+
+[[coverage]]
+id = "show-help"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "rename-help"
+kind = "operation"
+source = "perl-rename"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "example-strip-bak"
+source_id = "rename-manual"
+kind = "example"
+source = "perl-rename"
+flags = []
+target = "parameter"
+job = "apply"
+name = "regex"
+assertion = "apply-regex"
+
+[[coverage]]
+id = "example-flip-flop"
+source_id = "rename-manual"
+kind = "example"
+source = "perl-rename"
+flags = []
+target = "result"
+job = "apply"
+
+[[coverage]]
+id = "example-sccs-capture"
+source_id = "rename-manual"
+kind = "example"
+source = "perl-rename"
+flags = []
+target = "parameter"
+job = "apply"
+name = "capture"
+assertion = "apply-capture"
+
+[[coverage]]
+id = "example-append-orig"
+source_id = "rename-manual"
+kind = "example"
+source = "perl-rename"
+flags = []
+target = "parameter"
+job = "apply"
+name = "append"
+assertion = "apply-append"
+
+[[coverage]]
+id = "example-lowercase"
+source_id = "rename-manual"
+kind = "example"
+source = "perl-rename"
+flags = []
+target = "parameter"
+job = "apply"
+name = "case"
+assertion = "apply-case"
+
+[[coverage]]
+id = "shell-completion"
+source_id = "rename-manual"
+kind = "operation"
+source = "perl-rename"
+flags = ["--shell-completion"]
+target = "exclusion"
+job = "shell-completion"

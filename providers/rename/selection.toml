@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "b8a5f39fe12328027390b91d19097046a1b38615f53d1d5c25fe5957d36a7f5e"
+request = "all operations on files. Leave out -g (--git) and -C (--command)"
+
+[[waves]]
+id = 1
+chosen = "all operations on files. Leave out -g (--git) and -C (--command)"
+selected = ["preview", "apply", "copy", "link", "replace"]

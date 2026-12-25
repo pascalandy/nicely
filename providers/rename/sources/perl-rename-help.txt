@@ -1,0 +1,28 @@
+Usage: perl-rename [OPTION]... PERLEXPR FILE...
+Rename FILE(s) using PERLEXPR on each filename.
+
+  -b, --backup                  make backup before removal
+  -c, --copy                    copy file instead of rename
+  -C, --commmand=COMMAND        use COMMAND instead of rename
+  -B, --prefix=SUFFIX           set backup filename prefix
+  -f, --force                   remove existing destinations, never prompt
+  -g, --git                     use 'git mv' instead of rename
+  -i, --interactive             prompt before overwrite
+  -l, --link-only               link file instead of rename
+  -n, --just-print, --dry-run   don't rename, implies --verbose
+  -v, --verbose                 explain what is being done
+  -V, --version-control=METHOD  override the usual version control
+  -Y, --basename-prefix=PREFIX  set backup filename basename prefix
+  -z, -S, --suffix=SUFFIX       set backup filename suffix
+      --help                    display this help and exit
+      --version                 output version information and exit
+
+The backup suffix is ~, unless set with SIMPLE_BACKUP_SUFFIX.  The
+version control may be set with VERSION_CONTROL, values are:
+
+  none, off       never make backups (even if --backup is given)
+  numbered, t     make numbered backups
+  existing, nil   numbered if numbered backups exist, simple otherwise
+  simple, never   always make simple backups
+
+Report bugs to pederst@cpan.org
