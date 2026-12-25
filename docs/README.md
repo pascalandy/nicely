@@ -4,9 +4,9 @@ Which document should you read for your task?
 
 ## Using Nicely
 
-Each user and contributor guide keeps one Diataxis mode.
+Each user and contributor guide has one page type.
 
-| Mode | Document | Answers |
+| Type | Document | Answers |
 |---|---|---|
 | How-to | [Install Nicely](installation.md) | How to install `ncly`, shell completions, and providers on macOS or Linux |
 | How-to | [Manage keys and grants](keys.md) | How to store API keys, grant them to providers, or pass them through `fnox exec` |
