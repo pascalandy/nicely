@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "sox inspect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:32"
 
 [[jobs]]
 id = "convert"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "sox convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:104"
 
 [[jobs]]
 id = "combine-concatenate"
@@ -30,8 +34,10 @@ flags = ["--combine", "concatenate"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:969"
 
 [[jobs]]
 id = "combine-sequence"
@@ -40,8 +46,10 @@ flags = ["--combine", "sequence"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1086"
 
 [[jobs]]
 id = "combine-mix"
@@ -50,8 +58,10 @@ flags = ["--combine", "mix"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1117"
 
 [[jobs]]
 id = "combine-mix-power"
@@ -60,8 +70,10 @@ flags = ["--combine", "mix-power"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1177"
 
 [[jobs]]
 id = "combine-merge"
@@ -70,8 +82,10 @@ flags = ["--combine", "merge"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1208"
 
 [[jobs]]
 id = "combine-multiply"
@@ -80,8 +94,10 @@ flags = ["--combine", "multiply"]
 class = "command"
 wave = 1
 command = "sox combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1239"
 
 [[jobs]]
 id = "effect-allpass"
@@ -90,8 +106,10 @@ flags = ["allpass"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1270"
 
 [[jobs]]
 id = "effect-band"
@@ -100,8 +118,10 @@ flags = ["band"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1303"
 
 [[jobs]]
 id = "effect-bandpass"
@@ -110,8 +130,10 @@ flags = ["bandpass"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1336"
 
 [[jobs]]
 id = "effect-bandreject"
@@ -120,8 +142,10 @@ flags = ["bandreject"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1369"
 
 [[jobs]]
 id = "effect-bass"
@@ -130,8 +154,10 @@ flags = ["bass"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1402"
 
 [[jobs]]
 id = "effect-bend"
@@ -140,8 +166,10 @@ flags = ["bend"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1480"
 
 [[jobs]]
 id = "effect-biquad"
@@ -150,8 +178,10 @@ flags = ["biquad"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1513"
 
 [[jobs]]
 id = "effect-centercut"
@@ -160,8 +190,10 @@ flags = ["centercut"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1546"
 
 [[jobs]]
 id = "effect-channels"
@@ -170,8 +202,10 @@ flags = ["channels"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1579"
 
 [[jobs]]
 id = "effect-chorus"
@@ -180,8 +214,10 @@ flags = ["chorus"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1612"
 
 [[jobs]]
 id = "effect-compand"
@@ -190,8 +226,10 @@ flags = ["compand"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1645"
 
 [[jobs]]
 id = "effect-contrast"
@@ -200,8 +238,10 @@ flags = ["contrast"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1678"
 
 [[jobs]]
 id = "effect-dcshift"
@@ -210,8 +250,10 @@ flags = ["dcshift"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1711"
 
 [[jobs]]
 id = "effect-deemph"
@@ -220,8 +262,10 @@ flags = ["deemph"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1744"
 
 [[jobs]]
 id = "effect-delay"
@@ -230,8 +274,10 @@ flags = ["delay"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1777"
 
 [[jobs]]
 id = "effect-dither"
@@ -240,8 +286,10 @@ flags = ["dither"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1810"
 
 [[jobs]]
 id = "effect-dolbyb"
@@ -250,8 +298,10 @@ flags = ["dolbyb"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1845"
 
 [[jobs]]
 id = "effect-dop"
@@ -260,8 +310,10 @@ flags = ["dop"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1878"
 
 [[jobs]]
 id = "effect-downsample"
@@ -270,8 +322,10 @@ flags = ["downsample"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1915"
 
 [[jobs]]
 id = "effect-earwax"
@@ -280,8 +334,10 @@ flags = ["earwax"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:1976"
 
 [[jobs]]
 id = "effect-echo"
@@ -290,8 +346,10 @@ flags = ["echo"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2009"
 
 [[jobs]]
 id = "effect-echos"
@@ -300,8 +358,10 @@ flags = ["echos"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2042"
 
 [[jobs]]
 id = "effect-equalizer"
@@ -310,8 +370,10 @@ flags = ["equalizer"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2075"
 
 [[jobs]]
 id = "effect-fade"
@@ -320,8 +382,10 @@ flags = ["fade"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2108"
 
 [[jobs]]
 id = "effect-fir"
@@ -330,8 +394,10 @@ flags = ["fir"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2141"
 
 [[jobs]]
 id = "effect-firfit"
@@ -340,8 +406,10 @@ flags = ["firfit"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2198"
 
 [[jobs]]
 id = "effect-flanger"
@@ -350,8 +418,10 @@ flags = ["flanger"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2255"
 
 [[jobs]]
 id = "effect-gain"
@@ -360,8 +430,10 @@ flags = ["gain"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2288"
 
 [[jobs]]
 id = "effect-highpass"
@@ -370,8 +442,10 @@ flags = ["highpass"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2532"
 
 [[jobs]]
 id = "effect-hilbert"
@@ -380,8 +454,10 @@ flags = ["hilbert"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2565"
 
 [[jobs]]
 id = "effect-ladspa"
@@ -390,8 +466,10 @@ flags = ["ladspa"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2598"
 
 [[jobs]]
 id = "effect-loudness"
@@ -400,8 +478,10 @@ flags = ["loudness"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2631"
 
 [[jobs]]
 id = "effect-lowpass"
@@ -410,8 +490,10 @@ flags = ["lowpass"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2664"
 
 [[jobs]]
 id = "effect-mcompand"
@@ -420,8 +502,10 @@ flags = ["mcompand"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2697"
 
 [[jobs]]
 id = "effect-norm"
@@ -430,8 +514,10 @@ flags = ["norm"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2730"
 
 [[jobs]]
 id = "effect-oops"
@@ -440,8 +526,10 @@ flags = ["oops"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2763"
 
 [[jobs]]
 id = "effect-overdrive"
@@ -450,8 +538,10 @@ flags = ["overdrive"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2796"
 
 [[jobs]]
 id = "effect-pad"
@@ -460,8 +550,10 @@ flags = ["pad"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2829"
 
 [[jobs]]
 id = "effect-phaser"
@@ -470,8 +562,10 @@ flags = ["phaser"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2862"
 
 [[jobs]]
 id = "effect-pitch"
@@ -480,8 +574,10 @@ flags = ["pitch"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2895"
 
 [[jobs]]
 id = "effect-rate"
@@ -490,8 +586,10 @@ flags = ["rate"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2928"
 
 [[jobs]]
 id = "effect-remix"
@@ -500,8 +598,10 @@ flags = ["remix"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2961"
 
 [[jobs]]
 id = "effect-repeat"
@@ -510,8 +610,10 @@ flags = ["repeat"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:2994"
 
 [[jobs]]
 id = "effect-reverb"
@@ -520,8 +622,10 @@ flags = ["reverb"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3027"
 
 [[jobs]]
 id = "effect-reverse"
@@ -530,8 +634,10 @@ flags = ["reverse"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3060"
 
 [[jobs]]
 id = "effect-riaa"
@@ -540,8 +646,10 @@ flags = ["riaa"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3093"
 
 [[jobs]]
 id = "effect-saturation"
@@ -550,8 +658,10 @@ flags = ["saturation"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3126"
 
 [[jobs]]
 id = "effect-sdm"
@@ -560,8 +670,10 @@ flags = ["sdm"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3159"
 
 [[jobs]]
 id = "effect-silence"
@@ -570,8 +682,10 @@ flags = ["silence"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3194"
 
 [[jobs]]
 id = "effect-sinc"
@@ -580,8 +694,10 @@ flags = ["sinc"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3243"
 
 [[jobs]]
 id = "effect-softvol"
@@ -590,8 +706,10 @@ flags = ["softvol"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3276"
 
 [[jobs]]
 id = "effect-speed"
@@ -600,8 +718,10 @@ flags = ["speed"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3309"
 
 [[jobs]]
 id = "effect-speexdsp"
@@ -610,8 +730,10 @@ flags = ["speexdsp"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3342"
 
 [[jobs]]
 id = "effect-splice"
@@ -620,8 +742,10 @@ flags = ["splice"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3375"
 
 [[jobs]]
 id = "effect-stretch"
@@ -630,8 +754,10 @@ flags = ["stretch"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3408"
 
 [[jobs]]
 id = "effect-swap"
@@ -640,8 +766,10 @@ flags = ["swap"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3441"
 
 [[jobs]]
 id = "effect-synth"
@@ -650,8 +778,10 @@ flags = ["synth"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3474"
 
 [[jobs]]
 id = "effect-tempo"
@@ -660,8 +790,10 @@ flags = ["tempo"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3507"
 
 [[jobs]]
 id = "effect-treble"
@@ -670,8 +802,10 @@ flags = ["treble"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3540"
 
 [[jobs]]
 id = "effect-tremolo"
@@ -680,8 +814,10 @@ flags = ["tremolo"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3573"
 
 [[jobs]]
 id = "effect-trim"
@@ -690,8 +826,10 @@ flags = ["trim"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3606"
 
 [[jobs]]
 id = "effect-upsample"
@@ -700,8 +838,10 @@ flags = ["upsample"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3655"
 
 [[jobs]]
 id = "effect-vad"
@@ -710,8 +850,10 @@ flags = ["vad"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3688"
 
 [[jobs]]
 id = "effect-vol"
@@ -720,8 +862,10 @@ flags = ["vol"]
 class = "command"
 wave = 1
 command = "sox effect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3721"
 
 [[jobs]]
 id = "split-every"
@@ -730,8 +874,10 @@ flags = ["trim", "newfile", "restart"]
 class = "command"
 wave = 1
 command = "sox split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3754"
 
 [[jobs]]
 id = "split-silence"
@@ -740,8 +886,10 @@ flags = ["silence", "newfile", "restart"]
 class = "command"
 wave = 1
 command = "sox split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3843"
 
 [[jobs]]
 id = "generate"
@@ -750,8 +898,10 @@ flags = ["-n", "synth"]
 class = "command"
 wave = 1
 command = "sox generate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:3926"
 
 [[jobs]]
 id = "play"
@@ -760,8 +910,10 @@ flags = []
 class = "command"
 wave = 1
 command = "sox play"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4090"
 
 [[jobs]]
 id = "record"
@@ -770,8 +922,10 @@ flags = []
 class = "command"
 wave = 1
 command = "sox record"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4182"
 
 [[jobs]]
 id = "noise-profile"
@@ -780,8 +934,10 @@ flags = ["noiseprof"]
 class = "command"
 wave = 1
 command = "sox noise profile"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4362"
 
 [[jobs]]
 id = "noise-reduce"
@@ -790,8 +946,10 @@ flags = ["noisered"]
 class = "command"
 wave = 1
 command = "sox noise reduce"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4436"
 
 [[jobs]]
 id = "spectrogram"
@@ -800,8 +958,10 @@ flags = ["spectrogram"]
 class = "command"
 wave = 1
 command = "sox spectrogram"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4561"
 
 [[jobs]]
 id = "spectrum"
@@ -810,8 +970,10 @@ flags = ["stat", "-freq"]
 class = "command"
 wave = 1
 command = "sox spectrum"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:4996"
 
 [[jobs]]
 id = "plot"
@@ -820,8 +982,10 @@ flags = ["--plot", "gnuplot"]
 class = "command"
 wave = 1
 command = "sox plot"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:5132"
 
 [[jobs]]
 id = "measure-stat"
@@ -830,8 +994,10 @@ flags = ["stat"]
 class = "command"
 wave = 1
 command = "sox stats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:5271"
 
 [[jobs]]
 id = "measure-stats"
@@ -840,8 +1006,10 @@ flags = ["stats"]
 class = "command"
 wave = 1
 command = "sox stats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:5311"
 
 [[jobs]]
 id = "list-formats"
@@ -850,8 +1018,10 @@ flags = ["--help-format", "all"]
 class = "command"
 wave = 1
 command = "sox list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:5367"
 
 [[jobs]]
 id = "list-effects"
@@ -860,8 +1030,10 @@ flags = ["--help-effect", "all"]
 class = "command"
 wave = 1
 command = "sox list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "14.8.0.1"
+evidence = "providers/sox/live.json:5401"
 
 [[jobs]]
 id = "url-input"

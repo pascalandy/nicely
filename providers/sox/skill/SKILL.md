@@ -24,7 +24,7 @@ SoX is free and local. It needs no account or key. Version 14.8.0.1 or newer is 
 - M4A, WMA, APE, and video files are not read here. Extract their audio with `ncly ffmpeg` first. sox writes no Opus file either
 - For FLAC only, `ncly flac` has more options, and for MP3 only, `ncly lame`
 - Raw samples have no header, so give their rate and encoding to `ncly sox convert`. Other commands need the converted file
-- A WAV output keeps the encoding of its input when it can, so a GSM or A-law input gives a WAV file that few players open. Add `--bits 16` for a plain one
+- A WAV output keeps the encoding of its input when it can. So a GSM or A-law input gives a WAV file that few players open. Add `--bits 16` for a plain one
 - The files of one `combine` need the same sample rate, and the same number of channels unless you mix, merge, or multiply them
 - A cut or damaged file gives `SOX_AUDIO_INVALID`. `--allow-damaged` keeps what sox can read. `--ignore-length` is for a WAV file whose header declares too few samples
 - `ladspa` runs the code of a plugin file. Use only a plugin that the user trusts

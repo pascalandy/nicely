@@ -81,3 +81,17 @@ exit 0
 $ soxi -r o.8svx
 65535
 exit 0
+
+$ soxi -s mono.wav
+4800
+exit 0
+
+$ sox mono.wav o.voc
+exit 0
+
+$ sox o.voc s.wav
+exit 0
+
+$ soxi -s s.wav
+4796
+exit 0
