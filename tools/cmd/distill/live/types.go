@@ -89,6 +89,8 @@ func Required(coverage []inventory.Coverage, selected []string) (map[string][]st
 }
 
 var (
+	// A program name may start with a digit, such as 7z. A provider name may not.
+	programName = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
 	digest      = regexp.MustCompile("^[0-9a-f]{64}$")
 	fixtureName = regexp.MustCompile("^[.]?[A-Za-z0-9][A-Za-z0-9._-]*$")
 )
@@ -104,7 +106,7 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 	if err != nil || len(entries) != 0 {
 		return fmt.Errorf("owned target must be empty before live execution; inspect retained files")
 	}
-	if !records.IsID(b.Tool) || !records.IsID(b.Executable) || !digest.MatchString(b.SelectionSHA256) || b.Version == "" || len(b.Required) == 0 {
+	if !records.IsID(b.Tool) || !programName.MatchString(b.Executable) || !digest.MatchString(b.SelectionSHA256) || b.Version == "" || len(b.Required) == 0 {
 		return fmt.Errorf("live binding requires the approved selection, tool, version, and assertions")
 	}
 	for job, ids := range b.Required {
@@ -156,7 +158,7 @@ var trustedDirs = []string{"/usr/bin", "/usr/local/bin", "/usr/bin/vendor_perl"}
 func safeLocal(b Binding, p Plan) error { return installedIn(trustedDirs, b, p) }
 
 func installedIn(dirs []string, b Binding, p Plan) error {
-	if !records.IsID(b.Executable) {
+	if !programName.MatchString(b.Executable) {
 		return fmt.Errorf("live binding requires the approved executable")
 	}
 	for _, dir := range dirs {

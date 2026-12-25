@@ -131,6 +131,11 @@ func TestPreflight(t *testing.T) {
 	if safeLocal(b, p) == nil {
 		t.Fatal("accepted another program")
 	}
+	for name, want := range map[string]bool{"7z": true, "7zip-tool": true, "../7z": false, "7z/x": false, "-7z": false, "7Z": false, "": false} {
+		if programName.MatchString(name) != want {
+			t.Errorf("program name %q: want accepted = %v", name, want)
+		}
+	}
 }
 
 func TestPinnedSource(t *testing.T) {

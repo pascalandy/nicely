@@ -19,6 +19,10 @@ import (
 // The only probes that the runner sends to a program. Each one only asks for the version.
 var probes = []string{"--version", "-version", "-V", "-v", "-ver", "version"}
 
+// ownProbes holds the version probe of a program that refuses all of probes. No other program may use it.
+// "7z i" lists the version and the formats that are built in. It opens no archive and writes no file.
+var ownProbes = map[string]string{"7z": "i"}
+
 // probeOf reads the probe that the pinned manifest declares for the approved program.
 // A manifest cannot choose other arguments: the probe runs before any check of an effect.
 func probeOf(manifest []byte, executable string) (string, error) {
@@ -34,6 +38,8 @@ func probeOf(manifest []byte, executable string) (string, error) {
 		return "", fmt.Errorf("the manifest must declare the program %s", executable)
 	case entry.Probe == nil:
 		return probes[0], nil
+	case len(entry.Probe) == 1 && ownProbes[executable] != "" && entry.Probe[0] == ownProbes[executable]:
+		return entry.Probe[0], nil
 	case len(entry.Probe) != 1 || !slices.Contains(probes, entry.Probe[0]):
 		return "", fmt.Errorf("unsupported version probe; use one of %s", strings.Join(probes, ", "))
 	}

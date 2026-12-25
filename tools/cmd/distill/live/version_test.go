@@ -31,6 +31,17 @@ func TestVersionProbe(t *testing.T) {
 			t.Errorf("%q: got %q, %v", manifest, got, err)
 		}
 	}
+	// 7z refuses the shared probes, so only 7z may use the command i, alone.
+	for probe, want := range map[string]string{"['i']": "i", "['-V']": "-V", "['']": "", "['i', 'x']": "", "['l']": ""} {
+		if got, err := probeOf([]byte("[programs.7z]\nprobe = "+probe), "7z"); got != want || (err == nil) != (want != "") {
+			t.Errorf("7z %s: got %q, %v", probe, got, err)
+		}
+	}
+	for _, probe := range []string{"i", ""} {
+		if got, err := probeOf([]byte("[programs.flac]\nprobe = ['"+probe+"']"), "flac"); err == nil {
+			t.Errorf("flac accepted the probe %q as %q", probe, got)
+		}
+	}
 	for text, want := range map[string]string{
 		"qpdf version 12.4.2\nRun qpdf --copyright": "12.4.2",
 		"flac 1.5.0": "1.5.0",

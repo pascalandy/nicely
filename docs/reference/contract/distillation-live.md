@@ -29,7 +29,7 @@ An added assertion must pass like the others. The runner ignores an assertion of
 ## What the runner accepts
 
 - The system installed the program as `<executable>` in `/usr/bin`, `/usr/local/bin` or `/usr/bin/vendor_perl`, and it resolves inside `/usr`
-- The pinned manifest declares the program. Its probe is `--version`, `-version`, `-V`, `-v`, `-ver` or `version`
+- The pinned manifest declares the program. Its probe is `--version`, `-version`, `-V`, `-v`, `-ver` or `version`. Only `7z`, which refuses all six, may use `i`
 - The first word of the probe output that starts with numbers joined by a dot equals the approved version. A `v`, a `V`, or the program name and a hyphen may come before the numbers, as in `jq-1.8.2`. One final dot is no part of the version. In a line such as `Ispell Version 3.2.06 (but really Hunspell 1.7.6)`, only the text after `but really` and the name of the program counts
 - The arguments start with a command that the manifest declares and runs. They end with `--json`
 - For a command job, that command is the one that its row names in the pinned `progress.toml`
