@@ -1637,12 +1637,18 @@ command = "sudo pacman -S jq"
 [tool.yq]
 kind = "cli"
 collections = ["spreadsheet"]
-evidence = "brew 622,630 (#25)"
-status = "candidate"
+evidence = "brew 622,630 (#25); provider: `ncly yq`"
+status = "distilled"
+provider = "yq"
+access = "open"
 
 [tool.yq.install.macos]
 with = "brew"
 command = "brew install yq"
+
+[tool.yq.install.linux]
+with = "pacman"
+command = "sudo pacman -S go-yq"
 
 [tool."Google Sheets"]
 kind = "api"

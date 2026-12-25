@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all thirty-seven external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all thirty-eight external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -49,6 +49,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |
 | `transcript` | external | `uv`, `python3` | none | `deepgram` | Transcribe YouTube videos with Deepgram | Established ([spec](../../providers/transcript/spec.md)) |
 | `xz` | external | `xz` | none | none | Compress, decompress, verify, and inspect local XZ archives | Distilled; verified with `just distill verify` |
+| `yq` | external | `yq` | none | none | Query, change, convert, and check YAML, TOML, XML, CSV, INI, and other local data files | Distilled; verified with `just distill verify` |
 | `zbar` | external | `zbarimg` | none | none | Read QR codes and barcodes from local images, and extract the raw payload of a code | Distilled; verified with `just distill verify` |
 | `zstd` | external | `zstd` | none | none | Compress, decompress, verify, inspect, train dictionaries, and benchmark local Zstandard data | Distilled; verified with `just distill verify` |
 
@@ -64,7 +65,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the thirty-five distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the thirty-six distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](../tool-graph/README.md).
 
 ## Standalone providers outside Nicely
