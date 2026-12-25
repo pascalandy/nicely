@@ -4,6 +4,10 @@ chmod 755 bin/ncly-shop
 chmod 755 bin/ncly-bonus
 env PATH=$WORK/bin:$PATH
 
+# No file named never ends the 2 seconds of a list command here, so a busy machine changes no
+# answer
+env NCLY_TEST_STOP_AT=never
+
 # An argument and a flag that takes a value complete from their values_from, with the values
 # that match the typed prefix
 exec ncly __complete shop buy ap
@@ -49,13 +53,23 @@ stdout '\A:4\n\z'
 # descendants, and suggests nothing. The debug log of Cobra names the timeout as the reason
 env SHOP_MODE=slow
 env BASH_COMP_DEBUG_FILE=$WORK/debug.log
+rm stops
+env NCLY_TEST_STOP_AT=slow.pid
 exec ncly __complete shop buy ''
 stdout '\A:4\n\z'
 ! exists got-term
 grep 'timeout' debug.log
+grep '\A2s\n\z' stops
 gone slow.pid
 gone slowchild.pid
-env BASH_COMP_DEBUG_FILE=
+
+# The real 2 seconds pass too
+rm debug.log
+env NCLY_TEST_STOP_AT=
+exec ncly __complete shop buy ''
+stdout '\A:4\n\z'
+grep 'timeout of 2s' debug.log
+env BASH_COMP_DEBUG_FILE= NCLY_TEST_STOP_AT=never
 
 # SIGTERM during completion ends the list command and its descendants at once, without
 # cleanup, and completion ends with 143
@@ -82,13 +96,23 @@ grep '^NO_COLOR=1$' list-env.txt
 ! grep sk-never-passed list-env.txt
 env SHOP_API_KEY=
 
-# A list command whose descendant keeps stdout open still ends completion within the 2
-# seconds, though it answers after one second, and its descendant ends too
-env SHOP_MODE=holder
-exec bash -c 'TIMEFORMAT=%R; { time ncly __complete shop buy "" > holder.out 2>/dev/null; } 2> elapsed.txt'
-exec awk '$1 >= 2.6 { print "took " $1 " seconds"; exit 1 }' elapsed.txt
-grep '^apple$' holder.out
-gone holder.pid
+# The 2 seconds also bound the reading of the output. The list command answers only once they
+# count, and its descendant keeps stdout open. The descendant ends them 3 seconds after the
+# exit, so a drain limit, which is 2 seconds, would end completion before. Completion then ends
+# without waiting for the descendant, and keeps the answer. Only Linux still reaches a descendant
+# whose parent ended, and kills it
+rm stops
+env SHOP_MODE=holder NCLY_TEST_STOP_AT=released
+exec ncly __complete shop buy ''
+exists released
+! exists outlasted
+stdout '\Aapple\n:4\n\z'
+grep '\A2s\n\z' stops
+[linux] gone holder.pid
+[darwin] exec sh -c 'read -r pid < holder.pid; kill $pid'
+[darwin] gone holder.pid
+[darwin] ! exists outlasted
+env NCLY_TEST_STOP_AT=never
 
 -- bin/ncly-shop --
 #!/bin/sh
@@ -103,14 +127,23 @@ case "$1 $2" in
     trap 'echo term > "$WORK/got-term"' TERM
     sleep 30 &
     echo $! > "$WORK/slowchild.pid"
-    echo $$ > "$WORK/slow.pid"
+    echo $$ > "$WORK/slow.tmp"
+    mv "$WORK/slow.tmp" "$WORK/slow.pid"
     wait ;;
   env)
     env > "$WORK/list-env.txt"
     echo '{"ok":true,"contract_version":1,"items":[{"name":"apple"}]}' ;;
   holder)
-    sleep 1
-    sh -c 'echo $$ > "$WORK/holder.pid"; exec sleep 10' &
+    for _ in $(seq 600); do [ -s "$WORK/stops" ] && break; sleep 0.1; done
+    [ -s "$WORK/stops" ] || exit 1
+    sh -c 'trap "kill \$!; exit" TERM
+      echo $$ > "$WORK/holder.pid"
+      while kill -0 "$1" 2>/dev/null; do sleep 0.1; done
+      sleep 3
+      sleep 60 &
+      echo > "$WORK/released"
+      wait
+      echo > "$WORK/outlasted"' holder $$ &
     echo '{"ok":true,"contract_version":1,"items":[{"name":"apple"}]}' ;;
   *) echo '{"ok":true,"contract_version":1,"items":[{"name":"apple"},{"name":"apricot"},{"name":"banana"}]}' ;;
   esac ;;

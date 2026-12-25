@@ -19,12 +19,14 @@ import (
 // with SIGKILL at that boundary, as a crash would. <boundary>@<n> kills at
 // its n-th time, such as after-intent@2. pause:<boundary> writes $WORK/paused
 // at that boundary, then waits 2 seconds, so a scenario can send a signal
-// there.
+// there. pause:<boundary>@<file> waits until $WORK/<file> exists instead, or a
+// minute, because a busy machine can deliver the signal after 2 seconds.
 func boundaryHook(name string) func(string) {
 	if name == "" {
 		return nil
 	}
 	pause, paused := strings.CutPrefix(name, "pause:")
+	pause, until, _ := strings.Cut(pause, "@")
 	kill, count := name, 1
 	if before, n, found := strings.Cut(name, "@"); found {
 		kill = before
@@ -34,14 +36,46 @@ func boundaryHook(name string) func(string) {
 	return func(at string) {
 		switch {
 		case paused && at == pause:
-			_ = os.WriteFile(filepath.Join(os.Getenv("WORK"), "paused"), nil, 0o644)
-			time.Sleep(2 * time.Second)
+			_ = os.WriteFile(inWork("paused"), nil, 0o644)
+			if until == "" {
+				time.Sleep(2 * time.Second)
+				return
+			}
+			awaitFile(context.Background(), inWork(until))
 		case at == kill:
 			if seen++; seen == count {
 				_ = syscall.Kill(os.Getpid(), syscall.SIGKILL)
 				select {}
 			}
 		}
+	}
+}
+
+// inWork returns the path of the file name in $WORK.
+func inWork(name string) string { return filepath.Join(os.Getenv("WORK"), name) }
+
+// awaitFile waits until the file at path exists, and reports false when ctx
+// ends or a minute passes first.
+func awaitFile(ctx context.Context, path string) bool {
+	for end := time.Now().Add(time.Minute); ctx.Err() == nil && time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+		if _, err := os.Stat(path); err == nil {
+			return true
+		}
+	}
+	return false
+}
+
+// noteSignal makes start also write $WORK/signalled after a signal, so a pause
+// can end at that state. By then, the signal has ended the context that the
+// handler got, and the one that start returned.
+func noteSignal(start func(context.Context, time.Duration, error) (context.Context, context.CancelFunc)) func(context.Context, time.Duration, error) (context.Context, context.CancelFunc) {
+	return func(signals context.Context, limit time.Duration, cause error) (context.Context, context.CancelFunc) {
+		ctx, cancel := start(signals, limit, cause)
+		context.AfterFunc(signals, func() {
+			<-ctx.Done()
+			_ = os.WriteFile(inWork("signalled"), nil, 0o644)
+		})
+		return ctx, cancel
 	}
 }
 
@@ -55,14 +89,12 @@ func timeoutAt(name string) func(context.Context, time.Duration, error) (context
 		bounded, stop := context.WithTimeout(parent, time.Minute)
 		ctx, end := context.WithCancelCause(bounded)
 		go func() {
-			for ; ctx.Err() == nil; time.Sleep(10 * time.Millisecond) {
-				if _, err := os.Stat(filepath.Join(os.Getenv("WORK"), name)); err == nil {
-					end(cause)
-					if errors.Is(context.Cause(ctx), cause) {
-						_ = os.WriteFile(filepath.Join(os.Getenv("WORK"), "expired"), nil, 0o644)
-					}
-					return
-				}
+			if !awaitFile(ctx, inWork(name)) {
+				return
+			}
+			end(cause)
+			if errors.Is(context.Cause(ctx), cause) {
+				_ = os.WriteFile(inWork("expired"), nil, 0o644)
 			}
 		}()
 		return ctx, func() { end(context.Canceled); stop() }
@@ -81,7 +113,7 @@ func stopAt(name string) func(start time.Time, wait time.Duration) <-chan time.T
 	product := runner.ForceStopAfter
 	name, only, _ := strings.Cut(name, "@")
 	return func(start time.Time, wait time.Duration) <-chan time.Time {
-		if f, err := os.OpenFile(filepath.Join(os.Getenv("WORK"), "stops"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); err == nil {
+		if f, err := os.OpenFile(inWork("stops"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); err == nil {
 			_, _ = f.WriteString(wait.String() + "\n")
 			_ = f.Close()
 		}
@@ -90,11 +122,7 @@ func stopAt(name string) func(start time.Time, wait time.Duration) <-chan time.T
 		}
 		ended := make(chan time.Time, 1)
 		go func() {
-			for end := time.Now().Add(time.Minute); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
-				if _, err := os.Stat(filepath.Join(os.Getenv("WORK"), name)); err == nil {
-					break
-				}
-			}
+			awaitFile(context.Background(), inWork(name))
 			ended <- time.Now()
 		}()
 		return ended

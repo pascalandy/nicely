@@ -7,7 +7,7 @@
 # never writes. Under CODEX_HANG_PROBE, codex --version writes probe.pid and never ends.
 # exitcode passes the signal on to ncly and writes its exit code.
 # NCLY_TEST_TIMEOUT_AT ends the timeout once that file exists, whatever its duration.
-env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG= NCLY_TEST_STOP_AT=never
 chmod 755 bin/codex
 onlyncly agent-external exitcode pgroup
 env RUNS=$WORK/.local/state/nicely/runs
@@ -101,7 +101,7 @@ gone probe.pid
 ! exists $RUNS/k5.json
 
 # A dry run that the timeout stops answers RUNTIME too, without run_id
-rm probe.pid
+rm probe.pid signalled
 exits 1 ncly agent run 'Review this branch' --tools --model m1 --timeout 1s --dry-run --json
 answer stderr RUNTIME
 ! stderr run_id
@@ -111,7 +111,7 @@ grep -count=9 '(?m)^(--version|exec )' calls.log
 
 # Ctrl-C after the intent and before Codex starts: no task ran, so the step turns failed and
 # the run interrupted. The boundary hook of the test binary pauses the call after the intent
-env NCLY_TEST_BOUNDARY=pause:after-intent
+env NCLY_TEST_BOUNDARY=pause:after-intent@signalled
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id k6 --json &
 waitfile paused
 kill -INT
@@ -125,8 +125,8 @@ stdout '"error":\{"code":"INTERRUPTED","hint":"ncly run view k6","message":"A si
 stdout '"status":"interrupted","tools"'
 
 # The timeout at the same place: RUNTIME, the step failed, and the run failed
-rm paused
-env NCLY_TEST_TIMEOUT_AT=paused
+rm paused expired
+env NCLY_TEST_BOUNDARY=pause:after-intent@expired NCLY_TEST_TIMEOUT_AT=paused
 exits 1 ncly agent run 'Review this branch' --tools --model m1 --run-id k7 --timeout 1s --json
 answer stderr RUNTIME
 stderr '"message":"The call reached its timeout of 1s before Codex started, so no task ran\.","hint":"ncly run view k7","next":\["ncly","run","view","k7"\]'
@@ -146,7 +146,7 @@ grep -count=3 '(?m)^exec ' calls.log
 # Once Codex exited with its answer, a stop keeps that answer and the completion, at the pause
 # of the boundary hook after the answer file. After the timeout, the call answers the saved
 # answer
-env CODEX_QUICK=1 NCLY_TEST_BOUNDARY=pause:after-artifact NCLY_TEST_TIMEOUT_AT=paused
+env CODEX_QUICK=1 NCLY_TEST_BOUNDARY=pause:after-artifact@expired NCLY_TEST_TIMEOUT_AT=paused
 rm paused expired
 exec ncly agent run 'Review this branch' --tools --model m1 --run-id k8 --timeout 1s --json
 exists expired
@@ -156,8 +156,8 @@ stdout '"status":"completed","tools"'
 
 # After Ctrl-C, INTERRUPTED with the keys of the answer, whose hint and next inspect the run, and
 # a repeated call answers it again
-env NCLY_TEST_TIMEOUT_AT=
-rm paused
+env NCLY_TEST_BOUNDARY=pause:after-artifact@signalled NCLY_TEST_TIMEOUT_AT=
+rm paused signalled
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id k9 --json &
 waitfile paused
 kill -INT
@@ -171,7 +171,7 @@ stderr '"message":"A signal stopped the call after the run k9 saved the answer o
 # Ctrl-C after the timeout ended during the save of the answer still answers the signal, with
 # the inspection of the run
 env NCLY_TEST_TIMEOUT_AT=paused
-rm paused expired
+rm paused expired signalled
 exec exitcode exit.txt ncly agent run 'Review this branch' --tools --model m1 --run-id k10 --timeout 1s --json &
 waitfile expired
 kill -INT
@@ -200,6 +200,7 @@ while :; do /bin/sleep 0.1; done
 echo "$*" >> "$WORK/calls.log"
 if [ "$1" = --version ]; then
   if [ -n "$CODEX_HANG_PROBE" ]; then
+    trap 'exit 130' INT # sh may miss one
     echo $$ > "$WORK/probe.tmp"
     /bin/mv "$WORK/probe.tmp" "$WORK/probe.pid"
     while :; do /bin/sleep 0.1; done

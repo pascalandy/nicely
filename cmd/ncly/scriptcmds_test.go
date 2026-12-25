@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
@@ -303,7 +304,7 @@ func cmdWaitfile(ts *testscript.TestScript, neg bool, args []string) {
 	if neg || len(args) != 1 {
 		ts.Fatalf("usage: waitfile <path>")
 	}
-	if !poll(func() bool { _, err := os.Stat(ts.MkAbs(args[0])); return err == nil }) {
+	if !awaitFile(context.Background(), ts.MkAbs(args[0])) {
 		ts.Fatalf("waitfile: %s never appeared", args[0])
 	}
 }

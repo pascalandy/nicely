@@ -48,6 +48,7 @@ func TestMain(m *testing.M) {
 			if name := os.Getenv("NCLY_TEST_TIMEOUT_AT"); name != "" {
 				agent.WithTimeout = timeoutAt(name)
 			}
+			agent.WithTimeout = noteSignal(agent.WithTimeout)
 			provider.Main(agent.Provider)
 		},
 		"taskwarrior-external": func() {
