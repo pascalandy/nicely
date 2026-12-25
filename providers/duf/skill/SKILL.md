@@ -11,7 +11,8 @@ description: Show how full disks and other mounted filesystems are, find the fil
 - Use `ncly duf inodes` when a disk refuses new files although it has space. Some filesystems, such as btrfs, count no inodes, and `without_inodes` counts them
 - Use `ncly duf mounts` for every mount with its options, such as `ro`, and its raw blocks
 
-`duf` hides some filesystems, such as proc and overlay mounts. When a path gives no filesystem, repeat the call with `--all`.
+Without a path, `list` and `inodes` hide some filesystems, such as proc and overlay mounts. Add `--all` to include them.
+On Linux, the group `binds` is always empty, because `duf` marks no bind mount there.
 Several mounts can share one disk, so never add their sizes.
 When two filesystems share one mount point, `list` and `inodes` give the one in use. `mounts` gives both, each with the numbers of the one in use.
 Read `truncated` and `unreadable` before you trust an answer as complete. They report filesystems over `--max-results`, and mounts that `duf` could not read.

@@ -7,7 +7,7 @@
       "ID": "reads",
       "Assertions": [
         {"Job": "usage", "ID": "usage", "Args": ["list", "--only-mp", "?dev", "--only-mp", "?tmp", "--json"], "Expected": {"Fields": {"count": 2, "without_size": 0, "truncated": false, "unreadable": 0}}},
-        {"Job": "usage", "ID": "usage-paths", "Args": ["list", "note.txt", ".", "--all", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 0}}},
+        {"Job": "usage", "ID": "usage-paths", "Args": ["list", "note.txt", ".", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 0}}},
         {"Job": "usage", "ID": "usage-all", "Args": ["list", "--all", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1}}},
         {"Job": "usage", "ID": "usage-all-default", "Args": ["list", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 0}}},
         {"Job": "usage", "ID": "usage-only", "Args": ["list", "--only", "special", "--only-mp", "?dev", "--json"], "Expected": {"Fields": {"count": 1}}},

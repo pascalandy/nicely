@@ -5,11 +5,9 @@ import (
 	"errors"
 	"io/fs"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
-	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
@@ -28,9 +26,8 @@ type Client struct {
 
 // Query selects filesystems. Its zero value matches what duf shows by default.
 type Query struct {
-	Paths  []string
-	All    bool
-	Inodes bool
+	Paths []string
+	All   bool
 	// Groups and Types filter by device group and filesystem type.
 	OnlyGroups, HideGroups []string
 	OnlyTypes, HideTypes   []string
@@ -39,7 +36,7 @@ type Query struct {
 	Sort                   string
 }
 
-// Found holds the selected mounts, in the order of duf.
+// Found holds the selected mounts, in order.
 type Found struct {
 	Mounts    []Mount
 	Truncated bool
@@ -51,8 +48,6 @@ type Found struct {
 func (c Client) program(args ...string) wrap.Program {
 	return wrap.Program{
 		Name: "duf", Args: args, Manifest: c.Manifest, OutputLimit: outputLimit, Timeout: runTimeout,
-		// This variable would add color codes to the table.
-		Env: map[string]string{"CLICOLOR_FORCE": "0"},
 	}
 }
 
@@ -62,112 +57,63 @@ func (c Client) run(ctx context.Context, call provider.Call, args ...string) (wr
 		return wrap.Ended{}, &WrapOutcomeError{Outcome: *problem}
 	}
 	if ended.Exit != 0 {
-		return wrap.Ended{}, mapFailure(ended.Stdout)
+		return wrap.Ended{}, runtimeError()
 	}
 	return ended, nil
 }
 
-// pathArg checks a path as duf reads it, and keeps a leading dash from
-// becoming an option. duf cleans <link>/.. as text, so such a path is resolved first.
-func pathArg(path string) (string, error) {
+// locate checks a path, and resolves its links.
+func locate(path string) (place, error) {
 	resolved, err := filepath.EvalSymlinks(path)
+	var given string
+	if err == nil {
+		given, err = filepath.Abs(path)
+	}
+	if err == nil {
+		resolved, err = filepath.Abs(resolved)
+	}
 	switch {
 	case errors.Is(err, fs.ErrPermission):
-		return "", &Error{Code: CodePermissionDenied, Reason: "permission_denied", Value: path}
+		return place{}, &Error{Code: CodePermissionDenied, Reason: "permission_denied", Value: path}
 	case err != nil:
-		return "", &Error{Code: CodePathNotFound, Reason: "path_not_found", Value: path}
+		return place{}, &Error{Code: CodePathNotFound, Reason: "path_not_found", Value: path}
 	}
-	if slices.Contains(strings.Split(filepath.ToSlash(path), "/"), "..") {
-		path = resolved
-	}
-	return platform.FileArg(path), nil
+	return place{given, resolved}, nil
 }
 
-// tableArgs builds the call whose table holds the selection.
-func (q Query) tableArgs(paths []string) []string {
-	args := []string{"-warnings", "-style=ascii", "-theme=ansi", "-width=" + tableWidth, "-output=mountpoint,type,filesystem"}
-	if q.All {
-		args = append(args, "-all")
-	}
-	if q.Inodes {
-		args = append(args, "-inodes")
-	}
-	for _, option := range []struct {
-		name   string
-		values []string
-	}{{"only", q.OnlyGroups}, {"hide", q.HideGroups}, {"only-fs", q.OnlyTypes}, {"hide-fs", q.HideTypes}} {
-		if len(option.values) > 0 {
-			args = append(args, "-"+option.name+"="+strings.Join(option.values, ","))
-		}
-	}
-	if q.Sort != "" {
-		args = append(args, "-sort="+q.Sort)
-	}
-	return append(append(args, "--"), paths...)
-}
-
-// List returns at most limit filesystems that q selects. duf applies the
-// selection to its table only, and gives exact numbers with -json only, so
-// List joins the two.
+// List returns at most limit filesystems that q selects.
 func (c Client) List(ctx context.Context, call provider.Call, q Query, limit int) (Found, error) {
 	if _, problem := wrap.Check(ctx, call, c.program()); problem != nil {
 		return Found{}, &WrapOutcomeError{Outcome: *problem}
 	}
-	paths := make([]string, 0, len(q.Paths))
+	places := make([]place, 0, len(q.Paths))
 	for _, path := range q.Paths {
-		arg, err := pathArg(path)
+		at, err := locate(path)
 		if err != nil {
 			return Found{}, err
 		}
-		paths = append(paths, arg)
+		places = append(places, at)
 	}
-	table, found, err := c.table(ctx, call, q, paths)
+	found, err := c.Mounts(ctx, call)
 	if err != nil {
 		return Found{}, err
 	}
-	mounts, err := c.measure(ctx, call)
-	if err != nil {
-		return Found{}, err
-	}
-	selection, err := selected(table, mounts)
-	if err != nil {
-		return Found{}, err
-	}
-	found.Mounts = filterMounts(onTop(selection, mounts, len(paths) > 0), q.OnlyMounts, q.HideMounts)
+	found.Mounts = q.apply(found.Mounts, places)
 	if len(found.Mounts) > limit {
 		found.Mounts, found.Truncated = found.Mounts[:limit], true
 	}
 	return found, nil
 }
 
-// Mounts returns every mounted device that duf reads. duf warns with its table
-// only, so Mounts runs both.
+// Mounts returns every mounted device that duf reads. duf names a mount that it
+// cannot read with its table only, so Mounts runs both and leaves the table.
 func (c Client) Mounts(ctx context.Context, call provider.Call) (Found, error) {
-	_, found, err := c.table(ctx, call, Query{All: true}, nil)
+	found := Found{UnreadableSamples: []string{}}
+	table, err := c.run(ctx, call, "-warnings", "-all", "-style=ascii")
 	if err != nil {
 		return Found{}, err
 	}
-	found.Mounts, err = c.measure(ctx, call)
-	return found, err
-}
-
-// measure reads the exact numbers of every mount.
-func (c Client) measure(ctx context.Context, call provider.Call) ([]Mount, error) {
-	ended, err := c.run(ctx, call, "-json")
-	if err != nil {
-		return nil, err
-	}
-	return decode(ended.Stdout)
-}
-
-// table returns the table of q, and a Found with the mounts that duf could not read.
-func (c Client) table(ctx context.Context, call provider.Call, q Query, paths []string) ([]byte, Found, error) {
-	found := Found{UnreadableSamples: []string{}}
-	ended, err := c.run(ctx, call, q.tableArgs(paths)...)
-	if err != nil {
-		return nil, found, err
-	}
-	for line := range strings.Lines(strings.ToValidUTF8(string(ended.Stderr), "\uFFFD")) {
+	for line := range strings.Lines(strings.ToValidUTF8(string(table.Stderr), "\uFFFD")) {
 		if line = strings.TrimSpace(line); line == "" {
 			continue
 		}
@@ -176,5 +122,10 @@ func (c Client) table(ctx context.Context, call provider.Call, q Query, paths []
 			found.UnreadableSamples = append(found.UnreadableSamples, line)
 		}
 	}
-	return ended.Stdout, found, nil
+	list, err := c.run(ctx, call, "-json")
+	if err != nil {
+		return Found{}, err
+	}
+	found.Mounts, err = decode(list.Stdout)
+	return found, err
 }

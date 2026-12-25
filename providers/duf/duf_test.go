@@ -53,24 +53,20 @@ func fake(t *testing.T, script string) {
 	t.Setenv("PATH", bin)
 }
 
-// answers installs a duf that prints table, or the JSON of mounts for -json.
-// It keeps the words of the table call in the file that answers returns.
-func answers(t *testing.T, table string, mounts ...client.Mount) string {
+// answers installs a duf that prints the JSON of mounts for -json, and a table
+// that no command reads for any other call.
+func answers(t *testing.T, mounts ...client.Mount) {
 	t.Helper()
-	dir := t.TempDir()
 	list, err := json.Marshal(mounts)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for name, text := range map[string]string{"table": table, "json": string(list)} {
-		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
-			t.Fatal(err)
-		}
+	path := filepath.Join(t.TempDir(), "json")
+	if err := os.WriteFile(path, list, 0o600); err != nil {
+		t.Fatal(err)
 	}
-	fake(t, `if [ "$1" = "-json" ]; then exec /bin/cat "`+dir+`/json"; fi
-printf '%s\n' "$@" > "`+dir+`/seen"
-exec /bin/cat "`+dir+`/table"`)
-	return filepath.Join(dir, "seen")
+	fake(t, `if [ "$1" = "-json" ]; then exec /bin/cat "`+path+`"; fi
+echo "| a table |"`)
 }
 
 func mount(point, kind, device string) client.Mount {
@@ -78,11 +74,6 @@ func mount(point, kind, device string) client.Mount {
 		Device: device, Group: "special", MountPoint: point, Type: kind, Options: "rw,nosuid",
 		Total: 1000, Used: 345, Free: 600, Inodes: 10, InodesUsed: 4, InodesFree: 6, Blocks: 1, BlockSize: 1000,
 	}
-}
-
-// table draws one group as duf does.
-func table(rows ...string) string {
-	return "+----+\n| 9 special devices |\n+----+\n| MOUNTED ON | TYPE | FILESYSTEM |\n+----+\n" + strings.Join(rows, "\n") + "\n+----+\n"
 }
 
 func run(call provider.Call) contract.Outcome {
@@ -133,7 +124,6 @@ func TestRefusals(t *testing.T) {
 	usage := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
 	failed := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
 	missing := contract.Verdict{Lead: client.CodePathNotFound, Exit: contract.ExitUsage}
-	denied := contract.Verdict{Lead: client.CodePermissionDenied, Exit: contract.ExitUsage}
 	list := func(flags map[string]string, args ...string) provider.Call {
 		return provider.Call{Path: "duf list", Args: args, Flags: flags}
 	}
@@ -152,10 +142,8 @@ func TestRefusals(t *testing.T) {
 		{"empty type", "exit 9", filter("only-fs", ""), usage},
 		{"empty mount point", "exit 9", filter("hide-mp", " "), usage},
 		{"two types in one value", "exit 9", filter("hide-fs", "tmpfs,proc"), usage},
-		{"path gone during the call", "echo 'lstat /x: no such file or directory'; exit 1", list(nil), missing},
-		{"path closed during the call", "echo 'lstat /x: permission denied'; exit 1", list(nil), denied},
 		{"unknown failure", "echo boom; exit 1", list(nil), failed},
-		{"unknown table", "echo boom", list(nil), failed},
+		{"unknown JSON", "echo boom", list(nil), failed},
 		{"unknown failure of mounts", "echo boom; exit 1", provider.Call{Path: "duf mounts"}, failed},
 		{"empty JSON", "exit 0", provider.Call{Path: "duf mounts"}, failed},
 		{"truncated JSON", `echo '[{"device": "a"'`, provider.Call{Path: "duf mounts"}, failed},
@@ -197,7 +185,7 @@ func TestUnreadableMountIsReported(t *testing.T) {
 }
 
 func TestHumanOutput(t *testing.T) {
-	answers(t, table("| /a\x1b[31m | tmpfs | t |"), mount("/a\x1b[31m", "tmpfs", "t"))
+	answers(t, mount("/a\x1b[31m", "tmpfs", "t"))
 	for path, want := range map[string]string{
 		"duf list":   "\"/a\\x1b[31m\"  34.5%  345 B of 1 kB used, 600 B available  tmpfs  t\nFilesystems: 1\n",
 		"duf inodes": "\"/a\\x1b[31m\"  40%  4 of 10 used, 6 available  tmpfs  t\nFilesystems: 1\n",

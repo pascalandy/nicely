@@ -129,12 +129,11 @@ func report(call provider.Call, found client.Found) fields {
 }
 
 // measure answers for the unit that show reads of each mount.
-func measure(ctx context.Context, call provider.Call, inodes bool, missing string, show func(client.Mount, fields) (total, used uint64, text string)) contract.Outcome {
+func measure(ctx context.Context, call provider.Call, missing string, show func(client.Mount, fields) (total, used uint64, text string)) contract.Outcome {
 	q, limit, err := query(call)
 	if err != nil {
 		return mapError(call, err)
 	}
-	q.Inodes = inodes
 	found, err := newClient().List(ctx, call, q, limit)
 	if err != nil {
 		return mapError(call, err)
@@ -155,7 +154,7 @@ func measure(ctx context.Context, call provider.Call, inodes bool, missing strin
 		entries = append(entries, entry)
 	}
 	data := report(call, found)
-	if len(entries) == 0 && !q.All {
+	if len(entries) == 0 && !q.All && len(q.Paths) == 0 {
 		provider.PrintLine(call, call.Printer.T("duf.text.hidden"))
 	}
 	data["filesystems"], data["truncated"], data[missing] = entries, found.Truncated, without
@@ -163,7 +162,7 @@ func measure(ctx context.Context, call provider.Call, inodes bool, missing strin
 }
 
 func handleList(ctx context.Context, call provider.Call) contract.Outcome {
-	return measure(ctx, call, false, "without_size", func(m client.Mount, entry fields) (uint64, uint64, string) {
+	return measure(ctx, call, "without_size", func(m client.Mount, entry fields) (uint64, uint64, string) {
 		entry["size_bytes"], entry["used_bytes"], entry["available_bytes"] = m.Total, m.Used, m.Free
 		return m.Total, m.Used, call.Printer.T("duf.text.usage", fields{
 			"Used": size(call, m.Used), "Total": size(call, m.Total), "Free": size(call, m.Free),
@@ -172,7 +171,7 @@ func handleList(ctx context.Context, call provider.Call) contract.Outcome {
 }
 
 func handleInodes(ctx context.Context, call provider.Call) contract.Outcome {
-	return measure(ctx, call, true, "without_inodes", func(m client.Mount, entry fields) (uint64, uint64, string) {
+	return measure(ctx, call, "without_inodes", func(m client.Mount, entry fields) (uint64, uint64, string) {
 		entry["inodes"], entry["inodes_used"], entry["inodes_available"] = m.Inodes, m.InodesUsed, m.InodesFree
 		number := func(n uint64) string { return call.Printer.Number(float64(n), 0) }
 		return m.Inodes, m.InodesUsed, call.Printer.T("duf.text.usage", fields{

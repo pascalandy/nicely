@@ -17,28 +17,28 @@ read = "full -help output, and OPTIONS and USAGE of the manual"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap no-machine-output: with -json, duf ignores the paths, -all, -only, -hide, -only-fs, -hide-fs, -only-mp, -hide-mp, and -sort, and prints every mount with exit 0. Only the tables apply them, and they round each size. The client reads the selection and the order from an ASCII table of the mount point, type, and filesystem, then the exact numbers of the same mounts from -json. A row that no JSON entry explains gives RUNTIME."
+statement = "Gap no-machine-output: with -json, duf ignores the paths, -all, -only, -hide, -only-fs, -hide-fs, -only-mp, -hide-mp, and -sort, and prints every mount with exit 0. Only the tables apply them. A table rounds each size, wraps some names, and drops characters of others, so it does not identify a mount. The client applies the rules of the tables to the entries of -json."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "the same filters with and without -json"
 
 [[facts]]
 kind = "sourced"
-statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a name becomes one space or more, or a wrap. A line break, and an emoji of several code points, continue on a line without a type. The client joins these lines, compares the visible characters, and gives RUNTIME when several names fit one row. A carriage return in a name hides a character of the table, so it gives RUNTIME too. An empty selection prints nothing and exits 0."
-source = "isolated duf 0.9.1 experiments"
+statement = "Selection rules: without -all, duf leaves out a mount without blocks or block size, the devices shm and overlay, the type autofs, and squashfs under /snap. Types compare without case. A /dev/loop device belongs to loops and a mount with the option bind to binds. On Linux no option says bind, so binds stays empty. The groups stand in the order local, network, fuse, special. duf shows no table for loops, so -only loops is empty there. The client returns these devices."
+source = "https://github.com/muesli/duf/tree/v0.9.1 and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
-read = "tables of tmpfs mounts with unusual names in bubblewrap"
+read = "groups.go, table.go, and filesystems_linux.go"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: duf leaves out a mount that it cannot read, and exits 0 in silence. Only a table with -warnings names it, and -json ignores -warnings. The client passes -warnings to the table of each call, also of duf mounts, and reports each stderr line in unreadable and unreadable_samples."
+statement = "Gap exit-lies: duf leaves out a mount that it cannot read, and exits 0 in silence. Only a table with -warnings names it, and -json ignores -warnings. The client runs one table with -warnings before -json, reads only its stderr, and reports each line in unreadable and unreadable_samples."
 source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "-warnings, and a mount below a folder of mode 000"
 
 [[facts]]
 kind = "sourced"
-statement = "Mount point filters: duf puts the pattern of -only-mp and -hide-mp in lowercase and compares it with the unchanged mount point, so a mount such as /Foo never matches. A comma in a mount point cannot be written either. The client therefore applies both filters to the rows that duf selects, with * for any text and ? for one character. It compares the case, because Linux keeps /Foo and /foo apart."
+statement = "Mount point filters: duf puts the pattern of -only-mp and -hide-mp in lowercase and compares it with the unchanged mount point, so a mount such as /Foo never matches. A comma in a mount point cannot be written either. The client applies both filters with * for any text and ? for one character. It compares the case, because Linux keeps /Foo and /foo apart."
 source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "-only-mp /Foo, -hide-mp '/A*', and -only-mp '/t?p'"
@@ -52,28 +52,28 @@ read = "each pair in bubblewrap"
 
 [[facts]]
 kind = "sourced"
-statement = "Defaults: without -all, duf leaves out filesystems without blocks, such as proc, and overlay mounts. It sorts by mount point, in ascending order, inside each device group."
-source = "isolated duf 0.9.1 experiments"
+statement = "Paths: duf compares the start of the text, so a path in /foobar gives the mount /foo. It hides the filesystem of a path without -all, and prints nothing. The client compares whole folder names, and never hides the filesystem of a path. As in duf, a mounted device stands for its mounts."
+source = "https://github.com/muesli/duf/tree/v0.9.1 and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
-read = "tables with and without -all, and with -sort"
+read = "duf /foobar with a tmpfs on /foo, duf on a path of an overlay, and filesystems.go"
 
 [[facts]]
 kind = "sourced"
-statement = "Exit codes and messages: a path that does not exist exits 1 with 'lstat <path>: no such file or directory', and an unreadable one with 'permission denied', both on stdout. An unknown device group or column exits 1. An unknown flag exits 2. duf cleans <link>/.. as text, which names another folder, so the client resolves such a path first."
+statement = "Exit codes: a path that does not exist exits 1, an unknown flag exits 2. The client passes no path and no value of the caller to duf. It checks each path itself, and any failure of duf is RUNTIME."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "observed stdout, stderr, and exit codes"
 
 [[facts]]
 kind = "sourced"
-statement = "Bounded scope: the provider does not expose -output, -style, -theme, -width, -avail-threshold, or -usage-threshold, which only shape the table. The client fixes the first four, sets -warnings, and turns off forced colors with CLICOLOR_FORCE=0."
+statement = "Bounded scope: the provider does not expose -output, -style, -theme, -width, -avail-threshold, or -usage-threshold, which only shape the table. No command reads the table."
 source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
-read = "option list in -help, and a run with CLICOLOR_FORCE=1"
+read = "option list in -help"
 
 [[facts]]
 kind = "sourced"
-statement = "Stacked mounts: when two filesystems share one mount point, as with an automount, duf lists both and gives each the numbers of the one on top. A path selects the one below. -json keeps the order in which they were mounted, so the client reports only the last one, except in duf mounts."
+statement = "Stacked mounts: when two filesystems share one mount point, as with an automount, duf lists both and gives each the numbers of the one on top. -json keeps the order in which they were mounted, so the client reports only the last one, except in duf mounts."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "two tmpfs of different sizes on one mount point"
@@ -104,6 +104,10 @@ result = "exit 0; the special devices are listed too"
 [[experiments]]
 command = "duf -only special -hide special"
 result = "exit 0; the special devices are listed"
+
+[[experiments]]
+command = "duf /foobar, with a tmpfs mounted on /foo"
+result = "exit 0; the row of /foo"
 
 [[experiments]]
 command = "duf -only-mp /Foo, with a tmpfs mounted on /Foo"
