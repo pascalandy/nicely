@@ -39,6 +39,9 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 	var inputs []string
 	if j.input != "" {
 		inputs = []string{j.input}
+		if err := checkInput(j.input); err != nil {
+			return Written{}, err
+		}
 		if _, err := c.whole(ctx, call, j.input); err != nil {
 			return Written{}, err
 		}
@@ -135,6 +138,9 @@ func (c Client) Restore(ctx context.Context, call provider.Call, input string, t
 		if err := checkInput(path); err != nil {
 			return Written{}, err
 		}
+	}
+	if _, err := c.whole(ctx, call, backup); err != nil {
+		return Written{}, err
 	}
 	out, overwrite, err := checkOutput(t, input, backup)
 	result := Written{Output: t.Output, Overwrite: overwrite}

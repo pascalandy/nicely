@@ -154,7 +154,7 @@ other = "Format of each date, such as %Y-%m-%d"
 
 ["exiftool.flag.export_format"]
 description = "Summary of the flag text export_format"
-other = "Format of the report. Without it, the extension of the output decides, or csv"
+other = "Format of the report. Without it, a known extension of the output decides, else csv"
 
 ["exiftool.flag.dump_format"]
 description = "Summary of the flag text dump_format"
@@ -210,7 +210,7 @@ other = "Correction to add to the time of the photo, such as '+1:20'"
 
 ["exiftool.flag.import_format"]
 description = "Summary of the flag text import_format"
-other = "Format of the table. Without it, the extension of the table decides, or json"
+other = "Format of the table. Without it, a table named .csv is csv, and any other is json"
 
 ["exiftool.flag.list_kind"]
 description = "Summary of the flag text list_kind"

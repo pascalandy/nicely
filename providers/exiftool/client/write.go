@@ -200,7 +200,11 @@ type signature struct {
 
 // damage finds the warnings about a file that is cut or broken. A minor one never counts,
 // because cameras write small faults into complete files.
-var damage = regexp.MustCompile(`(?i)format error|corrupted|truncated|past end of file|invalid xref|^error reading|^bad ifd0 directory`)
+var damage = regexp.MustCompile(`(?i)format error|corrupted|truncated|past end of file|invalid xref|^error reading|invalid png chunk size|^bad crc|incorrect riff chunk size|^invalid atom size|^bad ifd0 directory`)
+
+// brokenTable finds a wrong size in a segment that the pixels of a JPEG need. ExifTool calls
+// it minor, as it does for the harmless bytes that some cameras leave after their notes.
+var brokenTable = regexp.MustCompile(`(?i)skipped unknown \d+ bytes after jpeg (dqt|dht|sof|dri|sos)`)
 
 // positionTags select each GPS position, also in XMP and in a video. Composite repeats the others.
 var positionTags = []string{"*GPS*", "*LocationInformation*"}
@@ -248,7 +252,7 @@ func (c Client) sign(ctx context.Context, call provider.Call, input, path string
 				return signature{}, err
 			}
 			return signature{}, runtimeError(input)
-		case name == "Warning" && !strings.HasPrefix(value, "[minor]") && damage.MatchString(value):
+		case name == "Warning" && (brokenTable.MatchString(value) || !strings.HasPrefix(value, "[minor]") && damage.MatchString(value)):
 			return signature{}, invalidFile(input)
 		}
 		found[name] = value

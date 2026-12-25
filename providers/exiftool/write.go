@@ -49,17 +49,24 @@ func to(t client.Target, output string) client.Target {
 	return t
 }
 
-// formatOf reads the format of a report or a table from the extension of its file.
-func formatOf(path, fallback string) string {
-	switch ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(path), ".")); ext {
-	case "csv", "json", "xml", "html", "php", "args":
-		return ext
+// exportFormats and importFormats give the format of a report and of a table by extension.
+var (
+	exportFormats = map[string]string{
+		"csv": "csv", "json": "json", "xml": "xml", "html": "html", "php": "php", "args": "args",
+		"tab": "tab", "tsv": "tab", "text": "text", "txt": "text",
+	}
+	importFormats = map[string]string{"csv": "csv", "json": "json"}
+)
+
+func formatOf(path string, known map[string]string, fallback string) string {
+	if name, ok := known[strings.ToLower(strings.TrimPrefix(filepath.Ext(path), "."))]; ok {
+		return name
 	}
 	return fallback
 }
 
 func export(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
-	return c.Export(ctx, call, option(call, "format", formatOf(call.Flags["output"], "csv")), query(call, call.Args), to(t, call.Flags["output"]))
+	return c.Export(ctx, call, option(call, "format", formatOf(call.Flags["output"], exportFormats, "csv")), query(call, call.Args), to(t, call.Flags["output"]))
 }
 
 func plot(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
@@ -96,7 +103,7 @@ func geotag(ctx context.Context, c client.Client, call provider.Call, t client.T
 }
 
 func importTags(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
-	return c.Import(ctx, call, arg(call, 0), arg(call, 1), option(call, "format", formatOf(arg(call, 1), "json")), to(t, arg(call, 2)))
+	return c.Import(ctx, call, arg(call, 0), arg(call, 1), option(call, "format", formatOf(arg(call, 1), importFormats, "json")), to(t, arg(call, 2)))
 }
 
 func sidecar(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {

@@ -71,6 +71,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"table reaches the file system", "import", []string{photo, stolen, out}, nil, nil, own(client.CodeTagInvalid)},
 		{"table without the file", "import", []string{photo, other, out}, nil, nil, own(client.CodeImportInvalid)},
 		{"table is no JSON", "import", []string{photo, kept, out}, nil, nil, own(client.CodeImportInvalid)},
+		{"sidecar of a missing file", "sidecar", []string{filepath.Join(dir, "no.jpg"), filepath.Join(dir, "no.xmp")}, nil, nil, own(client.CodeFileNotFound)},
+		{"sidecar of a folder", "sidecar", []string{dir, filepath.Join(dir, "no.xmp")}, nil, nil, use},
 		{"sidecar extension", "sidecar", []string{photo, out}, nil, nil, use},
 		{"create without tags", "create", []string{filepath.Join(dir, "new.xmp")}, nil, nil, use},
 		{"name with a slash", "rename", []string{photo, dir}, flags("name-format", "%Y/%m"), nil, use},

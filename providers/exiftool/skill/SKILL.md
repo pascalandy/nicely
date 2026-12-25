@@ -25,5 +25,5 @@ Each writing command saves a new file and keeps its input. It refuses an existin
 A change to a PDF keeps the old values inside the file, so `strip` refuses a PDF.
 ExifTool can drop a value that a format cannot hold. Then `set`, `strip`, `shift`, `geotag` and `create` fail and write no file.
 `copy`, `import` and `sidecar` save the other tags. When `warning_count` is not 0, read the result to see what is missing.
-A writing command refuses a damaged photo or video. A read does not check that a file is complete.
+A writing command refuses a damaged photo or video. A read, a report or an extraction does not check that a file is complete.
 No command deletes the `_original` backups of ExifTool.

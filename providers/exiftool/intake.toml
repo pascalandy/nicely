@@ -65,7 +65,7 @@ read = "-diff, -list, -k, -delete_original"
 
 [[facts]]
 kind = "sourced"
-statement = "exit-lies: ExifTool copies a cut JPEG with exit 0 and no message. With -validate, it warns 'JPEG format error', also when one byte is missing. A cut PNG warns 'Corrupted PNG image' on a line of its own, and its error line only says 'Error writing output file'. A cut TIFF warns 'Bad IFD0 directory' or 'runs past end of file', HEIC and MP4 'Truncated', WebP 'Error reading RIFF file (corrupted?)', and PDF 'Invalid xref table'. Complete files give none of these. The client refuses such a file before each write."
+statement = "exit-lies: ExifTool copies a cut JPEG with exit 0 and no message. With -validate, it warns 'JPEG format error', also when one byte is missing. A cut PNG warns 'Corrupted PNG image' on a line of its own, and its error line only says 'Error writing output file'. A cut TIFF warns 'Bad IFD0 directory' or 'runs past end of file', HEIC and MP4 'Truncated', WebP 'Error reading RIFF file (corrupted?)', and PDF 'Invalid xref table'. A wrong declared size warns 'Invalid PNG chunk size' and 'Bad CRC for IDAT chunk', or 'Incorrect RIFF chunk size 36 vs. 10008' in a WebP that ExifTool still copies with exit 0. A wrong size of a JPEG table gives the minor warning 'Skipped unknown 64 bytes after JPEG DQT segment', and one of an MP4 or AVIF box 'Invalid atom size' or 'Terminator found in Meta'. None of these texts came from 784 complete pictures, videos and PDF files of an Arch system. ExifTool says nothing about a size of 0 in a box, which means the rest of the file. Complete files give none of these. The client refuses such a file before each write."
 source = "isolated experiments"
 revision = "13.68"
 read = "stdout and stderr of each case"

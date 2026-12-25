@@ -76,6 +76,9 @@ var messageRules = []struct {
 	{"format error in file", "invalid_file", CodeInvalidFile},
 	{"not a valid", "invalid_file", CodeInvalidFile},
 	{"corrupted", "invalid_file", CodeInvalidFile},
+	{"invalid png chunk size", "invalid_file", CodeInvalidFile},
+	{"invalid atom size", "invalid_file", CodeInvalidFile},
+	{"terminator found in meta", "invalid_file", CodeInvalidFile},
 	{"error opening file", "permission_denied", CodePermissionDenied},
 }
 
