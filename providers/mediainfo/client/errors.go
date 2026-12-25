@@ -22,6 +22,9 @@ const (
 // errShape reports an output of mediainfo that is cut short or that has another shape.
 var errShape = errors.New("unexpected output of mediainfo")
 
+// errChanged reports an output that another program wrote during the work.
+var errChanged = errors.New("the output changed")
+
 // WrapError carries an outcome that the SDK already decided, such as PREREQ_MISSING.
 type WrapError struct{ Outcome contract.Outcome }
 
@@ -96,7 +99,7 @@ func blockedReferences(stderr []byte) int {
 
 func mapOutput(path string, err error) error {
 	switch {
-	case errors.Is(err, platform.ErrOutputChanged):
+	case errors.Is(err, platform.ErrOutputChanged), errors.Is(err, errChanged):
 		return &ConflictError{path}
 	case errors.Is(err, fs.ErrExist):
 		return &OverwriteRequiredError{path}

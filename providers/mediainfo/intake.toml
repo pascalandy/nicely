@@ -58,6 +58,20 @@ read = "the calls on song.mp3, two.mp3, and tone.wav"
 
 [[facts]]
 kind = "sourced"
+statement = "Cut files: when a file ends inside its cover, %Cover_Data% gives the first part of the image and mediainfo exits 0. The report then holds IsTruncated. When the file ends after the image, the image is whole. The provider refuses an image that stops too early in a truncated file."
+source = "sources/mediainfo-cut-runs.txt"
+revision = "26.12"
+read = "the calls on art.m4a, cut.m4a, and cut.mp3"
+
+[[facts]]
+kind = "sourced"
+statement = "Template details: mediainfo accepts a section without a text when another one has a text. It gives the plain report when no section has a text, or when a byte order mark stands before the first text. It opens a file only when the text starts with file://."
+source = "sources/mediainfo-cut-runs.txt"
+revision = "26.12"
+read = "the calls with blank.txt, no-mark.txt, empty.txt, inner.txt, and mark.txt"
+
+[[facts]]
+kind = "sourced"
 statement = "Programs: --File_Duplicate appends to a file that exists, exits 0 for a folder that is missing, and writes only the program table for a program that is missing. The provider gives it a new private file, and refuses an output without the packets of a stream."
 source = "sources/mediainfo-files-runs.txt"
 revision = "26.12"

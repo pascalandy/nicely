@@ -72,6 +72,12 @@ func say(call provider.Call, id string, data fields) {
 	provider.PrintLine(call, call.Printer.T("mediainfo.text."+id, data))
 }
 
+func sayTruncated(call provider.Call, m client.Media) {
+	if m.Truncated {
+		say(call, "truncated", nil)
+	}
+}
+
 func inspect(ctx context.Context, call provider.Call) contract.Outcome {
 	m, err := newClient().Inspect(ctx, call, call.Args[0], call.Flags["full"] == "true", call.Flags["parse-speed"])
 	if err != nil {
@@ -82,9 +88,7 @@ func inspect(ctx context.Context, call provider.Call) contract.Outcome {
 		kind, _ := s["@type"].(string)
 		say(call, "stream", fields{"Kind": kind, "Format": i18n.Clip(name)})
 	}
-	if m.Truncated {
-		say(call, "truncated", nil)
-	}
+	sayTruncated(call, m)
 	if m.BlockedReferences > 0 {
 		say(call, "blocked", fields{"References": m.BlockedReferences})
 	}
@@ -99,7 +103,7 @@ func inspect(ctx context.Context, call provider.Call) contract.Outcome {
 }
 
 func query(ctx context.Context, call provider.Call) contract.Outcome {
-	streams, err := newClient().Query(ctx, call, call.Args[0], call.Flags["section"], call.Lists["field"])
+	streams, m, err := newClient().Query(ctx, call, call.Args[0], call.Flags["section"], call.Lists["field"])
 	if err != nil {
 		return failure(call, err)
 	}
@@ -112,16 +116,20 @@ func query(ctx context.Context, call provider.Call) contract.Outcome {
 			say(call, "value", fields{"Stream": i + 1, "Field": field, "Value": i18n.Clip(s[field])})
 		}
 	}
-	return contract.Outcome{Data: fields{"section": call.Flags["section"], "stream_count": len(streams), "value_count": values, "streams": streams}}
+	sayTruncated(call, m)
+	return contract.Outcome{Data: fields{
+		"section": call.Flags["section"], "stream_count": len(streams), "value_count": values, "streams": streams,
+		"truncated": m.Truncated, "conformance_errors": m.ConformanceErrors,
+	}}
 }
 
 func template(ctx context.Context, call provider.Call) contract.Outcome {
-	text, err := newClient().Template(ctx, call, call.Args[0], call.Args[1])
+	text, m, err := newClient().Template(ctx, call, call.Args[0], call.Args[1])
 	if err != nil {
 		return failure(call, err)
 	}
 	provider.PrintLine(call, text)
-	return contract.Outcome{Data: fields{"text": text, "bytes": len(text)}}
+	return contract.Outcome{Data: fields{"text": text, "bytes": len(text), "truncated": m.Truncated, "conformance_errors": m.ConformanceErrors}}
 }
 
 func parameters(ctx context.Context, call provider.Call) contract.Outcome {

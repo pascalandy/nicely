@@ -35,30 +35,32 @@ const (
 )
 
 // Query gives the asked fields of each stream of one kind.
-func (c Client) Query(ctx context.Context, call provider.Call, input, section string, fields []string) ([]map[string]string, error) {
+func (c Client) Query(ctx context.Context, call provider.Call, input, section string, fields []string) ([]map[string]string, Media, error) {
 	if !slices.Contains(Kinds, section) || len(fields) == 0 {
-		return nil, invalid("section", "unknown section or no field")
+		return nil, Media{}, invalid("section", "unknown section or no field")
 	}
 	if err := c.open(ctx, call, input); err != nil {
-		return nil, err
+		return nil, Media{}, err
 	}
 	known, err := c.Parameters(ctx, call, section)
 	if err != nil {
-		return nil, err
+		return nil, Media{}, err
 	}
 	for _, field := range fields {
 		if !slices.ContainsFunc(known, func(p Parameter) bool { return p.Name == field }) {
-			return nil, invalid("field", "%s has no field %q", section, field)
+			return nil, Media{}, invalid("field", "%s has no field %q", section, field)
 		}
 	}
-	if _, err := c.inspect(ctx, call, input); err != nil {
-		return nil, err
+	m, err := c.inspect(ctx, call, input)
+	if err != nil {
+		return nil, Media{}, err
 	}
 	data, _, err := c.capture(ctx, call, input, "--Output="+section+";%"+strings.Join(fields, "%"+fieldEnd+"%")+"%"+streamEnd)
 	if err != nil {
-		return nil, err
+		return nil, Media{}, err
 	}
-	return parseStreams(string(data), fields)
+	streams, err := parseStreams(string(data), fields)
+	return streams, m, err
 }
 
 func parseStreams(text string, fields []string) ([]map[string]string, error) {
@@ -86,45 +88,46 @@ func parseStreams(text string, fields []string) ([]map[string]string, error) {
 }
 
 // Template fills a template file, which the client checks first, because mediainfo ignores a wrong one.
-func (c Client) Template(ctx context.Context, call provider.Call, input, template string) (string, error) {
+func (c Client) Template(ctx context.Context, call provider.Call, input, template string) (string, Media, error) {
 	if err := checkInput(template); err != nil {
-		return "", invalid("template", "the template is no readable local file")
+		return "", Media{}, invalid("template", "the template is no readable local file")
 	}
 	if err := c.open(ctx, call, input); err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	text, err := readTemplate(template)
 	if err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	known, err := c.Parameters(ctx, call, "")
 	if err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	if err := checkTemplate(text, known); err != nil {
-		return "", err
+		return "", Media{}, err
 	}
-	if _, err := c.inspect(ctx, call, input); err != nil {
-		return "", err
+	m, err := c.inspect(ctx, call, input)
+	if err != nil {
+		return "", Media{}, err
 	}
 	dir, err := os.MkdirTemp("", "ncly-mediainfo-")
 	if err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	private := filepath.Join(dir, "template")
 	if err := os.WriteFile(private, []byte(text), 0o600); err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	data, _, err := c.capture(ctx, call, input, "--Output=file://"+private)
 	if err != nil {
-		return "", err
+		return "", Media{}, err
 	}
 	result, whole := strings.CutSuffix(string(data), "\n")
 	if !whole {
-		return "", errShape
+		return "", Media{}, errShape
 	}
-	return result, nil
+	return result, m, nil
 }
 
 func readTemplate(path string) (string, error) {
@@ -140,25 +143,28 @@ func readTemplate(path string) (string, error) {
 	if len(data) > templateLimit || !utf8.Valid(data) {
 		return "", invalid("template", "the template is over 64 KiB or is not UTF-8")
 	}
-	return string(data), nil
+	// mediainfo ignores a template that starts with a byte order mark.
+	return strings.TrimPrefix(string(data), "\ufeff"), nil
 }
 
 var (
-	templateLine  = regexp.MustCompile(`^(?:(General|Video|Audio|Text|Other|Image|Menu)(?:_Begin|_Middle|_End)?|(?:Page|File)_(?:Begin|Middle|End));(.+)$`)
+	templateLine  = regexp.MustCompile(`^(?:(General|Video|Audio|Text|Other|Image|Menu)(?:_Begin|_Middle|_End)?|(?:Page|File)_(?:Begin|Middle|End));(.*)$`)
 	templateField = regexp.MustCompile(`%([^%\s]+)%`)
 )
 
 func checkTemplate(text string, known []Parameter) error {
-	lines := 0
+	texts := 0
 	for i, line := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
 		if line == "" {
 			continue
 		}
-		lines++
 		m := templateLine.FindStringSubmatch(line)
 		// mediainfo would print the file that such a text names.
-		if m == nil || strings.Contains(m[2], "://") {
+		if m == nil || strings.HasPrefix(m[2], "file://") {
 			return invalid("template", "line %d is no section with a text", i+1)
+		}
+		if m[2] != "" {
+			texts++
 		}
 		for _, field := range templateField.FindAllStringSubmatch(m[2], -1) {
 			if !slices.ContainsFunc(known, func(p Parameter) bool { return p.Name == field[1] && (m[1] == "" || p.Section == m[1]) }) {
@@ -166,7 +172,8 @@ func checkTemplate(text string, known []Parameter) error {
 			}
 		}
 	}
-	if lines == 0 {
+	// mediainfo prints its plain report when no section has a text.
+	if texts == 0 {
 		return invalid("template", "the template is empty")
 	}
 	return nil

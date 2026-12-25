@@ -45,6 +45,12 @@ func TestRefusals(t *testing.T) {
 		"fast":            {"report", "a.avi", "x", flags{"parse-speed": "1.1"}, usage},
 		"no number":       {"report", "a.avi", "x", flags{"parse-speed": "NaN"}, usage},
 		"unknown format":  {"report", "a.avi", "x", flags{"format": "svg"}, usage},
+		"slow":            {"report", "a.avi", "x", flags{"parse-speed": "-0.1"}, usage},
+		"program 65536":   {"program", "a.avi", "x", flags{"program": "65536"}, usage},
+		"program quote":   {"program", "a.avi", "x\"y", flags{"program": "1"}, usage},
+		"cover 0, old":    {"cover", "a.avi", "old", flags{"index": "0"}, usage},
+		"program 0, old":  {"program", "a.avi", "old", flags{"program": "0"}, usage},
+		"format, old":     {"graph", "a.avi", "old", flags{"format": "png"}, usage},
 		"cover 0":         {"cover", "a.avi", "x", flags{"index": "0"}, usage},
 		"cover 3":         {"cover", "a.avi", "x", flags{"index": "3"}, usage},
 		"program 0":       {"program", "a.avi", "x", flags{"program": "0"}, usage},
@@ -63,6 +69,7 @@ func TestRefusals(t *testing.T) {
 
 func TestToolRefusals(t *testing.T) {
 	empty := `case "$all" in *JSON*) ;; *) `
+	cutFile := `case "$all" in *JSON*) echo '{"media":{"track":[{"@type":"General","Format":"AVI","FileSize":"1","extra":{"IsTruncated":"Yes"}}]}}'; exit 0;; esac`
 	for name, tc := range map[string]struct {
 		verb, script string
 		want         contract.Verdict
@@ -71,6 +78,9 @@ func TestToolRefusals(t *testing.T) {
 		"gone":           {"report", `echo 'E: File not found: a' >&2; echo '{"media":null}'; exit 1`, refusal(contract.UsageInvalid)},
 		"locked":         {"trace", `echo 'E: File can not be opened: a' >&2; exit 1`, refusal(contract.UsageInvalid)},
 		"no graph":       {"graph", empty + `printf 'graph {\n message [shape=plaintext, x]\n}\n'; exit 0;; esac`, refusal(client.CodeNoContent)},
+		"other graph":    {"graph", empty + `printf 'graph {\n}\n'; exit 0;; esac`, failed},
+		"empty report":   {"report", empty + `exit 0;; esac`, failed},
+		"blank report":   {"report", empty + `echo; exit 0;; esac`, failed},
 		"no trace":       {"trace", empty + `echo; exit 0;; esac`, refusal(client.CodeNoContent)},
 		"no cover":       {"cover", empty + `echo; exit 0;; esac`, refusal(client.CodeNoContent)},
 		"unknown exit":   {"report", `echo odd >&2; exit 3`, failed},
@@ -81,6 +91,7 @@ func TestToolRefusals(t *testing.T) {
 		"cut report":     {"report", empty + `printf 'General\nFormat : A'; exit 0;; esac`, failed},
 		"cut trace":      {"trace", empty + `printf '000 Wave\n'; exit 0;; esac`, failed},
 		"no cover image": {"cover", empty + `echo eHh4; exit 0;; esac`, failed},
+		"cover cut file": {"cover", cutFile, refusal(client.CodeNoContent)},
 		"cut cover":      {"cover", empty + `echo iVBOR; exit 0;; esac`, failed},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -89,6 +100,9 @@ func TestToolRefusals(t *testing.T) {
 			input := writeFile(t, filepath.Join(dir, "a.avi"), "x")
 			old := writeFile(t, filepath.Join(dir, "x"), "old")
 			providertest.Refuses(t, Provider, newCall(t, tc.verb, flags{"force": "true"}, input, old), tc.want, dir)
+			if v, _ := run(t, newCall(t, tc.verb, flags{"force": "true", "dry-run": "true"}, input, old)); v != tc.want {
+				t.Errorf("dry run: %+v", v)
+			}
 		})
 	}
 }
@@ -111,6 +125,7 @@ func TestReadRefusals(t *testing.T) {
 		"template section":  {"template", "", "Chapter;x", nil, refusal(contract.UsageInvalid)},
 		"template file":     {"template", "", "Video;file:///etc/hostname", nil, refusal(contract.UsageInvalid)},
 		"empty template":    {"template", "", "\n", nil, refusal(contract.UsageInvalid)},
+		"template no text":  {"template", "", "General;\nVideo;\n", nil, refusal(contract.UsageInvalid)},
 		"binary template":   {"template", "", "Video;\xff", nil, refusal(contract.UsageInvalid)},
 		"long template":     {"template", "", "Video;" + strings.Repeat("x", 64<<10), nil, refusal(contract.UsageInvalid)},
 		"other parameters":  {"parameters", list + `echo Nope; exit 0;; esac`, "", nil, failed},
@@ -138,38 +153,15 @@ func TestMissingProgram(t *testing.T) {
 	input := writeFile(t, filepath.Join(dir, "a.avi"), "x")
 	template := writeFile(t, filepath.Join(dir, "t"), "Video;x")
 	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
+	writeFile(t, filepath.Join(dir, "old"), "old")
 	for _, verb := range []string{"report", "graph", "trace", "cover", "program"} {
-		providertest.Refuses(t, Provider, newCall(t, verb, flags{"program": "1"}, input, filepath.Join(dir, "x")), want, dir)
+		for _, output := range []string{"x", "old"} {
+			providertest.Refuses(t, Provider, newCall(t, verb, flags{"program": "1"}, input, filepath.Join(dir, output)), want, dir)
+		}
 	}
 	for verb, args := range map[string][]string{"inspect": {input}, "query": {input}, "template": {input, template}, "parameters": nil, "formats": nil} {
 		if v, _ := run(t, newCall(t, verb, flags{"section": "Video", "field": "Format"}, args...)); v != want {
 			t.Errorf("%s: %+v", verb, v)
-		}
-	}
-}
-
-// TestCompetingWriter lets another program take the output while mediainfo runs.
-func TestCompetingWriter(t *testing.T) {
-	input := writeFile(t, filepath.Join(t.TempDir(), "a.avi"), "x")
-	for _, tc := range []struct {
-		old   string
-		flags flags
-		want  contract.Verdict
-	}{
-		{"", nil, refusal(contract.ConfirmationRequired)},
-		{"", flags{"force": "true"}, contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}},
-		{"old", flags{"force": "true"}, contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}},
-	} {
-		dir := t.TempDir()
-		if tc.old != "" {
-			writeFile(t, dir+"/x", tc.old)
-		}
-		tool(t, `case "$all" in *JSON*) ;; *) echo other > '`+dir+`/new'; /bin/mv '`+dir+`/new' '`+dir+`/x';; esac`)
-		if v, _ := run(t, newCall(t, "report", tc.flags, input, dir+"/x")); v != tc.want {
-			t.Errorf("%q: %+v", tc.old, v)
-		}
-		if raw, _ := os.ReadFile(dir + "/x"); string(raw) != "other\n" || names(t, dir) != "x" {
-			t.Errorf("%q: the other writer lost its file: %q %s", tc.old, raw, names(t, dir))
 		}
 	}
 }

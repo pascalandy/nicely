@@ -26,9 +26,6 @@ const (
 // extractProgram gives the job that copies one program of an MPEG transport stream.
 // mediainfo exits 0 without a whole copy, so verify compares each packet of the streams with the input.
 func (c Client) extractProgram(ctx context.Context, call provider.Call, r Request, res *Result) (job, error) {
-	if r.Program < 1 || r.Program > 65535 {
-		return job{}, invalid("program", "invalid --program value")
-	}
 	if res.Format != "MPEG-TS" {
 		return job{}, &NoContentError{r.Input, r.Verb}
 	}

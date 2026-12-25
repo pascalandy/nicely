@@ -40,7 +40,11 @@ func write(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return failure(call, err)
 	}
-	data := fields{"output": r.Output, "blocked_references": res.BlockedReferences}
+	data := fields{
+		"output": r.Output, "blocked_references": res.BlockedReferences,
+		"truncated": res.Truncated, "conformance_errors": res.ConformanceErrors,
+	}
+	sayTruncated(call, res.Media)
 	switch r.Verb {
 	case "report", "graph", "trace":
 		data["format"] = r.Format

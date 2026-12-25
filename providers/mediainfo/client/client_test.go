@@ -25,10 +25,26 @@ func TestVerify(t *testing.T) {
 		"cut json":       {reportFormats["json"], "{\n\"creatingLibrary\":{}\n\n", errShape},
 		"other json":     {reportFormats["ebucore-plus"], "{\n\"creatingLibrary\":{}}\n\n", errShape},
 		"no text at all": {traceFormats["text"], "\n", errEmpty},
+		"no byte":        {traceFormats["text"], "", errShape},
+		"blank text":     {reportFormats["text"], "\n", errShape},
 	} {
 		if err := tc.format.verify(strings.NewReader(tc.text)); !errors.Is(err, tc.want) || tc.want == nil && err != nil {
 			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+func TestWhole(t *testing.T) {
+	for kind, image := range map[string]string{
+		"image/png": "\x89PNG\x00\x00\x00\x00IEND\xaeB`\x82", "image/jpeg": "\xff\xd8\xff\xff\xd9",
+		"image/gif": "GIF89a\x00;", "image/webp": "RIFF\x05\x00\x00\x00WEBPx",
+	} {
+		if !whole([]byte(image), kind) || whole([]byte(image[:len(image)-1]), kind) || whole(nil, kind) {
+			t.Error(kind)
+		}
+	}
+	if whole([]byte("BM"), "image/bmp") {
+		t.Error("a type without a known end")
 	}
 }
 

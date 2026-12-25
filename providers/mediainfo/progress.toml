@@ -10,10 +10,8 @@ flags = ["--Output=JSON"]
 class = "command"
 wave = 1
 command = "mediainfo inspect"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:24"
 
 [[jobs]]
 id = "report"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "mediainfo report"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:177"
 
 [[jobs]]
 id = "graph"
@@ -34,10 +30,8 @@ flags = ["--Output=Graph_Svg"]
 class = "command"
 wave = 1
 command = "mediainfo graph"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:674"
 
 [[jobs]]
 id = "trace"
@@ -46,10 +40,8 @@ flags = ["--Details=1"]
 class = "command"
 wave = 1
 command = "mediainfo trace"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:759"
 
 [[jobs]]
 id = "query"
@@ -58,10 +50,8 @@ flags = ["--Output=[xxx;]Text"]
 class = "command"
 wave = 1
 command = "mediainfo query"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:843"
 
 [[jobs]]
 id = "template"
@@ -70,10 +60,8 @@ flags = ["--Output=file://Text.txt"]
 class = "command"
 wave = 1
 command = "mediainfo template"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:921"
 
 [[jobs]]
 id = "cover"
@@ -82,10 +70,8 @@ flags = ["--Cover_Data=base64"]
 class = "command"
 wave = 1
 command = "mediainfo cover"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:950"
 
 [[jobs]]
 id = "program"
@@ -94,10 +80,8 @@ flags = ["--File_Duplicate=...", "--File_IsSeekable=0"]
 class = "command"
 wave = 1
 command = "mediainfo program"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:1039"
 
 [[jobs]]
 id = "parameters"
@@ -106,10 +90,8 @@ flags = ["--Info-Parameters"]
 class = "command"
 wave = 1
 command = "mediainfo parameters"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:1130"
 
 [[jobs]]
 id = "output-formats"
@@ -118,10 +100,8 @@ flags = ["--Info_OutputFormats"]
 class = "command"
 wave = 1
 command = "mediainfo formats"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "26.12"
-evidence = "providers/mediainfo/live.json:1158"
 
 [[jobs]]
 id = "show-help"

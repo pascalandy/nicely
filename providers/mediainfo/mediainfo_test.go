@@ -120,7 +120,7 @@ func TestReads(t *testing.T) {
 	tool(t, "")
 	dir := t.TempDir()
 	input := writeFile(t, filepath.Join(dir, "a.avi"), "x")
-	template := writeFile(t, filepath.Join(dir, "t"), "Video;%Format%\\n\r\n\nPage_End;100%\n")
+	template := writeFile(t, filepath.Join(dir, "t"), "\ufeffGeneral;\nVideo;%Format%\\n see http://a.b\r\n\nPage_End;100%\n")
 	for _, tc := range []struct {
 		verb  string
 		flags flags
@@ -219,6 +219,17 @@ func TestOutputs(t *testing.T) {
 		}
 		if !strings.HasPrefix(string(raw), tc.start) || !strings.HasPrefix(stdout.String(), `Wrote "`+output) {
 			t.Errorf("%s %s: %q %q", tc.verb, tc.format, raw, stdout.String())
+		}
+	}
+}
+
+func TestMissingTemplate(t *testing.T) {
+	tool(t, "")
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(dir, "a.avi"), "x")
+	for _, path := range []string{dir + "/none", dir} {
+		if v, _ := run(t, newCall(t, "template", nil, input, path)); v != refusal(contract.UsageInvalid) {
+			t.Errorf("%s: %+v", path, v)
 		}
 	}
 }

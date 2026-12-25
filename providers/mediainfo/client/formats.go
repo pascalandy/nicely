@@ -79,7 +79,8 @@ func (f format) verify(r io.Reader) error {
 	if _, err := io.Copy(io.Discard, r); err != nil {
 		return err
 	}
-	if strings.TrimSpace(string(ends.first)) == "" {
+	// A trace of a file without any block, such as a subtitle, is one empty line.
+	if f.start == traceFormats["text"].start && string(ends.first) == "\n" {
 		return errEmpty
 	}
 	if !bytes.HasPrefix(ends.first, []byte(f.start)) || !bytes.HasSuffix(ends.last, []byte(f.end)) {

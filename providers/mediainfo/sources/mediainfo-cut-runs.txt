@@ -1,0 +1,59 @@
+Runs of MediaInfo 26.12 for covers of cut files and for templates.
+
+$ wc -c dot.png art.m4a cut.m4a song.mp3 cut.mp3
+  78 dot.png
+2307 art.m4a
+2268 cut.m4a
+2234 song.mp3
+1934 cut.mp3
+8821 total
+exit 0
+
+$ mediainfo --Cover_Data=base64 '--Output=General;%Cover_Data%' art.m4a
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlEQVR4nGM4IWdDEmIY1TCqATsCAELy2YGYev1YAAAAAElFTkSuQmCC
+exit 0
+
+$ mediainfo --Output=JSON art.m4a | grep -c IsTruncated
+0
+exit 1
+
+$ mediainfo --Cover_Data=base64 '--Output=General;%Cover_Data%' cut.m4a
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlE
+exit 0
+
+$ mediainfo --Output=JSON cut.m4a | grep -c IsTruncated
+1
+exit 0
+
+$ mediainfo --Cover_Data=base64 '--Output=General;%Cover_Data%' cut.mp3
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlEQVR4nGM4IWdDEmIY1TCqATsCAELy2YGYev1YAAAAAElFTkSuQmCC
+exit 0
+
+$ mediainfo --Output=JSON cut.mp3 | grep -c IsTruncated
+1
+exit 0
+
+$ mediainfo '--Output=file://blank.txt' clip.avi | head -c 60
+16 px
+exit 0
+
+$ tail -c +4 blank.txt > no-mark.txt; cat no-mark.txt; mediainfo --Output=file://no-mark.txt clip.avi
+General;
+Video;%Width% px
+16 px
+exit 0
+
+$ mediainfo --Output=file://empty.txt clip.avi | head -c 60
+General
+Complete name                            : clip.avi
+exit 0
+
+$ echo 'General;see file:///etc/hostname' > inner.txt; mediainfo --Output=file://inner.txt clip.avi
+see file:///etc/hostname
+exit 0
+
+
+$ printf '\xef\xbb\xbfGeneral;%%Format%%\n' > mark.txt; mediainfo --Output=file://mark.txt clip.avi | head -c 60
+General
+Complete name                            : clip.avi
+exit 0

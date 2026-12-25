@@ -92,12 +92,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["section", "stream_count", "value_count", "streams"]
+required = ["section", "stream_count", "value_count", "streams", "truncated", "conformance_errors"]
 
 [commands.result.schema.properties]
 section = { type = "string" }
 stream_count = { type = "integer", minimum = 0 }
 value_count = { type = "integer", minimum = 0 }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 streams = { type = "array", items = { type = "object" } }
 
 [[commands]]
@@ -116,11 +118,13 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "truncated", "conformance_errors"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
 bytes = { type = "integer", minimum = 0 }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 
 [[commands]]
 path = "mediainfo report"
@@ -145,22 +149,26 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "format"]
+required = ["output", "bytes_written", "truncated", "conformance_errors", "blocked_references", "format"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "format", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "truncated", "conformance_errors", "blocked_references", "format", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
@@ -191,10 +199,12 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "format", "node_count"]
+required = ["output", "bytes_written", "truncated", "conformance_errors", "blocked_references", "format", "node_count"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
@@ -202,12 +212,14 @@ node_count = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "format", "node_count", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "truncated", "conformance_errors", "blocked_references", "format", "node_count", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
 node_count = { type = "integer", minimum = 1 }
@@ -239,22 +251,26 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "format"]
+required = ["output", "bytes_written", "truncated", "conformance_errors", "blocked_references", "format"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "format", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "truncated", "conformance_errors", "blocked_references", "format", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
@@ -285,10 +301,12 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "index", "cover_count", "media_type"]
+required = ["output", "bytes_written", "truncated", "conformance_errors", "blocked_references", "index", "cover_count", "media_type"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 index = { type = "integer", minimum = 1 }
@@ -297,12 +315,14 @@ media_type = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "index", "cover_count", "media_type", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "truncated", "conformance_errors", "blocked_references", "index", "cover_count", "media_type", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 blocked_references = { type = "integer", minimum = 0 }
 index = { type = "integer", minimum = 1 }
 cover_count = { type = "integer", minimum = 1 }
@@ -335,10 +355,12 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "program", "packets", "skipped_packets"]
+required = ["output", "bytes_written", "truncated", "conformance_errors", "blocked_references", "program", "packets", "skipped_packets"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 program = { type = "integer", minimum = 1 }
@@ -347,12 +369,14 @@ skipped_packets = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "program", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "truncated", "conformance_errors", "blocked_references", "program", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 output = { type = "string" }
+truncated = { type = "boolean" }
+conformance_errors = { type = "integer", minimum = 0 }
 blocked_references = { type = "integer", minimum = 0 }
 program = { type = "integer", minimum = 1 }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
