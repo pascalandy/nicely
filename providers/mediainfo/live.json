@@ -681,7 +681,7 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 37147
+              "node_count": 3
             },
             "Files": {
               "out.svg": {
@@ -704,6 +704,7 @@
           ],
           "Expected": {
             "Fields": {
+              "node_count": 3,
               "bytes_written": 1792
             },
             "Files": {

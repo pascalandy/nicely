@@ -112,3 +112,7 @@ result = "the packets of the stream equal the last ones of the input. The packet
 [[experiments]]
 command = "mediainfo --Output=file://t4.txt clip.avi, where t4.txt holds General;file:///etc/hostname"
 result = "exit 0. The output is the content of /etc/hostname, so the provider refuses a template that names a file"
+
+[[experiments]]
+command = "mediainfo --Output=Graph_Svg adm.wav, with and without /etc/fonts"
+result = "37147 and 74543 bytes. The drawing holds the letters of a font of the machine, so its size tells nothing"

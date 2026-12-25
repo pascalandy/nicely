@@ -8,6 +8,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -31,6 +32,8 @@ type Result struct {
 	// Covers counts the cover images of the file.
 	Covers    int
 	CoverType string
+	// Nodes counts the objects of a graph.
+	Nodes int
 	// Packets counts the packets of the program. Skipped counts those before its first table.
 	Packets, Skipped int64
 }
@@ -95,6 +98,9 @@ func (r Request) target() (platform.FileOutput, Result, error) {
 	return out, Result{Replaces: err == nil}, nil
 }
 
+// graphNode finds the first line of each object in the text form of a graph.
+var graphNode = regexp.MustCompile(`(?m)^\s+\w+ \[$`)
+
 func (c Client) job(ctx context.Context, call provider.Call, r Request, options []string, res *Result) (job, error) {
 	switch r.Verb {
 	case "report":
@@ -107,7 +113,8 @@ func (c Client) job(ctx context.Context, call provider.Call, r Request, options 
 		if err != nil {
 			return job{}, err
 		}
-		if bytes.Contains(dot, []byte("message [shape=plaintext")) {
+		res.Nodes = len(graphNode.FindAll(dot, -1))
+		if res.Nodes == 0 && bytes.Contains(dot, []byte("message [shape=plaintext")) {
 			return job{}, &NoContentError{r.Input, r.Verb}
 		}
 		return c.document(ctx, call, r, graphFormats[r.Format], nil)

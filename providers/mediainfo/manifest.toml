@@ -191,17 +191,18 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "blocked_references", "format"]
+required = ["output", "bytes_written", "blocked_references", "format", "node_count"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
 bytes_written = { type = "integer", minimum = 1 }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
+node_count = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "output", "blocked_references", "format", "pending_checks"]
+required = ["dry_run", "overwrite", "output", "blocked_references", "format", "node_count", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -209,6 +210,7 @@ overwrite = { type = "boolean" }
 output = { type = "string" }
 blocked_references = { type = "integer", minimum = 0 }
 format = { type = "string" }
+node_count = { type = "integer", minimum = 1 }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
 [commands.result.dry_run_schema."$defs".check]

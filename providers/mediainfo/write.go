@@ -44,6 +44,9 @@ func write(ctx context.Context, call provider.Call) contract.Outcome {
 	switch r.Verb {
 	case "report", "graph", "trace":
 		data["format"] = r.Format
+		if r.Verb == "graph" {
+			data["node_count"] = res.Nodes
+		}
 	case "cover":
 		data["index"], data["cover_count"], data["media_type"] = r.Index, res.Covers, res.CoverType
 	case "program":

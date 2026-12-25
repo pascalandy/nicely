@@ -24,7 +24,7 @@ xml='<?xml version="1.0" encoding="UTF-8"?>'
 case "$all" in
 --Info-Parameters) for k in General Video Audio Text Other Image Menu; do printf '%s \nFormat \nWidth/String \nCodec     : Deprecated\n \n' $k; done;;
 --Info_OutputFormats) printf 'Text   : Text text/plain\nEBUCore+ : EBUCore+ 2.0 application/ld+json\n'; exit 1;;
-*Graph_Dot*) printf 'graph {\n    subgraph a {}\n}\n';;
+*Graph_Dot*) printf 'graph {\n    a [\n    ]\n    b [\n    ]\n}\n';;
 *Graph_Svg*) printf '%s\n<svg><g/></svg>\n\n' "$xml";;
 *--Details=1*XML*) printf '%s\n<MediaTrace><creatingLibrary/><media><block/></media></MediaTrace>\n\n' "$xml";;
 *--Details=1*) printf '000 Wave (4 bytes)\n\n';;
@@ -213,6 +213,9 @@ func TestOutputs(t *testing.T) {
 		info, err := os.Stat(output)
 		if err != nil || info.Mode().Perm() != 0o600 || names(t, dir) != "x" || data["bytes_written"] != int64(len(raw)) {
 			t.Errorf("%s %s: %v %v %v", tc.verb, tc.format, data, info, err)
+		}
+		if tc.verb == "graph" && data["node_count"] != 2 {
+			t.Errorf("graph %s: %v", tc.format, data)
 		}
 		if !strings.HasPrefix(string(raw), tc.start) || !strings.HasPrefix(stdout.String(), `Wrote "`+output) {
 			t.Errorf("%s %s: %q %q", tc.verb, tc.format, raw, stdout.String())
