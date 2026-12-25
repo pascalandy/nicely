@@ -31,7 +31,8 @@ var planLine = regexp.MustCompile("^((?:[|] {2}| {3})*)(?:[|]--|`--)(.+)$")
 
 // Explain reads the tree that sqlite3 draws for EXPLAIN QUERY PLAN.
 func (c Client) Explain(ctx context.Context, call provider.Call, db, sql string) (Plan, error) {
-	if err := statement(sql); err != nil {
+	sql, err := oneStatement(sql)
+	if err != nil {
 		return Plan{}, err
 	}
 	if err := checkFile(db); err != nil {
@@ -62,7 +63,8 @@ func (c Client) Explain(ctx context.Context, call provider.Call, db, sql string)
 
 // Advise asks .expert for indexes. It works on the schema, and changes nothing.
 func (c Client) Advise(ctx context.Context, call provider.Call, db, sql string) (Advice, error) {
-	if err := statement(sql); err != nil {
+	sql, err := oneStatement(sql)
+	if err != nil {
 		return Advice{}, err
 	}
 	if err := checkFile(db); err != nil {

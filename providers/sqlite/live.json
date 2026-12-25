@@ -239,6 +239,77 @@
             "Exit": 2,
             "Code": "SQLITE_DATABASE_INVALID"
           }
+        },
+        {
+          "Job": "query",
+          "ID": "query-nul-collate",
+          "Args": [
+            "query",
+            "nul.db",
+            "SELECT v COLLATE NOCASE FROM s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-nul-case",
+          "Args": [
+            "query",
+            "nul.db",
+            "SELECT 'ok' AS a, v AS A FROM s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-nul-leading",
+          "Args": [
+            "query",
+            "nul.db",
+            "; SELECT v FROM s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-empty-first",
+          "Args": [
+            "query",
+            "nul.db",
+            "SELECT 1 WHERE 0; SELECT 2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-text",
+          "Args": [
+            "query",
+            "sample.db",
+            "SELECT title FROM book ORDER BY id DESC; -- all",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "row_count": 3
+            }
+          }
         }
       ]
     },
@@ -517,6 +588,26 @@
               }
             }
           }
+        },
+        {
+          "Job": "export",
+          "ID": "export-nul-collate",
+          "Args": [
+            "export",
+            "nul.db",
+            "SELECT v COLLATE NOCASE FROM s",
+            "o.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.csv": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     },
@@ -699,7 +790,7 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "SQLITE_DATABASE_INVALID",
+            "Code": "SQLITE_SQL_UNSAFE",
             "Files": {
               "sample.db": {
                 "Exists": true,
@@ -722,7 +813,7 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "SQLITE_DATABASE_INVALID",
+            "Code": "SQLITE_SQL_UNSAFE",
             "Files": {
               "sample.db": {
                 "Exists": true,
@@ -798,6 +889,51 @@
               "index.db": {
                 "Exists": true,
                 "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "execute",
+          "ID": "execute-broken",
+          "Args": [
+            "execute",
+            "index.db",
+            "--sql",
+            "SELECT 1",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SQLITE_DATABASE_INVALID",
+            "Files": {
+              "index.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "execute",
+          "ID": "execute-broken-dry-run",
+          "Args": [
+            "execute",
+            "index.db",
+            "--sql",
+            "SELECT 1",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SQLITE_DATABASE_INVALID",
+            "Files": {
+              "index.db": {
+                "Exists": true,
+                "Same": true
               }
             }
           }

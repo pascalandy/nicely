@@ -1,8 +1,10 @@
 package sqlite
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -31,25 +33,41 @@ func TestEmptyDatabase(t *testing.T) {
 	}
 }
 
-// TestCutText gives a text column, whose second read finds a NUL character. A statement that has no second read passes.
+// TestCutText stores the rows of a text column, and finds a NUL character there. The answer holds the stored rows, not the first ones.
 func TestCutText(t *testing.T) {
-	const row = `*"SELECT a FROM t") echo '[{"a":"x"}]'; exit 0;; `
+	const first = `*'"SELECT a FROM t"'*) ;; *"SELECT a FROM t"*) case "$all" in *'CREATE '*) ;; *) echo '[{"a":"x"}]'; exit 0;; esac;; `
 	for script, want := range map[string]contract.Verdict{
-		`echo '[{"n":1}]'; exit 0`: refusal(contract.UsageInvalid),
-		`echo '[{"n":0}]'; exit 0`: {},
-		`echo 'Parse error in 5th command line argument: near "PRAGMA": syntax error' >&2; exit 1`: {},
+		`echo '[{"n":1}]'; echo ncly-value:-1; exit 0`:                                                             refusal(contract.UsageInvalid),
+		`printf '[{"n":0}]\n[{"a":"y"}]\n'; case "$all" in *'TEMP TABLE'*) ;; *) echo ncly-value:1;; esac; exit 0`: {},
 		`echo odd >&2; exit 1`: broken(contract.Runtime),
 	} {
 		for _, path := range []string{"query", "export"} {
-			tool(t, `case "$all" in *'AS BLOB'*) `+script+`;; *.mode*) ;; `+row+`esac`)
+			tool(t, `case "$all" in *'CREATE '*'ncly-rows'*) `+script+`;; `+first+`esac`)
 			dir := folder(t)
 			call := find(t, path).call(t, dir)
 			if want.Lead != "" {
 				refuses(t, call, want, dir)
-			} else if v, _ := run(t, call); v != want {
-				t.Errorf("%s: %+v", path, v)
+				continue
+			}
+			v, data := run(t, call)
+			if raw, _ := json.Marshal(data); v != want || path == "query" && !strings.Contains(string(raw), `[{"a":"y"}]`) {
+				t.Errorf("%s: %+v %s", path, v, raw)
 			}
 		}
+	}
+}
+
+func TestScriptGuard(t *testing.T) {
+	tool(t, "")
+	for _, path := range []string{"execute", "changeset"} {
+		dir := folder(t)
+		if err := os.WriteFile("s.sql", []byte("SELECT 1;\n.dbconfig defensive off\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		call := find(t, path).call(t, dir)
+		delete(call.Flags, "sql")
+		call.Flags["script"] = dir + "/s.sql"
+		refuses(t, call, refusal(client.CodeSQLUnsafe), dir)
 	}
 }
 

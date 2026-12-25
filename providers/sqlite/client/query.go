@@ -41,15 +41,6 @@ func Params(pairs []string) ([]Param, error) {
 	return params, nil
 }
 
-// statement refuses a dot-command and an empty text, which are no SQL.
-func statement(sql string) error {
-	trimmed := strings.TrimSpace(sql)
-	if trimmed == "" || trimmed[0] == '.' || strings.ContainsRune(sql, 0) {
-		return invalid("sql", "the text is not one SQL statement")
-	}
-	return nil
-}
-
 // bound gives the steps that bind each parameter, then the SQL. A JSON number binds as a number, and the rest as text.
 func bound(sql string, params []Param, before ...step) []step {
 	steps := before
@@ -65,25 +56,49 @@ func bound(sql string, params []Param, before ...step) []step {
 
 // Query reads the rows of one statement. The database opens read-only, in safe mode.
 func (c Client) Query(ctx context.Context, call provider.Call, db, sql string, params []Param) (Rows, error) {
-	if err := statement(sql); err != nil {
+	sql, err := oneStatement(sql)
+	if err != nil {
 		return Rows{}, err
 	}
 	if err := checkFile(db); err != nil {
 		return Rows{}, err
 	}
-	out, err := c.run(ctx, call, session{db: local(db), input: db, json: true, steps: bound(sql, params)})
+	s := session{db: local(db), input: db, json: true, steps: bound(sql, params)}
+	out, err := c.run(ctx, call, s)
 	if err != nil {
 		return Rows{}, err
 	}
-	res, texts := Rows{Columns: []string{}, Rows: []map[string]any{}}, textColumns{}
+	res, texts, err := readRows(out)
+	if err != nil || !texts || !selects(sql) {
+		return res, err
+	}
+	s.steps = append(bound(store("TEMP TABLE", sql, len(res.Columns)), params), own(cutRows(len(res.Columns))), own(stored(res.Columns)))
+	if out, err = c.run(ctx, call, s); err != nil {
+		return Rows{}, err
+	}
+	count, out, _ := strings.Cut(out, "\n")
+	if count != `[{"n":0}]` {
+		return Rows{}, cutText()
+	}
+	again, _, err := readRows(out)
+	again.Columns = res.Columns
+	return again, err
+}
+
+// readRows reads one JSON result, and reports whether a value is a text or a BLOB.
+func readRows(out string) (res Rows, texts bool, err error) {
+	res = Rows{Columns: []string{}, Rows: []map[string]any{}}
 	res.Count, err = decode(strings.NewReader(out), func(columns []string, row map[string]any) {
 		res.Columns, res.Rows = columns, append(res.Rows, row)
-		texts.add(columns, row)
+		for _, value := range row {
+			_, text := value.(string)
+			texts = texts || text
+		}
 	})
 	if err != nil {
-		return Rows{}, err
+		return Rows{}, false, err
 	}
-	return res, c.checkCut(ctx, call, local(db), db, sql, params, texts)
+	return res, texts, nil
 }
 
 // decode reads one JSON array of flat objects, and counts them. A second array means a second statement.
@@ -168,10 +183,11 @@ type Exported struct {
 	NoHeader bool   `json:"no_header"`
 }
 
-// Export writes the rows of one statement. A first JSON pass proves that the text gives one result set, and counts it.
+// Export writes the rows of one statement. A first JSON pass proves that the text gives one result set, and names its columns.
 func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Exported, error) {
 	res := Exported{Format: e.Format, NoHeader: e.NoHeader}
-	if err := statement(e.SQL); err != nil {
+	sql, err := oneStatement(e.SQL)
+	if err != nil {
 		return res, err
 	}
 	if e.NoHeader && e.Format != "csv" && e.Format != "tabs" {
@@ -180,23 +196,25 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 	if err := checkFile(e.DB); err != nil {
 		return res, err
 	}
-	var err error
 	res.Written, err = c.publish(e.Target, []string{e.DB}, func(dir, file string) error {
-		// Both passes read one copy, so another writer cannot change the rows between them.
+		// Every pass reads one copy, so another writer cannot change the rows between them.
 		copied, rows := filepath.Join(dir, "copy.db"), filepath.Join(dir, "rows")
 		if err := c.snapshot(ctx, call, e.DB, copied); err != nil {
 			return ownFailure(err)
 		}
-		if _, err := c.run(ctx, call, session{db: copied, input: e.DB, json: true, stage: rows, steps: bound(e.SQL, e.Params)}); err != nil {
+		if _, err := c.run(ctx, call, session{db: copied, input: e.DB, json: true, stage: rows, steps: bound(sql, e.Params)}); err != nil {
 			return err
 		}
-		texts := textColumns{}
-		count, err := countRows(rows, texts.add)
+		var columns []string
+		count, err := countRows(rows, func(names []string, _ map[string]any) { columns = names })
 		if err != nil {
 			return err
 		}
-		if err := c.checkCut(ctx, call, copied, e.DB, e.SQL, e.Params, texts); err != nil {
-			return err
+		if count > 0 && selects(sql) {
+			if count, err = c.storeRows(ctx, call, copied, e, sql, len(columns)); err != nil {
+				return err
+			}
+			sql, e.Params = stored(columns), nil
 		}
 		if res.Count = count; count == 0 {
 			return fail(CodeNoResult, "no_result", e.Output)
@@ -209,11 +227,26 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 		if e.Format == "json" {
 			mode = own(".mode json --limits off")
 		}
-		_, err = c.run(ctx, call, session{db: copied, input: e.DB, stage: file, steps: bound(e.SQL, e.Params, mode)})
+		_, err = c.run(ctx, call, session{db: copied, input: e.DB, stage: file, steps: bound(sql, e.Params, mode)})
 		if err != nil {
 			return err
 		}
 		return checkExport(file, e, count)
 	})
 	return res, err
+}
+
+// storeRows saves the rows in the private copy, and counts them.
+func (c Client) storeRows(ctx context.Context, call provider.Call, copied string, e Export, sql string, columns int) (int, error) {
+	steps := bound(store("TABLE", sql, columns), e.Params)
+	result := "CASE WHEN (" + cutRows(columns) + ") > 0 THEN -1 ELSE (SELECT count(*) FROM " + rowTable + ") END"
+	out, err := c.run(ctx, call, session{db: copied, input: e.DB, write: true, steps: valued(steps, result)})
+	if err != nil {
+		return 0, err
+	}
+	count, err := value(out)
+	if err == nil && count < 0 {
+		err = cutText()
+	}
+	return int(count), err
 }

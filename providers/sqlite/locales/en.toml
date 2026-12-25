@@ -318,7 +318,7 @@ other = "The SQL reaches outside the database: {{.Detail}}."
 
 ["sqlite.hint.sql_unsafe"]
 description = "Hint of the error sql unsafe"
-other = "Remove the ATTACH, the file function, or the dot-command."
+other = "Remove the ATTACH, the file function, the dot-command, or the # line."
 
 ["sqlite.error.sql_writes"]
 description = "Message of the error sql writes"

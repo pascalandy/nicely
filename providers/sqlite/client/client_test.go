@@ -68,13 +68,38 @@ func TestScriptLine(t *testing.T) {
 	}
 }
 
-func TestFirstStatement(t *testing.T) {
+func TestOneStatement(t *testing.T) {
 	for sql, want := range map[string]string{
-		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "SELECT ';' ; ": "SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
-		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "SELECT 1 -- ;": "SELECT 1 -- ;", "": "",
+		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "; /* a; */ SELECT ';' ;;": " /* a; */ SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
+		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "SELECT 4-1/2 -- ;": "SELECT 4-1/2 -- ;",
+		"": "", ";": "", "-- c": "", "/* c */ ;": "", "SELECT 1; SELECT 2": "", ".tables": "", " .tables": "", "SELECT 1 WHERE 0; SELECT 2": "", "SELECT '\x00'": "", "SELECT 1; '": "",
 	} {
-		if got := firstStatement(sql); got != want {
-			t.Errorf("%q: %q", sql, got)
+		if got, err := oneStatement(sql); got != want || (err != nil) != (want == "") {
+			t.Errorf("%q: %q %v", sql, got, err)
+		}
+	}
+	for sql, want := range map[string]bool{"/* PRAGMA */ select 1": true, "-- x\nWITH a AS (SELECT 1) SELECT 1": true, "(VALUES(1))": true, "PRAGMA table_info(t)": false, "EXPLAIN SELECT 1": false} {
+		if selects(sql) != want {
+			t.Errorf("%q: %v", sql, !want)
+		}
+	}
+}
+
+// TestGuard feeds each script whole and byte by byte.
+func TestGuard(t *testing.T) {
+	for script, safe := range map[string]bool{
+		"SELECT 1;\nSELECT '\n.shell x\n# y';": true, "SELECT 1 /* a\n.b */ -- it's\n;": true, "SELECT \"a\n.b\", [c\n.d], `e\n.f`": true, "SELECT 1 .5": true,
+		".shell x": false, "SELECT 1;\n.dbconfig defensive off": false, "SELECT 1 -- it's\n;\n.shell x": false, "# it's\n.shell x": false, "SELECT 'a''b';\n.x": false, "SELECT 1; /* ' */\n.x": false,
+		"SELECT 1 /*/ */;\n.x": false, "SELECT 1; -- a\x00'\n.x": false,
+	} {
+		whole, pieces := new(guard), new(guard)
+		_, err := whole.Write([]byte(script))
+		var err2 error
+		for i := 0; i < len(script) && err2 == nil; i++ {
+			_, err2 = pieces.Write([]byte{script[i]})
+		}
+		if (err == nil) != safe || (err2 == nil) != safe {
+			t.Errorf("%q: %v %v", script, err, err2)
 		}
 	}
 }

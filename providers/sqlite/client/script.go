@@ -6,14 +6,14 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"strings"
 )
 
 // The first line of each private script. A dot-command that ends turns safe mode on again for the rest.
 const (
 	// rebuild loads a dump into a new database. A dump of a virtual table writes sqlite_schema, which the defensive mode refuses.
 	rebuild = ".dbconfig defensive off\n"
-	// guarded runs the script of the caller on a database with content. sqlite3 has this mode by default.
+	// guarded runs the script of the caller on a database with content. sqlite3 has this mode by default, and it keeps SQL from
+	// damaging the file. The script holds no dot-command, so nothing turns the mode off.
 	guarded      = ".dbconfig defensive on\n"
 	scriptOffset = 1
 )
@@ -25,7 +25,13 @@ func saveScript(dir string, r io.Reader, head string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	_, err = io.Copy(f, io.MultiReader(strings.NewReader(head), r))
+	to := io.Writer(f)
+	if head == guarded {
+		to = io.MultiWriter(new(guard), f)
+	}
+	if _, err = f.WriteString(head); err == nil {
+		_, err = io.Copy(to, r)
+	}
 	return path, errors.Join(err, f.Close())
 }
 

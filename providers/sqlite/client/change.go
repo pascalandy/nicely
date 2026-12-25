@@ -72,7 +72,7 @@ func (c Client) change(ctx context.Context, call provider.Call, r Change, dir st
 		if file != rehearsal {
 			continue
 		}
-		// A script can turn the defensive mode off and edit the schema, so the result counts and not the SQL.
+		// SQL alone cannot damage a file in the defensive mode. This finds a database that is damaged already.
 		err = c.integrity(ctx, call, rehearsal, r.DB)
 		if errors.As(ownFailure(err), &refused) && refused.Code == CodeDatabaseInvalid {
 			return res, fail(CodeDatabaseInvalid, "change_damages", r.DB)

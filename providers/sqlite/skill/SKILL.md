@@ -22,6 +22,7 @@ The provider needs `sqlite3` 3.54.1 or later, and no account. On macOS, `brew in
 
 - `execute` and `restore` change the database in place, and need `--force`. Run `backup` first, because neither has an undo
 - Each change runs on a private copy first. A failure there, or a damaged copy, leaves the database unchanged
+- A script of `execute` or `changeset` holds SQL only. Every dot-command and every line that starts with `#` is refused
 - `execute` cannot edit `sqlite_schema`, as in plain `sqlite3`
 - `execute` wraps the SQL in one transaction. For `VACUUM`, pass `--sql VACUUM --no-transaction` alone. Also pass `--no-transaction` for a script with its own `BEGIN`
 - `import` adds rows, also when you repeat it. It creates a missing database or table, and takes the column names from the first line
