@@ -193,3 +193,10 @@ svg --no-keep-image-data: 96120
 -f pdf1.4 --page-width 5cm --page-height 3cm -w 1in: MediaBox [ 0 0 141.732283 85.03937 ] 
 -f ps --page-width 5cm --page-height 3cm -w 1in: DocumentMedia: 50x30mm 142 85 0 () () 
 -f svg --page-width 5cm --page-height 3cm -w 1in: width="1.968504in" height="1.181102in" 
+
+== A linked file loads from the folder of the SVG file, not from a folder above it
+ok.svg links red.png beside it. sub/up.svg links ../red.png.
+$ RSVG_LOG=1 rsvg-convert ok.svg -o x.png
+no loss
+$ RSVG_LOG=1 rsvg-convert sub/up.svg -o x.png
+could not load image "../red.png": invalid URL

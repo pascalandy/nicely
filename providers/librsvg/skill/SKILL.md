@@ -14,6 +14,6 @@ librsvg is free and local. It needs no account or key. Version 2.63.4 or newer i
 - An image or stylesheet that the drawing links loads only from the folder of the SVG file or below it. A missing one gives `LIBRSVG_RESOURCE_MISSING`. rsvg-convert alone would drop it and report success
 - `broken_references` and `ignored_rules` count smaller losses that do not stop the command. When one is not 0, look at the result before you use it
 - With `visible_pixels` at 0, the image is fully transparent. The drawing is empty, or it lies outside the page
-- An SVG file never runs a script here, and nothing loads from the network
+- Nothing loads from the network. A drawing that links a web image needs a local copy of it
 - `width` and `height` describe the first page. PDF and PostScript use points, and PNG uses pixels. For EPS they give the box around the drawing, in whole points
 - An existing output needs `--force`, so run `--dry-run` first. It makes and checks the whole file, but saves nothing

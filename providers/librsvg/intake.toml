@@ -44,6 +44,13 @@ read = "the calls on miss.svg, and the calls with RSVG_LOG=1"
 
 [[facts]]
 kind = "sourced"
+statement = "Linked files load from the folder of the SVG file. A file in a folder above it and a web address do not load."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the calls on refs.svg, ok.svg, and sub/up.svg"
+
+[[facts]]
+kind = "sourced"
 statement = "Errors: a refused option exits 1 or 2, a refused file exits 1, and stderr names the cause. The color currentColor makes the program panic with exit 101."
 source = "sources/rsvg-convert-experiments.txt"
 revision = "2.63.4"
