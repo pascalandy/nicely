@@ -51,7 +51,7 @@ read = "the three digests of nul.bin"
 
 [[facts]]
 kind = "sourced"
-statement = "EPS colors and the SVG opacity are a channel divided by 255 in 32 bits, so 50, 83, and b6 end in another digit than a 64-bit division. The largest symbol with a margin of 100 draws at most 456022 bytes, or 539092 bytes as JSON, so show takes a margin up to 100."
+statement = "EPS colors and the SVG opacity are a channel divided by 255 in 32 bits, so 50, 83, and b6 end in another digit than a 64-bit division. With a margin of 100, the longest style drew 456022 bytes for a symbol of the largest version, or 539092 bytes as JSON. That is near half of the output limit, so show takes a margin up to 100."
 source = "sources/qrencode-limits.txt"
 revision = "qrencode 4.1.1"
 read = "the setrgbcolor and fill-opacity lines, and the size of each style"
