@@ -1,0 +1,107 @@
+$ pdftotext -f 3 sample.pdf -
+stderr: Command Line Error: Wrong page range given: the first page (3) can not be after the last page (2).
+exit 99
+
+$ pdftotext -f 2 -l 9 sample.pdf -
+Second page link$
+$
+^Lexit 0
+
+$ pdftotext -f 2 -l 1 sample.pdf -
+stderr: Command Line Error: Wrong page range given: the first page (2) can not be after the last page (1).
+exit 99
+
+$ pdftotext -f 0 sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext sample.pdf /nonexistent/x
+stderr: I/O Error: Couldn't open text file '/nonexistent/x'
+exit 2
+
+$ pdftotext sample.pdf /dev/full
+exit 0
+
+$ pdftotext -bogus sample.pdf -
+stderr: pdftotext version 26.11.0
+stderr: Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+stderr: Copyright 1996-2011, 2022 Glyph & Cog, LLC
+stderr: Usage: pdftotext [options] <PDF-file> [<text-file>]
+stderr:   -f <int>                : first page to convert
+stderr:   -l <int>                : last page to convert
+stderr:   -r <fp>                 : resolution, in DPI (default is 72)
+stderr:   -x <int>                : x-coordinate of the crop area top left corner
+stderr:   -y <int>                : y-coordinate of the crop area top left corner
+stderr:   -W <int>                : width of crop area in pixels (default is 0)
+stderr:   -H <int>                : height of crop area in pixels (default is 0)
+stderr:   -layout                 : maintain original physical layout
+stderr:   -fixed <fp>             : assume fixed-pitch (or tabular) text
+stderr:   -raw                    : keep strings in content stream order
+stderr:   -remove-hyphens <string>: end-of-line hyphen handling: none, soft, or all (default: all)
+stderr:   -nodiag                 : discard diagonal text
+stderr:   -htmlmeta               : generate a simple HTML file, including the meta information
+stderr:   -tsv                    : generate a simple TSV file, including the meta information for bounding boxes
+stderr:   -enc <string>           : output text encoding name
+stderr:   -listenc                : list available encodings
+stderr:   -eol <string>           : output end-of-line convention (unix, dos, or mac)
+stderr:   -nopgbrk                : don't insert page breaks between pages
+stderr:   -urls                   : print the URL of each link next to its link text
+stderr:   -bbox                   : output bounding box for each word and page size to html. Sets -htmlmeta
+stderr:   -bbox-layout            : like -bbox but with extra layout bounding box data.  Sets -htmlmeta
+stderr:   -cropbox                : use the crop box rather than media box
+stderr:   -colspacing <fp>        : how much spacing we allow after a word before considering adjacent text to be a new column, as a fraction of the font size (default is 0.7, old releases had a 0.3 default)
+stderr:   -opw <string>           : owner password (for encrypted files)
+stderr:   -upw <string>           : user password (for encrypted files)
+stderr:   -q                      : don't print any messages or errors
+stderr:   -v                      : print copyright and version info
+stderr:   -h                      : print usage information
+stderr:   -help                   : print usage information
+stderr:   --help                  : print usage information
+stderr:   -?                      : print usage information
+exit 99
+
+$ pdftotext -- sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -layout -raw sample.pdf -
+Right one$
+Right two$
+Quarterly report$
+Left infor-$
+mation cafM-CM-)$
+D$
+R$
+A F T^LSecond page link^Lexit 0

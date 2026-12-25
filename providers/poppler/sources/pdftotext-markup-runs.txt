@@ -1,0 +1,124 @@
+$ pdftotext -htmlmeta escape.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>A&amp;B &lt;^A&gt; rep</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<pre>$
+Quarterly report$
+$
+R<g&t> n$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^L</pre>$
+</body>$
+</html>$
+exit 0
+
+$ pdftotext -bbox escape.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>A&amp;B &lt;^A&gt; rep</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<doc>$
+  <page width="400.000000" height="300.000000">$
+    <word xMin="20.000000" yMin="31.384000" xMax="69.344000" yMax="42.484000">Quarterly</word>$
+    <word xMin="72.680000" yMin="31.384000" xMax="104.024000" yMax="42.484000">report</word>$
+    <word xMin="220.000000" yMin="91.384000" xMax="260.692000" yMax="102.484000">R&lt;g&amp;t&gt;</word>$
+    <word xMin="264.028000" yMin="91.384000" xMax="270.700000" yMax="102.484000">n</word>$
+    <word xMin="220.000000" yMin="105.384000" xMax="248.008000" yMax="116.484000">Right</word>$
+    <word xMin="251.344000" yMin="105.384000" xMax="270.016000" yMax="116.484000">two</word>$
+    <word xMin="141.385301" yMin="233.874552" xMax="152.483625" yMax="240.000000">D</word>$
+    <word xMin="147.510749" yMin="227.749104" xMax="158.609073" yMax="233.874552">R</word>$
+    <word xMin="153.636197" yMin="216.906552" xMax="170.393349" yMax="227.749104">AF</word>$
+    <word xMin="164.478749" yMin="211.722828" xMax="175.577073" yMax="216.906552">T</word>$
+    <word xMin="20.000000" yMin="91.384000" xMax="40.016000" yMax="102.484000">Left</word>$
+    <word xMin="43.352000" yMin="91.384000" xMax="70.688000" yMax="102.484000">infor-</word>$
+    <word xMin="20.000000" yMin="105.384000" xMax="56.012000" yMax="116.484000">mation</word>$
+    <word xMin="59.348000" yMin="105.384000" xMax="82.028000" yMax="116.484000">cafM-CM-)</word>$
+  </page>$
+  <page width="400.000000" height="300.000000">$
+    <word xMin="20.000000" yMin="31.384000" xMax="60.692000" yMax="42.484000">Second</word>$
+    <word xMin="64.028000" yMin="31.384000" xMax="90.716000" yMax="42.484000">page</word>$
+    <word xMin="94.052000" yMin="31.384000" xMax="112.052000" yMax="42.484000">link</word>$
+  </page>$
+</doc>$
+</body>$
+</html>$
+exit 0
+
+$ pdftotext -tsv escape.pdf -
+level^Ipage_num^Ipar_num^Iblock_num^Iline_num^Iword_num^Ileft^Itop^Iwidth^Iheight^Iconf^Itext$
+1^I1^I0^I0^I0^I0^I0.000000^I0.000000^I400.000000^I300.000000^I-1^I###PAGE###$
+3^I1^I0^I0^I0^I0^I20.000000^I31.384000^I84.024000^I11.100000^I-1^I###FLOW###$
+4^I1^I0^I0^I0^I0^I20.000000^I31.384000^I84.024000^I11.100000^I-1^I###LINE###$
+5^I1^I0^I0^I0^I0^I20.00^I31.38^I49.34^I11.10^I100^IQuarterly$
+5^I1^I0^I0^I0^I1^I72.68^I31.38^I31.34^I11.10^I100^Ireport$
+3^I1^I1^I0^I0^I0^I220.000000^I91.384000^I50.700000^I25.100000^I-1^I###FLOW###$
+4^I1^I1^I0^I0^I0^I220.000000^I91.384000^I50.700000^I11.100000^I-1^I###LINE###$
+5^I1^I1^I0^I0^I0^I220.00^I91.38^I40.69^I11.10^I100^IR<g&t>$
+5^I1^I1^I0^I0^I1^I264.03^I91.38^I6.67^I11.10^I100^In$
+4^I1^I1^I0^I1^I0^I220.000000^I105.384000^I50.016000^I11.100000^I-1^I###LINE###$
+5^I1^I1^I0^I1^I0^I220.00^I105.38^I28.01^I11.10^I100^IRight$
+5^I1^I1^I0^I1^I1^I251.34^I105.38^I18.67^I11.10^I100^Itwo$
+3^I1^I2^I0^I0^I0^I141.385301^I233.874552^I11.098324^I6.125448^I-1^I###FLOW###$
+4^I1^I2^I0^I0^I0^I141.385301^I233.874552^I11.098324^I6.125448^I-1^I###LINE###$
+5^I1^I2^I0^I0^I0^I141.39^I233.87^I11.10^I6.13^I100^ID$
+3^I1^I3^I0^I0^I0^I147.510749^I227.749104^I11.098324^I6.125448^I-1^I###FLOW###$
+4^I1^I3^I0^I0^I0^I147.510749^I227.749104^I11.098324^I6.125448^I-1^I###LINE###$
+5^I1^I3^I0^I0^I0^I147.51^I227.75^I11.10^I6.13^I100^IR$
+3^I1^I4^I0^I0^I0^I153.636197^I216.906552^I16.757152^I10.842552^I-1^I###FLOW###$
+4^I1^I4^I0^I0^I0^I153.636197^I216.906552^I16.757152^I10.842552^I-1^I###LINE###$
+5^I1^I4^I0^I0^I0^I153.64^I216.91^I16.76^I10.84^I100^IAF$
+3^I1^I5^I0^I0^I0^I164.478749^I211.722828^I11.098324^I5.183724^I-1^I###FLOW###$
+4^I1^I5^I0^I0^I0^I164.478749^I211.722828^I11.098324^I5.183724^I-1^I###LINE###$
+5^I1^I5^I0^I0^I0^I164.48^I211.72^I11.10^I5.18^I100^IT$
+3^I1^I6^I0^I0^I0^I20.000000^I91.384000^I62.028000^I25.100000^I-1^I###FLOW###$
+4^I1^I6^I0^I0^I0^I20.000000^I91.384000^I50.688000^I11.100000^I-1^I###LINE###$
+5^I1^I6^I0^I0^I0^I20.00^I91.38^I20.02^I11.10^I100^ILeft$
+5^I1^I6^I0^I0^I1^I43.35^I91.38^I27.34^I11.10^I100^Iinfor-$
+4^I1^I6^I0^I1^I0^I20.000000^I105.384000^I62.028000^I11.100000^I-1^I###LINE###$
+5^I1^I6^I0^I1^I0^I20.00^I105.38^I36.01^I11.10^I100^Imation$
+5^I1^I6^I0^I1^I1^I59.35^I105.38^I22.68^I11.10^I100^IcafM-CM-)$
+1^I2^I0^I0^I0^I0^I0.000000^I0.000000^I400.000000^I300.000000^I-1^I###PAGE###$
+3^I2^I0^I0^I0^I0^I20.000000^I31.384000^I92.052000^I11.100000^I-1^I###FLOW###$
+4^I2^I0^I0^I0^I0^I20.000000^I31.384000^I92.052000^I11.100000^I-1^I###LINE###$
+5^I2^I0^I0^I0^I0^I20.00^I31.38^I40.69^I11.10^I100^ISecond$
+5^I2^I0^I0^I0^I1^I64.03^I31.38^I26.69^I11.10^I100^Ipage$
+5^I2^I0^I0^I0^I2^I94.05^I31.38^I18.00^I11.10^I100^Ilink$
+exit 0
+
+$ pdftotext -enc UTF-16 -eol dos -f 2 sample.pdf -
+^@S^@e^@c^@o^@n^@d^@ ^@p^@a^@g^@e^@ ^@l^@i^@n^@k^@^M^@$
+^@^M^@$
+^@^Lexit 0
+
+$ pdftotext -enc UTF-16 -htmlmeta -f 2 sample.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title></title>$
+<meta name="Author" content=""/>$
+</head>$
+<body>$
+<pre>$
+^@S^@e^@c^@o^@n^@d^@ ^@p^@a^@g^@e^@ ^@l^@i^@n^@k^@$
+^@$
+^@^L</pre>$
+</body>$
+</html>$
+exit 0

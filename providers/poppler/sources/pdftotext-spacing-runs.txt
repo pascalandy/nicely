@@ -1,0 +1,158 @@
+$ pdftotext -colspacing 0.1 gutter3.pdf -
+Left$
+Left$
+Left$
+Left$
+$
+cell$
+cell$
+cell$
+cell$
+$
+Right$
+Right$
+Right$
+Right$
+$
+cell$
+cell$
+cell$
+cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 0.7 gutter3.pdf -
+Left cell$
+Left cell$
+Left cell$
+Left cell$
+$
+Right cell$
+Right cell$
+Right cell$
+Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 3 gutter3.pdf -
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 0.1 gutter5.pdf -
+Left$
+Left$
+Left$
+Left$
+$
+cell$
+cell$
+cell$
+cell$
+$
+Right$
+Right$
+Right$
+Right$
+$
+cell$
+cell$
+cell$
+cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 0.7 gutter5.pdf -
+Left cell$
+Left cell$
+Left cell$
+Left cell$
+$
+Right cell$
+Right cell$
+Right cell$
+Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 3 gutter5.pdf -
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 0.1 gutter7.pdf -
+Left$
+Left$
+Left$
+Left$
+$
+cell$
+cell$
+cell$
+cell$
+$
+Right$
+Right$
+Right$
+Right$
+$
+cell$
+cell$
+cell$
+cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 0.7 gutter7.pdf -
+Left cell$
+Left cell$
+Left cell$
+Left cell$
+$
+Right cell$
+Right cell$
+Right cell$
+Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 3 gutter7.pdf -
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+Left cell Right cell$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 10 -f 2 sample.pdf -
+Second page link$
+$
+^Lexit 0
+
+$ pdftotext -colspacing 10.1 -f 2 sample.pdf -
+stderr: Command Line Error: Bogus value provided for -colspacing
+exit 99
+
+$ pdftotext nopages.pdf -
+stderr: Syntax Error: Invalid page count 0
+stderr: Command Line Error: Wrong page range given: the first page (1) can not be after the last page (0).
+exit 99
+
+$ pdftotext --version
+stderr: I/O Error: Couldn't open file '--version': No such file or directory.
+exit 1
+
+$ pdftotext -v
+stderr: pdftotext version 26.11.0
+stderr: Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+stderr: Copyright 1996-2011, 2022 Glyph & Cog, LLC
+exit 0
+
+$ pdftotext -x 0 -y 0 -W 10 -H 10 -nodiag sample.pdf -
+^L^Lexit 0

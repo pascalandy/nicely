@@ -1,0 +1,70 @@
+$ pdftotext -f 2 -tsv sample.pdf -
+level^Ipage_num^Ipar_num^Iblock_num^Iline_num^Iword_num^Ileft^Itop^Iwidth^Iheight^Iconf^Itext$
+1^I2^I0^I0^I0^I0^I0.000000^I0.000000^I400.000000^I300.000000^I-1^I###PAGE###$
+3^I2^I0^I0^I0^I0^I20.000000^I31.384000^I92.052000^I11.100000^I-1^I###FLOW###$
+4^I2^I0^I0^I0^I0^I20.000000^I31.384000^I92.052000^I11.100000^I-1^I###LINE###$
+5^I2^I0^I0^I0^I0^I20.00^I31.38^I40.69^I11.10^I100^ISecond$
+5^I2^I0^I0^I0^I1^I64.03^I31.38^I26.69^I11.10^I100^Ipage$
+5^I2^I0^I0^I0^I2^I94.05^I31.38^I18.00^I11.10^I100^Ilink$
+exit 0
+
+$ pdftotext -f 2 -bbox sample.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>Sample report</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<doc>$
+  <page width="400.000000" height="300.000000">$
+    <word xMin="20.000000" yMin="31.384000" xMax="60.692000" yMax="42.484000">Second</word>$
+    <word xMin="64.028000" yMin="31.384000" xMax="90.716000" yMax="42.484000">page</word>$
+    <word xMin="94.052000" yMin="31.384000" xMax="112.052000" yMax="42.484000">link</word>$
+  </page>$
+</doc>$
+</body>$
+</html>$
+exit 0
+
+$ pdftotext -colspacing 20 -nodiag sample.pdf -
+stderr: Command Line Error: Bogus value provided for -colspacing
+exit 99
+
+$ pdftotext -colspacing 0.1 -nodiag sample.pdf -
+Quarterly report$
+$
+Left information cafM-CM-)$
+$
+Right one$
+Right two$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -nopgbrk -raw sample.pdf -
+Right one$
+Right two$
+Quarterly report$
+Left infor-$
+mation cafM-CM-)$
+D$
+R$
+A F TSecond page linkexit 0
+
+$ pdftotext -nopgbrk -f 2 sample.pdf -
+Second page link$
+$
+exit 0
+
+$ pdftotext -urls -htmlmeta -f 2 sample.pdf -
+stderr: Command Line Error: '-urls' is only supported in plain text mode
+exit 99
+
+$ pdftotext -colspacing 0 -f 2 sample.pdf -
+stderr: Command Line Error: Bogus value provided for -colspacing
+exit 99
+
+$ pdftotext -colspacing -1 -f 2 sample.pdf -
+stderr: Command Line Error: Bogus value provided for -colspacing
+exit 99

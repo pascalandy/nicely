@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d3c39bb31bdc36ec4706f376a5f9184a24c557059755555fd4aa0f6b36ffb892"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["text", "layout", "raw", "html", "words", "blocks", "table", "encodings"]

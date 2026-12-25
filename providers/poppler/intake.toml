@@ -1,0 +1,95 @@
+# Intake record for poppler 26.11.0, whose distilled command is pdftotext.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: pdftotext extracts the text of a PDF file. It is local, free, and needs no account or key. Its version probe is -v, because it reads --version as a file name."
+source = "sources/pdftotext-help.txt, sources/pdftotext-manual.txt, and sources/pdftotext-spacing-runs.txt"
+revision = "26.11.0"
+read = "the usage, the DESCRIPTION, and the calls with --version and -v"
+
+[[facts]]
+kind = "inference"
+statement = "Choice of the executable: no executable has the name poppler. The package installs thirteen programs, and an attempt proves one executable. Text extraction with layout, word positions, and tables is what no other provider gives. qpdf already inspects PDF files, and ghostscript renders pages. pdfattach, pdfdetach, pdffonts, pdfimages, pdfinfo, pdfseparate, pdfsig, pdftocairo, pdftohtml, pdftoppm, pdftops, and pdfunite are other tools, left out of this provider."
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the plain call gives text in reading order. -layout keeps the page layout, -raw the order of the content stream, -htmlmeta wraps the text in HTML, -bbox gives the box of each word, -bbox-layout adds blocks and lines, -tsv gives a table of positions, and -listenc lists the encodings. The flags -h and -v are upkeep."
+source = "sources/pdftotext-help.txt, sources/pdftotext-manual.txt, sources/pdftotext-text-runs.txt, sources/pdftotext-boxes-runs.txt, and sources/pdftotext-table-runs.txt"
+revision = "26.11.0"
+read = "the options, and the calls on sample.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: stderr is text only. The provider counts pages, words, and lines from the output itself, and answers RUNTIME for another shape. A form feed ends each page of the text, and a form feed inside the document is dropped."
+source = "sources/pdftotext-text-runs.txt and sources/pdftotext-documents-runs.txt"
+revision = "26.11.0"
+read = "the calls on sample.pdf and control.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: pdftotext exits 0 when it cannot save its output, when a page is missing, and when a font is missing. The provider reads stdout instead of a file, refuses a document whose page is missing, and reports the number of other lines on stderr as warnings."
+source = "sources/pdftotext-calls-runs.txt, sources/pdftotext-documents-runs.txt, and sources/pdftotext-lost-pages-runs.txt"
+revision = "26.11.0"
+read = "the calls with /dev/full, and on missingpage.pdf, pagetree.pdf, nofont.pdf, and badop.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Pages without text: a page without text gives only a form feed with exit 0, as a scanned page does. The provider refuses a selection without any word."
+source = "sources/pdftotext-documents-runs.txt"
+revision = "26.11.0"
+read = "the calls on blank.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Unsafe markup: -htmlmeta leaves <, >, and & of the document unescaped, and names no charset. -htmlmeta, -bbox, and -bbox-layout keep control characters, which XML forbids. The provider escapes the text, adds the charset, and removes these characters."
+source = "sources/pdftotext-markup-runs.txt"
+revision = "26.11.0"
+read = "the calls on escape.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: exit 1 for a file that cannot be opened, also for a missing password, and exit 99 for refused options, a page range outside the document, and a document without pages. Stderr names the cause."
+source = "sources/pdftotext-calls-runs.txt, sources/pdftotext-documents-runs.txt, and sources/pdftotext-spacing-runs.txt"
+revision = "26.11.0"
+read = "each call with an exit other than 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Options: a last page after the end is clamped. A crop has no effect on -tsv, -bbox, and -bbox-layout. -urls fails outside of plain text. -colspacing takes a number above 0 and up to 10."
+source = "sources/pdftotext-calls-runs.txt, sources/pdftotext-crop-runs.txt, sources/pdftotext-crop-boxes-runs.txt, sources/pdftotext-diagonal-urls-runs.txt, sources/pdftotext-option-runs.txt, and sources/pdftotext-spacing-runs.txt"
+revision = "26.11.0"
+read = "the calls with -l, -x, -urls, and -colspacing"
+
+[[facts]]
+kind = "sourced"
+statement = "Encodings: a character that the encoding lacks is replaced or dropped without a word, such as the last letter of a word under KOI8-R. The provider takes UTF-8, UTF-16, Latin1, and ASCII7, for which it can count the characters outside the encoding."
+source = "sources/pdftotext-encoding-runs.txt"
+revision = "26.11.0"
+read = "the calls with -enc"
+
+[[facts]]
+kind = "sourced"
+statement = "Permissions: pdftotext extracts the text of a file whose owner forbids extraction, without a word."
+source = "sources/pdftotext-documents-runs.txt"
+revision = "26.11.0"
+read = "the call on nocopy.pdf"
+
+[[facts]]
+kind = "inference"
+statement = "Passwords: -upw and -opw take the password as an argument, which each user of the machine can read in the process list. pdftotext has no other way in. The provider refuses a locked file and names qpdf, which reads a password from a file."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: -r only changes the unit of the crop, so the crop stays in points. -fixed tunes the layout of one font width, -cropbox changes only the page size in the two box formats, and -eol changes only the line ends. -q hides lines that the provider reads."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply. One call writes one local file."
+
+[[experiments]]
+command = "the commands of the sources/pdftotext-*-runs.txt files, on small PDF files made for this record"
+result = "each command stands in its file with its output and its exit. The output passes through cat -A"
+
+[[experiments]]
+command = "pdftotext and pdftotext -bbox-layout on 30 PDF files of one machine"
+result = "each readable file gave one form feed per page and valid UTF-8. Two files gave box output that an XML parser refuses"

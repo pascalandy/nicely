@@ -1,0 +1,85 @@
+$ pdftotext -x 200 -y 80 -W 200 -H 60 -bbox-layout sample.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>Sample report</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<doc>$
+  <page width="400.000000" height="300.000000">$
+    <flow>$
+      <block xMin="20.000000" yMin="31.384000" xMax="104.024000" yMax="42.484000">$
+        <line xMin="20.000000" yMin="31.384000" xMax="104.024000" yMax="42.484000">$
+          <word xMin="20.000000" yMin="31.384000" xMax="69.344000" yMax="42.484000">Quarterly</word>$
+          <word xMin="72.680000" yMin="31.384000" xMax="104.024000" yMax="42.484000">report</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="220.000000" yMin="91.384000" xMax="271.360000" yMax="116.484000">$
+        <line xMin="220.000000" yMin="91.384000" xMax="271.360000" yMax="102.484000">$
+          <word xMin="220.000000" yMin="91.384000" xMax="248.008000" yMax="102.484000">Right</word>$
+          <word xMin="251.344000" yMin="91.384000" xMax="271.360000" yMax="102.484000">one</word>$
+        </line>$
+        <line xMin="220.000000" yMin="105.384000" xMax="270.016000" yMax="116.484000">$
+          <word xMin="220.000000" yMin="105.384000" xMax="248.008000" yMax="116.484000">Right</word>$
+          <word xMin="251.344000" yMin="105.384000" xMax="270.016000" yMax="116.484000">two</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="141.385301" yMin="233.874552" xMax="152.483625" yMax="240.000000">$
+        <line xMin="141.385301" yMin="233.874552" xMax="152.483625" yMax="240.000000">$
+          <word xMin="141.385301" yMin="233.874552" xMax="152.483625" yMax="240.000000">D</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="147.510749" yMin="227.749104" xMax="158.609073" yMax="233.874552">$
+        <line xMin="147.510749" yMin="227.749104" xMax="158.609073" yMax="233.874552">$
+          <word xMin="147.510749" yMin="227.749104" xMax="158.609073" yMax="233.874552">R</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="153.636197" yMin="216.906552" xMax="170.393349" yMax="227.749104">$
+        <line xMin="153.636197" yMin="216.906552" xMax="170.393349" yMax="227.749104">$
+          <word xMin="153.636197" yMin="216.906552" xMax="170.393349" yMax="227.749104">AF</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="164.478749" yMin="211.722828" xMax="175.577073" yMax="216.906552">$
+        <line xMin="164.478749" yMin="211.722828" xMax="175.577073" yMax="216.906552">$
+          <word xMin="164.478749" yMin="211.722828" xMax="175.577073" yMax="216.906552">T</word>$
+        </line>$
+      </block>$
+    </flow>$
+    <flow>$
+      <block xMin="20.000000" yMin="91.384000" xMax="82.028000" yMax="116.484000">$
+        <line xMin="20.000000" yMin="91.384000" xMax="70.688000" yMax="102.484000">$
+          <word xMin="20.000000" yMin="91.384000" xMax="40.016000" yMax="102.484000">Left</word>$
+          <word xMin="43.352000" yMin="91.384000" xMax="70.688000" yMax="102.484000">infor-</word>$
+        </line>$
+        <line xMin="20.000000" yMin="105.384000" xMax="82.028000" yMax="116.484000">$
+          <word xMin="20.000000" yMin="105.384000" xMax="56.012000" yMax="116.484000">mation</word>$
+          <word xMin="59.348000" yMin="105.384000" xMax="82.028000" yMax="116.484000">cafM-CM-)</word>$
+        </line>$
+      </block>$
+    </flow>$
+  </page>$
+  <page width="400.000000" height="300.000000">$
+    <flow>$
+      <block xMin="20.000000" yMin="31.384000" xMax="112.052000" yMax="42.484000">$
+        <line xMin="20.000000" yMin="31.384000" xMax="112.052000" yMax="42.484000">$
+          <word xMin="20.000000" yMin="31.384000" xMax="60.692000" yMax="42.484000">Second</word>$
+          <word xMin="64.028000" yMin="31.384000" xMax="90.716000" yMax="42.484000">page</word>$
+          <word xMin="94.052000" yMin="31.384000" xMax="112.052000" yMax="42.484000">link</word>$
+        </line>$
+      </block>$
+    </flow>$
+  </page>$
+</doc>$
+</body>$
+</html>$
+exit 0

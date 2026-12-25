@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "213ff78e9a01d10d9717d864346e0ada04ad6f19e883b99f935ac74e8ad110b7"
+
+[[jobs]]
+id = "text"
+source = "pdftotext"
+flags = []
+class = "command"
+wave = 1
+command = "poppler text"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "layout"
+source = "pdftotext"
+flags = ["-layout"]
+class = "command"
+wave = 1
+command = "poppler layout"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raw"
+source = "pdftotext"
+flags = ["-raw"]
+class = "command"
+wave = 1
+command = "poppler raw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "html"
+source = "pdftotext"
+flags = ["-htmlmeta"]
+class = "command"
+wave = 1
+command = "poppler html"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "words"
+source = "pdftotext"
+flags = ["-bbox"]
+class = "command"
+wave = 1
+command = "poppler words"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "blocks"
+source = "pdftotext"
+flags = ["-bbox-layout"]
+class = "command"
+wave = 1
+command = "poppler blocks"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "table"
+source = "pdftotext"
+flags = ["-tsv"]
+class = "command"
+wave = 1
+command = "poppler table"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "encodings"
+source = "pdftotext"
+flags = ["-listenc"]
+class = "command"
+wave = 1
+command = "poppler encodings"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "pdftotext"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "pdftotext"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

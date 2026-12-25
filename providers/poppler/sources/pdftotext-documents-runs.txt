@@ -1,0 +1,209 @@
+$ pdftotext blank.pdf -
+^Lexit 0
+
+$ pdftotext control.pdf -
+ab$
+$
+^Lexit 0
+
+$ pdftotext cut.pdf -
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't read xref table
+exit 1
+
+$ pdftotext cut2.pdf -
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't read xref table
+exit 1
+
+$ pdftotext notpdf.pdf -
+stderr: Syntax Warning: May not be a PDF file (continuing anyway)
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't find trailer dictionary
+stderr: Syntax Error: Couldn't read xref table
+exit 1
+
+$ pdftotext empty.pdf -
+stderr: Syntax Error: Document stream is empty
+exit 1
+
+$ pdftotext badop.pdf -
+Quarterly report$
+$
+Left information cafM-CM-)$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Right two$
+$
+^LSecond page link$
+$
+^Lstderr: Syntax Error (451): Unknown operator 'Zj'
+exit 0
+
+$ pdftotext nofont.pdf -
+^L^Lstderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error (451): No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error (501): No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error (557): No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error (608): No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error (659): No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error: No font in show
+stderr: Syntax Error: Unknown font tag 'F1'
+stderr: Syntax Error: No font in show
+exit 0
+
+$ pdftotext noxref.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext missingpage.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^Lstderr: Internal Error: xref num 99 not found but needed, try to reconstruct
+stderr: Syntax Error: Invalid XRef entry 99
+stderr: Syntax Error: Kid object (page 2) is wrong type (null)
+exit 0
+
+$ pdftotext locked.pdf -
+stderr: Command Line Error: Incorrect password
+exit 1
+
+$ pdftotext nocopy.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext absent.pdf -
+stderr: I/O Error: Couldn't open file 'absent.pdf': No such file or directory.
+exit 1
+
+$ pdftotext -tsv blank.pdf -
+level^Ipage_num^Ipar_num^Iblock_num^Iline_num^Iword_num^Ileft^Itop^Iwidth^Iheight^Iconf^Itext$
+1^I1^I0^I0^I0^I0^I0.000000^I0.000000^I400.000000^I300.000000^I-1^I###PAGE###$
+exit 0
+
+$ pdftotext -bbox-layout blank.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>Sample report</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<doc>$
+  <page width="400.000000" height="300.000000">$
+  </page>$
+</doc>$
+</body>$
+</html>$
+exit 0
+
+$ pdftotext -htmlmeta blank.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>Sample report</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<pre>$
+^L</pre>$
+</body>$
+</html>$
+exit 0
+
+$ pdftotext -upw secret locked.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -opw own nocopy.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0

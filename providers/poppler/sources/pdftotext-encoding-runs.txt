@@ -1,0 +1,208 @@
+$ pdftotext -remove-hyphens none sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left infor-$
+mation cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -remove-hyphens bad sample.pdf -
+stderr: Command Line Error: Invalid '-remove-hyphens' value
+exit 99
+
+$ pdftotext -eol dos -f 2 sample.pdf -
+Second page link^M$
+^M$
+^Lexit 0
+
+$ pdftotext -eol mac -f 2 sample.pdf -
+Second page link^M^M^Lexit 0
+
+$ pdftotext -eol x sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lstderr: Bad '-eol' value on command line
+exit 0
+
+$ pdftotext -enc ASCII7 sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafe$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -enc Latin1 sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-i$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -enc UTF-16 sample.pdf -
+^@Q^@u^@a^@r^@t^@e^@r^@l^@y^@ ^@r^@e^@p^@o^@r^@t^@$
+^@$
+^@R^@i^@g^@h^@t^@ ^@o^@n^@e^@$
+^@R^@i^@g^@h^@t^@ ^@t^@w^@o^@$
+^@$
+^@D^@$
+^@$
+^@R^@$
+^@$
+^@A^@F^@$
+^@$
+^@T^@$
+^@$
+^@L^@e^@f^@t^@ ^@i^@n^@f^@o^@r^@m^@a^@t^@i^@o^@n^@ ^@c^@a^@f^@M-i^@$
+^@$
+^@^L^@S^@e^@c^@o^@n^@d^@ ^@p^@a^@g^@e^@ ^@l^@i^@n^@k^@$
+^@$
+^@^Lexit 0
+
+$ pdftotext -enc KOI8-R sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information caf$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -enc Symbol sample.pdf -
+       exit 0
+
+$ pdftotext -enc ISO-2022-JP sample.pdf -
+#Q#u#a#r#t#e#r#l#y!!#r#e#p#o#r#t$
+$
+#R#i#g#h#t!!#o#n#e$
+#R#i#g#h#t!!#t#w#o$
+$
+#D$
+$
+#R$
+$
+#A#F$
+$
+#T$
+$
+#L#e#f#t!!#i#n#f#o#r#m#a#t#i#o#n!!#c#a#f$
+$
+^L#S#e#c#o#n#d!!#p#a#g#e!!#l#i#n#k$
+$
+^Lexit 0
+
+$ pdftotext -enc Shift-JIS sample.pdf -
+M-^BpM-^BM-^UM-^BM-^AM-^BM-^RM-^BM-^TM-^BM-^EM-^BM-^RM-^BM-^LM-^BM-^YM-^A@M-^BM-^RM-^BM-^EM-^BM-^PM-^BM-^OM-^BM-^RM-^BM-^T$
+$
+M-^BqM-^BM-^IM-^BM-^GM-^BM-^HM-^BM-^TM-^A@M-^BM-^OM-^BM-^NM-^BM-^E$
+M-^BqM-^BM-^IM-^BM-^GM-^BM-^HM-^BM-^TM-^A@M-^BM-^TM-^BM-^WM-^BM-^O$
+$
+M-^Bc$
+$
+M-^Bq$
+$
+M-^B`M-^Be$
+$
+M-^Bs$
+$
+M-^BkM-^BM-^EM-^BM-^FM-^BM-^TM-^A@M-^BM-^IM-^BM-^NM-^BM-^FM-^BM-^OM-^BM-^RM-^BM-^MM-^BM-^AM-^BM-^TM-^BM-^IM-^BM-^OM-^BM-^NM-^A@M-^BM-^CM-^BM-^AM-^BM-^F$
+$
+^LM-^BrM-^BM-^EM-^BM-^CM-^BM-^OM-^BM-^NM-^BM-^DM-^A@M-^BM-^PM-^BM-^AM-^BM-^GM-^BM-^EM-^A@M-^BM-^LM-^BM-^IM-^BM-^NM-^BM-^K$
+$
+^Lexit 0
+
+$ pdftotext -enc nope sample.pdf -
+stderr: Syntax Error: Couldn't find unicodeMap file for the 'nope' encoding
+stderr: Command Line Error: Couldn't get text encoding
+exit 99
+
+$ pdftotext -listenc
+Available encodings are:$
+ASCII7$
+Big5$
+Big5ascii$
+EUC-CN$
+EUC-JP$
+GBK$
+ISO-2022-CN$
+ISO-2022-JP$
+ISO-2022-KR$
+ISO-8859-6$
+ISO-8859-7$
+ISO-8859-8$
+ISO-8859-9$
+KOI8-R$
+Latin1$
+Latin2$
+Shift-JIS$
+Symbol$
+TIS-620$
+UTF-16$
+UTF-8$
+Windows-1255$
+ZapfDingbats$
+exit 0

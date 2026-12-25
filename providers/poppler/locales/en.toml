@@ -1,0 +1,169 @@
+# English catalog for ncly poppler.
+
+["poppler.summary"]
+description = "Summary of the poppler provider"
+other = "Extract the text of PDF files, with its layout or the position of each word"
+
+["poppler.text"]
+description = "Summary of poppler text"
+other = "Save the text of a PDF file in reading order"
+
+["poppler.layout"]
+description = "Summary of poppler layout"
+other = "Save the text of a PDF file with the layout of its pages"
+
+["poppler.raw"]
+description = "Summary of poppler raw"
+other = "Save the text of a PDF file in the order of its content stream"
+
+["poppler.html"]
+description = "Summary of poppler html"
+other = "Save the text and the metadata of a PDF file as a simple HTML page"
+
+["poppler.words"]
+description = "Summary of poppler words"
+other = "Save the position of each word of a PDF file as XHTML"
+
+["poppler.blocks"]
+description = "Summary of poppler blocks"
+other = "Save the position of each block, line, and word of a PDF file as XHTML"
+
+["poppler.table"]
+description = "Summary of poppler table"
+other = "Save the position of each block, line, and word of a PDF file as a TSV table"
+
+["poppler.encodings"]
+description = "Summary of poppler encodings"
+other = "List the text encodings that pdftotext knows"
+
+["poppler.arg.input"]
+description = "Summary of the input argument"
+other = "PDF file"
+
+["poppler.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the file to write"
+
+["poppler.flag.first-page"]
+description = "Summary of --first-page"
+other = "First page to read, from 1"
+
+["poppler.flag.last-page"]
+description = "Summary of --last-page"
+other = "Last page to read. A number after the end means the end"
+
+["poppler.flag.crop"]
+description = "Summary of --crop"
+other = "Read only the area x,y,width,height, in points of 1/72 inch from the top left corner of the page"
+
+["poppler.flag.no-diagonal"]
+description = "Summary of --no-diagonal"
+other = "Leave out diagonal text, such as a watermark"
+
+["poppler.flag.hyphens"]
+description = "Summary of --hyphens"
+other = "What to do with a hyphen at the end of a line: none keeps each one, soft joins only soft hyphens, and all joins every split word. The default is all"
+
+["poppler.flag.encoding"]
+description = "Summary of --encoding"
+other = "Encoding of the file. The default is UTF-8. Latin1 and ASCII7 replace or drop the characters that they lack"
+
+["poppler.flag.no-page-breaks"]
+description = "Summary of --no-page-breaks"
+other = "Leave out the form feed after each page"
+
+["poppler.flag.urls"]
+description = "Summary of --urls"
+other = "Add the address of each web link after its text"
+
+["poppler.flag.column-spacing"]
+description = "Summary of --column-spacing"
+other = "Gap that separates two columns, as a multiple of the font size, above 0 and up to 10. The default is 0.7"
+
+["poppler.flag.force"]
+description = "Summary of --force"
+other = "Replace a file that exists"
+
+["poppler.text.done"]
+description = "Result of one extraction"
+other = "Wrote {{.Output}}: {{.Size}}. Pages: {{.Pages}}. Words: {{.Words}}."
+
+["poppler.text.plan"]
+description = "Plan of one extraction in a dry run"
+other = "Would write {{.Output}}: {{.Size}}. Pages: {{.Pages}}. Words: {{.Words}}."
+
+["poppler.text.warnings"]
+description = "Line on the warnings of pdftotext"
+other = "Warnings about the document: {{.Warnings}}. Some text may be missing."
+
+["poppler.text.unencoded"]
+description = "Line on characters outside of the encoding"
+other = "Characters replaced or dropped by the encoding: {{.Characters}}."
+
+["poppler.text.encoding"]
+description = "One encoding"
+other = "{{.Name}}"
+
+["poppler.error.conflict"]
+description = "Error when another program changed the output during the publication"
+other = "{{.Path}} changed during the run."
+
+["poppler.hint.conflict"]
+description = "Hint when another program changed the output"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["poppler.error.document"]
+description = "Error for a file that is no whole PDF document"
+other = "{{.Path}} is no complete PDF document."
+
+["poppler.hint.document"]
+description = "Hint for a damaged document"
+other = "Check that the file is a PDF, then copy or export it again. To inspect the damage, run ncly qpdf check."
+
+["poppler.error.password"]
+description = "Error for a locked document"
+other = "{{.Path}} opens only with a password."
+
+["poppler.hint.password"]
+description = "Hint for a locked document"
+other = "Save an unlocked copy with ncly qpdf decrypt, then extract its text."
+
+["poppler.error.no_text"]
+description = "Error for a selection without text"
+other = "{{.Path}} holds no text in this selection."
+
+["poppler.hint.no_text"]
+description = "Hint for a selection without text"
+other = "Widen the pages or the crop. When the pages are scanned images, render them with ncly ghostscript, then read them with ncly tesseract."
+
+["poppler.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["poppler.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["poppler.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the input."
+
+["poppler.hint.pages"]
+description = "Hint for a refused page range"
+other = "Pages count from 1. Pass a first page inside the document, and a last page that is not before it."
+
+["poppler.hint.crop"]
+description = "Hint for a refused crop"
+other = "Pass x,y,width,height as whole points up to 100000, such as --crop 0,0,300,200. The width and the height are at least 1."
+
+["poppler.hint.spacing"]
+description = "Hint for a refused column spacing"
+other = "Pass a number such as 0.7."
+
+["poppler.error.runtime"]
+description = "Error for an unexpected failure"
+other = "pdftotext did not give the expected result."
+
+["poppler.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor poppler."

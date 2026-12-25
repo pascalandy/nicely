@@ -667,9 +667,12 @@ command = "sudo pacman -S ghostscript"
 
 [tool.poppler]
 kind = "cli"
+executable = "pdftotext"
 collections = ["pdf"]
 evidence = "brew 712,140 (#18)"
-status = "candidate"
+status = "distilled"
+provider = "poppler"
+access = "open"
 
 [tool.poppler.install.macos]
 with = "brew"

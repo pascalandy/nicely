@@ -1,0 +1,78 @@
+$ pdftotext sample.pdf -
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^Lexit 0
+
+$ pdftotext -layout sample.pdf -
+Quarterly report$
+$
+$
+$
+$
+Left infor-                 Right one$
+mation cafM-CM-)                 Right two$
+$
+$
+$
+$
+                        T$
+                       AF$
+                   R$
+                   D$
+^LSecond page link$
+^Lexit 0
+
+$ pdftotext -raw sample.pdf -
+Right one$
+Right two$
+Quarterly report$
+Left infor-$
+mation cafM-CM-)$
+D$
+R$
+A F T^LSecond page link^Lexit 0
+
+$ pdftotext -htmlmeta sample.pdf -
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">$
+<head>$
+<title>Sample report</title>$
+<meta name="Author" content="Example"/>$
+</head>$
+<body>$
+<pre>$
+Quarterly report$
+$
+Right one$
+Right two$
+$
+D$
+$
+R$
+$
+AF$
+$
+T$
+$
+Left information cafM-CM-)$
+$
+^LSecond page link$
+$
+^L</pre>$
+</body>$
+</html>$
+exit 0

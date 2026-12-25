@@ -1,0 +1,447 @@
+format_version = 1
+contract_version = 1
+domain = "poppler"
+
+[programs.pdftotext]
+version = "26.11.0"
+probe = ["-v"]
+install = { brew = ["brew", "install", "poppler"], pacman = ["sudo", "pacman", "-S", "poppler"] }
+
+[[errors]]
+code = "POPPLER_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "POPPLER_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "POPPLER_PASSWORD_REQUIRED"
+exit = 2
+
+[[errors]]
+code = "POPPLER_NO_TEXT"
+exit = 2
+
+[[commands]]
+path = "poppler"
+summary = "poppler.summary"
+
+[[commands]]
+path = "poppler text"
+summary = "poppler.text"
+examples = [
+  "ncly poppler text report.pdf report.txt --dry-run",
+  "ncly poppler text report.pdf report.txt",
+  "ncly poppler text report.pdf page.txt --first-page 2 --last-page 2",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "crop", value = "area", summary = "poppler.flag.crop" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "hyphens", value = "mode", values = ["none", "soft", "all"], summary = "poppler.flag.hyphens" },
+  { name = "encoding", value = "name", values = ["UTF-8", "UTF-16", "Latin1", "ASCII7"], summary = "poppler.flag.encoding" },
+  { name = "no-page-breaks", summary = "poppler.flag.no-page-breaks" },
+  { name = "urls", summary = "poppler.flag.urls" },
+  { name = "column-spacing", value = "ratio", summary = "poppler.flag.column-spacing" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler layout"
+summary = "poppler.layout"
+examples = [
+  "ncly poppler layout invoice.pdf invoice.txt --dry-run",
+  "ncly poppler layout invoice.pdf invoice.txt",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "crop", value = "area", summary = "poppler.flag.crop" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "encoding", value = "name", values = ["UTF-8", "UTF-16", "Latin1", "ASCII7"], summary = "poppler.flag.encoding" },
+  { name = "no-page-breaks", summary = "poppler.flag.no-page-breaks" },
+  { name = "urls", summary = "poppler.flag.urls" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler raw"
+summary = "poppler.raw"
+examples = [
+  "ncly poppler raw report.pdf report.txt --dry-run",
+  "ncly poppler raw report.pdf report.txt",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "crop", value = "area", summary = "poppler.flag.crop" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "encoding", value = "name", values = ["UTF-8", "UTF-16", "Latin1", "ASCII7"], summary = "poppler.flag.encoding" },
+  { name = "no-page-breaks", summary = "poppler.flag.no-page-breaks" },
+  { name = "urls", summary = "poppler.flag.urls" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines", "unencoded"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+unencoded = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler html"
+summary = "poppler.html"
+examples = [
+  "ncly poppler html report.pdf report.html --dry-run",
+  "ncly poppler html report.pdf report.html",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "crop", value = "area", summary = "poppler.flag.crop" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "hyphens", value = "mode", values = ["none", "soft", "all"], summary = "poppler.flag.hyphens" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler words"
+summary = "poppler.words"
+examples = [
+  "ncly poppler words report.pdf words.html --dry-run",
+  "ncly poppler words report.pdf words.html",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler blocks"
+summary = "poppler.blocks"
+examples = [
+  "ncly poppler blocks report.pdf blocks.html --dry-run",
+  "ncly poppler blocks report.pdf blocks.html",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines", "blocks"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+blocks = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines", "blocks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+blocks = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler table"
+summary = "poppler.table"
+examples = [
+  "ncly poppler table report.pdf report.tsv --dry-run",
+  "ncly poppler table report.pdf report.tsv",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdftotext"] }
+args = [
+  { name = "input", required = true, summary = "poppler.arg.input" },
+  { name = "output", required = true, summary = "poppler.arg.output" },
+]
+flags = [
+  { name = "first-page", value = "number", type = "integer", summary = "poppler.flag.first-page" },
+  { name = "last-page", value = "number", type = "integer", summary = "poppler.flag.last-page" },
+  { name = "no-diagonal", summary = "poppler.flag.no-diagonal" },
+  { name = "force", shorthand = "f", summary = "poppler.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages", "words", "characters", "document_warnings", "lines", "blocks"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+blocks = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "words", "characters", "document_warnings", "lines", "blocks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+words = { type = "integer", minimum = 1 }
+characters = { type = "integer", minimum = 1 }
+document_warnings = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 1 }
+blocks = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "poppler encodings"
+summary = "poppler.encodings"
+examples = ["ncly poppler encodings", "ncly poppler encodings --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdftotext"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "encodings"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+encodings = { type = "array", minItems = 1, items = { type = "string" } }

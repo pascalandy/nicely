@@ -1,0 +1,908 @@
+{
+  "Fixtures": {
+    "sample.pdf": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDIvS2lkc1s1IDAgUiA3IDAgUl0+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nPj4KZW5kb2JqCjQgMCBvYmoKPDwvVGl0bGUoU2FtcGxlIHJlcG9ydCkvQXV0aG9yKEV4YW1wbGUpPj4KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA2IDAgUj4+CmVuZG9iago2IDAgb2JqCjw8L0xlbmd0aCAzMjA+PnN0cmVhbQpCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMjAgMjAwIFRtIChSaWdodCBvbmUpIFRqIEVUCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIyMCAxODYgVG0gKFJpZ2h0IHR3bykgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjAgMjYwIFRtIChRdWFydGVybHkgcmVwb3J0KSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAyMDAgVG0gKExlZnQgaW5mb3ItKSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAxODYgVG0gKG1hdGlvbiBjYWbpKSBUaiBFVApCVCAvRjEgMTIgVGYgMC43MDcgMC43MDcgLTAuNzA3IDAuNzA3IDE1MCA2MCBUbSAoRFJBRlQpIFRqIEVUCgplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA4IDAgUi9Bbm5vdHNbPDwvVHlwZS9Bbm5vdC9TdWJ0eXBlL0xpbmsvUmVjdFsxOCAyNTUgMTIwIDI3NV0vQm9yZGVyWzAgMCAwXS9BPDwvUy9VUkkvVVJJKGh0dHBzOi8vZXhhbXBsZS5jb20vYSk+Pj4+XT4+CmVuZG9iago4IDAgb2JqCjw8L0xlbmd0aCA1Nj4+c3RyZWFtCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIwIDI2MCBUbSAoU2Vjb25kIHBhZ2UgbGluaykgVGogRVQKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTQgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTk5IDAwMDAwIG4gCjAwMDAwMDAyNTYgMDAwMDAgbiAKMDAwMDAwMDM2OCAwMDAwMCBuIAowMDAwMDAwNzM2IDAwMDAwIG4gCjAwMDAwMDA5NTkgMDAwMDAgbiAKdHJhaWxlcjw8L1NpemUgOS9Sb290IDEgMCBSL0luZm8gNCAwIFI+PgpzdGFydHhyZWYKMTA2MgolJUVPRgo=",
+    "gutter5.pdf": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s1IDAgUl0+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nPj4KZW5kb2JqCjQgMCBvYmoKPDwvVGl0bGUoU2FtcGxlIHJlcG9ydCkvQXV0aG9yKEV4YW1wbGUpPj4KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA2IDAgUj4+CmVuZG9iago2IDAgb2JqCjw8L0xlbmd0aCA0MDQ+PnN0cmVhbQpCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAyMDAgVG0gKExlZnQgY2VsbCkgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgNzQuNCAyMDAgVG0gKFJpZ2h0IGNlbGwpIFRqIEVUCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIwIDE4NiBUbSAoTGVmdCBjZWxsKSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSA3NC40IDE4NiBUbSAoUmlnaHQgY2VsbCkgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjAgMTcyIFRtIChMZWZ0IGNlbGwpIFRqIEVUCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDc0LjQgMTcyIFRtIChSaWdodCBjZWxsKSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAxNTggVG0gKExlZnQgY2VsbCkgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgNzQuNCAxNTggVG0gKFJpZ2h0IGNlbGwpIFRqIEVUCgplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU0IDAwMDAwIG4gCjAwMDAwMDAxMDUgMDAwMDAgbiAKMDAwMDAwMDE5MyAwMDAwMCBuIAowMDAwMDAwMjUwIDAwMDAwIG4gCjAwMDAwMDAzNjIgMDAwMDAgbiAKdHJhaWxlcjw8L1NpemUgNy9Sb290IDEgMCBSL0luZm8gNCAwIFI+PgpzdGFydHhyZWYKODE0CiUlRU9GCg==",
+    "blank.pdf": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s1IDAgUl0+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nPj4KZW5kb2JqCjQgMCBvYmoKPDwvVGl0bGUoU2FtcGxlIHJlcG9ydCkvQXV0aG9yKEV4YW1wbGUpPj4KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA2IDAgUj4+CmVuZG9iago2IDAgb2JqCjw8L0xlbmd0aCAxNT4+c3RyZWFtCjAgMCBtIDEwIDEwIGwgUwplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU0IDAwMDAwIG4gCjAwMDAwMDAxMDUgMDAwMDAgbiAKMDAwMDAwMDE5MyAwMDAwMCBuIAowMDAwMDAwMjUwIDAwMDAwIG4gCjAwMDAwMDAzNjIgMDAwMDAgbiAKdHJhaWxlcjw8L1NpemUgNy9Sb290IDEgMCBSL0luZm8gNCAwIFI+PgpzdGFydHhyZWYKNDI0CiUlRU9GCg==",
+    "locked.pdf": "JVBERi0xLjcKJb/3ov4KMSAwIG9iago8PCAvRXh0ZW5zaW9ucyA8PCAvQURCRSA8PCAvQmFzZVZlcnNpb24gLzEuNyAvRXh0ZW5zaW9uTGV2ZWwgOCA+PiA+PiAvUGFnZXMgMyAwIFIgL1R5cGUgL0NhdGFsb2cgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL0F1dGhvciA8MTUwNGY1NzZjMTA5MmQ4NjFlOTM1OTMwZjBhMjQ5NjExNWI1MGEwZTNlNWNiMGYwNDRkYmRhMjY3N2JhNTJjZT4gL1RpdGxlIDwyNmI2YzIxN2M4M2I0MTAwNTI0YTkxNTQxZmVhNWJmMzI4NjNjZjg4NzZiMTgxZTgzZDkwYWZkNGQ3NzdmODA2PiA+PgplbmRvYmoKMyAwIG9iago8PCAvQ291bnQgMiAvS2lkcyBbIDQgMCBSIDUgMCBSIF0gL1R5cGUgL1BhZ2VzID4+CmVuZG9iago0IDAgb2JqCjw8IC9Db250ZW50cyA2IDAgUiAvTWVkaWFCb3ggWyAwIDAgNDAwIDMwMCBdIC9QYXJlbnQgMyAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNyAwIFIgPj4gPj4gL1R5cGUgL1BhZ2UgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL0Fubm90cyBbIDw8IC9BIDw8IC9TIC9VUkkgL1VSSSA8NTgzYjkwOTk4Y2I2MDQ4YjFhYTI5YWM3OTUzNWQ2MzkyZmNjNDViODE3NTZlZDE5MGMxYWIzODM0YmY0M2ZhOWRhZjc0MjRkY2ZkNjUxMTUzZTE3M2Q0ZjEwNjM5MTdjPiA+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDE4IDI1NSAxMjAgMjc1IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90ID4+IF0gL0NvbnRlbnRzIDggMCBSIC9NZWRpYUJveCBbIDAgMCA0MDAgMzAwIF0gL1BhcmVudCAzIDAgUiAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvVHlwZSAvUGFnZSA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE3NiAvRmlsdGVyIC9GbGF0ZURlY29kZSA+PgpzdHJlYW0KrDTkF2C2KafBGeTydzhvOQwFmmN9V65FK4uYua8NeWfpTxUVmooaw8TxQTL8j/Vn7ohwUro9HQa3sHyghQiggIPAvmsM9tK54fweLsy7L3+kgtBS2AjkZlf2Ghw2aPj6gcmxsxx8HPC+A1o0FKj3Gvc68aUZ827GYK/cc0Z9/JE+0dVj24lwiOalPhn0WgrwCq353C70xiC6GdJHvX3ytyeCRkg7G2EDiuQuurRPcJ1lbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwgL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250ID4+CmVuZG9iago4IDAgb2JqCjw8IC9MZW5ndGggODAgL0ZpbHRlciAvRmxhdGVEZWNvZGUgPj4Kc3RyZWFtCl0ujLIvPxZsVglsON6AcCMcr6ByA0VV8CXs83+zbQXI4Di71eWNDOnUrisddSsxQGtdCXHhyXel96nxAQFwkgAdo4qvWpuWfvKuBOA/amtEZW5kc3RyZWFtCmVuZG9iago5IDAgb2JqCjw8IC9DRiA8PCAvU3RkQ0YgPDwgL0F1dGhFdmVudCAvRG9jT3BlbiAvQ0ZNIC9BRVNWMyAvTGVuZ3RoIDMyID4+ID4+IC9GaWx0ZXIgL1N0YW5kYXJkIC9MZW5ndGggMjU2IC9PIDxiYzRkZWJiYjI5NTQ1YzMxZjFmMDIwNTYyNmI3MTNjNzI0NTE4N2YzYWY3ZDU2Y2UxMGNiOWM1Mjg4Yzg3OWNiNTlkZmE3YTRlZTg0MjRjY2I2MWIyODJlNTViMmM5Y2I+IC9PRSA8MDE2NzIyYmU2OGI2N2RiY2EyODAyYjFlYWIzN2FiZThlYTk5MzZlOGRjYTNkMjQzNGY5MDJjNmM4M2Q5OWQ2ND4gL1AgLTQgL1Blcm1zIDxlOTMzNmMyMDZiZGI0ZDhkMGY2NzFmYTdkMDRjMjhhNT4gL1IgNiAvU3RtRiAvU3RkQ0YgL1N0ckYgL1N0ZENGIC9VIDxiNWNiY2IyNjkwNjI3M2I2NmU0NGZmZTAyYmZkMmU2YzdjNDM0MTliYjQxNTk0OGVkYmQyNDhkZmExOTZiMDYwZGQ5YWQyMDVlMjAyMjAwNmUyMTQzZTk4MTFkMzZlNTc+IC9VRSA8Nzc3YzI4NGQxY2UyYzhiMjIwNTRkOGMzNGFhY2UzYWQ5MDllZDE2ZjBhZDYzNTYwZTFiMmQwMzBiNjVkMmM2Nz4gL1YgNSA+PgplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTMwIDAwMDAwIG4gCjAwMDAwMDAzMDAgMDAwMDAgbiAKMDAwMDAwMDM2NSAwMDAwMCBuIAowMDAwMDAwNDkzIDAwMDAwIG4gCjAwMDAwMDA4MzEgMDAwMDAgbiAKMDAwMDAwMTA3OCAwMDAwMCBuIAowMDAwMDAxMTc1IDAwMDAwIG4gCjAwMDAwMDEzMjUgMDAwMDAgbiAKdHJhaWxlciA8PCAvSW5mbyAyIDAgUiAvUm9vdCAxIDAgUiAvU2l6ZSAxMCAvSUQgWzw3ZTI4NGVlNzlhZjU4NmZkODM4MTJmYzBkZjZkNjZjNz48N2UyODRlZTc5YWY1ODZmZDgzODEyZmMwZGY2ZDY2Yzc+XSAvRW5jcnlwdCA5IDAgUiA+PgpzdGFydHhyZWYKMTg3MgolJUVPRgo=",
+    "notpdf.pdf": "aGVsbG8sIG5vdCBhIFBERgo=",
+    "missingpage.pdf": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDIvS2lkc1s1IDAgUiA5OSAwIFJdPj4KZW5kb2JqCjMgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhL0VuY29kaW5nL1dpbkFuc2lFbmNvZGluZz4+CmVuZG9iago0IDAgb2JqCjw8L1RpdGxlKFNhbXBsZSByZXBvcnQpL0F1dGhvcihFeGFtcGxlKT4+CmVuZG9iago1IDAgb2JqCjw8L1R5cGUvUGFnZS9QYXJlbnQgMiAwIFIvTWVkaWFCb3hbMCAwIDQwMCAzMDBdL1Jlc291cmNlczw8L0ZvbnQ8PC9GMSAzIDAgUj4+Pj4vQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNiAwIG9iago8PC9MZW5ndGggMzIwPj5zdHJlYW0KQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjIwIDIwMCBUbSAoUmlnaHQgb25lKSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMjAgMTg2IFRtIChSaWdodCB0d28pIFRqIEVUCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIwIDI2MCBUbSAoUXVhcnRlcmx5IHJlcG9ydCkgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjAgMjAwIFRtIChMZWZ0IGluZm9yLSkgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjAgMTg2IFRtIChtYXRpb24gY2Fm6SkgVGogRVQKQlQgL0YxIDEyIFRmIDAuNzA3IDAuNzA3IC0wLjcwNyAwLjcwNyAxNTAgNjAgVG0gKERSQUZUKSBUaiBFVAoKZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8L1R5cGUvUGFnZS9QYXJlbnQgMiAwIFIvTWVkaWFCb3hbMCAwIDQwMCAzMDBdL1Jlc291cmNlczw8L0ZvbnQ8PC9GMSAzIDAgUj4+Pj4vQ29udGVudHMgOCAwIFIvQW5ub3RzWzw8L1R5cGUvQW5ub3QvU3VidHlwZS9MaW5rL1JlY3RbMTggMjU1IDEyMCAyNzVdL0JvcmRlclswIDAgMF0vQTw8L1MvVVJJL1VSSShodHRwczovL2V4YW1wbGUuY29tL2EpPj4+Pl0+PgplbmRvYmoKOCAwIG9iago8PC9MZW5ndGggNTY+PnN0cmVhbQpCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAyNjAgVG0gKFNlY29uZCBwYWdlIGxpbmspIFRqIEVUCgplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU0IDAwMDAwIG4gCjAwMDAwMDAxMTEgMDAwMDAgbiAKMDAwMDAwMDE5OSAwMDAwMCBuIAowMDAwMDAwMjU2IDAwMDAwIG4gCjAwMDAwMDAzNjggMDAwMDAgbiAKMDAwMDAwMDczNiAwMDAwMCBuIAowMDAwMDAwOTU5IDAwMDAwIG4gCnRyYWlsZXI8PC9TaXplIDkvUm9vdCAxIDAgUi9JbmZvIDQgMCBSPj4Kc3RhcnR4cmVmCjEwNjIKJSVFT0YK",
+    "badop.pdf": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDIvS2lkc1s1IDAgUiA3IDAgUl0+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nPj4KZW5kb2JqCjQgMCBvYmoKPDwvVGl0bGUoU2FtcGxlIHJlcG9ydCkvQXV0aG9yKEV4YW1wbGUpPj4KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA2IDAgUj4+CmVuZG9iago2IDAgb2JqCjw8L0xlbmd0aCAzMjA+PnN0cmVhbQpCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMjAgMjAwIFRtIChSaWdodCBvbmUpIFpqIEVUCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIyMCAxODYgVG0gKFJpZ2h0IHR3bykgVGogRVQKQlQgL0YxIDEyIFRmIDEgMCAwIDEgMjAgMjYwIFRtIChRdWFydGVybHkgcmVwb3J0KSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAyMDAgVG0gKExlZnQgaW5mb3ItKSBUaiBFVApCVCAvRjEgMTIgVGYgMSAwIDAgMSAyMCAxODYgVG0gKG1hdGlvbiBjYWbpKSBUaiBFVApCVCAvRjEgMTIgVGYgMC43MDcgMC43MDcgLTAuNzA3IDAuNzA3IDE1MCA2MCBUbSAoRFJBRlQpIFRqIEVUCgplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNDAwIDMwMF0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDMgMCBSPj4+Pi9Db250ZW50cyA4IDAgUi9Bbm5vdHNbPDwvVHlwZS9Bbm5vdC9TdWJ0eXBlL0xpbmsvUmVjdFsxOCAyNTUgMTIwIDI3NV0vQm9yZGVyWzAgMCAwXS9BPDwvUy9VUkkvVVJJKGh0dHBzOi8vZXhhbXBsZS5jb20vYSk+Pj4+XT4+CmVuZG9iago4IDAgb2JqCjw8L0xlbmd0aCA1Nj4+c3RyZWFtCkJUIC9GMSAxMiBUZiAxIDAgMCAxIDIwIDI2MCBUbSAoU2Vjb25kIHBhZ2UgbGluaykgVGogRVQKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTQgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTk5IDAwMDAwIG4gCjAwMDAwMDAyNTYgMDAwMDAgbiAKMDAwMDAwMDM2OCAwMDAwMCBuIAowMDAwMDAwNzM2IDAwMDAwIG4gCjAwMDAwMDA5NTkgMDAwMDAgbiAKdHJhaWxlcjw8L1NpemUgOS9Sb290IDEgMCBSL0luZm8gNCAwIFI+PgpzdGFydHhyZWYKMTA2MgolJUVPRgo=",
+    "kept.txt": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Cases": [
+    {
+      "ID": "text",
+      "Assertions": [
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 16,
+              "lines": 9,
+              "document_warnings": 0,
+              "unencoded": 0
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-dry-run",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 16
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-occupied",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-first-page",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--first-page",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 1,
+              "words": 3
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5365636f6e642070616765206c696e6b0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-last-page",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--last-page",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 1,
+              "words": 13
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-crop",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--crop",
+            "200,80,200,60",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 4
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5269676874206f6e650a52696768742074776f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-no-diagonal",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--no-diagonal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "words": 12
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-hyphens",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--hyphens",
+            "none",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "words": 17,
+              "lines": 10
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-encoding",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--encoding",
+            "UTF-16",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "words": 16,
+              "unencoded": 0
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "0051007500610072007400650072006c0079"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-ascii",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--encoding",
+            "ASCII7",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "unencoded": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-no-page-breaks",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--first-page",
+            "2",
+            "--no-page-breaks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 18,
+              "pages": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5365636f6e642070616765206c696e6b0a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-urls",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--first-page",
+            "2",
+            "--urls",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "words": 4
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5365636f6e642070616765206c696e6b205b68747470733a2f2f6578616d706c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-column-spacing",
+          "Args": [
+            "text",
+            "gutter5.pdf",
+            "out.txt",
+            "--column-spacing",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 4
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "4c6566742063656c6c2052696768742063656c6c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-columns",
+          "Args": [
+            "text",
+            "gutter5.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 8
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "4c6566742063656c6c0a4c6566742063656c6c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-warning",
+          "Args": [
+            "text",
+            "badop.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "document_warnings": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-no-text",
+          "Args": [
+            "text",
+            "blank.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POPPLER_NO_TEXT",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-locked",
+          "Args": [
+            "text",
+            "locked.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POPPLER_PASSWORD_REQUIRED",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-invalid",
+          "Args": [
+            "text",
+            "notpdf.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POPPLER_INPUT_INVALID",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-lost-page",
+          "Args": [
+            "text",
+            "missingpage.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POPPLER_INPUT_INVALID",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-after-end",
+          "Args": [
+            "text",
+            "sample.pdf",
+            "out.txt",
+            "--first-page",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "layout",
+      "Assertions": [
+        {
+          "Job": "layout",
+          "ID": "layout",
+          "Args": [
+            "layout",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 17,
+              "lines": 8
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "517561727465726c79207265706f72740a0a0a0a0a4c65667420696e666f722d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "layout",
+          "ID": "layout-dry-run",
+          "Args": [
+            "layout",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 17
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "layout",
+          "ID": "layout-occupied",
+          "Args": [
+            "layout",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "raw",
+      "Assertions": [
+        {
+          "Job": "raw",
+          "ID": "raw",
+          "Args": [
+            "raw",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 18,
+              "lines": 9
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "5269676874206f6e650a52696768742074776f0a517561727465726c79"
+              }
+            }
+          }
+        },
+        {
+          "Job": "raw",
+          "ID": "raw-dry-run",
+          "Args": [
+            "raw",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 18
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "raw",
+          "ID": "raw-occupied",
+          "Args": [
+            "raw",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "html",
+      "Assertions": [
+        {
+          "Job": "html",
+          "ID": "html",
+          "Args": [
+            "html",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 16,
+              "lines": 9
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "3c21444f43545950452068746d6c205055424c494320222d2f2f5733432f2f44"
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-dry-run",
+          "Args": [
+            "html",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 16
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-occupied",
+          "Args": [
+            "html",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "words",
+      "Assertions": [
+        {
+          "Job": "words",
+          "ID": "words",
+          "Args": [
+            "words",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 17
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "3c21444f43545950452068746d6c205055424c494320222d2f2f5733432f2f44"
+              }
+            }
+          }
+        },
+        {
+          "Job": "words",
+          "ID": "words-dry-run",
+          "Args": [
+            "words",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 17
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "words",
+          "ID": "words-occupied",
+          "Args": [
+            "words",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "blocks",
+      "Assertions": [
+        {
+          "Job": "blocks",
+          "ID": "blocks",
+          "Args": [
+            "blocks",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 17,
+              "lines": 10,
+              "blocks": 8
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "3c21444f43545950452068746d6c205055424c494320222d2f2f5733432f2f44"
+              }
+            }
+          }
+        },
+        {
+          "Job": "blocks",
+          "ID": "blocks-dry-run",
+          "Args": [
+            "blocks",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 17
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "blocks",
+          "ID": "blocks-occupied",
+          "Args": [
+            "blocks",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "table",
+      "Assertions": [
+        {
+          "Job": "table",
+          "ID": "table",
+          "Args": [
+            "table",
+            "sample.pdf",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2,
+              "words": 17,
+              "lines": 10,
+              "blocks": 8
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "6c6576656c09706167655f6e756d097061725f6e756d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "table",
+          "ID": "table-dry-run",
+          "Args": [
+            "table",
+            "sample.pdf",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "words": 17
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "table",
+          "ID": "table-occupied",
+          "Args": [
+            "table",
+            "sample.pdf",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "encodings",
+      "Assertions": [
+        {
+          "Job": "encodings",
+          "ID": "encodings",
+          "Args": [
+            "encodings",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 23
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "poppler"
+executable = "pdftotext"
+public_name = "poppler"
+version = "26.11.0"
+
+[[sources]]
+id = "pdftotext-help"
+kind = "help"
+revision = "26.11.0"
+location = "sources/pdftotext-help.txt"
+sha256 = "6d16f7dc235ef029b402b34bca2cd0186368412bff0e913a95b622fd6e0b61bc"
+items = [
+  "text",
+  "layout",
+  "raw",
+  "html",
+  "words",
+  "blocks",
+  "table",
+  "encodings",
+  "first-page",
+  "last-page",
+  "crop-left",
+  "crop-top",
+  "crop-width",
+  "crop-height",
+  "no-diagonal",
+  "encoding",
+  "no-page-breaks",
+  "urls",
+  "column-spacing",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "pdftotext-manual"
+kind = "manual"
+revision = "26.11.0"
+location = "sources/pdftotext-manual.txt"
+sha256 = "2b4baa23c6d03a6f110c2abd86a2045241dcbb78a53f380eefac52154f50c89b"
+items = [
+  "hyphens",
+]
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "layout"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raw"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "html"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "words"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "blocks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "table"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encodings"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "text"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = []
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "layout"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-layout"]
+target = "result"
+job = "layout"
+
+[[coverage]]
+id = "raw"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-raw"]
+target = "result"
+job = "raw"
+
+[[coverage]]
+id = "html"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-htmlmeta"]
+target = "result"
+job = "html"
+
+[[coverage]]
+id = "words"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-bbox"]
+target = "result"
+job = "words"
+
+[[coverage]]
+id = "blocks"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-bbox-layout"]
+target = "result"
+job = "blocks"
+
+[[coverage]]
+id = "table"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-tsv"]
+target = "result"
+job = "table"
+
+[[coverage]]
+id = "encodings"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-listenc"]
+target = "result"
+job = "encodings"
+
+[[coverage]]
+id = "first-page"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-f"]
+target = "parameter"
+job = "text"
+name = "first-page"
+assertion = "text-first-page"
+
+[[coverage]]
+id = "last-page"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-l"]
+target = "parameter"
+job = "text"
+name = "last-page"
+assertion = "text-last-page"
+
+[[coverage]]
+id = "crop-left"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-x"]
+target = "parameter"
+job = "text"
+name = "crop"
+assertion = "text-crop"
+
+[[coverage]]
+id = "crop-top"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-y"]
+target = "parameter"
+job = "text"
+name = "crop"
+assertion = "text-crop"
+
+[[coverage]]
+id = "crop-width"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-W"]
+target = "parameter"
+job = "text"
+name = "crop"
+assertion = "text-crop"
+
+[[coverage]]
+id = "crop-height"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-H"]
+target = "parameter"
+job = "text"
+name = "crop"
+assertion = "text-crop"
+
+[[coverage]]
+id = "no-diagonal"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-nodiag"]
+target = "parameter"
+job = "text"
+name = "no-diagonal"
+assertion = "text-no-diagonal"
+
+[[coverage]]
+id = "encoding"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-enc"]
+target = "parameter"
+job = "text"
+name = "encoding"
+assertion = "text-encoding"
+
+[[coverage]]
+id = "no-page-breaks"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-nopgbrk"]
+target = "parameter"
+job = "text"
+name = "no-page-breaks"
+assertion = "text-no-page-breaks"
+
+[[coverage]]
+id = "urls"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-urls"]
+target = "parameter"
+job = "text"
+name = "urls"
+assertion = "text-urls"
+
+[[coverage]]
+id = "column-spacing"
+source_id = "pdftotext-help"
+kind = "flag"
+source = "pdftotext"
+flags = ["-colspacing"]
+target = "parameter"
+job = "text"
+name = "column-spacing"
+assertion = "text-column-spacing"
+
+[[coverage]]
+id = "hyphens"
+source_id = "pdftotext-manual"
+kind = "flag"
+source = "pdftotext"
+flags = ["-remove-hyphens"]
+target = "parameter"
+job = "text"
+name = "hyphens"
+assertion = "text-hyphens"
+
+[[coverage]]
+id = "show-help"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "pdftotext-help"
+kind = "operation"
+source = "pdftotext"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
