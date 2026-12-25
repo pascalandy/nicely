@@ -1,0 +1,219 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ncdu"
+executable = "ncdu"
+public_name = "ncdu"
+version = "2.9.2"
+
+[[sources]]
+id = "ncdu-help"
+kind = "help"
+revision = "2.9.2"
+location = "sources/ncdu-help.txt"
+sha256 = "154e8dd6ff60d3b8179d3b66394135479f3c6d499e7c13f76f814f0d4fa2ec24"
+items = ["export", "convert", "export-binary", "browse", "browse-export", "show-help", "show-version", "export-extended", "export-compress", "export-exclude", "export-exclude-from", "convert-extended", "convert-compress", "convert-compress-level"]
+
+[[sources]]
+id = "ncdu-man"
+kind = "manual"
+revision = "2.9.2"
+location = "sources/ncdu-man.txt"
+sha256 = "7f4fb8290358f8a366305280eb2d69421845b0cdfca1e1de467f1a9f726a83f0"
+items = []
+
+[[sources]]
+id = "ncdu-jsonfmt"
+kind = "docs"
+revision = "2.9.2"
+location = "sources/ncdu-jsonfmt.txt"
+sha256 = "0c071edeb44f2541418654efbaed505583c490acd77f46e3dd8ebb08bd3ba642"
+items = []
+
+[[sources]]
+id = "ncdu-runs"
+kind = "docs"
+revision = "2.9.2"
+location = "sources/ncdu-runs.txt"
+sha256 = "910dc6a890f2a979562236d3c0db8cb6077cdaab1dd7a1a6955bb32bfbec5702"
+items = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-binary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "browse"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "browse-export"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "export"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["-o"]
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "convert"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["-f", "-o"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "export-binary"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["-O"]
+target = "result"
+job = "export-binary"
+
+[[coverage]]
+id = "browse"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = []
+target = "exclusion"
+job = "browse"
+
+[[coverage]]
+id = "browse-export"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["-f"]
+target = "exclusion"
+job = "browse-export"
+
+[[coverage]]
+id = "show-help"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "ncdu-help"
+kind = "operation"
+source = "ncdu"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "export-extended"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["--extended"]
+target = "parameter"
+job = "export"
+name = "extended"
+assertion = "export-extended"
+
+[[coverage]]
+id = "export-compress"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["--compress"]
+target = "parameter"
+job = "export"
+name = "compress"
+assertion = "export-compress"
+
+[[coverage]]
+id = "export-exclude"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["--exclude"]
+target = "parameter"
+job = "export"
+name = "exclude"
+assertion = "export-exclude"
+
+[[coverage]]
+id = "export-exclude-from"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["--exclude-from"]
+target = "parameter"
+job = "export"
+name = "exclude-from"
+assertion = "export-exclude-from"
+
+[[coverage]]
+id = "convert-extended"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["-f", "--extended"]
+target = "parameter"
+job = "convert"
+name = "extended"
+assertion = "convert-extended"
+
+[[coverage]]
+id = "convert-compress"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["-f", "--compress"]
+target = "parameter"
+job = "convert"
+name = "compress"
+assertion = "convert-compress"
+
+[[coverage]]
+id = "convert-compress-level"
+source_id = "ncdu-help"
+kind = "flag"
+source = "ncdu"
+flags = ["-f", "--compress-level"]
+target = "parameter"
+job = "convert"
+name = "compress-level"
+assertion = "convert-compress-level"

@@ -1,0 +1,217 @@
+# English catalog for ncly ncdu.
+
+["ncdu.summary"]
+description = "One-line summary of the ncdu provider"
+other = "Save the disk usage of a local folder as an ncdu JSON export, and read such an export"
+
+["ncdu.command.export"]
+description = "Summary of ncdu export"
+other = "Scan one folder and save the size of each file and folder in a JSON export"
+
+["ncdu.command.convert"]
+description = "Summary of ncdu convert"
+other = "Check an export, sum it up, and write it again as plain or compressed JSON"
+
+["ncdu.arg.folder"]
+description = "Summary of the folder argument"
+other = "Folder to scan, without the folders of other filesystems"
+
+["ncdu.arg.input"]
+description = "Summary of the input argument"
+other = "JSON export to read, plain or compressed with Zstandard"
+
+["ncdu.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the new or replaced export"
+
+["ncdu.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out the files and folders that match a pattern, such as *.log. Repeat it for more patterns"
+
+["ncdu.flag.exclude_from"]
+description = "Summary of --exclude-from"
+other = "Text file with one pattern to leave out per line"
+
+["ncdu.flag.extended"]
+description = "Summary of --extended"
+other = "Keep the owner, the mode, and the change date of each entry"
+
+["ncdu.flag.compress"]
+description = "Summary of --compress"
+other = "Compress the output with Zstandard"
+
+["ncdu.flag.compress_level"]
+description = "Summary of --compress-level"
+other = "Zstandard level from 1 (fastest) to 19 (smallest), 4 by default. It needs --compress"
+
+["ncdu.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without a question"
+
+["ncdu.text.export_done"]
+description = "Human output after an export"
+other = "Saved the usage of {{.Input}} in {{.Output}} ({{.Size}})."
+
+["ncdu.text.export_dry_run"]
+description = "Human output for a dry run of export"
+other = "Planned export of {{.Input}} to {{.Output}}. The scan runs only without --dry-run."
+
+["ncdu.text.convert_done"]
+description = "Human output after a conversion"
+other = "Converted {{.Input}} to {{.Output}} ({{.Size}})."
+
+["ncdu.text.convert_dry_run"]
+description = "Human output for a dry run of convert"
+other = "Planned conversion of {{.Input}} to {{.Output}}."
+
+["ncdu.text.details_dropped"]
+description = "Human note when the output lacks details of the source"
+other = "The output leaves out the owners, modes, and dates of the source. Add --extended to keep them."
+
+["ncdu.text.totals"]
+description = "Human totals of an export. Disk is a formatted size"
+other = "{{.Root}}: {{.Disk}} on disk, files: {{.Files}}, folders: {{.Folders}}"
+
+["ncdu.text.excluded"]
+description = "Human note with the number of excluded entries"
+other = "Left out by a pattern: {{.Entries}}"
+
+["ncdu.text.other_filesystems"]
+description = "Human note with the number of folders on another filesystem"
+other = "Folders of other filesystems, not scanned: {{.Entries}}"
+
+["ncdu.text.read_errors"]
+description = "Human note with the number of unreadable entries"
+other = "The export is incomplete. Entries that ncdu could not read: {{.Entries}}"
+
+["ncdu.text.non_utf8"]
+description = "Human note with the number of names that are not UTF-8"
+other = "Names with bytes that are not UTF-8: {{.Entries}}"
+
+["ncdu.error.path_not_found"]
+description = "Message for a missing input path"
+other = "{{.Value}} does not exist."
+
+["ncdu.hint.path_not_found"]
+description = "Hint for a missing input path"
+other = "Check the path, then run the command again."
+
+["ncdu.error.permission_denied"]
+description = "Message for an unreadable input"
+other = "{{.Value}} cannot be read."
+
+["ncdu.hint.permission_denied"]
+description = "Hint for an unreadable input"
+other = "Give your user the right to read it, or choose another path."
+
+["ncdu.error.not_a_folder"]
+description = "Message for an input that is not a folder"
+other = "{{.Value}} is not a folder."
+
+["ncdu.hint.not_a_folder"]
+description = "Hint for an input that is not a folder"
+other = "Give one existing folder to scan."
+
+["ncdu.error.not_a_file"]
+description = "Message for an input that is not a regular file"
+other = "{{.Value}} is not a regular file."
+
+["ncdu.hint.not_a_file"]
+description = "Hint for an input that is not a regular file"
+other = "Give an existing regular file. Pipes and folders are refused."
+
+["ncdu.error.empty_pattern"]
+description = "Message for an empty --exclude"
+other = "An --exclude pattern is empty."
+
+["ncdu.hint.empty_pattern"]
+description = "Hint for an empty --exclude"
+other = "Give a pattern such as *.log, or leave the flag out."
+
+["ncdu.error.bad_patterns"]
+description = "Message for a pattern file that ncdu refuses"
+other = "ncdu cannot read the patterns of this scan."
+
+["ncdu.hint.bad_patterns"]
+description = "Hint for a pattern file that ncdu refuses"
+other = "Write one short pattern per line in the --exclude-from file."
+
+["ncdu.error.level"]
+description = "Message for a compression level out of range"
+other = "{{.Value}} is not a compression level."
+
+["ncdu.hint.level"]
+description = "Hint for a compression level out of range"
+other = "Give a whole number from 1 to 19 to --compress-level."
+
+["ncdu.error.level_alone"]
+description = "Message for --compress-level without --compress"
+other = "--compress-level has no effect without --compress."
+
+["ncdu.hint.level_alone"]
+description = "Hint for --compress-level without --compress"
+other = "Add --compress, or leave --compress-level out."
+
+["ncdu.error.same_path"]
+description = "Message for an output that is also an input"
+other = "The output {{.Value}} is also an input."
+
+["ncdu.hint.same_path"]
+description = "Hint for an output that is also an input"
+other = "Choose another output path."
+
+["ncdu.error.bad_output"]
+description = "Message for an unusable output path"
+other = "{{.Value}} cannot be an output file."
+
+["ncdu.hint.bad_output"]
+description = "Hint for an unusable output path"
+other = "Give the path of a new file, or of a regular file to replace."
+
+["ncdu.error.output_parent"]
+description = "Message for an output in a missing folder"
+other = "The folder of {{.Value}} does not exist."
+
+["ncdu.hint.output_parent"]
+description = "Hint for an output in a missing folder"
+other = "Create that folder first, or choose another output path."
+
+["ncdu.error.output_permission"]
+description = "Message for an output that cannot be written"
+other = "{{.Value}} cannot be written."
+
+["ncdu.hint.output_permission"]
+description = "Hint for an output that cannot be written"
+other = "Choose a folder where your user can write."
+
+["ncdu.error.invalid_export"]
+description = "Message for a damaged or foreign export"
+other = "{{.Value}} is not a complete ncdu JSON export."
+
+["ncdu.hint.invalid_export"]
+description = "Hint for a damaged or foreign export"
+other = "Give a file that ncdu -o or ncly ncdu export wrote, or export the folder again."
+
+["ncdu.error.binary_export"]
+description = "Message for a binary export"
+other = "{{.Value}} is a binary ncdu export, which this provider does not read."
+
+["ncdu.hint.binary_export"]
+description = "Hint for a binary export"
+other = "Export the folder again with ncly ncdu export."
+
+["ncdu.error.output_conflict"]
+description = "Message for an output that changed during the run"
+other = "{{.Value}} changed while the command ran, so it was not replaced."
+
+["ncdu.hint.output_conflict"]
+description = "Hint for an output that changed during the run"
+other = "Check that file, then run the command again."
+
+["ncdu.error.runtime"]
+description = "Message for an unexpected failure"
+other = "ncdu did not give a usable export."
+
+["ncdu.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free disk space and the folder, then run the command again."

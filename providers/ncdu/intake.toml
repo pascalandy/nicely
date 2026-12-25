@@ -1,0 +1,102 @@
+# Intake record for ncdu 2.9.2.
+# Facts come from the saved help, manual, format description, and runs on throwaway files.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: ncdu 2.9.2 ships the executable ncdu. Arch Linux provides it via sudo pacman -S ncdu and macOS via brew install ncdu. It needs no account, key, payment, or network."
+source = "sources/ncdu-man.txt and docs/tool-graph/graph.toml"
+revision = "ncdu 2.9.2"
+read = "NAME and OPTIONS, and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: -o scans a folder into a JSON export, and -f with -o reads an export and writes it again. -O writes a binary export, which the request leaves out. Without -o or -O, ncdu opens its browser, which can delete files. --help and --version are upkeep."
+source = "sources/ncdu-help.txt and sources/ncdu-man.txt"
+revision = "ncdu 2.9.2"
+read = "Mode Selection"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: extended, compress, exclude, and exclude-from on export, and extended, compress, and compress-level on convert, each with its own live assertion. The export command also takes compress-level through the same client function. The effect of a level shows only in a large export, so the live proof stands on convert."
+source = "sources/ncdu-man.txt and sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "Scan Options and Export Options, and the first bytes per level"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the client always passes -x, so an export never enters another filesystem, and the answer counts the folders that it skipped. The provider does not expose --follow-symlinks, --exclude-caches, or --exclude-kernfs, because the live runner has no link, subfolder, or pseudo filesystem below its folder to prove them. --threads only tunes the scan. The interface options change nothing in an export."
+source = "sources/ncdu-man.txt and docs/reference/contract/distillation-live.md"
+revision = "ncdu 2.9.2"
+read = "Scan Options and Interface Options, and Folder of an assertion"
+
+[[facts]]
+kind = "sourced"
+statement = "Config: ncdu reads /etc/ncdu.conf and ~/.config/ncdu/config, whose options can change an export. The client passes --ignore-config."
+source = "sources/ncdu-man.txt"
+revision = "ncdu 2.9.2"
+read = "CONFIGURATION"
+
+[[facts]]
+kind = "sourced"
+statement = "Format: an export is the array [major, minor, metadata, directory]. A directory is an array whose first element describes it. Sizes are asize and dsize, 0 when absent. dev is inherited from the parent. Entries with the same dev and ino and an nlink over 1 are one hard linked file. excluded and read_error mark what the sizes leave out. Only an extended export has uid, gid, mode, and mtime."
+source = "sources/ncdu-jsonfmt.txt"
+revision = "read on 2026-12-25"
+read = "Top-level object to Extended information"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: ncdu exits 0 when it cannot read a folder below the scanned one, and marks it read_error. The client counts these entries and reports complete = false. It also reads each whole export back before it saves it."
+source = "sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "the entry closed of the first run"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and stderr: a refusal exits 1, with a message after the clear sequence ESC[J. A missing, unreadable, or non-folder path gives 'Error opening directory: '. A damaged export gives 'Error importing file on line ' or 'Error reading file '. A pattern file with a line that is too long gives 'Error reading excludes from '."
+source = "sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "each run with exit 1"
+
+[[facts]]
+kind = "sourced"
+statement = "Binary source: -f also reads a binary export. ncdu accepts a binary export with a damaged block header and exits 0, so its reading proves nothing. The client refuses a binary export by its first bytes, as the request leaves that format out."
+source = "sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "the run on bad.bin"
+
+[[facts]]
+kind = "sourced"
+statement = "Lost on convert: ncdu writes the time of the conversion as timestamp, never the time of the scan. Without -e, it drops the owners, modes, and dates of an extended export."
+source = "sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "the runs with -f t.json"
+
+[[facts]]
+kind = "sourced"
+statement = "Compression level: the manual allows 1 to 19. ncdu also accepts 20, and refuses 0 and 25. The client accepts 1 to 19."
+source = "sources/ncdu-man.txt and sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "Export Options, and the runs with --compress-level"
+
+[[facts]]
+kind = "sourced"
+statement = "Blocking input: ncdu waits without end on a named pipe given to -f. The client accepts only regular files."
+source = "sources/ncdu-runs.txt"
+revision = "ncdu 2.9.2"
+read = "the run on pipe, which its time limit ended"
+
+[[facts]]
+kind = "inference"
+statement = "ncdu writes no checksum in a compressed export, so a changed byte that keeps the JSON valid cannot be noticed."
+
+[[experiments]]
+command = "ncdu --ignore-config -0 -x -o - -- t, with the output of -o - in an unlinked file"
+result = "exit 0; the export does not list its own output, which it does with -o t/out.json"
+
+[[experiments]]
+command = "ncdu --ignore-config -0 -x --exclude= -o - -- t"
+result = "exit 0; an empty pattern excludes nothing, so the client refuses it"
+
+[[experiments]]
+command = "ncdu --ignore-config -0 -x --exclude-caches -o - -- cache, where cache holds CACHEDIR.TAG"
+result = "exit 0; the scanned folder itself is never excluded"

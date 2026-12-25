@@ -1,0 +1,59 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "18a3bc744d9c8d7fe9f55eb7164f9d710428aab99c9248a78193366573278cea"
+
+[[jobs]]
+id = "export"
+source = "ncdu"
+flags = ["-o"]
+class = "command"
+wave = 1
+command = "ncdu export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert"
+source = "ncdu"
+flags = ["-f", "-o"]
+class = "command"
+wave = 1
+command = "ncdu convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export-binary"
+source = "ncdu"
+flags = ["-O"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "browse"
+source = "ncdu"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "browse-export"
+source = "ncdu"
+flags = ["-f"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "ncdu"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "ncdu"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

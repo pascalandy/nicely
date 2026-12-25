@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "16553a4c341ac14a117ef8443d70f8fb10d08744fdb76549f1e1165e370c02d1"
+request = "the JSON exports (-o) and the reading of an export (-f). Leave out the binary export (-O) and the interactive browser"
+
+[[waves]]
+id = 1
+chosen = "the JSON exports (-o) and the reading of an export (-f). Leave out the binary export (-O) and the interactive browser"
+selected = ["export", "convert"]

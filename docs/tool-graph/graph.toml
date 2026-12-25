@@ -2294,8 +2294,9 @@ command = "sudo pacman -S duf"
 kind = "cli"
 collections = ["disk"]
 evidence = "brew 35,734 (#443)"
-status = "candidate"
 access = "open"
+status = "distilled"
+provider = "ncdu"
 
 [tool.ncdu.install.macos]
 with = "brew"

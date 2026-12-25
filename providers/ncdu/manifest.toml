@@ -1,0 +1,159 @@
+format_version = 1
+contract_version = 1
+domain = "ncdu"
+
+[programs.ncdu]
+version = "2.9.2"
+install = { brew = ["brew", "install", "ncdu"], pacman = ["sudo", "pacman", "-S", "ncdu"] }
+
+[[errors]]
+code = "NCDU_PATH_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "NCDU_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "NCDU_INVALID_EXPORT"
+exit = 2
+commands = ["ncdu convert"]
+
+[[errors]]
+code = "NCDU_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+commands = ["ncdu export", "ncdu convert"]
+
+[[commands]]
+path = "ncdu"
+summary = "ncdu.summary"
+examples = ["ncly ncdu export Downloads usage.json --dry-run", "ncly ncdu convert usage.json usage.json.zst --compress --json"]
+
+[[commands]]
+path = "ncdu export"
+summary = "ncdu.command.export"
+examples = ["ncly ncdu export Downloads usage.json --dry-run", "ncly ncdu export . usage.json --exclude node_modules --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ncdu"] }
+args = [
+  { name = "folder", required = true, summary = "ncdu.arg.folder" },
+  { name = "output", required = true, summary = "ncdu.arg.output" },
+]
+flags = [
+  { name = "exclude", value = "pattern", variadic = true, summary = "ncdu.flag.exclude" },
+  { name = "exclude-from", value = "file", summary = "ncdu.flag.exclude_from" },
+  { name = "extended", summary = "ncdu.flag.extended" },
+  { name = "compress", summary = "ncdu.flag.compress" },
+  { name = "compress-level", value = "level", type = "integer", summary = "ncdu.flag.compress_level" },
+  { name = "force", summary = "ncdu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "output", "compressed", "extended", "bytes_written", "root", "files", "folders", "disk_bytes", "file_bytes", "excluded", "other_filesystems", "read_errors", "non_utf8", "complete"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+output = { type = "string" }
+compressed = { type = "boolean" }
+extended = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 0 }
+root = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+disk_bytes = { type = "integer", minimum = 0 }
+file_bytes = { type = "integer", minimum = 0 }
+excluded = { type = "integer", minimum = 0 }
+other_filesystems = { type = "integer", minimum = 0 }
+read_errors = { type = "integer", minimum = 0 }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "output", "compressed", "extended", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+output = { type = "string" }
+compressed = { type = "boolean" }
+extended = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ncdu convert"
+summary = "ncdu.command.convert"
+examples = ["ncly ncdu convert usage.json usage.json.zst --compress --dry-run", "ncly ncdu convert usage.json.zst usage.json --extended --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ncdu"] }
+args = [
+  { name = "input", required = true, summary = "ncdu.arg.input" },
+  { name = "output", required = true, summary = "ncdu.arg.output" },
+]
+flags = [
+  { name = "extended", summary = "ncdu.flag.extended" },
+  { name = "compress", summary = "ncdu.flag.compress" },
+  { name = "compress-level", value = "level", type = "integer", summary = "ncdu.flag.compress_level" },
+  { name = "force", summary = "ncdu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "compressed", "extended", "details_dropped", "bytes_written", "root", "files", "folders", "disk_bytes", "file_bytes", "excluded", "other_filesystems", "read_errors", "non_utf8", "complete"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+compressed = { type = "boolean" }
+extended = { type = "boolean" }
+details_dropped = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 0 }
+root = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+disk_bytes = { type = "integer", minimum = 0 }
+file_bytes = { type = "integer", minimum = 0 }
+excluded = { type = "integer", minimum = 0 }
+other_filesystems = { type = "integer", minimum = 0 }
+read_errors = { type = "integer", minimum = 0 }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "compressed", "extended", "details_dropped", "root", "files", "folders", "disk_bytes", "file_bytes", "excluded", "other_filesystems", "read_errors", "non_utf8", "complete", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+compressed = { type = "boolean" }
+extended = { type = "boolean" }
+details_dropped = { type = "boolean" }
+root = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+disk_bytes = { type = "integer", minimum = 0 }
+file_bytes = { type = "integer", minimum = 0 }
+excluded = { type = "integer", minimum = 0 }
+other_filesystems = { type = "integer", minimum = 0 }
+read_errors = { type = "integer", minimum = 0 }
+non_utf8 = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
