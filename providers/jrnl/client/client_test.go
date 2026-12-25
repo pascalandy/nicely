@@ -15,6 +15,7 @@ func TestHolds(t *testing.T) {
 		want                  bool
 	}{
 		{"text", "text", "[2026-01-02 09:00] A\n# Head\nPart\n===\nlast @x\n@x\n", true},
+		{"one text", "one-text", "[2026-01-02 09:00] A\n# Head\nPart\n===\nlast @x\n@x\n", true},
 		{"text without the last line", "text", "[2026-01-02 09:00] A\n# Head\nPart\n===\nlast @x\n", false},
 		{"markdown", "markdown", "### 2026-01-02 09:00 A\n\n#### Head\n#### Part\nlast @x\n@x\n", true},
 		{"markdown without a heading", "markdown", "### 2026-01-02 09:00 A\n\n#### Head\nlast @x\n@x\n", false},
@@ -72,8 +73,8 @@ func TestReadConfig(t *testing.T) {
 
 func TestMidnight(t *testing.T) {
 	for date, want := range map[string]bool{
-		"2026-01-07 00:00": true, "2026-01-07 0:00": true, "2026-01-07 12am": true, "2026-01-07 12:00 AM": true, "2026-01-07 12:00:00 a.m.": true,
-		"2026-01-07 10:00": false, "2026-01-07 12pm": false, "2026-01-07 12:30am": false, "2026-12-12": false, "": false,
+		"2026-01-07 00:00": true, "2026-01-07 0:00": true, "2026-01-07 12am": true, "2026-01-07T00:00": true, "2026-01-07T00:00:00": true, "00:00": true, "2026-01-07 12:00 AM": true, "2026-01-07 12:00:00 a.m.": true,
+		"2026-01-07 10:00": false, "2026-01-07T20:00:00": false, "2026-01-07 20:00:00": false, "2026-01-07 12pm": false, "2026-01-07 12:30am": false, "2026-12-12": false, "": false,
 	} {
 		if got := midnight.MatchString(date); got != want {
 			t.Errorf("%q: %v", date, got)

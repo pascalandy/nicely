@@ -25,10 +25,12 @@ func holds(format string, content []byte, entries []Entry) bool {
 	case "xml":
 		return holdsXML(content, entries)
 	}
+	// A file of split holds one entry in the same form.
+	format = strings.TrimPrefix(format, "one-")
 	rest := plain(string(content), format)
 	for _, e := range entries {
 		var ok bool
-		if rest, ok = after(rest, e, strings.TrimPrefix(format, "one-")); !ok {
+		if rest, ok = after(rest, e, format); !ok {
 			return false
 		}
 	}

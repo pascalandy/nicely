@@ -59,7 +59,7 @@ func (t Text) argument() (string, error) {
 }
 
 // midnight finds the forms of 00:00 in --date.
-var midnight = regexp.MustCompile(`(?i)\b(?:0?0:00(?::[0-9]{2})?|12(?::00){0,2} ?a\.?m\b)`)
+var midnight = regexp.MustCompile(`(?i)(?:^|[^0-9:])(?:0?0:00(?::[0-9]{2})?|12(?::00){0,2} ?a\.?m\b)`)
 
 // squeeze removes white space, because jrnl moves the line end between the title and the body.
 func squeeze(text string) string {

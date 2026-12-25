@@ -208,6 +208,33 @@
         },
         {
           "Job": "add-entry",
+          "ID": "add-midnight-iso",
+          "Args": [
+            "add",
+            "Hello",
+            "--date",
+            "2026-03-04T00:00",
+            "--starred",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030303a30305d2048656c6c6f202a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
           "ID": "add-bad-date-star",
           "Args": [
             "add",
@@ -1593,6 +1620,33 @@
               "2026-02-28_no-label-here.txt": {
                 "Exists": true,
                 "Prefix": "5b323032362d30322d32382031303a33305d204e6f206c6162656c2068657265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-entries",
+          "ID": "split-text-hash",
+          "Args": [
+            "split",
+            ".",
+            "--format",
+            "text",
+            "--journal",
+            "hash",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "file_count": 1,
+              "entry_count": 1
+            },
+            "Files": {
+              "2026-01-02_garden-note.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30312d30322030393a30305d202367617264656e206e6f74650a"
               }
             }
           }
