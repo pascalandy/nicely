@@ -3,6 +3,8 @@ package ddrescue
 import (
 	"os"
 	"path/filepath"
+	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/ddrescue/client"
@@ -76,6 +78,9 @@ func TestRefusals(t *testing.T) {
 		{"resume in short half.map", flags{"force": "true"}, client.CodeFilesMismatch},
 		{"resume in half half.map", flags{"force": "true", "output-position": "1"}, client.CodeFilesMismatch},
 		{"resume in half half.map", flags{"force": "true", "position": "600", "output-position": "0"}, client.CodeFilesMismatch},
+		{"resume other half half.map", flags{"force": "true"}, client.CodeFilesMismatch},
+		{"copy pipe new new.map", nil, usage},
+		{"copy in pipe new.map", flags{"force": "true"}, usage},
 		{"generate short in new.map", nil, client.CodeFilesMismatch},
 		{"fill half half.map mark new", flags{"status": "bad"}, client.CodeFilesMismatch},
 		{"fill short half.map mark new", flags{"status": "bad"}, client.CodeFilesMismatch},
@@ -84,6 +89,10 @@ func TestRefusals(t *testing.T) {
 			dir := folder(t)
 			write(t, "empty", "")
 			write(t, "short", source[:100])
+			write(t, "other", strings.ToUpper(source))
+			if err := syscall.Mkfifo("pipe", 0o600); err != nil {
+				t.Fatal(err)
+			}
 			write(t, "bad.map", "0 + 1\n0 1024 -\n")
 			write(t, "locked", source)
 			if err := os.Chmod("locked", 0); err != nil {
@@ -115,11 +124,14 @@ func TestRefusals(t *testing.T) {
 
 func TestInvalidMaps(t *testing.T) {
 	for _, content := range []string{"", "garbage\n", "0 + 1\n", "0 + 1\n0 512 +\n600 424 -\n", "0 + 1\n0 512 +\n512 51", "0 + 1\n0 512 x\n", "0 + 1\n0 5_12 +\n", "\x00", "0 + 1\n0 512 + 7\n"} {
-		for _, command := range []string{"resume in half broken", "simulate in broken new new.map", "fill zeros broken mark new"} {
+		for _, command := range []string{"resume in half broken", "simulate in broken new new.map", "fill zeros broken mark new", "copy in new new.map"} {
 			dir := folder(t)
 			write(t, "broken", content)
 			fake(t, "1.30", "echo reached >&2; exit 1")
 			c := call(t, command, flags{"force": "true", "status": "bad"})
+			if strings.HasPrefix(command, "copy") {
+				c.Flags["domain"] = "broken"
+			}
 			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInvalidMap, Exit: contract.ExitUsage}, dir)
 		}
 	}

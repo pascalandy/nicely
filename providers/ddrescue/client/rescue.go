@@ -36,7 +36,8 @@ func (c Counts) Complete() bool { return c.Rescued == c.Selected }
 type RescueResult struct {
 	Counts
 	New, ImageBytes int64
-	Replaces        bool
+	// A rescue has two outputs, so it can create one and replace the other.
+	Creates, Replaces bool
 }
 
 func count(blocks []Block, selected []Range) Counts {
@@ -54,7 +55,9 @@ type rescue struct {
 	size         int64
 	selected     []Range
 	before       []Range
-	options      []string
+	// trusted is the part of the input that the domain calls good, or all of it.
+	trusted []Range
+	options []string
 }
 
 // Rescue copies the readable data of the input to the image, and saves what it did in the map.
@@ -66,7 +69,15 @@ func (c Client) Rescue(ctx context.Context, r RescueRequest) (RescueResult, erro
 	if err != nil {
 		return RescueResult{}, err
 	}
-	res := RescueResult{Counts: Counts{Selected: total(p.selected)}, Replaces: p.image.was != nil || p.table.was != nil}
+	if r.Resume {
+		if err := c.checkSaved(ctx, p); err != nil {
+			return RescueResult{}, err
+		}
+	}
+	res := RescueResult{
+		Counts:  Counts{Selected: total(p.selected)},
+		Creates: p.image.was == nil || p.table.was == nil, Replaces: p.image.was != nil || p.table.was != nil,
+	}
 	if r.DryRun {
 		return res, nil
 	}
@@ -87,7 +98,7 @@ func (r RescueRequest) plan() (*rescue, error) {
 		}
 		return nil, err
 	}
-	p.selected = []Range{area}
+	p.selected, p.trusted = []Range{area}, []Range{{0, p.size}}
 	if r.Retries < 0 || r.Retries > 10 {
 		return nil, usage("retries", "--retries must be from 0 to 10")
 	}
@@ -144,6 +155,9 @@ func (p *rescue) limit(field, path string) error {
 		finished = []Range{{0, finished[len(finished)-1].End}}
 	}
 	p.selected = intersect(p.selected, finished)
+	if field == "domain" {
+		p.trusted = intersect(p.trusted, finished)
+	}
 	return nil
 }
 
@@ -165,6 +179,35 @@ func (p *rescue) resume() error {
 		return &Refusal{Code: CodeFilesMismatch, Path: p.Input}
 	}
 	return holds(p.Image, size, p.before, p.shift())
+}
+
+// checkSaved compares the data that the image already has with the input. ddrescue would mix two files without a message.
+// A part that the input cannot give again counts as equal, so the good blocks of a second copy can complete the first.
+func (c Client) checkSaved(ctx context.Context, p *rescue) error {
+	input, err := os.Open(p.Input)
+	if err != nil {
+		return failed(err)
+	}
+	defer func() { _ = input.Close() }()
+	image, err := os.Open(p.Image)
+	if err != nil {
+		return failed(err)
+	}
+	defer func() { _ = image.Close() }()
+	for _, part := range intersect(p.before, p.trusted) {
+		size := part.End - part.Start
+		saved := io.NewSectionReader(image, part.Start+p.shift(), size)
+		err := compare(stoppable{ctx, c, saved}, size, nil, []piece{copied(Range{0, size}, input, part.Start)})
+		switch {
+		case errors.Is(err, errDiffers):
+			return &Refusal{Code: CodeFilesMismatch, Field: "content", Path: p.Input, Err: err}
+		case typed(err):
+			return err
+		case err != nil:
+			return failed(err)
+		}
+	}
+	return nil
 }
 
 // holds refuses an image that cannot contain the given parts of the input.
@@ -227,6 +270,10 @@ func (c Client) rescue(ctx context.Context, p *rescue, res *RescueResult) error 
 
 // verify compares the image with the input for all new data, and with the old image for the rest.
 func (p *rescue) verify(r io.Reader, after []Block, res *RescueResult) error {
+	// The old image is the base of the comparison, so a change by another program must show first.
+	if err := p.image.unchanged(); err != nil {
+		return err
+	}
 	finished := withStatus(after, "+")
 	added := subtract(finished, p.before)
 	if len(subtract(p.before, finished)) != 0 || len(subtract(added, p.selected)) != 0 {

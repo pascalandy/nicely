@@ -74,6 +74,7 @@ func TestCompetingWriter(t *testing.T) {
 		{"copy in new new.map", "new.map", nil, client.CodeOutputConflict, contract.ExitRuntime, source},
 		{"copy in new new.map", "new", flags{"force": "true"}, client.CodeOutputConflict, contract.ExitRuntime, "theirs"},
 		{"copy in half new.map", "half", flags{"force": "true"}, client.CodeOutputConflict, contract.ExitRuntime, "theirs"},
+		{"resume in half half.map", "half", flags{"force": "true"}, client.CodeOutputConflict, contract.ExitRuntime, "theirs"},
 	} {
 		dir := folder(t)
 		fake(t, "1.30", allGood+"; printf theirs > '"+filepath.Join(dir, tc.write)+"'")

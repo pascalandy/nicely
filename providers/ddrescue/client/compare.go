@@ -39,8 +39,8 @@ func filled(to Range, data []byte, location bool, position int64, status byte) p
 		for at := offset - offset%sector; at < offset+int64(len(buf)); at += sector {
 			place := position + at
 			text := fmt.Appendf(nil, "\n# position 0x%08X sector 0x%08X status %c ", place, place/sector, status)
-			// ddrescue cuts a text that fills a short last sector, and ends it with a zero byte.
-			if room := to.End - to.Start - at; int64(len(text)) >= room {
+			// ddrescue cuts a text that is longer than a short last sector, and ends it with a zero byte.
+			if room := to.End - to.Start - at; int64(len(text)) > room {
 				text = append(text[:room-1], 0)
 			}
 			for i, c := range text {
@@ -52,6 +52,9 @@ func filled(to Range, data []byte, location bool, position int64, status byte) p
 		return nil
 	}}
 }
+
+// errDiffers starts the error of compare for other data, and not the one of a failed read.
+var errDiffers = errors.New("the output differs from the expected data")
 
 // compare reads a whole output. It must hold each piece, and elsewhere the bytes of base, then zeros after its end.
 func compare(r io.Reader, size int64, base io.ReaderAt, pieces []piece) error {
@@ -84,7 +87,7 @@ func compare(r io.Reader, size int64, base io.ReaderAt, pieces []piece) error {
 			}
 		}
 		if !bytes.Equal(got[:n], want[:n]) {
-			return fmt.Errorf("the output differs from the expected data after byte %d", pos)
+			return fmt.Errorf("%w after byte %d", errDiffers, pos)
 		}
 		pos += n
 	}

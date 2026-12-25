@@ -25,7 +25,7 @@ func handleGenerate(ctx context.Context, call provider.Call) contract.Outcome {
 	data := fields{"input": r.Input, "image": r.Image, "map": r.Map, "selected_bytes": res.Selected}
 	text := fields{"Image": provider.Display(r.Image), "Map": provider.Display(r.Map), "Rescued": call.Printer.Size(res.Rescued), "Selected": call.Printer.Size(res.Selected)}
 	if r.DryRun {
-		return planned(call, call.Printer.T("ddrescue.text.generate_plan", text), res.Replaces, data)
+		return planned(call, call.Printer.T("ddrescue.text.generate_plan", text), !res.Replaces, res.Replaces, data)
 	}
 	addCounts(data, res.Counts)
 	provider.PrintLine(call, call.Printer.T("ddrescue.text.generate_done", text))
@@ -49,13 +49,17 @@ func handleFill(ctx context.Context, call provider.Call) contract.Outcome {
 	}); out != nil {
 		return *out
 	}
-	data := fields{"image": r.Image, "map": r.Map, "data": r.Data, "output": r.Output, "location": r.Location, "filled_bytes": res.Filled, "filled_blocks": res.Blocks}
+	data := fields{"image": r.Image, "map": r.Map, "data": r.Data, "output": r.Output, "location": r.Location, "filled_bytes": res.Filled, "filled_blocks": res.Blocks, "unmapped_bytes": res.Unmapped}
 	text := fields{"Image": provider.Display(r.Image), "Output": provider.Display(r.Output), "Filled": call.Printer.Size(res.Filled), "Blocks": res.Blocks}
+	note := ""
+	if res.Unmapped > 0 {
+		note = "\n" + call.Printer.T("ddrescue.text.fill_unmapped", fields{"Size": call.Printer.Size(res.Unmapped)})
+	}
 	if r.DryRun {
-		return planned(call, call.Printer.T("ddrescue.text.fill_plan", text), res.Replaces, data)
+		return planned(call, call.Printer.T("ddrescue.text.fill_plan", text)+note, !res.Replaces, res.Replaces, data)
 	}
 	data["bytes_written"] = res.Bytes
-	provider.PrintLine(call, call.Printer.T("ddrescue.text.fill_done", text))
+	provider.PrintLine(call, call.Printer.T("ddrescue.text.fill_done", text)+note)
 	return contract.Outcome{Data: data}
 }
 
@@ -76,7 +80,7 @@ func handleWithin(ctx context.Context, call provider.Call) contract.Outcome {
 	data := fields{"input": r.Input, "output": r.Output, "position": r.Position, "output_position": r.OutputPosition, "copied_bytes": res.Copied}
 	text := fields{"Input": provider.Display(r.Input), "Output": provider.Display(r.Output), "Copied": call.Printer.Size(res.Copied), "Position": r.OutputPosition}
 	if r.DryRun {
-		return planned(call, call.Printer.T("ddrescue.text.within_plan", text), res.Replaces, data)
+		return planned(call, call.Printer.T("ddrescue.text.within_plan", text), !res.Replaces, res.Replaces, data)
 	}
 	data["bytes_written"] = res.Bytes
 	provider.PrintLine(call, call.Printer.T("ddrescue.text.within_done", text))

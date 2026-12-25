@@ -23,8 +23,10 @@ type FillRequest struct {
 // FillResult reports the filled image, or the plan of a dry run.
 type FillResult struct {
 	Filled, Bytes int64
-	Blocks        int
-	Replaces      bool
+	// Unmapped is the size of the end of the image that the map does not describe.
+	Unmapped int64
+	Blocks   int
+	Replaces bool
 }
 
 // Fill writes a new image. The image and the map of the user do not change.
@@ -71,6 +73,7 @@ func (c Client) Fill(ctx context.Context, r FillRequest) (FillResult, error) {
 	if err := holds(r.Image, size, needed, r.shift()); err != nil {
 		return res, err
 	}
+	res.Unmapped = max(0, size-blocks[len(blocks)-1].End-r.shift())
 	var pieces []piece
 	for _, b := range blocks {
 		if strings.IndexByte(statuses, b.Status) < 0 {

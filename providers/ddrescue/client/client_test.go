@@ -99,7 +99,7 @@ func TestFilled(t *testing.T) {
 	if err := p.read(buf, 520); err != nil || !strings.HasPrefix(string(buf), "ion 0x00000A00 sector 0x00000005 status - AD-SECTOR ") {
 		t.Errorf("%q %v", buf, err)
 	}
-	for size, want := range map[int64]string{1: "\x00", 3: "\n#\x00", 50: "\n# position 0x00000000 sector 0x00000000 status -\x00", 51: "\n# position 0x00000000 sector 0x00000000 status - c"} {
+	for size, want := range map[int64]string{1: "\x00", 3: "\n#\x00", 49: "\n# position 0x00000000 sector 0x00000000 status \x00", 50: "\n# position 0x00000000 sector 0x00000000 status - ", 51: "\n# position 0x00000000 sector 0x00000000 status - c"} {
 		short := make([]byte, size)
 		if err := filled(Range{0, size}, []byte("abc"), true, 0, '-').read(short, 0); err != nil || string(short) != want {
 			t.Errorf("%d: %q %v", size, short, err)
@@ -148,7 +148,7 @@ func TestCancellation(t *testing.T) {
 		}
 		t.Setenv("PATH", bin)
 		file := func(name string) string { return filepath.Join(dir, name) }
-		for name, text := range map[string]string{"in": "data", "image": "old", "map": "0 + 1\n0 3 +\n"} {
+		for name, text := range map[string]string{"in": "data", "image": "dat", "map": "0 + 1\n0 3 +\n"} {
 			if err := os.WriteFile(file(name), []byte(text), 0o600); err != nil {
 				t.Fatal(err)
 			}

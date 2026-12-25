@@ -136,6 +136,10 @@ other = "Made the map {{.Map}}. {{.Image}} seems to hold {{.Rescued}} of {{.Sele
 description = "Text of a dry run of fill"
 other = "Plan: fill {{.Filled}} in {{.Blocks}} block(s) of {{.Image}}, in the new file {{.Output}}."
 
+["ddrescue.text.fill_unmapped"]
+description = "Note after fill when the map is shorter than the image"
+other = "The map does not describe the last {{.Size}} of the image."
+
 ["ddrescue.text.fill_done"]
 description = "Text after fill"
 other = "Filled {{.Filled}} in {{.Blocks}} block(s) of {{.Image}}, in the new file {{.Output}}."
@@ -172,6 +176,14 @@ other = "{{.Path}} is not a valid ddrescue map: {{.Detail}}."
 description = "Hint for an invalid map"
 other = "Give the map that ddrescue wrote. If it is lost, ncly ddrescue generate can make one from the partial copy."
 
+["ddrescue.error.files_differ"]
+description = "Error for an input whose data differs from the data that the image already has"
+other = "{{.Path}} differs from the data that the image already has."
+
+["ddrescue.hint.files_differ"]
+description = "Hint for an input that is another file, or a damaged second copy"
+other = "Give the input of the first run, with its positions. For a second damaged copy, name the map of its good blocks with --domain."
+
 ["ddrescue.error.files_mismatch"]
 description = "Error for files that do not belong together"
 other = "The size of {{.Path}} does not match the other files of this rescue."
@@ -194,7 +206,7 @@ other = "ddrescue could not read any data of {{.Path}}. No file was written."
 
 ["ddrescue.hint.nothing_rescued"]
 description = "Hint for a new rescue without any good data"
-other = "Try another area with --position and --size."
+other = "Check that the input still opens. ncly ddrescue copy can try another area with --position and --size."
 
 ["ddrescue.error.output_conflict"]
 description = "Error for an output that another program changed"

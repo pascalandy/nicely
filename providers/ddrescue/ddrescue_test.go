@@ -226,6 +226,14 @@ func TestPaths(t *testing.T) {
 		seen := fake(t, "1.30", allGood)
 		c := call(t, "copy", nil)
 		c.Args = []string{path, "-new", "-new.map"}
+		c.Flags["dry-run"] = "true"
+		if out := run(t, c); len(out.Errors) != 0 {
+			t.Fatalf("%q: dry run: %+v", path, out)
+		}
+		if _, err := os.Lstat("-new"); err == nil {
+			t.Fatalf("%q: the dry run wrote", path)
+		}
+		delete(c.Flags, "dry-run")
 		if out := run(t, c); len(out.Errors) != 0 {
 			t.Fatalf("%q: %+v", path, out)
 		}

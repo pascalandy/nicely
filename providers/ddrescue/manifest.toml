@@ -312,7 +312,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "bytes_written"]
+required = ["image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "unmapped_bytes", "bytes_written"]
 
 [commands.result.schema.properties]
 image = { type = "string" }
@@ -322,11 +322,12 @@ output = { type = "string" }
 location = { type = "boolean" }
 filled_bytes = { type = "integer", minimum = 0 }
 filled_blocks = { type = "integer", minimum = 0 }
+unmapped_bytes = { type = "integer", minimum = 0 }
 bytes_written = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "overwrite", "pending_checks"]
+required = ["dry_run", "image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "unmapped_bytes", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -337,6 +338,7 @@ output = { type = "string" }
 location = { type = "boolean" }
 filled_bytes = { type = "integer", minimum = 0 }
 filled_blocks = { type = "integer", minimum = 0 }
+unmapped_bytes = { type = "integer", minimum = 0 }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 

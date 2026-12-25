@@ -194,10 +194,14 @@ func (c Client) publish(ctx context.Context, t target, produce func(string) erro
 }
 
 func (t target) unchanged() error {
+	now, err := os.Lstat(t.Path)
 	if t.was == nil {
+		// Without Replace, Publish itself refuses a file that appeared.
+		if err == nil && t.Replace {
+			return platform.ErrOutputChanged
+		}
 		return nil
 	}
-	now, err := os.Lstat(t.Path)
 	if err != nil || !os.SameFile(t.was, now) || t.was.Mode() != now.Mode() || t.was.Size() != now.Size() || !t.was.ModTime().Equal(now.ModTime()) {
 		return platform.ErrOutputChanged
 	}
