@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -55,44 +56,43 @@ type OverwriteError struct{ Path string }
 
 func (e *OverwriteError) Error() string { return "output exists: " + e.Path }
 
-// failures maps the messages of ouch 0.8.3, as sources/ouch-experiments.txt shows them.
+// failures maps the messages of ouch 0.8.3, as sources/ouch-experiments.txt and sources/ouch-review-runs.txt show them.
+// Each pattern starts at a line, so a name inside a message decides nothing.
 // The first match wins, so a cause stands before the general line that ouch prints above it.
 var failures = []struct {
-	pattern string
+	pattern *regexp.Regexp
 	code    contract.Code
 	text    string
 }{
-	{"exceeded configured limit", CodeTooLarge, "too_large"},
-	{"password required", CodePasswordRequired, "password_required"},
-	{"passwordrequired", CodePasswordRequired, "password_required"},
-	{"invalid password", CodePasswordRejected, "password_rejected"},
-	{"maybebadpassword", CodePasswordRejected, "password_rejected"},
-	{"permission denied", CodePermissionDenied, "permission_denied"},
-	{"only archives can have their contents listed", CodeNotListable, "not_listable"},
-	{"valid utf-8", CodeUnsupportedInput, "name_not_utf8"},
+	{regexp.MustCompile(`(?m)^(io\(.*)?decompression output exceeded configured limit`), CodeTooLarge, "too_large"},
+	{regexp.MustCompile(`(?m)^password ?required`), CodePasswordRequired, "password_required"},
+	{regexp.MustCompile(`(?m)^(invalid password$|maybebadpassword\()`), CodePasswordRejected, "password_rejected"},
+	{regexp.MustCompile(`(?m)^(failed to open file : )?permission denied( \(os error 13\))?$`), CodePermissionDenied, "permission_denied"},
+	{regexp.MustCompile(`(?m)^only archives can have their contents listed`), CodeNotListable, "not_listable"},
+	{regexp.MustCompile(`(?m)^zip archives require files to have valid utf-8`), CodeUnsupportedInput, "name_not_utf8"},
 	// A full disk or another failure of the system says nothing about the archive.
-	{"os error", contract.Runtime, "runtime"},
-	{"no space left", contract.Runtime, "runtime"},
-	{"failed to decompress", CodeInvalidArchive, "invalid_archive"},
-	{"invalid zip archive", CodeInvalidArchive, "invalid_archive"},
-	{"unsupported zip archive", CodeInvalidArchive, "invalid_archive"},
-	{"7z error", CodeInvalidArchive, "invalid_archive"},
-	{"bzip3 error", CodeInvalidArchive, "invalid_archive"},
-	{"unexpected error in rar archive", CodeInvalidArchive, "invalid_archive"},
-	{"unexpected eof", CodeInvalidArchive, "invalid_archive"},
-	{"failed to read entire block", CodeInvalidArchive, "invalid_archive"},
-	{"numeric field was not a number", CodeInvalidArchive, "invalid_archive"},
-	{"archive header checksum mismatch", CodeInvalidArchive, "invalid_archive"},
+	{regexp.MustCompile(`(?m)\(os error \d+\)$`), contract.Runtime, "runtime"},
+	{regexp.MustCompile(`(?m)^(trying to unpack outside of destination path|refusing to )`), CodeUnsafeArchive, "leaves_folder"},
+	{regexp.MustCompile(`(?m)^(failed to decompress$|invalid zip archive|unsupported zip archive|7z error|unexpected error in rar archive|unexpected eof|failed to read entire block)`), CodeInvalidArchive, "invalid_archive"},
 }
+
+var (
+	quoted = regexp.MustCompile("`[^`]*`")
+	// named holds the lines that end in a name of the caller or of the archive.
+	named  = regexp.MustCompile(`(?m)^(failed to decompress) .*$`)
+	about  = regexp.MustCompile(`(?m)^(link|entry|path|files are not archives|files with invalid paths): .*$`)
+	bullet = regexp.MustCompile(`(?m)^ - `)
+)
 
 func mapStderr(input string, password bool, stderr []byte) error {
 	_, text, found := strings.Cut(string(stderr), "[ERROR] ")
 	if !found {
 		return fail(contract.Runtime, "runtime", input)
 	}
-	text = strings.ToLower(text)
+	text = bullet.ReplaceAllString(strings.ToLower(quoted.ReplaceAllString(text, "")), "")
+	text = about.ReplaceAllString(named.ReplaceAllString(text, "$1"), "")
 	for _, f := range failures {
-		if strings.Contains(text, f.pattern) {
+		if f.pattern.MatchString(text) {
 			if f.code == CodePasswordRejected && !password {
 				return fail(CodePasswordRequired, "password_required", input)
 			}

@@ -1,6 +1,7 @@
 package client
 
 import (
+	"archive/zip"
 	"bytes"
 	"encoding/binary"
 	"io"
@@ -24,7 +25,7 @@ func marks(path, kind string) (whole bool, err error) {
 	case "tar":
 		return r.size >= 1024 && r.size%512 == 0 && bytes.Equal(r.at(r.size-1024, 1024), make([]byte, 1024)), r.err
 	case "lz":
-		return r.size >= 36 && string(r.at(0, 4)) == "LZIP", r.err
+		return r.lz(), r.err
 	case "lz4":
 		return r.lz4(), r.err
 	case "sz":
@@ -51,6 +52,39 @@ func (r *reader) at(pos int64, n int) []byte {
 }
 
 func (r *reader) word(pos int64) uint32 { return binary.LittleEndian.Uint32(r.at(pos, 4)) }
+
+// lz walks the members from the end. The last 8 bytes of each one give its size.
+func (r *reader) lz() bool {
+	pos := r.size
+	for pos >= 36 {
+		size := binary.LittleEndian.Uint64(r.at(pos-8, 8))
+		if size < 36 || size > uint64(pos) || string(r.at(pos-int64(size), 4)) != "LZIP" {
+			return false
+		}
+		pos -= int64(size)
+	}
+	return pos == 0 && r.size > 0
+}
+
+// zipBytes adds up the sizes that a zip declares for its files. A name that comes twice counts once, as on the disk.
+func zipBytes(path string) (uint64, error) {
+	z, err := zip.OpenReader(path)
+	if err != nil {
+		return 0, err
+	}
+	defer func() { _ = z.Close() }()
+	sizes := map[string]uint64{}
+	for _, f := range z.File {
+		if f.Mode().IsRegular() {
+			sizes[f.Name] = f.UncompressedSize64
+		}
+	}
+	total := uint64(0)
+	for _, size := range sizes {
+		total += size
+	}
+	return total, nil
+}
 
 // lz4 walks the blocks of each frame to its end mark, as the LZ4 frame format defines them.
 func (r *reader) lz4() bool {

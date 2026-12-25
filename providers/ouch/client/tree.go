@@ -51,22 +51,42 @@ func (t *tree) add(m member) {
 	}
 }
 
-// scan reads the extracted tree. It opens each folder to its owner, and keeps the mode to restore.
-func scan(root string) (tree, error) {
-	var t tree
-	// A walk of the relative names keeps the meaning of a link before ".." in the root.
-	err := fs.WalkDir(os.DirFS(root), ".", func(name string, d fs.DirEntry, err error) error {
-		if err != nil || name == "." {
-			return err
+// each visits what a folder holds, parents before their content. fs.WalkDir refuses a folder name that is no UTF-8,
+// and filepath.WalkDir drops a link before ".." in the root.
+func each(root, folder string, visit func(name string, info fs.FileInfo) error) error {
+	entries, err := os.ReadDir(root + "/" + folder)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		name := e.Name()
+		if folder != "" {
+			name = folder + "/" + name
 		}
-		p := root + "/" + name
-		info, err := d.Info()
+		info, err := e.Info()
 		if err != nil {
 			return err
 		}
+		if err := visit(name, info); err != nil {
+			return err
+		}
+		if info.IsDir() {
+			if err := each(root, name, visit); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// scan reads the extracted tree. It opens each folder to its owner, and keeps the mode to restore.
+func scan(root string) (tree, error) {
+	var t tree
+	err := each(root, "", func(name string, info fs.FileInfo) (err error) {
+		p := root + "/" + name
 		m := member{name: name, path: p, kind: KindFile, size: info.Size(), mode: info.Mode().Perm()}
 		switch {
-		case d.IsDir():
+		case info.IsDir():
 			m.kind = KindFolder
 			if m.mode&0o700 != 0o700 {
 				if err := os.Chmod(p, m.mode|0o700); err != nil {
@@ -89,8 +109,8 @@ func scan(root string) (tree, error) {
 
 // removeTree removes a private folder, even when an archive made one of its folders read-only.
 func removeTree(dir string) {
-	_ = fs.WalkDir(os.DirFS(dir), ".", func(name string, d fs.DirEntry, err error) error {
-		if err == nil && d.IsDir() {
+	_ = each(dir, "", func(name string, info fs.FileInfo) error {
+		if info.IsDir() {
 			_ = os.Chmod(dir+"/"+name, 0o700)
 		}
 		return nil
@@ -98,12 +118,13 @@ func removeTree(dir string) {
 	_ = os.RemoveAll(dir)
 }
 
-// shown gives a name as a listing of ouch shows it, where one mark replaces each run of bytes that it hides.
+// shown gives a name in one form for the disk and for a listing. ouch hides a part of the format characters and the marks,
+// by no rule of Unicode. This form hides them all, and one mark replaces each run.
 func shown(name string) string {
 	var b strings.Builder
 	hidden := false
 	for _, r := range path.Clean("/" + name)[1:] {
-		if unicode.IsControl(r) || r == unicode.ReplacementChar {
+		if !unicode.IsGraphic(r) || r == unicode.ReplacementChar || unicode.In(r, unicode.Mn, unicode.Me) {
 			if !hidden {
 				b.WriteRune(unicode.ReplacementChar)
 			}

@@ -162,6 +162,30 @@ other = "{{.Path}} holds a member that ouch leaves out: {{.Detail}}."
 description = "Hint: unsafe archive"
 other = "The name leaves the folder, or the member is no file, folder, or link. Read the names with ncly ouch list."
 
+["ouch.error.leaves_folder"]
+description = "Error: leaves folder"
+other = "{{.Path}} holds a link or a name that leaves the folder."
+
+["ouch.hint.leaves_folder"]
+description = "Hint: leaves folder"
+other = "Read the names with ncly ouch list. No member was written."
+
+["ouch.error.link_leaves"]
+description = "Error: link leaves"
+other = "{{.Path}} is a relative link that leaves the packed folder. ouch cannot unpack it again."
+
+["ouch.hint.link_leaves"]
+description = "Hint: link leaves"
+other = "Remove the link, or pass --follow-symlinks."
+
+["ouch.error.name_backslash"]
+description = "Error: name backslash"
+other = "The name of {{.Path}} holds a backslash, which a zip reads as a folder."
+
+["ouch.hint.name_backslash"]
+description = "Hint: name backslash"
+other = "Rename the file, or use a tar format."
+
 ["ouch.error.unknown_format"]
 description = "Error: unknown format"
 other = "No known archive extension in {{.Path}}."

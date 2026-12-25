@@ -15,8 +15,11 @@ import (
 // useReal runs a test against the installed ouch. The fake covers each code without it.
 func useReal(t *testing.T) {
 	t.Helper()
+	if os.Getenv("NCLY_DISTILL_LIVE") != "1" {
+		t.Skip("set NCLY_DISTILL_LIVE=1 to run the installed ouch")
+	}
 	if _, err := exec.LookPath("ouch"); err != nil {
-		t.Skip("ouch is not installed")
+		t.Fatal("ouch is not installed")
 	}
 }
 
@@ -207,4 +210,13 @@ func TestRealOddMembers(t *testing.T) {
 	if left, _ := filepath.Glob("../up.txt"); len(left) != 0 {
 		t.Fatal("a member left the folder")
 	}
+}
+
+func TestRealZipWithAnotherSize(t *testing.T) {
+	useReal(t)
+	inFolder(t, map[string]string{"a": strings.Repeat("x", 600)})
+	done(t, "compress o.zip a", nil)
+	size := string([]byte{0x58, 0x02, 0, 0})
+	write(t, map[string]string{"bad.zip": strings.ReplaceAll(read(t, "o.zip"), size, string([]byte{0xbc, 0x02, 0, 0}))})
+	refuses(t, "decompress out bad.zip", nil, client.CodeInvalidArchive, contract.ExitUsage)
 }

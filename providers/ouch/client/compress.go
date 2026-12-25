@@ -60,31 +60,32 @@ func (r CompressRequest) outputFormat() (format, error) {
 }
 
 // place checks the output and picks the folder of the private work, outside each input.
-func (r CompressRequest) place(s *sources) (out platform.FileOutput, work string, replaces bool, err error) {
+func (r CompressRequest) place(s *sources) (out platform.FileOutput, was state, work string, err error) {
+	was = stateOf(r.Output)
 	out = platform.FileOutput{Path: r.Output, Replace: r.Force}
 	for _, input := range r.Inputs {
 		if err := platform.CheckDistinctPaths(input, r.Output); err != nil {
-			return out, "", false, invalid("output", "%s", err)
+			return out, was, "", invalid("output", "%s", err)
 		}
 	}
 	if err := out.Check(); err != nil {
-		return out, "", false, mapOutput(r.Output, err)
+		return out, was, "", mapOutput(r.Output, err)
 	}
-	_, err = os.Lstat(r.Output)
-	replaces = err == nil
+	// A file that another program makes later is not the one that --force allows.
+	out.Replace = was.info != nil
 	work = parentOf(r.Output)
 	inside, err := s.holds(work)
 	if err != nil || !inside {
-		return out, work, replaces, err
+		return out, was, work, err
 	}
-	if replaces {
-		return out, "", false, invalid("inside", "the existing output lies in an input folder")
+	if out.Replace {
+		return out, was, "", invalid("inside", "the existing output lies in an input folder")
 	}
 	work = os.TempDir()
 	if inside, err = s.holds(work); err == nil && inside {
 		err = invalid("inside", "the output and the temporary folder lie in an input folder")
 	}
-	return out, work, false, err
+	return out, was, work, err
 }
 
 func mapOutput(path string, err error) error {
@@ -120,8 +121,8 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequ
 		return res, err
 	}
 	res.Format = f.String()
-	out, parent, replaces, err := r.place(s)
-	if res.Overwrite = replaces; err != nil {
+	out, was, parent, err := r.place(s)
+	if res.Overwrite = out.Replace; err != nil {
 		return res, err
 	}
 	if r.DryRun {
@@ -168,9 +169,16 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequ
 			if !bytes.Equal(h.Sum(nil), sum) {
 				return errShape(r.Output, "the checked file changed")
 			}
+			// This is the last step before the replacement, so another program has the least time to write between them.
+			if out.Replace && !was.same(r.Output) {
+				return platform.ErrOutputChanged
+			}
 			return nil
 		},
 	)
+	if r.Force && errors.Is(err, fs.ErrExist) {
+		err = platform.ErrOutputChanged
+	}
 	if err != nil {
 		return res, mapOutput(r.Output, err)
 	}

@@ -39,7 +39,32 @@ type extraction struct {
 	stems   []string
 	formats []format
 	// was holds the file that each member replaces, as the caller could know it.
-	was map[string]fs.FileInfo
+	was map[string]state
+	// since is the time of the first change that this run made. A file that changed later is not the one that --force allows.
+	since int64
+	// open holds the mode bits that the umask of the caller leaves.
+	open fs.FileMode
+}
+
+// state is a file at one moment. Its change time moves with each write and each rename.
+type state struct {
+	info    fs.FileInfo
+	changed int64
+}
+
+// stateOf gives an empty state without a file.
+func stateOf(path string) state {
+	info, err := os.Lstat(path)
+	var st unix.Stat_t
+	if err != nil || unix.Lstat(path, &st) != nil {
+		return state{}
+	}
+	return state{info, st.Ctim.Nano()}
+}
+
+func (s state) same(path string) bool {
+	now := stateOf(path)
+	return now.info != nil && os.SameFile(s.info, now.info) && s.changed == now.changed
 }
 
 func under(folder, name string) string { return strings.TrimSuffix(folder, "/") + "/" + name }
@@ -79,7 +104,7 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, r Decompress
 	if err := r.prepare(); err != nil {
 		return res, err
 	}
-	x := extraction{DecompressRequest: r, was: map[string]fs.FileInfo{}}
+	x := extraction{DecompressRequest: r, was: map[string]state{}}
 	for _, path := range r.Archives {
 		stem, f, err := r.archive(path)
 		if err != nil {
@@ -101,6 +126,11 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, r Decompress
 		return res, err
 	}
 	defer removeTree(work)
+	x.since = stateOf(work).changed
+	if err := os.Mkdir(work+"/umask", 0o777); err != nil {
+		return res, err
+	}
+	x.open = stateOf(work + "/umask").info.Mode().Perm()
 	all, err := x.extract(ctx, c, call, work)
 	if err != nil {
 		return res, err
@@ -185,7 +215,10 @@ func (x *extraction) occupied(all tree) error {
 				return invalid("folder", "%s", err)
 			}
 		}
-		x.was[m.name] = info
+		x.was[m.name] = stateOf(dst)
+		if x.was[m.name].changed > x.since {
+			return fail(CodeOutputConflict, "output_conflict", dst)
+		}
 		if first == "" {
 			first = dst
 		}
@@ -205,17 +238,27 @@ func (x *extraction) publish(all tree, folder string) error {
 	for _, m := range all.members {
 		dst := under(folder, m.name)
 		var err error
-		switch old := x.was[m.name]; {
+		old := x.was[m.name]
+		if m.kind == KindFile {
+			// ouch gives a file the mode of the archive, also where the umask forbids it. A replaced file keeps its own mode.
+			mode := m.mode & x.open
+			if old.info != nil && old.info.Mode().IsRegular() {
+				mode = old.info.Mode().Perm()
+			}
+			if err := os.Chmod(m.path, mode); err != nil {
+				return err
+			}
+		}
+		switch {
 		case m.kind == KindFolder:
 			info, lstat := os.Lstat(dst)
 			if lstat == nil && info.IsDir() {
 				continue
 			}
 			err = os.Mkdir(dst, 0o700)
-			made = append(made, member{path: dst, mode: m.mode})
-		case old != nil:
-			now, lstat := os.Lstat(dst)
-			if lstat != nil || !os.SameFile(old, now) || old.Mode() != now.Mode() {
+			made = append(made, member{path: dst, mode: m.mode & x.open})
+		case old.info != nil:
+			if !old.same(dst) {
 				return fail(CodeOutputConflict, "output_conflict", dst)
 			}
 			err = os.Rename(m.path, dst)

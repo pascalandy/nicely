@@ -109,12 +109,18 @@ func (s *sources) walk(name, path string, above []fs.FileInfo, hidden bool) erro
 	if s.f.archive != "" && s.f.archive != "tar" && !utf8.ValidString(name) {
 		return unsupported("name_not_utf8", path)
 	}
+	if s.f.archive == "zip" && strings.Contains(name, `\`) {
+		return unsupported("name_backslash", path)
+	}
 	m := member{name: name, path: path, kind: KindFile, size: info.Size()}
 	switch {
 	case info.Mode().Type() == fs.ModeSymlink:
 		m.kind = KindLink
 		if m.target, err = os.Readlink(path); err != nil {
 			return err
+		}
+		if !strings.HasPrefix(m.target, "/") && !filepath.IsLocal(filepath.Join(filepath.Dir(name), m.target)) {
+			return unsupported("link_leaves", path)
 		}
 	case info.IsDir():
 		if s.f.archive == "" {

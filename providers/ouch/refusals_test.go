@@ -22,9 +22,9 @@ func TestRefusalsInBothModes(t *testing.T) {
 	useFake(t, "")
 	dir := inFolder(t, map[string]string{
 		"a.txt": "a", "d/a.txt": "other", "old.tar": "old", "empty": "", "in/x": "x", "in/old.tar": "x", "bad.tar": "text", "note.txt": "n",
-		"pass": "secret", "two": "a\nb\n", "folder/a.txt/": "",
+		"pass": "secret", "two": "a\nb\n", "folder/a.txt/": "", "back\\slash": "x",
 	})
-	for link, target := range map[string]string{"broken": "nowhere", "to-folder": "d", "loop/self": "."} {
+	for link, target := range map[string]string{"broken": "nowhere", "to-folder": "d", "loop/self": ".", "leaves": "../x", "in-links/a": "../../x"} {
 		if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -70,6 +70,11 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"compress out.tar loop", map[string]string{"follow-symlinks": "true"}, client.CodeUnsupportedInput},
 		{"compress out.zip name\xff", nil, client.CodeUnsupportedInput},
 		{"compress out.sz empty", nil, client.CodeUnsupportedInput},
+		{"compress out.tar leaves", nil, client.CodeUnsupportedInput},
+		{"compress out.zip in-links", nil, client.CodeUnsupportedInput},
+		{"compress out.zip back\\slash", nil, client.CodeUnsupportedInput},
+		{"compress gone/../out.tar a.txt", nil, contract.UsageInvalid},
+		{"decompress gone/../out good.tar", nil, contract.UsageInvalid},
 		{"decompress out bad.tar", nil, client.CodeInvalidArchive},
 		{"decompress out empty", map[string]string{"format": "gz"}, client.CodeInvalidArchive},
 		{"decompress a.txt good.tar", nil, contract.UsageInvalid},
@@ -95,28 +100,45 @@ func TestRefusalsInBothModes(t *testing.T) {
 	refuses(t, "tree a.txt", map[string]string{"format": "gz"}, client.CodeNotListable, contract.ExitUsage)
 }
 
-// TestMessages maps each message of sources/ouch-experiments.txt to its code, in both modes.
+// TestMessages maps each message of sources/ouch-experiments.txt and sources/ouch-review-runs.txt to its code, in both modes.
 func TestMessages(t *testing.T) {
 	for message, code := range map[string]contract.Code{
-		"Failed to decompress a.tar\n - decompression output exceeded configured limit": client.CodeTooLarge,
-		"Unsupported zip archive\n - Password required to decrypt file":                 client.CodePasswordRequired,
-		"Invalid password\n - The provided password is incorrect":                       client.CodePasswordRequired,
-		"failed to open file `a`: Permission denied (os error 13)":                      client.CodePermissionDenied,
-		"Invalid zip archive\n - Could not find EOCD":                                   client.CodeInvalidArchive,
-		"7z error\n - Io(Error { kind: UnexpectedEof })":                                client.CodeInvalidArchive,
+		"Failed to decompress a.tar\n - decompression output exceeded configured limit (see X)":    client.CodeTooLarge,
+		"Unsupported zip archive\n - Password required to decrypt file":                            client.CodePasswordRequired,
+		"7z error\n - PasswordRequired":                                                            client.CodePasswordRequired,
+		"Invalid password\n - The provided password is incorrect":                                  client.CodePasswordRequired,
+		"7z error\n - MaybeBadPassword(Custom { kind: Other, error: ChecksumVerificationFailed })": client.CodePasswordRequired,
+		"failed to open file `a`: Permission denied (os error 13)":                                 client.CodePermissionDenied,
+		"Invalid zip archive\n - Could not find EOCD":                                              client.CodeInvalidArchive,
+		"7z error\n - Io(Error { kind: UnexpectedEof })":                                           client.CodeInvalidArchive,
+		"Unexpected error in rar archive\n - File header damaged":                                  client.CodeInvalidArchive,
+		"unexpected EOF during skip":                                                               client.CodeInvalidArchive,
+		"failed to read entire block":                                                              client.CodeInvalidArchive,
+		"Failed to decompress a.tar\n - trying to unpack outside of destination path: /o":          client.CodeUnsafeArchive,
+		"refusing to extract archive entry with unsafe path\n - entry: \"/etc/x\"":                 client.CodeUnsafeArchive,
+		"refusing to create symlink escaping extraction root\n - link: \"l\"  target: \"../x\"":    client.CodeUnsafeArchive,
+		// A name inside a message decides nothing.
+		"Failed to decompress permission denied (os error 13)\n - archive header checksum mismatch":   client.CodeInvalidArchive,
+		"Failed to decompress a.gz\n - failed to unpack `/o/password required\n - no: (os error 28)`": client.CodeInvalidArchive,
+		"Failed to decompress exceeded configured limit.gz\n - unexpected end of file":                client.CodeInvalidArchive,
+		"refusing to extract archive entry with unsafe path\n - entry: \"/x: Permission denied\"":     client.CodeUnsafeArchive,
 	} {
 		t.Run(message, func(t *testing.T) {
 			useFake(t, "fail:"+message)
 			dir := inFolder(t, map[string]string{"a.zip": "text"})
 			call := newCall(t, "decompress out a.zip", map[string]string{})
 			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: code, Exit: contract.ExitUsage}, dir)
+			if code == client.CodeUnsafeArchive {
+				return
+			}
 			refuses(t, "list a.zip", nil, code, contract.ExitUsage)
 			refuses(t, "tree a.zip", nil, code, contract.ExitUsage)
 		})
 	}
 	useFake(t, "fail:Invalid password\n - The provided password is incorrect")
-	inFolder(t, map[string]string{"a.zip": "text", "pass": "no\n"})
-	refuses(t, "decompress out a.zip", map[string]string{"password-file": "pass"}, client.CodePasswordRejected, contract.ExitUsage)
+	dir := inFolder(t, map[string]string{"a.zip": "text", "pass": "no\n"})
+	call := newCall(t, "decompress out a.zip", map[string]string{"password-file": "pass"})
+	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: client.CodePasswordRejected, Exit: contract.ExitUsage}, dir)
 	for _, behavior := range []string{"fail:Something new", "silent:", "fail:Failed to decompress a.zip\n - No space left on device (os error 28)"} {
 		useFake(t, behavior)
 		refuses(t, "decompress out a.zip", nil, contract.Runtime, contract.ExitRuntime)

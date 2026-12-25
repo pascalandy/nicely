@@ -72,6 +72,41 @@ read = "passwords, limit, and links and names"
 
 [[facts]]
 kind = "sourced"
+statement = "Error patterns of the review: archive header checksum mismatch, numeric field was not a number, unexpected EOF during skip, failed to read entire block, and Unexpected error in rar archive mark a bad archive. PasswordRequired and MaybeBadPassword come from a 7z. A message can hold a name of the caller, so the client matches each pattern at the start of a line, without the names."
+source = "sources/ouch-review-runs.txt"
+revision = "0.8.3"
+read = "the runs on cut.tar, head.tar, sum.tar, num.tar, old.rar, and secret.7z"
+
+[[facts]]
+kind = "sourced"
+statement = "Members that leave the folder: ouch refuses a file below an absolute link, a hard link to an absolute path, and a relative link that leaves the folder. It packs such a relative link without a message, so compress refuses it before the run."
+source = "sources/ouch-review-runs.txt"
+revision = "0.8.3"
+read = "the runs on below.tar, hard.tar, and leaves.tar"
+
+[[facts]]
+kind = "sourced"
+statement = "Modes: ouch gives a member the mode of the tar, also where the umask forbids it. A zip keeps no mode of a folder. The provider applies the umask, and keeps the mode of a file that it replaces."
+source = "sources/ouch-review-runs.txt"
+revision = "0.8.3"
+read = "the runs on p.zip and mode.tar"
+
+[[facts]]
+kind = "sourced"
+statement = "Names: a listing hides a part of the format characters and combining marks behind U+FFFD, by no rule of Unicode. A zip turns a backslash into a folder. The provider hides all such characters on both sides before it compares names, and refuses a backslash in a zip."
+source = "sources/ouch-review-runs.txt"
+revision = "0.8.3"
+read = "the od runs, and back.zip"
+
+[[facts]]
+kind = "sourced"
+statement = "Damage without a sign: ouch exits 0 on data after an lz member, and on a changed byte in a zst that it wrote, because that file has no checksum. The provider checks the sizes in each lz member. The skill names the formats where a changed byte stays unseen."
+source = "sources/ouch-review-runs.txt"
+revision = "0.8.3"
+read = "the runs on more.lz and flip.zst"
+
+[[facts]]
+kind = "sourced"
 statement = "7z stores the content behind a link to a file, an empty folder for a link to a folder without --follow-symlinks, and no permission bits. zip and 7z refuse a name that is not UTF-8."
 source = "sources/ouch-experiments.txt, and further runs of the same version"
 revision = "0.8.3"

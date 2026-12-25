@@ -112,7 +112,16 @@ func (c Client) unpack(ctx context.Context, call provider.Call, input, first, st
 	if r.MaxBytes > 0 && t.Bytes > r.MaxBytes {
 		return t, fail(CodeTooLarge, "too_large", input)
 	}
-	return t, t.complete(input, listed)
+	if err := t.complete(input, listed); err != nil {
+		return t, err
+	}
+	// ouch checks the content, and not the size that the zip declares. A zip that only ouch can read has no second opinion.
+	if f.archive == "zip" {
+		if size, err := zipBytes(file); err == nil && size != uint64(t.Bytes) {
+			return t, fail(CodeInvalidArchive, "invalid_archive", input)
+		}
+	}
+	return t, nil
 }
 
 // read peels one archive in a temporary folder and gives its innermost file to use.

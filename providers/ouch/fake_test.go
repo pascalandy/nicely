@@ -55,6 +55,11 @@ func fakeOuch(args []string) error {
 		return fmt.Errorf("%s", detail)
 	case "fail-" + verb:
 		return fmt.Errorf("%s", detail)
+	case "late-" + verb:
+		// Another program writes a file of the caller while ouch works.
+		if err := os.WriteFile(detail, []byte("LATE"), 0o600); err != nil {
+			return err
+		}
 	case "silent":
 		os.Exit(1)
 	case "hang":
@@ -95,9 +100,14 @@ func fakeOuch(args []string) error {
 			r = strings.NewReader("other bytes")
 		}
 		if h.Typeflag == tar.TypeDir {
-			return os.MkdirAll(dir+"/"+h.Name, 0o755)
+			if err := os.MkdirAll(dir+"/"+h.Name, 0o755); err != nil {
+				return err
+			}
+		} else if err := fakeWrite(dir+"/"+h.Name, r); err != nil {
+			return err
 		}
-		return fakeWrite(dir+"/"+h.Name, r)
+		// ouch sets the mode of the archive without a look at the umask.
+		return os.Chmod(dir+"/"+h.Name, h.FileInfo().Mode().Perm())
 	}, false)
 }
 

@@ -1,0 +1,111 @@
+# Runs of ouch 0.8.3 in a throwaway folder, made for the corrections after the first review. Each run got an empty stdin.
+
+$ ouch l cut.tar
+Archive: "cut.tar"
+n
+[ERROR] unexpected EOF during skip
+exit 1
+
+$ ouch l head.tar
+Archive: "head.tar"
+[ERROR] failed to read entire block
+exit 1
+
+$ ouch d head.tar -d o1 -y
+[INFO] Directory "o1" created
+[ERROR] Failed to decompress head.tar
+ - failed to read entire block
+exit 1
+
+$ ouch d sum.tar -d o2 -y
+[INFO] Directory "o2" created
+[ERROR] Failed to decompress sum.tar
+ - archive header checksum mismatch
+exit 1
+
+$ ouch d num.tar -d o3 -y
+[INFO] Directory "o3" created
+[ERROR] Failed to decompress num.tar
+ - numeric field was not a number: xyz7431 when getting cksum for n
+exit 1
+
+$ ouch l old.rar
+Archive: "old.rar"
+[ERROR] Unexpected error in rar archive
+ - File header damaged
+exit 1
+
+$ ouch d secret.7z -d o4 -y
+[INFO] Directory "o4" created
+[ERROR] 7z error
+ - PasswordRequired
+exit 1
+
+$ ouch d secret.7z -d o5 -y -p wrong
+[INFO] Directory "o5" created
+[INFO] extracted (  6.00   B) "o5/a.txt"
+[ERROR] 7z error
+ - MaybeBadPassword(Custom { kind: InvalidData, error: "invalid LZMA2 control byte: 69" })
+exit 1
+
+$ ouch d below.tar -d o-below -y
+[INFO] Directory "o-below" created
+[INFO] extracted (  0.00   B) "o-below/l"
+[ERROR] Failed to decompress below.tar
+ - trying to unpack outside of destination path: /tmp/src/o-below
+exit 1
+
+$ ouch d hard.tar -d o-hard -y
+[INFO] Directory "o-hard" created
+[ERROR] refusing to extract archive entry with unsafe path
+ - entry: "/etc/hostname"
+exit 1
+
+$ ouch d leaves.tar -d o-leaves -y
+[INFO] Directory "o-leaves" created
+[ERROR] refusing to create symlink escaping extraction root
+ - link: "l"  target: "../x"
+exit 1
+
+$ ouch -q d more.lz -d o6 -y
+exit 0
+
+$ ouch l back.zip
+Archive: "back.zip"
+b/
+b/b/s
+exit 0
+
+$ ouch -q d p.zip -d o7 -y
+exit 0
+
+$ stat -c %a %n p o7/p
+700 p
+755 o7/p
+exit 0
+
+$ ouch -q d mode.tar -d o8 -y
+exit 0
+
+$ stat -c %a %n o8/m
+644 o8/m
+exit 0
+
+$ ouch -q d flip.zst -d o9 -y
+exit 0
+
+$ cmp n o9/flip
+n o9/flip differ: char 13380, line 2898
+exit 1
+
+$ ouch -q list, name a, U+200b, b
+ 61 ef bf bd 62 0a
+
+$ ouch -q list, name a, U+2060, b
+ 61 e2 81 a0 62 0a
+
+$ ouch -q list, name a, U+034f, b
+ 61 ef bf bd 62 0a
+
+$ ouch -q list, name a, U+061c, b
+ 61 ef bf bd 62 0a
