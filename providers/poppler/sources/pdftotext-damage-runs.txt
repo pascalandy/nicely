@@ -14,7 +14,7 @@ stderr: Syntax Error: Invalid XRef entry 9
 stderr: Syntax Error: Catalog object is wrong type (null)
 stderr: Syntax Error: Couldn't read page catalog
 
-badpages.pdf: /Pages names the first page instead of the list of pages
+badpages.pdf: /Pages names a font instead of the list of pages
 $ pdftotext badpages.pdf -
 exit 99
 stderr: Syntax Error: Page count in top-level pages object is wrong type (null)
