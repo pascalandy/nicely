@@ -5,6 +5,7 @@ import (
 	"context"
 	"embed"
 	"errors"
+	"strings"
 
 	"github.com/pascalandy/nicely/providers/cjxl/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -54,7 +55,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	case errors.As(err, &fixed):
 		return provider.Fail(call, client.CodeJPEGNotReversible, "cjxl.error.reversible", "cjxl.hint.reversible", fields{"Path": provider.Display(fixed.Path)})
 	case errors.As(err, &invalid):
-		return provider.Fail(call, contract.UsageInvalid, "cjxl.error.invalid", "cjxl.hint.invalid", nil)
+		return provider.Fail(call, contract.UsageInvalid, "cjxl.error.invalid", "cjxl.hint.invalid."+strings.TrimPrefix(call.Path, "cjxl "), nil)
 	}
 	return provider.Fail(call, contract.Runtime, "cjxl.error.runtime", "cjxl.hint.runtime", nil)
 }

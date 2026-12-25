@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "cjxl encode"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.13.0"
-evidence = "providers/cjxl/live.json:20"
 
 [[jobs]]
 id = "transcode-jpeg"
@@ -22,10 +20,8 @@ flags = ["--lossless_jpeg=1"]
 class = "command"
 wave = 1
 command = "cjxl transcode"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.13.0"
-evidence = "providers/cjxl/live.json:484"
 
 [[jobs]]
 id = "benchmark"
@@ -34,10 +30,8 @@ flags = ["--disable_output"]
 class = "command"
 wave = 1
 command = "cjxl benchmark"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.13.0"
-evidence = "providers/cjxl/live.json:593"
 
 [[jobs]]
 id = "show-help"

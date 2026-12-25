@@ -12,4 +12,4 @@ cjxl is the free, local JPEG XL encoder of libjxl. It needs no account or key. V
 - Encoding a JPEG with `encode` loses quality again, even at the defaults. Prefer `transcode` for it
 - Use `ncly cjxl benchmark` to compare sizes and speeds of settings before writing. A large size is rounded when `compressed_bytes_exact` is false
 - `encode` and `transcode` decode the staged file with `djxl` before publication. `lossless_verified` is true only when the pixels of a PNG or the bytes of a JPEG were compared
-- Inputs never change. An existing output needs `--force`, so run `--dry-run` first
+- Inputs never change. An existing output needs `--force`, so run `--dry-run` first. The dry run encodes the image without a file, so it finds a damaged image too

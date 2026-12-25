@@ -19,7 +19,7 @@ const (
 	version = "if [ \"$1\" = --version ]; then echo 'v0.13.0'; exit 0; fi\n"
 	// stage sets out to the last argument, which is the staged output of cjxl.
 	stage = "for a in \"$@\"; do out=\"$a\"; done\n"
-	saves = stage + `printf '\377\012data' > "$out"` + "\n"
+	saves = "case \"$*\" in *--disable_output*) exit 0;; esac\n" + stage + `printf '\377\012data' > "$out"` + "\n"
 	// gray answers the 2x1 opaque image of writePNG as PAM.
 	gray = `printf 'P7\nWIDTH 2\nHEIGHT 1\nDEPTH 1\nMAXVAL 255\nTUPLTYPE GRAYSCALE\nENDHDR\n\007\007'` + "\n"
 )

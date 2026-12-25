@@ -2,6 +2,7 @@ package cjxl
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -25,7 +26,10 @@ func TestRefusesInBothModes(t *testing.T) {
 	occupied := writeFile(t, filepath.Join(dir, "old.jxl"), "keep")
 	raw, _ := os.ReadFile(in)
 	cut := writeFile(t, filepath.Join(dir, "cut.png"), string(raw[:len(raw)-4]))
-	out := filepath.Join(dir, "out.jxl")
+	out, folder, link := filepath.Join(dir, "out.jxl"), filepath.Join(dir, "folder"), filepath.Join(dir, "link.jxl")
+	if err := errors.Join(os.Mkdir(folder, 0o700), os.Symlink("old.jxl", link)); err != nil {
+		t.Fatal(err)
+	}
 	usage := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
 	media := contract.Verdict{Lead: "CJXL_INVALID_MEDIA", Exit: contract.ExitUsage}
 	missing := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
@@ -40,6 +44,15 @@ func TestRefusesInBothModes(t *testing.T) {
 		{"same path", saves, gray, "encode", nil, []string{in, in}, usage},
 		{"missing parent", saves, gray, "encode", nil, []string{in, dir + "/none/../out.jxl"}, usage},
 		{"both scales", saves, gray, "encode", map[string]string{"distance": "1", "quality": "90"}, []string{in, out}, usage},
+		{"low distance", saves, gray, "encode", map[string]string{"distance": "-0.1"}, []string{in, out}, usage},
+		{"high distance", saves, gray, "encode", map[string]string{"distance": "25.1"}, []string{in, out}, usage},
+		{"high quality", saves, gray, "encode", map[string]string{"quality": "101"}, []string{in, out}, usage},
+		{"high effort", saves, gray, "encode", map[string]string{"effort": "11"}, []string{in, out}, usage},
+		{"low alpha distance", saves, gray, "encode", map[string]string{"alpha-distance": "-1"}, []string{in, out}, usage},
+		{"folder output", saves, gray, "encode", map[string]string{"force": "true"}, []string{in, folder}, usage},
+		{"link output", saves, gray, "transcode", map[string]string{"force": "true"}, []string{photo, link}, usage},
+		{"damaged input", "echo 'Getting pixel data failed.' >&2; exit 1\n", gray, "encode", nil, []string{in, out}, media},
+		{"not reversible", "echo 'JPEG bitstream reconstruction data could not be created. X' >&2; exit 1\n", gray, "transcode", nil, []string{photo, out}, contract.Verdict{Lead: "CJXL_JPEG_NOT_REVERSIBLE", Exit: contract.ExitUsage}},
 		{"truncated input", saves, gray, "encode", nil, []string{cut, out}, media},
 		{"transcode takes JPEG", saves, gray, "transcode", nil, []string{in, out}, media},
 		{"occupied", saves, gray, "encode", nil, []string{in, occupied}, contract.Verdict{Lead: contract.ConfirmationRequired, Exit: contract.ExitUsage}},
@@ -57,7 +70,9 @@ func TestBenchmarkRefuses(t *testing.T) {
 	in := writeImage(t, filepath.Join(t.TempDir(), "in.png"))
 	tools(t, "", "")
 	mustRefuse(t, call(t, "benchmark", nil, in), contract.PrereqMissing, contract.ExitHuman)
-	mustRefuse(t, call(t, "benchmark", map[string]string{"reps": "0"}, in), contract.UsageInvalid, contract.ExitUsage)
+	for _, reps := range []string{"0", "1001"} {
+		mustRefuse(t, call(t, "benchmark", map[string]string{"reps": reps}, in), contract.UsageInvalid, contract.ExitUsage)
+	}
 	tools(t, "exit 0\n", "")
 	mustRefuse(t, call(t, "benchmark", nil, in), contract.Runtime, contract.ExitRuntime)
 	tools(t, "echo 'Getting pixel data failed.' >&2; exit 1\n", "")
@@ -127,6 +142,10 @@ func TestPublishes(t *testing.T) {
 	}
 	if _, data = run(t, call(t, "encode", nil, "-in.png", "lossy.jxl")); data["lossless_verified"] != false {
 		t.Fatalf("got %v", data)
+	}
+	writeFile(t, "in.gif", "GIF89a")
+	if v, data = run(t, call(t, "encode", map[string]string{"distance": "0"}, "in.gif", "gif.jxl")); v.Exit != 0 || data["lossless_verified"] != false {
+		t.Fatalf("got %+v, %v", v, data)
 	}
 	v, data = run(t, call(t, "encode", map[string]string{"dry-run": "true"}, "-in.png", "plan.jxl"))
 	if _, err := os.Stat("plan.jxl"); v.Exit != 0 || data["dry_run"] != true || err == nil {

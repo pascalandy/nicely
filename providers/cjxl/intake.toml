@@ -52,8 +52,8 @@ read = "every option of the help that the manifest does not declare"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: cjxl exits 0 on a truncated JPEG that it encodes from pixels. It also exits 0 on an APNG cut between two chunks, and drops the missing frames, while it refuses a cut inside a chunk. The provider therefore checks that a JPEG reaches its end marker and that a PNG reaches its IEND chunk before either mode."
-source = "sources/cjxl-truncated-jpeg-encode.txt and sources/cjxl-truncated-apng-encode.txt"
+statement = "Gap exit-lies: cjxl exits 0 on a truncated JPEG that it encodes from pixels. It also exits 0 on an APNG cut between two chunks, and drops the missing frames, while it refuses a cut inside a chunk. It still exits 0 when such an APNG ends with an IEND chunk. The provider therefore checks before either mode that a JPEG reaches its end marker, that a PNG reaches its IEND chunk, and that an APNG holds the number of frames that it declares."
+source = "sources/cjxl-truncated-jpeg-encode.txt, sources/cjxl-truncated-apng-encode.txt, and sources/cjxl-dry-run.txt"
 revision = "libjxl 0.13.0"
 read = "the exit 0 of each saved call, and the frames that jxlinfo lists for the whole and the cut APNG"
 
@@ -63,6 +63,13 @@ statement = "An unreadable or truncated input prints 'Getting pixel data failed'
 source = "sources/cjxl-invalid-input.txt, sources/cjxl-truncated-png.txt, and sources/cjxl-truncated-jpeg-transcode.txt"
 revision = "libjxl 0.13.0"
 read = "the error lines"
+
+[[facts]]
+kind = "sourced"
+statement = "With --disable_output, cjxl reads and encodes the whole input, writes no file, and prints the same diagnostics. The last --effort wins. A dry run therefore encodes at effort 1 and refuses what a run refuses."
+source = "sources/cjxl-dry-run.txt"
+revision = "libjxl 0.13.0"
+read = "the exit and the diagnostic of each call"
 
 [[facts]]
 kind = "sourced"

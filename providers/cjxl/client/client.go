@@ -196,7 +196,8 @@ func (c Client) write(ctx context.Context, call provider.Call, r Request, args [
 	}
 	out := platform.FileOutput{Path: r.Output, Replace: r.Force}
 	if err := out.Check(); err != nil {
-		if errors.Is(err, fs.ErrExist) || errors.Is(err, platform.ErrOutputChanged) {
+		// With Force, an occupied path that stays refused is a folder or a link.
+		if errors.Is(err, fs.ErrExist) && !r.Force || errors.Is(err, platform.ErrOutputChanged) {
 			return Result{}, mapOutput(r.Output, err)
 		}
 		return Result{}, &InvalidError{err}
@@ -212,17 +213,21 @@ func (c Client) write(ctx context.Context, call provider.Call, r Request, args [
 	if _, err := c.check(ctx, call, c.decoder(r.Input, encoder, nil, nil)); err != nil {
 		return Result{}, err
 	}
+	run := func(words ...string) error {
+		ended, err := exec(ctx, call, c.program("cjxl", r.Input, append(append([]string{}, args...), words...)))
+		if err == nil && ended.Exit != 0 {
+			err = mapStderr(r.Input, ended.Stderr)
+		}
+		return err
+	}
 	if r.DryRun {
-		return res, nil
+		// The encoder reads the whole input and writes no file, so it finds what a run refuses.
+		// The last effort wins, and the fastest one is enough.
+		return res, run("--effort=1", "--disable_output", platform.FileArg(r.Input))
 	}
 	res.Bytes, err = out.Publish(func(stage string) error {
-		words := append(append([]string{}, args...), platform.FileArg(r.Input), platform.FileArg(stage))
-		ended, err := exec(ctx, call, c.program("cjxl", r.Input, words))
-		if err != nil {
+		if err := run(platform.FileArg(r.Input), platform.FileArg(stage)); err != nil {
 			return err
-		}
-		if ended.Exit != 0 {
-			return mapStderr(r.Input, ended.Stderr)
 		}
 		return verify(encoder, stage, &res)
 	}, checkSignature)

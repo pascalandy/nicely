@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"encoding/binary"
 	"errors"
 	"image"
 	"image/color"
@@ -110,6 +111,38 @@ func TestInspectFollowsTheFormatToItsEnd(t *testing.T) {
 	}
 }
 
+func TestScanPNGCountsTheFrames(t *testing.T) {
+	var p bytes.Buffer
+	if err := png.Encode(&p, image.NewNRGBA(image.Rect(0, 0, 2, 2))); err != nil {
+		t.Fatal(err)
+	}
+	raw := p.Bytes()[len(pngSignature):]
+	const header, end = 25, 12
+	chunk := func(name string, data ...byte) string {
+		return string(binary.BigEndian.AppendUint32(nil, uint32(len(data)))) + name + string(data) + "sums"
+	}
+	control, more := chunk("fcTL", 0), chunk("fdAT", 0)
+	count := func(n byte) string { return chunk("acTL", 0, 0, 0, n, 0, 0, 0, 0) }
+	for name, tc := range map[string]struct {
+		before, after string
+		ok            bool
+	}{
+		"whole":            {count(2) + control, control + more + more, true},
+		"hidden default":   {count(1), control + more, true},
+		"lost frame":       {count(3) + control, control + more, false},
+		"extra frame":      {count(1) + control, control + more, false},
+		"control alone":    {count(2) + control, control, false},
+		"short count":      {chunk("acTL", 1), "", false},
+		"orientation":      {chunk("eXIf", 0), "", true},
+		"significant bits": {chunk("sBIT", 5), "", true},
+	} {
+		data := string(raw[:header]) + tc.before + string(raw[header:len(raw)-end]) + tc.after + string(raw[len(raw)-end:])
+		if m, ok := scanPNG([]byte(data)); ok != tc.ok || m.comparable {
+			t.Errorf("%s: got %+v, %v", name, m, ok)
+		}
+	}
+}
+
 func TestTuning(t *testing.T) {
 	for _, tc := range []struct {
 		tuning   Tuning
@@ -129,7 +162,7 @@ func TestTuning(t *testing.T) {
 			t.Errorf("%+v: got %v, %v", tc.tuning, got, err)
 		}
 	}
-	for _, bad := range []Tuning{{Distance: "1", Quality: "90"}, {Distance: "25.1"}, {Distance: "NaN"}, {Quality: "101"}, {Quality: "-1"}, {Effort: "0"}, {Effort: "11"}, {AlphaDistance: "30"}, {Effort: "x"}} {
+	for _, bad := range []Tuning{{Distance: "1", Quality: "90"}, {Distance: "25.1"}, {Distance: "-0.1"}, {AlphaDistance: "-0.1"}, {Distance: "NaN"}, {Quality: "101"}, {Quality: "-1"}, {Effort: "0"}, {Effort: "11"}, {AlphaDistance: "30"}, {Effort: "x"}} {
 		if got, err := bad.args(media{}); err == nil {
 			t.Errorf("%+v: accepted as %v", bad, got)
 		}

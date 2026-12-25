@@ -27,7 +27,6 @@ commands = ["cjxl encode", "cjxl transcode", "cjxl benchmark"]
 code = "CJXL_JPEG_NOT_REVERSIBLE"
 exit = 2
 commands = ["cjxl transcode"]
-modes = ["run"]
 
 [[commands]]
 path = "cjxl"

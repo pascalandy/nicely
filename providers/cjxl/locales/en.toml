@@ -64,9 +64,15 @@ other = "Convert a CMYK image to an RGB PNG, then use the encode command. For an
 ["cjxl.error.invalid"]
 description = "Invalid request"
 other = "The input, output, or encoding parameters are invalid"
-["cjxl.hint.invalid"]
-description = "Correct the request"
-other = "Use distinct regular files, only one of --distance (0 to 25) and --quality (0 to 100), --alpha-distance from 0 to 25, --effort from 1 to 10, and --reps from 1 to 1000"
+["cjxl.hint.invalid.encode"]
+description = "Correct an encode request"
+other = "Use distinct regular files, only one of --distance (0 to 25) and --quality (0 to 100), --alpha-distance from 0 to 25, and --effort from 1 to 10"
+["cjxl.hint.invalid.transcode"]
+description = "Correct a transcode request"
+other = "Use distinct regular files in existing folders"
+["cjxl.hint.invalid.benchmark"]
+description = "Correct a benchmark request"
+other = "Use a regular file, only one of --distance (0 to 25) and --quality (0 to 100), --alpha-distance from 0 to 25, --effort from 1 to 10, and --reps from 1 to 1000"
 ["cjxl.error.runtime"]
 description = "JPEG XL encoding failed"
 other = "cjxl could not complete the operation"

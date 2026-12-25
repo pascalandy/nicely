@@ -1,0 +1,21 @@
+$ cjxl --effort=1 --disable_output invalid.bin
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Getting pixel data failed.
+exit 1
+$ cjxl --lossless_jpeg=1 --effort=1 --disable_output cmyk.jpg
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [JPEG, lossless transcode, effort: 1]
+JPEG bitstream reconstruction data could not be created. Possibly there is too much tail data.
+Try using --allow_jpeg_reconstruction 0, to losslessly recompress the JPEG image data without bitstream reconstruction data.
+EncodeImageJXL() failed.
+exit 1
+$ cjxl --effort=7 --effort=1 --disable_output lost.apng
+JPEG XL encoder v0.13.0 5a7da8344 [_AVX2_,SSE4,SSE2] {GNU 16.2.1}
+Encoding [VarDCT, d1.000, effort: 1]
+Compressed to 1295 bytes (3.372 bpp/frame).
+32 x 32, 0.082 MP/s, 20 threads.
+exit 0
+$ ls
+cmyk.jpg
+invalid.bin
+lost.apng

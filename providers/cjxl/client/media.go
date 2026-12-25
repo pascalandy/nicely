@@ -15,7 +15,7 @@ const (
 )
 
 // media holds what the provider reads from an input itself. cjxl exits 0 on a truncated JPEG,
-// and on an APNG that lost its last frames. So the provider follows both formats to their end.
+// and on an APNG that lost frames. So the provider follows both formats to their end.
 type media struct {
 	format        format
 	width, height int
@@ -50,6 +50,8 @@ func inspect(path string) (media, error) {
 
 func scanPNG(raw []byte) (media, bool) {
 	m := media{format: formatPNG, comparable: true}
+	// An APNG declares its number of frames. A frame is a control chunk that data follows.
+	declared, frames, control := -1, 0, false
 	for len(raw) >= 12 {
 		size := uint64(binary.BigEndian.Uint32(raw))
 		if size > uint64(len(raw)-12) {
@@ -62,12 +64,22 @@ func scanPNG(raw []byte) (media, bool) {
 				return media{}, false
 			}
 			m.width, m.height = int(binary.BigEndian.Uint32(data)), int(binary.BigEndian.Uint32(data[4:]))
-		case "acTL", "eXIf", "sBIT":
-			// An animation has more pixels than its default image. An orientation or a lower
-			// depth changes the decoded pixels without a loss.
+		case "fcTL":
+			control = true
+		case "IDAT", "fdAT":
+			if control {
+				frames, control = frames+1, false
+			}
+		case "acTL":
+			if len(data) != 8 {
+				return media{}, false
+			}
+			declared, m.comparable = int(binary.BigEndian.Uint32(data)), false
+		case "eXIf", "sBIT":
+			// An orientation or a lower depth changes the decoded pixels without a loss.
 			m.comparable = false
 		case "IEND":
-			return m, m.width > 0 && m.height > 0
+			return m, m.width > 0 && m.height > 0 && (declared < 0 || declared == frames)
 		}
 		raw = raw[12+size:]
 	}
