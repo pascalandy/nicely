@@ -306,10 +306,6 @@ evidence = "unverified"
 status = "candidate"
 access = "open"
 
-[tool.darktable-cli.install.macos]
-with = "brew"
-command = "brew install --cask darktable"
-
 [tool.darktable-cli.install.linux]
 with = "pacman"
 command = "sudo pacman -S darktable"
