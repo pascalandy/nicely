@@ -437,6 +437,28 @@
               "row_count": 3
             }
           }
+        },
+        {
+          "Job": "query",
+          "ID": "query-file-query",
+          "Args": [
+            "query",
+            ":memory:",
+            "SELECT * FROM query('SELECT * FROM json_execute_serialized_sql(json_serialize_sql(''WITH x AS (COPY (SELECT 9) TO ''''people.csv'''' (USE_TMP_FILE false, RETURN_FILES true)) FROM x''))')",
+            "--file",
+            "people.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DUCKDB_SQL_UNSAFE",
+            "Files": {
+              "people.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
         }
       ]
     },

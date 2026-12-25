@@ -87,7 +87,7 @@ var rules = []struct {
 	{regexp.MustCompile(`^\.[a-z_./]+ cannot be used in -safe mode$`), CodeSQLUnsafe, "sql_unsafe"},
 	{regexp.MustCompile(`^Catalog Error: .* is not in the catalog, but it exists in the .* extension\.$`), CodeExtensionMissing, "extension_missing"},
 	{regexp.MustCompile(`^TransactionContext Error: `), CodeSQLInvalid, "transaction"},
-	{regexp.MustCompile(`^(?:Parser|Binder|Catalog|Conversion|Constraint|Invalid Input|Out of Range|Dependency|Sequence|Not implemented) Error: `), CodeSQLInvalid, "sql_invalid"},
+	{regexp.MustCompile(`^(?:Parser|Binder|Catalog|Conversion|Constraint|Invalid|Invalid Input|Out of Range|Dependency|Sequence|Not implemented) Error: `), CodeSQLInvalid, "sql_invalid"},
 }
 
 func failed(stderr string) bool { return errorLine.MatchString(stderr) }

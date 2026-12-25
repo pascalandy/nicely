@@ -1,6 +1,8 @@
 package duckdb
 
 import (
+	"bytes"
+	"compress/gzip"
 	"os"
 	"strings"
 	"testing"
@@ -23,6 +25,7 @@ func TestFileGuard(t *testing.T) {
 		"two statements": {tree(`{},{}`), "0", refusal(contract.UsageInvalid)},
 		"COPY in WITH":   {tree(`{"node":{"type":"SELECT_NODE","map":[{"query_node":{"type":"COPY_QUERY_NODE"}}]}}`), "0", unsafe},
 		"text as SQL":    {tree(`{"node":{"type":"SELECT_NODE","from":{"function_name":"JSON_execute_serialized_sql"}}}`), "0", unsafe},
+		"text in query":  {tree(`{"node":{"type":"SELECT_NODE","from":{"function_name":"query"}}}`), "0", unsafe},
 		"text in a view": {tree(`{"node":{"type":"SELECT_NODE"}}`), "1", unsafe},
 	} {
 		tool(t, `case "$all" in *json_serialize_sql*) echo '[{"J":`+tc.parsed+`}]'; exit 0;; *json_execute*) echo '[{"N":`+tc.views+`}]'; exit 0;; esac`)
@@ -43,22 +46,32 @@ func TestFileGuard(t *testing.T) {
 
 // TestSkippedLines gives a guess of duckdb that leaves out lines. A read warns, and an import refuses.
 func TestSkippedLines(t *testing.T) {
+	var packed bytes.Buffer
+	w := gzip.NewWriter(&packed)
+	if _, err := w.Write([]byte("a,b\n#3,4\n")); err != nil || w.Close() != nil {
+		t.Fatal(err)
+	}
 	for name, tc := range map[string]struct {
 		guess, text, warning string
 	}{
 		"comment": {`"Quote":"\"","Comment":"#","SkipRows":0`, "a,b\n1,2\n#3,4\n", "lines: 1"},
+		"packed":  {`"Quote":"(empty)","Comment":"#","SkipRows":0`, packed.String(), "lines: 1"},
 		"ragged":  {`"Quote":"(empty)","Comment":"(empty)","SkipRows":3`, "a,b\n\n3\n4,5,6\n", "lines: 2"},
 		"quote":   {`"Quote":"(empty)","Comment":"(empty)","SkipRows":0`, "a,b\n1,\"x\n", "never ends"},
 		"blank":   {`"Quote":"(empty)","Comment":"(empty)","SkipRows":2`, "\n\na,b\n1,2\n", ""},
 	} {
 		tool(t, `case "$all" in *sniff_csv*) echo '[{"Delimiter":",",`+tc.guess+`}]'; exit 0;; esac`)
 		dir := folder(t)
-		if err := os.WriteFile("p.csv", []byte(tc.text), 0o600); err != nil {
+		file := "comment.csv"
+		if name == "packed" {
+			file = "QUOTE.CSV.GZ"
+		}
+		if err := os.WriteFile(file, []byte(tc.text), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		for _, path := range []string{"query", "export"} {
 			call := find(t, path).call(t, dir)
-			call.Lists = map[string][]string{"file": {"p.csv"}}
+			call.Lists = map[string][]string{"file": {file}}
 			out := Provider.Handlers[call.Path](t.Context(), call)
 			if len(out.Errors) > 0 || (tc.warning == "") != (len(out.Warnings) == 0) {
 				t.Fatalf("%s of %s: %+v", path, name, out)
@@ -67,7 +80,7 @@ func TestSkippedLines(t *testing.T) {
 				t.Errorf("%s of %s: %+v", path, name, out.Warnings)
 			}
 		}
-		call := example{path: "import", args: []string{"$D/a.db", "$D/p.csv", "t"}}.call(t, dir)
+		call := example{path: "import", args: []string{"$D/a.db", "$D/" + file, "t"}}.call(t, dir)
 		if tc.warning != "" {
 			refuses(t, call, refusal(client.CodeImportInvalid), dir)
 		} else if v, _ := run(t, call); v.Exit != 0 {

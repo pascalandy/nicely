@@ -209,7 +209,7 @@ func (c Client) Import(ctx context.Context, call provider.Call, r Import) (Impor
 		return res, err
 	}
 	if r.Format == "csv" {
-		switch skip, err := c.skip(ctx, call, r.Input); {
+		switch skip, err := c.skip(ctx, call, r.Input, nil); {
 		case err != nil:
 			return res, err
 		case skip != nil && skip.Quote:

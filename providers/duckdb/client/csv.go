@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -33,7 +34,7 @@ type dialect struct {
 const none = "(empty)"
 
 // skip compares the guess with the file. A file that duckdb cannot guess gives no Skip, because its load fails with a message.
-func (c Client) skip(ctx context.Context, call provider.Call, path string) (*Skip, error) {
+func (c Client) skip(ctx context.Context, call provider.Call, path string, set []string) (*Skip, error) {
 	var guess []dialect
 	sql := `SELECT "Delimiter", "Quote", "Comment", "SkipRows"::INTEGER AS "SkipRows" FROM sniff_csv(` + text(local(path)) + ")"
 	if err := c.objects(ctx, call, Memory, path, sql, &guess); err != nil || len(guess) != 1 {
@@ -49,17 +50,31 @@ func (c Client) skip(ctx context.Context, call provider.Call, path string) (*Ski
 	}
 	defer func() { _ = f.Close() }()
 	var r io.Reader = f
-	if strings.HasSuffix(path, ".gz") {
+	if strings.HasSuffix(strings.ToLower(path), ".gz") {
 		if r, err = gzip.NewReader(f); err != nil {
 			return nil, err
 		}
 	}
-	found := guess[0].compare(bufio.NewReader(r))
+	found := guess[0].without(set).compare(bufio.NewReader(r))
 	if found.Lines == 0 && !found.Quote {
 		return nil, nil
 	}
 	found.Path = path
 	return &found, nil
+}
+
+// without drops each guess that the statement replaces with its own setting.
+func (d dialect) without(set []string) dialect {
+	if slices.Contains(set, "skip") {
+		d.SkipRows = 0
+	}
+	if slices.Contains(set, "comment") {
+		d.Comment = none
+	}
+	if slices.Contains(set, "quote") {
+		d.Quote = ""
+	}
+	return d
 }
 
 func (d dialect) compare(r *bufio.Reader) Skip {
@@ -79,20 +94,16 @@ func (d dialect) compare(r *bufio.Reader) Skip {
 	}
 }
 
-// skips checks each CSV file of a statement. A statement that names these settings itself knows about them.
-func (c Client) skips(ctx context.Context, call provider.Call, sql string, files []string) ([]Skip, error) {
+// skips checks each CSV file of a statement.
+func (c Client) skips(ctx context.Context, call provider.Call, csv settings, files []string) ([]Skip, error) {
 	var found []Skip
-	lower := strings.ToLower(sql)
-	if strings.Contains(lower, "skip") || strings.Contains(lower, "comment") || strings.Contains(lower, "quote") {
-		return nil, nil
-	}
 	for _, path := range files {
 		switch filepath.Ext(strings.TrimSuffix(strings.ToLower(path), ".gz")) {
 		case ".csv", ".tsv", ".txt":
 		default:
 			continue
 		}
-		one, err := c.skip(ctx, call, path)
+		one, err := c.skip(ctx, call, path, csv[filepath.Clean(path)])
 		if err != nil {
 			return nil, err
 		}

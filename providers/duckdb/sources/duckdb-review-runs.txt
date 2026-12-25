@@ -167,3 +167,26 @@ $ duckdb -readonly link/../s.db -c FROM\ t
 who
 other
 [exit 0]
+
+## The function query() runs a text as SQL
+
+$ cat p.csv
+a
+1
+
+$ duckdb :memory: -c SET\ allowed_paths=\[\'./p.csv\'\,\'p.csv\'\] -c .safe_mode -c SELECT\ \*\ FROM\ query\(\'SELECT\ \*\ FROM\ json_execute_serialized_sql\(json_serialize_sql\(\'\'WITH\ x\ AS\ \(COPY\ \(SELECT\ 9\)\ TO\ \'\'\'\'p.csv\'\'\'\'\ \(USE_TMP_FILE\ false\,\ RETURN_FILES\ true\)\)\ FROM\ x\'\'\)\)\'\)
+Count,Files
+1,[p.csv]
+[exit 0]
+
+$ cat p.csv
+9
+9
+
+## A Parquet file with changed bytes
+
+Three bytes at offset 25340 of a valid file of 3000 rows were changed.
+
+$ duckdb :memory: -c 'SELECT count(a), max(b) FROM '"'"'bad.parquet'"'"''
+Invalid Error: don't know what type: 
+[exit 1]

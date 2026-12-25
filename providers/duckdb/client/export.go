@@ -51,7 +51,8 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 	if err != nil {
 		return res, err
 	}
-	if err := errors.Join(c.onlySelect(ctx, call, e.SQL, e.Files), c.ownViews(ctx, call, opened, e.DB, e.Files)); err != nil {
+	csv, err := c.guard(ctx, call, e.SQL, opened, e.DB, e.Files)
+	if err != nil {
 		return res, err
 	}
 	inputs := e.Files
@@ -92,7 +93,7 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 		return checkLines(file, e, res.Count, columns)
 	})
 	if err == nil {
-		res.Skips, err = c.skips(ctx, call, e.SQL, e.Files)
+		res.Skips, err = c.skips(ctx, call, csv, e.Files)
 	}
 	return res, err
 }

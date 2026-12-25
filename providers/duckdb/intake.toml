@@ -93,7 +93,7 @@ read = "the part Lines that the CSV reader leaves out"
 
 [[facts]]
 kind = "sourced"
-statement = "Named files: allowed_paths opens a file for writing too, in safe mode and in a read-only session. COPY can stand alone, inside WITH, and inside a text for json_execute_serialized_sql. json_serialize_sql refuses all but SELECT, and names each node of WITH"
+statement = "Named files: allowed_paths opens a file for writing too, in safe mode and in a read-only session. COPY can stand alone, inside WITH, and inside a text for json_execute_serialized_sql, also when query() runs that text. json_serialize_sql refuses all but SELECT, and names each node of WITH"
 source = "sources/duckdb-review-runs.txt"
 revision = "2.0.1"
 read = "the part A file in allowed_paths is open for writing too"
