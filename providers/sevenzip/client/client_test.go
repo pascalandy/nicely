@@ -157,7 +157,7 @@ func TestUnsafeEntryNamesTheEntry(t *testing.T) {
 
 func TestPathsAreTidy(t *testing.T) {
 	for path, want := range map[string]string{
-		"a//b": "a/b", "a/./b": "a/b", "./a": "a", ".//a": "a", "//a///b//": "/a/b/", "a/.": "a/.", ".": ".", "./": "", "/": "/", "link/../a": "link/../a", "a": "a", ".x/..y": ".x/..y",
+		"a//b": "a/b", "a/./b": "a/b", "./a": "a", ".//a": "a", "//a///b//": "/a/b/", "a/.": "a/.", ".": ".", "./": ".", ".//": ".", "././": ".", "": "", "/": "/", "link/../a": "link/../a", "a": "a", ".x/..y": ".x/..y",
 	} {
 		if got := tidy(path); got != want {
 			t.Errorf("%q: %q, want %q", path, got, want)

@@ -136,6 +136,12 @@ func (req ChangeRequest) plan(before Listing) (args, want []string, gone int, er
 		if before.holds(req.To) {
 			return nil, nil, 0, fail(CodeEntryExists, req.To)
 		}
+		// An entry below a file would make an archive that no program can extract.
+		for _, e := range before.Entries {
+			if !e.Folder && e.Path != req.To && under(req.To, e.Path) && !under(e.Path, req.From) {
+				return nil, nil, 0, fail(CodeEntryExists, e.Path)
+			}
+		}
 		want = before.paths()
 		for i, path := range want {
 			if under(path, req.From) {
@@ -143,8 +149,10 @@ func (req ChangeRequest) plan(before Listing) (args, want []string, gone int, er
 			}
 		}
 		// A wim gets an entry for each new folder above the new name. The other formats get none.
-		for dir := filepath.Dir(req.To); before.Type == "wim" && dir != "." && !before.holds(dir); dir = filepath.Dir(dir) {
-			want = append(want, dir)
+		for dir := filepath.Dir(req.To); before.Type == "wim" && dir != "."; dir = filepath.Dir(dir) {
+			if !slices.Contains(want, dir) {
+				want = append(want, dir)
+			}
 		}
 		slices.Sort(want)
 		return []string{"rn", "--", req.From, req.To}, want, 0, nil

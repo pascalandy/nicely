@@ -52,7 +52,10 @@ func tidy(path string) string {
 			kept = append(kept, step)
 		}
 	}
-	return strings.Join(kept, "/")
+	if clean := strings.Join(kept, "/"); clean != "" || path == "" {
+		return clean
+	}
+	return "."
 }
 
 // operands returns the inputs as 7z reads them. A link stays in the path, because the archive stores that name.

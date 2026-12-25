@@ -117,6 +117,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		"delete absent":        {"delete", []string{archive, "nope"}, flags{"force": "true"}, nil, client.CodeEntryNotFound},
 		"rename absent":        {"rename", []string{archive, "nope", "x"}, flags{"force": "true"}, nil, client.CodeEntryNotFound},
 		"rename onto an entry": {"rename", []string{archive, "a.txt", "docs"}, flags{"force": "true"}, nil, client.CodeEntryExists},
+		"rename below a file":  {"rename", []string{archive, "docs", "a.txt/x"}, flags{"force": "true"}, nil, client.CodeEntryExists},
 		"rename outside":       {"rename", []string{archive, "a.txt", "../x"}, flags{"force": "true"}, nil, contract.UsageInvalid},
 		"update missing":       {"update", []string{archive, at("nope")}, flags{"force": "true", "sync": "true"}, nil, client.CodeFileNotFound},
 		"extract over a file":  {"extract", []string{archive, dir}, nil, nil, client.CodeOutputExists},

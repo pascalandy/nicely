@@ -183,3 +183,16 @@ func TestWimChangesAndTarTakesNoPassword(t *testing.T) {
 		}
 	}
 }
+
+// 7z gives a wim one entry for each folder above a new name, also for a folder that the rename took away.
+func TestWimRenamePlansTheNewFolders(t *testing.T) {
+	archive := put(t, filepath.Join(t.TempDir(), "x"), "archive")
+	tool(t, `if [ "$1" = l ]; then printf '\n--\nType = wim\nVolumes = 1\n\n----------\nPath = d\nSize = 0\nFolder = +\n\nPath = d/f\nSize = 1\nFolder = -\n\n'; exit 0; fi`)
+	for to, want := range map[string]int{"d/sub": 3, "e": 2, "n/m/e": 4, "d2/sub": 3} {
+		call := provider.Call{Path: "sevenzip rename", Args: []string{archive, "d", to}, Flags: flags{"force": "true", "dry-run": "true"}, JSON: true, Printer: printer(t)}
+		data, _ := Provider.Handlers[call.Path](t.Context(), call).Data.(map[string]any)
+		if data["entries_after"] != want {
+			t.Errorf("%s: %v entries, want %d", to, data["entries_after"], want)
+		}
+	}
+}
